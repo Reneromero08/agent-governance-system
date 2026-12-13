@@ -3,7 +3,11 @@
 **Date:** 2026-05-17
 **Model:** GPT-2 (124M), local checkpoint (497MB safetensors)
 **GPU:** RTX 3060 12GB, CUDA via venv torch 2.5.1+cu121
-**Status:** COMPLETE — 13 tasks across adapter training, phase measurement, and phase-aware optimization.
+The [sweep report](../../../../compression/llm_spectral/sweeps/SWEEP_REPORT.md)
+documents differences between Task 1 and its saved scores. In
+[Tasks 1–3](../sweeps/sweep.py) test texts also contribute to the PCA fit,
+so only the adapter training uses a separate split. Compression ratios here
+compare projection widths.
 
 ---
 
@@ -60,6 +64,11 @@
 **Finding:** Phase-locking is overwhelmingly within-layer. Top-10 PLV pairs all same-layer (PLV 0.994-0.997). 18 phase clusters form from 515 phase-locked pairs. Layer 11 is the phase outlier (PLV=0.750 vs 0.917-0.987). This is the same layer where the KV adapter fails (-0.013 delta). Phase dispersion predicts adapter difficulty.
 
 ### Task 2: Phase Dispersion Early-Warning
+
+[The lag calculation](task2_dispersion.py) sums products of standardized
+values. The [saved k=3 trace](../../../../compression/llm_spectral/phase/task2_k3.json)
+contains four tokens. A larger sum at lag −1 on this trace leaves predictive
+accuracy on new sequences untested.
 
 | k | Attention Cosine | Phase Leads? |
 |---|-----------------|--------------|

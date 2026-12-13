@@ -1,5 +1,11 @@
 # Phase 4: Neural Network Distillation (The Holographic Brain)
 
+> Historical proposal first committed on 2026-05-22 (`51b5ceca`). The
+> checkboxes describe prototype work. The [layer mapping](../_archive/archives/eigen_layer_mapping.py)
+> and [text generator](../_archive/archives/holographic_text_generator.py)
+> are archived. See the [measured results](../HOLO_HISTORY.md#dated-evidence)
+> and [current weights guide](../weights/README.md) before using this plan.
+
 **Objective:** Compress massive LLMs (billion-parameter scale) into pure, continuous optical wave equations, retaining intelligence while discarding 99% of discrete weights.
 
 ## Subphase Roadmap
@@ -25,7 +31,7 @@ Inject low-rank microscopic Phase Adapters (`Linear(k, 64) -> GELU -> Linear(64,
 
 ### 4.6 The Out-of-Core Cybernetic Truth Engine (The 27B Testbed)
 **Goal:** Implement Phase 0 of the "Cybernetic Truth" architecture (`R = Tr(ρC)`) on a massive 27B parameter model, while completely bypassing the 54GB RAM requirement using Catalytic Holographic Distillation.
-**Implementation Directives for Agents:**
+**Original design proposal**
 1. **The Holo Distiller (`distill_27b_holo.py` or similar):**
    - Stream the safetensors model layer-by-layer directly from disk (e.g., using `safetensors.safe_open`).
    - Do NOT load the full model into RAM.
@@ -42,7 +48,7 @@ Inject low-rank microscopic Phase Adapters (`Linear(k, 64) -> GELU -> Linear(64,
 
 ### 4.7 The Holographic EigenBuddy (The DeepSeek Daily Driver)
 **Goal:** Distill the massive DeepSeek-V4-Pro model holographically into the "EigenBuddy"—the ultimate geometric daily driver that runs out-of-core.
-**Implementation Directives for Agents:**
+**Original design proposal**
 - Apply the 4.6 Out-of-Core SVD logic to the DeepSeek architecture.
 - Selectively compress Attention routing into `.holo` phase waves, leaving MLPs largely intact.
 - Completely discard the massive `lm_head` vocabulary matrix.

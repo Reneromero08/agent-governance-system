@@ -1,0 +1,31 @@
+# HOLO
+
+Identify the producer and stored fields before loading a file. The `.holo`
+suffix appears on several incompatible formats.
+
+| Task | Start here |
+| --- | --- |
+| Identify factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
+| Run calibration, correction or inference | [Model experiments](pipeline/README.md) |
+| Project a local model with Eigen Buddy | [Adapter commands](weights/pipeline/03_adapter/README.md) and [codec](../eigen_buddy/_lib/alignment/eigen_compress.py) |
+| Render an image | [PCA and sparse Fourier readers](compression/image/README.md) |
+| Investigate older image, audio or language experiments | [Compression guide](compression/docs/README.md) |
+| Locate a former native copy | [Verified CAT_CAS pointers](weights/native/DEDUPE_REPORT.md) |
+
+## Two numberings
+
+Use the full path. `weights/pipeline/03_adapter` adapts models.
+`pipeline/03_wormhole` contains correction experiments. The numbers are local
+to each folder. When changing a decoder, follow the artifact back to the
+writer in the weights guide. When changing an evaluation, keep the teacher
+and student independent and use the experiment guide.
+
+## Evidence
+
+On 2026-12-12 the [Qwen2.5-0.5B evaluation](analysis/qwen_05b_rank128.json)
+recorded 192 correct next tokens out of 494 for the original and zero for each
+of three rank-128 variants. The [dated evidence](HOLO_HISTORY.md#dated-evidence)
+separates that result from layer reconstruction and image quality.
+[Offline tests](tests/) cover individual implementations.
+
+[File catalog](FILES.md) · [Family overview](../README.md)

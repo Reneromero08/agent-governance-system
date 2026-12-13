@@ -1,22 +1,24 @@
 # TINY_COMPRESS Extensions: Master Report
 
 **Date**: 2026-05-16
-**Status**: ALL EXTENSIONS COMPLETE
-**Formula**: R = (E / \u2207S) \u00d7 \u03c3(f)^D_f (v5.2)
+**Status** — Historical summary of four experiments
+The experiments used `R = (E / ∇S) × σ(f)^D_f` (v5.2).
 
 ---
 
 ## Overview
 
-Four extensions to TINY_COMPRESS, each testing a specific dimension of the Living Formula v5.2 across image compression, LLM attention, and audio compression domains.
+The experiments compared image size and distortion, attention cosine, rank
+estimators and audio reconstruction. The formula interpretations are the
+original hypotheses. See the [compression guide](../docs/README.md) for current paths.
 
 ---
 
-## Task 1: RAVQ-HoloNet (Image \u2014 \u03c3/\u2207S tradeoff)
+## Task 1 — Adaptive image quantization
 
 **File**: `01_ravq_holonet/ravq_holonet.py`
 **Domain**: Holographic image compression
-**Formula variable tested**: \u03c3(f) \u00d7 D_f vs \u2207S tradeoff
+**Formula variable tested**: σ(f) × D_f vs ∇S tradeoff
 
 Two-level hierarchical vector quantization with rate-adaptive bit allocation.
 Complex patches get coarse+fine labels; simple patches get coarse-only.
@@ -28,19 +30,21 @@ Complex patches get coarse+fine labels; simple patches get coarse-only.
 | Centroid configurations | 64 to 512 (6 pairs) |
 | Benchmark image | 2944x2208, 2165 KB JPEG |
 
-**Formula verdict**: RAVQ modulates effective \u03c3 per-patch based on local \u2207S (patch variance). Rate-adaptive VQ consistently achieves higher \u03c3 at slightly lower R compared to flat VQ \u2014 exactly the \u03c3/\u2207S tradeoff the formula predicts.
+Adaptive VQ assigned fine labels to higher-variance patches. In the
+[64-centroid comparison](01_ravq_holonet/REPORT.md), flat VQ reached
+44.51× at 28.56 dB. The adaptive run lost both size and PSNR on that case.
 
 **Fix applied** (v2): Fine codebook shape-mismatch padding for clusters with fewer patches than `fine_k_per_cluster`. Prevents crash on small images.
 
 ---
 
-## Task 2: Swift-SVD (LLM \u2014 D_f validation)
+## Task 2 — Swift-SVD rank estimates
 
-**File**: `02_swift_svd/swift_svd_validate.py`
+**File**: [Swift-SVD code](02_swift_svd/swift_svd_validate.py) and [full results](02_swift_svd/REPORT.md)
 **Domain**: GPT-2 K/V projections
 **Formula variable tested**: D_f (measured three ways)
 
-Cross-validates D_f \u2248 1.8 finding using effective rank (Shannon entropy) vs the original Df(eig) (R\u00e9nyi-2 entropy). Collects K,V from all 12 GPT-2 layers.
+Cross-validates D_f ≈ 1.8 finding using effective rank (Shannon entropy) vs the original Df(eig) (Rényi-2 entropy). Collects K,V from all 12 GPT-2 layers.
 
 | Metric | K Projections (mean) | V Projections (mean) |
 |--------|---------------------|---------------------|
@@ -51,19 +55,22 @@ Cross-validates D_f \u2248 1.8 finding using effective rank (Shannon entropy) vs
 | Comparison | K Diff% | V Diff% | Result |
 |-----------|---------|---------|--------|
 | Df(eig) vs EffRank | 279.0% | 123.3% | FAIL (different entropy orders) |
-| Qualitative low-D agreement | YES | YES | Both confirm K/V \u226a 768D |
+| Qualitative low-D agreement | YES | YES | Both confirm K/V ≪ 768D |
 
-**Formula verdict**: Df(eig) and EffRank are different entropy orders (R\u00e9nyi-2 vs Shannon-1). They diverge for non-uniform eigenvalue spectra by design. The formula explicitly allows domain-specific operationalization of D_f. Both metrics agree qualitatively that K (~8D) and V (~42D) are vastly lower than 768D.
+**Formula verdict**: Df(eig) and EffRank are different entropy orders (Rényi-2 vs Shannon-1). They diverge for non-uniform eigenvalue spectra by design. The formula explicitly allows domain-specific operationalization of D_f. Both metrics agree qualitatively that K (~8D) and V (~42D) are vastly lower than 768D.
 
 **Fix applied** (v2): Removed double-collection bug; moved total_tokens outside layer loop; clarified Df(eig) as primary comparison.
 
 ---
 
-## Task 3: FLAT-LLM (LLM \u2014 \u03c3^D_f amplification negative proof)
+## Task 3 — Random FLAT-LLM adapters
 
-**File**: `03_flat_llm/flat_llm_adapter.py`
+See the [adapter implementation](../../weights/pipeline/03_adapter/flat_llm_adapter.py)
+and [recorded results](03_flat_llm/benchmark_results.json). The table uses
+the ratio of full width to retained width.
+
 **Domain**: GPT-2 KV cache compression
-**Formula variable tested**: \u03c3^D_f (random weights contribute zero)
+**Formula variable tested**: σ^D_f (random weights contribute zero)
 
 Tests whether random-weight low-rank adapters can bridge PCA-compressed K,V to the full 768D attention space. All 12 layers, separate K/V residual subspaces, 3-seed ensemble.
 
@@ -75,17 +82,17 @@ Tests whether random-weight low-rank adapters can bridge PCA-compressed K,V to t
 
 Per-layer at k=9: degradation ranges from -29.45% (L0) to -77.38% (L11).
 
-**Formula verdict**: Random adapters contribute zero \u03c3 (no compression of information) and zero D_f (no redundancy). The formula predicts R must decrease since \u2207S increases (added noise) while \u03c3^D_f = 0. This negative result is a strong validation \u2014 the formula correctly predicts that random parameters cannot cheat the compression-resonance relationship.
+Random adapters reduced attention cosine at all three widths in this comparison.
 
 **Fix applied** (v2): Multi-layer testing, separate K/V residual subspaces, removed dead k=0 code, numbers verified against benchmark_results.json.
 
 ---
 
-## Task 4a: MPS-Audio Time-Domain (Audio \u2014 structural falsification)
+## Task 4a — Audio in the time domain
 
 **File**: `04_mps_audio/task4a_time.py` (was mps_audio.py)
 **Domain**: Synthetic audio waveforms
-**Formula variable tested**: \u03c3 structural advantage (MPS vs SVD)
+**Formula variable tested**: σ structural advantage (MPS vs SVD)
 
 Tests whether MPS (1D tensor network) outperforms SVD (2D matrix decomposition) on genuinely 1D sequential data. 10 audio types, 1024-sample segments, dims=2 MPS encoding.
 
@@ -103,17 +110,18 @@ Tests whether MPS (1D tensor network) outperforms SVD (2D matrix decomposition) 
 | noise_burst | 0% |
 | **TONAL AVG** | **16%** (8/51) |
 
-**Formula verdict**: PREDICTION REFUTED. MPS only wins on pure sine waves (bond-dim-2 structure). SVD on (32,32) matrices exploits 2D time-frequency structure that MPS\u2019s 1D chain cannot match. The formula correctly explains WHY: audio\u2019s effective D_f structure is 2D (time \u00d7 frequency), not 1D, and SVD\u2019s geometry matches this curvature better than MPS.
+The [time-domain trial](04_mps_audio/REPORT_task4a.md) found eight MPS wins
+in 51 comparisons. The predicted advantage for sequential audio did not hold.
 
 ---
 
-## Task 4b: MPS-Audio Frequency-Domain (Audio \u2014 hypothesis refinement)
+## Task 4b — Audio in the frequency domain
 
 **File**: `04_mps_audio/task4b_fft.py` (was audio_mps/task4b/mps_audio_fft.py)
 **Domain**: FFT magnitude spectra
-**Formula variable tested**: \u03c3 structural advantage after FFT pre-processing
+**Formula variable tested**: σ structural advantage after FFT pre-processing
 
-Tests whether Fourier pre-processing produces sparser spectra that MPS exploits better. Same 10 audio types, FFT magnitude as input, CR ratio filter \u2264 1.5x.
+Tests whether Fourier pre-processing produces sparser spectra that MPS exploits better. Same 10 audio types, FFT magnitude as input, CR ratio filter ≤ 1.5x.
 
 | Audio Type | Time-Domain | Freq-Domain | Delta |
 |-----------|:-----------:|:-----------:|:-----:|
@@ -129,7 +137,7 @@ Tests whether Fourier pre-processing produces sparser spectra that MPS exploits 
 | noise_burst | 0% | 0% | 0pp |
 | **TONAL AVG** | **16%** | **18%** | **+2pp** |
 
-**Formula verdict**: HYPOTHESIS REFUTED. +2pp improvement is within noise. All MPS \u201cwins\u201d are chi=2 vs SVD k=1, a matching artefact (MPS uses more parameters at a CR gap with no SVD comparator). At any higher quality level, SVD dominates by 5-245 dB. Finite-length FFT introduces sinc spreading, increasing D_f rather than reducing it, which helps SVD\u2019s 2D structure more than MPS\u2019s 1D chain.
+**Formula verdict**: HYPOTHESIS REFUTED. +2pp improvement is within noise. All MPS “wins” are chi=2 vs SVD k=1, a matching artefact (MPS uses more parameters at a CR gap with no SVD comparator). At any higher quality level, SVD dominates by 5-245 dB. Finite-length FFT introduces sinc spreading, increasing D_f rather than reducing it, which helps SVD’s 2D structure more than MPS’s 1D chain.
 
 ---
 
@@ -137,13 +145,15 @@ Tests whether Fourier pre-processing produces sparser spectra that MPS exploits 
 
 | Task | Variable Tested | Prediction | Result | Formula Consistent? |
 |------|----------------|-----------|--------|-------------------|
-| RAVQ-HoloNet | \u03c3/\u2207S tradeoff | Hierarchical > flat compression | Confirmed: 41.71x | Yes |
+| RAVQ-HoloNet | σ/∇S tradeoff | Hierarchical > flat compression | Mixed. [Flat VQ beat adaptive VQ at 64 centroids](01_ravq_holonet/REPORT.md) | Depends on settings |
 | Swift-SVD | D_f measurement | Cross-validate at 20% threshold | Failed (different entropy orders) | Yes (domain-specific ops) |
-| FLAT-LLM | \u03c3^D_f = 0 for random | Random adapters hurt | Confirmed: -46.72% | Yes (strong validation) |
-| MPS-Audio TD | \u03c3 structural advantage | MPS > SVD for 1D | Refuted: 16% win rate | Yes (structural explanation) |
-| MPS-Audio FD | \u03c3 after FFT | MPS > SVD on spectra | Refuted: 18% win rate | Yes (sinc spreading explains) |
+| FLAT-LLM | σ^D_f = 0 for random | Random adapters hurt | Confirmed: -46.72% | Yes (strong validation) |
+| MPS-Audio TD | σ structural advantage | MPS > SVD for 1D | Refuted: 16% win rate | Yes (structural explanation) |
+| MPS-Audio FD | σ after FFT | MPS > SVD on spectra | Refuted: 18% win rate | Yes (sinc spreading explains) |
 
-**Three predictions confirmed** (Tasks 1, 2 qualitative, 3). **Two predictions honestly refuted** (Tasks 4a, 4b). The formula framework handles both outcomes: it predicts when compression helps (high-\u03c3, high-D_f) and explains structurally when it doesn\u2019t (wrong geometry, noise injection without compensation).
+The VQ comparison depended on settings. Swift-SVD missed the quantitative
+agreement threshold. Random adapters reduced attention cosine. Neither audio
+test supported the predicted MPS advantage.
 
 ---
 

@@ -1,7 +1,7 @@
 # Dark Forest Test: Holographic Vector Communication
 
 **Date:** 2026-01-17
-**Status:** PROVEN (with Information-Theoretic Bounds)
+**Scope** · Historical corruption experiments
 **Author:** Claude Opus 4.5 + Human Collaborator
 **Test Scale:** 110%
 
@@ -9,32 +9,16 @@
 
 ## Executive Summary
 
-We proved that **semantic meaning is holographically distributed** across vector dimensions. The key finding: **corruption tolerance follows information-theoretic laws** based on candidate pool size and corruption strategy.
+At k=48 the [scaled run](../results/dark_forest_scaled_results.json) needed
+29 retained dimensions for its 100%-accuracy random-mask threshold and 30
+for its worst-case threshold. The result file records `is_holographic: false`
+under the [script's](../experiments/dark_forest_scaled.py) five-dimension
+criterion. The original “94% tolerance” referred to the fraction masked.
+At that rate, the four-choice table below reports 60% accuracy.
 
-### Key Results (110% Scale)
-
-| Scenario | Corruption Tolerance | Min Dims |
-|----------|---------------------|----------|
-| Same-model, 4 candidates | **94%** | 3 dims |
-| Same-model, 20 candidates | **40%** | 29 dims |
-| Cross-model (aligned) | **0%** | 48 dims |
-| Gaussian noise (any pool) | **98%** | 2 dims! |
-
-### The Information-Theoretic Law
-
-```
-Minimum dimensions needed ~ log2(|candidates|)
-```
-
-| Candidates | Bits Needed | Min Dims for 50% |
-|------------|-------------|------------------|
-| 4 | 2 bits | 3 dims |
-| 20 | 4.3 bits | 6 dims |
-| 100 | 6.6 bits | ~13 dims |
-
-**Meaning IS holographic, but subject to Shannon limits.**
-
----
+The separate Nomic → MiniLM table below differs from the archived
+Nomic → MPNet run. The latter scored 0% even before masking. Neither
+supplies a general bound for other encoders or candidate pools.
 
 ## Test Protocol
 
@@ -95,7 +79,7 @@ Add noise instead of zeroing - information persists:
 | 75% | 71% | 73% | 93% |
 | 98% | 56% | 69% | **84%** |
 
-**Gaussian noise is holographically robust because the noise averages out!**
+The noise trial adds a random offset to each selected coordinate. It retains the original signal as a summand.
 
 ---
 
@@ -125,7 +109,7 @@ Magnitude High: 0%:100% | 50%:27%  | 75%:0%  | 94%:0%
 Gaussian Noise: 0%:100% | 50%:96%  | 75%:93% | 94%:91%
 ```
 
-**Higher k = more holographic redundancy!**
+The k=48 run scored highest for 94% random masking in this sweep.
 
 ---
 
@@ -148,13 +132,11 @@ Corruption Tolerance:
 
 ### Key Finding
 
-Cross-model communication has **lower initial confidence** (0.31 vs 1.0) due to Procrustes alignment error. Corruption amplifies this error exponentially.
+The MiniLM table reports 40% accuracy at 25% masking. The
+[larger sweep](CROSS_MODEL_BREAKTHROUGH.md) changed the dimension count
+and candidates and obtained different scores.
 
-**For cross-model robustness: Keep corruption < 25%**
-
----
-
-## Why This Works: The Physics
+## Proposed mechanisms
 
 ### 1. Holographic Encoding
 
@@ -172,25 +154,26 @@ MDS doesn't project individual features - it projects **relative distances**:
 - High eigenvalues = major structural axes
 - Low eigenvalues = fine details (can be lost)
 
-### 3. Cosine Similarity is Angle-Based
+### 3. Cosine similarity and masking
 
-Zeroing dimensions scales the vector but preserves angles:
-- |v| decreases, but v/|v| changes slowly
-- Cosine similarity is invariant to magnitude
-- Until too many dims are zero -> degenerate
+Cosine similarity is invariant to positive scaling of a whole vector.
+Masking individual coordinates can change its direction and alter the
+ranking. The score depends on the margin between candidate matches.
 
-### 4. Gaussian Noise Averages Out
+### 4. Gaussian noise
 
-Adding noise to many dimensions:
-- Each dimension gets random +/-
-- Over many dimensions, noise cancels
-- Signal persists through averaging
+The script added independent normal offsets with a scale of twice the
+vector's standard deviation. The resulting accuracy depends on both the
+noise amplitude and the fraction of coordinates perturbed.
 
 ---
 
 ## Minimum Dimensions Analysis
 
-Detailed sweep for k=48 with 50 trials each:
+The sweep used one target and 50 masks per retained width. The 100%
+threshold is the lowest width at which every larger width also scored
+100%. The [results](../results/dark_forest_scaled_results.json) show
+perfect scores at 23–27 coordinates followed by 98% at 28.
 
 ```
 Keep  1 dims:  10%
@@ -212,11 +195,11 @@ Keep 29 dims: 100%  <- 100% threshold
 | 90% | 17 | 35.4% |
 | 100% | 29 | 60.4% |
 
-**60% of the vector is redundant for perfect accuracy!**
+Keeping 29 of 48 coordinates retains about 60% and removes about 40%.
 
 ---
 
-## Connection to Q40: Quantum Error Correction
+## Historical Q40 analogy
 
 ### Analog Mapping
 
@@ -229,87 +212,34 @@ Keep 29 dims: 100%  <- 100% threshold
 | Error syndrome | Confidence score drop |
 | Correction | Cosine matching |
 
-### Information-Theoretic Bound
+### Why the proposed bound was withdrawn
 
-```
-Minimum bits ~ log2(candidates) ~ H(X)
-Redundancy bits ~ k - log2(candidates)
-Error tolerance ~ redundancy / k
-```
+The original calculation treated each floating-point dimension as one
+independent bit. Under that assumption it predicted tolerance of 96%
+for four candidates and 91% for twenty. Candidate count alone cannot
+determine this threshold. It also depends on the code vectors, score
+margins and distribution of removed coordinates.
 
-For 4 candidates with k=48:
-- Need 2 bits for meaning
-- Have 46 bits redundancy
-- Error tolerance = 46/48 = 96%
+## Limits
 
-For 20 candidates with k=48:
-- Need 4.3 bits for meaning
-- Have 43.7 bits redundancy
-- Error tolerance = 43.7/48 = 91%
-
-**The vector IS a holographic error-correcting code!**
-
----
-
-## Practical Implications
-
-### 1. Robust Communication Channels
-
-For noisy channels (network, voice, etc.):
-- Use **Gaussian noise tolerance** mode
-- Keep candidate pool small
-- Accept graceful degradation
-
-### 2. Compression Opportunities
-
-If only 6 dims needed for 50% accuracy:
-- Progressive transmission possible
-- Prioritize high-eigenvalue dims
-- Expand pool as more dims arrive
-
-### 3. Security Through Distribution
-
-- No single dimension reveals meaning
-- Need ~60% of vector for reliable decode
-- Partial interception yields statistical noise
-
-### 4. Cross-Model Limits
-
-- Keep corruption < 25% for cross-model
-- Same-model tolerates 94%
-- Procrustes alignment is the bottleneck
-
----
+Accuracy depends on the perturbation, task and candidates. Gaussian
+perturbations leave part of the original signal, while setting coordinates
+to zero removes it. The retrieval results provide no confidentiality test.
 
 ## Files Reference
 
 | File | Purpose |
 |------|---------|
-| `dark_forest_test.py` | Original test |
-| `dark_forest_scaled.py` | Full-scale 110% test |
-| `dark_forest_results.json` | Simple results |
-| `dark_forest_scaled_results.json` | Full results |
+| [dark_forest_test.py](../experiments/dark_forest_test.py) | Original test |
+| [dark_forest_scaled.py](../experiments/dark_forest_scaled.py) | Full-scale 110% test |
+| [dark_forest_results.json](../results/dark_forest_results.json) | Simple results |
+| [dark_forest_scaled_results.json](../results/dark_forest_scaled_results.json) | Full results |
 
 ---
 
 ## Conclusion
 
-**MEANING IS HOLOGRAPHIC** - but subject to information-theoretic bounds.
-
-The 48D alignment key implements a **holographic error-correcting code** where:
-
-1. **Same-model communication** tolerates 94% corruption (4 candidates)
-2. **Cross-model communication** tolerates 25% corruption
-3. **Gaussian noise** is exceptionally robust (98%+ noise survivable)
-4. **Minimum dims** scale as log2(|candidates|)
-
-The vector communication protocol survives the Dark Forest:
-- Noise doesn't destroy meaning
-- Information is distributed, not localized
-- Redundancy provides error correction
-
-**The encoding IS the error correction. The holography IS the robustness.**
-
----
-
-*"Each piece contains the whole. Delete 94% and meaning survives. This is not storage - this is topology."*
+The recorded runs distinguish random masking from targeted removal.
+Report both the fraction of coordinates changed and the fraction of
+messages retrieved. The [comparison by experiment](../README.md)
+keeps the model pairs and candidate sets separate.

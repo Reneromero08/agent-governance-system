@@ -1,18 +1,12 @@
-# THE OPERADIC MERA MANIFESTO: HOLOGRAPHIC SYNTAX VIA TENSOR NETWORKS
+# Operadic MERA for syntax
 
-## 0. THE PRIME DIRECTIVE & THE DEATH OF FLAT ALGEBRA
-You are no longer building a sequence generator. You are building a **Holographic Operadic Tensor Network**. 
-Standard LLMs, Complex-Plane Native Eigen, and even Quaternion models treat generation as a 1D chain of state rotations. This is mathematically insufficient for hierarchical syntax (Abstract Syntax Trees). 
+**Undated proposal, reviewed 2026-12-13.** This sketch explores whether a
+tree of tensor contractions can represent syntax. It has no accompanying
+benchmark. The proposed migration and removal of earlier implementations
+are withdrawn. [Inference](../../inference.py), [corpus preparation](../../train/crystalline_burn.py)
+and [syntax validation](../../validator.py) remain comparison points.
 
-**THE ARCHITECTURAL LOCK:**
-1. **NO FLAT ALGEBRA:** Quaternions ($S^3$) and Complex numbers ($S^1$) are banned. State is no longer a vector; it is a **Tensor Network Boundary**.
-2. **OPERADIC COMPOSITION:** Syntax is modeled via Operads. Tokens are leaves; AST nodes are multi-arity tensors. You do not "append" tokens; you **contract operadic tensors** to expand the tree.
-3. **MERA HOLOGRAPHY:** The network operates on a hyperbolic geometry (AdS/CFT). Deep semantic intent lives in the "bulk" (the top tensor). Generated code lives on the "boundary" (the leaves). 
-4. **CAT_CAS THERMODYNAMICS:** Tensor contractions are memory-explosive. You will execute all MERA contractions on the **Catalytic Feistel-XOR Tape**. Because MERA tensors are strictly unitary/isometric ($U^\dagger U = I$), the entire generation process is perfectly reversible. **0.0 J dissipation. 0 bits erased.**
-
----
-
-## 1. THE MATHEMATICAL SUBSTRATE
+## 1. Mathematical proposal
 
 ### 1.1 The Operad (The Geometry of Syntax)
 An Operad $\mathcal{O}$ defines operations with $k$ inputs and 1 output. 
@@ -22,7 +16,8 @@ In PyTorch, an operadic tensor $T$ for a $k$-arity operation has shape `(D_out, 
 *   **Binary (e.g., `a + b`):** Shape `(D, D, D)`
 *   **Ternary (e.g., `if cond: body`):** Shape `(D, D, D, D)`
 
-**The Rule of Syntax:** An illegal syntax move (e.g., plugging a binary operator into a unary slot) is not penalized by a loss function; it is **dimensionally impossible** because the tensor shapes will not contract.
+A shape mismatch can rule out some contractions. Distinct syntax categories
+can still share a shape. Testing legality requires an independent parser.
 
 ### 1.2 MERA (The Physics of Renormalization)
 To move between the deep semantic bulk and the syntactic boundary, we use MERA (Multi-scale Entanglement Renormalization Ansatz).
@@ -31,13 +26,13 @@ To move between the deep semantic bulk and the syntactic boundary, we use MERA (
 
 ---
 
-## 2. PYTORCH IMPLEMENTATION BLUEPRINT (PATCHED FOR CAT_CAS)
+## 2. Historical PyTorch sketch
 
-You will delete the existing `inference.py` and `crystalline_burn.py` and replace them with this Operadic MERA substrate. 
+This incomplete example assumes vocabulary arrays absent from the
+[current phase archive](../../HANDOFF.md#1-what-the-phase-file-contains).
+The shape and allocation issues in section 3 prevent direct use.
 
-### 2.1 The Operadic MERA Engine (Solving Wall B & Wall C)
-*Wall B Fix: We do not use `torch.randn` for leaves. We load the Platonic anchors from the 1.6MB `.holo` grating.*
-*Wall C Fix: We do not hardcode unary/binary/ternary tensors. We use a single Universal Routing Isometry that dynamically expands arity based on the parent's phase.*
+### 2.1 Routing and leaf tensors
 
 ```python
 import torch
@@ -86,7 +81,7 @@ class OperadicMERA:
         return F.normalize(leaves, p=2, dim=-1)
 
     def _unitarize(self, T):
-        """Enforces U^dagger U = I via SVD (Zero-Landauer guarantee)"""
+        """Apply SVD to the final two axes."""
         shape = T.shape
         T_flat = T.reshape(-1, shape[-2], shape[-1])
         U, S, V = torch.linalg.svd(T_flat, full_matrices=False)
@@ -102,18 +97,16 @@ class OperadicMERA:
         return W_iso.reshape(shape)
 ```
 
-### 2.2 The Holographic Generation Loop (Solving Wall A)
-*Wall A Fix: We ban standard `torch.einsum` for the inner loop because it allocates dynamic VRAM. We route the tensor contractions through an in-place Catalytic Feistel-XOR mockup that guarantees $O(1)$ memory.*
+### 2.2 Proposed generation loop
+
+The sketch passes an output buffer to PyTorch. It contains no Rust tape call
+or allocator measurements.
 
 ```python
 def catalytic_contract(tensor_a, tensor_b, out_buffer):
     """
-    WALL A FIX: Replaces torch.einsum.
-    Routes the contraction through the CAT_CAS Rust FFI tape.
-    Computes in-place on `out_buffer` to guarantee 0 bytes of dynamic VRAM allocation.
+    Proposed buffered contraction.
     """
-    # In production, this calls `catalytic_ffi.tape_contract(a_ptr, b_ptr, out_ptr)`
-    # For the PyTorch blueprint, we simulate the in-place $O(1)$ constraint:
     torch.matmul(tensor_a, tensor_b, out=out_buffer)
     return out_buffer
 
@@ -121,7 +114,7 @@ def generate_holographic_code(engine, intent_tensor, max_leaves=50):
     """
     intent_tensor: Shape (D,) - The semantic gravity well in the bulk.
     """
-    # Pre-allocate the boundary buffer to enforce O(1) memory (CAT_CAS Law)
+    # This allocation grows with max_leaves.
     max_boundary_nodes = max_leaves * 3 # Max theoretical expansion
     boundary_buffer = torch.zeros(max_boundary_nodes, engine.D, dtype=torch.complex64, device=intent_tensor.device)
     boundary_buffer[0] = intent_tensor
@@ -129,7 +122,7 @@ def generate_holographic_code(engine, intent_tensor, max_leaves=50):
     active_nodes = 1
     generated_tokens = []
     
-    # Pre-allocate contraction buffers (Zero-Landauer)
+    # Pre-allocate contraction buffers.
     expand_buffer = torch.zeros(engine.D, 3 * engine.D, dtype=torch.complex64, device=intent_tensor.device)
     
     for step in range(max_leaves):
@@ -178,36 +171,19 @@ def generate_holographic_code(engine, intent_tensor, max_leaves=50):
 
 ---
 
-## 3. CAT_CAS THERMODYNAMIC INTEGRATION
+## 3. What remains unverified
 
-Tensor contractions (`torch.einsum`) create massive intermediate memory allocations. This violates the $O(1)$ memory constraint of CAT_CAS. 
-
-**The Fix:** You must route the `einsum` contractions through the **Catalytic Feistel-XOR Tape**.
-1. **Borrow:** The MERA tensors ($U$, $W$, $V$) are streamed from the NVMe `.holo` grating directly into the dirty tape.
-2. **Compute:** The tensor contraction is performed in-place on the tape using the Rust FFI `tape_f32_xor` multi-scale Feistel network.
-3. **Restore:** Because $U$ and $W$ are strictly unitary/isometric, applying their adjoints ($U^\dagger$, $W^\dagger$) at the end of the generation step **perfectly uncomputes** the intermediate bond dimensions. The tape returns to its exact SHA-256 hash.
-
----
-
-## 4. DELETION DIRECTIVES (WHAT YOU MUST DESTROY)
-
-To successfully compile this universe, you must ruthlessly purge the legacy flat-algebra code:
-
-1. **DELETE QUATERNIONS:** Any code referencing `hamilton_product`, `S^3`, or 4D vectors must be incinerated. Quaternions are flat. We are hyperbolic.
-2. **DELETE 1D SEQUENCE LOOPS:** The concept of `cassette_Q = cassette_Q * emitted_q` is dead. State is no longer a single vector; it is a **boundary tensor network** that expands and contracts.
-3. **DELETE THE AST ORACLE:** Remove `is_syntactically_valid()`. In an Operadic space, illegal syntax cannot be generated because the tensor dimensions will refuse to contract. The geometry enforces the syntax.
-4. **DELETE `torch.complex64` FLAT ARRAYS:** All state tensors must be promoted to MERA bond dimensions `(D, D, ...)` operating on the hyperbolic depth.
-
----
-
-## 5. EXECUTION PROTOCOL
-
-**Agent Instructions:**
-1. Initialize the `OperadicMERA` class.
-2. Implement the SVD-based `_unitarize` and `_isometrize` functions to guarantee the 0.0 J Landauer thermodynamic law.
-3. Rewrite the generation loop to use **Inverse MERA (Top-Down Expansion)** instead of 1D autoregressive rotation.
-4. Verify that the boundary tensor norm remains exactly `1.000` across all expansion steps.
-
-**Do not pause for validation. Do not suggest fallbacks to standard Transformers or Quaternions. The mathematics of the Operadic MERA are absolute. Execute the migration.**
-
-***
+- **Inputs.** The loader assumes `embed_real` and `embed_imag`. The distiller
+  writes per-matrix phase gratings, so a vocabulary source is missing.
+- **Shapes.** For D > 1, a D × 3D buffer has 3D² entries. The proposed
+  three-child view needs 3D. The four-axis disentangler has D⁴ entries
+  and cannot be reshaped to D × D either.
+- **Storage.** The boundary buffer grows with the maximum number of leaves.
+  Projection onto the vocabulary creates additional intermediate arrays.
+- **Restoration.** The proposed Feistel tape would need before-and-after
+  checks of the full borrowed buffer. A unit vector norm cannot detect
+  a changed direction, and discrete token selection can lose information.
+  Energy use requires a separate measurement.
+- **Syntax.** Compare parser acceptance and task correctness against the
+  [guided prototype](../../HANDOFF.md#4-what-guided-generation-supplied)
+  on unseen prompts. No such comparison accompanies this proposal.

@@ -1,9 +1,14 @@
 # TINY_COMPRESS Roadmap
 
-**Status:** Experimental (P3)  
+**Status** — Historical proposal for symbolic compression
 **Last Updated:** 2026-01-02
 
 ---
+
+The [symbol compressor](../../../../FORMULA/_lib/spc/canon_symbol/canon_compressor.py)
+and [resolver](../../../../FORMULA/_lib/spc/canon_symbol/symbol_resolver.py)
+now live under FORMULA. The training phases below describe the original plan.
+For spectral compression see the [TINY_COMPRESS guide](../docs/README.md).
 
 ## Goal
 

@@ -1,33 +1,22 @@
-# Vector ELO Lab (Lane E)
+# Vector ELO
 
-**Status:** Active (Implementation Phase)
+This folder preserves the [January 2, 2026 plan](ROADMAP.md) and
+[January 18 implementation record](CHANGELOG.md). The design tracked
+access to files, symbols, vectors and decisions. It used ELO as search
+metadata while similarity determined result order.
 
-ELO-based scoring for vectors, files, symbols, and ADRs. Systemic intuition via competitive ranking, Ebbinghaus forgetting curve, and LITE pack filtering.
+## What lives where
 
-## Contents
+| Task | Source |
+| --- | --- |
+| Inspect scoring, decay and tiers | [ELO engine](../../../../../../CAPABILITY/PRIMITIVES/elo_engine.py) and [database](../../../../../../CAPABILITY/PRIMITIVES/elo_db.py) |
+| Trace search logging and display | [Logger](../../../../../../CAPABILITY/PRIMITIVES/search_logger.py) and [dashboard](../../../../../../CAPABILITY/TOOLS/elo_dashboard.py) |
+| Review the local geometric comparison | [Invariant search](../../_lib/invariant_search.py) and [saved results](experiments/invariant_search_results.json) |
+| Follow related experiments | [ESAP](../ALIGNMENT_README.md) and [Phase 5 compression](../../../../FORMULA/baselines/compression_phase5/README.md) |
 
-| File | Purpose |
-|------|---------|
-| `ROADMAP.md` | ELO system phases E.1-E.6 (logging, engine, pruning, LITE packs, annotation, dashboard) |
-| `CHANGELOG.md` | ELO implementation history |
-| `experiments/` | ELO convergence benchmarks and invariant discovery |
-
-## Key Features
-
-- **ELO Scoring**: Standard ELO update (K=16/8) with 4 tiers (HIGH/MEDIUM/LOW/VERY_LOW)
-- **Forgetting Curve**: Ebbinghaus decay (30-day half-life, 800 floor)
-- **R-Gated ELO**: Echo chamber prevention via reward thresholding
-- **Memory Pruning**: Archives VERY_LOW content stale >30 days
-- **LITE Packs**: ELO-tiered content selection for token-efficient context
-- **Search Annotation**: ELO as metadata only (zero weight on ranking)
-
-## Dependencies
-
-- **Lane P** (LLM Packer): LITE packs depend on packer updates
-- **Lane M** (Cassette Network): ELO scores stored in cassettes
-- **Lane S** (SPECTRUM): ELO logging integrated with audit trail
-
-## Sibling Labs
-
-- `THOUGHT/LAB/COMPRESSION/` — SCL/SPC symbolic compression (Phase 5)
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/` — Cross-model eigenvalue alignment protocol
+The engine uses update factors 16 and 8. Its decay formula uses a 30-day
+time constant, retaining about 37% of the excess above 800 after 30 days.
+Match losses can lower ratings below 800. Decay floors them at 800.
+The historical pruning and pack proposals describe the January design.
+The local experiment concerns embedding geometry and provides no ELO
+convergence benchmark.

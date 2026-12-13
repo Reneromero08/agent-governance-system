@@ -1,5 +1,10 @@
 # CAT_CAS Topology `.holo` Image Report
 
+First recorded in Git on 2026-05-28 (`65deecbf`). See the [current image
+guide](../image/README.md) and [topology implementation](../image/catcas_holo_image.py).
+The recorded source and generated payloads below are external to this tree.
+All ratios in this report use raw 8-bit RGB as the reference.
+
 ## Scope
 
 This report covers the image `.holo` work performed against:
@@ -39,7 +44,7 @@ The important CAT_CAS readme references were:
 
 ## Implemented Files
 
-### `holographic-image/catcas_holo_image.py`
+### [Topology codec](../image/catcas_holo_image.py)
 
 New topology-first codec.
 
@@ -59,7 +64,7 @@ CAT_CAS_TOPO_IMAGE_HOLO_V2
 
 Older fixed-grid payloads are intentionally rejected.
 
-### `holographic-image/holo_native_viewer.py`
+### [Topology viewer](../image/holo_native_viewer.py)
 
 Rewritten native viewer.
 
@@ -72,7 +77,7 @@ The viewer:
 - Renders in memory for display.
 - Does not write PNG outputs.
 
-### `holographic-image/holo_open.pyw`
+### [Windows opener](../image/holo_open.pyw)
 
 Console-free Windows opener.
 
@@ -100,11 +105,12 @@ Generated topology payloads:
 | `FULLRES_rendered_catcas_topology_k8192.holo` | 8,192 | 233,202 bytes | 83.6x |
 | `FULLRES_rendered_catcas_topology_k65536.holo` | 65,536 | 1,837,488 bytes | 10.6x |
 
-The k65536 file is the current quality default.
+This run used the 65,536-mode file for inspection. The current CLI defaults
+to 4,096 modes.
 
 ## Verification
 
-Commands run:
+These commands record the original Windows setup.
 
 ```powershell
 .\.venv\Scripts\python.exe -m py_compile `

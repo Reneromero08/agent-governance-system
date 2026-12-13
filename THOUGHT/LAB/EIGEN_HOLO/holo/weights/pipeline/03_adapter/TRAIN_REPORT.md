@@ -2,7 +2,11 @@
 
 **Date:** 2026-05-17
 **Model:** GPT-2 (124M), local checkpoint
-**Status:** COMPLETE — trained adapter beats PCA-only by +0.104 at 85.3x compression
+**Evidence checked on 2026-12-13.** [The training loop](train_adapter.py)
+scores `train_data[0]` before and after training. The reported +0.104 at
+`k=9` is an in-sample attention cosine gain. The
+[saved metrics](../../../compression/extensions/03_flat_llm/train_results.json)
+contain only `k=50`, so they cannot verify the table below.
 
 ---
 

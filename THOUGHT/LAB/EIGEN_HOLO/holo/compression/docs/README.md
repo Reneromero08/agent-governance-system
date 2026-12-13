@@ -1,105 +1,30 @@
-# TINY_COMPRESS: Holographic Compression Lab
+# TINY_COMPRESS research guide
 
-**Status**: BREAKTHROUGH ACHIEVED -- 16-30x smaller than JPEG via Vector Quantization
+The [May 2026 report](FINAL_REPORT.md) describes three experiments. The
+[dated HOLO evidence](../../HOLO_HISTORY.md#dated-evidence) follows their
+results into later tests. Use the paths below for this checkout.
 
-Validates the **Df (effective dimensionality) formula** on real compression problems:
+| Question | Current sources | What was measured |
+| --- | --- | --- |
+| How much smaller can one image get? | [Image codecs and commands](../image/README.md) and [VQ results](../image/results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md) | One 2,165 KB JPEG gave 72 KB at 29.3 dB PSNR or 134 KB at 30.2 dB. Both reconstructions are lossy. A matched-quality JPEG comparison remains open. |
+| Can smaller key and value vectors preserve attention? | [Adapter code](../../weights/pipeline/03_adapter/README.md), [GPT-2 sweeps](../llm_spectral/sweeps/SWEEP_REPORT.md) and [feedback runs](../llm_spectral/auto_feedback/IMPL_REPORT.md) | The 85× figure divides 768 by 9. These width and attention comparisons do not establish the memory use or generation quality of a complete model. |
+| Can shared references shorten known text? | [Symbol compressor](../../../../FORMULA/_lib/spc/canon_symbol/canon_compressor.py) and [resolver](../../../../FORMULA/_lib/spc/canon_symbol/symbol_resolver.py) | A short identifier relies on both ends having the referenced content. Include that dependency when comparing storage. |
 
-```
-Df = (lambda_sum)^2 / lambda_sq_sum
-```
+## Choosing a rank
 
-Core insight: information lives on a low-dimensional manifold. Compress by finding the manifold and storing coordinates on it.
+The patch experiment stacks observations, centers them and projects them onto
+a shared basis. For covariance eigenvalues λ, the participation dimension
+`Df = (Σλ)² / Σλ²` measures how concentrated the spectrum is. It cannot tell
+whether a discarded direction contains a useful detail.
 
-## What `.holo` Means
+In [holo_core.py](../image/holo_core.py), `choose_k` defaults to retaining
+95% of variance. `choose_k_by_action` trades discarded spectral mass against
+payload bits. The [synthetic tests](HOLO_MATH_TEST_REPORT.md) show that
+changing the price of a bit can change the best rank on the same data.
+The [formal note](HOLO_THEORY.md) gives the derivation and evaluation criteria.
 
-`.holo` is **dimensional Shannon compression**:
+## Related experiments
 
-```
-high-dimensional observations
--> information spectrum / effective dimension
--> low-dimensional coordinates + basis
--> render back into observable form
-```
-
-It is not CAT/CAS symbolic recall, hash addressing, or pointer compression.
-Those systems replace known content with resolvable symbols. `.holo` measures
-the active information dimensions of the data itself and stores coordinates in
-that reduced space.
-
-See `HOLO_THEORY.md` for the formal math: objects, spectral dimensions,
-projection theorem, quantized codec model, action-based dimension selection,
-and falsifiable predictions. See `HOLO_MATH_TEST_REPORT.md` for the focused
-math test results.
-
-## Key Results
-
-| Method | Size | vs JPEG | Quality |
-|--------|------|---------|---------|
-| VQ 256 clusters | 72 KB | 30x smaller | 29.3 dB |
-| VQ 1024 clusters | 134 KB | 16x smaller | 30.2 dB |
-| Patch PCA (k=Df) | 994 KB | 2.2x smaller | 30.8 dB |
-| Original JPEG | 2165 KB | reference | reference |
-
-Test image: 2944x2208 photo. Full results at `holographic-image/results/`
-
-## Directory Structure
-
-```
-TINY_COMPRESS/
-  llm-spectral/           # GPT-2 eigen/KV compression research
-    eigen_gpt2.py         #   Run GPT-2 with 5x compressed KV cache
-    activation_compress.py#   Measure Df on any HuggingFace model
-    spectral_compress.py  #   SVD weight compression
-    results/              #   Spectral & barrier reports
-  holographic-image/      # Image/VQ compression (the breakthrough)
-    holo.py               #   CLI for .holo holographic image format
-    vector_quant/         #   VQ clustering experiments
-    quantum_analogies/    #   Bloch/qubit encoding experiments
-    results/              #   Holographic & VQ breakthrough reports
-  canon-symbol/           # Separate CAT/CAS-adjacent symbol compression line
-    canon_compressor.py   #   SHA-256 symbol generation
-    symbol_resolver.py    #   @C symbol to content resolution
-  roadmaps/               # Shared planning docs
-    TINY_COMPRESS_ROADMAP.md
-    ROADMAP_GLM47_COMPRESSION.md
-```
-
-## Research Lines
-
-1. **LLM Spectral Compression** (`llm-spectral/`): Df analysis on GPT-2 activations. Found hidden states have Df approx 2, but attention K,V spreads to 160-460D. Achieved 5x KV cache compression.
-
-2. **Holographic Image Compression** (`holographic-image/`): Applied Df formula to images via patch PCA + VQ. Built `.holo` format where images are stored as coefficients + basis and rendered on demand. **30x smaller than JPEG.**
-
-3. **Canon Symbol Compression** (`canon-symbol/`): Separate H(X|S) / shared-context compression experiment. Useful, but not `.holo`: it compresses by shared references and verification hashes, not by reducing Shannon information dimensions.
-
-## Theoretical Implications
-
-- **Platonism validated**: Forms (archetypes/codebook) are more fundamental than appearances
-- **Compression = denoising = truth extraction**: Low eigenvalues are noise, high eigenvalues are signal
-- **Df as truth detector**: Low Df = structured meaning, High Df = noise/randomness
-- **Holographic storage**: Files store truth coordinates, rendering computes observable reality
-
-## Connection to Living Formula
-
-Validates the sigma^Df term from:
-```
-R = (E / gradS) x sigma(f)^Df
-```
-
-The sigma^Df term represents compression. This lab proves it works empirically on images (30x), text embeddings, and LLM activations.
-
-## Quick Start
-
-```bash
-# Holographic image compression
-python holographic-image/holo.py compress photo.jpg -k 30
-python holographic-image/holo.py info photo.holo
-
-# LLM spectral analysis
-python llm-spectral/activation_compress.py --model gpt2 --benchmark
-
-# Separate shared-context symbol compression, not .holo
-python canon-symbol/canon_compressor.py --compress
-```
-
-Last Updated: 2026-05-16
+- The [extension report](../extensions/MASTER_REPORT.md) covers adaptive vector quantization, alternative rank metrics, random adapters and two negative audio results.
+- The [GGUF demo notes](AGENT_SUMMARY.md) describe a Windows setup from May 2026. The [current model guide](../../weights/pipeline/03_adapter/README.md) covers local archive generation.
+- The [January roadmaps](../roadmaps/README.md) describe proposed studies. The [HOLO guide](../../README.md) lists available workflows.

@@ -248,6 +248,28 @@ class LiveTests(unittest.TestCase):
         self.data[Path(index)] = b"new verdict"
         self.assertIn("unavailable", next(cli.search(self.db, "find", "Q34", 1)))
 
+    def test_family_overview_and_absorbed_guides(self):
+        base = "THOUGHT/LAB/EIGEN_HOLO/"
+        buddy, holo = base + "eigen_buddy/", base + "holo/"
+        aliases = "THOUGHT/LAB/_refactor/path_aliases.json"
+        alignment = buddy + "docs/ALIGNMENT_README.md"
+        compression = holo + "compression/docs/README.md"
+        self.add_guides({
+            aliases: '{"EIGEN_ALIGNMENT":"EIGEN_HOLO/eigen_buddy/alignment",'
+                     '"TINY_COMPRESS":"EIGEN_HOLO/holo/compression"}',
+            base + "README.md": "family",
+            buddy + "PROJECT_CARD.json": '{"front_door":"README.md"}',
+            holo + "PROJECT_CARD.json": '{"front_door":"README.md"}',
+            buddy + "README.md": "buddy", holo + "README.md": "holo",
+            alignment: "alignment", compression: "compression",
+        })
+        guides = [p + "README.md" for p in (base, buddy, holo)]
+        self.assertEqual(list(cli.search(self.db, "find", "eigen holo", 4)), guides)
+        self.assertEqual(list(cli.search(self.db, "docs", "EIGEN_ALIGNMENT", 1)), [alignment])
+        self.assertEqual(list(cli.search(self.db, "find", "TINY_COMPRESS", 1)), [compression])
+        self.data[Path(guides[0])] = b"edited"
+        self.assertEqual(list(cli.navigation(self.db, "EIGEN_HOLO")), guides[1:])
+
     def test_most_specific_move_and_current_file_win(self):
         lab = "THOUGHT/LAB/"
         aliases = lab + "_refactor/path_aliases.json"

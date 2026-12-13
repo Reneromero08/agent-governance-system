@@ -1,7 +1,10 @@
 # Task 3 Diagnostics: Three Zero-Training Tests for the 85x KV Cache Barrier
 
 **Date**: 2026-05-16
-**Status**: COMPLETE -- information-theoretic limit confirmed
+**Scope** — The [saved diagnostics](../../../compression/extensions/03_flat_llm/diagnostics_results.json)
+compare [specific GPT-2 projections](task3_diagnostics.py). Counting important coordinates in one
+basis cannot prove a lower bound across all rotations. The reported 34.9×
+is a width ratio, so comparison with JPEG byte savings is unsupported.
 **Formula**: R = (E / \u2207S) \u00d7 \u03c3(f)^D_f (v5.2)
 
 ---

@@ -2,21 +2,25 @@
 
 **Date:** 2026-01-10
 **Lab:** TINY_COMPRESS
-**Status:** BREAKTHROUGH - Working holographic image format implemented
+**Status** — Historical patch PCA experiment
 **Author:** AGS Research
 
 ---
 
 ## Executive Summary
 
-This report documents the discovery and implementation of **holographic compression** - a new approach to data storage where files are never decompressed. Instead, data is rendered on-demand through mathematical projection onto a low-dimensional manifold identified by the Df (effective rank) formula.
+This experiment reconstructed image patches on demand from a shared basis.
+The [image guide](../README.md) distinguishes this renderer from the later
+vector quantization and Fourier experiments. For rank selection, see the
+[May math tests](../../docs/HOLO_MATH_TEST_REPORT.md). The language-model
+ratios below compare projection widths.
 
 **Key Results:**
 - Validated Df formula on real LLM activations (Df ≈ 2 for hidden states)
 - Discovered architectural barrier to LLM compression (K,V projections have Df ≈ 160-460)
 - Pivoted to image compression as proof of concept
-- Built working `.holo` format: 13-18x compression with on-demand rendering
-- Demonstrated that compression and rendering are the same operation
+- Built a patch renderer that reconstructs local pixels from a shared basis
+- Compared patch archive sizes to float32 RGB storage
 
 ---
 
@@ -47,7 +51,8 @@ Where λ are eigenvalues of the data's covariance matrix.
 | LLM hidden states | ~2 | Semantic meaning is very low-dimensional |
 | AGS repository (semantic) | ~26 | All meaning in 26 dimensions |
 
-**Key Insight:** Df is not just a compression metric - it's a **truth detector**. Low Df indicates structured, meaningful content. High Df indicates noise or intentional randomness.
+The table preserves the original interpretations. Df measures spectral
+concentration. A meaning or noise classification requires independent evidence.
 
 ---
 
@@ -200,11 +205,14 @@ def render_pixel(self, x, y):
     return patch.reshape(8, 8, 3)[local_y, local_x]
 ```
 
-**Key property:** The full image is never materialized. Each pixel is computed independently from k coefficients.
+Local reads reconstruct a patch from its coefficients. A full render
+allocates the entire output raster.
 
 ### 4.3 Compression Results
 
-Test image: 1024×768 photo
+For this 1,024 × 768 photo the reference column counts float32 RGB
+(`1024 × 768 × 3 × 4` bytes). This differs from the JPEG baseline in the
+[VQ report](REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md).
 
 | k | File Size | Original Would Be | Compression | Quality |
 |---|-----------|-------------------|-------------|---------|
@@ -215,12 +223,9 @@ Test image: 1024×768 photo
 
 ### 4.4 The Denoising Effect
 
-An unexpected benefit: compression **removes noise** while preserving signal.
-
-- Low eigenvalue dimensions = noise (doesn't repeat across patches)
-- High eigenvalue dimensions = signal (consistent patterns)
-
-Setting k to capture 95-99% of variance automatically filters noise. The compressed image can look **cleaner** than the original.
+Discarding low-variance components can suppress noise. Small, genuine
+image details can also disappear. Visual impressions in this trial were
+qualitative.
 
 ---
 
@@ -236,7 +241,11 @@ Setting k to capture 95-99% of variance automatically filters noise. The compres
 | `REPORT_SPECTRAL_COMPRESSION.md` | Initial findings |
 | `REPORT_COMPRESSION_BARRIER.md` | LLM barrier analysis |
 
-### 5.2 Usage: holo.py
+### 5.2 Original patch commands
+
+The examples in this section record the old layout. See the
+[current image commands](../README.md#compress-and-inspect) and
+[model adapter guide](../../../weights/pipeline/03_adapter/README.md).
 
 ```bash
 # Compress image to holographic format
@@ -465,8 +474,8 @@ def render_pixel(holo, x, y):
 *End of Report*
 
 **Files:**
-- [holo.py](holo.py) - Holographic image tool
-- [eigen_gpt2.py](eigen_gpt2.py) - Compressed GPT-2
-- [activation_compress.py](activation_compress.py) - Df analysis tools
+- [holo.py](../holo.py) - Patch PCA image tool
+- [eigen_gpt2.py](../../../weights/pipeline/03_adapter/eigen_gpt2.py) - GPT-2 projections
+- [activation_compress.py](../../../weights/pipeline/03_adapter/activation_compress.py) - Activation analysis
 
 **Next Session:** Video format, GPU acceleration, or LLM adapter training

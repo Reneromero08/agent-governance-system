@@ -2,7 +2,11 @@
 
 **Date**: 2026-05-16 (v2, numbers verified against benchmark_results.json)
 **Status**: NEGATIVE RESULT -- VERIFIED ACROSS ALL 12 LAYERS
-**Conclusion**: Random low-rank adapters do NOT outperform PCA-only reconstruction
+The [saved benchmark](../../../compression/extensions/03_flat_llm/benchmark_results.json)
+confirms the attention cosines for all three widths. The negative result
+applies to the random adapters tested here. The
+[2026-05-17 follow-up](TRAIN_REPORT.md) trained adapters and measured a
+different sample.
 
 ---
 

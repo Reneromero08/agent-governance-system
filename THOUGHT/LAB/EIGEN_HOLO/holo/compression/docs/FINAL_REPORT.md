@@ -2,7 +2,11 @@
 
 **Author**: AGS Research
 **Date**: 2026-05-16
-**Status**: BREAKTHROUGH ACHIEVED (30x over JPEG)
+**Status** — Historical experiment report
+
+> Use the [research guide](README.md) for current paths. This report preserves
+> the original examples, glossary and interpretation. The experiments measured
+> image file size, projection width and reference length separately.
 
 ---
 
@@ -21,15 +25,17 @@
 
 ## 1. Overview
 
-**TINY_COMPRESS** is an experimental research lab under `THOUGHT/LAB/` that applies the **Df (effective dimensionality) formula** to data compression. It spans three research lines:
+**TINY_COMPRESS** explored effective dimensionality and compression across three domains.
 
 | Line | Target | Key Result |
 |------|--------|-----------|
-| **LLM Spectral** | GPT-2 KV cache, model weights | 5x KV cache, barrier to 85x identified |
-| **Holographic Image** | Image compression, .holo format | **30x smaller than JPEG** (VQ breakthrough) |
+| **LLM Spectral** | GPT-2 key and value projections | About 5× narrower at `k=150`. Text degraded at `k=9` (85× narrower). |
+| **Holographic Image** | Patch coefficients and VQ | 72 KB at 29.3 dB PSNR for one 2,165 KB JPEG. The 30× size ratio includes quality loss. |
 | **Canon Symbol** | AGS canon text compression | 22.3x (file-level), 476x (symbol-only) |
 
-**Core insight**: Information lives on a low-dimensional manifold. By finding that manifold via PCA/SVD and storing only coordinates on it, you achieve massive compression. The full data can be reconstructed (rendered) from coordinates on demand -- it never needs to exist in its full form.
+When a spectrum is concentrated, a shared basis and a few coordinates can
+approximate the data. The [later math tests](HOLO_MATH_TEST_REPORT.md)
+separate this observation from the engineering choice of retained rank.
 
 ---
 
@@ -47,9 +53,9 @@ Where lambda_i are the eigenvalues of the data's covariance matrix.
 
 | Df Value | Meaning |
 |----------|---------|
-| Df = 1 | Data lives on a line (maximally compressible) |
-| Df = n | Data fills all n dimensions (incompressible, random) |
-| Df << n | Data on low-dimensional manifold (compressible) |
+| Df = 1 | One covariance mode carries all the variance |
+| Df = n | All n modes carry equal variance |
+| Df << n | Variance concentrates in relatively few modes |
 
 ### 2.3 Df Measurements Across Data Types
 
@@ -61,7 +67,7 @@ def compute_df(data):
     return (eigenvalues.sum() ** 2) / (eigenvalues ** 2).sum()
 ```
 
-| Data Type | Df | Interpretation |
+| Data Type | Df | Original interpretation |
 |-----------|-----|----------------|
 | Random Gaussian noise | ~217 (of 384) | No structure, maximum entropy |
 | Natural images (8x8 patches) | ~5 | Only 5 meaningful dimensions per patch |
@@ -69,12 +75,11 @@ def compute_df(data):
 | AGS repository (semantic) | ~26 | All AGS knowledge in 26 dimensions |
 | LLM model weights | 500+ | Uses full capacity, not compressible |
 
-### 2.4 As a Truth Detector
+### 2.4 Limits of the interpretation
 
-**Low Df = High structure = Meaning/signal present**
-**High Df = Low structure = Noise/randomness**
-
-Applications: cryptanalysis (broken encryption has low Df), steganography detection, anomaly detection.
+The report proposed using Df to distinguish meaning from noise. The
+measurements quantify spectral concentration. They cannot establish the
+truth, semantic content or randomness of a sample by themselves.
 
 ### 2.5 Dimensional Focus
 
@@ -93,7 +98,10 @@ k=max: Over-focused, including noise (everything)
 
 ### 3.1 What Was Discovered
 
-LLM activations live in a 2-dimensional manifold (Df = 1.8 for GPT-2). This means the **meaning** in the model only needs 2 dimensions. However, the attention mechanism spreads this to 160-460 dimensions because the weight matrices W_k, W_v are trained to expand information across the full space.
+The original GPT-2 measurements gave Df around 1.8 for hidden states and
+160–460 for some key and value projections. The [Swift-SVD comparison](../extensions/02_swift_svd/REPORT.md)
+shows how the estimator changes these values. A low effective dimension alone
+cannot establish how many coordinates meaningful generation requires.
 
 ```
 hidden (Df~2) -> W_k (768x768) -> K (Df~300)
@@ -124,7 +132,8 @@ class EigenAttention(nn.Module):
         # Standard attention with reconstructed K,V
 ```
 
-Usage:
+These commands use the original directory names. See the
+[current adapter guide](../../weights/pipeline/03_adapter/README.md).
 
 ```bash
 # Build compressed GPT-2
@@ -137,7 +146,7 @@ python llm-spectral/eigen_gpt2.py chat ./eigen_gpt2
 python llm-spectral/eigen_gpt2.py benchmark ./eigen_gpt2
 ```
 
-#### Results achieved (KV cache only)
+#### Reported generation observations by projection width
 
 | k | Compression | Quality |
 |---|-------------|---------|
@@ -153,8 +162,9 @@ python llm-spectral/eigen_gpt2.py benchmark ./eigen_gpt2
 # Standard vs compressed KV cache for sequence length 4096
 standard = 2 * n_layers * seq_len * hidden * 2  # bf16
 compressed = 2 * n_layers * seq_len * k * 2     # bf16
-# With k=150: 49 GB -> 9.6 GB (5x)
-# With k=9:   49 GB -> 576 MB (85x, but quality broken)
+# GPT-2 at batch 1, 12 layers, 768 hidden dimensions and 4096 tokens
+# With k=150, projected payload falls from 144 MiB to 28.125 MiB.
+# With k=9, projected payload falls to 1.6875 MiB and text quality breaks down.
 ```
 
 ### 3.3 Activation Df Analyzer (`llm-spectral/activation_compress.py`)
@@ -176,7 +186,9 @@ class ActivationCompressor:
 python llm-spectral/activation_compress.py --model gpt2 --benchmark
 ```
 
-Output:
+The original analyzer output below included incorrect KV byte counts. Use the
+formula above for a theoretical payload and the [current profiler](../../weights/pipeline/03_adapter/activation_compress.py)
+for its separate activation and score estimates.
 ```
 Model: gpt2
 Hidden dimension: 768
@@ -208,7 +220,8 @@ class LearnableProjector(nn.Module):
 
 **Why 85x requires more work:**
 
-The 85x compression is real BUT requires a translator between the 2D meaning space and the 768D computation space. Three paths forward:
+The ratio `768 / 9 ≈ 85` describes projection width. Generation at this
+setting failed in the trial. The team proposed three follow-ups.
 
 1. **Learned Adapters**: Train small networks for 2D <-> 768D translation
 2. **Distillation**: Train new model that operates natively in 2D
@@ -225,15 +238,20 @@ U_k, S_k, Vh_k = U[:, :k], S[:k], Vh[:k, :]
 # Reconstruct: W = U_k @ diag(S_k) @ Vh_k
 ```
 
-**Finding**: Model weights have Df=500+. They use their full capacity. SVD truncation of weights destroys model quality. **Compress activations, not weights.**
+The high effective ranks motivated further tests of activations. Later
+[weight experiments](../../weights/docs/LAB_HISTORY.md) measured the
+effect of truncation on individual projections and full predictions.
 
 ### 3.7 GLM-4.7 Pipeline (`llm-spectral/compress_and_finetune.py`)
 
-Pipeline: download GLM-4.7 (358B params) -> spectral compress -> LoRA fine-tune on AGS canon. Targets: 358B (716 GB) -> 26 MB canon-aware model. Currently a draft with placeholders.
+An early sketch targeted 26 MB. The [January roadmap](../roadmaps/ROADMAP_GLM47_COMPRESSION.md)
+instead targeted around 2 GB. Both figures were proposals. See the
+[adapter guide](../../weights/pipeline/03_adapter/README.md) for the
+current checkpoint preparation workflow.
 
 ---
 
-## 4. Line 2: Holographic Image Compression (BREAKTHROUGH)
+## 4. Line 2: Holographic Image Compression
 
 ### 4.1 The Holographic Insight
 
@@ -251,7 +269,7 @@ The decompression step and the rendering step are the **same mathematical operat
 
 ### 4.2 The .holo Format (`holographic-image/holo.py`)
 
-A file format where images never exist -- they are rendered on demand.
+The patch format stores a shared basis and per-patch coefficients.
 
 ```python
 class HolographicImage:
@@ -279,7 +297,7 @@ class HolographicImage:
         return cls(coefficients, basis, mean, patch_size, img_array.shape)
 ```
 
-**Key property**: The full image is never materialized. Each pixel is computed independently from k coefficients.
+A local query can reconstruct a single patch. A full render allocates the output image.
 
 ### 4.3 File Structure
 
@@ -294,7 +312,10 @@ class HolographicImage:
 }
 ```
 
-### 4.4 CLI Usage
+### 4.4 Historical CLI examples
+
+The [image guide](../image/README.md#compress-and-inspect) gives the current
+paths, output filenames and crop behavior.
 
 ```bash
 # Compress image to .holo
@@ -319,7 +340,10 @@ python holographic-image/holo.py progressive photo.holo frames/
 python holographic-image/holo.py info photo.holo
 ```
 
-### 4.5 Vector Quantization Breakthrough (`holographic-image/vector_quant/`)
+### 4.5 Vector quantization
+
+See the [original measurements](../image/results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md)
+and [later benchmark implementation](../extensions/01_ravq_holonet/ravq_holonet.py).
 
 The insight: patches cluster. Instead of storing coefficients per patch, cluster them into N archetypes and store only the cluster index.
 
@@ -347,7 +371,9 @@ labels = kmeans.fit_predict(projected)
 
 ### 4.6 The Denoising Effect
 
-An unexpected benefit: compression removes noise while preserving signal. Low eigenvalue dimensions = noise (doesn't repeat across patches). High eigenvalue dimensions = signal (consistent patterns). Setting k to capture 95-99% of variance automatically filters noise. The compressed image can look **cleaner** than the original.
+Discarding low-variance components can make the reconstruction look cleaner.
+It can also remove genuine detail. Retaining 95–99% of variance alone does
+not distinguish noise from useful signal.
 
 ### 4.7 Vector Quant Experiments
 
@@ -441,14 +467,17 @@ path = resolver.get_path("@C:85bc78171225")
 |--------|------------|-------------|-------|
 | Canon Compressor | File-level | 22.3x | Practical, verifiable via SHA-256 |
 | Cassette @Symbols | Semantic chunks | 159x | Cross-document references |
-| Holographic (Df) | Activation space | 85x | LLM embeddings |
+| Holographic (Df) | Activation space | 85× width ratio | 768→9 coordinates, degraded text |
 | Traditional gzip | Byte-level | ~3-5x | No semantic structure |
 
 ---
 
 ## 6. Glossary of Files
 
-### Full file listing by location
+### Original file listing by location
+
+For current owners see the [image directory](../image/), [model adapters](../../weights/pipeline/03_adapter/),
+[symbol compressor](../../../../FORMULA/_lib/spc/canon_symbol/) and [roadmaps](../roadmaps/README.md).
 
 #### `llm-spectral/`
 
@@ -481,7 +510,7 @@ path = resolver.get_path("@C:85bc78171225")
 | `quantum_analogies/bloch_compress.py` | Concept | Bloch sphere amplitude encoding |
 | `quantum_analogies/qubit_compress.py` | Concept | Qubit amplitude encoding demo |
 | `results/REPORT_HOLOGRAPHIC_COMPRESSION.md` | Report | Full derivation from Df to .holo format |
-| `results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md` | **Breakthrough report** | 30x smaller than JPEG via VQ |
+| `results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md` | VQ report | 72 KB at 29.3 dB PSNR |
 
 #### `canon-symbol/`
 
@@ -506,7 +535,7 @@ path = resolver.get_path("@C:85bc78171225")
 
 ## 7. System References
 
-TINY_COMPRESS is referenced across the AGS ecosystem:
+These references record the original repository layout in May 2026.
 
 ### Canon references
 - **LAW/CANON/POLICY/AGENT_SEARCH_PROTOCOL.md**: Lists TINY_COMPRESS as a search target for compression questions

@@ -4,14 +4,27 @@ This record supersedes [the original issues](_archive/roadmaps_v1/IMPLEMENTATION
 Use the [roadmap](ROADMAP.md#5-open-targets-each-with-a-falsifier) for success criteria
 and the [handoff](HANDOFF.md#7-quick-verification) for CPU checks.
 
-## 0. The sealed claim, reconciled
+## Evidence timeline
 
-The [distillation handoff](distill/HANDOFF.md) and [changelog](distill/CHANGELOG.md)
-declare 18 phases complete. That milestone covered streaming, SVD, phase mapping
-and loading the result. Arithmetic remains open. Closing a claim requires a
-metric, a control that could disprove it and, for catalytic claims, a restoration check.
+The dates below identify the source records. This review on 2026-12-13 compares
+the saved results with the checked-in code. No model runs were repeated for it.
 
-## 1. The five failures and the minor ones
+| Date | Recorded observation | Limit on the claim |
+| --- | --- | --- |
+| 2026-01-08 → 01-10 | [ESAP](docs/ALIGNMENT_README.md) reported a +0.8430 cosine gain in a small example and +0.4280 across [three benchmark pairs](alignment/benchmarks/results/metrics.json). | Sorting both spectra makes Spearman 1.0 automatic without ties. The 218 evaluation words include three anchors. Top-10 neighborhood overlap was 23.5–27.5%. |
+| 2026-01-10 | A [separate control](alignment/benchmarks/validation/results/held_out_resistance.json) used 65 anchors and 50 disjoint test words. Both random and trained vectors fit the anchors near 0.96. On the test words the mean aligned cosines were −0.0045 and 0.5185 respectively. | The [script](alignment/benchmarks/validation/held_out_resistance.py) tested one trained pair, MiniLM and MPNet. The gap supports transfer for that pair. It gives no message retrieval rate. |
+| 2026-01-16 → 01-17 | [Vector communication](vector_communication/README.md) passed six checks. One Nomic → MiniLM configuration retrieved one message from eight choices in 30/30 trials with half the coordinates masked. | The [scaled Nomic → MPNet test](vector_communication/results/dark_forest_scaled_results.json) scored zero even without masking. The receiver had candidate text in both experiments. |
+| 2026-01-25 | The [cassette integration](alignment/cassette-integration/README.md) returned to the Lab after the January 10 handshake milestone. | The shared handshake checks spectral compatibility. A working cassette exchange and semantic transfer each need separate tests. |
+| 2026-05-19 → 05-20 | [Curriculum](FINAL_REPORT.md#3-math-curriculum-15-sections) multiplication reached 100% with separate operand embeddings. The [roadmap](ROADMAP.md) records the calculator's learned readout near 33%. | The [calculator](models/holographic_calc.py) now substitutes a product table. A held-out readout test without the table remains open. |
+| 2026-05-24 | The [distillation log](distill/eval/run_output.txt) records 143 matrices in 46.5 seconds. The [18-phase account](distill/HANDOFF.md) describes training, pointer tests and guided Fibonacci output. | The 1.6 MB phase archive omits singular vectors. Training prompts were reused at generation time. The guided output leaves general code generation and whole-state restoration unverified. |
+| 2026-12-12 → 12-13 | The [Native Eigen comparison](../../_refactor/test_native_eigen_contract.py) checks CPU parity. The [spectral codec tests](alignment/tests/test_eigen_compress.py) and [model adapter tests](../holo/tests/test_eigen_adapter.py) cover projection and archive behavior. | These checks address implementation contracts. Accuracy after lossy projection, learned arithmetic and energy use require their own measurements. |
+
+The [May deployment proposals](PRACTICAL_REPORT.md) and [undated MERA sketch](distill/sandbox/operad_mera/MANIFESTO.md)
+have no verified deployment result. For catalytic claims, record the initial
+state, restored state and control alongside the task metric. A byte comparison
+alone cannot establish energy use.
+
+## 1. Open and resolved measurements
 
 | ID | Failure | Measured | Status |
 |----|---------|----------|--------|
@@ -36,11 +49,19 @@ per-operation parameters excluded. Report lookup accuracy separately.
 
 ## 3. L2 modulus: 0% on unseen moduli
 
-A discrete nn.Embedding over modulus index returns an untrained random vector for any modulus not in training, and that vector corrupts every downstream attention score. This is a representation defect, not capacity. The working mitigation removes modulus from the compute path and applies modulo in Python after predicting (a+b)/max_sum, which reaches 100% on mod 31, 37, 41, 43, 47, 53, 59. That is a benchmark pass and an arithmetic regression: the model learns addition, not modular arithmetic. Frozen sinusoidal encoding generalised one step (mod 31) and failed by mod 47, so continuity helps and then stops.
+A discrete modulus embedding leaves unseen entries untrained. The workaround
+predicts (a+b)/max_sum, then applies modulo in Python. It reached 100%
+on moduli 31, 37, 41, 43, 47, 53 and 59. This tests learned addition with
+external reduction. A frozen sinusoidal encoding generalized to modulus
+31 and failed by 47. R2 still requires the modulus inside the model.
 
-## 4. L3 Df: 33% is not 10%
+## 4. L3 directional diversity
 
-Global phase rotation v *= exp(i*theta) is unitary per vector, so it preserves rank in direction space; it changes global phase angles, not directions. Phase noise therefore lowers the Kuramoto r and raises the phase-based Df, while the eigenvalue-based Df, which tracks directional diversity, keeps falling. Thermo reduces collapse from 100% to 33-37%; the 10% criterion is unmet. Candidate fixes: per-dimension noise, additive directional noise, or a collapse mechanism that preserves directional diversity.
+A global phase rotation per vector preserves the span. Phase noise can
+change the Kuramoto order parameter and phase-based Df while directional
+diversity continues to collapse. The reported thermodynamic intervention
+reduced the drop from 100% to 33–37%, missing the 10% target. Per-dimension
+or additive directional noise would test a different mechanism.
 
 ## 5. L4 zero-shot output and coherence
 
@@ -58,18 +79,16 @@ must distinguish preserving a supplied sign from learning an arithmetic rule.
 The calculator already combines real and imaginary components before the L1
 lookup. R5 still needs matched real-only and complex decoders on arithmetic.
 
-## 7. What these are not
+## 7. Closing conditions
 
-- L1 and L5 require a controlled comparison before attributing the failure to representation.
-- L2 is not a capacity limit; the modulus embedding has no interpolation.
-- L3 is not a bug in the daemon; the daemon works and the criterion is wrong for the operation used.
-- L4 is not evidence against the architecture; it is evidence that the metric was not a metric.
-- A mitigation is not a solution. L2 stays listed as open after the workaround, and L3 stays listed as partial after thermo.
+| ID | Evidence needed |
+| --- | --- |
+| L1 | ≥90% held-out multiplication without lookup or per-operation parameters |
+| L2 | ≥90% on unseen moduli with the modulus in the compute path |
+| L3 | Directional Df within 10% of its starting value after 100 cycles |
+| L4 | A trained Core and a coherence metric that varies on the evaluation data |
+| L5 | Real-plus-imaginary readout beats a matched real-only readout by ≥10 percentage points |
+| L7 | Correct generation beyond three tokens on independent prompts |
 
-## 8. Closing conditions
-
-L1: >= 90% held-out multiplication with no per-operation parameters. L2: >= 90% unseen moduli with modulus in the path. L3: within 10% after 100 cycles. L4: requires a trained Core plus a coherence metric that is not an identity. L5: an Re+Im readout that beats Re-only by >= 10pp. L7: correct generation beyond 3 tokens. Each closes by measurement only; deleting a row is not closing it.
-
-## 9. Maintaining this file
-
-Do not delete a limitation when a mitigation lands; add the mitigation and keep the row. Do not relabel partial as solved. Do not let a status banner in another document override a measurement here.
+For each mitigation, retain the original failure alongside the new metric,
+test conditions and a link to the evidence. L6 records a resolved defect.

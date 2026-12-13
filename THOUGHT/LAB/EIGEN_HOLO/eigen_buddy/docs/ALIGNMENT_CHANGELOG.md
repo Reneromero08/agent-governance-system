@@ -2,22 +2,28 @@
 
 Cross-model eigenvalue alignment protocol history. Extracted from the original monolithic VECTOR_ELO CHANGELOG on 2026-05-17.
 
+These are January 2026 milestone reports. The [alignment guide](ALIGNMENT_README.md)
+tracks the later controls, current paths and implementation limits.
+
 ---
 
 ## [3.7.38] - 2026-01-10
 
 ### E.X.4.3 COMPLETE — LLM Activation Compression (85x)
 
-**BREAKTHROUGH:** The Df discovery applies to LLM activations with even better results than embeddings.
+The [original report](../../../FORMULA/baselines/compression_phase5/research/phase-5/01-10-2026_ACTIVATION_COMPRESSION_BREAKTHROUGH.md)
+compared the input and projected widths. The [barrier report](../../holo/weights/pipeline/05_validate/results/REPORT_COMPRESSION_BARRIER.md)
+found higher ranks in keys and values. The [current tests](../alignment/tests/test_eigen_compress.py)
+include dense attention scores and the cost of storing the projection.
 
 **Added:**
-- `eigen-alignment/lib/eigen_compress.py` — Full compression pipeline
+- [Spectral codec](../_lib/alignment/eigen_compress.py) — Full compression pipeline
   - `SpectrumConfig` — Spectrum-derived configuration
   - `EigenProjector` — Projects activations to eigen space
   - `EigenCompressor` — Weight-based compression (Df~100)
   - `ActivationCompressor` — **THE KEY**: Activation-based compression (Df~2!)
   - `verify_compression_safe()` — ESAP verification before compression
-- `eigen-alignment/examples/compress_llm.py` — Demo script with benchmarks
+- [Demo](../alignment/examples/compress_llm.py) — Demo script with benchmarks
 
 **GPT-2 Results (VERIFIED):**
 ```
@@ -35,7 +41,7 @@ ActivationCompressor initialized:
 | LLM weights | ~100 | 7x |
 | **LLM activations** | **~2** | **85x** |
 
-**Theoretical Insight:** Meaning is low-dimensional; the 768-dim hidden states are just noisy projections of the true ~9-dim semantic space.
+Retaining 95.3% of sample variance leaves downstream token accuracy unmeasured.
 
 ---
 
@@ -43,7 +49,7 @@ ActivationCompressor initialized:
 
 ### E.X.4.2 COMPLETE — Cross-Model Symbol Resolution
 
-**Added:** `eigen-alignment/qgt_lib/python/test_cross_model_symbols.py` — Symbol resolution test
+**Added:** [Symbol tests](../../../_lib/qgt_lib/python/test_cross_model_symbols.py) — Symbol resolution test
 - Tests 6 governance symbols (法, 真, 契, 恆, 驗, 道)
 - Cross-dimension alignment (MiniLM 384d <-> MPNET 768d)
 - H(X|S) entropy reduction measurement
@@ -71,16 +77,17 @@ ActivationCompressor initialized:
 ### E.X.4.1 COMPLETE — ESAP Handshake Protocol + Cassette Integration
 
 **Added:**
-- `eigen-alignment/lib/handshake.py` — ESAP handshake protocol implementation
+- [Handshake](../_lib/alignment/handshake.py) — ESAP handshake protocol implementation
   - `compute_cumulative_variance()` — Platonic invariant: C(k) = sum(lambda_1..k) / sum(lambda)
   - `compute_effective_rank()` — Participation ratio: Df = (sum(lambda))^2 / sum(lambda^2)
   - `check_convergence()` — Spectral Convergence Theorem verification (r > 0.9)
   - `ESAPHandshake` class — Full handshake protocol handler
-- `eigen-alignment/lib/schemas/esap_handshake.schema.json` — JSON Schema
-- `eigen-alignment/tests/test_handshake.py` — 16 tests all passing
-- `NAVIGATION/CORTEX/network/esap_cassette.py` — ESAP cassette mixin
-- `NAVIGATION/CORTEX/network/esap_hub.py` — ESAP-enabled network hub
-- `NAVIGATION/CORTEX/network/test_esap_integration.py` — 13 integration tests
+- [Handshake schema](../_lib/alignment/schemas/esap_handshake.schema.json) — JSON Schema
+- [Handshake tests](../alignment/tests/test_handshake.py) — 16 tests all passing
+- [Cassette mixin](../alignment/cassette-integration/esap_cassette.py),
+  [hub](../alignment/cassette-integration/esap_hub.py) and
+  [tests](../alignment/cassette-integration/test_esap_cassette.py)
+  [returned to the Lab](../alignment/cassette-integration/README.md) on 2026-01-25.
 
 **Protocol Flow:**
 ```
@@ -91,10 +98,11 @@ Agent A                     Agent B
    |<----- ESAP_ACK -----------|  (spectrum, convergence, alignment?)
    |  [Verify nonce, confirm]  |
    |                           |
-   === Semantic Space Aligned ===
+   === Spectral check complete ===
 ```
 
-**Key Insight:** Handshake VERIFIES alignment (checks cumulative variance correlation > 0.9), it doesn't DO alignment (that's Procrustes, separate step).
+The handshake checks compatibility of cumulative variance curves and
+effective ranks. The rotation and evaluation of semantic transfer are separate.
 
 ---
 
@@ -102,7 +110,7 @@ Agent A                     Agent B
 
 ### Eigenvalue Alignment Protocol — VALIDATED
 
-**Discovery:** The eigenvalue spectrum of anchor word distance matrices is invariant across embedding models (r = 0.99+), even when raw distance matrices are uncorrelated or inverted.
+The sampled models showed similar spectra. The January 10 [null controls](PHASE_5_ROADMAP_E.X.md) also found perfect rank correlation for random vectors.
 
 **Key Result:**
 | Model Pair | Raw Correlation | Eigenvalue Correlation |
@@ -118,9 +126,9 @@ Agent A                     Agent B
 - Improvement: **+0.8430**
 
 **Files Created:**
-- `experiments/semantic_anchor_test.py` — Cross-model distance testing
-- `experiments/invariant_search.py` — Invariant discovery
-- `experiments/eigen_alignment_proof.py` — MDS + Procrustes proof
+- [Anchor test](../alignment/experiments/semantic_anchor_test.py) — Cross-model distance testing
+- [Invariant search](../_lib/invariant_search.py) — Invariant discovery
+- [MDS comparison](../alignment/experiments/eigen_alignment_proof.py) — MDS + Procrustes proof
 
 **Related Papers:**
 - arXiv:2405.07987 — Platonic Representation Hypothesis
@@ -147,7 +155,7 @@ Agent A                     Agent B
 
 ### Q34 Convergence Suite + Cross-Architecture Validation
 
-**Added:** Full Q34 test suite in qgt_lib/python/:
+**Added:** Full Q34 test suite in [QGT](../../../_lib/qgt_lib/python/):
 - test_q34_sentence_transformers.py — MiniLM, MPNET, BGE alignment
 - test_q34_cross_architecture.py — Different architectures compared
 - test_q34_cross_lingual.py — Multilingual alignment
@@ -166,4 +174,4 @@ Agent A                     Agent B
 - Partial training resistance demonstrating minimal data requirements
 - Untrained transformer baseline confirming learned nature of alignment
 
-**Key Finding:** Spectral convergence holds across model families (BERT-family, LLaMA-family, multilingual) confirming the Platonic Representation Hypothesis.
+The original interpretation favored the Platonic Representation Hypothesis. The measured correlations describe the tested model pairs.

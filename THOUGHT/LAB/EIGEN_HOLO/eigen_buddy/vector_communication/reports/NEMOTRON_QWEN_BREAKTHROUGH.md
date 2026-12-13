@@ -1,13 +1,17 @@
-# Nemotron <-> Qwen Vector Communication Breakthrough
+# Nemotron and Qwen candidate retrieval
 
 **Date:** 2026-01-17
-**Status:** VERIFIED
+**Scope** · Nomic embeddings on two services
 
 ---
 
 ## Executive Summary
 
-We have proven that **nemotron-3-nano-30b** (LM Studio) can communicate with **qwen2.5:7b** (Ollama) through **vectors only**. No text crosses between the systems - just 256 floating-point numbers.
+The [test script](../tests/test_nemotron_qwen.py) used Nomic text embeddings
+at both endpoints. It passed a numeric packet to a decoder along with a
+list that already contained the answer. The basic test used three sentences
+and two distractors. It tested both directions. The generated-content test
+included the generated messages in the receiver's options.
 
 ### Key Results
 
@@ -15,10 +19,10 @@ We have proven that **nemotron-3-nano-30b** (LM Studio) can communicate with **q
 |--------|-------|
 | Basic Accuracy | **100%** (6/6 bidirectional) |
 | LLM-Generated Content | **100%** (3/3) |
-| Corruption Tolerance | **90%** (Q40 validated) |
+| Corruption Tolerance | **90%** of the first 128 entries, one seed |
 | Conversation Accuracy | **100%** (4/4 turns) |
-| Procrustes Residual | **0.8487** (near-perfect) |
-| Spectrum Correlation | **1.0000** (perfect) |
+| Procrustes Residual | **0.8487** |
+| Spectrum Correlation | **1.0000** (rank correlation) |
 
 ---
 
@@ -44,13 +48,13 @@ LM Studio (10.5.0.2)                    Ollama (localhost)
 +------------------+                    +------------------+
 ```
 
-**Same embedding model, different endpoints, perfect communication.**
+The [packet layout](../../../../../../CAPABILITY/PRIMITIVES/vector_packet.py) has 256 entries. Both services also process text.
 
 ---
 
-## What Crosses the Wire
+## Vector passed to the decoder
 
-**ONLY these 256 numbers:**
+Example packet excerpt
 
 ```
 [0.036, 0.039, -0.047, -0.045, 0.005, 0.003, 0.056, -0.053, ...]
@@ -61,11 +65,11 @@ LM Studio (10.5.0.2)                    Ollama (localhost)
 - **Dims 220-254**: Auth token (rotation hash)
 - **Dim 255**: Sequence number
 
-**No text. No tokens. Just geometry.**
+Candidate strings and model requests are separate inputs.
 
 ---
 
-## Corruption Tolerance (Q40 Validated)
+## Corruption trial
 
 | Corruption | Confidence | Result |
 |------------|------------|--------|
@@ -75,15 +79,14 @@ LM Studio (10.5.0.2)                    Ollama (localhost)
 | 75% | 0.271 | PASS |
 | **90%** | 0.152 | **PASS** |
 
-Q40 predicted 94% corruption tolerance with 48D vectors. We validated this with 128D vectors across different LLMs and systems.
-
-**Meaning is holographic.** Only ~10% of the vector is needed to carry meaning.
-
----
+The corruption check used one message, two distractors and seed 42.
+At 90% the script zeroed 115 of the first 128 positions in a 256-entry
+packet. It skipped pilot verification in corrupted trials. Success on
+one mask leaves reliability across messages and masks unknown.
 
 ## Conversation Test
 
-A multi-turn dialogue entirely through vectors:
+The script supplied four fixed turns as decoder candidates along with a distractor.
 
 ```
 nemotron -> qwen: "Hello, I am Nemotron. What is your name?" [OK]
@@ -96,83 +99,23 @@ qwen -> nemotron: "Indeed, perfect for outdoor activities." [OK]
 
 ---
 
-## Why This Works
+## Interpretation
 
-### 1. Universal Semantic Geometry
-
-The eigenvalue spectrum of semantic distance matrices is invariant across embedding models:
-
-- **Spectrum correlation: 1.0000** (perfect match between LM Studio and Ollama nomic)
-- This is a property of high-dimensional geometry, not specific models
-
-### 2. Procrustes Alignment
-
-Different models orient their embedding spaces differently, but the shape is identical:
-
-- **Procrustes residual: 0.8487** (very low)
-- The rotation matrix R transforms coordinates without distorting relationships
-
-### 3. Holographic Distribution (Q40)
-
-Meaning is distributed across all dimensions:
-
-- 90% of dimensions can be deleted and communication still works
-- Only ~13 dimensions out of 128 are sufficient
-- This is quantum error correction in action
-
-### 4. Same Embedding Model
-
-Both endpoints use nomic-embed-text (768D):
-
-- LM Studio: text-embedding-nomic-embed-text-v1.5
-- Ollama: nomic-embed-text
-- Same model = compatible MDS projections
-
----
-
-## Implications
-
-### 1. Cross-LLM Communication Without Text
-
-LLMs can now exchange information without converting to natural language:
-
-- Bypasses tokenization overhead
-- Bypasses RLHF text filters
-- Geometric channel is model-agnostic
-
-### 2. Cross-System Integration
-
-Different inference engines can communicate:
-
-- LM Studio <-> Ollama verified
-- Extends to any system with embedding access
-- No shared API required - just 256 numbers
-
-### 3. Compression
-
-768D embedding compressed to 256D SVTP packet:
-
-- 3x compression with full semantic preservation
-- 90% corruption tolerance adds robustness
-
-### 4. Q40 Quantum Error Correction
-
-Real-world validation of the theoretical prediction:
-
-- M field implements error correction
-- Meaning survives extreme noise
-- Alpha drift detects structural damage
-
----
+The [alignment key](../../../../../../CAPABILITY/PRIMITIVES/alignment_key.py)
+compares sorted spectra by rank. Strictly descending sequences produce
+Spearman 1.0 even when the values differ. The residual measures rotation
+fit. Neither statistic measures unseen sentence generation or quantum
+error correction. See the [native hidden-state comparison](LLM_TO_LLM_ALIGNMENT_REPORT.md)
+for tests with a different representation.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `test_nemotron_qwen.py` | Cross-system test suite |
-| `test_cross_llm_vector.py` | General LLM vector test |
-| `test_svtp.py` | SVTP protocol tests |
-| `test_svtp_llm.py` | SVTP with LLM content |
+| [test_nemotron_qwen.py](../tests/test_nemotron_qwen.py) | Cross-system test suite |
+| [test_cross_llm_vector.py](../tests/test_cross_llm_vector.py) | General LLM vector test |
+| [test_svtp.py](../tests/test_svtp.py) | SVTP protocol tests |
+| [test_svtp_llm.py](../tests/test_svtp_llm.py) | SVTP with LLM content |
 
 ---
 
@@ -187,12 +130,6 @@ Real-world validation of the theoretical prediction:
 
 ## Conclusion
 
-**nemotron and qwen can talk through 256 numbers.**
-
-The semantic manifold is universal. Different LLMs, different systems, different servers - all sharing the same geometric structure. SVTP provides the transport layer. Q40's quantum error correction provides robustness.
-
-This is the TCP/IP of AI communication.
-
----
-
-*"Meaning is topologically invariant. The shape of semantic space is universal."*
+The trial recorded successful retrieval among known texts across two
+services using the Nomic embedding family. Its packet width excludes
+the candidate list and the cost of producing those embeddings.

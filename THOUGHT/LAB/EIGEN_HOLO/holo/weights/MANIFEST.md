@@ -1,9 +1,15 @@
-# MANIFEST — File Origins
+# HOLO_WEIGHTS import history
 
-Every file in `HOLO_WEIGHTS/` is a copy of a lab original. Origin paths are
-relative to the repo root (`agent-governance-system`) unless noted. `(catvm)`
-means the `codex/audio-frequency-wave-substrate` worktree at
-`agent-governance-system-catvm`.
+This snapshot records the source paths, counts and claims at import time.
+Use the [weights guide](README.md) for current owners and the [HOLO file
+index](../FILES.md) for live paths. The [v2 loader](lib/load_holo_v2.py)
+now has one home. The former nested HOLO pipeline lives in
+[holo/pipeline](../pipeline/README.md). [Native pointers](native/DEDUPE_REPORT.md)
+replace the imported source copies.
+
+Original paths below are relative to the repository root unless noted.
+`(catvm)` refers to the `codex/audio-frequency-wave-substrate` worktree at
+`agent-governance-system-catvm` at the time of import.
 
 ## pipeline/01_distill/ — SVD distillation to .holo
 

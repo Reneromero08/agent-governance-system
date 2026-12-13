@@ -2,7 +2,17 @@
 
 **Date:** 2026-05-17
 **Model:** GPT-2 (124M), local checkpoint (497MB safetensors)
-**Status:** COMPLETE — trained adapter triples compression. 8 tasks, 3 PASS, 4 FAIL, 1 FAIL*.
+**Scope** — Eight historical adapter tests. The table labels four passes,
+three failures and one unreliable result.
+
+Here `compression` means the ratio of input width to projection width.
+The tests measure attention output cosine. They leave full-model memory
+and generation quality open.
+
+The [saved Task 1 results](sweep_task1.json) give adapter cosines of
+0.757 at `k=9` and 0.687 at `k=3`. The original table below reports
+0.752 and 0.694. Both place the `k=3` adapter close to the `k=9` PCA
+baseline of 0.690. Keep the two sets of measurements separate.
 
 ---
 
@@ -130,7 +140,7 @@ Trained σ > 1 confirmed OOS. Adapter provides real, generalizable amplification
 
 ## Key Findings
 
-1. **Adapter triples compression.** k=3 (256x) matches k=9 (85x) PCA OOS.
+1. **Attention approximation.** The adapter used one third as many coordinates for roughly the same held-out cosine as PCA at `k=9`.
 2. **Asymmetric budget wins.** V needs more dims than K (+0.015 OOS).
 3. **Delta grows with compression.** +0.062→+0.122 from k=9→k=1.
 4. **Bottleneck 64-128 optimal.** Diminishing returns past 128, amplified OOS.

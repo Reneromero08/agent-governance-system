@@ -1,6 +1,9 @@
 # Deduplicated Knowledge Docs Pointer
 
-These 15 knowledge documents were 100% SHA-256 byte-identical to `THOUGHT/LAB/AGENTS/commonsense/evidence/lil_q/`:
+The 2026-12-08 consolidation (Git `af863ab8`) recorded 15 duplicate documents.
+The [retained files](../../../../../../AGENTS/commonsense/evidence/lil_q/test_sandbox/docs/)
+live under AGENTS. Paths below start at `THOUGHT/LAB`. Each listed value
+is the first 16 hexadecimal characters of the corresponding SHA-256 digest.
 
 - `balancing_equations.md` -> `AGENTS/commonsense/evidence/lil_q/test_sandbox/docs/chemistry/balancing_equations.md` (sha256 `e4f2ab9690c425e6`)
 - `iron_rust_stoichiometry.md` -> `AGENTS/commonsense/evidence/lil_q/test_sandbox/docs/chemistry/iron_rust_stoichiometry.md` (sha256 `0fcbb26cc0f64d9b`)

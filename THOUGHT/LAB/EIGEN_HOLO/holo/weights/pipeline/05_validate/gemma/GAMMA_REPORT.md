@@ -2,7 +2,12 @@
 
 **Date:** 2026-05-17
 **Model:** google/gemma-4-E4B-it (4-bit, RTX 3060 12GB)
-**Status:** PCA calibration complete. Compressed generation fails at 116x.
+The [saved calibration](../../../../compression/llm_spectral/gemma/gemma_pca_calibration.json)
+uses twice the hidden width divided by the requested K and V widths.
+[calibrate_gemma.py](calibrate_gemma.py) fits and scores PCA on the same
+activations. The 116× label therefore describes a nominal width ratio.
+[step3_validate.py](step3_validate.py) fits a fresh basis on one text and
+records [accuracy of 0.4 before hooks and 0.0 after](../../../../compression/llm_spectral/gemma/step3_results.json).
 
 ---
 

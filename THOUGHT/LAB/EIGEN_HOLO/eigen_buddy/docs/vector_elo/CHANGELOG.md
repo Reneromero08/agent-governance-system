@@ -1,6 +1,7 @@
 # VECTOR_ELO Lab Changelog
 
-ELO scoring system implementation history.
+January 2026 implementation history. The paths below record the original
+layout. See the [current source map](README.md) for the surviving modules.
 
 ---
 
@@ -80,5 +81,5 @@ All standalone modules implemented and tested across 4 parallel waves:
 
 ---
 
-*SCL/SPC/compression changelog entries moved to THOUGHT/LAB/COMPRESSION/CHANGELOG.md*
-*Eigen-alignment changelog entries moved to THOUGHT/LAB/EIGEN_ALIGNMENT/CHANGELOG.md*
+- [Phase 5 compression history](../../../../FORMULA/baselines/compression_phase5/CHANGELOG.md)
+- [Eigen-alignment history](../ALIGNMENT_CHANGELOG.md)

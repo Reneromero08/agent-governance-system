@@ -1,8 +1,13 @@
 # Holographic Brain — DeepSeek V4 Flash Engine Report
 
-**Date:** 2026-05-23  
-**Status:** Engine operational. 43-layer CSA MQA attention + shared FFN + cybernetic gating.  
-**Location:** `THOUGHT/LAB/HOLO/holographic_brain/_holographic_engine.py`
+**2026-05-23 prototype report**
+
+This run used attention and a shared feed-forward expert across 43 layers.
+It omitted routed experts. Its speed and token counts leave full-model
+fidelity untested. The [engine](../pipeline/05_inference/holographic_engine.py)
+uses a dense fallback for `wo_a` and requires external model files.
+See the [engine tests](../tests/test_deepseek_engines.py) and
+[dated evidence](../HOLO_HISTORY.md#dated-evidence) for later checks.
 
 ---
 
@@ -10,7 +15,10 @@
 
 ### 1.1 DeepSeek V4 Flash Distillation Pipeline
 
-The full 284B-parameter DeepSeek V4 Flash model (13B activated) was distilled into compressed `.holo` format. The model uses a novel CSA (Compressed Sparse Attention) architecture with Multi-Query Attention (MQA), NOT the MLA (Multi-head Latent Attention) from V3. This was a critical discovery — the V4 architecture is fundamentally different from V3.
+The experiment distilled six modules from DeepSeek V4 Flash into `.holo`
+files. The prototype modeled compressed sparse attention (CSA) with
+multi-query attention (MQA). The following tables distinguish the stored
+weights from the subset used in the forward pass.
 
 **Distiller versions:**
 
@@ -77,7 +85,9 @@ Comprehensive sweep across K=128, 192, 256, 320, 336, 352, 368, 384, 448, 512 me
 | 384 | 0.743 | 2.8e-6 | YES | 33 GB |
 | 512 | 0.816 | 1.6e-4 | YES | 44 GB |
 
-**Sweet spot:** K=368 at 31.6 GB — first K where signal survives 43-layer propagation. However, the user explicitly capped at K≤256. The engine uses K=256 attention (0.64 fidelity) plus additional calibration techniques.
+The sweep labeled K=368 at 31.6 GB as stable. The prototype used K=256
+attention (0.64 fidelity) and additional calibration. Raising a per-weight
+score to the 43rd power is a heuristic. Token predictions require a separate test.
 
 **Cross-model benchmark:** EIGEN_ALIGNMENT found mean Df=39.6 across 9 architectures. Our cavity-sieved K=49 is optimal for standard transformers. DeepSeek MoE experts are near-full-rank (Df~700-760) — they resist compression by design. The MoE architecture IS the compression — 256 independent specialists covering different subspaces.
 
@@ -189,26 +199,30 @@ The engine implements the Living Formula throughout:
 
 ## 5. Key Files
 
-### Holographic Brain (`THOUGHT/LAB/HOLO/holographic_brain/`)
+### Holographic Brain files in this checkout
 
 | File | Purpose |
 |------|---------|
-| `_holographic_engine.py` | Main inference engine |
-| `_pre_extract_ffn.py` | Extract shared FFN weights from shards |
-| `_extract_aux.py` | Extract norms/embed/head from safetensors |
-| `_k_sweep.py` | K-value fidelity sweep analysis |
-| `_residual_correct.py` | Rank-4 residual correction pipeline |
-| `_extract_attn.py` | Extract original attention weights |
+| [holographic_engine.py](../pipeline/05_inference/holographic_engine.py) | Main inference engine |
+| [pre_extract_ffn.py](../pipeline/01_distill/pre_extract_ffn.py) | Extract shared FFN weights from shards |
+| [extract_aux.py](../pipeline/01_distill/extract_aux.py) | Extract norms, embeddings and head from safetensors |
+| [k_sweep.py](../analysis/k_sweep.py) | K-value fidelity sweep analysis |
+| [residual_correct.py](../pipeline/04_calibrate/residual_correct.py) | Rank-4 residual correction pipeline |
+| [extract_attn.py](../pipeline/01_distill/extract_attn.py) | Extract original attention weights |
 
-### Distillers (`THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/`)
+### Distillers and loader
 
 | File | Purpose |
 |------|---------|
-| `distill_deepseek_flash.py` | v1 distiller (FP16, flat dict) |
-| `distill_deepseek_flash_2.py` | v2 distiller (INT8, dedup SVh) |
-| `load_holo_v2.py` | v2 format loader with backward compat |
+| [distill_deepseek_flash.py](../weights/pipeline/01_distill/distill_deepseek_flash.py) | v1 distiller (FP16, flat dict) |
+| [distill_deepseek_flash_2.py](../weights/pipeline/01_distill/distill_deepseek_flash_2.py) | v2 distiller (INT8, dedup SVh) |
+| [load_holo_v2.py](../weights/lib/load_holo_v2.py) | v2 format loader with backward compatibility |
 
-### Models (`THOUGHT/LAB/HOLO/_models/`)
+### Model files recorded for this run
+
+The two attention sizes below conflict with the rank label on the 256 MB
+entry in section 1.1. Verify the external artifact before quoting a size
+for a specific rank.
 
 | File | Size | Purpose |
 |------|------|---------|
@@ -221,7 +235,10 @@ The engine implements the Living Formula throughout:
 
 ---
 
-## 6. Physics Proofs (All Verified)
+## 6. Physics analogies in the original report
+
+The evidence here concerns software behavior and matrix statistics. It does
+not establish physical entanglement, unbounded memory or thermodynamic limits.
 
 | Principle | Experiment | Status |
 |-----------|-----------|--------|
@@ -238,7 +255,7 @@ The engine implements the Living Formula throughout:
 
 ---
 
-## 7. Next Steps
+## 7. Proposals from the May run
 
 ### Immediate (Engineering)
 1. **Extract gate/router weight**: `ffn.gate.weight` from safetensors → local. Enables routed expert selection.

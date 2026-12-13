@@ -74,27 +74,27 @@
       "name": "EIGEN_HOLO/eigen_buddy",
       "pillar": "P3_EIGEN_HOLO",
       "status": "ACTIVE_FRONTIER",
-      "front_door": "EIGEN_HOLO/eigen_buddy/FINAL_REPORT.md",
+      "front_door": "EIGEN_HOLO/eigen_buddy/README.md",
       "absorbed_from": [
         "EIGEN_BUDDY",
         "EIGEN_ALIGNMENT",
         "VECTOR_ELO"
       ],
-      "one_line_purpose": "Complex-plane native eigen architecture: phase-native attention, a 15-section curriculum, spectral alignment and invariant search across models.",
-      "cat_cas_bridge": "absorbs EIGEN_ALIGNMENT spectral alignment and VECTOR_ELO invariant_search; owns NativeEigenReasoner consumed by FERAL_RESIDENT"
+      "one_line_purpose": "Complex attention, the math curriculum, cross-model alignment and spectral projection for HOLO.",
+      "cat_cas_bridge": "owns NativeEigenReasoner consumed by FERAL_RESIDENT; provides the projection codec used by HOLO model and activation adapters"
     },
     {
       "name": "EIGEN_HOLO/holo",
       "pillar": "P3_EIGEN_HOLO",
       "status": "VERIFIED_BASELINE",
-      "front_door": "EIGEN_HOLO/holo/HOLO_HISTORY.md",
+      "front_door": "EIGEN_HOLO/holo/README.md",
       "absorbed_from": [
         "HOLO",
         "HOLO_WEIGHTS",
         "TINY_COMPRESS"
       ],
-      "one_line_purpose": "Canonical .holo geometric-memory format, wormhole compression pipeline and single home for holographic image and LLM spectral codecs.",
-      "cat_cas_bridge": "single .holo home for HOLO_WEIGHTS and the TINY_COMPRESS image codec; canon-symbol extraction feeds FORMULA/_lib/spc"
+      "one_line_purpose": "Weight compression, calibration and inference experiments, with separate image codecs and spectral benchmarks.",
+      "cat_cas_bridge": "uses the Eigen Buddy projection codec for model weights and activations; tracks retired native sources by SHA-256 in CAT_CAS"
     },
     {
       "name": "FORMULA",

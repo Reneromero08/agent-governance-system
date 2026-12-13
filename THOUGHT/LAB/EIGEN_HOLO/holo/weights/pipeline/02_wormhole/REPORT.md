@@ -1,5 +1,12 @@
 # 33: Catalytic Wormhole Compression — Report
 
+The [2026-08-03 model log](../../docs/LAB_HISTORY.md) clarifies that the
+fidelity table measures `U`. At rank 256 the reconstructed weights had
+cosines of 0.34–0.57. The 48× figure compares file sizes. The later claim
+of perfect K/V fidelity also conflicts with the table's 0.515 and 0.594.
+For current measurements, use the [modular writer](7_modular_compress.py)
+and [projection checks](15_temporal_calibration.py).
+
 ## Overview
 
 Applies the ER=EPR wormhole principle to `.holo` model compression. Consecutive layers' weight matrices are treated as entangled black holes connected by a wormhole. The rotation matrix between them (`R = U_prev^T @ U_curr`) is the "teleportation" — a `k×k` matrix that maps one layer's principal directions to the next. A 2-bit quantized residual preserves layer individuality.

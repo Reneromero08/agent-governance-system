@@ -37,7 +37,13 @@ This makes the math the engineering control law.
 
 ## Tests
 
-Implemented in `holographic-image/test_holo_math.py`.
+The [test script](../image/test_holo_math.py) runs three checks from
+`main()`. Execute it directly from `THOUGHT/LAB` so Python can import its
+sibling [projection module](../image/holo_core.py).
+
+```sh
+../../.venv-linux/bin/python -B EIGEN_HOLO/holo/compression/image/test_holo_math.py
+```
 
 ### 1. Low-Rank Recovery
 

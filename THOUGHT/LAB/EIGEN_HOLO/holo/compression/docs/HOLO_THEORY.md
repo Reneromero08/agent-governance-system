@@ -63,7 +63,8 @@ Let:
 | `X_hat_k = Z_k U_k^T + 1 mu^T` | Rendered reconstruction |
 | `R_D` | Domain renderer from observations back to raw domain |
 
-The current image adapter uses flattened patches:
+The [patch PCA adapter](../image/holo.py) uses flattened patches.
+The separate [topology adapter](../image/catcas_holo_image.py) uses Fourier modes.
 
 ```text
 A_image(image) = matrix of 8x8x3 patches
@@ -297,8 +298,10 @@ p_i / DeltaB_i > beta / alpha
 
 This is the engineering correction to the naive "use Df as k" rule. `D_pr` and
 `D_shannon` diagnose compressibility. They do not by themselves choose the file
-format. The actual codec chooses `k` by the action that trades retained
-information against payload cost.
+format. The optional `choose_k_by_action` policy trades retained information
+against payload cost. In [holo_core.py](../image/holo_core.py), `project`
+defaults to a 95% variance target. The [patch CLI](../image/holo.py)
+uses a fixed width supplied by `-k`.
 
 ## 7. Optimal Linear Projection Theorem
 
@@ -476,7 +479,9 @@ codec settings, and whether basis/codebook overhead is included.
 
 ## 12. Minimal Generic Interface
 
-The implementation contract is:
+This is a conceptual interface. The [projection module](../image/holo_core.py)
+implements spectrum analysis, rank selection, projection, rendering and
+verification. Each [image codec](../image/README.md) handles its own storage.
 
 ```text
 analyze_spectrum(X) -> eigenvalues, V(k), D_pr, D_shannon

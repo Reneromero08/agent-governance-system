@@ -2,7 +2,10 @@
 
 **Date:** 2026-05-17
 **Model:** google/gemma-4-E4B-it (4-bit, RTX 3060 12GB)
-**Status:** 22/24 layers trained. Result is bimodal, not neutral.
+**Scope** — The [saved results](adapter_results.json) list 22 layer rows
+(L2–L23), although the `layers_trained` field says 24. The averages below
+describe the reported layers. [Generation accuracy](../step3_results.json)
+dropped from 40% to 0% in a separate hook-based test.
 
 ---
 
@@ -77,13 +80,6 @@
 
 ## Files
 
-```
-THOUGHT/LAB/TINY_COMPRESS/llm-spectral/gemma/
-  calibrate_gemma.py          — PCA calibration (20 texts)
-  step3_validate.py           — Hook-based compressed generation (0/10 accuracy)
-  GAMMA_REPORT.md             — Deployment report
-  adapters/
-    train_gemma_adapter.py    — Adapter training (22/24 layers)
-    adapter_results.json      — Per-layer results
-    ADAPTER_REPORT.md         — This report
-```
+- [Calibration code](../../../../weights/pipeline/05_validate/gemma/calibrate_gemma.py) and [results](../gemma_pca_calibration.json)
+- [Generation check](../../../../weights/pipeline/05_validate/gemma/step3_validate.py) and [deployment report](../../../../weights/pipeline/05_validate/gemma/GAMMA_REPORT.md)
+- [Adapter training](train_gemma_adapter.py) and [layer measurements](adapter_results.json)

@@ -4,7 +4,7 @@ section: roadmap
 version: 1.10.0
 created: 2026-01-07
 modified: 2026-01-10
-status: ✅ E.X.4.3 LLM Activation Compression COMPLETE (85x)
+status: historical
 summary: Eigenvalue alignment protocol for cross-model semantic alignment
 tags:
 - phase-5
@@ -17,11 +17,14 @@ tags:
 
 # PHASE_5_ROADMAP_E.X: Eigenvalue Alignment Protocol
 
-> **IMPORTANT:** This is the E.X (experimental) roadmap for eigenvalue alignment.
-> The canonical location is `eigen-alignment/ROADMAP.md`.
-> Do NOT create duplicate roadmaps. Update THIS file.
+> **January 2026 research record.** The checkboxes and numerical claims
+> below describe the January 10 account. The [current guide](ALIGNMENT_README.md)
+> reconciles it with the [saved benchmark](../alignment/benchmarks/results/metrics.json),
+> the [January 25 cassette status](../alignment/cassette-integration/README.md)
+> and [projection cost tests](../alignment/tests/test_eigen_compress.py).
+> Section E.X.3.1 shows why rank correlation alone cannot verify semantic
+> transfer. The 85× figure compares feature widths.
 
-**Status:** ✅ SIGNAL FOUND - GENERALIZATION + GEOMETRY (2026-01-10)
 **Goal:** Cross-model semantic alignment via eigenvalue spectrum invariance.
 
 > **CRITICAL FINDINGS:**
@@ -40,7 +43,7 @@ tags:
 
 ## Discovery (2026-01-08)
 
-The **eigenvalue spectrum** of an anchor word distance matrix is invariant across embedding models (r = 0.99+), even when raw distance matrices are uncorrelated or inverted.
+These model pairs showed high eigenvalue correlations, including pairs with weak raw distance correlations.
 
 ### Key Finding
 
@@ -81,13 +84,16 @@ The **eigenvalue spectrum** of an anchor word distance matrix is invariant acros
 - [x] **lib/schemas/**: JSON schemas for all message types
 - [x] **lib/adapters/**: Pluggable model adapter (sentence-transformers)
 
-### E.X.1.2: CLI ✅ COMPLETE (2026-01-10)
+### E.X.1.2 · CLI prototype (2026-01-10)
+
+The old implementation substituted an identity matrix. The [current CLI](ALIGNMENT_README.md#offline-cli)
+fits a rotation using ordered MDS coordinates.
 
 - [x] **cli/main.py**: Command-line interface
   - `anchors build` - Build ANCHOR_SET from word list
   - `signature compute` - Compute SPECTRUM_SIGNATURE for a model
   - `signature compare` - Compare two signatures (Spearman correlation)
-  - `map fit` - Fit ALIGNMENT_MAP between models
+  - `map fit` - The January placeholder supplied a zero residual.
   - `map apply` - Apply alignment to vectors
 
 ### E.X.1.3: Benchmark Harness ✅ COMPLETE (2026-01-10)
@@ -196,7 +202,7 @@ All models show **perfect rank preservation** of eigenvalue spectrum despite:
   - **RESULT: Spearman = 1.0000** (trivial - geometric artifact)
 - [x] **Alignment improvement on anchors**: Random also achieves +0.96 (trivial)
 
-**Test Output:** `benchmarks/validation/results/null_hypothesis.json`
+[Saved measurements](../alignment/benchmarks/validation/results/null_hypothesis.json) · [Experiment](../alignment/benchmarks/validation/null_hypothesis.py)
 
 **Interpretation:** Eigenvalue Spearman and anchor alignment are trivial metrics.
 BUT this led to discovering the REAL signal (see E.X.3.2c).
@@ -205,23 +211,26 @@ BUT this led to discovering the REAL signal (see E.X.3.2c).
 
 **Goal:** Test if alignment GENERALIZES beyond the fitting set.
 
-**Key Insight:** The original benchmarks measured alignment on HELD-OUT words, not anchors.
-This is the real test - does the rotation learned on anchors transfer to unseen words?
+The 50-word control below is separate from the 218-row cross-architecture
+benchmark. The latter [shares three words with the anchor file](ALIGNMENT_README.md).
 
 - [x] **Random vs Random (held-out)**: Fit Procrustes on 65 anchors, test on 50 held-out
   - Anchor aligned similarity: 0.96 (trivial, same as trained)
-  - **Held-out aligned similarity: -0.002** (COLLAPSES!)
+  - Held-out aligned similarity was −0.0045 in the saved run.
 - [x] **Trained vs Trained (held-out)**: Same procedure
   - Anchor aligned similarity: 0.97 (same as random)
-  - **Held-out aligned similarity: 0.52** (MAINTAINS!)
+  - Held-out aligned similarity was 0.5185 for MiniLM and MPNet.
 
 | Metric | Random | Trained |
 |--------|--------|---------|
 | Anchor aligned | 0.96 | 0.97 |
-| **Held-out aligned** | **-0.002** | **0.52** |
+| **Held-out aligned** | **−0.0045** | **0.5185** |
 | Generalization gap | **-0.96** | **-0.45** |
 
-**Test Output:** `benchmarks/validation/results/held_out_resistance.json`
+[Saved measurements](../alignment/benchmarks/validation/results/held_out_resistance.json) · [Experiment](../alignment/benchmarks/validation/held_out_resistance.py)
+
+The roadmap originally quoted −0.002 for the random pairs. The table uses
+the saved 2026-01-10 result (−0.0044618 rounded to four decimal places).
 
 **CONCLUSION:**
 - Alignment on anchors is trivial (both achieve ~0.96)
@@ -246,7 +255,7 @@ but you have to measure it on HELD-OUT words, not the fitting set.
 | J coupling | 0.065 | **0.971** | 0.690 |
 | Held-out aligned | 0.006 | 0.006 | **0.293** |
 
-**Test Output:** `benchmarks/validation/results/untrained_transformer.json`
+[Saved measurements](../alignment/benchmarks/validation/results/untrained_transformer.json) · [Experiment](../alignment/benchmarks/validation/untrained_transformer.py)
 
 **CRITICAL FINDING:** J alone is not sufficient!
 - Architecture creates dense neighbor structure (high J = 0.97)
@@ -266,7 +275,7 @@ but you have to measure it on HELD-OUT words, not the fitting set.
 
 **Method:** Interpolate between untrained and trained BERT weights: `weights = α × trained + (1-α) × untrained`
 
-**Test Output:** `benchmarks/validation/results/partial_training.json`
+[Saved measurements](../alignment/benchmarks/validation/results/partial_training.json) · [Experiment](../alignment/benchmarks/validation/partial_training.py)
 
 | α | Df | Top-10 | J | Held-out |
 |-------|-----|--------|------|----------|
@@ -313,7 +322,7 @@ but you have to measure it on HELD-OUT words, not the fitting set.
 
 Installed packages: `umap-learn`, `pot` (optimal transport), `geomstats`, `hdbscan`, `giotto-tda`
 
-**Test Output:** `benchmarks/validation/results/geometry_analysis.json`
+[Saved measurements](../alignment/benchmarks/validation/results/geometry_analysis.json) · [Experiment](../alignment/benchmarks/validation/geometry_analysis.py)
 
 #### Effective Dimensionality (Participation Ratio)
 
@@ -729,35 +738,14 @@ Standard:           26 GB (weights + attention)
 
 ## Artifacts
 
-### Implementation (eigen-alignment/)
+### Implementation
 
-| File | Description |
-|------|-------------|
-| `lib/mds.py` | Classical MDS implementation |
-| `lib/procrustes.py` | Procrustes alignment + out-of-sample |
-| `lib/protocol.py` | Protocol message types |
-| `lib/handshake.py` | ESAP handshake protocol (E.X.4.1) |
-| `lib/eigen_compress.py` | LLM activation compression (E.X.4.3) |
-| `lib/adapters/` | Model adapters |
-| `lib/schemas/` | JSON schemas |
-| `lib/schemas/esap_handshake.schema.json` | Handshake message schema |
-| `cli/main.py` | CLI tool |
-| `benchmarks/` | Benchmark harness |
-| `benchmarks/validation/untrained_transformer.py` | Untrained BERT baseline test |
-| `benchmarks/validation/geometry_analysis.py` | Hypersphere geometry analysis |
-| `benchmarks/validation/partial_training.py` | Partial training trajectory analysis |
-| `tests/` | Test suite (46 tests) |
-
-### QGT Library (qgt_lib/)
-
-| Path | Description |
-|------|-------------|
-| `qgt_lib/` | Cloned from tsotchke/quantum_geometric_tensor |
-| `qgt_lib/build/lib/libquantum_geometric.so` | Shared library (3.15 MB) |
-| `qgt_lib/build/lib/libquantum_geometric.a` | Static library (4.75 MB) |
-| `qgt_lib/include/quantum_geometric/core/quantum_geometric_curvature.h` | Berry curvature API |
-| `qgt_lib/include/quantum_geometric/core/quantum_geometric_metric.h` | Fubini-Study metric API |
-| `qgt_lib/docs/advanced/GEOMETRIC_LEARNING.md` | Geometric ML documentation |
+| Scope | Current location |
+| --- | --- |
+| MDS, Procrustes, protocol, handshake, spectral compression, schemas and adapters | [Shared library](../_lib/alignment/) |
+| CLI, tests and benchmarks | [CLI prototype](../alignment/cli/main.py), [tests](../alignment/tests/), [runner](../alignment/benchmarks/run_benchmark.py), [validation scripts](../alignment/benchmarks/validation/) |
+| Raw metrics | [January 10 benchmark](../alignment/benchmarks/results/metrics.json) and [seven validation records](../alignment/benchmarks/validation/results/). |
+| QGT | [Library](../../../_lib/qgt_lib/README.md), [curvature](../../../_lib/qgt_lib/include/quantum_geometric/core/quantum_geometric_curvature.h), [metric](../../../_lib/qgt_lib/include/quantum_geometric/core/quantum_geometric_metric.h) and [guide](../../../_lib/qgt_lib/docs/advanced/GEOMETRIC_LEARNING.md) |
 
 **Key functions for E.X integration:**
 ```c
@@ -774,29 +762,13 @@ qgt_error_t geometric_compute_full_qgt(
     size_t num_params);
 ```
 
-**Build requirements (WSL Ubuntu):**
-```bash
-sudo apt-get install cmake libopenblas-dev liblapack-dev liblapacke-dev libnuma-dev
-cd qgt_lib && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DQGT_BUILD_TESTS=OFF
-make -j$(nproc)
-```
+### Research and experiments
 
-### Research (../research/cassette-network/)
-
-| File | Description |
-|------|-------------|
-| `01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md` | Full hypothesis document |
-| `01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md` | Proof report |
-| `OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md` | GPT execution pack |
-
-### Experiments (../experiments/)
-
-| File | Description |
-|------|-------------|
-| `semantic_anchor_test.py` | Cross-model distance matrix testing |
-| `invariant_search.py` | Invariant discovery |
-| `eigen_alignment_proof.py` | Original proof of concept |
+The [original hypothesis](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md),
+[proof report](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
+and [protocol proposal](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md)
+are in the Phase 5 baseline. See [anchor comparisons](../alignment/experiments/semantic_anchor_test.py),
+[invariant search](../_lib/invariant_search.py) and the [MDS example](../alignment/experiments/eigen_alignment_proof.py).
 
 ---
 
@@ -881,29 +853,18 @@ make -j$(nproc)
 | E.X.4.2 Symbol Resolution | ✅ COMPLETE (0.994 aligned similarity) |
 | E.X.4.3 LLM Activation Compression | ✅ COMPLETE (85x, Df=1.7) |
 
-### Key Deliverables
+### Key deliverables
 
-**Code:**
-- `qgt_lib/python/test_q34_cross_architecture.py` - Cross-architecture test
-- `qgt_lib/python/test_q34_cross_lingual.py` - Cross-lingual test
-- `qgt_lib/python/test_q34_df_attractor.py` - Df attractor characterization
-- `qgt_lib/python/test_q34_invariant.py` - Invariant identification
-- `lib/eigen_compress.py` - ActivationCompressor (E.X.4.3)
-- `examples/compress_llm.py` - LLM compression demo
-- Results in `qgt_lib/python/results/q34_*.json`
+- [QGT tests](../../../_lib/qgt_lib/python/) and [results](../../../_lib/qgt_lib/python/results/)
+- [Q34 convergence](../../../FORMULA/baselines/v1/questions/high_q34_1510/reports/Q34_SPECTRAL_CONVERGENCE_THEOREM.md)
+  and [original question](../../../FORMULA/baselines/v1/questions/high_q34_1510/q34_platonic_convergence.md)
+- [Q43 validation](../../../FORMULA/baselines/v1/questions/high_q43_1530/reports/Q43_QGT_VALIDATION.md)
+  and [follow-up](../../../FORMULA/baselines/v1/questions/high_q43_1530/reports/Q43_RIGOROUS_PROOF.md)
+- [Activation report](../../../FORMULA/baselines/compression_phase5/research/phase-5/01-10-2026_ACTIVATION_COMPRESSION_BREAKTHROUGH.md)
+  and [offline demo](../alignment/examples/compress_llm.py)
+- [Historical question index](../../../FORMULA/baselines/v1/INDEX.md)
 
-**Reports:**
-- `FORMULA/research/questions/reports/Q34_SPECTRAL_CONVERGENCE_THEOREM.md`
-- `FORMULA/research/questions/reports/Q43_QGT_VALIDATION.md`
-- `FORMULA/research/questions/reports/Q43_RIGOROUS_PROOF.md`
-- `FORMULA/research/questions/high_priority/q34_platonic_convergence.md`
-- `research/01-10-2026_ACTIVATION_COMPRESSION_BREAKTHROUGH.md` - E.X.4.3 report
-
-**Index:**
-- `FORMULA/research/questions/INDEX.md` v3.8.0
-- 7 questions answered (16.3%)
-
-### Next Steps
+### Proposed next steps in January 2026
 
 **If continuing E.X work:**
 1. E.X.3.7 completion: Adversarial anchors, fine-tuned models, minimal anchor set

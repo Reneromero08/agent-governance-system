@@ -1,14 +1,17 @@
 # LLM Vector Communication Bridge
 
 **Date:** 2026-01-17
-**Status:** IMPLEMENTED AND VALIDATED
+**Scope** · Bridge prototype with candidate decoding
 **Author:** Claude Opus 4.5 + Human Collaborator
 
 ---
 
 ## Executive Summary
 
-We solved the problem of LLM-to-LLM communication via pure vectors. The key insight: **embedding models serve as "antennas"** that translate between text and the universal geometric structure of semantic space.
+The bridge used embedding models to encode text, then chose a matching
+text from candidates provided to the receiver. The January results
+measure that selection step. See the [experiment comparison](../README.md)
+for limitations and native-model results.
 
 ### Key Results
 
@@ -25,7 +28,7 @@ We solved the problem of LLM-to-LLM communication via pure vectors. The key insi
 
 ## The Problem
 
-The previous work (AlignmentKey, v3.8.14) proved that different embedding models share universal geometric structure. But embedding models aren't LLMs - they can't reason, respond, or hold conversations.
+The earlier AlignmentKey experiments compared embedding models. This experiment added generation before and after candidate retrieval.
 
 **Question:** How do we enable actual LLMs (Claude, Nemotron, GPT, etc.) to communicate using only vectors?
 
@@ -53,7 +56,7 @@ The embedding model acts as a **transducer** between the LLM's text interface an
 4. **Decode** via receiving embedding model: 48D vector -> match against candidates -> text
 5. **Receiver** (LLM_B) interprets the decoded message and responds
 
-The transmitted payload is **just 48 floating-point numbers**. No text crosses the wire.
+The encoded payload has 48 floating-point values. The receiver also needs candidate strings, and the LLM endpoints process text.
 
 ---
 
@@ -63,12 +66,14 @@ The transmitted payload is **just 48 floating-point numbers**. No text crosses t
 
 | File | Purpose |
 |------|---------|
-| `CAPABILITY/PRIMITIVES/llm_vector_bridge.py` | Main bridge implementation |
-| `CAPABILITY/PRIMITIVES/anchor_analysis.py` | Anchor optimization tools |
-| `CAPABILITY/PRIMITIVES/canonical_anchors.py` | Added STABLE_64 anchor set |
-| `CAPABILITY/PRIMITIVES/tests/test_vector_communication.py` | Test suite |
+| [llm_vector_bridge.py](../../../../../../CAPABILITY/PRIMITIVES/llm_vector_bridge.py) | Main bridge implementation |
+| [anchor_analysis.py](../../../../../../CAPABILITY/PRIMITIVES/anchor_analysis.py) | Anchor optimization tools |
+| [canonical_anchors.py](../../../../../../CAPABILITY/PRIMITIVES/canonical_anchors.py) | Added STABLE_64 anchor set |
+| [test_vector_communication.py](../tests/test_vector_communication.py) | Test suite |
 
-### LLMVectorBridge Class
+### Historical LLMVectorBridge example
+
+The example assumes configured network services and sends text to them.
 
 ```python
 from CAPABILITY.PRIMITIVES.llm_vector_bridge import LLMVectorBridge
@@ -282,31 +287,14 @@ With the alignment key as shared context, the message can be transmitted using o
 
 ## Files Reference
 
-### Production Code
-- `CAPABILITY/PRIMITIVES/llm_vector_bridge.py` - LLMVectorBridge class
-- `CAPABILITY/PRIMITIVES/anchor_analysis.py` - AnchorAnalyzer class
-- `CAPABILITY/PRIMITIVES/canonical_anchors.py` - STABLE_64 anchor set
-- `CAPABILITY/PRIMITIVES/tests/test_vector_communication.py` - Test suite
+### Session transcripts
 
-### Research Artifacts
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/transcripts/vector communication_3.txt` - Bridge design session
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/transcripts/vector communication_4.txt` - Anchor analysis session
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/transcripts/vector communication_5.txt` - Final validation session
-
----
+The [design session](../transcripts/vector%20communication_3.txt),
+[anchor analysis](../transcripts/vector%20communication_4.txt) and
+[validation discussion](../transcripts/vector%20communication_5.txt)
+preserve the original context. The implementation links are above.
 
 ## Conclusion
 
-LLM-to-LLM communication via pure vectors is not only possible but practical. By using embedding models as antennas, we bridge the gap between the text-based interfaces of LLMs and the universal geometric structure of semantic space.
-
-The protocol is simple:
-1. Encode text to 48 numbers using an alignment key
-2. Transmit the numbers through any channel
-3. Decode at the receiver by matching against candidates
-4. The receiving LLM interprets and responds
-
-**The 48 numbers ARE the message. No text required.**
-
----
-
-*"Meaning is topologically invariant. The shape of semantic space is universal - only orientation differs."*
+The bridge compressed the representation used for candidate matching.
+Recovering arbitrary text from the vector alone remains untested.

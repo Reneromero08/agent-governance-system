@@ -6,6 +6,14 @@
 
 *Agent Governance System — CAT_CAS Laboratory*
 
+> **Historical draft, first committed 2026-05-22 (`4b5fc50b`).**
+> Table 1 assigns 199 MB to the LLM module and 218 MB to the modular
+> total. Section 4.4 describes additional weights and untested real-prompt
+> generation. The abstract's 282× figure cannot stand as an end-to-end
+> result. The [later weight tests](../weights/docs/LAB_HISTORY.md) distinguish
+> basis fidelity from weight accuracy. The physical interpretations below
+> go beyond the software measurements. See the [dated evidence](../HOLO_HISTORY.md#dated-evidence).
+
 ---
 
 ## Abstract

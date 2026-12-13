@@ -1,0 +1,431 @@
+# HOLO file catalog
+
+[Start here](README.md) · [Family overview](../README.md)
+
+Search for the filename or folder. Each row records the file’s role.
+A drive path flag means the source mentions a Windows drive. Check its inputs
+and outputs before running it. Experiments can load models or write data on import.
+
+Keep tokenizer files with their bundles. Identical BPE merges appear in all
+three GPT-2 bundles. The two benchmark aliases preserve existing commands.
+For model formats use the [weights guide](weights/README.md).
+
+## Project guides
+
+- [CHANGELOG.md](CHANGELOG.md) — Change record
+- [FILES.md](FILES.md) — File catalog
+- [HOLO_HISTORY.md](HOLO_HISTORY.md) — Dated evidence and original research log
+- [PROJECT_CARD.json](PROJECT_CARD.json) — Graph routing and scope
+- [README.md](README.md) — Start here
+
+## History only · `_archive/archives`
+
+- [eigen_layer_mapping.py](_archive/archives/eigen_layer_mapping.py) — Earlier layer mapping
+- [holographic_text_generator.py](_archive/archives/holographic_text_generator.py) — Early text generation
+
+## Superseded code · `_archive/deprecated`
+
+- [_autotune.py](_archive/deprecated/_autotune.py) — Old autotune · drive path
+- [superconducting_cavity.py](_archive/deprecated/superconducting_cavity.py) — Cavity prototype · drive path
+
+## Model comparisons · `analysis`
+
+- [bench_compare.py](analysis/bench_compare.py) — Shared inference benchmark
+- [bench_ranks.py](analysis/bench_ranks.py) — Seeded CPU rank sweep
+- [bench_safe.py](analysis/bench_safe.py) — Compressed mode alias, same as tests/test_patcher.py
+- [k_sweep.py](analysis/k_sweep.py) — Alias of weights _k_sweep, includes the fidelity spread
+- [qwen_05b_rank128.json](analysis/qwen_05b_rank128.json) — 2026-12-12 next-token measurements
+
+## Compression evidence · `compression/docs`
+
+- [AGENT_SUMMARY.md](compression/docs/AGENT_SUMMARY.md) — Earlier handoff
+- [CATCAS_TOPOLOGY_HOLO_IMAGE_REPORT.md](compression/docs/CATCAS_TOPOLOGY_HOLO_IMAGE_REPORT.md) — Topology codec report
+- [FINAL_REPORT.md](compression/docs/FINAL_REPORT.md) — Historical results
+- [HOLO_MATH_TEST_REPORT.md](compression/docs/HOLO_MATH_TEST_REPORT.md) — Synthetic rank checks
+- [HOLO_THEORY.md](compression/docs/HOLO_THEORY.md) — Theory and hypotheses
+- [README.md](compression/docs/README.md) — Start here for codecs
+
+## Additional compression studies · `compression/extensions`
+
+- [MASTER_REPORT.md](compression/extensions/MASTER_REPORT.md) — Study summary
+
+## Rate-adaptive quantization · `compression/extensions/01_ravq_holonet`
+
+- [REPORT.md](compression/extensions/01_ravq_holonet/REPORT.md) — Study report
+- [ravq_holonet.py](compression/extensions/01_ravq_holonet/ravq_holonet.py) — Hierarchical VQ experiment
+
+## Spectral validation · `compression/extensions/02_swift_svd`
+
+- [REPORT.md](compression/extensions/02_swift_svd/REPORT.md) — Study report
+- [swift_svd_validate.py](compression/extensions/02_swift_svd/swift_svd_validate.py) — Dimension probe
+
+## Saved low-rank adapter measurements · `compression/extensions/03_flat_llm`
+
+- [benchmark_results.json](compression/extensions/03_flat_llm/benchmark_results.json) — Benchmark
+- [diagnostics_results.json](compression/extensions/03_flat_llm/diagnostics_results.json) — Diagnostics
+- [train_results.json](compression/extensions/03_flat_llm/train_results.json) — Training
+
+## Audio tensor experiments · `compression/extensions/04_mps_audio`
+
+- [REPORT_task4a.md](compression/extensions/04_mps_audio/REPORT_task4a.md) — Time-domain report
+- [REPORT_task4b.md](compression/extensions/04_mps_audio/REPORT_task4b.md) — Fourier report
+- [task4a_time.py](compression/extensions/04_mps_audio/task4a_time.py) — Time-domain comparison
+- [task4b_fft.py](compression/extensions/04_mps_audio/task4b_fft.py) — Fourier comparison
+
+## Image formats · `compression/image`
+
+- [README.md](compression/image/README.md) — Reader selection
+- [catcas_holo_image.py](compression/image/catcas_holo_image.py) — Sparse Fourier topology codec
+- [holo.py](compression/image/holo.py) — PCA archive and CLI
+- [holo_core.py](compression/image/holo_core.py) — Shared rank selection
+- [holo_native_viewer.py](compression/image/holo_native_viewer.py) — Topology viewer
+- [holo_open.pyw](compression/image/holo_open.pyw) — Windows file opener
+- [test_holo_math.py](compression/image/test_holo_math.py) — Math checks
+
+## Representation experiments · `compression/image/quantum_analogies`
+
+- [bloch_compress.py](compression/image/quantum_analogies/bloch_compress.py) — Bloch sphere encoding
+- [qubit_compress.py](compression/image/quantum_analogies/qubit_compress.py) — Amplitude encoding
+
+## Historical image measurements · `compression/image/results`
+
+- [REPORT_HOLOGRAPHIC_COMPRESSION.md](compression/image/results/REPORT_HOLOGRAPHIC_COMPRESSION.md) — Holographic reconstruction
+- [REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md](compression/image/results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md) — VQ rate and distortion
+
+## Address and text experiments · `compression/image/vector_quant`
+
+- [manifold_text.py](compression/image/vector_quant/manifold_text.py) — Manifold addressing
+- [manifold_text_v2.py](compression/image/vector_quant/manifold_text_v2.py) — Diffuser variant
+- [projector.py](compression/image/vector_quant/projector.py) — Address projection
+- [text_compress.py](compression/image/vector_quant/text_compress.py) — Direct text
+- [text_compress_v2.py](compression/image/vector_quant/text_compress_v2.py) — Redundancy experiment
+- [text_projector.py](compression/image/vector_quant/text_projector.py) — Text projection
+- [word_compress.py](compression/image/vector_quant/word_compress.py) — Word reconstruction
+
+## Generation feedback experiments · `compression/llm_spectral/auto_feedback`
+
+- [IMPL_REPORT.md](compression/llm_spectral/auto_feedback/IMPL_REPORT.md) — Implementation report
+- [auto_feedback.py](compression/llm_spectral/auto_feedback/auto_feedback.py) — Quality loop
+- [cortex_recovery.py](compression/llm_spectral/auto_feedback/cortex_recovery.py) — Cortex recovery
+- [facts.db](compression/llm_spectral/auto_feedback/facts.db) — Local facts database
+- [facts_cassette.py](compression/llm_spectral/auto_feedback/facts_cassette.py) — Facts retrieval
+- [harden.py](compression/llm_spectral/auto_feedback/harden.py) — Repetition penalty and cache profiling
+- [run_extended.py](compression/llm_spectral/auto_feedback/run_extended.py) — Extended run
+- [test_facts.py](compression/llm_spectral/auto_feedback/test_facts.py) — Retrieval probe
+- [test_pretrained.py](compression/llm_spectral/auto_feedback/test_pretrained.py) — Pretrained adapter probe
+
+## Feedback documentation · `compression/llm_spectral/auto_feedback/docs`
+
+- [README.md](compression/llm_spectral/auto_feedback/docs/README.md) — Implementation guide
+
+## Recorded feedback · `compression/llm_spectral/auto_feedback/results`
+
+- [feedback_results.json](compression/llm_spectral/auto_feedback/results/feedback_results.json) — First run
+- [feedback_results_v2.json](compression/llm_spectral/auto_feedback/results/feedback_results_v2.json) — Second run
+
+## Gemma measurements · `compression/llm_spectral/gemma`
+
+- [gemma_pca_calibration.json](compression/llm_spectral/gemma/gemma_pca_calibration.json) — PCA calibration
+- [native_test.json](compression/llm_spectral/gemma/native_test.json) — Native integration
+- [step3_results.json](compression/llm_spectral/gemma/step3_results.json) — Step 3 validation
+
+## Gemma attention adapters · `compression/llm_spectral/gemma/adapters`
+
+- [ADAPTER_REPORT.md](compression/llm_spectral/gemma/adapters/ADAPTER_REPORT.md) — Study report
+- [adapter_results.json](compression/llm_spectral/gemma/adapters/adapter_results.json) — Adapter measurements
+- [test_generation.py](compression/llm_spectral/gemma/adapters/test_generation.py) — Generation probe
+- [train_gemma_adapter.py](compression/llm_spectral/gemma/adapters/train_gemma_adapter.py) — Training using the shared flat adapter
+
+## Gemma projection integration · `compression/llm_spectral/gemma/native`
+
+- [native_test.py](compression/llm_spectral/gemma/native/native_test.py) — PCA hook probe
+
+## Phase measurements · `compression/llm_spectral/phase`
+
+- [plv_matrix.json](compression/llm_spectral/phase/plv_matrix.json) — Locking matrix
+- [task2_dispersion_k3.json](compression/llm_spectral/phase/task2_dispersion_k3.json) — Dispersion at k=3
+- [task2_dispersion_k9.json](compression/llm_spectral/phase/task2_dispersion_k9.json) — Dispersion at k=9
+- [task2_k3.json](compression/llm_spectral/phase/task2_k3.json) — Task 2 at k=3
+- [task2_k9.json](compression/llm_spectral/phase/task2_k9.json) — Task 2 at k=9
+- [task3_results.json](compression/llm_spectral/phase/task3_results.json) — Task 3 results
+- [task5_monitor.json](compression/llm_spectral/phase/task5_monitor.json) — Task 5 monitor
+
+## GPT-2 runs · `compression/llm_spectral/sweeps`
+
+- [SWEEP_REPORT.md](compression/llm_spectral/sweeps/SWEEP_REPORT.md) — Sweep summary
+- [sweep_task1.json](compression/llm_spectral/sweeps/sweep_task1.json) — Task 1 data
+- [sweep_task2.json](compression/llm_spectral/sweeps/sweep_task2.json) — Task 2 data
+- [sweep_task3.json](compression/llm_spectral/sweeps/sweep_task3.json) — Task 3 data
+- [sweep_task4.json](compression/llm_spectral/sweeps/sweep_task4.json) — Task 4 data
+- [sweep_task5.json](compression/llm_spectral/sweeps/sweep_task5.json) — Task 5 data
+- [sweep_task6.json](compression/llm_spectral/sweeps/sweep_task6.json) — Empty object, no result
+- [sweep_task7.json](compression/llm_spectral/sweeps/sweep_task7.json) — Empty object, no result
+- [sweep_task8.json](compression/llm_spectral/sweeps/sweep_task8.json) — Empty object, no result
+
+## Compressed GPT-2 bundle · `compression/models/compressed_gpt2`
+
+- [compression_stats.json](compression/models/compressed_gpt2/compression_stats.json) — Compression metrics
+- [config.json](compression/models/compressed_gpt2/config.json) — Architecture
+- [merges.txt](compression/models/compressed_gpt2/merges.txt) — Shared BPE merges
+- [special_tokens_map.json](compression/models/compressed_gpt2/special_tokens_map.json) — Special tokens
+- [tokenizer.json](compression/models/compressed_gpt2/tokenizer.json) — Tokenizer
+- [tokenizer_config.json](compression/models/compressed_gpt2/tokenizer_config.json) — Tokenizer settings
+- [vocab.json](compression/models/compressed_gpt2/vocab.json) — Vocabulary
+
+## Rank-200 GPT-2 tokenizer bundle, byte-identical to baseline counterparts · `compression/models/eigen_gpt2_k200`
+
+- [merges.txt](compression/models/eigen_gpt2_k200/merges.txt) — BPE merges
+- [special_tokens_map.json](compression/models/eigen_gpt2_k200/special_tokens_map.json) — Special tokens
+- [tokenizer_config.json](compression/models/eigen_gpt2_k200/tokenizer_config.json) — Tokenizer settings
+- [vocab.json](compression/models/eigen_gpt2_k200/vocab.json) — Vocabulary
+
+## Baseline GPT-2 bundle · `compression/models/gpt2`
+
+- [config.json](compression/models/gpt2/config.json) — Architecture
+- [generation_config.json](compression/models/gpt2/generation_config.json) — Generation settings
+- [merges.txt](compression/models/gpt2/merges.txt) — Shared BPE merges
+- [special_tokens_map.json](compression/models/gpt2/special_tokens_map.json) — Special tokens
+- [tokenizer_config.json](compression/models/gpt2/tokenizer_config.json) — Tokenizer settings
+- [vocab.json](compression/models/gpt2/vocab.json) — Vocabulary
+
+## Historical proposals · `compression/roadmaps`
+
+- [README.md](compression/roadmaps/README.md) — Plan index
+- [ROADMAP_GLM47_COMPRESSION.md](compression/roadmaps/ROADMAP_GLM47_COMPRESSION.md) — GLM compression
+- [TINY_COMPRESS_ROADMAP.md](compression/roadmaps/TINY_COMPRESS_ROADMAP.md) — Tiny Compress roadmap
+
+## Earlier HOLO investigations · `docs`
+
+- [CAT_CAS_INTEGRATION_DOSSIER.md](docs/CAT_CAS_INTEGRATION_DOSSIER.md) — CAT_CAS connections
+- [ENGINE_REPORT.md](docs/ENGINE_REPORT.md) — Engine results
+- [PAPER_WORMHOLE.md](docs/PAPER_WORMHOLE.md) — Wormhole proposal
+- [REPORT_4_5.md](docs/REPORT_4_5.md) — Phase 4.5 results
+- [ROADMAP_2.md](docs/ROADMAP_2.md) — Second roadmap
+- [ROADMAP_PHASE4.md](docs/ROADMAP_PHASE4.md) — Phase 4 plan
+
+## Tokenizer assets · `models`
+
+- [tokenizer.json](models/tokenizer.json) — Tokenizer
+- [tokenizer_config.json](models/tokenizer_config.json) — Special token settings
+
+## Model experiments · `pipeline`
+
+- [README.md](pipeline/README.md) — Task and reader map
+- [qwen_05b.py](pipeline/qwen_05b.py) — Shared 0.5B bindings
+
+## DeepSeek preprocessing · `pipeline/01_distill`
+
+- [extract_attn.py](pipeline/01_distill/extract_attn.py) — Original attention export for inspection
+- [extract_aux.py](pipeline/01_distill/extract_aux.py) — Alias of weights _extract_aux
+- [pre_extract_ffn.py](pipeline/01_distill/pre_extract_ffn.py) — Alias of weights _pre_extract_ffn
+
+## Historical Windows probes, model work on import · `pipeline/02_cavity`
+
+- [cavity_full.py](pipeline/02_cavity/cavity_full.py) — Full attention
+- [fractal_cavity.py](pipeline/02_cavity/fractal_cavity.py) — Bit reordering
+- [phase_cavity_test.py](pipeline/02_cavity/phase_cavity_test.py) — Single layer
+
+## Weight corrections and historical cavity · `pipeline/03_wormhole`
+
+- [mtp_correction.py](pipeline/03_wormhole/mtp_correction.py) — MTP correction writer
+- [mtp_infer.py](pipeline/03_wormhole/mtp_infer.py) — MTP evaluation
+- [unified_cavity.py](pipeline/03_wormhole/unified_cavity.py) — Historical Windows probe, runs on import
+
+## Calibration and corrections · `pipeline/04_calibrate`
+
+- [autotune.py](pipeline/04_calibrate/autotune.py) — Fit shared right factors
+- [correction_tape.py](pipeline/04_calibrate/correction_tape.py) — Left factor corrections
+- [residual_correct.py](pipeline/04_calibrate/residual_correct.py) — Alias of weights _residual_correct
+
+## Inference and model experiments · `pipeline/05_inference`
+
+- [catalytic_27b.py](pipeline/05_inference/catalytic_27b.py) — 0.5B lattice experiment · drive path
+- [corrected_inference.py](pipeline/05_inference/corrected_inference.py) — Left factor correction reader
+- [holographic_engine.py](pipeline/05_inference/holographic_engine.py) — DeepSeek HolographicBrain
+- [native_27b.py](pipeline/05_inference/native_27b.py) — 0.5B student training
+
+## Offline checks and legacy benchmark commands · `tests`
+
+- [test_autotune_roundtrip.py](tests/test_autotune_roundtrip.py) — Autotune round trip
+- [test_cal.py](tests/test_cal.py) — Calibrated benchmark alias
+- [test_deepseek_engines.py](tests/test_deepseek_engines.py) — DeepSeek engines
+- [test_deepseek_preprocessing.py](tests/test_deepseek_preprocessing.py) — Extraction and dispatch
+- [test_distill_qwen.py](tests/test_distill_qwen.py) — Phase summary
+- [test_eigen_adapter.py](tests/test_eigen_adapter.py) — Eigen archive adapter
+- [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
+- [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
+- [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
+- [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
+- [test_patcher.py](tests/test_patcher.py) — Compressed benchmark alias, same as analysis/bench_safe.py
+- [test_wormhole_reconstruction.py](tests/test_wormhole_reconstruction.py) — MERA reconstruction
+
+## Weight formats and tools · `weights`
+
+- [MANIFEST.md](weights/MANIFEST.md) — Historical import manifest
+- [README.md](weights/README.md) — Reader and writer map
+
+## Inputs and location records · `weights/config`
+
+- [corpus.txt](weights/config/corpus.txt) — Corpus
+- [corpus_anchors.txt](weights/config/corpus_anchors.txt) — Anchors
+- [heldout.txt](weights/config/heldout.txt) — Evaluation text
+- [paths.json](weights/config/paths.json) — External model locations, historical snapshot
+
+## Design and research records · `weights/docs`
+
+- [CODEX_DECISION_WORKING_MODEL.md](weights/docs/CODEX_DECISION_WORKING_MODEL.md) — Working assumptions
+- [LAB_HISTORY.md](weights/docs/LAB_HISTORY.md) — Lab history
+- [QWEN_ARCHITECTURE_REFERENCE.md](weights/docs/QWEN_ARCHITECTURE_REFERENCE.md) — Qwen reference
+
+## Shared weight contracts · `weights/lib`
+
+- [holo_linear_spec.py](weights/lib/holo_linear_spec.py) — Factor orientation
+- [holo_receipt.py](weights/lib/holo_receipt.py) — Provenance receipts
+- [load_holo_v2.py](weights/lib/load_holo_v2.py) — Shared int8 factors reader
+
+## Retired CAT_CAS copies · `weights/native`
+
+- [CANONICAL_POINTERS.json](weights/native/CANONICAL_POINTERS.json) — Source paths and hashes
+- [DEDUPE_REPORT.md](weights/native/DEDUPE_REPORT.md) — Verification procedure
+
+## Factor writers and summaries · `weights/pipeline/01_distill`
+
+- [distill_0_5b_holo.py](weights/pipeline/01_distill/distill_0_5b_holo.py) — Single-file 0.5B
+- [distill_27b_holo.py](weights/pipeline/01_distill/distill_27b_holo.py) — 27B streaming · drive path
+- [distill_catalytic.py](weights/pipeline/01_distill/distill_catalytic.py) — Caching variant · drive path
+- [distill_deepseek_flash.py](weights/pipeline/01_distill/distill_deepseek_flash.py) — DeepSeek modular · drive path
+- [distill_deepseek_flash_2.py](weights/pipeline/01_distill/distill_deepseek_flash_2.py) — DeepSeek shared int8 · drive path
+- [distill_flash.py](weights/pipeline/01_distill/distill_flash.py) — Randomized SVD · drive path
+- [distill_gguf_catalytic.py](weights/pipeline/01_distill/distill_gguf_catalytic.py) — GGUF cache · drive path
+- [distill_gguf_mtp.py](weights/pipeline/01_distill/distill_gguf_mtp.py) — GGUF multi-token prediction · drive path
+- [distill_qwen.py](weights/pipeline/01_distill/distill_qwen.py) — Phase summary only
+- [holographic_cybernetic_engine.py](weights/pipeline/01_distill/holographic_cybernetic_engine.py) — 0.5B engine
+- [run_distill.py](weights/pipeline/01_distill/run_distill.py) — Indexed Qwen factors
+- [test_gguf_fast_distill.py](weights/pipeline/01_distill/test_gguf_fast_distill.py) — GGUF speed probe · drive path
+
+## MERA, DeepSeek and layer experiments · `weights/pipeline/02_wormhole`
+
+- [10_cavity_sieve.py](weights/pipeline/02_wormhole/10_cavity_sieve.py) — Mask sieve
+- [11_tuneable_wormhole.py](weights/pipeline/02_wormhole/11_tuneable_wormhole.py) — Factor tuning
+- [12_memory_hierarchy.py](weights/pipeline/02_wormhole/12_memory_hierarchy.py) — Memory hierarchy
+- [13_patch_model.py](weights/pipeline/02_wormhole/13_patch_model.py) — Local checkpoint patching
+- [14_self_contained.py](weights/pipeline/02_wormhole/14_self_contained.py) — Self-contained builder
+- [15_temporal_calibration.py](weights/pipeline/02_wormhole/15_temporal_calibration.py) — Teacher calibration
+- [16_auto_tune.py](weights/pipeline/02_wormhole/16_auto_tune.py) — Correction tape codec
+- [17_pan_temporal_wormhole.py](weights/pipeline/02_wormhole/17_pan_temporal_wormhole.py) — Cross-time experiment
+- [18_swarm_tape_comm.py](weights/pipeline/02_wormhole/18_swarm_tape_comm.py) — Swarm tape
+- [19_er_epr_verify.py](weights/pipeline/02_wormhole/19_er_epr_verify.py) — ER/EPR probe
+- [1_cross_layer_mera.py](weights/pipeline/02_wormhole/1_cross_layer_mera.py) — Cross-layer prototype
+- [20_tuneable_holo_model.py](weights/pipeline/02_wormhole/20_tuneable_holo_model.py) — Independent teacher fit
+- [21_goe_validate.py](weights/pipeline/02_wormhole/21_goe_validate.py) — GOE diagnostic
+- [22_living_formula_predict.py](weights/pipeline/02_wormhole/22_living_formula_predict.py) — Quality predictor
+- [23_wormhole_cassette_bridge.py](weights/pipeline/02_wormhole/23_wormhole_cassette_bridge.py) — Cassette integration
+- [24_wormhole_alignment_key.py](weights/pipeline/02_wormhole/24_wormhole_alignment_key.py) — Alignment bridge
+- [25_gguf_patcher.py](weights/pipeline/02_wormhole/25_gguf_patcher.py) — GGUF patcher · drive path
+- [2_subspace_overlap.py](weights/pipeline/02_wormhole/2_subspace_overlap.py) — Subspace overlap
+- [3_phase_differential.py](weights/pipeline/02_wormhole/3_phase_differential.py) — Phase difference
+- [4_wormhole_compress.py](weights/pipeline/02_wormhole/4_wormhole_compress.py) — Wormhole experiment
+- [5_wormhole_compressor.py](weights/pipeline/02_wormhole/5_wormhole_compressor.py) — Layer compressor
+- [6_wormhole_decoder.py](weights/pipeline/02_wormhole/6_wormhole_decoder.py) — Layer decoder
+- [7_modular_compress.py](weights/pipeline/02_wormhole/7_modular_compress.py) — Module compressor
+- [8_modular_decoder.py](weights/pipeline/02_wormhole/8_modular_decoder.py) — Module decoder
+- [9_catalytic_graph_loader.py](weights/pipeline/02_wormhole/9_catalytic_graph_loader.py) — Graph loader
+- [PUSHED_REPORT_AUTOTUNE.md](weights/pipeline/02_wormhole/PUSHED_REPORT_AUTOTUNE.md) — Autotune results
+- [REPORT.md](weights/pipeline/02_wormhole/REPORT.md) — Earlier wormhole results
+- [_catalytic_offload.py](weights/pipeline/02_wormhole/_catalytic_offload.py) — Offload engine
+- [_check_svh.py](weights/pipeline/02_wormhole/_check_svh.py) — Shared factor checks
+- [_debug_mtp.py](weights/pipeline/02_wormhole/_debug_mtp.py) — MTP inspection
+- [_deepseek_weights.py](weights/pipeline/02_wormhole/_deepseek_weights.py) — Shared DeepSeek tensor I/O
+- [_ds_integrated.py](weights/pipeline/02_wormhole/_ds_integrated.py) — Expert-zero cavity
+- [_ds_wormhole.py](weights/pipeline/02_wormhole/_ds_wormhole.py) — Expert-zero rotations
+- [_extract_aux.py](weights/pipeline/02_wormhole/_extract_aux.py) — Auxiliary extraction owner
+- [_infinity_engine.py](weights/pipeline/02_wormhole/_infinity_engine.py) — Selective expert loading
+- [_k_sweep.py](weights/pipeline/02_wormhole/_k_sweep.py) — DeepSeek rank sweep · drive path
+- [_paths.py](weights/pipeline/02_wormhole/_paths.py) — Model path resolution
+- [_pre_extract_ffn.py](weights/pipeline/02_wormhole/_pre_extract_ffn.py) — Shared FFN extraction owner
+- [_r_diag.py](weights/pipeline/02_wormhole/_r_diag.py) — Rotation diagnostics
+- [_residual_correct.py](weights/pipeline/02_wormhole/_residual_correct.py) — Expert residual owner
+- [_shard_experts.py](weights/pipeline/02_wormhole/_shard_experts.py) — Expert shard builder
+- [_tape_engine.py](weights/pipeline/02_wormhole/_tape_engine.py) — Tape engine
+- [_test_keys.py](weights/pipeline/02_wormhole/_test_keys.py) — Key inspection
+- [_unified.py](weights/pipeline/02_wormhole/_unified.py) — Unified engine
+- [_verify_fidelity.py](weights/pipeline/02_wormhole/_verify_fidelity.py) — Reconstruction fidelity
+- [_wormhole_loader.py](weights/pipeline/02_wormhole/_wormhole_loader.py) — Numbered MERA reader
+- [_wormhole_v2_patcher.py](weights/pipeline/02_wormhole/_wormhole_v2_patcher.py) — V2 patcher
+- [run_wormhole.py](weights/pipeline/02_wormhole/run_wormhole.py) — Packed wormhole_v1 writer, no paired reader found
+
+## Projection and adapter experiments · `weights/pipeline/03_adapter`
+
+- [README.md](weights/pipeline/03_adapter/README.md) — Current Eigen commands
+- [REPORT.md](weights/pipeline/03_adapter/REPORT.md) — Adapter report
+- [REPORT_DIAGNOSTICS.md](weights/pipeline/03_adapter/REPORT_DIAGNOSTICS.md) — Diagnostics report
+- [TRAIN_REPORT.md](weights/pipeline/03_adapter/TRAIN_REPORT.md) — Training report
+- [activation_compress.py](weights/pipeline/03_adapter/activation_compress.py) — Activation profiling
+- [complex_gpt2_compress.py](weights/pipeline/03_adapter/complex_gpt2_compress.py) — GPT-2 phase experiment
+- [compress_and_finetune.py](weights/pipeline/03_adapter/compress_and_finetune.py) — Checkpoint preparation and optional LoRA
+- [compressed_inference.py](weights/pipeline/03_adapter/compressed_inference.py) — Projection wrapper
+- [eigen_attention.py](weights/pipeline/03_adapter/eigen_attention.py) — Attention in projected coordinates
+- [eigen_gpt2.py](weights/pipeline/03_adapter/eigen_gpt2.py) — Projected GPT-2
+- [flat_llm_adapter.py](weights/pipeline/03_adapter/flat_llm_adapter.py) — Shared Gemma adapter dependency
+- [gemma_complex_sweep.py](weights/pipeline/03_adapter/gemma_complex_sweep.py) — Gemma query sweep
+- [gguf_backend.py](weights/pipeline/03_adapter/gguf_backend.py) — GGUF backend · drive path
+- [run_eigen.py](weights/pipeline/03_adapter/run_eigen.py) — Eigen model archive CLI
+- [spectral_compress.py](weights/pipeline/03_adapter/spectral_compress.py) — Spectral compressor
+- [spectral_llm.py](weights/pipeline/03_adapter/spectral_llm.py) — Spectral model wrapper
+- [task3_diagnostics.py](weights/pipeline/03_adapter/task3_diagnostics.py) — Task 3 diagnostics
+- [train_adapter.py](weights/pipeline/03_adapter/train_adapter.py) — Adapter training
+
+## Inference, calibration and controls · `weights/pipeline/04_inference`
+
+- [b4_k_curve.py](weights/pipeline/04_inference/b4_k_curve.py) — MLP rank curve
+- [b4c_sieve.py](weights/pipeline/04_inference/b4c_sieve.py) — Cavity sieve
+- [b4c_sieve_checks.py](weights/pipeline/04_inference/b4c_sieve_checks.py) — Sieve controls
+- [b5_coupled_modes.py](weights/pipeline/04_inference/b5_coupled_modes.py) — Coupled modes
+- [b6_si_source.py](weights/pipeline/04_inference/b6_si_source.py) — Exact source probe
+- [b7_complex_fold.py](weights/pipeline/04_inference/b7_complex_fold.py) — Complex fold
+- [b7_purify.py](weights/pipeline/04_inference/b7_purify.py) — Factorial controls
+- [b7_refcheck.py](weights/pipeline/04_inference/b7_refcheck.py) — Reference comparison
+- [b8_frame.py](weights/pipeline/04_inference/b8_frame.py) — Framed control
+- [b8_freshness.py](weights/pipeline/04_inference/b8_freshness.py) — Freshness stages
+- [b8_freshness2.py](weights/pipeline/04_inference/b8_freshness2.py) — Oracle rerun
+- [b8_freshness3.py](weights/pipeline/04_inference/b8_freshness3.py) — Gauge alignment
+- [b8_freshness4.py](weights/pipeline/04_inference/b8_freshness4.py) — Corrected random-phase control
+- [b8_transport.py](weights/pipeline/04_inference/b8_transport.py) — Wilson transport
+- [b8min_transport.py](weights/pipeline/04_inference/b8min_transport.py) — SU(2) transport
+- [eval_corrected.py](weights/pipeline/04_inference/eval_corrected.py) — Corrected evaluation
+- [moe1_geometry.py](weights/pipeline/04_inference/moe1_geometry.py) — Expert geometry
+- [moe2_anomaly_audit.py](weights/pipeline/04_inference/moe2_anomaly_audit.py) — Layer-zero anomaly
+- [moe3_bf16_compare.py](weights/pipeline/04_inference/moe3_bf16_compare.py) — BF16 comparison
+- [moe4_expert_axis.py](weights/pipeline/04_inference/moe4_expert_axis.py) — Expert-axis rank
+- [moe5_replay_validate.py](weights/pipeline/04_inference/moe5_replay_validate.py) — Initial replay
+- [moe6_replay_fixed.py](weights/pipeline/04_inference/moe6_replay_fixed.py) — Corrected replay
+- [moe7_kcurve.py](weights/pipeline/04_inference/moe7_kcurve.py) — Routed rank curve
+- [moe8_audit.py](weights/pipeline/04_inference/moe8_audit.py) — Endpoint integrity
+- [qwen35_gen.py](weights/pipeline/04_inference/qwen35_gen.py) — Qwen generation
+- [qwen35_holo_engine.py](weights/pipeline/04_inference/qwen35_holo_engine.py) — Flat v1 Qwen engine
+- [qwen35_phase_engine.py](weights/pipeline/04_inference/qwen35_phase_engine.py) — Phase engine
+- [run_calibrate.py](weights/pipeline/04_inference/run_calibrate.py) — Analytic calibration
+- [run_calibrate2.py](weights/pipeline/04_inference/run_calibrate2.py) — Activation-aware calibration
+
+## Gemma validation · `weights/pipeline/05_validate/gemma`
+
+- [FINAL_REPORT.md](weights/pipeline/05_validate/gemma/FINAL_REPORT.md) — Study results
+- [GAMMA_REPORT.md](weights/pipeline/05_validate/gemma/GAMMA_REPORT.md) — Gamma measurements
+- [calibrate_gemma.py](weights/pipeline/05_validate/gemma/calibrate_gemma.py) — Calibration
+- [step3_validate.py](weights/pipeline/05_validate/gemma/step3_validate.py) — Step 3 validation
+
+## Phase probes · `weights/pipeline/05_validate/phase`
+
+- [PHASE_REPORT.md](weights/pipeline/05_validate/phase/PHASE_REPORT.md) — Phase report
+- [task1_plv.py](weights/pipeline/05_validate/phase/task1_plv.py) — Locking value
+- [task2_dispersion.py](weights/pipeline/05_validate/phase/task2_dispersion.py) — Dispersion
+- [tasks_345.py](weights/pipeline/05_validate/phase/tasks_345.py) — Tasks 3–5
+
+## Historical spectral reports · `weights/pipeline/05_validate/results`
+
+- [REPORT_COMPRESSION_BARRIER.md](weights/pipeline/05_validate/results/REPORT_COMPRESSION_BARRIER.md) — Compression limit
+- [REPORT_SPECTRAL_COMPRESSION.md](weights/pipeline/05_validate/results/REPORT_SPECTRAL_COMPRESSION.md) — Spectral compression
+
+## Rank sweeps · `weights/pipeline/05_validate/sweeps`
+
+- [sweep.py](weights/pipeline/05_validate/sweeps/sweep.py) — Sweep driver

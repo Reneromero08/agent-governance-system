@@ -1,19 +1,49 @@
-# `.holo` Format — Canonical Geometric Memory Reference
+# HOLO history and evidence
 
 ## Start here
+
+Use the [HOLO guide](README.md) for current commands. Several readers share
+the `.holo` suffix. Identify the producer and the fields before choosing a loader.
 
 | Goal | Implementation | Verification |
 | --- | --- | --- |
 | Inspect image spectra and choose a rank | [Image codec](compression/image/holo_core.py) | [Rank recovery and rate sensitivity](compression/image/test_holo_math.py) |
+| Read patch coefficients or sparse Fourier modes | [Image formats](compression/image/README.md) | [Topology signature and sampling](compression/docs/CATCAS_TOPOLOGY_HOLO_IMAGE_REPORT.md) |
 | Summarize Qwen attention spectra | [Phase grating distiller](weights/pipeline/01_distill/distill_qwen.py) | [Synthetic shards](tests/test_distill_qwen.py) |
 | Reconstruct and generate from an Eigen Buddy archive | [Model adapter](weights/pipeline/03_adapter/README.md) | [Offline generation and checkpoint tests](tests/test_eigen_adapter.py) |
 | Inspect layer factors, rotations and residuals | [Wormhole loader](weights/pipeline/02_wormhole/_wormhole_loader.py) | [Reconstruction tests](tests/test_wormhole_reconstruction.py) |
+| Compare next-token predictions | [Inference benchmark](analysis/bench_compare.py) | [Qwen2.5-0.5B rank-128 results](analysis/qwen_05b_rank128.json) |
 
 The [weights guide](weights/README.md) distinguishes these formats and points to
 the external inputs. The [Eigen Buddy report](../eigen_buddy/FINAL_REPORT.md)
 links the shared projection code and the original research.
 
+## Dated evidence
+
+The experiments answer different questions. File size measures storage.
+Reconstructing a basis is one step toward recovering a weight matrix. To
+check the whole model, compare its predictions on the same held-out inputs.
+Dates below come from the linked records unless marked as Git dates.
+
+| Date | What the evidence supports |
+| --- | --- |
+| 2026-01-10 | [Image vector quantization](compression/image/results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md) produced 72 KB at 29.3 dB PSNR or 134 KB at 30.2 dB on one 2,165 KB JPEG. The 30× and 16× ratios compare bytes. The study did not match JPEG quality. |
+| 2026-05-16 to 2026-05-18 | [GPT-2 projections](compression/docs/FINAL_REPORT.md#3-line-1-llm-spectral-compression) reduced 768 coordinates to 9 and produced poor text. [Adapter sweeps](compression/llm_spectral/sweeps/SWEEP_REPORT.md) measured attention cosine and [feedback runs](compression/llm_spectral/auto_feedback/IMPL_REPORT.md) measured perplexity. The 85× width ratio establishes neither whole-model savings nor preserved generation quality. |
+| 2026-05-20 | The [math tests](compression/docs/HOLO_MATH_TEST_REPORT.md) recovered rank 4 on synthetic data. On another fixed spectrum the preferred rank fell from 6 to 2 to 1 as storage cost rose. Effective dimension describes the spectrum. Rank selection also depends on the policy. |
+| 2026-05-23 | The [DeepSeek engine report](docs/ENGINE_REPORT.md) recorded a 43-layer pass with shared feed-forward weights. Routed experts were missing. Token diversity and pass timing alone leave language quality open. |
+| 2026-05-28 (Git `65deecbf`) | The [topology experiment](compression/docs/CATCAS_TOPOLOGY_HOLO_IMAGE_REPORT.md) stored sparse complex Fourier modes. Its 10.6× at 65,536 modes compares against raw RGB. Its baseline differs from the JPEG study. |
+| 2026-08-03 | The [Qwen 27B log](weights/docs/LAB_HISTORY.md) distinguishes [rotation scores](weights/pipeline/02_wormhole/REPORT.md) of 0.84–0.89 on selected left singular vectors from 0.34–0.57 cosine on reconstructed weights at rank 256. The 64-layer test missed the top token. |
+| 2026-08-04 to 2026-08-05 | In the [same log](weights/docs/LAB_HISTORY.md), the corrected B8 phase experiment showed no consistent advantage over controls. A separate routed-expert audit on a Q8 Qwen checkpoint found 0.731 output cosine at rank 128 across 848 clean samples. |
+| 2026-12-12 | [Qwen2.5-0.5B on CPU](analysis/qwen_05b_rank128.json) scored 192/494 next tokens correct on the extended set. The rank-128 `compressed`, `autotuned` and `mtp` variants each scored 0/494. Better scores on isolated projections did not carry through the full model. |
+| 2026-12-13 (Git `ebfc962e`) | A [tiny GPT-2 round trip](tests/test_eigen_adapter.py) checks generation after dense reconstruction. The [Qwen shard test](tests/test_distill_qwen.py) checks a separate phase summary that omits the factors needed for generation. |
+
 ## Format history
+
+The following essay records the design as of its first Git appearance
+(`8d03b97a`, 2026-06-17). Its proposed schemas, research directives and
+status lists belong to that period. For the subsequent CAT_CAS implementation
+see the [L4B schema](../../CAT_CAS/primitives/p03_holo_runtime/holo_runtime/HOLO_SCHEMA.md).
+Its claims cover software architecture. Physical restoration remains unproven.
 
 **Status:** Draft canonical synthesis
 **Version:** v0.5 conceptual / v0.4.x implementation lineage
@@ -149,17 +179,14 @@ orientation label
 
 ---
 
-# 2. The Four Generations of `.holo`
+# 2. Generations of `.holo`
 
 The repository currently contains multiple `.holo` meanings, but these are best understood as **generations**, not separate unrelated schemas.
 
 ## Generation 1 — TINY_COMPRESS `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/DEPRECATED/TINY_COMPRESS/holographic-image/
-```
+See the [patch renderer](compression/image/holo.py) and the
+[later sparse Fourier codec](compression/image/catcas_holo_image.py).
 
 **Core object:**
 
@@ -225,12 +252,8 @@ It is geometric memory.
 
 ## Generation 2 — HOLO Neural Model `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/LAB/HOLO/
-THOUGHT/LAB/EIGEN_BUDDY/cybernetic_truth/
-```
+See the [inference pipeline](pipeline/05_inference/), [weights](weights/README.md)
+and [Eigen Buddy experiments](../eigen_buddy/cybernetic_truth/).
 
 **Core objects:**
 
@@ -302,13 +325,8 @@ The stored object is the geometry.
 
 ## Generation 3 — Phase Cavity / Wormhole `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/LAB/HOLO/pipeline/02_cavity/
-THOUGHT/LAB/HOLO/pipeline/03_wormhole/
-CAPABILITY/SKILLS/agents/catalytic-wormhole/
-```
+See the [cavity experiments](pipeline/02_cavity/), [correction experiments](pipeline/03_wormhole/)
+and [rotation and reconstruction code](weights/pipeline/02_wormhole/).
 
 **Core objects:**
 
@@ -384,12 +402,8 @@ memory = stored object
 
 ## Generation 4 — CAT_CAS Non-Collapse `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/
-50_6_fixed_point_substrate/14_noncollapse_frontier/
-```
+See the [legacy L4A record](../../CAT_CAS/primitives/p03_holo_runtime/holo_runtime/LEGACY_L4A_RECORD.md)
+and the [L4B orbit state](../../CAT_CAS/active/small_wall_phase6/frontier_core/l4b_orbitstate/orbit_state.h).
 
 **Core objects:**
 
@@ -718,7 +732,7 @@ result
 
 ---
 
-# 6. Current `.holo` Implementations
+# 6. Implementations in the original survey
 
 The repository currently contains several `.holo` containers. They are technically different, but philosophically linked.
 
@@ -779,18 +793,14 @@ image = projection from patch-basis coordinates
 **Status:**
 
 ```text
-Deprecated as active code, but canonical as origin.
+The patch renderer survives in compression/image/holo.py.
 ```
 
 ---
 
 ## 6.2 HoloCore Generic Framework
 
-**Path family:**
-
-```text
-THOUGHT/DEPRECATED/TINY_COMPRESS/holographic-image/holo_core.py
-```
+See [holo_core.py](compression/image/holo_core.py).
 
 **Primary conceptual objects:**
 
@@ -831,14 +841,14 @@ domain-neutral geometric compression framework
 
 ```text
 - Mathematical framework rather than active runtime standard.
-- Superseded by HOLO pipeline.
+- Separate from the neural weight pipeline.
 - Still framed around compression/reconstruction more than catalysis/non-collapse.
 ```
 
 **Status:**
 
 ```text
-Deprecated, but conceptually important.
+The projection and rate functions are exercised by compression/image/test_holo_math.py.
 ```
 
 ---
@@ -987,11 +997,7 @@ Active implementation lineage.
 
 ## 6.5 Fractal Phase Cavity `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/LAB/HOLO/pipeline/02_cavity/
-```
+See [pipeline/02_cavity](pipeline/02_cavity/).
 
 **Core operations:**
 
@@ -1056,12 +1062,8 @@ Active lineage; conceptually important.
 
 ## 6.6 Wormhole / Rotation Chain `.holo`
 
-**Path family:**
-
-```text
-THOUGHT/LAB/HOLO/pipeline/03_wormhole/
-CAPABILITY/SKILLS/agents/catalytic-wormhole/
-```
+See the [rotation loader](weights/pipeline/02_wormhole/_wormhole_loader.py)
+and [MTP corrections](pipeline/03_wormhole/mtp_correction.py).
 
 **Core operations:**
 
@@ -2263,7 +2265,10 @@ Software geometry alone is not quantum proof.
 
 ---
 
-# 23. Current Status
+# 23. Status at the time of the original survey
+
+Several proposed objects now appear in the [CAT_CAS geometry implementation](../../CAT_CAS/primitives/p03_holo_runtime/holo_runtime/holo_geometry.h).
+The lists below preserve the earlier research questions.
 
 ## Implemented strongly
 
@@ -2312,7 +2317,7 @@ Software geometry alone is not quantum proof.
 
 ---
 
-# 24. Recommended Canonical Repo Organization
+# 24. Original proposal for organizing the repository
 
 A clean future organization would separate:
 
@@ -2512,12 +2517,12 @@ Frontier claim only.
 
 | Generation     | Path                                         | Core Primitive                   | What Worked                 | What Was Missing               |
 | -------------- | -------------------------------------------- | -------------------------------- | --------------------------- | ------------------------------ |
-| TINY_COMPRESS  | `DEPRECATED/TINY_COMPRESS/holographic-image` | coefficients + basis             | true geometric rendering    | no non-collapse / catalysis    |
-| HoloCore       | `holo_core.py`                               | spectrum/projection/verification | generic abstraction         | deprecated, not runtime core   |
-| HOLO v1        | `LAB/HOLO`                                   | U + SVh                          | model operator geometry     | partial materialization        |
-| HOLO v2        | `load_holo_v2.py`                            | shared SVh + U refs              | basis dedup                 | not non-collapse               |
+| TINY_COMPRESS  | [Patch codec](compression/image/holo.py) | coefficients + basis | regional rendering | no non-collapse / catalysis |
+| HoloCore       | [Projection math](compression/image/holo_core.py) | spectrum/projection/verification | generic abstraction | separate from model runtime |
+| HOLO v1        | [Distillers](weights/pipeline/01_distill/) | U + SVh | model operator geometry | partial materialization |
+| HOLO v2        | [v2 loader](weights/lib/load_holo_v2.py) | shared SVh + U refs | basis dedup | no non-collapse contract |
 | Fractal Cavity | `pipeline/02_cavity`                         | sieved modes                     | mode geometry               | heuristic                      |
-| Wormhole       | `pipeline/03_wormhole`                       | rotation chain                   | relational path compression | claims need careful validation |
+| Wormhole       | [Reconstruction](weights/pipeline/02_wormhole/) | rotation chain | relational path compression | claims need careful validation |
 | CAT_CAS L4A    | `holo_runtime`                               | process record                   | doctrine / forbidden fields | too record-like                |
 | CAT_CAS L4B    | `l4b_orbitstate`                             | unresolved OrbitState            | non-collapse primitive      | too thin geometrically         |
 | L4B.1 target   | future                                       | HoloGeometry                     | intended synthesis          | not built yet                  |

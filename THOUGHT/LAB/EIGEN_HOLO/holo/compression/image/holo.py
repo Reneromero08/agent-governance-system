@@ -37,7 +37,7 @@ class HolographicImage:
     """
     Image stored as coefficients + basis.
     Renders pixels on-demand through matrix multiplication.
-    The full image NEVER exists in memory.
+    A full render allocates the complete image.
     """
 
     def __init__(self, coefficients, basis, mean, patch_size, image_shape):
@@ -170,28 +170,30 @@ class HolographicImage:
         return np.array(upscaled)
 
     def save(self, path):
-        """Save to .holo format using numpy."""
-        np.savez_compressed(
-            path,
-            coefficients=self.coefficients.astype(np.float16),
-            basis=self.basis.astype(np.float16),
-            mean=self.mean.astype(np.float16),
-            patch_size=self.patch_size,
-            image_shape=np.array(self.image_shape),
-            k=self.k
-        )
+        """Write a new PCA archive at the exact path, including a bare .holo suffix."""
+        # A filename argument makes NumPy append .npz and breaks stat and render.
+        with Path(path).open("xb") as stream:
+            np.savez_compressed(
+                stream,
+                coefficients=self.coefficients.astype(np.float16),
+                basis=self.basis.astype(np.float16),
+                mean=self.mean.astype(np.float16),
+                patch_size=self.patch_size,
+                image_shape=np.array(self.image_shape),
+                k=self.k
+            )
 
     @classmethod
     def load(cls, path):
         """Load from .holo format using numpy (safe, no pickle)."""
-        data = np.load(path, allow_pickle=False)
-        return cls(
-            data['coefficients'].astype(np.float32),
-            data['basis'].astype(np.float32),
-            data['mean'].astype(np.float32),
-            int(data['patch_size']),
-            tuple(data['image_shape'])
-        )
+        with np.load(path, allow_pickle=False) as data:
+            return cls(
+                data['coefficients'].astype(np.float32),
+                data['basis'].astype(np.float32),
+                data['mean'].astype(np.float32),
+                int(data['patch_size']),
+                tuple(data['image_shape'])
+            )
 
     @classmethod
     def from_image(cls, img_array, k=20, patch_size=8):
@@ -590,7 +592,7 @@ def main():
     # Compress
     comp = subparsers.add_parser('compress', help='Compress image to .holo')
     comp.add_argument('input', help='Input image file')
-    comp.add_argument('-o', '--output', help='Output .holo file')
+    comp.add_argument('-o', '--output', help='New PCA archive path (.holo or .holo.npz)')
     comp.add_argument('-k', type=int, default=20, help='Number of dimensions (default: 20)')
     comp.add_argument('--patch-size', type=int, default=8, help='Patch size (default: 8)')
 

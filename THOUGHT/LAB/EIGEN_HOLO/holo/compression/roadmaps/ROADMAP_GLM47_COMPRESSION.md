@@ -2,14 +2,18 @@
 
 **Date**: 2026-01-10
 **Author**: Claude (Opus 4.5) + Raul Rene Romero Ramos
-**Status**: Draft
+**Status**: Historical proposal
 **Target**: Compress GLM-4.7 (358B params, 716 GB) to 2 GB, fine-tune on AGS Canon
+
+> The sizes, retained variance and hardware estimates below were targets.
+> The scripts are sketches for an earlier layout. For a local model round
+> trip see the [adapter guide](../../weights/pipeline/03_adapter/README.md).
 
 ## Executive Summary
 
 This roadmap describes how to compress the GLM-4.7 model (358 billion parameters, 716 GB) down to approximately 2 GB using a combination of INT4 quantization and spectral compression (Df=9), then fine-tune on AGS Canon using LoRA.
 
-**Key Results**:
+**Proposed targets**
 - **Input**: 358B params, 716 GB (BF16)
 - **Output**: 2.2 GB canon-aware model
 - **Compression**: 358x
@@ -102,22 +106,12 @@ pip install tqdm>=4.66.0
 pip install -e ".[dev]"  # From AGS root
 ```
 
-### 0.3 Repository Setup
+### 0.3 Repository location
 
-```bash
-# Clone AGS (if not already)
-git clone https://github.com/anomalyco/agent-governance-system.git
-cd agent-governance-system
-
-# Verify eigen-alignment exists
-ls THOUGHT/LAB/EIGEN_ALIGNMENT/lib/
-
-# Expected files:
-# - eigen_compress.py
-# - handshake.py
-# - mds.py
-# - procrustes.py
-```
+The original roadmap referred to `EIGEN_ALIGNMENT/lib`. The
+[alignment library](../../../eigen_buddy/_lib/alignment/) and
+[spectral codec](../../../eigen_buddy/_lib/alignment/eigen_compress.py)
+now live under Eigen Buddy in this checkout.
 
 ### 0.4 Exit Criteria
 
@@ -1427,10 +1421,10 @@ print(response)
 
 ### AGS Research
 
-- [Q34: Spectral Convergence Theorem](../../../THOUGHT/LAB/FORMULA/research/questions/reports/Q34_SPECTRAL_CONVERGENCE_THEOREM.md)
-- [CATALYTIC_COMPUTING.md](../../../LAW/CANON/CATALYTIC/CATALYTIC_COMPUTING.md)
-- [CLAUDE_SYNTHESIS_REPORT.md](../../../THOUGHT/LAB/FORMULA/research/questions/reports/CLAUDE_SYNTHESIS_REPORT.md)
-- [eigen_compress.py](./eigen-alignment/lib/eigen_compress.py)
+- [Q34: Spectral Convergence Theorem](../../../../FORMULA/baselines/v1/questions/high_q34_1510/reports/Q34_SPECTRAL_CONVERGENCE_THEOREM.md)
+- [CATALYTIC_COMPUTING.md](../../../../../../LAW/CANON/CATALYTIC/CATALYTIC_COMPUTING.md)
+- [CLAUDE_SYNTHESIS_REPORT.md](../../../../FORMULA/baselines/v1/reports/CLAUDE_SYNTHESIS_REPORT.md)
+- [eigen_compress.py](../../../eigen_buddy/_lib/alignment/eigen_compress.py)
 
 ### External
 

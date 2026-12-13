@@ -1,9 +1,15 @@
 # CAT_CAS -> Holographic Brain: Integration Dossier
 
+> This proposal first appeared in Git on 2026-05-22 (`f01e0768`).
+> The snippets illustrate ideas for transferring periodic-signal methods
+> to neural weights. See the [cavity experiments](../pipeline/02_cavity/)
+> and [later model tests](../HOLO_HISTORY.md#dated-evidence) for evidence.
+
 ## What transfers from Subphases 20-21
 
 ### 1. Phase Cavity (The Core Transfer)
-**File**: `THOUGHT/LAB/CAT_CAS/3_physics_complexity/21_holographic_elliptic_sieve/3_recursive_rho.py` (function `phase_cavity_recursive`)
+The [source experiment](../../../CAT_CAS/3_physics_complexity/21_holographic_elliptic_sieve/3_recursive_rho.py)
+defines `phase_cavity_recursive(a, p)`. The signal interface below is pseudocode.
 
 **What it does**: Takes a signal and its maximum possible period (ring size), sieves out harmonics that aren't physically required to produce the observed periodicity. Only keeps the irreducible fundamental gears.
 
@@ -25,23 +31,24 @@ def phase_cavity_recursive(signal, ring_size):
     return required
 ```
 
-**Why it matters for 4.5**: Current approach trains Phase Adapters (50+ steps, needs teacher model). Phase Cavity replaces training with a one-pass harmonic sieve — it identifies which eigenmodes are physically required for coherent attention routing WITHOUT backpropagation. No teacher model needed.
-
-**Integration point**: After `.holo` SVD compression of each attention layer's weight matrices, run the Phase Cavity on the compressed eigenbasis. It will identify which eigenmodes are signal and which are dispersion artifacts. Keep only the required ones.
+The original proposal would apply a one-pass harmonic sieve after SVD
+and compare the resulting projections to the trained adapters from 4.5.
+Whether the retained modes preserve attention routing remains open.
 
 ### 2. Moiré Decomposition (The Theory)
-**File**: `THOUGHT/LAB/CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_10_tiny_compress_phase/9_moire_decompose.py`
+See the [Moiré experiment](../../../CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_10_tiny_compress_phase/9_moire_decompose.py).
 
 **What it proved**: Complex periodic signals are Moiré patterns — the superposition of simpler, independent periodic modes. By Chinese Remainder Theorem, a signal on `Z_N` decomposes into independent signals on `Z_p` and `Z_q`.
 
 **Why it matters**: Attention weight matrices are Moiré patterns of independent frequency components. The `.holo` SVD extracts principal components, but the Moiré insight tells you WHY: the attention mechanism routes information through independent frequency channels. Understanding this means you can decompose attention into its fundamental modes rather than treating it as a black box.
 
 ### 3. D_pr Measurement (.holo Spectral Analysis)
-**File**: `THOUGHT/LAB/TINY_COMPRESS/holographic-image/holo_core.py`
+See the [projection module](../compression/image/holo_core.py).
 
 **What it does**: `analyze_spectrum(X)` measures the participation dimension `D_pr` — the effective number of independent dimensions in any observation matrix.
 
-**Why it matters**: Before compressing an attention layer, measure its `D_pr`. If `D_pr << ambient_dim`, the layer IS compressible. If `D_pr ≈ ambient_dim`, compression will cause phase dispersion. This is the diagnostic that tells you WHETHER to compress a layer, not just HOW.
+The threshold below was an experimental heuristic. Measure reconstruction
+error and held-out predictions before adopting a specific width.
 
 **Usage**:
 ```python
@@ -50,15 +57,18 @@ from holo_core import analyze_spectrum, choose_k
 spectrum = analyze_spectrum(X)
 if spectrum.participation_dimension < ambient_dim * 0.5:
     k = choose_k(spectrum, policy="participation")
-    # Safe to compress to k dimensions
+    # Candidate rank for evaluation
 else:
-    # This layer is intrinsically high-dimensional — keep intact
+    k = ambient_dim
 ```
 
 ### 4. Complex-Native Representation
 **Finding from 20.10.2**: Working in the complex plane (`S^1`) preserves phase topology. Flattening to real+imag (`R^2`) doubles apparent dimension and destroys phase structure.
 
-**Why it matters**: Attention weights should be treated as complex-valued (phase + magnitude), not as real vectors. The `.holo` engine already handles this if you feed it complex data. Don't separate real and imaginary components — use complex numbers directly.
+The proposal explored complex-valued weights. The current `holo_core.py`
+casts observations to real float64, so passing complex arrays discards the
+imaginary component. See the [topology codec](../compression/image/catcas_holo_image.py)
+for a separate complex-valued image implementation.
 
 ### 5. Catalytic Principle (Borrow, Compute, Restore)
 **From Subphase 20**: All computation should borrow the original data structure without destroying it. The weight matrix is the catalytic tape.
@@ -96,6 +106,8 @@ render() -> reconstructed attention with only essential frequencies
 Inference with phase-coherent, dispersion-free attention routing
 ```
 
-## Key Insight
+## Open question
 
-The Phase Cavity is the answer to 4.5's problem. The auto-feedback loop trains Phase Adapters to correct phase dispersion. The Phase Cavity does the same thing in a single pass — it identifies which frequency components the signal physically requires and discards the rest. No teacher model. No backpropagation. Just Fermat's theorem applied to the eigenbasis.
+Can a single pass through the phase cavity replace the adapters in
+[subphase 4.5](REPORT_4_5.md)? A direct comparison would need the same
+checkpoint, storage budget and held-out prompts for both techniques.

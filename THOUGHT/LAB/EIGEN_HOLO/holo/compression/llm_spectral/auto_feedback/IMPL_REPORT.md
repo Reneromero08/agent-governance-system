@@ -1,7 +1,7 @@
 # Phase 3.5: Auto-Feedback Adapter Training — Implementation Report
 
 **Date:** 2026-05-18
-**Status:** COMPLETE
+**Scope** — GPT-2 feedback training experiments
 **Agent:** deepseek-v4-pro@ags-mcp-server | session_id=72d9a54a | 2026-05-18
 
 ---
@@ -10,7 +10,12 @@
 
 Phase 3.5 closes the adapter training loop. The compressed GPT-2 generates text. If quality diverges from the uncompressed model, the adapter takes one gradient step to match the uncompressed attention patterns and output distribution. No supervised labels, no static dataset — the adapter learns from its own divergence.
 
-The result: at k=50 (15x KV cache compression), 10 passes of feedback training (400 gradient steps) reduce the PPL ratio from 12.8x to 2.6x (-80%). Self-perplexity — the model's confidence in its own output — drops from 300-6400 to 9-12 on 5/6 test prompts after just 3 passes, matching uncompressed GPT-2 quality.
+The [saved five-pass run](results/feedback_results_v2.json) at `k=50`
+reduced the perplexity ratio from 9.97 to 3.91 and raised attention cosine
+from 0.4319 to 0.4444. The original report below also describes a
+[ten-pass experiment](run_extended.py) with a different starting ratio.
+The 15× figure compares widths (768 / 50). Self-perplexity measures how
+predictable the model finds its own text. Repetition can also lower it.
 
 ---
 
@@ -18,7 +23,9 @@ The result: at k=50 (15x KV cache compression), 10 passes of feedback training (
 
 ### Files Created
 
-All under `THOUGHT/LAB/TINY_COMPRESS/llm-spectral/auto_feedback/`:
+The [training script](auto_feedback.py) and [results](results/) are here.
+The checkpoint listed below is external. The training script writes to
+the same `results/feedback_results_v2.json` path used by the saved run.
 
 | File | Lines | Purpose |
 |------|-------|---------|
@@ -141,13 +148,11 @@ The loss plateaus at ~3.2 after 300+ gradient steps. This is the convergence cei
 
 ## Conclusion
 
-The auto-feedback loop works. Three key findings:
-
-1. **The adapter learns from its own divergence.** Without supervised labels or static datasets, 60 gradient steps reduce self-PPL from 300-6400 to 9-12 — matching uncompressed quality on 5/6 prompts. The feedback signal (CE loss + attention MSE) is sufficient to teach the adapter what correct generation looks like.
-
-2. **k=50 is the sweet spot for GPT-2.** At 15x compression, PCA reconstruction preserves enough signal (cosine ~0.90) for the adapter to close the remaining gap. At k=9 (85x), PCA cosine 0.69 is too degraded for any adapter to recover. At k=50 with 10 passes, PPL ratio converges to 2.6x — the compressed model is within 2.6x of uncompressed quality.
-
-3. **Self-PPL is the strongest signal.** PPL ratio and attention cosine are proxy metrics. Self-perplexity — how confident the model is in its own output — directly measures generation quality. The adapter's most dramatic effect is eliminating the massive self-PPL spikes (3000+) that PCA-only models suffer from. The feedback loop teaches the model to generate text it actually believes in.
+The recorded runs reduced perplexity ratios at `k=50`. The ten-pass report
+still places perplexity at 2.6 times the reference on the same text.
+Self-perplexity improved on five of six prompts, with a whitespace failure on
+the sixth. Establishing comparable output quality would require held-out
+generation tests that also score correctness and repetition.
 
 ### Open Questions
 - The PPL floor of 2.6x at k=50: is this the irreducible PCA information loss, or can pre-training adapters push it below 2x?

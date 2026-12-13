@@ -1,4 +1,10 @@
-Decision: choose (c), a hybrid exact-shell model with rank-32 projection adapters trained end-to-end by teacher distillation.
+# Qwen 27B design proposal
+
+The original proposal has no date. It recommends an experiment. For measured
+results, check the [August 2026 run log](LAB_HISTORY.md) and
+[later comparisons](../../HOLO_HISTORY.md#dated-evidence).
+
+The proposed choice (c) combines an exact shell with rank-32 projection adapters trained end-to-end by teacher distillation.
 
 Do not call the current k=256 reconstruction “working.” A 0.4–0.55 matrix cosine repeated through 64 layers is structurally beyond zero-shot recovery. Short context does not solve this: a one-token decode still traverses all 64 damaged blocks.
 

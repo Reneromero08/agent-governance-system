@@ -1,102 +1,70 @@
-# Holographic Image Compression
+# HOLO image codecs
 
-**Status**: BREAKTHROUGH ACHIEVED -- 30x smaller than JPEG
+Pick the reader by the fields in the archive. The old TINY_COMPRESS reports
+use `.holo` for several different payloads.
 
-Applied the Df formula to images. Images are stored as coefficients + basis vectors -- the full image is NEVER materialized, but rendered through mathematical projection on demand.
+| Format | Reader and fields | What `k` controls |
+| --- | --- | --- |
+| Patch PCA | [HolographicImage](holo.py) reads `coefficients`, `basis`, `mean`, patch size and image shape. | Basis vectors per patch. The default is 20. |
+| CAT_CAS topology | [CatCasHoloImage](catcas_holo_image.py) checks `CAT_CAS_TOPO_IMAGE_HOLO_V2` in `meta` and reads `mode_y`, `mode_x`, `coeffs` and `energy`. | Number of Fourier modes across the image. The default is 4,096. |
+| Vector quantization (VQ) | [RAVQCompressor](../extensions/01_ravq_holonet/ravq_holonet.py) has separate flat and hierarchical readers for labels and codebooks. | `k_pca` sets the projection width. The cluster counts set the codebook sizes. |
 
-`.holo` means dimensional Shannon compression: measure the information spectrum,
-choose the active dimensions, store coordinates in those dimensions, then render
-back into pixels. It is not symbolic recall or content-addressed lookup.
+## Compress and inspect
 
-## Key Results
+From `THOUGHT/LAB`, set `IMAGE` to an existing image and `OUT` to a fresh
+directory in managed Scratch. Both scripts need NumPy and Pillow. Use new
+filenames for each run. The patch example keeps 20 components and renders
+only the first 10.
 
-| Method | Size | vs JPEG | Quality |
-|--------|------|---------|---------|
-| VQ 256 clusters | 72 KB | 30x smaller | 29.3 dB |
-| VQ 1024 clusters | 134 KB | 16x smaller | 30.2 dB |
-| Patch PCA (k=Df) | 994 KB | 2.2x smaller | 30.8 dB |
-| Original JPEG | 2165 KB | reference | reference |
-
-Test image: 2944x2208 photo
-
-## Files
-
-### Main tool
-
-| File | What it does |
-|------|-------------|
-| `holo.py` | Command-line tool for .holo format. Compress, view, focus, zoom, render, super-resolution |
-| `holo_core.py` | Domain-neutral .holo primitives: spectrum, effective dimensions, projection, render, verify |
-
-### Vector quantization (breakthrough line)
-
-| File | What it does |
-|------|-------------|
-| `vector_quant/projector.py` | HolographicProjector - learn basis from representative data, render from addresses |
-| `vector_quant/text_projector.py` | Learn projector from sentence embeddings (384D -> kD) |
-| `vector_quant/text_compress.py` | Direct text byte compression via Df + SVD |
-| `vector_quant/text_compress_v2.py` | Text compression with VQ clustering (32 archetypes) |
-| `vector_quant/word_compress.py` | Word-level codebook compression (100x example) |
-| `vector_quant/manifold_text.py` | Sentence embedding compression (100x) |
-| `vector_quant/manifold_text_v2.py` | Universal basis: train on corpus, compress new sentences |
-
-### Quantum analogies (conceptual experiments)
-
-| File | What it does |
-|------|-------------|
-| `quantum_analogies/bloch_compress.py` | Encode data on generalized Bloch sphere as quantum amplitudes |
-| `quantum_analogies/qubit_compress.py` | Amplitude encoding experiments |
-
-### Results
-
-| Report | What it covers |
-|--------|---------------|
-| `results/REPORT_HOLOGRAPHIC_COMPRESSION.md` | Full derivation: Df -> LLM barrier -> image pivot -> .holo format |
-| `results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md` | **The breakthrough**: 30x smaller than JPEG via VQ |
-
-## Usage
-
-```bash
-# Compress image to holographic format
-python holo.py compress photo.jpg -k 30
-
-# View (renders through math, no decompression)
-python holo.py view photo.holo
-
-# Interactive focus! Slide between essence and detail
-python holo.py focus photo.holo
-
-# Zoom and pan (maintains quality at any zoom level)
-python holo.py zoom photo.holo
-
-# Super-resolution (same file, higher render resolution)
-python holo.py superres photo.holo output.png --scale 2
-
-# Progressive rendering (for animation/streaming)
-python holo.py progressive photo.holo frames/
-
-# Stats
-python holo.py info photo.holo
+```sh
+PY=../../.venv-linux/bin/python
+IMG=EIGEN_HOLO/holo/compression/image
+"$PY" -IB "$IMG/holo.py" compress "$IMAGE" -k 20 -o "$OUT/patch.holo.npz"
+"$PY" -IB "$IMG/holo.py" info "$OUT/patch.holo.npz"
+"$PY" -IB "$IMG/holo.py" render "$OUT/patch.holo.npz" "$OUT/preview.png" --render-k 10
+"$PY" -IB "$IMG/catcas_holo_image.py" compress "$IMAGE" -k 4096 -o "$OUT/image.topo.holo"
+"$PY" -IB "$IMG/catcas_holo_image.py" info "$OUT/image.topo.holo"
 ```
 
-## The Math
+The patch compressor accepts both `.holo` and `.holo.npz`, writes exactly
+the supplied name and refuses to overwrite an archive. The topology writer
+and PNG renderer can replace existing files.
 
-1. Extract 8x8 patches from image
-2. PCA on patches -> eigenvectors (basis)
-3. Project each patch to k dimensions (coefficients)
-4. Cluster similar patches into archetypes (VQ)
-5. Store: cluster index per patch + codebook + basis
+For patch PCA, choose dimensions divisible by the patch size (8 by default). The encoder
+skips incomplete right and bottom patches. `render_pixel` and `render_region`
+can reconstruct only the requested area. The `render` command allocates the
+full cropped raster. `superres` resizes that raster with Lanczos resampling.
 
-Rendering: `image = coefficients @ basis + mean`
+The [topology experiment](../docs/CATCAS_TOPOLOGY_HOLO_IMAGE_REPORT.md)
+places stored Fourier coefficients onto a new grid and applies an inverse FFT.
+Larger grids sample the same stored modes. The [native viewer](holo_native_viewer.py)
+expects this topology payload.
 
-The image never exists until rendered. This is holographic storage.
+## Interpreting size and quality
 
-The generic `.holo` interface is:
+The [2026-01-10 VQ report](results/REPORT_VECTOR_QUANTIZATION_HOLOGRAPHY.md)
+compares a single 2,944 × 2,208 source JPEG to lossy reconstructions. Higher
+PSNR means lower pixel error against the reference.
 
-```text
-analyze_spectrum(X) -> spectrum, D_pr, D_shannon
-choose_k(spectrum, policy) -> k
-project(X, k) -> coordinates + basis + mean
-render(coordinates, basis, mean) -> X_hat
-verify(X, X_hat) -> distortion metrics
-```
+| Method | Reported size | Source bytes / output bytes | PSNR |
+| --- | ---: | ---: | ---: |
+| Source JPEG | 2,165 KB | 1× | Reference |
+| Patch PCA | 994 KB | 2.2× | 30.8 dB |
+| VQ with 1,024 clusters | 134 KB | 16× | 30.2 dB |
+| VQ with 256 clusters | 72 KB | 30× | 29.3 dB |
+
+A fair codec comparison would also encode JPEG at matching quality. The
+[May VQ benchmark](../extensions/01_ravq_holonet/REPORT.md) reports a
+different 256-cluster flat result of 85.6 KB at 29.51 dB. Keep the runs
+separate. Neither command above runs VQ.
+
+For new measurements, compare actual file sizes and report the reference
+image, crop, settings and error metric. The patch CLI's compression estimate
+compares float32 RGB to the three float16 arrays. The topology CLI uses
+raw 8-bit RGB as its baseline. Both differ from the JPEG comparison.
+
+## Related work
+
+- [Projection math](holo_core.py) and its [tests](test_holo_math.py) cover spectra, rank selection and reconstruction. The [test report](../docs/HOLO_MATH_TEST_REPORT.md) explains the synthetic controls.
+- [The original patch report](results/REPORT_HOLOGRAPHIC_COMPRESSION.md) records the pivot from GPT-2 to images.
+- [Shared projectors and text experiments](vector_quant/) and [quantum analogies](quantum_analogies/) explore other representations.

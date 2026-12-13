@@ -1,8 +1,10 @@
 # Roadmaps
 
-Planning documents for future TINY_COMPRESS work.
+These January 2026 proposals predate the [HOLO measurements](../../HOLO_HISTORY.md#dated-evidence).
+Their examples describe the proposed experiments. Use the [current guide](../../README.md)
+for available workflows.
 
 | File | Scope |
 |------|-------|
-| `TINY_COMPRESS_ROADMAP.md` | 5-phase plan (T.0-T.5): Train 10M-50M param RL model for symbolic compression |
-| `ROADMAP_GLM47_COMPRESSION.md` | Compress GLM-4.7 (358B) -> 2 GB canon-aware model via INT4 + spectral + LoRA |
+| [2026-01-02 · Symbolic compression](TINY_COMPRESS_ROADMAP.md) | Proposed reinforcement learning on a 10M–50M parameter model |
+| [2026-01-10 · GLM-4.7](ROADMAP_GLM47_COMPRESSION.md) | Target of 2 GB via INT4, spectral compression and LoRA. The target remains unverified. |

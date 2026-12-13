@@ -1,7 +1,11 @@
 # Changelog
 
-**Holographic Brain — Complete Changelog**
-All notable changes to this project will be documented in this file.
+**Holographic Brain, 2026-05-20 through 2026-05-23**
+
+This release log preserves the original paths, measurements and research
+claims. The [current guide](README.md) and [dated evidence](HOLO_HISTORY.md#dated-evidence)
+cover subsequent work. Timing and token diversity describe a shared-expert
+prototype. The physics language records interpretations of software experiments.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
@@ -497,7 +501,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## State Data
+## Prototype state on 2026-05-23
 
 ### Key Metrics Summary
 
@@ -519,7 +523,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Architecture Decisions
 
 1. **CSA MQA (not MLA):** DeepSeek V4 paper confirmed the correct architecture. Prior MLA engines deprecated.
-2. **$K=256$ cap:** Hard ceiling mandated. ($K=368$ identified as optimal but unused).
+2. **$K=256$ cap.** This experiment used a fixed rank limit even though the sweep favored $K=368$.
 3. **CavitatedHoloLinear:** Forward pass computed in eigenbasis, bypassing materialized weight space.
 4. **Shared FFN only:** Routed experts pending (gate weight unextracted).
 5. **Zero `E:` drive:** All local weights, yielding a self-contained engine.

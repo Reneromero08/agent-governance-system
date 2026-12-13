@@ -1,24 +1,21 @@
 # LLM-to-LLM Native Vector Communication: Analysis Report
 
 **Date:** 2026-01-17
-**Status:** VALIDATED - Same-arch 83%, Cross-arch 58% (asymmetric)
+**Scope** · Historical candidate retrieval with native hidden states
 **Models Tested:** Qwen2.5-0.5B, Qwen2.5-1.5B, GPT-2
 
 ---
 
 ## Executive Summary
 
-Native LLM-to-LLM vector communication **works at word level** (80-100%) but **fails at sentence level** (38-50%).
+The [normalized Qwen comparison](../tests/test_normalized_alignment.py)
+used six sentences with three distractors per sentence. The 83% result
+represents five correct matches. Qwen → GPT-2 scored 17–33%, while
+GPT-2 → Qwen scored 83%. The [directional sweep](../tests/test_cross_arch_k_sweep.py)
+varied k. The historical analysis below also includes earlier configurations.
+See the [comparison by experiment](../README.md) for the embedding bridge.
 
-**Root Cause:** We were aligning "mouths" (prediction heads) instead of "brains" (understanding layers).
-
-**The Fix:** Middle layer + Last token + L2 normalization.
-
-**Best Result:** 83% sentence accuracy (vs 33% for final layer).
-
----
-
-## NEW: Experimental Validation (2026-01-17)
+## Experimental Validation (2026-01-17)
 
 ### The Residual Stream Problem
 
@@ -80,7 +77,7 @@ After L2 normalization, both layers show similar alpha. The difference is **sema
 | **Total** | - | **50-58%** |
 
 **Key findings:**
-- Topology still universal (spectrum = 1.0000)
+- Sorted spectra produced rank correlation 1.0000
 - Asymmetric transfer (one direction works, other fails)
 - k doesn't help (tested k=8,16,24,32 - all same asymmetry)
 - Residual 20x higher than same-architecture (2.14 vs 0.11)
@@ -280,13 +277,13 @@ LLMs were **trained for next-token prediction**. Their internal representations 
 
 ## Key Findings
 
-### 1. Topology is Identical
+### 1. Ordered spectra
 
 ```
 Spectrum Correlation: 1.0000
 ```
 
-The eigenvalue spectrum of the distance matrix is identical across LLMs. This confirms the "universal semantic topology" hypothesis - all models learn the same fundamental structure.
+Spearman correlation compares the order of eigenvalues. Sorting both lists makes this score automatic in the absence of ties. See the [ESAP controls](../../docs/ALIGNMENT_README.md).
 
 ### 2. Metric Differs
 
@@ -295,7 +292,7 @@ Anchor cosine similarity after Procrustes: 0.69-0.77
 (vs 0.85-0.95 for embedding models)
 ```
 
-While the topology matches, the **metric** (relative distances between concepts) differs. "Dog" and "cat" are both in the "animal cluster" but their exact positions within that cluster vary.
+The relative distances between concepts differ. "Dog" and "cat" are both in the "animal cluster" but their exact positions within that cluster vary.
 
 ### 3. Word-Level Communication Works
 
@@ -489,7 +486,7 @@ Earlier layers might be more universally aligned.
 | **Total** | - | **58%** | Partial |
 
 ### What Succeeds
-- Topology alignment (spectrum correlation = 1.0000 always)
+- Rank correlation of ordered eigenvalues reached 1.0000.
 - Word-level communication (80-100%)
 - **Same-architecture sentence-level (83%)**
 - The fundamental approach (MDS + Procrustes)
@@ -517,15 +514,11 @@ Earlier layers might be more universally aligned.
 
 | File | Purpose |
 |------|---------|
-| `tests/test_normalized_alignment.py` | Same-architecture comparison (83% result) |
-| `tests/test_7b_cross_arch.py` | Cross-architecture test (Qwen vs GPT-2) |
-| `tests/test_cross_arch_k_sweep.py` | K-value sweep for cross-arch |
-| `tests/test_eigenvalue_spectrum.py` | Residual stream analysis |
-| `tests/test_topology_verification.py` | Q8 alpha/c_1 verification |
-| `tests/test_middle_mean.py` | Middle-mean extraction tests |
-| `lib/alignment_key.py` | Core AlignmentKey implementation |
-| `lib/large_anchor_generator.py` | ANCHOR_256/512/777 word sets |
-
----
-
-*"The topology is universal; the metric is personal."*
+| [test_normalized_alignment.py](../tests/test_normalized_alignment.py) | Same-architecture comparison (83% result) |
+| [test_7b_cross_arch.py](../tests/test_7b_cross_arch.py) | Cross-architecture test (Qwen vs GPT-2) |
+| [test_cross_arch_k_sweep.py](../tests/test_cross_arch_k_sweep.py) | K-value sweep for cross-arch |
+| [test_eigenvalue_spectrum.py](../tests/test_eigenvalue_spectrum.py) | Residual stream analysis |
+| [test_topology_verification.py](../tests/test_topology_verification.py) | Q8 alpha/c_1 verification |
+| [test_middle_mean.py](../tests/test_middle_mean.py) | Middle-mean extraction tests |
+| [alignment_key.py](../../../../../../CAPABILITY/PRIMITIVES/alignment_key.py) | Core AlignmentKey implementation |
+| [large_anchor_generator.py](../lib/large_anchor_generator.py) | Anchor lists and generator for 777 words |

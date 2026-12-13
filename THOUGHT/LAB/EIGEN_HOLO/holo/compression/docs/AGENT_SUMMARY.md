@@ -1,18 +1,16 @@
-# Agent Summary - GGUF Backend Integrated into Phase 3.5
+# Phase 3.5 GGUF demo notes
 
-**Updated:** 2026-05-18
-**Location:** `extensions/03_flat_llm/` (v4 Phase 3.5)
+These 2026-05-18 measurements came from a Windows installation. The
+[GGUF backend](../../weights/pipeline/03_adapter/gguf_backend.py) uses
+machine-specific model paths and sets up a CUDA DLL directory at import.
+For local generation from a reconstructed model, use the
+[current adapter guide](../../weights/pipeline/03_adapter/README.md).
 
-## Structure
+## Where the files moved
 
-```
-extensions/03_flat_llm/
-  gguf_backend.py         -- LFM2.5 + Qwen3.6 GGUF CUDA backend (llama-cpp-python JamePeng fork)
-  flat_llm_adapter.py     -- gguf-demo + qwen-demo subcommands
-  train_adapter.py        -- unchanged (HF GPT-2 path for per-layer K/V training)
-  REPORT.md               -- Low-rank adapter benchmark results (GPT-2)
-  benchmark_results.json, train_results.json, ...  -- existing results
-```
+- [Demo and benchmark code](../../weights/pipeline/03_adapter/flat_llm_adapter.py)
+- [GPT-2 training code](../../weights/pipeline/03_adapter/train_adapter.py) and [report](../../weights/pipeline/03_adapter/REPORT.md)
+- [Recorded JSON results](../extensions/03_flat_llm/)
 
 ## What Was Done
 
@@ -41,13 +39,13 @@ extensions/03_flat_llm/
 - 35B parameters (A3B active per token), 262K context, `qwen35moe` arch
 - 41 transformer layers, 256 experts (8 active), hybrid SSM + Attention
 - 18 GPU layers: ~11.8 GB VRAM, ~3 tok/s generation
-- Requires `KMP_DUPLICATE_LIB_OK=TRUE` when creating multiple Llama instances in one process
+- The original multi-instance run used `KMP_DUPLICATE_LIB_OK=TRUE`.
 
-## Remaining
+## Limitations of the demo
 - Per-layer K/V hidden states: need HF safetensors or llama.cpp C API
 - GGUF-backed adapter training blocked without per-layer signal access
 
-## Usage
+## Commands from the original Windows run
 ```bash
 python flat_llm_adapter.py gguf-demo           # LFM2.5 demo
 python flat_llm_adapter.py qwen-demo            # Qwen3.6 35B MoE demo

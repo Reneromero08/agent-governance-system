@@ -8,7 +8,11 @@
 
 ## 1. Overview
 
-This specification defines the Eigen-Spectrum Alignment Protocol (ESAP) for cross-model semantic alignment using eigenvalue spectrum invariance.
+This draft describes cross-model alignment on shared anchors. The
+[implementation guide](ALIGNMENT_README.md) distinguishes the draft's
+proposed gates from current behavior and summarizes the January controls.
+The examples below illustrate fields. Hashes are abbreviated and timestamps
+vary between runs.
 
 ### 1.1 Scope
 
@@ -99,7 +103,7 @@ Specifies the distance metric used.
 
 ### 2.4 SPECTRUM_SIGNATURE
 
-The eigenvalue spectrum - the invariant across models.
+The spectrum describes the double-centered Gram matrix for one model.
 
 ```json
 {
@@ -118,7 +122,7 @@ The eigenvalue spectrum - the invariant across models.
 **Fields:**
 - `eigenvalues`: Top k positive eigenvalues (sorted descending)
 - `k`: Number of eigenvalues retained
-- `effective_rank`: Sum of eigenvalues / max eigenvalue
+- `effective_rank`: [Participation ratio](../_lib/alignment/protocol.py) (Σλ)² / Σλ²
 - `spectrum_hash`: SHA-256 of canonical eigenvalue representation
 
 ### 2.5 ALIGNMENT_MAP
@@ -183,7 +187,7 @@ The spectrum signature is:
 Given MDS coordinates X_source (n × k) and X_target (n × k):
 
 1. **SVD of cross-covariance:** X_source^T X_target = UΣV^T
-2. **Optimal rotation:** R = VU^T
+2. **Optimal rotation:** R = UV^T for row vectors, as in the [shared implementation](../../../../../CAPABILITY/PRIMITIVES/procrustes.py)
 3. **Aligned coordinates:** X_aligned = X_source R
 4. **Residual:** ||X_aligned - X_target||_F
 
@@ -204,10 +208,17 @@ Given new point with squared distances d² to anchors:
 
 ### 4.1 Spectrum Correlation Threshold
 
-For two spectrum signatures to be considered compatible:
+The original draft proposed Spearman ≥ 0.95. This gate is withdrawn as a
+test of semantic compatibility. [MDS](../_lib/alignment/mds.py) sorts
+both spectra, so their rank correlation is 1 whenever both are strictly
+decreasing and contain at least two values. [SpectrumSignature.correlation](../_lib/alignment/protocol.py)
+still returns that statistic.
 
-- **Spearman correlation ≥ 0.95** (default threshold τ)
-- Pearson correlation reported but not gating
+The [handshake](../_lib/alignment/handshake.py) computes Pearson correlation
+on cumulative variance curves instead. Its convergence check requires
+correlation ≥ 0.9 and a larger-to-smaller effective rank ratio ≤ 2.
+Sections 4.2–4.3 are draft criteria. Evaluate semantic transfer separately
+using [held-out controls](../alignment/benchmarks/validation/held_out_resistance.py).
 
 ### 4.2 Eigenvalue Positivity
 
@@ -255,19 +266,16 @@ On ANY error:
 
 ### 6.2 Hash Computation
 
-All hashes computed as:
-```
-SHA-256(canonical_json_bytes)
-```
+[Message types](../_lib/alignment/protocol.py) define the actual hash
+inputs. For example, anchor hashing uses one `id:text` pair per line in ID
+order, while spectra use comma-separated eigenvalues at fixed precision.
 
 ### 6.3 Reproducibility
 
-Two runs with identical inputs MUST produce:
-- Byte-identical spectrum signatures
-- Byte-identical alignment maps
-- Identical hashes
-
-Floating-point operations use double precision with canonical rounding.
+Compare the canonical payloads and content hashes with identical inputs.
+Generated timestamps can differ, so comparing whole serialized messages
+byte for byte can report spurious differences. Check numerical residuals
+separately from serialization.
 
 ---
 

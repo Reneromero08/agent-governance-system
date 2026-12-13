@@ -1,11 +1,12 @@
 # Eigen Buddy and HOLO model adapters
 
-[Eigen Buddy](../../../../eigen_buddy/FINAL_REPORT.md) owns the [spectral codec](../../../../eigen_buddy/_lib/alignment/eigen_compress.py).
+[Eigen Buddy](../../../../eigen_buddy/README.md) owns the [spectral codec](../../../../eigen_buddy/_lib/alignment/eigen_compress.py).
 [HOLO weights](../../README.md) owns the model commands and experiments.
 For the offline CPU check, run this from `THOUGHT/LAB` with managed Scratch.
 
 ```sh
-../../.venv-linux/bin/python -B -m pytest -q -p no:cacheprovider EIGEN_HOLO/holo/tests/test_eigen_adapter.py
+PY="$(git rev-parse --show-toplevel)/.venv-linux/bin/python"
+"$PY" -B -m pytest -q -p no:cacheprovider EIGEN_HOLO/holo/tests/test_eigen_adapter.py
 ```
 
 ## Model round trip
@@ -14,7 +15,7 @@ Use a local causal LM with a tokenizer. Set `MODEL` to that directory and
 `OUT` to a new or empty directory in managed Scratch. From `THOUGHT/LAB` run
 
 ```sh
-PY=../../.venv-linux/bin/python
+PY="$(git rev-parse --show-toplevel)/.venv-linux/bin/python"
 ADAPTER=EIGEN_HOLO/holo/weights/pipeline/03_adapter
 "$PY" -IB "$ADAPTER/run_eigen.py" analyze "$MODEL"
 "$PY" -IB "$ADAPTER/run_eigen.py" compress "$MODEL" --output "$OUT"
@@ -39,5 +40,6 @@ ADAPTER=EIGEN_HOLO/holo/weights/pipeline/03_adapter
 
 Earlier experiments reported hidden-state effective ranks around 2 and projection
 ranks around 160–460 for some keys and values. The measured quantity depends
-on the layer, input and pooling. The proposed 85× ratio is not an end-to-end
-quality or memory result.
+on the layer, input and pooling. In the [May 2026 sweeps](../../../compression/llm_spectral/sweeps/SWEEP_REPORT.md),
+85× describes the change from 768 to 9 coordinates. Generation quality
+and total memory require separate measurements.

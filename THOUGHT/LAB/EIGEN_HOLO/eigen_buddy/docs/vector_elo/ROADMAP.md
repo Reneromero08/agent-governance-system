@@ -1,6 +1,6 @@
 # Vector ELO Roadmap
 
-**Status:** Active (Implementation Phase)
+**Historical plan.** The January checkboxes record the implementation at the time. See the [current source map](README.md) for modules still available.
 **Created:** 2026-01-02
 **Goal:** Implement systemic intuition via ELO scoring for vectors, files, and symbols. Prune short-term memory based on ELO. R-gated to prevent echo chambers.
 
@@ -19,10 +19,11 @@ new_elo = old_elo + K * (outcome - expected)
 
 ### Forgetting Curve (Ebbinghaus)
 ```python
-retention = e^(-days_since_access / half_life)
+from math import exp
+retention = exp(-days_since_access / half_life)
 decayed_elo = base_elo + (current_elo - base_elo) * retention
 
-# half_life = 30 days (tunable)
+# The historical variable half_life is a 30-day exponential time constant.
 # base_elo = 800 (floor)
 ```
 
@@ -205,18 +206,17 @@ final_score = similarity  # ELO has zero weight on ranking
 
 ---
 
-## Phase E.X: Eigenvalue Alignment Protocol (MOVED)
+## Phase E.X · Eigen-Spectrum Alignment Protocol
 
-**Status:** Research VALIDATED (2026-01-08), production tasks moved to Cassette Network
+The January 8 experiment moved into [Eigen Buddy alignment](../ALIGNMENT_README.md).
+The [cassette adapter](../../alignment/cassette-integration/README.md)
+returned to the Lab on January 25. [Section 3.5 of the AGS roadmap](../../../../../../AGS_ROADMAP_V4.md)
+lists integration work.
 
-ESAP is about cross-model semantic alignment, not ELO tracking. Production implementation tasks have been moved to:
-- [CASSETTE_NETWORK_ROADMAP.md](../CASSETTE_NETWORK/CASSETTE_NETWORK_ROADMAP.md) - ESAP section
-
-**Research artifacts remain here:**
-- `experiments/semantic_anchor_test.py` - Cross-model distance matrix testing
-- `experiments/eigen_alignment_proof.py` - MDS + Procrustes proof
-- `research/cassette-network/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md` - Proof report
-- `research/cassette-network/OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md` - Protocol spec
+- [Cross-model distances](../../alignment/experiments/semantic_anchor_test.py)
+- [MDS and Procrustes example](../../alignment/experiments/eigen_alignment_proof.py)
+- [Original evidence](../../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
+- [Protocol draft](../PROTOCOL_SPEC.md)
 
 ---
 
@@ -240,7 +240,7 @@ ESAP is about cross-model semantic alignment, not ELO tracking. Production imple
 
 ---
 
-## Changelog
+## Related Phase 5 compression history
 
 | Date | Event |
 |------|-------|
@@ -260,4 +260,4 @@ ESAP is about cross-model semantic alignment, not ELO tracking. Production imple
 - **ELO:** Elo (1978) - "The Rating of Chessplayers, Past and Present"
 - **Forgetting Curve:** Ebbinghaus (1885) - Exponential memory decay
 - **Free Energy:** Friston (2010) - "The free-energy principle: a unified brain theory?"
-- **R Formula:** See `THOUGHT/LAB/FORMULA/research/questions/INDEX.md` - log(R) = -F + const proven
+- [Historical FORMULA question index](../../../../FORMULA/baselines/v1/INDEX.md)

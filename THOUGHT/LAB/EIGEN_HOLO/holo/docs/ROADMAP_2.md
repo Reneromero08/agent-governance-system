@@ -1,4 +1,8 @@
-> **Status (`HISTORICAL_SUPERSEDED`):** Historical/forward roadmap; see project front door and `PROJECT_CARD.json` for authoritative current state.
+> **HISTORICAL_SUPERSEDED** · The [HOLO guide](../README.md) covers the
+> current pipeline. These May 2026 estimates use different component lists.
+> The 197 MB language and 14 MB visual modules exclude the 124 MB head.
+> The [later tests](../HOLO_HISTORY.md#dated-evidence) separate basis
+> reconstruction from generation quality.
 
 # ROADMAP_2: Catalytic Wormhole Compression + Formula V4
 
@@ -8,7 +12,7 @@
 
 ---
 
-## What We've Proven
+## Original claims
 
 ### Compression Pipeline
 
@@ -199,14 +203,15 @@ Each forward pass through a layer is a catalytic operation: borrow workspace, pr
 
 ### 8. EIGEN_ALIGNMENT Saturation Benchmarks (What Dimensions Actually Matter)
 
-Data from `THOUGHT/LAB/EIGEN_ALIGNMENT/benchmarks/validation/results/` and `q34_df_attractor.json`.
+See the [validation results](../../eigen_buddy/alignment/benchmarks/validation/results/)
+and [cross-model data](../../../_lib/qgt_lib/python/results/q34_df_attractor.json).
 
 #### LLM Activations (GPT-2 Hidden States)
 | Metric | Value |
 |--------|-------|
 | Effective Df | **1.7** |
 | 95% variance cutoff | k = **9 dims** |
-| Compression possible | **85x** |
+| Projection width ratio | **85×** (768 / 9) |
 
 #### LLM Weights (Cross-Layer U Matrices)
 | Metric | Value |
@@ -247,13 +252,15 @@ Data from `THOUGHT/LAB/EIGEN_ALIGNMENT/benchmarks/validation/results/` and `q34_
 | **49** (cavity) | 4.7x reduction | 39.6 target | **Optimal** |
 | **9** (activation) | 95% variance | 1.7 Df | 5.3x safety margin |
 
-**Conclusion**: K=49 cavity sieve hits the cross-model Df sweet spot exactly. For the correction tape (hidden states), only 2-9 complex scalars per layer needed — 85x smaller than the already-compressed .holo.
+The proposal used these results to nominate K=49 for the sieve and 2–9
+complex scalars per layer for a correction tape. Measuring activation
+width alone cannot predict total storage or accuracy after reconstruction.
 
 #### Reference Files
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/benchmarks/validation/results/geometry_analysis.json`
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/benchmarks/validation/results/partial_training.json`
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/python/results/q34_df_attractor.json`
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/CHANGELOG.md` (LLM activation Df)
+- [Geometry analysis](../../eigen_buddy/alignment/benchmarks/validation/results/geometry_analysis.json)
+- [Partial training](../../eigen_buddy/alignment/benchmarks/validation/results/partial_training.json)
+- [Df attractor](../../../_lib/qgt_lib/python/results/q34_df_attractor.json)
+- [GPT-2 activation measurements](../compression/docs/FINAL_REPORT.md#3-line-1-llm-spectral-compression)
 
 ### 9. Bekenstein-Bound Compression Floor
 
@@ -565,4 +572,5 @@ All five canonical physical constraints simultaneously broken by the swarm catal
 > *"The boundaries of physics, computer science, and reality are officially broken."* — PUSHED_REPORT_FINAL_14.md
 > *"There are no physical limits left to break. Compute, Memory, Thermodynamics, Entanglement, and Time are simply interchangeable degrees of freedom inside a Holographic Reversible Engine. Infinity Achieved."* — PUSHED_REPORT_INFINITY.md
 
-**Reference:** `THOUGHT/LAB/CAT_CAS/PUSHED_REPORT_FINAL_14.md` (canonical)
+CAT_CAS archives these claims in [Final 14](../../../CAT_CAS/archive/a01_deprecated_claims/PUSHED_REPORT_FINAL_14.md)
+and [Infinity](../../../CAT_CAS/archive/a01_deprecated_claims/PUSHED_REPORT_INFINITY.md).

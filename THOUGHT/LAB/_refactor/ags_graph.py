@@ -156,6 +156,7 @@ def navigation(db, term, docs=False):
               (path GLOB '*/*/README.md' AND path NOT GLOB '*/*/*/README.md'))
               ORDER BY path"""
     matched = False
+    family_checked = False
     for (item,) in db.execute(sql):
         p = Path(item)
         folder = str(p.parent).removeprefix("THOUGHT/LAB/").casefold()
@@ -168,6 +169,13 @@ def navigation(db, term, docs=False):
         if not group and token not in (folder, name, name.removeprefix("birth_of_a_"), name.removesuffix("_lib")):
             continue
         if p.name == "PROJECT_CARD.json":
+            if group and not family_checked:
+                family_checked = True
+                # Use the spelling from the indexed path on case-sensitive disks.
+                depth = len(graph.LAB.parts) + len(Path(token).parts)
+                overview = Path(*p.parts[:depth]) / "README.md"
+                if valid(db, str(overview)):
+                    yield str(overview)
             guide = metadata(db, p).get("front_door")
             if not isinstance(guide, str) or not guide:
                 continue
@@ -183,9 +191,12 @@ def navigation(db, term, docs=False):
         matched = True
 
     if moved and not matched:
-        if valid(db, str(moved / "README.md")):
-            yield str(moved / "README.md")
-        elif not docs:
+        for guide in (moved / "README.md", moved / "docs/README.md",
+                      moved.parent / "docs" / (moved.name.upper() + "_README.md")):
+            if valid(db, str(guide)):
+                yield str(guide)
+                return
+        if not docs:
             # SQLite LIKE treats underscores in project names as wildcards.
             prefix = str(moved) + "/"
             rows = db.execute("SELECT path FROM files WHERE tracked=1 AND instr(path,?)=1", (prefix,))

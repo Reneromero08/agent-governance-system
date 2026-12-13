@@ -1,8 +1,9 @@
 # Eigen Buddy · Native Eigen Architecture
 
 **Active research.** Start with the [CPU checks](HANDOFF.md#7-quick-verification).
-Read the [open limitations](KNOWN_LIMITATIONS.md) before citing results and the
-[roadmap](ROADMAP.md#5-open-targets-each-with-a-falsifier) before planning a test.
+The [evidence timeline](KNOWN_LIMITATIONS.md#evidence-timeline) places reported
+scores alongside later checks. The [roadmap](ROADMAP.md#5-open-targets-each-with-a-falsifier)
+defines the open tests.
 
 | Task | Start here |
 | --- | --- |
@@ -132,7 +133,9 @@ checks for `E_with()` when `FERAL_EIGEN=1`.
 
 ## 10. GPU Analysis
 
-CUDA is available but not beneficial for current model sizes. Complex attention with batch=128, dim=64, 6 tokens runs faster on CPU (0.05s) than GPU (0.08s) due to kernel launch overhead. GPU would benefit at d ≥ 256, batch ≥ 512.
+The original run reported 0.05 s on CPU and 0.08 s on GPU at batch 128,
+dimension 64 and six tokens. The projected GPU advantage at dimension ≥256
+and batch ≥512 remains a prediction.
 
 ## 11. Original Phase 2 directions
 

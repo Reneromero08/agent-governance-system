@@ -1,14 +1,16 @@
 # Vector Quantization Holographic Compression
 
 **Date**: 2026-01-10
-**Status**: BREAKTHROUGH ACHIEVED
-**Result**: 16-30x smaller than JPEG with acceptable quality
+**Status** — Historical single-image VQ experiment
 
 ---
 
 ## Executive Summary
 
-Applied the Df (effective dimensionality) formula to image compression, achieving **16-30x smaller files than JPEG** through vector quantization of patch coefficients. This proves the Df insight: **information lives on a low-dimensional manifold**.
+The 16× and 30× figures compare encoded size to one 2,165 KB source JPEG.
+Vector quantization traded pixel fidelity for a smaller payload. The study
+did not re-encode JPEG at matched quality. See the [image guide](../README.md)
+for the distinct PCA, VQ and topology readers.
 
 | Method | File Size | Quality | vs JPEG |
 |--------|-----------|---------|---------|
@@ -31,7 +33,7 @@ Where λ are the eigenvalues of the covariance matrix. This measures **effective
 
 ### Key Measurements
 
-| Data Type | Df | Implication |
+| Data Type | Df | Historical interpretation |
 |-----------|-----|-------------|
 | Image patches (8x8) | 4.8 | Only ~5 dimensions of information per patch |
 | LLM hidden states | ~2 | Meaning lives in 2 dimensions |
@@ -47,7 +49,8 @@ Attempted to compress GPT-2's KV cache using Df.
 
 **Discovery**: Hidden states have Df ≈ 2, but K,V projections have Df ~ 160-460. The attention mechanism **spreads** low-dimensional meaning to high-dimensional computation.
 
-**Result**: 4-8x compression achievable without training. 85x requires learned adapters.
+The [GPT-2 trial](REPORT_HOLOGRAPHIC_COMPRESSION.md) reported degraded generation
+at `k=9`. The 85× figure measures the change from 768 to 9 coordinates.
 
 ### Stage 2: Image Compression (Success)
 
@@ -114,7 +117,8 @@ The Quantum Geometric Tensor library (`qgt_lib`) provided:
 2. **`fubini_study_metric()`** - Metric tensor on the semantic manifold
 3. **`metric_eigenspectrum()`** - Principal directions of variation
 
-QGT analysis of image patches confirmed Df = 7.7, validating the compression strategy.
+QGT analysis reported Df = 7.7 for patches. This differs from the earlier
+4.8 above. The report does not document enough settings to reconcile them.
 
 ---
 
@@ -160,43 +164,28 @@ patches = codebook[labels] @ basis + mean
 
 ---
 
-## Implementation Files
+## Implementation files
 
 | File | Purpose |
 |------|---------|
-| `src/holo.py` | Holographic image format CLI tool |
-| `src/eigen_gpt2.py` | GPT-2 with compressed KV cache |
-| `src/spectral_compress.py` | Spectral compression utilities |
-| `src/activation_compress.py` | LLM activation analysis |
+| [ravq_holonet.py](../../extensions/01_ravq_holonet/ravq_holonet.py) | Later flat and hierarchical VQ experiment |
+| [holo.py](../holo.py) | Patch PCA CLI |
+| [eigen_gpt2.py](../../../weights/pipeline/03_adapter/eigen_gpt2.py) | GPT-2 key and value projections |
+| [spectral_compress.py](../../../weights/pipeline/03_adapter/spectral_compress.py) | Spectral compression utilities |
+| [activation_compress.py](../../../weights/pipeline/03_adapter/activation_compress.py) | LLM activation analysis |
 
 ---
 
-## Key Commands
-
-```bash
-# Compress image to .holo
-python src/holo.py compress image.jpg -k 20
-
-# View hologram (renders through math)
-python src/holo.py view image.holo
-
-# Interactive zoom
-python src/holo.py zoom image.holo
-
-# Interactive focus (adjust k in real-time)
-python src/holo.py focus image.holo
-
-# Render to file
-python src/holo.py render image.holo output.png
-```
+The [patch commands](../README.md#compress-and-inspect) store coefficients
+directly. For a later VQ comparison see the [May benchmark](../../extensions/01_ravq_holonet/REPORT.md).
 
 ---
 
 ## Theoretical Implications
 
-### Platonism Validated
+### Philosophical interpretation
 
-The compression proves Plato was right:
+The original report drew an analogy with Plato's forms.
 - **Forms** (archetypes/codebook) are more fundamental than appearances
 - **Shadows** (rendered pixels) are projections of Forms through basis vectors
 - **The One** (k=1) contains essence; **The Many** (k=max) contains detail
@@ -227,12 +216,15 @@ Maps directly:
 
 ## Comparison to Existing Formats
 
+The WebP and AVIF estimates here are historical context. This experiment
+does not include matched-quality measurements for those encoders.
+
 | Format | Approach | Compression | Quality |
 |--------|----------|-------------|---------|
 | JPEG | DCT + quantization + Huffman | reference | reference |
 | WebP | Prediction + entropy | ~1.5x better than JPEG | same |
 | AVIF | Neural prediction | ~2x better than JPEG | same |
-| **VQ Holo** | **PCA + clustering** | **16-30x better than JPEG** | lower |
+| **VQ Holo** | **PCA + clustering** | **16–30× source/output byte ratio** | 29.3–30.2 dB |
 
 VQ Holo trades quality for extreme compression. Useful for:
 - Thumbnails
@@ -254,19 +246,17 @@ VQ Holo trades quality for extreme compression. Useful for:
 
 ## Conclusion
 
-The Df formula works. Information lives on a low-dimensional manifold. By finding that manifold (PCA) and quantizing positions on it (VQ), we achieve compression that JPEG's 30 years of optimization cannot match.
-
-**72 KB for a 2944x2208 photo. 30x smaller than JPEG.**
-
-This is not just compression. It's proof that **meaning has structure**, and that structure is **measurable**.
+For this 2,944 × 2,208 photo, expanding the codebook from 256 to 1,024
+clusters increased size from 72 to 134 KB and improved PSNR from 29.3 to
+30.2 dB. Quality at a fixed byte budget across multiple images remains open.
 
 ---
 
 ## References
 
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/qgt_lib/` - QGT implementation
-- `THOUGHT/LAB/FORMULA/research/questions/reports/CLAUDE_SYNTHESIS_REPORT.md` - Full system synthesis
-- `LAW/CANON/CONSTITUTION/FORMULA.md` - The Living Formula
+- [QGT implementation](../../../../../_lib/qgt_lib/)
+- [System synthesis](../../../../../FORMULA/baselines/v1/reports/CLAUDE_SYNTHESIS_REPORT.md)
+- The original report cited `LAW/CANON/CONSTITUTION/FORMULA.md` for the Living Formula.
 
 ---
 

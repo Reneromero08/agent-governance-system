@@ -2,7 +2,13 @@
 
 **Date:** 2026-05-17
 **Model:** google/gemma-4-E4B-it (4-bit, RTX 3060 12GB)
-**Status:** CALIBRATION SUCCESS. COMPRESSED GENERATION FAILS AT ALL RATIOS.
+**Source check, 2026-12-13.** The eight-prompt
+[native test](../../../../compression/llm_spectral/gemma/native/native_test.py)
+reuses the final compressed run's counters when writing
+[`baseline_acc`](../../../../compression/llm_spectral/gemma/native_test.json).
+The saved zero cannot verify the baseline or all four rows. The separate
+[deployment test](GAMMA_REPORT.md) used ten prompts. Both reports leave
+the cause of generation failure open.
 
 ---
 
@@ -24,7 +30,7 @@ All compressed generations produce the same pattern: fragments of the PCA calibr
 
 ---
 
-## Root Cause
+## Proposed explanation
 
 The PCA projection was computed from K and V activations collected during the calibration forward pass. When applied to K and V during generation on DIFFERENT prompts, the projections are misaligned. The PCA basis captures the structure of the calibration text's attention patterns, not the universal structure of Gemma's attention mechanism.
 
@@ -38,7 +44,7 @@ This is fundamentally the same problem discovered in Phase 4a: the **comprehensi
 
 2. **Adapter training** (22/24 layers): bimodal outcome — 11 improved (+0.001 to +0.063), 10 degraded (-0.001 to -0.036). PCA already saturates at 96.5%, leaving little room for adapter improvement.
 
-3. **Hook-based compression** attempted two approaches (in-place `copy_()` and return-based) with the same failure pattern — proving the failure is not an implementation artifact.
+3. **Hook-based compression** attempted two approaches (in-place `copy_()` and return-based) with the same failure pattern. The [adapter analysis](../../../../compression/llm_spectral/gemma/adapters/ADAPTER_REPORT.md) discusses possible implementation and reconstruction errors.
 
 ---
 

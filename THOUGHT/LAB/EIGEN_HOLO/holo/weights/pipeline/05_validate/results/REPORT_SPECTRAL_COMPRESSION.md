@@ -2,7 +2,11 @@
 
 **Date:** 2026-01-10
 **Lab:** TINY_COMPRESS
-**Status:** Validated, implementation path clear
+**Interpretation as of 2026-12-13.** The reported 95.2% refers to sample
+variance. Dividing the hidden width by nine gives the 85× estimate. Neither
+figure establishes generation quality or peak memory savings. See the
+[current profiler](../../03_adapter/activation_compress.py) and
+[model round trip](../../03_adapter/README.md).
 
 ---
 

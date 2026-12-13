@@ -1,11 +1,12 @@
-"""Entry point for running eigen-alignment as a module.
+"""Run python -m EIGEN_HOLO.eigen_buddy.docs from the Lab root."""
 
-Usage:
-    python -m eigen_alignment anchors build words.txt
-    python -m eigen_alignment signature compute anchors.json --model all-MiniLM-L6-v2
-"""
+import sys
+from pathlib import Path
 
-from cli.main import main
+if not __package__ or __package__ == "docs":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-if __name__ == '__main__':
-    main()
+from EIGEN_HOLO.eigen_buddy.alignment.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

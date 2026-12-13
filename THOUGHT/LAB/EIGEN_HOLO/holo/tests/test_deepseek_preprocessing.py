@@ -11,6 +11,7 @@ import pytest
 torch = pytest.importorskip("torch")
 LAB = Path(__file__).resolve().parents[3]
 PIPELINE = "EIGEN_HOLO.holo.weights.pipeline.02_wormhole"
+DISTILL = "EIGEN_HOLO.holo.pipeline.01_distill"
 MERA = "CAT_CAS.4_holographic.33_mera_compression"
 COMMANDS = ("_extract_aux", "_pre_extract_ffn", "_ds_wormhole", "_ds_integrated", "_catalytic_offload")
 EXPERTS = "deepseek_v4_flash_experts_k128.holo"
@@ -61,7 +62,7 @@ def write_checkpoint(root):
     aux = {"embed.weight": torch.eye(4, dtype=torch.bfloat16),
            "head.weight": torch.eye(4, dtype=torch.float16) * 2,
            "layers.0.attn_norm.weight": torch.arange(4).float(),
-           "layers.42.attn.kv_norm.weight": torch.ones(2),
+           "layers.42.attn.kv_norm.weight": torch.ones(2, dtype=torch.bfloat16),
            "norm.weight": torch.ones(4)}
     expert = {f"layers.{i}.ffn.experts.0.w1.weight": torch.eye(4, dtype=torch.int8)
               for i in (0, 1, 3, 4, 8)}
@@ -121,6 +122,55 @@ def write_shards(root):
         attention["_svh_ref"][key + ".U"] = "q.weight.weight"
     torch.save(attention, root / "deepseek_v4_flash_attention_k128.holo")
     return expected
+
+
+def test_distill_entry_points(store, monkeypatch, capsys):
+    for name in ("extract_aux", "pre_extract_ffn", "extract_attn"):
+        importlib.import_module(f"{DISTILL}.{name}")
+        with pytest.raises(SystemExit) as info:
+            command(DISTILL, name, monkeypatch, "--help")
+        assert info.value.code == 0
+        assert "--model-dir" in capsys.readouterr().out
+    assert not store.exists()
+
+    aux = write_checkpoint(store)
+    ffn = write_shards(store)
+    for script, filename, expected in (
+        ("extract_aux", "ds_aux_weights.holo", {k: v.float() for k, v in aux.items()}),
+        ("pre_extract_ffn", "ds_shared_ffn.holo", ffn),
+        ("extract_attn", "ds_attn_original.pt", {"layers.42.attn.kv_norm.weight": torch.ones(2)}),
+    ):
+        command(DISTILL, script, monkeypatch)
+        torch.testing.assert_close(read(store / filename), expected)
+        with pytest.raises(FileExistsError):
+            command(DISTILL, script, monkeypatch)
+
+
+def test_analysis_sweep_uses_shared_experiment(store, monkeypatch, capsys):
+    alias = importlib.import_module("EIGEN_HOLO.holo.analysis.k_sweep")
+    owner = importlib.import_module(PIPELINE + "._k_sweep")
+    assert alias.main is owner.main and alias.load_expert is owner.load_expert
+    assert not store.exists()
+    write_checkpoint(store)
+    monkeypatch.setattr(owner, "MODEL_DIR", store / "deepseek-ai/DeepSeek-V4-Flash")
+    with pytest.raises(ValueError, match="int8 expert"):
+        alias.load_expert("embed.weight")
+    monkeypatch.setattr(owner, "K_VALUES", [1, 2])
+    monkeypatch.setattr(owner, "_device", lambda: "cpu")
+    monkeypatch.setattr(owner, "load_expert", lambda key, index: torch.eye(2))
+    command("EIGEN_HOLO.holo.analysis", "k_sweep", monkeypatch)
+    output = capsys.readouterr().out
+    assert "no forward pass" in output
+    assert "First rank above heuristic threshold: K=2" in output
+
+
+def test_empty_attention_index_creates_no_output(store, monkeypatch):
+    store.mkdir(parents=True)
+    (store / "model.safetensors.index.json").write_text('{"weight_map": {}}')
+    output = store / "attention.pt"
+    with pytest.raises(ValueError, match="No attention"):
+        command(DISTILL, "extract_attn", monkeypatch, "--source-dir", store, "--output", output)
+    assert not output.exists()
 
 
 @pytest.mark.parametrize("package", [MERA, PIPELINE])

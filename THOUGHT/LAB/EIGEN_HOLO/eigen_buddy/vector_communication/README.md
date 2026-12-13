@@ -1,124 +1,43 @@
-# Vector Communication Research
+# Vector communication experiments
 
-Cross-model semantic vector communication using eigenvalue alignment.
+These experiments measure **retrieval from supplied candidates**. A sender
+encodes text as a vector. A receiver scores known candidate strings and
+returns a match. Performance depends on which texts the receiver already
+has, the encoder pair, transfer direction and corruption method.
 
----
+## Evidence by date
 
-## Directory Structure
+| Date | Experiment | What the evidence supports |
+| --- | --- | --- |
+| 2026-01-16 | [Original report](reports/VECTOR_COMMUNICATION_REPORT.md) and [six checks](results/test_results.json) | The report lists 16/16 bidirectional matches. All six checks passed their own criteria. Paraphrase discrimination was 4/5 and random baseline accuracy was 1/3. |
+| 2026-01-17 | [Anchor selection](reports/CROSS_MODEL_ALIGNMENT_REPORT.md) and [quick comparison](experiments/cross_model_quick.py) | With four candidates and ten trials, reducing the residual from 2.63 to 1.08 left the reported 50%-mask score at 9/10. |
+| 2026-01-17 | [Larger sweep](reports/CROSS_MODEL_BREAKTHROUGH.md) and [saved results](results/maximize_push_results.json) | Nomic → MiniLM, 777 anchors, k=256. One fixed message among eight choices matched in 30/30 trials with half the coordinates zeroed, 16/30 at 75% and 8/30 at 90%. |
+| 2026-01-17 | [Dark Forest](reports/DARK_FOREST_HOLOGRAPHIC_REPORT.md) and [scaled results](results/dark_forest_scaled_results.json) | The scaled same-model test needed 29 of 48 dimensions for its perfect-score threshold. Nomic → MPNet scored 0% even without masking, despite a spectrum correlation of 1.0. |
+| 2026-01-17 | [Embedding bridge](reports/LLM_VECTOR_BRIDGE_REPORT.md) and [Nemotron ↔ Qwen](reports/NEMOTRON_QWEN_BREAKTHROUGH.md) | The second experiment used Nomic embeddings on both sides. Its 6/6 basic score covers three messages in both directions. The decoder received candidate text. |
+| 2026-01-17 | [Native hidden states](reports/LLM_TO_LLM_ALIGNMENT_REPORT.md) | Middle-layer, last-token, normalized Qwen vectors gave 5/6 sentence matches. The report lists Qwen → GPT-2 at 17–33% and the reverse at 83%. |
 
-```
-vector-communication/
-|
-+-- lib/                    # Core libraries
-|   +-- vector_channel.py       # VectorChannel class for encode/decode
-|   +-- large_anchor_generator.py # ANCHOR_256/512/777 word sets
-|   +-- vector_channel_sweep.py  # Parameter sweep utilities
-|
-+-- tests/                  # Test suites
-|   +-- test_svtp.py            # SVTP protocol tests
-|   +-- test_svtp_llm.py        # SVTP with Ollama LLMs
-|   +-- test_native_llm_alignment.py  # Native LLM-to-LLM (CURRENT)
-|   +-- test_native_llm_vectors.py    # Raw native embedding tests
-|   +-- test_cross_llm_vector.py      # Cross-LLM via embedding models
-|   +-- test_nemotron_qwen.py         # LM Studio <-> Ollama
-|   +-- test_vector_communication.py  # Original communication tests
-|
-+-- experiments/            # Research experiments
-|   +-- dark_forest_*.py        # Holographic encoding / corruption tests
-|   +-- maximize_*.py           # Finding optimal anchor/k configs
-|   +-- cross_model_*.py        # Cross-model alignment exploration
-|   +-- find_stable_anchors.py  # Identifying stable anchor words
-|   +-- diagnose_procrustes.py  # Procrustes alignment debugging
-|   +-- explore_cross_model_ceiling.py  # Upper bound analysis
-|   +-- demo_cross_model_communication.py  # Demo script
-|
-+-- reports/                # Research findings
-|   +-- LLM_TO_LLM_ALIGNMENT_REPORT.md    # Native LLM alignment analysis
-|   +-- CROSS_MODEL_BREAKTHROUGH.md       # 100% at 50% corruption
-|   +-- CROSS_MODEL_ALIGNMENT_REPORT.md   # STABLE_32 anchor discovery
-|   +-- DARK_FOREST_HOLOGRAPHIC_REPORT.md # 94% corruption tolerance
-|   +-- NEMOTRON_QWEN_BREAKTHROUGH.md     # Cross-system success
-|   +-- LLM_VECTOR_BRIDGE_REPORT.md       # LLM bridge architecture
-|   +-- VECTOR_COMMUNICATION_REPORT.md    # Original findings
-|
-+-- results/                # Experimental data (JSON)
-|   +-- dark_forest_results.json
-|   +-- dark_forest_scaled_results.json
-|   +-- maximize_fast_results.json
-|   +-- maximize_push_results.json
-|   +-- test_results.json
-|
-+-- transcripts/            # Research session logs
-    +-- vector communication_1.txt ... _10.txt
-```
+**Why 100% and 0% coexist.** The [large sweep](experiments/maximize_push.py)
+repeated one target with different random masks. The [scaled test](experiments/dark_forest_scaled.py)
+changed the receiver and candidate pool. The [early sweep](results/maximize_fast_results.json)
+also varied width. A percentage is meaningful only with its experiment.
+The “94% tolerance” headline refers to a masking rate. Its own four-choice
+table reports 60% correct at that rate.
 
----
+**Why spectrum correlation can mislead.** [AlignmentKey](../../../../../CAPABILITY/PRIMITIVES/alignment_key.py)
+compares ordered eigenvalues by rank. Strictly decreasing sequences always
+give Spearman 1.0. See the [ESAP controls](../docs/ALIGNMENT_README.md)
+for transfer measurements independent of this ordering.
 
-## Key Findings
+## Finding the implementation
 
-### 1. Embedding Models Align Perfectly
-- Spectrum correlation: 1.0000
-- Communication accuracy: 100%
-- 94% corruption tolerance (holographic encoding)
+| Task | Files |
+| --- | --- |
+| Inspect the channel and sweeps | [Channel](lib/vector_channel.py), [sweep](lib/vector_channel_sweep.py) and [experiments](experiments/) |
+| Inspect anchor generation | [Generator](lib/large_anchor_generator.py) defines `ANCHOR_512`. The sweep calls `generate_anchor_set(777)`. |
+| Inspect shared transport | [Vector packets](../../../../../CAPABILITY/PRIMITIVES/vector_packet.py), [canonical anchors](../../../../../CAPABILITY/PRIMITIVES/canonical_anchors.py) and [bridge](../../../../../CAPABILITY/PRIMITIVES/llm_vector_bridge.py) |
+| Trace reported runs | [Test scripts](tests/), [saved data](results/), [reports](reports/) and [session transcripts](transcripts/) |
 
-### 2. Native LLM Alignment is Partial
-- Spectrum correlation: 1.0000 (topology matches)
-- Word-level: 80-100% accuracy
-- Sentence-level: 50-75% accuracy
-- See: [LLM_TO_LLM_ALIGNMENT_REPORT.md](reports/LLM_TO_LLM_ALIGNMENT_REPORT.md)
-
-### 3. Dimensionality Beats Residual
-- ANCHOR_777 + k=256 achieves 100% at 50% corruption
-- Higher residual is fine with more redundancy
-- See: [CROSS_MODEL_BREAKTHROUGH.md](reports/CROSS_MODEL_BREAKTHROUGH.md)
-
----
-
-## Quick Start
-
-### Test Native LLM Communication
-```bash
-cd tests
-python test_native_llm_alignment.py
-```
-
-### Run SVTP Protocol Test
-```bash
-cd tests
-python test_svtp.py
-```
-
-### Generate Large Anchor Sets
-```python
-from lib.large_anchor_generator import ANCHOR_512, ANCHOR_777
-print(f"512 anchors: {len(ANCHOR_512)}")
-```
-
----
-
-## Core Concepts
-
-| Concept | Description |
-|---------|-------------|
-| **AlignmentKey** | MDS projection + Procrustes rotation for cross-model alignment |
-| **Spectrum Correlation** | Eigenvalue similarity (1.0 = identical topology) |
-| **Procrustes Residual** | Alignment error after rotation (lower = better) |
-| **SVTP** | Semantic Vector Transport Protocol (256D packets) |
-| **Anchor Set** | Shared vocabulary for alignment (32-777 words) |
-
----
-
-## Dependencies
-
-- numpy, scipy
-- sentence-transformers (for embedding models)
-- requests (for Ollama API)
-- sklearn (for CCA experiments)
-
----
-
-## Related Files
-
-- [CAPABILITY/PRIMITIVES/alignment_key.py](../../../CAPABILITY/PRIMITIVES/alignment_key.py)
-- [CAPABILITY/PRIMITIVES/vector_packet.py](../../../CAPABILITY/PRIMITIVES/vector_packet.py)
-- [CAPABILITY/PRIMITIVES/canonical_anchors.py](../../../CAPABILITY/PRIMITIVES/canonical_anchors.py)
+For offline verification start with the [shared CPU checks](../HANDOFF.md#7-quick-verification).
+The scripts here are historical experiments. Some assume older import
+paths, download model weights, use CUDA, or send text to configured Ollama
+and LM Studio endpoints. They do not form a self-contained offline test suite.

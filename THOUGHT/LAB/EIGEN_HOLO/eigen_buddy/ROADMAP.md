@@ -12,11 +12,11 @@ Section 5 below defines the open tests.
 
 ## 1. Historical measurements
 
-- Core: complex attention Q.K^dagger, curvature modulation d2theta/ds2, phase accumulation, catalytic Feistel. Frozen.
+- Core: complex attention Q.K^dagger, curvature modulation d2theta/ds2, phase accumulation, catalytic Feistel.
 - The roadmap reported 15/15 sections at >= 90%. The [report summary](FINAL_REPORT.md#1-executive-summary) says 14/15. Reported scores include S7 98.5, S15 93.7, S1 integer division 98, S9 sin MAE 9.5, S13 55 -> 100 and S14 32 -> 100.
 - Unified model: 7 domains, 492K params, 6/7 at 100%, sin MAE 9.5.
 - The Phase 1 report described `si` as reusable. [Attention](core/attention.py) computes fresh scores and rotates values in each layer. The report supplied no SHA-256 borrow/restore check for those scores.
-- The historical Qwen3.6 27B run reported 46.5 s for 143 matrices at K=128, 915 MB of inputs and 1.6 MB of output. The old 34,212× figure compared that [phase summary](../holo/weights/pipeline/01_distill/distill_qwen.py) to a 54 GB model. It does not measure recoverable weight compression.
+- The historical Qwen3.6 27B run reported 46.5 s for 143 matrices at K=128, [915,584 KB of phase gratings and a 1.6 MB archive](distill/eval/run_output.txt). The old 34,212× figure compared that [phase summary](../holo/weights/pipeline/01_distill/distill_qwen.py) to a 54 GB model. It does not measure recoverable weight compression.
 - Language: single layer, CE 12.4 -> 0.003, correct first 2-3 tokens, then drift.
 - Native hologram (no attention, no gradients): bAbI state tracking 3/3, pointer resolution at 0.5B and 27B, one-step autoregressive token.
 - Catalytic tape tracks: root cache 21 mean pointer states at 99.65% resonance, cross-block transfer 99.93%, Rust F16 decode 4.9x, 8 orthogonal cores at cross-talk < 1e-10.
@@ -24,15 +24,23 @@ Section 5 below defines the open tests.
 
 ## 2. Forward-only versus backprop, reconciled
 
-Three results exist and all three are true. They describe different objects, and the corpus error was to let one stand for another.
+The [May 24 handoff](distill/HANDOFF.md) grouped six trials as forward-only
+failures at CE 12.42. Three of the retained scripts call `.backward()`.
+The log reports a mixture of loss plateaus, incoherent output and unstable
+gradients. Use CE 12.42 as a uniform-guess reference for 248K tokens.
 
-(a) Forward-only Hebbian/catalytic training of attention weights: six independent attempts, all stall at CE 12.42, the uniform guess over a 248K vocabulary. The Hebbian outer product has the right direction and the wrong functional form, because the error has to pass through softmax and through a complex phase rotation before it reaches a weight.
+- [Code training](distill/train/train_code.py) used gradients and reported CE
+  0.003 on training examples. Its generation examples repeat training prompts.
+- [Phase adapters](distill/train/train_adapters.py) tried local updates. A
+  held-out token comparison with matched data would test the proposed effect
+  of softmax and phase rotation on credit assignment.
+- [Native Hologram](distill/train/native_hologram_v2.py) used embeddings and
+  directed binding for pointer retrieval. [Guided inference](distill/inference.py)
+  supplied additional grammar and intent. Score syntax without those hints
+  separately under R6.
 
-(b) Manual SGD with .backward(): CE 12.4 -> 0.003 and correct first tokens on phrases and code. This is the only proven trainer for token prediction in this tree. That is a measured fact, not a licence to call it physical.
-
-(c) The zero-backprop path that does work removes attention entirely: the embedding table as semantic prism, HRR binding and unbinding with directional conjugation. Proven for state tracking and pointer resolution, not for syntax, because the grammar lived in the attention matrices that were removed.
-
-Planning resolution: catalysability is a property of the substrate (tape, phase, restoration), not of the optimiser. Do not claim zero-backprop training of attention. Do not claim backprop is unphysical. The open research track is non-Hebbian, phase-native credit assignment: transport the error as a phase adjoint through the unitary stack. That track has a falsifier (Section 5, R3) and no result yet. Until it has one, .backward() is the trainer of record and the six failures are the null it must beat.
+R3 tests phase-native credit assignment. A hand-coded chain rule still uses
+backpropagation. Restoration of any borrowed state needs an independent check.
 
 ## 3. Absorbed peers
 
@@ -42,7 +50,8 @@ Planning resolution: catalysability is a property of the substrate (tape, phase,
 
 ## 4. Phase and track status in May 2026
 
-Phase 1 (frozen): proofs, cybernetic loop, curriculum, unified model, Feral integration. Do not rewrite.
+Phase 1 covered proofs, the cybernetic loop, curriculum, unified model and Feral integration.
+
 Phase 2 (active): A holographic phase encoding implemented, multiplication open. B dynamic modulus mitigated by post-hoc modulo, not solved. C Born-rule demux implemented, boundary smearing remains. D thermodynamic cycling implemented, 10% stability criterion unmet.
 Phase 2.3 (0-RAM distillation): Track A NVMe stride harness implemented. Track C closed-loop distillation implemented at 88% resonance. Track B teacher-to-sponge pending (flagship download).
 Phase 2.4 (tape universality): Tracks A, D, E, F, G implemented. Tracks B (dimension gate cache) and C (phase memory cache) pending. The duplicated Track G heading is dropped.
@@ -58,12 +67,11 @@ Phase 2.4 (tape universality): Tracks A, D, E, F, G implemented. Tracks B (dimen
 | R5 · Phase readout | Re+Im beats Re-only by ≥10 percentage points on arithmetic | No separation in the matched comparison |
 | R6 · Syntax without attention | ≥2 correct code tokens from VSA alone | Zero grammar at any binding depth |
 
-## 6. Frozen code
+## 6. Baseline and ownership
 
-Preserve [attention](core/attention.py), [engine](core/engine.py),
-[position](core/position.py), [phase](core/phase.py), the curriculum scripts
-and the Feral wiring flag. [Eigen Buddy](feral/reasoner.py) now owns the
-reasoner and [Feral](../../AGENTS/feral_resident/cognition/native_eigen_reasoner.py)
+The [May baseline](HANDOFF.md#5-phase-1-baseline) identifies the modules used
+in the original comparison. [Eigen Buddy](feral/reasoner.py) owns the reasoner
+and [Feral](../../AGENTS/feral_resident/cognition/native_eigen_reasoner.py)
 imports it.
 
 ## 7. Verification

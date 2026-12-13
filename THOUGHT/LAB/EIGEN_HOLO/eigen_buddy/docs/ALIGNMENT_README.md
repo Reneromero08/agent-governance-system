@@ -1,137 +1,114 @@
 # Eigen-Spectrum Alignment Protocol
 
-**Status:** Implementation (Phase E.X.1)
-**Discovery:** 2026-01-08
-**Goal:** Cross-model semantic alignment via eigenvalue spectrum invariance
+ESAP compares embedding models on shared anchor words. Each model supplies
+its own word vectors. Classical multidimensional scaling (MDS) turns
+distances into coordinates. Orthogonal Procrustes fits a rotation between
+those coordinate systems. New words can then be projected using their
+distances to the same anchors.
 
----
+## What the January 2026 tests measured
 
-## Overview
+| Date | Test | Result and scope |
+| --- | --- | --- |
+| January 8 | [MiniLM → E5](../alignment/experiments/eigen_alignment_proof.py), eight anchors and eight test words | [Mean cosine](../alignment/experiments/eigen_alignment_results.json) rose from −0.0053 to 0.8377. |
+| January 10 | [E5, BGE and GTE → MiniLM](../alignment/benchmarks/results/report.md), 64 anchor rows and 218 evaluation rows | [Mean cosine improvement](../alignment/benchmarks/results/metrics.json) was +0.4280. Top-10 neighborhood overlap ranged from 23.5% to 27.5%. |
+| January 10 | [Null baseline](../alignment/benchmarks/validation/results/null_hypothesis.json) and [held-out control](../alignment/benchmarks/validation/results/held_out_resistance.json) | The [control script](../alignment/benchmarks/validation/held_out_resistance.py) uses 65 anchors and 50 separate words. On anchors the random and trained cosines were 0.9587 and 0.9660. On unseen words they were −0.0045 and 0.5185. |
+| January 10 → 25 | [Handshake history](ALIGNMENT_CHANGELOG.md) and [cassette adapter](../alignment/cassette-integration/README.md) | The shared handshake exists. The adapter returned to the Lab for further integration work. |
 
-The eigenvalue spectrum of an anchor word distance matrix is **invariant across embedding models** (r = 0.99+), even when raw distance matrices are uncorrelated or inverted.
+The [synthetic rotation test](../alignment/benchmarks/validation/results/alignment_resistance.json)
+was inconclusive. The [real-model comparison](../alignment/benchmarks/validation/results/real_model_resistance.json)
+also found little separation on fitted words. The 50-word control above
+measured transfer for one trained pair, MiniLM and MPNet. Its score is a
+mean aligned cosine. The 218-row benchmark reported a **change** in cosine.
 
-This discovery enables cross-model semantic alignment without neural network training - using only linear algebra (MDS + Procrustes).
+The benchmark's **Spearman 1.0** follows from comparing two strictly
+descending spectra. Equal ranks can occur with very different eigenvalues.
+The benchmark also recorded Pearson correlations of 0.9815–0.9869.
+Neither statistic measures semantic transfer. Assess transfer with unseen
+words and a retrieval task, keeping the candidate set and direction fixed.
 
-### Key Results
+The [anchor file](../alignment/benchmarks/anchor_sets/anchors_64.txt)
+contains 63 distinct words because `right` appears twice. Three words
+(`fear`, `hate`, `love`) recur in the [evaluation set](../alignment/benchmarks/held_out/eval_set.txt).
+The saved 218-row aggregate therefore includes three seen words. It cannot
+supply an uncontaminated score for the other 215 rows.
 
-| Model Pair | Raw Distance r | Eigenvalue r |
-|------------|----------------|--------------|
-| MiniLM ↔ E5-large | -0.05 (inverted!) | **0.9869** |
-| MiniLM ↔ MPNET | 0.914 | 0.9954 |
-| MiniLM ↔ BGE | 0.277 | 0.9895 |
+## Current implementation
 
-**Alignment improvement:** Raw similarity -0.005 → Aligned similarity **0.838** (+0.843)
+Use [the CPU checks](../HANDOFF.md#7-quick-verification) for local verification.
+The [benchmark runner](../alignment/benchmarks/run_benchmark.py) uses
+[Sentence Transformers](../_lib/alignment/adapters/sentence_transformers.py)
+and may download models. Its default output directory contains the historical
+report. For a new run, use `--output` with a fresh managed Scratch directory.
 
----
+### Offline CLI
 
-## Quick Start
+From `THOUGHT/LAB`, set `OUT` to an existing managed Scratch directory.
+The [command](../alignment/cli/main.py) creates new files and refuses to
+overwrite them. Set `A` and `B` to local JSON or NumPy embedding matrices
+with one nonzero row per word in [this order](../alignment/benchmarks/anchor_sets/anchors_8.txt).
+Set `POINTS` to a matrix already projected into the source MDS coordinates.
 
-### Installation
-
-```bash
-pip install numpy scipy sentence-transformers
+```sh
+PY=../../.venv-linux/bin/python
+ESAP=EIGEN_HOLO.eigen_buddy.docs
+WORDS=EIGEN_HOLO/eigen_buddy/alignment/benchmarks/anchor_sets/anchors_8.txt
+"$PY" -B -m "$ESAP" anchors build "$WORDS" -o "$OUT/anchors.json"
+"$PY" -B -m "$ESAP" signature compute "$OUT/anchors.json" --model source --embeddings "$A" --k 4 --with-coordinates -o "$OUT/a.json"
+"$PY" -B -m "$ESAP" signature compute "$OUT/anchors.json" --model target --embeddings "$B" --k 4 --with-coordinates -o "$OUT/b.json"
+"$PY" -B -m "$ESAP" signature compare "$OUT/a.json" "$OUT/b.json" --metric pearson
+"$PY" -B -m "$ESAP" map fit --source "$OUT/a.json" --target "$OUT/b.json" -o "$OUT/map.json"
+"$PY" -B -m "$ESAP" map apply --input "$POINTS" --map "$OUT/map.json" -o "$OUT/aligned.npy"
 ```
 
-### CLI Usage
+Without `--embeddings`, `--model` selects a Sentence Transformers model and
+may trigger a download. With local embeddings, `--model` labels the source.
+The comparison command uses Spearman by default for compatibility. The
+example selects Pearson. Correlations below the threshold return a nonzero
+exit code.
 
-```bash
-# Build anchor set from word list
-python -m eigen_alignment anchors build anchors.txt --output anchor_set.json
-
-# Compute spectrum signature for a model
-python -m eigen_alignment signature compute anchor_set.json --model all-MiniLM-L6-v2
-
-# Fit alignment map between two models
-python -m eigen_alignment map fit --source model_a.sig --target model_b.sig --output map.json
-
-# Apply alignment to new points
-python -m eigen_alignment map apply --input vectors.npy --map map.json --output aligned.npy
-```
+`--with-coordinates` includes ordered anchor IDs and MDS coordinates in
+each signature. A spectrum alone cannot determine a rotation. The fit
+requires matching hashes, row order, retained width and enough rank.
+Use the actual retained `k` columns for map application. The [CLI tests](../alignment/tests/test_cli.py)
+include a synthetic fit and invalid-input checks.
 
 ### Python API
 
+The following function uses the shared implementation. Supply two nonzero
+embedding matrices whose rows refer to the same ordered anchor words.
+
 ```python
-from eigen_alignment.lib import mds, procrustes, protocol
+from EIGEN_HOLO.eigen_buddy._lib.alignment import mds, procrustes
 
-# Compute anchor embeddings
-embeddings = get_embeddings(model, anchors)
 
-# Build distance matrix and MDS coordinates
-D2 = mds.squared_distance_matrix(embeddings)
-X, eigenvalues, eigenvectors = mds.classical_mds(D2)
-
-# Compute spectrum signature
-signature = protocol.spectrum_signature(eigenvalues, k=8)
-
-# Fit Procrustes alignment
-R, residual = procrustes.procrustes_align(X_source, X_target)
-
-# Project out-of-sample points
-y = procrustes.out_of_sample_mds(d2_to_anchors, D2, eigenvectors, eigenvalues)
-y_aligned = y @ R
+def fit_anchor_rotation(source, target):
+    xs, _, _ = mds.classical_mds(mds.squared_distance_matrix(source))
+    xt, _, _ = mds.classical_mds(mds.squared_distance_matrix(target))
+    return procrustes.procrustes_align(xs, xt)
 ```
 
----
+For new points keep each model's anchor distances, eigenvalues and
+eigenvectors. Apply [out-of-sample MDS](../_lib/alignment/procrustes.py)
+before rotating the source coordinates. The [benchmark](../alignment/benchmarks/run_benchmark.py)
+illustrates the sequence.
 
-## The Method
+| Task | Source |
+| --- | --- |
+| Check the protocol draft and message definitions | [Draft](PROTOCOL_SPEC.md), [messages](../_lib/alignment/protocol.py) and [schemas](../_lib/alignment/schemas/) |
+| Inspect spectral compatibility | [Handshake](../_lib/alignment/handshake.py) checks the cumulative variance curves and effective rank ratio. See the [tests](../alignment/tests/test_handshake.py). |
+| Examine transfer controls | [Null test](../alignment/benchmarks/validation/null_hypothesis.py), [held-out test](../alignment/benchmarks/validation/held_out_resistance.py) and [QGT tests](../../../_lib/qgt_lib/python/) |
+| Trace the original anchor results | [Experiment](../alignment/experiments/semantic_anchor_test.py), [saved data](../alignment/experiments/semantic_anchor_results.json) and [invariant search](../_lib/invariant_search.py) |
+| Compare use cases | [Vector retrieval](../vector_communication/README.md), [Vector ELO](vector_elo/README.md) and [Phase 5 compression](../../../FORMULA/baselines/compression_phase5/README.md) |
+| Assess projection cost | [Codec](../_lib/alignment/eigen_compress.py), [cost tests](../alignment/tests/test_eigen_compress.py) and [model adapter](../../holo/weights/pipeline/03_adapter/README.md) |
 
-1. **Compute squared distance matrix D²** for anchor words
-2. **Apply classical MDS:** B = -½ J D² J (double-centered Gram matrix)
-3. **Eigendecompose:** B = VΛV^T
-4. **Get MDS coordinates:** X = V√Λ
-5. **Procrustes rotation:** R = argmin ||X₁R - X₂||
-6. **Align new points** via Gower's out-of-sample formula
+The 2026-01-10 [85× claim](ALIGNMENT_CHANGELOG.md) compares 768 features
+with nine retained components. The [compression barrier](../../holo/weights/pipeline/05_validate/results/REPORT_COMPRESSION_BARRIER.md)
+reports much higher ranks in GPT-2 key and value projections. Dense attention
+scores and the projection basis also consume memory.
 
----
+## Related work
 
-## Directory Structure
-
-```
-THOUGHT/LAB/EIGEN_ALIGNMENT/
-├── README.md                    # This file
-├── PROTOCOL_SPEC.md             # Normative protocol specification
-├── PHASE_5_ROADMAP_E.X.md       # Eigen-alignment phase roadmap
-├── lib/                         # Library implementation
-│   ├── mds.py                   # Classical MDS
-│   ├── procrustes.py            # Procrustes alignment
-│   ├── protocol.py              # Message types, signatures
-│   ├── schemas/                 # JSON schemas
-│   └── adapters/                # Model adapters
-├── cli/                         # CLI tool
-├── benchmarks/                  # Benchmark harness
-│   ├── anchor_sets/             # Anchor word lists (8, 16, 32, 64)
-│   ├── held_out/                # Evaluation set
-│   └── results/                 # Benchmark outputs
-├── tests/                       # Test suite
-├── experiments/                 # Cross-model alignment experiments
-├── receipts/                    # Receipts and reports
-└── qgt_lib/                     # QGT library for quantum-geometric tests
-```
-
----
-
-## Protocol Messages
-
-| Message Type | Description |
-|--------------|-------------|
-| `ANCHOR_SET` | Anchor texts, IDs, and content hash |
-| `EMBEDDER_DESCRIPTOR` | Model ID, weights hash, dimension |
-| `SPECTRUM_SIGNATURE` | Eigenvalue spectrum (Λ_k) with hash |
-| `ALIGNMENT_MAP` | Rotation matrix R with metadata |
-
----
-
-## Related Work
-
-- arXiv:2405.07987 - Platonic Representation Hypothesis
-- arXiv:2505.12540 - vec2vec (neural approach)
-- arXiv:2511.21038 - Semantic Anchors in ICL
-
----
-
-## References
-
-- **Proof of concept:** `experiments/eigen_alignment_proof.py`
-- **Hypothesis document:** `experiments/` (see eigen alignment results)
-- **Sibling lab:** `THOUGHT/LAB/COMPRESSION/` for SCL/SPC research
-- **Sibling lab:** `THOUGHT/LAB/VECTOR_ELO/` for ELO scoring
+- arXiv:2405.07987 — Platonic Representation Hypothesis
+- arXiv:2505.12540 — vec2vec
+- arXiv:2511.21038 — Semantic Anchors in ICL

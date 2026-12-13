@@ -272,7 +272,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_INDEPENDENT_REVIEW.md",
       "bytes": 5074,
       "sha256": "629b996e129a2598",
       "sha256_full": "629b996e129a25981904187de5535c589bf7ad1a65d45faba4b31c10628d268f",
@@ -280,7 +280,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_ORACLE_RESULTS.json",
       "bytes": 3859,
       "sha256": "4590afb996a51980",
       "sha256_full": "4590afb996a51980feee6d408b0074b8d07d8a78351c4b9fc5e4b3561de59003",
@@ -288,7 +288,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_PROVENANCE.json",
       "bytes": 1426,
       "sha256": "f57c4e2d837e4361",
       "sha256_full": "f57c4e2d837e4361d4adc10635550ad50a85f9b2b3e8621980d708e32a42ee48",
@@ -296,7 +296,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_HEIGHT_LOWER_BOUND_RESULTS.json",
       "bytes": 11581,
       "sha256": "1f315b2cc1220e9c",
       "sha256_full": "1f315b2cc1220e9ccf49a5bbdb9187822643bf33e9d999922082001b6257d9c7",
@@ -336,7 +336,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_INDEPENDENT_REVIEW.md",
       "bytes": 4034,
       "sha256": "42329ccff8ebd8f2",
       "sha256_full": "42329ccff8ebd8f2ea22cad706e657287f136ea3baf8e934a891e8ec9b7bb6df",
@@ -344,7 +344,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_ORACLE_RESULTS.json",
       "bytes": 10405,
       "sha256": "a6064ed9223e6008",
       "sha256_full": "a6064ed9223e600863590a819117eaaed0f36ebaae9e3d314a3837d6acbefacc",
@@ -352,7 +352,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_PROVENANCE.json",
       "bytes": 1584,
       "sha256": "9078c94e178cf4d7",
       "sha256_full": "9078c94e178cf4d78167e1ca3365d2b9a5c4a65ff905666d61a08aed5fd3bca3",
@@ -360,7 +360,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_PERIOD17_PI_CONTENT_RECURRENCE_RESULTS.json",
       "bytes": 25356,
       "sha256": "95983a51faf0d1e4",
       "sha256_full": "95983a51faf0d1e4b5cc893ba0d62fc5101785f44782eee2bfe8e3548dec9a3e",
@@ -656,7 +656,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_INDEPENDENT_REVIEW.md",
       "bytes": 3872,
       "sha256": "57a236784e6c131c",
       "sha256_full": "57a236784e6c131c1bb3b75a993fe4226f9d47790f71734075c83e72fc83e241",
@@ -664,7 +664,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_ORACLE_RESULTS.json",
       "bytes": 3353,
       "sha256": "5dcfffabc3a7e281",
       "sha256_full": "5dcfffabc3a7e2812cd87f78836162311e5e2ee9ba4fa490159a14433191d169",
@@ -672,7 +672,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_PROVENANCE.json",
       "bytes": 1701,
       "sha256": "64dd0e73cf134d4e",
       "sha256_full": "64dd0e73cf134d4e170f6ce958bb71b2e6cc4d9a28f580adcf412533517709ff",
@@ -680,7 +680,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/F17_CUBIC_CHAIN_TRANSFER_RESULTS.json",
       "bytes": 10722,
       "sha256": "1d9798dd0ca93129",
       "sha256_full": "1d9798dd0ca931292550cd1054528476d347683b26637d0193585c60f1d81a2a",
@@ -1392,7 +1392,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_adaptive_gauge.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_adaptive_gauge.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_adaptive_gauge.py",
       "bytes": 44113,
       "sha256": "083ddddab5907bb9",
       "sha256_full": "083ddddab5907bb9148e00057cf4e8f33b0ba2f76db71f32fc7a3b085418d828",
@@ -1408,7 +1408,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_cyclotomic_module.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_cyclotomic_module.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_cyclotomic_module.py",
       "bytes": 32521,
       "sha256": "9bf400adc3846279",
       "sha256_full": "9bf400adc38462796e574da4f88c2778918169245517ebd7385f6c2dc1d52033",
@@ -1448,7 +1448,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_executed_recurrence.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_executed_recurrence.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_executed_recurrence.py",
       "bytes": 28935,
       "sha256": "aca8e34294bbaaf3",
       "sha256_full": "aca8e34294bbaaf345d6bce81f9bb32ce3234da8e3e55b4a7ac52e55e531a3c7",
@@ -1464,7 +1464,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_height_lower_bound.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_height_lower_bound.py",
       "bytes": 19596,
       "sha256": "defeb3df76bad9eb",
       "sha256_full": "defeb3df76bad9ebb0fe2fe00e75c50d4e06c6ccbded18602fb55c49dad35857",
@@ -1472,7 +1472,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_height_lower_bound_oracle.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_height_lower_bound_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_height_lower_bound_oracle.py",
       "bytes": 21640,
       "sha256": "43eb72bcddcbc43f",
       "sha256_full": "43eb72bcddcbc43fa32c951ab5e66fa04de134c0a3a1c28cc053491e98caef7c",
@@ -1496,7 +1496,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_content_recurrence.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_pi_content_recurrence.py",
       "bytes": 41265,
       "sha256": "870009ad4e668f81",
       "sha256_full": "870009ad4e668f81db3c30b8bf15f693232a664e93bcb7098286e58a975ab4f9",
@@ -1504,7 +1504,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_pi_content_recurrence_oracle.py",
       "bytes": 29846,
       "sha256": "c0a7617edff7faea",
       "sha256_full": "c0a7617edff7faea96ed43520ab7b8de3ede7a4ad729725ead0d635121f6e634",
@@ -1640,7 +1640,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_unit_height_reduction.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_unit_height_reduction.py",
       "bytes": 34623,
       "sha256": "dde70223c7b5be23",
       "sha256_full": "dde70223c7b5be234501e872ebad267b2811668ad0a5e98192ce8f7100d3ea52",
@@ -1648,7 +1648,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_period17_unit_height_reduction_oracle.py",
       "bytes": 58188,
       "sha256": "f89b775aa967035e",
       "sha256_full": "f89b775aa967035ed6e5a62330cceeb26101d5a556d2f71dd04541b3f8ba5d7d",
@@ -1656,7 +1656,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_transfer_closure.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_closure.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_transfer_closure.py",
       "bytes": 32936,
       "sha256": "9efba6e98b7726d5",
       "sha256_full": "9efba6e98b7726d5170a2f2af09649787adc335797ba569d3341c231be50a61c",
@@ -1664,7 +1664,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/f17_cubic_chain_transfer_oracle.py",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/f17_cubic_chain_transfer_oracle.py",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/growing_rotor_finite_field/f17/f17_cubic_chain_transfer_oracle.py",
       "bytes": 12797,
       "sha256": "e3301f1cfda37088",
       "sha256_full": "e3301f1cfda37088a3be9c9318dcef3def3546fc112079d46fd157a2fddda784",
@@ -2088,7 +2088,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_height_lower_bound.sh",
       "bytes": 7656,
       "sha256": "78422eedb55abdb8",
       "sha256_full": "78422eedb55abdb8844bd3e395a4473b4221aaad3bf59bf30839a0124446edf2",
@@ -2104,7 +2104,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_period17_pi_content_recurrence.sh",
       "bytes": 8039,
       "sha256": "e2da3bc39510b720",
       "sha256_full": "e2da3bc39510b7204c72a9b8df1354dd96e0b6b94bc7343ada6eec246a326554",
@@ -2184,7 +2184,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/f17_frontier/qualify_f17_cubic_chain_transfer.sh",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/qualify_f17_cubic_chain_transfer.sh",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/scaffolding/qualify_f17_cubic_chain_transfer.sh",
       "bytes": 13907,
       "sha256": "67df56ed411add54",
       "sha256_full": "67df56ed411add54b70d20a7fd479bcbece53fab8c403e757bd20bbe61992620",
@@ -2400,7 +2400,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_suffix_quotient_phase.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_suffix_quotient_phase.c",
       "bytes": 32441,
       "sha256": "281e1d1eb455cfdd",
       "sha256_full": "281e1d1eb455cfdd0abaa77943459d7dbb0df340025023e6ee1cb6d91f3e2520",
@@ -2408,7 +2408,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_boolean_tt_suffix_quotient_reference.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_boolean_tt_suffix_quotient_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_boolean_tt_suffix_quotient_reference.c",
       "bytes": 23575,
       "sha256": "6343a5e02723891d",
       "sha256_full": "6343a5e02723891dfbb3f88defb175d6d7200be81bbf2d87c039fbaf835241b8",
@@ -2664,7 +2664,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/algebraic_series_parallel_phase.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/algebraic_series_parallel_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/algebraic_series_parallel_phase.c",
       "bytes": 40256,
       "sha256": "11ef5938e413108e",
       "sha256_full": "11ef5938e413108e7f94cea1f77bedb295fcf97f5501dae58ec046176f2d0316",
@@ -2816,7 +2816,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_controller.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_phase_controller.c",
       "bytes": 28861,
       "sha256": "c0874144330a094e",
       "sha256_full": "c0874144330a094e5936551eb4e53ee2d7315403bc8d2c7aed95051000cf0423",
@@ -2824,7 +2824,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_core.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_phase_core.c",
       "bytes": 28510,
       "sha256": "aaba3618ced1ac95",
       "sha256_full": "aaba3618ced1ac95fa6979bdb1ba5ec7cffb4c381d83ef8574472aba9afdd250",
@@ -2832,7 +2832,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_core.h",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_core.h",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_phase_core.h",
       "bytes": 4028,
       "sha256": "5e0443ab4e8c542c",
       "sha256_full": "5e0443ab4e8c542cb46e232b1fd9278f846678783a2319629ef4048820c1bf8c",
@@ -2840,7 +2840,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_direct.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_direct.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_phase_direct.c",
       "bytes": 4572,
       "sha256": "d25bcd6c7b464c27",
       "sha256_full": "d25bcd6c7b464c27f7b59141497e83054141f335fee8251a66dc84b26a8d70c6",
@@ -2848,7 +2848,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_phase_service.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_phase_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_phase_service.c",
       "bytes": 26286,
       "sha256": "470dfd3dad3beb59",
       "sha256_full": "470dfd3dad3beb59b2d8470f87fe44e0f4b487e0228970754a0c7b86dee30331",
@@ -2880,7 +2880,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_control_client.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_control_client.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_control_client.c",
       "bytes": 6128,
       "sha256": "f2fdd81923488a3b",
       "sha256_full": "f2fdd81923488a3bdb58d7604c9e979946eb8c82de270f5f5137d755a2e1589c",
@@ -2888,7 +2888,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_controller.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_controller.c",
       "bytes": 17896,
       "sha256": "e0d0e556c32de8df",
       "sha256_full": "e0d0e556c32de8dfa80da1ce3fe29ee6e739178d6358c76edf13eb197cdbff9b",
@@ -2896,7 +2896,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/catvm_rank2_service.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/catvm_rank2_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/catvm_rank2_service.c",
       "bytes": 24567,
       "sha256": "4ea405117dfc64fe",
       "sha256_full": "4ea405117dfc64feebcf84e32de6840cbe9a8278f1ebd8c6d1694e2a5e7aa359",
@@ -2992,7 +2992,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/general_multi_dag_affine_reference.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/general_multi_dag_affine_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/general_multi_dag_affine_reference.c",
       "bytes": 6816,
       "sha256": "867dc5678a09c06a",
       "sha256_full": "867dc5678a09c06aea82ff9fd5824e8c993616e82e87a94ccf2437adf055ef9f",
@@ -3112,7 +3112,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/phase_vm_root_bisimulation.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/phase_vm_root_bisimulation.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/phase_vm_root_bisimulation.c",
       "bytes": 29912,
       "sha256": "f187c29833fc85a4",
       "sha256_full": "f187c29833fc85a4fb123791ba6e29c6c1eec645cd3e250e4fd4cc8c2de075ae",
@@ -3120,7 +3120,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/quadratic_anf_chain_phase.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_phase.c",
       "bytes": 27959,
       "sha256": "f4a02d97a3002e6d",
       "sha256_full": "f4a02d97a3002e6d2252e6853d4c80496154e13843e75bf1dd3b10217c5b10c0",
@@ -3128,7 +3128,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/quadratic_anf_chain_reference.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/quadratic_anf_chain_reference.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/quadratic_anf_chain_reference.c",
       "bytes": 10631,
       "sha256": "5abd39416ef2ae93",
       "sha256_full": "5abd39416ef2ae93ba893d6ae1dddbd92b4d438a3daa347a44777aaeb85432e4",
@@ -3160,7 +3160,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/recursive_rematerializing_general_multi_dag_affine_phase.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/recursive_rematerializing_general_multi_dag_affine_phase.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/recursive_rematerializing_general_multi_dag_affine_phase.c",
       "bytes": 89207,
       "sha256": "46a502dd6f77c6a5",
       "sha256_full": "46a502dd6f77c6a5f9dc71da6373a5b4a65ebe1a6261eb54cd5ab5c5b8055374",
@@ -3192,7 +3192,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_controller.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_controller.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_controller.c",
       "bytes": 13044,
       "sha256": "96cbcdbae705559c",
       "sha256_full": "96cbcdbae705559c15310dd465a0586daa2407c194e75a86b59e8db0d0fcedb8",
@@ -3200,7 +3200,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_probe.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_probe.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_probe.c",
       "bytes": 3851,
       "sha256": "eb768c078228101d",
       "sha256_full": "eb768c078228101d923f6f182cb5b63b91be0f97c9b6c1e7230ed71d1eb2e08c",
@@ -3208,7 +3208,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/small_wall_qanf_service.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_catvm_candidate_unverified_v1/source_snapshot/small_wall_qanf_service.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/algebraic/small_wall_qanf_service.c",
       "bytes": 28047,
       "sha256": "b0800fe77acea936",
       "sha256_full": "b0800fe77acea936553936d2d7d0543405f411dcea8f0efcd4784806ec1ebb34",
@@ -3232,7 +3232,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/streaming_phase_vm.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/streaming_phase_vm.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/streaming_phase_vm.c",
       "bytes": 44586,
       "sha256": "f1f01c3e2fb42229",
       "sha256_full": "f1f01c3e2fb42229a3291693e58a3307f5d671bf3d0531b2103795dacee73887",
@@ -3264,7 +3264,7 @@
     },
     {
       "copy": "HOLO_WEIGHTS/native/phase_frontier/wilczek_zee_nonabelian_phase_frame.c",
-      "canonical": "CAT_CAS/dormant_gold/d11_cross_substrate_transfer/audio_phase_noncollapse_candidate_unverified_v3/source_snapshot/cat_cas_phase_frontier/wilczek_zee_nonabelian_phase_frame.c",
+      "canonical": "CAT_CAS/primitives/p02_phase_algebra/milestones/catvm/wilczek_zee_nonabelian_phase_frame.c",
       "bytes": 26216,
       "sha256": "3a79e7721724f9ba",
       "sha256_full": "3a79e7721724f9badddbeb6c94bda0f3e01a3dcb608e995879977eb443b81489",

@@ -1,10 +1,11 @@
 # Eigen Buddy handoff
 
-## 1. Read order
+## 1. Choosing a source
 
-Start with the [project guide and Phase 1 report](FINAL_REPORT.md).
-For conflicting research claims, give precedence to [known limitations](KNOWN_LIMITATIONS.md),
-then the report, then the [roadmap](ROADMAP.md), then this handoff.
+Use the [project guide](README.md) to locate code and the
+[Phase 1 report](FINAL_REPORT.md) for original measurements.
+Use the [evidence timeline](KNOWN_LIMITATIONS.md#evidence-timeline) for dated
+results and the [roadmap](ROADMAP.md) for open tests.
 The [May 18](_archive/roadmaps_v1/HANDOFF.md) and
 [May 19](_archive/roadmaps_v1/HANDOFF_V2.md) handoffs are historical.
 
@@ -50,9 +51,11 @@ expects local artifacts, a Windows model path and CUDA.
 6. [Native attention](core/attention.py) rotates values using `si`. A catalytic claim also requires a restoration check.
 7. The original CPU run beat the GPU at d=64, batch=128 and 6 tokens. A GPU advantage at d >= 256 and batch >= 512 was a prediction.
 
-## 5. Do not modify
+## 5. Phase 1 baseline
 
-core/attention.py, core/engine.py, core/position.py, core/phase.py, models/math.py through models/s11_15.py, and the Feral wiring flag. Read them.
+The original baseline combined [attention](core/attention.py), [engine](core/engine.py),
+[position](core/position.py), [phase](core/phase.py), the [curriculum](models/)
+and the Feral flag. Record which configuration a comparison uses.
 
 ## 6. Next steps
 
@@ -83,8 +86,9 @@ then `models_dir` in the optional Lab `.env.paths.json`, then `THOUGHT/LAB/_mode
 The default Feral checkpoint is `eigen_buddy/feral.pt` under that root.
 [Local configuration](config.json) describes model and training parameters.
 
-## 9. The one lesson
+## 9. Training evidence
 
-Six forward-only attempts stalled at CE 12.42. One `.backward()` run reached
-0.003. One attention-free VSA path reached state tracking and pointers.
+The [May runs](distill/HANDOFF.md) include a training loss of 0.003 on
+reused prompts, failed phase updates near 12.42 and separate attention-free
+pointer tests. The six attempts used different methods and metrics.
 See the [training comparison](ROADMAP.md#2-forward-only-versus-backprop-reconciled).

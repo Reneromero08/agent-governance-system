@@ -1,14 +1,17 @@
 # Vector Communication: Cross-Model Semantic Transmission via Geometric Alignment
 
-**Status:** PROVEN (100% bidirectional accuracy demonstrated)
+**Scope** · Bidirectional candidate retrieval
 **Date:** 2026-01-16
-**Location:** `THOUGHT/LAB/EIGEN_ALIGNMENT/vector-communication/`
+[Experiment index](../README.md)
 
 ---
 
 ## Executive Summary
 
-We have demonstrated that two embedding models with **different architectures and dimensions** can communicate meaning perfectly using only vectors, by exploiting the **universal geometric structure** of high-dimensional semantic space.
+The 16/16 result covers bidirectional retrieval from fixed candidates.
+The [January 16 results](../results/test_results.json) include six passing
+checks, with one error among five paraphrase comparisons. The
+[January 17 tests](../README.md) also record failures on other model pairs.
 
 ### Key Results
 
@@ -23,7 +26,7 @@ We have demonstrated that two embedding models with **different architectures an
 
 ### Core Insight
 
-The eigenvalue spectrum of semantic distance matrices is **invariant across all embedding models**. This is not a property of trained models specifically - it is a property of **high-dimensional geometry itself**. The capacity for meaning is built into the mathematics.
+Shared anchors support coordinate fitting. Generalization remains a separate empirical question.
 
 ---
 
@@ -49,22 +52,12 @@ B = -1/2 * J * D * J    (double-centered Gram matrix)
 eigenvalues = eig(B)
 ```
 
-The eigenvalue spectrum is **nearly identical across models** (Spearman r > 0.99), even when:
-- Raw distance matrices are uncorrelated
-- Models have different dimensions
-- Models were trained differently
+The protocol compares descending eigenvalue lists. With no ties their
+Spearman correlation is always 1.0. The [January 10 controls](../../docs/ALIGNMENT_README.md)
+also observed this with random embeddings. A rotation can address
+orientation differences. Its usefulness depends on matching unseen items.
 
-### 1.3 Why This Works
-
-The eigenvalue spectrum encodes the **intrinsic geometry** of the point cloud - the "shape" of semantic space. This shape is preserved because:
-
-1. **High-dimensional concentration**: In high dimensions, random vectors are nearly orthogonal, creating a universal baseline geometry
-2. **Semantic convergence**: Models trained on similar data converge to similar relative arrangements (Platonic Representation Hypothesis)
-3. **Mathematical necessity**: The eigenvalue spectrum of a Gram matrix depends only on pairwise relationships, not absolute positions or orientations
-
-The **orientation** differs between models (arbitrary axis choices), but the **shape** is the same. Procrustes rotation aligns the orientations.
-
-### 1.4 Connection to H(X|S) ≈ 0
+### 1.3 Original H(X|S) hypothesis
 
 This is the H(X|S) ≈ 0 principle in action:
 - **S** (shared context) = anchor set + MDS decomposition + rotation matrix
@@ -97,7 +90,7 @@ PROCEDURE:
      - B = -1/2 * J * D² * J  (double-centered Gram)
      - Eigendecompose: B = V * Λ * V^T
      - MDS coordinates: X = V * sqrt(Λ)
-  4. Verify: spearman(Λ_a, Λ_b) > 0.95
+  4. Record spectrum statistics separately from retrieval performance.
   5. Compute Procrustes rotation: R = argmin ||X_a * R - X_b||
 
 OUTPUTS:
@@ -154,9 +147,9 @@ OUTPUT:
 
 | File | Purpose |
 |------|---------|
-| `vector_channel.py` | Full VectorChannel class with send/receive |
-| `demo_cross_model_communication.py` | Working demonstration |
-| `vector_channel_sweep.py` | Parameter optimization |
+| [vector_channel.py](../lib/vector_channel.py) | Full VectorChannel class with send/receive |
+| [demo_cross_model_communication.py](../experiments/demo_cross_model_communication.py) | Working demonstration |
+| [vector_channel_sweep.py](../lib/vector_channel_sweep.py) | Parameter optimization |
 
 ### 3.2 Dependencies
 
@@ -168,12 +161,12 @@ sentence-transformers  # Embedding models
 
 ### 3.3 Core Functions
 
-From `lib/mds.py`:
+From [MDS](../../_lib/alignment/mds.py)
 - `squared_distance_matrix()` - Compute D² from embeddings
 - `classical_mds()` - MDS via eigendecomposition
 - `effective_rank()` - Participation ratio of eigenvalues
 
-From `lib/procrustes.py`:
+From [Procrustes](../../_lib/alignment/procrustes.py)
 - `procrustes_align()` - Find optimal rotation R
 - `out_of_sample_mds()` - Gower's projection formula
 - `cosine_similarity()` - Similarity in MDS space
@@ -355,52 +348,20 @@ Effective rank B:     ~15
 
 ---
 
-## 6. Implications
+## 6. Historical hypotheses
 
-### 6.1 For AI Systems
+The original proposal connected geometric alignment to model replacement,
+lower bandwidth and the Platonic Representation Hypothesis. Those extensions
+would need separate evidence. In particular, a pointer to a known message
+costs roughly log₂(N) bits under a shared uniform codebook. Sending a vector
+and scoring candidate strings uses a different representation. This test
+does not estimate conditional entropy.
 
-**Model interoperability:**
-- Any two embedding models can communicate
-- No need for shared training or architecture
-- Enables heterogeneous AI networks
+## 7. Open questions
 
-**Compression:**
-- 8-16x reduction in transmission size
-- Same semantic content preserved
-- Bandwidth-efficient AI communication
-
-**Upgrades:**
-- Swap models without breaking communication
-- Old model → MDS → new model
-- Backward compatibility via geometry
-
-### 6.2 For H(X|S) Theory
-
-**Validation:**
-- The protocol IS H(X|S) ≈ 0 in practice
-- Shared context (S) = anchors + alignment
-- Communication cost approaches log₂(N)
-
-**Universality:**
-- The geometric structure is universal
-- Not learned, but mathematical necessity
-- Meaning capacity is inherent to the space
-
-### 6.3 For the Platonic Thesis
-
-The Platonic Representation Hypothesis states that models converge to a shared semantic structure. Our results support a stronger claim:
-
-**The structure exists in the mathematics, not just in trained models.**
-
-Random vectors have the same eigenvalue invariance. Training doesn't CREATE the structure - it selects WHICH region of the universal geometric space to use.
-
----
-
-## 7. Open Questions
-
-1. **Why does Spearman correlation = 1.0?**
-   - Is this a mathematical tautology?
-   - Or does it reflect genuine convergence?
+1. **Which spectrum statistics predict transfer?**
+   - The sorted rank correlation alone is fixed without ties.
+   - Compare the remaining statistics with accuracy on independent queries.
 
 2. **What's the optimal anchor set?**
    - 128 words work, but is there a principled selection?
@@ -421,12 +382,12 @@ Random vectors have the same eigenvalue invariance. Training doesn't CREATE the 
 
 ---
 
-## 8. Next Steps
+## 8. Original follow-up proposals
 
 ### Immediate
 - [ ] Run full model-pair matrix (10+ models)
 - [ ] Scale candidate pool to 1000+
-- [ ] Test paraphrase discrimination
+- [x] Initial paraphrase comparison (4/5)
 
 ### Short-term
 - [ ] Multilingual experiments
@@ -436,27 +397,16 @@ Random vectors have the same eigenvalue invariance. Training doesn't CREATE the 
 ### Long-term
 - [ ] Integration with cassette network
 - [ ] Real-time streaming protocol
-- [ ] LLM-to-LLM communication
+- [x] [Initial native hidden-state experiments](LLM_TO_LLM_ALIGNMENT_REPORT.md)
 
 ---
 
 ## 9. Conclusion
 
-We have demonstrated a working protocol for cross-model semantic communication using only vectors. The protocol achieves:
-
-- **100% accuracy** on bidirectional message transmission
-- **8-16x compression** compared to raw embeddings
-- **Perfect spectrum correlation** (r = 1.0) across model pairs
-
-The key insight is that the geometric structure of semantic space is **universal** - it exists in the mathematics of high-dimensional geometry, not just in trained models. This means:
-
-1. Any embedding model can communicate with any other
-2. The capacity for meaning is inherent to the space
-3. H(X|S) ≈ 0 is achievable through geometric alignment
-
-This is not just model alignment - it's evidence that **vectors can encode meaning** because the structure for meaning is built into the mathematics itself.
-
----
+A 48-coordinate representation was sufficient for the reported
+bidirectional candidate run. The 8× and 16× figures compare dimensions
+and exclude the shared candidates and model costs. The [scaled test](../results/dark_forest_scaled_results.json)
+shows that a perfect rank correlation can accompany zero correct matches.
 
 ## References
 
@@ -470,16 +420,6 @@ This is not just model alignment - it's evidence that **vectors can encode meani
 
 ## Files
 
-```
-vector-communication/
-├── VECTOR_COMMUNICATION_REPORT.md      # This report
-├── vector_channel.py                   # Main implementation
-├── vector_channel_sweep.py             # Parameter optimization
-├── demo_cross_model_communication.py   # Working demonstration
-├── test_vector_communication.py        # Comprehensive test suite
-└── test_results.json                   # Latest test results
-```
-
----
-
-**Last Updated:** 2026-01-16
+See the [test script](../tests/test_vector_communication.py),
+[January 16 results](../results/test_results.json) and
+[current source map](../README.md).

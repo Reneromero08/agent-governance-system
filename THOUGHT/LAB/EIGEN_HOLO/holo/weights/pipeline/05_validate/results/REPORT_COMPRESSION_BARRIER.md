@@ -2,7 +2,11 @@
 
 **Date:** 2026-01-10
 **Lab:** TINY_COMPRESS
-**Status:** Barrier identified, solutions proposed
+**Scope** — The effective dimensions below describe sampled activations.
+They cannot establish a universal dimension for meaning. The
+[May 2026 adapter experiments](../phase/PHASE_REPORT.md) measured attention
+output cosine at several projection widths. The 85× model and the proposed
+translation methods remain hypotheses.
 
 ---
 

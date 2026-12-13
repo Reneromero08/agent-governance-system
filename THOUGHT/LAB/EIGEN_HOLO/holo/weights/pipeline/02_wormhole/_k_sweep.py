@@ -1,14 +1,15 @@
+"""Estimate raw int8 expert reconstruction, storage and endpoint subspace overlap.
+
+The power of mean cosine is a screening heuristic. No forward pass is run.
 """
-K Sweet Spot Sweep for DeepSeek V4 Experts
-===========================================
-Tests K=128,192,256,384,512. Measures:
-- Per-weight fidelity (cosine sim of W_recon vs W_orig)
-- Storage size estimate
-- Forward pass stability (norm after 5 layers)
-- Chain rotation fidelity
-"""
-import torch, os, json, struct, numpy as np, time, math
+import json
+import os
 from pathlib import Path
+import struct
+
+import numpy as np
+import torch
+
 if __package__:
     from . import _paths
 else:
@@ -46,6 +47,8 @@ def load_expert(key, *, index=None):
     with open(path, 'rb') as f:
         hl = struct.unpack('<Q', f.read(8))[0]
         hdr = json.loads(f.read(hl))
+        if hdr[key]['dtype'] != 'I8':
+            raise ValueError(f"Expected an int8 expert for {key}")
         s, e = hdr[key]['data_offsets']
         f.seek(8 + hl + s)
         data = f.read(e - s)
@@ -64,14 +67,12 @@ def main():
         expert_weights[wt] = load_expert(f"layers.0.ffn.experts.0.{wt}.weight", index=index).float().to(device)
         print(f"  {wt}: {list(expert_weights[wt].shape)}")
 
-    # Load expert-0 across all layers for chain fidelity
-    print(f"\nLoading expert 0 across {LAYERS} layers for chain test...")
-    Us_by_k = {k: {} for k in K_VALUES}
+    print("\nComparing expert 0 w1 subspaces at layers 0 and 42...")
     chain_data = {}
 
     for wt in ["w1"]:  # just w1 for chain
         Us = {}
-        for layer in [0, 21, 42]:  # first, middle, last
+        for layer in [0, 42]:
             key = f"layers.{layer}.ffn.experts.0.{wt}.weight"
             W = load_expert(key, index=index).float()
             U_full, S_full, Vh_full = torch.linalg.svd(W.to(device), full_matrices=False)
@@ -80,11 +81,12 @@ def main():
                     Us[k] = {}
                 Us[k][layer] = U_full[:, :k].cpu()
             del U_full, S_full, Vh_full, W
-            torch.cuda.empty_cache()
+            if device == "cuda":
+                torch.cuda.empty_cache()
         chain_data[wt] = Us
 
     print(f"\n{'='*70}")
-    print(f"K SWEEP RESULTS")
+    print("K SWEEP RESULTS (stable is a cosine decay heuristic, no forward pass)")
     print(f"{'='*70}")
     print(f"{'K':>5} {'fid_w1':>8} {'fid_w2':>8} {'fid_w3':>8} {'mean_fid':>9} {'std_fid':>8} {'GB':>8} {'fid_chain':>10} {'stable':>8}")
     print(f"{'-'*78}")
@@ -159,12 +161,9 @@ def main():
     targets = [r for r in results if r['mean_fid'] ** LAYERS > 1e-6]
     if targets:
         best = targets[0]
-        print(f"\n  RECOMMENDED: K={best['k']} ({best['gb']:.1f} GB, fid={best['mean_fid']:.4f})")
+        print(f"\n  First rank above heuristic threshold: K={best['k']} ({best['gb']:.1f} GB, fid={best['mean_fid']:.4f})")
     else:
-        print(f"\n  No K achieves stability at 43 layers. Minimum viable: K>=512")
-
-    print(f"\n  Reference: raw INT8 = 3 GB, cross-model Df = 39.6")
-    print(f"  Our K=128: 11 GB (dedup INT8), fid=0.46")
+        print("\n  No tested rank passed the heuristic threshold.")
 
 
 if __name__ == "__main__":

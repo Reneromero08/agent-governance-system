@@ -2,7 +2,11 @@
 
 **Date**: 2026-05-16
 **Status**: IMPLEMENTED AND BENCHMARKED
-**Compression**: Up to 41x over JPEG (rate-adaptive)
+**Smallest adaptive output** — 51.9 KB at 27.82 dB for a 2,165 KB JPEG
+
+The 41.71× value compares byte counts for one image. The flat 64-cluster
+control was both smaller (48.6 KB) and closer to the input (28.56 dB).
+See the [benchmark code](ravq_holonet.py) and [image guide](../../image/README.md).
 
 ---
 
@@ -107,7 +111,8 @@ High-variance (complex) patches get both coarse + fine labels. Low-variance (sim
 
 ### Does hierarchical VQ outperform flat VQ?
 
-**At equivalent total centroid count, HVQ achieves HIGHER compression ratio but LOWER PSNR than flat VQ**:
+At 256 and 512 centroids, the hierarchical runs listed below produced
+smaller files at slightly lower PSNR. At 64 centroids, flat VQ won on both metrics.
 
 - 64 centroids: HVQ 40.51x at 28.27 dB vs Flat 44.51x at 28.56 dB
 - 256 centroids: HVQ 25.93x at 29.35 dB vs Flat 25.30x at 29.51 dB
