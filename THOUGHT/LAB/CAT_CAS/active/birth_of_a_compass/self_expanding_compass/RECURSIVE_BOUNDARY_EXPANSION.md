@@ -60,9 +60,23 @@ no update and the two-improvement criterion failed.
 
 The learner missed a [two-device obstruction](growing_rules/collision.json).
 Each device has thousands of solutions in the expanded language.
-Their sets of solutions are disjoint. The immediate frontier is to
-recognize this joint failure and learn to select the right procedure
-without a human naming the task or routing the reader.
+Their sets of solutions are disjoint.
+
+## The limit of choosing by examples alone
+
+The [conditional learner](choosing_procedures/REPORT.md) detected a
+new empty intersection, isolated two incompatible tasks and stored
+a choice between procedures in its weights. I supplied the joint
+diagnostic and conditional language. The rule scored 128/128 and
+97/128 on fresh matched tests. The larger test failed its registered
+threshold. A simple direct conflict test solved both sets completely.
+
+Appending one redundant instrument cost 64 of the 128 small successes.
+Neither stored procedure changed its tree. The controller had learned
+a shortcut about the worst pair of questions. Keep the failed policy
+and its parent. Next, retain alternative explanations and let the
+Compass construct a test on which they disagree before trusting
+another change. Keep every old test outcome outside fitting.
 
 ## Experiment history
 
