@@ -70,6 +70,10 @@ exterior alphabet remains compatible with every finite sequence of
 positive observations. Then only the universal private price can be
 guaranteed.
 
+The [placement experiment](../placement_gap/README.md) tests the converse.
+All compatible tables can agree on the minimum price while requiring
+different purchases to reach it.
+
 ## Evidence
 
 * [Protocol](PROTOCOL.md) registered at `0ae21c33`. [Methods and limits](AUDIT.md).
