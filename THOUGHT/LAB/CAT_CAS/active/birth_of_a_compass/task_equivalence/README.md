@@ -28,6 +28,10 @@ Calibration, requests, computation and pulses are charged separately.
 | At most ten replies for any task under one error | [Local tree edits and composition](ROUTING.md) |
 | When nine replies suffice in the worst case at minimum stock | [Placement classification](PLACEMENT.md) |
 
+The [hidden geometry experiment](../unknown_geometry/README.md) varies
+the families themselves. It gives an installation law for every finite
+binary hierarchy and tests how the arrangement affects reply counts.
+
 ## The exact installation rule
 
 There are 31 instrument families. For the algebra, label the 62 settings
