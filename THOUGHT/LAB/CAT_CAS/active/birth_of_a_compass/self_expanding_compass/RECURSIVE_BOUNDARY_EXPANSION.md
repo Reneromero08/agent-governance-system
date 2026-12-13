@@ -9,6 +9,15 @@ The [first controlled study](search_policy/REPORT.md) passed the
 baseline comparison but lost to a simple heuristic. The lineage count
 starts after this pilot.
 
+The [three-round rehearsal](paired_search/REPORT.md) preserved all
+previous outputs in the tested modes. It learned which hypotheses to
+prioritize on three designed populations. Relearning from the pilot
+yielded identical search distributions. The [exact bound](paired_search/CAPACITY.md)
+is 99 of 384 rules with equal probabilities and 20 purchases.
+The next test must separate improvements in the learning procedure
+from the effect of fitting a new prior. The independent fourth family
+has not been used.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.

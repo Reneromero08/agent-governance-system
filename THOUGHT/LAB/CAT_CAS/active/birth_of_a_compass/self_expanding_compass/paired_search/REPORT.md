@@ -13,8 +13,12 @@ same starting point produced the very same search procedures.** This
 separates adaptation from the stronger claim that a previous change
 helped it make a better next change.
 
+The [exact coverage calculation](CAPACITY.md) shows why. The original
+procedure already covers the maximum 99 of 384 possible rules per cue
+pair. The change learned which 99 or fewer to prioritize.
+
 Three independent training processes ran in succession. Each inherited
-the preceding reader through a signed-off `.holo` digest, diagnosed
+the preceding reader through a hash-checked `.holo` packet, diagnosed
 unfinished searches, collected training evidence, selected a grouping,
 changed 2,096 EIGEN_BUDDY parameters and verified all previous outputs
 used for action. No intervention occurred between rounds. All three
