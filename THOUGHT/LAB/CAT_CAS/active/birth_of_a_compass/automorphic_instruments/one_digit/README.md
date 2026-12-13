@@ -116,6 +116,14 @@ question about length cannot work on the 18-prefix test. Three
 replies suffice on all 99 usable states across the three bands.
 See the [figure](COMPASS212.png) and [replay](REPLAY212.md).
 
+[Moving 61 reflection pairs](PLACEMENT212.md) recovered every
+hidden prime weight through 157 at .03 on those 35 states. A
+[one-prime reversal](PLACEMENT212.png) shows how a more complete
+Euler product can still lose a gas match. Choosing among ten
+cutoffs using the wave retained 19 successes on 64 eligible
+earlier states against 13 for the best common cutoff.
+[Replay and conditional Lean proofs](REPLAY_PLACEMENT212.md).
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
