@@ -144,6 +144,15 @@ do the work of two. Across both usable panels every fixed pair
 fails, while three sites suffice. See the [two tables](one_digit/ADVICE210.png)
 and [replay](one_digit/REPLAY210.md).
 
+On [212–214](one_digit/BAND212.md), all 35 states passed the fourth-zero
+and gas tests. With the same eleven inputs, 52 widely spread
+reflection pairs recovered the weight at 107 within .03 on 35/35.
+Densifying the shorter range to 61 pairs gave 13/35.
+[Four states](one_digit/MESSAGES212.md) prove that one common binary
+question about length cannot work on the 18-prefix test. Three
+replies suffice on all 99 usable states across the three bands.
+See the [figure](one_digit/COMPASS212.png) and [replay](one_digit/REPLAY212.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

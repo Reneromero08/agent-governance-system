@@ -107,6 +107,15 @@ do the work of two. Across both usable panels every fixed pair
 fails, while three sites suffice. See the [two tables](ADVICE210.png)
 and [replay](REPLAY210.md).
 
+On [212–214](BAND212.md), all 35 states passed the fourth-zero
+and gas tests. With the same eleven inputs, 52 widely spread
+reflection pairs recovered the weight at 107 within .03 on 35/35.
+Densifying the shorter range to 61 pairs gave 13/35.
+[Four states](MESSAGES212.md) prove that one common binary
+question about length cannot work on the 18-prefix test. Three
+replies suffice on all 99 usable states across the three bands.
+See the [figure](COMPASS212.png) and [replay](REPLAY212.md).
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six
