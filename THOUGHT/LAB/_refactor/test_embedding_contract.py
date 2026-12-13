@@ -40,7 +40,12 @@ class Encoder:
 class EmbeddingContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sources = (load(SEMANTIC / "embeddings.py"), load(CHAT / "embedding_engine.py"))
+        sys.path.insert(0, str(LAB.parents[1]))
+        try:
+            from NAVIGATION.CORTEX.semantic import embeddings
+        finally:
+            sys.path.remove(str(LAB.parents[1]))
+        cls.sources = (embeddings, load(CHAT / "embedding_engine.py"))
         cls.store = load(CHAT / "vector_persistence.py")
 
     def setUp(self):
@@ -57,6 +62,15 @@ class EmbeddingContract(unittest.TestCase):
             self.assertIsNone(engine._model)
             self.assertEqual(mod.get_embedding_engine("test").model.name, "test")
             self.assertIs(engine.model, engine.model)
+
+    def test_single_implementation_independent_instances(self):
+        cortex, chat = self.sources
+        self.assertEqual(Path(cortex.__file__).resolve(), SEMANTIC / "embeddings.py")
+        self.assertTrue(issubclass(chat.ChatEmbeddingEngine, cortex.EmbeddingEngine))
+        for name in ("__init__", "model", "embed", "embed_batch", "cosine_similarity",
+                     "batch_similarity", "serialize", "deserialize", "deserialize_batch"):
+            self.assertIs(getattr(chat.ChatEmbeddingEngine, name), getattr(cortex.EmbeddingEngine, name))
+        self.assertIsNot(self.engines[0].model, self.engines[1].model)
 
     def test_empty_inputs_do_not_load_model(self):
         for e in self.engines:
