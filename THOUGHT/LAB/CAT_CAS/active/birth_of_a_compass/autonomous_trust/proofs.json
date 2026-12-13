@@ -1,0 +1,59 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "certificates": {
+    "Ranks.lean": {
+      "dependencies": {
+        "allShapes": [],
+        "contrast2at2": [],
+        "contrast2at4": [],
+        "contrast4at4": [],
+        "contrast4at6": [],
+        "lower2": [],
+        "lower4": [],
+        "lower6": [],
+        "peel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "room": [],
+        "upper2": [
+          "propext"
+        ],
+        "upper4": [
+          "propext"
+        ]
+      },
+      "lock": "bbe894794114983dc0a52f444b886b4a8823172f8edf5c2430f8ea1d2cf04333"
+    },
+    "Trust.lean": {
+      "dependencies": {
+        "charges": [],
+        "commonPrior": [],
+        "continuations": [],
+        "distinctSuccessors": [],
+        "gainContrast": [
+          "propext",
+          "Quot.sound"
+        ],
+        "harms": [],
+        "primary": [],
+        "schedule": []
+      },
+      "lock": "84dd80d884f8d52bb9bd1512a0004cfa5c8c68a1b8e0da020b96d4a59c20090c"
+    }
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Ranks.lean": "7ad75bd7783063bbc5fb5aa2bfb14173f1ab3c9be475765429c087f582abe717",
+    "Trust.lean": "3c5967c322f3d5db9963bcc199e0332ef16328c13f83f678a068acd87996c794",
+    "handoff.json": "3d42f76cac613baa822b480e9b41369a9003051aeace8fcdb2736b468cf41ea2",
+    "lock.json": "48b297c1efeb2d6cc27de15008b4c60595474cb5a2325dd53acd5aedac4bedf1",
+    "pairs.jsonl": "7ce6f5c5442a53ea10b4221317b452be3bd637c742200a1a97c0e5a78f139152",
+    "proof_trust.py": "d0cd879ad9722245f54636373bf50a1f37930968ea00ff229a14ca8a0dcb78a1",
+    "rank_proof.py": "112bb520c755349613ee21388c78e86e74c8981b168c4f27c0d6b37b452e40ff",
+    "scores.json": "52dde77870c2d85fb98979001f13a900fdb6a08576364e9ce20e8fe893f4c2c2",
+    "spectrum.json": "41fd13afb43495d807dc6ab6ebe9841e88908f689190dde2b5dc3e24aaf3548f"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
