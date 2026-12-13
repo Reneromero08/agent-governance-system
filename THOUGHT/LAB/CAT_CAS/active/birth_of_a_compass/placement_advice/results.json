@@ -1,0 +1,3195 @@
+{
+  "panels": [
+    {
+      "address_bits": 1,
+      "digest": "df7cd0ec82012f4e3b65a536775397c571c680a396199f3d85e310e4d0dfe753",
+      "f": 1,
+      "hard": [
+        [
+          2,
+          562949953422336
+        ],
+        [
+          4,
+          562949953422336
+        ]
+      ],
+      "m": 4,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 2,
+          "near": 22,
+          "stride": 22
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 1,
+          "near": 21,
+          "stride": 21
+        }
+      ],
+      "oracle": {
+        "bounds": [
+          2,
+          1
+        ],
+        "states": 3,
+        "stocks": 16
+      },
+      "path": [
+        3,
+        4,
+        2,
+        5
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "exhaustive": {
+            "cases": 276,
+            "digest": "adebd4cc4e83e00454e987c6901eb01e0c41a9c5c8130ca79be414c9be99140b"
+          },
+          "group": 0,
+          "labels": 1,
+          "price": 22,
+          "sites": [
+            4,
+            2
+          ]
+        },
+        {
+          "arm": "stride",
+          "exhaustive": {
+            "cases": 276,
+            "digest": "adebd4cc4e83e00454e987c6901eb01e0c41a9c5c8130ca79be414c9be99140b"
+          },
+          "group": 0,
+          "labels": 1,
+          "price": 22,
+          "sites": [
+            4,
+            2
+          ]
+        },
+        {
+          "arm": "near",
+          "exhaustive": {
+            "cases": 264,
+            "digest": "7a247c8e71f6177d557f5d551ea1b3edacab1c48645c47109cc881b131de0563"
+          },
+          "group": 1,
+          "labels": 2,
+          "price": 21,
+          "sites": [
+            2
+          ]
+        },
+        {
+          "arm": "stride",
+          "exhaustive": {
+            "cases": 264,
+            "digest": "7a247c8e71f6177d557f5d551ea1b3edacab1c48645c47109cc881b131de0563"
+          },
+          "group": 1,
+          "labels": 2,
+          "price": 21,
+          "sites": [
+            2
+          ]
+        }
+      ],
+      "seed": 12205619,
+      "table_bits": 7,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 2,
+          "near": 22,
+          "stride": 22
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 1,
+          "near": 21,
+          "stride": 21
+        }
+      ]
+    },
+    {
+      "address_bits": 2,
+      "digest": "6222038cbcf150e2eacfad3622a9382a1a4fe4061ed0b473c556903a73bd6fb1",
+      "f": 2,
+      "hard": [
+        [
+          2,
+          36893488164598972416
+        ],
+        [
+          3,
+          36893488164598972416
+        ],
+        [
+          4,
+          36893488164598972416
+        ],
+        [
+          5,
+          36893488164598972416
+        ]
+      ],
+      "m": 6,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 4,
+          "near": 45,
+          "stride": 45
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 2,
+          "near": 44,
+          "stride": 44
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 2,
+          "near": 44,
+          "stride": 44
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 1,
+          "near": 43,
+          "stride": 43
+        }
+      ],
+      "oracle": {
+        "bounds": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "states": 15,
+        "stocks": 64
+      },
+      "path": [
+        6,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "exhaustive": {
+            "cases": 16576,
+            "digest": "63c2754114431533ae5f6ad071c25c9bdb25c758f388d5041ce3f875494b7598"
+          },
+          "group": 0,
+          "labels": 1,
+          "price": 45,
+          "sites": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "arm": "stride",
+          "exhaustive": {
+            "cases": 16576,
+            "digest": "63c2754114431533ae5f6ad071c25c9bdb25c758f388d5041ce3f875494b7598"
+          },
+          "group": 0,
+          "labels": 1,
+          "price": 45,
+          "sites": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "arm": "near",
+          "exhaustive": {
+            "cases": 15856,
+            "digest": "914b28079cb5e1025e8ed753b5897a5a079e7bc376ff7ef10ce6b67ccaec59f4"
+          },
+          "group": 0,
+          "labels": 2,
+          "price": 44,
+          "sites": [
+            2,
+            3
+          ]
+        },
+        {
+          "arm": "stride",
+          "exhaustive": {
+            "cases": 15856,
+            "digest": "c916f6bd73e8b8a369d3bf2dd5e32edcba92d03c23c0dad9bf6ee6cdc95e8b9e"
+          },
+          "group": 0,
+          "labels": 2,
+          "price": 44,
+          "sites": [
+            2,
+            4
+          ]
+        },
+        {
+          "arm": "near",
+          "exhaustive": {
+            "cases": 15152,
+            "digest": "dfa56f85b92122378a107c961a63010f0f9ccb185dbc654567b03e11dea34561"
+          },
+          "group": 3,
+          "labels": 4,
+          "price": 43,
+          "sites": [
+            5
+          ]
+        },
+        {
+          "arm": "stride",
+          "exhaustive": {
+            "cases": 15152,
+            "digest": "dfa56f85b92122378a107c961a63010f0f9ccb185dbc654567b03e11dea34561"
+          },
+          "group": 3,
+          "labels": 4,
+          "price": 43,
+          "sites": [
+            5
+          ]
+        }
+      ],
+      "seed": 12207619,
+      "table_bits": 8,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 4,
+          "near": 45,
+          "stride": 45
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 2,
+          "near": 44,
+          "stride": 44
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 1,
+          "near": 43,
+          "stride": 43
+        }
+      ]
+    },
+    {
+      "address_bits": 3,
+      "digest": "6dbc44bf69b15ad91dc2ce4c3feb067570ce7a7c457ebadd40a225a6d09dcfa4",
+      "f": 2,
+      "hard": [
+        [
+          3,
+          288247968337756160
+        ],
+        [
+          5,
+          288247968337756160
+        ],
+        [
+          6,
+          288247968337756160
+        ],
+        [
+          7,
+          288247968337756160
+        ],
+        [
+          8,
+          288247968337756160
+        ],
+        [
+          9,
+          288247968337756160
+        ]
+      ],
+      "m": 8,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 6,
+          "near": 56,
+          "stride": 56
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 3,
+          "near": 54,
+          "stride": 55
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 2,
+          "near": 54,
+          "stride": 54
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 2,
+          "near": 54,
+          "stride": 54
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 2,
+          "near": 54,
+          "stride": 54
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 1,
+          "near": 53,
+          "stride": 53
+        }
+      ],
+      "oracle": {
+        "bounds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "states": 53,
+        "stocks": 256
+      },
+      "path": [
+        2,
+        5,
+        9,
+        3,
+        6,
+        7,
+        8,
+        4
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 56,
+          "sampled": {
+            "assignments": 318,
+            "digest": "ddea358c30287c259b3dbb13de07dd5d4514022234dbea4dac7f8e86d9ba654e",
+            "exhaustive": false,
+            "maximum": 31,
+            "seed": 12209620
+          },
+          "sites": [
+            5,
+            9,
+            3,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 56,
+          "sampled": {
+            "assignments": 318,
+            "digest": "ddea358c30287c259b3dbb13de07dd5d4514022234dbea4dac7f8e86d9ba654e",
+            "exhaustive": false,
+            "maximum": 31,
+            "seed": 12209620
+          },
+          "sites": [
+            5,
+            9,
+            3,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 54,
+          "sampled": {
+            "assignments": 326,
+            "digest": "382b176fb570f46496b225343ce3c509174bc2ed4ce9a230826c5371818580c2",
+            "exhaustive": false,
+            "maximum": 30,
+            "seed": 12209621
+          },
+          "sites": [
+            5,
+            9,
+            3
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 55,
+          "sampled": {
+            "assignments": 319,
+            "digest": "ec43e917e414c88cbaad9dca9112b7d89e0f8f6bb8a1013e5c4eca8f96818f38",
+            "exhaustive": false,
+            "maximum": 31,
+            "seed": 12209621
+          },
+          "sites": [
+            5,
+            3,
+            7
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 5,
+          "labels": 6,
+          "price": 53,
+          "sampled": {
+            "assignments": 318,
+            "digest": "83b9b0fc3a06fb7c63d7f51fe8342e2a6c2f7d3f03bd942e6b5027a1fe483d44",
+            "exhaustive": false,
+            "maximum": 30,
+            "seed": 12209625
+          },
+          "sites": [
+            8
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 5,
+          "labels": 6,
+          "price": 53,
+          "sampled": {
+            "assignments": 318,
+            "digest": "83b9b0fc3a06fb7c63d7f51fe8342e2a6c2f7d3f03bd942e6b5027a1fe483d44",
+            "exhaustive": false,
+            "maximum": 30,
+            "seed": 12209625
+          },
+          "sites": [
+            8
+          ]
+        }
+      ],
+      "seed": 12209619,
+      "table_bits": 9,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 6,
+          "near": 56,
+          "stride": 56
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 3,
+          "near": 54,
+          "stride": 55
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 2,
+          "near": 54,
+          "stride": 54
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 1,
+          "near": 53,
+          "stride": 53
+        }
+      ]
+    },
+    {
+      "address_bits": 3,
+      "digest": "4f31ed2069807392c77461c82692e9b97205a800c7adb6ef61e1550b1ecd25ae",
+      "f": 3,
+      "hard": [
+        [
+          2,
+          1073742080
+        ],
+        [
+          3,
+          1073742080
+        ],
+        [
+          4,
+          1073742080
+        ],
+        [
+          5,
+          1073742080
+        ],
+        [
+          6,
+          1073742080
+        ],
+        [
+          7,
+          1073742080
+        ],
+        [
+          8,
+          1073742080
+        ],
+        [
+          10,
+          1073742080
+        ]
+      ],
+      "m": 10,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 8,
+          "near": 91,
+          "stride": 91
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 4,
+          "near": 89,
+          "stride": 90
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 3,
+          "near": 88,
+          "stride": 89
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 2,
+          "near": 88,
+          "stride": 88
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 2,
+          "near": 88,
+          "stride": 88
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 2,
+          "near": 88,
+          "stride": 88
+        },
+        {
+          "bits": 3,
+          "labels": 7,
+          "max_class": 2,
+          "near": 88,
+          "stride": 88
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 1,
+          "near": 87,
+          "stride": 87
+        }
+      ],
+      "oracle": {
+        "bounds": [
+          5,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "states": 140,
+        "stocks": 1024
+      },
+      "path": [
+        9,
+        5,
+        4,
+        7,
+        10,
+        6,
+        2,
+        3,
+        8,
+        11
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 91,
+          "sampled": {
+            "assignments": 578,
+            "digest": "ce3512e69b3199df3d8247371ba8370481e3b70eb041249f5f2a3d9376529d6c",
+            "exhaustive": false,
+            "maximum": 50,
+            "seed": 12211620
+          },
+          "sites": [
+            5,
+            4,
+            7,
+            10,
+            6,
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 91,
+          "sampled": {
+            "assignments": 578,
+            "digest": "ce3512e69b3199df3d8247371ba8370481e3b70eb041249f5f2a3d9376529d6c",
+            "exhaustive": false,
+            "maximum": 50,
+            "seed": 12211620
+          },
+          "sites": [
+            5,
+            4,
+            7,
+            10,
+            6,
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 89,
+          "sampled": {
+            "assignments": 576,
+            "digest": "aa4401d4878ebda6b8ec06388d7662782b1507ff621555bad15f6e7edfe6a944",
+            "exhaustive": false,
+            "maximum": 49,
+            "seed": 12211621
+          },
+          "sites": [
+            5,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 90,
+          "sampled": {
+            "assignments": 574,
+            "digest": "2dc10f89b3610cd67a39dd03a36bd1c28aa4d4da107d4cce4af49441e4c4be2f",
+            "exhaustive": false,
+            "maximum": 50,
+            "seed": 12211621
+          },
+          "sites": [
+            5,
+            7,
+            6,
+            3
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 7,
+          "labels": 8,
+          "price": 87,
+          "sampled": {
+            "assignments": 578,
+            "digest": "27977289fd53e3585fc217cc65cb510c52a2338580b7f4d19875c42013ceb99b",
+            "exhaustive": false,
+            "maximum": 47,
+            "seed": 12211627
+          },
+          "sites": [
+            8
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 7,
+          "labels": 8,
+          "price": 87,
+          "sampled": {
+            "assignments": 578,
+            "digest": "27977289fd53e3585fc217cc65cb510c52a2338580b7f4d19875c42013ceb99b",
+            "exhaustive": false,
+            "maximum": 47,
+            "seed": 12211627
+          },
+          "sites": [
+            8
+          ]
+        }
+      ],
+      "seed": 12211619,
+      "table_bits": 9,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 8,
+          "near": 91,
+          "stride": 91
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 4,
+          "near": 89,
+          "stride": 90
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 2,
+          "near": 88,
+          "stride": 88
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 1,
+          "near": 87,
+          "stride": 87
+        }
+      ]
+    },
+    {
+      "address_bits": 4,
+      "digest": "8d9f18bf6a27bc655f7b00ce569dc57a315d582b6570c6c2ddad87eef6bd0982",
+      "f": 3,
+      "hard": [
+        [
+          4,
+          4611686022722355200
+        ],
+        [
+          5,
+          4611686022722355200
+        ],
+        [
+          6,
+          4611686022722355200
+        ],
+        [
+          7,
+          4611686022722355200
+        ],
+        [
+          8,
+          4611686022722355200
+        ],
+        [
+          9,
+          4611686022722355200
+        ],
+        [
+          10,
+          4611686022722355200
+        ],
+        [
+          11,
+          4611686022722355200
+        ],
+        [
+          12,
+          4611686022722355200
+        ],
+        [
+          13,
+          4611686022722355200
+        ]
+      ],
+      "m": 12,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 10,
+          "near": 106,
+          "stride": 106
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 5,
+          "near": 103,
+          "stride": 105
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 4,
+          "near": 103,
+          "stride": 104
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 3,
+          "near": 102,
+          "stride": 103
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 3,
+          "labels": 7,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 4,
+          "labels": 9,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 4,
+          "labels": 10,
+          "max_class": 1,
+          "near": 101,
+          "stride": 101
+        }
+      ],
+      "oracle": {
+        "bounds": [
+          6,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "states": 369,
+        "stocks": 4096
+      },
+      "path": [
+        2,
+        7,
+        8,
+        11,
+        10,
+        12,
+        13,
+        5,
+        9,
+        4,
+        6,
+        3
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 106,
+          "sampled": {
+            "assignments": 677,
+            "digest": "f59b8fa1cfa8591fdbd036dc95ca07fcd41c59d60daf0371577ae49b64b2d362",
+            "exhaustive": false,
+            "maximum": 57,
+            "seed": 12213620
+          },
+          "sites": [
+            7,
+            8,
+            11,
+            10,
+            12,
+            13,
+            5,
+            9,
+            4,
+            6
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 106,
+          "sampled": {
+            "assignments": 677,
+            "digest": "f59b8fa1cfa8591fdbd036dc95ca07fcd41c59d60daf0371577ae49b64b2d362",
+            "exhaustive": false,
+            "maximum": 57,
+            "seed": 12213620
+          },
+          "sites": [
+            7,
+            8,
+            11,
+            10,
+            12,
+            13,
+            5,
+            9,
+            4,
+            6
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 103,
+          "sampled": {
+            "assignments": 679,
+            "digest": "51d502d54d536b41b433095adf45bf3d67549c29d91b644f959f91950333041d",
+            "exhaustive": false,
+            "maximum": 55,
+            "seed": 12213621
+          },
+          "sites": [
+            7,
+            8,
+            11,
+            10,
+            12
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 105,
+          "sampled": {
+            "assignments": 675,
+            "digest": "f8e2cfdbf37b5d512a3928751aaf1533a6c687541c80415990ca7f74c2524bb7",
+            "exhaustive": false,
+            "maximum": 56,
+            "seed": 12213621
+          },
+          "sites": [
+            7,
+            11,
+            12,
+            5,
+            4
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 9,
+          "labels": 10,
+          "price": 101,
+          "sampled": {
+            "assignments": 675,
+            "digest": "bcc4fda0dec311382d2fb251fceeb083d599da0e81b92f9b43105ea87204cd8b",
+            "exhaustive": false,
+            "maximum": 54,
+            "seed": 12213629
+          },
+          "sites": [
+            6
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 9,
+          "labels": 10,
+          "price": 101,
+          "sampled": {
+            "assignments": 675,
+            "digest": "bcc4fda0dec311382d2fb251fceeb083d599da0e81b92f9b43105ea87204cd8b",
+            "exhaustive": false,
+            "maximum": 54,
+            "seed": 12213629
+          },
+          "sites": [
+            6
+          ]
+        }
+      ],
+      "seed": 12213619,
+      "table_bits": 10,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 10,
+          "near": 106,
+          "stride": 106
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 5,
+          "near": 103,
+          "stride": 105
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 3,
+          "near": 102,
+          "stride": 103
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 2,
+          "near": 102,
+          "stride": 102
+        },
+        {
+          "bits": 4,
+          "labels": 10,
+          "max_class": 1,
+          "near": 101,
+          "stride": 101
+        }
+      ]
+    },
+    {
+      "address_bits": 4,
+      "digest": "35f54b5affd913957a77f1d15dd2eaeffe121b359cf7a6f4eb1dba8cb127775c",
+      "f": 3,
+      "hard": [
+        [
+          3,
+          537133056
+        ],
+        [
+          4,
+          537133056
+        ],
+        [
+          5,
+          537133056
+        ],
+        [
+          7,
+          537133056
+        ],
+        [
+          8,
+          537133056
+        ],
+        [
+          9,
+          537133056
+        ],
+        [
+          10,
+          537133056
+        ],
+        [
+          11,
+          537133056
+        ],
+        [
+          12,
+          537133056
+        ],
+        [
+          13,
+          537133056
+        ],
+        [
+          14,
+          537133056
+        ],
+        [
+          15,
+          537133056
+        ],
+        [
+          16,
+          537133056
+        ],
+        [
+          17,
+          537133056
+        ]
+      ],
+      "m": 16,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 14,
+          "near": 136,
+          "stride": 136
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 7,
+          "near": 132,
+          "stride": 135
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 5,
+          "near": 131,
+          "stride": 133
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 4,
+          "near": 131,
+          "stride": 132
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 3,
+          "near": 130,
+          "stride": 131
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 3,
+          "near": 130,
+          "stride": 131
+        },
+        {
+          "bits": 3,
+          "labels": 7,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 9,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 10,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 11,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 12,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 13,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 14,
+          "max_class": 1,
+          "near": 129,
+          "stride": 129
+        }
+      ],
+      "oracle": null,
+      "path": [
+        2,
+        17,
+        8,
+        16,
+        5,
+        3,
+        15,
+        7,
+        14,
+        10,
+        9,
+        12,
+        4,
+        13,
+        11,
+        6
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 136,
+          "sampled": {
+            "assignments": 878,
+            "digest": "f2ce721fce0fb6ac0f436ddb8dbb3044395573c211181ae7dcc7e0220bdbd9a9",
+            "exhaustive": false,
+            "maximum": 71,
+            "seed": 12217620
+          },
+          "sites": [
+            17,
+            8,
+            16,
+            5,
+            3,
+            15,
+            7,
+            14,
+            10,
+            9,
+            12,
+            4,
+            13,
+            11
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 136,
+          "sampled": {
+            "assignments": 878,
+            "digest": "f2ce721fce0fb6ac0f436ddb8dbb3044395573c211181ae7dcc7e0220bdbd9a9",
+            "exhaustive": false,
+            "maximum": 71,
+            "seed": 12217620
+          },
+          "sites": [
+            17,
+            8,
+            16,
+            5,
+            3,
+            15,
+            7,
+            14,
+            10,
+            9,
+            12,
+            4,
+            13,
+            11
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 132,
+          "sampled": {
+            "assignments": 879,
+            "digest": "6e5fa12271df72860a667be1ebd6b6fc6dcf00ced043f922e0957460b28bd70d",
+            "exhaustive": false,
+            "maximum": 68,
+            "seed": 12217621
+          },
+          "sites": [
+            17,
+            8,
+            16,
+            5,
+            3,
+            15,
+            7
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 135,
+          "sampled": {
+            "assignments": 877,
+            "digest": "071bbeec19c34893910e79e3d428a5ee67e85673262b44428b3e759a7b27e3c9",
+            "exhaustive": false,
+            "maximum": 71,
+            "seed": 12217621
+          },
+          "sites": [
+            17,
+            16,
+            3,
+            7,
+            10,
+            12,
+            13
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 13,
+          "labels": 14,
+          "price": 129,
+          "sampled": {
+            "assignments": 875,
+            "digest": "550aaecc82f910c6b997c86b12b553c42f32cea5a6e1c9cdc3d433a866150fbd",
+            "exhaustive": false,
+            "maximum": 66,
+            "seed": 12217633
+          },
+          "sites": [
+            11
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 13,
+          "labels": 14,
+          "price": 129,
+          "sampled": {
+            "assignments": 875,
+            "digest": "550aaecc82f910c6b997c86b12b553c42f32cea5a6e1c9cdc3d433a866150fbd",
+            "exhaustive": false,
+            "maximum": 66,
+            "seed": 12217633
+          },
+          "sites": [
+            11
+          ]
+        }
+      ],
+      "seed": 12217619,
+      "table_bits": 10,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 14,
+          "near": 136,
+          "stride": 136
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 7,
+          "near": 132,
+          "stride": 135
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 4,
+          "near": 131,
+          "stride": 132
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 2,
+          "near": 130,
+          "stride": 130
+        },
+        {
+          "bits": 4,
+          "labels": 14,
+          "max_class": 1,
+          "near": 129,
+          "stride": 129
+        }
+      ]
+    },
+    {
+      "address_bits": 5,
+      "digest": "a5a79da948cdd5b367ec446ad0a1a76f9381b8d9370a08a53151783ec21c7e78",
+      "f": 4,
+      "hard": [
+        [
+          2,
+          4611686155866341376
+        ],
+        [
+          3,
+          4611686155866341376
+        ],
+        [
+          4,
+          4611686155866341376
+        ],
+        [
+          5,
+          4611686155866341376
+        ],
+        [
+          6,
+          4611686155866341376
+        ],
+        [
+          8,
+          4611686155866341376
+        ],
+        [
+          9,
+          4611686155866341376
+        ],
+        [
+          10,
+          4611686155866341376
+        ],
+        [
+          11,
+          4611686155866341376
+        ],
+        [
+          12,
+          4611686155866341376
+        ],
+        [
+          13,
+          4611686155866341376
+        ],
+        [
+          14,
+          4611686155866341376
+        ],
+        [
+          15,
+          4611686155866341376
+        ],
+        [
+          16,
+          4611686155866341376
+        ],
+        [
+          17,
+          4611686155866341376
+        ],
+        [
+          19,
+          4611686155866341376
+        ],
+        [
+          20,
+          4611686155866341376
+        ],
+        [
+          21,
+          4611686155866341376
+        ],
+        [
+          22,
+          4611686155866341376
+        ],
+        [
+          23,
+          4611686155866341376
+        ],
+        [
+          24,
+          4611686155866341376
+        ],
+        [
+          25,
+          4611686155866341376
+        ],
+        [
+          26,
+          4611686155866341376
+        ],
+        [
+          27,
+          4611686155866341376
+        ],
+        [
+          28,
+          4611686155866341376
+        ],
+        [
+          29,
+          4611686155866341376
+        ],
+        [
+          30,
+          4611686155866341376
+        ],
+        [
+          31,
+          4611686155866341376
+        ],
+        [
+          32,
+          4611686155866341376
+        ],
+        [
+          33,
+          4611686155866341376
+        ]
+      ],
+      "m": 32,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 30,
+          "near": 324,
+          "stride": 324
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 15,
+          "near": 316,
+          "stride": 323
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 10,
+          "near": 314,
+          "stride": 318
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 8,
+          "near": 313,
+          "stride": 316
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 6,
+          "near": 312,
+          "stride": 314
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 5,
+          "near": 311,
+          "stride": 313
+        },
+        {
+          "bits": 3,
+          "labels": 7,
+          "max_class": 5,
+          "near": 311,
+          "stride": 313
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 4,
+          "near": 311,
+          "stride": 312
+        },
+        {
+          "bits": 4,
+          "labels": 9,
+          "max_class": 4,
+          "near": 311,
+          "stride": 312
+        },
+        {
+          "bits": 4,
+          "labels": 10,
+          "max_class": 3,
+          "near": 310,
+          "stride": 311
+        },
+        {
+          "bits": 4,
+          "labels": 11,
+          "max_class": 3,
+          "near": 310,
+          "stride": 311
+        },
+        {
+          "bits": 4,
+          "labels": 12,
+          "max_class": 3,
+          "near": 310,
+          "stride": 311
+        },
+        {
+          "bits": 4,
+          "labels": 13,
+          "max_class": 3,
+          "near": 310,
+          "stride": 311
+        },
+        {
+          "bits": 4,
+          "labels": 14,
+          "max_class": 3,
+          "near": 310,
+          "stride": 311
+        },
+        {
+          "bits": 4,
+          "labels": 15,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 4,
+          "labels": 16,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 17,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 18,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 19,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 20,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 21,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 22,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 23,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 24,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 25,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 26,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 27,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 28,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 29,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 30,
+          "max_class": 1,
+          "near": 309,
+          "stride": 309
+        }
+      ],
+      "oracle": null,
+      "path": [
+        7,
+        20,
+        15,
+        26,
+        19,
+        25,
+        8,
+        10,
+        24,
+        28,
+        11,
+        9,
+        13,
+        32,
+        5,
+        6,
+        14,
+        17,
+        12,
+        3,
+        31,
+        21,
+        22,
+        2,
+        23,
+        16,
+        30,
+        29,
+        4,
+        27,
+        33,
+        18
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 324,
+          "sampled": {
+            "assignments": 2215,
+            "digest": "1044111411d858a0fcfecc5fc0b305d18bf50655fb35c60c6766ef2a71036ea1",
+            "exhaustive": false,
+            "maximum": 163,
+            "seed": 12233620
+          },
+          "sites": [
+            20,
+            15,
+            26,
+            19,
+            25,
+            8,
+            10,
+            24,
+            28,
+            11,
+            9,
+            13,
+            32,
+            5,
+            6,
+            14,
+            17,
+            12,
+            3,
+            31,
+            21,
+            22,
+            2,
+            23,
+            16,
+            30,
+            29,
+            4,
+            27,
+            33
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 324,
+          "sampled": {
+            "assignments": 2215,
+            "digest": "1044111411d858a0fcfecc5fc0b305d18bf50655fb35c60c6766ef2a71036ea1",
+            "exhaustive": false,
+            "maximum": 163,
+            "seed": 12233620
+          },
+          "sites": [
+            20,
+            15,
+            26,
+            19,
+            25,
+            8,
+            10,
+            24,
+            28,
+            11,
+            9,
+            13,
+            32,
+            5,
+            6,
+            14,
+            17,
+            12,
+            3,
+            31,
+            21,
+            22,
+            2,
+            23,
+            16,
+            30,
+            29,
+            4,
+            27,
+            33
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 316,
+          "sampled": {
+            "assignments": 2214,
+            "digest": "5040ecd32f749deeaf468bff4ab4e649f5643466782355d371fe9133becc35b4",
+            "exhaustive": false,
+            "maximum": 156,
+            "seed": 12233621
+          },
+          "sites": [
+            20,
+            15,
+            26,
+            19,
+            25,
+            8,
+            10,
+            24,
+            28,
+            11,
+            9,
+            13,
+            32,
+            5,
+            6
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 323,
+          "sampled": {
+            "assignments": 2216,
+            "digest": "3ea827f99569b4e54cec7bca4a8a2fcb7c9f013ab47fcb54f411483197e1326c",
+            "exhaustive": false,
+            "maximum": 163,
+            "seed": 12233621
+          },
+          "sites": [
+            20,
+            26,
+            25,
+            10,
+            28,
+            9,
+            32,
+            6,
+            17,
+            3,
+            21,
+            2,
+            16,
+            29,
+            27
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 29,
+          "labels": 30,
+          "price": 309,
+          "sampled": {
+            "assignments": 2210,
+            "digest": "fd4a58adf9ef20ac49621bed91f0ccc170adfd547d4f32f2911ccef3fa47fc27",
+            "exhaustive": false,
+            "maximum": 150,
+            "seed": 12233649
+          },
+          "sites": [
+            33
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 29,
+          "labels": 30,
+          "price": 309,
+          "sampled": {
+            "assignments": 2210,
+            "digest": "fd4a58adf9ef20ac49621bed91f0ccc170adfd547d4f32f2911ccef3fa47fc27",
+            "exhaustive": false,
+            "maximum": 150,
+            "seed": 12233649
+          },
+          "sites": [
+            33
+          ]
+        }
+      ],
+      "seed": 12233619,
+      "table_bits": 11,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 30,
+          "near": 324,
+          "stride": 324
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 15,
+          "near": 316,
+          "stride": 323
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 8,
+          "near": 313,
+          "stride": 316
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 4,
+          "near": 311,
+          "stride": 312
+        },
+        {
+          "bits": 4,
+          "labels": 16,
+          "max_class": 2,
+          "near": 310,
+          "stride": 310
+        },
+        {
+          "bits": 5,
+          "labels": 30,
+          "max_class": 1,
+          "near": 309,
+          "stride": 309
+        }
+      ]
+    },
+    {
+      "address_bits": 6,
+      "digest": "4e4aeb918eee53fc792e086d314e9c9c4f42a678d71e0a14b7ae2bfd9e62e1f3",
+      "f": 5,
+      "hard": [
+        [
+          2,
+          68719484928
+        ],
+        [
+          3,
+          68719484928
+        ],
+        [
+          4,
+          68719484928
+        ],
+        [
+          5,
+          68719484928
+        ],
+        [
+          6,
+          68719484928
+        ],
+        [
+          7,
+          68719484928
+        ],
+        [
+          8,
+          68719484928
+        ],
+        [
+          9,
+          68719484928
+        ],
+        [
+          10,
+          68719484928
+        ],
+        [
+          11,
+          68719484928
+        ],
+        [
+          12,
+          68719484928
+        ],
+        [
+          13,
+          68719484928
+        ],
+        [
+          14,
+          68719484928
+        ],
+        [
+          15,
+          68719484928
+        ],
+        [
+          16,
+          68719484928
+        ],
+        [
+          17,
+          68719484928
+        ],
+        [
+          18,
+          68719484928
+        ],
+        [
+          19,
+          68719484928
+        ],
+        [
+          20,
+          68719484928
+        ],
+        [
+          21,
+          68719484928
+        ],
+        [
+          22,
+          68719484928
+        ],
+        [
+          23,
+          68719484928
+        ],
+        [
+          24,
+          68719484928
+        ],
+        [
+          25,
+          68719484928
+        ],
+        [
+          27,
+          68719484928
+        ],
+        [
+          28,
+          68719484928
+        ],
+        [
+          29,
+          68719484928
+        ],
+        [
+          30,
+          68719484928
+        ],
+        [
+          31,
+          68719484928
+        ],
+        [
+          32,
+          68719484928
+        ],
+        [
+          33,
+          68719484928
+        ],
+        [
+          34,
+          68719484928
+        ],
+        [
+          35,
+          68719484928
+        ],
+        [
+          36,
+          68719484928
+        ],
+        [
+          37,
+          68719484928
+        ],
+        [
+          38,
+          68719484928
+        ],
+        [
+          39,
+          68719484928
+        ],
+        [
+          40,
+          68719484928
+        ],
+        [
+          41,
+          68719484928
+        ],
+        [
+          42,
+          68719484928
+        ],
+        [
+          43,
+          68719484928
+        ],
+        [
+          44,
+          68719484928
+        ],
+        [
+          45,
+          68719484928
+        ],
+        [
+          46,
+          68719484928
+        ],
+        [
+          47,
+          68719484928
+        ],
+        [
+          48,
+          68719484928
+        ],
+        [
+          49,
+          68719484928
+        ],
+        [
+          50,
+          68719484928
+        ],
+        [
+          51,
+          68719484928
+        ],
+        [
+          52,
+          68719484928
+        ],
+        [
+          53,
+          68719484928
+        ],
+        [
+          54,
+          68719484928
+        ],
+        [
+          55,
+          68719484928
+        ],
+        [
+          56,
+          68719484928
+        ],
+        [
+          57,
+          68719484928
+        ],
+        [
+          58,
+          68719484928
+        ],
+        [
+          59,
+          68719484928
+        ],
+        [
+          60,
+          68719484928
+        ],
+        [
+          61,
+          68719484928
+        ],
+        [
+          63,
+          68719484928
+        ]
+      ],
+      "m": 62,
+      "menus": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 60,
+          "near": 737,
+          "stride": 737
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 30,
+          "near": 722,
+          "stride": 736
+        },
+        {
+          "bits": 2,
+          "labels": 3,
+          "max_class": 20,
+          "near": 717,
+          "stride": 726
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 15,
+          "near": 714,
+          "stride": 721
+        },
+        {
+          "bits": 3,
+          "labels": 5,
+          "max_class": 12,
+          "near": 713,
+          "stride": 718
+        },
+        {
+          "bits": 3,
+          "labels": 6,
+          "max_class": 10,
+          "near": 712,
+          "stride": 716
+        },
+        {
+          "bits": 3,
+          "labels": 7,
+          "max_class": 9,
+          "near": 711,
+          "stride": 715
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 8,
+          "near": 711,
+          "stride": 714
+        },
+        {
+          "bits": 4,
+          "labels": 9,
+          "max_class": 7,
+          "near": 710,
+          "stride": 713
+        },
+        {
+          "bits": 4,
+          "labels": 10,
+          "max_class": 6,
+          "near": 710,
+          "stride": 712
+        },
+        {
+          "bits": 4,
+          "labels": 11,
+          "max_class": 6,
+          "near": 710,
+          "stride": 712
+        },
+        {
+          "bits": 4,
+          "labels": 12,
+          "max_class": 5,
+          "near": 709,
+          "stride": 711
+        },
+        {
+          "bits": 4,
+          "labels": 13,
+          "max_class": 5,
+          "near": 709,
+          "stride": 711
+        },
+        {
+          "bits": 4,
+          "labels": 14,
+          "max_class": 5,
+          "near": 709,
+          "stride": 711
+        },
+        {
+          "bits": 4,
+          "labels": 15,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 4,
+          "labels": 16,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 5,
+          "labels": 17,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 5,
+          "labels": 18,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 5,
+          "labels": 19,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 5,
+          "labels": 20,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 21,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 22,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 23,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 24,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 25,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 26,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 27,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 28,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 29,
+          "max_class": 3,
+          "near": 708,
+          "stride": 709
+        },
+        {
+          "bits": 5,
+          "labels": 30,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 5,
+          "labels": 31,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 5,
+          "labels": 32,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 33,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 34,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 35,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 36,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 37,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 38,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 39,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 40,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 41,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 42,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 43,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 44,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 45,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 46,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 47,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 48,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 49,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 50,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 51,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 52,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 53,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 54,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 55,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 56,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 57,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 58,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 59,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 60,
+          "max_class": 1,
+          "near": 707,
+          "stride": 707
+        }
+      ],
+      "oracle": null,
+      "path": [
+        26,
+        59,
+        19,
+        24,
+        12,
+        15,
+        37,
+        61,
+        58,
+        55,
+        46,
+        28,
+        54,
+        35,
+        25,
+        9,
+        48,
+        11,
+        53,
+        44,
+        21,
+        43,
+        17,
+        31,
+        45,
+        33,
+        51,
+        30,
+        41,
+        5,
+        29,
+        18,
+        34,
+        2,
+        20,
+        23,
+        52,
+        56,
+        60,
+        63,
+        49,
+        39,
+        13,
+        57,
+        32,
+        8,
+        14,
+        4,
+        16,
+        36,
+        3,
+        50,
+        10,
+        40,
+        38,
+        22,
+        7,
+        42,
+        6,
+        27,
+        47,
+        62
+      ],
+      "replays": [
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 1,
+          "price": 737,
+          "sampled": {
+            "assignments": 5215,
+            "digest": "a0b680366a835c7ac78cde6aae12b501dcb386cb9523bf2c5b93274bbc395e13",
+            "exhaustive": false,
+            "maximum": 364,
+            "seed": 12263620
+          },
+          "sites": [
+            59,
+            19,
+            24,
+            12,
+            15,
+            37,
+            61,
+            58,
+            55,
+            46,
+            28,
+            54,
+            35,
+            25,
+            9,
+            48,
+            11,
+            53,
+            44,
+            21,
+            43,
+            17,
+            31,
+            45,
+            33,
+            51,
+            30,
+            41,
+            5,
+            29,
+            18,
+            34,
+            2,
+            20,
+            23,
+            52,
+            56,
+            60,
+            63,
+            49,
+            39,
+            13,
+            57,
+            32,
+            8,
+            14,
+            4,
+            16,
+            36,
+            3,
+            50,
+            10,
+            40,
+            38,
+            22,
+            7,
+            42,
+            6,
+            27,
+            47
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 1,
+          "price": 737,
+          "sampled": {
+            "assignments": 5215,
+            "digest": "a0b680366a835c7ac78cde6aae12b501dcb386cb9523bf2c5b93274bbc395e13",
+            "exhaustive": false,
+            "maximum": 364,
+            "seed": 12263620
+          },
+          "sites": [
+            59,
+            19,
+            24,
+            12,
+            15,
+            37,
+            61,
+            58,
+            55,
+            46,
+            28,
+            54,
+            35,
+            25,
+            9,
+            48,
+            11,
+            53,
+            44,
+            21,
+            43,
+            17,
+            31,
+            45,
+            33,
+            51,
+            30,
+            41,
+            5,
+            29,
+            18,
+            34,
+            2,
+            20,
+            23,
+            52,
+            56,
+            60,
+            63,
+            49,
+            39,
+            13,
+            57,
+            32,
+            8,
+            14,
+            4,
+            16,
+            36,
+            3,
+            50,
+            10,
+            40,
+            38,
+            22,
+            7,
+            42,
+            6,
+            27,
+            47
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 0,
+          "labels": 2,
+          "price": 722,
+          "sampled": {
+            "assignments": 5214,
+            "digest": "2971b8306a0deb2069d4e71d9ea882c8e6b343f8bf417605f5b3b3b4d95bdd42",
+            "exhaustive": false,
+            "maximum": 350,
+            "seed": 12263621
+          },
+          "sites": [
+            59,
+            19,
+            24,
+            12,
+            15,
+            37,
+            61,
+            58,
+            55,
+            46,
+            28,
+            54,
+            35,
+            25,
+            9,
+            48,
+            11,
+            53,
+            44,
+            21,
+            43,
+            17,
+            31,
+            45,
+            33,
+            51,
+            30,
+            41,
+            5,
+            29
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 0,
+          "labels": 2,
+          "price": 736,
+          "sampled": {
+            "assignments": 5213,
+            "digest": "f953d5d95935744c8e12276f76344fbc0d24e41aa3ee00aeed648a2942906279",
+            "exhaustive": false,
+            "maximum": 364,
+            "seed": 12263621
+          },
+          "sites": [
+            59,
+            24,
+            15,
+            61,
+            55,
+            28,
+            35,
+            9,
+            11,
+            44,
+            43,
+            31,
+            33,
+            30,
+            5,
+            18,
+            2,
+            23,
+            56,
+            63,
+            39,
+            57,
+            8,
+            4,
+            36,
+            50,
+            40,
+            22,
+            42,
+            27
+          ]
+        },
+        {
+          "arm": "near",
+          "group": 59,
+          "labels": 60,
+          "price": 707,
+          "sampled": {
+            "assignments": 5213,
+            "digest": "e0c4abf2fa0b7a3cb0d9c9266e5f71a0789622ecd7b3f163b24d5bc0eea704a4",
+            "exhaustive": false,
+            "maximum": 336,
+            "seed": 12263679
+          },
+          "sites": [
+            47
+          ]
+        },
+        {
+          "arm": "stride",
+          "group": 59,
+          "labels": 60,
+          "price": 707,
+          "sampled": {
+            "assignments": 5213,
+            "digest": "e0c4abf2fa0b7a3cb0d9c9266e5f71a0789622ecd7b3f163b24d5bc0eea704a4",
+            "exhaustive": false,
+            "maximum": 336,
+            "seed": 12263679
+          },
+          "sites": [
+            47
+          ]
+        }
+      ],
+      "seed": 12263619,
+      "table_bits": 12,
+      "wire": [
+        {
+          "bits": 0,
+          "labels": 1,
+          "max_class": 60,
+          "near": 737,
+          "stride": 737
+        },
+        {
+          "bits": 1,
+          "labels": 2,
+          "max_class": 30,
+          "near": 722,
+          "stride": 736
+        },
+        {
+          "bits": 2,
+          "labels": 4,
+          "max_class": 15,
+          "near": 714,
+          "stride": 721
+        },
+        {
+          "bits": 3,
+          "labels": 8,
+          "max_class": 8,
+          "near": 711,
+          "stride": 714
+        },
+        {
+          "bits": 4,
+          "labels": 16,
+          "max_class": 4,
+          "near": 709,
+          "stride": 710
+        },
+        {
+          "bits": 5,
+          "labels": 32,
+          "max_class": 2,
+          "near": 708,
+          "stride": 708
+        },
+        {
+          "bits": 6,
+          "labels": 60,
+          "max_class": 1,
+          "near": 707,
+          "stride": 707
+        }
+      ]
+    }
+  ],
+  "receipt": {
+    "packets": "4bb82021e841cea0608a1aa26750c826e8afd05119da13c0597ea37c8096f6a3",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 54561064,
+      "changed": 16585247,
+      "ledger": "109c2ac7c70593f6572cdbe1e3686a43b45a2ca57d3a2f32ae1a92d256783c94",
+      "loans": 1870
+    }
+  },
+  "sources": {
+    "../placement_gap/experiment.py": "59df3e9d8c56d2c9b675b3389b4bc61be9b181c1699c4cb2a0f655dadcc868cc",
+    "../placement_gap/placed.py": "4a2f2d05b2635d4854905dc834cd30c5ed46f9073c5ad03eacad486ff9b75792",
+    "../placement_gap/proof.json": "565e61a93ac3a1b9c6f34060adf456f7d1dd9fff57de38a7721fd07e29b8a74f",
+    "../placement_gap/results.json": "c92149b06d5d53dce1695c449f64fe4f681b61ce8a52a0541b44c558f8579ee8",
+    "PROTOCOL.md": "9c76ff121f3ea73577b6c8597239ca5daec6f35078b0a224cf80baabab16f0a1",
+    "experiment.py": "3689a96b31dbe2a069bcdd472e79be91d667e8515217ee4cf06e7fc027b168e6"
+  },
+  "totals": {
+    "exhaustive": 96248,
+    "hard_worlds": 134,
+    "menus": 268,
+    "priced_groups": 5050,
+    "sampled": 59262,
+    "sent": 619684,
+    "unique_purchases": 1594
+  }
+}

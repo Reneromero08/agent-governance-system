@@ -74,8 +74,8 @@ test alphabet limits this implementation to 62 ordinary targets.
 The unbounded mathematical gap allows the alphabet and fault budget
 to grow.
 
-[Next experiment](../placement_advice/PROTOCOL.md) asks how many
-messages a collaborator needs to make the right purchase possible.
+A [follow-up](../placement_advice/README.md) found that a collaborator
+can close the 30-copy gap with six trustworthy bits before purchase.
 
 ```sh
 python3 -B experiment.py --check
