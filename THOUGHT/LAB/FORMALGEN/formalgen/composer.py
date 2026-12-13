@@ -4,14 +4,13 @@ Implements FormalGen (arXiv:2611.41809v1):
   - Sequential composition: compose_path(path, morphisms, source_object)
   - Parallel composition (tensor product of objects) & shared-input diagonal copy
   - Associativity and identity law checks
-  - Mechanical proof-reuse chain assembly: given verified domain-preservation
-    proofs f_i(D_{X_i}) <= D_{Y_i} and verified interface transfers across
-    mechanisms, mechanically certifies multi-mechanism chains WITHOUT new proof
-    search.
+  - Conditional proof reuse and exact point obligations for a selected path.
+    Record proof IDs provide provenance. The pipeline separately checks the
+    arithmetic and reports any opaque steps.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .schema import (
@@ -23,7 +22,8 @@ from .schema import (
     ObjectSpec,
     sha256_record,
 )
-from .typing_and_feasibility import check_joint_feasibility, match_object_interfaces
+from .equations import Obligations, declared, literal
+from .typing_and_feasibility import check_joint_feasibility, match_object_interfaces, point_in_domain, rational
 
 
 @dataclass(frozen=True)
@@ -158,7 +158,17 @@ class CertifiedChainProof:
     combined_assumptions: Tuple[str, ...]
     final_object: str
     zero_search_assembled: bool
+    # v1 identifies the diagram only. Existing experiment receipts pin this value.
     certificate_sha256: str
+    bound_certificate_sha256: str
+    scope: str
+    exact_transfers: Tuple[Dict[str, str], ...]
+    exact_states: Tuple[Dict[str, str], ...]
+    bindings: Tuple[Tuple[Tuple[str, str], ...], ...]
+    unresolved_conditions: Tuple[str, ...]
+    opaque_laws: Tuple[str, ...]
+    evaluated_laws: Tuple[str, ...]
+    point_lean: str
 
 
 def validate_mechanism_diagram(mech: MechanismRecord) -> List[str]:
@@ -166,6 +176,14 @@ def validate_mechanism_diagram(mech: MechanismRecord) -> List[str]:
     errors: List[str] = []
     omap = mech.object_map()
     mmap = mech.morphism_map()
+
+    if len(omap) != len(mech.objects) or len(mmap) != len(mech.morphisms):
+        errors.append("C7: duplicate object or morphism identifier")
+    for obj in mech.objects:
+        if len(obj.field_map()) != len(obj.fields):
+            errors.append(f"C8: duplicate field on {obj.object_id!r}")
+        if obj.witness is not None and len(obj.witness) != len(dict(obj.witness)):
+            errors.append(f"C9: duplicate witness value on {obj.object_id!r}")
 
     if mech.entry_object not in omap:
         errors.append(f"C0: entry_object {mech.entry_object!r} not in objects")
@@ -220,20 +238,24 @@ def find_internal_path(mech: MechanismRecord, src_obj: str, dst_obj: str) -> Opt
 def assemble_domain_chain_proof(
     mechanisms: Sequence[MechanismRecord],
     internal_paths: Optional[Sequence[Tuple[str, ...]]] = None,
+    *,
+    aliases: Optional[Mapping[str, str]] = None,
+    initial_state: Optional[Mapping[str, str | int | float]] = None,
 ) -> CertifiedChainProof:
-    """Mechanically certify a multi-mechanism chain by proof reuse (zero proof search).
-
-    Each mechanism i supplies a verified internal chain from its entry_object to
-    its exit_object, and each boundary (i -> i+1) must pass both FormalGen
-    interface typing s(x)=s(y) AND exact rational joint feasibility.
-    """
+    """Screen an ordered path and assemble the exact point obligations for Lean."""
     if len(mechanisms) < 1:
         raise ValueError("assemble_domain_chain_proof requires at least 1 mechanism")
 
     all_steps: List[str] = []
     all_proofs: List[str] = []
     all_assumptions: List[str] = []
-    witnesses: List[Dict[str, float]] = []
+    if internal_paths is not None and len(internal_paths) != len(mechanisms):
+        raise ValueError("Expected an internal path for each mechanism")
+    transfers = []
+    bindings = []
+    states = []
+    obligations = Obligations()
+    incoming = None if initial_state is None else {k: rational(v) for k, v in initial_state.items()}
 
     for idx, mech in enumerate(mechanisms):
         diag_errs = validate_mechanism_diagram(mech)
@@ -264,12 +286,14 @@ def assemble_domain_chain_proof(
             if a not in all_assumptions:
                 all_assumptions.append(a)
 
-        # Verify transfer boundary into next mechanism
+        # A linear solution proposes values for otherwise unconstrained fields.
+        # Outputs of executable laws always take precedence over that proposal.
+        proposal = {}
         if idx + 1 < len(mechanisms):
             nxt = mechanisms[idx + 1]
             donor_obj = mech.object_map()[mech.exit_object]
             recip_obj = nxt.object_map()[nxt.entry_object]
-            tmatch = match_object_interfaces(donor_obj, recip_obj)
+            tmatch = match_object_interfaces(donor_obj, recip_obj, aliases)
             if not tmatch.all_required_filled:
                 raise ValueError(
                     f"Boundary {mech.mechanism_id} -> {nxt.mechanism_id} failed interface typing: "
@@ -281,7 +305,59 @@ def assemble_domain_chain_proof(
                     f"Boundary {mech.mechanism_id} -> {nxt.mechanism_id} failed joint feasibility: "
                     f"{feas.reason}"
                 )
-            witnesses.append(feas.witness)
+            bindings.append(tmatch.matched_bindings)
+            proposal = {k: rational(v) for k, v in feas.exact_witness.items()}
+
+        objects = mech.object_map()
+        entry = objects[mech.entry_object]
+        state = declared(entry) if incoming is None else incoming
+        if not state and incoming is None:
+            state = _domain_point(entry)
+        obligations.domain(entry, state)
+        states.append({k: str(v) for k, v in state.items()})
+        for i, step in enumerate(composed.path):
+            law = mmap[step]
+            dst = objects[law.dst]
+            computed = obligations.evaluate(law, state, dst, record=mech)
+            if computed is None:
+                # This provides a domain witness only. It cannot establish
+                # that an opaque law takes the preceding input to this point.
+                if proposal and i == len(composed.path) - 1 and not dst.nonlinear_constraints:
+                    computed = {f.name: proposal["d:" + f.name] for f in dst.fields}
+                else:
+                    computed = declared(dst) or _domain_point(dst)
+                obligations.domain(dst, computed, state)
+            obligations.guards(law, state, computed)
+            state = computed
+            states.append({k: str(v) for k, v in state.items()})
+
+        if proposal:
+            shared = {r: state[d] for d, r in bindings[-1]}
+            incoming = {f.name: (shared[f.name] if f.name in shared else proposal["r:" + f.name])
+                        for f in recip_obj.fields}
+            if not point_in_domain(recip_obj, incoming):
+                # The optional inputs or a duplicate-label binding may depend on
+                # the real output. Solve again with that output held fixed.
+                pinned = replace(donor_obj, fields=tuple(
+                    replace(f, lower=state[f.name], upper=state[f.name], strict_lower=False, strict_upper=False)
+                    for f in donor_obj.fields
+                ))
+                match = match_object_interfaces(pinned, recip_obj, aliases)
+                if not match.all_required_filled:
+                    raise ValueError(f"Computed output violates input typing of {recip_obj.object_id}")
+                fit = check_joint_feasibility(pinned, recip_obj, match.matched_bindings)
+                if not fit.exact_witness:
+                    raise ValueError(f"Computed output violates {recip_obj.object_id}: {fit.reason}")
+                bindings[-1] = match.matched_bindings
+                shared = {r: state[d] for d, r in bindings[-1]}
+                incoming = {f.name: (shared[f.name] if f.name in shared
+                                     else rational(fit.exact_witness["r:" + f.name]))
+                            for f in recip_obj.fields}
+            for d, r in bindings[-1]:
+                obligations.checks.append(f"{literal(state[d])} = {literal(incoming[r])}")
+            exact = {f"d:{k}": str(v) for k, v in state.items()}
+            exact.update({f"r:{k}": str(v) for k, v in incoming.items() if k not in shared})
+            transfers.append(exact)
 
     final_mech = mechanisms[-1]
     final_obj = final_mech.object_map()[final_mech.exit_object]
@@ -298,14 +374,39 @@ def assemble_domain_chain_proof(
         "final_object": f"{final_mech.mechanism_id}.{final_mech.exit_object}",
         "zero_search_assembled": True,
     }
+    scope = ("linear_screen" if obligations.unresolved else
+             "interface_witness" if obligations.opaque_laws else "equation_witness")
+    bound = sha256_record({
+        "schema": "formalgen.chain.v2", "diagram": payload, "scope": scope,
+        "records": [m.sha256() for m in mechanisms], "bindings": bindings,
+        "states": states, "transfers": transfers, "checks": obligations.checks,
+        **({"supplements": obligations.supplements} if obligations.supplements else {}),
+        "unresolved": obligations.unresolved, "opaque": obligations.opaque_laws,
+    })
     return CertifiedChainProof(
         chain_id=chain_id,
         mechanisms=tuple(m.mechanism_id for m in mechanisms),
         morphism_steps=tuple(all_steps),
         reused_proof_ids=tuple(all_proofs),
-        transfer_witnesses=tuple(witnesses),
+        transfer_witnesses=tuple({k: float(rational(v)) for k, v in row.items()} for row in transfers),
         combined_assumptions=tuple(all_assumptions),
         final_object=f"{final_mech.mechanism_id}.{final_mech.exit_object}",
         zero_search_assembled=True,
         certificate_sha256=sha256_record(payload),
+        bound_certificate_sha256=bound,
+        scope=scope,
+        exact_transfers=tuple(transfers),
+        exact_states=tuple(states),
+        bindings=tuple(bindings),
+        unresolved_conditions=tuple(obligations.unresolved),
+        opaque_laws=tuple(obligations.opaque_laws),
+        evaluated_laws=tuple(obligations.evaluated_laws),
+        point_lean=obligations.lean(bound),
     )
+
+
+def _domain_point(obj: ObjectSpec):
+    result = check_joint_feasibility(obj, obj, [(f.name, f.name) for f in obj.fields])
+    if not result.exact_witness:
+        raise ValueError(f"No valid witness for {obj.object_id}: {result.reason}")
+    return {f.name: rational(result.exact_witness["d:" + f.name]) for f in obj.fields}

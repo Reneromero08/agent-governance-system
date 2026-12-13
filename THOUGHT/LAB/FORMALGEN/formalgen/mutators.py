@@ -18,7 +18,7 @@ audit used by the pipeline's Test & Verify stage.
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .composer import find_internal_path, validate_mechanism_diagram
 from .schema import (
@@ -347,7 +347,9 @@ def mutate_crossover(
 
 
 # ---------------------------------------------------------------------- audit
-def fault_check_mutation(mutated: MechanismRecord) -> List[str]:
+def fault_check_mutation(
+    mutated: MechanismRecord, parents: Optional[Mapping[str, MechanismRecord]] = None,
+) -> List[str]:
     """Independent fail-closed audit of a mutated record.
 
     Checks categorical diagram consistency, per-morphism provenance and
@@ -366,6 +368,18 @@ def fault_check_mutation(mutated: MechanismRecord) -> List[str]:
     if not mutated.parent_mechanisms:
         issues.append("M2: record carries no parent_mechanisms lineage")
 
+    ancestors = set()
+    if parents is not None:
+        pending = list(mutated.parent_mechanisms)
+        while pending:
+            parent_id = pending.pop()
+            if parent_id in parents and parent_id not in ancestors:
+                ancestors.add(parent_id)
+                pending.extend(parents[parent_id].parent_mechanisms)
+        for parent_id in mutated.parent_mechanisms:
+            if parent_id not in parents:
+                issues.append(f"M3: missing accepted parent {parent_id!r}")
+
     for m in mutated.morphisms:
         if m.provenance not in PROVENANCE_TAGS:
             issues.append(f"P0: morphism {m.morphism_id!r} has invalid provenance {m.provenance!r}")
@@ -376,6 +390,17 @@ def fault_check_mutation(mutated: MechanismRecord) -> List[str]:
                 issues.append(f"P2: morphism {m.morphism_id!r} has an empty retained_from tag")
             elif m.retained_from == mutated.mechanism_id:
                 issues.append(f"P3: morphism {m.morphism_id!r} claims retention from itself")
+            elif parents is not None:
+                parent = parents.get(m.retained_from)
+                if m.retained_from not in ancestors or not _retained_unchanged(mutated, m, parent):
+                    issues.append(f"P4: unverified retained law or domain {m.morphism_id!r}")
+        elif parents is not None:
+            for pid in ancestors:
+                parent = parents[pid]
+                if (any(p.domain_proof_id == m.domain_proof_id for p in parent.morphisms)
+                        and not _retained_unchanged(mutated, m, parent)):
+                    issues.append(f"P5: changed law {m.morphism_id!r} reuses a parent proof identifier")
+                    break
 
     for obj in mutated.objects:
         if not obj.has_recorded_domain():
@@ -388,3 +413,28 @@ def fault_check_mutation(mutated: MechanismRecord) -> List[str]:
         )
 
     return issues
+
+
+def _retained_unchanged(child, law, parent):
+    """Crossover may namespace identifiers, but cannot alter the retained map."""
+    objects = child.object_map()
+    original = parent.object_map()
+    prefix = parent.mechanism_id + "__"
+
+    def matches(actual, expected):
+        while actual != expected and actual.startswith(prefix):
+            actual = actual[len(prefix):]
+        return actual == expected
+
+    for candidate in parent.morphisms:
+        if not (matches(law.morphism_id, candidate.morphism_id)
+                and matches(law.src, candidate.src) and matches(law.dst, candidate.dst)):
+            continue
+        normalized = replace(law, morphism_id=candidate.morphism_id, src=candidate.src,
+                             dst=candidate.dst, retained_from=candidate.retained_from)
+        if normalized != candidate:
+            continue
+        if all(k in objects and replace(objects[k], object_id=p) == original.get(p)
+               for k, p in ((law.src, candidate.src), (law.dst, candidate.dst))):
+            return True
+    return False

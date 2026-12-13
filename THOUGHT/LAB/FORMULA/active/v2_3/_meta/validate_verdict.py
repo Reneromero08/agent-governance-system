@@ -20,6 +20,7 @@ import datetime
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -75,10 +76,22 @@ def sha256_file(path):
 
 
 def find_repo_root(start):
-    """Walk up from start to the first dir containing .git; else start."""
+    """Ask Git, since a sandbox can expose an empty .git below the worktree."""
     p = Path(start).resolve()
-    for cand in [p] + list(p.parents):
-        if (cand / ".git").exists():
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, timeout=10,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            root = Path(result.stdout.strip()).resolve()
+            if p.is_relative_to(root):
+                return root
+    except (OSError, subprocess.SubprocessError):
+        pass
+    for cand in (p, *p.parents):
+        marker = cand / ".git"
+        if marker.is_file() or (marker / "HEAD").is_file():
             return cand
     return p
 
@@ -744,7 +757,8 @@ def validate(verdict_path, root=None, require_formalgen=False):
                     verified_mech_id = mech_rec.mechanism_id
                     pipe = FormalGenPipeline()
                     acc = pipe.register_mechanism(mech_rec)
-                    if not acc.accepted:
+                    if not acc.accepted or (require_formalgen and
+                                            acc.lean_certification.get("status") != "lean_kernel_verified"):
                         errors.append(("E_FORMALGEN_LEAN",
                                        "FormalGen rejected %s: review=%s lean=%s"
                                        % (fg_mech, acc.source_review.issues,

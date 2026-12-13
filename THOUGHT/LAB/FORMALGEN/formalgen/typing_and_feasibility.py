@@ -14,7 +14,8 @@ import math
 import re
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from itertools import islice, product
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 from scipy.optimize import linprog
@@ -145,11 +146,12 @@ def match_object_interfaces(
     label_only = 0
     typed_count = 0
 
-    donor_by_sig: Dict[FieldSignature, FieldSpec] = {}
+    donor_by_sig: Dict[FieldSignature, List[FieldSpec]] = {}
+    choices = []
     donor_labels = set()
     for df in donor.fields:
         sig = field_signature(df, aliases)
-        donor_by_sig.setdefault(sig, df)
+        donor_by_sig.setdefault(sig, []).append(df)
         donor_labels.add(sig[0])
 
     for rf in recipient.fields:
@@ -159,9 +161,21 @@ def match_object_interfaces(
         matched_df = donor_by_sig.get(rsig)
         if matched_df is not None:
             typed_count += 1
-            bindings.append((matched_df.name, rf.name))
+            choices.append([(df.name, rf.name) for df in sorted(matched_df, key=lambda f: f.name)])
         elif rf.required:
             unfilled.append(rf.name)
+
+    bindings = [options[0] for options in choices]
+    if not unfilled and any(len(options) > 1 for options in choices):
+        # Duplicated signatures (including tensor factors) require a joint choice.
+        # Never promote an untested alternative when the search budget expires.
+        for candidate in islice(product(*choices), 256):
+            if check_joint_feasibility(donor, recipient, candidate).feasible:
+                bindings = list(candidate)
+                break
+        else:
+            unfilled.extend(options[0][1] for options in choices if len(options) > 1)
+            bindings = [options[0] for options in choices if len(options) == 1]
 
     return TypingMatchReport(
         donor_object=donor.object_id,
@@ -181,44 +195,52 @@ class FeasibilityResult:
     witness: Optional[Dict[str, float]]
     exact_rational_verified: bool
     omitted_nonlinear_constraints: Tuple[str, ...]
+    exact_witness: Optional[Dict[str, str]] = None
 
 
-def _verify_rational_witness(
-    var_names: Sequence[str],
-    bounds: Sequence[Tuple[Optional[float], Optional[float], bool, bool]],
-    constraints: Sequence[Tuple[Dict[str, float], str, float]],
-    candidate: Sequence[float],
-) -> bool:
-    """Verify candidate point in exact rational arithmetic (fractions.Fraction)."""
-    vals: Dict[str, Fraction] = {}
-    for name, val, (lo, hi, slo, shi) in zip(var_names, candidate, bounds):
-        if not math.isfinite(val):
+def rational(value) -> Fraction:
+    """Use the declared decimal, never a denominator-limited problem coefficient."""
+    return Fraction(str(value))
+
+
+def _verify_rational_witness(var_names, bounds, constraints, candidate) -> bool:
+    """Compatibility entry point for the pinned FORMULA adversarial checks."""
+    if len(set(var_names)) != len(var_names):
+        return False
+    try:
+        fields = tuple(
+            FieldSpec(key, key, DimensionVec(), "scalar", *bound)
+            for key, bound in zip(var_names, bounds, strict=True)
+        )
+        linear = tuple(LinearConstraint(tuple(coeff.items()), op, rhs) for coeff, op, rhs in constraints)
+        values = {k: rational(v) for k, v in zip(var_names, candidate, strict=True)}
+        return point_in_domain(ObjectSpec("witness", fields, linear), values)
+    except (ArithmeticError, KeyError, TypeError, ValueError):
+        return False
+
+
+def point_in_domain(obj: ObjectSpec, values: Mapping[str, Fraction]) -> bool:
+    """Exact bounds, discrete types and linear constraints on the original object."""
+    if set(values) != set(obj.field_map()):
+        return False
+    for f in obj.fields:
+        x = values[f.name]
+        if f.math_type == "integer" and x.denominator != 1:
             return False
-        fv = Fraction(val).limit_denominator(10**9)
-        vals[name] = fv
-        if lo is not None:
-            flo = Fraction(lo).limit_denominator(10**9)
-            if slo:
-                if not (fv > flo):
-                    return False
-            elif fv < flo:
+        if f.math_type == "boolean" and x not in (0, 1):
+            return False
+        if f.lower is not None:
+            lo = rational(f.lower)
+            if x < lo or (f.strict_lower and x == lo):
                 return False
-        if hi is not None:
-            fhi = Fraction(hi).limit_denominator(10**9)
-            if shi:
-                if not (fv < fhi):
-                    return False
-            elif fv > fhi:
+        if f.upper is not None:
+            hi = rational(f.upper)
+            if x > hi or (f.strict_upper and x == hi):
                 return False
-
-    for coeff_map, sense, rhs in constraints:
-        lhs = sum(Fraction(c).limit_denominator(10**9) * vals[k] for k, c in coeff_map.items())
-        frhs = Fraction(rhs).limit_denominator(10**9)
-        if sense == "<=" and not (lhs <= frhs):
-            return False
-        if sense == ">=" and not (lhs >= frhs):
-            return False
-        if sense == "==" and lhs != frhs:
+    for constraint in obj.linear_constraints:
+        lhs = sum(rational(c) * values[k] for k, c in constraint.coeffs)
+        rhs = rational(constraint.rhs)
+        if not {"<=": lhs <= rhs, ">=": lhs >= rhs, "==": lhs == rhs}[constraint.sense]:
             return False
     return True
 
@@ -248,12 +270,21 @@ def check_joint_feasibility(
     # donor fields use key "d:<name>", recipient unbound fields use "r:<name>",
     # and bound recipient fields alias directly to their donor variable "d:<donor_name>".
     bind_r_to_d = {rname: dname for dname, rname in bindings}
+    if len(bind_r_to_d) != len(bindings) or any(
+        d not in donor.field_map() or r not in recipient.field_map() for d, r in bindings
+    ):
+        raise ValueError("Invalid or duplicate field binding")
+    discrete = set()
     var_index: Dict[str, int] = {}
     var_names: List[str] = []
     # bounds[i] = [lo, hi, strict_lo, strict_hi]
     var_bounds: List[List[Any]] = []
 
     def _ensure_var(vkey: str, fspec: FieldSpec) -> int:
+        if fspec.math_type in ("boolean", "integer"):
+            discrete.add(vkey)
+        if fspec.math_type == "boolean":
+            _ensure_var(vkey, FieldSpec(fspec.name, fspec.label, fspec.dim, "integer", 0, 1))
         if vkey not in var_index:
             idx = len(var_names)
             var_index[vkey] = idx
@@ -321,78 +352,61 @@ def check_joint_feasibility(
         + [f"recipient:{c.expr}" for c in recipient.nonlinear_constraints]
     )
 
-    # 3. Formulate LP: maximize interior slack s (or find feasible interior point)
-    n = len(var_names)
-    lp_bounds: List[Tuple[Optional[float], Optional[float]]] = []
-    for lo, hi, slo, shi in var_bounds:
-        eff_lo = (lo + strict_margin) if (lo is not None and slo) else lo
-        eff_hi = (hi - strict_margin) if (hi is not None and shi) else hi
-        if eff_lo is not None and eff_hi is not None and eff_lo > eff_hi:
-            # Interval is smaller than 2*strict_margin; fall back to midpoint if lo < hi
-            if lo is not None and hi is not None and lo < hi:
-                mid = 0.5 * (lo + hi)
-                eff_lo, eff_hi = mid, mid
-            else:
-                return FeasibilityResult(
-                    feasible=False,
-                    reason="strict_bound_empty_interior",
-                    witness=None,
-                    exact_rational_verified=False,
-                    omitted_nonlinear_constraints=omitted_nl,
-                )
-        lp_bounds.append((eff_lo, eff_hi))
-
-    A_ub_rows: List[List[float]] = []
-    b_ub_vals: List[float] = []
-    A_eq_rows: List[List[float]] = []
-    b_eq_vals: List[float] = []
-
+    # Maximize a common positive slack for strict endpoints. Its upper cap
+    # guides the solver, but never excludes a smaller valid margin.
+    has_open = any((lo is not None and slo) or (hi is not None and shi)
+                   for lo, hi, slo, shi in var_bounds)
+    n = len(var_names) + int(has_open)
+    lp_bounds = [(lo, hi) for lo, hi, _, _ in var_bounds]
+    integrality = [int(k in discrete) for k in var_names]
+    objective = np.zeros(n)
+    ub, rhs_ub, eq, rhs_eq = [], [], [], []
+    if has_open:
+        if strict_margin <= 0 or not math.isfinite(strict_margin):
+            raise ValueError("strict_margin must be finite and positive")
+        lp_bounds.append((0, strict_margin))
+        integrality.append(0)
+        objective[-1] = -1
+        for i, (lo, hi, slo, shi) in enumerate(var_bounds):
+            for value, strict, sign in ((lo, slo, -1), (hi, shi, 1)):
+                if strict and value is not None:
+                    row = [0.0] * n
+                    row[i], row[-1] = sign, 1
+                    ub.append(row)
+                    rhs_ub.append(sign * value)
     for cmap, sense, rhs in joint_constraints:
         row = [0.0] * n
+        sign = -1 if sense == ">=" else 1
         for vkey, coef in cmap.items():
-            row[var_index[vkey]] += coef
-        if sense == "<=":
-            A_ub_rows.append(row)
-            b_ub_vals.append(rhs)
-        elif sense == ">=":
-            A_ub_rows.append([-c for c in row])
-            b_ub_vals.append(-rhs)
-        elif sense == "==":
-            A_eq_rows.append(row)
-            b_eq_vals.append(rhs)
+            row[var_index[vkey]] = sign * coef
+        if sense == "==":
+            eq.append(row)
+            rhs_eq.append(rhs)
+        else:
+            ub.append(row)
+            rhs_ub.append(sign * rhs)
 
-    c_obj = np.zeros(n, dtype=float)
-    res = linprog(
-        c=c_obj,
-        A_ub=np.asarray(A_ub_rows, dtype=float) if A_ub_rows else None,
-        b_ub=np.asarray(b_ub_vals, dtype=float) if b_ub_vals else None,
-        A_eq=np.asarray(A_eq_rows, dtype=float) if A_eq_rows else None,
-        b_eq=np.asarray(b_eq_vals, dtype=float) if b_eq_vals else None,
-        bounds=lp_bounds,
-        method="highs",
-    )
-
-    if not res.success or res.x is None:
-        return FeasibilityResult(
-            feasible=False,
-            reason="joint_linear_infeasible",
-            witness=None,
-            exact_rational_verified=False,
-            omitted_nonlinear_constraints=omitted_nl,
+    # Preserve deterministic LP witnesses when integral already. Re-solve
+    # as a mixed integer model only if the relaxation needs it.
+    for mixed in ([False, True] if discrete else [False]):
+        res = linprog(
+            c=objective, A_ub=ub or None, b_ub=rhs_ub or None,
+            A_eq=eq or None, b_eq=rhs_eq or None, bounds=lp_bounds,
+            integrality=integrality if mixed else None, method="highs",
         )
-
-    exact_ok = _verify_rational_witness(
-        var_names=var_names,
-        bounds=[(b[0], b[1], b[2], b[3]) for b in var_bounds],
-        constraints=joint_constraints,
-        candidate=res.x.tolist(),
-    )
-
-    witness_map = {vname: float(val) for vname, val in zip(var_names, res.x.tolist())}
-    return FeasibilityResult(
-        feasible=exact_ok,
-        reason="feasible" if exact_ok else "rational_witness_verification_failed",
-        witness=witness_map if exact_ok else None,
-        exact_rational_verified=exact_ok,
-        omitted_nonlinear_constraints=omitted_nl,
-    )
+        if not res.success or res.x is None:
+            reason = "joint_linear_infeasible" if res.status == 2 else "solver_inconclusive"
+            return FeasibilityResult(False, reason, None, False, omitted_nl)
+        raw = {k: rational(v) for k, v in zip(var_names, res.x)}
+        # Approximate only the solver proposal. A reconstructed 1/3, for
+        # example, must still satisfy every original decimal constraint.
+        for vals in (raw, {k: v.limit_denominator(10**9) for k, v in raw.items()}):
+            d = {f.name: vals["d:" + f.name] for f in donor.fields}
+            r = {f.name: d[bind_r_to_d[f.name]] if f.name in bind_r_to_d
+                 else vals["r:" + f.name] for f in recipient.fields}
+            if point_in_domain(donor, d) and point_in_domain(recipient, r):
+                return FeasibilityResult(
+                    True, "feasible", {k: float(v) for k, v in vals.items()}, True, omitted_nl,
+                    {k: str(v) for k, v in vals.items()},
+                )
+    return FeasibilityResult(False, "rational_witness_verification_failed", None, False, omitted_nl)

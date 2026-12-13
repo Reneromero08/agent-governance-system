@@ -20,8 +20,7 @@ import os
 import re
 import shutil
 import subprocess
-import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -169,9 +168,13 @@ def audit_lean_certificate(lean_source: str) -> List[str]:
     for label, pat in _FORBIDDEN_PATTERNS:
         if pat.search(stripped):
             errors.append(f"LEAN_AUDIT_FAIL: forbidden construct `{label}` detected in certificate")
-    if "set_option autoImplicit false" not in lean_source:
+    if "set_option autoImplicit false" not in stripped:
         errors.append("LEAN_AUDIT_FAIL: missing `set_option autoImplicit false` header")
     return errors
+
+
+def _comment(text: str) -> str:
+    return " ".join(text.splitlines())
 
 
 def _emit_object_lean(obj: ObjectSpec) -> str:
@@ -201,7 +204,7 @@ def _emit_morphism_lean(m: MorphismSpec) -> str:
     src = _lean_ident(m.src)
     dst = _lean_ident(m.dst)
     lines = [
-        f"-- Law `{m.morphism_id}` (provenance: {m.provenance}; expr: {m.law_expr})",
+        _comment(f"-- Law `{m.morphism_id}` (provenance: {m.provenance}; expr: {m.law_expr})"),
         f"structure Law_{mid} where",
         f"  run : Obj_{src} -> Obj_{dst}",
         f"  domain_ok : forall x : Obj_{src}, Domain_{src} x -> Domain_{dst} (run x)",
@@ -216,11 +219,11 @@ def _emit_morphism_lean(m: MorphismSpec) -> str:
 
 
 def generate_mechanism_lean(mech: MechanismRecord) -> Tuple[str, str]:
-    """Generate Lean 4.35 certificate source + locked skeleton SHA-256 for a mechanism."""
+    """Emit the v1 conditional skeleton. The pipeline checks equation points separately."""
     ns = _lean_ident(mech.mechanism_id)
     parts: List[str] = [
-        f"-- FormalGen Lean 4 Certificate for `{mech.mechanism_id}` ({mech.title})",
-        f"-- Source: {mech.source_ref} | Record SHA-256: {mech.sha256()}",
+        _comment(f"-- FormalGen Lean 4 Certificate for `{mech.mechanism_id}` ({mech.title})"),
+        _comment(f"-- Source: {mech.source_ref} | Record SHA-256: {mech.sha256()}"),
         "set_option autoImplicit false",
         "",
         f"namespace FormalGen.{ns}",
@@ -269,7 +272,7 @@ def generate_chain_reuse_lean(chain: CertifiedChainProof) -> Tuple[str, str]:
     steps = list(chain.morphism_steps)
     n = len(steps)
     lines = [
-        f"-- FormalGen Proof-Reuse Chain Certificate: {chain.chain_id}",
+        _comment(f"-- FormalGen Proof-Reuse Chain Certificate: {chain.chain_id}"),
         f"-- Chain SHA-256: {chain.certificate_sha256}",
         "set_option autoImplicit false",
         "",
@@ -396,32 +399,56 @@ def certify_lean_source(
             compiler_output="lean binary not found on PATH or ELAN_HOME/toolchains; static lock + axiom audit passed",
         )
 
-    with tempfile.TemporaryDirectory(prefix="formalgen_lean_") as td:
-        fp = Path(td) / "Certificate.lean"
-        fp.write_text(lean_source, encoding="utf-8")
-        proc = subprocess.run(
-            [lean_bin, str(fp)],
-            capture_output=True,
-            text=True,
-            timeout=timeout_seconds,
-        )
-        out = (proc.stdout + "\n" + proc.stderr).strip()
-        if proc.returncode != 0:
-            return LeanCertificationResult(
-                passed=False,
-                status="failed",
-                lean_binary_available=True,
-                lock_sha256=lock_sha,
-                certificate_sha256=cert_sha,
-                audit_errors=(f"LEAN_KERNEL_ERROR: exit={proc.returncode}",),
-                compiler_output=out,
-            )
+    proc = subprocess.run(
+        [lean_bin, "--stdin"],
+        input=lean_source,
+        capture_output=True,
+        text=True,
+        timeout=timeout_seconds,
+    )
+    out = (proc.stdout + "\n" + proc.stderr).strip()
+    if proc.returncode != 0:
         return LeanCertificationResult(
-            passed=True,
-            status="lean_kernel_verified",
+            passed=False,
+            status="failed",
             lean_binary_available=True,
             lock_sha256=lock_sha,
             certificate_sha256=cert_sha,
-            audit_errors=(),
+            audit_errors=(f"LEAN_KERNEL_ERROR: exit={proc.returncode}",),
             compiler_output=out,
         )
+    return LeanCertificationResult(
+        passed=True,
+        status="lean_kernel_verified",
+        lean_binary_available=True,
+        lock_sha256=lock_sha,
+        certificate_sha256=cert_sha,
+        audit_errors=(),
+        compiler_output=out,
+    )
+
+
+def certify_point(source: str) -> LeanCertificationResult:
+    """Require one clean axiom report per generated arithmetic theorem."""
+    result = certify_lean_source(source)
+    if result.status != "lean_kernel_verified":
+        return result
+    expected = re.findall(r"^theorem (check_\w+) :", source, re.MULTILINE)
+    seen = []
+    failures = []
+    for line in result.compiler_output.splitlines():
+        m = re.fullmatch(
+            r"'FormalGen\.Point\.(check_\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])",
+            line,
+        )
+        if not m:
+            failures.append("unexpected compiler message: " + line)
+            continue
+        seen.append(m[1])
+        if m[2] and set(m[2].split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
+            failures.append("unexpected dependencies: " + m[2])
+    if not expected or sorted(expected) != sorted(seen):
+        failures.append("missing or duplicate theorem dependency report")
+    if failures:
+        return replace(result, status="failed", passed=False, audit_errors=tuple(failures))
+    return result

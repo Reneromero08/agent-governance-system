@@ -6,13 +6,13 @@
   "absorbed_from": [
     "arXiv:2611.41809v1"
   ],
-  "one_line_purpose": "Category-theoretic mechanism algebra for THOUGHT/LAB: exact field-signature typing, rational joint feasibility, zero-search chain certificates, and Lean 4 certificates protected by a locked-statement repair guard.",
-  "honest_limitations": "A 12-mechanism Lab corpus with 3 negative controls, not the 2,225-paper materials benchmark of the source paper. Lean kernel execution auto-discovers lean via PATH or ELAN_HOME/toolchains (preferring pinned v4.35.0); on hosts without any Lean binary it falls back honestly to static lock + axiom audit (`audited_no_lean_binary`). The feasibility screen is linear plus exact rational witness verification, so nonlinear identities (Df, Kc, c_sem) are reported as omitted constraints. A certified chain proves diagram and rational-domain consistency, never that the underlying empirical law holds in nature.",
+  "one_line_purpose": "FormalGen screens typed Lab mechanisms, checks exact transfer values and supported equations in Lean, and verifies evidence receipts.",
+  "honest_limitations": "The graph screens the 12 built-ins and discovered Lab records. Live Lean certification at specific inputs distinguishes equation witnesses from interface witnesses. Unsupported laws stay opaque and unresolved domain conditions block chain certification. The v1 skeleton assumes domain preservation. The v2 chain digest binds exact states and checks. Receipt validation checks the stored numerical comparisons separately from experimental replay.",
   "do_not_cite": [
-    "the 12-mechanism corpus as a reproduction of the 2,225-paper materials benchmark",
-    "Lean kernel verification when no `lean` binary is on PATH",
+    "the Lab corpus as a reproduction of the source paper's 32-mechanism graph study",
+    "static audits or graph enumeration as live kernel proofs",
     "Df * alpha = 8e as a conserved constant (kept only as the Q49 negative control)",
-    "a zero-search chain certificate as proof of the underlying physics law"
+    "a point witness as universal domain preservation or validation of an empirical law"
   ],
   "bridges": [
     "Savant Bridge 3 custody chain: cat_cas_xor_tape -> holo_borrow_return -> cat_chat_bundle_attest via thought.catalytic_receipt.v1",

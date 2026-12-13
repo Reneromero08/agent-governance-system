@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 from dataclasses import asdict, dataclass, field
+from fractions import Fraction
 from typing import Any, Dict, List, Optional, Tuple
 
 PROVENANCE_TAGS = ("source", "derived", "standard", "assumed")
@@ -158,7 +159,7 @@ class ObjectSpec:
     fields: Tuple[FieldSpec, ...]
     linear_constraints: Tuple[LinearConstraint, ...] = ()
     nonlinear_constraints: Tuple[NonlinearConstraint, ...] = ()
-    witness: Optional[Tuple[Tuple[str, float], ...]] = None
+    witness: Optional[Tuple[Tuple[str, float | Fraction], ...]] = None
     description: str = ""
 
     def field_map(self) -> Dict[str, FieldSpec]:
@@ -169,7 +170,7 @@ class ObjectSpec:
             self.linear_constraints
         )
 
-    def witness_dict(self) -> Optional[Dict[str, float]]:
+    def witness_dict(self) -> Optional[Dict[str, float | Fraction]]:
         if self.witness is None:
             return None
         return dict(self.witness)
@@ -181,7 +182,8 @@ class ObjectSpec:
             "fields": [f.to_dict() for f in self.fields],
             "linear_constraints": [c.to_dict() for c in self.linear_constraints],
             "nonlinear_constraints": [c.to_dict() for c in self.nonlinear_constraints],
-            "witness": dict(self.witness) if self.witness is not None else None,
+            "witness": {k: f"{v.numerator}/{v.denominator}" if isinstance(v, Fraction) else v
+                        for k, v in self.witness} if self.witness is not None else None,
         }
 
 

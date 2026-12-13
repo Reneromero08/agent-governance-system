@@ -25,6 +25,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -180,11 +183,16 @@ def _as_bool(value: Any, path: str) -> bool:
 
 
 def _as_float(value: Any, path: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
         raise ValueError(f"{path}: expected a finite number, got {type(value).__name__}")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{path}: numeric value out of range") from exc
     if not math.isfinite(number):
         raise ValueError(f"{path}: non-finite numeric value {value!r}")
+    if Decimal(str(number)) != Decimal(str(value)):
+        raise ValueError(f"{path}: numeric value loses precision in the wire format")
     return number
 
 
@@ -195,10 +203,10 @@ def _as_optional_float(value: Any, path: str) -> Optional[float]:
 
 
 def _as_int(value: Any, path: str) -> int:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
         raise ValueError(f"{path}: expected an integer, got {type(value).__name__}")
-    number = float(value)
-    if not math.isfinite(number) or not number.is_integer():
+    number = _as_float(value, path)
+    if not number.is_integer():
         raise ValueError(f"{path}: expected an integer, got {value!r}")
     return int(number)
 
@@ -320,6 +328,10 @@ def _parse_object(value: Any, path: str) -> ObjectSpec:
         )
     )
 
+    for c in linear:
+        unknown = {name for name, _ in c.coeffs} - set(field_names)
+        if unknown:
+            raise ValueError(f"{path}: unknown constraint fields {sorted(unknown)}")
     witness = _parse_witness(mapping.get("witness"), _child(path, "witness"), field_names)
 
     return ObjectSpec(
@@ -336,7 +348,7 @@ def _parse_object(value: Any, path: str) -> ObjectSpec:
 
 def _parse_witness(
     value: Any, path: str, field_names: Sequence[str]
-) -> Optional[Tuple[Tuple[str, float], ...]]:
+) -> Optional[Tuple[Tuple[str, float | Fraction], ...]]:
     if value is None:
         return None
     mapping = _as_mapping(value, path)
@@ -349,7 +361,13 @@ def _parse_witness(
         )
     # Re-materialise in declared field order so the frozen tuple compares equal
     # to a corpus-built witness regardless of the JSON key order.
-    return tuple((name, _as_float(mapping[name], _child(path, name))) for name in field_names)
+    def coordinate(name):
+        value = mapping[name]
+        if isinstance(value, str) and re.fullmatch(r"-?[0-9]{1,100}/[1-9][0-9]{0,99}", value):
+            return Fraction(value)
+        return _as_float(value, _child(path, name))
+
+    return tuple((name, coordinate(name)) for name in field_names)
 
 
 def _parse_morphism(value: Any, path: str) -> MorphismSpec:
@@ -505,9 +523,15 @@ def mechanism_from_json(path: Path) -> MechanismRecord:
         text = source.read_text(encoding="utf-8")
     except OSError as exc:
         raise ValueError(f"{source}: cannot read mechanism file: {exc}") from exc
+    return mechanism_from_text(text, source)
+
+
+def mechanism_from_text(text: str, source: Path) -> MechanismRecord:
+    """Use identical parsing for the working file and staged Git content."""
     try:
         data = json.loads(
             text,
+            parse_float=Decimal,
             parse_constant=_reject_json_constant,
             object_pairs_hook=_reject_duplicate_json_keys,
         )

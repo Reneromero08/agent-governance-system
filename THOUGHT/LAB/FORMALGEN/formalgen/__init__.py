@@ -18,10 +18,12 @@ from .composer import (
 )
 from .compositional_graph import CompositionalGraph, DirectedConnection
 from .diagnostics import audit_evidence_file, audit_theory_directory
+from .equations import record_obligations
 from .lean_certifier import (
     LeanCertificationResult,
     audit_lean_certificate,
     certify_lean_source,
+    certify_point,
     extract_locked_skeleton,
     find_lean_binary,
     generate_chain_reuse_lean,
@@ -95,6 +97,7 @@ __all__ = [
     "canonical_json_bytes",
     "canonical_wire_vocabulary",
     "certify_lean_source",
+    "certify_point",
     "certify_mechanism_with_evidence",
     "check_joint_feasibility",
     "compose_path",
@@ -113,6 +116,7 @@ __all__ = [
     "mutate_crossover",
     "mutate_substitution",
     "normalize_label",
+    "record_obligations",
     "run_numerical_test",
     "sha256_record",
     "source_review",

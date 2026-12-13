@@ -52,6 +52,7 @@ Public API::
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from formalgen.schema import (
@@ -87,6 +88,7 @@ D_BITS = DimensionVec(domain_unit="bits")
 D_RAD = DimensionVec(domain_unit="rad")
 D_PROB = DimensionVec(domain_unit="prob")
 D_RANK = DimensionVec(domain_unit="rank")
+D_SPECTRAL_RANK = DimensionVec(domain_unit="spectral_rank")
 D_HASH = DimensionVec(domain_unit="hash256")
 D_SPECTRAL = DimensionVec(domain_unit="spectral_ratio")
 D_SECONDS = DimensionVec(time=1, domain_unit="s")
@@ -170,7 +172,7 @@ def _o(
     object_id: str,
     fields: Sequence[FieldSpec],
     *,
-    witness: Optional[Mapping[str, float]] = None,
+    witness: Optional[Mapping[str, float | Fraction]] = None,
     linear: Sequence[LinearConstraint] = (),
     nonlinear: Sequence[Tuple[str, str]] = (),
     description: str = "",
@@ -186,7 +188,7 @@ def _o(
                 f"(missing={missing}, extra={extra})"
             )
         witness_tuple: Optional[Tuple[Tuple[str, float], ...]] = tuple(
-            (f.name, float(witness[f.name])) for f in fields
+            (f.name, witness[f.name] if isinstance(witness[f.name], Fraction) else float(witness[f.name])) for f in fields
         )
     else:
         witness_tuple = None
@@ -531,14 +533,33 @@ def _cat_chat_bundle_attest() -> MechanismRecord:
 # --------------------------------------------------------------------------- #
 
 
+# Exact four-point squared-distance example. The other rows are XOR permutations
+# of [0, 5, 8, 9]. All row and column means coincide, so J D² J is obtained
+# by subtracting the common row mean. The three nonconstant Walsh vectors
+# diagonalize -J D² J / 2. C(1), Df and the exponent are derived below.
+_MDS_SUM = "(out.lambda_1 + out.lambda_2 + out.lambda_3)"
+_MDS_READOUT = (
+    "spectrum_dimension_n = matrix_dimension_n; "
+    f"cumulative_variance_spectrum = out.lambda_1 / {_MDS_SUM}; "
+    f"participation_ratio = {_MDS_SUM}**2 / (out.lambda_1**2 + out.lambda_2**2 + out.lambda_3**2); "
+    "power_law_alpha = loglog_ols(out.lambda_1, out.lambda_2, out.lambda_3)"
+)
+_DF = Fraction(121, 49)
+_C1 = Fraction(6, 11)
+
+
 def _eigen_mds_spectrum() -> MechanismRecord:
     gram_matrix = _o(
         "gram_matrix",
         [
             _f("matrix_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
             _f("double_centering_residual", D_PROB, "probability", 0.0, 0.001),
+            _f("d2_a", D_DIMENSIONLESS, "scalar", 0.0, 1e6),
+            _f("d2_b", D_DIMENSIONLESS, "scalar", 0.0, 1e6),
+            _f("d2_c", D_DIMENSIONLESS, "scalar", 0.0, 1e6),
         ],
-        witness={"matrix_dimension_n": 64.0, "double_centering_residual": 0.0},
+        witness={"matrix_dimension_n": 4.0, "double_centering_residual": 0.0,
+                 "d2_a": 5.0, "d2_b": 8.0, "d2_c": 9.0},
         linear=[
             _lc(
                 [("matrix_dimension_n", 1.0)],
@@ -547,30 +568,35 @@ def _eigen_mds_spectrum() -> MechanismRecord:
                 "double centring needs at least a 2x2 Gram matrix",
             )
         ],
-        description="Raw Gram matrix of anchor embeddings before double centring.",
+        description="Squared distances D²[i,j] = (0, a, b, c)[i XOR j] for the four-anchor witness.",
     )
     row_centered_gram = _o(
         "row_centered_gram",
         [
             _f("row_centering_residual", D_PROB, "probability", 0.0, 0.001),
             _f("matrix_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+            *[_f(f"row_{k}", D_DIMENSIONLESS, "scalar", -1e6, 1e6) for k in range(4)],
         ],
-        witness={"row_centering_residual": 0.0, "matrix_dimension_n": 64.0},
+        witness={"row_centering_residual": 0.0, "matrix_dimension_n": 4.0,
+                 "row_0": -5.5, "row_1": -0.5, "row_2": 2.5, "row_3": 3.5},
         description="Intermediate state after subtracting the row means only.",
     )
     centered_spectrum = _o(
         "centered_spectrum",
         [
             _f("cumulative_variance_spectrum", D_SPECTRAL, "eigen_spectrum", 0.0, 1.0),
-            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+            _f("participation_ratio", D_SPECTRAL_RANK, "scalar", 1.0, 4096.0),
             _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
             _f("spectrum_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
+            *[_f(f"lambda_{k}", D_DIMENSIONLESS, "scalar", 0.0, 1e6, strict_lower=True)
+              for k in range(1, 4)],
         ],
         witness={
-            "cumulative_variance_spectrum": 0.85,
-            "participation_ratio": 12.0,
-            "power_law_alpha": 1.5,
-            "spectrum_dimension_n": 64.0,
+            "cumulative_variance_spectrum": _C1,
+            "participation_ratio": _DF,
+            "power_law_alpha": 1.0,
+            "spectrum_dimension_n": 4.0,
+            "lambda_1": 6.0, "lambda_2": 3.0, "lambda_3": 2.0,
         },
         linear=[
             _lc(
@@ -582,11 +608,16 @@ def _eigen_mds_spectrum() -> MechanismRecord:
         ],
         nonlinear=[
             (
-                "participation_ratio == (sum_i lambda_i)**2 / sum_i lambda_i**2",
+                "participation_ratio == (lambda_1 + lambda_2 + lambda_3)**2 / "
+                "(lambda_1**2 + lambda_2**2 + lambda_3**2)",
                 "exact participation ratio; excluded from the linear screen on purpose",
             ),
             (
-                "power_law_alpha == -d log(lambda_k) / d log(k)",
+                "cumulative_variance_spectrum == lambda_1 / (lambda_1 + lambda_2 + lambda_3)",
+                "first ordinate of the cumulative explained-variance curve",
+            ),
+            (
+                "power_law_alpha == loglog_ols(lambda_1, lambda_2, lambda_3)",
                 "log-log spectral slope fitted on the leading modes",
             ),
         ],
@@ -598,7 +629,7 @@ def _eigen_mds_spectrum() -> MechanismRecord:
     df_alpha_joint_trap = _o(
         "df_alpha_joint_trap",
         [
-            _f("participation_ratio", D_RANK, "scalar", 1.0, 2.0),
+            _f("participation_ratio", D_SPECTRAL_RANK, "scalar", 1.0, 2.0),
             _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
         ],
         linear=[
@@ -627,26 +658,35 @@ def _eigen_mds_spectrum() -> MechanismRecord:
                 "mds_double_centered_gram",
                 "gram_matrix",
                 "centered_spectrum",
-                "B = -0.5 * J G J; lambda, V = eigh(B); C(k) = cumsum(lambda)/sum(lambda)",
+                "lambda_1 = (d2_b + d2_c - d2_a)/2; "
+                "lambda_2 = (d2_a + d2_c - d2_b)/2; "
+                "lambda_3 = (d2_a + d2_b - d2_c)/2; " + _MDS_READOUT,
                 "standard",
                 "proof_mds_double_centering",
-                assumptions=("G is symmetric positive semi-definite",),
+                assumptions=("D² has the four-anchor XOR symmetry and a positive nonconstant spectrum",),
+                nonzero_guards=("matrix_dimension_n == 4", "double_centering_residual == 0"),
             ),
             _m(
                 "mds_row_center",
                 "gram_matrix",
                 "row_centered_gram",
-                "G -> G - rowmean(G)",
+                "row_0 = -(d2_a + d2_b + d2_c)/4; row_1 = d2_a + out.row_0; "
+                "row_2 = d2_b + out.row_0; row_3 = d2_c + out.row_0; "
+                "row_centering_residual = out.row_0 + out.row_1 + out.row_2 + out.row_3",
                 "standard",
                 "proof_mds_row_center",
+                nonzero_guards=("matrix_dimension_n == 4", "double_centering_residual == 0"),
             ),
             _m(
                 "mds_column_center_spectrum",
                 "row_centered_gram",
                 "centered_spectrum",
-                "row-centred G -> subtract column means -> eigh -> C(k), Df, alpha",
+                "lambda_1 = -(row_0 + row_1 - row_2 - row_3)/2; "
+                "lambda_2 = -(row_0 - row_1 + row_2 - row_3)/2; "
+                "lambda_3 = -(row_0 - row_1 - row_2 + row_3)/2; " + _MDS_READOUT,
                 "standard",
                 "proof_mds_column_center",
+                nonzero_guards=("matrix_dimension_n == 4", "row_0 + row_1 + row_2 + row_3 == 0"),
             ),
         ),
         entry_object="gram_matrix",
@@ -658,7 +698,7 @@ def _eigen_mds_spectrum() -> MechanismRecord:
                 "centered_spectrum",
                 ("mds_double_centered_gram",),
                 ("mds_row_center", "mds_column_center_spectrum"),
-                "J G J is row-then-column centring, so the fused and staged routes agree",
+                "B = -J D² J / 2 gives the same spectrum under fused or staged centring",
             ),
         ),
         predeclared_test_criteria=(
@@ -678,9 +718,18 @@ def _eigen_procrustes_align() -> MechanismRecord:
         "alignment_source_spectrum",
         [
             _f("cumulative_variance_spectrum", D_SPECTRAL, "eigen_spectrum", 0.0, 1.0),
-            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+            _f("participation_ratio", D_SPECTRAL_RANK, "scalar", 1.0, 4096.0),
+            *[_f(f"lambda_{k}", D_DIMENSIONLESS, "scalar", 0.0, 1e6, strict_lower=True)
+              for k in range(1, 4)],
         ],
-        witness={"cumulative_variance_spectrum": 0.85, "participation_ratio": 12.0},
+        witness={"cumulative_variance_spectrum": _C1, "participation_ratio": _DF,
+                 "lambda_1": 6.0, "lambda_2": 3.0, "lambda_3": 2.0},
+        nonlinear=[
+            ("participation_ratio == (lambda_1 + lambda_2 + lambda_3)**2 / "
+             "(lambda_1**2 + lambda_2**2 + lambda_3**2)", "Df of the shared fit anchors"),
+            ("cumulative_variance_spectrum == lambda_1 / (lambda_1 + lambda_2 + lambda_3)",
+             "leading variance of the shared fit anchors"),
+        ],
         linear=[
             _lc(
                 [("participation_ratio", 1.0)],
@@ -705,8 +754,8 @@ def _eigen_procrustes_align() -> MechanismRecord:
             _f("rotation_det_sign", D_DIMENSIONLESS, "integer", -1.0, 1.0),
         ],
         witness={
-            "alignment_retrieval_accuracy": 0.9,
-            "orthogonality_residual": 0.001,
+            "alignment_retrieval_accuracy": 1.0,
+            "orthogonality_residual": 0.0,
             "rotation_det_sign": 1.0,
         },
         linear=[
@@ -730,11 +779,23 @@ def _eigen_procrustes_align() -> MechanismRecord:
                 "procrustes_orthogonal_alignment",
                 "alignment_source_spectrum",
                 "aligned_frame",
-                "R* = argmin_{R^T R = I} ||X R - Y||_F ; accuracy = 1 - ||X R* - Y||_F / ||Y||_F",
+                "orthogonality_residual = sqrt((r1**2-1)**2 + (r2**2-1)**2 + (r3**2-1)**2); "
+                "rotation_det_sign = r1*r2*r3; "
+                "alignment_retrieval_accuracy = 1 - sqrt((x1*r1-y1)**2 + (x2*r2-y2)**2 + (x3*r3-y3)**2)"
+                " / sqrt(y1**2 + y2**2 + y3**2)",
                 "standard",
                 "proof_procrustes_orthogonal",
-                assumptions=("shared anchor set X, Y has matched cardinality",),
-                nonzero_guards=("||Y||_F",),
+                assumptions=("Synthetic fit target Y = X diag(-1,-1,1) in the three principal axes",
+                             "Held-out pair x=(1,2,2), y=(-1,-2,2) is separate from the fit set"),
+                parameters=(("r1", -1.0), ("r2", -1.0), ("r3", 1.0),
+                            ("x1", 1.0), ("x2", 2.0), ("x3", 2.0),
+                            ("y1", -1.0), ("y2", -2.0), ("y3", 2.0)),
+                nonzero_guards=(
+                    "y1**2 + y2**2 + y3**2 > 0",
+                    "lambda_1*(r1+1)**2 + lambda_2*(r2+1)**2 + lambda_3*(r3-1)**2 == 0",
+                    "orthogonality_residual == 0",
+                ),
+                description="Zero squared fit error attains the global minimum. Accuracy uses a held-out pair.",
             ),
         ),
         entry_object="alignment_source_spectrum",
@@ -756,10 +817,11 @@ def _formula_df_alpha_screen() -> MechanismRecord:
     observation = _o(
         "df_alpha_observation",
         [
-            _f("participation_ratio", D_RANK, "scalar", 1.0, 4096.0),
+            _f("participation_ratio", D_SPECTRAL_RANK, "scalar", 1.0, 4096.0),
             _f("power_law_alpha", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
+            _f("spectrum_dimension_n", D_DIMENSIONLESS, "integer", 2.0, 4096.0),
         ],
-        witness={"participation_ratio": 12.0, "power_law_alpha": 1.5},
+        witness={"participation_ratio": _DF, "power_law_alpha": 1.0, "spectrum_dimension_n": 4.0},
         linear=[
             _lc(
                 [("participation_ratio", 1.0)],
@@ -779,8 +841,8 @@ def _formula_df_alpha_screen() -> MechanismRecord:
             _f("universal_constant_rejected", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
         ],
         witness={
-            "df_alpha_product": 18.0,
-            "sample_size_n": 64.0,
+            "df_alpha_product": _DF,
+            "sample_size_n": 4.0,
             "n_dependence_slope": 0.26,
             "universal_constant_rejected": 1.0,
         },
@@ -800,9 +862,10 @@ def _formula_df_alpha_screen() -> MechanismRecord:
         ],
         nonlinear=[
             (
-                "df_alpha_product == participation_ratio * power_law_alpha",
+                "df_alpha_product == in.participation_ratio * in.power_law_alpha",
                 "product law; Df and alpha are carried on separate wires",
-            )
+            ),
+            ("sample_size_n == in.spectrum_dimension_n", "same vocabulary size as the spectrum"),
         ],
         description=(
             "Verdict of the Q49 negative-control law. v1 reported Df*alpha = 8e at a single "
@@ -815,7 +878,7 @@ def _formula_df_alpha_screen() -> MechanismRecord:
         mechanism_id="formula_df_alpha_screen",
         title="Df * alpha negative-control screen (FORMULA Q49)",
         door="FORMULA",
-        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q49 pre-registered negative control, P-002)",
+        source_ref="THOUGHT/LAB/FORMULA/baselines/v2_2/q49_why_8e/VERDICT.md",
         objects=(observation, verdict),
         morphisms=(
             _m(
@@ -1024,7 +1087,7 @@ def _formula_kuramoto_threshold() -> MechanismRecord:
         "kuramoto_field",
         [
             _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
-            _f("coherence_sigma", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
+            _f("coherence_sigma", D_DIMENSIONLESS, "scalar", 0.0, 4.0, strict_lower=True),
         ],
         witness={"entropy_gradient": 2.0, "coherence_sigma": 0.8},
         linear=[
@@ -1040,13 +1103,15 @@ def _formula_kuramoto_threshold() -> MechanismRecord:
     criticality = _o(
         "kuramoto_criticality",
         [
+            _f("pi_density_zero", D_DIMENSIONLESS, "scalar", 0.0, 1e6, strict_lower=True),
             _f("critical_coupling_kc", D_DIMENSIONLESS, "scalar", 0.0, 16.0),
             _f("kuramoto_order_r", D_PROB, "probability", 0.0, 1.0),
             _f("head_count_h", D_DIMENSIONLESS, "integer", 1.0, 16.0),
             _f("phase_coherence_slope", D_DIMENSIONLESS, "scalar", -8.0, 8.0),
         ],
         witness={
-            "critical_coupling_kc": 1.28,
+            "pi_density_zero": 1.25,
+            "critical_coupling_kc": 1.6,
             "kuramoto_order_r": 0.75,
             "head_count_h": 8.0,
             "phase_coherence_slope": 2.0,
@@ -1061,10 +1126,8 @@ def _formula_kuramoto_threshold() -> MechanismRecord:
             _lc([("kuramoto_order_r", 1.0)], "<=", 1.0, "order parameter r is a modulus"),
         ],
         nonlinear=[
-            (
-                "critical_coupling_kc == 2 / (pi * g(0))",
-                "mean-field Kuramoto threshold; g(0) is the natural-frequency density at zero",
-            )
+            ("pi_density_zero * in.coherence_sigma == 1", "Lorentzian half-width gamma gives pi*g(0)=1/gamma"),
+            ("critical_coupling_kc == 2 / pi_density_zero", "Kc = 2 / (pi*g(0))"),
         ],
         description=(
             "Critical coupling and order parameter of the Q55/Q56 Kuramoto head experiment; "
@@ -1075,18 +1138,23 @@ def _formula_kuramoto_threshold() -> MechanismRecord:
         mechanism_id="formula_kuramoto_threshold",
         title="Q55/Q56 Kuramoto head phase-coherence threshold",
         door="FORMULA",
-        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q55, Q56) + ROADMAP Savant Bridge 4",
+        source_ref="THOUGHT/LAB/FORMULA/baselines/v4/phase5/synthetic/kuramoto.py (Lorentzian example)",
         objects=(field, criticality),
         morphisms=(
             _m(
                 "kuramoto_mean_field",
                 "kuramoto_field",
                 "kuramoto_criticality",
-                "Kc = 2 / (pi g(0)), sigma = dispersion of natural frequencies, r = |<exp(i theta)>|",
+                "pi_density_zero = 1 / coherence_sigma; critical_coupling_kc = 2 / out.pi_density_zero; "
+                "head_count_h = aligned + opposed; kuramoto_order_r = (aligned - opposed) / out.head_count_h; "
+                "phase_coherence_slope = reference_slope",
                 "derived",
                 "proof_kuramoto_mean_field",
-                assumptions=("thermodynamic limit of N coupled phase oscillators",),
-                nonzero_guards=("g(0)",),
+                assumptions=("Centered Lorentzian with half-width gamma = coherence_sigma",
+                             "Mean-field threshold. Order parameter is a separate eight-phase example at 0 and pi",
+                             "The reference slope is supplied, not fitted by the threshold equation"),
+                parameters=(("aligned", 7.0), ("opposed", 1.0), ("reference_slope", 2.0)),
+                nonzero_guards=("coherence_sigma > 0", "pi_density_zero > 0", "aligned >= opposed", "opposed >= 0"),
             ),
         ),
         entry_object="kuramoto_field",
@@ -1110,7 +1178,7 @@ def _agents_lilq_context_rescue() -> MechanismRecord:
             _f("critical_coupling_kc", D_DIMENSIONLESS, "scalar", 0.0, 16.0),
             _f("kuramoto_order_r", D_PROB, "probability", 0.0, 1.0),
         ],
-        witness={"critical_coupling_kc": 1.28, "kuramoto_order_r": 0.75},
+        witness={"critical_coupling_kc": 1.6, "kuramoto_order_r": 0.75},
         linear=[
             _lc([("critical_coupling_kc", 1.0)], "<=", 16.0, "Kc saturates at h=16"),
             _lc([("kuramoto_order_r", 1.0)], "<=", 1.0, "order parameter r is a modulus"),
@@ -1179,10 +1247,10 @@ def _formula_meaning_wave_speed() -> MechanismRecord:
     meaning_field = _o(
         "meaning_field",
         [
-            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
+            _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0, strict_lower=True),
             _f("coherence_sigma", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
         ],
-        witness={"entropy_gradient": 2.0, "coherence_sigma": 0.8},
+        witness={"entropy_gradient": 2.0, "coherence_sigma": 0.5},
         linear=[
             _lc(
                 [("coherence_sigma", 1.0), ("entropy_gradient", -0.1)],
@@ -1201,9 +1269,9 @@ def _formula_meaning_wave_speed() -> MechanismRecord:
             _f("wave_front_coherence", D_PROB, "probability", 0.0, 1.0),
         ],
         witness={
-            "semiotic_wave_speed": 1.58,
+            "semiotic_wave_speed": 0.5,
             "entropy_gradient": 2.0,
-            "wave_front_coherence": 0.9,
+            "wave_front_coherence": 0.6065306597126334,
         },
         linear=[
             _lc([("wave_front_coherence", 1.0)], "<=", 1.0, "coherence is a probability"),
@@ -1216,9 +1284,10 @@ def _formula_meaning_wave_speed() -> MechanismRecord:
         ],
         nonlinear=[
             (
-                "semiotic_wave_speed ** 2 * coherence_sigma == entropy_gradient",
-                "Q32 c_sem = sqrt(nabla_S / sigma); sigma is consumed, not re-emitted",
-            )
+                "semiotic_wave_speed ** 2 * in.entropy_gradient == in.coherence_sigma",
+                "Q32 c_sem = sqrt(sigma / nabla_S) with positive entropy",
+            ),
+            ("entropy_gradient == in.entropy_gradient", "transfer the same entropy"),
         ],
         description=(
             "Semiotic wave speed c_sem of the Q32 meaning field: nabla_S is the semiotic mass and "
@@ -1247,18 +1316,18 @@ def _formula_meaning_wave_speed() -> MechanismRecord:
         mechanism_id="formula_meaning_wave_speed",
         title="Q32 meaning-field wave speed",
         door="FORMULA",
-        source_ref="THOUGHT/LAB/FORMULA/active/v2_3 (Q32 meaning field) + ROADMAP Savant Bridge 5",
+        source_ref="THOUGHT/LAB/FORMULA/baselines/v2_2/q32_meaning_field/verify_q32.py",
         objects=(meaning_field, wave_state, units_trap),
         morphisms=(
             _m(
                 "semiotic_dispersion_law",
                 "meaning_field",
                 "meaning_wave_state",
-                "c_sem = sqrt(nabla_S / sigma); wave_front_coherence = exp(-sigma)",
+                "semiotic_wave_speed = sqrt(coherence_sigma / entropy_gradient); wave_front_coherence = exp(-coherence_sigma)",
                 "derived",
                 "proof_semiotic_dispersion",
                 assumptions=("the meaning field is locally linear and isotropic",),
-                nonzero_guards=("coherence_sigma",),
+                nonzero_guards=("entropy_gradient > 0",),
             ),
         ),
         entry_object="meaning_field",
@@ -1282,7 +1351,7 @@ def _agents_market_shift_regime() -> MechanismRecord:
             _f("semiotic_wave_speed", D_DIMENSIONLESS, "scalar", 0.0, 4.0),
             _f("entropy_gradient", D_DIMENSIONLESS, "scalar", 0.0, 8.0),
         ],
-        witness={"semiotic_wave_speed": 1.58, "entropy_gradient": 2.0},
+        witness={"semiotic_wave_speed": 0.5, "entropy_gradient": 2.0},
         linear=[
             _lc([("semiotic_wave_speed", 1.0)], "<=", 4.0, "normalised c_sem box"),
             _lc([("entropy_gradient", 1.0)], "<=", 8.0, "normalised nabla_S box"),
@@ -1299,7 +1368,7 @@ def _agents_market_shift_regime() -> MechanismRecord:
         witness={
             "paradigm_shift_score": 0.73,
             "regime_hysteresis": 0.9,
-            "regime_label": 1.0,
+            "regime_label": 0.0,
         },
         linear=[
             _lc(

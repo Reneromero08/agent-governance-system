@@ -1,0 +1,291 @@
+"""Regressions for the December FormalGen review, including the three live FORMULA records."""
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import replace
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import cli
+from formalgen import (
+    CompositionalGraph, DimensionVec, FieldSpec, FormalGenPipeline, LinearConstraint,
+    MechanismRecord, MorphismSpec, NonlinearConstraint, ObjectSpec, assemble_domain_chain_proof,
+    audit_evidence_file, audit_theory_directory, certify_point, check_joint_feasibility,
+    fault_check_mutation, find_lean_binary, match_object_interfaces, record_obligations,
+    source_review,
+)
+from formalgen.loader import mechanism_from_json, mechanism_from_text, mechanism_to_json
+
+FORMULA = ROOT.parent / "FORMULA" / "active" / "v2_3"
+IDS = ("q25_sigma", "q07_multiscale", "q57_mera_holography")
+LIVE_LEAN = pytest.mark.skipif(not find_lean_binary(), reason="needs a live Lean kernel")
+
+
+def field(name="x", label="review_value", kind="scalar", lo=0.0, hi=1.0):
+    return FieldSpec(name, label, DimensionVec(), kind, lo, hi)
+
+
+def obj(name, label="review_value", lo=0.0):
+    return ObjectSpec(name, (field(label=label, lo=lo),), witness=(("x", lo),))
+
+
+def model(name="a", expr="out.x = in.x", src=None, dst=None):
+    src = src or obj("src")
+    dst = dst or obj("dst")
+    step = MorphismSpec("step", src.object_id, dst.object_id, expr, "assumed", "review_law")
+    return MechanismRecord(name, "Arithmetic review", "TEST", "synthetic:review", (src, dst),
+                           (step,), src.object_id, dst.object_id,
+                           predeclared_test_criteria=("output in target domain",))
+
+
+@pytest.fixture(scope="module")
+def formula():
+    return [mechanism_from_json(FORMULA / mid / f"{mid}.mechanism.json") for mid in IDS]
+
+
+def test_out_of_range_constant_and_corrupt_witness_rejected():
+    bad = model(expr="out.x = 2")
+    rec = FormalGenPipeline().register_mechanism(bad)
+    assert not rec.accepted and not rec.lean_certification["passed"]
+    assert "violates" in rec.source_review.issues[0]
+    assert not source_review(model(dst=replace(obj("dst"), witness=(("x", 2.0),)))).passed
+    assert not source_review(model(expr="out.x = 1 / in.x")).passed
+    guarded = replace(model().morphisms[0], nonzero_guards=("x != 0",))
+    assert not source_review(replace(model(), morphisms=(guarded,))).passed
+
+
+def test_kernel_source_depends_on_actual_law_and_rejects_opaque_code():
+    zero = record_obligations(model(expr="out.x = 0"))
+    one = record_obligations(model(expr="out.x = 1"))
+    assert zero.lean("same") != one.lean("same")
+    opaque = record_obligations(model(expr="out.x = outside_function(x)"))
+    assert opaque.opaque_laws == ["step"] and not opaque.evaluated_laws
+    assert "outside_function" not in opaque.lean("same")
+
+
+def test_opaque_maps_still_enforce_independent_guards():
+    m = model(expr="empirical description")
+    guarded = replace(m.morphisms[0], nonzero_guards=("x",))
+    m = replace(m, morphisms=(guarded,))
+    assert not source_review(m).passed
+    with pytest.raises(ValueError, match="violates"):
+        assemble_domain_chain_proof([m])
+    assert assemble_domain_chain_proof([m], initial_state={"x": 1}).scope == "interface_witness"
+
+
+def test_transfer_must_be_reachable_and_digest_commits_to_the_points():
+    zero = model(expr="out.x = 0")
+    with pytest.raises(ValueError, match="violates"):
+        assemble_domain_chain_proof([zero, model("b", src=obj("src", lo=0.5))])
+    first = assemble_domain_chain_proof([model(), model("b")])
+    second = assemble_domain_chain_proof([model(), model("b")], initial_state={"x": "1/3"})
+    assert first.certificate_sha256 == second.certificate_sha256
+    assert first.bound_certificate_sha256 != second.bound_certificate_sha256
+    assert second.exact_transfers == ({"d:x": "1/3"},)
+    assert first.scope == second.scope == "equation_witness"
+    with pytest.raises(ValueError, match="violates"):
+        assemble_domain_chain_proof([model()], initial_state={})
+
+
+def test_optional_field_is_solved_at_actual_output():
+    recipient = ObjectSpec(
+        "src", (field(), replace(field("y", label="optional"), required=False)),
+        linear_constraints=(LinearConstraint((("x", 1.0), ("y", -1.0)), "==", 0.0),),
+        witness=(("x", 0.0), ("y", 0.0)),
+    )
+    proof = assemble_domain_chain_proof([model(expr="out.x = 1"), model("b", src=recipient)])
+    assert proof.exact_transfers == ({"d:x": "1", "r:y": "1"},)
+
+
+@LIVE_LEAN
+def test_lean_rejects_a_changed_equation():
+    proof = record_obligations(model(expr="out.x = 0"))
+    lean = proof.lean("same")
+    assert certify_point(lean).passed
+    false = lean.replace("(0 / 1 : Rat) = (0 / 1 : Rat)", "(0 / 1 : Rat) = (2 / 1 : Rat)")
+    assert false != lean and not certify_point(false).passed
+
+
+@LIVE_LEAN
+def test_formula_mask_sweep_checks_consistent_points_through_q57_cut(formula):
+    digests = set()
+    for h in range(9):
+        proof = assemble_domain_chain_proof(formula, initial_state={"hash_entropy_bits": h, "feistel_rounds": 1})
+        first, second = proof.exact_transfers
+        sigma = Fraction(1, 2**h)
+        assert first["d:coherence_sigma"] == second["d:coherence_sigma"] == str(sigma)
+        assert first["r:fragment_df_a"] == first["r:fragment_df_b"] == "1"
+        assert second["d:composed_df"] == "2"
+        assert second["d:composed_survival_factor"] == str(sigma**2)
+        assert proof.scope == "equation_witness"
+        assert not proof.opaque_laws and not proof.unresolved_conditions
+        assert proof.exact_states[-1] == {"rt_mincut_bits": "1", "global_bulk_bits": "32"}
+        assert "check_q57_selected" in proof.point_lean and "check_q57_wire" in proof.point_lean
+        result = certify_point(proof.point_lean)
+        assert result.status == "lean_kernel_verified", result
+        digests.add(proof.bound_certificate_sha256)
+    assert len(digests) == 9
+
+
+@LIVE_LEAN
+def test_chain_cli_enforces_requested_scope(formula):
+    files = [str(FORMULA / mid / f"{mid}.mechanism.json") for mid in IDS]
+    code, pair = cli.run_chain(files[:2], require_equations=True)
+    assert code == 0 and pair["equation_witness_verified"]
+    assert pair["registrations"][0]["numerical_status"] == "not_run"
+    code, triple = cli.run_chain(files, require_equations=True)
+    assert code == 0 and triple["passed"] and triple["equation_witness_verified"]
+    assert triple["point"]["status"] == "lean_kernel_verified"
+    assert triple["scope"] == "equation_witness"
+    code, opaque = cli.run_chain(["cat_cas_xor_tape", "holo_borrow_return"], require_equations=True)
+    assert code == 1 and not opaque["passed"] and not opaque["equation_witness_verified"]
+    assert opaque["scope"] == "interface_witness"
+    assert triple["canonical_receipt"]["metadata"]["bound_certificate_sha256"] == triple["bound_certificate_sha256"]
+
+
+def test_static_audit_cannot_certify_chain(monkeypatch):
+    monkeypatch.setattr("formalgen.lean_certifier.find_lean_binary", lambda: None)
+    pipeline = FormalGenPipeline()
+    for name in ("a", "b"):
+        pipeline.register_mechanism(model(name))
+    result = pipeline.certify_chain(["a", "b"])
+    assert not result["certified"] and "live Lean" in result["reason"]
+
+
+@LIVE_LEAN
+def test_unresolved_nonlinear_condition_blocks_certification():
+    src = replace(obj("src"), nonlinear_constraints=(NonlinearConstraint("unknown(x) = 1"),))
+    pipeline = FormalGenPipeline()
+    for m in (model(), model("b", src=src)):
+        pipeline.register_mechanism(m)
+    result = pipeline.certify_chain(["a", "b"])
+    assert result["unresolved_conditions"] and not result["certified"]
+    assert not source_review(model(src=replace(src, nonlinear_constraints=(NonlinearConstraint("x^2 = -1"),)))).passed
+
+
+def test_retained_equation_and_domain_must_match_accepted_parent():
+    parent = model()
+    retained = replace(parent.morphisms[0], retained_from="a")
+    child = replace(parent, mechanism_id="child", mutation_operator="addition",
+                    parent_mechanisms=("a",), morphisms=(retained,))
+    assert not fault_check_mutation(child, {"a": parent})
+    assert fault_check_mutation(child, {})
+    forged = replace(child, morphisms=(replace(retained, law_expr="out.x = 1"),))
+    assert fault_check_mutation(forged, {"a": parent})
+    untagged = replace(forged, morphisms=(replace(forged.morphisms[0], retained_from=None),))
+    assert fault_check_mutation(untagged, {"a": parent})
+    assert not fault_check_mutation(replace(untagged, morphisms=(
+        replace(untagged.morphisms[0], domain_proof_id="fresh_proof"),
+    )), {"a": parent})
+    assert fault_check_mutation(replace(child, objects=(obj("src", lo=0.5), obj("dst"))), {"a": parent})
+    pipeline = FormalGenPipeline()
+    assert pipeline.register_mechanism(parent).accepted
+    assert not pipeline.register_mechanism(forged).accepted
+
+
+def solve(left, right, rhs, coefficient=1.0, sense="=="):
+    a = ObjectSpec("a", (left,))
+    b = ObjectSpec("b", (right,), linear_constraints=(LinearConstraint((("x", coefficient),), sense, rhs),))
+    return check_joint_feasibility(a, b, (("x", "x"),))
+
+
+@pytest.mark.parametrize("sense", ["==", ">="])
+def test_problem_constants_are_never_rounded_away(sense):
+    assert not solve(field(hi=0), field(), 1e-12, sense=sense).feasible
+
+
+def test_small_positive_open_interval_and_decimal_intake():
+    result = solve(replace(field(), strict_lower=True), field(), 1e-7)
+    assert result.exact_witness == {"d:x": "1/10000000"}
+    text = mechanism_to_json(model()).replace('"upper": 1.0', '"upper": 1.00000000000000001')
+    with pytest.raises(ValueError, match="precision"):
+        mechanism_from_text(text, Path("review.mechanism.json"))
+
+
+@pytest.mark.parametrize("kind", ["integer", "boolean"])
+def test_fractional_discrete_value_rejected(kind):
+    assert not solve(field(kind=kind), field(kind=kind), 1.0, 2.0).feasible
+
+
+def test_alternative_bindings_are_order_independent():
+    choices = (field("p", hi=0.0), field("q", lo=1.0))
+    for fields in (choices, choices[::-1]):
+        match = match_object_interfaces(ObjectSpec("a", fields), obj("b", lo=1.0))
+        assert match.matched_bindings == (("q", "x"),)
+
+
+def test_incomplete_interfaces_skip_solver(monkeypatch):
+    def unexpected(*args):
+        pytest.fail("No pair has a matching wire")
+
+    monkeypatch.setattr("formalgen.compositional_graph.check_joint_feasibility", unexpected)
+    graph = CompositionalGraph([model(), model("b", src=obj("s", "other"), dst=obj("t", "other"))])
+    assert graph.benchmark_pruning()["feasibility_checks"] == 0
+    assert all(e.feasibility_reason == "not_evaluated_incomplete_typing" for e in graph.connections)
+
+
+def test_membership_independent_of_display_and_traversal_caps(tmp_path):
+    mechanisms = []
+    for i in range(21):
+        mechanisms.extend([model(f"a{i}", src=obj("s", f"in{i}"), dst=obj("t", f"shared{i}")),
+                           model(f"b{i}", src=obj("s", f"shared{i}"), dst=obj("t", f"out{i}"))])
+    result = audit_theory_directory(tmp_path, mechanisms)
+    assert result["screened_chain_count"] == 21 and result["chained_mechanism_count"] == 42
+    assert result["isolated_mechanisms"] == []
+    capped = CompositionalGraph(mechanisms).enumerate_certified_chains(max_chains=1)
+    assert capped["truncated"] and len(capped["chained_mechanisms"]) == 42
+
+
+@pytest.mark.parametrize("damage", ["payload", "lock", "upstream", "numeric", "record"])
+def test_nested_evidence_tampering_rejected(tmp_path, formula, damage):
+    source = FORMULA / IDS[1]
+    mech_name = f"{IDS[1]}.mechanism.json"
+    mechanism = tmp_path / mech_name
+    mechanism.write_text((source / mech_name).read_text())
+    evidence = tmp_path / "results" / "evidence_q07.json"
+    evidence.parent.mkdir()
+    data = json.loads((source / "results" / evidence.name).read_text())
+    evidence.write_text(json.dumps(data))
+    assert audit_evidence_file(evidence) == []
+    cert = data["formalgen_certification"]
+    if damage == "payload":
+        data["measured_value"] = 42
+    elif damage == "lock":
+        cert["lean_lock_sha256"] = "0" * 64
+    elif damage == "upstream":
+        cert["upstream_receipt_hash"] = "1" * 64
+    elif damage == "numeric":
+        cert["numerical_results"][0]["actual"] = 42
+    elif damage == "record":
+        mechanism.write_text(mechanism_to_json(replace(formula[1], title="different record")))
+    damaged = tmp_path / "results" / "evidence_changed.json"
+    damaged.write_text(json.dumps(data))
+    assert audit_evidence_file(damaged)
+    result = audit_theory_directory(tmp_path, [formula[1]])
+    assert not result["strict_passed"] and result["evidence_custody"]["invalid_receipts"]
+
+
+def test_changed_check_uses_indexed_nested_files(monkeypatch):
+    root = cli.repo_root()
+    m = FORMULA / IDS[0] / f"{IDS[0]}.mechanism.json"
+    e = m.parent / "results" / "evidence_q25.json"
+    staged = {m: m.read_text(), e: e.read_text()}
+    rel = e.relative_to(root).as_posix()
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [rel])
+    def read(path):
+        if path not in staged:
+            raise FileNotFoundError(path)
+        return staged[path]
+
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (staged, read))
+    assert cli.run_check([], changed=True, skip_corpus=True)[0] == 0
+    staged[e] = json.dumps(dict(json.loads(staged[e]), measured_value=42))
+    code, payload = cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1 and payload["staged_evidence_paths"] == [rel]
+    assert "payload digest" in payload["failures"][0]

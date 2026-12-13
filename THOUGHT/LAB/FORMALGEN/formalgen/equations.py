@@ -1,0 +1,304 @@
+"""Closed rational arithmetic shared by record checks and transfer witnesses.
+
+Only assignments to declared fields are executable. Text, unknown calls, unsupported
+operators and references to quantities outside the record stay unproved.
+No model text is executed as Python or interpolated into Lean.
+"""
+from __future__ import annotations
+
+import ast
+import math
+import re
+from dataclasses import dataclass, field
+from fractions import Fraction
+from pathlib import Path
+
+from .schema import MechanismRecord, MorphismSpec, ObjectSpec
+from .typing_and_feasibility import point_in_domain, rational
+
+Point = dict[str, Fraction]
+Environment = dict[str | tuple[str, str], Fraction]
+
+# The original FORMULA record is receipt-bound. Bind the graph proof to that
+# exact record, including its topology, capacities, assumptions and endpoints.
+_Q57_RECORD = "01287222e4b771b9f2ae5b124afde95c99f92472d5c4ca4b084f60ba68d2b756"
+
+
+class Unsupported(Exception):
+    """An expression is outside the rational fragment."""
+
+
+def literal(x: Fraction) -> str:
+    return f"({x.numerator} / {x.denominator} : Rat)"
+
+
+def _expression(text: str, env: Environment, checks: list[str]) -> tuple[Fraction, str]:
+    text = re.sub(r"\bin\.", "source.", text.strip().replace("^", "**"))
+    if "#" in text:
+        raise Unsupported
+    if len(text) > 512:
+        raise Unsupported
+    try:
+        root = ast.parse(text, mode="eval").body
+    except (SyntaxError, RecursionError, ValueError):
+        raise Unsupported from None
+
+    def visit(node):
+        if isinstance(node, ast.Name) and node.id in env:
+            value = env[node.id]
+            return value, literal(value)
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            key = (node.value.id, node.attr)
+            if key in env:
+                return env[key], literal(env[key])
+            raise Unsupported
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords:
+            if node.func.id == "sqrt" and len(node.args) == 1:
+                x, body = visit(node.args[0])
+                if x < 0:
+                    raise ValueError("square root of a negative rational")
+                root = Fraction(math.isqrt(x.numerator), math.isqrt(x.denominator))
+                if root * root != x:
+                    raise Unsupported("square root is outside the exact rational fragment")
+                checks.append(f"0 ≤ {literal(root)} ∧ {literal(root)} ^ 2 = {body}")
+                return root, literal(root)
+            if node.func.id == "loglog_ols" and 3 <= len(node.args) <= 64:
+                # In the exact power-law case log(lambda_k) = log(c) - a log(k).
+                # Verify every rank algebraically. A noisy fit needs independent evidence.
+                modes = [visit(arg) for arg in node.args]
+                lead, body = modes[0]
+                if any(v <= 0 for v, _ in modes):
+                    raise ValueError("expected positive spectral modes")
+                for a in range(1, 65):
+                    if all(v * k**a == lead for k, (v, _) in enumerate(modes, 1)):
+                        for k, (_, term) in enumerate(modes, 1):
+                            checks.append(f"0 < {term} ∧ {term} * ({k} : Rat) ^ {a} = {body}")
+                        return Fraction(a), literal(Fraction(a))
+                raise Unsupported("a noisy spectral slope requires a separate fit")
+            raise Unsupported
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            token = ast.get_source_segment(text, node)
+            if not re.fullmatch(r"\d+(?:\.\d*)?(?:[eE][+-]?\d+)?", token):
+                raise Unsupported
+            if not 0 <= abs(node.value) <= 1e100 or ("e" in token.lower() and
+                    abs(int(token.lower().split("e")[1])) > 100):
+                raise Unsupported
+            value = Fraction(token)
+            return value, literal(value)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            x, src = visit(node.operand)
+            return -x, f"(-{src})"
+        if not isinstance(node, ast.BinOp):
+            raise Unsupported
+        x, left = visit(node.left)
+        y, right = visit(node.right)
+        if isinstance(node.op, ast.Pow):
+            if y.denominator != 1 or abs(y) > 64:
+                raise Unsupported
+            if max(x.numerator.bit_length(), x.denominator.bit_length()) * abs(y) > 8192:
+                raise Unsupported
+            checks.append(f"{right} = {literal(y)}")
+            if y < 0:
+                if not x:
+                    raise ValueError("negative power of zero")
+                checks.append(f"{left} ≠ (0 : Rat)")
+                left = f"(1 / {left})"
+            return x ** int(y), f"({left} ^ ({abs(int(y))} : Nat))"
+        if isinstance(node.op, ast.Add):
+            return x + y, f"({left} + {right})"
+        if isinstance(node.op, ast.Sub):
+            return x - y, f"({left} - {right})"
+        if isinstance(node.op, ast.Mult):
+            return x * y, f"({left} * {right})"
+        if isinstance(node.op, ast.Div):
+            if not y:
+                raise ValueError("division by zero")
+            checks.append(f"{right} ≠ (0 : Rat)")
+            return x / y, f"({left} / {right})"
+        raise Unsupported
+
+    return visit(root)
+
+
+def declared(obj: ObjectSpec) -> Point:
+    return {key: rational(value) for key, value in obj.witness or ()}
+
+
+@dataclass
+class Obligations:
+    """Ground propositions only. Never infer a universal theorem from one point."""
+
+    checks: list[str] = field(default_factory=list)
+    unresolved: list[str] = field(default_factory=list)
+    opaque_laws: list[str] = field(default_factory=list)
+    evaluated_laws: list[str] = field(default_factory=list)
+    supplements: dict[str, str] = field(default_factory=dict)
+
+    def condition(self, name: str, expr: str, point: Environment) -> None:
+        parts = re.fullmatch(r"(.+?)\s*(==|!=|<=|>=|=|<|>)\s*(.+)", expr)
+        try:
+            if not parts:
+                raise Unsupported
+            left, op, right = parts.groups()
+            a, x = _expression(left, point, self.checks)
+            b, y = _expression(right, point, self.checks)
+        except Unsupported:
+            self.unresolved.append(f"{name}: {expr}")
+            return
+        if not {"==": a == b, "=": a == b, "!=": a != b, "<=": a <= b,
+                ">=": a >= b, "<": a < b, ">": a > b}[op]:
+            raise ValueError(f"{name}: point violates {expr}")
+        lean_op = {"==": "=", "!=": "≠", "<=": "≤", ">=": "≥"}.get(op, op)
+        self.checks.append(f"{x} {lean_op} {y}")
+
+    def domain(self, obj: ObjectSpec, point: Point, src: Point | None = None) -> None:
+        if not point_in_domain(obj, point):
+            raise ValueError(f"{obj.object_id}: point violates the declared linear domain or field type")
+        for f in obj.fields:
+            x = literal(point[f.name])
+            if f.lower is not None:
+                self.checks.append(f"{literal(rational(f.lower))} {'<' if f.strict_lower else '≤'} {x}")
+            if f.upper is not None:
+                self.checks.append(f"{x} {'<' if f.strict_upper else '≤'} {literal(rational(f.upper))}")
+            if f.math_type == "integer":
+                self.checks.append(f"{x}.den = 1")
+            if f.math_type == "boolean":
+                self.checks.append(f"({x} = 0 ∨ {x} = 1)")
+        for c in obj.linear_constraints:
+            lhs = " + ".join(f"{literal(rational(a))} * {literal(point[k])}" for k, a in c.coeffs)
+            op = {"<=": "≤", ">=": "≥", "==": "="}[c.sense]
+            self.checks.append(f"({lhs or '(0 : Rat)'}) {op} {literal(rational(c.rhs))}")
+        if obj.nonlinear_constraints:
+            env: Environment = dict(point)
+            env.update({("source", k): v for k, v in (src or {}).items()})
+            for c in obj.nonlinear_constraints:
+                self.condition(obj.object_id, c.expr, env)
+
+    def guards(self, law: MorphismSpec, src: Point, dst: Point) -> None:
+        """Check explicit input/parameter guards and output-only names, even for prose maps."""
+        if not law.nonzero_guards:
+            return
+        env = {**dst, **{k: rational(v) for k, v in law.parameters}, **src}
+        for guard in law.nonzero_guards:
+            predicate = guard if re.search("[=<>]", guard) else f"{guard} != 0"
+            self.condition(law.morphism_id, predicate, env)
+
+    def evaluate(self, law: MorphismSpec, src: Point, target: ObjectSpec,
+                 *, record: MechanismRecord) -> Point | None:
+        """Bare names and in.x are inputs. out.x must have been assigned earlier."""
+        expression = law.law_expr
+        q57 = record.mechanism_id == "q57_mera_holography" and record.sha256() == _Q57_RECORD
+        if q57:
+            if law not in record.morphisms or target != record.object_map()[law.dst]:
+                raise ValueError("Q57 law or target differs from the sealed record")
+            source = Path(__file__).with_name("Q57Point.lean").read_text(encoding="utf-8")
+            self.supplements["q57"] = source.removeprefix("import Std\n")
+            if law.morphism_id == "mera_feistel_maxflow_mincut":
+                # check_q57_mincut proves this optimum over all partitions for
+                # N=32, depth two and the two-leaf interval at offset zero.
+                self.condition(law.morphism_id, "feistel_rounds == 2", src)
+                expression = "graph_mincut_bits = 1; global_bulk_bits = 32"
+            else:
+                expression = "rt_mincut_bits = graph_mincut_bits; global_bulk_bits = global_bulk_bits"
+        fields = target.field_map()
+        env: Environment = {k: rational(v) for k, v in law.parameters}
+        env.update(src)
+        env.update({("source", k): v for k, v in src.items()})
+        result: Point = {}
+        checks: list[str] = []
+        try:
+            for statement in expression.split(";"):
+                match = re.fullmatch(r"\s*(?:out\.)?([A-Za-z_]\w*)\s*=(?!=)\s*(.+?)\s*", statement)
+                if not match or match[1] not in fields or match[1] in result:
+                    raise Unsupported
+                name, expr = match.groups()
+                value, body = _expression(expr, env, checks)
+                env["out", name] = value
+                result[name] = value
+                checks.append(f"{literal(value)} = {body}")
+            for name in fields.keys() - result.keys():
+                if name not in src:
+                    raise Unsupported
+                result[name] = src[name]
+        except Unsupported as exc:
+            if exc.args:
+                self.unresolved.append(f"{law.morphism_id}: {exc}")
+            self.opaque_laws.append(law.morphism_id)
+            return None
+        self.evaluated_laws.append(law.morphism_id)
+        self.checks.extend(checks)
+        self.domain(target, result, src)
+        if q57:
+            # Instantiate the checked claims with the exact state values used
+            # by the chain. Changing a transfer must also change the theorem.
+            if law.morphism_id == "mera_feistel_maxflow_mincut":
+                name = "check_q57_selected"
+                statement = (f"q57Minimum {literal(result['global_bulk_bits'])} "
+                             f"{literal(src['feistel_rounds'])} {literal(result['graph_mincut_bits'])}")
+                proof = "check_q57_mincut"
+            else:
+                name = "check_q57_wire"
+                statement = (f"rtWire {literal(src['graph_mincut_bits'])} {literal(src['global_bulk_bits'])} "
+                             f"= ({literal(result['rt_mincut_bits'])}, {literal(result['global_bulk_bits'])})")
+                proof = "by rfl"
+            self.supplements[name] = (
+                f"namespace FormalGen.Point\ntheorem {name} : {statement} := {proof}\n"
+                f"#print axioms {name}\nend FormalGen.Point"
+            )
+        return result
+
+    def lean(self, digest: str) -> str:
+        """Emit kernel-reduced equalities with explicit guards and no law assumptions."""
+        if not self.checks:
+            raise ValueError("No arithmetic obligations to check")
+        lines = ["import Std", "set_option autoImplicit false", "set_option maxHeartbeats 2000000",
+                 f"-- Bound inputs: {digest}", "namespace FormalGen.Point"]
+        for i, start in enumerate(range(0, len(self.checks), 12)):
+            body = " ∧\n    ".join(f"({p})" for p in self.checks[start:start + 12])
+            lines.extend([f"theorem check_{i} :\n    {body} := by decide +kernel",
+                          f"#print axioms check_{i}"])
+        return "\n".join([*lines, "end FormalGen.Point", *self.supplements.values(), ""])
+
+
+def record_obligations(mech: MechanismRecord) -> Obligations:
+    proof = Obligations()
+    objects = mech.object_map()
+    for obj in mech.objects:
+        if obj.witness is not None:
+            predecessors = [objects[law.src] for law in mech.morphisms if law.dst == obj.object_id]
+            if not predecessors or not any("in." in c.expr for c in obj.nonlinear_constraints):
+                proof.domain(obj, declared(obj))
+            else:
+                for parent in predecessors:
+                    proof.domain(obj, declared(obj), declared(parent))
+    for law in mech.morphisms:
+        src = declared(objects[law.src])
+        dst = objects[law.dst]
+        value = proof.evaluate(law, src, dst, record=mech)
+        if value is not None and objects[law.src].witness is None:
+            proof.unresolved.append(f"{law.morphism_id}: missing input witness")
+        proof.guards(law, src, declared(dst) if value is None else value)
+    # Re-evaluate both routes from the same actual input. A declared intermediate
+    # point is insufficient evidence that two compositions agree.
+    laws = mech.morphism_map()
+    for claim in mech.commutativity_claims:
+        if not set(claim.path_a + claim.path_b).issubset(proof.evaluated_laws):
+            continue
+        endpoints = []
+        for path in (claim.path_a, claim.path_b):
+            state = declared(objects[claim.src])
+            for step in path:
+                law = laws[step]
+                value = proof.evaluate(law, state, objects[law.dst], record=mech)
+                if value is None:
+                    raise ValueError(f"{claim.claim_id}: unsupported intermediate value")
+                proof.guards(law, state, value)
+                state = value
+            endpoints.append(state)
+        left, right = endpoints
+        if left != right:
+            raise ValueError(f"{claim.claim_id}: paths disagree at the recorded input")
+        for key in sorted(left):
+            proof.checks.append(f"{literal(left[key])} = {literal(right[key])}")
+    proof.evaluated_laws = list(dict.fromkeys(proof.evaluated_laws))
+    return proof

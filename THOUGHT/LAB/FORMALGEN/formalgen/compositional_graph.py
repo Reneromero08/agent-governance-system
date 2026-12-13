@@ -11,10 +11,8 @@ Builds the nested edge hierarchy used by FormalGen (arXiv:2611.41809v1):
                          by a typed binding AND the merged domains admit an
                          exactly rational-verified joint witness state.
 
-The graph also enumerates certified multi-mechanism chains (length 2..N) over
-``exit_object -> entry_object`` compositional edges. Chains are certified by
-mechanically reusing already verified per-mechanism domain-preservation proofs
-(``assemble_domain_chain_proof``) -- no new proof search is performed.
+The graph screens multi-mechanism paths (length 2..N) over exit-to-entry
+edges. The pipeline invokes Lean separately for each selected path.
 """
 from __future__ import annotations
 
@@ -57,6 +55,7 @@ class DirectedConnection:
     feasibility_reason: str
     witness: Optional[Dict[str, float]]
     exact_rational_verified: bool
+    omitted_nonlinear_constraints: Tuple[str, ...] = ()
 
     @property
     def is_compositional(self) -> bool:
@@ -87,6 +86,7 @@ class DirectedConnection:
             "feasibility_reason": self.feasibility_reason,
             "witness": dict(self.witness) if self.witness is not None else None,
             "exact_rational_verified": self.exact_rational_verified,
+            "omitted_nonlinear_constraints": list(self.omitted_nonlinear_constraints),
             "tier": self.tier,
         }
 
@@ -104,6 +104,7 @@ class CompositionalGraph:
         aliases: Optional[Mapping[str, str]] = None,
     ) -> None:
         self.mechanisms: Tuple[MechanismRecord, ...] = tuple(mechanisms)
+        self.aliases = aliases
         self._by_id: Dict[str, MechanismRecord] = {}
         for mech in self.mechanisms:
             if mech.mechanism_id in self._by_id:
@@ -154,9 +155,12 @@ class CompositionalGraph:
     ) -> DirectedConnection:
         try:
             report: TypingMatchReport = match_object_interfaces(donor_obj, recipient_obj, aliases=aliases)
-            feasibility: FeasibilityResult = check_joint_feasibility(
-                donor_obj, recipient_obj, report.matched_bindings
-            )
+            # Missing inputs cannot be repaired by an LP. Preserve the typing
+            # diagnostics and distinguish an untested pair from an infeasible one.
+            if report.all_required_filled:
+                feasibility = check_joint_feasibility(donor_obj, recipient_obj, report.matched_bindings)
+            else:
+                feasibility = FeasibilityResult(False, "not_evaluated_incomplete_typing", None, False, ())
         except (KeyError, ValueError) as exc:
             # Fail closed: an unreadable interface never becomes a compositional edge.
             return DirectedConnection(
@@ -187,19 +191,12 @@ class CompositionalGraph:
             feasibility_reason=feasibility.reason,
             witness=dict(feasibility.witness) if feasibility.witness is not None else None,
             exact_rational_verified=feasibility.exact_rational_verified,
+            omitted_nonlinear_constraints=feasibility.omitted_nonlinear_constraints,
         )
 
     # -------------------------------------------------------------- benchmark
     def benchmark_pruning(self) -> Dict[str, object]:
-        """Exact Fig. 5 tier counts, pruning fractions, and tier precision.
-
-        Precision is the fraction of edges in a tier that are genuine
-        compositional edges (tiers are nested, so this is the standard
-        precision of that filter as a predictor of valid compositions). The
-        compositional tier reports the fraction of its edges whose witness was
-        confirmed in exact rational arithmetic, which is 1.0 unless a
-        feasibility solve degraded below rational exactness.
-        """
+        """Screen counts. Legacy precision keys measure retention, not accuracy."""
         total = len(self.connections)
         kg_count = len(self.kg_edges)
         typed_count = len(self.typed_edges)
@@ -210,6 +207,11 @@ class CompositionalGraph:
             "kg_edge_count": kg_count,
             "typed_edge_count": typed_count,
             "compositional_edge_count": comp_count,
+            "feasibility_checks": sum(c.all_required_filled for c in self.typed_edges),
+            "boundary_edges_with_omissions": sum(
+                bool(c.omitted_nonlinear_constraints) for c in self._boundary_links.values()
+            ),
+            "linear_witness_fraction": _fraction(exact_comp_count, comp_count),
             "typing_pruning_fraction": 1.0 - _fraction(typed_count, total),
             "compositional_pruning_fraction": 1.0 - _fraction(comp_count, total),
             "kg_precision": _fraction(comp_count, kg_count),
@@ -227,13 +229,12 @@ class CompositionalGraph:
         return adjacency
 
     def enumerate_certified_chains(self, max_length: int = 3, max_chains: int = 500) -> Dict[str, object]:
-        """Enumerate compositional chains of distinct mechanisms and certify each.
+        """Screen candidate chains of distinct mechanisms without invoking Lean.
 
         A chain is a sequence of 2..``max_length`` distinct mechanisms whose
         consecutive boundary is a compositional ``exit_object -> entry_object``
-        edge. Certification calls ``assemble_domain_chain_proof`` which reuses
-        the constituent verified proofs; any structural failure is recorded as
-        a rejection instead of being silently dropped.
+        edge. The historical method and JSON names remain available for replay.
+        Call FormalGenPipeline.certify_chain to kernel-check a selected path.
         """
         if max_length < 2:
             raise ValueError("max_length must be >= 2 (a chain needs at least two mechanisms)")
@@ -249,9 +250,11 @@ class CompositionalGraph:
         truncated = False
         expansions = 0
         sample_limit = min(_SAMPLE_CHAIN_LIMIT, max_chains)
+        members: set[str] = set()
+        unresolved_count = 0
 
         def visit(current: str, chain: List[str]) -> None:
-            nonlocal total_certified, rejected_count, truncated, expansions
+            nonlocal total_certified, rejected_count, truncated, expansions, unresolved_count
             if truncated:
                 return
             if len(chain) >= 2:
@@ -260,7 +263,9 @@ class CompositionalGraph:
                     return
                 sequence = tuple(chain)
                 try:
-                    proof = assemble_domain_chain_proof([self._by_id[mid] for mid in sequence])
+                    proof = assemble_domain_chain_proof(
+                        [self._by_id[mid] for mid in sequence], aliases=self.aliases
+                    )
                 except (KeyError, ValueError) as exc:
                     rejected_count += 1
                     if len(rejected_samples) < _REJECTED_SAMPLE_LIMIT:
@@ -269,6 +274,8 @@ class CompositionalGraph:
                         )
                 else:
                     total_certified += 1
+                    members.update(sequence)
+                    unresolved_count += bool(proof.unresolved_conditions)
                     chains_by_length[str(len(sequence))] = chains_by_length.get(str(len(sequence)), 0) + 1
                     if len(sample_chains) < sample_limit:
                         sample_chains.append(
@@ -278,6 +285,9 @@ class CompositionalGraph:
                                 "length": len(sequence),
                                 "final_object": proof.final_object,
                                 "certificate_sha256": proof.certificate_sha256,
+                                "bound_certificate_sha256": proof.bound_certificate_sha256,
+                                "scope": proof.scope,
+                                "unresolved_conditions": list(proof.unresolved_conditions),
                                 "reused_proof_count": len(proof.reused_proof_ids),
                             }
                         )
@@ -299,8 +309,23 @@ class CompositionalGraph:
             if truncated:
                 break
 
+        # Every member of a longer chain occurs in a two-mechanism subpath.
+        # When traversal is capped, finish the membership check independently.
+        if truncated:
+            for pair in sorted(self._boundary_links):
+                if members.issuperset(pair):
+                    continue
+                try:
+                    assemble_domain_chain_proof([self._by_id[k] for k in pair], aliases=self.aliases)
+                except (KeyError, ValueError):
+                    continue
+                members.update(pair)
         return {
             "max_length": max_length,
+            "chain_scope": "screened_candidates",
+            "chained_mechanisms": sorted(members),
+            "screened_chain_count": total_certified,
+            "chains_with_unresolved_conditions": unresolved_count,
             "max_chains": max_chains,
             "truncated": truncated,
             "mechanisms_considered": len(self._by_id),

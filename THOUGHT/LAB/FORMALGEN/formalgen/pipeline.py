@@ -19,13 +19,16 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 if __package__:
+    from .equations import record_obligations
+    from .mutators import fault_check_mutation
     from .composer import CertifiedChainProof, assemble_domain_chain_proof, validate_mechanism_diagram
     from .lean_certifier import (
         LeanCertificationResult,
         certify_lean_source,
+        certify_point,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
     )
@@ -41,6 +44,8 @@ if __package__:
     )
 else:  # executed directly as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from formalgen.equations import record_obligations
+    from formalgen.mutators import fault_check_mutation
     from formalgen.composer import (  # type: ignore[no-redef]
         CertifiedChainProof,
         assemble_domain_chain_proof,
@@ -49,6 +54,7 @@ else:  # executed directly as a script
     from formalgen.lean_certifier import (  # type: ignore[no-redef]
         LeanCertificationResult,
         certify_lean_source,
+        certify_point,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
     )
@@ -143,6 +149,12 @@ def source_review(mech: MechanismRecord) -> SourceReviewVerdict:
 
     issues.extend(validate_mechanism_diagram(mech))
 
+    if not issues:
+        try:
+            record_obligations(mech)
+        except (KeyError, ValueError, ArithmeticError) as exc:
+            issues.append(f"S4: invalid recorded witness or law: {exc}")
+
     has_witness = any(obj.witness is not None for obj in mech.objects)
     if not mech.predeclared_test_criteria and not has_witness:
         issues.append("S3: no predeclared test criterion and no recorded witness state")
@@ -234,6 +246,46 @@ def _lean_result_dict(result: LeanCertificationResult) -> Dict[str, Any]:
     }
 
 
+def registration_receipt(mech, review, lean_info, numerical_results, parent_hash):
+    """Rebuild the v1 registration commitment from its recorded inputs."""
+    record_sha256 = mech.sha256()
+    acceptance_payload = {
+        "mechanism_id": mech.mechanism_id,
+        "record_sha256": record_sha256,
+        "source_review": review.to_dict(),
+        "lean_status": lean_info["status"],
+        "lean_lock_sha256": lean_info["lock_sha256"],
+        "numerical_results": [dict(r) for r in numerical_results],
+    }
+    pre_sha256 = parent_hash or _EMPTY_CORPUS_SHA
+    post_sha256 = sha256_record(acceptance_payload)
+
+    return _load_receipt_module().build_receipt(
+        layer=RECEIPT_LAYER,
+        operation="formalgen_register_mechanism",
+        pre_sha256=pre_sha256,
+        post_sha256=post_sha256,
+        parent_receipt_hash=parent_hash,
+        pure_catalytic=(pre_sha256 == post_sha256),
+        metadata={
+            "pipeline": "formalgen",
+            "stage": "test_and_verify",
+            "mechanism_id": mech.mechanism_id,
+            "door": mech.door,
+            "source_ref": mech.source_ref,
+            "record_sha256": record_sha256,
+            "mutation_operator": mech.mutation_operator,
+            "parent_mechanisms": list(mech.parent_mechanisms),
+            "source_review_passed": review.passed,
+            "source_review_issues": list(review.issues),
+            "lean_status": lean_info["status"],
+            "lean_lock_sha256": lean_info["lock_sha256"],
+            "numerical_tests_run": len(numerical_results),
+            "numerical_tests_passed": sum(1 for r in numerical_results if r["passed"]),
+        },
+    )
+
+
 # ------------------------------------------------------------------- pipeline
 class FormalGenPipeline:
     """Corpus -> Compose -> Discover -> Test & Verify, with custody at each step."""
@@ -277,53 +329,43 @@ class FormalGenPipeline:
         parent_hash = _checked_parent_hash(parent_receipt_hash)
 
         review = source_review(mech)
+        if mech.mutation_operator or any(m.retained_from for m in mech.morphisms):
+            parents = {k: m for k, m in self._mechanisms.items() if self._records[k].accepted}
+            issues = fault_check_mutation(mech, parents)
+            if issues:
+                review = SourceReviewVerdict(False, review.issues + tuple(issues))
         record_sha256 = mech.sha256()
 
         lean_code, _lock_sha = generate_mechanism_lean(mech)
         lean_result = certify_lean_source(lean_code)
         lean_info = _lean_result_dict(lean_result)
+        lean_info.update(scope="structural", evaluated_laws=[], point_status="not_run",
+                         opaque_laws=[], unresolved_conditions=[])
+        if not review.passed:
+            lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
+        else:
+            proof = record_obligations(mech)
+            lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
+                             unresolved_conditions=proof.unresolved)
+            if proof.evaluated_laws:
+                point = certify_point(proof.lean(record_sha256))
+                lean_info.update(point_status=point.status, point_sha256=point.certificate_sha256)
+                if point.status == "lean_kernel_verified":
+                    lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
+                                          else "equation_witness")
+                if not point.passed:
+                    lean_info.update(passed=False, status="failed", audit_errors=list(point.audit_errors),
+                                     compiler_output=point.compiler_output)
 
         numerical_results = tuple(run_numerical_test(spec) for spec in numerical_tests)
         numerics_ok = all(result["passed"] for result in numerical_results)
+        lean_info["numerical_status"] = ("not_run" if not numerical_results else
+                                         "passed" if numerics_ok else "failed")
 
-        acceptance_payload = {
-            "mechanism_id": mech.mechanism_id,
-            "record_sha256": record_sha256,
-            "source_review": review.to_dict(),
-            "lean_status": lean_info["status"],
-            "lean_lock_sha256": lean_info["lock_sha256"],
-            "numerical_results": [dict(r) for r in numerical_results],
-        }
-        pre_sha256 = parent_hash or _EMPTY_CORPUS_SHA
-        post_sha256 = sha256_record(acceptance_payload)
-
-        receipt = self._receipt.build_receipt(
-            layer=RECEIPT_LAYER,
-            operation="formalgen_register_mechanism",
-            pre_sha256=pre_sha256,
-            post_sha256=post_sha256,
-            parent_receipt_hash=parent_hash,
-            pure_catalytic=(pre_sha256 == post_sha256),
-            metadata={
-                "pipeline": "formalgen",
-                "stage": "test_and_verify",
-                "mechanism_id": mech.mechanism_id,
-                "door": mech.door,
-                "source_ref": mech.source_ref,
-                "record_sha256": record_sha256,
-                "mutation_operator": mech.mutation_operator,
-                "parent_mechanisms": list(mech.parent_mechanisms),
-                "source_review_passed": review.passed,
-                "source_review_issues": list(review.issues),
-                "lean_status": lean_info["status"],
-                "lean_lock_sha256": lean_info["lock_sha256"],
-                "numerical_tests_run": len(numerical_results),
-                "numerical_tests_passed": sum(1 for r in numerical_results if r["passed"]),
-            },
-        )
+        receipt = registration_receipt(mech, review, lean_info, numerical_results, parent_hash)
         receipt_errors = tuple(self._receipt.verify_receipt(receipt))
 
-        accepted = review.passed and lean_result.passed and numerics_ok and not receipt_errors
+        accepted = review.passed and lean_info["passed"] and numerics_ok and not receipt_errors
         record = PipelineAcceptanceRecord(
             mechanism_id=mech.mechanism_id,
             record_sha256=record_sha256,
@@ -345,8 +387,10 @@ class FormalGenPipeline:
         self,
         mechanism_ids: Sequence[str],
         parent_receipt_hash: Optional[str] = None,
+        *,
+        initial_state: Optional[Mapping[str, str | int | float]] = None,
     ) -> Dict[str, Any]:
-        """Assemble, Lean-certify, and receipt a zero-search compositional chain."""
+        """Check a path at a supplied or declared point and receipt the proof scope."""
         ids = tuple(mechanism_ids)
         result: Dict[str, Any] = {
             "chain_id": " -> ".join(ids),
@@ -383,14 +427,25 @@ class FormalGenPipeline:
             return _fail(str(exc))
 
         try:
-            proof: CertifiedChainProof = assemble_domain_chain_proof([self._mechanisms[mid] for mid in ids])
-        except (KeyError, ValueError) as exc:
+            proof: CertifiedChainProof = assemble_domain_chain_proof(
+                [self._mechanisms[mid] for mid in ids], initial_state=initial_state
+            )
+        except (KeyError, ValueError, ArithmeticError) as exc:
             return _fail(f"chain proof assembly failed: {exc}")
 
         lean_code, _lock_sha = generate_chain_reuse_lean(proof)
         lean_result = certify_lean_source(lean_code)
         lean_info = _lean_result_dict(lean_result)
 
+        # The historical chain lemma is conditional. A v2 witness additionally
+        # needs a live check of the concrete arithmetic and transfer bindings.
+        point = certify_point(proof.point_lean)
+        result.update(
+            scope=proof.scope, bound_certificate_sha256=proof.bound_certificate_sha256,
+            point=_lean_result_dict(point), equation_witness_verified=False,
+            unresolved_conditions=list(proof.unresolved_conditions),
+            opaque_laws=list(proof.opaque_laws), evaluated_laws=list(proof.evaluated_laws),
+        )
         registration_hashes = [self._records[mid].canonical_receipt["receipt_hash"] for mid in ids]
         pre_sha256 = chain_parent_hash or sha256_record(
             {"chain_inputs": registration_hashes, "mechanisms": list(ids)}
@@ -400,6 +455,10 @@ class FormalGenPipeline:
                 "chain_id": proof.chain_id,
                 "mechanisms": list(proof.mechanisms),
                 "chain_certificate_sha256": proof.certificate_sha256,
+                "bound_certificate_sha256": proof.bound_certificate_sha256,
+                "scope": proof.scope,
+                "point_certificate_sha256": point.certificate_sha256,
+                "point_status": point.status,
                 "lean_lock_sha256": lean_info["lock_sha256"],
                 "lean_status": lean_info["status"],
             }
@@ -418,6 +477,10 @@ class FormalGenPipeline:
                 "mechanisms": list(proof.mechanisms),
                 "chain_certificate_sha256": proof.certificate_sha256,
                 "chain_parent_receipt_hashes": registration_hashes,
+                "bound_certificate_sha256": proof.bound_certificate_sha256,
+                "scope": proof.scope, "point_status": point.status,
+                "opaque_laws": list(proof.opaque_laws),
+                "unresolved_conditions": list(proof.unresolved_conditions),
                 "lean_status": lean_info["status"],
                 "lean_lock_sha256": lean_info["lock_sha256"],
                 "zero_search_assembled": proof.zero_search_assembled,
@@ -426,17 +489,30 @@ class FormalGenPipeline:
             },
         )
         receipt_errors = list(self._receipt.verify_receipt(receipt))
-        certification_ok = lean_result.passed and not receipt_errors
+        reason = None
+        if receipt_errors or not lean_result.passed or not point.passed:
+            reason = "chain certification failed"
+        elif point.status != "lean_kernel_verified" or lean_result.status != "lean_kernel_verified" or any(
+            self._records[mid].lean_certification["status"] != "lean_kernel_verified" for mid in ids
+        ):
+            reason = "live Lean verification required"
+        elif proof.unresolved_conditions:
+            reason = "unresolved domain conditions"
+        certification_ok = reason is None
 
         result.update(
             {
                 "certified": bool(certification_ok),
-                "reason": None if certification_ok else "chain certification failed",
+                "reason": reason,
+                "equation_witness_verified": certification_ok and proof.scope == "equation_witness",
                 "chain_certificate_sha256": proof.certificate_sha256,
                 "chain_proof": {
                     "morphism_steps": list(proof.morphism_steps),
                     "reused_proof_ids": list(proof.reused_proof_ids),
                     "transfer_witnesses": [dict(w) for w in proof.transfer_witnesses],
+                    "exact_transfers": list(proof.exact_transfers),
+                    "exact_states": list(proof.exact_states),
+                    "bindings": list(proof.bindings),
                     "combined_assumptions": list(proof.combined_assumptions),
                     "final_object": proof.final_object,
                     "zero_search_assembled": proof.zero_search_assembled,
@@ -495,6 +571,29 @@ class FormalGenPipeline:
         }
 
 
+def evidence_receipt(mech, mech_path, evidence_sha, mech_receipt_hash, lean_info, results, operation):
+    """Bind a canonical evidence digest to one registration."""
+    return _load_receipt_module().build_receipt(
+        layer=RECEIPT_LAYER,
+        operation=operation or f"evidence_{mech.mechanism_id}",
+        pre_sha256=mech.sha256(),
+        post_sha256=evidence_sha,
+        parent_receipt_hash=mech_receipt_hash,
+        pure_catalytic=False,
+        metadata={
+            "producer": "formalgen_evidence",
+            "mechanism_id": mech.mechanism_id,
+            "mechanism_file": mech_path.name,
+            "record_sha256": mech.sha256(),
+            "mechanism_receipt_hash": mech_receipt_hash,
+            "lean_status": lean_info.get("status"),
+            "lean_lock_sha256": lean_info.get("lock_sha256"),
+            "numerical_tests_run": len(results),
+            "numerical_tests_passed": sum(1 for r in results if r["passed"]),
+        },
+    )
+
+
 def certify_mechanism_with_evidence(
     mechanism_json_path: str | Path,
     evidence_payload: Dict[str, Any],
@@ -523,7 +622,7 @@ def certify_mechanism_with_evidence(
         numerical_tests=numerical_tests,
         parent_receipt_hash=upstream_receipt_hash,
     )
-    if fail_on_reject and not rec.accepted:
+    if fail_on_reject and (not rec.accepted or rec.lean_certification["status"] != "lean_kernel_verified"):
         raise RuntimeError(
             f"FormalGen certification rejected {mech.mechanism_id!r}: "
             f"source_review={rec.source_review.issues}, "
@@ -537,24 +636,9 @@ def certify_mechanism_with_evidence(
     }
     evidence_sha = sha256_record(clean_payload)
     mech_receipt_hash = rec.canonical_receipt["receipt_hash"]
-    ev_receipt = lab_rec.build_receipt(
-        layer=RECEIPT_LAYER,
-        operation=operation or f"evidence_{mech.mechanism_id}",
-        pre_sha256=rec.record_sha256,
-        post_sha256=evidence_sha,
-        parent_receipt_hash=mech_receipt_hash,
-        pure_catalytic=False,
-        metadata={
-            "producer": "formalgen_evidence",
-            "mechanism_id": mech.mechanism_id,
-            "mechanism_file": mech_path.name,
-            "record_sha256": rec.record_sha256,
-            "mechanism_receipt_hash": mech_receipt_hash,
-            "lean_status": rec.lean_certification.get("status"),
-            "lean_lock_sha256": rec.lean_certification.get("lock_sha256"),
-            "numerical_tests_run": len(rec.numerical_results),
-            "numerical_tests_passed": sum(1 for r in rec.numerical_results if r["passed"]),
-        },
+    ev_receipt = evidence_receipt(
+        mech, mech_path, evidence_sha, mech_receipt_hash,
+        rec.lean_certification, rec.numerical_results, operation,
     )
     ev_errs = lab_rec.verify_receipt(ev_receipt)
     if ev_errs:

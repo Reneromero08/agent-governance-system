@@ -9,12 +9,18 @@ wire, bound conflict, or receipt linkage fix.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
 from .compositional_graph import CompositionalGraph
-from .pipeline import _load_receipt_module
-from .schema import MechanismRecord
+from .lean_certifier import generate_mechanism_lean
+from .loader import _reject_duplicate_json_keys, _reject_json_constant, mechanism_from_text
+from .pipeline import (
+    NumericalTestSpec, _load_receipt_module, evidence_receipt, registration_receipt,
+    run_numerical_test, source_review,
+)
+from .schema import MechanismRecord, sha256_record
 from .typing_and_feasibility import match_object_interfaces
 
 
@@ -32,40 +38,140 @@ def _extract_receipts(obj: Any, prefix: str = "") -> List[tuple[str, Dict[str, A
     return found
 
 
-def audit_evidence_file(evidence_path: Path) -> List[str]:
-    """Fail-closed custody check for a single evidence_*.json file in a FormalGen directory."""
-    ef = Path(evidence_path)
-    errors: List[str] = []
+def _read_local(path: Path) -> str:
+    if path.is_symlink():
+        raise ValueError("expected a regular local file")
+    return path.read_text(encoding="utf-8")
+
+
+def _check_seal(ef, data, read):
+    """Replay the two v1 commitments without executing stored experiments."""
+    cert, receipt = data["formalgen_certification"], data["receipt"]
+    if not isinstance(cert, dict) or not isinstance(receipt, dict):
+        raise ValueError("expected a certification and a receipt")
+    name = cert["mechanism_file"]
+    if not isinstance(name, str) or Path(name).name != name or not name.endswith(".mechanism.json"):
+        raise ValueError("invalid mechanism filename")
+    path = ef.parent / name
     try:
-        data = json.loads(ef.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return [f"FG-REC-001: {ef.name}: unreadable JSON ({exc})"]
+        text = read(path)
+    except FileNotFoundError:
+        if ef.parent.name != "results":
+            raise
+        path = ef.parent.parent / name
+        text = read(path)
+    mech = mechanism_from_text(text, path)
+    review = source_review(mech)
+    if not review.passed or cert["accepted"] is not True:
+        raise ValueError("unaccepted mechanism or evidence")
+    if cert["mechanism_id"] != mech.mechanism_id or cert["record_sha256"] != mech.sha256():
+        raise ValueError("mechanism record mismatch")
+    if cert["lean_status"] != "lean_kernel_verified":
+        raise ValueError("receipt does not record live kernel verification")
+    lock = generate_mechanism_lean(mech)[1]
+    if cert["lean_lock_sha256"] != lock:
+        raise ValueError("mechanism lock mismatch")
+    clean = {k: v for k, v in data.items() if k not in ("receipt", "formalgen_certification")}
+    payload_sha = sha256_record(clean)
+    if receipt["post_sha256"] != payload_sha:
+        raise ValueError("evidence payload digest mismatch")
+    results = cert["numerical_results"]
+    if not isinstance(results, list):
+        raise ValueError("invalid numerical_results")
+    for r in results:
+        if not isinstance(r, dict) or any(type(r[k]) not in (int, float)
+                                         for k in ("predicted", "actual", "rel_tol")):
+            raise ValueError("invalid numerical result")
+        recomputed = run_numerical_test(NumericalTestSpec(
+            r["test_id"], r["description"], lambda: r["actual"], r["predicted"], r["rel_tol"]
+        ))
+        if not recomputed["passed"] or sha256_record(recomputed) != sha256_record(r):
+            raise ValueError("numerical result mismatch")
+    parent = cert["upstream_receipt_hash"]
+    if not isinstance(parent, str) or (parent and not re.fullmatch("[0-9a-fA-F]{64}", parent)):
+        raise ValueError("invalid upstream receipt hash")
+    lean = {"status": cert["lean_status"], "lock_sha256": lock}
+    registration = registration_receipt(mech, review, lean, results, parent or None)
+    digest = registration["receipt_hash"]
+    if cert["mechanism_receipt_hash"] != digest or receipt["parent_receipt_hash"] != digest:
+        raise ValueError("registration or upstream commitment mismatch")
+    expected = evidence_receipt(mech, path, payload_sha, digest, lean, results, receipt["operation"])
+    if sha256_record(receipt) != sha256_record(expected):
+        raise ValueError("evidence metadata or receipt mismatch")
+    return receipt["receipt_hash"], parent
 
-    receipts = _extract_receipts(data)
-    if not receipts:
-        return [
-            f"FG-REC-002: {ef.name}: missing thought.catalytic_receipt.v1. "
-            "Seal with `formalgen.certify_mechanism_with_evidence(mech_json, evidence_dict, numerical_tests=...)`."
-        ]
 
-    lab_rec = _load_receipt_module()
-    for rpath, rcpt in receipts:
-        errs = lab_rec.verify_receipt(rcpt)
-        if errs:
-            errors.append(f"FG-REC-001: {ef.name}[{rpath}]: invalid receipt ({errs})")
-            continue
-        if not str(rcpt.get("parent_receipt_hash", "")).strip():
-            errors.append(
-                f"FG-REC-003: {ef.name}[{rpath}]: empty `parent_receipt_hash` (unchained receipt). "
-                "Seal with `formalgen.certify_mechanism_with_evidence(mech_json, evidence_dict, numerical_tests=...)`."
-            )
-        meta = rcpt.get("metadata") or {}
-        if not (meta.get("mechanism_id") and meta.get("lean_lock_sha256")):
-            errors.append(
-                f"FG-REC-004: {ef.name}[{rpath}]: missing `metadata.mechanism_id` or `metadata.lean_lock_sha256`. "
-                "Seal with `formalgen.certify_mechanism_with_evidence(...)` to bind evidence to its Lean lock."
-            )
-    return errors
+def _inspect_evidence(ef, read, summary):
+    """One validator for single files, Git blobs and directory audits."""
+    errors = []
+
+    def fail(code, key, message):
+        errors.append(f"FG-REC-{code}: {ef.name}: {message}")
+        summary[key].append(ef.name if code != "001" else f"{ef.name}: {message}")
+
+    try:
+        data = json.loads(read(ef), object_pairs_hook=_reject_duplicate_json_keys,
+                          parse_constant=_reject_json_constant)
+        receipts = _extract_receipts(data)
+        if not receipts:
+            fail("002", "missing_receipt_files", "missing thought.catalytic_receipt.v1")
+            return errors, None
+        lab_rec = _load_receipt_module()
+        for rpath, rcpt in receipts:
+            errs = lab_rec.verify_receipt(rcpt)
+            if errs:
+                fail("001", "invalid_receipts", f"{rpath}: {errs}")
+                continue
+            summary["valid_receipts"] += 1
+            if not str(rcpt.get("parent_receipt_hash", "")).strip():
+                fail("003", "unchained_receipts", f"{rpath}: empty parent_receipt_hash")
+            meta = rcpt.get("metadata")
+            if not isinstance(meta, dict) or not (meta.get("mechanism_id") and meta.get("lean_lock_sha256")):
+                fail("004", "unlinked_evidence", f"{rpath}: missing mechanism or Lean lock")
+        if not errors:
+            if not isinstance(data, dict) or "formalgen_certification" not in data or "receipt" not in data:
+                fail("004", "unlinked_evidence", "missing top-level FormalGen seal")
+            else:
+                try:
+                    return errors, _check_seal(ef, data, read)
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    summary["valid_receipts"] -= 1
+                    raise
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError) as exc:
+        fail("001", "invalid_receipts", str(exc))
+    return errors, None
+
+
+def _summary():
+    return dict(files_scanned=0, valid_receipts=0, invalid_receipts=[], unchained_receipts=[],
+                unlinked_evidence=[], missing_receipt_files=[], verified_seals=0,
+                resolved_upstream=0, external_upstream=[])
+
+
+def audit_evidence_file(evidence_path: Path, *, read=_read_local) -> List[str]:
+    """Check the complete envelope against its mechanism, lock and registration."""
+    return _inspect_evidence(Path(evidence_path), read, _summary())[0]
+
+
+def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local) -> Dict[str, Any]:
+    """Count seals once and resolve upstream links within the given collection."""
+    ev_summary = _summary()
+    ev_summary["files_scanned"] = len(evidence_files)
+    seals = {}
+    for ef in evidence_files:
+        _, link = _inspect_evidence(ef, read, ev_summary)
+        if link is not None:
+            seals[ef] = link
+    ev_summary["verified_seals"] = len(seals)
+    available = {digest for digest, _ in seals.values()}
+    for ef, (_, parent) in seals.items():
+        if parent:
+            if parent in available:
+                ev_summary["resolved_upstream"] += 1
+            else:
+                ev_summary["external_upstream"].append(str(ef))
+
+    return ev_summary
 
 
 def audit_theory_directory(
@@ -84,10 +190,7 @@ def audit_theory_directory(
     bench = graph.benchmark_pruning()
     chains_info = graph.enumerate_certified_chains(max_length=max_chain_length, max_chains=200)
 
-    chained_ids = set()
-    for ch in chains_info.get("sample_chains", []):
-        for mid in ch.get("mechanisms", []):
-            chained_ids.add(mid)
+    chained_ids = set(chains_info["chained_mechanisms"])
     all_ids = sorted(mech_by_id.keys())
     isolated_ids = [mid for mid in all_ids if mid not in chained_ids]
 
@@ -140,7 +243,6 @@ def audit_theory_directory(
             prov_counts[mor.provenance] = prov_counts.get(mor.provenance, 0) + 1
 
     # Evidence receipt custody audit across nested evidence_*.json files
-    lab_rec = _load_receipt_module()
     _skip_parts = {"_meta", "_archive", "__pycache__", ".lake", ".git"}
     evidence_files = (
         sorted(
@@ -151,42 +253,20 @@ def audit_theory_directory(
         if dir_path.is_dir()
         else []
     )
-    ev_summary = {
-        "files_scanned": len(evidence_files),
-        "valid_receipts": 0,
-        "invalid_receipts": [],
-        "unchained_receipts": [],
-        "unlinked_evidence": [],
-        "missing_receipt_files": [],
-    }
-    for ef in evidence_files:
-        try:
-            data = json.loads(ef.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            ev_summary["invalid_receipts"].append(f"{ef.name}: unreadable JSON ({exc})")
-            continue
-        receipts = _extract_receipts(data)
-        if not receipts:
-            ev_summary["missing_receipt_files"].append(ef.name)
-            continue
-        for rpath, rcpt in receipts:
-            errs = lab_rec.verify_receipt(rcpt)
-            if errs:
-                ev_summary["invalid_receipts"].append(f"{ef.name}[{rpath}]: {errs}")
-                continue
-            ev_summary["valid_receipts"] += 1
-            if not str(rcpt.get("parent_receipt_hash", "")).strip():
-                ev_summary["unchained_receipts"].append(ef.name)
-            meta = rcpt.get("metadata") or {}
-            if not (meta.get("mechanism_id") and meta.get("lean_lock_sha256")):
-                ev_summary["unlinked_evidence"].append(ef.name)
+    ev_summary = audit_evidence_paths(evidence_files)
 
     advisories: List[str] = []
     strict_failures: List[str] = []
 
-    if len(mech_list) >= 2 and chains_info["total_certified_chains"] == 0:
+    if ev_summary["external_upstream"]:
+        advisories.append(
+            f"FG-REC-005: {len(ev_summary['external_upstream'])} upstream link(s) "
+            "could not be resolved in this directory."
+        )
+
+    if len(mech_list) >= 2 and chains_info["screened_chain_count"] == 0:
         msg = (
-            f"FG-COMP-001: {len(mech_list)} mechanisms in `{dir_path.name}` form 0 certified "
+            f"FG-COMP-001: {len(mech_list)} mechanisms in `{dir_path.name}` form 0 screened "
             "exit->entry chains (isolated islands). Align shared exit/entry wire labels via "
             "`python3 THOUGHT/LAB/FORMALGEN/cli.py wires` and resolve near-miss required inputs "
             "or bound conflicts."
@@ -240,6 +320,10 @@ def audit_theory_directory(
         "isolated_mechanism_count": len(isolated_ids),
         "isolated_mechanisms": isolated_ids,
         "certified_chain_count": chains_info["total_certified_chains"],
+        "screened_chain_count": chains_info["screened_chain_count"],
+        "chain_scope": chains_info["chain_scope"],
+        "chains_truncated": chains_info["truncated"],
+        "chains_with_unresolved_conditions": chains_info["chains_with_unresolved_conditions"],
         "chains_by_length": chains_info["chains_by_length"],
         "sample_chains": chains_info["sample_chains"][:10],
         "compositional_benchmark": bench,

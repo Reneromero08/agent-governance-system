@@ -18,16 +18,18 @@ Subcommands
       compositional-graph pruning check and certify the Savant custody chain.
 
 ``graph``
-    Fig. 5 pruning metrics plus zero-search certified chains over the corpus and
+    Fig. 5 pruning metrics plus screened chain candidates over the corpus and
     every discovered mechanism file (deduplicated by ``mechanism_id``).
+
+``chain``
+    Check an ordered path and report exact transfers and Lean proof scope.
 
 ``certify``
     Full pipeline certification for one mechanism (corpus id or file path),
     returning the Lean status, lock/record digests and canonical receipt.
 
 The CLI is executable from any working directory; it puts the ``FORMALGEN``
-directory on ``sys.path`` itself and uses no third-party dependencies beyond the
-repository's stdlib/Lean toolchain.
+directory on ``sys.path`` itself. Numerical screening uses SciPy/HiGHS.
 """
 from __future__ import annotations
 
@@ -50,7 +52,8 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
     get_mechanism_by_id,
 )
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
-from formalgen.diagnostics import audit_evidence_file, audit_theory_directory  # noqa: E402
+from formalgen.diagnostics import audit_evidence_file, audit_evidence_paths, audit_theory_directory  # noqa: E402
+from formalgen.equations import record_obligations  # noqa: E402
 from formalgen.lean_certifier import (  # noqa: E402
     find_lean_binary,
     generate_mechanism_lean,
@@ -58,6 +61,7 @@ from formalgen.lean_certifier import (  # noqa: E402
 from formalgen.loader import (  # noqa: E402
     discover_mechanism_files,
     mechanism_from_json,
+    mechanism_from_text,
 )
 from formalgen.pipeline import FormalGenPipeline  # noqa: E402
 from formalgen.schema import MechanismRecord  # noqa: E402
@@ -102,7 +106,7 @@ def repo_root() -> Path:
 def staged_paths(root: Path) -> List[str]:
     """Staged paths relative to ``root`` (``git diff --cached --name-only``)."""
     proc = subprocess.run(
-        ["git", "-C", str(root), "diff", "--cached", "--name-only"],
+        ["git", "-C", str(root), "diff", "--cached", "--name-only", "--diff-filter=ACMRT", "-z"],
         capture_output=True,
         text=True,
         timeout=60,
@@ -112,7 +116,7 @@ def staged_paths(root: Path) -> List[str]:
             "git diff --cached failed: "
             + (proc.stderr.strip() or proc.stdout.strip() or f"exit={proc.returncode}")
         )
-    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return [name for name in proc.stdout.split("\0") if name]
 
 
 def is_science_path(rel_path: str) -> bool:
@@ -122,16 +126,43 @@ def is_science_path(rel_path: str) -> bool:
     return any(posix == prefix.rstrip("/") or posix.startswith(prefix) for prefix in SCIENCE_PREFIXES)
 
 
-def is_formalgen_backed_evidence(rel_path: str, root: Path) -> bool:
-    """True iff rel_path is an existing evidence_*.json inside a directory containing a *.mechanism.json."""
-    posix = rel_path.replace("\\", "/")
-    p = Path(posix)
+def _index_snapshot(root: Path):
+    """Read the indexed blobs, including unchanged mechanisms backing staged evidence."""
+    proc = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "--stage", "-z", "--",
+         ":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"],
+        capture_output=True, text=True, timeout=60, check=True,
+    )
+    blobs = {}
+    for row in proc.stdout.split("\0"):
+        if not row:
+            continue
+        meta, name = row.split("\t", 1)
+        mode, oid, stage = meta.split()
+        if stage != "0" or not mode.startswith("100"):
+            raise ValueError(f"Expected regular staged file: {name}")
+        blobs[root / name] = oid
+
+    def read(path):
+        if path not in blobs:
+            raise FileNotFoundError(f"Not in index: {path}")
+        return subprocess.run(
+            ["git", "-C", str(root), "cat-file", "blob", blobs[path]],
+            capture_output=True, text=True, timeout=60, check=True,
+        ).stdout
+
+    return blobs, read
+
+
+def is_formalgen_backed_evidence(rel_path: str, root: Path, files=None) -> bool:
+    """Recognize sibling and results/ evidence in one snapshot."""
+    p = root / rel_path
     if not (p.name.startswith("evidence_") and p.suffix == ".json"):
         return False
-    abs_path = root / posix
-    if not abs_path.is_file():
-        return False
-    return any(abs_path.parent.glob(f"*{MECHANISM_SUFFIX}"))
+    dirs = (p.parent, p.parent.parent) if p.parent.name == "results" else (p.parent,)
+    if files is not None:
+        return p in files and any(f.parent in dirs and f.name.endswith(MECHANISM_SUFFIX) for f in files)
+    return p.is_file() and any(list(d.glob(f"*{MECHANISM_SUFFIX}")) for d in dirs)
 
 
 # --------------------------------------------------------------------------- #
@@ -157,6 +188,10 @@ def _registered_sha256(pipeline: FormalGenPipeline) -> Dict[str, str]:
     }
 
 
+_SCOPE_FIELDS = ("scope", "point_status", "point_sha256", "numerical_status",
+                 "evaluated_laws", "opaque_laws", "unresolved_conditions")
+
+
 def _register(
     pipeline: FormalGenPipeline,
     mech: MechanismRecord,
@@ -180,6 +215,7 @@ def _register(
         "record_sha256": record.record_sha256,
         "source_review_passed": bool(record.source_review.passed),
         "source_review_issues": list(record.source_review.issues),
+        **{key: record.lean_certification.get(key) for key in _SCOPE_FIELDS},
         "lean_status": record.lean_certification["status"],
         "lean_kernel_verified": record.lean_certification["status"] == "lean_kernel_verified",
         "lean_lock_sha256": record.lean_certification["lock_sha256"],
@@ -213,6 +249,9 @@ def _chain_row(pipeline: FormalGenPipeline) -> Dict[str, Any]:
     lean = chain.get("lean") or {}
     return {
         "chain": list(SAVANT_CUSTODY_CHAIN),
+        "scope": chain.get("scope"),
+        "bound_certificate_sha256": chain.get("bound_certificate_sha256"),
+        "equation_witness_verified": bool(chain.get("equation_witness_verified")),
         "certified": bool(chain.get("certified")),
         "reason": chain.get("reason"),
         "chain_certificate_sha256": chain.get("chain_certificate_sha256"),
@@ -235,6 +274,9 @@ def _graph_payload(mechanisms: Sequence[MechanismRecord]) -> Dict[str, Any]:
         "benchmark": benchmark,
         "chains_by_length": dict(chains["chains_by_length"]),
         "total_certified_chains": chains["total_certified_chains"],
+        "chain_scope": chains["chain_scope"],
+        "screened_chain_count": chains["screened_chain_count"],
+        "chains_with_unresolved_conditions": chains["chains_with_unresolved_conditions"],
         "compositional_boundary_edges": chains["compositional_boundary_edges"],
         "rejected_chain_count": chains["rejected_chain_count"],
         "truncated": chains["truncated"],
@@ -264,7 +306,10 @@ def _collect_mechanisms() -> Tuple[List[MechanismRecord], List[Dict[str, str]], 
             "record_sha256": mech.sha256(),
         }
         if mech.mechanism_id in ordered:
-            row["deduplicated"] = "true"
+            if ordered[mech.mechanism_id].sha256() != mech.sha256():
+                failures.append(f"{_relative(path)}: conflicting records for {mech.mechanism_id}")
+            else:
+                row["deduplicated"] = "true"
         else:
             ordered[mech.mechanism_id] = mech
         discovered.append(row)
@@ -324,7 +369,7 @@ def _check_paths(paths: Sequence[str]) -> Tuple[int, Dict[str, Any]]:
 # check: changed-mode and full mode share one validators block
 # --------------------------------------------------------------------------- #
 def _validate_staged_mechanisms(
-    pipeline: FormalGenPipeline, staged: Sequence[str], root: Path
+    pipeline: FormalGenPipeline, staged: Sequence[str], root: Path, read
 ) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     seen = _registered_sha256(pipeline)
@@ -333,20 +378,10 @@ def _validate_staged_mechanisms(
     for rel in staged:
         if not rel.endswith(MECHANISM_SUFFIX):
             continue
-        path = (root / rel).resolve()
-        if not path.is_file():
-            rows.append(
-                {
-                    "path": rel,
-                    "loaded": False,
-                    "accepted": True,
-                    "skipped": "staged mechanism file no longer exists on disk",
-                }
-            )
-            continue
+        path = root / rel
         try:
-            mech = mechanism_from_json(path)
-        except ValueError as exc:
+            mech = mechanism_from_text(read(path), path)
+        except (ValueError, OSError) as exc:
             rows.append({"path": rel, "loaded": False, "accepted": False, "error": str(exc)})
             continue
         if mech.mechanism_id in seen:
@@ -428,7 +463,22 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     root = repo_root()
     staged = staged_paths(root)
     relevant = [rel for rel in staged if is_science_path(rel)]
-    staged_evidence = [rel for rel in staged if is_formalgen_backed_evidence(rel, root)]
+    files = None
+    read = lambda path: path.read_text(encoding="utf-8")
+    candidates = [rel for rel in staged if Path(rel).match("evidence_*.json")]
+    if (candidates or any(rel.endswith(MECHANISM_SUFFIX) for rel in staged)) and (root / ".git").exists():
+        files, read = _index_snapshot(root)
+    staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
+    # A staged record change can invalidate an unchanged seal in the same index.
+    affected = set(staged_evidence)
+    if files is not None:
+        changed_dirs = {(root / rel).parent for rel in staged if rel.endswith(MECHANISM_SUFFIX)}
+        for path in files:
+            if path.match("evidence_*.json") and (
+                path.parent in changed_dirs or
+                (path.parent.name == "results" and path.parent.parent in changed_dirs)
+            ):
+                affected.add(path.relative_to(root).as_posix())
 
     payload: Dict[str, Any] = {
         "command": "check",
@@ -450,13 +500,13 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     failures: List[str] = []
 
-    staged_rows = _validate_staged_mechanisms(pipeline, staged, root)
+    staged_rows = _validate_staged_mechanisms(pipeline, staged, root, read)
     payload["staged_mechanisms"] = staged_rows
     failures.extend(_failure_rows(staged_rows))
 
     evidence_rows: List[Dict[str, Any]] = []
-    for rel in staged_evidence:
-        ev_errs = audit_evidence_file(root / rel)
+    for rel in sorted(affected):
+        ev_errs = audit_evidence_file(root / rel, read=read)
         evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
         failures.extend(ev_errs)
     payload["staged_evidence"] = evidence_rows
@@ -549,10 +599,21 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     payload["discovered_accepted"] = sum(1 for row in discovered_rows if row.get("accepted"))
     failures.extend(_failure_rows(discovered_rows))
 
+    # Resolve upstream links across sibling studies, including single-record
+    # directories. Individual directory audits only see their local subtree.
+    evidence_paths = sorted({path for directory in discovered_by_dir
+                             for base in (directory, directory / "results")
+                             for path in base.glob("evidence_*.json") if path.is_file()})
+    custody = audit_evidence_paths(evidence_paths)
+    payload["evidence_custody"] = custody
+    if custody["external_upstream"]:
+        failures.append(f"Unresolved upstream links in Lab evidence: {custody['external_upstream']}")
     dir_audits: List[Dict[str, Any]] = []
     for dpath, dmechs in sorted(discovered_by_dir.items()):
-        if len(dmechs) >= 2:
-            dir_audits.append(audit_theory_directory(dpath, dmechs))
+        audit = audit_theory_directory(dpath, dmechs)
+        dir_audits.append(audit)
+        failures.extend(f"{_relative(dpath)}: {issue}" for issue in audit["strict_failures"]
+                        if issue.startswith("FG-REC-"))
     payload["directory_audits"] = dir_audits
 
     mechanisms = list(pipeline.registered_mechanisms())
@@ -605,13 +666,44 @@ def run_graph() -> Tuple[int, Dict[str, Any]]:
     )
 
 
-def _load_certification_target(target: str) -> MechanismRecord:
+def _load_certification_target(
+    target: str, discovered: Optional[Dict[str, MechanismRecord]] = None,
+) -> MechanismRecord:
     candidate = Path(target).expanduser()
     if candidate.suffix == ".json" or candidate.is_file():
         if not candidate.is_file():
             raise ValueError(f"{target}: mechanism file does not exist")
         return mechanism_from_json(candidate)
-    return get_mechanism_by_id(target)
+    try:
+        return get_mechanism_by_id(target)
+    except KeyError:
+        if discovered is None:
+            discovered = {}
+        if not discovered:
+            mechanisms, _, errors = _collect_mechanisms()
+            if errors:
+                raise ValueError("Mechanism discovery failed: " + " | ".join(errors)) from None
+            discovered.update((m.mechanism_id, m) for m in mechanisms)
+        if target not in discovered:
+            raise ValueError(f"Unknown Lab mechanism {target!r}") from None
+        return discovered[target]
+
+
+def run_chain(targets: Sequence[str], require_equations: bool = False) -> Tuple[int, Dict[str, Any]]:
+    discovered: Dict[str, MechanismRecord] = {}
+    mechanisms = [_load_certification_target(t, discovered) for t in targets]
+    pipeline = FormalGenPipeline()
+    rows = [_register(pipeline, m, None) for m in mechanisms]
+    failures = _failure_rows(rows)
+    result = pipeline.certify_chain([m.mechanism_id for m in mechanisms])
+    if not result["certified"]:
+        failures.append(result["reason"])
+    elif require_equations and not result["equation_witness_verified"]:
+        failures.append("The selected path contains laws outside the supported arithmetic fragment")
+    return (1 if failures else 0), {
+        "command": "chain", "passed": not failures, "require_equations": require_equations,
+        "failures": failures, "registrations": rows, **result,
+    }
 
 
 def run_certify(target: str, emit_lean: bool) -> Tuple[int, Dict[str, Any]]:
@@ -619,9 +711,13 @@ def run_certify(target: str, emit_lean: bool) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     row = _register(pipeline, mech, None)
     accepted = bool(row.get("accepted"))
+    failures = _failure_rows([row])
+    if accepted and not row.get("lean_kernel_verified"):
+        failures.append("live Lean verification required")
     payload: Dict[str, Any] = {
         "command": "certify",
-        "passed": accepted,
+        **{key: row.get(key) for key in _SCOPE_FIELDS},
+        "passed": not failures,
         "mechanism_id": mech.mechanism_id,
         "record_sha256": mech.sha256(),
         "lock_sha256": row.get("lean_lock_sha256"),
@@ -642,11 +738,13 @@ def run_certify(target: str, emit_lean: bool) -> Tuple[int, Dict[str, Any]]:
             if accepted or row.get("registered")
             else None
         ),
-        "failures": _failure_rows([row]),
+        "failures": failures,
     }
     if emit_lean:
         payload["lean_source"] = generate_mechanism_lean(mech)[0]
-    return (0 if accepted else 1), payload
+        if row.get("evaluated_laws"):
+            payload["point_source"] = record_obligations(mech).lean(mech.sha256())
+    return (1 if failures else 0), payload
 
 
 def run_wires() -> Tuple[int, Dict[str, Any]]:
@@ -733,21 +831,26 @@ def _print_check(payload: Dict[str, Any]) -> None:
                 f"kg={bench['kg_edge_count']} typed={bench['typed_edge_count']} "
                 f"compositional={bench['compositional_edge_count']} "
                 f"prune={bench['compositional_pruning_fraction']:.3f} "
-                f"chains={graph['total_certified_chains']} "
+                f"screened={graph['screened_chain_count']} "
                 f"by_length={graph['chains_by_length']}"
             )
         chain = payload.get("savant_chain") or {}
         if chain.get("skipped"):
             print("[formalgen] savant custody chain: SKIPPED")
         elif chain:
-            status = "certified" if chain.get("certified") else "FAILED"
+            status = chain.get("scope") if chain.get("certified") else "FAILED"
             print(
                 f"[formalgen] savant custody chain: {status} "
                 f"({' -> '.join(chain.get('chain') or [])})"
             )
+    if "evidence_custody" in payload:
+        ev = payload["evidence_custody"]
+        print(f"[formalgen] seals={ev['verified_seals']}/{ev['files_scanned']} "
+              f"resolved upstream={ev['resolved_upstream']}")
     for audit in payload.get("directory_audits", []):
         for adv in audit.get("advisories", []):
-            print(f"[formalgen] advisory: {adv}")
+            if not adv.startswith("FG-REC-005") or payload["evidence_custody"]["external_upstream"]:
+                print(f"[formalgen] advisory: {adv}")
     for failure in payload.get("failures", []):
         print(f"[formalgen] FAIL: {failure}")
     lean_bin = payload.get("lean_binary")
@@ -774,19 +877,36 @@ def _print_graph(payload: Dict[str, Any]) -> None:
         "[formalgen] pruning: "
         f"typing={bench['typing_pruning_fraction']:.4f} "
         f"compositional={bench['compositional_pruning_fraction']:.4f} "
-        f"precision(kg)={bench['kg_precision']:.4f} "
-        f"precision(typed)={bench['typed_precision']:.4f} "
-        f"precision(compositional)={bench['compositional_precision']:.4f}"
+        f"retention(kg)={bench['kg_precision']:.4f} "
+        f"retention(typed)={bench['typed_precision']:.4f} "
+        f"linear_witness_fraction={bench['linear_witness_fraction']:.4f}"
     )
     print(
         "[formalgen] chains: "
-        f"total_certified={payload['total_certified_chains']} "
+        f"screened={payload['screened_chain_count']} "
+        f"unresolved={payload['chains_with_unresolved_conditions']} truncated={payload['truncated']} "
         f"by_length={payload['chains_by_length']} "
         f"boundary_edges={payload['compositional_boundary_edges']} "
         f"rejected={payload['rejected_chain_count']}"
     )
     for chain in payload["sample_chains"]:
         print(f"[formalgen]   chain[{chain['length']}]: {chain['chain_id']}")
+    print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
+
+
+def _print_chain(payload: Dict[str, Any]) -> None:
+    print(f"[formalgen] {payload['chain_id']}")
+    print(f"[formalgen] scope={payload.get('scope')} kernel={(payload.get('point') or {}).get('status')}")
+    proof = payload.get("chain_proof") or {}
+    for transfer in proof.get("exact_transfers", []):
+        print("[formalgen] transfer", " ".join(f"{k}={v}" for k, v in transfer.items()))
+    if proof.get("exact_states"):
+        print("[formalgen] final point", " ".join(f"{k}={v}" for k, v in proof["exact_states"][-1].items()))
+    for assumption in proof.get("combined_assumptions", []):
+        print(f"[formalgen] assumption: {assumption}")
+    for field in ("opaque_laws", "unresolved_conditions", "failures"):
+        for item in payload.get(field, []):
+            print(f"[formalgen] {field}: {item}")
     print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
 
 
@@ -797,6 +917,11 @@ def _print_certify(payload: Dict[str, Any], emit_lean: bool) -> None:
         f"[formalgen] lean: {payload['lean']['status']} "
         f"(lock_sha256={payload['lock_sha256']})"
     )
+    print(f"[formalgen] scope={payload['scope']} point={payload['point_status']} "
+          f"numerics={payload['numerical_status']}")
+    for field in ("opaque_laws", "unresolved_conditions"):
+        for item in payload.get(field) or []:
+            print(f"[formalgen] {field}: {item}")
     for issue in payload["source_review"]["issues"]:
         print(f"[formalgen] source review: {issue}")
     print(f"[formalgen] receipt_hash: {payload.get('receipt_hash')}")
@@ -808,6 +933,8 @@ def _print_certify(payload: Dict[str, Any], emit_lean: bool) -> None:
     print(f"[formalgen] {'PASS' if payload['passed'] else 'FAIL'}")
     if emit_lean and payload.get("lean_source"):
         print(payload["lean_source"])
+        if "point_source" in payload:
+            print(payload["point_source"])
 
 
 def _print_wires(payload: Dict[str, Any]) -> None:
@@ -823,18 +950,19 @@ def _print_audit(payload: Dict[str, Any]) -> None:
         f"[formalgen] mechanisms={payload['mechanism_count']} "
         f"chained={payload['chained_mechanism_count']} "
         f"isolated={payload['isolated_mechanism_count']} "
-        f"chains={payload['certified_chain_count']} "
+        f"screened={payload['screened_chain_count']} truncated={payload['chains_truncated']} "
         f"by_length={payload['chains_by_length']}"
     )
     print(f"[formalgen] provenance: {payload['provenance_counts']}")
     ev = payload["evidence_custody"]
     print(
         f"[formalgen] evidence: files={ev['files_scanned']} valid={ev['valid_receipts']} "
+        f"verified_seals={ev['verified_seals']} upstream_resolved={ev['resolved_upstream']} "
         f"invalid={len(ev['invalid_receipts'])} unchained={len(ev['unchained_receipts'])} "
         f"unlinked={len(ev['unlinked_evidence'])}"
     )
     if payload["sample_chains"]:
-        print("[formalgen] certified chains in directory:")
+        print("[formalgen] screened chains in directory:")
         for ch in payload["sample_chains"][:8]:
             print(f"  chain[{ch['length']}]: {ch['chain_id']}")
     if payload["near_misses"]:
@@ -875,8 +1003,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--skip-corpus", action="store_true", help="skip the built-in corpus and custody chain"
     )
 
-    graph = subparsers.add_parser("graph", help="Fig. 5 pruning metrics and certified chains")
+    graph = subparsers.add_parser("graph", help="Fig. 5 pruning metrics and screened candidates")
     graph.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
+
+    chain = subparsers.add_parser("chain", help="check an ordered path at an exact witness")
+    chain.add_argument("targets", nargs="+", help="mechanism IDs or *.mechanism.json paths")
+    chain.add_argument("--require-equations", action="store_true", help="fail if any path law is opaque")
+    chain.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
 
     certify = subparsers.add_parser("certify", help="certify one mechanism by id or file path")
     certify.add_argument("target", help="corpus mechanism id or *.mechanism.json path")
@@ -912,6 +1045,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 emit_json(payload)
             else:
                 _print_graph(payload)
+            return code
+        if args.command == "chain":
+            code, payload = run_chain(args.targets, args.require_equations)
+            if args.json_output:
+                emit_json(payload)
+            else:
+                _print_chain(payload)
             return code
         if args.command == "certify":
             code, payload = run_certify(args.target, args.emit_lean)

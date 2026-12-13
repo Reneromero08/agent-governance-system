@@ -1,10 +1,9 @@
 # FORMALGEN - typed, certifiable mechanism algebra for THOUGHT/LAB
 
-FormalGen turns a Lab mechanism into a **categorical string diagram** and then tries
-to *break* it: fields get exact signature types, boundaries get exact rational
-feasibility checks, multi-mechanism chains get assembled from reused domain proofs
-with **zero new proof search**, and the whole thing is emitted as a Lean 4
-certificate that a repair agent may only touch inside `-- BEGIN_PROOF` blocks.
+FormalGen represents Lab mechanisms as typed diagrams. It screens potential
+connections with HiGHS, checks witness values using exact rationals, and
+asks Lean to verify concrete arithmetic on selected paths. It also checks
+that evidence still matches the mechanism and numerical results that sealed it.
 
 The design is an adaptation of Marom & Buehler, `arXiv:2611.41809v1` ("FormalGen"),
 applied to AGS/THOUGHT/LAB and chained to the Lab's
@@ -26,11 +25,89 @@ applied to AGS/THOUGHT/LAB and chained to the Lab's
          upstream_receipt_hash=prev_receipt_hash,  # optional
      )
      ```
-  3. Audit your theory directory before committing (strict gate verifies chains + Lean locks + chained receipts):
+  3. Audit your theory directory before committing (strict mode checks connectivity, Lean locks and evidence seals):
      `python3 THOUGHT/LAB/FORMALGEN/cli.py audit <your_theory_dir> --strict`
 - **Tests:** `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest THOUGHT/LAB/FORMALGEN/tests -v`
 
 ---
+
+## What a pass means
+
+Run these commands from `THOUGHT/LAB`.
+
+```bash
+python3 -B FORMALGEN/cli.py graph
+python3 -B FORMALGEN/cli.py certify q25_sigma --emit-lean --json
+python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale --require-equations
+python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale q57_mera_holography --require-equations
+python3 -B FORMALGEN/cli.py chain eigen_mds_spectrum eigen_procrustes_align --require-equations
+python3 -B FORMALGEN/cli.py audit FORMULA/active/v2_3 --strict
+python3 -B FORMALGEN/cli.py check
+```
+
+| Result | What was checked |
+| --- | --- |
+| `screened_candidates` | Python found compatible interfaces, linear witnesses and an assembled path. Check `chains_with_unresolved_conditions` and `truncated`. Enumeration runs without Lean. |
+| `structural` | The v1 Lean theorem takes domain preservation as a hypothesis. A record can pass this check even when its law is prose. |
+| `partial_equation_witness` | A record has some checked arithmetic and some opaque laws or unresolved conditions. |
+| `interface_witness` | Lean checked concrete points and transfers on a path. Each entry in `opaque_laws` marks a gap where the output may be an independent domain witness. |
+| `equation_witness` | Lean checked all selected arithmetic laws at the given inputs, including domain conditions and shared values. The theorem is specific to those points. |
+
+For a chain, require `certified` and inspect `scope`. Use `--require-equations` or
+`equation_witness_verified` when every selected step must be executable. A
+`linear_screen` result with unresolved domain conditions fails certification.
+A static audit cannot certify a chain. Numerical tests have their own
+`numerical_status`, including `not_run` when no evaluator was supplied.
+
+For Q25 → Q07 the declared input has four entropy bits. The path carries
+σ = 1/16 into Q07 and computes survival (1/16)² = 1/256 at depth two.
+[Q57Point.lean](formalgen/Q57Point.lean) verifies the one-bit minimum on
+the 32-site depth-two graph for the interval {0, 1}. One partition achieves
+one bit. The path 0 → 32 → 48 → 33 → 2 rules out a zero cut for every
+partition separating that interval. Lean also checks the capacity copy to
+the RT wire. Interpreting that wire as a physical entropy bound remains an
+assumption. The proof applies only to the pinned Q57 record. A record edit
+requires review before that proof can be attached again.
+
+The [point tests](tests/test_formalgen_verification.py) exercise all nine
+integer mask weights with both fragment depths fixed at 1. The [Lab path
+tests](tests/test_formalgen_lab_paths.py) run the original integer solver on
+all 10,752 contiguous intervals and offsets for 32, 64 and 128 sites.
+
+### Spectral and field examples
+
+The built-in MDS example uses four anchors and a squared-distance matrix
+with entries `D²[i,j] = [0,5,8,9][i XOR j]`. Its row means coincide. The
+three nonconstant Walsh modes have eigenvalues 6, 3 and 2. Both centering
+paths give C(1) = 6/11, participation ratio 121/49 and exponent 1.
+The [independent numerical test](tests/test_formalgen_lab_paths.py) uses
+[Eigen Buddy](../EIGEN_HOLO/eigen_buddy/_lib/alignment/mds.py), the
+[shared spectral estimators](../_lib/spectral.py) and SciPy Procrustes.
+The rotation fits a synthetic signed-axis transform and is checked on a
+separate held-out anchor. These examples make no claim about retrieval
+accuracy on production embeddings.
+
+Spectral participation ratio has its own `spectral_rank` unit. It cannot
+supply a Feistel round count. Q07's Feistel composition still feeds Q57.
+The Q49 path checks the product and sample count. Its historical slope and
+negative-control verdict require data from a separate multi-size sweep.
+
+The [Lorentzian threshold example](../FORMULA/baselines/v4/phase5/synthetic/kuramoto.py)
+sets γ = 4/5 and uses πg(0) = 1/γ. The threshold is 8/5. The order
+parameter is a separate example with seven aligned and one opposed phase.
+The [Q32 experiment](../FORMULA/baselines/v2_2/q32_meaning_field/verify_q32.py)
+uses c = √(σ/∇S). With σ = 1/2 and ∇S = 2, the transferred speed is 1/2.
+The exponential coherence readout, rescue prediction and market detector
+remain outside the exact arithmetic proof.
+
+Existing receipts keep their diagram-only v1 hashes. New chain receipts
+also commit to `bound_certificate_sha256` (v2), covering the ordered record
+hashes, selected path, bindings, exact states, obligations and gaps. Use
+`chain_proof.exact_transfers` for rational values. Historical JSON keys
+`total_certified_chains` and `certified_chain_count` alias
+`screened_chain_count`. Old precision fields describe filter retention
+or linear witness coverage. Estimating discovery accuracy requires a
+separate set of verified connections.
 
 ### Verifying a pair of mechanisms
 
@@ -49,7 +126,7 @@ verify_pair(HERE, NAMES, FILES, proof=proof, bridge=bridge,
 Pass two ordered receipt names and two local mechanism paths. The default
 compares both generated receipts byte for byte. Use `create=True` for the
 first issue only. A differing existing receipt stops the run. The driver
-checks the upstream hash and requires two valid receipts and one certified
+checks the upstream hash and requires two valid receipts and one screened
 chain in the strict directory audit.
 
 From `THOUGHT/LAB`, run `python3 -B _refactor/paired_replay.py` to check the
@@ -73,12 +150,8 @@ prose. FormalGen makes each bridge a **checked edge**:
 2. the merged domains must admit a **shared point** - bounds intersection, then a
    HiGHS LP over the joint linear constraints, then an **exact
    `fractions.Fraction`** re-verification of the returned witness;
-3. only then may a chain certificate reuse the constituent
-   `domain_proof_id`s without re-proving anything.
-
-A "plausible" edge that fails either test is reported as a failure, not as a
-success. That is the whole point: the screen exists to **prune false
-knowledge-graph proposals**.
+3. a selected path propagates the actual outputs of supported maps to the
+   next input. An unknown map limits the claim to interface witnesses.
 
 ---
 
@@ -89,12 +162,15 @@ FORMALGEN/
   formalgen/
     schema.py                  stage 1  objects, laws, diagrams, canonical SHA-256
     typing_and_feasibility.py   stage 2  s(x)=s(y) typing + joint rational feasibility
-    composer.py                stage 3  composition, tensor, diagonal, zero-search chains
+    composer.py                stage 3  composition, tensor, diagonal, exact transfers
+    equations.py               stage 3  arithmetic evaluation and Lean propositions
     lean_certifier.py          stage 4  Lean 4 emission, lock guard, axiom audit
   corpus/
     lab_mechanisms.py          12 Lab mechanisms + 3 negative controls
   tests/
-    test_formalgen_core.py     94 deterministic tests
+    test_formalgen_core.py     algebra and lock tests
+    test_formalgen_verification.py  witnesses, evidence and regression cases
+    test_formalgen_lab_paths.py     independent spectral, field and graph checks
 ```
 
 ### Stage 1 - `schema.py`: typed objects and laws
@@ -133,12 +209,22 @@ FORMALGEN/
   and builds the nested symbolic expression `g(f(x))`.
 - `identity_morphism`, `tensor_objects` (monoidal product with `L_`/`R_` disjoint
   renaming of fields, constraints and witnesses), `diagonal_morphism` (`(x, x)`).
-- `validate_mechanism_diagram(mech)` - C0-C6 internal consistency checks.
-- `assemble_domain_chain_proof(mechanisms)` - the proof-reuse engine: each
-  mechanism contributes its internal entry->exit chain, each boundary must pass
-  stage 2, and the result is a `CertifiedChainProof` with
-  `zero_search_assembled=True` and a SHA-256 certificate. **No new proof search
-  happens at any boundary.**
+- `validate_mechanism_diagram(mech)` checks identifiers, endpoints and path types.
+- `assemble_domain_chain_proof(mechanisms, initial_state=...)` uses the
+  supplied first point or its declared witness and tracks each transfer.
+  The solver proposes free fields. The next object must accept the actual
+  shared values, with a second solve if the free fields need adjusting.
+- `equations.py` reads inputs by their bare names or `in.x`. Assignments can
+  refer to earlier outputs as `out.x`. Nonlinear constraints can bind the
+  current point to its actual predecessor with `in.x`. Exact witness
+  coordinates can use fraction strings such as `"121/49"`. The supported
+  arithmetic includes integer powers and rational square roots.
+  `loglog_ols` checks an integer exponent by verifying λₖ kᵅ = λ₁ at
+  every rank. It leaves noisy fits unresolved. No record text runs as code.
+- `FormalGenPipeline.certify_chain` checks the conditional lemma and the
+  generated exact propositions. The latter use `decide +kernel` and require
+  an axiom report for every theorem. Only `propext`, `Classical.choice` and
+  `Quot.sound` are permitted.
 
 ### Stage 4 - `lean_certifier.py`: the locked-statement repair contract
 
@@ -170,7 +256,15 @@ The repair contract has three independent, fail-closed checks:
 Tactic-only edits *inside* proof blocks are allowed, because the lock hash ignores
 them by construction; that is the only degree of freedom a repair agent gets.
 
-### Custody: `thought.catalytic_receipt.v1`
+### Evidence custody
+
+The file and directory auditors rehash the payload, reload its mechanism,
+regenerate the v1 lock, recompute numerical comparisons from stored values
+and rebuild both receipts. This detects changed evidence without rerunning
+the experiment. A directory audit reports external upstream links separately.
+The full Lab check resolves them across studies. `check --changed` reads Git
+index blobs for mechanisms and sibling or nested `results/evidence_*.json`
+files, including existing evidence affected by a staged mechanism change.
 
 `CAT_CAS` tape receipts, `EIGEN_HOLO` `.holo` weight receipts, `AGENTS/cat_chat`
 bundle receipts and `FORMULA` evidence receipts all share one schema
@@ -185,8 +279,8 @@ value still has a finite, checkable box.
 
 ## 3. The corpus (`corpus/lab_mechanisms.py`)
 
-Twelve mechanisms, every object with a finite bounds box, meaningful linear
-constraints and a witness that satisfies its own domain:
+The twelve built-in mechanisms include deliberately incompatible controls.
+The infeasible control has no witness.
 
 | # | Mechanism | Door | Exit wire |
 | -: | :--- | :--- | :--- |
@@ -217,7 +311,7 @@ formula_meaning_wave_speed  -> agents_market_shift_regime
 ```
 
 An optional 13th record, `reference_sunflower_bamboo_pair` (`door='REFERENCE'`),
-preserves the paper's classical sunflower/bamboo coupling mechanics: the sunflower
+illustrates the paper's sunflower/bamboo coupling mechanics. The sunflower
 stem and bamboo culm are lifted into a shared coupling state, then equilibrated
 into a coupling wire with `N_m2` (flexural rigidity) and `Pa` (modulus) SI
 dimensions. It is exposed by `REFERENCE_PAIR_MECHANISM`, `build_reference_pair()`
@@ -249,10 +343,10 @@ tests bootstrap `sys.path` themselves and the one-liners set `PYTHONPATH=FORMALG
 cd THOUGHT/LAB
 
 # full suite, verbose
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests FORMULA/active/v2_3/_meta/test_v23_formalgen.py -v
 
 # quiet
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -q
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests -q
 
 # single concerns
 PYTHONDONTWRITEBYTECODE=1 python3 -m pytest FORMALGEN/tests/test_formalgen_core.py -k "bridge or negative_control" -v
@@ -270,7 +364,7 @@ for m in build_lab_mechanism_corpus():
     print(f'{m.mechanism_id:32s} {m.door:10s}', find_internal_path(m, m.entry_object, m.exit_object))
 "
 
-# certify one mechanism's Lean 4 certificate
+# check one conditional Lean skeleton
 PYTHONPATH=FORMALGEN PYTHONDONTWRITEBYTECODE=1 python3 -c "
 from corpus.lab_mechanisms import get_mechanism_by_id
 from formalgen.lean_certifier import certify_lean_source, generate_mechanism_lean
@@ -284,7 +378,7 @@ PYTHONPATH=FORMALGEN PYTHONDONTWRITEBYTECODE=1 python3 -c "
 from corpus.lab_mechanisms import get_mechanism_by_id as g
 from formalgen.composer import assemble_domain_chain_proof
 chain = assemble_domain_chain_proof([g('cat_cas_xor_tape'), g('holo_borrow_return'), g('cat_chat_bundle_attest')])
-print(chain.chain_id, chain.zero_search_assembled, len(chain.transfer_witnesses), chain.certificate_sha256[:16])
+print(chain.chain_id, chain.zero_search_assembled, len(chain.transfer_witnesses), chain.bound_certificate_sha256[:16])
 "
 
 # check a bridge by hand: typing + joint feasibility
@@ -299,10 +393,10 @@ print(t.all_required_filled, f.feasible, f.reason, f.exact_rational_verified)
 "
 ```
 
-### Lean kernel (optional)
+### Lean kernel for certification
 
 ```bash
-# today: no `lean` on PATH -> status "audited_no_lean_binary" (static lock + axiom audit)
+# Check the installed toolchain
 command -v lean
 
 # with Lean 4 installed, the same certificate is kernel-checked ("lean_kernel_verified")
@@ -313,25 +407,18 @@ command -v lean
 
 ## 5. Honest limitations
 
-- **No kernel execution without Lean.** `certify_lean_source` reports
-  `audited_no_lean_binary` when no `lean` binary is on `PATH`. That is a static
-  lock + axiom audit, not a kernel proof. The pinned toolchain lives at
-  `CAT_CAS/_lib/lean/`, but the corpus is not compiled as part of CI.
-- **12 mechanisms, not 2,225 papers.** The upstream paper calibrates on a
-  materials-science corpus; this corpus is 12 hand-typed Lab mechanisms plus 3
-  deliberate negative controls. Screen recall on unseen mechanisms is unknown.
-- **Linear screen only.** Identities such as `Df = (sum lambda)^2 / sum lambda^2`,
-  `Kc = 2 / (pi g(0))` and `c_sem^2 * sigma = nabla_S` are recorded as
-  `NonlinearConstraint`s and returned in `omitted_nonlinear_constraints`. They are
-  **not** verified by `check_joint_feasibility`.
-- **Witnesses are declared, not searched.** Each feasible object carries a witness
-  that the test suite re-checks against its own bounds and constraints; the LP
-  finds *a* point, not the physically correct one.
-- **The screen prunes edges; it does not discover physics.** A certified chain
-  proves that the typed diagram and the rational domains are consistent. It says
-  nothing about whether the law is true.
-- `Df * alpha = 8e` is carried **only** as the Q49 negative control: `8e` is an
-  `N = 75` artefact (`Df * alpha = 0.26 N + C`), not a conserved constant.
+- The [original graph study](https://arxiv.org/html/2611.41809v1) used
+  32 mechanisms and 295 objects. Its 2,225 papers form a literature collection.
+  Our built-in and discovered Lab records use a different corpus.
+- HiGHS proposes candidate points. Exact checks reject spurious solutions,
+  including fractional integers. A failed candidate can be inconclusive.
+  The binding search considers up to 256 alternatives for duplicate signatures.
+- The linear screen reports nonlinear omissions. Selected paths check supported
+  expressions at one point. A failed path can have another valid starting
+  point. Use `initial_state` to test alternatives.
+- Equation witnesses leave universal domain preservation, physical assumptions,
+  the scientific meaning of wire labels and empirical validation to separate
+  proofs or experiments. The Q49 relation `Df * alpha = 8e` remains a negative control.
 
 ---
 
