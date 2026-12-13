@@ -1,0 +1,120 @@
+{
+  "code": "a72dad19928f404f41ae9941f746e8f37dc96723987e403addbc75cf3517d812",
+  "dependencies": {
+    "Action.addGroups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.adversary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.cumulative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.hidden": [
+      "propext"
+    ],
+    "Action.individual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.oneMore": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Action.ordinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.partners": [
+      "propext"
+    ],
+    "Action.perGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.preserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.quartet": [
+      "propext"
+    ],
+    "Action.tradeoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Action.twoSame": [
+      "propext"
+    ],
+    "Action.unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Action.unresolved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.distance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.embed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.lockstep": [],
+    "Wiring.outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.realizable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wiring.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wiring.stable": []
+  },
+  "formalgen": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "590f81c5ae4a933bedbaeca2382160aea8c306cb65bbeac80fa4ee4fffc239f2",
+  "sources": {
+    "../blind_deployment/Action.lean": "aa563bedd2cb6cc8e032b523a64564a758e76389143fdda65d26f634db13d443",
+    "../blind_refinement/verify.py": "3ad683e3196cb3eeb4e1ce7a538f36b7422a26fe2efd8c3eee74d5a4c99a3868",
+    "Switching.lean": "39fcfb1313e9920b5ded6dc01193f369103d88010f03444175dfd92268833f06",
+    "proof.py": "d5d8628b92db6047f0c2c4f7a10810896ffbd5938b6f413a7ea316ef496d7a00",
+    "results.json": "9b7d8a961b7a8d94ed9b9397669d58fef13de22dfb77d83a2447a7cc2cd1601d"
+  },
+  "status": "lean_kernel_verified"
+}

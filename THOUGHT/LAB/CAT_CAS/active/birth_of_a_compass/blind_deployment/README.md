@@ -19,6 +19,11 @@ In 3,468 of the 3,488 clean runs on those 218 wirings, at least two
 wirings with different pairings still gave exactly the same transcript
 for the recovered setting. The answer to the task was unique.
 
+The [wiring invariance follow-up](../wiring_invariance/README.md)
+checks whether every surviving wiring can give the same transcript
+even under faults. It keeps the original placement and adds a reliable
+question at five calibration endpoints.
+
 [The earlier experiment](../unknown_geometry/RELAY.md) asked how much
 shared evidence determines the price of recovery. Here even the shape
 is supplied. Its price is known in advance. We hide which family
