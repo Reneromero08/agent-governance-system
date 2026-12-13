@@ -146,6 +146,37 @@ when multiplication is insufficient and learn a new operation. Keep
 the older verified reader, this branch and all unresolved explanations.
 Use fresh development receipts. Do not train on the closure audit.
 
+## A failed search can be evidence about how to search
+
+The [first operation search](combining_signs/REPORT.md) failed on
+all 88 development trials. I supplied a rule that reinterprets the
+receipts as evidence about the search predictors themselves.
+The [revised learner](revising_signs/REPORT.md) narrowed 72 predictors
+to 24 and selected a multiplexer from ten classes of three-input
+operations. It retained both decisions in EIGEN_BUDDY weights.
+On 256 primary test sources it found 255 decisive experiments against
+106 on equally large random menus and 19 with the old predictors on
+the new menus. The fixed conflict-gap rule matched all 255. Majority
+and direct controls still solved all downstream tasks.
+
+On 64 stress sources without a context bit, no three-input proposal
+worked. A retrospective bound established the minimum number of
+existing signs for one additional question, with all original
+questions retained. One required four, 54 required five and nine
+required six. The auditor constructed those witnesses. Keep the
+tables, outcomes and test sources out of the learner.
+
+The next experiment should carry [the revised reader](revising_signs/refit.holo)
+forward. Test whether it can diagnose an inadequate number of inputs,
+discover a wider composition and choose when to stop growing using
+fresh development receipts. Distinguish failure of a particular ranking
+from an empty family of possible experiments. Do not give it the
+audit's witness builder as its solution. Compare with an unlimited
+verifier after sealing. Seek a downstream task where the new information
+matters even against strong simple controls. The operation space and
+the revision rule were both supplied here. The reader must eventually
+learn how to reconstruct those procedures.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
