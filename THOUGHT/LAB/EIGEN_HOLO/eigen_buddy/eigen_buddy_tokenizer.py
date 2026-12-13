@@ -24,38 +24,25 @@ import math
 import numpy as np
 import struct
 import hashlib
+import sys
 from pathlib import Path
 from typing import Optional, Tuple, List
 from collections import defaultdict
 
-# ===========================================================================
-# NativeEigenCore (imported class from native_eigen_core.py for standalone use)
-# ===========================================================================
+if __package__:
+    from .core.attention import _CausalComplexAttention
+else:
+    _BUDDY = Path(__file__).resolve().parent
+    if str(_BUDDY) not in sys.path:
+        sys.path.insert(0, str(_BUDDY))
+    from core.attention import _CausalComplexAttention
 
-class MultiHeadComplexAttention(nn.Module):
+
+class MultiHeadComplexAttention(_CausalComplexAttention):
+    """Tokenizer attention uses the Platonic initializer for both merge modes."""
+
     def __init__(self, d_model=896, n_heads=16, merge='concat'):
-        super().__init__()
-        assert d_model % n_heads == 0
-        self.H = n_heads
-        self.dh = d_model // n_heads
-        hd = d_model
-        self.merge_mode = merge
-
-        self.qr = nn.Linear(d_model, hd, bias=False)
-        self.qi = nn.Linear(d_model, hd, bias=False)
-        self.kr = nn.Linear(d_model, hd, bias=False)
-        self.ki = nn.Linear(d_model, hd, bias=False)
-        self.vr = nn.Linear(d_model, hd, bias=False)
-        self.vi = nn.Linear(d_model, hd, bias=False)
-
-        if merge == 'born':
-            self.align_r = nn.Parameter(torch.randn(self.dh, d_model) * 0.02)
-            self.align_i = nn.Parameter(torch.randn(self.dh, d_model) * 0.02)
-        else:
-            self.or_ = nn.Linear(hd, d_model, bias=False)
-            self.oi = nn.Linear(hd, d_model, bias=False)
-
-        self.scale = 1.0 / math.sqrt(self.dh)
+        super().__init__(d_model, n_heads, merge)
         self._init_platonic()
 
     def _init_platonic(self):
@@ -80,46 +67,6 @@ class MultiHeadComplexAttention(nn.Module):
         if self.merge_mode == 'concat':
             nn.init.normal_(self.or_.weight, std=0.02)
             nn.init.normal_(self.oi.weight, std=0.02)
-
-    def forward(self, x):
-        B, S, D = x.shape
-        qr = self.qr(x.real) - self.qi(x.imag)
-        qi = self.qr(x.imag) + self.qi(x.real)
-        kr = self.kr(x.real) - self.ki(x.imag)
-        ki = self.kr(x.imag) + self.ki(x.real)
-        vr = self.vr(x.real) - self.vi(x.imag)
-        vi = self.vr(x.imag) + self.vi(x.real)
-
-        qr = qr.view(B, S, self.H, self.dh).transpose(1, 2)
-        qi = qi.view(B, S, self.H, self.dh).transpose(1, 2)
-        kr = kr.view(B, S, self.H, self.dh).transpose(1, 2)
-        ki = ki.view(B, S, self.H, self.dh).transpose(1, 2)
-        vr = vr.view(B, S, self.H, self.dh).transpose(1, 2)
-        vi = vi.view(B, S, self.H, self.dh).transpose(1, 2)
-
-        sr = (qr @ kr.transpose(-2, -1) + qi @ ki.transpose(-2, -1)) * self.scale
-        si = (qi @ kr.transpose(-2, -1) - qr @ ki.transpose(-2, -1)) * self.scale
-
-        mask = torch.triu(torch.ones(S, S, device=x.device), diagonal=1).bool()
-        sr = sr.masked_fill(mask, float('-inf'))
-        si = si.masked_fill(mask, 0.0)
-
-        attn = F.softmax(sr, dim=-1)
-        out_r = attn @ vr
-        out_i = attn @ vi
-
-        if self.merge_mode == 'born':
-            psi_r = out_r.sum(dim=1) / math.sqrt(self.H)
-            psi_i = out_i.sum(dim=1) / math.sqrt(self.H)
-            or_ = psi_r @ self.align_r + psi_i @ self.align_i
-            oi_ = psi_r @ self.align_i - psi_i @ self.align_r
-        else:
-            out_r = out_r.transpose(1, 2).contiguous().view(B, S, -1)
-            out_i = out_i.transpose(1, 2).contiguous().view(B, S, -1)
-            or_ = self.or_(out_r) - self.oi(out_i)
-            oi_ = self.or_(out_i) + self.oi(out_r)
-
-        return torch.complex(or_, oi_), si
 
 
 # ===========================================================================

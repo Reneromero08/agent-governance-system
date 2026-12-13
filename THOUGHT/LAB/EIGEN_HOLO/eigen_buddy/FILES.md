@@ -136,6 +136,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [__init__.py](alignment/tests/__init__.py) — Package marker
 - [test_cli.py](alignment/tests/test_cli.py) — CLI fitting and failure cases
 - [test_curriculum.py](alignment/tests/test_curriculum.py) — Curriculum aliases, gradients and retrieval defaults
+- [test_phase_attention.py](alignment/tests/test_phase_attention.py) — Checkpoint shapes, causal masking, value rotation and gradients
 - [test_distill_imports.py](alignment/tests/test_distill_imports.py) — Deferred distillation and local input checks
 - [test_eigen_compress.py](alignment/tests/test_eigen_compress.py) — Codec round trips and costs
 - [test_handshake.py](alignment/tests/test_handshake.py) — Handshake
@@ -147,7 +148,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 
 - [.gitignore](core/.gitignore) — Local exclusions
 - [__init__.py](core/__init__.py) — Core exports
-- [attention.py](core/attention.py) — Hermitian attention
+- [attention.py](core/attention.py) — Shared Hermitian scores, masks and head merging with core value rotation
 - [catalytic.py](core/catalytic.py) — Feistel head layer
 - [catalytic_core.py](core/catalytic_core.py) — Feistel core variant
 - [catalytic_inference.py](core/catalytic_inference.py) — Phase mapping experiment

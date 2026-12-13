@@ -239,6 +239,8 @@ For model formats use the [weights guide](weights/README.md).
 ## Offline checks and legacy benchmark commands · `tests`
 
 - [test_autotune_roundtrip.py](tests/test_autotune_roundtrip.py) — Autotune round trip
+- [test_b7_controls.py](tests/test_b7_controls.py) — Phase budgets, swap controls and post-MLP reference traces
+- [test_b8_transport.py](tests/test_b8_transport.py) — Frame orientation, packet propagation, complement and suffix checks
 - [test_cal.py](tests/test_cal.py) — Calibrated benchmark alias
 - [test_cavity_entrypoints.py](tests/test_cavity_entrypoints.py) — CPU probes, arguments and untouched model state
 - [test_deepseek_engines.py](tests/test_deepseek_engines.py) — DeepSeek engines
@@ -252,6 +254,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
 - [test_packed_wormhole.py](tests/test_packed_wormhole.py) — Packed factor round trip and malformed record checks
 - [test_patcher.py](tests/test_patcher.py) — Compressed benchmark alias, same as analysis/bench_safe.py
+- [test_phase_probes.py](tests/test_phase_probes.py) — Frame extraction, real continuation and four freshness comparisons
 - [test_ravq_paths.py](tests/test_ravq_paths.py) — Explicit image input and distinct archive destinations
 - [test_sweep_outputs.py](tests/test_sweep_outputs.py) — Sweep scores, metadata and overwrite protection
 - [test_wormhole_reconstruction.py](tests/test_wormhole_reconstruction.py) — MERA reconstruction
@@ -380,16 +383,17 @@ For model formats use the [weights guide](weights/README.md).
 - [b4c_sieve_checks.py](weights/pipeline/04_inference/b4c_sieve_checks.py) — Sieve controls
 - [b5_coupled_modes.py](weights/pipeline/04_inference/b5_coupled_modes.py) — Coupled modes
 - [b6_si_source.py](weights/pipeline/04_inference/b6_si_source.py) — Exact source probe
+- [_phase_probe.py](weights/pipeline/04_inference/_phase_probe.py) — Local inputs, thin SVD frames, normalization and stage traversal for B7 and B8
 - [b7_complex_fold.py](weights/pipeline/04_inference/b7_complex_fold.py) — Complex fold
 - [b7_purify.py](weights/pipeline/04_inference/b7_purify.py) — Factorial controls
 - [b7_refcheck.py](weights/pipeline/04_inference/b7_refcheck.py) — Reference comparison
-- [b8_frame.py](weights/pipeline/04_inference/b8_frame.py) — Framed control
-- [b8_freshness.py](weights/pipeline/04_inference/b8_freshness.py) — Freshness stages
-- [b8_freshness2.py](weights/pipeline/04_inference/b8_freshness2.py) — Oracle rerun
-- [b8_freshness3.py](weights/pipeline/04_inference/b8_freshness3.py) — Gauge alignment
-- [b8_freshness4.py](weights/pipeline/04_inference/b8_freshness4.py) — Corrected random-phase control
-- [b8_transport.py](weights/pipeline/04_inference/b8_transport.py) — Wilson transport
-- [b8min_transport.py](weights/pipeline/04_inference/b8min_transport.py) — SU(2) transport
+- [b8_frame.py](weights/pipeline/04_inference/b8_frame.py) — Real-only framed replacement and real suffix control
+- [b8_freshness.py](weights/pipeline/04_inference/b8_freshness.py) — Shared freshness comparisons and original independent trajectories
+- [b8_freshness2.py](weights/pipeline/04_inference/b8_freshness2.py) — Oracle identity and real suffix checks
+- [b8_freshness3.py](weights/pipeline/04_inference/b8_freshness3.py) — Same-token gauge identity and historical suffix diagnostic
+- [b8_freshness4.py](weights/pipeline/04_inference/b8_freshness4.py) — Local gauge comparison with cyclic donors and uniform random phases
+- [b8_transport.py](weights/pipeline/04_inference/b8_transport.py) — Historical additive transport and shared exact prefix
+- [b8min_transport.py](weights/pipeline/04_inference/b8min_transport.py) — SU(2) coupling with student amplitudes and preserved complement
 - [eval_corrected.py](weights/pipeline/04_inference/eval_corrected.py) — Corrected evaluation
 - [moe1_geometry.py](weights/pipeline/04_inference/moe1_geometry.py) — Expert geometry
 - [moe2_anomaly_audit.py](weights/pipeline/04_inference/moe2_anomaly_audit.py) — Layer-zero anomaly

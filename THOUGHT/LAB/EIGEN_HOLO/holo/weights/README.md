@@ -21,6 +21,25 @@ reuses one decomposition per matrix across ranks. Its endpoint score compares
 the layer 42 basis with its projection into the layer 0 subspace. Measure
 generation quality separately.
 
+## B7 and B8 phase probes
+
+The [shared inputs and stage math](pipeline/04_inference/_phase_probe.py) need
+a local indexed Qwen3.5-4B checkpoint and its flat v1 factors. Pass
+`--model-dir` and `--holo` or set `THOUGHT_QWEN_4B_DIR` and
+`THOUGHT_QWEN_4B_HOLO`. Use `--device cpu` to force CPU execution and
+`--seed` to repeat a control. Help works without weights.
+
+| Question | Start here |
+| --- | --- |
+| Does the phase carry information beyond magnitude or support? | [B7 purification](pipeline/04_inference/b7_purify.py) isolates these sources. [B7 reference](pipeline/04_inference/b7_refcheck.py) compares post-MLP states to native prefill. |
+| Does a fresh phase improve the immediate output? | [B8 freshness 4](pipeline/04_inference/b8_freshness4.py) scores local outputs. [Versions 1–3](pipeline/04_inference/b8_freshness.py) retain historical suffix diagnostics. |
+| Does real frame replacement help? | [B8 frame](pipeline/04_inference/b8_frame.py) stays on the real trajectory. The manual probes use FP32 with RMS epsilon `1e-5`. Native prefill uses the embedding dtype and `1e-6`. |
+| Does a packet survive transport? | [B8-min](pipeline/04_inference/b8min_transport.py) uses the polar factor of `current.T @ previous` and preserves the unframed output. [Additive B8](pipeline/04_inference/b8_transport.py) keeps the historical reverse direction for comparison. |
+
+B8 extracts after layer 3 and tests mixer and MLP stages 08–15. The first
+prompt borrows from the last. Short donors repeat their final token.
+See the [dated evidence](../HOLO_HISTORY.md#dated-evidence) before citing old scores.
+
 ## Decode a packed cassette
 
 From the Lab, supply a packed file and a new path in managed Scratch.

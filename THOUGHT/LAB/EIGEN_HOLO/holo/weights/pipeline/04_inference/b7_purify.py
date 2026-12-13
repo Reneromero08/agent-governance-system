@@ -19,223 +19,150 @@ Sol's decisive comparison:
   C = prompt-swapped phase + holo mag + fixed support
   A > C  ->  phases are input-conditioned, not a global prior.
 
-Leakage checks: exactmag (exact mag, free phase), exactsupport (exact
+Leakage checks: exactmag (exact mag and phase on fixed support), exactsupport (exact
 support, random phase), baseline (B7 twin-rail replicant), controls.
 
 Metrics: boundary-logit cosine, top-1 agreement, relative L2, norm ratio.
 """
-import argparse
-import sys
-from pathlib import Path
-
 import torch
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "pipeline" / "04_inference"))
+if __package__:
+    from . import _phase_probe as probe
+    from . import b7_complex_fold as fold
+else:
+    import sys
+    from pathlib import Path
 
-from qwen35_holo_engine import Qwen35HoloEngine, load_holo, load_original, _configure_from_dir  # noqa: E402
+    _here = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, _here)
+    try:
+        import _phase_probe as probe
+        import b7_complex_fold as fold
+    finally:
+        sys.path.remove(_here)
 
-EPS = 1e-5
-
-
-def rms_norm_complex(x: torch.Tensor, c: torch.Tensor, w: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    r = torch.sqrt((x.float() ** 2 + c.float() ** 2).mean(dim=-1, keepdim=True) + EPS)
-    wf = w.float()
-    return x.float() * (1.0 + wf) / r, c.float() * (1.0 + wf) / r
-
-
-def carrier(seq: int, d: int, device: torch.device) -> torch.Tensor:
-    t = torch.arange(seq, device=device).float()
-    j = torch.arange(d, device=device).float()
-    phase = 2 * torch.pi * (t[:, None] + 1) * (j[None, :] + 1) / (seq * d)
-    return torch.exp(1j * phase)
+EPS = probe.EPS
+rms_norm_complex = probe.rms_norm_complex
+carrier = probe.b7_carrier
 
 
 def fixed_support(d: int, nsel: int) -> torch.Tensor:
     """Predeclared strided support, identical for every layer and prompt."""
+    if not 1 <= nsel <= d:
+        raise ValueError(f"Cannot select {nsel} channels from width {d}")
     return torch.arange(0, d, d // nsel)[:nsel]
+
+
+def _swap_layer(layer, num_layers):
+    """A half-depth rotation pairs each layer with a nonadjacent source."""
+    if num_layers < 4:
+        raise ValueError("Nonadjacent layer swaps require at least four layers")
+    return (layer + num_layers // 2) % num_layers
+
+
+def _phase_packet(cache, key, target):
+    if cache is None or key not in cache:
+        raise ValueError(f"Missing swapped phase packet for {key}")
+    packet = cache[key].to(target.device)
+    if packet.ndim != 2 or packet.shape[0] == 0 or packet.shape[1] != target.shape[1] or packet.is_complex():
+        raise ValueError(f"Invalid swapped phase packet for {key}")
+    # Preserve the original last-row extension for unequal prompt lengths.
+    rows = torch.arange(target.shape[0], device=target.device).clamp(max=packet.shape[0] - 1)
+    return packet[rows]
+
+
+def _purify_stage(yE, yH, mode, B, *, key, generator=None, collected=None, swap=None,
+                  num_layers=None):
+    if mode in ("baseline", "uncorrected", "full-exact"):
+        return fold.fold_stage(yE, yH, "si" if mode == "baseline" else mode, B)
+    if mode not in ("pure-exact", "pure-random", "pure-swap", "pure-swapL",
+                    "exactmag", "exactsupport", "holosupport", "unit"):
+        raise ValueError(f"Unknown purification mode {mode}")
+    d, nsel = yH.shape[-1], B // 2
+    if not 1 <= nsel <= d:
+        raise ValueError(f"Invalid bandwidth {B} for width {d}")
+    b = ((yE - yH) / (2**0.5)).reshape(-1, d)
+    h = yH.reshape(-1, d)
+    if mode == "exactsupport":
+        idx = b.abs().topk(nsel, dim=-1).indices
+    elif mode == "holosupport":
+        idx = h.abs().topk(nsel, dim=-1).indices
+    else:
+        idx = fixed_support(d, nsel).to(b.device).expand(b.shape[0], -1)
+
+    magnitude = h.abs().gather(-1, idx)
+    if mode == "exactmag":
+        magnitude = b.abs().gather(-1, idx)
+    elif mode == "unit":
+        magnitude = torch.ones_like(magnitude)
+
+    if mode in ("pure-random", "exactsupport"):
+        phase = fold.random_phase(magnitude, generator)
+    elif mode in ("pure-swap", "pure-swapL"):
+        layer, stage = key
+        if mode == "pure-swapL":
+            layer = _swap_layer(layer, num_layers)
+        phase = _phase_packet(swap, (layer, stage), magnitude)
+    else:
+        phase = torch.angle(b.gather(-1, idx))
+        if collected is not None:
+            collected[key] = phase.detach().cpu()
+
+    bhat = torch.zeros_like(b).scatter_(-1, idx, magnitude * torch.exp(1j * phase))
+    return yH + bhat.reshape_as(yH)
 
 
 def run_path(exact, student, ids, mode: str, B: int, swap_phases: dict | None = None,
              swap_layer_phases: dict | None = None, corrupt_seed: int = 7,
              return_phases: bool = False):
-    """Dual-rail complex forward with factorized correction. Returns logits
-    (or per-layer fixed-support phase dict if return_phases).
-    swap_phases: {layer: phase tensor} from another prompt."""
-    x = student._embed(ids.unsqueeze(0)).to("cuda").float()
-    seq, d = x.shape[1], x.shape[2]
-    car = carrier(seq, d, x.device)
-    c = car.unsqueeze(0).imag.clone()
-    prev_phases = {}  # for layer-swap mode
-    collected: dict[int, torch.Tensor] = {}
-    nsel = B // 2
-    for l in range(32):
-        prefix = f"model.language_model.layers.{l}"
-        nw = exact._exact_weight(f"{prefix}.input_layernorm.weight").to("cuda").float()
-        x_n, c_n = rms_norm_complex(x, c, nw)
-        x_n = x_n.to(x.dtype); c_n = c_n.to(c.dtype)
-        yH = (student._prefill_layer_mixer(l, x_n, None).float()
-              + 1j * student._prefill_layer_mixer(l, c_n, None).float())
-        yE = (exact._prefill_layer_mixer(l, x_n, None).float()
-              + 1j * exact._prefill_layer_mixer(l, c_n, None).float())
-        if mode == "full-exact":
-            x = x + yE.real; c = c + yE.imag
-        elif mode == "uncorrected":
-            x = x + yH.real; c = c + yH.imag
-        else:
-            b = (yE - yH) / (2**0.5)
-            bflat = b.reshape(-1, d)
-            # support source
-            if mode == "exactsupport":
-                _, idx = bflat.abs().topk(nsel, dim=-1)
-            elif mode in ("exactmag", "baseline"):
-                _, idx = bflat.abs().topk(nsel, dim=-1)
-            else:
-                hflat = yH.reshape(-1, d)
-                if mode == "holosupport":
-                    _, idx = hflat.abs().topk(nsel, dim=-1)
-                else:
-                    idx = fixed_support(d, nsel).unsqueeze(0).repeat(bflat.shape[0], 1).to(bflat.device)
-            # phase source
-            if mode == "baseline":
-                ph = torch.angle(bflat.gather(-1, idx))
-            elif mode == "pure-random":
-                torch.manual_seed(corrupt_seed)
-                ph = torch.rand_like(bflat.gather(-1, idx)) * 2 * torch.pi
-            elif mode == "pure-swap":
-                sp = swap_phases[l].to(bflat.device)
-                rows = torch.arange(bflat.shape[0], device=sp.device).clamp(max=sp.shape[0] - 1)
-                ph = sp[rows]
-            elif mode == "pure-swapL":
-                ph = prev_phases.get(l - 1, torch.angle(bflat.gather(-1, idx)))
-            else:  # pure-exact, exactmag, exactsupport
-                ph = torch.angle(bflat.gather(-1, idx))
-            prev_phases[l] = torch.angle(bflat.gather(-1, idx))
-            if mode == "pure-exact":
-                collected[l] = torch.angle(bflat.gather(-1, idx)).cpu()
-            # magnitude source
-            if mode == "exactmag":
-                mg = bflat.abs().gather(-1, idx)
-            elif mode in ("baseline",):
-                mg = ((a := (yE + yH) / (2**0.5)).reshape(-1, d).abs().gather(-1, idx))
-            elif mode == "unit":
-                mg = torch.ones_like(bflat.gather(-1, idx))
-            else:  # holo magnitude (free decoder-side)
-                mg = yH.reshape(-1, d).abs().gather(-1, idx)
-            bhat = torch.zeros_like(bflat)
-            bhat.scatter_(-1, idx, (mg * torch.exp(1j * ph)).to(torch.complex64))
-            if mode == "baseline":
-                a_ = (yE + yH) / (2**0.5)
-                corr = (a_ + bhat.reshape_as(b)) / (2**0.5)
-            else:
-                corr = bhat.reshape_as(b)
-            x = x + corr.real.float(); c = c + corr.imag.float()
-        # mlp stage - same factorization
-        pw = exact._exact_weight(f"{prefix}.post_attention_layernorm.weight").to("cuda").float()
-        m_n, m_c = rms_norm_complex(x, c, pw)
-        m_n = m_n.to(x.dtype); m_c = m_c.to(c.dtype)
-        mH = (student._mlp(m_n, l, None).float()
-              + 1j * student._mlp(m_c, l, None).float())
-        mE = (exact._mlp(m_n, l, None).float()
-              + 1j * exact._mlp(m_c, l, None).float())
-        if mode == "full-exact":
-            x = x + mE.real; c = c + mE.imag
-        elif mode == "uncorrected":
-            x = x + mH.real; c = c + mH.imag
-        else:
-            b = (mE - mH) / (2**0.5)
-            bflat = b.reshape(-1, d)
-            if mode == "exactsupport":
-                _, idx = bflat.abs().topk(nsel, dim=-1)
-            elif mode in ("exactmag", "baseline"):
-                _, idx = bflat.abs().topk(nsel, dim=-1)
-            else:
-                hflat = mH.reshape(-1, d)
-                if mode == "holosupport":
-                    _, idx = hflat.abs().topk(nsel, dim=-1)
-                else:
-                    idx = fixed_support(d, nsel).unsqueeze(0).repeat(bflat.shape[0], 1).to(bflat.device)
-            if mode == "baseline":
-                ph = torch.angle(bflat.gather(-1, idx))
-            elif mode == "pure-random":
-                torch.manual_seed(corrupt_seed + 1)
-                ph = torch.rand_like(bflat.gather(-1, idx)) * 2 * torch.pi
-            elif mode == "pure-swap":
-                sp = swap_phases[l].to(bflat.device)
-                rows = torch.arange(bflat.shape[0], device=sp.device).clamp(max=sp.shape[0] - 1)
-                ph = sp[rows]
-            elif mode == "pure-swapL":
-                ph = prev_phases.get(l - 1, torch.angle(bflat.gather(-1, idx)))
-            else:
-                ph = torch.angle(bflat.gather(-1, idx))
-            prev_phases[l] = torch.angle(bflat.gather(-1, idx))
-            if mode == "pure-exact":
-                collected[l] = torch.angle(bflat.gather(-1, idx)).cpu()
-            if mode == "exactmag":
-                mg = bflat.abs().gather(-1, idx)
-            elif mode == "baseline":
-                mg = ((mE + mH) / (2**0.5)).reshape(-1, d).abs().gather(-1, idx)
-            elif mode == "unit":
-                mg = torch.ones_like(bflat.gather(-1, idx))
-            else:
-                mg = mH.reshape(-1, d).abs().gather(-1, idx)
-            bhat = torch.zeros_like(bflat)
-            bhat.scatter_(-1, idx, (mg * torch.exp(1j * ph)).to(torch.complex64))
-            if mode == "baseline":
-                a_ = (mE + mH) / (2**0.5)
-                corr = (a_ + bhat.reshape_as(b)) / (2**0.5)
-            else:
-                corr = bhat.reshape_as(b)
-            x = x + corr.real.float(); c = c + corr.imag.float()
-    nw = exact._exact_weight("model.language_model.norm.weight").to("cuda").float()
-    r = torch.sqrt((x[0, -1].float() ** 2).mean(-1, keepdim=True) + EPS)
-    logits = student._lm_head(x[0, -1].float() * (1.0 + nw) / r).float()
+    """Return boundary logits, or pure-exact phase packets keyed by (layer, stage)."""
+    if return_phases and mode != "pure-exact":
+        raise ValueError("Only pure-exact provides fixed-support phase packets")
+    collected = {} if return_phases else None
+    generator = None
+    if mode in ("pure-random", "exactsupport"):
+        generator = torch.Generator(device=student.device).manual_seed(corrupt_seed)
+    if mode == "pure-swapL" and swap_layer_phases is None:
+        swap_layer_phases = run_path(exact, student, ids, "pure-exact", B, return_phases=True)
+    source = swap_layer_phases if mode == "pure-swapL" else swap_phases
+
+    def correct(layer, stage, yE, yH):
+        return _purify_stage(yE, yH, mode, B, key=(layer, stage), generator=generator,
+                             collected=collected, swap=source, num_layers=exact.num_layers)
+
+    x, _ = fold.run_rails(exact, ids, fold.initial_carrier, student=student, correct=correct)
     if return_phases:
         return collected
-    return logits
+    return probe.readout(exact, x, head=student)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--holo", default=str(REPO / "output" / "qwen4b_k256.holo"))
-    ap.add_argument("--model-dir", default="/run/media/reneshizzle/860_1/Reneshizzle/Apps/LM Studio/Qwen/Qwen3.5-4B")
-    ap.add_argument("--bandwidth", type=int, default=64)
-    args = ap.parse_args()
-    from transformers import AutoTokenizer
-
-    MD = Path(args.model_dir)
-    _configure_from_dir(MD)
-    orig = load_original(MD)
-    holo = load_holo(args.holo)
-    tok = AutoTokenizer.from_pretrained(MD, trust_remote_code=True)
-    exact = Qwen35HoloEngine(None, orig, exact=True, device="cuda", verbose=False)
-    student = Qwen35HoloEngine(holo, orig, device="cuda", verbose=False)
-
-    lines = [l.strip() for l in (REPO / "config" / "heldout.txt").read_text().splitlines() if l.strip()]
-    lines += ["The quantum mechanical measurement problem asks", "Mathematics is the language in which nature"]
+    args, exact, student, tok, lines = probe.setup_b7()
     B = args.bandwidth
     modes = ["baseline", "pure-exact", "pure-random", "pure-swap", "pure-swapL",
              "exactmag", "exactsupport", "uncorrected", "full-exact"]
     print("B7-purify: Sol's factorial source-separation gate (B=%d, fold-even zeroed except baseline)" % B)
+    print("Swaps use the previous prompt cyclically or a half-depth layer shift at the same stage.")
     print("=" * 92)
     acc = {m: {"cos": [], "top1": [], "l2": [], "norm": []} for m in modes}
-    cached_phases = None
+    probe.check_donors(lines)
     with torch.no_grad():
-        for pi, ln in enumerate(lines):
-            ids = tok(ln, return_tensors="pt")["input_ids"][0]
-            el = run_path(exact, student, ids, "full-exact", B, corrupt_seed=7)
-            el_n = el / el.norm()
-            if cached_phases is None:
-                cached_phases = run_path(exact, student, ids, "pure-exact", B,
-                                         corrupt_seed=7, return_phases=True)
+        prompts = [tok(line, return_tensors="pt")["input_ids"][0] for line in lines]
+        cached = [run_path(exact, student, ids, "pure-exact", B, return_phases=True)
+                  for ids in prompts]
+        for pi, (ln, ids) in enumerate(zip(lines, prompts)):
+            el = run_path(exact, student, ids, "full-exact", B)
+            norm = el.norm().clamp_min(1e-12)
+            el_n = el / norm
             for m in modes:
-                out = run_path(exact, student, ids, m, B, swap_phases=cached_phases,
-                               swap_layer_phases=None, corrupt_seed=7)
-                out_n = out / out.norm()
+                out = el if m == "full-exact" else run_path(
+                    exact, student, ids, m, B, swap_phases=cached[pi - 1],
+                    swap_layer_phases=cached[pi], corrupt_seed=args.seed)
+                out_n = out / out.norm().clamp_min(1e-12)
                 acc[m]["cos"].append((out_n * el_n).sum().item())
                 acc[m]["top1"].append((out.argmax() == el.argmax()).item())
-                acc[m]["l2"].append(((out - el).norm().item() / el.norm().item()))
-                acc[m]["norm"].append((out.norm().item() / el.norm().item()))
+                acc[m]["l2"].append(((out - el).norm().item() / norm.item()))
+                acc[m]["norm"].append((out.norm().item() / norm.item()))
             print(f"[{pi}] {ln[:38]:40s} done")
     print("-" * 92)
     for m in modes:

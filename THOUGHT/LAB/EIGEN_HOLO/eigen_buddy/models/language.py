@@ -19,6 +19,11 @@ Steps:
   --gate   : Enable phase coherence gate during training (Step 3)
 """
 from pathlib import Path
+import sys
+
+# A direct script launch puts models/math.py ahead of the standard library.
+if not __package__ and sys.path and Path(sys.path[0]).resolve() == Path(__file__).resolve().parent:
+    sys.path[0] = str(Path(__file__).resolve().parents[1])
 
 _LAB = Path(__file__).resolve().parents[3]
 
@@ -27,8 +32,19 @@ import torch.nn as nn
 import torch.nn.functional as F
 import math
 import random
-import sys
 from collections import Counter
+
+if __package__ and "." in __package__:
+    from ..core.attention import _CausalComplexAttention
+    from ..core.curvature import CurvatureModulator
+    from ..core.phase import PhaseAccumulator
+else:
+    _BUDDY = Path(__file__).resolve().parents[1]
+    if str(_BUDDY) not in sys.path:
+        sys.path.insert(0, str(_BUDDY))
+    from core.attention import _CausalComplexAttention
+    from core.curvature import CurvatureModulator
+    from core.phase import PhaseAccumulator
 
 if __name__ == "__main__":
     torch.manual_seed(42)
@@ -38,7 +54,7 @@ if __name__ == "__main__":
 # Layer Components
 # ============================================================================
 
-class MultiHeadComplexAttention(nn.Module):
+class MultiHeadComplexAttention(_CausalComplexAttention):
     """Semiotic gravity attention. Two merge modes + geometric init.
 
     Classical (merge='concat'): concatenate heads + linear projection.
@@ -50,43 +66,14 @@ class MultiHeadComplexAttention(nn.Module):
     Geometric init beats random by +24.5% delta.
     """
     def __init__(self, d_model=16, n_heads=4, merge='concat', geo_init=True):
-        super().__init__()
-        assert d_model % n_heads == 0
-        self.H = n_heads
-        self.dh = d_model // n_heads
-        hd = d_model
-        self.merge_mode = merge
-
-        self.qr = nn.Linear(d_model, hd, bias=False)
-        self.qi = nn.Linear(d_model, hd, bias=False)
-        self.kr = nn.Linear(d_model, hd, bias=False)
-        self.ki = nn.Linear(d_model, hd, bias=False)
-        self.vr = nn.Linear(d_model, hd, bias=False)
-        self.vi = nn.Linear(d_model, hd, bias=False)
-
+        super().__init__(d_model, n_heads, merge)
         if merge == 'born':
-            self.align_r = nn.Parameter(torch.randn(self.dh, d_model) * 0.02)
-            self.align_i = nn.Parameter(torch.randn(self.dh, d_model) * 0.02)
             phi = (1.0 + math.sqrt(5.0)) / 2.0
             self.head_phase = nn.Parameter(
                 (torch.arange(n_heads, dtype=torch.float32) * phi * 2.0 * math.pi) % (2.0 * math.pi))
             self.track_c = False
             self.use_temperature = False
-        else:
-            self.or_ = nn.Linear(hd, d_model, bias=False)
-            self.oi = nn.Linear(hd, d_model, bias=False)
-
-        self.scale = 1.0 / math.sqrt(self.dh)
-
-        # Q56 Attack 6: geometric head alignment (superradiance dipole coupling)
-        if geo_init and merge == 'concat':
-            self._geometric_init()
-        else:
-            init_w = [self.qr, self.qi, self.kr, self.ki, self.vr, self.vi]
-            if merge == 'concat':
-                init_w += [self.or_, self.oi]
-            for w in init_w:
-                nn.init.normal_(w.weight, std=0.02)
+        self._init_projections(geo_init)
 
     def _geometric_init(self):
         """Q56 Discovery 8: biological spiral (2pi/H) beats Fibonacci.
@@ -124,107 +111,6 @@ class MultiHeadComplexAttention(nn.Module):
 
         nn.init.normal_(self.or_.weight, std=0.02)
         nn.init.normal_(self.oi.weight, std=0.02)
-
-    def forward(self, x):
-        B, S, D = x.shape
-
-        # Complex linear projections -> (B, S, H*dh)
-        qr = self.qr(x.real) - self.qi(x.imag)
-        qi = self.qr(x.imag) + self.qi(x.real)
-        kr = self.kr(x.real) - self.ki(x.imag)
-        ki = self.kr(x.imag) + self.ki(x.real)
-        vr = self.vr(x.real) - self.vi(x.imag)
-        vi = self.vr(x.imag) + self.vi(x.real)
-
-        # Reshape to (B, H, S, dh) for per-head attention over sequence positions
-        qr = qr.view(B, S, self.H, self.dh).transpose(1, 2)
-        qi = qi.view(B, S, self.H, self.dh).transpose(1, 2)
-        kr = kr.view(B, S, self.H, self.dh).transpose(1, 2)
-        ki = ki.view(B, S, self.H, self.dh).transpose(1, 2)
-        vr = vr.view(B, S, self.H, self.dh).transpose(1, 2)
-        vi = vi.view(B, S, self.H, self.dh).transpose(1, 2)
-
-        # Hermitian scores: (B, H, S, dh) @ (B, H, dh, S) -> (B, H, S, S)
-        sr = (qr @ kr.transpose(-2, -1) + qi @ ki.transpose(-2, -1)) * self.scale
-        si = (qi @ kr.transpose(-2, -1) - qr @ ki.transpose(-2, -1)) * self.scale
-
-        # Causal mask
-        mask = torch.triu(torch.ones(S, S, device=x.device), diagonal=1).bool()
-        sr = sr.masked_fill(mask, float('-inf'))
-        si = si.masked_fill(mask, 0.0)
-
-        attn = F.softmax(sr, dim=-1)
-        out_r = attn @ vr
-        out_i = attn @ vi
-
-        if self.merge_mode == 'born':
-            # Q56 Born rule: coherent head sum + alignment projection
-            psi_r = out_r.sum(dim=1) / math.sqrt(self.H)
-            psi_i = out_i.sum(dim=1) / math.sqrt(self.H)
-            or_ = psi_r @ self.align_r + psi_i @ self.align_i
-            oi_ = psi_r @ self.align_i - psi_i @ self.align_r
-        else:
-            # Classical: concatenate heads + linear projection
-            out_r = out_r.transpose(1, 2).contiguous().view(B, S, -1)
-            out_i = out_i.transpose(1, 2).contiguous().view(B, S, -1)
-            or_ = self.or_(out_r) - self.oi(out_i)
-            oi_ = self.or_(out_i) + self.oi(out_r)
-
-        return torch.complex(or_, oi_), si
-
-
-class CurvatureModulator(nn.Module):
-    """d^2theta/ds^2 semantic boundary detection — ported from curvature.py.
-
-    Phase curvature = second derivative of phase along the sequence.
-    High curvature = semantic boundary = meaning change.
-    Amplifies the representation at boundaries so information survives crossing.
-
-    Original curvature.py operations:
-      ratio = z_{i+1} / z_i          — first derivative dtheta/ds
-      d2theta = dtheta_{i+1} - dtheta_i  — second derivative = CURVATURE
-      Modulation = weight * |d2theta| * unit(z)  — amplify at boundaries
-    """
-    def __init__(self, d):
-        super().__init__()
-        self.weight = nn.Parameter(torch.tensor(0.3))
-
-    def forward(self, z, si):
-        B, S, D = z.shape
-
-        # Phase derivative along sequence: ratio of adjacent complex vectors
-        # z_{i+1} / z_i = |z_{i+1}|/|z_i| * e^{i(theta_{i+1} - theta_i)}
-        ratio = z[:, 1:] / (z[:, :-1] + 1e-8)  # (B, S-1, D)
-        dtheta = torch.angle(ratio)  # (B, S-1, D) — first derivative
-
-        # Second derivative: curvature = d^2theta/ds^2
-        d2theta = dtheta[:, 1:] - dtheta[:, :-1]  # (B, S-2, D)
-        curv = d2theta.abs()  # (B, S-2, D) — curvature magnitude
-
-        # Pad to full sequence length (zero curvature at boundaries)
-        curv_full = F.pad(curv, (0, 0, 1, 1))  # (B, S, D)
-
-        # Amplify representation at semantic boundaries
-        # Unit complex direction preserves phase while curvature scales magnitude
-        z_dir = z / (z.abs() + 1e-8)
-        z = z + self.weight * curv_full * z_dir
-
-        return z
-
-
-class PhaseAccumulator(nn.Module):
-    """Layer-wise learned phase shift. Traverses geodesics in meaning-space.
-
-    Initialized to 0.1 to avoid dead gradient (cos'(0) = 0).
-    """
-    def __init__(self, d):
-        super().__init__()
-        self.ang = nn.Parameter(torch.ones(d) * 0.1)
-
-    def forward(self, z):
-        c, s = torch.cos(self.ang), torch.sin(self.ang)
-        return torch.complex(z.real * c - z.imag * s,
-                            z.real * s + z.imag * c)
 
 
 # ============================================================================

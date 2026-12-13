@@ -6,6 +6,20 @@ Multi-step computation without depth ceiling.
 """
 import torch, torch.nn as nn, torch.nn.functional as F, math
 
+if __package__:
+    from .attention import _hermitian_scores
+    from .phase import PhaseAccumulator
+else:
+    import sys
+    from pathlib import Path
+
+    _CORE = Path(__file__).resolve().parent
+    if str(_CORE) not in sys.path:
+        sys.path.insert(0, str(_CORE))
+    from attention import _hermitian_scores
+    from phase import PhaseAccumulator
+
+
 class CatalyticFeistel(nn.Module):
     """Feistel network over attention heads. Each round:
     L = L + f(R), swap. R = R + g(L), swap.
@@ -29,8 +43,7 @@ class CatalyticFeistel(nn.Module):
 
     def _attn(self,qr,qi,kr,ki,vr,vi):
         B,H,dh,S=qr.shape
-        sr=(qr@kr.transpose(-2,-1)+qi@ki.transpose(-2,-1))*self.scale
-        si=(qi@kr.transpose(-2,-1)-qr@ki.transpose(-2,-1))*self.scale
+        sr, si = _hermitian_scores(qr, qi, kr, ki, self.scale)
         attn=F.softmax(sr,dim=-1)
         return attn@vr,attn@vi,si
 
@@ -78,13 +91,6 @@ class CurvatureModulator(nn.Module):
         curv=F.pad(d2.abs(),(0,0,1,1)); z_dir=z/(z.abs()+1e-8)
         return z+self.weight*curv*z_dir
 
-class PhaseAccumulator(nn.Module):
-    def __init__(self,d):
-        super().__init__()
-        self.ang=nn.Parameter(torch.ones(d)*0.1)
-    def forward(self,z):
-        c,s=torch.cos(self.ang),torch.sin(self.ang)
-        return torch.complex(z.real*c-z.imag*s,z.real*s+z.imag*c)
 
 class CatalyticCore(nn.Module):
     """Phase-native engine. Every attention layer is a Feistel network.

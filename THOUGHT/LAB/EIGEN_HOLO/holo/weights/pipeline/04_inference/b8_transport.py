@@ -1,214 +1,193 @@
-"""B8: Sol's minimal covariant Wilson transport probe (fixed revision).
+"""B8 Wilson transport with the original polar(F_previous.T @ F_current) convention.
 
-Residual stream order: stage t = 2*l (mix) or 2*l+1 (mlp).
-Frames F[t] = top-k output-space frame (u[:, :k]) of the stage's output
-projection. Connection Q[t] = polar(F[t].T @ F[t+1]) for t+1 > t.
-Borrow through L0=3 (exact), extract packet at the LAST borrow stage
-(t0 = 2*L0+1 = L3mlp). Propagate 8 stages (L4mix .. L7mlp) with holo-only
-magnitudes, then continue layers 8-31 uncorrected holo to the real
-boundary. Packet never collapsed.
+Borrow exact outputs through L3mlp. Propagate the phase packet over L4mix
+through L7mlp, then continue with the student to the real readout.
 """
-import argparse
-import sys
-from pathlib import Path
-
 import torch
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "pipeline" / "04_inference"))
+if __package__:
+    from . import _phase_probe as probe
+else:
+    import sys
+    from pathlib import Path
 
-from qwen35_holo_engine import Qwen35HoloEngine, load_holo, load_original, _configure_from_dir  # noqa: E402
+    _here = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, _here)
+    try:
+        import _phase_probe as probe
+    finally:
+        sys.path.remove(_here)
 
-EPS = 1e-5
-L0 = 3
-PROP = 4
-T0 = 2 * L0 + 1          # extraction stage index (L3mlp)
-TMAX = 2 * (L0 + PROP)   # last propagation stage index (exclusive = 2*7+2)
+EPS = probe.EPS
+rms_norm_complex = probe.rms_norm_complex
+carrier = probe.carrier
+polar = probe.polar
+build_frames = probe.build_frames
+dual_rail_forward = probe.stage_forward
 
-
-def rms_norm_complex(x: torch.Tensor, c: torch.Tensor, w: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    r = torch.sqrt((x.float() ** 2 + c.float() ** 2).mean(dim=-1, keepdim=True) + EPS)
-    wf = w.float()
-    return x.float() * (1.0 + wf) / r, c.float() * (1.0 + wf) / r
-
-
-def carrier(seq: int, d: int, device: torch.device) -> torch.Tensor:
-    t = torch.arange(seq, device=device).float()
-    j = torch.arange(d, device=device).float()
-    return torch.exp(1j * 2 * torch.pi * (t[:, None] + 1) * (j[None, :] + 1) / (seq * d))
-
-
-def polar(Q: torch.Tensor) -> torch.Tensor:
-    a, _, b = torch.linalg.svd(Q)
-    return a @ b
+T0 = probe.EXTRACTION
+TMAX = probe.WINDOW.stop
+L0 = T0 // 2
+PROP = len(probe.WINDOW) // 2
+VARIANTS = ("correct", "deranged", "random", "identity", "haar", "direct", "carrier")
 
 
 def stage_io(l: int, t: int):
-    return ("mix" if t % 2 == 0 else "mlp")
+    return probe.STAGES[t % 2]
 
 
-def build_frames(orig, k: int, max_l: int) -> list:
-    """Flat frames over residual stages; F[t] = d x k output frame."""
-    frames = []
-    for l in range(max_l + 1):
-        for stage in ("mix", "mlp"):
-            if stage == "mix":
-                la = f"model.language_model.layers.{l}.linear_attn.out_proj.weight"
-                path = la if la in orig.weight_map else \
-                    f"model.language_model.layers.{l}.self_attn.o_proj.weight"
-            else:
-                path = f"model.language_model.layers.{l}.mlp.down_proj.weight"
-            w = orig.get(path).float()
-            u, _, _ = torch.linalg.svd(w, full_matrices=False)
-            frames.append(u[:, :k].contiguous())
-    return frames
+def _exact_step(exact, x, c, t):
+    layer = t // 2
+    y, _ = dual_rail_forward(exact, exact, x, c, layer, stage_io(layer, t), need_exact=False)
+    return x + y.real, c + y.imag
 
 
-def dual_rail_forward(exact, student, x, c, l, stage):
-    prefix = f"model.language_model.layers.{l}"
-    nw = exact._exact_weight(f"{prefix}.input_layernorm.weight").to("cuda").float()
-    pw = exact._exact_weight(f"{prefix}.post_attention_layernorm.weight").to("cuda").float()
-    norm_w = nw if stage == "mix" else pw
-    x_n, c_n = rms_norm_complex(x, c, norm_w)
-    x_n = x_n.to(x.dtype); c_n = c_n.to(c.dtype)
-    if stage == "mix":
-        yH = (student._prefill_layer_mixer(l, x_n, None).float()
-              + 1j * student._prefill_layer_mixer(l, c_n, None).float())
-        yE = (exact._prefill_layer_mixer(l, x_n, None).float()
-              + 1j * exact._prefill_layer_mixer(l, c_n, None).float())
-    else:
-        yH = (student._mlp(x_n, l, None).float()
-              + 1j * student._mlp(c_n, l, None).float())
-        yE = (exact._mlp(x_n, l, None).float()
-              + 1j * exact._mlp(c_n, l, None).float())
-    return yH, yE
+def _borrow(exact, ids, student=None, frame=None):
+    """Only the extraction stage needs a student output during the exact prefix."""
+    x = exact._embed(ids.unsqueeze(0)).to(exact.device).float()
+    c = carrier(*x.shape[1:], x.device).unsqueeze(0).imag
+    states, labels = [], []
+    raw = magnitude = None
+    for t in range(T0 + 1):
+        layer = t // 2
+        stage = stage_io(layer, t)
+        if t == T0 and student is not None:
+            y_h, y_e = dual_rail_forward(exact, student, x, c, layer, stage)
+            odd = (y_e - y_h) / (2**0.5)
+            projection = frame.to(x.device, torch.complex64).T
+            raw = projection @ odd[0].T
+            magnitude = (projection @ y_h[0].T).abs()
+            x, c = x + y_e.real, c + y_e.imag
+        else:
+            x, c = _exact_step(exact, x, c, t)
+        states.append(x[0, -1].clone())
+        labels.append(f"L{layer}{stage}")
+    return (x, c, raw, magnitude), states, labels
+
+
+def _reference(exact, front, states, labels):
+    x, c, _, _ = front
+    for t in range(T0 + 1, 2 * exact.num_layers):
+        x, c = _exact_step(exact, x, c, t)
+        if t < TMAX:
+            states.append(x[0, -1].clone())
+            labels.append(f"L{t // 2}{stage_io(t // 2, t)}")
+    return states, labels, probe.readout(exact, x)
 
 
 def exact_trajectory(exact, ids):
-    x = exact._embed(ids.unsqueeze(0)).to("cuda").float()
-    seq, d = x.shape[1], x.shape[2]
-    c = carrier(seq, d, x.device).unsqueeze(0).imag.clone()
-    states, labels = [], []
-    for l in range(32):
-        for stage in ("mix", "mlp"):
-            _, yE = dual_rail_forward(exact, exact, x, c, l, stage)
-            x = x + yE.real; c = c + yE.imag
-            if l < L0 + PROP:
-                states.append(x[0, -1].clone())
-                labels.append(f"L{l}{stage}")
-    nw = exact._exact_weight("model.language_model.norm.weight").to("cuda").float()
-    r = torch.sqrt((x[0, -1].float() ** 2).mean(-1, keepdim=True) + EPS)
-    logits = exact._lm_head(x[0, -1].float() * (1.0 + nw) / r).float()
-    return states, labels, logits
+    """Keep the first 16 stage states and read logits after the entire model."""
+    return _reference(exact, *_borrow(exact, ids))
 
 
-def run_probe(exact, student, ids, frames, k: int, variant: str, s0_from, seed: int):
-    x = student._embed(ids.unsqueeze(0)).to("cuda").float()
-    seq, d = x.shape[1], x.shape[2]
-    c = carrier(seq, d, x.device).unsqueeze(0).imag.clone()
-    s = None
-    s0 = None
+def _unit(packet):
+    return packet / packet.abs().clamp_min(torch.finfo(packet.real.dtype).tiny)
+
+
+def prompt_cases(exact, student, tok, lines, frames):
+    """Borrow once per prompt. Cache the last case to wrap the cyclic control."""
+    probe.check_donors(lines)
+
+    def prepare(line):
+        ids = tok(line, return_tensors="pt")["input_ids"][0]
+        front, states, labels = _borrow(exact, ids, student, frames[T0])
+        if not front[2].count_nonzero():
+            raise ValueError("No phase signal at extraction. Check layer 3 MLP factors.")
+        return ids, front, _reference(exact, front, states, labels)
+
+    last = prepare(lines[-1])
+    previous = _unit(last[1][2])
+    for i, line in enumerate(lines):
+        ids, front, reference = last if i == len(lines) - 1 else prepare(line)
+        yield ids, front, reference, previous
+        previous = _unit(front[2])
+
+
+def initial_packet(raw, variant, donor, generator):
+    k, seq = raw.shape
+    if variant == "direct":
+        packet = torch.zeros_like(raw)
+        packet[: k // 2] = raw[: k // 2]
+        return packet
+    if variant == "random":
+        phase = torch.rand(raw.shape, generator=generator, device=raw.device) * (2 * torch.pi)
+        return torch.exp(1j * phase)
+    if variant == "carrier":
+        return carrier(seq, k, raw.device).T
+    if variant == "deranged":
+        if donor is None:
+            raise ValueError("Deranged transport needs a packet from another prompt")
+        return probe.align_packet(donor.to(raw.device), seq)
+    if variant == "nopacket":
+        return torch.zeros_like(raw)
+    if variant in ("correct", "identity", "haar"):
+        return _unit(raw)
+    raise ValueError(f"Unknown packet variant {variant!r}")
+
+
+def connection(left, right, variant, generator, cached=None):
+    """The two experiments supply their frame pairs in opposite orders."""
+    k = left.shape[1]
+    if variant == "identity":
+        return torch.eye(k, device=left.device)
+    if variant == "haar":
+        g = torch.randn(k, k, device=left.device, generator=generator)
+        q, r = torch.linalg.qr(g)
+        # Correct the column signs so the corresponding triangular diagonal is positive.
+        return q * torch.where(r.diagonal() < 0, -1., 1.)
+    return cached if cached is not None else polar(left.T @ right)
+
+
+def run_probe(exact, student, ids, frames, k: int, variant: str, s0_from, seed: int, *,
+              front=None, connections=None):
+    if front is None:
+        front = _borrow(exact, ids, student, frames[T0])[0]
+    x, c, raw, _ = front
+    generator = torch.Generator(device=x.device).manual_seed(seed)
+    s0 = initial_packet(raw, variant, s0_from, generator)
+    s = s0
+    inverse = torch.eye(k, device=x.device, dtype=s.dtype)
     pkt_norms, inv_errs = [], []
-    for l in range(32):
-        for stage in ("mix", "mlp"):
-            t = 2 * l + (1 if stage == "mlp" else 0)
-            F = frames[t].to("cuda")
-            yH, yE = dual_rail_forward(exact, student, x, c, l, stage)
-            if t <= T0:
-                x = x + yE.real; c = c + yE.imag
-                if t == T0:
-                    b = (yE - yH) / (2**0.5)
-                    s_raw = F.T.to(torch.complex64) @ b.reshape(-1, d).T
-                    if variant == "correct":
-                        s = s_raw / s_raw.abs().clamp_min(EPS)
-                    elif variant == "direct":
-                        s = torch.zeros(k, seq, device=b.device, dtype=torch.complex64)
-                        s[: k // 2] = s_raw[: k // 2]
-                    elif variant == "random":
-                        g = torch.randn(k, seq, device=b.device)
-                        s = (g / g.abs().clamp_min(EPS)).to(torch.complex64)
-                    elif variant == "carrier":
-                        s = carrier(seq, k, b.device).T.clone()
-                    elif variant == "deranged":
-                        s = s0_from if s0_from is not None else carrier(seq, k, b.device).T.clone()
-                    elif variant in ("identity", "haar"):
-                        s = s_raw / s_raw.abs().clamp_min(EPS)
-                    s0 = s.clone()
-            elif t < TMAX and t > T0:
-                if s is not None:
-                    Q = polar(frames[t - 1].to("cuda").T @ frames[t].to("cuda"))
-                    if variant == "identity":
-                        Q = torch.eye(k, device=Q.device)
-                    elif variant == "haar":
-                        g = torch.randn(k, k, device=Q.device)
-                        qq, rr = torch.linalg.qr(g)
-                        Q = qq @ torch.diag(torch.sign(torch.diag(rr).clamp_min(1e-8)))
-                    s = Q.to(torch.complex64) @ s
-                    s_chk = s.clone()
-                    for tt in range(t, T0, -1):
-                        s_chk = polar(frames[tt - 1].to("cuda").T @ frames[tt].to("cuda")) \
-                            .T.to(torch.complex64) @ s_chk
-                    inv_errs.append((s_chk - s0).abs().max().item())
-                    pkt_norms.append(s.abs().mean().item())
-                    hflat = yH.reshape(-1, d)
-                    coeff = F.T.to(torch.complex64) @ hflat.T
-                    mags = coeff.abs()
-                    ph = s / s.abs().clamp_min(EPS)
-                    delta = F.to(torch.complex64) @ (mags * ph)
-                    yH = yH + delta.T.reshape(-1, d).reshape_as(yH)
-                x = x + yH.real; c = c + yH.imag
-            else:
-                x = x + yH.real; c = c + yH.imag
-    nw = exact._exact_weight("model.language_model.norm.weight").to("cuda").float()
-    r = torch.sqrt((x[0, -1].float() ** 2).mean(-1, keepdim=True) + EPS)
-    logits = student._lm_head(x[0, -1].float() * (1.0 + nw) / r).float()
-    return logits, pkt_norms, inv_errs, s0
+    for t in range(T0 + 1, 2 * student.num_layers):
+        layer = t // 2
+        y_h, _ = dual_rail_forward(exact, student, x, c, layer, stage_io(layer, t), need_exact=False)
+        if t < TMAX:
+            frame = frames[t].to(x.device)
+            previous = frames[t - 1].to(x.device)
+            cached = connections[t] if connections is not None else None
+            q = connection(previous, frame, variant, generator, cached).to(s.dtype)
+            s = q @ s
+            # Invert the realized connection, including the identity and Haar controls.
+            inverse = inverse @ q.T
+            inv_errs.append((inverse @ s - s0).abs().max().item())
+            pkt_norms.append(s.abs().mean().item())
+            frame = frame.to(s.dtype)
+            mags = (frame.T @ y_h[0].T).abs()
+            y_h = y_h + (frame @ (mags * _unit(s))).T.unsqueeze(0)
+        x, c = x + y_h.real, c + y_h.imag
+    return probe.readout(exact, x), pkt_norms, inv_errs, s0
 
 
+@torch.no_grad()
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--holo", default=str(REPO / "output" / "qwen4b_k256.holo"))
-    ap.add_argument("--model-dir", default="/run/media/reneshizzle/860_1/Reneshizzle/Apps/LM Studio/Qwen/Qwen3.5-4B")
-    ap.add_argument("--k", type=int, default=32)
-    ap.add_argument("--prompts", type=int, default=8)
-    args = ap.parse_args()
-    from transformers import AutoTokenizer
-
-    MD = Path(args.model_dir)
-    _configure_from_dir(MD)
-    orig = load_original(MD)
-    holo = load_holo(args.holo)
-    tok = AutoTokenizer.from_pretrained(MD, trust_remote_code=True)
-    exact = Qwen35HoloEngine(None, orig, exact=True, device="cuda", verbose=False)
-    student = Qwen35HoloEngine(holo, orig, device="cuda", verbose=False)
-
-    lines = [l.strip() for l in (REPO / "config" / "corpus.txt").read_text().splitlines() if l.strip()]
-    lines = lines[: args.prompts]
-    k = args.k
-    frames = build_frames(orig, k, 31)
-    variants = ["correct", "deranged", "random", "identity", "haar", "direct", "carrier"]
-    print(f"B8: minimal covariant transport probe - k={k}, L0={L0}, {TMAX-T0-1} transport stages, {len(lines)} prompts")
+    args, exact, student, tok, lines, frames = probe.setup_b8(8)
+    frames = [f.to(exact.device) for f in frames]
+    connections = {t: polar(frames[t - 1].T @ frames[t]) for t in probe.WINDOW}
+    print(f"B8: historical additive transport (previous.T @ current) - k={args.k}, L0={L0}, {TMAX-T0-1} transport stages, {len(lines)} prompts")
     print("=" * 92)
-    acc = {v: {"cos": [], "top1": [], "norm": [], "inv": []} for v in variants}
-    prev_s0 = None
-    with torch.no_grad():
-        for pi, ln in enumerate(lines):
-            ids = tok(ln, return_tensors="pt")["input_ids"][0]
-            states, labels, el = exact_trajectory(exact, ids)
-            el_n = el / el.norm()
-            for v in variants:
-                s0_use = prev_s0 if v == "deranged" else None
-                out, pn, inv, s0 = run_probe(exact, student, ids, frames, k, v, s0_use, seed=11 + pi)
-                if v == "correct":
-                    prev_s0 = s0
-                out_n = out / out.norm()
-                acc[v]["cos"].append((out_n * el_n).sum().item())
-                acc[v]["top1"].append((out.argmax() == el.argmax()).item())
-                acc[v]["norm"].append(out.norm().item() / el.norm().item())
-                acc[v]["inv"].append(inv[-1] if inv else -1.0)
-            print(f"[{pi}] {ln[:34]:36s} done", flush=True)
+    acc = {v: {"cos": [], "top1": [], "norm": [], "inv": []} for v in VARIANTS}
+    for pi, (ids, front, reference, donor) in enumerate(prompt_cases(exact, student, tok, lines, frames)):
+        el = reference[2]
+        for v in VARIANTS:
+            out, _, inv, _ = run_probe(exact, student, ids, frames, args.k, v, donor,
+                                       seed=args.seed + pi, front=front, connections=connections)
+            acc[v]["cos"].append(torch.nn.functional.cosine_similarity(out, el, dim=0).item())
+            acc[v]["top1"].append((out.argmax() == el.argmax()).item())
+            acc[v]["norm"].append((out.norm() / el.norm().clamp_min(EPS)).item())
+            acc[v]["inv"].append(inv[-1])
+        print(f"[{pi}] {lines[pi][:34]:36s} done", flush=True)
     print("-" * 92)
-    for v in variants:
+    for v in VARIANTS:
         n = len(acc[v]["cos"])
         print(f"{v:10s}: cos={sum(acc[v]['cos'])/n:.4f}  top1={sum(acc[v]['top1'])}/{n}  "
               f"norm={sum(acc[v]['norm'])/n:.4f}  inverr={sum(acc[v]['inv'])/n:.2e}")

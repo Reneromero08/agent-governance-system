@@ -14,6 +14,12 @@ qualifies earlier reports. The [roadmap](ROADMAP.md) lists open tests.
 
 ## Shared implementations
 
+- [Complex attention](core/attention.py) computes causal scores and merges heads.
+  The core rotates values using the imaginary score. The [language model](models/language.py)
+  and [tokenizer](eigen_buddy_tokenizer.py) return that score separately without
+  rotating values. The language and catalytic cores use the same
+  [phase accumulator](core/phase.py). Check [gradients and checkpoint layouts](alignment/tests/test_phase_attention.py)
+  when changing these rules.
 - Edit [curriculum layers](models/_curriculum.py) for shared attention, position
   encoding and equation sampling. The short and long class names preserve
   different checkpoint keys. From the Lab use module mode, for example
