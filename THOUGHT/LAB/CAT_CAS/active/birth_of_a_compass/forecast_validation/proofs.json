@@ -1,0 +1,59 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "anchoredCounts": [],
+    "budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "classCount": [],
+    "correctedMean": [
+      "propext"
+    ],
+    "cubeBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cycleEdges": [
+      "propext"
+    ],
+    "equalBudgets": [],
+    "gainIdentity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "judgments": [],
+    "matchingCost": [],
+    "nested": [
+      "propext"
+    ],
+    "oneError": [
+      "propext",
+      "Quot.sound"
+    ],
+    "orderedThreshold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "packetBits": [],
+    "phaseCancellation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "productOrder": [
+      "propext"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "../repair_geometry/scores.json": "08dc6154303fae50a94b7ea21ab8ddc33d8ccb0702f4170f07235a02b323bbdc",
+    "Validation.lean": "a5122cc26ab559726ea3d9c087b7fda5d4a6fe2ad261238d7984671d0db50dab",
+    "audit.json": "293e23a4d2e5a9558aa423663f10996f6caa6c0b3a66514e5b4500e609c47298",
+    "packet_lock.json": "b772e58adbdc0b38c5dd6e927220d63d3dfc1c28f7d8ba4e21feede52435126b",
+    "proof_validation.py": "fb6f272842d50e60fb573993afb58cb39d3539881942bb731e407531ee5fd075",
+    "teams.json": "edab6c042ba9945b5e7058ede29fe30406fa27ff93144ca14c4381ae3be35312"
+  },
+  "lock": "fe5cdd8af550b81320f2618b9d2d5634b90fa07617e61f8b4def381a4147a8f9",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

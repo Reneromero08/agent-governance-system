@@ -1,0 +1,10 @@
+{
+  "events": 256,
+  "hashes": {
+    "GUARD.md": "ba99bf24a3ea1486d62f3582af7d413f610198954059a4382a173478a033125f",
+    "freeze_guard.py": "17add14ad2f262bac86cb375fb71d5937e42e498134d6333b422c897b567b7de",
+    "guard_policy.py": "f02bdb1819257604a35dd6dbffc867c0cc3ee3411bd4887ea204290bcff1b04f",
+    "guards.jsonl": "b8d08c6f48a2c70309b766be52e1b30ed8444b41edf2beb79c6de8e1fd991341",
+    "teams.json": "edab6c042ba9945b5e7058ede29fe30406fa27ff93144ca14c4381ae3be35312"
+  }
+}
