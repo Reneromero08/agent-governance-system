@@ -170,6 +170,17 @@ product required an inaccurate last weight with the earlier
 weights fixed. See the [measurements](one_digit/BAND214.png) and
 [replay with Lean checks](one_digit/REPLAY214.md).
 
+[The 216–218 test](one_digit/BAND216.md) recovered 32 of 34 states.
+A separate [curvature test](one_digit/EDGE_RESULT216.md) recovered both
+abstentions with one local fit each. Shortening a certified
+product kept all six gas successes and increased joint
+successes with accurate weights from four to five. On
+[packet 32](one_digit/PIVOT_RESULT216.md) the rounding interval at
+2 alone excluded all ten cutoffs under fixed numerical
+targets. Allowing the targets to vary changed the answer.
+See the [figure](one_digit/BAND216.png), [replay](one_digit/REPLAY216.md)
+and [next registration](one_digit/TRANSFER218.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
