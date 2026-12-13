@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "different": 0,
+    "heldout": 2400,
+    "original": 720
+  },
+  "digest": "6ca7f09adb48b04b8de860f48c8e86af1a9b18cb072123a41f0a2c83a590c7db",
+  "hashes": {
+    "audit_accounts.py": "844330c4a45cf9cd232b61de88ea51b68bb6ba76cf38083c6add805f3a1bbb83",
+    "heldout.json": "3d04705dee580754a526160c92bf2ff63525d8faa7a1ca18daa12e1fabd39bd1",
+    "summary.json": "265c470bb2df9e699bfbb9cfe34531f67de5ac8e68e9321c19d943d024abdffb"
+  },
+  "levels": [
+    27214,
+    36724
+  ]
+}

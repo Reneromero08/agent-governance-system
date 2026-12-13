@@ -270,6 +270,13 @@ other settles the forecast of the offered symbol. In 128 of 173
 initially disputed trials the reader chose correctly before it
 learned the full translation.
 
+[Phase and confidence](phase_confidence/README.md) removes the cap on
+false replies. On 177 new disputed cases a reader with a relative
+clock chose correctly 155 times. Erasing tags left it unable to
+choose. A reader that learned the grouping made 149 correct moves
+even after a one-to-one renaming of the tags. The error bound
+requires uniform replies within each true group.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

@@ -1,0 +1,50 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "average": [
+      "propext",
+      "Quot.sound"
+    ],
+    "bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "coherent": [],
+    "common": [
+      "propext"
+    ],
+    "conservation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "discover": [
+      "propext"
+    ],
+    "erase": [
+      "propext"
+    ],
+    "firstFailure": [],
+    "five": [
+      "propext",
+      "Quot.sound"
+    ],
+    "flat": [],
+    "groups": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lawValue": [],
+    "risk": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Trust.lean": "da21ec53ddf8e02f9e250b2f96b2e96dd1baa2a71b2fb1eaf8cf2e01e0bf054f",
+    "audit.json": "1fd5d7543d495799301c0014da972dcc6d993efb28b6282afa09b8160a52d338",
+    "proof_trust.py": "fc71ff6694a05381ef12e080fdc391bfd2576589019a9c401043f666ba2f98d6"
+  },
+  "lock": "4574de0b82764f68185844fd1a070f0e5324ed1ef84f4c44a33cc555ea56464d",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
