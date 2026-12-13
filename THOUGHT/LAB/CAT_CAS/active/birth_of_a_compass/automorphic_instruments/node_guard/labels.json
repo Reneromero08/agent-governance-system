@@ -1,0 +1,337 @@
+{
+  "forms": [
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.8012973621409959
+      },
+      "flagged": false,
+      "gap": 2.2079685335629762e-07,
+      "index": 1,
+      "second": {
+        "max45": 0.0,
+        "value": -0.8012971413441425
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 0.2749129957733648
+      },
+      "flagged": false,
+      "gap": 6.149309228486999e-09,
+      "index": 2,
+      "second": {
+        "max45": 0.0,
+        "value": 0.27491300192267404
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.700552934395114
+      },
+      "flagged": false,
+      "gap": 2.494665696239906e-09,
+      "index": 3,
+      "second": {
+        "max45": 0.0,
+        "value": -0.7005529368897797
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -1.227183831872723
+      },
+      "flagged": false,
+      "gap": 4.5145016613901134e-09,
+      "index": 4,
+      "second": {
+        "max45": 0.0,
+        "value": -1.2271838363872247
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -1.1427195194590862
+      },
+      "flagged": false,
+      "gap": 1.997648713114586e-09,
+      "index": 5,
+      "second": {
+        "max45": 0.0,
+        "value": -1.142719521456735
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.3163717560248003
+      },
+      "flagged": false,
+      "gap": 5.240107459059118e-09,
+      "index": 6,
+      "second": {
+        "max45": 0.0,
+        "value": -0.3163717507846928
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.041494471938767
+      },
+      "flagged": false,
+      "gap": 5.65714427386288e-09,
+      "index": 7,
+      "second": {
+        "max45": 0.0,
+        "value": -0.041494477595911274
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -1.4481678521418049
+      },
+      "flagged": false,
+      "gap": 2.3032606932815725e-09,
+      "index": 8,
+      "second": {
+        "max45": 0.0,
+        "value": -1.4481678498385442
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.37743749866439413
+      },
+      "flagged": false,
+      "gap": 2.931688269924848e-08,
+      "index": 9,
+      "second": {
+        "max45": 0.0,
+        "value": -0.37743752798127683
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 1.8069955157902042
+      },
+      "flagged": false,
+      "gap": 6.526996942923802e-09,
+      "index": 10,
+      "second": {
+        "max45": 0.0,
+        "value": 1.8069955223172012
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 1.9378948064481476
+      },
+      "flagged": false,
+      "gap": 1.091811989706315e-07,
+      "index": 11,
+      "second": {
+        "max45": 0.0,
+        "value": 1.9378949156293466
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 0.7712478294199817
+      },
+      "flagged": false,
+      "gap": 6.38068097247313e-08,
+      "index": 12,
+      "second": {
+        "max45": 0.0,
+        "value": 0.7712478932267914
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.8921354255270458
+      },
+      "flagged": false,
+      "gap": 4.4669195009561236e-09,
+      "index": 13,
+      "second": {
+        "max45": 0.0,
+        "value": -0.8921354210601263
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 0.7946975235611219
+      },
+      "flagged": false,
+      "gap": 9.651452748116185e-09,
+      "index": 14,
+      "second": {
+        "max45": 0.0,
+        "value": 0.7946975139096691
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.032646608554468354
+      },
+      "flagged": false,
+      "gap": 2.5957471783133457e-08,
+      "index": 15,
+      "second": {
+        "max45": 0.0,
+        "value": -0.03264658259699657
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.6631185123568536
+      },
+      "flagged": false,
+      "gap": 1.0746311063236647e-08,
+      "index": 16,
+      "second": {
+        "max45": 0.0,
+        "value": -0.6631185016105425
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -1.4663251371049333
+      },
+      "flagged": false,
+      "gap": 2.8626858661340293e-08,
+      "index": 17,
+      "second": {
+        "max45": 0.0,
+        "value": -1.4663251084780746
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.18914648341725002
+      },
+      "flagged": false,
+      "gap": 2.526841125227719e-08,
+      "index": 18,
+      "second": {
+        "max45": 0.0,
+        "value": -0.18914645814883876
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 1.0918481664936932
+      },
+      "flagged": false,
+      "gap": 7.624498765679277e-08,
+      "index": 19,
+      "second": {
+        "max45": 0.0,
+        "value": 1.0918482427386809
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -0.8395991664504769
+      },
+      "flagged": false,
+      "gap": 1.2768676227459252e-08,
+      "index": 20,
+      "second": {
+        "max45": 0.0,
+        "value": -0.8395991536818007
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 0.30713323950289967
+      },
+      "flagged": false,
+      "gap": 4.693130883914876e-10,
+      "index": 21,
+      "second": {
+        "max45": 0.0,
+        "value": 0.30713323997221276
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 1.9829112117365475
+      },
+      "flagged": false,
+      "gap": 1.2305640728627054e-08,
+      "index": 22,
+      "second": {
+        "max45": 0.0,
+        "value": 1.9829112240421882
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": -1.1479123429854374
+      },
+      "flagged": false,
+      "gap": 1.2126128989820018e-09,
+      "index": 23,
+      "second": {
+        "max45": 0.0,
+        "value": -1.1479123417728245
+      }
+    },
+    {
+      "first": {
+        "max45": 0.0,
+        "value": 0.6274304387003752
+      },
+      "flagged": false,
+      "gap": 1.8682689728599655e-08,
+      "index": 24,
+      "second": {
+        "max45": 0.0,
+        "value": 0.6274304200176855
+      }
+    }
+  ],
+  "sources": {
+    "../apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../five_prime_validation/mellin_reference.py": "2f4332fdf75b13714017eda8150730feeb81267844b19b1753781075541b8aaf",
+    "../five_prime_validation/reference.py": "99460160b622d89f2d6cf22a1af36cde958dd69184af1595904453db88b0d398",
+    "../hardening/collocation.py": "55397188967ebf2b22b15c366ddda1eae8e3f9a405c6f516666500f29cbe3e57",
+    "../hardening/strict_match.py": "543041ccf27e86e1dcacf6f92aedd94d38f38ed4e8ac0a9a5dcc90f699e95fa5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../hidden_41/labels47.py": "60de603a504ef45722c910f856b0e91fca353344699c6d22f2a5c6e659478cba",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_140_150/acquire.py": "353b22f46c6b61caa8f0a198112a17f5898101851af568b0b5ec43cc441a073d",
+    "../spectral_160_170/panel160.py": "475fe8af18102f497fb2812d39ad54a47694238a8459ffe96f760f19b1859a31",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_60_70/accurate_wave.py": "88835003a171b938f81a99864d6701c624ba3b118357c31ef4425bfba5047232",
+    "PROTOCOL.md": "184b5b61d326ce34c44f8122ac990b65abd14a7f1f4fbb060e3836d03ac58e80",
+    "candidates.json": "8d906cfeea30f09dc09e6f26bbc250b36d637f2ca27b77dcce77fa4cdff09076",
+    "channels.py": "c3bde4330fdd47ac9b69c53611c0c9ccbb0825b88562649c8e8588425c8b6c49",
+    "fits.json": "9c5ed1f77136d7712979ba24df0789694efec92f98f4ea4daae694dd319e10bf",
+    "guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872"
+  }
+}
