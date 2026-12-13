@@ -49,6 +49,17 @@ explains why the first four zeros can be nearly insensitive to a
 single coefficient. The [intervention](node_guard/visibility.json)
 includes 47 explicitly and holds all other terms fixed.
 
+[Spending one digit](one_digit/README.md) exposed a different
+failure. On 188 to 190 every individual digit choice left one
+wrong spectral fit in place. On 190 to 192 a registered rule
+reopened the search using the same twelve prime weights and
+raised end-to-end recovery from 14/28 to 27/28. A classical
+Hecke bound caught the remaining error before clipping in a
+separate replay. [A sharp communication bound](one_digit/THEORY.md)
+and [an audit at tolerance .01](one_digit/margin.json) separate
+the value of a new measurement from the ability to reject an
+impossible answer.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
