@@ -40,6 +40,7 @@ python3 -B FORMALGEN/cli.py graph
 python3 -B FORMALGEN/cli.py check --require-equations --json
 python3 -B FORMALGEN/cli.py graph --require-equations --all-lengths --json
 python3 -B FORMALGEN/cli.py certify q25_sigma --emit-lean --json
+python3 -B FORMALGEN/cli.py certify reference_sunflower_bamboo_pair --json
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale --require-equations
 python3 -B FORMALGEN/cli.py chain q25_sigma q07_multiscale q57_mera_holography --require-equations
 python3 -B FORMALGEN/cli.py chain eigen_mds_spectrum eigen_procrustes_align --require-equations
@@ -633,14 +634,15 @@ formula_kuramoto_threshold  -> agents_lilq_context_rescue
 formula_meaning_wave_speed  -> agents_market_shift_regime
 ```
 
-An optional 13th record, `reference_sunflower_bamboo_pair` (`door='REFERENCE'`),
-illustrates the paper's sunflower/bamboo coupling mechanics. The sunflower
-stem and bamboo culm are lifted into a shared coupling state, then equilibrated
-into a coupling wire with `N_m2` (flexural rigidity) and `Pa` (modulus) SI
-dimensions. It is exposed by `REFERENCE_PAIR_MECHANISM`, `build_reference_pair()`
-and `build_lab_mechanism_corpus_with_reference()`. The 12-mechanism Lab corpus
-returned by `build_lab_mechanism_corpus()` is intentionally unchanged, so the
-screen calibration count stays fixed.
+The optional `reference_sunflower_bamboo_pair` uses a joint input containing
+both specimens. Each projection recovers one specimen. Assuming equal
+lengths and a harmonic coupling, the example combines 12 and 15 N·m²
+into 40/3 N·m² and reports fiber orientation and bend angle separately.
+The modulus in Pa and the stem radius are input metadata. This finite
+illustration leaves the original materials solver outside the check.
+Use `certify` by ID, `build_reference_pair()` or
+`build_lab_mechanism_corpus_with_reference()` to opt in. The default
+corpus still has twelve mechanisms.
 
 ### Negative controls (they must be pruned)
 

@@ -55,6 +55,7 @@ import math
 from fractions import Fraction
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from formalgen.composer import tensor_objects
 from formalgen.custody import wire
 from formalgen.schema import (
     CommutativityClaim,
@@ -1440,7 +1441,9 @@ def build_lab_mechanism_corpus() -> List[MechanismRecord]:
 
 
 def get_mechanism_by_id(mech_id: str) -> MechanismRecord:
-    """Look up one mechanism by id; raise ``KeyError`` with the known ids."""
+    """Look up a Lab mechanism or the optional reference by explicit id."""
+    if mech_id == REFERENCE_PAIR_MECHANISM.mechanism_id:
+        return REFERENCE_PAIR_MECHANISM
     try:
         return _BY_ID[mech_id]
     except KeyError:
@@ -1453,13 +1456,9 @@ def get_mechanism_by_id(mech_id: str) -> MechanismRecord:
 # Classic reference pair -- sunflower / bamboo coupling mechanics
 # --------------------------------------------------------------------------- #
 #
-# The 12 mechanisms above are the Lab corpus.  This 13th record keeps the
-# materials-science coupling example from arXiv:2611.41809v1 so the corpus
-# exercises both the Lab bridges and the paper's own mechanics semantics.  It is
-# deliberately *not* part of ``build_lab_mechanism_corpus()``: the Lab corpus
-# count stays at 12, while callers that want the paper anchor use
-# ``build_reference_pair()`` or ``build_lab_mechanism_corpus_with_reference()``.
-
+# An optional finite illustration inspired by the paper's materials example.
+# The equal-length harmonic coupling is a Lab assumption. The illustration
+# does not reproduce the upstream material model or its solver.
 D_FLEXURAL = DimensionVec(length=3, mass=1, time=-2, domain_unit="N_m2")
 D_MODULUS = DimensionVec(length=-1, mass=1, time=-2, domain_unit="Pa")
 D_LENGTH = DimensionVec(length=1, domain_unit="m")
@@ -1501,16 +1500,7 @@ _BAMBOO_CULM = _o(
     description="Bamboo culm: radial modulus profile and bending response.",
 )
 
-_CLASSIC_COUPLING_STATE = _o(
-    "classic_coupling_state",
-    [
-        _f("flexural_rigidity", D_FLEXURAL, "scalar", 0.0, 1000.0),
-        _f("fiber_orientation_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="fiber_angle"),
-        _f("bend_angle_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="bend_angle"),
-    ],
-    witness={"flexural_rigidity": 13.5, "fiber_orientation_rad": 0.35, "bend_angle_rad": 0.1},
-    description="Shared coupling state of the classical material pair.",
-)
+_CLASSIC_COUPLING_STATE = tensor_objects(_SUNFLOWER_STEM, _BAMBOO_CULM, "classic_coupling_state")
 
 _CLASSIC_COUPLING_WIRE = _o(
     "classic_coupling_wire",
@@ -1519,46 +1509,52 @@ _CLASSIC_COUPLING_WIRE = _o(
         _f("fiber_orientation_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="fiber_angle"),
         _f("bend_angle_rad", D_RAD, "angle_rad", 0.0, PI / 2.0, label="bend_angle"),
     ],
-    witness={"flexural_rigidity": 13.5, "fiber_orientation_rad": 0.35, "bend_angle_rad": 0.1},
+    witness={"flexural_rigidity": Fraction(40, 3), "fiber_orientation_rad": 0.35, "bend_angle_rad": 0.1},
     description="Reported coupling wire for the reference pair.",
 )
 
 REFERENCE_PAIR_MECHANISM: MechanismRecord = MechanismRecord(
     mechanism_id="reference_sunflower_bamboo_pair",
-    title="Classic sunflower/bamboo coupling mechanics (arXiv reference pair)",
+    title="Finite sunflower/bamboo illustration with equal-length coupling",
     door="REFERENCE",
     source_ref="arXiv:2611.41809v1",
     objects=(_SUNFLOWER_STEM, _BAMBOO_CULM, _CLASSIC_COUPLING_STATE, _CLASSIC_COUPLING_WIRE),
     morphisms=(
         _m(
-            "sunflower_into_coupling",
-            "sunflower_stem",
+            "project_sunflower",
             "classic_coupling_state",
-            "EI_s, phi_s -> coupling state",
+            "sunflower_stem",
+            "flexural_rigidity = L_flexural_rigidity; fiber_orientation_rad = L_fiber_orientation_rad; "
+            "stem_radius = L_stem_radius",
             "standard",
             "proof_reference_sunflower",
-            description="Lift the sunflower stem into the shared coupling state.",
+            description="Recover the sunflower inputs from the pair.",
         ),
         _m(
-            "bamboo_into_coupling",
-            "bamboo_culm",
+            "project_bamboo",
             "classic_coupling_state",
-            "E_b, EI_b, theta_b -> coupling state",
+            "bamboo_culm",
+            "radial_modulus_profile = R_radial_modulus_profile; flexural_rigidity = R_flexural_rigidity; "
+            "bend_angle_rad = R_bend_angle_rad",
             "standard",
             "proof_reference_bamboo",
-            description="Lift the bamboo culm into the shared coupling state.",
+            description="Recover the bamboo inputs from the pair.",
         ),
         _m(
             "equilibrate_pair",
             "classic_coupling_state",
             "classic_coupling_wire",
-            "EI_eff = harmonic_mean(EI_s, EI_b); phi = mean(fiber angles)",
-            "derived",
+            "flexural_rigidity = 2 * L_flexural_rigidity * R_flexural_rigidity / "
+            "(L_flexural_rigidity + R_flexural_rigidity); "
+            "fiber_orientation_rad = L_fiber_orientation_rad; bend_angle_rad = R_bend_angle_rad",
+            "assumed",
             "proof_reference_equilibrate",
-            description="Report the equilibrated coupling of the two materials.",
+            assumptions=("Equal-length series model with harmonic effective rigidity and separate angle readouts.",),
+            nonzero_guards=("L_flexural_rigidity + R_flexural_rigidity > 0",),
+            description="Combine both example rigidity inputs and preserve the two distinct angles.",
         ),
     ),
-    entry_object="sunflower_stem",
+    entry_object="classic_coupling_state",
     exit_object="classic_coupling_wire",
     predeclared_test_criteria=(
         "EI_eff lies between the two component rigidities",

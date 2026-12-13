@@ -3,9 +3,8 @@
 The corpus is the calibration ground truth for the FormalGen screen: 12
 hand-typed mechanism records drawn from CAT_CAS, EIGEN_HOLO, FORMULA and AGENTS,
 plus three registered negative controls that must be pruned by interface typing
-and/or joint linear feasibility.  An optional 13th record, the classical
-sunflower/bamboo reference pair, keeps the source paper's coupling mechanics
-represented without changing the 12-mechanism Lab count.
+and/or joint linear feasibility. The optional sunflower/bamboo illustration
+uses an assumed harmonic coupling and leaves the calibration set unchanged.
 
 Import it with ``FORMALGEN`` on ``sys.path``::
 

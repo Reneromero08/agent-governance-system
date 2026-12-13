@@ -812,6 +812,26 @@ def test_classical_sunflower_bamboo_reference_pair_is_valid_and_optional() -> No
     assert with_reference[-1] is ref
 
 
+def test_optional_materials_example_combines_both_rigidities_and_preserves_angles():
+    ref = get_mechanism_by_id("reference_sunflower_bamboo_pair")
+    inputs = ref.object_map()[ref.entry_object].witness_dict()
+    assert inputs["L_flexural_rigidity"] == 12 and inputs["R_flexural_rigidity"] == 15
+    declared = ref.object_map()[ref.exit_object].witness_dict()
+    assert declared["flexural_rigidity"] == Fraction(40, 3)
+    for left, right in [(12, 15), (6, 15), (12, 30), (8, 8)]:
+        state = {**inputs, "L_flexural_rigidity": left, "R_flexural_rigidity": right}
+        proof = assemble_domain_chain_proof([ref], initial_state=state)
+        assert proof.scope == "equation_witness"
+        out = proof.exact_states[-1]
+        expected = 2 / (Fraction(1, left) + Fraction(1, right))
+        assert Fraction(out["flexural_rigidity"]) == expected
+        assert min(left, right) <= expected <= max(left, right)
+        assert out["fiber_orientation_rad"] == "7/20" and out["bend_angle_rad"] == "1/10"
+    with pytest.raises(ValueError, match="division by zero"):
+        assemble_domain_chain_proof([ref], initial_state={
+            **inputs, "L_flexural_rigidity": 0, "R_flexural_rigidity": 0})
+
+
 def test_audit_handles_nested_block_comments_and_string_literals() -> None:
     code, _ = generate_mechanism_lean(get_mechanism_by_id("cat_cas_xor_tape"))
     assert SORRY_BODY in code
