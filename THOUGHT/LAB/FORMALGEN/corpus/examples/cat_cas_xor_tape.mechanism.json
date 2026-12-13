@@ -7,7 +7,7 @@
   "morphisms": [
     {
       "assumptions": [
-        "XOR is an involution on fixed-width words"
+        "32 half-occupied 64-bit words, with a uniform choice of 16 XOR keys"
       ],
       "description": "Pure catalytic restore: the tape substrate is bit-identical after the round trip.",
       "domain_proof_id": "proof_cat_cas_xor_involution",
@@ -200,8 +200,8 @@
       "nonlinear_constraints": [],
       "object_id": "restored_receipt",
       "witness": {
-        "catalytic_receipt_hash": 0.5,
-        "substrate_sha256": 0.5,
+        "catalytic_receipt_hash": "20707239538538493129257536978404064811100628104560380247172023504305094332683/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+        "substrate_sha256": "114570024208010319490291315736979902390977784626207769966729084344032039336261/115792089237316195423570985008687907853269984665640564039457584007913129639936",
         "tape_restored": 1.0,
         "xor_involution_residual": 0.0
       }

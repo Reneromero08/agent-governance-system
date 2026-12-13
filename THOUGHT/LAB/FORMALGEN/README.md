@@ -525,6 +525,17 @@ three-door custody chain, certified boundary by boundary. Hash wires are carried
 as their normalised coordinate `u(h) = int(h) / 2**256 in [0, 1]` so a 256-bit
 value still has a finite, checkable box.
 
+The deterministic [custody fixture](formalgen/custody.py) exercises 16
+XOR keys over 32 half-occupied words and borrows a read-only 64-byte
+slice through the Lab's `HoloBorrowSession`. The 120 seconds is its
+declared budget. Each of the two possible parent receipts binds a
+different signed bundle of 42 synthetic messages. The public test
+identity uses the Cat Chat Ed25519 backend (`cryptography`), without
+access to a device key or real conversations. Python verifies the
+receipts, signatures and distinct commitments. Lean checks the XOR
+example, sizes, staged and fused routes and exact parent-dependent
+digests. Use `exact_transfers` for hashes. Float projections lose bits.
+
 ---
 
 ## 3. The corpus (`corpus/lab_mechanisms.py`)

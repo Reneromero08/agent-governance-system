@@ -18,6 +18,7 @@ from .boundaries import clock_projection, first_law, observer, planck_area, read
 from .cache_points import thickness, timing
 from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
+from .custody import attest, borrow, handback, xor_point
 from .dynamics import full_control, lattice_cone
 from .holtz import contour, cutoff, mellin, twist, volume, winding
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
@@ -57,6 +58,31 @@ class _FiniteModel:
 # The record hash fixes the ordered fields, parameters and hypotheses.
 # Neither Lean source paths nor predicate names come from the JSON.
 _FINITE_MODELS = {
+    "cat_cas_xor_tape": _FiniteModel(
+        "ae92746ab97d2fc7d1b6cfb1e30852e3576bdaf39ab876c098d8b03fa0e49dfc", "CustodyPoints.lean",
+        {"xor_tape_involution": _FiniteLaw("custodyXor", xor_point)},
+    ),
+    "example_cat_cas_xor_tape_json": _FiniteModel(
+        "d3faa4bfcd7dee1397c98395f4f771cb3e8ad53f2adaee3037e709ad1805b0cb", "CustodyPoints.lean",
+        {"xor_tape_involution": _FiniteLaw("custodyXor", xor_point)},
+    ),
+    "holo_borrow_return": _FiniteModel(
+        "f14b0f12238b066fcab19f88954dc42334008b10984559cad50fa33a6dfc54c3", "CustodyPoints.lean",
+        {
+            "holo_borrow_weights": _FiniteLaw("custodyBorrow", borrow),
+            "holo_return_weights": _FiniteLaw("custodyReturn", handback),
+            "holo_borrow_compute_return": _FiniteLaw("custodyFused", handback),
+        },
+        auxiliary_inputs=("borrow_fraction",),
+    ),
+    "cat_chat_bundle_attest": _FiniteModel(
+        "9d91eff30aae655157eb6708f71d9c621c632e849ba91d7aa40ce09ef3001328", "CustodyPoints.lean",
+        {"attest_conversation_bundle": _FiniteLaw(
+            "custodyBundle", attest, declared_input_only=False,
+            assumptions=("Ed25519 and SHA-256 are checked by replay. Lean checks the exact digest transfers.",),
+        )},
+        auxiliary_inputs=("message_count",),
+    ),
     "cat_cas_rh01_theta_volume_and_cutoffs": _FiniteModel(
         "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242", "HoltzPoint.lean",
         {

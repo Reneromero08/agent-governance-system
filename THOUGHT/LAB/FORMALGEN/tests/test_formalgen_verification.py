@@ -135,7 +135,7 @@ def test_formula_mask_sweep_checks_consistent_points_through_q57_cut(formula):
 
 
 @LIVE_LEAN
-def test_chain_cli_enforces_requested_scope(formula):
+def test_chain_cli_enforces_requested_scope(formula, tmp_path):
     files = [str(FORMULA / mid / f"{mid}.mechanism.json") for mid in IDS]
     code, pair = cli.run_chain(files[:2], require_equations=True)
     assert code == 0 and pair["equation_witness_verified"]
@@ -144,7 +144,14 @@ def test_chain_cli_enforces_requested_scope(formula):
     assert code == 0 and triple["passed"] and triple["equation_witness_verified"]
     assert triple["point"]["status"] == "lean_kernel_verified"
     assert triple["scope"] == "equation_witness"
-    code, opaque = cli.run_chain(["cat_cas_xor_tape", "holo_borrow_return"], require_equations=True)
+    code, custody = cli.run_chain(["cat_cas_xor_tape", "holo_borrow_return"], require_equations=True)
+    assert code == 0 and custody["equation_witness_verified"]
+    paths = []
+    for mech in (model("unknown", expr="external measurement"), model("recipient")):
+        path = tmp_path / f"{mech.mechanism_id}.mechanism.json"
+        path.write_text(mechanism_to_json(mech))
+        paths.append(str(path))
+    code, opaque = cli.run_chain(paths, require_equations=True)
     assert code == 1 and not opaque["passed"] and not opaque["equation_witness_verified"]
     assert opaque["scope"] == "interface_witness"
     assert triple["canonical_receipt"]["metadata"]["bound_certificate_sha256"] == triple["bound_certificate_sha256"]

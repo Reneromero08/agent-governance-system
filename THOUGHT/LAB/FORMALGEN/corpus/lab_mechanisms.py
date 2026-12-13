@@ -55,6 +55,7 @@ import math
 from fractions import Fraction
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from formalgen.custody import wire
 from formalgen.schema import (
     CommutativityClaim,
     DimensionVec,
@@ -254,6 +255,14 @@ def _cc(
 # --------------------------------------------------------------------------- #
 
 
+# Exact outputs of the 256-byte custody fixture, checked again at evaluation.
+_TAPE_RECEIPT = wire("b71f876a6778f83daf38a7960a02719c75bf935e7b33a21eab311c44ed9c442c")
+_TAPE_SHA = wire("fd4c55f0c4808b0502e8d88b84c84f80e38b4c8cd3541c5a7a328c41b924f945")
+_SLICE_SHA = wire("693e5f0f347a5d70acbb7baaab9beb988301b3e9588e32c73d7dcdfb7b2c4604")
+_HOLO_RECEIPT = wire("0cbfbd0b95bc0b137994820e3388b2b43712cce0c026e4e61558f5f77572be64")
+_BUNDLE_RECEIPT = wire("cfd5eb4a7d9a8619aed1ceb7a69819de5c7502518ac20ef2725f8fe5dcd7eb08")
+
+
 def _cat_cas_xor_tape() -> MechanismRecord:
     tape_state = _o(
         "tape_state",
@@ -281,8 +290,8 @@ def _cat_cas_xor_tape() -> MechanismRecord:
             _f("tape_restored", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
         ],
         witness={
-            "catalytic_receipt_hash": 0.5,
-            "substrate_sha256": 0.5,
+            "catalytic_receipt_hash": _TAPE_RECEIPT,
+            "substrate_sha256": _TAPE_SHA,
             "xor_involution_residual": 0.0,
             "tape_restored": 1.0,
         },
@@ -313,7 +322,7 @@ def _cat_cas_xor_tape() -> MechanismRecord:
                 "restored = XOR(XOR(tape, key), key); substrate_sha256(post) == substrate_sha256(pre)",
                 "source",
                 "proof_cat_cas_xor_involution",
-                assumptions=("XOR is an involution on fixed-width words",),
+                assumptions=("32 half-occupied 64-bit words, with a uniform choice of 16 XOR keys",),
                 parameters=(("word_width_bits", 64.0),),
                 description="Pure catalytic restore: the tape substrate is bit-identical after the round trip.",
             ),
@@ -341,8 +350,8 @@ def _holo_borrow_return() -> MechanismRecord:
             _f("borrow_fraction", D_PROB, "probability", 0.0, 1.0, required=False),
         ],
         witness={
-            "catalytic_receipt_hash": 0.5,
-            "substrate_sha256": 0.5,
+            "catalytic_receipt_hash": _TAPE_RECEIPT,
+            "substrate_sha256": _TAPE_SHA,
             "borrow_fraction": 0.25,
         },
         description=(
@@ -358,9 +367,9 @@ def _holo_borrow_return() -> MechanismRecord:
             _f("borrowed_gib", D_GIB, "scalar", 0.0, 512.0),
         ],
         witness={
-            "catalytic_receipt_hash": 0.5,
-            "weight_fingerprint": 0.5,
-            "borrowed_gib": 64.0,
+            "catalytic_receipt_hash": _TAPE_RECEIPT,
+            "weight_fingerprint": _SLICE_SHA,
+            "borrowed_gib": Fraction(64, 2**30),
         },
         description="Live borrowed weight slice with its own fingerprint; the parent receipt stays engraved.",
     )
@@ -373,7 +382,7 @@ def _holo_borrow_return() -> MechanismRecord:
             _f("weights_bit_identical", D_DIMENSIONLESS, "boolean", 0.0, 1.0),
         ],
         witness={
-            "catalytic_receipt_hash": 0.5,
+            "catalytic_receipt_hash": _HOLO_RECEIPT,
             "weight_return_fidelity": 1.0,
             "borrow_window_s": 120.0,
             "weights_bit_identical": 1.0,
@@ -401,7 +410,7 @@ def _holo_borrow_return() -> MechanismRecord:
         mechanism_id="holo_borrow_return",
         title=".holo weight borrow-compute-return session",
         door="EIGEN_HOLO",
-        source_ref="THOUGHT/LAB/EIGEN_HOLO/holo/holo_receipt.py + _lib/receipt.py",
+        source_ref="THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py + _lib/receipt.py",
         objects=(session_request, borrowed_state, holo_receipt),
         morphisms=(
             _m(
@@ -420,7 +429,7 @@ def _holo_borrow_return() -> MechanismRecord:
                 "W_returned = return(W_borrowed); receipt = custody(pre=W, post=W_returned)",
                 "source",
                 "proof_holo_return_weights",
-                assumptions=("the compute step never mutates the borrowed slice in place",),
+                assumptions=("the 64-byte slice is read-only during the specified 120-second budget",),
             ),
             _m(
                 "holo_borrow_compute_return",
@@ -429,7 +438,7 @@ def _holo_borrow_return() -> MechanismRecord:
                 "fused borrow >> compute >> return, emitting one child custody receipt",
                 "derived",
                 "proof_holo_fused_session",
-                assumptions=("the compute step never mutates the borrowed slice in place",),
+                assumptions=("the 64-byte slice is read-only during the specified 120-second budget",),
                 description="Fused session used when the compute payload is atomic.",
             ),
         ),
@@ -464,7 +473,7 @@ def _cat_chat_bundle_attest() -> MechanismRecord:
             _f("catalytic_receipt_hash", D_HASH, "receipt_hash", 0.0, 1.0),
             _f("message_count", D_DIMENSIONLESS, "integer", 0.0, 100000.0, required=False),
         ],
-        witness={"catalytic_receipt_hash": 0.5, "message_count": 42.0},
+        witness={"catalytic_receipt_hash": _HOLO_RECEIPT, "message_count": 42.0},
         linear=[
             _lc(
                 [("message_count", 1.0)],
@@ -483,20 +492,20 @@ def _cat_chat_bundle_attest() -> MechanismRecord:
             _f("nonce_reuse_count", D_DIMENSIONLESS, "integer", 0.0, 1.0),
         ],
         witness={
-            "bundle_receipt": 0.7,
+            "bundle_receipt": _BUNDLE_RECEIPT,
             "ed25519_signature_valid": 1.0,
             "nonce_reuse_count": 0.0,
         },
         linear=[
             _lc(
-                [("nonce_reuse_count", 1.0), ("ed25519_signature_valid", -1.0)],
+                [("nonce_reuse_count", 1.0), ("ed25519_signature_valid", 1.0)],
                 "<=",
-                0.0,
-                "a bundle with a reused nonce cannot be signature-valid",
+                1.0,
+                "fixture signatures require no repeated commitment across distinct messages",
             )
         ],
         description=(
-            "Attested conversation bundle: canonical JSON sealed with an Ed25519 device key. "
+            "Attested conversation bundle: canonical JSON sealed with an Ed25519 fixture key. "
             "The bundle receipt is the terminal wire of the tape -> holo -> conversation chain."
         ),
     )
@@ -514,7 +523,7 @@ def _cat_chat_bundle_attest() -> MechanismRecord:
                 "bundle -> canonical JSON -> Ed25519.sign(device_key) -> bundle_receipt",
                 "source",
                 "proof_cat_chat_attest_bundle",
-                assumptions=("the signer key is bound to the local device identity",),
+                assumptions=("the signer is a fixed public test identity for two synthetic bundles",),
                 parameters=(("signature_scheme_ed25519", 1.0),),
             ),
         ),
