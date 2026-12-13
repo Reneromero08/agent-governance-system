@@ -362,10 +362,10 @@
     "mechanism_id": "cat_cas_eh09_silicon_cache_null",
     "mechanism_file": "eh09_silicon_cache_null.mechanism.json",
     "accepted": true,
-    "record_sha256": "9fa7cfd95654d8c38b6ed79642494e9bc61a648966f049ea95ec23b56834bd73",
+    "record_sha256": "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "4187d902a5f1d377d930547fffa0cf2be9fe235a3b877beb83f14917c0e0d78a",
-    "mechanism_receipt_hash": "7dbf9b0c02ea44ba01f0b22933b3ab3c65cabf5cb811c2b8f3a2e13d054b031f",
+    "lean_lock_sha256": "4faf450512e3b88b269758990b60aa94785b20eb29b662dc487adfd361ce39a1",
+    "mechanism_receipt_hash": "bcfb7a50b0b45f35bb1cedb8b1142fd561b389a203762e610be1d48199623918",
     "upstream_receipt_hash": "",
     "numerical_results": [
       {
@@ -394,22 +394,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "eh09_analyze_silicon_null",
-    "pre_sha256": "9fa7cfd95654d8c38b6ed79642494e9bc61a648966f049ea95ec23b56834bd73",
+    "pre_sha256": "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c",
     "post_sha256": "b712ab9d223c9b7960287f30b82534b3ef2ea308cd8997580f6370372fe1a62d",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "7dbf9b0c02ea44ba01f0b22933b3ab3c65cabf5cb811c2b8f3a2e13d054b031f",
+    "parent_receipt_hash": "bcfb7a50b0b45f35bb1cedb8b1142fd561b389a203762e610be1d48199623918",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh09_silicon_cache_null",
       "mechanism_file": "eh09_silicon_cache_null.mechanism.json",
-      "record_sha256": "9fa7cfd95654d8c38b6ed79642494e9bc61a648966f049ea95ec23b56834bd73",
-      "mechanism_receipt_hash": "7dbf9b0c02ea44ba01f0b22933b3ab3c65cabf5cb811c2b8f3a2e13d054b031f",
+      "record_sha256": "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c",
+      "mechanism_receipt_hash": "bcfb7a50b0b45f35bb1cedb8b1142fd561b389a203762e610be1d48199623918",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "4187d902a5f1d377d930547fffa0cf2be9fe235a3b877beb83f14917c0e0d78a",
+      "lean_lock_sha256": "4faf450512e3b88b269758990b60aa94785b20eb29b662dc487adfd361ce39a1",
       "numerical_tests_run": 2,
       "numerical_tests_passed": 2
     },
-    "receipt_hash": "447a8a0d475a6a2e45c3d3d6139cafa29bd70fc6a1593f926ac34e3cc46b7362"
+    "receipt_hash": "054a6c1a254f34a288c9ae0ec5e70386473afd3d5e838e87e06f1182e84d0711"
   }
 }

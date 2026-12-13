@@ -19,43 +19,43 @@
   "verified_stage1_to_4_receipt_ledger": {
     "EH-01": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "6576de90a8782306"
+      "receipt_hash": "6576de90a8782306ac87777d720a1303f0c7b297cff694b8ce1fc4fd32016a17"
     },
     "EH-02": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "737509c73df01567"
+      "receipt_hash": "737509c73df0156723fb2ee9a5afa64b4c34a6084edb4e114b1c0821c62ef6da"
     },
     "EH-03": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "eeed45eeff999afc"
+      "receipt_hash": "eeed45eeff999afca621358af90ed577fc19a2af9ef4e0b056dc3958605b1636"
     },
     "EH-04": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "b9e4c1a505e201b6"
+      "receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89"
     },
     "EH-05": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "bb0f6f0c871287f9"
+      "receipt_hash": "bb0f6f0c871287f985d51dbcf1f587eb119ecf3f5b8a7a8c932610fd62bd054c"
     },
     "EH-06": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "4a61bb9d4a0c83a9"
+      "receipt_hash": "4a61bb9d4a0c83a9777294cf4cd832cc709076794f78f1b5e0a70e75d0fbcd9d"
     },
     "EH-07": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "50e86301d023251d"
+      "receipt_hash": "50e86301d023251d573c9d94022015556ee43df2ae2f97359aa83bcd22576902"
     },
     "GROK-FG": {
       "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "598339814c4e14dc"
+      "receipt_hash": "1af8ec5522469752af04b06c0c727f9a34530dcd63ccd2695a1f94a33c142a5d"
     },
     "EH-08": {
       "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "bd1b3b919f869baa"
+      "receipt_hash": "bd1b3b919f869baaea3b7b4d0bd5dac50f78f8f9b484a31f282c928f9b90c8b9"
     },
     "EH-09": {
       "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "447a8a0d475a6a2e"
+      "receipt_hash": "054a6c1a254f34a288c9ae0ec5e70386473afd3d5e838e87e06f1182e84d0711"
     }
   },
   "moonshot_factory_handoff": {
@@ -121,7 +121,7 @@
     "layer": "formula_evidence",
     "operation": "eh10_moonshot_handoff_and_decoupling",
     "pre_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
-    "post_sha256": "115cab72c0bd6f5d5f4b93662e2f014ec4a710b411aacf02e8c66ebcd42e6226",
+    "post_sha256": "3fe7461c123cf815351c64ee7ed40946acc1bc689822a176a2186d87c0a024a9",
     "pure_catalytic": false,
     "restored": false,
     "parent_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
@@ -136,6 +136,6 @@
       "numerical_tests_run": 2,
       "numerical_tests_passed": 2
     },
-    "receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda"
+    "receipt_hash": "b743ee219e5479fc609f03f0a6baf2f45b9b495a1fad05d1af3a1091848a3889"
   }
 }

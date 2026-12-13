@@ -39,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen.cache_points import checked_payload  # noqa: E402
 
 PHENOM_SSH = "root@100.94.228.48"
 
@@ -385,11 +386,14 @@ def main() -> int:
         },
     }
 
-    upstream = None
+    from formalgen import audit_evidence_file
     eh09_ev = HERE / "evidence_eh09.json"
-    if eh09_ev.is_file():
-        upstream = json.loads(eh09_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+    errors = audit_evidence_file(eh09_ev)
+    if errors:
+        raise ValueError(f"Invalid EH-09 parent: {errors}")
+    upstream = json.loads(eh09_ev.read_bytes())["receipt"]["receipt_hash"]
 
+    checked_payload("evidence_eh09b_phenom.json", payload)
     sealed = certify_mechanism_with_evidence(
         HERE / "eh09b_phenom_cross_cache.mechanism.json",
         payload,

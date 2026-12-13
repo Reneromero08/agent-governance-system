@@ -43,7 +43,7 @@ LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "_lib"))
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 
-import receipt as lab_receipt  # noqa: E402
+from formalgen.diagnostics import entropy_stage_ledger  # noqa: E402
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
 from formalgen.schema import DimensionVec, FieldSpec, ObjectSpec  # noqa: E402
 from formalgen.typing_and_feasibility import match_object_interfaces  # noqa: E402
@@ -201,29 +201,7 @@ def verify_runtime_readout_decoupling(rng: np.random.Generator) -> Dict[str, Any
 
 
 def collect_all_stage_receipts() -> Dict[str, Any]:
-    files = [
-        ("EH-01", "evidence_eh01.json"),
-        ("EH-02", "evidence_eh02.json"),
-        ("EH-03", "evidence_eh03.json"),
-        ("EH-04", "evidence_eh04.json"),
-        ("EH-05", "evidence_eh05.json"),
-        ("EH-06", "evidence_eh06.json"),
-        ("EH-07", "evidence_eh07.json"),
-        ("GROK-FG", "evidence_grok_screen.json"),
-        ("EH-08", "evidence_eh08.json"),
-        ("EH-09", "evidence_eh09.json"),
-    ]
-    ledger: Dict[str, Any] = {}
-    for key, fname in files:
-        p = HERE / fname
-        assert p.exists(), f"Missing prerequisite evidence file: {fname}"
-        data = json.loads(p.read_text(encoding="utf-8"))
-        rcpt = data.get("receipt")
-        assert isinstance(rcpt, dict), f"{fname} missing receipt"
-        errs = lab_receipt.verify_receipt(rcpt)
-        assert not errs, f"{fname} invalid receipt: {errs}"
-        ledger[key] = {"verdict": data["verdict"], "receipt_hash": rcpt["receipt_hash"][:16]}
-    return ledger
+    return entropy_stage_ledger(HERE)
 
 
 def main() -> int:
@@ -267,10 +245,7 @@ def main() -> int:
         "moonshot_factory_handoff": moonshot_handoff,
     }
 
-    upstream = None
-    eh03_ev = HERE / "evidence_eh03.json"
-    if eh03_ev.is_file():
-        upstream = json.loads(eh03_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+    upstream = ledger["EH-03"]["receipt_hash"]
 
     sealed = certify_mechanism_with_evidence(
         HERE / "eh10_runtime_readout_decoupling.mechanism.json",

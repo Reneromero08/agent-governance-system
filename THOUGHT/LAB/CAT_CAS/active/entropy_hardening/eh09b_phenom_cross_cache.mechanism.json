@@ -13,7 +13,7 @@
       "description": "Maps catalytic working set across Phenom II K10 64 KB L1D, 512 KB L2, 6 MB L3, and DRAM cliffs into exact 15-feature Phase 5.8R boundary-cloud thickness, reproducing L1 ordering while proving cross-tier collapse of Area/Log to cache-tier steps.",
       "domain_proof_id": "proof_eh09b_phenom_cross_cache_null",
       "dst": "phenom_tier_geometry_cloud",
-      "law_expr": "L1_thick_log_R2=0.78; cross_tier_area_R2=0.07; tier_step_null_R2=0.84; restore_fails==0",
+      "law_expr": "L1_thick_log_R2=0.154418; cross_tier_area_R2=0.169104; tier_step_null_R2=0.896007; restore_fails==0; thickness_nn is measured at tape bytes = working_set_bytes / 2",
       "morphism_id": "phenom_k10_cache_tier_map",
       "nonzero_guards": [
         "working_set_bytes >= 512"
@@ -119,7 +119,7 @@
       "object_id": "phenom_tier_geometry_cloud",
       "witness": {
         "restore_fails": 0.0,
-        "thickness_nn": 1.0
+        "thickness_nn": 1.239585
       }
     }
   ],

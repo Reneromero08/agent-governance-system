@@ -363,8 +363,8 @@
     "record_sha256": "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
     "lean_status": "lean_kernel_verified",
     "lean_lock_sha256": "9c4b9fada428ff807f5307c46e57e3de1063941bed6c5f79b5fd742fc7184bc4",
-    "mechanism_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
-    "upstream_receipt_hash": "1e3d0f595aab1db0635a2a1fdd3cc3a5b6512d09a04ddc2cec462a539588bbda",
+    "mechanism_receipt_hash": "bee2deedfb24cf44d9b9f2085166d3673493733ad7cede37f389d00484472d24",
+    "upstream_receipt_hash": "b743ee219e5479fc609f03f0a6baf2f45b9b495a1fad05d1af3a1091848a3889",
     "numerical_results": [
       {
         "test_id": "eh15_low_entropy_memory_fidelity",
@@ -446,18 +446,18 @@
     "post_sha256": "3faf57e29d95b72a045a8e5c18210b496755915c4337cdb4c03794a20fa21019",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
+    "parent_receipt_hash": "bee2deedfb24cf44d9b9f2085166d3673493733ad7cede37f389d00484472d24",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_eh15_memory_and_cost_dominance",
       "mechanism_file": "eh15_memory_arrow_and_cost_dominance.mechanism.json",
       "record_sha256": "389397711f35df95ecc293835424cc70eaed697c22b146c9f49bcec04f4eb229",
-      "mechanism_receipt_hash": "7bca5d9d9da7e234ba038c41f5dec053024def186846e9b9bb1adcc63194139f",
+      "mechanism_receipt_hash": "bee2deedfb24cf44d9b9f2085166d3673493733ad7cede37f389d00484472d24",
       "lean_status": "lean_kernel_verified",
       "lean_lock_sha256": "9c4b9fada428ff807f5307c46e57e3de1063941bed6c5f79b5fd742fc7184bc4",
       "numerical_tests_run": 7,
       "numerical_tests_passed": 7
     },
-    "receipt_hash": "188328ee859544fc8f4760a35bab46e34f7629dacc41a75d1d9962986fdfce8b"
+    "receipt_hash": "92b30908dca7fb5c916d0283cc8ef72d32244fe30d52dbe726371b1131a22cb6"
   }
 }

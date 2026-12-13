@@ -15,6 +15,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from .boundaries import clock_projection, first_law, observer, planck_area, readout
+from .cache_points import thickness, timing
 from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
 from .dynamics import full_control, lattice_cone
@@ -165,6 +166,20 @@ _FINITE_MODELS = {
                 "The uniform eight-tick history has unit sequential states and orthogonal clock labels.",
                 "A reset or query cost uses the full measured clock record only if it is erased or queried.",
             ),
+        )},
+    ),
+    "cat_cas_eh09_silicon_cache_null": _FiniteModel(
+        "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c", "CachePoints.lean",
+        {"cache_tier_clt_timing_map": _FiniteLaw(
+            "eh09Timing", timing, declared_input_only=False,
+            assumptions=("Ryzen medians and restoration counts are the archived 14-size sweep.",),
+        )},
+    ),
+    "cat_cas_eh09b_phenom_cross_cache": _FiniteModel(
+        "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548", "CachePoints.lean",
+        {"phenom_k10_cache_tier_map": _FiniteLaw(
+            "eh09Thickness", thickness, declared_input_only=False,
+            assumptions=("Phenom thickness uses 12 archived sizes. The tape and key each occupy half the working set.",),
         )},
     ),
     "cat_cas_eh10_runtime_readout_decoupling": _FiniteModel(

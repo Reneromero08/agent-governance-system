@@ -561,6 +561,11 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     affected = set(staged_evidence)
     if files is not None:
         changed_dirs = {(root / rel).parent for rel in staged if rel.endswith(MECHANISM_SUFFIX)}
+        # EH-10 commits to all previous stage seals, including the Grok screen.
+        for rel in staged_evidence:
+            ledger = (root / rel).with_name("evidence_eh10.json")
+            if ledger in files:
+                affected.add(ledger.relative_to(root).as_posix())
         for path in files:
             if path.match("evidence_*.json") and (
                 path.parent in changed_dirs or

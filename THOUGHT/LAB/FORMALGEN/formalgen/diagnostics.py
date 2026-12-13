@@ -98,6 +98,10 @@ def _check_seal(ef, data, read):
     expected = evidence_receipt(mech, path, payload_sha, digest, lean, results, receipt["operation"])
     if sha256_record(receipt) != sha256_record(expected):
         raise ValueError("evidence metadata or receipt mismatch")
+    if mech.mechanism_id == "cat_cas_eh10_runtime_readout_decoupling" and ef.name == "evidence_eh10.json":
+        ledger = entropy_stage_ledger(ef.parent, read=read)
+        if clean.get("verified_stage1_to_4_receipt_ledger") != ledger or parent != ledger["EH-03"]["receipt_hash"]:
+            raise ValueError("Stale EH-10 evidence ledger or upstream link")
     return receipt["receipt_hash"], parent, mech.mechanism_id, mech.sha256()
 
 
@@ -151,6 +155,23 @@ def _summary():
 def audit_evidence_file(evidence_path: Path, *, read=_read_local) -> List[str]:
     """Check the complete envelope against its mechanism, lock and registration."""
     return _inspect_evidence(Path(evidence_path), read, _summary())[0]
+
+
+def entropy_stage_ledger(directory: Path, *, read=_read_local) -> dict:
+    """Rebuild the EH-10 handoff from verified envelopes in the same snapshot."""
+    files = [(f"EH-{i:02d}", f"evidence_eh{i:02d}.json", f"cat_cas_eh{i:02d}_") for i in range(1, 10)]
+    files.insert(7, ("GROK-FG", "evidence_grok_screen.json", "cat_cas_grok_boundary_catalysis_screen"))
+    ledger = {}
+    for label, name, prefix in files:
+        path = directory / name
+        errors = audit_evidence_file(path, read=read)
+        if errors:
+            raise ValueError(f"Invalid {label} prerequisite: {errors}")
+        evidence = json.loads(read(path))
+        if not evidence["formalgen_certification"]["mechanism_id"].startswith(prefix):
+            raise ValueError(f"Wrong mechanism for {label}")
+        ledger[label] = {"verdict": evidence["verdict"], "receipt_hash": evidence["receipt"]["receipt_hash"]}
+    return ledger
 
 
 def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local,

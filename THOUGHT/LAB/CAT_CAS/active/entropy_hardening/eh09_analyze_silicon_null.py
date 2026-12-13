@@ -31,6 +31,7 @@ REPO_ROOT = LAB_ROOT.parents[1]
 TMP_DIR = REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp"
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen.cache_points import checked_payload  # noqa: E402
 
 
 def fit_ols_metrics(X: np.ndarray, y: np.ndarray) -> Dict[str, float]:
@@ -159,6 +160,7 @@ def main() -> int:
         },
     }
 
+    checked_payload("evidence_eh09.json", payload)
     sealed = certify_mechanism_with_evidence(
         HERE / "eh09_silicon_cache_null.mechanism.json",
         payload,

@@ -51,7 +51,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
-from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen import NumericalTestSpec, audit_evidence_file, certify_mechanism_with_evidence  # noqa: E402
 
 K_B = 1.380649e-23
 
@@ -466,10 +466,11 @@ def main() -> int:
         ),
     }
 
-    upstream = None
     eh10_ev = HERE / "evidence_eh10.json"
-    if eh10_ev.is_file():
-        upstream = json.loads(eh10_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
+    errors = audit_evidence_file(eh10_ev)
+    if errors:
+        raise ValueError(f"Invalid EH-10 handoff: {errors}")
+    upstream = json.loads(eh10_ev.read_bytes())["receipt"]["receipt_hash"]
 
     protos = conc["quantum_live_host_6q_protocols"]
     sealed = certify_mechanism_with_evidence(

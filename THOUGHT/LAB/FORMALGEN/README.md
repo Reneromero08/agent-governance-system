@@ -156,6 +156,26 @@ The right-strip sample gives zero turns. The standalone example gives
 one turn on both its direct route and a radial contraction by a fifth.
 The latter is a specific bounded perturbation.
 
+### Archived cache controls and the handoff ledger
+
+The [cache checks](formalgen/CachePoints.lean) use the original 14 Ryzen
+timings and 12 Phenom thickness observations. Exact rational least squares
+gives the proposed coefficients. Lean checks every normal equation,
+the rounded R² values (0.999998 and 0.896007) and membership of the
+requested observation in the correct table. The output latency is a
+measured median. The fitted curve need not pass through that median.
+
+At 4,096 bytes, EH-09 supplies 215.0625 cycles. EH-09b counts both tape
+and key, so a 4,096-byte working set uses the 2,048-byte tape row with
+thickness 0.901633. Its standalone example uses 8,192 bytes and gives
+1.239585. Unsampled sizes have no measured result. Verification needs
+only the archived data. A changed physical sweep needs a separately
+reviewed calibration before it can replace these observations.
+
+EH-10 verifies all ten preceding envelopes and records their full
+receipt hashes. The staged audit also checks the ledger when a
+prerequisite changes. EH-15 requires this handoff before sealing.
+
 ### Runtime and readout
 
 The [EH-10 source circuit](../CAT_CAS/active/entropy_hardening/eh10_moonshot_handoff_and_decoupling.py)

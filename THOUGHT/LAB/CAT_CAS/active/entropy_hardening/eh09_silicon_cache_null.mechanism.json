@@ -13,7 +13,7 @@
       "description": "Hardware memory-hierarchy model maps catalytic working-set size (bytes) across L1/L2/L3/DRAM cliffs into serialized cycle timing and variance, separating CPU microarchitecture from holographic gravity claims.",
       "domain_proof_id": "proof_eh09_silicon_cache_tier_null",
       "dst": "hardware_tier_timing_distribution",
-      "law_expr": "cycles(N) = c0 + c1*lines + c2*max(0,lines-L1) + c3*max(0,lines-L2) + c4*max(0,lines-L3)",
+      "law_expr": "Fit cycles(N) = c0 + c1*lines + c2*max(0,lines-L1) + c3*max(0,lines-L2) + c4*max(0,lines-L3). Return the observed median and restoration count at N bytes.",
       "morphism_id": "cache_tier_clt_timing_map",
       "nonzero_guards": [
         "working_set_bytes > 0"
@@ -159,7 +159,7 @@
       "nonlinear_constraints": [],
       "object_id": "hardware_tier_timing_distribution",
       "witness": {
-        "median_cycles": 500.0,
+        "median_cycles": 215.0625,
         "restore_fails": 0.0,
         "working_set_verified_bytes": 4096.0
       }
