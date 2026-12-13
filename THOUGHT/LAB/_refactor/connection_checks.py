@@ -84,6 +84,36 @@ def pair_screen(table):
     return scores, winners, before
 
 
+def anonymous_scores(letters):
+    """Only equality of symbols within a family is visible here."""
+    groups = letters[:, :, None] == letters[:, None, :]
+    # P[x,y] = 1 / class size for matching letters, otherwise zero.
+    # The inner product of two projectors is the sum of squared principal cosines.
+    projectors = (groups / groups.sum(axis=2, keepdims=True)).reshape(len(letters), -1)
+    return (projectors @ projectors.T)[np.triu_indices(len(letters), 1)]
+
+
+def relabel_control(levels):
+    """Synthetic control inspired by Task Equivalence, independent of its trials."""
+    rng = np.random.default_rng(7722)
+    changed = 0
+    for _ in range(64):
+        order = rng.permutation(len(levels))
+        data = levels[order][:, rng.permutation(levels.shape[1])]
+        letters = np.array([rng.permutation(7)[np.log2(row).astype(int)] for row in data])
+        scores = anonymous_scores(letters)
+        # Only the scorer gets the family order, after the overlap calculation.
+        gaps = np.abs(order[:, None] - order)[np.triu_indices(len(order), 1)]
+        expected = 2 + np.log2(gaps & -gaps)
+        if not np.allclose(scores, expected, atol=1e-9, rtol=0):
+            raise ValueError("Hidden-family hierarchy did not match")
+        # Keep the symbol histogram but break one family's token correspondence.
+        letters[0] = rng.permutation(letters[0])
+        changed += int(not np.allclose(anonymous_scores(letters), scores, atol=1e-9, rtol=0))
+    return dict(relabelings=64, comparisons=64 * len(scores), disrupted=changed,
+                pairs_by_score=dict(sorted(Counter(map(round, scores)).items())))
+
+
 def fault():
     record, sha = evidence("fault_depth", "depth.json", "sources", "inspection.py", "synthesis.py")
     p = np.arange(31)
@@ -119,6 +149,7 @@ def fault():
     approx = ((u[:, :16] * s[:16]) @ vt[:16] >= 0.5).reshape(actual.shape)
     return dict(depth_sha256=sha, resolution_sha256=resolution_sha,
                 pairs=len(scores), strongest=len(winners), shared_score=max(scores.values()),
+                anonymous=relabel_control(levels[:, settings]),
                 lower_participation=before, adjacent_pairs=len(raw), mean_cosines=[float(raw.mean()), float(shifted.mean())],
                 exact_answers=int(actual.size), prefixes=sum(policy["nodes"].values()),
                 leaves=sum(policy["leaves"].values()), unsafe=policy["unsafe"],

@@ -131,3 +131,11 @@ class TransferTests(unittest.TestCase):
             np.testing.assert_array_equal(self.checks.walsh(spectrum), n * (bins[:, 0, 3] - bins[:, 1, 3]))
         with self.assertRaises(ValueError):
             self.checks.walsh([1, 2, 3])
+
+    def test_anonymous_partitions_recover_all_five_levels(self):
+        p = self.np.arange(31)
+        levels = self.np.gcd(64, self.np.r_[p, p + 32] - p[:, None])
+        result = self.checks.relabel_control(levels)
+        self.assertEqual(result["comparisons"], 29760)
+        self.assertEqual(result["pairs_by_score"], {2: 240, 3: 120, 4: 60, 5: 30, 6: 15})
+        self.assertEqual(result["disrupted"], 64)

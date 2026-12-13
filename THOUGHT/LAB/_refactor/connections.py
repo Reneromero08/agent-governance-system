@@ -120,6 +120,11 @@ def hints(targets, available):
     for example, origin, label, method, probe in WORKED:
         folder = example.parent
         for path in targets:
+            if (probe == "fault" and path.is_relative_to(COMPASS / "task_equivalence")
+                    and available(origin) and available(example)):
+                yield ("Research lead | MERA <-> task_equivalence | compare anonymous symbol partitions | "
+                       "synthetic control | python3 -B _refactor/connection_checks.py fault")
+                break
             source = path == origin or (origin == OVERLAP and path == MERA / origin.name)
             if source or path.is_relative_to(folder):
                 if not (available(example) and available(origin)):

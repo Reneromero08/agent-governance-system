@@ -74,6 +74,20 @@ rank-16 approximation retained 96.05% energy but flipped 1,956 answers and
 made 145 stops admit the wrong primary bit in this run. The experiment
 already uses bitsets. No performance gain is assumed.
 
+**Anonymous sensors.** The Task Equivalence follow-up hides the ordering of
+families, settings and local symbols. The `fault` probe independently simulates
+64 relabelings on the same geometry, now including all seven letter classes.
+For each family put 1/class size in entries whose two tokens show the same
+letter and zero elsewhere. The inner product of two such matrices equals the
+sum of squared principal cosines. All 29,760 scores matched `2 + v₂(gap)`,
+where v₂ counts trailing zero bits of the distance between hidden family
+indices. Scores 2 through 6 grouped 240, 120, 60, 30 and 15 pairs respectively.
+Each threshold splits families by another low bit, up to arbitrary ordering of
+siblings. Shuffling the tokens of just one family preserved its histogram but
+changed the scores in every control. This tests a geometric prediction on
+synthetic calibrated symbols. It measures neither paid acquisition cost nor
+which tasks admit shared actions.
+
 **EIGEN_HOLO × Joint Sampling (draft).** Adapt the [Walsh transform](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py)
 to integer arithmetic. Multiply the two transformed loss masks per world,
 sum by population, then transform again and divide by eight. The resulting
