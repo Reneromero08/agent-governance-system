@@ -220,6 +220,10 @@ for r in (2, 3):
   in installed copies. The exact price for several informative
   receivers remains open in general.
 
+The [distributed study](../distributed_capacity/README.md) prices
+multiple coordinate observers with a directed graph of dependencies.
+It includes a matched comparison with either or both signals hidden.
+
 ```sh
 python3 -B packing.py --check
 python3 -B packing_proof.py --check

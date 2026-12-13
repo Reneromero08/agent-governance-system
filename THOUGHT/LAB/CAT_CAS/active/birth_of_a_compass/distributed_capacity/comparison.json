@@ -1,0 +1,354 @@
+{
+  "assignments_excluding_full": 135584,
+  "cases": [
+    {
+      "beyond_additive": 25,
+      "combined": 35,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "individual": [
+        5,
+        5
+      ],
+      "rows": [
+        {
+          "copies": 151,
+          "on": [],
+          "play": {
+            "assignments": 11552,
+            "digest": "eeab9405f738e92557359a678ed42030cd44d450e02c9b9ed9d37b9e0151436b",
+            "max": 79,
+            "min": 3,
+            "paths": {
+              "core": 320,
+              "yes": 11232
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            0
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "2379138353e9a1e93a1d4d06fe9baa1916b84dd23168b7a9414b36ee1b49e8f6",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            1
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "d93c471a8b592b97c269a16fac30c222407fe2c2a18772627d77383a0908575e",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 116,
+          "on": [
+            0,
+            1
+          ],
+          "play": {
+            "assignments": 8892,
+            "by_target": {
+              "ordered": 468,
+              "ordinary": 8424
+            },
+            "digest": "824337f7ef7d120e67c266923a8bdc63d4b6bcb23d0e10fe0e357a1ef0183b51",
+            "max": 45,
+            "min": 4
+          }
+        }
+      ],
+      "seed": 12190101
+    },
+    {
+      "beyond_additive": 25,
+      "combined": 35,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "individual": [
+        5,
+        5
+      ],
+      "rows": [
+        {
+          "copies": 151,
+          "on": [],
+          "play": {
+            "assignments": 11552,
+            "digest": "eeab9405f738e92557359a678ed42030cd44d450e02c9b9ed9d37b9e0151436b",
+            "max": 79,
+            "min": 3,
+            "paths": {
+              "core": 320,
+              "yes": 11232
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            0
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "dd90be1599f7a246f392652731a3ad2cb5bcba647cf5834d67f8ba85d6abdcb4",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            1
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "8818bf923d186e70ed66f656eea7ef5d59189cff3c2164353719830a6a457042",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 116,
+          "on": [
+            0,
+            1
+          ],
+          "play": {
+            "assignments": 8892,
+            "by_target": {
+              "ordered": 468,
+              "ordinary": 8424
+            },
+            "digest": "e24af68496b309988fa8eefe1f6e4986534f5871657bf921305d81a1c4225097",
+            "max": 45,
+            "min": 4
+          }
+        }
+      ],
+      "seed": 12190102
+    },
+    {
+      "beyond_additive": 24,
+      "combined": 34,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "individual": [
+        5,
+        5
+      ],
+      "rows": [
+        {
+          "copies": 151,
+          "on": [],
+          "play": {
+            "assignments": 11552,
+            "digest": "eeab9405f738e92557359a678ed42030cd44d450e02c9b9ed9d37b9e0151436b",
+            "max": 79,
+            "min": 3,
+            "paths": {
+              "core": 320,
+              "yes": 11232
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            0
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "2379138353e9a1e93a1d4d06fe9baa1916b84dd23168b7a9414b36ee1b49e8f6",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            1
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "d93c471a8b592b97c269a16fac30c222407fe2c2a18772627d77383a0908575e",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 117,
+          "on": [
+            0,
+            1
+          ],
+          "play": {
+            "assignments": 8968,
+            "by_target": {
+              "ordered": 236,
+              "ordinary": 8496,
+              "screened": 236
+            },
+            "digest": "844002d668c9c6bd86fbfb97874dd1586b310b0a141536985756d9cf0469206d",
+            "max": 43,
+            "min": 3
+          }
+        }
+      ],
+      "seed": 12190101
+    },
+    {
+      "beyond_additive": 24,
+      "combined": 34,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "individual": [
+        5,
+        5
+      ],
+      "rows": [
+        {
+          "copies": 151,
+          "on": [],
+          "play": {
+            "assignments": 11552,
+            "digest": "eeab9405f738e92557359a678ed42030cd44d450e02c9b9ed9d37b9e0151436b",
+            "max": 79,
+            "min": 3,
+            "paths": {
+              "core": 320,
+              "yes": 11232
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            0
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "dd90be1599f7a246f392652731a3ad2cb5bcba647cf5834d67f8ba85d6abdcb4",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 146,
+          "on": [
+            1
+          ],
+          "play": {
+            "assignments": 11172,
+            "digest": "8818bf923d186e70ed66f656eea7ef5d59189cff3c2164353719830a6a457042",
+            "max": 71,
+            "min": 3,
+            "paths": {
+              "core": 1190,
+              "yes": 9982
+            }
+          }
+        },
+        {
+          "copies": 117,
+          "on": [
+            0,
+            1
+          ],
+          "play": {
+            "assignments": 8968,
+            "by_target": {
+              "ordered": 236,
+              "ordinary": 8496,
+              "screened": 236
+            },
+            "digest": "b913c70856de0588d53c647b44234e6ece4e38ec20281f2e16dab0a9ec118e77",
+            "max": 43,
+            "min": 3
+          }
+        }
+      ],
+      "seed": 12190102
+    }
+  ],
+  "receipt": {
+    "packets": "ac14b3bfb4d33237008edb25eb78ab53c5bdd3819332d5ed382b2f63e368d16a",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 127488,
+      "changed": 34166,
+      "ledger": "5b73e8fd191c118b78ff08bdc4f01782f73b17967fbbc4cff5cfe57cd5083b13",
+      "loans": 32
+    }
+  },
+  "sources": {
+    "comparison.py": "db88fce9778a27d11cb5ad53090bc4b4a562e5a93d9d9c99933aa391c6384cde",
+    "proof.json": "1ca96e1e63fd795469fa622cb9ac65b7ae08a8cb084a9c802728d39b2d8928af"
+  }
+}
