@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | PACK-01 · When a tied packing changes the reply bill
+
+**For** `observer_capacity` · `missing_link` · `n12_door_a_nested_fm_catalysis` · **Replayed** · Codex
+
+N12 clique search and Compass both found a maximum packing on all 33,866 labeled overlap graphs through six peers. Ties preserved installed copies and the 36/54 disclosure thresholds. On 1,098 smaller graphs, no tie changed the worst or uniform mean reply cost. With peer 1 weighted 4×, another maximum set beat the Compass choice on 57 graphs per fault budget (0 or 1). This is a synthetic sensitivity check.
+
+**Next check** · Keep the current protocol frozen. Price the choice on held-out traffic with a fixed demand estimate, charging for learning it. Compare reordering alone. No net gain would close this lead. [Evidence and small witness](_refactor/PACKING_TRANSFER.md) · `python3 -IB _refactor/packing_transfer.py --check`.
+
 ## 2026-12-12 | ASK-01 · Ask which maps disagree on the decision
 
 **For** `phase_confidence` · `noisy_calibration` · `active_inquiry` · `hidden_timescale` · **Replayed** · Codex

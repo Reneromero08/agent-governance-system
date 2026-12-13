@@ -1,0 +1,96 @@
+{
+  "disclosures": {
+    "0": {
+      "guarantee": 36,
+      "price": 126,
+      "retained": 2
+    },
+    "1": {
+      "guarantee": 54,
+      "price": 253,
+      "retained": 3
+    },
+    "states": 7030
+  },
+  "examples": {
+    "0": {
+      "bits": 1,
+      "compass": [
+        2,
+        3
+      ],
+      "compass_costs": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "k": 3,
+      "n12": [
+        1,
+        3
+      ],
+      "n12_costs": [
+        3,
+        4,
+        2,
+        4
+      ],
+      "price": 6
+    },
+    "1": {
+      "bits": 1,
+      "compass": [
+        2,
+        3
+      ],
+      "compass_costs": [
+        8,
+        7,
+        9,
+        9
+      ],
+      "k": 3,
+      "n12": [
+        1,
+        3
+      ],
+      "n12_costs": [
+        8,
+        9,
+        7,
+        9
+      ],
+      "price": 14
+    }
+  },
+  "replies": {
+    "0": {
+      "better_than_compass": 57,
+      "better_than_n12": 485,
+      "different_uniform": 0,
+      "different_weighted": 522,
+      "different_worst": 0,
+      "graphs": 1098,
+      "plans": 2586,
+      "tied_graphs": 714,
+      "trials": 30704
+    },
+    "1": {
+      "better_than_compass": 57,
+      "better_than_n12": 481,
+      "different_uniform": 0,
+      "different_weighted": 518,
+      "different_worst": 0,
+      "graphs": 1098,
+      "plans": 2586,
+      "tied_graphs": 714,
+      "trials": 686576
+    }
+  },
+  "search": {
+    "different_selections": 22462,
+    "graphs": 33866,
+    "tied_graphs": 22790
+  }
+}
