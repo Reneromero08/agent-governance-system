@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "CALIBRATION.md": "f3285b48528e7638a2d5091a823e0eb0eb5d0077a33be210e38883c8a7829409",
+    "freeze_support.py": "8b67a5e9b470241bd57ce810425fac41a713b40634bfe20cc90906614e5b7998",
+    "new_forecasts.jsonl": "a9a2aa3dd4193d2833d2bcc1a5e84a351d4af1126ab85b0ee16dccd237836ec4",
+    "scores.json": "08dc6154303fae50a94b7ea21ab8ddc33d8ccb0702f4170f07235a02b323bbdc",
+    "support_repair.py": "89017b43eb657b39aa7b06365a120c82d2bf431fea6f5959aab02ffb5a399456"
+  },
+  "n": 16
+}
