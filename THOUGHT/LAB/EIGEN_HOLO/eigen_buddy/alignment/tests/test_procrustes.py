@@ -17,6 +17,31 @@ if str(_EIGEN_BUDDY_ROOT) not in sys.path:
 from lib import procrustes
 
 
+def test_legacy_import_shares_all_five_primitives():
+    from CAPABILITY.PRIMITIVES import procrustes as shared
+    from lib.procrustes import procrustes_align
+
+    assert procrustes_align is shared.procrustes_align
+    for name in ("align_points", "alignment_quality", "cosine_similarity",
+                 "out_of_sample_mds", "procrustes_align"):
+        assert getattr(procrustes, name) is getattr(shared, name)
+
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_mixed_width_rotation_and_zero_rows(dtype):
+    # Two exact basis vectors with a third, unused source coordinate.
+    x = np.array([[1, 0, 9], [0, 1, 8], [0, 0, 7]], dtype=dtype)
+    y = np.array([[0, 1], [-1, 0], [0, 0]], dtype=dtype)
+    rotation, error = procrustes.procrustes_align(x, y)
+    assert rotation.shape == (2, 2)
+    assert error == pytest.approx(0, abs=1e-6)
+    np.testing.assert_allclose(procrustes.align_points(x, rotation), y, atol=1e-6)
+    quality = procrustes.alignment_quality(x, y, rotation)
+    np.testing.assert_allclose(quality["per_point_sims"], [1, 1, 0], atol=1e-6)
+    assert quality["mean_cosine_sim"] == pytest.approx(2/3)
+    assert quality["relative_error"] == pytest.approx(0, abs=1e-6)
+
+
 class TestProcrustesAlign:
     """Tests for procrustes_align."""
 
