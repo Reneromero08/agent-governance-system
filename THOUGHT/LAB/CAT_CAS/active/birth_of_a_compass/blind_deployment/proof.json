@@ -1,0 +1,93 @@
+{
+  "code": "aa563bedd2cb6cc8e032b523a64564a758e76389143fdda65d26f634db13d443",
+  "dependencies": {
+    "addGroups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "adversary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cumulative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "hidden": [
+      "propext"
+    ],
+    "individual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "oneMore": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ordinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "partners": [
+      "propext"
+    ],
+    "perGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "preserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quartet": [
+      "propext"
+    ],
+    "tradeoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoSame": [
+      "propext"
+    ],
+    "unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "unresolved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lock": "655e7d7b1225d2f2d0bfc792a8cc7b47ff6ae1b5b1d44a392415e915cf7a569d",
+  "sources": {
+    "Action.lean": "aa563bedd2cb6cc8e032b523a64564a758e76389143fdda65d26f634db13d443",
+    "proof.py": "464f61a1b56fc9faa4995c7bdf15f1c1404bc7ea6133fa85e8e0bc21138080b7",
+    "results.json": "d1f7404d2da0a847a7c858004f48a062e924d04edd88a9f740acc538b2da684a"
+  },
+  "status": "lean_kernel_verified"
+}

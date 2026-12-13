@@ -1,0 +1,724 @@
+{
+  "panels": {
+    "4": {
+      "calibration": {
+        "matching": {
+          "checked_keys": 0,
+          "excluded": 1
+        },
+        "place": {
+          "checked_keys": 0,
+          "excluded": 0
+        },
+        "split": {
+          "checked_keys": 0,
+          "excluded": 1
+        },
+        "tree": {
+          "checked_keys": 0,
+          "excluded": 1
+        }
+      },
+      "latency": {
+        "1": {
+          "allocations": 12,
+          "splits": 336,
+          "states": 12
+        },
+        "2": {
+          "allocations": 12,
+          "splits": 70550,
+          "states": 11065
+        },
+        "3": {
+          "allocations": 4,
+          "splits": 709887,
+          "states": 79135
+        }
+      },
+      "runs": {
+        "full": {
+          "guess": {},
+          "leaves": {
+            "1": 3
+          },
+          "outcomes": [
+            [
+              1,
+              14,
+              7,
+              1
+            ],
+            [
+              2,
+              14,
+              7,
+              2
+            ]
+          ],
+          "sha256": "fb72271b238bf2882c33926e58de949b64f723aa25595b6e8f82cbfd399abc59",
+          "totals": {
+            "ambiguous_after": 0,
+            "assignments": 360,
+            "calibration": 5,
+            "clean_ambiguous": 0,
+            "clean_cost": 108,
+            "paths": 132
+          }
+        },
+        "half": {
+          "guess": {},
+          "leaves": {
+            "1": 1,
+            "2": 1
+          },
+          "outcomes": [
+            [
+              1,
+              14,
+              7,
+              1
+            ],
+            [
+              1,
+              15,
+              8,
+              2
+            ]
+          ],
+          "sha256": "da3347afe967bd93b03e531991c6ccffbc90a083f1247055d6b59b97c8aa7f61",
+          "totals": {
+            "ambiguous_after": 248,
+            "assignments": 376,
+            "calibration": 3,
+            "clean_ambiguous": 16,
+            "clean_cost": 106,
+            "paths": 130,
+            "uncertain_wirings": 2
+          }
+        },
+        "none": {
+          "guess": {},
+          "leaves": {
+            "3": 1
+          },
+          "outcomes": [
+            [
+              0,
+              15,
+              9,
+              3
+            ]
+          ],
+          "sha256": "b8b7b272d82526c3fe6d0927ce2d693f130a38cee8145886443510003d4e3a8a",
+          "totals": {
+            "ambiguous_after": 384,
+            "assignments": 384,
+            "calibration": 0,
+            "clean_ambiguous": 24,
+            "clean_cost": 102,
+            "paths": 126,
+            "uncertain_wirings": 3
+          }
+        }
+      },
+      "symbols": "bac47fb1f170f86ada9b0bdea083b580761b382d058c9de6f742eb03648d4737"
+    },
+    "8": {
+      "calibration": {
+        "matching": {
+          "checked_keys": 240,
+          "excluded": 8,
+          "rows": 4,
+          "splits": 331
+        },
+        "place": {
+          "checked_keys": 8688,
+          "excluded": 5,
+          "rows": 480,
+          "splits": 37192
+        },
+        "split": {
+          "checked_keys": 9108,
+          "excluded": 7,
+          "rows": 318,
+          "splits": 24013
+        },
+        "tree": {
+          "checked_keys": 0,
+          "excluded": 8
+        }
+      },
+      "latency": {
+        "certificate": {
+          "checked_keys": 1193,
+          "excluded": 8,
+          "rows": 36,
+          "splits": 2196
+        },
+        "combined": {
+          "checked_keys": 61270,
+          "excluded": 8,
+          "rows": 3390,
+          "splits": 245423
+        },
+        "compatible": 12600,
+        "excluded_total": 16,
+        "informed": {
+          "allocations": 70,
+          "splits": 1920,
+          "states": 16
+        },
+        "pairs": {
+          "1": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 1984876,
+              "states": 122172
+            },
+            "size": 2
+          },
+          "3": {
+            "rejected": {
+              "allocations": 70
+            },
+            "size": 4
+          },
+          "4": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 959134,
+              "states": 63624
+            },
+            "size": 8
+          },
+          "9": {
+            "size": 16
+          },
+          "11": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 998948,
+              "states": 66928
+            },
+            "size": 8
+          },
+          "12": {
+            "size": 64
+          },
+          "14": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 548340,
+              "states": 34882
+            },
+            "size": 32
+          },
+          "48": {
+            "rejected": {
+              "allocations": 70
+            },
+            "size": 4
+          },
+          "49": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 555426,
+              "states": 40149
+            },
+            "size": 8
+          },
+          "57": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 870066,
+              "states": 51734
+            },
+            "size": 64
+          },
+          "59": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 302087,
+              "states": 20098
+            },
+            "size": 32
+          },
+          "156": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 581078,
+              "states": 41335
+            },
+            "size": 8
+          },
+          "157": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 902725,
+              "states": 54378
+            },
+            "size": 16
+          },
+          "165": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 287886,
+              "states": 18909
+            },
+            "size": 32
+          },
+          "167": {
+            "rejected": {
+              "allocations": 70,
+              "splits": 406257,
+              "states": 24187
+            },
+            "size": 16
+          }
+        },
+        "triples": [
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 9,
+            "size": 16,
+            "third": 18
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 9,
+            "size": 64,
+            "third": 21
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 9,
+            "size": 64,
+            "third": 27
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 9,
+            "size": 64,
+            "third": 28
+          },
+          {
+            "rejected": {
+              "allocations": 70,
+              "splits": 1755519,
+              "states": 93187
+            },
+            "second": 9,
+            "size": 64,
+            "third": 30
+          },
+          {
+            "rejected": {
+              "allocations": 70,
+              "splits": 1737829,
+              "states": 91645
+            },
+            "second": 9,
+            "size": 32,
+            "third": 33
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 32,
+            "third": 21
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 32,
+            "third": 24
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 32,
+            "third": 27
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 32,
+            "third": 28
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 64,
+            "third": 30
+          },
+          {
+            "rejected": {
+              "allocations": 70
+            },
+            "second": 12,
+            "size": 32,
+            "third": 37
+          },
+          {
+            "rejected": {
+              "allocations": 70,
+              "splits": 2144479,
+              "states": 105452
+            },
+            "second": 12,
+            "size": 32,
+            "third": 39
+          },
+          {
+            "rejected": {
+              "allocations": 70,
+              "splits": 455516,
+              "states": 27376
+            },
+            "second": 12,
+            "size": 128,
+            "third": 87
+          },
+          {
+            "rejected": {
+              "allocations": 70,
+              "splits": 605877,
+              "states": 34532
+            },
+            "second": 12,
+            "size": 64,
+            "third": 163
+          }
+        ]
+      },
+      "runs": {
+        "full": {
+          "guess": {},
+          "leaves": {
+            "1": 315
+          },
+          "outcomes": [
+            [
+              7,
+              28,
+              8,
+              22
+            ],
+            [
+              8,
+              28,
+              8,
+              131
+            ],
+            [
+              9,
+              28,
+              8,
+              162
+            ]
+          ],
+          "sha256": "0f2268a36adecaac69877e0ac45f4aa66e0b114962f00e60cfcfda3ed731d127",
+          "totals": {
+            "ambiguous_after": 0,
+            "assignments": 146160,
+            "calibration": 2660,
+            "clean_ambiguous": 0,
+            "clean_cost": 28035,
+            "paths": 33075
+          }
+        },
+        "handoff": {
+          "guess": {},
+          "leaves": {
+            "2": 16,
+            "3": 1,
+            "4": 20,
+            "6": 6,
+            "8": 10,
+            "12": 7
+          },
+          "outcomes": [
+            [
+              5,
+              28,
+              8,
+              36
+            ],
+            [
+              6,
+              28,
+              8,
+              279
+            ]
+          ],
+          "sha256": "149c6f8dc67d12d827a0ad9d66bff28fa329e05390a0f5d0bcd68b3d73606e52",
+          "totals": {
+            "ambiguous_after": 0,
+            "assignments": 146160,
+            "calibration": 1854,
+            "clean_ambiguous": 0,
+            "clean_cost": 28035,
+            "paths": 33075,
+            "uncertain_wirings": 313
+          }
+        },
+        "joint": {
+          "guess": {
+            "8": {
+              "clean_errors": 679,
+              "errors": 20001,
+              "trials": 101152
+            },
+            "9": {
+              "clean_errors": 746,
+              "errors": 21290,
+              "trials": 101152
+            }
+          },
+          "leaves": {
+            "1": 97,
+            "2": 102,
+            "3": 2,
+            "4": 2
+          },
+          "outcomes": [
+            [
+              7,
+              28,
+              8,
+              18
+            ],
+            [
+              7,
+              28,
+              9,
+              70
+            ],
+            [
+              8,
+              28,
+              8,
+              79
+            ],
+            [
+              8,
+              28,
+              9,
+              148
+            ]
+          ],
+          "sha256": "a50406a3380cacd441badc05ce0d200aebb45937f2d0ba9287f9f00484d78a0b",
+          "totals": {
+            "ambiguous_after": 98583,
+            "assignments": 146160,
+            "calibration": 2432,
+            "clean_ambiguous": 3468,
+            "clean_cost": 29009,
+            "paths": 34049,
+            "uncertain_wirings": 218
+          }
+        }
+      },
+      "symbols": "2a6016d2b35b74cc845451316fd8d3487393c1b00861556c9f409d7c99760d47"
+    }
+  },
+  "registration": {
+    "bytes": 1488,
+    "changed": 189,
+    "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+    "loans": 93
+  },
+  "sources": {
+    "../task_equivalence/apparatus_tasks.py": "3d2e985b3d2c2264ae8d210d07eafb70cb28a1774167b35658db3b4bc2155353",
+    "../unknown_geometry/blocks.json": "f9ccaa5fdbbc370a77c0bdbf1ef2498d766e27132f69d33053b0b320f979c38b",
+    "../unknown_geometry/panels.py": "8a82dc47365bfabff85dc86a8e4c30bdf159472c84e78880ccbe7648e8fc9d92",
+    "PROTOCOL.md": "59526c2cfbd96085edfb5d4c71d6b4672864557a727aabf7f221d41385289833",
+    "calibrate.py": "c57351cb61e1a728ab88d1d7aaf997b110186f8424b178714f77fbb58dc749fd",
+    "deploy.rs": "cb61f9642270c5e2504f37aa9af93f0c81d81213d76ee3d3f3eaad83d9cdcdee",
+    "execution.py": "d1122e816b841e8a02d154087fe0509617ef4500b15717dd0debabd1a4abab14",
+    "experiment.py": "eeaeb9ea16ba8703b0ac53ee2a34016ccbef6f74aa2be5489f6e514d8f1068da",
+    "groups.py": "069de49299a58a8f3717a669ddc09d1922e493b7a9e31dde39dd558bee0794b2",
+    "limits.py": "cedec000404e6d127f2be8436b6eb3fdd32c5e69fc64fae583b7b88a56effbe5",
+    "speed.py": "53ab9f8c3ccacec11d8b92fd6183ff44d625c6ce261102127187765b7a1cf4e4",
+    "stacks.py": "ea37b3bc1514b56405cb2732a31cacfe20fe0647a45d80c79c553c631daf918b"
+  },
+  "stacks": {
+    "one_fault": [
+      [
+        1,
+        0,
+        15,
+        0
+      ],
+      [
+        1,
+        1,
+        15,
+        0
+      ],
+      [
+        1,
+        2,
+        14,
+        2
+      ],
+      [
+        2,
+        0,
+        30,
+        0
+      ],
+      [
+        2,
+        1,
+        30,
+        0
+      ],
+      [
+        2,
+        2,
+        29,
+        2
+      ],
+      [
+        2,
+        3,
+        29,
+        2
+      ],
+      [
+        2,
+        4,
+        28,
+        4
+      ],
+      [
+        3,
+        0,
+        45,
+        0
+      ],
+      [
+        3,
+        1,
+        45,
+        0
+      ],
+      [
+        3,
+        2,
+        44,
+        2
+      ],
+      [
+        3,
+        3,
+        44,
+        2
+      ],
+      [
+        3,
+        4,
+        43,
+        4
+      ],
+      [
+        3,
+        5,
+        43,
+        4
+      ],
+      [
+        3,
+        6,
+        42,
+        6
+      ],
+      [
+        4,
+        0,
+        60,
+        0
+      ],
+      [
+        4,
+        1,
+        60,
+        0
+      ],
+      [
+        4,
+        2,
+        59,
+        2
+      ],
+      [
+        4,
+        3,
+        59,
+        2
+      ],
+      [
+        4,
+        4,
+        58,
+        4
+      ],
+      [
+        4,
+        5,
+        58,
+        4
+      ],
+      [
+        4,
+        6,
+        57,
+        6
+      ],
+      [
+        4,
+        7,
+        57,
+        6
+      ],
+      [
+        4,
+        8,
+        56,
+        8
+      ]
+    ],
+    "totals": {
+      "assignments": 1607232,
+      "codes": 3888,
+      "distances": 944,
+      "wirings": 120
+    }
+  },
+  "tape": {
+    "bytes": 3569456,
+    "changed": 552944,
+    "ledger": "6a3e12e74ce16c4bd64029965fcd568353b1a4bf1fa7b8118243a369cbb57365",
+    "loans": 1277
+  }
+}

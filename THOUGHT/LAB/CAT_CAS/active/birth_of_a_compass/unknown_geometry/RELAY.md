@@ -23,6 +23,10 @@ installation cost. We have not looked for the first such failure
 between 26 and 47 families. [The construction](#why-a-fixed-budget-eventually-fails)
 gives an unbounded separation as the panel grows.
 
+The [deployment experiment](../blind_deployment/README.md) tests what
+happens after the quote. It separates placing a minimum bank from
+actually using that bank when the family addresses remain ambiguous.
+
 ## What is counted
 
 A family has two private settings. Every other setting belongs to a
