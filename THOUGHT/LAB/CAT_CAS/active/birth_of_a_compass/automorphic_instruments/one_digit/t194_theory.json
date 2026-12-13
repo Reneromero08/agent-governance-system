@@ -1,0 +1,114 @@
+{
+  "bounds": {
+    "bins_41": [
+      4946399603,
+      4997663137
+    ],
+    "conditional_01_through_41": [
+      4946399603,
+      4947529650
+    ],
+    "conditional_01_through_43": [
+      4390405630,
+      4392363897
+    ],
+    "conditional_01_through_47": [
+      3926157824,
+      3928778410
+    ],
+    "prefix": [
+      5558993976,
+      5559189924
+    ],
+    "signs_through_41": [
+      5252743453,
+      5252939342
+    ],
+    "signs_through_43": [
+      4974700197,
+      4974896031
+    ],
+    "signs_through_47": [
+      4742468103,
+      4742663892
+    ]
+  },
+  "receipts": {
+    "Doublet": {
+      "dependencies": {
+        "exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "frequency": [
+          "propext",
+          "Quot.sound"
+        ],
+        "optimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "two": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "b71e66555ab92473a5d7dfa47a3a1068c267f4f0eea4facc7d2cb0b1a2ad41d1",
+      "sha256": "448735b52601c928e03157a6ef0e25b007044fb42d65ff4ada2172215d20bcd3",
+      "status": "lean_kernel_verified"
+    },
+    "LogDisk": {
+      "dependencies": {
+        "acute": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "collision": [],
+        "disk": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "penalty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "39ad1f239d5118fd536bc9fc9d3fb74ba917906f313764d608f682fc23a18b88",
+      "sha256": "03bf03433d13f2f7981f240ece79690fa1042098ce7038bf40d1562b34c07cca",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "scale": 1000000000000,
+  "scope": "Rational, integer and Boolean lemmas plus rational enclosures. The analytic extension is on paper.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "Doublet.lean": "448735b52601c928e03157a6ef0e25b007044fb42d65ff4ada2172215d20bcd3",
+    "LogDisk.lean": "03bf03433d13f2f7981f240ece79690fa1042098ce7038bf40d1562b34c07cca",
+    "PHASE194.md": "c6f6593886b674ee8bb493ed3c8e148468847cc11ddd6a5a986012c9b077b596",
+    "PRIME_BUDGET.md": "80b9307ec7a508dd073e69e08a3f2d0e50347af24d4a7d2f6b21d3f38b992706",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "TRANSFER194.md": "1ba6c37de90dcf69e07fe92f9ba5d6faa9790a4b8cb34bd9a6816aaa786bb3f0",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "budget192.py": "e31219be04b544b898f6ee06d67d41cccb5ebdf7be90d557b053c82e15adbc2e",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "prime_budget.json": "ddd7c84b3909ff412278a4b54274ac9d819acc1c4ca892da3354a3e23b666d6b",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
