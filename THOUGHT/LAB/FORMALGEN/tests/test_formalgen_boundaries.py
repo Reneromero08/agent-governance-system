@@ -68,10 +68,12 @@ def test_eh06_exact_inverse_agrees_with_both_full_control_measurements():
         assert "check_bath_echo" not in proof.point_lean
 
 
-def test_eh07_direct_projection_matches_all_ticks_and_leaves_other_route_open():
+def test_eh07_projection_and_sequential_route_match_the_record():
     driver = experiment(7)
     rng = np.random.default_rng(707)
-    driver.run_arm_a_timeless_commuting_loop(rng)
+    loop = driver.run_arm_a_timeless_commuting_loop(rng)
+    assert loop["steps"] == 8 and loop["external_clock_ticks"] == 0
+    assert loop["max_record_trace_dist"] < 1e-12 and loop["final_record_entropy_bits"] < 1e-12
     measured = driver.run_arm_b_page_wootters_clock(rng)
     rows = measured["step_rows"]
     assert rows == evidence(7)["arm_b_page_wootters_clock"]["step_rows"]
@@ -85,8 +87,22 @@ def test_eh07_direct_projection_matches_all_ticks_and_leaves_other_route_open():
     assert float(proof.exact_states[-1]["S_record_prefix_bits"]) == measured["H_clock_measured_record_bits"]
     assert proof.exact_states[-1]["evolution_fidelity"] == "1"
     registration = record_obligations(record(7))
-    assert registration.evaluated_laws == ["page_wootters_clock_projection"]
-    assert registration.opaque_laws == ["commuting_e14_timeless_loop", "noncommuting_record_tick"]
+    assert registration.evaluated_laws == [m.morphism_id for m in record(7).morphisms]
+    assert not registration.opaque_laws and not registration.unresolved
+
+
+@LIVE
+def test_alternate_clock_and_direct_sum_are_checked_in_lean():
+    q07 = mechanism_from_json(ROOT.parent / "FORMULA/active/v2_3/q07_multiscale/q07_multiscale.mechanism.json")
+    for model, before, after in [
+        (record(7), "let labels := List.range 8", "let labels := List.range 7"),
+        (q07, "0 :: 1 :: List.replicate", "1 :: 0 :: List.replicate"),
+    ]:
+        proof = record_obligations(model)
+        assert proof.evaluated_laws == [m.morphism_id for m in model.morphisms]
+        src = proof.lean(model.sha256())
+        assert before in src and certify_point(src).status == "lean_kernel_verified"
+        assert not certify_point(src.replace(before, after)).passed
 
 
 def test_eh07_nonzero_residual_is_not_an_exact_history():

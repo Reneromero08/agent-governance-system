@@ -339,12 +339,14 @@ class FormalGenPipeline:
         lean_code, _lock_sha = generate_mechanism_lean(mech)
         lean_result = certify_lean_source(lean_code)
         lean_info = _lean_result_dict(lean_result)
-        lean_info.update(scope="structural", evaluated_laws=[], point_status="not_run",
+        lean_info.update(scope="structural", evaluated_laws=[], point_status="not_run", combined_assumptions=[],
                          opaque_laws=[], unresolved_conditions=[], observations=[])
         if not review.passed:
             lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
         else:
             proof = record_obligations(mech)
+            assumptions = [a for law in mech.morphisms for a in law.assumptions]
+            lean_info["combined_assumptions"] = list(dict.fromkeys(assumptions + proof.model_assumptions))
             lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
                              unresolved_conditions=proof.unresolved, observations=proof.observations)
             if proof.evaluated_laws:

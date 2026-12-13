@@ -60,6 +60,15 @@ class _FiniteModel:
 # Neither Lean source paths nor predicate names come from the JSON.
 _EXP_ASSUMPTION = "Use the alternating-series bound for exp(-x) at 0 ≤ x ≤ 3 with partial sums 22 and 23."
 _FINITE_MODELS = {
+    "q07_multiscale": _FiniteModel(
+        "4120d0a60bd5f6692fbe972f90dd54e998905588a2bdc817858d6f6953854609",
+        "DirectSumPoint.lean",
+        {"spectral_direct_sum_pr_composition": _FiniteLaw(
+            "q07DirectSum",
+            "composed_df = fragment_df_a + fragment_df_b; composed_survival_factor = coherence_sigma ** out.composed_df",
+            assumptions=("Two orthogonal rank-one modes with equal unit variance in dimension 32.",),
+        )},
+    ),
     "formula_df_alpha_screen": _FiniteModel(
         "c927dc799ff0ba152c2ab19257b8bcf141dc37b5bef1bae87e69fae659515ea4", "BridgePoints.lean",
         {"df_alpha_negative_control": _FiniteLaw(
@@ -233,7 +242,15 @@ _FINITE_MODELS = {
                 "The uniform eight-tick history has unit sequential states and orthogonal clock labels.",
                 "A reset or query cost uses the full measured clock record only if it is erased or queried.",
             ),
-        )},
+        ),
+         "commuting_e14_timeless_loop": _FiniteLaw(
+             "eh07Loop", "record_disturbance = 0; S_record_pre_bits = 0",
+             assumptions=("The external record starts in the pure zero label and each internal gate acts as identity on it.",),
+         ),
+         "noncommuting_record_tick": _FiniteLaw(
+             "eh07Write", "evolution_fidelity = 1; S_record_prefix_bits = 3",
+             assumptions=("The completed uniform history writes all eight orthogonal labels.",),
+         )},
     ),
     "cat_cas_eh09_silicon_cache_null": _FiniteModel(
         "15a1e81a04a8b25db89b6f73f8e283ebed5600cc7ebe15732f81d1a4dd4bdd0c", "CachePoints.lean",
@@ -594,14 +611,15 @@ end FormalGen.Point""")
         if model:
             if law not in record.morphisms or target != record.object_map()[law.dst]:
                 raise ValueError("Finite law or target differs from the sealed record")
-            # A model can cover one route without proving an alternate route.
+            # Untranslated routes (e.g. Q07's Feistel assignment) still
+            # have to pass the ordinary expression checker on their own.
             translation = model.laws.get(law.morphism_id)
             if translation is None:
-                self.opaque_laws.append(law.morphism_id)
-                return None
-            if translation.declared_input_only and src != declared(record.object_map()[law.src]):
+                model = None
+            elif translation.declared_input_only and src != declared(record.object_map()[law.src]):
                 raise ValueError(f"{law.morphism_id}: finite proof requires the declared input")
-            expression = translation.expression
+            else:
+                expression = translation.expression
         q57 = record.mechanism_id == "q57_mera_holography" and record.sha256() == _Q57_RECORD
         if q57:
             if law not in record.morphisms or target != record.object_map()[law.dst]:

@@ -238,8 +238,12 @@ projection of the uniform eight-tick history with zero constraint residual.
 At every tick, the clock label has probability 1/8 and the normalized
 slice selects exactly one unit sequential state. The complete measured
 record carries log₂ 8 = 3 bits. Its width differs from the entanglement
-entropy of the clock with the system. The alternative route through the
-catalytic loop is still opaque.
+entropy of the clock with the system. The alternative route starts with a
+pure zero record. Assuming the eight internal gates act trivially on that
+record, its trace distance stays zero. The subsequent writes of labels 0
+through 7 give the same final entropy and fidelity. Registration checks
+both routes at the same initial point. The standalone JSON report lists
+the assumptions for all laws in `combined_assumptions`.
 
 The cost paths assume the entire record is erased (EH-05) or queried
 (EH-15). Measurement alone does not establish either operation. At 1 K
@@ -333,6 +337,10 @@ accuracy on production embeddings.
 
 Spectral participation ratio has its own `spectral_rank` unit. It cannot
 supply a Feistel round count. Q07's Feistel composition still feeds Q57.
+The [second Q07 route](formalgen/DirectSumPoint.lean) checks two
+orthogonal rank-one spectra with equal variance in dimension 32. Their
+direct sum has participation ratio 2 and survival 1/4 at σ = 1/2.
+Additivity for arbitrary spectra is outside this example.
 The Q49 path checks the four-anchor product 121/49 separately from the
 [archived size sweep](../FORMULA/baselines/v2_2/q49_why_8e/verification_complete.json).
 The 11 sizes from 20 to 160 give slopes of 0.266138 for MiniLM and

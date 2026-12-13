@@ -191,7 +191,7 @@ def _registered_sha256(pipeline: FormalGenPipeline) -> Dict[str, str]:
 
 
 _SCOPE_FIELDS = ("scope", "point_status", "point_sha256", "numerical_status",
-                 "evaluated_laws", "opaque_laws", "unresolved_conditions", "observations")
+                 "evaluated_laws", "opaque_laws", "unresolved_conditions", "observations", "combined_assumptions")
 
 
 def _register(
