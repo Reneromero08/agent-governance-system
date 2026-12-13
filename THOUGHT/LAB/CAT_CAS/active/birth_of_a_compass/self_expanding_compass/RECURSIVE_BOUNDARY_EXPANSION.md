@@ -202,6 +202,27 @@ belief about which planner succeeds? Keep every evaluated menu
 and oracle witness out of training. Vary the port task and controls
 so a guessed orientation cannot receive credit.
 
+## Learning how a changed experiment changes the reply
+
+The [menu reader](changing_the_menu/REPORT.md) recovered five
+diagnostic shapes from 768 earlier development receipts. It chose
+to combine and withhold questions and reinterpret the replies.
+It retained the procedure and five directions in EIGEN_BUDDY
+weights. All 256 difficult devices yielded the correct follow-up
+decisions under both wirings. Appending any single question could
+never distinguish the ports on those sources. With the new menu
+and the old interpretation the reader still completed zero.
+It retained 32 visible cases and abstained on all 32 silent ones.
+
+I supplied the right to change the menu and the search machinery.
+A simple construction found after scoring matched every case
+using two raw sensors that jointly exposed the answer. Remove
+that shortcut. Carry [the learned reader](changing_the_menu/model.holo)
+forward and test whether it can build intermediate representations
+by recombining its own operations, diagnose when those fail and
+retain both assignments where the source contains no distinction.
+Reserve the direct recipe and the evaluation witnesses for controls.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
