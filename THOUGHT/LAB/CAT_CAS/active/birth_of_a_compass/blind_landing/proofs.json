@@ -1,0 +1,41 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "adaptiveLower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "adaptiveWorks": [],
+    "declineSingle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "fixedLower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "fixedWorks": [],
+    "initialBounds": [],
+    "oneUsePrices": [],
+    "positivePrefix": [],
+    "pricingMonotone": [
+      "propext"
+    ],
+    "sameMargins": [],
+    "stop": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Landing.lean": "c8be34f9fe37ffc4a80738faaa087b1827b7845e36523737ab4572916334ed32",
+    "audit.json": "907c225909a29519f68003c3a20b62e8dfb292ddf65947129ab42013997d5642",
+    "earliest.json": "4f3b62df92d7d1fca96b1294279e66aae1c9cc84122563930422752b14277557",
+    "population.json": "a952b8220cff050cb067586a52c1e78feedfdd7e280a2ba23e5909cba590e644",
+    "proof_landing.py": "33f95304285a2a64af956a2afa7f4733c32d8f59ef60e1d1a50d24f429fcf7cc",
+    "stopping.json": "e8b69bd79d5ac68df525360d8530cb800978e4f721fd13288411cb230f7bd301"
+  },
+  "lock": "35ec37d702759091f688c519bdf569f7c73630f8da6f9a8e628cf0d9ac9d5f48",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

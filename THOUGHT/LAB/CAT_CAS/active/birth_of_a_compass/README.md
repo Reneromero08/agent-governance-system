@@ -318,6 +318,16 @@ likely. Across all records, changing questions after replies earns
 the known and hidden order menus from one message requires
 [36 distinct messages](missing_link/METHOD.md).
 
+[Learning a connection](blind_landing/README.md) removes the supplied
+link test. A reader can launch from a named position, wait without
+seeing the landing, and compare two readings on the same word.
+One tick reveals a matching. Two ticks reveal a direction that is
+worth zero alone but completes the graph together with the matching.
+On 352 fresh training paths with 100 uses per clock, stopping when
+even perfect information could no longer pay earned 0.001589 per
+use after fees. Independently assigning the same training lengths
+earned 0.000510. For a single use, declining before training is optimal.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
