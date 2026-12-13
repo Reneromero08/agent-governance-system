@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen.holtz import check_replay  # noqa: E402
 
 PHI_Q = 3840
 
@@ -137,13 +138,10 @@ def main() -> int:
         ),
     }
 
-    upstream = None
-    rh03_ev = HERE / "evidence_rh03.json"
-    if rh03_ev.is_file():
-        upstream = json.loads(rh03_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
-
+    record = HERE / "rh04_landau_rh_to_eh02_bridge.mechanism.json"
+    upstream = check_replay(record, payload, 4)
     sealed = certify_mechanism_with_evidence(
-        HERE / "rh04_landau_rh_to_eh02_bridge.mechanism.json",
+        record,
         payload,
         numerical_tests=(
             NumericalTestSpec(

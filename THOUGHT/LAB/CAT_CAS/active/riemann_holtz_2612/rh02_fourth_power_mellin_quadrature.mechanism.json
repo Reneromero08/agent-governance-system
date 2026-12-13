@@ -13,7 +13,7 @@
       "description": "Holtz Lemma 2.1: M(s) - sum_{j>=1} 4*j^(3-4s)*R_d(j^4) extends holomorphically to Re(s) > 1/2, preserving every off-line Mellin pole.",
       "domain_proof_id": "proof_rh02_holtz_lemma21_quadrature",
       "dst": "mellin_pole_preserved_state",
-      "law_expr": "M(s) - sum 4*j^(3-4s)*R_d(j^4) holomorphic in Re(s) > 1/2; pole_ratio == 1",
+      "law_expr": "M(s) - sum 4*j^(3-4s)*R_d(j^4) holomorphic in Re(s) > 1/2; finite pole_ratio = Q_pole / M_pole at s - beta = 1e-5",
       "morphism_id": "fourth_power_mellin_quadrature",
       "nonzero_guards": [
         "quadrature_abscissa >= 0.5"
@@ -22,6 +22,26 @@
         [
           "critical_abscissa",
           0.5
+        ],
+        [
+          "delta",
+          1e-05
+        ],
+        [
+          "q_pole",
+          100002.308874
+        ],
+        [
+          "m_pole",
+          100000.0
+        ],
+        [
+          "limit_err",
+          1.155e-05
+        ],
+        [
+          "max_tail",
+          0.0003200155
         ]
       ],
       "provenance": "derived",
@@ -79,7 +99,7 @@
       "nonlinear_constraints": [],
       "object_id": "fourth_power_quadrature_input",
       "witness": {
-        "cutoff_err": 1e-06,
+        "cutoff_err": 2.6645352591003757e-15,
         "theta_exp": 0.51
       }
     },
@@ -167,7 +187,7 @@
       "nonlinear_constraints": [],
       "object_id": "mellin_pole_preserved_state",
       "witness": {
-        "pole_ratio": 1.0,
+        "pole_ratio": 1.000023089,
         "quadrature_abscissa": 0.5,
         "theta_exp": 0.51
       }

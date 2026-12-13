@@ -39,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen.holtz import check_replay  # noqa: E402
 
 Q_MOD = 18480
 PHI_Q = 3840
@@ -412,8 +413,10 @@ def main() -> int:
         ),
     }
 
+    record = HERE / "rh01_theta_volume_and_cutoffs.mechanism.json"
+    check_replay(record, payload, 1)
     sealed = certify_mechanism_with_evidence(
-        HERE / "rh01_theta_volume_and_cutoffs.mechanism.json",
+        record,
         payload,
         numerical_tests=(
             NumericalTestSpec(

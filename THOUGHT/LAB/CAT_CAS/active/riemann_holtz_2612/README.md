@@ -32,7 +32,26 @@ Holtz's 6-page paper intentionally separates **4 self-contained derived reductio
 
 ---
 
-## 3. Existing `CAT_CAS` Riemann Lineage
+## 3. Finite witnesses in FormalGen
+
+The four drivers compare the measured parameters with their registered
+records before sealing. Each downstream driver checks all earlier seals
+and their order. Replaying the drivers in order reproduces the chain.
+The [point proofs](../../../FORMALGEN/formalgen/HoltzPoint.lean) check
+arithmetic conditional on these data and on the stated hypotheses.
+
+| Transfer | Recorded finite quantity |
+| --- | --- |
+| RH-01 | Minimum slack 5.295795, cutoff residual 2.6645352591003757e-15, maximum basis error 2.220446049250313e-15 |
+| RH-02 | Ratio 1.000023089 at displacement 0.00001, distinct from the limiting value 1 |
+| RH-03 | 185 out of 191 twists at U = 48, rounded to 0.968586 |
+| RH-04 | Phase 3.985527e-16 and minimum radius 0.06144 from the first right-strip contour |
+| EH-02 | Winding 0 on that input, compared with 1 on its standalone example |
+
+The observed contour winding covers three sampled boxes. The local
+arithmetic checks do not imply a claim about every zero.
+
+## 4. Existing `CAT_CAS` Riemann Lineage
 
 This active FormalGen directory builds on and anchors earlier `CAT_CAS` Riemann experiments without mutating archived historical directories:
 - `THOUGHT/LAB/CAT_CAS/active/entropy_hardening/eh02_zero_puncture_functor.py` (direct downstream FormalGen target: shared `pi_1(C \ {0}) = Z` functor)

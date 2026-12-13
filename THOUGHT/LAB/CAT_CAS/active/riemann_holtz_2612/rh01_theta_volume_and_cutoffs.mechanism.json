@@ -27,6 +27,22 @@
         [
           "phi_Q",
           3840.0
+        ],
+        [
+          "observed_rank",
+          3.0
+        ],
+        [
+          "min_slack",
+          5.295795
+        ],
+        [
+          "trials",
+          20.0
+        ],
+        [
+          "violations",
+          0.0
         ]
       ],
       "provenance": "derived",
@@ -49,6 +65,14 @@
         [
           "external_lean_commit",
           72.0
+        ],
+        [
+          "identity_err",
+          2.6645352591003757e-15
+        ],
+        [
+          "max_basis_err",
+          2.220446049250313e-15
         ]
       ],
       "provenance": "assumed",
@@ -159,7 +183,7 @@
       "object_id": "adelic_volume_bound_state",
       "witness": {
         "alpha_scale": 0.002,
-        "volume_margin": 1.25
+        "volume_margin": 5.295795
       }
     },
     {
@@ -242,8 +266,8 @@
       "nonlinear_constraints": [],
       "object_id": "fourth_power_bound_input",
       "witness": {
-        "basis_inv_err": 0.0,
-        "cutoff_err": 1e-06,
+        "basis_inv_err": 2.220446049250313e-15,
+        "cutoff_err": 2.6645352591003757e-15,
         "theta_exp": 0.51
       }
     }

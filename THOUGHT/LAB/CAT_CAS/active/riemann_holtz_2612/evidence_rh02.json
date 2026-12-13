@@ -100,11 +100,11 @@
     "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
     "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
     "accepted": true,
-    "record_sha256": "d0a8f89743baf81eb9772a262393996d656b169e4772dd39020a73623500047d",
+    "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "f84478ddc76bb2cae6dfd5dfd6f6105e63cf4dee66f5864075f4e09926433b3d",
-    "mechanism_receipt_hash": "f828072ab3fc03bdb5b43babb5c72a0b7b1909e290ad36f7b7d76892e3b90f9d",
-    "upstream_receipt_hash": "339033826744d901c45fc5d6a90c4bc76a85604a0bda59669b1caede6d56170f",
+    "lean_lock_sha256": "7f50276fcf3e376b13643825a08d1a2a50266183f0a48e9f223382fff6ea9b81",
+    "mechanism_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
+    "upstream_receipt_hash": "1c37ab95b666368f974335aec6b2fd6dd3829603d36f693a069d6d00a37f95f9",
     "numerical_results": [
       {
         "test_id": "rh02_offline_pole_preservation_ratio",
@@ -142,22 +142,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "rh02_fourth_power_mellin_quadrature",
-    "pre_sha256": "d0a8f89743baf81eb9772a262393996d656b169e4772dd39020a73623500047d",
+    "pre_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
     "post_sha256": "bc019c3d8165585da2eabf587c8dae0563cd79414b1292df93d931a05294cdc4",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "f828072ab3fc03bdb5b43babb5c72a0b7b1909e290ad36f7b7d76892e3b90f9d",
+    "parent_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
       "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
-      "record_sha256": "d0a8f89743baf81eb9772a262393996d656b169e4772dd39020a73623500047d",
-      "mechanism_receipt_hash": "f828072ab3fc03bdb5b43babb5c72a0b7b1909e290ad36f7b7d76892e3b90f9d",
+      "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
+      "mechanism_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "f84478ddc76bb2cae6dfd5dfd6f6105e63cf4dee66f5864075f4e09926433b3d",
+      "lean_lock_sha256": "7f50276fcf3e376b13643825a08d1a2a50266183f0a48e9f223382fff6ea9b81",
       "numerical_tests_run": 3,
       "numerical_tests_passed": 3
     },
-    "receipt_hash": "6aace15cde7441bb0439ac395f56914bc3267e5f161a72221f533a420c8466ca"
+    "receipt_hash": "bc972e2f61fa7e12226f2666b3a14dbe00a40bc8af48f346af3b9b3c3e4cc68a"
   }
 }

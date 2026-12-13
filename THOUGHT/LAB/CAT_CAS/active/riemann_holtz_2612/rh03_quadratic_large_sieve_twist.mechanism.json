@@ -22,6 +22,34 @@
         [
           "test_beta",
           0.75
+        ],
+        [
+          "prime_count",
+          191.0
+        ],
+        [
+          "good_count",
+          185.0
+        ],
+        [
+          "cancel_err",
+          0.0
+        ],
+        [
+          "mean_6",
+          0.459898
+        ],
+        [
+          "mean_12",
+          0.392599
+        ],
+        [
+          "mean_24",
+          0.31055
+        ],
+        [
+          "mean_48",
+          0.234514
         ]
       ],
       "provenance": "derived",
@@ -79,7 +107,7 @@
       "nonlinear_constraints": [],
       "object_id": "large_sieve_twist_input",
       "witness": {
-        "pole_ratio": 1.0,
+        "pole_ratio": 1.000023089,
         "theta_exp": 0.51
       }
     },
@@ -151,7 +179,7 @@
       "nonlinear_constraints": [],
       "object_id": "surviving_pole_twist_state",
       "witness": {
-        "good_twist_frac": 0.98,
+        "good_twist_frac": 0.968586,
         "mobius_cancel_err": 0.0,
         "theta_exp": 0.51
       }

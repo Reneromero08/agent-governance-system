@@ -139,6 +139,23 @@ They do not reproduce the experiments' random unitary sweeps. The EH-04
 example matches the four-qubit case in the [original calculation](../CAT_CAS/active/entropy_hardening/eh04_negative_conditional_entropy.py).
 Changing the input requires a separate proof.
 
+### Winding and the four RH experiments
+
+[HoltzPoint.lean](formalgen/HoltzPoint.lean) checks the finite
+[RH samples](../CAT_CAS/active/riemann_holtz_2612/). The proofs use the
+measured volume margin and residuals, compute the displaced pole ratio,
+check Möbius cancellation through 48 and round 185/191 to six places.
+The contour check tests five residue signs and selects the phase and
+radius together from the measured box with the least clearance.
+The external estimate (A), asymptotic claims and analytic continuation
+remain assumptions. These checks do not establish the Riemann hypothesis.
+
+EH-02 checks the nearest integer at both ends of an explicit interval
+for 2π. A half-turn ambiguity cannot receive an equation certificate.
+The right-strip sample gives zero turns. The standalone example gives
+one turn on both its direct route and a radial contraction by a fifth.
+The latter is a specific bounded perturbation.
+
 ### Runtime and readout
 
 The [EH-10 source circuit](../CAT_CAS/active/entropy_hardening/eh10_moonshot_handoff_and_decoupling.py)

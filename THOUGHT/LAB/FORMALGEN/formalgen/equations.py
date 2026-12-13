@@ -18,6 +18,7 @@ from .boundaries import clock_projection, first_law, observer, planck_area, read
 from .compass import Observation, observation
 from .costs import PointResult, energy_ledger, memory_cost
 from .dynamics import full_control, lattice_cone
+from .holtz import contour, cutoff, mellin, twist, volume, winding
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
 
@@ -55,6 +56,50 @@ class _FiniteModel:
 # The record hash fixes the ordered fields, parameters and hypotheses.
 # Neither Lean source paths nor predicate names come from the JSON.
 _FINITE_MODELS = {
+    "cat_cas_rh01_theta_volume_and_cutoffs": _FiniteModel(
+        "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242", "HoltzPoint.lean",
+        {
+            "adelic_volume_comparison": _FiniteLaw(
+                "rhVolume", volume,
+                assumptions=("The minimum slack and floating residuals come from the RH-01 trials.",),
+            ),
+            "finite_place_theta_estimate_A": _FiniteLaw("rhCutoff", cutoff),
+        },
+    ),
+    "cat_cas_rh02_fourth_power_mellin_quadrature": _FiniteModel(
+        "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1", "HoltzPoint.lean",
+        {"fourth_power_mellin_quadrature": _FiniteLaw(
+            "rhMellin", mellin,
+            assumptions=("Q and M are the RH-02 synthetic pole measurements at s - beta = 1e-5.",),
+        )},
+    ),
+    "cat_cas_rh03_quadratic_large_sieve_twist": _FiniteModel(
+        "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0", "HoltzPoint.lean",
+        {"heath_brown_quadratic_twist": _FiniteLaw(
+            "rhTwist", twist,
+            assumptions=("The 191 twist samples and their four measured moments are empirical inputs.",),
+        )},
+    ),
+    "cat_cas_rh04_landau_rh_to_eh02_bridge": _FiniteModel(
+        "c16600b782153afe13847cde8b05b7f55392390d8914acb5f36abc902ff2072e", "HoltzPoint.lean",
+        {"landau_rh_to_eh02_bridge": _FiniteLaw(
+            "rhContour", contour,
+            assumptions=("The three RH-04 measured contour pairs are inputs. Only five residue signs are tested.",),
+        )},
+    ),
+    "cat_cas_eh02_zero_puncture_functor": _FiniteModel(
+        "0a1c6af18200b2c01d0dc1cb9c24e59212aaae8dd8644214cc651a174560ef7c", "HoltzPoint.lean",
+        {
+            "punctured_winding_map": _FiniteLaw(
+                "eh02Winding", winding, declared_input_only=False,
+                assumptions=("The turn gap 2π lies between 6.283185307179586 and 6.283185307179587.",),
+            ),
+            "bounded_noise_perturbation": _FiniteLaw(
+                "eh02Contract", "perturbed_phase_rad = total_phase_rad; puncture_radius_post = 4 * puncture_radius / 5",
+            ),
+            "perturbed_winding_map": _FiniteLaw("eh02Winding", winding),
+        },
+    ),
     "cat_cas_grok_boundary_catalysis_screen": _FiniteModel(
         "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
         "ObserverPoint.lean",

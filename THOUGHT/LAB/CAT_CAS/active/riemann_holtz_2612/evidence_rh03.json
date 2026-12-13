@@ -56,11 +56,11 @@
     "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
     "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
     "accepted": true,
-    "record_sha256": "7cab1be2835ab2e4e81041edea7d73cd62ce499210653e24cf44a14c0a709e70",
+    "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "3f1a2ed05165edb034edd7072a1691273df3015e127c97eaf860a4616dffdb58",
-    "mechanism_receipt_hash": "fef935052f573c7f7a5404b730701b2999454ff58f475f56139a80bb95c3b087",
-    "upstream_receipt_hash": "6aace15cde7441bb0439ac395f56914bc3267e5f161a72221f533a420c8466ca",
+    "lean_lock_sha256": "50c19693474d7148072be9d43d1f8953a3a9a268b04009fb4462ffc2b20c928b",
+    "mechanism_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
+    "upstream_receipt_hash": "bc972e2f61fa7e12226f2666b3a14dbe00a40bc8af48f346af3b9b3c3e4cc68a",
     "numerical_results": [
       {
         "test_id": "rh03_mobius_exact_cancellation",
@@ -98,22 +98,22 @@
     "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
     "operation": "rh03_quadratic_large_sieve_twist",
-    "pre_sha256": "7cab1be2835ab2e4e81041edea7d73cd62ce499210653e24cf44a14c0a709e70",
+    "pre_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
     "post_sha256": "bf4d53d4065014c5a80cb94149dc38d7a314c6227ba8ad782a6ef69d5bffe53d",
     "pure_catalytic": false,
     "restored": false,
-    "parent_receipt_hash": "fef935052f573c7f7a5404b730701b2999454ff58f475f56139a80bb95c3b087",
+    "parent_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
     "metadata": {
       "producer": "formalgen_evidence",
       "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
       "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
-      "record_sha256": "7cab1be2835ab2e4e81041edea7d73cd62ce499210653e24cf44a14c0a709e70",
-      "mechanism_receipt_hash": "fef935052f573c7f7a5404b730701b2999454ff58f475f56139a80bb95c3b087",
+      "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
+      "mechanism_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "3f1a2ed05165edb034edd7072a1691273df3015e127c97eaf860a4616dffdb58",
+      "lean_lock_sha256": "50c19693474d7148072be9d43d1f8953a3a9a268b04009fb4462ffc2b20c928b",
       "numerical_tests_run": 3,
       "numerical_tests_passed": 3
     },
-    "receipt_hash": "1a38919db95921a7b87c61952dda009a25e2323480e46689c7d103d1353d2452"
+    "receipt_hash": "3bffb7768c0d6dee5343748b227eed330d136096368123a6f9d6c922db01350c"
   }
 }

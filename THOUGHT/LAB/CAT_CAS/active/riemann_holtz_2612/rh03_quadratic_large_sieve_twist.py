@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 LAB_ROOT = HERE.parents[2]
 sys.path.insert(0, str(LAB_ROOT / "FORMALGEN"))
 from formalgen import NumericalTestSpec, certify_mechanism_with_evidence  # noqa: E402
+from formalgen.holtz import check_replay  # noqa: E402
 
 
 def mobius_table(limit: int) -> np.ndarray:
@@ -157,13 +158,10 @@ def main() -> int:
         ),
     }
 
-    upstream = None
-    rh02_ev = HERE / "evidence_rh02.json"
-    if rh02_ev.is_file():
-        upstream = json.loads(rh02_ev.read_text(encoding="utf-8")).get("receipt", {}).get("receipt_hash")
-
+    record = HERE / "rh03_quadratic_large_sieve_twist.mechanism.json"
+    upstream = check_replay(record, payload, 3)
     sealed = certify_mechanism_with_evidence(
-        HERE / "rh03_quadratic_large_sieve_twist.mechanism.json",
+        record,
         payload,
         numerical_tests=(
             NumericalTestSpec(
