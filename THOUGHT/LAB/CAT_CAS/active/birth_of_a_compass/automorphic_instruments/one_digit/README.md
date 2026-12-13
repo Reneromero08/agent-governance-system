@@ -64,6 +64,14 @@ retry. Trying to estimate 41 and 43 together passed only once.
 small change on all 31 inputs. See the [earlier proof audit](t200_locks.json)
 for the historical source and statement checks.
 
+On [202–204](BAND202.md), the corrected search matched all 31
+states and passed the fourth and gas tests. A measurement
+designed to cancel the fitted directions reduced squared error
+at 47 by 65.44%. For [the next weight at 53](HEIGHT202.md),
+one extra pair at a shifted height passed 31/31. Seventeen
+interleaved pairs passed 7/31. [Replay](REPLAY202.md) includes
+the live FormalGen and Lean checks.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

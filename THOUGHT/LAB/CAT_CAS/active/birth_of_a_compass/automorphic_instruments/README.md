@@ -98,6 +98,12 @@ miss survived. The [FormalGen replay](one_digit/BLEND200.md)
 shows how changing one fit by a millionth can move the estimate
 at prime 43 by more than the entire .10 tolerance.
 
+On [202 to 204](one_digit/BAND202.md), eleven rounded weights
+gave 31/31 on both wave and gas tests. Residuals that cancel
+the fitted directions improved the estimate at 47. Its remaining
+error led to [a prediction of the weight at 53](one_digit/HEIGHT202.md)
+and a test of where to spend the next reflection pair.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
