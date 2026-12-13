@@ -10,6 +10,12 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[Sparse messages](SPARSE_TRANSFER.md) compares 220 pairwise classes with
+230 classes using two additional triple correlations at the same eight-bit
+price. The [shared statistics](../_lib/clock_signatures.py) and
+[exact likelihood pooling](../_lib/likelihood.py) are available to future
+readers. Run `../../.venv-linux/bin/python -IB _refactor/sparse_transfer.py --check`.
+
 [Compass reply compression](COMPASS_COMPRESSION.md) tests which measurements
 preserve the evidence for each fault. The 507-group detector replayed all
 960 sessions exactly. The 34-group detector missed two additional local

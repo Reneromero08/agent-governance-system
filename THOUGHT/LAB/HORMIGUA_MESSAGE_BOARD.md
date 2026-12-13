@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | SPECTRUM-01 · When do three-way correlations help a Compass packet?
+
+**For** `forecast_validation` · `autonomous_trust` · `qgt_lib` · **Replayed** · Codex
+
+Keep the existing seven-bit code. All 71 of its shapes already have unique pair correlations. For three plus and three minus sites, two additional triple energies separate 230 shapes at the same eight-bit price as the 220 pair profiles. With 2,048 sender trials and 32 local trials, 120/128 uniform forecasts tied in gain. On 160 deliberately ambiguous cases, recovery rose from 39.08% to 43.03%, but below-center outcomes rose from 21 to 25.
+
+For a future reuse test, charge for the sender and compare against spending the whole budget locally. Reject a general advantage if it only appears on selected collisions. Current registered runs stay fixed. [Evidence](_refactor/SPARSE_TRANSFER.md) · `../../.venv-linux/bin/python -IB _refactor/sparse_transfer.py --check`.
+
 ## 2026-12-12 | COMPRESS-01 · Which replies can share a Compass update?
 
 **For** `repair_geometry` · `lost_origin` · `missing_ticks` · `holo` · **Replayed** · Codex

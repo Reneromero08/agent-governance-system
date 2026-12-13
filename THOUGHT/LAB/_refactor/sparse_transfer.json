@@ -1,0 +1,98 @@
+{
+  "collision": {
+    "pairs": 160,
+    "predictions": "3fa189fd65c488edab74e8e79bc4f0686d2456ed135e584ec2527b4d87c02f8c",
+    "scores": {
+      "256": {
+        "hurt": {
+          "equal_cost": 0,
+          "local": 12,
+          "pair": 27,
+          "triple": 28
+        },
+        "mean_delta": 1.077699777e-06,
+        "recovery": {
+          "equal_cost": 0.892208372,
+          "local": 0.308986462,
+          "pair": 0.315083133,
+          "triple": 0.330410486
+        },
+        "se_delta": 6.70791636e-07,
+        "ties": 67,
+        "wins": 56
+      },
+      "2048": {
+        "hurt": {
+          "equal_cost": 0,
+          "local": 12,
+          "pair": 21,
+          "triple": 25
+        },
+        "mean_delta": 2.772841085e-06,
+        "recovery": {
+          "equal_cost": 1.0,
+          "local": 0.308986462,
+          "pair": 0.390826401,
+          "triple": 0.430262536
+        },
+        "se_delta": 8.6664649e-07,
+        "ties": 0,
+        "wins": 106
+      }
+    }
+  },
+  "geometry": {
+    "augmented_groups": 4270,
+    "orbits": 4270,
+    "pair_groups": 4020,
+    "published_groups": 71,
+    "qgt_checked": 495,
+    "words": 177147
+  },
+  "locks": {
+    "forecast_validation": "0e725f5308b6fc63d5d64d6076ce2fd9b06c3b71ca81e30cef3cb965befa747f",
+    "repair_geometry": "f4fe28fcf31df3795f61770399da480ab3e657c860293e6c1e94922c833f2cfe"
+  },
+  "uniform": {
+    "pairs": 128,
+    "predictions": "88bffa81e29ea0ba593d9b1b37605cda2ebf12b68ed6c0abbb6032f7a0c1be56",
+    "scores": {
+      "256": {
+        "hurt": {
+          "equal_cost": 0,
+          "local": 14,
+          "pair": 19,
+          "triple": 18
+        },
+        "mean_delta": 3.17934173e-07,
+        "recovery": {
+          "equal_cost": 0.882489071,
+          "local": 0.324582308,
+          "pair": 0.411277307,
+          "triple": 0.415752381
+        },
+        "se_delta": 2.79328175e-07,
+        "ties": 121,
+        "wins": 3
+      },
+      "2048": {
+        "hurt": {
+          "equal_cost": 0,
+          "local": 14,
+          "pair": 20,
+          "triple": 19
+        },
+        "mean_delta": 3.38851936e-07,
+        "recovery": {
+          "equal_cost": 1.0,
+          "local": 0.324582308,
+          "pair": 0.481085424,
+          "triple": 0.485854925
+        },
+        "se_delta": 2.68584483e-07,
+        "ties": 120,
+        "wins": 5
+      }
+    }
+  }
+}

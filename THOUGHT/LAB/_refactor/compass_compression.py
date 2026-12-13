@@ -7,7 +7,7 @@ import argparse
 from collections import defaultdict
 from hashlib import sha256
 import json
-from math import gcd, sqrt
+from math import sqrt
 from pathlib import Path
 from statistics import stdev
 import sys
@@ -20,6 +20,7 @@ LAB = HERE.parent
 REPAIR = LAB / "CAT_CAS/active/birth_of_a_compass/repair_geometry"
 sys.path[:0] = [str(REPAIR), str(HERE), str(LAB)]
 from _lib.modular_rank import rank_mod
+from _lib.likelihood import classes, exact_pool, pool, proportional
 from clock_spectrum import profile
 import blind_maps as bm
 import freeze_repair as freeze
@@ -44,20 +45,6 @@ def verify():
         check(source_hashes(REPAIR, pins) == pins, "Input drift in " + file)
 
 
-def classes(keys):
-    ids = {}
-    return np.array([ids.setdefault(tuple(k), len(ids)) for k in keys], dtype=np.uint16)
-
-
-def proportional(a):
-    # b is positive. Primitive integer rows identify exactly equal J/b.
-    def primitive(row):
-        divisor = gcd(*row)
-        return tuple(int(v)//divisor for v in row)
-
-    return classes(primitive(row) for row in a)
-
-
 def response_groups(model):
     # Nothing from the private chart. Non-images all get the same zero row.
     images = bm.image_table(11, model.family)[model.action]
@@ -67,13 +54,6 @@ def response_groups(model):
     ids = classes(clean)
     check(ids.max() < 256, "Response classes exceed one byte")
     return ids.astype(np.uint8)
-
-
-def pool(a, ids):
-    result = np.zeros((int(ids.max())+1, a.shape[1]), dtype=object)
-    np.add.at(result, ids, a)
-    check(np.array_equal(result.sum(axis=0), a.sum(axis=0)), "Lost probability")
-    return result
 
 
 class Lookup:
@@ -87,14 +67,16 @@ class Lookup:
 
 
 def compress(model, exact):
-    ids = proportional(model.a) if exact else response_groups(model)
-    a = pool(model.a, ids)
+    if exact:
+        ids, a = exact_pool(model.a)
+    else:
+        ids = response_groups(model)
+        a = pool(model.a, ids)
+    check(np.array_equal(a.sum(axis=0), model.a.sum(axis=0)), "Lost probability")
     check(len(a) == (507 if exact else 34), "Unexpected number of classes")
     check(rank_mod(a[:, 1:]) == model.dim == 11, "Rank loss")
     inc = learner.increments(a, model.den)
     if exact:
-        check(np.array_equal(model.a[:, 1:]*a[ids, 0, None], a[ids, 1:]*model.a[:, 0, None]),
-              "Changed likelihood ratio")
         check(np.array_equal(inc[ids], model.inc), "Changed rounded update")
     return SimpleNamespace(action=model.action, dim=model.dim, sign=model.sign,
                            a=Lookup(ids, a), inc=Lookup(ids, inc))
