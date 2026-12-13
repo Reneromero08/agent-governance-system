@@ -17,6 +17,22 @@ WIKI = re.compile(r"\[\[([^\]\n]+)\]\]")
 LINK = re.compile(r"\]\(<?(file://[^)>\n]+)>?\)")
 CODE = re.compile(r"`([^`\n]+/[^`\n]+)`")
 LOCATION = re.compile(r":(?:L?\d+(?:[-,]L?\d+)*)$")
+# Historical QGT inventories contain prose, backticks and Windows separators.
+# Match only the two reviewed Python modules, never an arbitrary filename.
+QGT = re.compile(
+    r"(?<![\w./\\:])(?:(?:THOUGHT[/\\]LAB[/\\])?EIGEN_ALIGNMENT[/\\])?"
+    r"qgt_lib[/\\]python[/\\](qgt(?:_phase)?\.py)(?![\w./\\])")
+
+
+def qgt_targets(repo):
+    targets = {}
+    for module in ("qgt.py", "qgt_phase.py"):
+        suffix = "qgt_lib/python/" + module
+        path = "THOUGHT/LAB/_lib/" + suffix
+        matches = {p for p in repo if p == suffix or p.endswith("/" + suffix)}
+        if matches == {path}:
+            targets[module] = path
+    return targets
 
 
 def citation(value, repo):
@@ -58,6 +74,7 @@ def join(graph, root, notes):
     paths = {}
     short = defaultdict(set)
     repo = {p for p, in graph.execute("SELECT path FROM files WHERE tracked=1")}
+    qgt = qgt_targets(repo)
     for name, note in notes.items():
         node = "vault/" + name
         key = name[:-3].casefold()
@@ -99,6 +116,10 @@ def join(graph, root, notes):
                 dst = citation(value, repo)
                 if dst:
                     edges.add((src, dst, "vault_path", "recorded", n, ""))
+            for match in QGT.finditer(line):
+                dst = qgt.get(match[1])
+                if dst:
+                    edges.add((src, dst, "vault_path", "historical", n, match[0]))
     graph.executemany("INSERT INTO edges VALUES(?,?,?,?,?,?)", sorted(edges))
     return Counter(kind for src, dst, kind, *_ in edges), sorted(gaps)
 

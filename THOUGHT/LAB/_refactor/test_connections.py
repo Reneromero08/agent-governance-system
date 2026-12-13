@@ -55,6 +55,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(lead["kind"], "transfer")
         self.assertEqual(lead["target"]["path"], str(self.target))
 
+    def test_clock_transfers_need_specific_evidence_on_both_sides(self):
+        self.add(self.seed, "# common orbit alphabet\n# autocorrelation\n")
+        self.add(self.target, "def compute_bispectrum(fft): pass")
+        self.add(Path("vault/Architecture/Tools.md"), "phase recovery by triple correlation")
+        self.add(Path("vault/Architecture/Weak.md"), "orbital phase, packet, FFT")
+        leads = self.find(vault_slot=True, kind="transfer")
+        self.assertEqual([x["target"]["path"] for x in leads],
+                         [str(self.target), "vault/Architecture/Tools.md"])
+        self.assertIn("codebook", leads[1]["source"]["lines"])
+
     def test_transfer_requires_coherent_evidence_across_projects(self):
         self.add(self.seed, "def joint(a, shift):\n    return a ^ shift\n", False)
         self.add(c.COMPASS / "other/near.py", "import fwht")

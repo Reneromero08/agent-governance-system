@@ -54,6 +54,11 @@ TERMS = {
     "identifiability": r"identifiability|identifiable|missing_directions|full_rank_(?:actions?|interventions?)",
     "sensor": r"sensor_channels?|response_law",
     "phase_loss": r"phase_channel_is_absent|discarded_phase|phase_loss|loss_of_phase",
+    "bispectrum": r"bispectr(?:um|al|a)|triple_correlations?",
+    "phase_recovery": r"phase_(?:recovery|retrieval|estimat(?:e|ion))",
+    "autocorrelation": r"auto_?correlations?|cyclic_pair_counts?",
+    "orbit": r"orbits?|dihedral",
+    "codebook": r"code_?books?|(?<=orbit_)alphabet|packet_alphabet|def_alphabet\(",
     "neighborhoods": r"neighbou?rhoods?", "unanimity": r"unanimous|unanimity",
 }
 PATTERN = re.compile(r"(?<![a-z0-9])(?:" + "|".join(
@@ -115,6 +120,10 @@ def index(db, path, text, tree=None):
 # These rules join unlike vocabularies. Require all signals on each side
 # in a single file, and always suggest a falsifiable check.
 BRIDGES = (
+    ({"orbit", "codebook"}, {"bispectrum", "phase_recovery"},
+     "Compare codebook collisions with pair and triple correlations. Test both signs before averaging."),
+    ({"autocorrelation", "orbit"}, {"bispectrum", "fourier"},
+     "Check which shapes share a power spectrum and whether third moments separate them."),
     ({"fisher", "sensor"}, {"measurement_compression", "phase_loss"},
      "Pool replies by equal likelihood ratios. Compare fault rank and held-out gain against phase loss."),
     ({"identifiability", "sensor"}, {"fisher", "measurement_compression"},

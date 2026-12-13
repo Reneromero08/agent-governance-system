@@ -69,11 +69,21 @@ def recent(ref):
 def cross_project(ref):
     """Keep each short research link conditional on its own note and reviewed report."""
     lines = []
-    for rev, name, note, label, description in (
+    for rev, name, note, label, description, finding in (
+        ("625657ce", "SPARSE_TRANSFER", "Architecture/Complex Toolset",
+         "QGT phase recovery", "Sparse Compass messages",
+         "adding two three-way correlations to pair measurements distinguished all "
+         "230 sparse shapes. With 2,048 sender trials the two codes tied on 120 of 128 "
+         "random draws. Spending the combined budget locally gave higher average gain."),
         ("67136c05", "COMPASS_COMPRESSION", "Core/Canon/\u2665 Holo Format",
-         "Holo and projection", "Compass reply compression"),
+         "Holo and projection", "Compass reply compression",
+         "507 likelihood groups reproduced all 960 sessions exactly. "
+         "With 34 groups, local alarms fell from 106 to 104 in 128 fresh cases "
+         "at the same sensor cost."),
         ("7d488c61", "CLOCK_SPECTRUM", "Core/\u2665 Torus Is The Key",
-         "Torus harmonics", "Compass pair spacings"),
+         "Torus harmonics", "Compass pair spacings",
+         "four distances plus count preserve all 126 eleven-site shapes. Even the "
+         "complete profile loses distinctions on the 22-site eight-mark control."),
     ):
         path = "_refactor/" + name + ".md"
         report = LAB / path
@@ -86,14 +96,8 @@ def cross_project(ref):
         link = f"[[AGI/AGS/CAT_CAS/{note}|{label}]] and [{description}]({report.as_uri()})"
         if blob(ref, path) != blob(rev, path):
             result = f"Review report changes since `{rev}`."
-        elif name == "COMPASS_COMPRESSION":
-            result = (f"At `{rev}`, 507 likelihood groups reproduced all 960 sessions exactly. "
-                      "With 34 groups, local alarms fell from 106 to 104 in 128 fresh cases "
-                      "at the same sensor cost.")
         else:
-            result = (f"At `{rev}`, four distances plus count preserve all 126 eleven-site "
-                      "shapes. Even the complete profile loses distinctions on the 22-site "
-                      "eight-mark control.")
+            result = f"At `{rev}`, {finding}"
         lines.extend(["", f"{link} \u00b7 {result}"])
     return lines
 
