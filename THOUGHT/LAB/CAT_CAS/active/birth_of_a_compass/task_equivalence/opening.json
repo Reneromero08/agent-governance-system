@@ -1,0 +1,27 @@
+{
+  "certificate": "d3183ba1315d6bb8de32dceac7c82cec7327145c26f6b6c639b9ba638d0d6e62",
+  "dependencies": {
+    "distinctReps": [],
+    "firstSplit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pairCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inherited": 40,
+  "lock": "6fcf11e3e030680196d79f5b8614c2826ddcd5e9a23832881eb61dea098c8793",
+  "sources": {
+    "../fault_depth/Copies.lean": "84ebde180bd140e17af3edd6b16d3c6c0c622d618847701d388ab4fb7b9abe3a",
+    "../fault_depth/Upper.lean": "50847c217508f72d5b151166427019adafd1a2c831e3c05340f987a8e43dc6f3",
+    "CommonAction.lean": "8b0d52c86c38d2ef9e0d3109caaed945e227f028de2cef9d21b7380d5f2a7744",
+    "FirstMove.lean": "f93f6f17f9a7541cc5b695af1ed372862fda138ae1eb637e3ccd1770d2bb81bf",
+    "frontier.json": "861e19d3b656547b42e6df952e7821dfa6fb1b75e31aa18f6bfc1e103d4fe183",
+    "opening.py": "10b66585802841f3eeb2fca06b7bee655621cb1d0ee7f336af17adf0a20e9caa"
+  },
+  "status": "lean_kernel_verified"
+}

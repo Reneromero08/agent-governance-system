@@ -27,6 +27,11 @@ The [installation proof](INSTALLATIONS.md) covers any number of errors.
 The [full decision tree](adaptive.json) attains ten replies on the
 smallest bank that makes full recovery possible.
 
+The [next experiment](../task_equivalence/README.md) learns when
+different settings can use one command. It gives the exact installation
+cost and shows [why two placements with 95 observers can need different
+numbers of replies](../task_equivalence/PLACEMENT.md).
+
 This answers the [frozen question](PROTOCOL.md) at `239aa25d`. It assumes
 31 possible common drifts d from -15 through 15, 93 registered copies,
 private operands, independently selectable unknown permutations and
