@@ -361,6 +361,27 @@ out of fitting. Counting full-population prices costs much more
 than the savings on twelve tasks. Preserve that negative result
 and test whether it can predict when a cheaper channel is needed.
 
+## Getting the second answer to depend on the first
+
+In [two consecutive edits](extending_the_probe/REPORT.md),
+the reader diagnosed a failure at 64 origins, saved a new
+question policy in its weights, then found a counterexample
+to that policy at 256. The second edit used a surviving
+alternative to repair the failure and retained the earlier
+result. The [new weights](extending_the_probe/next.holo)
+support two adaptive questions after shared calibration.
+All 5,120 larger origins ended in the correct pair. All
+61,440 later adjustments were optimal. An analytic gate
+matched it. The new vocabulary and admission rule came from
+the designer. Independent invention of those rules remains open.
+
+The [cost bound](extending_the_probe/Economy.lean) explains
+why even the shortest such experiment loses money on twelve
+jobs. Can the reader learn to reuse the costs of ordinary
+work as observations? Test a stream of fresh tasks without
+extra bills, protect the exact service contract and assess
+whether the system can tell when learning has stalled.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
