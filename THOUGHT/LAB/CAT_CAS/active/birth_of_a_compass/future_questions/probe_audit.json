@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "audit_probe.py": "29208f0ea6b3cdb2a0c75684ebf853b023caef05bba67a91fac351202ca2a94e",
+    "probe_results.json": "296875b5ffb944ff0aa48ed32d7c3f3de8ea62913226f98720e77e76e9ffad95",
+    "test_audit.json": "06ffc198cca8a3d5b2076ae2016ee1d8482c185a49b2cb8421cd28ee52c61845"
+  },
+  "menus": 576,
+  "possible_futures": 256,
+  "streams": 96
+}

@@ -1,0 +1,11 @@
+{
+  "fees": 4,
+  "hashes": {
+    "audit.py": "05e7d8d1970460bd1a436eb3de30d95b3ccad259da0602b79eefe27ec028aa69",
+    "results.json": "ae8d19bfbeea2537d94efae1d37aa0b6b8c409c70f817e4c896e843ff600c05c"
+  },
+  "orders": 245760,
+  "policies": 6,
+  "reconciled": 368640,
+  "trees": 30720
+}

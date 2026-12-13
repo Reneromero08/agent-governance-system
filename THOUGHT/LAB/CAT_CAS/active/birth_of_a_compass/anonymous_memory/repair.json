@@ -1,0 +1,18 @@
+{
+  "hashes": {
+    "REPAIR.md": "0ae0bf9f223e9bac9bcc21841c488840902085545fc4750086136ec48ce83d2f",
+    "audit.json": "8ee7ddaee34e17310fe18252f935849848aed3892e70d592b5f6403b1c3e651a",
+    "repair.jsonl": "11269c7365ca0b1f3f9701bcd7f7c22d3372da1829bd490d6ac067247f1880c5",
+    "repair.py": "267632a17958d5b98ee603adf494678b0b7cf42e77184dfb0deb56f59af28348"
+  },
+  "summary": {
+    "cases": 18,
+    "gaps": 19,
+    "reachable": 16,
+    "seek": 6,
+    "sequences_per_case": 65536,
+    "split": 7,
+    "streams": 9,
+    "uniform_numerator": 324180
+  }
+}

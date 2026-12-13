@@ -1,0 +1,41 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "half": [
+      "propext"
+    ],
+    "mixture": [
+      "propext",
+      "Quot.sound"
+    ],
+    "neighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "oneSlot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "opposite": [],
+    "originControl": [],
+    "parity": [
+      "propext"
+    ],
+    "redundant": [],
+    "twoRecords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "hashes": {
+    "Timing.lean": "609442f85c8f87a2f8b8654ecec2d7a595d82686f0687b5085e4b72eee793f02",
+    "edge_check.json": "b14d128d53ce12cbcd7b7b7778332c9398a669af2fe6967de56a17fa97cf0cff",
+    "timing_proof.py": "575cce1d9a97c3b6b2e442fd1850d63f3e2e28b551e737966c70996f458a077e"
+  },
+  "lock": "9a2ed9b1a85fac00cbad7f52c92938d85a02a2858d2fcf9669c68c216568eea4",
+  "method": "FormalGen static audit and lock extraction, direct Lean kernel",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

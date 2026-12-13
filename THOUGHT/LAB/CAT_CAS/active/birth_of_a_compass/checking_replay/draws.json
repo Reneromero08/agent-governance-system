@@ -1,0 +1,54 @@
+{
+  "arms": {
+    "moving": [
+      "flexible",
+      "immediate",
+      "early",
+      "local",
+      "cautious",
+      "seven"
+    ],
+    "separate": [
+      "flexible",
+      "immediate",
+      "early",
+      "local"
+    ],
+    "shared": [
+      "flexible",
+      "immediate",
+      "early",
+      "local"
+    ],
+    "switch": [
+      "flexible",
+      "immediate",
+      "early",
+      "local"
+    ]
+  },
+  "budget": 288,
+  "hashes": {
+    "../joint_sampling/SHA256SUMS": "e4fc3b68738c5d0f195890509b3b4adea037d9d352604b243bcb35d7b3270c79",
+    "../joint_sampling/local_results.json": "2873c1cba34c4578dc599cd83261c5324c228da88e5203f15eb9b990dc09b95f",
+    "../joint_sampling/proofs.json": "b5c565c91e1653578a7dd9554bf021f7387473a69f683101498bda7d744e20f5",
+    "PROTOCOL.md": "9477d0f0f617cb44fcd899321ce3e837409ab1464f3217a416a30441b22b51b5",
+    "policy_dp.py": "3dc070604dd45b9b7bf38c284b460c5860297a173633182477cbd4a3d12fccfe",
+    "purchases.jsonl": "82e2024beee33a05b75742d144c7b4156bdfd1736a02e5b2632fff9d0598c251",
+    "readers.py": "5c0aa83bbf8ae18e272428a9891e115272eccffb536642e037f5c0a8c4d0547f",
+    "wiring.py": "a27ab1779994e50c5d73cecf24491335d3a76e587d0fe0dcf68f3305de5f9a23"
+  },
+  "receipt": {
+    "after": "afafda4750a3dec6ea540a7ba5f0cae623b62213cfa3007c99f5e9c4e9148f4d",
+    "before": "afafda4750a3dec6ea540a7ba5f0cae623b62213cfa3007c99f5e9c4e9148f4d",
+    "bytes": 4515840,
+    "measured": "6bf80fb6b3ea90da22a8968a3d7fd9e629e26967ecfedb4592d800512ed146f7"
+  },
+  "regimes": [
+    "separate",
+    "shared",
+    "switch",
+    "moving"
+  ],
+  "seed": 6600000000
+}

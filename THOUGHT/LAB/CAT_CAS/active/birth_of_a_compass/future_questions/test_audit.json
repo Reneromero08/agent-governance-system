@@ -1,0 +1,15 @@
+{
+  "commitment": "9921cd0b83bd378e7511875dcf8e469a96956469424d72effed71b184e07896a",
+  "hashes": {
+    "../adaptive_memory/independent.py": "4784bb95d3d5f008290a67d132eb561a1eeab20ce91469d9c86d1ff6e2a24f8a",
+    "../commitment_distance/rebuild.py": "b773a457e6ba78be90c1dc2eb88d6da09f795a0241dcef5444feea0eb0290041",
+    "../online_map/inspect_online.py": "4ca33f3af61924e56d65372eedbefb7c0abda1346f4eeb0c4860b2fe6400c7ec",
+    "../partial_trust/inspect_trust.py": "36a8056a7fe723df575dcfcb02b9feac7b0ec492e314b267c48c1e133f33cd7b",
+    "../rule_recall/reconstruct.py": "eb3d80db3caa6496228df00a2bdfb77a6777a653344d4274c2f5c0e532b223b6",
+    "independent_future.py": "1b2247374dc509b836effd643158e311259c2d0464231fdf61690b9502ae14d7",
+    "test_paths.json": "cd34dee0141ea1eae7a295c75bdcbcb48945834cb8dbbff2ebb4e748a37b50c7"
+  },
+  "purchases": 233592,
+  "rival_rollouts": 76032,
+  "scored_forecasts": 221184
+}

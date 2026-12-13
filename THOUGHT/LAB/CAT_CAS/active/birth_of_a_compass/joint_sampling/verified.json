@@ -1,0 +1,15 @@
+{
+  "hashes": {
+    "geometry.json": "a81d97a11278d68c532a216801554597efb9e0b2948249bf215e7345b3b3999d",
+    "trace_audit.py": "62866e1f126883469da5ea48ae668385656945fb56b1fd9a2cd774ee0b5075d5"
+  },
+  "interventions": {
+    "packets": 501752,
+    "runs": 26880
+  },
+  "transfer": {
+    "packets": 383765,
+    "runs": 22400
+  },
+  "trees": 42
+}

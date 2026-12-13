@@ -1,0 +1,60 @@
+{
+  "axes": [
+    "stream",
+    "first",
+    "middle",
+    "rate",
+    "method",
+    "fee",
+    "metric"
+  ],
+  "fees_256": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "first": [
+    4,
+    16
+  ],
+  "hashes": {
+    "locked.json": "f70343b7f1d7313107e5879ade2288c4e73c0fa676a480c50773a29e21be3143",
+    "score.py": "51c43ab30338bcad26aa276bfee1ac8c1f0aff385f689b3511ce4c0ef31ccdb1",
+    "streams.jsonl": "0faff3004f685515ad8c62903c611485f993aceb7f122247646a569d56ffbd5c"
+  },
+  "methods": [
+    "compass",
+    "never",
+    "always",
+    "width",
+    "balance",
+    "pooled"
+  ],
+  "metrics": [
+    "asked",
+    "repair_units_32"
+  ],
+  "middle": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "rates_4": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "shape": [
+    192,
+    2,
+    5,
+    4,
+    6,
+    4,
+    2
+  ]
+}

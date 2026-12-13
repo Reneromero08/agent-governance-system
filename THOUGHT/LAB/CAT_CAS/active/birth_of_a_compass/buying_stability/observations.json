@@ -1,0 +1,59 @@
+{
+  "arms": [
+    "adaptive",
+    "resolve",
+    "finish",
+    "protected",
+    "seven",
+    "screen",
+    "forget"
+  ],
+  "draws": {
+    "balanced": {
+      "forced": {
+        "short_and_two": 1221,
+        "weak": 6342
+      },
+      "receipt": {
+        "after": "3a5eccd1fd18dc420d729ceff8140fe07e978ab37aca39aab4b935d8eca32c7f",
+        "before": "3a5eccd1fd18dc420d729ceff8140fe07e978ab37aca39aab4b935d8eca32c7f",
+        "bytes": 19353600,
+        "measured": "543b17b9ca854b3e7b10dc12adee77204dcc30e66addd62948b605134be0052f"
+      },
+      "seed": 6800000000
+    },
+    "shifted": {
+      "forced": {
+        "short_and_two": 1251,
+        "weak": 6715
+      },
+      "receipt": {
+        "after": "acdb7669fda5c2ab1e9e801289f4fb200c1245c82a1e4e2948e6167e4d84cf6b",
+        "before": "acdb7669fda5c2ab1e9e801289f4fb200c1245c82a1e4e2948e6167e4d84cf6b",
+        "bytes": 19353600,
+        "measured": "11c0ffe2596a006488ea906c4c101d31b9b9fb7555b538f9a2740e68aa52261f"
+      },
+      "seed": 6900000000
+    }
+  },
+  "fee": 7,
+  "hashes": {
+    "balanced.jsonl": "5d84b0f89c9b2c12f8914d9c256ecb342311e23d760aa484f8000d1dbc9fe9f4",
+    "buy.py": "be44426a5b2447390f89aef5c548ed88566e378f36c527ec6254a8cf076ba94e",
+    "policies.json": "2f6671d4de4cc621f4ac781b642519747dec6dd8ba10e8726beedf83c77a7479",
+    "shifted.jsonl": "8827b4a225e07d056050fe024b1cb7b07387f6ccb8249896f7a497b86c09cafe",
+    "trials.py": "4960e944869b3f877c2ed7ce82794e2a814e5abc719733a336f190f3a4a40083"
+  },
+  "limit": 288,
+  "reuse": {
+    "independent": [
+      12,
+      64
+    ],
+    "pairs": 28,
+    "reused": [
+      0,
+      8
+    ]
+  }
+}

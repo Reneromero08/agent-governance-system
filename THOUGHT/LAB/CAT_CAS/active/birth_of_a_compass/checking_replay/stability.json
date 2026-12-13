@@ -1,0 +1,1039 @@
+{
+  "cases": [
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 27,
+      "protected": 3,
+      "support": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "witness": [
+        16,
+        4,
+        2
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "witness": [
+        1,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        4,
+        6
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "witness": [
+        1,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        3,
+        6
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        0,
+        2,
+        4,
+        7
+      ],
+      "witness": [
+        1,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        5,
+        6
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        5,
+        7
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        2,
+        6,
+        7
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        4,
+        6
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        3,
+        6,
+        7
+      ],
+      "witness": [
+        1,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "witness": [
+        1,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "witness": [
+        1,
+        32
+      ]
+    },
+    {
+      "attempts": 27,
+      "protected": 3,
+      "support": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "witness": [
+        4,
+        2,
+        16
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "witness": [
+        32,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "witness": [
+        64,
+        8
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "witness": [
+        8,
+        160
+      ]
+    },
+    {
+      "attempts": 27,
+      "protected": 3,
+      "support": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "witness": [
+        16,
+        2,
+        4
+      ]
+    },
+    {
+      "attempts": 27,
+      "protected": 3,
+      "support": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "witness": [
+        16,
+        4,
+        2
+      ]
+    },
+    {
+      "attempts": 27,
+      "protected": 3,
+      "support": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness": [
+        16,
+        4,
+        2
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "witness": [
+        64,
+        32
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "witness": [
+        32,
+        136
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "witness": [
+        64,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "witness": [
+        32,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "witness": [
+        64,
+        8
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "witness": [
+        8,
+        160
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "witness": [
+        8,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "witness": [
+        64,
+        32
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "witness": [
+        32,
+        136
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "witness": [
+        64,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "witness": [
+        32,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "witness": [
+        32,
+        8
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "witness": [
+        64,
+        8
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        2,
+        3,
+        4,
+        7
+      ],
+      "witness": [
+        8,
+        160
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "witness": [
+        8,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "witness": [
+        64,
+        32
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "witness": [
+        32,
+        136
+      ]
+    },
+    {
+      "attempts": 17,
+      "protected": 2,
+      "support": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "witness": [
+        64,
+        136
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "witness": [
+        32,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "witness": [
+        8,
+        64
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "witness": [
+        8,
+        32
+      ]
+    },
+    {
+      "attempts": 6,
+      "protected": 0,
+      "support": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "witness": [
+        32,
+        64
+      ]
+    }
+  ],
+  "counts": [
+    [
+      0,
+      6,
+      53
+    ],
+    [
+      2,
+      17,
+      12
+    ],
+    [
+      3,
+      27,
+      5
+    ]
+  ],
+  "hashes": {
+    "certificates.json": "911dd6f1b81f743695206a149d7fa9fbd637ae9e1b9749f3845ebef4a92a63e6",
+    "stability.py": "5cdc75d28b185c4fc96b59957ab054638d831bae1812c724dfb37a599aff5990"
+  },
+  "prices": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 1,
+    "5": 0,
+    "8": 0,
+    "10": 1,
+    "12": 1,
+    "15": 0,
+    "16": 1,
+    "17": 0,
+    "32": 0,
+    "34": 1,
+    "48": 1,
+    "51": 0,
+    "64": 0,
+    "68": 1,
+    "80": 1,
+    "85": 0,
+    "128": 3,
+    "136": 2,
+    "160": 2,
+    "170": 1,
+    "192": 2,
+    "204": 1,
+    "240": 1,
+    "255": 0
+  }
+}

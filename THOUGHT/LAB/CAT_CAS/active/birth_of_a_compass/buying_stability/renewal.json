@@ -1,0 +1,92 @@
+{
+  "costs": {
+    "balanced": {
+      "adaptive": {
+        "families": 42,
+        "fixed_laws": 70,
+        "max_price": 283.27666666666664,
+        "mean": 157.02174010910414,
+        "mean_fraction": "2918459011287795075258436433/18586337212031586924326400",
+        "min_price": 77.43533826536252,
+        "minimum_progress": "1/8",
+        "partial_exits": 32
+      },
+      "finish": {
+        "families": 42,
+        "fixed_laws": 70,
+        "max_price": 290.625,
+        "mean": 181.46339285714285,
+        "mean_fraction": "203239/1120",
+        "min_price": 88.825,
+        "minimum_progress": "1/4",
+        "partial_exits": 0
+      },
+      "protected": {
+        "families": 42,
+        "fixed_laws": 70,
+        "max_price": 308.0,
+        "mean": 176.37,
+        "mean_fraction": "17637/100",
+        "min_price": 86.1,
+        "minimum_progress": "1/4",
+        "partial_exits": 3
+      },
+      "resolve": {
+        "families": 42,
+        "fixed_laws": 70,
+        "max_price": 290.625,
+        "mean": 166.89116071428572,
+        "mean_fraction": "1869181/11200",
+        "min_price": 85.225,
+        "minimum_progress": "1/4",
+        "partial_exits": 0
+      }
+    },
+    "shifted": {
+      "adaptive": {
+        "families": 42,
+        "fixed_laws": 840,
+        "max_price": 490.59395604395604,
+        "mean": 192.91351336254993,
+        "mean_fraction": "4870822275207108163511414200790662173633243411440664354839/25248735510058233911496931506075878242409287012732704000",
+        "min_price": 78.42494298154675,
+        "minimum_progress": "1/16",
+        "partial_exits": 32
+      },
+      "finish": {
+        "families": 42,
+        "fixed_laws": 840,
+        "max_price": 450.18809523809523,
+        "mean": 228.865625,
+        "mean_fraction": "73237/320",
+        "min_price": 95.56785714285714,
+        "minimum_progress": "1/7",
+        "partial_exits": 0
+      },
+      "protected": {
+        "families": 42,
+        "fixed_laws": 840,
+        "max_price": 465.5,
+        "mean": 220.55416666666667,
+        "mean_fraction": "52933/240",
+        "min_price": 95.26666666666667,
+        "minimum_progress": "1/7",
+        "partial_exits": 3
+      },
+      "resolve": {
+        "families": 42,
+        "fixed_laws": 840,
+        "max_price": 450.18809523809523,
+        "mean": 206.82243303571428,
+        "mean_fraction": "1853129/8960",
+        "min_price": 90.325,
+        "minimum_progress": "1/7",
+        "partial_exits": 0
+      }
+    }
+  },
+  "hashes": {
+    "deadline.json": "e21a4f1336d4b9a6077e79272a9864e05dd23544f5b2d21d35441a0eeda88346",
+    "renewal.py": "6819509387ef8bde3d1773a856a6e63132e91135290250e8f6bb7142754c2219"
+  }
+}

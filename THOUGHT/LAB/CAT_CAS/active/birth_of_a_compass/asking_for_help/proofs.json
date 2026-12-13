@@ -1,0 +1,135 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "files": {
+    "Advice": {
+      "dependencies": {
+        "blind": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "buy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "covers": [
+          "Classical.choice"
+        ],
+        "doubled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lost_to_noise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "same_winner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "totals": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock": "ea4cb66e91fc4f51420b1a931d847fc9980ea4d3ebbef86521005e74a715fa71"
+    },
+    "Edges": {
+      "dependencies": {
+        "adjacent": [
+          "propext"
+        ],
+        "base": [],
+        "distinct": [
+          "propext"
+        ],
+        "feasible": [
+          "propext"
+        ],
+        "one_bit": [
+          "propext"
+        ],
+        "only_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "slice": [
+          "propext",
+          "Quot.sound"
+        ],
+        "unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock": "49959de857f5ff493b385bc824c5b27c64db16db29e9f4c0b316aa0124cd1609"
+    },
+    "Families": {
+      "dependencies": {
+        "all_equal": [
+          "propext"
+        ],
+        "balanced_eval": [
+          "propext"
+        ],
+        "bit_suffices": [
+          "propext"
+        ],
+        "every_bit": [
+          "propext"
+        ],
+        "exclusive_eval": [
+          "propext"
+        ],
+        "identical": [
+          "propext"
+        ],
+        "local_agreement": [
+          "propext"
+        ],
+        "no_common": [
+          "propext"
+        ],
+        "overlap_eval": [
+          "propext"
+        ],
+        "pair_laws": [
+          "propext"
+        ],
+        "third_action": [
+          "propext"
+        ],
+        "third_price": [
+          "propext"
+        ],
+        "together_eval": [
+          "propext"
+        ]
+      },
+      "lock": "bbd21ac591bf2dd336b8e008498a207ef61263781daf15279dd4b7d4946123e9"
+    }
+  },
+  "hashes": {
+    "Advice.lean": "b25bfbf513fc4ca232f03c3cd742c5891e7d9ce1c29f1696c756f1415de7e933",
+    "Edges.lean": "038558f3df078624b6dcea756c94f2c8f97679582abf5de0937f049d07045ad0",
+    "Families.lean": "eb113bf8c0b742bba72670a6398041a0376450e40dc147637cb8d729e58239b5",
+    "audit.json": "4351115d0644dea1f25f0e0e7ce9736ac9633401d2efa253f69bc5c8ca8aa50e",
+    "certify.py": "a04c9384e1bd8e99cb1721294954f597190065274c2dba07ca8d5da687184564",
+    "generated.json": "09b86e908a90df888122a336a43149a61a04eeebbf422ba74dedd52cc29abc20",
+    "two-cubes.html": "f0759548db18a2706e65deb35c647f242c6c1fb688af3db39e08e03b32c9b9eb"
+  },
+  "method": "FormalGen static source audit and lock extraction, direct Lean kernel",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

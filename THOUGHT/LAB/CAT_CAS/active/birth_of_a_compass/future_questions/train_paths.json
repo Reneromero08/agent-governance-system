@@ -1,0 +1,24 @@
+{
+  "cells": 768,
+  "commitment": "bc01b55c60cc5eee92dc7f683a959bcdc943560525f0a9164034ee7fb2ae89fd",
+  "excluded": {},
+  "fields": [
+    "brier_sum",
+    "archive_extra",
+    "uses",
+    "first_use_or_zero"
+  ],
+  "hashes": {
+    "train_cells.jsonl": "88f2f75db595579399f4151a9b0dcc622cba60b61bbcdb3410fa58723dcfb4e1",
+    "train_paid.jsonl": "4167c73b8b88dfbe635b9674d423528c6ea4ea0aa92f23d75cc8d5070a485279"
+  },
+  "purchases": 204823,
+  "scale": 422212465065984000000000000000000,
+  "streams": 64,
+  "worlds": [
+    "return",
+    "shift",
+    "face",
+    "shuffle"
+  ]
+}

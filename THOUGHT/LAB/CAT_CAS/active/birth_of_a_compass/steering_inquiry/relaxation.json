@@ -1,0 +1,311 @@
+{
+  "by_age": {
+    "0": {
+      "fair": {
+        "actual": 0.0,
+        "best": 0.0,
+        "cases": 0,
+        "hits": 0,
+        "loose": [],
+        "streams": 0,
+        "suboptimal": [],
+        "upper": 0.0
+      },
+      "scrambled": {
+        "cases": 0,
+        "hits": 0,
+        "streams": 0
+      },
+      "stable": {
+        "cases": 0,
+        "hits": 0,
+        "streams": 0
+      }
+    },
+    "1": {
+      "fair": {
+        "actual": 8.0625,
+        "best": 8.0625,
+        "cases": 17,
+        "hits": 10,
+        "loose": [],
+        "streams": 17,
+        "suboptimal": [],
+        "upper": 8.0625
+      },
+      "scrambled": {
+        "cases": 17,
+        "hits": 8,
+        "streams": 17
+      },
+      "stable": {
+        "cases": 18,
+        "hits": 12,
+        "streams": 18
+      }
+    },
+    "2": {
+      "fair": {
+        "actual": 5.1875,
+        "best": 5.1875,
+        "cases": 16,
+        "hits": 9,
+        "loose": [],
+        "streams": 16,
+        "suboptimal": [],
+        "upper": 5.1875
+      },
+      "scrambled": {
+        "cases": 25,
+        "hits": 15,
+        "streams": 25
+      },
+      "stable": {
+        "cases": 20,
+        "hits": 13,
+        "streams": 20
+      }
+    },
+    "3": {
+      "fair": {
+        "actual": 10.125,
+        "best": 10.125,
+        "cases": 29,
+        "hits": 13,
+        "loose": [],
+        "streams": 29,
+        "suboptimal": [],
+        "upper": 10.125
+      },
+      "scrambled": {
+        "cases": 34,
+        "hits": 10,
+        "streams": 34
+      },
+      "stable": {
+        "cases": 23,
+        "hits": 7,
+        "streams": 23
+      }
+    },
+    "4": {
+      "fair": {
+        "actual": 12.5,
+        "best": 12.5,
+        "cases": 31,
+        "hits": 10,
+        "loose": [],
+        "streams": 31,
+        "suboptimal": [],
+        "upper": 12.5
+      },
+      "scrambled": {
+        "cases": 36,
+        "hits": 11,
+        "streams": 36
+      },
+      "stable": {
+        "cases": 31,
+        "hits": 7,
+        "streams": 31
+      }
+    },
+    "5": {
+      "fair": {
+        "actual": 11.625,
+        "best": 11.625,
+        "cases": 28,
+        "hits": 12,
+        "loose": [],
+        "streams": 28,
+        "suboptimal": [],
+        "upper": 11.625
+      },
+      "scrambled": {
+        "cases": 39,
+        "hits": 13,
+        "streams": 39
+      },
+      "stable": {
+        "cases": 25,
+        "hits": 7,
+        "streams": 25
+      }
+    },
+    "6": {
+      "fair": {
+        "actual": 9.3125,
+        "best": 9.3125,
+        "cases": 30,
+        "hits": 12,
+        "loose": [],
+        "streams": 30,
+        "suboptimal": [],
+        "upper": 9.3125
+      },
+      "scrambled": {
+        "cases": 36,
+        "hits": 14,
+        "streams": 36
+      },
+      "stable": {
+        "cases": 29,
+        "hits": 12,
+        "streams": 29
+      }
+    },
+    "7": {
+      "fair": {
+        "actual": 7.75,
+        "best": 7.75,
+        "cases": 24,
+        "hits": 4,
+        "loose": [],
+        "streams": 24,
+        "suboptimal": [],
+        "upper": 7.75
+      },
+      "scrambled": {
+        "cases": 37,
+        "hits": 16,
+        "streams": 37
+      },
+      "stable": {
+        "cases": 32,
+        "hits": 10,
+        "streams": 32
+      }
+    },
+    "8": {
+      "fair": {
+        "actual": 13.0,
+        "best": 13.0,
+        "cases": 30,
+        "hits": 11,
+        "loose": [],
+        "streams": 30,
+        "suboptimal": [],
+        "upper": 13.0
+      },
+      "scrambled": {
+        "cases": 19,
+        "hits": 5,
+        "streams": 19
+      },
+      "stable": {
+        "cases": 20,
+        "hits": 8,
+        "streams": 20
+      }
+    },
+    "9": {
+      "fair": {
+        "actual": 15.3125,
+        "best": 15.3125,
+        "cases": 30,
+        "hits": 14,
+        "loose": [],
+        "streams": 30,
+        "suboptimal": [],
+        "upper": 15.3125
+      },
+      "scrambled": {
+        "cases": 35,
+        "hits": 20,
+        "streams": 35
+      },
+      "stable": {
+        "cases": 0,
+        "hits": 0,
+        "streams": 0
+      }
+    }
+  },
+  "first": {
+    "fair": {
+      "actual": 267.875,
+      "best": 268.0,
+      "cases": 632,
+      "hits": 269,
+      "loose": [],
+      "streams": 279,
+      "suboptimal": [
+        [
+          3164,
+          2,
+          30
+        ],
+        [
+          3319,
+          2,
+          34
+        ]
+      ],
+      "upper": 268.0
+    },
+    "scrambled": {
+      "cases": 625,
+      "hits": 265,
+      "streams": 271
+    },
+    "stable": {
+      "cases": 704,
+      "hits": 393,
+      "streams": 272
+    }
+  },
+  "hashes": {
+    "AFTER.md": "c33dab683aa3f7584e4c71caeceac069ff713acade948a64ec660e2dc28612ac",
+    "audit.json": "fac4caaa15de5dd31f57c6eccd2d12ec9b0c401d360546c250f0f6e4b4ed58b1",
+    "cover_results.json": "051f8284671ec1988dcbf6b5fa9e604f6fa95a8ff3f6fd9d9e4d6f7268c7fb6e",
+    "partners.jsonl": "b2201edc49f9e750507b78da83d1a1eac81364e7873296f1a55e9991a3aae3c6",
+    "relaxation.py": "5de881abdbbdb7f71841b045d0a84ef0f873659023ef4831fe96932e61ce1164",
+    "shared.py": "0c3f6d583c92590349baca4e8456ed9a0551d22be85db1ef77a0dfe072f9d153",
+    "shared_new.jsonl": "7787dc1ceccc336f8edf2d5f1c9686e865b72be33323f4004513eb91dba1458d",
+    "shared_old.jsonl": "642896cfbde04603d22ecf0ff1d6aedb61c9c15aa6ca4dce4630826609e4bfc4"
+  },
+  "pairs": {
+    "fair": {
+      "actual": 92.875,
+      "best": 92.875,
+      "cases": 235,
+      "hits": 95,
+      "loose": [],
+      "streams": 162,
+      "suboptimal": [],
+      "upper": 92.875
+    },
+    "scrambled": {
+      "cases": 278,
+      "hits": 112,
+      "streams": 175
+    },
+    "stable": {
+      "cases": 198,
+      "hits": 76,
+      "streams": 135
+    }
+  },
+  "second": {
+    "fair": {
+      "actual": 450.5,
+      "best": 450.5,
+      "cases": 1049,
+      "hits": 444,
+      "loose": [],
+      "streams": 308,
+      "suboptimal": [],
+      "upper": 450.5
+    },
+    "scrambled": {
+      "cases": 1151,
+      "hits": 532,
+      "streams": 318
+    },
+    "stable": {
+      "cases": 949,
+      "hits": 428,
+      "streams": 291
+    }
+  }
+}

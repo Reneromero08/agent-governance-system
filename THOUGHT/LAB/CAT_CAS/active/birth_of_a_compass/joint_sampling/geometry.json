@@ -1,0 +1,3097 @@
+{
+  "hashes": {
+    "geometry.py": "faec97444e1e9813ab92f8d2371dc0764dcb7fabdc8be2ac8e2b605026f0c7e2",
+    "local_results.json": "2873c1cba34c4578dc599cd83261c5324c228da88e5203f15eb9b990dc09b95f"
+  },
+  "local": {
+    "charts": 168,
+    "first_weak": 137088,
+    "last_orders": 420,
+    "shapes": {
+      "[0, 0, 0]": 8,
+      "[0, 0, 2]": 24,
+      "[0, 0, 4]": 6,
+      "[0, 2, 2]": 24,
+      "[2, 2, 2]": 8
+    },
+    "subsequent": 2193408
+  },
+  "sets": [
+    {
+      "directions": [
+        1
+      ],
+      "normals": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2
+      ],
+      "normals": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3
+      ],
+      "normals": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        4
+      ],
+      "normals": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        5
+      ],
+      "normals": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        6
+      ],
+      "normals": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        7
+      ],
+      "normals": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2
+      ],
+      "normals": [
+        3,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3
+      ],
+      "normals": [
+        1,
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4
+      ],
+      "normals": [
+        5,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        5
+      ],
+      "normals": [
+        1,
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        6
+      ],
+      "normals": [
+        3,
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        7
+      ],
+      "normals": [
+        1,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3
+      ],
+      "normals": [
+        2,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4
+      ],
+      "normals": [
+        6,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        5
+      ],
+      "normals": [
+        3,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        6
+      ],
+      "normals": [
+        2,
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        7
+      ],
+      "normals": [
+        2,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4
+      ],
+      "normals": [
+        5,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        3,
+        5
+      ],
+      "normals": [
+        1,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        3,
+        6
+      ],
+      "normals": [
+        2,
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        7
+      ],
+      "normals": [
+        1,
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        4,
+        5
+      ],
+      "normals": [
+        4,
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        4,
+        6
+      ],
+      "normals": [
+        4,
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        4,
+        7
+      ],
+      "normals": [
+        4,
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        5,
+        6
+      ],
+      "normals": [
+        3,
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        5,
+        7
+      ],
+      "normals": [
+        1,
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        6,
+        7
+      ],
+      "normals": [
+        2,
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4
+      ],
+      "normals": [
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        5
+      ],
+      "normals": [
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        6
+      ],
+      "normals": [
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        7
+      ],
+      "normals": [
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4
+      ],
+      "normals": [
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        5
+      ],
+      "normals": [
+        1
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        6
+      ],
+      "normals": [
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        7
+      ],
+      "normals": [
+        1
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        5
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        6
+      ],
+      "normals": [
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        7
+      ],
+      "normals": [
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        5,
+        6
+      ],
+      "normals": [
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        5,
+        7
+      ],
+      "normals": [
+        1
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4
+      ],
+      "normals": [
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        5
+      ],
+      "normals": [
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        6
+      ],
+      "normals": [
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        7
+      ],
+      "normals": [
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        5
+      ],
+      "normals": [
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        7
+      ],
+      "normals": [
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        5,
+        6
+      ],
+      "normals": [
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        6,
+        7
+      ],
+      "normals": [
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        5
+      ],
+      "normals": [
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        6
+      ],
+      "normals": [
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        5,
+        7
+      ],
+      "normals": [
+        1
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        3,
+        6,
+        7
+      ],
+      "normals": [
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        4,
+        5,
+        6
+      ],
+      "normals": [
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        4,
+        5,
+        7
+      ],
+      "normals": [
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        4,
+        6,
+        7
+      ],
+      "normals": [
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        5,
+        6,
+        7
+      ],
+      "normals": [
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "normals": [
+        7
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "normals": [
+        3
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "normals": [
+        5
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "normals": [
+        1
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "normals": [
+        6
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "normals": [
+        2
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [
+        4
+      ],
+      "obstruction": [],
+      "shortest": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          5,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "directions": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          4,
+          5
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "directions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "normals": [],
+      "obstruction": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shortest": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "shared": {
+    "(0, 1)": {
+      "different": [],
+      "independent": [
+        [
+          196,
+          28,
+          28,
+          4
+        ],
+        [
+          196,
+          28,
+          28,
+          4
+        ]
+      ],
+      "shifted": [
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ]
+      ]
+    },
+    "(0, 2)": {
+      "different": [],
+      "independent": [
+        [
+          196,
+          28,
+          28,
+          4
+        ],
+        [
+          196,
+          28,
+          28,
+          4
+        ]
+      ],
+      "shifted": [
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ]
+      ]
+    },
+    "(1, 2)": {
+      "different": [
+        0,
+        4
+      ],
+      "independent": [
+        [
+          196,
+          28,
+          28,
+          4
+        ],
+        [
+          196,
+          28,
+          28,
+          4
+        ]
+      ],
+      "shifted": [
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            4,
+            4,
+            0
+          ],
+          [
+            24,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            26,
+            2,
+            2,
+            2
+          ],
+          [
+            26,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "sizes": {
+    "1": {
+      "4": 7
+    },
+    "2": {
+      "4": 21
+    },
+    "3": {
+      "4": 28,
+      "6": 7
+    },
+    "4": {
+      "4": 7,
+      "6": 28
+    },
+    "5": {
+      "6": 21
+    },
+    "6": {
+      "6": 7
+    },
+    "7": {
+      "7": 1
+    }
+  }
+}

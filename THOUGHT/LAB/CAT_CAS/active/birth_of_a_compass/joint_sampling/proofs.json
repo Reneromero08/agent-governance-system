@@ -1,0 +1,130 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "files": {
+    "Cover": {
+      "dependencies": {
+        "connected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "determined": [
+          "propext",
+          "Quot.sound"
+        ],
+        "join": [
+          "propext",
+          "Quot.sound"
+        ],
+        "necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonempty": [
+          "propext",
+          "Quot.sound"
+        ],
+        "point_eq": [
+          "Classical.choice"
+        ],
+        "prepend": [
+          "propext"
+        ],
+        "same_class": [
+          "propext",
+          "Quot.sound"
+        ],
+        "shift": [
+          "propext",
+          "Quot.sound"
+        ],
+        "sufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "triangle": [
+          "propext",
+          "Quot.sound"
+        ],
+        "valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "walk": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock": "d80d2ccc28d09a0faff75ea339289c6960e2c550532a285306f1eac3e1f3da57"
+    },
+    "Local": {
+      "dependencies": {
+        "broken": [
+          "propext"
+        ],
+        "exceptional": [
+          "propext"
+        ],
+        "first_hit": [
+          "propext"
+        ],
+        "population": [
+          "propext"
+        ],
+        "shared": [
+          "propext"
+        ],
+        "sizes": [
+          "propext"
+        ],
+        "translated": [],
+        "two_directions": [
+          "propext"
+        ]
+      },
+      "lock": "24a80577ad9c5aeb8b2c3e421e0c2358f1c5ee1c6984dd034ac34b8441bbfc2d"
+    },
+    "Packets": {
+      "dependencies": {
+        "adaptive": [
+          "propext"
+        ],
+        "all_three": [
+          "propext"
+        ],
+        "equal_independent": [
+          "propext"
+        ],
+        "flip_last": [
+          "propext"
+        ],
+        "noise": [],
+        "partial_law": [
+          "propext"
+        ],
+        "same_seed": [
+          "propext"
+        ]
+      },
+      "lock": "0e2442b1f3f9fb660341231d9c82891f36c07e2de88f122a734486863713d6e7"
+    }
+  },
+  "hashes": {
+    "Cover.lean": "b593c5e6a87d53a7ff6bdeba3b3704a9fdd2599563368bebc828675d1bc8608f",
+    "Local.lean": "8abce9f88c3362f4caf64679dedd4fecfabdb77f2711ce5f999e08c71f857499",
+    "Packets.lean": "75074e8ca064b9fb00930294d074346ebbfb27be765700146c78788434ddc837",
+    "proofs.py": "0b3eb23dd6c1572cc4c8d5a80722dc244a25ade0daa82906495725a2fb9efb3c",
+    "verified.json": "87fd15f3564baf8304de5f246245d6ee06b46fb05a7d051fc50bb3ef573cbb59"
+  },
+  "method": "FormalGen static source audit and lock extraction, direct Lean kernel",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

@@ -1,0 +1,34 @@
+{
+  "agreements_quarters": 4,
+  "bits_per_answer": [
+    1.0121867188,
+    1.0122462567,
+    1.0122948804,
+    1.0120859655,
+    1.0120723687
+  ],
+  "hashes": {
+    "../anonymous_memory/SHA256SUMS": "d563bee0934feaebe37899d0dcda692665d29581b1347495df408d4bbad88579",
+    "../anonymous_memory/calibration.jsonl": "af93768405e68a13e1d0121aa6a56e4d26ed1896a15ab27c4282f2891b879890",
+    "../anonymous_memory/calibration.py": "bff5c1c7412471a03489a40e1eb0b1ebcd4658cff15834f10f3fde087136cbee",
+    "../anonymous_memory/observers.py": "d06e9f62549c077ac0b717b2b7e961fc9fdc7db3529a04ba3a85bb819dcc775e",
+    "../anonymous_memory/repair.json": "aabf9e0672972bec2562cf4d5ad42f7c3d2a564a0bba22b612daba75d9d84207",
+    "../anonymous_memory/repair_audit.json": "2aaa7bc56f2692ec87979b25430953675e0bd510625f776266937114ab61c418",
+    "../anonymous_memory/tape.json": "249e687da3f42fd1e4acad71302cfb6fbdc924d291acd0817391292c0eedacf7",
+    "../anonymous_memory/tapes.py": "38fb5c64984982b4e83fbe3df7f16898c0a6bd330d649407beb4aadae56ecf74",
+    "PROTOCOL.md": "9976fe7fa2bd6ced27def65c5bdf258a4f5a92dac9fceb13eca5e7a8a990e232",
+    "bank.py": "e0bf04f5839e2a0d5abbfebab3151e85b88bba5e3731a94c13f60c7c510fc259",
+    "learner.py": "89d08cfe28644adf4de26a6913f3f772293b7346b571b82af0f72e8ff3cdfec9",
+    "training.jsonl": "214d677c80331b67b1b8611934aa2d32f4dc7402ecd4faa8b4c6c1f4c2205588"
+  },
+  "likelihoods_sha256": [
+    "ca799f7673fa89cdd56e619fdfeff44317fea7380a1f9a90479759c9d14d00fc",
+    "58f7284f7525ed86a0eb135fee693e4ff9e12695aa2ae8d0ff53dfd1270809ce",
+    "31941bfe748b00c5f5f18cc144ffa134fbbcbc2680308e8ddd998898bb952ef3",
+    "ac1dd9a69b4c1e1d9dd98b5979b15096baa62787ad607633847bd01eee847e62",
+    "bad969dbc43cfeddaa0a327a5539810a201f9abf00a63a84937dc545044dc684"
+  ],
+  "streams": 96,
+  "used_for_fit": 4608,
+  "warm": 1152
+}

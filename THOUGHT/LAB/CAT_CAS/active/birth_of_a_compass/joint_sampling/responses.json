@@ -1,0 +1,29 @@
+{
+  "hashes": {
+    "REPLAY.md": "f447a83e9ee16b4660a313613e08cf658887e72f1a3a14c4815b50740b1c4daf",
+    "audit.json": "3de0b2b3e49dc05ff65c1678fede2ad44cd8b2e6a4f98f99d0ef4ec374ea3168",
+    "buyer.py": "039b92a853b5ba23efd69b9a11eb3761d65c1924996d9af6338d72dff23d64af",
+    "commands.jsonl": "efb7d9a7c536090f40e5d988fa437341ee45bcc3662b058b2e86b0bfa0bd6915",
+    "commands.py": "9983096dac2e0dd86ad72b9956285e0c8542c7aacbb78aedb2c487bc6b5218d5",
+    "experiment.py": "a47a5c53ca2c60f3f043c673df19a88848bf4dd5250c10921d97e8e00351f4b3",
+    "search.py": "7894b3e9cdc769525fa09dd523a01a3561abcc0f9d3b9202ec565c32e77c0866",
+    "source.py": "8f4294ee676113e5eb0988fc7e26d65f6fbec7e36b9b7cb424e01c1abf556c44"
+  },
+  "receipt": {
+    "after": "23c61ccb12d95d46655045490325e594973078969ca9c04364ff22304d28f169",
+    "before": "23c61ccb12d95d46655045490325e594973078969ca9c04364ff22304d28f169",
+    "bytes": 5806080,
+    "measured": "911fe9d55d692a575fedd4bcff685f3980b7beec9efb3ad7b57e0ad211216e0d"
+  },
+  "reps": 64,
+  "seed": 6200000000,
+  "variants": [
+    "learn",
+    "early",
+    "sweep",
+    "given",
+    "unsafe",
+    "guard",
+    "independent"
+  ]
+}

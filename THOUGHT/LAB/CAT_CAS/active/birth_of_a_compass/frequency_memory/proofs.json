@@ -1,0 +1,52 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "bonuses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commonAction": [],
+    "everyPopulation": [
+      "propext"
+    ],
+    "gap": [],
+    "greedy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "incidence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "otherReversal": [],
+    "reversal": [],
+    "sufficient": [
+      "propext",
+      "Quot.sound"
+    ],
+    "support": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "hashes": {
+    "FLOORS.md": "9f3a35c69fd29d4ab007a7d3789511acbebdd849f0d618986c6b990c5bb0e952",
+    "Frequency.lean": "687f52f737babff3e2b8e27dc50a5fde7eabeea2dc4ce3c121dc90eb9e1dde5a",
+    "check_proofs.py": "456edde04f71df9e09d0411f3259ab66c7ea45771bd51beea185b04e452df3f6",
+    "counters.json": "081d2e8fc8b7d1649513326cbc088613988a7cbdb9d824effcb4d83698e75460",
+    "frequency.json": "65bc66cab0b7f30a6fe050ef9a55737ea30cacc9577a690e3e2410766e16cb91",
+    "protected.json": "2ff101503775fe8721faf67edcc94d4d69199feda0514a6ab867c5859dc632ed",
+    "witness.json": "404de4137813abf7c1d99974c1687007d78f8e4bf4db03c5872c43e8faf014e5"
+  },
+  "lock": "598c886fa9e7f748204c275a35c5af0df3aff1809e648c0a8c27b12136a845e6",
+  "method": "FormalGen static audit and lock extraction, direct Lean kernel",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

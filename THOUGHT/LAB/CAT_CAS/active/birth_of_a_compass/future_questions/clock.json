@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "affected_contexts": 240,
+    "different_counts": 959,
+    "different_questions": 2404,
+    "different_rivals": 1142,
+    "messages": 576,
+    "plans": 9216,
+    "swapped_contexts": 288,
+    "swapped_plans": 4608
+  },
+  "exploratory": true,
+  "hashes": {
+    "Horizon.lean": "4a61b3c10e6c7dd287fcbbdf4f58c93f4ff71c7c0a9ffd5eb523a77fbdcd3a82",
+    "probe_audit.json": "dadaf63e14740c7f540909d744a9c6632f9048cf0e06e7206759af55f7019793",
+    "transfer_clock.py": "f840f6f71d7748fb8fdc476c6230ad1752135704afee7dcb75f91b9ad17220e1"
+  },
+  "witness": {
+    "b": 16,
+    "d": 2,
+    "i": 61,
+    "original_final": [],
+    "original_sites": [
+      5,
+      14
+    ],
+    "rivals": [
+      30,
+      33
+    ],
+    "s": 2300,
+    "swapped_final": [
+      33
+    ],
+    "swapped_sites": [
+      5,
+      1
+    ],
+    "t": 7
+  }
+}

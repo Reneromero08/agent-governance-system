@@ -1,0 +1,109 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "check": "FormalGen static audit and direct Lean",
+  "files": {
+    "Bank": {
+      "audit_errors": [],
+      "dependencies": {
+        "decode": [],
+        "largest": [],
+        "left_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lower_bound": [
+          "Quot.sound"
+        ],
+        "recover_mask": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "recover_state": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "right_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "supported_excluded": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock": "661d3288c2a212bb863cb94517a5e846340d9a1884207dd27bee468cace1043a"
+    },
+    "Transport": {
+      "audit_errors": [],
+      "dependencies": {
+        "clean_run": [
+          "propext",
+          "Quot.sound"
+        ],
+        "contained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_decoder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exchange": [
+          "propext",
+          "Quot.sound"
+        ],
+        "factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "image_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "no_decoder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "predictive": [
+          "propext",
+          "Quot.sound"
+        ],
+        "propagate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "step": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock": "50fad4544a42f61deccdedd1046e26e653b6d677007ecf12253e3804c7c3d497"
+    }
+  },
+  "hashes": {
+    "Bank.lean": "817e7ec08d2f978156e0cc560da549d76e54abe5bc3aa0e56baedde7340b700f",
+    "Transport.lean": "bb271c6af1566892210fbf7a32aefcee70393ab47b7d31bca7f7bd3e6f9c62e7",
+    "proofs.py": "16da1366bfe942d95b68227ef679abb524d584cb93bcf1bdf4c73a8c3edb99c2",
+    "repair_audit.json": "2aaa7bc56f2692ec87979b25430953675e0bd510625f776266937114ab61c418"
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

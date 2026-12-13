@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "all_tied": 60,
+    "can_still_hit": 41,
+    "informative_now": 14,
+    "seek_only": 1,
+    "seek_purchases": 63,
+    "split_only": 2,
+    "split_purchases": 60,
+    "unique": 0
+  },
+  "hashes": {
+    "audit_repair.py": "bc34180036cc375804348aac534252841f476b0fdc4eb747d007f6abc0719257",
+    "repair.json": "aabf9e0672972bec2562cf4d5ad42f7c3d2a564a0bba22b612daba75d9d84207"
+  }
+}

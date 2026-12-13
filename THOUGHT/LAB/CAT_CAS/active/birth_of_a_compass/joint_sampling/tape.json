@@ -1,0 +1,87 @@
+{
+  "hashes": {
+    "../asking_for_help/SHA256SUMS": "e5fdc8e284fcd23efccfdb254fe15fc66ec4a27ae3f3e42286b3b71f19cae4bd",
+    "../asking_for_help/generated.json": "09b86e908a90df888122a336a43149a61a04eeebbf422ba74dedd52cc29abc20",
+    "../asking_for_help/proofs.json": "702e1062390bd057b72d93235732ddca79e110b3e2da61d603b52351c43e9c30",
+    "../asking_for_help/worlds.json": "73e10fc6d0a4607797f9033199651a97c39600407e4abfcaf3a7d721ce9dcdfd",
+    "../steering_inquiry/records.jsonl": "95bcb662183aab3e2c42ec1a0f6590a95c9dc941cd43158a8c5c50ab9e8e025a",
+    "PROTOCOL.md": "7fadcf0333d930d1ccb797f299e3456241a8dd282e0ecc7708f0770cb17b89ac",
+    "source.py": "8f4294ee676113e5eb0988fc7e26d65f6fbec7e36b9b7cb424e01c1abf556c44"
+  },
+  "receipt": {
+    "after": "ef0bc37e9682476958d52a618148626cd2501c4aaa39d140de1e0a4c129822e9",
+    "before": "ef0bc37e9682476958d52a618148626cd2501c4aaa39d140de1e0a4c129822e9",
+    "bytes": 4193280,
+    "measured": "7af37d36f30b892483b9ddcab37313755d060d137e51fc1bdbfaceee9647abf8"
+  },
+  "records": "527717bf3b3a7edef4429bbff1bbb3a5e31da52054cf8731105e141f4c1fc4dd",
+  "repetitions": 64,
+  "runs": 4480,
+  "seed": 6000000000,
+  "worlds": [
+    [
+      23,
+      [
+        66,
+        36,
+        36
+      ]
+    ],
+    [
+      53,
+      [
+        0,
+        6,
+        96
+      ]
+    ],
+    [
+      29,
+      [
+        66,
+        0,
+        36
+      ]
+    ],
+    [
+      86,
+      [
+        0,
+        0,
+        6
+      ]
+    ],
+    [
+      27,
+      [
+        66,
+        36,
+        0
+      ]
+    ],
+    [
+      54,
+      [
+        0,
+        6,
+        0
+      ]
+    ],
+    [
+      30,
+      [
+        66,
+        0,
+        0
+      ]
+    ],
+    [
+      60,
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  ]
+}

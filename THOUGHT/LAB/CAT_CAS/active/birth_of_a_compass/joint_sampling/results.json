@@ -1,0 +1,5965 @@
+{
+  "all": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.5210818917410714,
+        "640": 0.5937998744419642,
+        "72": 0.020135788690476223
+      },
+      "mean_packets": 46.53950892857143,
+      "menus": 69499,
+      "n": 4480,
+      "net": 0.37564592633928573,
+      "no_gain": 0,
+      "right": 3130,
+      "total_packets": 208497,
+      "triples": 69499,
+      "with_triples": 4480,
+      "withheld": 1334,
+      "wrong": 16
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.5373130580357143,
+        "640": 0.6074958147321429,
+        "72": 0.053831845238095206
+      },
+      "mean_packets": 44.916964285714286,
+      "menus": 88890,
+      "n": 4480,
+      "net": 0.39694754464285714,
+      "no_gain": 0,
+      "right": 3189,
+      "total_packets": 201228,
+      "triples": 55041,
+      "with_triples": 4480,
+      "withheld": 1274,
+      "wrong": 17
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.31516531808035714,
+        "640": 0.3974264090401786,
+        "72": -0.2515221974206349
+      },
+      "mean_packets": 52.64709821428571,
+      "menus": 163261,
+      "n": 4480,
+      "net": 0.15064313616071429,
+      "no_gain": 0,
+      "right": 2338,
+      "total_packets": 235859,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 2121,
+      "wrong": 21
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.28055036272321426,
+        "640": 0.36360107421875,
+        "72": -0.29157676091269835
+      },
+      "mean_packets": 53.152455357142856,
+      "menus": 238123,
+      "n": 4480,
+      "net": 0.11444893973214286,
+      "no_gain": 0,
+      "right": 2118,
+      "total_packets": 238123,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 2349,
+      "wrong": 13
+    }
+  },
+  "by_population": {
+    "(0, 1, 2, 3)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.505908203125,
+          "640": 0.5888916015625,
+          "72": -0.06575520833333337
+        },
+        "mean_packets": 53.109375,
+        "menus": 1133,
+        "n": 64,
+        "net": 0.33994140625,
+        "no_gain": 0,
+        "right": 43,
+        "total_packets": 3399,
+        "triples": 1133,
+        "with_triples": 64,
+        "withheld": 21,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.584423828125,
+          "640": 0.6593994140625,
+          "72": 0.06792534722222221
+        },
+        "mean_packets": 47.984375,
+        "menus": 1547,
+        "n": 64,
+        "net": 0.43447265625,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 3071,
+        "triples": 744,
+        "with_triples": 64,
+        "withheld": 17,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.08681640625,
+          "640": 0.191845703125,
+          "72": -0.63671875
+        },
+        "mean_packets": 67.21875,
+        "menus": 2747,
+        "n": 64,
+        "net": -0.1232421875,
+        "no_gain": 0,
+        "right": 19,
+        "total_packets": 4302,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 45,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.191455078125,
+          "640": -0.0801025390625,
+          "72": -0.9585503472222222
+        },
+        "mean_packets": 71.265625,
+        "menus": 4561,
+        "n": 64,
+        "net": -0.41416015625,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4561,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 2, 4)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -1.04052734375,
+          "640": -0.934326171875,
+          "72": -1.7721354166666665
+        },
+        "mean_packets": 67.96875,
+        "menus": 1450,
+        "n": 64,
+        "net": -1.2529296875,
+        "no_gain": 0,
+        "right": 1,
+        "total_packets": 4350,
+        "triples": 1450,
+        "with_triples": 64,
+        "withheld": 57,
+        "wrong": 6
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.76513671875,
+          "640": -0.656005859375,
+          "72": -1.5169270833333335
+        },
+        "mean_packets": 69.84375,
+        "menus": 2298,
+        "n": 64,
+        "net": -0.9833984375,
+        "no_gain": 0,
+        "right": 1,
+        "total_packets": 4470,
+        "triples": 957,
+        "with_triples": 64,
+        "withheld": 59,
+        "wrong": 4
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.225,
+          "640": -0.1125,
+          "72": -1.0
+        },
+        "mean_packets": 72.0,
+        "menus": 3147,
+        "n": 64,
+        "net": -0.45,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4608,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 64,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.225,
+          "640": -0.1125,
+          "72": -1.0
+        },
+        "mean_packets": 72.0,
+        "menus": 4608,
+        "n": 64,
+        "net": -0.45,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4608,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 64,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 2, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.400634765625,
+          "640": 0.4815673828125,
+          "72": -0.15690104166666663
+        },
+        "mean_packets": 51.796875,
+        "menus": 1105,
+        "n": 64,
+        "net": 0.23876953125,
+        "no_gain": 0,
+        "right": 36,
+        "total_packets": 3315,
+        "triples": 1105,
+        "with_triples": 64,
+        "withheld": 28,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.30478515625,
+          "640": 0.394580078125,
+          "72": -0.31380208333333337
+        },
+        "mean_packets": 57.46875,
+        "menus": 1791,
+        "n": 64,
+        "net": 0.1251953125,
+        "no_gain": 0,
+        "right": 31,
+        "total_packets": 3678,
+        "triples": 853,
+        "with_triples": 64,
+        "withheld": 33,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.11030273437499999,
+          "640": -0.00046386718749999445,
+          "72": -0.8669704861111112
+        },
+        "mean_packets": 70.296875,
+        "menus": 2909,
+        "n": 64,
+        "net": -0.32998046875,
+        "no_gain": 0,
+        "right": 7,
+        "total_packets": 4499,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 57,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.2091796875,
+          "640": -0.09677734375,
+          "72": -0.9835069444444444
+        },
+        "mean_packets": 71.9375,
+        "menus": 4604,
+        "n": 64,
+        "net": -0.433984375,
+        "no_gain": 0,
+        "right": 1,
+        "total_packets": 4604,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 63,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 2, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.33603515625,
+          "640": 0.425830078125,
+          "72": -0.28255208333333337
+        },
+        "mean_packets": 57.46875,
+        "menus": 1226,
+        "n": 64,
+        "net": 0.1564453125,
+        "no_gain": 0,
+        "right": 33,
+        "total_packets": 3678,
+        "triples": 1226,
+        "with_triples": 64,
+        "withheld": 31,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.4265625,
+          "640": 0.51015625,
+          "72": -0.14930555555555558
+        },
+        "mean_packets": 53.5,
+        "menus": 1631,
+        "n": 64,
+        "net": 0.259375,
+        "no_gain": 0,
+        "right": 38,
+        "total_packets": 3424,
+        "triples": 851,
+        "with_triples": 64,
+        "withheld": 26,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.044775390624999994,
+          "640": 0.0635498046875,
+          "72": -0.791015625
+        },
+        "mean_packets": 69.328125,
+        "menus": 2732,
+        "n": 64,
+        "net": -0.26142578125,
+        "no_gain": 0,
+        "right": 11,
+        "total_packets": 4437,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 53,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.1908203125,
+          "640": -0.07978515625,
+          "72": -0.9557291666666666
+        },
+        "mean_packets": 71.0625,
+        "menus": 4548,
+        "n": 64,
+        "net": -0.412890625,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4548,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 2, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.697607421875,
+          "640": 0.7628662109375,
+          "72": 0.248046875
+        },
+        "mean_packets": 41.765625,
+        "menus": 891,
+        "n": 64,
+        "net": 0.56708984375,
+        "no_gain": 0,
+        "right": 53,
+        "total_packets": 2673,
+        "triples": 891,
+        "with_triples": 64,
+        "withheld": 11,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.7126953125,
+          "640": 0.77822265625,
+          "72": 0.2612847222222222
+        },
+        "mean_packets": 41.9375,
+        "menus": 1211,
+        "n": 64,
+        "net": 0.581640625,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2684,
+        "triples": 732,
+        "with_triples": 64,
+        "withheld": 10,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.003857421874999989,
+          "640": 0.0996337890625,
+          "72": -0.716796875
+        },
+        "mean_packets": 66.234375,
+        "menus": 2847,
+        "n": 64,
+        "net": -0.21083984375,
+        "no_gain": 0,
+        "right": 13,
+        "total_packets": 4239,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 51,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.171484375,
+          "640": -0.0623046875,
+          "72": -0.9236111111111112
+        },
+        "mean_packets": 69.875,
+        "menus": 4472,
+        "n": 64,
+        "net": -0.38984375,
+        "no_gain": 0,
+        "right": 3,
+        "total_packets": 4472,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 3, 4)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.335888671875,
+          "640": 0.4257568359375,
+          "72": -0.283203125
+        },
+        "mean_packets": 57.515625,
+        "menus": 1227,
+        "n": 64,
+        "net": 0.15615234375,
+        "no_gain": 0,
+        "right": 33,
+        "total_packets": 3681,
+        "triples": 1227,
+        "with_triples": 64,
+        "withheld": 31,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.48876953125,
+          "640": 0.572509765625,
+          "72": -0.08810763888888884
+        },
+        "mean_packets": 53.59375,
+        "menus": 1665,
+        "n": 64,
+        "net": 0.3212890625,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 3430,
+        "triples": 814,
+        "with_triples": 64,
+        "withheld": 22,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.10834960937499999,
+          "640": 0.0005126953125000056,
+          "72": -0.8582899305555556
+        },
+        "mean_packets": 69.671875,
+        "menus": 2780,
+        "n": 64,
+        "net": -0.32607421875,
+        "no_gain": 0,
+        "right": 7,
+        "total_packets": 4459,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 57,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.225,
+          "640": -0.1125,
+          "72": -1.0
+        },
+        "mean_packets": 72.0,
+        "menus": 4608,
+        "n": 64,
+        "net": -0.45,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4608,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 64,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 3, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.75927734375,
+          "640": 0.817138671875,
+          "72": 0.36067708333333337
+        },
+        "mean_packets": 37.03125,
+        "menus": 790,
+        "n": 64,
+        "net": 0.6435546875,
+        "no_gain": 0,
+        "right": 56,
+        "total_packets": 2370,
+        "triples": 790,
+        "with_triples": 64,
+        "withheld": 8,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.787939453125,
+          "640": 0.8392822265625,
+          "72": 0.4342447916666667
+        },
+        "mean_packets": 32.859375,
+        "menus": 1086,
+        "n": 64,
+        "net": 0.68525390625,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2103,
+        "triples": 494,
+        "with_triples": 64,
+        "withheld": 7,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.594140625,
+          "640": 0.6642578125,
+          "72": 0.11111111111111116
+        },
+        "mean_packets": 44.875,
+        "menus": 2035,
+        "n": 64,
+        "net": 0.45390625,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 2872,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.679541015625,
+          "640": 0.7460205078125,
+          "72": 0.22157118055555558
+        },
+        "mean_packets": 42.546875,
+        "menus": 2723,
+        "n": 64,
+        "net": 0.54658203125,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2723,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 3, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.688671875,
+          "640": 0.7583984375,
+          "72": 0.20833333333333337
+        },
+        "mean_packets": 44.625,
+        "menus": 952,
+        "n": 64,
+        "net": 0.54921875,
+        "no_gain": 0,
+        "right": 53,
+        "total_packets": 2856,
+        "triples": 952,
+        "with_triples": 64,
+        "withheld": 11,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6923828125,
+          "640": 0.76025390625,
+          "72": 0.22482638888888884
+        },
+        "mean_packets": 43.4375,
+        "menus": 1304,
+        "n": 64,
+        "net": 0.556640625,
+        "no_gain": 0,
+        "right": 53,
+        "total_packets": 2780,
+        "triples": 721,
+        "with_triples": 64,
+        "withheld": 11,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.007128906250000011,
+          "640": 0.112939453125,
+          "72": -0.7217881944444444
+        },
+        "mean_packets": 67.71875,
+        "menus": 2743,
+        "n": 64,
+        "net": -0.2044921875,
+        "no_gain": 0,
+        "right": 14,
+        "total_packets": 4334,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 50,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.191064453125,
+          "640": -0.0799072265625,
+          "72": -0.9568142361111112
+        },
+        "mean_packets": 71.140625,
+        "menus": 4553,
+        "n": 64,
+        "net": -0.41337890625,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4553,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 3, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.860107421875,
+          "640": 0.9066162109375,
+          "72": 0.5397135416666667
+        },
+        "mean_packets": 29.765625,
+        "menus": 635,
+        "n": 64,
+        "net": 0.76708984375,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 1905,
+        "triples": 635,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.818505859375,
+          "640": 0.8701904296875,
+          "72": 0.4624565972222222
+        },
+        "mean_packets": 33.078125,
+        "menus": 1033,
+        "n": 64,
+        "net": 0.71513671875,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 2117,
+        "triples": 535,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.608056640625,
+          "640": 0.6790283203125,
+          "72": 0.119140625
+        },
+        "mean_packets": 45.421875,
+        "menus": 1968,
+        "n": 64,
+        "net": 0.46611328125,
+        "no_gain": 0,
+        "right": 48,
+        "total_packets": 2907,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 16,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.595751953125,
+          "640": 0.6650634765625,
+          "72": 0.11827256944444442
+        },
+        "mean_packets": 44.359375,
+        "menus": 2839,
+        "n": 64,
+        "net": 0.45712890625,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 2839,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.59580078125,
+          "640": 0.665087890625,
+          "72": 0.11848958333333337
+        },
+        "mean_packets": 44.34375,
+        "menus": 946,
+        "n": 64,
+        "net": 0.4572265625,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 2838,
+        "triples": 946,
+        "with_triples": 64,
+        "withheld": 17,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6103515625,
+          "640": 0.68017578125,
+          "72": 0.1293402777777778
+        },
+        "mean_packets": 44.6875,
+        "menus": 1444,
+        "n": 64,
+        "net": 0.470703125,
+        "no_gain": 0,
+        "right": 48,
+        "total_packets": 2860,
+        "triples": 692,
+        "with_triples": 64,
+        "withheld": 16,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.09140625,
+          "640": 0.194140625,
+          "72": -0.6163194444444444
+        },
+        "mean_packets": 65.75,
+        "menus": 2685,
+        "n": 64,
+        "net": -0.1140625,
+        "no_gain": 0,
+        "right": 19,
+        "total_packets": 4208,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 45,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.173681640625,
+          "640": -0.0634033203125,
+          "72": -0.9333767361111112
+        },
+        "mean_packets": 70.578125,
+        "menus": 4517,
+        "n": 64,
+        "net": -0.39423828125,
+        "no_gain": 0,
+        "right": 3,
+        "total_packets": 4517,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.23671875,
+          "640": 0.329296875,
+          "72": -0.40104166666666663
+        },
+        "mean_packets": 59.25,
+        "menus": 1264,
+        "n": 64,
+        "net": 0.0515625,
+        "no_gain": 0,
+        "right": 27,
+        "total_packets": 3792,
+        "triples": 1264,
+        "with_triples": 64,
+        "withheld": 37,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.30546875,
+          "640": 0.394921875,
+          "72": -0.31076388888888884
+        },
+        "mean_packets": 57.25,
+        "menus": 1839,
+        "n": 64,
+        "net": 0.1265625,
+        "no_gain": 0,
+        "right": 31,
+        "total_packets": 3664,
+        "triples": 824,
+        "with_triples": 64,
+        "withheld": 33,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.056542968750000006,
+          "640": 0.049853515625,
+          "72": -0.7894965277777778
+        },
+        "mean_packets": 68.09375,
+        "menus": 2816,
+        "n": 64,
+        "net": -0.2693359375,
+        "no_gain": 0,
+        "right": 10,
+        "total_packets": 4358,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 54,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.17138671875,
+          "640": -0.062255859375,
+          "72": -0.9231770833333334
+        },
+        "mean_packets": 69.84375,
+        "menus": 4470,
+        "n": 64,
+        "net": -0.3896484375,
+        "no_gain": 0,
+        "right": 3,
+        "total_packets": 4470,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.61025390625,
+          "640": 0.680126953125,
+          "72": 0.12890625
+        },
+        "mean_packets": 44.71875,
+        "menus": 954,
+        "n": 64,
+        "net": 0.4705078125,
+        "no_gain": 0,
+        "right": 48,
+        "total_packets": 2862,
+        "triples": 954,
+        "with_triples": 64,
+        "withheld": 16,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.72451171875,
+          "640": 0.791943359375,
+          "72": 0.25998263888888884
+        },
+        "mean_packets": 43.15625,
+        "menus": 1286,
+        "n": 64,
+        "net": 0.5896484375,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2762,
+        "triples": 726,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.245849609375,
+          "640": 0.3416748046875,
+          "72": -0.41427951388888884
+        },
+        "mean_packets": 61.328125,
+        "menus": 2525,
+        "n": 64,
+        "net": 0.05419921875,
+        "no_gain": 0,
+        "right": 28,
+        "total_packets": 3925,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 36,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.079736328125,
+          "640": 0.022631835937499997,
+          "72": -0.7849392361111112
+        },
+        "mean_packets": 65.515625,
+        "menus": 4193,
+        "n": 64,
+        "net": -0.28447265625,
+        "no_gain": 0,
+        "right": 8,
+        "total_packets": 4193,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 56,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.74365234375,
+          "640": 0.801513671875,
+          "72": 0.34505208333333337
+        },
+        "mean_packets": 37.03125,
+        "menus": 790,
+        "n": 64,
+        "net": 0.6279296875,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2370,
+        "triples": 790,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.68515625,
+          "640": 0.748828125,
+          "72": 0.2465277777777778
+        },
+        "mean_packets": 40.75,
+        "menus": 1202,
+        "n": 64,
+        "net": 0.5578125,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2608,
+        "triples": 674,
+        "with_triples": 64,
+        "withheld": 12,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.046777343750000006,
+          "640": 0.148388671875,
+          "72": -0.6532118055555556
+        },
+        "mean_packets": 65.03125,
+        "menus": 2673,
+        "n": 64,
+        "net": -0.1564453125,
+        "no_gain": 0,
+        "right": 16,
+        "total_packets": 4162,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 48,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.153125,
+          "640": -0.045312500000000006,
+          "72": -0.8958333333333334
+        },
+        "mean_packets": 69.0,
+        "menus": 4416,
+        "n": 64,
+        "net": -0.36875,
+        "no_gain": 0,
+        "right": 4,
+        "total_packets": 4416,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 60,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.8263671875,
+          "640": 0.87412109375,
+          "72": 0.4973958333333333
+        },
+        "mean_packets": 30.5625,
+        "menus": 652,
+        "n": 64,
+        "net": 0.730859375,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 1956,
+        "triples": 652,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.841650390625,
+          "640": 0.8895751953125,
+          "72": 0.5115017361111112
+        },
+        "mean_packets": 30.671875,
+        "menus": 939,
+        "n": 64,
+        "net": 0.74580078125,
+        "no_gain": 0,
+        "right": 60,
+        "total_packets": 1963,
+        "triples": 496,
+        "with_triples": 64,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.726220703125,
+          "640": 0.7927978515625,
+          "72": 0.267578125
+        },
+        "mean_packets": 42.609375,
+        "menus": 2025,
+        "n": 64,
+        "net": 0.59306640625,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2727,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.648095703125,
+          "640": 0.7146728515625,
+          "72": 0.189453125
+        },
+        "mean_packets": 42.609375,
+        "menus": 2727,
+        "n": 64,
+        "net": 0.51494140625,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 2727,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 14,
+        "wrong": 0
+      }
+    },
+    "(0, 1, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.7359375,
+          "640": 0.78984375,
+          "72": 0.3645833333333333
+        },
+        "mean_packets": 34.5,
+        "menus": 736,
+        "n": 64,
+        "net": 0.628125,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2208,
+        "triples": 736,
+        "with_triples": 64,
+        "withheld": 10,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.740087890625,
+          "640": 0.7997314453125,
+          "72": 0.3292100694444444
+        },
+        "mean_packets": 38.171875,
+        "menus": 1044,
+        "n": 64,
+        "net": 0.62080078125,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2443,
+        "triples": 692,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.11113281250000001,
+          "640": 0.21181640625,
+          "72": -0.5824652777777778
+        },
+        "mean_packets": 64.4375,
+        "menus": 2686,
+        "n": 64,
+        "net": -0.090234375,
+        "no_gain": 0,
+        "right": 20,
+        "total_packets": 4124,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 44,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.11870117187500001,
+          "640": -0.012475585937500006,
+          "72": -0.8504774305555556
+        },
+        "mean_packets": 67.984375,
+        "menus": 4351,
+        "n": 64,
+        "net": -0.33115234375,
+        "no_gain": 0,
+        "right": 6,
+        "total_packets": 4351,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 58,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 3, 4)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.298828125,
+          "640": 0.3837890625,
+          "72": -0.28645833333333337
+        },
+        "mean_packets": 54.375,
+        "menus": 1160,
+        "n": 64,
+        "net": 0.12890625,
+        "no_gain": 0,
+        "right": 30,
+        "total_packets": 3480,
+        "triples": 1160,
+        "with_triples": 64,
+        "withheld": 34,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.42294921875,
+          "640": 0.500537109375,
+          "72": -0.11154513888888884
+        },
+        "mean_packets": 49.65625,
+        "menus": 1638,
+        "n": 64,
+        "net": 0.2677734375,
+        "no_gain": 0,
+        "right": 37,
+        "total_packets": 3178,
+        "triples": 733,
+        "with_triples": 64,
+        "withheld": 27,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.105859375,
+          "640": 0.0017578124999999972,
+          "72": -0.8472222222222222
+        },
+        "mean_packets": 68.875,
+        "menus": 2793,
+        "n": 64,
+        "net": -0.32109375,
+        "no_gain": 0,
+        "right": 7,
+        "total_packets": 4408,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 57,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.1734375,
+          "640": -0.06328125,
+          "72": -0.9322916666666666
+        },
+        "mean_packets": 70.5,
+        "menus": 4512,
+        "n": 64,
+        "net": -0.39375,
+        "no_gain": 0,
+        "right": 3,
+        "total_packets": 4512,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 3, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.725634765625,
+          "640": 0.7925048828125,
+          "72": 0.26497395833333337
+        },
+        "mean_packets": 42.796875,
+        "menus": 913,
+        "n": 64,
+        "net": 0.59189453125,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2739,
+        "triples": 913,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.62763671875,
+          "640": 0.696630859375,
+          "72": 0.15234375
+        },
+        "mean_packets": 44.15625,
+        "menus": 1345,
+        "n": 64,
+        "net": 0.4896484375,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2826,
+        "triples": 711,
+        "with_triples": 64,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.0066894531249999944,
+          "640": 0.0982177734375,
+          "72": -0.7293836805555556
+        },
+        "mean_packets": 67.140625,
+        "menus": 2717,
+        "n": 64,
+        "net": -0.21650390625,
+        "no_gain": 0,
+        "right": 13,
+        "total_packets": 4297,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 51,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.11933593749999999,
+          "640": -0.012792968749999994,
+          "72": -0.8532986111111112
+        },
+        "mean_packets": 68.1875,
+        "menus": 4364,
+        "n": 64,
+        "net": -0.332421875,
+        "no_gain": 0,
+        "right": 6,
+        "total_packets": 4364,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 58,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 3, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.807763671875,
+          "640": 0.8648193359375,
+          "72": 0.41471354166666663
+        },
+        "mean_packets": 36.515625,
+        "menus": 779,
+        "n": 64,
+        "net": 0.69365234375,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 2337,
+        "triples": 779,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.86162109375,
+          "640": 0.907373046875,
+          "72": 0.5464409722222222
+        },
+        "mean_packets": 29.28125,
+        "menus": 998,
+        "n": 64,
+        "net": 0.7701171875,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 1874,
+        "triples": 430,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.541845703125,
+          "640": 0.6146728515625,
+          "72": 0.04014756944444442
+        },
+        "mean_packets": 46.609375,
+        "menus": 2198,
+        "n": 64,
+        "net": 0.39619140625,
+        "no_gain": 0,
+        "right": 44,
+        "total_packets": 2983,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 20,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.66025390625,
+          "640": 0.728564453125,
+          "72": 0.18967013888888884
+        },
+        "mean_packets": 43.71875,
+        "menus": 2798,
+        "n": 64,
+        "net": 0.5236328125,
+        "no_gain": 0,
+        "right": 51,
+        "total_packets": 2798,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 13,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 3, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.8720703125,
+          "640": 0.92041015625,
+          "72": 0.5390625
+        },
+        "mean_packets": 30.9375,
+        "menus": 660,
+        "n": 64,
+        "net": 0.775390625,
+        "no_gain": 0,
+        "right": 62,
+        "total_packets": 1980,
+        "triples": 660,
+        "with_triples": 64,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.858203125,
+          "640": 0.9056640625,
+          "72": 0.53125
+        },
+        "mean_packets": 30.375,
+        "menus": 962,
+        "n": 64,
+        "net": 0.76328125,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 1944,
+        "triples": 483,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.626953125,
+          "640": 0.6962890625,
+          "72": 0.14930555555555558
+        },
+        "mean_packets": 44.375,
+        "menus": 2031,
+        "n": 64,
+        "net": 0.48828125,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2840,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.564306640625,
+          "640": 0.6337158203125,
+          "72": 0.08615451388888884
+        },
+        "mean_packets": 44.421875,
+        "menus": 2843,
+        "n": 64,
+        "net": 0.42548828125,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2843,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.40263671875,
+          "640": 0.490380859375,
+          "72": -0.20182291666666663
+        },
+        "mean_packets": 56.15625,
+        "menus": 1198,
+        "n": 64,
+        "net": 0.2271484375,
+        "no_gain": 0,
+        "right": 37,
+        "total_packets": 3594,
+        "triples": 1198,
+        "with_triples": 64,
+        "withheld": 27,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.3220703125,
+          "640": 0.41103515625,
+          "72": -0.29079861111111116
+        },
+        "mean_packets": 56.9375,
+        "menus": 1853,
+        "n": 64,
+        "net": 0.144140625,
+        "no_gain": 0,
+        "right": 32,
+        "total_packets": 3644,
+        "triples": 796,
+        "with_triples": 64,
+        "withheld": 32,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.042089843749999994,
+          "640": 0.064892578125,
+          "72": -0.7790798611111112
+        },
+        "mean_packets": 68.46875,
+        "menus": 2803,
+        "n": 64,
+        "net": -0.2560546875,
+        "no_gain": 0,
+        "right": 11,
+        "total_packets": 4382,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 53,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.173681640625,
+          "640": -0.0634033203125,
+          "72": -0.9333767361111112
+        },
+        "mean_packets": 70.578125,
+        "menus": 4517,
+        "n": 64,
+        "net": -0.39423828125,
+        "no_gain": 0,
+        "right": 3,
+        "total_packets": 4517,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.60791015625,
+          "640": 0.678955078125,
+          "72": 0.11848958333333337
+        },
+        "mean_packets": 45.46875,
+        "menus": 970,
+        "n": 64,
+        "net": 0.4658203125,
+        "no_gain": 0,
+        "right": 48,
+        "total_packets": 2910,
+        "triples": 970,
+        "with_triples": 64,
+        "withheld": 16,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.5498046875,
+          "640": 0.62646484375,
+          "72": 0.02170138888888884
+        },
+        "mean_packets": 49.0625,
+        "menus": 1525,
+        "n": 64,
+        "net": 0.396484375,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 3140,
+        "triples": 795,
+        "with_triples": 64,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.1708984375,
+          "640": 0.27294921875,
+          "72": -0.5321180555555556
+        },
+        "mean_packets": 65.3125,
+        "menus": 2713,
+        "n": 64,
+        "net": -0.033203125,
+        "no_gain": 0,
+        "right": 24,
+        "total_packets": 4180,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.038818359375,
+          "640": 0.0665283203125,
+          "72": -0.7645399305555556
+        },
+        "mean_packets": 67.421875,
+        "menus": 4315,
+        "n": 64,
+        "net": -0.24951171875,
+        "no_gain": 0,
+        "right": 11,
+        "total_packets": 4315,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 53,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6326171875,
+          "640": 0.69912109375,
+          "72": 0.17447916666666663
+        },
+        "mean_packets": 42.5625,
+        "menus": 908,
+        "n": 64,
+        "net": 0.499609375,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2724,
+        "triples": 908,
+        "with_triples": 64,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.568798828125,
+          "640": 0.6359619140625,
+          "72": 0.10611979166666663
+        },
+        "mean_packets": 42.984375,
+        "menus": 1274,
+        "n": 64,
+        "net": 0.43447265625,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2751,
+        "triples": 722,
+        "with_triples": 64,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.027978515625000006,
+          "640": 0.1311767578125,
+          "72": -0.6829427083333334
+        },
+        "mean_packets": 66.046875,
+        "menus": 2578,
+        "n": 64,
+        "net": -0.17841796875,
+        "no_gain": 0,
+        "right": 15,
+        "total_packets": 4227,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 49,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.19091796875,
+          "640": -0.079833984375,
+          "72": -0.9561631944444444
+        },
+        "mean_packets": 71.09375,
+        "menus": 4550,
+        "n": 64,
+        "net": -0.4130859375,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4550,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.7234375,
+          "640": 0.79140625,
+          "72": 0.25520833333333337
+        },
+        "mean_packets": 43.5,
+        "menus": 928,
+        "n": 64,
+        "net": 0.5875,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2784,
+        "triples": 928,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.631591796875,
+          "640": 0.7064208984375,
+          "72": 0.11610243055555558
+        },
+        "mean_packets": 47.890625,
+        "menus": 1379,
+        "n": 64,
+        "net": 0.48193359375,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 3065,
+        "triples": 824,
+        "with_triples": 64,
+        "withheld": 14,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.076171875,
+          "640": 0.0322265625,
+          "72": -0.8229166666666666
+        },
+        "mean_packets": 69.375,
+        "menus": 2771,
+        "n": 64,
+        "net": -0.29296875,
+        "no_gain": 0,
+        "right": 9,
+        "total_packets": 4440,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 55,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.18916015625,
+          "640": -0.078955078125,
+          "72": -0.9483506944444444
+        },
+        "mean_packets": 70.53125,
+        "menus": 4514,
+        "n": 64,
+        "net": -0.4095703125,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4514,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.826513671875,
+          "640": 0.8741943359375,
+          "72": 0.498046875
+        },
+        "mean_packets": 30.515625,
+        "menus": 651,
+        "n": 64,
+        "net": 0.73115234375,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 1953,
+        "triples": 651,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.82216796875,
+          "640": 0.872021484375,
+          "72": 0.4787326388888889
+        },
+        "mean_packets": 31.90625,
+        "menus": 884,
+        "n": 64,
+        "net": 0.7224609375,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 2042,
+        "triples": 573,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.1802734375,
+          "640": 0.27763671875,
+          "72": -0.49045138888888884
+        },
+        "mean_packets": 62.3125,
+        "menus": 2565,
+        "n": 64,
+        "net": -0.014453125,
+        "no_gain": 0,
+        "right": 24,
+        "total_packets": 3988,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.138525390625,
+          "640": -0.030200195312499997,
+          "72": -0.884765625
+        },
+        "mean_packets": 69.328125,
+        "menus": 4437,
+        "n": 64,
+        "net": -0.35517578125,
+        "no_gain": 0,
+        "right": 5,
+        "total_packets": 4437,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 59,
+        "wrong": 0
+      }
+    },
+    "(0, 2, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.869140625,
+          "640": 0.9189453125,
+          "72": 0.5260416666666667
+        },
+        "mean_packets": 31.875,
+        "menus": 680,
+        "n": 64,
+        "net": 0.76953125,
+        "no_gain": 0,
+        "right": 62,
+        "total_packets": 2040,
+        "triples": 680,
+        "with_triples": 64,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.850537109375,
+          "640": 0.9018310546875,
+          "72": 0.4971788194444444
+        },
+        "mean_packets": 32.828125,
+        "menus": 1021,
+        "n": 64,
+        "net": 0.74794921875,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 2101,
+        "triples": 534,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6052734375,
+          "640": 0.67763671875,
+          "72": 0.10677083333333337
+        },
+        "mean_packets": 46.3125,
+        "menus": 2064,
+        "n": 64,
+        "net": 0.460546875,
+        "no_gain": 0,
+        "right": 48,
+        "total_packets": 2964,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 16,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.4416015625,
+          "640": 0.51767578125,
+          "72": -0.08246527777777779
+        },
+        "mean_packets": 48.6875,
+        "menus": 3116,
+        "n": 64,
+        "net": 0.289453125,
+        "no_gain": 0,
+        "right": 38,
+        "total_packets": 3116,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 26,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.662548828125,
+          "640": 0.7297119140625,
+          "72": 0.19986979166666663
+        },
+        "mean_packets": 42.984375,
+        "menus": 917,
+        "n": 64,
+        "net": 0.52822265625,
+        "no_gain": 0,
+        "right": 51,
+        "total_packets": 2751,
+        "triples": 917,
+        "with_triples": 64,
+        "withheld": 13,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.674267578125,
+          "640": 0.7433837890625,
+          "72": 0.19813368055555558
+        },
+        "mean_packets": 44.234375,
+        "menus": 1229,
+        "n": 64,
+        "net": 0.53603515625,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2831,
+        "triples": 782,
+        "with_triples": 64,
+        "withheld": 12,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.059326171875,
+          "640": 0.0484619140625,
+          "72": -0.8018663194444444
+        },
+        "mean_packets": 68.984375,
+        "menus": 2795,
+        "n": 64,
+        "net": -0.27490234375,
+        "no_gain": 0,
+        "right": 10,
+        "total_packets": 4415,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 54,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.188134765625,
+          "640": -0.0784423828125,
+          "72": -0.9437934027777778
+        },
+        "mean_packets": 70.203125,
+        "menus": 4493,
+        "n": 64,
+        "net": -0.40751953125,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4493,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.619287109375,
+          "640": 0.6924560546875,
+          "72": 0.115234375
+        },
+        "mean_packets": 46.828125,
+        "menus": 999,
+        "n": 64,
+        "net": 0.47294921875,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2997,
+        "triples": 999,
+        "with_triples": 64,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.659326171875,
+          "640": 0.7281005859375,
+          "72": 0.185546875
+        },
+        "mean_packets": 44.015625,
+        "menus": 1296,
+        "n": 64,
+        "net": 0.52177734375,
+        "no_gain": 0,
+        "right": 51,
+        "total_packets": 2817,
+        "triples": 739,
+        "with_triples": 64,
+        "withheld": 13,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.075537109375,
+          "640": 0.1783935546875,
+          "72": -0.6330295138888888
+        },
+        "mean_packets": 65.828125,
+        "menus": 2721,
+        "n": 64,
+        "net": -0.13017578125,
+        "no_gain": 0,
+        "right": 18,
+        "total_packets": 4213,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 46,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.137646484375,
+          "640": -0.029760742187499994,
+          "72": -0.880859375
+        },
+        "mean_packets": 69.046875,
+        "menus": 4419,
+        "n": 64,
+        "net": -0.35341796875,
+        "no_gain": 0,
+        "right": 5,
+        "total_packets": 4419,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 59,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.81728515625,
+          "640": 0.869580078125,
+          "72": 0.45703125
+        },
+        "mean_packets": 33.46875,
+        "menus": 714,
+        "n": 64,
+        "net": 0.7126953125,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 2142,
+        "triples": 714,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.79521484375,
+          "640": 0.850732421875,
+          "72": 0.4127604166666667
+        },
+        "mean_packets": 35.53125,
+        "menus": 876,
+        "n": 64,
+        "net": 0.6841796875,
+        "no_gain": 0,
+        "right": 58,
+        "total_packets": 2274,
+        "triples": 686,
+        "with_triples": 64,
+        "withheld": 6,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.1166015625,
+          "640": 0.21455078125,
+          "72": -0.5581597222222222
+        },
+        "mean_packets": 62.6875,
+        "menus": 2595,
+        "n": 64,
+        "net": -0.079296875,
+        "no_gain": 0,
+        "right": 20,
+        "total_packets": 4012,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 44,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.102294921875,
+          "640": 0.0035400390625,
+          "72": -0.8313802083333334
+        },
+        "mean_packets": 67.734375,
+        "menus": 4335,
+        "n": 64,
+        "net": -0.31396484375,
+        "no_gain": 0,
+        "right": 7,
+        "total_packets": 4335,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 57,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.8453125,
+          "640": 0.89921875,
+          "72": 0.4739583333333333
+        },
+        "mean_packets": 34.5,
+        "menus": 736,
+        "n": 64,
+        "net": 0.7375,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 2208,
+        "triples": 736,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.794873046875,
+          "640": 0.8505615234375,
+          "72": 0.4112413194444444
+        },
+        "mean_packets": 35.640625,
+        "menus": 994,
+        "n": 64,
+        "net": 0.68349609375,
+        "no_gain": 0,
+        "right": 58,
+        "total_packets": 2281,
+        "triples": 637,
+        "with_triples": 64,
+        "withheld": 6,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.11958007812499999,
+          "640": -0.012915039062499994,
+          "72": -0.8543836805555556
+        },
+        "mean_packets": 68.265625,
+        "menus": 2872,
+        "n": 64,
+        "net": -0.33291015625,
+        "no_gain": 0,
+        "right": 6,
+        "total_packets": 4369,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 58,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.18837890625,
+          "640": -0.078564453125,
+          "72": -0.9448784722222222
+        },
+        "mean_packets": 70.28125,
+        "menus": 4498,
+        "n": 64,
+        "net": -0.4080078125,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4498,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.898974609375,
+          "640": 0.9416748046875,
+          "72": 0.6048177083333333
+        },
+        "mean_packets": 27.328125,
+        "menus": 583,
+        "n": 64,
+        "net": 0.81357421875,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 1749,
+        "triples": 583,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.91865234375,
+          "640": 0.959326171875,
+          "72": 0.6384548611111112
+        },
+        "mean_packets": 26.03125,
+        "menus": 718,
+        "n": 64,
+        "net": 0.8373046875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1666,
+        "triples": 471,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.546533203125,
+          "640": 0.6248291015625,
+          "72": 0.00716145833333337
+        },
+        "mean_packets": 50.109375,
+        "menus": 2212,
+        "n": 64,
+        "net": 0.38994140625,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 3207,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.525537109375,
+          "640": 0.5987060546875,
+          "72": 0.021484375
+        },
+        "mean_packets": 46.828125,
+        "menus": 2997,
+        "n": 64,
+        "net": 0.37919921875,
+        "no_gain": 0,
+        "right": 43,
+        "total_packets": 2997,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 21,
+        "wrong": 0
+      }
+    },
+    "(0, 3, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.915087890625,
+          "640": 0.9497314453125,
+          "72": 0.6764322916666667
+        },
+        "mean_packets": 22.171875,
+        "menus": 473,
+        "n": 64,
+        "net": 0.84580078125,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 1419,
+        "triples": 473,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.92470703125,
+          "640": 0.962353515625,
+          "72": 0.6653645833333333
+        },
+        "mean_packets": 24.09375,
+        "menus": 665,
+        "n": 64,
+        "net": 0.8494140625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1542,
+        "triples": 434,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.557958984375,
+          "640": 0.6305419921875,
+          "72": 0.05794270833333337
+        },
+        "mean_packets": 46.453125,
+        "menus": 2121,
+        "n": 64,
+        "net": 0.41279296875,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2973,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.573583984375,
+          "640": 0.6461669921875,
+          "72": 0.07356770833333337
+        },
+        "mean_packets": 46.453125,
+        "menus": 2973,
+        "n": 64,
+        "net": 0.42841796875,
+        "no_gain": 0,
+        "right": 46,
+        "total_packets": 2973,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 18,
+        "wrong": 0
+      }
+    },
+    "(0, 4, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.74365234375,
+          "640": 0.801513671875,
+          "72": 0.34505208333333337
+        },
+        "mean_packets": 37.03125,
+        "menus": 790,
+        "n": 64,
+        "net": 0.6279296875,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2370,
+        "triples": 790,
+        "with_triples": 64,
+        "withheld": 9,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.762451171875,
+          "640": 0.8187255859375,
+          "72": 0.37478298611111116
+        },
+        "mean_packets": 36.015625,
+        "menus": 1152,
+        "n": 64,
+        "net": 0.64990234375,
+        "no_gain": 0,
+        "right": 56,
+        "total_packets": 2305,
+        "triples": 550,
+        "with_triples": 64,
+        "withheld": 8,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.450537109375,
+          "640": 0.5299560546875,
+          "72": -0.09657118055555558
+        },
+        "mean_packets": 50.828125,
+        "menus": 2221,
+        "n": 64,
+        "net": 0.29169921875,
+        "no_gain": 0,
+        "right": 39,
+        "total_packets": 3253,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 25,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.67587890625,
+          "640": 0.744189453125,
+          "72": 0.20529513888888884
+        },
+        "mean_packets": 43.71875,
+        "menus": 2798,
+        "n": 64,
+        "net": 0.5392578125,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2798,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      }
+    },
+    "(0, 4, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.861572265625,
+          "640": 0.9073486328125,
+          "72": 0.5462239583333333
+        },
+        "mean_packets": 29.296875,
+        "menus": 625,
+        "n": 64,
+        "net": 0.77001953125,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 1875,
+        "triples": 625,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.845654296875,
+          "640": 0.8915771484375,
+          "72": 0.529296875
+        },
+        "mean_packets": 29.390625,
+        "menus": 900,
+        "n": 64,
+        "net": 0.75380859375,
+        "no_gain": 0,
+        "right": 60,
+        "total_packets": 1881,
+        "triples": 483,
+        "with_triples": 64,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.645458984375,
+          "640": 0.7133544921875,
+          "72": 0.177734375
+        },
+        "mean_packets": 43.453125,
+        "menus": 1874,
+        "n": 64,
+        "net": 0.50966796875,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 2781,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 14,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.62626953125,
+          "640": 0.695947265625,
+          "72": 0.14626736111111116
+        },
+        "mean_packets": 44.59375,
+        "menus": 2854,
+        "n": 64,
+        "net": 0.4869140625,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2854,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 15,
+        "wrong": 0
+      }
+    },
+    "(0, 4, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.87470703125,
+          "640": 0.921728515625,
+          "72": 0.55078125
+        },
+        "mean_packets": 30.09375,
+        "menus": 642,
+        "n": 64,
+        "net": 0.7806640625,
+        "no_gain": 0,
+        "right": 62,
+        "total_packets": 1926,
+        "triples": 642,
+        "with_triples": 64,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.826025390625,
+          "640": 0.8739501953125,
+          "72": 0.4958767361111111
+        },
+        "mean_packets": 30.671875,
+        "menus": 866,
+        "n": 64,
+        "net": 0.73017578125,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 1963,
+        "triples": 541,
+        "with_triples": 64,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.706640625,
+          "640": 0.7751953125,
+          "72": 0.234375
+        },
+        "mean_packets": 43.875,
+        "menus": 1996,
+        "n": 64,
+        "net": 0.56953125,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2808,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 10,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.630859375,
+          "640": 0.6982421875,
+          "72": 0.16666666666666663
+        },
+        "mean_packets": 43.125,
+        "menus": 2760,
+        "n": 64,
+        "net": 0.49609375,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2760,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 15,
+        "wrong": 0
+      }
+    },
+    "(0, 5, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.92470703125,
+          "640": 0.962353515625,
+          "72": 0.6653645833333333
+        },
+        "mean_packets": 24.09375,
+        "menus": 514,
+        "n": 64,
+        "net": 0.8494140625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1542,
+        "triples": 514,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.905322265625,
+          "640": 0.9448486328125,
+          "72": 0.6330295138888888
+        },
+        "mean_packets": 25.296875,
+        "menus": 673,
+        "n": 64,
+        "net": 0.82626953125,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 1619,
+        "triples": 466,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.67783203125,
+          "640": 0.745166015625,
+          "72": 0.21397569444444442
+        },
+        "mean_packets": 43.09375,
+        "menus": 1983,
+        "n": 64,
+        "net": 0.5431640625,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2758,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.565234375,
+          "640": 0.6341796875,
+          "72": 0.09027777777777779
+        },
+        "mean_packets": 44.125,
+        "menus": 2824,
+        "n": 64,
+        "net": 0.42734375,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2824,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 3, 4)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.363134765625,
+          "640": -0.2518798828125,
+          "72": -1.1295572916666665
+        },
+        "mean_packets": 71.203125,
+        "menus": 1519,
+        "n": 64,
+        "net": -0.58564453125,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4557,
+        "triples": 1519,
+        "with_triples": 64,
+        "withheld": 63,
+        "wrong": 1
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.502978515625,
+          "640": -0.3921142578125,
+          "72": -1.2667100694444444
+        },
+        "mean_packets": 70.953125,
+        "menus": 1709,
+        "n": 64,
+        "net": -0.72470703125,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4541,
+        "triples": 1399,
+        "with_triples": 64,
+        "withheld": 62,
+        "wrong": 2
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -1.058349609375,
+          "640": -0.9510498046875,
+          "72": -1.7975260416666665
+        },
+        "mean_packets": 68.671875,
+        "menus": 2750,
+        "n": 64,
+        "net": -1.27294921875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4395,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 58,
+        "wrong": 6
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.6396484375,
+          "640": -0.53076171875,
+          "72": -1.3897569444444444
+        },
+        "mean_packets": 69.6875,
+        "menus": 4460,
+        "n": 64,
+        "net": -0.857421875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4460,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 3
+      }
+    },
+    "(1, 2, 3, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.141015625,
+          "640": 0.2423828125,
+          "72": -0.5572916666666666
+        },
+        "mean_packets": 64.875,
+        "menus": 1384,
+        "n": 64,
+        "net": -0.06171875,
+        "no_gain": 0,
+        "right": 22,
+        "total_packets": 4152,
+        "triples": 1384,
+        "with_triples": 64,
+        "withheld": 42,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.183251953125,
+          "640": 0.2791259765625,
+          "72": -0.47721354166666663
+        },
+        "mean_packets": 61.359375,
+        "menus": 1613,
+        "n": 64,
+        "net": -0.00849609375,
+        "no_gain": 0,
+        "right": 24,
+        "total_packets": 3927,
+        "triples": 1146,
+        "with_triples": 64,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.55634765625,
+          "640": 0.629736328125,
+          "72": 0.05078125
+        },
+        "mean_packets": 46.96875,
+        "menus": 2360,
+        "n": 64,
+        "net": 0.4095703125,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 3006,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.644482421875,
+          "640": 0.7128662109375,
+          "72": 0.1733940972222222
+        },
+        "mean_packets": 43.765625,
+        "menus": 2801,
+        "n": 64,
+        "net": 0.50771484375,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 2801,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 14,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 3, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.314697265625,
+          "640": 0.4073486328125,
+          "72": -0.32356770833333337
+        },
+        "mean_packets": 59.296875,
+        "menus": 1265,
+        "n": 64,
+        "net": 0.12939453125,
+        "no_gain": 0,
+        "right": 32,
+        "total_packets": 3795,
+        "triples": 1265,
+        "with_triples": 64,
+        "withheld": 32,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.363623046875,
+          "640": 0.4474365234375,
+          "72": -0.21375868055555558
+        },
+        "mean_packets": 53.640625,
+        "menus": 1527,
+        "n": 64,
+        "net": 0.19599609375,
+        "no_gain": 0,
+        "right": 34,
+        "total_packets": 3433,
+        "triples": 947,
+        "with_triples": 64,
+        "withheld": 30,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.642138671875,
+          "640": 0.7116943359375,
+          "72": 0.16297743055555558
+        },
+        "mean_packets": 44.515625,
+        "menus": 2195,
+        "n": 64,
+        "net": 0.50302734375,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 2849,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 14,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6208984375,
+          "640": 0.69326171875,
+          "72": 0.12239583333333337
+        },
+        "mean_packets": 46.3125,
+        "menus": 2964,
+        "n": 64,
+        "net": 0.476171875,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2964,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 15,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 3, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.561279296875,
+          "640": 0.6400146484375,
+          "72": 0.01888020833333337
+        },
+        "mean_packets": 50.390625,
+        "menus": 1075,
+        "n": 64,
+        "net": 0.40380859375,
+        "no_gain": 0,
+        "right": 46,
+        "total_packets": 3225,
+        "triples": 1075,
+        "with_triples": 64,
+        "withheld": 18,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.69169921875,
+          "640": 0.759912109375,
+          "72": 0.22178819444444442
+        },
+        "mean_packets": 43.65625,
+        "menus": 1215,
+        "n": 64,
+        "net": 0.5552734375,
+        "no_gain": 0,
+        "right": 53,
+        "total_packets": 2794,
+        "triples": 788,
+        "with_triples": 64,
+        "withheld": 11,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.770703125,
+          "640": 0.8228515625,
+          "72": 0.4114583333333333
+        },
+        "mean_packets": 33.375,
+        "menus": 1676,
+        "n": 64,
+        "net": 0.66640625,
+        "no_gain": 0,
+        "right": 56,
+        "total_packets": 2136,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 8,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.78505859375,
+          "640": 0.837841796875,
+          "72": 0.4214409722222222
+        },
+        "mean_packets": 33.78125,
+        "menus": 2162,
+        "n": 64,
+        "net": 0.6794921875,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2162,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 7,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.50478515625,
+          "640": -0.393017578125,
+          "72": -1.2747395833333335
+        },
+        "mean_packets": 71.53125,
+        "menus": 1526,
+        "n": 64,
+        "net": -0.7283203125,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4578,
+        "triples": 1526,
+        "with_triples": 64,
+        "withheld": 62,
+        "wrong": 2
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.780810546875,
+          "640": -0.6716552734375,
+          "72": -1.5327690972222223
+        },
+        "mean_packets": 69.859375,
+        "menus": 1683,
+        "n": 64,
+        "net": -0.99912109375,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4471,
+        "triples": 1367,
+        "with_triples": 64,
+        "withheld": 60,
+        "wrong": 4
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.779833984375,
+          "640": -0.6711669921875,
+          "72": -1.5284288194444444
+        },
+        "mean_packets": 69.546875,
+        "menus": 2770,
+        "n": 64,
+        "net": -0.99716796875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4451,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 60,
+        "wrong": 4
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.780224609375,
+          "640": -0.6713623046875,
+          "72": -1.5301649305555556
+        },
+        "mean_packets": 69.671875,
+        "menus": 4459,
+        "n": 64,
+        "net": -0.99794921875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4459,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 60,
+        "wrong": 4
+      }
+    },
+    "(1, 2, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.364013671875,
+          "640": -0.2523193359375,
+          "72": -1.1334635416666665
+        },
+        "mean_packets": 71.484375,
+        "menus": 1525,
+        "n": 64,
+        "net": -0.58740234375,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4575,
+        "triples": 1525,
+        "with_triples": 64,
+        "withheld": 63,
+        "wrong": 1
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.50380859375,
+          "640": -0.392529296875,
+          "72": -1.2703993055555556
+        },
+        "mean_packets": 71.21875,
+        "menus": 1696,
+        "n": 64,
+        "net": -0.7263671875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4558,
+        "triples": 1416,
+        "with_triples": 64,
+        "withheld": 62,
+        "wrong": 2
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.64130859375,
+          "640": -0.531591796875,
+          "72": -1.3971354166666665
+        },
+        "mean_packets": 70.21875,
+        "menus": 2821,
+        "n": 64,
+        "net": -0.8607421875,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4494,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 61,
+        "wrong": 3
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.5033203125,
+          "640": -0.39228515625,
+          "72": -1.2682291666666665
+        },
+        "mean_packets": 71.0625,
+        "menus": 4548,
+        "n": 64,
+        "net": -0.725390625,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4548,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 2
+      }
+    },
+    "(1, 2, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -1.055712890625,
+          "640": -0.9497314453125,
+          "72": -1.7858072916666665
+        },
+        "mean_packets": 67.828125,
+        "menus": 1447,
+        "n": 64,
+        "net": -1.26767578125,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4341,
+        "triples": 1447,
+        "with_triples": 64,
+        "withheld": 58,
+        "wrong": 6
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.91923828125,
+          "640": -0.811181640625,
+          "72": -1.6636284722222223
+        },
+        "mean_packets": 69.15625,
+        "menus": 1648,
+        "n": 64,
+        "net": -1.1353515625,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4426,
+        "triples": 1376,
+        "with_triples": 64,
+        "withheld": 59,
+        "wrong": 5
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -1.335546875,
+          "640": -1.2302734375,
+          "72": -2.060763888888889
+        },
+        "mean_packets": 67.375,
+        "menus": 2638,
+        "n": 64,
+        "net": -1.54609375,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4312,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 56,
+        "wrong": 8
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.77978515625,
+          "640": -0.671142578125,
+          "72": -1.5282118055555556
+        },
+        "mean_packets": 69.53125,
+        "menus": 4450,
+        "n": 64,
+        "net": -0.9970703125,
+        "no_gain": 0,
+        "right": 0,
+        "total_packets": 4450,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 60,
+        "wrong": 4
+      }
+    },
+    "(1, 2, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.07412109375,
+          "640": 0.177685546875,
+          "72": -0.6393229166666666
+        },
+        "mean_packets": 66.28125,
+        "menus": 1414,
+        "n": 64,
+        "net": -0.1330078125,
+        "no_gain": 0,
+        "right": 18,
+        "total_packets": 4242,
+        "triples": 1414,
+        "with_triples": 64,
+        "withheld": 46,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.11982421874999999,
+          "640": 0.223974609375,
+          "72": -0.59765625
+        },
+        "mean_packets": 66.65625,
+        "menus": 1638,
+        "n": 64,
+        "net": -0.0884765625,
+        "no_gain": 0,
+        "right": 21,
+        "total_packets": 4266,
+        "triples": 1305,
+        "with_triples": 64,
+        "withheld": 43,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.07573242187500001,
+          "640": 0.032446289062499994,
+          "72": -0.8209635416666666
+        },
+        "mean_packets": 69.234375,
+        "menus": 2949,
+        "n": 64,
+        "net": -0.29208984375,
+        "no_gain": 0,
+        "right": 9,
+        "total_packets": 4431,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 55,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.155615234375,
+          "640": -0.0465576171875,
+          "72": -0.9069010416666666
+        },
+        "mean_packets": 69.796875,
+        "menus": 4467,
+        "n": 64,
+        "net": -0.37373046875,
+        "no_gain": 0,
+        "right": 4,
+        "total_packets": 4467,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 60,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.446630859375,
+          "640": 0.5280029296875,
+          "72": -0.11393229166666663
+        },
+        "mean_packets": 52.078125,
+        "menus": 1111,
+        "n": 64,
+        "net": 0.28388671875,
+        "no_gain": 0,
+        "right": 39,
+        "total_packets": 3333,
+        "triples": 1111,
+        "with_triples": 64,
+        "withheld": 25,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.525732421875,
+          "640": 0.5988037109375,
+          "72": 0.02235243055555558
+        },
+        "mean_packets": 46.765625,
+        "menus": 1232,
+        "n": 64,
+        "net": 0.37958984375,
+        "no_gain": 0,
+        "right": 43,
+        "total_packets": 2993,
+        "triples": 876,
+        "with_triples": 64,
+        "withheld": 21,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.592333984375,
+          "640": 0.6633544921875,
+          "72": 0.10308159722222221
+        },
+        "mean_packets": 45.453125,
+        "menus": 2257,
+        "n": 64,
+        "net": 0.45029296875,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 2909,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.55849609375,
+          "640": 0.630810546875,
+          "72": 0.06032986111111116
+        },
+        "mean_packets": 46.28125,
+        "menus": 2962,
+        "n": 64,
+        "net": 0.4138671875,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2962,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      }
+    },
+    "(1, 2, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.36962890625,
+          "640": 0.458251953125,
+          "72": -0.24088541666666663
+        },
+        "mean_packets": 56.71875,
+        "menus": 1210,
+        "n": 64,
+        "net": 0.1923828125,
+        "no_gain": 0,
+        "right": 35,
+        "total_packets": 3630,
+        "triples": 1210,
+        "with_triples": 64,
+        "withheld": 29,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.331689453125,
+          "640": 0.4158447265625,
+          "72": -0.248046875
+        },
+        "mean_packets": 53.859375,
+        "menus": 1415,
+        "n": 64,
+        "net": 0.16337890625,
+        "no_gain": 0,
+        "right": 32,
+        "total_packets": 3447,
+        "triples": 1012,
+        "with_triples": 64,
+        "withheld": 32,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.5544921875,
+          "640": 0.62880859375,
+          "72": 0.04253472222222221
+        },
+        "mean_packets": 47.5625,
+        "menus": 2199,
+        "n": 64,
+        "net": 0.405859375,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 3044,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.64736328125,
+          "640": 0.714306640625,
+          "72": 0.18619791666666663
+        },
+        "mean_packets": 42.84375,
+        "menus": 2742,
+        "n": 64,
+        "net": 0.5134765625,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 2742,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 14,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.120849609375,
+          "640": 0.2244873046875,
+          "72": -0.5930989583333334
+        },
+        "mean_packets": 66.328125,
+        "menus": 1415,
+        "n": 64,
+        "net": -0.08642578125,
+        "no_gain": 0,
+        "right": 21,
+        "total_packets": 4245,
+        "triples": 1415,
+        "with_triples": 64,
+        "withheld": 43,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.230029296875,
+          "640": 0.3259521484375,
+          "72": -0.4307725694444444
+        },
+        "mean_packets": 61.390625,
+        "menus": 1667,
+        "n": 64,
+        "net": 0.03818359375,
+        "no_gain": 0,
+        "right": 27,
+        "total_packets": 3929,
+        "triples": 1125,
+        "with_triples": 64,
+        "withheld": 37,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.41552734375,
+          "640": 0.496826171875,
+          "72": -0.14453125
+        },
+        "mean_packets": 52.03125,
+        "menus": 2518,
+        "n": 64,
+        "net": 0.2529296875,
+        "no_gain": 0,
+        "right": 37,
+        "total_packets": 3330,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 27,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.467138671875,
+          "640": 0.5460693359375,
+          "72": -0.07660590277777779
+        },
+        "mean_packets": 50.515625,
+        "menus": 3233,
+        "n": 64,
+        "net": 0.30927734375,
+        "no_gain": 0,
+        "right": 40,
+        "total_packets": 3233,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 24,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.04052734375,
+          "640": 0.065673828125,
+          "72": -0.7721354166666666
+        },
+        "mean_packets": 67.96875,
+        "menus": 1450,
+        "n": 64,
+        "net": -0.2529296875,
+        "no_gain": 0,
+        "right": 11,
+        "total_packets": 4350,
+        "triples": 1450,
+        "with_triples": 64,
+        "withheld": 53,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.0047363281249999944,
+          "640": 0.0991943359375,
+          "72": -0.720703125
+        },
+        "mean_packets": 66.515625,
+        "menus": 1599,
+        "n": 64,
+        "net": -0.21259765625,
+        "no_gain": 0,
+        "right": 13,
+        "total_packets": 4257,
+        "triples": 1314,
+        "with_triples": 64,
+        "withheld": 51,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.136572265625,
+          "640": -0.029223632812499997,
+          "72": -0.8760850694444444
+        },
+        "mean_packets": 68.703125,
+        "menus": 2915,
+        "n": 64,
+        "net": -0.35126953125,
+        "no_gain": 0,
+        "right": 5,
+        "total_packets": 4397,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 59,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.1890625,
+          "640": -0.07890625,
+          "72": -0.9479166666666666
+        },
+        "mean_packets": 70.5,
+        "menus": 4512,
+        "n": 64,
+        "net": -0.409375,
+        "no_gain": 0,
+        "right": 2,
+        "total_packets": 4512,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 62,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.269873046875,
+          "640": 0.3614990234375,
+          "72": -0.361328125
+        },
+        "mean_packets": 58.640625,
+        "menus": 1251,
+        "n": 64,
+        "net": 0.08662109375,
+        "no_gain": 0,
+        "right": 29,
+        "total_packets": 3753,
+        "triples": 1251,
+        "with_triples": 64,
+        "withheld": 35,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.35830078125,
+          "640": 0.444775390625,
+          "72": -0.23741319444444442
+        },
+        "mean_packets": 55.34375,
+        "menus": 1367,
+        "n": 64,
+        "net": 0.1853515625,
+        "no_gain": 0,
+        "right": 34,
+        "total_packets": 3542,
+        "triples": 1083,
+        "with_triples": 64,
+        "withheld": 30,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.585791015625,
+          "640": 0.6600830078125,
+          "72": 0.07400173611111116
+        },
+        "mean_packets": 47.546875,
+        "menus": 2243,
+        "n": 64,
+        "net": 0.43720703125,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 3043,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.54033203125,
+          "640": 0.613916015625,
+          "72": 0.03342013888888884
+        },
+        "mean_packets": 47.09375,
+        "menus": 3014,
+        "n": 64,
+        "net": 0.3931640625,
+        "no_gain": 0,
+        "right": 44,
+        "total_packets": 3014,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 20,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.815087890625,
+          "640": 0.8919189453125,
+          "72": 0.28580729166666663
+        },
+        "mean_packets": 49.171875,
+        "menus": 1049,
+        "n": 64,
+        "net": 0.66142578125,
+        "no_gain": 0,
+        "right": 62,
+        "total_packets": 3147,
+        "triples": 1049,
+        "with_triples": 64,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.75244140625,
+          "640": 0.829345703125,
+          "72": 0.22265625
+        },
+        "mean_packets": 49.21875,
+        "menus": 1374,
+        "n": 64,
+        "net": 0.5986328125,
+        "no_gain": 0,
+        "right": 58,
+        "total_packets": 3150,
+        "triples": 887,
+        "with_triples": 64,
+        "withheld": 6,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.500830078125,
+          "640": 0.5785400390625,
+          "72": -0.03450520833333337
+        },
+        "mean_packets": 49.734375,
+        "menus": 2608,
+        "n": 64,
+        "net": 0.34541015625,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 3183,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 22,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.58740234375,
+          "640": 0.660888671875,
+          "72": 0.08116319444444442
+        },
+        "mean_packets": 47.03125,
+        "menus": 3010,
+        "n": 64,
+        "net": 0.4404296875,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 3010,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.91328125,
+          "640": 0.956640625,
+          "72": 0.6145833333333333
+        },
+        "mean_packets": 27.75,
+        "menus": 592,
+        "n": 64,
+        "net": 0.8265625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1776,
+        "triples": 592,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.941943359375,
+          "640": 0.9709716796875,
+          "72": 0.7419704861111112
+        },
+        "mean_packets": 18.578125,
+        "menus": 637,
+        "n": 64,
+        "net": 0.88388671875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1189,
+        "triples": 276,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.9521484375,
+          "640": 0.97607421875,
+          "72": 0.7873263888888888
+        },
+        "mean_packets": 15.3125,
+        "menus": 804,
+        "n": 64,
+        "net": 0.904296875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 980,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.948486328125,
+          "640": 0.9742431640625,
+          "72": 0.7710503472222222
+        },
+        "mean_packets": 16.484375,
+        "menus": 1055,
+        "n": 64,
+        "net": 0.89697265625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1055,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "(1, 3, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.87333984375,
+          "640": 0.928857421875,
+          "72": 0.4908854166666667
+        },
+        "mean_packets": 35.53125,
+        "menus": 758,
+        "n": 64,
+        "net": 0.7623046875,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2274,
+        "triples": 758,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.892822265625,
+          "640": 0.9464111328125,
+          "72": 0.5236545138888888
+        },
+        "mean_packets": 34.296875,
+        "menus": 989,
+        "n": 64,
+        "net": 0.78564453125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2195,
+        "triples": 603,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.785888671875,
+          "640": 0.8382568359375,
+          "72": 0.4251302083333333
+        },
+        "mean_packets": 33.515625,
+        "menus": 1713,
+        "n": 64,
+        "net": 0.68115234375,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2145,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 7,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.84150390625,
+          "640": 0.889501953125,
+          "72": 0.5108506944444444
+        },
+        "mean_packets": 30.71875,
+        "menus": 1966,
+        "n": 64,
+        "net": 0.7455078125,
+        "no_gain": 0,
+        "right": 60,
+        "total_packets": 1966,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "(1, 4, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.278173828125,
+          "640": 0.3734619140625,
+          "72": -0.37825520833333337
+        },
+        "mean_packets": 60.984375,
+        "menus": 1301,
+        "n": 64,
+        "net": 0.08759765625,
+        "no_gain": 0,
+        "right": 30,
+        "total_packets": 3903,
+        "triples": 1301,
+        "with_triples": 64,
+        "withheld": 34,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.349365234375,
+          "640": 0.4403076171875,
+          "72": -0.27712673611111116
+        },
+        "mean_packets": 58.203125,
+        "menus": 1636,
+        "n": 64,
+        "net": 0.16748046875,
+        "no_gain": 0,
+        "right": 34,
+        "total_packets": 3725,
+        "triples": 1024,
+        "with_triples": 64,
+        "withheld": 30,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.469091796875,
+          "640": 0.5470458984375,
+          "72": -0.06792534722222221
+        },
+        "mean_packets": 49.890625,
+        "menus": 2400,
+        "n": 64,
+        "net": 0.31318359375,
+        "no_gain": 0,
+        "right": 40,
+        "total_packets": 3193,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 24,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.677490234375,
+          "640": 0.7449951171875,
+          "72": 0.2124565972222222
+        },
+        "mean_packets": 43.203125,
+        "menus": 2765,
+        "n": 64,
+        "net": 0.54248046875,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2765,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      }
+    },
+    "(1, 4, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.623193359375,
+          "640": 0.7022216796875,
+          "72": 0.07877604166666663
+        },
+        "mean_packets": 50.578125,
+        "menus": 1079,
+        "n": 64,
+        "net": 0.46513671875,
+        "no_gain": 0,
+        "right": 50,
+        "total_packets": 3237,
+        "triples": 1079,
+        "with_triples": 64,
+        "withheld": 14,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6294921875,
+          "640": 0.69755859375,
+          "72": 0.1605902777777778
+        },
+        "mean_packets": 43.5625,
+        "menus": 1219,
+        "n": 64,
+        "net": 0.493359375,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2788,
+        "triples": 782,
+        "with_triples": 64,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.697705078125,
+          "640": 0.7551025390625,
+          "72": 0.3023003472222222
+        },
+        "mean_packets": 36.734375,
+        "menus": 1942,
+        "n": 64,
+        "net": 0.58291015625,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2351,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.74501953125,
+          "640": 0.802197265625,
+          "72": 0.3511284722222222
+        },
+        "mean_packets": 36.59375,
+        "menus": 2342,
+        "n": 64,
+        "net": 0.6306640625,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2342,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 9,
+        "wrong": 0
+      }
+    },
+    "(1, 4, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.31103515625,
+          "640": 0.405517578125,
+          "72": -0.33984375
+        },
+        "mean_packets": 60.46875,
+        "menus": 1290,
+        "n": 64,
+        "net": 0.1220703125,
+        "no_gain": 0,
+        "right": 32,
+        "total_packets": 3870,
+        "triples": 1290,
+        "with_triples": 64,
+        "withheld": 32,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.2869140625,
+          "640": 0.37783203125,
+          "72": -0.3394097222222222
+        },
+        "mean_packets": 58.1875,
+        "menus": 1379,
+        "n": 64,
+        "net": 0.105078125,
+        "no_gain": 0,
+        "right": 30,
+        "total_packets": 3724,
+        "triples": 1166,
+        "with_triples": 64,
+        "withheld": 34,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.53046875,
+          "640": 0.608984375,
+          "72": -0.01041666666666663
+        },
+        "mean_packets": 50.25,
+        "menus": 2323,
+        "n": 64,
+        "net": 0.3734375,
+        "no_gain": 0,
+        "right": 44,
+        "total_packets": 3216,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 20,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.581689453125,
+          "640": 0.6580322265625,
+          "72": 0.05577256944444442
+        },
+        "mean_packets": 48.859375,
+        "menus": 3127,
+        "n": 64,
+        "net": 0.42900390625,
+        "no_gain": 0,
+        "right": 47,
+        "total_packets": 3127,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 17,
+        "wrong": 0
+      }
+    },
+    "(1, 5, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.872314453125,
+          "640": 0.9283447265625,
+          "72": 0.486328125
+        },
+        "mean_packets": 35.859375,
+        "menus": 765,
+        "n": 64,
+        "net": 0.76025390625,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2295,
+        "triples": 765,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.893310546875,
+          "640": 0.9466552734375,
+          "72": 0.5258246527777778
+        },
+        "mean_packets": 34.140625,
+        "menus": 971,
+        "n": 64,
+        "net": 0.78662109375,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2185,
+        "triples": 607,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.77275390625,
+          "640": 0.831689453125,
+          "72": 0.3667534722222222
+        },
+        "mean_packets": 37.71875,
+        "menus": 1962,
+        "n": 64,
+        "net": 0.6548828125,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2414,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 7,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.82568359375,
+          "640": 0.881591796875,
+          "72": 0.4405381944444444
+        },
+        "mean_packets": 35.78125,
+        "menus": 2290,
+        "n": 64,
+        "net": 0.7138671875,
+        "no_gain": 0,
+        "right": 60,
+        "total_packets": 2290,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 4, 5)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.05292968749999999,
+          "640": 0.051660156250000006,
+          "72": -0.7734375
+        },
+        "mean_packets": 66.9375,
+        "menus": 1428,
+        "n": 64,
+        "net": -0.262109375,
+        "no_gain": 0,
+        "right": 10,
+        "total_packets": 4284,
+        "triples": 1428,
+        "with_triples": 64,
+        "withheld": 54,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.013134765624999989,
+          "640": 0.1159423828125,
+          "72": -0.6950954861111112
+        },
+        "mean_packets": 65.796875,
+        "menus": 1616,
+        "n": 64,
+        "net": -0.19248046875,
+        "no_gain": 0,
+        "right": 14,
+        "total_packets": 4211,
+        "triples": 1286,
+        "with_triples": 64,
+        "withheld": 50,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.06904296874999999,
+          "640": 0.035791015625000006,
+          "72": -0.7912326388888888
+        },
+        "mean_packets": 67.09375,
+        "menus": 2894,
+        "n": 64,
+        "net": -0.2787109375,
+        "no_gain": 0,
+        "right": 9,
+        "total_packets": 4294,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 55,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": -0.105615234375,
+          "640": 0.0018798828124999972,
+          "72": -0.8461371527777778
+        },
+        "mean_packets": 68.796875,
+        "menus": 4403,
+        "n": 64,
+        "net": -0.32060546875,
+        "no_gain": 0,
+        "right": 7,
+        "total_packets": 4403,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 57,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 4, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.256689453125,
+          "640": 0.3549072265625,
+          "72": -0.419921875
+        },
+        "mean_packets": 62.859375,
+        "menus": 1341,
+        "n": 64,
+        "net": 0.06025390625,
+        "no_gain": 0,
+        "right": 29,
+        "total_packets": 4023,
+        "triples": 1341,
+        "with_triples": 64,
+        "withheld": 35,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.2673828125,
+          "640": 0.36025390625,
+          "72": -0.37239583333333337
+        },
+        "mean_packets": 59.4375,
+        "menus": 1663,
+        "n": 64,
+        "net": 0.081640625,
+        "no_gain": 0,
+        "right": 29,
+        "total_packets": 3804,
+        "triples": 1067,
+        "with_triples": 64,
+        "withheld": 35,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.61962890625,
+          "640": 0.692626953125,
+          "72": 0.11675347222222221
+        },
+        "mean_packets": 46.71875,
+        "menus": 2332,
+        "n": 64,
+        "net": 0.4736328125,
+        "no_gain": 0,
+        "right": 49,
+        "total_packets": 2990,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 15,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.6833984375,
+          "640": 0.74794921875,
+          "72": 0.2387152777777778
+        },
+        "mean_packets": 41.3125,
+        "menus": 2644,
+        "n": 64,
+        "net": 0.554296875,
+        "no_gain": 0,
+        "right": 52,
+        "total_packets": 2644,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 12,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 4, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.409228515625,
+          "640": 0.4936767578125,
+          "72": -0.17252604166666663
+        },
+        "mean_packets": 54.046875,
+        "menus": 1153,
+        "n": 64,
+        "net": 0.24033203125,
+        "no_gain": 0,
+        "right": 37,
+        "total_packets": 3459,
+        "triples": 1153,
+        "with_triples": 64,
+        "withheld": 27,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.499951171875,
+          "640": 0.5781005859375,
+          "72": -0.03841145833333337
+        },
+        "mean_packets": 50.015625,
+        "menus": 1333,
+        "n": 64,
+        "net": 0.34365234375,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 3201,
+        "triples": 927,
+        "with_triples": 64,
+        "withheld": 22,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.5689453125,
+          "640": 0.63603515625,
+          "72": 0.10677083333333337
+        },
+        "mean_packets": 42.9375,
+        "menus": 1970,
+        "n": 64,
+        "net": 0.434765625,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2748,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.51044921875,
+          "640": 0.583349609375,
+          "72": 0.00824652777777779
+        },
+        "mean_packets": 46.65625,
+        "menus": 2986,
+        "n": 64,
+        "net": 0.3646484375,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 2986,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 22,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.80927734375,
+          "640": 0.881201171875,
+          "72": 0.31380208333333337
+        },
+        "mean_packets": 46.03125,
+        "menus": 982,
+        "n": 64,
+        "net": 0.6654296875,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 2946,
+        "triples": 982,
+        "with_triples": 64,
+        "withheld": 3,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.766552734375,
+          "640": 0.8364013671875,
+          "72": 0.28537326388888884
+        },
+        "mean_packets": 44.703125,
+        "menus": 1240,
+        "n": 64,
+        "net": 0.62685546875,
+        "no_gain": 0,
+        "right": 58,
+        "total_packets": 2861,
+        "triples": 809,
+        "with_triples": 64,
+        "withheld": 6,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.491552734375,
+          "640": 0.5660888671875,
+          "72": -0.02191840277777779
+        },
+        "mean_packets": 47.703125,
+        "menus": 2374,
+        "n": 64,
+        "net": 0.34248046875,
+        "no_gain": 0,
+        "right": 41,
+        "total_packets": 3053,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 23,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.508349609375,
+          "640": 0.5822998046875,
+          "72": -0.0010850694444444198
+        },
+        "mean_packets": 47.328125,
+        "menus": 3029,
+        "n": 64,
+        "net": 0.36044921875,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 3029,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 22,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.86630859375,
+          "640": 0.925341796875,
+          "72": 0.45963541666666663
+        },
+        "mean_packets": 37.78125,
+        "menus": 806,
+        "n": 64,
+        "net": 0.7482421875,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2418,
+        "triples": 806,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.8873046875,
+          "640": 0.94365234375,
+          "72": 0.4991319444444444
+        },
+        "mean_packets": 36.0625,
+        "menus": 1012,
+        "n": 64,
+        "net": 0.774609375,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2308,
+        "triples": 648,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.7802734375,
+          "640": 0.83544921875,
+          "72": 0.4001736111111111
+        },
+        "mean_packets": 35.3125,
+        "menus": 1834,
+        "n": 64,
+        "net": 0.669921875,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2260,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 7,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.7638671875,
+          "640": 0.81943359375,
+          "72": 0.3810763888888889
+        },
+        "mean_packets": 35.5625,
+        "menus": 2276,
+        "n": 64,
+        "net": 0.652734375,
+        "no_gain": 0,
+        "right": 56,
+        "total_packets": 2276,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 8,
+        "wrong": 0
+      }
+    },
+    "(2, 3, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.902734375,
+          "640": 0.9513671875,
+          "72": 0.5677083333333333
+        },
+        "mean_packets": 31.125,
+        "menus": 664,
+        "n": 64,
+        "net": 0.80546875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1992,
+        "triples": 664,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.94345703125,
+          "640": 0.971728515625,
+          "72": 0.7486979166666667
+        },
+        "mean_packets": 18.09375,
+        "menus": 688,
+        "n": 64,
+        "net": 0.8869140625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1158,
+        "triples": 235,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.9517578125,
+          "640": 0.97587890625,
+          "72": 0.7855902777777778
+        },
+        "mean_packets": 15.4375,
+        "menus": 829,
+        "n": 64,
+        "net": 0.903515625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 988,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.951953125,
+          "640": 0.9759765625,
+          "72": 0.7864583333333334
+        },
+        "mean_packets": 15.375,
+        "menus": 984,
+        "n": 64,
+        "net": 0.90390625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 984,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "(2, 4, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.27978515625,
+          "640": 0.374267578125,
+          "72": -0.37109375
+        },
+        "mean_packets": 60.46875,
+        "menus": 1290,
+        "n": 64,
+        "net": 0.0908203125,
+        "no_gain": 0,
+        "right": 30,
+        "total_packets": 3870,
+        "triples": 1290,
+        "with_triples": 64,
+        "withheld": 34,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.44384765625,
+          "640": 0.526611328125,
+          "72": -0.12630208333333337
+        },
+        "mean_packets": 52.96875,
+        "menus": 1477,
+        "n": 64,
+        "net": 0.2783203125,
+        "no_gain": 0,
+        "right": 39,
+        "total_packets": 3390,
+        "triples": 949,
+        "with_triples": 64,
+        "withheld": 25,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.56162109375,
+          "640": 0.632373046875,
+          "72": 0.07421875
+        },
+        "mean_packets": 45.28125,
+        "menus": 2113,
+        "n": 64,
+        "net": 0.4201171875,
+        "no_gain": 0,
+        "right": 45,
+        "total_packets": 2898,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 19,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.710888671875,
+          "640": 0.7773193359375,
+          "72": 0.25325520833333337
+        },
+        "mean_packets": 42.515625,
+        "menus": 2721,
+        "n": 64,
+        "net": 0.57802734375,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2721,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 10,
+        "wrong": 0
+      }
+    },
+    "(2, 4, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.1392578125,
+          "640": 0.24150390625,
+          "72": -0.5651041666666666
+        },
+        "mean_packets": 65.4375,
+        "menus": 1396,
+        "n": 64,
+        "net": -0.065234375,
+        "no_gain": 0,
+        "right": 22,
+        "total_packets": 4188,
+        "triples": 1396,
+        "with_triples": 64,
+        "withheld": 42,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.297412109375,
+          "640": 0.3908935546875,
+          "72": -0.3465711805555556
+        },
+        "mean_packets": 59.828125,
+        "menus": 1521,
+        "n": 64,
+        "net": 0.11044921875,
+        "no_gain": 0,
+        "right": 31,
+        "total_packets": 3829,
+        "triples": 1145,
+        "with_triples": 64,
+        "withheld": 33,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.496923828125,
+          "640": 0.5765869140625,
+          "72": -0.05186631944444442
+        },
+        "mean_packets": 50.984375,
+        "menus": 2397,
+        "n": 64,
+        "net": 0.33759765625,
+        "no_gain": 0,
+        "right": 42,
+        "total_packets": 3263,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 22,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.490966796875,
+          "640": 0.5657958984375,
+          "72": -0.02452256944444442
+        },
+        "mean_packets": 47.890625,
+        "menus": 3065,
+        "n": 64,
+        "net": 0.34130859375,
+        "no_gain": 0,
+        "right": 41,
+        "total_packets": 3065,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 23,
+        "wrong": 0
+      }
+    },
+    "(2, 4, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.636181640625,
+          "640": 0.7165283203125,
+          "72": 0.08268229166666663
+        },
+        "mean_packets": 51.421875,
+        "menus": 1097,
+        "n": 64,
+        "net": 0.47548828125,
+        "no_gain": 0,
+        "right": 51,
+        "total_packets": 3291,
+        "triples": 1097,
+        "with_triples": 64,
+        "withheld": 13,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.702587890625,
+          "640": 0.7731689453125,
+          "72": 0.2163628472222222
+        },
+        "mean_packets": 45.171875,
+        "menus": 1266,
+        "n": 64,
+        "net": 0.56142578125,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2891,
+        "triples": 811,
+        "with_triples": 64,
+        "withheld": 10,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.829541015625,
+          "640": 0.8835205078125,
+          "72": 0.4576822916666667
+        },
+        "mean_packets": 34.546875,
+        "menus": 1730,
+        "n": 64,
+        "net": 0.72158203125,
+        "no_gain": 0,
+        "right": 60,
+        "total_packets": 2211,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.747705078125,
+          "640": 0.8035400390625,
+          "72": 0.3630642361111111
+        },
+        "mean_packets": 35.734375,
+        "menus": 2287,
+        "n": 64,
+        "net": 0.63603515625,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2287,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 9,
+        "wrong": 0
+      }
+    },
+    "(2, 5, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.889990234375,
+          "640": 0.9449951171875,
+          "72": 0.5110677083333333
+        },
+        "mean_packets": 35.203125,
+        "menus": 751,
+        "n": 64,
+        "net": 0.77998046875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2253,
+        "triples": 751,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.893994140625,
+          "640": 0.9469970703125,
+          "72": 0.5288628472222222
+        },
+        "mean_packets": 33.921875,
+        "menus": 939,
+        "n": 64,
+        "net": 0.78798828125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2171,
+        "triples": 616,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.73193359375,
+          "640": 0.787841796875,
+          "72": 0.3467881944444444
+        },
+        "mean_packets": 35.78125,
+        "menus": 1906,
+        "n": 64,
+        "net": 0.6201171875,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2290,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 10,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.745458984375,
+          "640": 0.8024169921875,
+          "72": 0.3530815972222222
+        },
+        "mean_packets": 36.453125,
+        "menus": 2333,
+        "n": 64,
+        "net": 0.63154296875,
+        "no_gain": 0,
+        "right": 55,
+        "total_packets": 2333,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 9,
+        "wrong": 0
+      }
+    },
+    "(3, 4, 5, 6)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.852978515625,
+          "640": 0.9186767578125,
+          "72": 0.400390625
+        },
+        "mean_packets": 42.046875,
+        "menus": 897,
+        "n": 64,
+        "net": 0.72158203125,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2691,
+        "triples": 897,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.850927734375,
+          "640": 0.9176513671875,
+          "72": 0.39127604166666663
+        },
+        "mean_packets": 42.703125,
+        "menus": 1153,
+        "n": 64,
+        "net": 0.71748046875,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2733,
+        "triples": 789,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.409765625,
+          "640": 0.4861328125,
+          "72": -0.11631944444444442
+        },
+        "mean_packets": 48.875,
+        "menus": 2440,
+        "n": 64,
+        "net": 0.25703125,
+        "no_gain": 0,
+        "right": 36,
+        "total_packets": 3128,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 28,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.458203125,
+          "640": 0.5337890625,
+          "72": -0.0625
+        },
+        "mean_packets": 48.375,
+        "menus": 3096,
+        "n": 64,
+        "net": 0.30703125,
+        "no_gain": 0,
+        "right": 39,
+        "total_packets": 3096,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 25,
+        "wrong": 0
+      }
+    },
+    "(3, 4, 5, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.89130859375,
+          "640": 0.945654296875,
+          "72": 0.5169270833333333
+        },
+        "mean_packets": 34.78125,
+        "menus": 742,
+        "n": 64,
+        "net": 0.7826171875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2226,
+        "triples": 742,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.892822265625,
+          "640": 0.9464111328125,
+          "72": 0.5236545138888888
+        },
+        "mean_packets": 34.296875,
+        "menus": 931,
+        "n": 64,
+        "net": 0.78564453125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2195,
+        "triples": 632,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.809130859375,
+          "640": 0.8655029296875,
+          "72": 0.4207899305555556
+        },
+        "mean_packets": 36.078125,
+        "menus": 1892,
+        "n": 64,
+        "net": 0.69638671875,
+        "no_gain": 0,
+        "right": 59,
+        "total_packets": 2309,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 5,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.778857421875,
+          "640": 0.8347412109375,
+          "72": 0.3938802083333333
+        },
+        "mean_packets": 35.765625,
+        "menus": 2289,
+        "n": 64,
+        "net": 0.66708984375,
+        "no_gain": 0,
+        "right": 57,
+        "total_packets": 2289,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 7,
+        "wrong": 0
+      }
+    },
+    "(3, 4, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.88662109375,
+          "640": 0.943310546875,
+          "72": 0.49609375
+        },
+        "mean_packets": 36.28125,
+        "menus": 774,
+        "n": 64,
+        "net": 0.7732421875,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 2322,
+        "triples": 774,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.8716796875,
+          "640": 0.92802734375,
+          "72": 0.4835069444444444
+        },
+        "mean_packets": 36.0625,
+        "menus": 938,
+        "n": 64,
+        "net": 0.758984375,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 2308,
+        "triples": 685,
+        "with_triples": 64,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.75341796875,
+          "640": 0.814208984375,
+          "72": 0.33463541666666663
+        },
+        "mean_packets": 38.90625,
+        "menus": 2013,
+        "n": 64,
+        "net": 0.6318359375,
+        "no_gain": 0,
+        "right": 56,
+        "total_packets": 2490,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 8,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.723046875,
+          "640": 0.7833984375,
+          "72": 0.30729166666666663
+        },
+        "mean_packets": 38.625,
+        "menus": 2472,
+        "n": 64,
+        "net": 0.60234375,
+        "no_gain": 0,
+        "right": 54,
+        "total_packets": 2472,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 10,
+        "wrong": 0
+      }
+    },
+    "(3, 5, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.920166015625,
+          "640": 0.9600830078125,
+          "72": 0.6451822916666667
+        },
+        "mean_packets": 25.546875,
+        "menus": 545,
+        "n": 64,
+        "net": 0.84033203125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1635,
+        "triples": 545,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.9189453125,
+          "640": 0.95947265625,
+          "72": 0.6397569444444444
+        },
+        "mean_packets": 25.9375,
+        "menus": 678,
+        "n": 64,
+        "net": 0.837890625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1660,
+        "triples": 491,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.890087890625,
+          "640": 0.9372314453125,
+          "72": 0.5653211805555556
+        },
+        "mean_packets": 30.171875,
+        "menus": 1651,
+        "n": 64,
+        "net": 0.79580078125,
+        "no_gain": 0,
+        "right": 63,
+        "total_packets": 1931,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 1,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.85302734375,
+          "640": 0.903076171875,
+          "72": 0.5082465277777778
+        },
+        "mean_packets": 32.03125,
+        "menus": 2050,
+        "n": 64,
+        "net": 0.7529296875,
+        "no_gain": 0,
+        "right": 61,
+        "total_packets": 2050,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 3,
+        "wrong": 0
+      }
+    },
+    "(4, 5, 6, 7)": {
+      "all": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.909765625,
+          "640": 0.9548828125,
+          "72": 0.5989583333333333
+        },
+        "mean_packets": 28.875,
+        "menus": 616,
+        "n": 64,
+        "net": 0.81953125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1848,
+        "triples": 616,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "choose": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.943017578125,
+          "640": 0.9715087890625,
+          "72": 0.7467447916666667
+        },
+        "mean_packets": 18.234375,
+        "menus": 653,
+        "n": 64,
+        "net": 0.88603515625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1167,
+        "triples": 257,
+        "with_triples": 64,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "pair": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.9478515625,
+          "640": 0.97392578125,
+          "72": 0.7682291666666666
+        },
+        "mean_packets": 16.6875,
+        "menus": 902,
+        "n": 64,
+        "net": 0.895703125,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1068,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "single": {
+        "delayed": 0,
+        "fee_sensitivity": {
+          "320": 0.9486328125,
+          "640": 0.97431640625,
+          "72": 0.7717013888888888
+        },
+        "mean_packets": 16.4375,
+        "menus": 1052,
+        "n": 64,
+        "net": 0.897265625,
+        "no_gain": 0,
+        "right": 64,
+        "total_packets": 1052,
+        "triples": 0,
+        "with_triples": 0,
+        "withheld": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "even": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.8453125,
+        "640": 0.89921875,
+        "72": 0.4739583333333333
+      },
+      "mean_packets": 34.5,
+      "menus": 736,
+      "n": 64,
+      "net": 0.7375,
+      "no_gain": 0,
+      "right": 61,
+      "total_packets": 2208,
+      "triples": 736,
+      "with_triples": 64,
+      "withheld": 3,
+      "wrong": 0
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.794873046875,
+        "640": 0.8505615234375,
+        "72": 0.4112413194444444
+      },
+      "mean_packets": 35.640625,
+      "menus": 994,
+      "n": 64,
+      "net": 0.68349609375,
+      "no_gain": 0,
+      "right": 58,
+      "total_packets": 2281,
+      "triples": 637,
+      "with_triples": 64,
+      "withheld": 6,
+      "wrong": 0
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.11958007812499999,
+        "640": -0.012915039062499994,
+        "72": -0.8543836805555556
+      },
+      "mean_packets": 68.265625,
+      "menus": 2872,
+      "n": 64,
+      "net": -0.33291015625,
+      "no_gain": 0,
+      "right": 6,
+      "total_packets": 4369,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 58,
+      "wrong": 0
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.18837890625,
+        "640": -0.078564453125,
+        "72": -0.9448784722222222
+      },
+      "mean_packets": 70.28125,
+      "menus": 4498,
+      "n": 64,
+      "net": -0.4080078125,
+      "no_gain": 0,
+      "right": 2,
+      "total_packets": 4498,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 62,
+      "wrong": 0
+    }
+  },
+  "first_menu": {
+    "7": 4480
+  },
+  "hashes": {
+    "decisions.json": "564daf31fff3b63b4233deb1f93e8c7d9fd98836171c7d45cfa943c732d4ec62",
+    "outcomes.py": "ec303d014f42418a0747cb9882515be12e4527f4537c102bd5f8efb54215b3dd"
+  },
+  "negative": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.6123677884615384,
+        "640": 0.682265625,
+        "72": 0.130849358974359
+      },
+      "mean_packets": 44.73461538461538,
+      "menus": 62032,
+      "n": 4160,
+      "net": 0.4725721153846154,
+      "no_gain": 0,
+      "right": 3129,
+      "total_packets": 186096,
+      "triples": 62032,
+      "with_triples": 4160,
+      "withheld": 1031,
+      "wrong": 0
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.6320597956730769,
+        "640": 0.6992029747596153,
+        "72": 0.16951789529914527
+      },
+      "mean_packets": 42.971634615384616,
+      "menus": 79856,
+      "n": 4160,
+      "net": 0.4977734375,
+      "no_gain": 0,
+      "right": 3188,
+      "total_packets": 178762,
+      "triples": 48526,
+      "with_triples": 4160,
+      "withheld": 972,
+      "wrong": 0
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.40156325120192304,
+        "640": 0.48179124098557696,
+        "72": -0.1511184561965812
+      },
+      "mean_packets": 51.34591346153846,
+      "menus": 149135,
+      "n": 4160,
+      "net": 0.24110727163461537,
+      "no_gain": 0,
+      "right": 2338,
+      "total_packets": 213599,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 1822,
+      "wrong": 0
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.3471769831730769,
+        "640": 0.4281557992788461,
+        "72": -0.2106770833333333
+      },
+      "mean_packets": 51.82644230769231,
+      "menus": 215598,
+      "n": 4160,
+      "net": 0.18521935096153846,
+      "no_gain": 0,
+      "right": 2118,
+      "total_packets": 215598,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 2042,
+      "wrong": 0
+    }
+  },
+  "odd": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -1.055712890625,
+        "640": -0.9497314453125,
+        "72": -1.7858072916666665
+      },
+      "mean_packets": 67.828125,
+      "menus": 1447,
+      "n": 64,
+      "net": -1.26767578125,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 4341,
+      "triples": 1447,
+      "with_triples": 64,
+      "withheld": 58,
+      "wrong": 6
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.91923828125,
+        "640": -0.811181640625,
+        "72": -1.6636284722222223
+      },
+      "mean_packets": 69.15625,
+      "menus": 1648,
+      "n": 64,
+      "net": -1.1353515625,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 4426,
+      "triples": 1376,
+      "with_triples": 64,
+      "withheld": 59,
+      "wrong": 5
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -1.335546875,
+        "640": -1.2302734375,
+        "72": -2.060763888888889
+      },
+      "mean_packets": 67.375,
+      "menus": 2638,
+      "n": 64,
+      "net": -1.54609375,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 4312,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 56,
+      "wrong": 8
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.77978515625,
+        "640": -0.671142578125,
+        "72": -1.5282118055555556
+      },
+      "mean_packets": 69.53125,
+      "menus": 4450,
+      "n": 64,
+      "net": -0.9970703125,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 4450,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 60,
+      "wrong": 4
+    }
+  },
+  "ordinary": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.5395019531249999,
+        "640": 0.6120074103860295,
+        "72": 0.040019914215686236
+      },
+      "mean_packets": 46.403492647058826,
+      "menus": 67316,
+      "n": 4352,
+      "net": 0.39449103860294116,
+      "no_gain": 0,
+      "right": 3069,
+      "total_packets": 201948,
+      "triples": 67316,
+      "with_triples": 4352,
+      "withheld": 1273,
+      "wrong": 10
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.5549452837775735,
+        "640": 0.6247842227711397,
+        "72": 0.07383259293300651
+      },
+      "mean_packets": 44.696920955882355,
+      "menus": 86248,
+      "n": 4352,
+      "net": 0.4152674057904412,
+      "no_gain": 0,
+      "right": 3131,
+      "total_packets": 194521,
+      "triples": 53028,
+      "with_triples": 4352,
+      "withheld": 1209,
+      "wrong": 12
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.34583381204044117,
+        "640": 0.4273976045496323,
+        "72": -0.21605009191176472
+      },
+      "mean_packets": 52.200827205882355,
+      "menus": 157751,
+      "n": 4352,
+      "net": 0.18270622702205883,
+      "no_gain": 0,
+      "right": 2332,
+      "total_packets": 227178,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 2007,
+      "wrong": 13
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": 0.30303955078125,
+        "640": 0.38532032686121326,
+        "72": -0.26378357332516345
+      },
+      "mean_packets": 52.65969669117647,
+      "menus": 229175,
+      "n": 4352,
+      "net": 0.13847799862132354,
+      "no_gain": 0,
+      "right": 2116,
+      "total_packets": 229175,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 2227,
+      "wrong": 9
+    }
+  },
+  "paired": {
+    "all": {
+      "interval": [
+        0.006565011160714286,
+        0.035926478794642856
+      ],
+      "mean": 0.02130161830357143
+    },
+    "pair": {
+      "interval": [
+        0.2182782505580357,
+        0.2758874860491071
+      ],
+      "mean": 0.24630440848214286
+    },
+    "single": {
+      "interval": [
+        0.2559326171875,
+        0.30803602818080356
+      ],
+      "mean": 0.28249860491071427
+    }
+  },
+  "positive": {
+    "all": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.665634765625,
+        "640": -0.5562548828125,
+        "72": -1.419140625
+      },
+      "mean_packets": 70.003125,
+      "menus": 7467,
+      "n": 320,
+      "net": -0.88439453125,
+      "no_gain": 0,
+      "right": 1,
+      "total_packets": 22401,
+      "triples": 7467,
+      "with_triples": 320,
+      "withheld": 303,
+      "wrong": 16
+    },
+    "choose": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.6943945312500001,
+        "640": -0.584697265625,
+        "72": -1.4500868055555556
+      },
+      "mean_packets": 70.20625,
+      "menus": 9034,
+      "n": 320,
+      "net": -0.9137890625,
+      "no_gain": 0,
+      "right": 1,
+      "total_packets": 22466,
+      "triples": 6515,
+      "with_triples": 320,
+      "withheld": 302,
+      "wrong": 17
+    },
+    "pair": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.8080078125,
+        "640": -0.69931640625,
+        "72": -1.5567708333333334
+      },
+      "mean_packets": 69.5625,
+      "menus": 14126,
+      "n": 320,
+      "net": -1.025390625,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 22260,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 299,
+      "wrong": 21
+    },
+    "single": {
+      "delayed": 0,
+      "fee_sensitivity": {
+        "320": -0.585595703125,
+        "640": -0.4756103515625,
+        "72": -1.3432725694444445
+      },
+      "mean_packets": 70.390625,
+      "menus": 22525,
+      "n": 320,
+      "net": -0.80556640625,
+      "no_gain": 0,
+      "right": 0,
+      "total_packets": 22525,
+      "triples": 0,
+      "with_triples": 0,
+      "withheld": 307,
+      "wrong": 13
+    }
+  },
+  "primary": true,
+  "seed": 6100000000,
+  "stronger": true
+}

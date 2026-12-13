@@ -1,0 +1,413 @@
+{
+  "alignment": {
+    "coherent": 96,
+    "crossed": 96,
+    "honest": 96,
+    "rejected": 96,
+    "three_orbits": 96
+  },
+  "comparisons": {
+    "3-3": {
+      "mapped": 190,
+      "paths": 190,
+      "raw": 0,
+      "unseen_shift": 95
+    },
+    "3-5": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "3-7": {
+      "mapped": 180,
+      "paths": 180,
+      "raw": 0,
+      "unseen_shift": 90
+    },
+    "3-9": {
+      "mapped": 182,
+      "paths": 182,
+      "raw": 0,
+      "unseen_shift": 91
+    },
+    "3-sparse": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "5-3": {
+      "mapped": 190,
+      "paths": 190,
+      "raw": 0,
+      "unseen_shift": 95
+    },
+    "5-5": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "5-7": {
+      "mapped": 180,
+      "paths": 180,
+      "raw": 0,
+      "unseen_shift": 90
+    },
+    "5-9": {
+      "mapped": 182,
+      "paths": 182,
+      "raw": 0,
+      "unseen_shift": 91
+    },
+    "5-sparse": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "7-3": {
+      "mapped": 190,
+      "paths": 190,
+      "raw": 0,
+      "unseen_shift": 95
+    },
+    "7-5": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "7-7": {
+      "mapped": 180,
+      "paths": 180,
+      "raw": 0,
+      "unseen_shift": 90
+    },
+    "7-9": {
+      "mapped": 182,
+      "paths": 182,
+      "raw": 0,
+      "unseen_shift": 91
+    },
+    "7-sparse": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "9-3": {
+      "mapped": 190,
+      "paths": 190,
+      "raw": 0,
+      "unseen_shift": 95
+    },
+    "9-5": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "9-7": {
+      "mapped": 180,
+      "paths": 180,
+      "raw": 0,
+      "unseen_shift": 90
+    },
+    "9-9": {
+      "mapped": 182,
+      "paths": 182,
+      "raw": 0,
+      "unseen_shift": 91
+    },
+    "9-sparse": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "sparse-3": {
+      "mapped": 190,
+      "paths": 190,
+      "raw": 0,
+      "unseen_shift": 95
+    },
+    "sparse-5": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    },
+    "sparse-7": {
+      "mapped": 180,
+      "paths": 180,
+      "raw": 0,
+      "unseen_shift": 90
+    },
+    "sparse-9": {
+      "mapped": 182,
+      "paths": 182,
+      "raw": 0,
+      "unseen_shift": 91
+    },
+    "sparse-sparse": {
+      "mapped": 186,
+      "paths": 186,
+      "raw": 0,
+      "unseen_shift": 93
+    }
+  },
+  "criteria": {
+    "discovery": true,
+    "handoff": true,
+    "recovery": true
+  },
+  "eligible_fits": 462,
+  "fitted": {
+    "3": [
+      96,
+      95
+    ],
+    "5": [
+      96,
+      93
+    ],
+    "7": [
+      96,
+      90
+    ],
+    "9": [
+      96,
+      91
+    ],
+    "sparse": [
+      96,
+      93
+    ]
+  },
+  "hashes": {
+    "fit.json": "177e0cb645de8679e9ffa02dfb9ccba7176a97f08eb3c082a32cf04d76a68c51",
+    "handoff.py": "782e9449d8fd9d818edb0181b86db8ae3335859701ab1eb616c255d5f9b74743",
+    "handoffs.jsonl": "acf564ab01118d1d65b896bb9b1d3b6089a52eb86096da3ad1d11e141aad1cab"
+  },
+  "joint": {
+    "3": 95,
+    "5": 93,
+    "7": 90,
+    "9": 91,
+    "sparse": 93
+  },
+  "possible_paths": 4800,
+  "states": {
+    "3": [
+      4
+    ],
+    "5": [
+      6
+    ],
+    "7": [
+      8
+    ],
+    "9": [
+      10
+    ],
+    "sparse": [
+      24
+    ]
+  },
+  "transfer": {
+    "mapped": 4620,
+    "paths": 4620,
+    "unseen_shift": 2310
+  },
+  "transport": {
+    "3-3": {
+      "base": 2,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "3-5": {
+      "base": 2,
+      "extra": 2,
+      "max_choices": 3,
+      "witness": [
+        0,
+        8
+      ]
+    },
+    "3-7": {
+      "base": 2,
+      "extra": 3,
+      "max_choices": 5,
+      "witness": [
+        0,
+        8
+      ]
+    },
+    "3-9": {
+      "base": 2,
+      "extra": 3,
+      "max_choices": 7,
+      "witness": [
+        0,
+        8
+      ]
+    },
+    "3-sparse": {
+      "base": 2,
+      "extra": 3,
+      "max_choices": 8,
+      "witness": [
+        1,
+        3
+      ]
+    },
+    "5-3": {
+      "base": 3,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "5-5": {
+      "base": 3,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "5-7": {
+      "base": 3,
+      "extra": 2,
+      "max_choices": 3,
+      "witness": [
+        0,
+        32
+      ]
+    },
+    "5-9": {
+      "base": 3,
+      "extra": 3,
+      "max_choices": 5,
+      "witness": [
+        0,
+        32
+      ]
+    },
+    "5-sparse": {
+      "base": 3,
+      "extra": 3,
+      "max_choices": 6,
+      "witness": [
+        1,
+        3
+      ]
+    },
+    "7-3": {
+      "base": 3,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "7-5": {
+      "base": 3,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "7-7": {
+      "base": 3,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "7-9": {
+      "base": 3,
+      "extra": 2,
+      "max_choices": 3,
+      "witness": [
+        0,
+        128
+      ]
+    },
+    "7-sparse": {
+      "base": 3,
+      "extra": 3,
+      "max_choices": 6,
+      "witness": [
+        1,
+        3
+      ]
+    },
+    "9-3": {
+      "base": 4,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "9-5": {
+      "base": 4,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "9-7": {
+      "base": 4,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "9-9": {
+      "base": 4,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "9-sparse": {
+      "base": 4,
+      "extra": 3,
+      "max_choices": 6,
+      "witness": [
+        1,
+        3
+      ]
+    },
+    "sparse-3": {
+      "base": 5,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "sparse-5": {
+      "base": 5,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    },
+    "sparse-7": {
+      "base": 5,
+      "extra": 1,
+      "max_choices": 2,
+      "witness": [
+        0,
+        64
+      ]
+    },
+    "sparse-9": {
+      "base": 5,
+      "extra": 2,
+      "max_choices": 4,
+      "witness": [
+        0,
+        64
+      ]
+    },
+    "sparse-sparse": {
+      "base": 5,
+      "extra": 0,
+      "max_choices": 1,
+      "witness": null
+    }
+  },
+  "witnesses": 576
+}

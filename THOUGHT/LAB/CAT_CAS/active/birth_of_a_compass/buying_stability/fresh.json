@@ -1,0 +1,78 @@
+{
+  "arms": [
+    "one",
+    "zero",
+    "one13",
+    "zero13",
+    "adaptive",
+    "resolve",
+    "seven"
+  ],
+  "banks": {
+    "balanced": [
+      {
+        "forced": {
+          "short_and_two": 1181,
+          "weak": 6313
+        },
+        "receipt": {
+          "after": "3433e2f4e07c9b7c4cc1d6e019cf935fca691efbae3ca89831560f04dfb337a8",
+          "before": "3433e2f4e07c9b7c4cc1d6e019cf935fca691efbae3ca89831560f04dfb337a8",
+          "bytes": 19353600,
+          "measured": "33e0547ab7ff14a9e97b168919a164c7971b9be4d03d62414ecfa5c684a0a2da"
+        },
+        "seed": 7000000000
+      },
+      {
+        "forced": {
+          "short_and_two": 1215,
+          "weak": 6363
+        },
+        "receipt": {
+          "after": "ad6adca653982563f0c73b2faeb1e53383e1da805c0c607dac83f8e2ca51798c",
+          "before": "ad6adca653982563f0c73b2faeb1e53383e1da805c0c607dac83f8e2ca51798c",
+          "bytes": 19353600,
+          "measured": "941887c8c20260aad59793c2656e3a14d6a7cd0f92f571ceadd0dff87e40fb4d"
+        },
+        "seed": 7100000000
+      }
+    ],
+    "shifted": [
+      {
+        "forced": {
+          "short_and_two": 1247,
+          "weak": 6711
+        },
+        "receipt": {
+          "after": "580d93b5542cfcfc12bc31a82b66a29e855c23362edd40a643696e25951799a3",
+          "before": "580d93b5542cfcfc12bc31a82b66a29e855c23362edd40a643696e25951799a3",
+          "bytes": 19353600,
+          "measured": "ffcadf5ffd1fc944a2c2ab359eb9993993b52d3056de11d3b76cb69a21c1eab4"
+        },
+        "seed": 7200000000
+      },
+      {
+        "forced": {
+          "short_and_two": 1206,
+          "weak": 6656
+        },
+        "receipt": {
+          "after": "eb0fc924043b507d54aa10daeff56998b967d4332aa6cad16f5eb8d9995d8776",
+          "before": "eb0fc924043b507d54aa10daeff56998b967d4332aa6cad16f5eb8d9995d8776",
+          "bytes": 19353600,
+          "measured": "e5372e1b590655e39fbac92fe47c1f6aa2466c086f3b30906845f96ef2d5d3fd"
+        },
+        "seed": 7300000000
+      }
+    ]
+  },
+  "cap": 288,
+  "fee": 7,
+  "hashes": {
+    "deadline_trials.py": "c4b001f4e3388a9b27570799a83244cdd3d586b0e752885c8448b0963beb7325",
+    "fresh_balanced.jsonl": "8514414a4765989b8b604c0cc19cf9894e1e9f71fb1bbdeb0dd013a9d85036de",
+    "fresh_shifted.jsonl": "24d27b434dd1243215560c5362b5b3d5004152125e7392275f01d0ea0b1d4617",
+    "horizon.json": "d29515d568129d927ee94cef1e6ce4fa73a3a5792146e83fcf86f5d06f1261b3",
+    "observations.json": "c2f2f4e7bcb62ae584b7d95e71808e122cf1381eb2148573124e4ac10695397c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "hashes": {
+    "edge_audit.py": "74cd5271830901e8c8e3a6ced9537d65d4b9c3cb3aaca90a36ab9d4059b899e8",
+    "one_purchase.json": "a345c8d5a36fe062c2d34dddd935e5a52f8e9a694026dee81233660b004b5cdf"
+  },
+  "paths": 268363199471323258552320,
+  "sets": {
+    "256": 6,
+    "512": 32,
+    "1024": 30,
+    "4096": 2
+  },
+  "ties": 0,
+  "wins": 70,
+  "worlds": 70
+}

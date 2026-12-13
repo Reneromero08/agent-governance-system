@@ -1,0 +1,1000 @@
+{
+  "arms": {
+    "fair": {
+      "comparisons": {
+        "brier_gain": {
+          "delta": -6.57257106644663e-05,
+          "interval": [
+            -0.0006883970807083286,
+            0.000539899956699284
+          ],
+          "losses": 162,
+          "tied_eligible": 0,
+          "wins": 117
+        },
+        "equal": {
+          "delta": -0.03481012658227848,
+          "interval": [
+            -0.08811248073959937,
+            0.018395419124608483
+          ],
+          "losses": 61,
+          "tied_eligible": 173,
+          "wins": 45
+        },
+        "reverse": {
+          "delta": 0.0015822784810126582,
+          "interval": [
+            -0.06729264475743349,
+            0.06925693956943955
+          ],
+          "losses": 54,
+          "tied_eligible": 164,
+          "wins": 61
+        },
+        "split": {
+          "delta": -0.015822784810126583,
+          "interval": [
+            -0.072969675432362,
+            0.04142953975848704
+          ],
+          "losses": 71,
+          "tied_eligible": 145,
+          "wins": 63
+        },
+        "uniform": {
+          "delta": -0.0034878404834602452,
+          "interval": [
+            -0.04614153773144518,
+            0.03983802516987676
+          ],
+          "losses": 154,
+          "tied_eligible": 12,
+          "wins": 113
+        }
+      },
+      "criteria_met": false,
+      "endpoint": {
+        "actions": {
+          "equal": {
+            "all_tied": 126,
+            "cost": 159,
+            "solved": 16
+          },
+          "forecast": {
+            "all_tied": 66,
+            "cost": 164,
+            "solved": 12,
+            "unique": 7
+          },
+          "reverse": {
+            "all_tied": 80,
+            "cost": 172,
+            "solved": 13,
+            "unique": 12
+          },
+          "split": {
+            "all_tied": 84,
+            "cost": 165,
+            "solved": 16,
+            "unique": 1
+          }
+        },
+        "attainable": 41,
+        "brier": 0.24768434309871146,
+        "cases": 47,
+        "hits": {
+          "equal": 16,
+          "forecast": 12,
+          "reverse": 13,
+          "split": 16
+        },
+        "streams": 26,
+        "uniform": 14.84814453125
+      },
+      "fair_expectation": {
+        "bound": 270.875,
+        "equally_optimal": {
+          "equal": 389,
+          "forecast": 279,
+          "reverse": 269,
+          "split": 370
+        },
+        "expected": {
+          "equal": 235.9375,
+          "forecast": 219.625,
+          "reverse": 216.9375,
+          "split": 226.3125
+        },
+        "forced": 57,
+        "no_opportunity": 36,
+        "optimal": 268.0,
+        "sharp": 603,
+        "uniform": 229.57296180725098
+      },
+      "first": {
+        "actions": {
+          "equal": {
+            "all_tied": 1643,
+            "cost": 2076,
+            "solved": 251,
+            "unique": 7
+          },
+          "forecast": {
+            "all_tied": 818,
+            "cost": 2037,
+            "solved": 229,
+            "unique": 82
+          },
+          "reverse": {
+            "all_tied": 813,
+            "cost": 2093,
+            "solved": 228,
+            "unique": 71
+          },
+          "split": {
+            "all_tied": 1245,
+            "cost": 2109,
+            "solved": 239,
+            "unique": 9
+          }
+        },
+        "attainable": 596,
+        "brier": 0.25006572571066443,
+        "cases": 632,
+        "hits": {
+          "equal": 251,
+          "forecast": 229,
+          "reverse": 228,
+          "split": 239
+        },
+        "streams": 279,
+        "uniform": 231.20431518554688
+      },
+      "schedules": {
+        "3": {
+          "actions": {
+            "equal": {
+              "all_tied": 162,
+              "cost": 193,
+              "solved": 19,
+              "unique": 1
+            },
+            "forecast": {
+              "all_tied": 95,
+              "cost": 190,
+              "solved": 17,
+              "unique": 5
+            },
+            "reverse": {
+              "all_tied": 90,
+              "cost": 189,
+              "solved": 23,
+              "unique": 4
+            },
+            "split": {
+              "cost": 190,
+              "solved": 20,
+              "unique": 5
+            }
+          },
+          "attainable": 47,
+          "brier": 0.24971919874765183,
+          "cases": 57,
+          "hits": {
+            "equal": 19,
+            "forecast": 17,
+            "reverse": 23,
+            "split": 20
+          },
+          "streams": 57,
+          "uniform": 19.470687866210938
+        },
+        "5": {
+          "actions": {
+            "equal": {
+              "all_tied": 271,
+              "cost": 348,
+              "solved": 44,
+              "unique": 1
+            },
+            "forecast": {
+              "all_tied": 138,
+              "cost": 341,
+              "solved": 38,
+              "unique": 16
+            },
+            "reverse": {
+              "all_tied": 134,
+              "cost": 356,
+              "solved": 37,
+              "unique": 11
+            },
+            "split": {
+              "all_tied": 60,
+              "cost": 350,
+              "solved": 43
+            }
+          },
+          "attainable": 100,
+          "brier": 0.25028220312411154,
+          "cases": 105,
+          "hits": {
+            "equal": 44,
+            "forecast": 38,
+            "reverse": 37,
+            "split": 43
+          },
+          "streams": 105,
+          "uniform": 36.6240234375
+        },
+        "7": {
+          "actions": {
+            "equal": {
+              "all_tied": 442,
+              "cost": 557,
+              "solved": 61,
+              "unique": 2
+            },
+            "forecast": {
+              "all_tied": 203,
+              "cost": 536,
+              "solved": 61,
+              "unique": 18
+            },
+            "reverse": {
+              "all_tied": 213,
+              "cost": 564,
+              "solved": 57,
+              "unique": 22
+            },
+            "split": {
+              "all_tied": 481,
+              "cost": 575,
+              "solved": 55
+            }
+          },
+          "attainable": 157,
+          "brier": 0.2498964588821151,
+          "cases": 166,
+          "hits": {
+            "equal": 61,
+            "forecast": 61,
+            "reverse": 57,
+            "split": 55
+          },
+          "streams": 166,
+          "uniform": 58.57408142089844
+        },
+        "9": {
+          "actions": {
+            "equal": {
+              "all_tied": 534,
+              "cost": 696,
+              "solved": 100,
+              "unique": 2
+            },
+            "forecast": {
+              "all_tied": 252,
+              "cost": 689,
+              "solved": 90,
+              "unique": 32
+            },
+            "reverse": {
+              "all_tied": 242,
+              "cost": 693,
+              "solved": 91,
+              "unique": 27
+            },
+            "split": {
+              "all_tied": 704,
+              "cost": 716,
+              "solved": 95
+            }
+          },
+          "attainable": 216,
+          "brier": 0.2503356055353096,
+          "cases": 223,
+          "hits": {
+            "equal": 100,
+            "forecast": 90,
+            "reverse": 91,
+            "split": 95
+          },
+          "streams": 223,
+          "uniform": 90.5030517578125
+        },
+        "sparse": {
+          "actions": {
+            "equal": {
+              "all_tied": 234,
+              "cost": 282,
+              "solved": 27,
+              "unique": 1
+            },
+            "forecast": {
+              "all_tied": 130,
+              "cost": 281,
+              "solved": 23,
+              "unique": 11
+            },
+            "reverse": {
+              "all_tied": 134,
+              "cost": 291,
+              "solved": 20,
+              "unique": 7
+            },
+            "split": {
+              "cost": 278,
+              "solved": 26,
+              "unique": 4
+            }
+          },
+          "attainable": 76,
+          "brier": 0.2496328491813202,
+          "cases": 81,
+          "hits": {
+            "equal": 27,
+            "forecast": 23,
+            "reverse": 20,
+            "split": 26
+          },
+          "streams": 81,
+          "uniform": 26.032470703125
+        }
+      }
+    },
+    "scrambled": {
+      "comparisons": {
+        "brier_gain": {
+          "delta": 0.00019354096778252604,
+          "interval": [
+            -0.0006016946229993251,
+            0.0008410481240552762
+          ],
+          "losses": 170,
+          "tied_eligible": 0,
+          "wins": 101
+        },
+        "equal": {
+          "delta": -0.0032,
+          "interval": [
+            -0.05714285714285714,
+            0.04975922953451043
+          ],
+          "losses": 46,
+          "tied_eligible": 179,
+          "wins": 46
+        },
+        "reverse": {
+          "delta": 0.064,
+          "interval": [
+            -0.0015386996904024767,
+            0.12695924764890282
+          ],
+          "losses": 48,
+          "tied_eligible": 156,
+          "wins": 67
+        },
+        "split": {
+          "delta": 0.0208,
+          "interval": [
+            -0.03361408783696965,
+            0.07366856487242894
+          ],
+          "losses": 59,
+          "tied_eligible": 144,
+          "wins": 68
+        },
+        "uniform": {
+          "delta": 0.011304443359375,
+          "interval": [
+            -0.03217943170062982,
+            0.05468414761339297
+          ],
+          "losses": 135,
+          "tied_eligible": 13,
+          "wins": 123
+        }
+      },
+      "criteria_met": false,
+      "endpoint": {
+        "actions": {
+          "equal": {
+            "all_tied": 128,
+            "cost": 160,
+            "solved": 22
+          },
+          "forecast": {
+            "all_tied": 68,
+            "cost": 182,
+            "solved": 12,
+            "unique": 9
+          },
+          "reverse": {
+            "all_tied": 71,
+            "cost": 168,
+            "solved": 17,
+            "unique": 5
+          },
+          "split": {
+            "all_tied": 94,
+            "cost": 178,
+            "solved": 17,
+            "unique": 3
+          }
+        },
+        "attainable": 50,
+        "brier": 0.2537927493338794,
+        "cases": 51,
+        "hits": {
+          "equal": 22,
+          "forecast": 12,
+          "reverse": 17,
+          "split": 17
+        },
+        "streams": 26,
+        "uniform": 15.091583251953125
+      },
+      "first": {
+        "actions": {
+          "equal": {
+            "all_tied": 1573,
+            "cost": 1998,
+            "solved": 250,
+            "unique": 3
+          },
+          "forecast": {
+            "all_tied": 834,
+            "cost": 1955,
+            "solved": 248,
+            "unique": 91
+          },
+          "reverse": {
+            "all_tied": 898,
+            "cost": 2058,
+            "solved": 208,
+            "unique": 98
+          },
+          "split": {
+            "all_tied": 1165,
+            "cost": 2045,
+            "solved": 235,
+            "unique": 20
+          }
+        },
+        "attainable": 584,
+        "brier": 0.2498064590322175,
+        "cases": 625,
+        "hits": {
+          "equal": 250,
+          "forecast": 248,
+          "reverse": 208,
+          "split": 235
+        },
+        "streams": 271,
+        "uniform": 240.93472290039062
+      },
+      "schedules": {
+        "3": {
+          "actions": {
+            "equal": {
+              "all_tied": 136,
+              "cost": 166,
+              "solved": 14
+            },
+            "forecast": {
+              "all_tied": 81,
+              "cost": 160,
+              "solved": 18,
+              "unique": 7
+            },
+            "reverse": {
+              "all_tied": 91,
+              "cost": 173,
+              "solved": 13,
+              "unique": 3
+            },
+            "split": {
+              "cost": 170,
+              "solved": 16,
+              "unique": 6
+            }
+          },
+          "attainable": 39,
+          "brier": 0.2498547001309048,
+          "cases": 49,
+          "hits": {
+            "equal": 14,
+            "forecast": 18,
+            "reverse": 13,
+            "split": 16
+          },
+          "streams": 49,
+          "uniform": 15.866714477539062
+        },
+        "5": {
+          "actions": {
+            "equal": {
+              "all_tied": 287,
+              "cost": 366,
+              "solved": 48
+            },
+            "forecast": {
+              "all_tied": 137,
+              "cost": 350,
+              "solved": 47,
+              "unique": 17
+            },
+            "reverse": {
+              "all_tied": 149,
+              "cost": 378,
+              "solved": 34,
+              "unique": 20
+            },
+            "split": {
+              "all_tied": 63,
+              "cost": 380,
+              "solved": 35,
+              "unique": 1
+            }
+          },
+          "attainable": 107,
+          "brier": 0.25053251294963913,
+          "cases": 112,
+          "hits": {
+            "equal": 48,
+            "forecast": 47,
+            "reverse": 34,
+            "split": 35
+          },
+          "streams": 112,
+          "uniform": 43.2083740234375
+        },
+        "7": {
+          "actions": {
+            "equal": {
+              "all_tied": 386,
+              "cost": 500,
+              "solved": 70
+            },
+            "forecast": {
+              "all_tied": 214,
+              "cost": 497,
+              "solved": 63,
+              "unique": 23
+            },
+            "reverse": {
+              "all_tied": 224,
+              "cost": 528,
+              "solved": 50,
+              "unique": 30
+            },
+            "split": {
+              "all_tied": 400,
+              "cost": 506,
+              "solved": 66
+            }
+          },
+          "attainable": 149,
+          "brier": 0.2497804743871632,
+          "cases": 159,
+          "hits": {
+            "equal": 70,
+            "forecast": 63,
+            "reverse": 50,
+            "split": 66
+          },
+          "streams": 159,
+          "uniform": 63.35301208496094
+        },
+        "9": {
+          "actions": {
+            "equal": {
+              "all_tied": 536,
+              "cost": 693,
+              "solved": 97,
+              "unique": 3
+            },
+            "forecast": {
+              "all_tied": 277,
+              "cost": 678,
+              "solved": 96,
+              "unique": 36
+            },
+            "reverse": {
+              "all_tied": 300,
+              "cost": 711,
+              "solved": 89,
+              "unique": 37
+            },
+            "split": {
+              "all_tied": 702,
+              "cost": 715,
+              "solved": 93
+            }
+          },
+          "attainable": 217,
+          "brier": 0.2495168025739311,
+          "cases": 226,
+          "hits": {
+            "equal": 97,
+            "forecast": 96,
+            "reverse": 89,
+            "split": 93
+          },
+          "streams": 226,
+          "uniform": 93.3494873046875
+        },
+        "sparse": {
+          "actions": {
+            "equal": {
+              "all_tied": 228,
+              "cost": 273,
+              "solved": 21
+            },
+            "forecast": {
+              "all_tied": 125,
+              "cost": 270,
+              "solved": 24,
+              "unique": 8
+            },
+            "reverse": {
+              "all_tied": 134,
+              "cost": 268,
+              "solved": 22,
+              "unique": 8
+            },
+            "split": {
+              "cost": 274,
+              "solved": 25,
+              "unique": 13
+            }
+          },
+          "attainable": 72,
+          "brier": 0.24962813074803322,
+          "cases": 79,
+          "hits": {
+            "equal": 21,
+            "forecast": 24,
+            "reverse": 22,
+            "split": 25
+          },
+          "streams": 79,
+          "uniform": 25.157135009765625
+        }
+      }
+    },
+    "stable": {
+      "comparisons": {
+        "brier_gain": {
+          "delta": 0.24964400264631506,
+          "interval": [
+            0.24887798037747527,
+            0.2499991685424705
+          ],
+          "losses": 0,
+          "tied_eligible": 0,
+          "wins": 272
+        },
+        "equal": {
+          "delta": 0.48011363636363635,
+          "interval": [
+            0.4266661676646707,
+            0.5334391770920456
+          ],
+          "losses": 1,
+          "tied_eligible": 100,
+          "wins": 171
+        },
+        "reverse": {
+          "delta": 0.8792613636363636,
+          "interval": [
+            0.8411211547369282,
+            0.9140521082025921
+          ],
+          "losses": 1,
+          "tied_eligible": 11,
+          "wins": 260
+        },
+        "split": {
+          "delta": 0.5113636363636364,
+          "interval": [
+            0.46264367816091956,
+            0.5597326291545134
+          ],
+          "losses": 1,
+          "tied_eligible": 83,
+          "wins": 188
+        },
+        "uniform": {
+          "delta": 0.5053185766393488,
+          "interval": [
+            0.47537472499163486,
+            0.5349031635025856
+          ],
+          "losses": 4,
+          "tied_eligible": 6,
+          "wins": 262
+        }
+      },
+      "criteria_met": true,
+      "endpoint": {
+        "actions": {
+          "equal": {
+            "all_tied": 159,
+            "cost": 213,
+            "solved": 19,
+            "unique": 1
+          },
+          "forecast": {
+            "all_tied": 10,
+            "cost": 177,
+            "solved": 55,
+            "unique": 28
+          },
+          "reverse": {
+            "all_tied": 115,
+            "cost": 236,
+            "solved": 2,
+            "unique": 11
+          },
+          "split": {
+            "all_tied": 112,
+            "cost": 218,
+            "solved": 18,
+            "unique": 3
+          }
+        },
+        "attainable": 55,
+        "brier": 1.5021750002280472e-25,
+        "cases": 60,
+        "hits": {
+          "equal": 19,
+          "forecast": 55,
+          "reverse": 2,
+          "split": 18
+        },
+        "streams": 32,
+        "uniform": 17.876052856445312
+      },
+      "first": {
+        "actions": {
+          "equal": {
+            "all_tied": 1553,
+            "cost": 2205,
+            "solved": 304,
+            "unique": 6
+          },
+          "forecast": {
+            "all_tied": 132,
+            "cost": 1599,
+            "solved": 642,
+            "unique": 260
+          },
+          "reverse": {
+            "all_tied": 1288,
+            "cost": 2756,
+            "solved": 23,
+            "unique": 200
+          },
+          "split": {
+            "all_tied": 961,
+            "cost": 2273,
+            "solved": 282,
+            "unique": 42
+          }
+        },
+        "attainable": 667,
+        "brier": 0.0003559973536849436,
+        "cases": 704,
+        "hits": {
+          "equal": 304,
+          "forecast": 642,
+          "reverse": 23,
+          "split": 282
+        },
+        "streams": 272,
+        "uniform": 286.25572204589844
+      },
+      "schedules": {
+        "3": {
+          "actions": {
+            "equal": {
+              "all_tied": 128,
+              "cost": 206,
+              "solved": 31
+            },
+            "forecast": {
+              "all_tied": 19,
+              "cost": 160,
+              "solved": 54,
+              "unique": 14
+            },
+            "reverse": {
+              "all_tied": 94,
+              "cost": 263,
+              "solved": 1,
+              "unique": 13
+            },
+            "split": {
+              "cost": 208,
+              "solved": 31,
+              "unique": 15
+            }
+          },
+          "attainable": 61,
+          "brier": 9.836796844943856e-07,
+          "cases": 66,
+          "hits": {
+            "equal": 31,
+            "forecast": 54,
+            "reverse": 1,
+            "split": 31
+          },
+          "streams": 66,
+          "uniform": 24.894515991210938
+        },
+        "5": {
+          "actions": {
+            "equal": {
+              "all_tied": 280,
+              "cost": 396,
+              "solved": 64,
+              "unique": 2
+            },
+            "forecast": {
+              "all_tied": 19,
+              "cost": 289,
+              "solved": 118,
+              "unique": 42
+            },
+            "reverse": {
+              "all_tied": 236,
+              "cost": 507,
+              "solved": 4,
+              "unique": 31
+            },
+            "split": {
+              "all_tied": 27,
+              "cost": 407,
+              "solved": 57,
+              "unique": 2
+            }
+          },
+          "attainable": 123,
+          "brier": 9.51658419296789e-07,
+          "cases": 129,
+          "hits": {
+            "equal": 64,
+            "forecast": 118,
+            "reverse": 4,
+            "split": 57
+          },
+          "streams": 129,
+          "uniform": 53.3692626953125
+        },
+        "7": {
+          "actions": {
+            "equal": {
+              "all_tied": 413,
+              "cost": 588,
+              "solved": 87,
+              "unique": 2
+            },
+            "forecast": {
+              "all_tied": 34,
+              "cost": 428,
+              "solved": 178,
+              "unique": 81
+            },
+            "reverse": {
+              "all_tied": 356,
+              "cost": 752,
+              "solved": 7,
+              "unique": 61
+            },
+            "split": {
+              "all_tied": 350,
+              "cost": 626,
+              "solved": 73
+            }
+          },
+          "attainable": 182,
+          "brier": 0.0006485176553583523,
+          "cases": 193,
+          "hits": {
+            "equal": 87,
+            "forecast": 178,
+            "reverse": 7,
+            "split": 73
+          },
+          "streams": 193,
+          "uniform": 80.756591796875
+        },
+        "9": {
+          "actions": {
+            "equal": {
+              "all_tied": 470,
+              "cost": 666,
+              "solved": 93,
+              "unique": 2
+            },
+            "forecast": {
+              "all_tied": 34,
+              "cost": 461,
+              "solved": 202,
+              "unique": 80
+            },
+            "reverse": {
+              "all_tied": 398,
+              "cost": 839,
+              "solved": 9,
+              "unique": 63
+            },
+            "split": {
+              "all_tied": 584,
+              "cost": 685,
+              "solved": 91
+            }
+          },
+          "attainable": 207,
+          "brier": 0.0005795668534970042,
+          "cases": 216,
+          "hits": {
+            "equal": 93,
+            "forecast": 202,
+            "reverse": 9,
+            "split": 91
+          },
+          "streams": 216,
+          "uniform": 94.79644775390625
+        },
+        "sparse": {
+          "actions": {
+            "equal": {
+              "all_tied": 262,
+              "cost": 349,
+              "solved": 29
+            },
+            "forecast": {
+              "all_tied": 26,
+              "cost": 261,
+              "solved": 90,
+              "unique": 43
+            },
+            "reverse": {
+              "all_tied": 204,
+              "cost": 395,
+              "solved": 2,
+              "unique": 32
+            },
+            "split": {
+              "cost": 347,
+              "solved": 30,
+              "unique": 25
+            }
+          },
+          "attainable": 94,
+          "brier": 8.410235941953541e-07,
+          "cases": 100,
+          "hits": {
+            "equal": 29,
+            "forecast": 90,
+            "reverse": 2,
+            "split": 30
+          },
+          "streams": 100,
+          "uniform": 32.43890380859375
+        }
+      }
+    }
+  },
+  "hashes": {
+    "scores.json": "548178619b1eb0443d7fbdd27c85bbb1ec79abb25e35a01b09428fd359634e3a",
+    "stats.py": "44b50a3747e62edfd9c5a6ca2e79976a189e59a785c76e9cfbf9f22ed3f02593"
+  },
+  "primary_pass": false,
+  "resamples": 20000,
+  "seed": 5300000000
+}

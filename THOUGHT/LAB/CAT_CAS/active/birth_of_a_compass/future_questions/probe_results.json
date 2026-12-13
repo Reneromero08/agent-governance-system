@@ -1,0 +1,300 @@
+{
+  "free": {
+    "metrics": {
+      "all": {
+        "challenge": 0.009422536375661376,
+        "fewest": 0.010985036375661375,
+        "frozen": 0.011303323412698412,
+        "n": 576,
+        "oracle": 0.0014632936507936508,
+        "random": 0.1334551883542769,
+        "simulated": 0.010191385582010583,
+        "split": 0.10392967372134039
+      },
+      "d2": {
+        "challenge": 0.016414517195767194,
+        "fewest": 0.01826636904761905,
+        "frozen": 0.018902943121693123,
+        "n": 288,
+        "oracle": 0.0029265873015873016,
+        "random": 0.19083271329365079,
+        "simulated": 0.01494295634920635,
+        "split": 0.13836805555555556
+      },
+      "d3": {
+        "challenge": 0.0024305555555555556,
+        "fewest": 0.003703703703703704,
+        "frozen": 0.003703703703703704,
+        "n": 288,
+        "oracle": 0.0,
+        "random": 0.076077663414903,
+        "simulated": 0.005439814814814815,
+        "split": 0.06949129188712522
+      },
+      "supported": {
+        "challenge": 0.009892501776830135,
+        "fewest": 0.011571606254442075,
+        "frozen": 0.011540511727078892,
+        "n": 536,
+        "oracle": 0.001572494669509595,
+        "random": 0.14108160832741057,
+        "simulated": 0.010407782515991471,
+        "split": 0.11011312485193082
+      },
+      "t3": {
+        "challenge": 0.0109375,
+        "fewest": 0.01328125,
+        "frozen": 0.013715277777777778,
+        "n": 192,
+        "oracle": 0.0036458333333333334,
+        "random": 0.18010060143849208,
+        "simulated": 0.009027777777777777,
+        "split": 0.1997891865079365
+      },
+      "t7": {
+        "challenge": 0.00755828373015873,
+        "fewest": 0.010770089285714286,
+        "frozen": 0.00912078373015873,
+        "n": 192,
+        "oracle": 0.0,
+        "random": 0.11242223668981481,
+        "simulated": 0.01207217261904762,
+        "split": 0.06418857473544974
+      },
+      "t9": {
+        "challenge": 0.009771825396825397,
+        "fewest": 0.00890376984126984,
+        "frozen": 0.01107390873015873,
+        "n": 192,
+        "oracle": 0.000744047619047619,
+        "random": 0.1078427269345238,
+        "simulated": 0.009474206349206349,
+        "split": 0.04781125992063492
+      }
+    },
+    "passed": {
+      "added_value": false,
+      "fewest": false,
+      "simulated": false
+    },
+    "tests": {
+      "fewest_vs_challenge": {
+        "better_thresholds": 1,
+        "delta": 0.0015625,
+        "interval": [
+          -8.680555555555553e-05,
+          0.0035011574074074073
+        ],
+        "losses": 5,
+        "passed": false,
+        "ties": 90,
+        "wins": 1
+      },
+      "fewest_vs_frozen": {
+        "better_thresholds": 2,
+        "delta": -0.00031828703703703706,
+        "interval": [
+          -0.003269675925925926,
+          0.002372685185185185
+        ],
+        "losses": 6,
+        "passed": false,
+        "ties": 85,
+        "wins": 5
+      },
+      "simulated_vs_challenge": {
+        "better_thresholds": 2,
+        "delta": 0.0007688492063492063,
+        "interval": [
+          -0.002298280423280423,
+          0.0038692542989417797
+        ],
+        "losses": 9,
+        "passed": false,
+        "ties": 79,
+        "wins": 8
+      },
+      "simulated_vs_fewest": {
+        "better_thresholds": 1,
+        "delta": -0.0007936507936507937,
+        "interval": [
+          -0.0036003637566137565,
+          0.0019262566137566138
+        ],
+        "losses": 7,
+        "passed": false,
+        "ties": 80,
+        "wins": 9
+      },
+      "simulated_vs_frozen": {
+        "better_thresholds": 2,
+        "delta": -0.0011119378306878307,
+        "interval": [
+          -0.004856977513227514,
+          0.002430555555555555
+        ],
+        "losses": 10,
+        "passed": true,
+        "ties": 75,
+        "wins": 11
+      }
+    }
+  },
+  "hashes": {
+    "probe_lock.json": "bbed4228d1d9d228242eecf2136568a4ecddcd5e3b228663fcb611bc92f20daa",
+    "probe_outcomes.jsonl": "803b59e068240d17fad2298c515fb57dec777b55420745a817902a2c41b662d8",
+    "probe_scores.py": "74bd272cf98cac589a515ef9d4184d3dee4f5ec9ad81b054a86a8900f48aa25b"
+  },
+  "tied": {
+    "metrics": {
+      "all": {
+        "cyclic": 0.2520874669312169,
+        "fewest": 0.22787353946208114,
+        "frozen": 0.2535542052469136,
+        "n": 576,
+        "oracle": 0.15967089671516754,
+        "random": 0.2603290975437243,
+        "retained": 0.2520874669312169,
+        "simulated": 0.23494440310846562
+      },
+      "d2": {
+        "cyclic": 0.357048473324515,
+        "fewest": 0.33895433752204585,
+        "frozen": 0.37566826499118167,
+        "n": 288,
+        "oracle": 0.26081486992945324,
+        "random": 0.3762702087007643,
+        "retained": 0.357048473324515,
+        "simulated": 0.34162808641975306
+      },
+      "d3": {
+        "cyclic": 0.14712646053791886,
+        "fewest": 0.1167927414021164,
+        "frozen": 0.1314401455026455,
+        "n": 288,
+        "oracle": 0.05852692350088184,
+        "random": 0.1443879863866843,
+        "retained": 0.14712646053791886,
+        "simulated": 0.12826071979717812
+      },
+      "supported": {
+        "cyclic": 0.2708999644633973,
+        "fewest": 0.24487902748163942,
+        "frozen": 0.2724761608623549,
+        "n": 536,
+        "oracle": 0.17158663527600096,
+        "random": 0.2797566421365395,
+        "retained": 0.2708999644633973,
+        "simulated": 0.25247756751954514
+      },
+      "t3": {
+        "cyclic": 0.36086619543650794,
+        "fewest": 0.3447709986772487,
+        "frozen": 0.3631541418650794,
+        "n": 192,
+        "oracle": 0.2456969246031746,
+        "random": 0.36952465346671076,
+        "retained": 0.36086619543650794,
+        "simulated": 0.3541129298941799
+      },
+      "t7": {
+        "cyclic": 0.20504918981481482,
+        "fewest": 0.16792534722222222,
+        "frozen": 0.19885706018518517,
+        "n": 192,
+        "oracle": 0.1173828125,
+        "random": 0.21077904541446207,
+        "retained": 0.20504918981481482,
+        "simulated": 0.16519097222222223
+      },
+      "t9": {
+        "cyclic": 0.19034701554232805,
+        "fewest": 0.1709242724867725,
+        "frozen": 0.1986514136904762,
+        "n": 192,
+        "oracle": 0.11593295304232805,
+        "random": 0.20068359375,
+        "retained": 0.19034701554232805,
+        "simulated": 0.18552930720899471
+      }
+    },
+    "passed": {
+      "added_value": false,
+      "fewest": true,
+      "simulated": true
+    },
+    "tests": {
+      "fewest_vs_cyclic": {
+        "better_thresholds": 3,
+        "delta": -0.024213927469135803,
+        "interval": [
+          -0.03849832417052469,
+          -0.010655261381172851
+        ],
+        "losses": 22,
+        "passed": true,
+        "ties": 23,
+        "wins": 51
+      },
+      "fewest_vs_frozen": {
+        "better_thresholds": 3,
+        "delta": -0.02568066578483245,
+        "interval": [
+          -0.04158723269400352,
+          -0.01049850329309966
+        ],
+        "losses": 26,
+        "passed": true,
+        "ties": 19,
+        "wins": 51
+      },
+      "simulated_vs_cyclic": {
+        "better_thresholds": 3,
+        "delta": -0.017143063822751322,
+        "interval": [
+          -0.03345057250330687,
+          -0.0009802913497574987
+        ],
+        "losses": 30,
+        "passed": true,
+        "ties": 12,
+        "wins": 54
+      },
+      "simulated_vs_fewest": {
+        "better_thresholds": 1,
+        "delta": 0.00707086364638448,
+        "interval": [
+          -0.008632545538470019,
+          0.02321675726135361
+        ],
+        "losses": 37,
+        "passed": false,
+        "ties": 21,
+        "wins": 38
+      },
+      "simulated_vs_frozen": {
+        "better_thresholds": 3,
+        "delta": -0.018609802138447974,
+        "interval": [
+          -0.034959912712191364,
+          -0.0022472477127425117
+        ],
+        "losses": 29,
+        "passed": true,
+        "ties": 15,
+        "wins": 52
+      }
+    }
+  },
+  "totals": {
+    "all_classes": 3935,
+    "contexts": 576,
+    "eligible_classes": 1607,
+    "eligible_sites": 5253,
+    "rival_purchases": 68960,
+    "rival_rollouts": 27520,
+    "supported": 536,
+    "two_rule_sites": 472,
+    "variable_classes": 464
+  }
+}

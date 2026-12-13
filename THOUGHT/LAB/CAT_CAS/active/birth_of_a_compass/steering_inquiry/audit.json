@@ -1,0 +1,23 @@
+{
+  "first": {
+    "challenges": 2119,
+    "fair_cases": 679,
+    "path_steps": 27396,
+    "streams": 384
+  },
+  "hashes": {
+    "../anonymous_memory/audit_memory.py": "1638132588f991ee8cbc7872393f10591aad45e372df5c10bb5b01e0dceaf615",
+    "../anonymous_memory/audit_states.py": "5e1d87f2ef93c29c48a54bbd7000904c0b8078865ed9e51a65b19fc50c112937",
+    "audit.py": "0c8f4d3976539710da72b4c07311be34d9b508d6fee05f134a2d69e4ef8b76bf",
+    "audit_model.py": "2cc87ca13e9ee3399fd802c6a4358615c33ec247bbbd6c2dda20aa17477bea0c",
+    "audit_routes.py": "f8c012229d50532950af94d331479833030025c6207d1cd35d65b1fcce7cf3be",
+    "cover_results.json": "051f8284671ec1988dcbf6b5fa9e604f6fa95a8ff3f6fd9d9e4d6f7268c7fb6e"
+  },
+  "second": {
+    "challenges": 3149,
+    "fair_cases": 1049,
+    "path_steps": 40231,
+    "relabeled": 10080,
+    "streams": 384
+  }
+}

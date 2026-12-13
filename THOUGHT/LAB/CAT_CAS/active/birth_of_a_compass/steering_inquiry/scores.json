@@ -1,0 +1,9 @@
+{
+  "cases": 2119,
+  "hashes": {
+    "bounds.py": "7ae7ee3d2319ded4e28f5c770cce622daa4c4f3976246b517b73c934b123ea4b",
+    "decisions.json": "16974274f1a0d70299094b1b79cb2fd63dd62c1ec1cd5aea143cf9c33e7327d8",
+    "score.py": "3df59d4b4505d8c002add17da9a1c12526067f71f4868250f38261bc4a86bc4f",
+    "scores.jsonl": "1e85957d85f38ec6b1ffa49b46ae396029626334f48d16749f5d8e8b18be614c"
+  }
+}

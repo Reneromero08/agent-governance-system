@@ -1,0 +1,475 @@
+{
+  "all": {
+    "carry": {
+      "actions": 49329,
+      "calibrated_uses": 23325,
+      "cost": 75333,
+      "defer": 1,
+      "mean": 16.815401785714286,
+      "n": 4480,
+      "net": 0.41476981026785714,
+      "panels": 17621,
+      "right": 4264,
+      "silent": 62,
+      "warnings": 1349,
+      "wrong": 215
+    },
+    "early": {
+      "actions": 57966,
+      "calibrated_uses": 0,
+      "cost": 92269,
+      "defer": 40,
+      "mean": 20.595758928571428,
+      "n": 4480,
+      "net": 0.8623479352678571,
+      "panels": 21006,
+      "right": 4440,
+      "silent": 0,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "guard": {
+      "actions": 41723,
+      "calibrated_uses": 17068,
+      "cost": 69076,
+      "defer": 1349,
+      "mean": 15.41875,
+      "n": 4480,
+      "net": 0.4641238839285714,
+      "panels": 15751,
+      "right": 3069,
+      "silent": 62,
+      "warnings": 1349,
+      "wrong": 62
+    },
+    "local": {
+      "actions": 58124,
+      "calibrated_uses": 24162,
+      "cost": 77958,
+      "defer": 9,
+      "mean": 17.401339285714286,
+      "n": 4480,
+      "net": 0.8892327008928571,
+      "panels": 21050,
+      "right": 4471,
+      "silent": 0,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "split": {
+      "actions": 51772,
+      "calibrated_uses": 21884,
+      "cost": 69129,
+      "defer": 2,
+      "mean": 15.430580357142857,
+      "n": 4480,
+      "net": 0.39418387276785716,
+      "panels": 18676,
+      "right": 4250,
+      "silent": 105,
+      "warnings": 1689,
+      "wrong": 228
+    }
+  },
+  "by_group": {
+    "even": {
+      "carry": {
+        "actions": 421,
+        "calibrated_uses": 97,
+        "cost": 745,
+        "defer": 0,
+        "mean": 11.640625,
+        "n": 64,
+        "net": 0.92724609375,
+        "panels": 148,
+        "right": 64,
+        "silent": 0,
+        "warnings": 2,
+        "wrong": 0
+      },
+      "early": {
+        "actions": 422,
+        "calibrated_uses": 0,
+        "cost": 686,
+        "defer": 0,
+        "mean": 10.71875,
+        "n": 64,
+        "net": 0.9330078125,
+        "panels": 148,
+        "right": 64,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "actions": 409,
+        "calibrated_uses": 87,
+        "cost": 735,
+        "defer": 2,
+        "mean": 11.484375,
+        "n": 64,
+        "net": 0.89697265625,
+        "panels": 146,
+        "right": 62,
+        "silent": 0,
+        "warnings": 2,
+        "wrong": 0
+      },
+      "local": {
+        "actions": 422,
+        "calibrated_uses": 170,
+        "cost": 568,
+        "defer": 0,
+        "mean": 8.875,
+        "n": 64,
+        "net": 0.94453125,
+        "panels": 148,
+        "right": 64,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "split": {
+        "actions": 445,
+        "calibrated_uses": 178,
+        "cost": 597,
+        "defer": 0,
+        "mean": 9.328125,
+        "n": 64,
+        "net": 0.94169921875,
+        "panels": 158,
+        "right": 64,
+        "silent": 0,
+        "warnings": 12,
+        "wrong": 0
+      }
+    },
+    "odd": {
+      "carry": {
+        "actions": 1277,
+        "calibrated_uses": 833,
+        "cost": 1721,
+        "defer": 0,
+        "mean": 26.890625,
+        "n": 64,
+        "net": -4.01181640625,
+        "panels": 430,
+        "right": 33,
+        "silent": 0,
+        "warnings": 46,
+        "wrong": 31
+      },
+      "early": {
+        "actions": 1442,
+        "calibrated_uses": 0,
+        "cost": 2312,
+        "defer": 6,
+        "mean": 36.125,
+        "n": 64,
+        "net": 0.68046875,
+        "panels": 483,
+        "right": 58,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "actions": 1001,
+        "calibrated_uses": 603,
+        "cost": 1491,
+        "defer": 46,
+        "mean": 23.296875,
+        "n": 64,
+        "net": 0.13564453125,
+        "panels": 369,
+        "right": 18,
+        "silent": 0,
+        "warnings": 46,
+        "wrong": 0
+      },
+      "local": {
+        "actions": 1460,
+        "calibrated_uses": 616,
+        "cost": 2017,
+        "defer": 2,
+        "mean": 31.515625,
+        "n": 64,
+        "net": 0.77177734375,
+        "panels": 488,
+        "right": 62,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "split": {
+        "actions": 916,
+        "calibrated_uses": 404,
+        "cost": 1231,
+        "defer": 0,
+        "mean": 19.234375,
+        "n": 64,
+        "net": -5.68271484375,
+        "panels": 314,
+        "right": 22,
+        "silent": 26,
+        "warnings": 33,
+        "wrong": 42
+      }
+    },
+    "retain": {
+      "carry": {
+        "actions": 44374,
+        "calibrated_uses": 20127,
+        "cost": 68621,
+        "defer": 1,
+        "mean": 16.49543269230769,
+        "n": 4160,
+        "net": 0.8485862379807693,
+        "panels": 15868,
+        "right": 4139,
+        "silent": 0,
+        "warnings": 1155,
+        "wrong": 20
+      },
+      "early": {
+        "actions": 51444,
+        "calibrated_uses": 0,
+        "cost": 82287,
+        "defer": 29,
+        "mean": 19.780528846153846,
+        "n": 4160,
+        "net": 0.8694005408653847,
+        "panels": 18659,
+        "right": 4131,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "actions": 37991,
+        "calibrated_uses": 14899,
+        "cost": 63393,
+        "defer": 1155,
+        "mean": 15.238701923076922,
+        "n": 4160,
+        "net": 0.6271138822115384,
+        "panels": 14311,
+        "right": 3005,
+        "silent": 0,
+        "warnings": 1155,
+        "wrong": 0
+      },
+      "local": {
+        "actions": 51572,
+        "calibrated_uses": 21085,
+        "cost": 69650,
+        "defer": 6,
+        "mean": 16.74278846153846,
+        "n": 4160,
+        "net": 0.8939152644230769,
+        "panels": 18696,
+        "right": 4154,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "split": {
+        "actions": 46528,
+        "calibrated_uses": 19383,
+        "cost": 62546,
+        "defer": 1,
+        "mean": 15.035096153846155,
+        "n": 4160,
+        "net": 0.7206941105769231,
+        "panels": 16773,
+        "right": 4082,
+        "silent": 20,
+        "warnings": 1497,
+        "wrong": 77
+      }
+    },
+    "upgrade": {
+      "carry": {
+        "actions": 4955,
+        "calibrated_uses": 3198,
+        "cost": 6712,
+        "defer": 0,
+        "mean": 20.975,
+        "n": 320,
+        "net": -5.22484375,
+        "panels": 1753,
+        "right": 125,
+        "silent": 62,
+        "warnings": 194,
+        "wrong": 195
+      },
+      "early": {
+        "actions": 6522,
+        "calibrated_uses": 0,
+        "cost": 9982,
+        "defer": 11,
+        "mean": 31.19375,
+        "n": 320,
+        "net": 0.7706640625,
+        "panels": 2347,
+        "right": 309,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "actions": 3732,
+        "calibrated_uses": 2169,
+        "cost": 5683,
+        "defer": 194,
+        "mean": 17.759375,
+        "n": 320,
+        "net": -1.65474609375,
+        "panels": 1440,
+        "right": 64,
+        "silent": 62,
+        "warnings": 194,
+        "wrong": 62
+      },
+      "local": {
+        "actions": 6552,
+        "calibrated_uses": 3077,
+        "cost": 8308,
+        "defer": 3,
+        "mean": 25.9625,
+        "n": 320,
+        "net": 0.828359375,
+        "panels": 2354,
+        "right": 317,
+        "silent": 0,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "split": {
+        "actions": 5244,
+        "calibrated_uses": 2501,
+        "cost": 6583,
+        "defer": 1,
+        "mean": 20.571875,
+        "n": 320,
+        "net": -3.85044921875,
+        "panels": 1903,
+        "right": 168,
+        "silent": 85,
+        "warnings": 192,
+        "wrong": 151
+      }
+    }
+  },
+  "cost_vs_early": {
+    "less": 3954,
+    "more": 0,
+    "same": 526
+  },
+  "examples": {
+    "broken": 11,
+    "cheaper": 62,
+    "recovered": 141
+  },
+  "hashes": {
+    "outcomes.py": "ec303d014f42418a0747cb9882515be12e4527f4537c102bd5f8efb54215b3dd",
+    "transfer.json": "eab18a71f6299b857ffb20e28f5402ce23a3b6391410087bf8f48d96a27cfd68",
+    "transfer_score.py": "f6f3b84979c8ca691f61413b7816c97785676a5154208f92547e378b903b6cfe"
+  },
+  "paired": {
+    "carry": {
+      "coverage": {
+        "interval": [
+          0.04107142857142857,
+          0.051121651785714206
+        ],
+        "mean": 0.046205357142857145
+      },
+      "packets": {
+        "interval": [
+          0.38125,
+          0.7888448660714286
+        ],
+        "mean": 0.5859375
+      },
+      "score": {
+        "interval": [
+          0.4259715750558036,
+          0.5219353724888393
+        ],
+        "mean": 0.474462890625
+      }
+    },
+    "early": {
+      "coverage": {
+        "interval": [
+          0.0046875,
+          0.009375
+        ],
+        "mean": 0.006919642857142857
+      },
+      "packets": {
+        "interval": [
+          -3.2716517857142855,
+          -3.116294642857143
+        ],
+        "mean": -3.194419642857143
+      },
+      "score": {
+        "interval": [
+          0.024543736049107145,
+          0.029375104631696427
+        ],
+        "mean": 0.026884765625
+      }
+    },
+    "guard": {
+      "coverage": {
+        "interval": [
+          0.30111607142857144,
+          0.32522321428571427
+        ],
+        "mean": 0.31294642857142857
+      },
+      "packets": {
+        "interval": [
+          1.752667410714286,
+          2.208264508928571
+        ],
+        "mean": 1.9825892857142857
+      },
+      "score": {
+        "interval": [
+          0.3983760463169643,
+          0.45179010881696424
+        ],
+        "mean": 0.4251088169642857
+      }
+    },
+    "split": {
+      "coverage": {
+        "interval": [
+          0.04397321428571429,
+          0.0546875
+        ],
+        "mean": 0.04933035714285714
+      },
+      "packets": {
+        "interval": [
+          1.7734375,
+          2.166981026785714
+        ],
+        "mean": 1.9707589285714286
+      },
+      "score": {
+        "interval": [
+          0.4439988839285714,
+          0.5467606026785714
+        ],
+        "mean": 0.495048828125
+      }
+    }
+  },
+  "passed": true,
+  "seed": 6500000000
+}

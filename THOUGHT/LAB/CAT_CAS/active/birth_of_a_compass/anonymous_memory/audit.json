@@ -1,0 +1,157 @@
+{
+  "changes": 348,
+  "hashes": {
+    "audit_memory.py": "1638132588f991ee8cbc7872393f10591aad45e372df5c10bb5b01e0dceaf615",
+    "audit_states.py": "5e1d87f2ef93c29c48a54bbd7000904c0b8078865ed9e51a65b19fc50c112937",
+    "late.json": "9f45da2337171aacfa2863df0a934ad6c6678cf0a9d98bb394d23b50e33cd6e3"
+  },
+  "late": 5376,
+  "missing_boundaries": [
+    {
+      "kernel": 127,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2501
+    },
+    {
+      "kernel": 511,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2501
+    },
+    {
+      "kernel": 37,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2501
+    },
+    {
+      "kernel": 37,
+      "missing": [
+        986
+      ],
+      "side": 1,
+      "stream": 2504
+    },
+    {
+      "kernel": 31,
+      "missing": [
+        992
+      ],
+      "side": 1,
+      "stream": 2518
+    },
+    {
+      "kernel": 127,
+      "missing": [
+        896
+      ],
+      "side": 1,
+      "stream": 2518
+    },
+    {
+      "kernel": 127,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2533
+    },
+    {
+      "kernel": 511,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2533
+    },
+    {
+      "kernel": 37,
+      "missing": [
+        32
+      ],
+      "side": 1,
+      "stream": 2533
+    },
+    {
+      "kernel": 127,
+      "missing": [
+        896
+      ],
+      "side": 1,
+      "stream": 2555
+    },
+    {
+      "kernel": 511,
+      "missing": [
+        512
+      ],
+      "side": 1,
+      "stream": 2570
+    },
+    {
+      "kernel": 31,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2574
+    },
+    {
+      "kernel": 127,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2574
+    },
+    {
+      "kernel": 511,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2574
+    },
+    {
+      "kernel": 31,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2578
+    },
+    {
+      "kernel": 127,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2578
+    },
+    {
+      "kernel": 511,
+      "missing": [
+        16
+      ],
+      "side": 1,
+      "stream": 2578
+    },
+    {
+      "kernel": 7,
+      "missing": [
+        1016
+      ],
+      "side": 1,
+      "stream": 2582
+    }
+  ],
+  "paths": 4620,
+  "raw": 0
+}

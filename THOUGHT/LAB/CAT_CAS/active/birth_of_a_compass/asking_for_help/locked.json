@@ -1,0 +1,17 @@
+{
+  "fields": [
+    "single",
+    "pair",
+    "ask",
+    "pooled_pair",
+    "pooled_ask",
+    "width_ask",
+    "balance_ask"
+  ],
+  "hashes": {
+    "fit.json": "12956ef82ca38b2a3b6d2031ced867bd965ecfbd21b9e77748c0c0d2e076b42c",
+    "orders.jsonl": "9eab72889df791ab5e14c7df9025113922be11a1c8922df5d8f239f2d39c091e",
+    "tape.json": "2fe02260401384331772d3d8c53166cead991c80dcfe559dc4b752626c1c58f7"
+  },
+  "opportunities": 245760
+}

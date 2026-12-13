@@ -1,0 +1,392 @@
+{
+  "deadline": {
+    "balanced": {
+      "by_reader": {
+        "adaptive": {
+          "attempts": 758135,
+          "certified": 8837,
+          "negative_earlier": 30,
+          "negative_last": 10,
+          "negative_missing": 38,
+          "positive_earlier": 28,
+          "positive_last": 6,
+          "positive_missing": 11,
+          "purchases": 224759,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "one": {
+          "attempts": 750714,
+          "certified": 8892,
+          "negative_earlier": 54,
+          "negative_missing": 5,
+          "partial_updates": 448,
+          "positive_earlier": 5,
+          "positive_last": 1,
+          "positive_missing": 3,
+          "purchases": 196848,
+          "retained_at_least_once": 361,
+          "runs": 8960
+        },
+        "one13": {
+          "attempts": 763501,
+          "certified": 8881,
+          "negative_earlier": 76,
+          "partial_updates": 295,
+          "positive_earlier": 3,
+          "purchases": 200005,
+          "retained_at_least_once": 239,
+          "runs": 8960
+        },
+        "resolve": {
+          "attempts": 791103,
+          "certified": 8854,
+          "negative_last": 15,
+          "negative_missing": 62,
+          "positive_last": 12,
+          "positive_missing": 17,
+          "purchases": 203151,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "seven": {
+          "attempts": 801647,
+          "certified": 8834,
+          "discarded_conclusion": 2,
+          "negative_last": 17,
+          "negative_missing": 81,
+          "positive_last": 5,
+          "positive_missing": 23,
+          "purchases": 114521,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "zero": {
+          "attempts": 746407,
+          "certified": 8890,
+          "negative_earlier": 58,
+          "negative_last": 1,
+          "negative_missing": 3,
+          "positive_earlier": 4,
+          "positive_last": 1,
+          "positive_missing": 3,
+          "purchases": 193471,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "zero13": {
+          "attempts": 765313,
+          "certified": 8868,
+          "negative_earlier": 90,
+          "positive_earlier": 2,
+          "purchases": 197017,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        }
+      },
+      "examples": {
+        "one13_partial": [
+          27,
+          1,
+          17,
+          1140993327675308534032,
+          825649566253809166608
+        ],
+        "one_partial": [
+          4,
+          1,
+          3,
+          1140993327675308534032,
+          33383678757595408
+        ]
+      }
+    },
+    "shifted": {
+      "by_reader": {
+        "adaptive": {
+          "attempts": 892480,
+          "certified": 8521,
+          "negative_earlier": 86,
+          "negative_last": 37,
+          "negative_missing": 211,
+          "positive_earlier": 46,
+          "positive_last": 9,
+          "positive_missing": 50,
+          "purchases": 268252,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "one": {
+          "attempts": 891268,
+          "certified": 8622,
+          "negative_earlier": 239,
+          "negative_last": 5,
+          "negative_missing": 52,
+          "partial_updates": 409,
+          "positive_earlier": 30,
+          "positive_missing": 12,
+          "purchases": 243538,
+          "retained_at_least_once": 332,
+          "runs": 8960
+        },
+        "one13": {
+          "attempts": 917684,
+          "certified": 8544,
+          "negative_earlier": 385,
+          "negative_missing": 11,
+          "partial_updates": 285,
+          "positive_earlier": 20,
+          "purchases": 256910,
+          "retained_at_least_once": 241,
+          "runs": 8960
+        },
+        "resolve": {
+          "attempts": 938053,
+          "certified": 8507,
+          "negative_last": 66,
+          "negative_missing": 301,
+          "positive_last": 15,
+          "positive_missing": 71,
+          "purchases": 239383,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "seven": {
+          "attempts": 935403,
+          "certified": 8477,
+          "negative_last": 51,
+          "negative_missing": 339,
+          "positive_last": 12,
+          "positive_missing": 81,
+          "purchases": 133629,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "zero": {
+          "attempts": 890305,
+          "certified": 8613,
+          "negative_earlier": 245,
+          "negative_last": 6,
+          "negative_missing": 51,
+          "positive_earlier": 32,
+          "positive_last": 1,
+          "positive_missing": 12,
+          "purchases": 241267,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        },
+        "zero13": {
+          "attempts": 913162,
+          "certified": 8537,
+          "negative_earlier": 388,
+          "negative_last": 1,
+          "negative_missing": 11,
+          "positive_earlier": 22,
+          "positive_missing": 1,
+          "purchases": 251050,
+          "retained_at_least_once": 0,
+          "runs": 8960
+        }
+      },
+      "examples": {
+        "one13_partial": [
+          8,
+          2,
+          3,
+          1140993327675308534032,
+          33383678757595408
+        ],
+        "one_partial": [
+          8,
+          2,
+          3,
+          1140993327675308534032,
+          33383678757595408
+        ]
+      }
+    }
+  },
+  "hashes": {
+    "audit_trials.py": "bb7cede1e53bac01dfec521c5d921f7f6359eeeaf65ea71b3163ef2586f64e2a",
+    "fresh.json": "22118912a70cfea293f096bb641f935efb85c0cfa739c3074b34e9fbffaad3b4",
+    "results.json": "d1be8c6c987421ced5494cb64121505226167dfd7bdd32a299c5836952b07830"
+  },
+  "initial": {
+    "balanced": {
+      "by_reader": {
+        "adaptive": {
+          "attempts": 378544,
+          "certified": 4412,
+          "negative_earlier": 20,
+          "negative_last": 8,
+          "negative_missing": 24,
+          "positive_earlier": 12,
+          "positive_last": 1,
+          "positive_missing": 3,
+          "purchases": 111688,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "finish": {
+          "attempts": 424102,
+          "certified": 4384,
+          "discarded_conclusion": 5,
+          "negative_last": 19,
+          "negative_missing": 61,
+          "positive_last": 6,
+          "positive_missing": 10,
+          "purchases": 109168,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "forget": {
+          "attempts": 378544,
+          "certified": 4412,
+          "negative_earlier": 20,
+          "negative_last": 8,
+          "negative_missing": 24,
+          "positive_earlier": 12,
+          "positive_last": 1,
+          "positive_missing": 3,
+          "purchases": 111688,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "protected": {
+          "attempts": 387282,
+          "certified": 4429,
+          "negative_last": 3,
+          "negative_missing": 40,
+          "positive_earlier": 1,
+          "positive_last": 1,
+          "positive_missing": 6,
+          "purchases": 55326,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "resolve": {
+          "attempts": 392648,
+          "certified": 4425,
+          "negative_last": 12,
+          "negative_missing": 35,
+          "positive_last": 2,
+          "positive_missing": 6,
+          "purchases": 100760,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "screen": {
+          "attempts": 400812,
+          "certified": 4421,
+          "negative_last": 7,
+          "negative_missing": 43,
+          "positive_last": 2,
+          "positive_missing": 7,
+          "purchases": 106032,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "seven": {
+          "attempts": 398048,
+          "certified": 4425,
+          "negative_last": 6,
+          "negative_missing": 42,
+          "positive_last": 1,
+          "positive_missing": 6,
+          "purchases": 56864,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        }
+      },
+      "examples": {}
+    },
+    "shifted": {
+      "by_reader": {
+        "adaptive": {
+          "attempts": 444013,
+          "certified": 4258,
+          "negative_earlier": 43,
+          "negative_last": 14,
+          "negative_missing": 120,
+          "positive_earlier": 10,
+          "positive_last": 7,
+          "positive_missing": 28,
+          "purchases": 133237,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "finish": {
+          "attempts": 502528,
+          "certified": 4146,
+          "discarded_conclusion": 4,
+          "negative_last": 43,
+          "negative_missing": 239,
+          "positive_last": 4,
+          "positive_missing": 48,
+          "purchases": 128908,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "forget": {
+          "attempts": 444013,
+          "certified": 4258,
+          "negative_earlier": 43,
+          "negative_last": 14,
+          "negative_missing": 120,
+          "positive_earlier": 10,
+          "positive_last": 7,
+          "positive_missing": 28,
+          "purchases": 133237,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "protected": {
+          "attempts": 464471,
+          "certified": 4221,
+          "negative_last": 23,
+          "negative_missing": 188,
+          "positive_earlier": 2,
+          "positive_last": 4,
+          "positive_missing": 42,
+          "purchases": 66353,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "resolve": {
+          "attempts": 468750,
+          "certified": 4228,
+          "negative_last": 34,
+          "negative_missing": 172,
+          "positive_last": 8,
+          "positive_missing": 38,
+          "purchases": 119676,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "screen": {
+          "attempts": 471861,
+          "certified": 4211,
+          "negative_last": 40,
+          "negative_missing": 181,
+          "positive_last": 6,
+          "positive_missing": 42,
+          "purchases": 124701,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        },
+        "seven": {
+          "attempts": 466704,
+          "certified": 4219,
+          "negative_last": 22,
+          "negative_missing": 192,
+          "positive_last": 5,
+          "positive_missing": 42,
+          "purchases": 66672,
+          "retained_at_least_once": 0,
+          "runs": 4480
+        }
+      },
+      "examples": {}
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "affected_contexts": 217,
+    "contexts": 384,
+    "keep_better": 686,
+    "keep_worse": 557,
+    "kept_difference": 0,
+    "rolling_count_difference": 1028,
+    "rolling_d2": 481,
+    "rolling_d3": 547,
+    "rolling_subset_difference": 1138,
+    "same_first_subset": 10379
+  },
+  "example": {
+    "alternatives": [
+      {
+        "final": [],
+        "first": 0,
+        "first_bit": 1,
+        "immediately": [
+          3
+        ],
+        "kept_final": [],
+        "kept_next": [
+          7
+        ],
+        "next_sites": [
+          7
+        ],
+        "rolling_pool": [
+          [
+            3,
+            83
+          ],
+          [
+            80,
+            83,
+            87
+          ]
+        ]
+      },
+      {
+        "final": [
+          3
+        ],
+        "first": 3,
+        "first_bit": 0,
+        "immediately": [
+          3
+        ],
+        "kept_final": [],
+        "kept_next": [
+          7
+        ],
+        "next_sites": [
+          8
+        ],
+        "rolling_pool": [
+          [
+            3,
+            16,
+            53,
+            83
+          ],
+          [
+            3,
+            80,
+            83
+          ]
+        ]
+      }
+    ],
+    "d": 2,
+    "i": 62,
+    "memory": 83,
+    "original": [
+      3,
+      83
+    ],
+    "rivals": [
+      3
+    ],
+    "s": 2100,
+    "t": 7
+  },
+  "exploratory": true,
+  "hashes": {
+    "forgetting.py": "e78015dc0d13acddacb5a6e3c48ebc26a65d81c2254264165fa86d5b0c66f29b",
+    "results.json": "93902fd8c4451a45a54345c77a7ebb5b567942e2cc664fad34ec296cfe430d08",
+    "test_audit.json": "06ffc198cca8a3d5b2076ae2016ee1d8482c185a49b2cb8421cd28ee52c61845"
+  }
+}

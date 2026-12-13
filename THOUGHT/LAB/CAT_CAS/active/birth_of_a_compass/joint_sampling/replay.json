@@ -1,0 +1,858 @@
+{
+  "all": {
+    "early": {
+      "all_three": 16034,
+      "calibrated": 0,
+      "correct": 4437,
+      "deferred": 43,
+      "mean_cost": 20.570982142857144,
+      "mean_panels": 4.680803571428571,
+      "mean_switch": null,
+      "n": 4480,
+      "packets": 92158,
+      "panels": 20970,
+      "quantiles": [
+        17.0,
+        38.0,
+        72.0
+      ],
+      "silent": 0,
+      "value": 0.8618331473214286,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "given": {
+      "all_three": 16174,
+      "calibrated": 4480,
+      "correct": 4475,
+      "deferred": 5,
+      "mean_cost": 13.0375,
+      "mean_panels": 4.7136160714285715,
+      "mean_switch": 0.0,
+      "n": 4480,
+      "packets": 58408,
+      "panels": 21117,
+      "quantiles": [
+        11.0,
+        24.0,
+        45.210000000000036
+      ],
+      "silent": 0,
+      "value": 0.9173995535714285,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "guard": {
+      "all_three": 12198,
+      "calibrated": 3530,
+      "correct": 3157,
+      "deferred": 1271,
+      "mean_cost": 15.115178571428572,
+      "mean_panels": 3.5082589285714287,
+      "mean_switch": 10.589801699716714,
+      "n": 4480,
+      "packets": 67716,
+      "panels": 15717,
+      "quantiles": [
+        13.0,
+        22.0,
+        37.0
+      ],
+      "silent": 52,
+      "value": 0.5057533482142857,
+      "warnings": 1271,
+      "wrong": 52
+    },
+    "independent": {
+      "all_three": 54211,
+      "calibrated": 0,
+      "correct": 3203,
+      "deferred": 1250,
+      "mean_cost": 44.330357142857146,
+      "mean_panels": 19.611830357142857,
+      "mean_switch": null,
+      "n": 4480,
+      "packets": 198600,
+      "panels": 87861,
+      "quantiles": [
+        42.0,
+        72.0,
+        72.0
+      ],
+      "silent": 27,
+      "value": 0.38364955357142855,
+      "warnings": 0,
+      "wrong": 27
+    },
+    "learn": {
+      "all_three": 16084,
+      "calibrated": 2643,
+      "correct": 4449,
+      "deferred": 31,
+      "mean_cost": 21.280133928571427,
+      "mean_panels": 4.689508928571429,
+      "mean_switch": 15.504351116155883,
+      "n": 4480,
+      "packets": 95335,
+      "panels": 21009,
+      "quantiles": [
+        18.0,
+        37.0,
+        66.0
+      ],
+      "silent": 0,
+      "value": 0.8600795200892857,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "sweep": {
+      "all_three": 15862,
+      "calibrated": 0,
+      "correct": 4363,
+      "deferred": 117,
+      "mean_cost": 25.514285714285716,
+      "mean_panels": 4.612276785714286,
+      "mean_switch": null,
+      "n": 4480,
+      "packets": 114304,
+      "panels": 20663,
+      "quantiles": [
+        22.0,
+        48.0,
+        72.0
+      ],
+      "silent": 0,
+      "value": 0.8144196428571429,
+      "warnings": 0,
+      "wrong": 0
+    },
+    "unsafe": {
+      "all_three": 14110,
+      "calibrated": 3530,
+      "correct": 4281,
+      "deferred": 0,
+      "mean_cost": 16.48013392857143,
+      "mean_panels": 3.919419642857143,
+      "mean_switch": 10.589801699716714,
+      "n": 4480,
+      "packets": 73831,
+      "panels": 17559,
+      "quantiles": [
+        15.0,
+        25.0,
+        40.210000000000036
+      ],
+      "silent": 52,
+      "value": 0.452802734375,
+      "warnings": 1271,
+      "wrong": 199
+    }
+  },
+  "examples": {
+    "silent": 245,
+    "upgrade": 1
+  },
+  "groups": {
+    "even": {
+      "early": {
+        "all_three": 130,
+        "calibrated": 0,
+        "correct": 64,
+        "deferred": 0,
+        "mean_cost": 10.921875,
+        "mean_panels": 2.375,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 699,
+        "panels": 152,
+        "quantiles": [
+          10.0,
+          15.0,
+          25.809999999999967
+        ],
+        "silent": 0,
+        "value": 0.93173828125,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "given": {
+        "all_three": 130,
+        "calibrated": 64,
+        "correct": 64,
+        "deferred": 0,
+        "mean_cost": 6.78125,
+        "mean_panels": 2.375,
+        "mean_switch": 0.0,
+        "n": 64,
+        "packets": 434,
+        "panels": 152,
+        "quantiles": [
+          6.0,
+          9.0,
+          14.219999999999985
+        ],
+        "silent": 0,
+        "value": 0.9576171875,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "all_three": 122,
+        "calibrated": 44,
+        "correct": 60,
+        "deferred": 4,
+        "mean_cost": 11.140625,
+        "mean_panels": 2.34375,
+        "mean_switch": 8.272727272727273,
+        "n": 64,
+        "packets": 713,
+        "panels": 150,
+        "quantiles": [
+          10.0,
+          13.0,
+          16.739999999999995
+        ],
+        "silent": 0,
+        "value": 0.86787109375,
+        "warnings": 4,
+        "wrong": 0
+      },
+      "independent": {
+        "all_three": 625,
+        "calibrated": 0,
+        "correct": 53,
+        "deferred": 11,
+        "mean_cost": 36.015625,
+        "mean_panels": 16.15625,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 2305,
+        "panels": 1034,
+        "quantiles": [
+          28.0,
+          72.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.60302734375,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "learn": {
+        "all_three": 130,
+        "calibrated": 29,
+        "correct": 64,
+        "deferred": 0,
+        "mean_cost": 12.75,
+        "mean_panels": 2.375,
+        "mean_switch": 9.862068965517242,
+        "n": 64,
+        "packets": 816,
+        "panels": 152,
+        "quantiles": [
+          10.0,
+          17.700000000000003,
+          27.179999999999964
+        ],
+        "silent": 0,
+        "value": 0.9203125,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "sweep": {
+        "all_three": 130,
+        "calibrated": 0,
+        "correct": 64,
+        "deferred": 0,
+        "mean_cost": 13.5625,
+        "mean_panels": 2.375,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 868,
+        "panels": 152,
+        "quantiles": [
+          12.0,
+          18.0,
+          28.43999999999997
+        ],
+        "silent": 0,
+        "value": 0.915234375,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "unsafe": {
+        "all_three": 128,
+        "calibrated": 44,
+        "correct": 64,
+        "deferred": 0,
+        "mean_cost": 11.328125,
+        "mean_panels": 2.375,
+        "mean_switch": 8.272727272727273,
+        "n": 64,
+        "packets": 725,
+        "panels": 152,
+        "quantiles": [
+          10.0,
+          13.700000000000003,
+          19.849999999999987
+        ],
+        "silent": 0,
+        "value": 0.92919921875,
+        "warnings": 4,
+        "wrong": 0
+      }
+    },
+    "odd": {
+      "early": {
+        "all_three": 488,
+        "calibrated": 0,
+        "correct": 56,
+        "deferred": 8,
+        "mean_cost": 36.984375,
+        "mean_panels": 7.734375,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 2367,
+        "panels": 495,
+        "quantiles": [
+          33.0,
+          72.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.64384765625,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "given": {
+        "all_three": 533,
+        "calibrated": 64,
+        "correct": 62,
+        "deferred": 2,
+        "mean_cost": 24.984375,
+        "mean_panels": 8.328125,
+        "mean_switch": 0.0,
+        "n": 64,
+        "packets": 1599,
+        "panels": 533,
+        "quantiles": [
+          21.0,
+          47.10000000000001,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.81259765625,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "all_three": 325,
+        "calibrated": 64,
+        "correct": 22,
+        "deferred": 42,
+        "mean_cost": 23.765625,
+        "mean_panels": 5.734375,
+        "mean_switch": 14.6875,
+        "n": 64,
+        "packets": 1521,
+        "panels": 367,
+        "quantiles": [
+          21.5,
+          37.0,
+          47.0
+        ],
+        "silent": 0,
+        "value": 0.19521484375,
+        "warnings": 42,
+        "wrong": 0
+      },
+      "independent": {
+        "all_three": 1294,
+        "calibrated": 0,
+        "correct": 0,
+        "deferred": 53,
+        "mean_cost": 65.375,
+        "mean_panels": 24.515625,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 4184,
+        "panels": 1569,
+        "quantiles": [
+          72.0,
+          72.0,
+          72.0
+        ],
+        "silent": 11,
+        "value": -1.95546875,
+        "warnings": 0,
+        "wrong": 11
+      },
+      "learn": {
+        "all_three": 515,
+        "calibrated": 62,
+        "correct": 59,
+        "deferred": 5,
+        "mean_cost": 35.90625,
+        "mean_panels": 8.09375,
+        "mean_switch": 21.806451612903224,
+        "n": 64,
+        "packets": 2298,
+        "panels": 518,
+        "quantiles": [
+          33.0,
+          66.10000000000001,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.6974609375,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "sweep": {
+        "all_three": 467,
+        "calibrated": 0,
+        "correct": 54,
+        "deferred": 10,
+        "mean_cost": 43.78125,
+        "mean_panels": 7.296875,
+        "mean_switch": null,
+        "n": 64,
+        "packets": 2802,
+        "panels": 467,
+        "quantiles": [
+          42.0,
+          72.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.5701171875,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "unsafe": {
+        "all_three": 409,
+        "calibrated": 64,
+        "correct": 33,
+        "deferred": 0,
+        "mean_cost": 26.828125,
+        "mean_panels": 6.546875,
+        "mean_switch": 14.6875,
+        "n": 64,
+        "packets": 1717,
+        "panels": 419,
+        "quantiles": [
+          23.0,
+          45.80000000000001,
+          62.47999999999999
+        ],
+        "silent": 0,
+        "value": -4.01142578125,
+        "warnings": 42,
+        "wrong": 31
+      }
+    },
+    "retain": {
+      "early": {
+        "all_three": 14164,
+        "calibrated": 0,
+        "correct": 4132,
+        "deferred": 28,
+        "mean_cost": 19.75096153846154,
+        "mean_panels": 4.478365384615385,
+        "mean_switch": null,
+        "n": 4160,
+        "packets": 82164,
+        "panels": 18630,
+        "quantiles": [
+          16.0,
+          36.0,
+          69.0
+        ],
+        "silent": 0,
+        "value": 0.8698257211538462,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "given": {
+        "all_three": 14239,
+        "calibrated": 4160,
+        "correct": 4158,
+        "deferred": 2,
+        "mean_cost": 12.418990384615384,
+        "mean_panels": 4.498076923076923,
+        "mean_switch": 0.0,
+        "n": 4160,
+        "packets": 51663,
+        "panels": 18712,
+        "quantiles": [
+          9.0,
+          23.0,
+          44.0
+        ],
+        "silent": 0,
+        "value": 0.9219005408653846,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "all_three": 11062,
+        "calibrated": 3210,
+        "correct": 3085,
+        "deferred": 1075,
+        "mean_cost": 14.9125,
+        "mean_panels": 3.4310096153846152,
+        "mean_switch": 10.576947040498442,
+        "n": 4160,
+        "packets": 62036,
+        "panels": 14273,
+        "quantiles": [
+          13.0,
+          22.0,
+          36.0
+        ],
+        "silent": 0,
+        "value": 0.6483834134615385,
+        "warnings": 1075,
+        "wrong": 0
+      },
+      "independent": {
+        "all_three": 47895,
+        "calibrated": 0,
+        "correct": 3203,
+        "deferred": 957,
+        "mean_cost": 42.47548076923077,
+        "mean_panels": 18.972115384615385,
+        "mean_switch": null,
+        "n": 4160,
+        "packets": 176698,
+        "panels": 78924,
+        "quantiles": [
+          39.0,
+          72.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.5044801682692308,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "learn": {
+        "all_three": 14176,
+        "calibrated": 2325,
+        "correct": 4137,
+        "deferred": 23,
+        "mean_cost": 20.591346153846153,
+        "mean_panels": 4.479086538461538,
+        "mean_switch": 15.09247311827957,
+        "n": 4160,
+        "packets": 85660,
+        "panels": 18633,
+        "quantiles": [
+          18.0,
+          36.0,
+          63.0
+        ],
+        "silent": 0,
+        "value": 0.8657752403846154,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "sweep": {
+        "all_three": 14030,
+        "calibrated": 0,
+        "correct": 4066,
+        "deferred": 94,
+        "mean_cost": 24.416346153846153,
+        "mean_panels": 4.421394230769231,
+        "mean_switch": null,
+        "n": 4160,
+        "packets": 101572,
+        "panels": 18393,
+        "quantiles": [
+          18.0,
+          46.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.8248016826923077,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "unsafe": {
+        "all_three": 12599,
+        "calibrated": 3210,
+        "correct": 4140,
+        "deferred": 0,
+        "mean_cost": 16.118990384615383,
+        "mean_panels": 3.794230769230769,
+        "mean_switch": 10.576947040498442,
+        "n": 4160,
+        "packets": 67055,
+        "panels": 15784,
+        "quantiles": [
+          15.0,
+          24.0,
+          40.0
+        ],
+        "silent": 0,
+        "value": 0.8511793870192308,
+        "warnings": 1075,
+        "wrong": 20
+      }
+    },
+    "upgrade": {
+      "early": {
+        "all_three": 1870,
+        "calibrated": 0,
+        "correct": 305,
+        "deferred": 15,
+        "mean_cost": 31.23125,
+        "mean_panels": 7.3125,
+        "mean_switch": null,
+        "n": 320,
+        "packets": 9994,
+        "panels": 2340,
+        "quantiles": [
+          28.0,
+          52.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.7579296875,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "given": {
+        "all_three": 1935,
+        "calibrated": 320,
+        "correct": 317,
+        "deferred": 3,
+        "mean_cost": 21.078125,
+        "mean_panels": 7.515625,
+        "mean_switch": 0.0,
+        "n": 320,
+        "packets": 6745,
+        "panels": 2405,
+        "quantiles": [
+          18.0,
+          33.0,
+          68.62
+        ],
+        "silent": 0,
+        "value": 0.85888671875,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "guard": {
+        "all_three": 1136,
+        "calibrated": 320,
+        "correct": 72,
+        "deferred": 196,
+        "mean_cost": 17.75,
+        "mean_panels": 4.5125,
+        "mean_switch": 10.71875,
+        "n": 320,
+        "packets": 5680,
+        "panels": 1444,
+        "quantiles": [
+          16.0,
+          26.0,
+          41.0
+        ],
+        "silent": 52,
+        "value": -1.3484375,
+        "warnings": 196,
+        "wrong": 52
+      },
+      "independent": {
+        "all_three": 6316,
+        "calibrated": 0,
+        "correct": 0,
+        "deferred": 293,
+        "mean_cost": 68.44375,
+        "mean_panels": 27.928125,
+        "mean_switch": null,
+        "n": 320,
+        "packets": 21902,
+        "panels": 8937,
+        "quantiles": [
+          72.0,
+          72.0,
+          72.0
+        ],
+        "silent": 27,
+        "value": -1.1871484375,
+        "warnings": 0,
+        "wrong": 27
+      },
+      "learn": {
+        "all_three": 1908,
+        "calibrated": 318,
+        "correct": 312,
+        "deferred": 8,
+        "mean_cost": 30.234375,
+        "mean_panels": 7.425,
+        "mean_switch": 18.51572327044025,
+        "n": 320,
+        "packets": 9675,
+        "panels": 2376,
+        "quantiles": [
+          27.0,
+          47.10000000000002,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.78603515625,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "sweep": {
+        "all_three": 1832,
+        "calibrated": 0,
+        "correct": 297,
+        "deferred": 23,
+        "mean_cost": 39.7875,
+        "mean_panels": 7.09375,
+        "mean_switch": null,
+        "n": 320,
+        "packets": 12732,
+        "panels": 2270,
+        "quantiles": [
+          36.0,
+          66.0,
+          72.0
+        ],
+        "silent": 0,
+        "value": 0.679453125,
+        "warnings": 0,
+        "wrong": 0
+      },
+      "unsafe": {
+        "all_three": 1511,
+        "calibrated": 320,
+        "correct": 141,
+        "deferred": 0,
+        "mean_cost": 21.175,
+        "mean_panels": 5.546875,
+        "mean_switch": 10.71875,
+        "n": 320,
+        "packets": 6776,
+        "panels": 1775,
+        "quantiles": [
+          19.0,
+          31.0,
+          48.620000000000005
+        ],
+        "silent": 52,
+        "value": -4.72609375,
+        "warnings": 196,
+        "wrong": 179
+      }
+    }
+  },
+  "hashes": {
+    "evaluation.py": "6deee13eb33bf79bc203954f02512260d7850f6586f872f4571a3ff0f7442fe0",
+    "outcomes.py": "ec303d014f42418a0747cb9882515be12e4527f4537c102bd5f8efb54215b3dd",
+    "responses.json": "fccf9f108490cb65ae9bbe2531c25fa81c8b5ee41c41d8a0e4ba554e28823792"
+  },
+  "paired": {
+    "early": {
+      "packets": {
+        "interval": [
+          0.5814732142857143,
+          0.8366071428571429
+        ],
+        "mean": 0.7091517857142857
+      },
+      "score": {
+        "interval": [
+          -0.004171421595982143,
+          0.0007882254464285714
+        ],
+        "mean": -0.0017536272321428572
+      }
+    },
+    "given": {
+      "packets": {
+        "interval": [
+          8.103565848214284,
+          8.383482142857142
+        ],
+        "mean": 8.24263392857143
+      },
+      "score": {
+        "interval": [
+          -0.05941270228794643,
+          -0.05524543108258929
+        ],
+        "mean": -0.05732003348214286
+      }
+    },
+    "guard": {
+      "packets": {
+        "interval": [
+          5.885931919642857,
+          6.438616071428571
+        ],
+        "mean": 6.1649553571428575
+      },
+      "score": {
+        "interval": [
+          0.3274692731584821,
+          0.381144287109375
+        ],
+        "mean": 0.354326171875
+      }
+    },
+    "independent": {
+      "packets": {
+        "interval": [
+          -23.606713169642855,
+          -22.513158482142856
+        ],
+        "mean": -23.050223214285715
+      },
+      "score": {
+        "interval": [
+          0.4581025390625,
+          0.4957073800223214
+        ],
+        "mean": 0.47642996651785713
+      }
+    },
+    "sweep": {
+      "packets": {
+        "interval": [
+          -4.385267857142857,
+          -4.082360491071428
+        ],
+        "mean": -4.234151785714285
+      },
+      "score": {
+        "interval": [
+          0.04181215122767857,
+          0.049478341238839284
+        ],
+        "mean": 0.045659877232142855
+      }
+    },
+    "unsafe": {
+      "packets": {
+        "interval": [
+          4.558922991071428,
+          5.046434151785714
+        ],
+        "mean": 4.8
+      },
+      "score": {
+        "interval": [
+          0.35618436104910717,
+          0.4577488490513393
+        ],
+        "mean": 0.4072767857142857
+      }
+    }
+  },
+  "passed": true,
+  "seed": 6300000000
+}

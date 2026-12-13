@@ -199,6 +199,63 @@ beat a fixed start after one match. A supplied rule that challenges
 one match before activation beat starting at four in 62 of 64 histories.
 The threshold of three accounted for 98.4% of that gain.
 
+[What a question leaves hidden](future_questions/README.md) gives the
+observer matched opportunities before memory takes over. Asking which
+discarded rules can return reduced ambiguity from 25.21% to 22.79%
+among questions that look equivalent now. Challenge still won with
+all sites available. A second reader used a 24-byte summary of past
+constraints to reproduce 9,216 short paths under relabeled rules and
+sites, with the correspondence and tie order supplied.
+
+[What can one observer leave another?](anonymous_memory/README.md)
+removes the supplied correspondence and memory schedule. A 60-byte
+message let a recipient choose among 27 ways of forgetting after the
+message arrived. Lean proves why the number of supported filters equals
+the number of predictive states for this family. The observer could
+locate its own missing evidence, but its targeted choices repaired only
+6 of 18 refusals. Balanced splitting repaired 7.
+
+[Steering an inquiry](steering_inquiry/README.md) tests which questions
+can expose the missing evidence. With fair signs the Compass matched
+the best expected repair rate available with advance knowledge of the
+public panels in 1,037 of 1,049 cases. Its gain on scrambled signs
+did not transfer to new schedules. A constructed pair of worlds shows
+when one bit from a second observer makes certainty possible.
+
+[When to ask for help](asking_for_help/README.md) prices that bit.
+Selective requests narrowly beat declining and saved substantial
+fees over asking every time. A separate construction gives two
+families with identical scores for every pair of questions. A third
+choice helps in only one. The reader recovered both possible joint
+tables and found the one binary distinction that separates them.
+
+[Replaying a failure](joint_sampling/README.md) hides the score tables.
+Independent noisy trials recognized only one of 320 useful upgrades.
+With controlled replay, a failure on one action can teach the reader
+how to test the next. Recalibrating on each panel saved 15.51% of
+the attempts against an early sweep. The local rule made 228 errors
+when the actions lost their shared wiring.
+
+[Checking a perfect reading](checking_replay/README.md) tests when
+to pay for a second look. With separate wiring per action the reader
+made 4,446 correct decisions and deferred 34. If wiring can change on
+every purchase, even six commands together cannot certify an upgrade.
+Seven suffice to test an action. The exact search recovers 27 possible
+faces of the three-action cube and prices the evidence for each decision.
+
+[Buying stability](buying_stability/README.md) gives the reader one
+chance to see a third action during 20 paired observations. Choosing
+when to spend it raised conclusive decisions from 44.62% to 73.61%
+at equal cost. In a separate change of generator, planning around a
+deadline helped. Extra memory showed no clear average benefit.
+
+[Remembering repeats](frequency_memory/README.md) solves the
+20-draw timing problem under the original uniform law. Two readers
+can have the same 39 possible worlds and need opposite actions.
+Keeping the surviving family and six counters reaches 77.63%
+certification. A second rule reaches 76.91% while improving all
+70 populations over the earlier 73.61% rule.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

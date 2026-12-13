@@ -1,0 +1,133 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "check": "FormalGen static audit and direct Lean",
+  "files": {
+    "Limit": {
+      "audit_errors": [],
+      "dependencies": {
+        "blue_eval": [
+          "propext"
+        ],
+        "opposite": [
+          "propext"
+        ],
+        "randomized": [
+          "propext",
+          "Quot.sound"
+        ],
+        "red_eval": [
+          "propext"
+        ],
+        "shared": [
+          "propext"
+        ],
+        "sharp": [
+          "propext"
+        ]
+      },
+      "lock": "25576f12449b9be55fd98cdaef2968c5cdcac5a30a3e6a38d03bbe951e6005c8"
+    },
+    "Partners": {
+      "audit_errors": [],
+      "dependencies": {
+        "different": [
+          "propext"
+        ],
+        "exchange": [
+          "propext",
+          "Quot.sound"
+        ],
+        "involution": [
+          "propext",
+          "Quot.sound"
+        ],
+        "never_single": [
+          "propext",
+          "Quot.sound"
+        ],
+        "paired": [
+          "propext",
+          "Quot.sound"
+        ],
+        "reverse": [
+          "propext"
+        ],
+        "same_purchase": [
+          "Quot.sound"
+        ]
+      },
+      "lock": "d1763ce88f775d6d86feeda72b9a7f6ea90d06f090ae52a7b3c3552b8e8b19bb"
+    },
+    "Paths": {
+      "audit_errors": [],
+      "dependencies": {
+        "always": [
+          "propext"
+        ],
+        "bounded": [],
+        "deadline": [
+          "propext"
+        ],
+        "first_split": [
+          "propext",
+          "Quot.sound"
+        ],
+        "never": [
+          "propext"
+        ],
+        "one_route": [
+          "propext",
+          "Quot.sound"
+        ],
+        "overflow": [
+          "propext",
+          "Quot.sound"
+        ],
+        "prefix_count": [
+          "propext",
+          "Quot.sound"
+        ],
+        "total_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "union_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "unique_path": []
+      },
+      "lock": "a79da1862ad755303892ffc4073c4a33a6bd1a860710d23d9408d7e5bd7ad188"
+    },
+    "Relax": {
+      "audit_errors": [],
+      "dependencies": {
+        "certificate": [
+          "propext"
+        ],
+        "member": [
+          "propext"
+        ],
+        "policy_bound": [
+          "propext"
+        ],
+        "relax": [
+          "propext"
+        ],
+        "upper": [
+          "propext"
+        ]
+      },
+      "lock": "3945d7ce845aa408ef4d60745074dd44df7e5b4d9ccd82756cd4662e7c96fab5"
+    }
+  },
+  "hashes": {
+    "Limit.lean": "5b1ae4228a754be7af31992acdbebbad896459a3ed36faba5829a4d13ba2b1a3",
+    "Partners.lean": "b159b4c1c1fb5d1923fbfe67b6d646862ba46867a43a8629205873222c88dd66",
+    "Paths.lean": "1fd3359342ef463a6c73679a1ae5b12d0bbb18a2f813b4f5a344f6b212f40925",
+    "Relax.lean": "ce181ba3714e04ea34a185248fda4cd159b0944f5da601131b4d70108acb8b44",
+    "proofs_steering.py": "b49c3a9bf740f1443a3a053a3f217a022e361e49cdfd67cf05e2b857b5d75932",
+    "two_futures.json": "6ab0ba3bab7f77845dd22b560830743b754f5fb3c46b7bca5c0fc2181fef2810"
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

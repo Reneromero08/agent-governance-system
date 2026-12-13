@@ -1,0 +1,110 @@
+<section id="inquiry-cubes" aria-label="Two families of scores">
+  <style>
+    #inquiry-cubes .cube-scene { width:100%; display:block; height:228px; overflow:visible }
+    #inquiry-cubes .cube-scene text { fill:var(--foreground); pointer-events:none; font-weight:500 }
+    #inquiry-cubes .cube-scene line { stroke:var(--muted-foreground); opacity:.45; pointer-events:none }
+    #inquiry-cubes .cube-scene .unused { fill:var(--muted-foreground); pointer-events:none }
+    #inquiry-cubes .cube-scene .tag { fill:color-mix(in srgb,var(--viz-series-1) 18%,var(--background)) }
+    #inquiry-cubes .cube-result { display:flex; justify-content:space-between; gap:calc(var(--font-size-base)*.5); flex-wrap:wrap }
+    #inquiry-cubes .cube-pair { margin-block:calc(var(--font-size-base)*1) }
+    #inquiry-cubes .cube-scene g { transition:transform .3s ease-out }
+    @media (prefers-reduced-motion:reduce) { #inquiry-cubes .cube-scene g { transition:none } }
+  </style>
+  <h2>Which questions are available?</h2>
+  <div class="viz-controls" role="group" aria-label="Available questions">
+    <button class="btn" type="button" data-axes="01" aria-pressed="false">A + B</button>
+    <button class="btn" type="button" data-axes="02" aria-pressed="false">A + C</button>
+    <button class="btn" type="button" data-axes="12" aria-pressed="false">B + C</button>
+    <button class="btn" type="button" data-axes="012" aria-pressed="true">All 3</button>
+  </div>
+  <div class="viz-grid cube-pair tabular-nums">
+    <div>
+      <div class="cube-result"><h3>Family 1</h3><span data-score></span></div>
+      <svg class="cube-scene" role="img" aria-label="Family 1 score patterns"></svg>
+    </div>
+    <div>
+      <div class="cube-result"><h3>Family 2</h3><span data-score></span></div>
+      <svg class="cube-scene" role="img" aria-label="Family 2 score patterns"></svg>
+    </div>
+  </div>
+  <div class="text-small text-muted" aria-live="polite" data-detail></div>
+  <script>
+  (() => {
+    const root = document.getElementById("inquiry-cubes");
+    const tables = [[[6,6,6],[6,8,8],[8,6,8],[8,8,6]],[[8,8,8],[8,6,6],[6,8,6],[6,6,8]]];
+    const buttons = [...root.querySelectorAll("button")];
+    const scenes = [...root.querySelectorAll(".cube-scene")];
+    const labels = [...root.querySelectorAll("[data-score]")];
+    const detail = root.querySelector("[data-detail]");
+    const choices = buttons.map(b => b.dataset.axes);
+    let axes;
+    function add(parent, tag, attrs) {
+      const mark = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [key,val] of Object.entries(attrs)) mark.setAttribute(key,String(val));
+      parent.appendChild(mark);
+      return mark;
+    }
+    const tags = scenes.map(scene => {
+      add(scene,"g",{"aria-hidden":"true"});
+      return Array.from({length:4}, () => {
+        const g = add(scene,"g",{});
+        const rect = add(g,"rect",{y:-14,height:28,rx:7,class:"tag"});
+        const label = add(g,"text",{"text-anchor":"middle",y:5});
+        return {g,rect,label};
+      });
+    });
+    function render() {
+      const ids = [...axes].map(Number);
+      const names = ids.map(i => "ABC"[i]);
+      const totals = [];
+      scenes.forEach((scene,index) => {
+        const width = scene.clientWidth;
+        const depth = ids.length === 3 ? Math.min(78,(width-76)*.30) : 0;
+        const place = ([u,v,z]) => [38+u*(width-76-depth)+(z||0)*depth,201-128*v-(z||0)*48];
+        const grid = scene.firstElementChild;
+        grid.replaceChildren();
+        const points = Array.from({length:1 << ids.length},(_,i) => place(ids.map((_,j) => (i>>j)&1)));
+        points.forEach(([x,y],i) => {
+          ids.forEach((_,j) => {
+            if ((i>>j)&1) return;
+            const [xx,yy] = points[i|(1<<j)];
+            add(grid,"line",{x1:x,y1:y,x2:xx,y2:yy});
+          });
+          add(grid,"circle",{cx:x,cy:y,r:3.5,class:"unused"});
+        });
+        const projected = tables[index].map(row => ids.map(i => row[i]));
+        const total = projected.reduce((sum,row) => sum+Math.max(...row),0);
+        totals.push(total);
+        labels[index].textContent = total+" of 32 wins";
+        scene.setAttribute("aria-label","Family "+(index+1)+" scores for "+names.join(", ")+". "+projected.map(row => row.join(", ")).join(". "));
+        projected.forEach((row,r) => {
+          const [x,y] = place(row.map(v => Number(v===8)));
+          const {g,rect,label} = tags[index][r];
+          g.style.transform = "translate("+x+"px,"+y+"px)";
+          const half = ids.length === 3 ? 34 : 24;
+          rect.setAttribute("width",String(2*half));
+          rect.setAttribute("x",String(-half));
+          rect.setAttribute("data-tooltip",row.map((v,j) => names[j]+" wins "+v+" of 8").join(" · "));
+          label.textContent = row.join(" · ");
+        });
+      });
+      detail.textContent = names.join(" · ")+" scores out of 8 per panel. Difference in best totals "+(totals[1]-totals[0])+" of 32.";
+    }
+    function restore(state) {
+      const current = state?.modelContent?.axes;
+      axes = choices.includes(current) ? current : "012";
+      buttons.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.axes===axes)));
+      render();
+    }
+    buttons.forEach(b => b.addEventListener("click",() => {
+      restore({modelContent:{axes:b.dataset.axes}});
+      window.openai?.setWidgetState?.({modelContent:{axes},privateContent:null}).catch(() => {});
+    }));
+    restore(window.openai?.widgetState);
+    window.addEventListener("openai:set_globals",event => {
+      if (event.detail?.globals && "widgetState" in event.detail.globals) restore(event.detail.globals.widgetState);
+    });
+    new ResizeObserver(render).observe(root);
+  })();
+  </script>
+</section>

@@ -1,0 +1,81 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "files": {
+    "Faces": {
+      "dependencies": {
+        "binaryHelly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "costBound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "oneExtra": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "partition": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock": "65e6f4294c480507b36762fd2a3bfde21152432a82ea77a5e35c7c3c04b912e0"
+    },
+    "Replay": {
+      "dependencies": {
+        "criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "noCertainUpgrade": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pairFamily": [
+          "propext",
+          "Quot.sound"
+        ],
+        "panelRule": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "populations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "rangeForced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "simulate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threshold": [
+          "propext"
+        ],
+        "twoReadings": [
+          "propext"
+        ]
+      },
+      "lock": "c750a61df102177dfec2a651f761b434a6b838325c29920a5d8908be6f23fb1a"
+    }
+  },
+  "hashes": {
+    "Faces.lean": "a526978dde6a9f6da72d322021560baac8b2ff541b0afd1327d864fc994e1c21",
+    "Replay.lean": "63b201a3f6f79660024189459c5083e599eef86c900b521e646bd96fbf30b672",
+    "check_kernel.py": "c53ba62fb3a26d526e10135ad92fc4f3b7b25e6da65fa07b922ca787db7de45f",
+    "stability.json": "d4bb5fcc3e90e19bf7416055a93503a23bac8f226281c941288d01dfb53f80ee"
+  },
+  "method": "FormalGen static audit and source locks with direct Lean kernel checks",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

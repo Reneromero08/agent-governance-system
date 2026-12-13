@@ -1,0 +1,141 @@
+{
+  "hashes": {
+    "evidence.py": "cdaec5535829ecb243e214008584ffb6b0ee3346cffedac05567cff165eaac98",
+    "geometry.json": "5431cb5fdee75a3ba2ed9b54339cdd30bed5a188d4688f1e3556a995c9f54878",
+    "results.json": "6e6255daeabb753a7afda1b0644bdbbdab697acf49e68ac7a3faed27520a1f0d"
+  },
+  "policy": {
+    "decisions": 3129,
+    "leaves": 4810,
+    "trees": 84
+  },
+  "runs": {
+    "moving": {
+      "cautious": {
+        "attempts": 1178004,
+        "certified": 894,
+        "purchases": 294501,
+        "runs": 4480
+      },
+      "early": {
+        "attempts": 339064,
+        "certified": 25,
+        "purchases": 84766,
+        "runs": 4480,
+        "uncertified": 4436
+      },
+      "flexible": {
+        "attempts": 228600,
+        "certified": 34,
+        "delayed": 12066,
+        "purchases": 57150,
+        "runs": 4480,
+        "uncertified": 2356
+      },
+      "immediate": {
+        "attempts": 224180,
+        "certified": 36,
+        "purchases": 56045,
+        "runs": 4480,
+        "uncertified": 2359
+      },
+      "local": {
+        "attempts": 265576,
+        "certified": 23,
+        "purchases": 66394,
+        "runs": 4480,
+        "uncertified": 4456
+      },
+      "seven": {
+        "attempts": 403697,
+        "certified": 4413,
+        "purchases": 57671,
+        "runs": 4480
+      }
+    },
+    "separate": {
+      "early": {
+        "attempts": 368244,
+        "certified": 4445,
+        "purchases": 92061,
+        "runs": 4480
+      },
+      "flexible": {
+        "attempts": 363440,
+        "certified": 4446,
+        "delayed": 19012,
+        "purchases": 90860,
+        "runs": 4480
+      },
+      "immediate": {
+        "attempts": 364956,
+        "certified": 4446,
+        "purchases": 91239,
+        "runs": 4480
+      },
+      "local": {
+        "attempts": 276652,
+        "certified": 1049,
+        "purchases": 69163,
+        "runs": 4480,
+        "uncertified": 3430
+      }
+    },
+    "shared": {
+      "early": {
+        "attempts": 368416,
+        "certified": 4444,
+        "purchases": 92104,
+        "runs": 4480
+      },
+      "flexible": {
+        "attempts": 363376,
+        "certified": 4446,
+        "delayed": 19075,
+        "purchases": 90844,
+        "runs": 4480
+      },
+      "immediate": {
+        "attempts": 364948,
+        "certified": 4444,
+        "purchases": 91237,
+        "runs": 4480
+      },
+      "local": {
+        "attempts": 311372,
+        "certified": 1543,
+        "purchases": 77843,
+        "runs": 4480,
+        "uncertified": 2916
+      }
+    },
+    "switch": {
+      "early": {
+        "attempts": 368536,
+        "certified": 4446,
+        "purchases": 92134,
+        "runs": 4480
+      },
+      "flexible": {
+        "attempts": 363632,
+        "certified": 4446,
+        "delayed": 19059,
+        "purchases": 90908,
+        "runs": 4480
+      },
+      "immediate": {
+        "attempts": 365232,
+        "certified": 4446,
+        "purchases": 91308,
+        "runs": 4480
+      },
+      "local": {
+        "attempts": 293640,
+        "certified": 1328,
+        "purchases": 73410,
+        "runs": 4480,
+        "uncertified": 3151
+      }
+    }
+  }
+}

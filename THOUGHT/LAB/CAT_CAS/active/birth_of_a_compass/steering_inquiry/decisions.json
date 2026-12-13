@@ -1,0 +1,24 @@
+{
+  "coverage": {
+    "fair": {
+      "all_refusals": 51,
+      "final": 47,
+      "first": 632
+    },
+    "scrambled": {
+      "all_refusals": 60,
+      "final": 51,
+      "first": 625
+    },
+    "stable": {
+      "all_refusals": 61,
+      "final": 60,
+      "first": 704
+    }
+  },
+  "hashes": {
+    "decisions.jsonl": "09ff09cfa558bddb51d3fbc4b28e955ff6dac6e4fd1bf618fd64d19bddac2384",
+    "tape.json": "0a0518f955ab9f01e2a1915aa02ca2d3b04d1c071e6948b95cb97c24ebd3bf2c",
+    "trials.py": "f1632ccdb0d9a6d6a59b8fa4d951dec62e17dc7f8d4f35452da627c69370dee5"
+  }
+}

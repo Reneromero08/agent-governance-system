@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "local",
+    "early",
+    "carry",
+    "guard",
+    "split"
+  ],
+  "hashes": {
+    "LOCAL.md": "bc4458c280c0d21f1c78b18fa50b1ebeaffbc93c652c7b73a3d14ecefccf4fb7",
+    "commands.py": "9983096dac2e0dd86ad72b9956285e0c8542c7aacbb78aedb2c487bc6b5218d5",
+    "local.py": "1c4e4e81f21cc43d9ad4ecece9b94449903f88b9fba7bf84f180c6ead6373e97",
+    "replay.json": "13dcd861463eb5008d147671c7cf7f8e5a7864d18cdb3c1af6f13ee2cf22f25a",
+    "search.py": "7894b3e9cdc769525fa09dd523a01a3561abcc0f9d3b9202ec565c32e77c0866",
+    "transfer.jsonl": "7b662208064d2c6eaaf97f1df4cceb523f8bc3210c6283d228e69fdf18f725d4",
+    "transfer.py": "4968b91e4b15775ae5dfc949aaa8795d355ee1e720288e992f0d4dbe85bd3500"
+  },
+  "receipt": {
+    "after": "13dbfa8b1a4ad4b32b9c961e096020cf993f851b0bd7ddfebf8a61003c7eb98f",
+    "before": "13dbfa8b1a4ad4b32b9c961e096020cf993f851b0bd7ddfebf8a61003c7eb98f",
+    "bytes": 2580480,
+    "measured": "022b4748d7bf49aff6218e5ee253f1a139ae802ae1aaf10d91563a71da1f9581"
+  },
+  "seed": 6400000000
+}

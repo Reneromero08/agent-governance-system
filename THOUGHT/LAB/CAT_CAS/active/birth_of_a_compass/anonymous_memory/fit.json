@@ -1,0 +1,47 @@
+{
+  "additional_fault_purchases_per_pair": 4,
+  "alignment": {
+    "coherent": {
+      "accepted": 96,
+      "unique": 96
+    },
+    "honest": {
+      "accepted": 96,
+      "unique": 96
+    },
+    "single": {
+      "accepted": 0,
+      "unique": 96
+    }
+  },
+  "coverage": {
+    "3": [
+      96,
+      95
+    ],
+    "5": [
+      96,
+      93
+    ],
+    "7": [
+      96,
+      90
+    ],
+    "9": [
+      96,
+      91
+    ],
+    "sparse": [
+      96,
+      93
+    ]
+  },
+  "hashes": {
+    "calibration.jsonl": "af93768405e68a13e1d0121aa6a56e4d26ed1896a15ab27c4282f2891b879890",
+    "calibration.py": "bff5c1c7412471a03489a40e1eb0b1ebcd4658cff15834f10f3fde087136cbee",
+    "fits.jsonl": "37891481241b85fcfd2b4442fbeaeec6380a8e5fae37f60235455394da28d5eb",
+    "observers.py": "d06e9f62549c077ac0b717b2b7e961fc9fdc7db3529a04ba3a85bb819dcc775e",
+    "tape.json": "249e687da3f42fd1e4acad71302cfb6fbdc924d291acd0817391292c0eedacf7"
+  },
+  "purchase_count_per_pair": 124
+}
