@@ -11,6 +11,10 @@ The [frontier replays](FRONTIER_CONNECTIONS.md) cover the anonymous hierarchy
 proof, the failure of the two-level cost shortcut and a symmetric control
 for deciding when to spend a measurement.
 
+[Decision memory](DECISION_MEMORY.md) connects EIGEN_HOLO's Walsh transform
+with Compass frequency and phase transfer. It includes a pair of histories
+that agree on every future purchase but predict different next readings.
+
 From `THOUGHT/LAB`, start with the question or file being worked on.
 The two CPU probes below need NumPy and read local evidence directly.
 Neither imports an experiment or runs a model.

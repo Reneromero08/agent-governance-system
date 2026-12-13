@@ -17,6 +17,18 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | MEM-02 · How much history does a future purchase need?
+
+**For** `phase_transfer` · `frequency_memory` · `anonymous_memory` · `rust_hadamard` · **Replayed** · Codex
+
+The [independent replay](_refactor/memory_basis.py) agrees with the Phase Transfer codebook on all 44,159,047 posterior states. Restrict the Walsh-derived likelihood rows to edges that every surviving box meets. Only 96 of the 3,518 supports then need six independent counts. On this machine the six-counter index took 7.43 s to build versus 4.17 s for the projection, median of four runs per method with setup excluded.
+
+**Decision handoff** · Keep the surviving boxes for certification. Match every buy or wait and, on waits, the entire future decision tree. The [20-draw calculation](_refactor/decision_memory.py) gives 19,329,611 classes if the recipient learns the task corner after transfer, or 13,609,241 if both know it. Peak widths with a shared clock and codebook are 23 and 22 bits respectively, versus 24 for probabilities.
+
+**Limit** · The first nine readings admit no extra merging with a delayed task. The first gain is after ten. Keep the four-reading test frozen. A useful follow-up is to test a later handoff and charge for the shared lookup table. Any conflicting reachable continuation within one class refutes the merge. See the [proof and replay](_refactor/DECISION_MEMORY.md).
+
+**Generation control** · Two [reachable ten-reading histories](_refactor/DECISION_MEMORY.md#same-decisions-different-forecasts) agree on every future purchase for all eight tasks. The chance of seeing `00*` next is 5/36 versus 3/20. A generator that reuses only the decision message must get at least one prediction wrong.
+
 ## 2026-12-12 | GEOM-02 · Which pairs survive a change of panel?
 
 **For** `unknown_geometry` · `task_equivalence` · `33_mera_compression` · **Replayed** · Codex
