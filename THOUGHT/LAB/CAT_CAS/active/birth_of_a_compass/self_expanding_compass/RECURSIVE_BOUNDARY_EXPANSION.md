@@ -1,0 +1,135 @@
+# Can the Compass get better at making its next discovery?
+
+**Proposed long-term goal · Open · Starting point 36fffae5**
+
+> Starting from the verified Compass, produce three successive generations
+> that each diagnose a failure, invent and validate a reusable change, and
+> pass it on through `.holo` without a human supplying the next repair.
+> Demonstrate a new observation that the previous reader provably could
+> not make. Then, on an independently designed fourth family, show that
+> the descendant can discover a further capability more reliably than its
+> ancestor given the same accumulated tools, evidence and resources.
+
+The central question is whether a discovery can improve the process that
+makes the next one. This is a finite test of recursive boundary expansion
+in *The Catalytic Singularity*, sections 6 and 17–19. A pass would establish
+that capability for the tested families. The goal remains open.
+
+## The starting line
+
+The [second cycle](learned_coordinates/closure/REPORT.md) finished 56 of
+96 fresh panels with the first reader, 72 with learned composition alone,
+and 96 with a supplied traversal. Direct elimination also finished 96.
+The original traversal found no starting program on 24 failures. All of
+the calibration information was already available. This is evidence for
+better use of a representation. A new observation requires a stronger test.
+
+Keep the [starting packet](learned_coordinates/closure/successor.holo)
+and its checks immutable. Give the controller a bounded language for
+composing interventions, memory updates, search policies and diagnostics.
+EIGEN_BUDDY proposes changes. The Compass chooses which hypothesis to
+test and which experiment to buy. The independent verifier controls
+admission. Freeze the permitted primitives, resource accounting, tests,
+evidence rules and restoration requirements before the lineage begins.
+A human change to those rules starts a new lineage.
+
+## First experiment — can it choose how to search?
+
+Use the 24 old failures as development evidence only. A diagnostic replay
+can withhold the hand-built schedule to test reconstruction. The incumbent
+for promotion is always the strongest current reader, including that schedule.
+
+Give the learner a mixed stream with hidden regimes. Include searches
+that find many dependent programs, searches that find none before the
+budget expires, and cases where no legal program exists. Vary which
+measurements are costly or unavailable. Keep the accessible actions
+identical for competitors. Include cases where the old strategy is best.
+
+Before spending its remaining budget, the reader must predict what is
+blocking progress, what a proposed change would reveal and when to stop.
+Have it construct a traversal from operations such as restricting a
+view, revisiting a branch and retaining a witness. Record selection
+among supplied complete strategies separately from synthesis. Test
+on new devices after sealing the policy. Compare with the previous reader,
+the best fixed traversal, simple adaptive heuristics, matched random
+search and exact algebra wherever the same observations are available.
+
+If a fixed policy suffices, record that result. Check whether the chosen
+regimes actually require different actions before escalating model size.
+
+## Three ways to make the problem harder
+
+| Dimension | Decisive test |
+| --- | --- |
+| Scale | Increase the number of independent choices. At 40 choices there are 1,099,511,627,775 nonempty combinations. Store a compact executable family. Reveal only after sealing which restriction or feasibility question it has to answer. Charge construction, storage and answering. |
+| Access | Construct paired worlds with identical distributions for every experiment in the old interface and different correct decisions. Allow both competitors the same primitive interventions. Require the learner to construct a new measurement, independently verify the split and abstain on control pairs that remain indistinguishable. |
+| Transfer | Change the underlying law. The [third-question example](../asking_for_help/README.md) and [hidden clocks](../hidden_phase/README.md) offer development cases where pair summaries lose a relation. Use fresh generators and reserve the final family for an independent designer. |
+
+Larger binary panels count as scale. They do not count as different laws.
+An access claim must identify the old observation set, establish its
+indistinguishability and show how a newly composed experiment escapes it.
+If only a budget blocked the old reader, record a computational gain.
+For scale, compare like tasks. A compact answer to a question cannot be
+scored as full enumeration. Check small worlds exhaustively and require
+independent certificates or exact references on larger ones.
+
+## The decisive comparison
+
+After each promotion, restart two readers. Give **both** every admitted
+instrument, representation and prior observation. One retains the new
+procedure for choosing and learning experiments. In the other, restore
+the previous procedure. Run them on matched unseen tasks that neither
+can solve with its tools alone. Include a from-scratch arm to measure
+the value of the entire archive.
+
+Measure **the fraction of unseen tasks on which each reader discovers a
+new verified capability within the same budget**. A discovery counts only
+after it solves a separate follow-up problem following a cold restart.
+Count failures, abstentions on solvable tasks and exhausted runs in the
+denominator. Score correct refusals on impossible controls separately.
+If both readers saturate the test, compare their cost to the same
+predeclared success level and advance to a harder family.
+
+Predeclare independent units, trials, uncertainty estimates and a useful
+minimum gain from pilot data before opening any challenge set. Compare
+paired outcomes by independent world or lineage. Do not count millions
+of related restrictions as independent discoveries. Charge failed search,
+data acquisition, training, inference, proof attempts, memory and replay.
+Report resource curves and total lineage cost alongside the marginal cost
+of the next discovery.
+
+## What earns a generation
+
+1. Preserve the unresolved family, the failure witness, the proposed
+   mechanism and a prediction that could disprove it.
+2. Test the frozen candidate on fresh worlds. Require added capability
+   or lower cost at equal verified coverage against the incumbent.
+   Measure any gap to the strongest simpler method.
+3. Use FormalGen and Lean for the applicable invariant and proof
+   obligations. Independently replay the empirical claims. Reject false
+   certificates, leaked answers, changed scoring rules and failed tape
+   restoration. Retest earlier capabilities against a sealed regression set.
+4. Save the executable change, lineage, limitations and evidence in a
+   descendant packet. Restart from it. The descendant must use the
+   inherited change in the next cycle. Disable it in a matched replay to
+   test whether it mattered.
+
+Require at least one genuine access improvement and one change to the
+discovery procedure across the three generations. Keep final evaluation
+outcomes out of training. After the fourth-family test, replace the
+challenge set and repeat at the hardest reliably solved scale. Track
+how much harder the next problem can be at equal resources.
+
+FRAME: calibration
+CARRIER: catalytic_tape
+REPRO: cd learned_coordinates/closure && python -B run.py check
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q31 and Q34, transfer the ability to discover and verify the next instrument
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: proposed finite software experiments, baseline replay only
+
+carrier: catalytic_tape
+geometry: unresolved response families and the experiments that distinguish them
+tape-native loop: borrow, disturb, measure, undo, verify restoration and retain the relation
+repro: cd learned_coordinates/closure && python -B run.py check
+hardware dependency: none
