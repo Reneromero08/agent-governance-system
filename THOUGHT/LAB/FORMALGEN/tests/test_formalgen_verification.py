@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from dataclasses import replace
 from fractions import Fraction
@@ -147,6 +148,22 @@ def test_chain_cli_enforces_requested_scope(formula):
     assert code == 1 and not opaque["passed"] and not opaque["equation_witness_verified"]
     assert opaque["scope"] == "interface_witness"
     assert triple["canonical_receipt"]["metadata"]["bound_certificate_sha256"] == triple["bound_certificate_sha256"]
+
+
+@pytest.mark.parametrize("error,tag", [
+    (subprocess.TimeoutExpired("lean", 3), "LEAN_TIMEOUT"),
+    (FileNotFoundError("lean"), "LEAN_EXEC_ERROR"),
+])
+def test_lean_process_errors_are_reported_without_crashing_or_passing(monkeypatch, error, tag):
+    def fail(*args, **kwargs):
+        assert kwargs["timeout"] == 3
+        raise error
+
+    monkeypatch.setattr("formalgen.lean_certifier.find_lean_binary", lambda: "lean")
+    monkeypatch.setattr("formalgen.lean_certifier.subprocess.run", fail)
+    result = certify_point(assemble_domain_chain_proof([model()]).point_lean, timeout_seconds=3)
+    assert result.status == "failed" and not result.passed
+    assert result.audit_errors[0].startswith(tag)
 
 
 def test_static_audit_cannot_certify_chain(monkeypatch):

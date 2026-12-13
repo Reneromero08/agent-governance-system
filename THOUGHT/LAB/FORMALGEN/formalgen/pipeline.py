@@ -348,7 +348,8 @@ class FormalGenPipeline:
             lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
                              unresolved_conditions=proof.unresolved, observations=proof.observations)
             if proof.evaluated_laws:
-                point = certify_point(proof.lean(record_sha256))
+                # Embedded experiment proofs use the original verifier's limit.
+                point = certify_point(proof.lean(record_sha256), timeout_seconds=180 if proof.observations else 30)
                 lean_info.update(point_status=point.status, point_sha256=point.certificate_sha256)
                 if point.status == "lean_kernel_verified":
                     lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
@@ -439,7 +440,7 @@ class FormalGenPipeline:
 
         # The historical chain lemma is conditional. A v2 witness additionally
         # needs a live check of the concrete arithmetic and transfer bindings.
-        point = certify_point(proof.point_lean)
+        point = certify_point(proof.point_lean, timeout_seconds=180 if proof.observations else 30)
         result.update(
             scope=proof.scope, bound_certificate_sha256=proof.bound_certificate_sha256,
             point=_lean_result_dict(point), equation_witness_verified=False,

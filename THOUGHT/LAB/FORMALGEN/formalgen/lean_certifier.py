@@ -399,13 +399,24 @@ def certify_lean_source(
             compiler_output="lean binary not found on PATH or ELAN_HOME/toolchains; static lock + axiom audit passed",
         )
 
-    proc = subprocess.run(
-        [lean_bin, "--stdin"],
-        input=lean_source,
-        capture_output=True,
-        text=True,
-        timeout=timeout_seconds,
-    )
+    try:
+        proc = subprocess.run(
+            [lean_bin, "--stdin"],
+            input=lean_source,
+            capture_output=True,
+            text=True,
+            timeout=timeout_seconds,
+        )
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        # Keep the failed row in graph reports. A process failure must neither
+        # abort the remaining checks nor count as a successful static audit.
+        message = (f"LEAN_TIMEOUT: exceeded {timeout_seconds}s" if isinstance(exc, subprocess.TimeoutExpired)
+                   else f"LEAN_EXEC_ERROR: {exc}")
+        return LeanCertificationResult(
+            passed=False, status="failed", lean_binary_available=True,
+            lock_sha256=lock_sha, certificate_sha256=cert_sha,
+            audit_errors=(message,), compiler_output="",
+        )
     out = (proc.stdout + "\n" + proc.stderr).strip()
     if proc.returncode != 0:
         return LeanCertificationResult(
@@ -428,9 +439,9 @@ def certify_lean_source(
     )
 
 
-def certify_point(source: str) -> LeanCertificationResult:
+def certify_point(source: str, *, timeout_seconds: int = 30) -> LeanCertificationResult:
     """Require one clean axiom report per generated arithmetic theorem."""
-    result = certify_lean_source(source)
+    result = certify_lean_source(source, timeout_seconds=timeout_seconds)
     if result.status != "lean_kernel_verified":
         return result
     expected = re.findall(r"^theorem (check_\w+) :", source, re.MULTILINE)
