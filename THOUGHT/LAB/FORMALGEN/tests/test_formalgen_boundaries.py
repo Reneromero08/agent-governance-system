@@ -1,4 +1,4 @@
-"""Cross-check the finite EH-11 and EH-13 claims against the original simulations."""
+"""Cross-check the finite clock and boundary claims against the original simulations."""
 from __future__ import annotations
 
 import importlib.util
@@ -27,7 +27,7 @@ LIVE = pytest.mark.skipif(not find_lean_binary(), reason="live Lean required")
 
 
 def mechanism_path(n):
-    path, = ENTROPY.glob(f"eh{n}_*.mechanism.json")
+    path, = ENTROPY.glob(f"eh{n:02d}_*.mechanism.json")
     return path
 
 
@@ -36,7 +36,7 @@ def record(n):
 
 
 def experiment(n):
-    path, = ENTROPY.glob(f"eh{n}_*.py")
+    path, = ENTROPY.glob(f"eh{n:02d}_*.py")
     spec = importlib.util.spec_from_file_location(path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -44,9 +44,56 @@ def experiment(n):
 
 
 def evidence(n):
-    path = ENTROPY / f"evidence_eh{n}.json"
+    path = ENTROPY / f"evidence_eh{n:02d}.json"
     assert not audit_evidence_file(path)
     return json.loads(path.read_bytes())
+
+
+def test_eh07_direct_projection_matches_all_ticks_and_leaves_other_route_open():
+    driver = experiment(7)
+    rng = np.random.default_rng(707)
+    driver.run_arm_a_timeless_commuting_loop(rng)
+    measured = driver.run_arm_b_page_wootters_clock(rng)
+    rows = measured["step_rows"]
+    assert rows == evidence(7)["arm_b_page_wootters_clock"]["step_rows"]
+    assert len(rows) == 8
+    for t, row in enumerate(rows):
+        assert row["clock_tick_t"] == t and row["prob_t"] == 1 / 8
+        assert row["conditional_evolution_fidelity"] == 1
+        assert row["prefix_record_entropy_bits"] == round(float(np.log2(t + 1)), 6)
+    proof = assemble_domain_chain_proof([record(7)])
+    assert proof.scope == "equation_witness"
+    assert float(proof.exact_states[-1]["S_record_prefix_bits"]) == measured["H_clock_measured_record_bits"]
+    assert proof.exact_states[-1]["evolution_fidelity"] == "1"
+    registration = record_obligations(record(7))
+    assert registration.evaluated_laws == ["page_wootters_clock_projection"]
+    assert registration.opaque_laws == ["commuting_e14_timeless_loop", "noncommuting_record_tick"]
+
+
+def test_eh07_nonzero_residual_is_not_an_exact_history():
+    state = {"S_global_bits": 0, "constraint_residual": 1e-14}
+    proof = assemble_domain_chain_proof([record(7)], initial_state=state)
+    assert proof.scope == "interface_witness"
+    assert "check_eh07Point" not in proof.point_lean
+    assert not record_obligations(replace(record(7), title="other clock")).evaluated_laws
+
+
+@LIVE
+@pytest.mark.parametrize("recipient", [5, 15])
+def test_clock_costs_use_the_full_measured_record(recipient):
+    proof = assemble_domain_chain_proof([record(7), record(recipient)])
+    assert proof.scope == "equation_witness" and not proof.interface_steps
+    assert any("full measured clock record" in a for a in proof.combined_assumptions)
+    assert proof.exact_states[1] == {"S_record_prefix_bits": "3", "evolution_fidelity": "1"}
+    state, result = proof.exact_states[-2:]
+    if recipient == 5:
+        assert state == {"erased_bits": "3", "bath_temp_K": "1"}
+        assert Fraction(result["Q_diss_J"]) == Fraction("2.8709789e-23")
+    else:
+        assert state["query_bits"] == "3" and state["runtime_fid"] == "1"
+        assert Fraction(result["clean_space_ratio"]) == Fraction("10.02")
+        assert "(1000 / 3 : Rat)" in proof.point_lean
+    assert certify_point(proof.point_lean).passed
 
 
 def test_eh11_basis_and_all_erased_pairs():
@@ -186,6 +233,8 @@ def test_kernel_verifies_each_measured_ledger():
 
 @LIVE
 @pytest.mark.parametrize("n,old,wrong", [
+    (7, "if t = u then 1/4 else 0", "if t = u then 1/4 else 1/4"),
+    (7, "(3 / 1 : Rat) (8 / 1 : Rat)", "(1 / 1 : Rat) (8 / 1 : Rat)"),
     (11, "[1,0,0,-1", "[1,0,0,1"),
     (11, "4 * (gain : Int)", "3 * (gain : Int)"),
     (11, "724277806733 /", "724276000000 /"),

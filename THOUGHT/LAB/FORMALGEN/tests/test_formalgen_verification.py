@@ -307,6 +307,8 @@ def test_graph_verification_fails_on_truncation_or_changed_witness(monkeypatch):
     report = cli._verify_graph(mechanisms, chains, require_equations=False)
     assert not report["passed"] and report["failed"] == report["equation_witness"] == 1
     assert "witness changed" in report["chains"][0]["reason"]
+    assert report["chains"][0]["computed_output"] is None
+    assert report["chains"][1]["computed_output"] == {"x": "0"}
 
 
 @pytest.mark.parametrize("damage", ["payload", "lock", "upstream", "numeric", "record"])

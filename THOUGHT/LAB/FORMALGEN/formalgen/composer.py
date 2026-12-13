@@ -379,6 +379,9 @@ def assemble_domain_chain_proof(
     if not final_obj.has_recorded_domain():
         raise ValueError(f"Final object {final_obj.object_id!r} lacks a stated domain condition")
 
+    for assumption in obligations.model_assumptions:
+        if assumption not in all_assumptions:
+            all_assumptions.append(assumption)
     chain_id = " -> ".join(m.mechanism_id for m in mechanisms)
     payload = {
         "chain_id": chain_id,

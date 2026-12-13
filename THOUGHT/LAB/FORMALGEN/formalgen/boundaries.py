@@ -1,4 +1,4 @@
-"""Finite boundary observations for the sealed CAT_CAS EH-11 and EH-13 records.
+"""Finite boundary observations for the sealed CAT_CAS EH-07, EH-11 and EH-13 records.
 
 None means the input is outside the experiment. The caller may still check
 an interface, but cannot promote it to an equation witness.
@@ -11,6 +11,17 @@ from .costs import LN2_HI, LN2_LO, Point, PointResult
 
 _HALF_NAT_STEP = Fraction(1, 2 * 10**12)
 _HALF_BIT_STEP = Fraction(1, 2 * 10**9)
+
+
+def clock_projection(src: Point, params: Point) -> PointResult | None:
+    """Read the complete uniform clock. Only the exact history has this proof."""
+    if src["S_global_bits"] != 0 or src["constraint_residual"] != 0:
+        return None
+    ticks = params["clock_ticks_T"]
+    if ticks != 8:
+        raise ValueError("expected the eight-tick history")
+    bits = Fraction(ticks.numerator.bit_length() - 1)
+    return {"evolution_fidelity": Fraction(1), "S_record_prefix_bits": bits}, (ticks,)
 
 
 def planck_area(src: Point, params: Point) -> PointResult | None:

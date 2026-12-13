@@ -315,8 +315,9 @@ def _verify_graph(
             "receipt_hash": (result["canonical_receipt"] or {}).get("receipt_hash"),
             "receipt_errors": result["receipt_errors"],
             "opaque_steps": steps,
+            "combined_assumptions": (result["chain_proof"] or {}).get("combined_assumptions", []),
             "interface_steps": (result["chain_proof"] or {}).get("interface_steps", []),
-            "computed_output": result.get("computed_output"),
+            "computed_output": result.get("computed_output") if verified else None,
             "unresolved_conditions": result.get("unresolved_conditions", []),
         })
     if require_equations and not all(row["equation_witness_verified"] for row in rows):

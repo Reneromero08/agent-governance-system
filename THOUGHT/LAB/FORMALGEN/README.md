@@ -85,6 +85,8 @@ produce a nonzero exit. `graph --require-equations` includes verification
 and also fails if any path has only an interface witness.
 
 In JSON, `verification.chains` gives the per-path results.
+`combined_assumptions` includes conditions used by the selected finite
+models. A failed digest comparison clears the row's `computed_output`.
 `verification.opaque_steps` groups the remaining gaps by mechanism and law.
 `only_gap_chains` counts verified paths where that law is the sole opaque
 step. A new equation can change downstream inputs, so those paths need to
@@ -124,6 +126,21 @@ the parity of a and b for the sign of the Zₐ Zᵦ observation. This checks
 payload width, independent of the number of repetitions needed to estimate
 a correlator. Registration checks both routes. The graph selects the
 shorter standalone route.
+
+### Measured clock record
+
+[ClockPoint.lean](formalgen/ClockPoint.lean) checks the direct EH-07
+projection of the uniform eight-tick history with zero constraint residual.
+At every tick, the clock label has probability 1/8 and the normalized
+slice selects exactly one unit sequential state. The complete measured
+record carries log₂ 8 = 3 bits. Its width differs from the entanglement
+entropy of the clock with the system. The alternative route through the
+catalytic loop is still opaque.
+
+The cost paths assume the entire record is erased (EH-05) or queried
+(EH-15). Measurement alone does not establish either operation. At 1 K
+the modeled reset cost is 2.8709789 × 10⁻²³ J. For a 1,000-bit workload
+the energy ratio is 1,000/3 and the clean-space ratio remains 10.02.
 
 ### Costs at the transferred input
 

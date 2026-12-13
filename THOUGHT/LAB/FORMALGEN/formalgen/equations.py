@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from .boundaries import first_law, planck_area
+from .boundaries import clock_projection, first_law, planck_area
 from .costs import PointResult, energy_ledger, memory_cost
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
@@ -36,6 +36,7 @@ class _FiniteLaw:
     predicate: str
     expression: str | Callable[[Point, Point], PointResult | None]
     declared_input_only: bool = True
+    assumptions: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,17 @@ _FINITE_MODELS = {
         "CostPoints.lean",
         {"si_landauer_energy_bridge": _FiniteLaw(
             "eh05Point", lambda src, _: energy_ledger(src), declared_input_only=False,
+        )},
+    ),
+    "cat_cas_eh07_catalytic_clock": _FiniteModel(
+        "b43a51117ebf7c39b60c68e891ce1e216f1b675573e3a321828fd212b0cc49bf",
+        "ClockPoint.lean",
+        {"page_wootters_clock_projection": _FiniteLaw(
+            "eh07Point", clock_projection, declared_input_only=False,
+            assumptions=(
+                "The uniform eight-tick history has unit sequential states and orthogonal clock labels.",
+                "A reset or query cost uses the full measured clock record only if it is erased or queried.",
+            ),
         )},
     ),
     "cat_cas_eh10_runtime_readout_decoupling": _FiniteModel(
@@ -226,6 +238,7 @@ class Obligations:
     unresolved: list[str] = field(default_factory=list)
     opaque_laws: list[str] = field(default_factory=list)
     evaluated_laws: list[str] = field(default_factory=list)
+    model_assumptions: list[str] = field(default_factory=list)
     supplements: dict[str, str] = field(default_factory=dict)
 
     def _claim(self, base: str, statement: str, proof: str) -> None:
@@ -347,7 +360,11 @@ class Obligations:
         if model:
             if law not in record.morphisms or target != record.object_map()[law.dst]:
                 raise ValueError("Finite law or target differs from the sealed record")
-            translation = model.laws[law.morphism_id]
+            # A model can cover one route without proving an alternate route.
+            translation = model.laws.get(law.morphism_id)
+            if translation is None:
+                self.opaque_laws.append(law.morphism_id)
+                return None
             if translation.declared_input_only and src != declared(record.object_map()[law.src]):
                 raise ValueError(f"{law.morphism_id}: finite proof requires the declared input")
             expression = translation.expression
@@ -389,6 +406,7 @@ class Obligations:
         if model:
             if src == declared(record.object_map()[law.src]) and result != declared(target):
                 raise ValueError(f"{law.morphism_id}: finite model disagrees with the recorded output")
+            self.model_assumptions.extend(translation.assumptions)
             sources = ("CostPoints.lean", model.source) if model.needs_ln2 else (model.source,)
             for filename in sources:
                 if filename not in self.supplements:

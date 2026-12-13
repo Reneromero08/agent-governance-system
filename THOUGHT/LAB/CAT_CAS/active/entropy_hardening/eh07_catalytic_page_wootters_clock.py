@@ -8,13 +8,13 @@ Defense target (Time Critique #2 -- Stepping Mechanism inside a Timeless Global 
   Bypassing already-falsified naive boundary thermal time (T1, D -> 1.39 on TFIM),
   implement an exact Page-Wootters / Feynman-Kitaev timeless history state:
       H_FK |Psi>> = 0,     S_global(|Psi>><Psi|) = 0.000000
-  over (Record/Clock R, Catalytic Tape C, System S) with T = 8 clock states (dim = 32):
+  over (Record/Clock R, Catalytic Tape C, System S) with T = 8 clock states (dim = 64):
     - Arm A (Commuting E14 Catalytic Loop, [U_cat, Z_C x I_S] = 0, zero record write to R):
         Execute k = 1..8 internal reversible catalytic steps on (C, S) restoring C bit-exact.
         Verify external record density matrix rho_R is invariant (trace_dist == 0.0) and
         S(R) == 0.0: external observers measure ZERO elapsed time inside the closed catalytic loop.
     - Arm B (Non-Commuting E14/E39 Record-Writing Steps inside static |Psi>>):
-        Construct exact Feynman-Kitaev clock constraint Hamiltonian H_FK and its unique
+        Construct the Feynman-Kitaev clock constraint Hamiltonian H_FK and a
         zero-energy history eigenstate |Psi>> = (1/sqrt(T)) sum_{t=0}^{T-1} |t>_R |psi_t>_{CS}.
         Verify:
           1. ||H_FK |Psi>>||_2 < 1e-13 and S_global == 0.000000 (globally static & timeless).
@@ -156,6 +156,7 @@ def run_arm_b_page_wootters_clock(rng: np.random.Generator, t_steps: int = 8) ->
         # Project onto clock state |t>_R: <t|_R |Psi>>
         slice_cs = psi_hist[t * d_cs : (t + 1) * d_cs]
         prob_t = float(np.real(np.vdot(slice_cs, slice_cs)))
+        assert abs(prob_t - 1.0 / t_steps) < 1e-13, f"Nonuniform clock at tick {t}"
         cond_state = slice_cs / math.sqrt(prob_t)
         fid = float(abs(np.vdot(seq_states[t], cond_state)) ** 2)
         min_fidelity = min(min_fidelity, fid)
