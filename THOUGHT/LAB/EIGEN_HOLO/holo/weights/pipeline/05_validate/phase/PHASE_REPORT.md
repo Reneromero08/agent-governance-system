@@ -1,12 +1,98 @@
-# Phase 3.5 Final Report: GPT-2 KV Cache Compression
+# GPT-2 phase checks and KV compression
+
+## 2026-12-13 · Corrected evaluation
+
+**Use uniform adapters trained on attention output error as the baseline.**
+A small phase penalty improved the agreement of the head signals. At rank 9,
+λ = 0.001 raised mean attention cosine by 0.000267. All three seeds improved
+and 114 of 118 prompts improved after averaging seeds. Rank 3 fell by
+0.000117. Larger penalties reduced attention cosine at both ranks.
+The [measurements](../../../../compression/llm_spectral/phase/gpt2_phase_validation_2026-12-13.json)
+record the checkpoint hash, seed differences, prompt wins and controls.
+All results here measure individual layers with original model inputs.
+Generation quality, total cache size and downstream task accuracy remain open.
+
+| Attention cosine on 118 separate prompts | Rank 9 | Rank 3 |
+| --- | ---: | ---: |
+| PCA alone | 0.579028 | 0.489406 |
+| Mean squared error (MSE) alone | 0.682428 | 0.585771 |
+| MSE with phase weight 0.001 | 0.682695 | 0.585654 |
+| MSE with phase weight 0.1 | 0.619315 | 0.520179 |
+| MSE, widths weighted by inverse locking | 0.682150 | 0.583565 |
+| MSE, weighted widths in reverse order | 0.681287 | 0.585359 |
+
+Each score averages tokens within each prompt, then prompts, layers and three
+seeds. The eight training prompts supplied all 94 PCA rows. A first comparison
+used eight held-out prompts. After inspecting the large penalties, we added
+λ = 0.001 and 0.01 and checked the full grid on the separate
+[118-prompt corpus](../../../config/corpus.txt). The ranks are K and V widths.
+The same prompt order, ten epochs and K/V initialization seeds apply to each
+loss comparison. At each rank, uniform, inverse phase locking and reversed
+widths have exactly the same parameter count.
+
+### What changed the interpretation
+
+- **Phase locking.** Measure each head before GPT-2's output projection mixes
+  them. Subtract each head's mean norm within a prompt before taking its
+  Hilbert phase. This measures timing of norm fluctuations. Eigen Buddy
+  measures the directions of complex Q/K/V states. Both use the same
+  [unit directions](../../../../../eigen_buddy/core/phase.py). Within-layer
+  locking here ranged from 0.260 to 0.473 across 12 layers.
+- **Phase loss.** The original call passed `None` for the reference required
+  to enable the loss. The disabled term compared magnitudes. The new objective
+  adds λ times the mean of `1 − cos(phase difference)` on non-silent reference
+  bins. A smaller circular error alone does not establish better attention.
+- **Monitoring.** Layer 5 uses compressed K/V and recomputes phase from each
+  prefix. Four separate prompts supplied 38 calibration tokens. Dispersion
+  was weakly correlated with next-token error across 312 adjacent pairs
+  (−0.101 at rank 9, +0.037 at rank 3). Of 430 measured tokens, the
+  two-standard-deviation rule flagged zero at rank 9 and seven at rank 3.
+  Dispersion is bounded by one. The rank-9 warning threshold and both
+  critical thresholds exceeded one. No live alert is justified.
+- **Storage.** A new [adapter](../../03_adapter/flat_llm_adapter.py) subtracts
+  the projection onto the retained basis from its correction. At rank 9 and
+  width 768 that buffer uses 9 rows instead of 759. Old checkpoints still
+  load their original projection. This counts only the adapter basis.
+
+### Reproduce on CPU
+
+From the Lab, point `THOUGHT_MODELS_DIR` to the parent of a complete local
+`gpt2` checkpoint. Reports go to fresh files under the Lab output directory.
+The tokenizer files in this checkout alone cannot run the model.
+
+```sh
+PY="$(git rev-parse --show-toplevel)/.venv-linux/bin/python"
+PHASE=EIGEN_HOLO/holo/weights/pipeline/05_validate/phase
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$PY" -IB "$PHASE/task1_plv.py"
+for task in 2 5; do
+    "$PY" -IB "$PHASE/tasks_345.py" --task "$task" --corpus
+done
+for seed in 42 77 121; do
+    for task in 3 4; do
+        "$PY" -IB "$PHASE/tasks_345.py" --task "$task" --seed "$seed" --corpus
+    done
+done
+```
+
+Omit `--corpus` for the first eight evaluation prompts. The [offline controls](../../../../tests/test_phase_validation.py)
+use a tiny local model and require no external weights.
+
+---
+
+## Original May report
+
+The historical interpretations below predate the corrections above. In particular,
+the recorded phase sweep cannot establish a null effect, and the old monitor
+used the same prompt for baseline and evaluation.
 
 **Date:** 2026-05-17
 **Model:** GPT-2 (124M), local checkpoint (497MB safetensors)
 **GPU:** RTX 3060 12GB, CUDA via venv torch 2.5.1+cu121
 The [sweep report](../../../../compression/llm_spectral/sweeps/SWEEP_REPORT.md)
-documents differences between Task 1 and its saved scores. In
-[Tasks 1–3](../sweeps/sweep.py) test texts also contribute to the PCA fit,
-so only the adapter training uses a separate split. Compression ratios here
+documents differences between Task 1 and its saved scores. In the May
+[adapter sweeps](../sweeps/sweep.py) test texts also contributed to fitting
+PCA for tasks 1–3, so only adapter training had a separate split. Compression ratios here
 compare projection widths.
 
 ---
@@ -65,7 +151,7 @@ compare projection widths.
 
 ### Task 2: Phase Dispersion Early-Warning
 
-[The lag calculation](task2_dispersion.py) sums products of standardized
+The original lag calculation summed products of standardized
 values. The [saved k=3 trace](../../../../compression/llm_spectral/phase/task2_k3.json)
 contains four tokens. A larger sum at lag −1 on this trace leaves predictive
 accuracy on new sequences untested.

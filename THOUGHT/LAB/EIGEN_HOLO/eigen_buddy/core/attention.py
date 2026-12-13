@@ -1,12 +1,25 @@
-"""Multi-Head Complex Attention — true Hermitian Q*K^dagger with phase rotation.
-Complex attention weights: magnitude (from Re[Q*K^dagger]) + phase (from Im[Q*K^dagger]).
-V is rotated by the Q-K phase difference. This IS semiotic gravity — phase alignment
-produces constructive interference, phase misalignment produces rotation.
-Verified: +17.1% phase delta, 93.3% accuracy with multi-head C^8."""
+"""Causal complex attention and phase coherence before head merging.
+
+The core rotates values. Language and tokenizer variants expose the same
+Hermitian scores without rotation. Historical scores are in the model report.
+"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import math
+
+if __package__:
+    from .phase import circular_order
+else:
+    import sys
+    from pathlib import Path
+
+    _here = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, _here)
+    try:
+        from phase import circular_order
+    finally:
+        sys.path.remove(_here)
 
 
 def _hermitian_scores(qr, qi, kr, ki, scale):
@@ -173,30 +186,20 @@ class MultiHeadComplexAttention(_CausalComplexAttention):
         """Per-head Kuramoto order: r = |(1/H) sum_h e^(i*theta_h)|.
         Q+K+V phases. r=0 chaos, r=1 sync. Uses pre-merge head states."""
         phases = self._head_phases(x)
-        return phases.mean(dim=-1).abs().mean().item()
+        return circular_order(phases).mean().item()
 
     def kuramoto_loss(self, x, z=None, target_r=0.9, coupling=0.1):
-        """Per-head Kuramoto loss (Q+K+V) + optional layer-level coherence.
-        
-        L = (target_r - r_head)^2 + coupling * sin^2(delta/2) 
-          [+ 0.5 * (1 - r_layer) if z is provided]
-        
-        r_head = per-head Q+K+V phase coherence (6/8 params get grads)
-        r_layer = output phase coherence from forward pass z (8/8 grads)
+        """Penalize distance to target order and mean pairwise phase disagreement.
+
+        For unit directions, mean sin²((theta_i - theta_j)/2) = (1 - R²)/2.
+        The identity avoids both division by other heads and an H x H tensor.
         """
-        # Per-head: Q+K+V phases
-        phases = self._head_phases(x)  # (B, H)
-        r_head = phases.mean(dim=-1).abs()  # (B,)
-        loss = torch.mean((target_r - r_head) ** 2)
-        # Pair-wise coupling
-        phase_diffs = phases.unsqueeze(-1) / (phases.unsqueeze(-2) + 1e-8)
-        loss = loss + coupling * (1.0 - phase_diffs.real).mean() / 2.0
-        
-        # Layer-level: output phase coherence (if forward pass output available)
+        phases = self._head_phases(x)
+        r_head = circular_order(phases)
+        active = (phases != 0).any(dim=-1)
+        disagreement = (1 - r_head.square()) * active / 2
+        loss = ((target_r - r_head).square() + coupling * disagreement).mean()
         if z is not None:
-            z_flat = z.reshape(z.shape[0], -1)
-            z_phase = z_flat / (z_flat.abs() + 1e-8)
-            r_layer = z_phase.mean(dim=-1).abs().mean()
-            loss = loss + 0.5 * (1.0 - r_layer)
-        
+            r_layer = circular_order(z.flatten(1)).mean()
+            loss = loss + 0.5 * (1 - r_layer)
         return loss

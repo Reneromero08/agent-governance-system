@@ -36,7 +36,12 @@ def test_task1_uses_fresh_outputs_and_preserves_schema(sweep, tmp_path, monkeypa
     monkeypatch.setenv("THOUGHT_OUTPUT_DIR", str(tmp_path))
     config = SimpleNamespace(n_layer=1)
     monkeypatch.setattr(sweep, "load_gpt2", lambda *_: (SimpleNamespace(config=config), None))
-    monkeypatch.setattr(sweep, "collect_activations_all_layers", lambda *_: {})
+
+    def capture(model, tokenizer, texts, device):
+        assert texts == sweep.get_train_test_texts()[0]
+        return {}
+
+    monkeypatch.setattr(sweep, "collect_activations_all_layers", capture)
     monkeypatch.setattr(sweep, "train_one_layer", lambda *_: {"pca_cos": 0.25, "ada_cos": 0.5})
     for _ in range(2):
         sweep.main(["--task", "1", "--device", "cpu"])
@@ -63,7 +68,7 @@ def test_comparison_reports_include_measured_scores(sweep, tmp_path, task, metho
     report = sweep._save_comparison(path, task, 10, "cpu", ["train"], ["a", "b"], results)
     loaded = json.loads(path.read_text(encoding="utf-8"))
     assert loaded == report
-    assert loaded["pca_fit"] == ("train" if task == 8 else "train_and_test")
+    assert loaded["pca_fit"] == "train"
     assert ("decoder_loss" in loaded) == (task == 8)
     saved = loaded["results"]["9"]
     if task == 7:

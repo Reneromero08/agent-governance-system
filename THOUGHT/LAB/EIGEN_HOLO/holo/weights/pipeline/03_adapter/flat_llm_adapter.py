@@ -60,43 +60,36 @@ class LowRankAdapter(nn.Module):
         )
         self.alpha = nn.Parameter(torch.tensor(alpha_init))
 
-        # Residual subspace projector: set externally from this adapter's PCA basis
-        self.register_buffer('residual_proj', None)
+        # Old checkpoints store the complement explicitly. New ones need only k rows.
+        self.register_buffer("residual_proj", None)
+        self.register_buffer("pca_basis", None)
 
     def set_residual_subspace(self, pca_vectors: torch.Tensor):
-        """Build orthonormal basis for the (hidden - k) subspace orthogonal to pca_vectors.
+        """Use an orthonormal PCA basis to remove the retained part of a correction."""
+        if pca_vectors.shape != (self.k, self.hidden):
+            raise ValueError(f"Expected a ({self.k}, {self.hidden}) PCA basis")
+        self.pca_basis = pca_vectors.detach().clone()
+        self.residual_proj = None
 
-        Args:
-            pca_vectors: PCA eigenvectors for THIS signal (K or V), shape (k, hidden)
-        """
-        k = pca_vectors.shape[0]
-        hidden = pca_vectors.shape[1]
-        rest = hidden - k
-        if rest <= 0:
-            self.residual_proj = torch.zeros(1, hidden, device=pca_vectors.device)
-            return
-
-        device = pca_vectors.device
-        # Random vectors orthogonalized against PCA components
-        random_base = torch.randn(rest, hidden, device=device)
-        for i in range(k):
-            v = pca_vectors[i:i+1]
-            proj = (random_base @ v.T) * v
-            random_base = random_base - proj
-        Q, _ = torch.linalg.qr(random_base.T)
-        self.residual_proj = Q.T
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+        # A saved dense residual basis must retain its exact historical projection.
+        for key, rows, other in (("residual_proj", max(1, self.hidden - self.k), "pca_basis"),
+                                 ("pca_basis", self.k, "residual_proj")):
+            if prefix + key in state_dict and prefix + other not in state_dict:
+                setattr(self, key, self.W1.new_empty(rows, self.hidden))
+                setattr(self, other, None)
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
     def forward(self, z: torch.Tensor, x_decompressed: torch.Tensor) -> torch.Tensor:
-        if self.residual_proj is None or self.residual_proj.shape[0] <= 1:
+        if self.pca_basis is None and (self.residual_proj is None or self.residual_proj.shape[0] <= 1):
             return x_decompressed
-
-        h = F.gelu(F.linear(z, self.W1))
-        raw_correction = F.linear(h, self.W2)
-
-        # Project correction onto residual subspace
-        coeffs = F.linear(raw_correction, self.residual_proj)
-        correction = F.linear(coeffs, self.residual_proj.T)
-
+        if self.pca_basis is not None and self.k == self.hidden:
+            return x_decompressed
+        raw = F.linear(F.gelu(F.linear(z, self.W1)), self.W2)
+        if self.pca_basis is not None:
+            correction = raw - F.linear(F.linear(raw, self.pca_basis), self.pca_basis.T)
+        else:
+            correction = F.linear(F.linear(raw, self.residual_proj), self.residual_proj.T)
         return x_decompressed + self.alpha * correction
 
     def get_param_count(self) -> int:
@@ -116,7 +109,8 @@ class AdapterEigenProjector(nn.Module):
         super().__init__()
         self.full_dim = full_dim
         self.k = k
-        self.proj = nn.Parameter(torch.randn(k, full_dim) / math.sqrt(full_dim))
+        rng = torch.Generator().manual_seed(42)
+        self.proj = nn.Parameter(torch.randn(k, full_dim, generator=rng) / math.sqrt(full_dim))
         self.mean = nn.Parameter(torch.zeros(full_dim), requires_grad=False)
 
     def init_from_pca(self, data: torch.Tensor):
@@ -128,9 +122,8 @@ class AdapterEigenProjector(nn.Module):
             k_use = min(self.k, n_available)
             self.proj[:k_use].copy_(Vt[:k_use])
             if k_use < self.k:
-                noise = torch.randn(self.k - k_use, self.full_dim, device=Vt.device)
-                noise = noise / noise.norm(dim=1, keepdim=True) * 0.01
-                self.proj[k_use:].copy_(noise)
+                # No fitted direction exists for the extra channels.
+                self.proj[k_use:].zero_()
             self.mean.copy_(mean)
 
     def get_pca_vectors(self) -> torch.Tensor:
@@ -160,93 +153,65 @@ def compute_relative_error(a: torch.Tensor, b: torch.Tensor) -> float:
 
 
 @torch.no_grad()
+def collect_qkv_all_layers(model, tokenizer, texts, device="cpu", max_length=256):
+    """One forward pass per prompt, preserving prompt and head boundaries."""
+    layers = {i: [] for i in range(model.config.n_layer)}
+    hooks = []
+    training = model.training
+
+    def capture(i):
+        def hook(module, inputs, output):
+            layers[i].append(tuple(t.detach() for t in output.chunk(3, dim=-1)))
+        return hook
+
+    try:
+        model.eval()
+        for i in layers:
+            hooks.append(model.transformer.h[i].attn.c_attn.register_forward_hook(capture(i)))
+        for text in texts:
+            batch = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length)
+            model.transformer(**{key: value.to(device) for key, value in batch.items()}, use_cache=False)
+    finally:
+        for handle in hooks:
+            handle.remove()
+        model.train(training)
+    if not texts or any(len(rows) != len(texts) for rows in layers.values()):
+        raise ValueError("Expected one QKV capture per layer per prompt")
+    return layers
+
+
+def activation_rows(rows):
+    """PCA uses only observed training tokens, with no random padding."""
+    return {name: torch.cat([qkv[i].flatten(0, 1) for qkv in rows])
+            for i, name in enumerate(("k", "v"), 1)}
+
+
 def collect_activations_all_layers(model, tokenizer, texts: List[str],
                                     device: str = "cpu") -> Dict[int, Dict[str, torch.Tensor]]:
-    """Collect K, V activations from ALL layers of GPT-2 using hooks."""
-    model.eval()
-    n_layers = model.config.n_layer
-    layer_data = {i: {'k': [], 'v': []} for i in range(n_layers)}
-
-    # Register hooks to capture K,V at each layer
-    hooks = []
-    def make_hook(layer_idx):
-        def hook(module, input, output):
-            # GPT2Attention output: (attn_output, present) or just a tensor
-            # But we want the K,V BEFORE attention. Use a forward hook on c_attn.
-            pass
-        return hook
-
-    # Instead, intercept the c_attn output per layer
-    def make_qkv_hook(layer_idx):
-        def hook(module, input, output):
-            # output from c_attn: [batch, seq, 3*hidden]
-            split_size = output.shape[-1] // 3
-            k = output[..., split_size:2*split_size]
-            v = output[..., 2*split_size:]
-            layer_data[layer_idx]['k'].append(k.reshape(-1, k.shape[-1]))
-            layer_data[layer_idx]['v'].append(v.reshape(-1, v.shape[-1]))
-        return hook
-
-    for idx in range(n_layers):
-        block = model.transformer.h[idx]
-        h = block.attn.c_attn.register_forward_hook(make_qkv_hook(idx))
-        hooks.append(h)
-
-    # Run forward pass through the model for each text
-    for text in texts:
-        inputs = tokenizer(text, return_tensors='pt', truncation=True, max_length=256)
-        inputs = {k: v.to(device) for k, v in inputs.items()}
-        _ = model(**inputs, output_hidden_states=False)
-
-    # Remove hooks
-    for h in hooks:
-        h.remove()
-
-    # Concatenate and pad
-    result = {}
-    for idx in range(n_layers):
-        k_t = torch.cat(layer_data[idx]['k'], dim=0)
-        v_t = torch.cat(layer_data[idx]['v'], dim=0)
-        n_samp = k_t.shape[0]
-        min_required = 512
-        if n_samp < min_required:
-            noise_k = torch.randn(min_required - n_samp, 768, device=device) * 0.01
-            noise_v = torch.randn(min_required - n_samp, 768, device=device) * 0.01
-            k_t = torch.cat([k_t, noise_k], dim=0)
-            v_t = torch.cat([v_t, noise_v], dim=0)
-        result[idx] = {'k': k_t, 'v': v_t}
-
-    return result
+    captured = collect_qkv_all_layers(model, tokenizer, texts, device)
+    return {i: activation_rows(rows) for i, rows in captured.items()}
 
 
 def compute_attention_output_train(q, k, v, num_heads, scale):
-    """Same as compute_attention_output but without no_grad for training."""
+    """Return the concatenated heads before c_proj, with queries aligned to the KV tail."""
     batch, seq, hidden = q.shape
-    head_dim = hidden // num_heads
-    q_r = q.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    k_r = k.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    v_r = v.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    attn = torch.matmul(q_r, k_r.transpose(-2, -1)) * scale
-    causal = torch.triu(torch.ones(seq, seq, device=q.device) * float('-inf'), diagonal=1)
-    attn = attn + causal
-    attn = F.softmax(attn, dim=-1)
-    out = torch.matmul(attn, v_r)
-    return out.transpose(1, 2).contiguous().view(batch, -1, hidden)
+    context = k.shape[1]
+    if (num_heads < 1 or hidden % num_heads or not 0 < seq <= context
+            or k.shape != (batch, context, hidden) or k.shape != v.shape):
+        raise ValueError("Incompatible query, key, value or head dimensions")
+
+    def heads(x):
+        return x.reshape(batch, -1, num_heads, hidden // num_heads).transpose(1, 2)
+
+    scores = (heads(q) @ heads(k).transpose(-2, -1)) * scale
+    mask = torch.ones(seq, context, device=q.device, dtype=torch.bool).triu(context - seq + 1)
+    probabilities = scores.masked_fill(mask, -torch.inf).softmax(dim=-1)
+    return (probabilities @ heads(v)).transpose(1, 2).contiguous().view(batch, seq, hidden)
 
 
 @torch.no_grad()
 def compute_attention_output(q, k, v, num_heads, scale):
-    batch, seq, hidden = q.shape
-    head_dim = hidden // num_heads
-    q_r = q.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    k_r = k.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    v_r = v.view(batch, -1, num_heads, head_dim).transpose(1, 2)
-    attn = torch.matmul(q_r, k_r.transpose(-2, -1)) * scale
-    causal = torch.triu(torch.ones(seq, seq, device=q.device) * float('-inf'), diagonal=1)
-    attn = attn + causal
-    attn = F.softmax(attn, dim=-1)
-    out = torch.matmul(attn, v_r)
-    return out.transpose(1, 2).contiguous().view(batch, -1, hidden)
+    return compute_attention_output_train(q, k, v, num_heads, scale)
 
 
 @torch.no_grad()
@@ -405,7 +370,7 @@ def run_benchmark(device: str = "cpu", k_values: List[int] = None, seeds: List[i
     ]
 
     print()
-    print("[2/5] Collecting activations from ALL layers...")
+    print("[2/5] In-sample random adapter check. PCA and scoring share prompts.")
     acts = collect_activations_all_layers(model, tokenizer, test_texts, device)
     print(f"      Collected from {len(acts)} layers")
 

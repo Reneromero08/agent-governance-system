@@ -2,8 +2,8 @@
 
 Tasks 1–5 cover projection width, asymmetric budgets, bottleneck width,
 shared adapters and cross-model transfer. Tasks 6–8 compare joint adapters,
-warm initialization and direct decoding. The PCA fit includes evaluation
-texts in tasks 1–3 and 6–7. Tasks 4–5 evaluate on training data.
+warm initialization and direct decoding. PCA uses training prompts only.
+Tasks 4–5 evaluate on training data.
 
 Run python sweep.py --task 1. New JSON reports go under holo/sweeps in the
 Lab output root. Use --output for an explicit new external file.
@@ -24,23 +24,25 @@ import numpy as np
 
 _LAB = Path(__file__).resolve().parents[6]
 _PIPELINE = Path(__file__).resolve().parents[2]
-for directory in (_LAB, _PIPELINE / "03_adapter"):
-    if str(directory) not in sys.path:
-        sys.path.insert(0, str(directory))
+_ADAPTER = str(_PIPELINE / "03_adapter")
+sys.path[:0] = [str(_LAB), _ADAPTER]
+try:
+    from _lib import env_paths
+    from flat_llm_adapter import (
+        LowRankAdapter, EigenProjector, collect_activations_all_layers,
+        compute_attention_output, compute_cosine_sim, compute_attention_output_train,
+    )
+finally:
+    sys.path.remove(_ADAPTER)
+    sys.path.remove(str(_LAB))
 
-from _lib import env_paths
-from flat_llm_adapter import (
-    LowRankAdapter, EigenProjector,
-    collect_activations_all_layers,
-    compute_attention_output, compute_cosine_sim,
-    compute_attention_output_train,
-)
 
-
-def _output_path(task, output):
+def _output_path(task, output, *, phase=False):
     """Preflight before loading any models. The write itself is exclusive."""
     if output is None:
-        output = env_paths.outputs_dir("holo/sweeps") / f"sweep_task{task}-{uuid4().hex}.json"
+        kind = "phase" if phase else "sweep"
+        folder = env_paths.outputs_dir("holo/phase" if phase else "holo/sweeps")
+        output = folder / f"{kind}_task{task}-{uuid4().hex}.json"
     path = Path(output).expanduser()
     if path.exists() or path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite {path}")
@@ -51,7 +53,7 @@ def _output_path(task, output):
 
 def _write_output(path, results):
     if not results:
-        raise ValueError("No sweep measurements to save")
+        raise ValueError("No measurements to save")
     content = json.dumps(results, indent=2, allow_nan=False)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
@@ -177,14 +179,14 @@ def run_task1(device="cpu", epochs=10, *, output=None):
     """Push past 85x: k=9, 6, 3, 1."""
     path = _output_path(1, output)
     print("=" * 60)
-    print("TASK 1: Push Past 85x (PCA uses both splits)")
+    print("TASK 1: Push Past 85x (PCA fit on training prompts only)")
     print("=" * 60)
 
     model, tokenizer = load_gpt2(device)
     train_texts, test_texts = get_train_test_texts()
     n_layers = model.config.n_layer
 
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
     print(f"Collected activations from {len(acts)} layers")
 
     k_values = [9, 6, 3, 1]
@@ -206,7 +208,7 @@ def run_task1(device="cpu", epochs=10, *, output=None):
         results[k_dim] = {'avg_pca': avg_pca, 'avg_ada': avg_ada, 'layers': layer_results}
         print(f"  AVG: PCA={avg_pca:.4f}  Ada={avg_ada:.4f}  delta={avg_ada-avg_pca:+.4f}")
 
-    print(f"\nTask 1 Summary (PCA uses both splits):")
+    print(f"\nTask 1 Summary (PCA fit on training prompts only):")
     for k_dim in k_values:
         r = results[k_dim]
         print(f"  k={k_dim} ({768/k_dim:.1f}x): PCA={r['avg_pca']:.4f}  Ada={r['avg_ada']:.4f}  +{r['avg_ada']-r['avg_pca']:.4f}")
@@ -229,7 +231,7 @@ def run_task2(device="cpu", epochs=10, *, output=None):
     train_texts, test_texts = get_train_test_texts()
     n_layers = model.config.n_layer
 
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
 
     splits = [(3, 15, 18, 85.3), (5, 25, 30, 51.2), (8, 36, 44, 34.9)]
     results = {}
@@ -269,7 +271,7 @@ def run_task3(device="cpu", epochs=10, *, output=None):
     train_texts, test_texts = get_train_test_texts()
     n_layers = model.config.n_layer
 
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
     k_dim = 9
 
     bottlenecks = [32, 64, 128, 256]
@@ -548,7 +550,7 @@ def _save_comparison(path, task, epochs, device, train_texts, test_texts, result
         "device": str(device),
         "train_text_count": len(train_texts),
         "test_text_count": len(test_texts),
-        "pca_fit": "train" if task == 8 else "train_and_test",
+        "pca_fit": "train",
         "metric": "attention_output_cosine",
         "results": results,
     }
@@ -581,13 +583,13 @@ def run_task6(device="cpu", epochs=10, *, output=None):
     """Joint K+V adapter."""
     path = _output_path(6, output)
     print("=" * 60)
-    print("TASK 6: Joint K+V Adapter (PCA uses both splits)")
+    print("TASK 6: Joint K+V Adapter (PCA fit on training prompts only)")
     print("=" * 60)
     model, tokenizer = load_gpt2(device)
     train_texts, test_texts = get_train_test_texts()
     n_layers = model.config.n_layer
     num_heads = model.config.n_head; hd = model.config.n_embd // num_heads; sc = 1.0 / math.sqrt(hd)
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
 
     results = {}
     for k_dim in [9, 3]:
@@ -659,12 +661,12 @@ def run_task7(device="cpu", epochs=10, *, output=None):
     """Compare random initialization with zero W1 and small Gaussian W2."""
     path = _output_path(7, output)
     print("=" * 60)
-    print("TASK 7: Warm-Start vs Random Init (PCA uses both splits, 3 layers)")
+    print("TASK 7: Warm-Start vs Random Init (PCA fit on training prompts only, 3 layers)")
     print("=" * 60)
     model, tokenizer = load_gpt2(device)
     train_texts, test_texts = get_train_test_texts()
     num_heads = model.config.n_head; hd = model.config.n_embd // num_heads; sc = 1.0 / math.sqrt(hd)
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
 
     results = {}
     for k_dim in [9, 3]:

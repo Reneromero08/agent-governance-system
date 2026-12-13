@@ -8,6 +8,7 @@ suffix appears on several incompatible formats.
 | Identify factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
 | Run calibration, correction or inference | [Model experiments](pipeline/README.md) |
 | Project a local model with Eigen Buddy | [Adapter commands](weights/pipeline/03_adapter/README.md) and [codec](../eigen_buddy/_lib/alignment/eigen_compress.py) |
+| Test whether phase helps KV compression | [GPT-2 phase results and commands](weights/pipeline/05_validate/phase/PHASE_REPORT.md) |
 | Render an image | [PCA and sparse Fourier readers](compression/image/README.md) |
 | Investigate older image, audio or language experiments | [Compression guide](compression/docs/README.md) |
 | Locate a former native copy | [Verified CAT_CAS pointers](weights/native/DEDUPE_REPORT.md) |

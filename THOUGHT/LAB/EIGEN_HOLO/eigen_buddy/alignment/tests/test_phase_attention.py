@@ -125,3 +125,34 @@ import phase
 assert catalytic_core.PhaseAccumulator is phase.PhaseAccumulator
 """
     subprocess.run([sys.executable, "-IB", "-c", script, str(BUDDY)], check=True, timeout=60)
+
+
+def test_order_uses_unit_directions_and_matches_pairwise_loss(buddy, monkeypatch):
+    attention = buddy("core.attention")
+    phases = torch.tensor([[1+0j, 30j, -2+0j, 0j]], requires_grad=True)
+    layer = attention.MultiHeadComplexAttention(8, 4)
+    monkeypatch.setattr(layer, "_head_phases", lambda x: x)
+    assert layer.kuramoto_order(phases) == pytest.approx(1/3)
+    assert layer.kuramoto_order(100 * phases) == pytest.approx(1/3)
+    assert layer.kuramoto_order(torch.zeros_like(phases)) == 0
+    assert layer.kuramoto_order(torch.full_like(phases, 30j)) == pytest.approx(1)
+    angles = phases[0, :3].angle()
+    pairs = ((angles[:, None] - angles[None, :]) / 2).sin().square().mean()
+    loss = layer.kuramoto_loss(phases, target_r=.7, coupling=.2)
+    torch.testing.assert_close(loss, (.7 - 1/3)**2 + .2 * pairs)
+    loss.backward()
+    assert torch.isfinite(phases.grad).all()
+
+
+def test_order_loss_propagates_to_all_projections(buddy):
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(51)
+        layer = buddy("core.attention").MultiHeadComplexAttention(8, 2)
+        x = torch.randn(2, 7, 8, dtype=torch.complex64)
+        z, _ = layer(x)
+        r = layer.kuramoto_order(x)
+        assert 0 <= r <= 1
+        assert layer.kuramoto_order(100 * x) == pytest.approx(r, abs=1e-6)
+        layer.kuramoto_loss(x, z).backward()
+        for p in layer.parameters():
+            assert torch.isfinite(p.grad).all() and p.grad.abs().max() > 0

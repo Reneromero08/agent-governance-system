@@ -8,8 +8,11 @@ three failures and one unreliable result.
 **Maintenance · 2026-12-13** — Tasks 1–5 have saved JSON results. The task 6–8
 placeholders contained only `{}` and were retired. The [sweep command](../../../weights/pipeline/05_validate/sweeps/sweep.py)
 now saves per-layer comparisons for those tasks. Use `--task N --output "$NEW_JSON"`
-outside the checkout. Tasks 6 and 7 fit PCA using training and test texts,
-which limits held-out claims. No historical measurement was regenerated.
+outside the checkout. The original tasks 1–3 and 6–7 included test prompts in
+PCA fitting. Only the adapter had a separate training split. Current commands
+fit PCA on training tokens alone, without random padding. The historical scores
+below are unchanged. See the separate [phase rerun](../../../weights/pipeline/05_validate/phase/PHASE_REPORT.md)
+for a controlled comparison.
 
 Here `compression` means the ratio of input width to projection width.
 The tests measure attention output cosine. They leave full-model memory

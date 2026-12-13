@@ -1,113 +1,100 @@
-# Task 2: Phase Dispersion Early-Warning
+"""Held-out, prefix-only dispersion and attention error for a compressed layer."""
 from pathlib import Path
+import sys
+
+import torch
+import torch.nn.functional as F
 
 _LAB = Path(__file__).resolve().parents[6]
+sys.path.insert(0, str(_LAB))
+try:
+    from EIGEN_HOLO.eigen_buddy.core.phase import circular_order
+finally:
+    sys.path.remove(str(_LAB))
 
-import json, math, sys
+if __package__:
+    from .task1_plv import analytic_heads
+else:
+    _here = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, _here)
+    try:
+        from task1_plv import analytic_heads
+    finally:
+        sys.path.remove(_here)
 
-OUT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(_LAB / "EIGEN_HOLO/holo/weights/pipeline/03_adapter"))
-import torch, torch.nn.functional as F, numpy as np
-from scipy.signal import hilbert
-from flat_llm_adapter import (
-    LowRankAdapter, EigenProjector, collect_activations_all_layers,
-    compute_attention_output, compute_cosine_sim, compute_attention_output_train)
 
-def load_gpt2(device="cpu"):
-    from transformers import GPT2LMHeadModel, GPT2Tokenizer
-    p = str(OUT_DIR.parent.parent / "models" / "gpt2")
-    return GPT2LMHeadModel.from_pretrained(p).to(device), GPT2Tokenizer.from_pretrained(p)
+@torch.no_grad()
+def prefix_trace(candidate, reference, heads, start=5):
+    """Re-estimate each endpoint from its own prefix. Never inspect future tokens."""
+    if candidate.shape != reference.shape or candidate.size(0) != 1:
+        raise ValueError("Expected one matched prompt")
+    cosine = F.cosine_similarity(candidate, reference, dim=-1)[0]
+    rows = []
+    for t in range(start, candidate.size(1)):
+        signal = analytic_heads(candidate[:, :t + 1], heads)[0, -1]
+        if (signal != 0).sum() < 2:
+            continue
+        rows.append(dict(token=t, phase_disp=1 - circular_order(signal).item(),
+                         attn_cos=cosine[t].item()))
+    return rows
 
-def task2(device="cpu"):
-    print("="*60); print("TASK 2: Phase Dispersion Early-Warning"); print("="*60)
-    model, tokenizer = load_gpt2(device); model.eval()
-    n_heads, n_layers, hd = 12, model.config.n_layer, model.config.n_embd//12
-    dom_l = 5; scale = 1.0/math.sqrt(hd)
-    texts = ["The meaning of life is a philosophical question.",
-             "Artificial intelligence is transforming technology.",
-             "Deep learning enables complex pattern recognition."]
-    acts = collect_activations_all_layers(model, tokenizer, texts, device)
 
-    for k_dim in [9, 3]:
-        comp = 768/k_dim
-        print(f"\n--- k={k_dim} ({comp:.1f}x) ---")
-        # Train adapter
-        pk = EigenProjector(768,k_dim).to(device); pk.init_from_pca(acts[dom_l]['k'])
-        pv = EigenProjector(768,k_dim).to(device); pv.init_from_pca(acts[dom_l]['v'])
-        ak = LowRankAdapter(k=k_dim,hidden=768,bottleneck=64,seed=42).to(device); ak.set_residual_subspace(pk.get_pca_vectors())
-        av = LowRankAdapter(k=k_dim,hidden=768,bottleneck=64,seed=43).to(device); av.set_residual_subspace(pv.get_pca_vectors())
+def _correlation(x, y):
+    if len(x) < 3:
+        return None
+    a, b = torch.tensor([x, y], dtype=torch.float64)
+    a, b = a - a.mean(), b - b.mean()
+    scale = a.norm() * b.norm()
+    return (a.dot(b) / scale).clamp(-1, 1).item() if scale else None
 
-        tq = []  # training QKV
-        def hk(m,i,o): sz=o.shape[-1]//3; tq.append((o[...,:sz].detach(),o[...,sz:2*sz].detach(),o[...,2*sz:].detach()))
-        hh = model.transformer.h[dom_l].attn.c_attn.register_forward_hook(hk)
-        with torch.no_grad():
-            for t in texts: _ = model(**{k:v.to(device) for k,v in tokenizer(t, return_tensors='pt', truncation=True, max_length=128).items()})
-        hh.remove()
 
-        opt = torch.optim.Adam(list(ak.parameters())+list(av.parameters()), lr=1e-3)
-        for _ in range(10):
-            for q,k,v in tq:
-                opt.zero_grad()
-                kc=pk.compress(k);kp=pk.decompress(kc);vc=pv.compress(v);vp=pv.decompress(vc)
-                ka=ak(kc,kp);va=av(vc,vp)
-                o=compute_attention_output_train(q,k,v,n_heads,scale)
-                a=compute_attention_output_train(q,ka,va,n_heads,scale)
-                F.mse_loss(a,o).backward();opt.step()
+def error_lags(traces):
+    """Use matched token pairs. A positive next-error correlation means larger error."""
+    pairs = [(a, b) for rows in traces for a, b in zip(rows, rows[1:])
+             if b["token"] == a["token"] + 1]
+    dispersion = [a["phase_disp"] for a, _ in pairs]
+    now = [1 - a["attn_cos"] for a, _ in pairs]
+    later = [1 - b["attn_cos"] for _, b in pairs]
+    return dict(pairs=len(pairs), current_error=_correlation(dispersion, now),
+                next_error=_correlation(dispersion, later),
+                error_change=_correlation(dispersion, [b - a for a, b in zip(now, later)]))
 
-        # Per-token measurement with Hilbert
-        inp = tokenizer(texts[0], return_tensors='pt', truncation=True, max_length=128).to(device)
-        seq_len = inp['input_ids'].shape[1]
 
-        # Collect per-head signals across all tokens
-        head_sigs = {l:{h:[] for h in range(n_heads)} for l in range(n_layers)}
-        def ahook(l):
-            def hook(m,i,o):
-                attn = o[0] if isinstance(o,tuple) else o
-                ph = attn[0,:,:].view(-1,n_heads,hd)  # [seq,heads,dim]
-                for h in range(n_heads): head_sigs[l][h].extend(ph[:,h,:].norm(dim=-1).cpu().tolist())
-            return hook
-        hooks = [model.transformer.h[l].attn.register_forward_hook(ahook(l)) for l in range(n_layers)]
-        dqkv_data = []  # mutable container
-        def qkvhook(m,i,o): sz=o.shape[-1]//3; dqkv_data.append((o[...,:sz].detach(),o[...,sz:2*sz].detach(),o[...,2*sz:].detach()))
-        dh = model.transformer.h[dom_l].attn.c_attn.register_forward_hook(qkvhook)
-        with torch.no_grad(): _ = model(**inp)
-        for h in hooks: h.remove(); dh.remove()
-        dqkv = dqkv_data[0] if dqkv_data else None
+def monitor(calibration, evaluation):
+    """Fit thresholds on separate prompts. Record descriptive flags, not predictions."""
+    values = [v["phase_disp"] for trace in calibration for v in trace]
+    if len(values) < 2:
+        raise ValueError("Insufficient calibration tokens")
+    std, mean = torch.std_mean(torch.tensor(values, dtype=torch.float64), correction=0)
+    warn, crit = (mean + 2 * std).item(), (mean + 3 * std).item()
+    flags = []
+    for i, trace in enumerate(evaluation):
+        for row in trace:
+            d = row["phase_disp"]
+            flag = "CRIT" if d > crit else "WARN" if d > warn else "OK"
+            flags.append(dict(row, prompt=i, flag=flag))
+    if not flags:
+        raise ValueError("No measurable evaluation tokens")
+    return dict(baseline_mean=mean.item(), baseline_std=std.item(), calibration_tokens=len(values),
+                warn_threshold=warn, crit_threshold=crit, flags=flags,
+                warning_reachable=warn < 1, critical_reachable=crit < 1,
+                warnings=sum(f["flag"] != "OK" for f in flags),
+                critical=sum(f["flag"] == "CRIT" for f in flags))
 
-        if dqkv is None: continue
-        qf,kf,vf = dqkv; seq = qf.shape[1]
 
-        # Hilbert per head
-        phases = {l:{} for l in range(n_layers)}
-        for l in range(n_layers):
-            for h in range(n_heads):
-                s = np.array(head_sigs[l][h])
-                phases[l][h] = np.angle(hilbert(s)) if len(s)>3 else np.zeros(len(s))
+def _runner():
+    directory = str(Path(__file__).resolve().parent)
+    sys.path.insert(0, directory)
+    try:
+        import tasks_345
+        return tasks_345
+    finally:
+        sys.path.remove(directory)
 
-        per_token = []
-        for t in range(5, seq):
-            qt=qf[:,t:t+1,:]; kt=kf[:,:t+1,:]; vt=vf[:,:t+1,:]
-            with torch.no_grad():
-                kc=pk.compress(kt);kp=pk.decompress(kc);vc=pv.compress(vt);vp=pv.decompress(vc)
-                ka=ak(kc,kp);va=av(vc,vp)
-                ac=compute_cosine_sim(compute_attention_output(qt,kt,vt,n_heads,scale),
-                                       compute_attention_output(qt,ka,va,n_heads,scale))
-            # Phase dispersion at this token across all heads
-            pts = [phases[l][h][t] for l in range(n_layers) for h in range(n_heads) if t<len(phases[l][h])]
-            pd = float(np.std(pts)) if pts else 0.0
-            per_token.append({"token":t,"attn_cos":float(ac),"phase_disp":pd})
 
-        if len(per_token)>3:
-            a_seq = np.array([p["attn_cos"] for p in per_token])
-            d_seq = np.array([p["phase_disp"] for p in per_token])
-            an = (a_seq-np.mean(a_seq))/max(np.std(a_seq),1e-6)
-            dn = (d_seq-np.mean(d_seq))/max(np.std(d_seq),1e-6)
-            cc = np.correlate(dn, an, mode='full'); mid=len(cc)//2
-            leads = cc[mid-1]>cc[mid] if mid>=1 else False
-            print(f"  attn_cos mean={np.mean(a_seq):.4f}  phase_disp mean={np.mean(d_seq):.4f}")
-            print(f"  CC lag 0: {cc[mid]:.3f}  lag -1: {cc[mid-1]:.3f}  {'PHASE LEADS' if leads else 'NO LEAD'}")
+def task2(device="cpu", **kwargs):
+    return _runner().run(2, device, **kwargs)
 
-        json.dump({"k":k_dim,"per_token":per_token}, open(OUT_DIR/f"task2_k{k_dim}.json",'w'), indent=2)
-    return None
 
-if __name__=='__main__': task2()
+if __name__ == "__main__":
+    _runner().main(task=2)

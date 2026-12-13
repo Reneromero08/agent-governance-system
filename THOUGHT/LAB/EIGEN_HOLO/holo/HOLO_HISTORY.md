@@ -37,6 +37,7 @@ Dates below come from the linked records unless marked as Git dates.
 | 2026-12-12 | [Qwen2.5-0.5B on CPU](analysis/qwen_05b_rank128.json) scored 192/494 next tokens correct on the extended set. The rank-128 `compressed`, `autotuned` and `mtp` variants each scored 0/494. Better scores on isolated projections did not carry through the full model. |
 | 2026-12-13 (Git `ebfc962e`) | A [tiny GPT-2 round trip](tests/test_eigen_adapter.py) checks generation after dense reconstruction. The [Qwen shard test](tests/test_distill_qwen.py) checks a separate phase summary that omits the factors needed for generation. |
 | 2026-12-13 | [B7](tests/test_b7_controls.py), [B8 transport](tests/test_b8_transport.py) and [freshness](tests/test_phase_probes.py) CPU checks cover corrected controls. The historical B8-fresh3 wiring error of 0.39 compared different tokens and baselines. The revised identity checks decoder algebra only. The August 4B results have not been rerun. |
+| 2026-12-13 | [GPT-2 phase checks](weights/pipeline/05_validate/phase/PHASE_REPORT.md) compared three seeds across 118 separate prompts. A phase weight of 0.001 improved rank-9 attention cosine by 0.000267 and reduced rank-3 cosine by 0.000117. The May loss call disabled its penalty. |
 
 ## Format history
 

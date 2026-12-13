@@ -219,7 +219,7 @@ def run_training(
     ]
 
     print(f"\n[2/5] Collecting activations from all {n_layers} layers...")
-    acts = collect_activations_all_layers(model, tokenizer, train_texts + test_texts, device)
+    acts = collect_activations_all_layers(model, tokenizer, train_texts, device)
     print(f"      Collected from {len(acts)} layers")
 
     all_results = {}

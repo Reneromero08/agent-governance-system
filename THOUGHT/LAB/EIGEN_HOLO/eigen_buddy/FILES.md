@@ -157,7 +157,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
 - [hybrid.py](core/hybrid.py) — Bidirectional hybrid
 - [nvme_harness.py](core/nvme_harness.py) — NVMe stencil experiment
-- [phase.py](core/phase.py) — Phase accumulator
+- [phase.py](core/phase.py) — Learned phase shifts, unit directions and circular order shared with HOLO
 - [phase_projection.py](core/phase_projection.py) — Teacher curvature experiment
 - [position.py](core/position.py) — Position encoding
 

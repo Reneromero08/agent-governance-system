@@ -20,6 +20,10 @@ qualifies earlier reports. The [roadmap](ROADMAP.md) lists open tests.
   rotating values. The language and catalytic cores use the same
   [phase accumulator](core/phase.py). Check [gradients and checkpoint layouts](alignment/tests/test_phase_attention.py)
   when changing these rules.
+- Use [circular order](core/phase.py) for synchronization. The core normalizes
+  active heads before averaging and excludes silent heads. HOLO uses the same
+  math on the [analytic phase of head norms](../holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md).
+  These experiments measure different signals.
 - Edit [curriculum layers](models/_curriculum.py) for shared attention, position
   encoding and equation sampling. The short and long class names preserve
   different checkpoint keys. From the Lab use module mode, for example

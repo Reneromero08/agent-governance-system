@@ -143,6 +143,7 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Phase measurements · `compression/llm_spectral/phase`
 
+- [gpt2_phase_validation_2026-12-13.json](compression/llm_spectral/phase/gpt2_phase_validation_2026-12-13.json) — Paired GPT-2 measurements, controls and checkpoint hash
 - [plv_matrix.json](compression/llm_spectral/phase/plv_matrix.json) — Locking matrix
 - [task2_dispersion_k3.json](compression/llm_spectral/phase/task2_dispersion_k3.json) — Dispersion at k=3
 - [task2_dispersion_k9.json](compression/llm_spectral/phase/task2_dispersion_k9.json) — Dispersion at k=9
@@ -254,6 +255,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
 - [test_packed_wormhole.py](tests/test_packed_wormhole.py) — Packed factor round trip and malformed record checks
 - [test_patcher.py](tests/test_patcher.py) — Compressed benchmark alias, same as analysis/bench_safe.py
+- [test_phase_validation.py](tests/test_phase_validation.py) — Model capture, causal controls, checkpoints and matched phase losses
 - [test_phase_probes.py](tests/test_phase_probes.py) — Frame extraction, real continuation and four freshness comparisons
 - [test_ravq_paths.py](tests/test_ravq_paths.py) — Explicit image input and distinct archive destinations
 - [test_sweep_outputs.py](tests/test_sweep_outputs.py) — Sweep scores, metadata and overwrite protection
@@ -367,7 +369,7 @@ For model formats use the [weights guide](weights/README.md).
 - [compressed_inference.py](weights/pipeline/03_adapter/compressed_inference.py) — Projection wrapper
 - [eigen_attention.py](weights/pipeline/03_adapter/eigen_attention.py) — Attention in projected coordinates
 - [eigen_gpt2.py](weights/pipeline/03_adapter/eigen_gpt2.py) — Projected GPT-2
-- [flat_llm_adapter.py](weights/pipeline/03_adapter/flat_llm_adapter.py) — Shared Gemma adapter dependency
+- [flat_llm_adapter.py](weights/pipeline/03_adapter/flat_llm_adapter.py) — Compact residual projection, GPT-2 capture, attention and Gemma adapter dependency
 - [gemma_complex_sweep.py](weights/pipeline/03_adapter/gemma_complex_sweep.py) — Gemma query sweep
 - [gguf_backend.py](weights/pipeline/03_adapter/gguf_backend.py) — GGUF backend
 - [run_eigen.py](weights/pipeline/03_adapter/run_eigen.py) — Eigen model archive CLI
@@ -419,9 +421,9 @@ For model formats use the [weights guide](weights/README.md).
 ## Phase probes · `weights/pipeline/05_validate/phase`
 
 - [PHASE_REPORT.md](weights/pipeline/05_validate/phase/PHASE_REPORT.md) — Phase report
-- [task1_plv.py](weights/pipeline/05_validate/phase/task1_plv.py) — Locking value
-- [task2_dispersion.py](weights/pipeline/05_validate/phase/task2_dispersion.py) — Dispersion
-- [tasks_345.py](weights/pipeline/05_validate/phase/tasks_345.py) — Tasks 3–5
+- [task1_plv.py](weights/pipeline/05_validate/phase/task1_plv.py) — Prompt-local analytic phases and phase-locking matrix
+- [task2_dispersion.py](weights/pipeline/05_validate/phase/task2_dispersion.py) — Causal dispersion, lag correlations and independent calibration
+- [tasks_345.py](weights/pipeline/05_validate/phase/tasks_345.py) — Run all five GPT-2 phase checks, including matched loss and capacity tests
 
 ## Historical spectral reports · `weights/pipeline/05_validate/results`
 
