@@ -40,6 +40,8 @@ def status(db):
         else:
             count = state.get("files_indexed", 0)
         condition = "synced" if state.get("generation") == info["generation"] else "refresh pending"
+        if state.get("deferred") and condition != "synced":
+            condition = "previous index retained, retry scheduled"
         yield f"{title} · {count} files · {condition}"
     heartbeat = live.STATE / "heartbeat"
     age = int(time.time() - heartbeat.stat().st_mtime) if heartbeat.is_file() else None
@@ -171,6 +173,7 @@ def main():
         live.boundary()
         with ExitStack() as stack:
             db = stack.enter_context(closing(graph.readonly(live.DB)))
+            db.execute("BEGIN")
             if dict(db.execute("SELECT * FROM meta")).get("root") != str(graph.ROOT):
                 raise ValueError("Unexpected graph root")
             lines = list(query(args, db, stack))

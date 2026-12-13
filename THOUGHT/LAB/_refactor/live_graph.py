@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "1"
+VERSION = "2"
 
 
 def boundary():
@@ -70,13 +70,39 @@ def generation(db):
     return h.hexdigest()
 
 
-def resume(db, src):
-    """A read-only copy keeps readers on the last committed snapshot throughout a refresh."""
-    with closing(graph.readonly(src)) as previous:
-        if dict(previous.execute("SELECT * FROM meta")).get("live") != VERSION:
-            return {}
-        previous.backup(db)
-    return {Path(p): tuple(row) for p, *row in db.execute("SELECT * FROM stamps")}
+class DeltaGraph(graph.Graph):
+    """Invalidate only hash links that fail revalidation, even if an input disappeared."""
+
+    def __init__(self, db, paths):
+        super().__init__(db, paths, resume=True)
+        self.stale = set(db.execute("SELECT * FROM edges WHERE basis='sha256'"))
+
+    def add(self, src, dst, kind, basis, line=0, detail=""):
+        if basis == "sha256":
+            row = (str(src), str(dst), kind, basis, line, detail)
+            if row in self.stale:
+                self.stale.remove(row)
+                return
+        super().add(src, dst, kind, basis, line, detail)
+
+    def expire(self):
+        self.db.executemany("""DELETE FROM edges WHERE src=? AND dst=? AND kind=? AND basis=?
+                            AND line=? AND detail=?""", self.stale)
+
+
+def local_consumers(paths, added):
+    """A protocol can refer to a script before the script exists."""
+    siblings = {}
+    for p in added:
+        siblings.setdefault(p.parent, set()).add((p.stem if p.suffix == ".py" else p.name).encode())
+    for p in paths:
+        if p.parent not in siblings or p in added or p.suffix not in (".md", ".py", ".sh", ".json", ".lean"):
+            continue
+        file = ROOT / p
+        if graph.regular(p) and file.stat().st_size <= 4 * 1024 * 1024:
+            data = file.read_bytes()
+            if any(key in data for key in siblings[p.parent]):
+                yield p
 
 
 def index(db, snapshot, before=None, memory=None):
@@ -85,12 +111,15 @@ def index(db, snapshot, before=None, memory=None):
     paths = set(stamps)
     old = before or {}
     changed = {p for p in paths | old.keys() if old.get(p) != stamps.get(p)}
-    g = graph.Graph(db, paths, resume=bool(before))
+    g = DeltaGraph(db, paths) if before else graph.Graph(db, paths)
     if before:
         db.execute("CREATE INDEX IF NOT EXISTS detail_lookup ON edges(detail)")
+        db.execute("CREATE INDEX IF NOT EXISTS by_stamp ON stamps(path)")
+        db.execute("CREATE INDEX IF NOT EXISTS by_pin ON pins(path)")
         retained = {p: sha for p, sha in db.execute("SELECT path,sha FROM files WHERE cbm=1")}
         # Re-evaluate consumers when a dependency or its resolution changes.
         affected = set(changed)
+        affected.update(local_consumers(paths, paths - old.keys()))
         for p in changed:
             affected.update(Path(a) for a, in db.execute(
                 """SELECT CASE WHEN kind IN ('alias','proof_source') AND detail!='' THEN detail ELSE src END
@@ -101,16 +130,17 @@ def index(db, snapshot, before=None, memory=None):
         g.replays = [(Path(a), Path(b), h, k) for a, b, h, k in db.execute("SELECT * FROM replays")
                      if Path(a) not in affected]
         for p in affected:
-            for table, key in (("files", "path"), ("signals", "path"), ("gaps", "src")):
+            for table, key in (("files", "path"), ("signals", "path"), ("gaps", "src"),
+                               ("pins", "path"), ("replays", "src")):
                 db.execute(f"DELETE FROM {table} WHERE {key}=?", (str(p),))
-            db.execute("DELETE FROM edges WHERE src=? AND basis NOT IN ('indexed','ambiguous')", (str(p),))
-            db.execute("DELETE FROM edges WHERE detail=? AND kind IN ('alias','proof_source')", (str(p),))
-        db.execute("DELETE FROM edges WHERE basis='sha256'")
+            db.execute("DELETE FROM edges WHERE src=? AND basis NOT IN ('indexed','ambiguous','sha256')", (str(p),))
+            db.execute("DELETE FROM edges WHERE detail=? AND kind IN ('alias','proof_source') AND basis!='sha256'",
+                       (str(p),))
         db.execute("""DELETE FROM gaps WHERE reason IN ('replay pin drift','ambiguous file hash',
                    'unverified frozen input','missing receipt','ambiguous receipt','receipt mismatch',
                    'wrong schedule path','hash mismatch','invalid audio freeze')""")
-        for table in ("pins", "replays", "stamps", "gitlinks"):
-            db.execute("DELETE FROM " + table)
+        db.executemany("DELETE FROM stamps WHERE path=?", ((str(p),) for p in changed))
+        db.execute("DELETE FROM gitlinks")
     else:
         db.executescript("""
             CREATE INDEX inbound ON edges(dst,kind);
@@ -123,11 +153,15 @@ def index(db, snapshot, before=None, memory=None):
         affected = paths
     db.executemany("INSERT INTO gitlinks VALUES(?,?)", submodules.items())
     g.scan(tracked, only=paths & affected)
+    if before:
+        g.expire()
     if db.execute("SELECT count(*) FROM files").fetchone()[0] != len(paths):
         raise ValueError("Inventory changed during scan. Retrying on next poll.")
-    db.executemany("INSERT INTO stamps VALUES(?,?,?,?,?,?)", ((str(p), *v) for p, v in stamps.items()))
-    db.executemany("INSERT INTO pins VALUES(?,?,?)", ((str(p), h, v) for (p, h), v in g.pins.items()))
-    db.executemany("INSERT INTO replays VALUES(?,?,?,?)", ((str(p), str(q), h, k) for p, q, h, k in g.replays))
+    db.executemany("INSERT INTO stamps VALUES(?,?,?,?,?,?)", ((str(p), *stamps[p]) for p in paths & changed))
+    db.executemany("INSERT INTO pins VALUES(?,?,?)", ((str(p), h, v) for (p, h), v in g.pins.items()
+                                                      if p in affected))
+    db.executemany("INSERT INTO replays VALUES(?,?,?,?)", ((str(p), str(q), h, k) for p, q, h, k in g.replays
+                                                           if p in affected))
     if memory:
         db.execute("DELETE FROM edges WHERE basis IN ('indexed','ambiguous')")
         db.execute("UPDATE files SET cbm=0")
@@ -146,56 +180,59 @@ def index(db, snapshot, before=None, memory=None):
         meta["full"] = now
         meta["full_generation"] = meta["generation"]
     db.executemany("INSERT OR REPLACE INTO meta VALUES(?,?)", meta.items())
-    db.commit()
     return len(changed)
 
 
-def publish(db, path):
-    """SQLite's backup transaction keeps an interrupted build off the live database."""
-    with closing(sqlite3.connect(path, timeout=30)) as dest:
-        db.backup(dest)
-
-
-def refresh(full=False):
-    snapshot = inventory()
-    token = db_token()
-    if DB.exists() and not full:
-        with closing(graph.readonly(DB)) as previous:
-            meta = dict(previous.execute("SELECT * FROM meta"))
-            if (meta.get("root") != str(ROOT) or meta.get("live") != VERSION or
-                    (time.time() - int(meta.get("full", 0)) >= 21600 and
-                     meta.get("full_generation") != meta.get("generation"))):
-                full = True
-            elif (meta.get("cbm", "") == token and snapshot[0] == meta["head"]
-                  and snapshot[1] == dict(previous.execute("SELECT * FROM gitlinks"))
-                  and snapshot[2] == {Path(p): tuple(row) for p, *row in previous.execute("SELECT * FROM stamps")}):
-                return False
-    with closing(sqlite3.connect(":memory:")) as db:
-        db.execute("PRAGMA temp_store=MEMORY")
-        before = resume(db, DB) if not full and DB.exists() else {}
-        prior = dict(db.execute("SELECT * FROM meta")) if before else {}
-        join = bool(token and prior.get("cbm") != token)
+def write_snapshot(db, snapshot, before, token, join):
+    """Publish all deltas together. Roll back if a scan or the boundary check fails."""
+    with db:
+        if before:
+            db.execute("BEGIN IMMEDIATE")
         n = index(db, snapshot, before, CBM if join else None)
         if join:
             db.execute("INSERT OR REPLACE INTO meta VALUES('cbm',?)", (token,))
-            db.commit()
         boundary()
-        publish(db, DB)
-        print("Published", snapshot[0][:8], "changes", n, "files", len(snapshot[2]),
-              "edges", db.execute("SELECT count(*) FROM edges").fetchone()[0], flush=True)
-        return True
+    return n
+
+
+def refresh(live, full=False):
+    snapshot = inventory()
+    token = db_token()
+    before = {}
+    if not full and live.execute("SELECT 1 FROM sqlite_master WHERE name='meta'").fetchone():
+        meta = dict(live.execute("SELECT * FROM meta"))
+        due = (time.time() - int(meta.get("full", 0)) >= 21600 and
+               meta.get("full_generation") != meta.get("generation"))
+        if meta.get("root") == str(ROOT) and meta.get("live") == VERSION and not due:
+            before = {Path(p): tuple(row) for p, *row in live.execute("SELECT * FROM stamps")}
+    if before:
+        if (meta.get("cbm", "") == token and snapshot[0] == meta["head"]
+                and snapshot[1] == dict(live.execute("SELECT * FROM gitlinks")) and snapshot[2] == before):
+            return False
+        n = write_snapshot(live, snapshot, before, token, bool(token and meta.get("cbm") != token))
+    else:
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("PRAGMA temp_store=MEMORY")
+            n = write_snapshot(db, snapshot, {}, token, bool(token))
+            db.backup(live)
+    print("Published", snapshot[0][:8], "changes", n, "files", len(snapshot[2]),
+          "edges", live.execute("SELECT count(*) FROM edges").fetchone()[0], flush=True)
+    return True
 
 
 def main():
-    with (STATE / "writer.lock").open("a") as lock:
+    with (STATE / "writer.lock").open("a") as lock, closing(sqlite3.connect(DB, timeout=30)) as live:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Keep the shared reader files available even to sandboxed, read-only clients.
+        live.execute("PRAGMA journal_mode=WAL")
+        live.execute("PRAGMA temp_store=MEMORY")
         if "--once" in sys.argv:
-            refresh("--full" in sys.argv)
+            refresh(live, "--full" in sys.argv)
             return
         while True:
             started = time.monotonic()
             try:
-                refresh()
+                refresh(live)
                 (STATE / "heartbeat").touch(mode=0o600)
             except Exception as exc:
                 print("Refresh paused:", type(exc).__name__, str(exc)[:180], flush=True)

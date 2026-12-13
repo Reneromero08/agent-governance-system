@@ -59,6 +59,28 @@ class LiveTests(unittest.TestCase):
         self.assertFalse(self.kinds())
         self.assertFalse(list(self.db.execute("SELECT * FROM signals WHERE path=?", (str(self.target),))))
 
+    def test_script_arriving_after_protocol_resolves_reference(self):
+        protocol = self.target.with_name("PROTOCOL.md")
+        script = self.target.with_name("run_trial.py")
+        self.data[protocol] = b"python3 run_trial.py\n"
+        first = {**self.old, protocol: (1, 1, 1, 1, 1)}
+        self.update(first)
+        self.data[script] = b"print('trial')\n"
+        live.index(self.db, ("ghi", {}, {**first, script: (1, 2, 2, 1, 0)}), first)
+        self.assertEqual(self.db.execute("SELECT dst FROM edges WHERE src=? AND kind='reproduces'",
+                                         (str(protocol),)).fetchone(), (str(script),))
+
+    def test_unedited_hash_pin_expires_when_target_changes(self):
+        sha = self.db.execute("SELECT sha FROM files WHERE path=?", (str(self.target),)).fetchone()[0]
+        self.db.execute("INSERT INTO pins VALUES(?,?,?)", (str(self.source), sha, "/input"))
+        self.update(self.old)
+        self.assertIn("hash_ref", self.kinds())
+        self.update(self.old)
+        self.assertIn("hash_ref", self.kinds())
+        self.data[self.target] = b"def walsh(): return 8\n"
+        self.update({**self.old, self.target: (1, 2, 1, 1, 1)})
+        self.assertNotIn("hash_ref", self.kinds())
+
     def test_draft_enters_changed_graph(self):
         new = Path("THOUGHT/LAB/CAT_CAS/demo/test_bridge.py")
         self.data[new] = b"def bridge(x): return x ^ 1\n"
@@ -70,6 +92,26 @@ class LiveTests(unittest.TestCase):
         with patch.object(live.graph, "regular", return_value=False):
             with self.assertRaisesRegex(ValueError, "Inventory changed"):
                 self.update({**self.old, self.target: (1, 1, 0, 1, 1)})
+
+    def test_failed_boundary_check_rolls_back_every_change(self):
+        self.db.commit()
+        generation = live.generation(self.db)
+        with patch.object(live, "boundary", side_effect=ValueError("unmounted")):
+            with self.assertRaisesRegex(ValueError, "unmounted"):
+                live.write_snapshot(self.db, ("def", {}, {self.source: self.old[self.source]}),
+                                    self.old, "", False)
+        self.assertEqual(live.generation(self.db), generation)
+        self.assertEqual(self.kinds(), {"imports", "calls"})
+        self.assertFalse(self.db.in_transaction)
+
+    def test_refresh_skips_unchanged_and_sees_new_head(self):
+        self.db.commit()
+        with patch.object(live, "boundary"), patch.object(live, "db_token", return_value=""), \
+             patch.object(live, "inventory", return_value=("abc", {}, self.old)) as inventory:
+            self.assertFalse(live.refresh(self.db))
+            inventory.return_value = ("def", {}, self.old)
+            self.assertTrue(live.refresh(self.db))
+            self.assertEqual(dict(self.db.execute("SELECT * FROM meta"))["head"], "def")
 
     def test_stale_search_hit_rejected(self):
         with patch.object(engines, "read_state", return_value={"semantic": {"slot": 0}}), \
@@ -86,3 +128,12 @@ class LiveTests(unittest.TestCase):
     def test_unknown_engine_rejected_before_lock(self):
         with self.assertRaises(ValueError):
             engines.refresh("../wrong")
+
+    def test_only_explicitly_preserved_index_can_defer(self):
+        result = SimpleNamespace(returncode=1, stdout=b"", stderr=b'{"status":"aborted_previous_preserved"}')
+        with patch.object(engines.subprocess, "run", return_value=result), \
+             patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_dir", return_value=False):
+            self.assertIsNone(engines.call_index({}))
+            result.stderr = b"engine error"
+            with self.assertRaises(RuntimeError):
+                engines.call_index({})

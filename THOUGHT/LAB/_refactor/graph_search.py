@@ -52,7 +52,18 @@ def call_index(pins):
             cmd.extend(["--ro-bind", str(BASE / "empty"), str(p)])
     cmd.extend(["/tools/codebase-memory-mcp", "cli", "--quiet", "index_repository",
                 "--repo-path", str(ROOT), "--name", "ags", "--mode", "fast"])
-    result = json.loads(subprocess.check_output(cmd, timeout=1800))
+    run = subprocess.run(cmd, capture_output=True, timeout=1800)
+    if run.returncode:
+        if (BASE / "cbm/db/ags.db").is_file():
+            for line in (run.stdout + b"\n" + run.stderr).splitlines():
+                try:
+                    notice = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(notice, dict) and notice.get("status") == "aborted_previous_preserved":
+                    return None
+        raise RuntimeError(f"Codebase Memory failed ({run.returncode}). Check the private index log.")
+    result = json.loads(run.stdout)
     if result.get("status") != "indexed":
         raise ValueError("Call index not published")
     return {k: result[k] for k in ("files_indexed", "nodes", "edges")}
@@ -213,6 +224,7 @@ def refresh(name):
     with (STATE / (name+".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         with closing(live_graph.graph.readonly(live_graph.DB)) as db:
+            db.execute("BEGIN")
             meta = dict(db.execute("SELECT * FROM meta"))
             files = dict(db.execute("SELECT path,sha FROM files"))
             pins = dict(db.execute("SELECT * FROM gitlinks"))
@@ -221,6 +233,10 @@ def refresh(name):
             return
         if name == "calls":
             summary = call_index(pins)
+            if summary is None:
+                record(name, dict(old, deferred=int(time.time())))
+                print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
+                return
         elif name == "semantic":
             summary = sem_run(dict(files=files, slot=old.get("slot")))
         elif name == "docs":
