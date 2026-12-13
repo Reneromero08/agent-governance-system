@@ -37,6 +37,14 @@ The rules changed how instruments are sought. A further test must
 isolate a change in how the rules themselves are learned, and the
 independent fourth family remains unused.
 
+In a separate [diagnostic branch](disagreeing_rules/REPORT.md) from
+the first reader, twelve rival formulas explained the archived edits.
+Choosing a trial by disagreement isolated the correct rule on 119 of
+128 first trials, versus 76 after a random trial. At the registered
+two-trial cutoff, discovery improved from 122 to 126 of 128, below
+the required ten-point gain. The controller still needs to learn
+when that additional diagnostic work is worth doing.
+
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
 > pass it on through `.holo` without a human supplying the next repair.
