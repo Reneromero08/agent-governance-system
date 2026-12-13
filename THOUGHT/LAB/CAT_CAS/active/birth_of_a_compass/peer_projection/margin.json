@@ -1,0 +1,230 @@
+{
+  "mixtures": [
+    {
+      "assignments": 48,
+      "digest": "f9b5b8a5c65ff388b780f74822026bac31fcbc6fcb5dc05d261b5dd5516199d8",
+      "f": 1,
+      "most_at_one_peer": 3,
+      "profiles": 6
+    },
+    {
+      "assignments": 903,
+      "digest": "8268677b605f08527579d8c293a19ef45ebb2fef606d692227ea80024608e731",
+      "f": 2,
+      "most_at_one_peer": 5,
+      "profiles": 21
+    },
+    {
+      "assignments": 22527,
+      "digest": "9a0287d2c1cb011cf9c3754f913ba2a392071a83dd57e1506cfffddfa40866f7",
+      "f": 3,
+      "most_at_one_peer": 7,
+      "profiles": 56
+    },
+    {
+      "assignments": 408392,
+      "digest": "b3da36425109850735cd52e76346f52dd5d38b44021f197598c714611865347b",
+      "f": 4,
+      "most_at_one_peer": 9,
+      "profiles": 115
+    }
+  ],
+  "probes": [
+    {
+      "f": 1,
+      "original": {
+        "insufficient": 0,
+        "new_only": 1,
+        "tested": 16,
+        "tight": 1
+      },
+      "price": 10,
+      "replay": {
+        "assignments": 66,
+        "digest": "1f559d28737ee387e80b2bfe564dae8e7a9e15276ba736700f17f17c7e1d6139",
+        "exhaustive": true,
+        "maximum": 8,
+        "minimum": 4
+      },
+      "revised": {
+        "insufficient": 0,
+        "new_only": 1,
+        "tested": 16,
+        "tight": 1
+      }
+    },
+    {
+      "f": 2,
+      "original": {
+        "insufficient": 1,
+        "new_only": 0,
+        "tested": 64,
+        "tight": 0
+      },
+      "plans": [
+        {
+          "f": 2,
+          "letters": [
+            4,
+            8
+          ],
+          "masks": [
+            [
+              6,
+              14,
+              10,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "owner": 2,
+          "peers": [
+            0,
+            1
+          ],
+          "stock": [
+            5,
+            5,
+            6
+          ]
+        },
+        {
+          "f": 2,
+          "letters": [
+            4,
+            8
+          ],
+          "masks": [
+            [
+              6,
+              14,
+              10,
+              2,
+              2
+            ],
+            [
+              14,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "owner": 2,
+          "peers": [
+            0,
+            1
+          ],
+          "stock": [
+            5,
+            5,
+            6
+          ]
+        }
+      ],
+      "price": 16,
+      "replay": {
+        "assignments": 822,
+        "digest": "ccb77039a878562d033668d3bff2b6efbb2190385a04c901c5f9badf8c430fad",
+        "exhaustive": true,
+        "maximum": 14,
+        "minimum": 6
+      },
+      "revised": {
+        "insufficient": 0,
+        "new_only": 2,
+        "tested": 64,
+        "tight": 1
+      },
+      "table": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          8,
+          3
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "original": {
+        "insufficient": 1,
+        "new_only": 7,
+        "tested": 256,
+        "tight": 0
+      },
+      "price": 22,
+      "replay": {
+        "assignments": 10764,
+        "digest": "37f5a988a97e34de023a4296e6cd71c67ed26ef79ce430215548451d2e255c71",
+        "exhaustive": true,
+        "maximum": 20,
+        "minimum": 8
+      },
+      "revised": {
+        "insufficient": 0,
+        "new_only": 4,
+        "tested": 256,
+        "tight": 1
+      }
+    },
+    {
+      "f": 4,
+      "original": {
+        "insufficient": 1,
+        "new_only": 9,
+        "tested": 1024,
+        "tight": 9
+      },
+      "price": 28,
+      "replay": {
+        "assignments": 144948,
+        "digest": "01dc552335a8337465261febedd621441ea7024f28a74877c402fc797c015068",
+        "exhaustive": true,
+        "maximum": 26,
+        "minimum": 10
+      },
+      "revised": {
+        "insufficient": 0,
+        "new_only": 8,
+        "tested": 1024,
+        "tight": 1
+      }
+    }
+  ],
+  "receipt": {
+    "packets": "f051a8b65ccb9fe5d4de4c537bd09766a50718227e5d90c6f91afe431508647e",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 4544,
+      "changed": 1348,
+      "ledger": "478ddbb0ae73850bda0909d1fa36d7e2355612999fb5c755f5fa5bb93d230291",
+      "loans": 12
+    }
+  },
+  "sources": {
+    "margin.py": "7d4f592306bab5d361270a2250d3b312bc95453c2ff80ee3926bb868c780b1d6",
+    "results.json": "5f02943cdec822427c77999dd0aaf11512f0a393199cb2361dc9e57b4cdaeb59"
+  }
+}

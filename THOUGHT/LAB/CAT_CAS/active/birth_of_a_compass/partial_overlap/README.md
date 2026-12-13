@@ -100,8 +100,11 @@ This result needs a common baseline at each coordinate, reliable
 calibration, distinct tuples and all single-coordinate witnesses.
 It covers panels containing the baseline tuple, and panels with
 only the single-coordinate witnesses. It leaves open the case of
-additional mixed tuples without the baseline. Planning time,
-calibration and actual questions in a run are outside the purchase.
+additional mixed tuples without the baseline. The [next study](../peer_projection/README.md)
+solves that case at zero or one fault, drops the common-reference
+assumption in its search and proves an all-budget rule for a family
+of reciprocal squares. Planning time, calibration and actual
+questions in a run are outside the purchase.
 
 ```sh
 python3 -B experiment.py --check
