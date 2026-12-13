@@ -1,0 +1,48 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "blind": [],
+    "boundary": [],
+    "countDistinct": [
+      "propext"
+    ],
+    "cutoff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "directMaximum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "distinctQuotes": [],
+    "minimumHidden": [
+      "propext"
+    ],
+    "minimumJoint": [
+      "propext"
+    ],
+    "mixture": [
+      "propext",
+      "Quot.sound"
+    ],
+    "opposite": [],
+    "rarerFirst": [
+      "propext",
+      "Quot.sound"
+    ],
+    "removeOne": [
+      "propext"
+    ],
+    "split": [],
+    "uniqueFirst": []
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Link.lean": "c7ffde156ae637d602fd6360b18577371a7b235f03520a463bb30e7cc9d702b0",
+    "boundary.json": "670f389934d4770b4d99f09d838d7fe316a09f0d8ef665aa7dab24424d6b671e",
+    "messages.json": "55d5b5d39109eadbc7f07ef9d5deca71dbb5089c41697c95ca8e505e35a5a3c3",
+    "proof_link.py": "babe5c97bd2ac6b94b09b90087f84a1cc3d920e40523e44e987cf7239a91c187"
+  },
+  "lock": "76aa0680f66f18e16f5a121c9da2830869d6adb09d6963ba72949e4f00abc67d",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

@@ -309,6 +309,15 @@ one-tick ticket until a link is supplied. On a known ring, exactly
 [26 messages](hidden_order/PROFILES.md) suffice to quote the optimal
 two-probe value across ticket prices.
 
+[Which link to test](missing_link/README.md) replaces the free link
+with a noisy paid question. With two neighboring hits the best
+three-purchase plan starts on the opposite side of the loop. Two
+answers can favor a useful phase while both directions remain equally
+likely. Across all records, changing questions after replies earns
+0.000240257 units beyond a list with optimal early stopping. Quoting
+the known and hidden order menus from one message requires
+[36 distinct messages](missing_link/METHOD.md).
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
