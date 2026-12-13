@@ -344,6 +344,15 @@ symmetry assumption. Independently trained readers translated all nine
 remaining names from two trusted matches in twelve device pairings.
 An explicit four-site example defeats every three-site summary tested.
 
+[What a phase reference makes knowable](repair_geometry/README.md)
+recovers every wiring law consistent with that example's small-set
+observations. Eleven independent biases form a cube. Forgetting each
+output's orientation leaves only their average visible. With an exact
+baseline, the learned four-site experiment recovered 98.48% of the
+available prediction gain on a balanced fault, against 45.27% for
+random settings. Learning the baseline from scratch in a second study
+cost 110.5 times a full diagnosis.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

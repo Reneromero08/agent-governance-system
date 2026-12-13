@@ -1,0 +1,532 @@
+{
+  "balanced": {
+    "5": {
+      "alarms": 16,
+      "available": "1945/14310912",
+      "gain": "10750361383/80032420593664",
+      "mean_bits": 270336.0,
+      "mean_informative": 2048.0,
+      "mean_laps": 2048.0,
+      "median_laps": 2048.0,
+      "n": 16,
+      "positive": 16,
+      "recovery": 0.98833646
+    },
+    "6": {
+      "alarms": 16,
+      "available": "1945/14310912",
+      "gain": "10750361383/80032420593664",
+      "mean_bits": 270336.0,
+      "mean_informative": 2048.0,
+      "mean_laps": 2048.0,
+      "median_laps": 2048.0,
+      "n": 16,
+      "positive": 16,
+      "recovery": 0.98833646
+    },
+    "7": {
+      "alarms": 16,
+      "available": "29/464640",
+      "gain": "7049657811/114332029419520",
+      "mean_bits": 270336.0,
+      "mean_informative": 2048.0,
+      "mean_laps": 2048.0,
+      "median_laps": 2048.0,
+      "n": 16,
+      "positive": 16,
+      "recovery": 0.987913048
+    }
+  },
+  "bound": {
+    "false": 504219456,
+    "missing_pairs": 633832846,
+    "missing_triple": 2290017,
+    "scale": 1000000000000,
+    "total": 1140342319
+  },
+  "calibration": 29872128,
+  "cases": {
+    "balanced": {
+      "2048": {
+        "alarms": 16,
+        "available": "283/2427744",
+        "gain": "2634268597/22866405883904",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.988276801
+      },
+      "256": {
+        "alarms": 16,
+        "available": "283/2427744",
+        "gain": "45230168051/434461711794176",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.893085722
+      },
+      "stopped": {
+        "alarms": 16,
+        "available": "283/2427744",
+        "gain": "117010076069/1303385135382528",
+        "mean_bits": 16368.0,
+        "mean_informative": 124.0,
+        "mean_laps": 124.0,
+        "median_laps": 128.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.770135161
+      }
+    },
+    "even": {
+      "2048": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "136606824653/1303385135382528",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.984332841
+      },
+      "256": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "58566354599/651692567691264",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.844010339
+      },
+      "stopped": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "16497868483/217230855897088",
+        "mean_bits": 16896.0,
+        "mean_informative": 128.0,
+        "mean_laps": 128.0,
+        "median_laps": 128.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.713261308
+      }
+    },
+    "healthy": {
+      "2048": {
+        "alarms": 1,
+        "available": "0",
+        "gain": "-18423113/40730785480704",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 0,
+        "recovery": null
+      },
+      "256": {
+        "alarms": 0,
+        "available": "0",
+        "gain": "0",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 0,
+        "recovery": null
+      },
+      "stopped": {
+        "alarms": 1,
+        "available": "0",
+        "gain": "-380008369/217230855897088",
+        "mean_bits": 257664.0,
+        "mean_informative": 1952.0,
+        "mean_laps": 1952.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 0,
+        "recovery": null
+      }
+    },
+    "local": {
+      "2048": {
+        "alarms": 15,
+        "available": "7/606936",
+        "gain": "1850690343/217230855897088",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 15,
+        "recovery": 0.738681298
+      },
+      "256": {
+        "alarms": 0,
+        "available": "7/606936",
+        "gain": "0",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 0,
+        "recovery": 0.0
+      },
+      "stopped": {
+        "alarms": 15,
+        "available": "7/606936",
+        "gain": "4119533471/651692567691264",
+        "mean_bits": 180576.0,
+        "mean_informative": 1368.0,
+        "mean_laps": 1368.0,
+        "median_laps": 1312.0,
+        "n": 16,
+        "positive": 14,
+        "recovery": 0.548087788
+      }
+    },
+    "mild": {
+      "2048": {
+        "alarms": 16,
+        "available": "47/1765632",
+        "gain": "30682561277/1303385135382528",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.884343891
+      },
+      "256": {
+        "alarms": 2,
+        "available": "47/1765632",
+        "gain": "1138561/1234266226688",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 2,
+        "recovery": 0.034653714
+      },
+      "stopped": {
+        "alarms": 16,
+        "available": "47/1765632",
+        "gain": "19995694357/1303385135382528",
+        "mean_bits": 60984.0,
+        "mean_informative": 462.0,
+        "mean_laps": 462.0,
+        "median_laps": 432.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.576323143
+      }
+    },
+    "odd": {
+      "2048": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "68317194331/651692567691264",
+        "mean_bits": 270336.0,
+        "mean_informative": 2048.0,
+        "mean_laps": 2048.0,
+        "median_laps": 2048.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.984531456
+      },
+      "256": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "39247246613/434461711794176",
+        "mean_bits": 33792.0,
+        "mean_informative": 256.0,
+        "mean_laps": 256.0,
+        "median_laps": 256.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.848398764
+      },
+      "stopped": {
+        "alarms": 16,
+        "available": "47/441408",
+        "gain": "12032729915/162923141922816",
+        "mean_bits": 15840.0,
+        "mean_informative": 120.0,
+        "mean_laps": 120.0,
+        "median_laps": 128.0,
+        "n": 16,
+        "positive": 16,
+        "recovery": 0.693623397
+      }
+    }
+  },
+  "charts": [
+    {
+      "accepted": 36838,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 32,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36848,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 33,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36503,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 34,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36492,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 35,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36750,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 36,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36749,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 37,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36584,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 38,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36746,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 39,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36867,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 40,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36617,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 41,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36728,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 42,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36721,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 43,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36631,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 44,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36620,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 45,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36569,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 46,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    },
+    {
+      "accepted": 36624,
+      "correct_unseen_triples": 164,
+      "cost": 29872128,
+      "panel": 47,
+      "refused": null,
+      "wrong_prior": 0,
+      "wrong_support": 0
+    }
+  ],
+  "hashes": {
+    "score_support.py": "bc2300c3427ab1a131ddc7231b1d980a9f3d0fbecbd45d0f87bd37ab588182a4",
+    "support_lock.json": "c3bdd03456769b1a48eda0032ffc45dfb13b9ec16e89538cba861f2e041b3c57"
+  },
+  "shared_six": 31494144,
+  "single": 30142464,
+  "standard": {
+    "choices": [
+      {
+        "mask": 259,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 268,
+        "possible": 11,
+        "survivors": 352,
+        "wins": false
+      },
+      {
+        "mask": 304,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 448,
+        "possible": 11,
+        "survivors": 352,
+        "wins": false
+      },
+      {
+        "mask": 515,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 524,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 560,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 704,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 1027,
+        "possible": 11,
+        "survivors": 352,
+        "wins": false
+      },
+      {
+        "mask": 1036,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 1072,
+        "possible": 11,
+        "survivors": 352,
+        "wins": false
+      },
+      {
+        "mask": 1216,
+        "possible": 22,
+        "survivors": 176,
+        "wins": true
+      },
+      {
+        "mask": 1792,
+        "possible": 11,
+        "survivors": 352,
+        "wins": false
+      }
+    ],
+    "paired": 352,
+    "swaps": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "winning": 8
+  }
+}

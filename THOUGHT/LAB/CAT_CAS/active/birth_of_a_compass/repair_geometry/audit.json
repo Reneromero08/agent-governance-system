@@ -1,0 +1,40 @@
+{
+  "actions": 1254,
+  "anchors": {
+    "anchors": 22,
+    "maps": 176,
+    "pairs": 352
+  },
+  "block_tests": 16722,
+  "checkpoints": 1440,
+  "hashes": {
+    "audit_repair.py": "9dcce9c901cb5ae480b35daddbf7905b6ab0c6071ffbc08eb65dc617d7a189b9",
+    "calibrated.json": "6e17e13eb5f08d7a0ae3ed9c71cff0700c1a04f2a0334634fbee237e1c77651b"
+  },
+  "imports": {
+    "blind_maps": [
+      "collections",
+      "itertools",
+      "numpy"
+    ],
+    "learner_repair": [
+      "blind_maps",
+      "math",
+      "numpy"
+    ],
+    "support_repair": [
+      "blind_maps",
+      "collections",
+      "fractions",
+      "itertools",
+      "learner_repair",
+      "numpy"
+    ]
+  },
+  "trials": 983040,
+  "useful": [
+    48,
+    48,
+    16
+  ]
+}

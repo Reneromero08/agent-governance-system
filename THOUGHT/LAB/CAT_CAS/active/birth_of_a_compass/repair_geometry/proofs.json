@@ -1,0 +1,51 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "commutes": [
+      "propext"
+    ],
+    "cost": [],
+    "coverage": [],
+    "erased": [
+      "propext"
+    ],
+    "everyEdge": [
+      "propext"
+    ],
+    "firstStop": [
+      "propext",
+      "Quot.sound"
+    ],
+    "interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "isolating": [
+      "propext"
+    ],
+    "missBounds": [],
+    "parameterCount": [],
+    "propagation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sensorBounds": [],
+    "singleRecovery": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sumOnly": [
+      "propext"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Repair.lean": "a7f891e5abfd526144dccef19dcc33cabd8c70247be73f18b44e4b6ab6a05446",
+    "audit.json": "3965489afc47640c5df608792f89245a41a75964f2bd5149659c5ac436f0c554",
+    "calibrated.json": "6e17e13eb5f08d7a0ae3ed9c71cff0700c1a04f2a0334634fbee237e1c77651b",
+    "geometry.json": "4870921fbc7082c7f082c2d459d3a48044077ac537b74511256a246b7da99573",
+    "proof_repair.py": "aeb42d550659f4dec6128bfb3f0692cd59ecfe42705a75998782eb50ea67a8cf"
+  },
+  "lock": "e3c7652cc6d9770a4d2b98288c9ffa888d6596e292e8aca11d39eeca177a467a",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
