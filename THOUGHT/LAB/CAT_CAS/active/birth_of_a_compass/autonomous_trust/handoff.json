@@ -1,0 +1,64 @@
+{
+  "coordinate_bytes": 168,
+  "extra_sensor_trials": 0,
+  "hashes": {
+    "memory_trust.py": "2bb13794b0f4a97828aa361332f4a625d6105547a4ff71fa5f88bf8c609b5560",
+    "observable.json": "d52b0bcd61d0b330944786ef2c18f96bd19bba5c0b421bde555acd2e1978d4ac",
+    "trust.holo": "7983d023c4234d63025465345a72c3ae1443b76ffeaf85274511fd1f742c5dc2"
+  },
+  "interior": {
+    "changed_over_1e_12": 44640,
+    "cuts": [
+      16,
+      48,
+      80
+    ],
+    "digest_chain": "7b7a48d5bc559bb6214d069524e4f72e4b258b393182968e7817868472596095",
+    "full_minus_control_log_bits": 0.019537402276,
+    "handoffs": 2976,
+    "later_priors": 44640,
+    "max_bytes": 2824,
+    "mean_absolute_gap": 0.072308347214,
+    "min_bytes": 2800,
+    "priors_checked": 47616,
+    "steps": 16
+  },
+  "scope": "Retrospective continuation of the receiver state on recorded evidence",
+  "switches": {
+    "changed_over_1e_12": 61504,
+    "cuts": [
+      32,
+      64
+    ],
+    "digest_chain": "3ad988fa167f9bef98590a50b634b91003f5097c4cea822b2e3c2a277dcc64d0",
+    "full_minus_control_log_bits": 0.036505215627,
+    "handoffs": 1984,
+    "later_priors": 61504,
+    "max_bytes": 2827,
+    "mean_absolute_gap": 0.062112446617,
+    "min_bytes": 2799,
+    "priors_checked": 63488,
+    "steps": 32
+  },
+  "validator": "925c95b8e273ea39193f5306481850bc9346f3f66943d7ecd8fc9b1406af6fd0",
+  "witness": [
+    {
+      "after_three": "2261/3840",
+      "history": [
+        "1",
+        "1"
+      ],
+      "mean": "1/2",
+      "second": "41/120"
+    },
+    {
+      "after_three": "919564469/1579008000",
+      "history": [
+        "3",
+        "33/95"
+      ],
+      "mean": "1/2",
+      "second": "16531499/49344000"
+    }
+  ]
+}

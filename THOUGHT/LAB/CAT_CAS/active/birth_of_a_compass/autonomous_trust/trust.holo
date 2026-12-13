@@ -1,0 +1,89 @@
+{
+  "carrier": {
+    "carrier_type": "catalytic_tape",
+    "substrate_status": "software_reference"
+  },
+  "claim_level": "software_reference",
+  "evolution": {
+    "input": "R = class to word likelihood ratio",
+    "operator_id": "weighted_likelihood_then_uniform_share_v1",
+    "path_history": [
+      {
+        "index": 0,
+        "operator": "weighted_likelihood_then_uniform_share_v1",
+        "post_digest": "967a6c09acaa68a706d11cdfbc9c357bcf353a30d6df7daf49233338c3e31cbe",
+        "pre_digest": "1c3cbc50b83443cf64edf6da96192e7cf3ff76b1ccd39bab6861010a68813435",
+        "repetitions": 32,
+        "step_digest": "bdcbbb7612cbee7c47e34d3c9b5703b206b2b60d32dbb8caf9780f93654620d2"
+      }
+    ],
+    "rule": "v_i = w_i (1-a_i+a_i R), next_i = (31 v_i / sum(v) + 1/21)/32"
+  },
+  "geometry": {
+    "constraint_set": [
+      "nonnegative",
+      "mass one to within 1e-12"
+    ],
+    "coordinates": [
+      0.006847532358862825,
+      0.007404683495412511,
+      0.008012801276154145,
+      0.008686348432516242,
+      0.009443925781740449,
+      0.010312102460446565,
+      0.011334188102636759,
+      0.012587914385522458,
+      0.01421649090381948,
+      0.0164752514400738,
+      0.01978860236351037,
+      0.02479728586309124,
+      0.03235500266078236,
+      0.04341297560648708,
+      0.05872593857900275,
+      0.07834519110491578,
+      0.10095515053153167,
+      0.12326382770801207,
+      0.13983849889587174,
+      0.14388367091743923,
+      0.1293126171321705
+    ],
+    "encoding": "binary64 little endian",
+    "geometry_basis": "link mixture a=i/20 in index order for i=0..20",
+    "neutral_reference": "all weights 1/21",
+    "relation_graph": "all coordinates share a normalizer and uniform redistribution"
+  },
+  "integrity_profile": "HOLO_RUNTIME_INTEGRITY_V1",
+  "invariant_family": {
+    "controls": [
+      "same mean with minimum spread",
+      "tampered coordinates"
+    ],
+    "relations": [
+      "simplex",
+      "next predictive weight under continuation"
+    ]
+  },
+  "lifecycle_state": "restored",
+  "materialization_mode": "hybrid",
+  "object_digest": "0ee81ec08a9773b9806b9d59711ea01344ef3ca3537f765eed5e13a118d05c7b",
+  "projection": {
+    "boundary_crossed": false,
+    "collapse_boundary": "before the next event",
+    "operator": "sum_i a_i w_i",
+    "use": "prior mixture for one forecast only"
+  },
+  "restoration": {
+    "borrowed_region": [
+      0,
+      168
+    ],
+    "closure_law": "XOR involution",
+    "evidence_level": "software_path_roundtrip",
+    "post_hash": "9fb06c1c5f30fab491504fb4b76127b447cd22fb427fa178162d1c597713aecf",
+    "pre_hash": "9fb06c1c5f30fab491504fb4b76127b447cd22fb427fa178162d1c597713aecf",
+    "restored": true,
+    "substrate_type": "catalytic_tape"
+  },
+  "schema_family": "CAT_CAS_HOLO_GEOMETRY",
+  "schema_version": "1.4.0"
+}
