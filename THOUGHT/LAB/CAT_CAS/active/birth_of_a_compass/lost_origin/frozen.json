@@ -1,0 +1,19 @@
+{
+  "hashes": {
+    "../blind_landing/SHA256SUMS": "9e14994358826b906645bf1f125dcceea11f66af16bfbb767e2a4fe8e83939b6",
+    "../blind_landing/proofs.json": "95a944f823a30f1757f53b37b1cef73fe625c927708fdbcb33229ebcf242878b",
+    "../blind_landing/stopping.json": "e8b69bd79d5ac68df525360d8530cb800978e4f721fd13288411cb230f7bd301",
+    "PROTOCOL.md": "93bd663db79aac7bd0f1b8e2056920394737679bd51b03da5bcfe95287ddbdfe",
+    "choices.jsonl": "951e0e947d9663e93c90a233bb84ca2daa8ef289743ac3c5311bc57f40070de9",
+    "design.json": "3f51b094a1d8abe84824409c1b94d1c6963db7909eaffc4a31b5ac9cd97ee322",
+    "four_bits.py": "05dbc694a9984b09db06e098b70fddce24db6b097a840d888edab838d2d24b91",
+    "freeze_origin.py": "967a0a1f2d83a64802b6a18fd958f6a36027ae43636158884686f24c68c2876c",
+    "lap_law.py": "a2779626c0d521a8dab7a26457bff02f79a2614f4086ef4446a7472a010cf89e",
+    "minimum.json": "47ed3ae1a8d783bc6dcb95d8d793750b3b1bc56dcd048753c6fee86addb3bf42",
+    "observer_origin.py": "4c1688fbc7b33b3abb95b4b322113d7841c96b82e33d6d79f32bb9444a4b6f57",
+    "origin_source.py": "dd288e11ae1abf735436a321d8c94c90124de6bd0bbec4f356cd81a204d440c7",
+    "trials_origin.py": "1a08774182586bcdf3e39981028ddda5bd549f104fa51c5f8a1045830d376986"
+  },
+  "parent_pins": 608,
+  "paths": 352
+}
