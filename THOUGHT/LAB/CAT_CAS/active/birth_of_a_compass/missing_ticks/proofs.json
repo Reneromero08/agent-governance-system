@@ -1,0 +1,64 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "aliasEvery": [
+      "propext",
+      "Quot.sound"
+    ],
+    "aliasPrimitive": [],
+    "cannotDate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "caseOne": [
+      "propext",
+      "Quot.sound"
+    ],
+    "differentIntervention": [],
+    "hitHigh": [
+      "propext",
+      "Quot.sound"
+    ],
+    "hitLow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "likelihoodStep": [
+      "propext"
+    ],
+    "merged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "neighborMiss": [
+      "propext",
+      "Quot.sound"
+    ],
+    "onePercent": [
+      "propext"
+    ],
+    "overhang": [],
+    "periodA": [
+      "propext",
+      "Quot.sound"
+    ],
+    "permute": [],
+    "price": [
+      "propext",
+      "Quot.sound"
+    ],
+    "rejection": [],
+    "sound": [
+      "propext"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Ticks.lean": "10c9281aed9ee3f5d1db67d2a257c75ce1bc4d7f2f88465fe5b18511d9726883",
+    "audit.json": "f391a3aca02f7e50cc97a1a4df4ec743e813b883e9b84d0be34ebe0bf5dbd725",
+    "laws.json": "d945d7f1d1771f3c83c08a89b514ee3c24ce154ee9cae3f065bbb5c1a87b364a",
+    "proof_ticks.py": "245575665418b34028a37c3945882b1ee23059573de0bb56baf4c98050e673d6"
+  },
+  "lock": "cc07cddec59221aa1bc5381ad15967c35a59ff1c16dedfc04489b7f1685c9a14",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

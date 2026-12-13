@@ -1,0 +1,53 @@
+{
+  "alias": {
+    "denominator": 8978,
+    "high": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        2,
+        4,
+        6,
+        13,
+        15,
+        17,
+        19
+      ]
+    ],
+    "single_numerators": [
+      1618,
+      246
+    ],
+    "uniform_traces": 11
+  },
+  "digest": "d45bb8eaf5adf15791ab9db00351e5a9feb113a6179cf59f5f29326f196db94e",
+  "hashes": {
+    "../hidden_phase/SHA256SUMS": "8f24d8cb01e0cf5a81bbe2e72995961b31c536137d652499f718f9e6cdb0812d",
+    "../hidden_phase/comparison.json": "f7bd75adaa53af34342b102e17d94803609ed68178f8fec3edc58058aabbe6c7",
+    "../hidden_phase/observations.jsonl": "671fa034895dd8b842e109979d684222ee4437aa0ecc040d4a9ce29091cf4e02",
+    "../hidden_phase/proofs.json": "1657f6c1ddd2660d357f9ba380269aeea734abec6465c4814e71296059cd2f47",
+    "PROTOCOL.md": "b2cf9fee89bf1422177e5e7455c6e14708dfb255dcf3c19f162f042526ae4d99",
+    "elapsed.py": "c242999d76674d10a6521307c09b14315c110fffcbb839a6128c415abc85dd66",
+    "filter_ticks.py": "1e0957e48aa1d15ce7e05f0edfb6e795f9fde6abefda18c2760756b4675c8feb",
+    "gap_laws.py": "82c50d02fda4987b78aae13a45a25a0b3f55bdb0e2307d7f2dbbe8eb48a5370b"
+  },
+  "modulus": 65537,
+  "rates": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "recovered": 1440
+}

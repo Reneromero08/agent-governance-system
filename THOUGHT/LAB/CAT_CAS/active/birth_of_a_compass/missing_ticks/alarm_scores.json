@@ -1,0 +1,989 @@
+{
+  "hashes": {
+    "../hidden_phase/SHA256SUMS": "8f24d8cb01e0cf5a81bbe2e72995961b31c536137d652499f718f9e6cdb0812d",
+    "../hidden_phase/comparison.json": "f7bd75adaa53af34342b102e17d94803609ed68178f8fec3edc58058aabbe6c7",
+    "../hidden_phase/observations.jsonl": "671fa034895dd8b842e109979d684222ee4437aa0ecc040d4a9ce29091cf4e02",
+    "../hidden_phase/proofs.json": "1657f6c1ddd2660d357f9ba380269aeea734abec6465c4814e71296059cd2f47",
+    "ALARM.md": "49b5833aaadd523bc701479df5ff43ea44a9f8403b88586d60ac95b9318c61e7",
+    "PROTOCOL.md": "b2cf9fee89bf1422177e5e7455c6e14708dfb255dcf3c19f162f042526ae4d99",
+    "alarm_ticks.py": "2b8e1bab403610e6d0f44566b7a62d43dd6cd11299ba0ecd9b135860533dfaf9",
+    "alarms.jsonl": "83703b8461c8c568325221b0dba605d96f772ad5978981405b0c4d70037cc6d0",
+    "elapsed.py": "c242999d76674d10a6521307c09b14315c110fffcbb839a6128c415abc85dd66",
+    "filter_ticks.py": "1e0957e48aa1d15ce7e05f0edfb6e795f9fde6abefda18c2760756b4675c8feb",
+    "scores.json": "630abf3b6c248ebc4aef1ace16f444d64c42933f280d3792ef00519f05909b37"
+  },
+  "horizons": [
+    96,
+    192,
+    384
+  ],
+  "passed": true,
+  "results": {
+    "all": {
+      "dense": {
+        "broad": [
+          {
+            "after": 2,
+            "before": 0,
+            "median": 92.5,
+            "missed": 238,
+            "n": 240,
+            "total": 2
+          },
+          {
+            "after": 59,
+            "before": 0,
+            "median": 151,
+            "missed": 181,
+            "n": 240,
+            "total": 59
+          },
+          {
+            "after": 193,
+            "before": 0,
+            "median": 222,
+            "missed": 47,
+            "n": 240,
+            "total": 193
+          }
+        ],
+        "informed": [
+          {
+            "after": 86,
+            "before": 0,
+            "median": 63.0,
+            "missed": 154,
+            "n": 240,
+            "total": 86
+          },
+          {
+            "after": 183,
+            "before": 0,
+            "median": 96,
+            "missed": 57,
+            "n": 240,
+            "total": 183
+          },
+          {
+            "after": 209,
+            "before": 0,
+            "median": 103,
+            "missed": 31,
+            "n": 240,
+            "total": 209
+          }
+        ],
+        "posterior": [
+          {
+            "after": 235,
+            "before": 5,
+            "median": 5,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 235,
+            "before": 5,
+            "median": 5,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 235,
+            "before": 5,
+            "median": 5,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          }
+        ]
+      },
+      "regular": {
+        "broad": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          }
+        ],
+        "informed": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 240,
+            "n": 240,
+            "total": 0
+          }
+        ],
+        "posterior": [
+          {
+            "after": 0,
+            "before": 51,
+            "median": null,
+            "missed": 189,
+            "n": 240,
+            "total": 51
+          },
+          {
+            "after": 0,
+            "before": 55,
+            "median": null,
+            "missed": 185,
+            "n": 240,
+            "total": 55
+          },
+          {
+            "after": 0,
+            "before": 56,
+            "median": null,
+            "missed": 184,
+            "n": 240,
+            "total": 56
+          }
+        ]
+      },
+      "single": {
+        "broad": [
+          {
+            "after": 134,
+            "before": 0,
+            "median": 40.5,
+            "missed": 106,
+            "n": 240,
+            "total": 134
+          },
+          {
+            "after": 181,
+            "before": 0,
+            "median": 46,
+            "missed": 59,
+            "n": 240,
+            "total": 181
+          },
+          {
+            "after": 182,
+            "before": 0,
+            "median": 46.0,
+            "missed": 58,
+            "n": 240,
+            "total": 182
+          }
+        ],
+        "informed": [
+          {
+            "after": 163,
+            "before": 0,
+            "median": 18,
+            "missed": 77,
+            "n": 240,
+            "total": 163
+          },
+          {
+            "after": 186,
+            "before": 0,
+            "median": 19.5,
+            "missed": 54,
+            "n": 240,
+            "total": 186
+          },
+          {
+            "after": 186,
+            "before": 0,
+            "median": 19.5,
+            "missed": 54,
+            "n": 240,
+            "total": 186
+          }
+        ],
+        "posterior": [
+          {
+            "after": 205,
+            "before": 35,
+            "median": 6,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 205,
+            "before": 35,
+            "median": 6,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 205,
+            "before": 35,
+            "median": 6,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          }
+        ]
+      },
+      "sparse": {
+        "broad": [
+          {
+            "after": 62,
+            "before": 0,
+            "median": 72.0,
+            "missed": 178,
+            "n": 240,
+            "total": 62
+          },
+          {
+            "after": 199,
+            "before": 0,
+            "median": 99,
+            "missed": 41,
+            "n": 240,
+            "total": 199
+          },
+          {
+            "after": 216,
+            "before": 0,
+            "median": 102.0,
+            "missed": 24,
+            "n": 240,
+            "total": 216
+          }
+        ],
+        "informed": [
+          {
+            "after": 173,
+            "before": 0,
+            "median": 48,
+            "missed": 67,
+            "n": 240,
+            "total": 173
+          },
+          {
+            "after": 219,
+            "before": 0,
+            "median": 55,
+            "missed": 21,
+            "n": 240,
+            "total": 219
+          },
+          {
+            "after": 219,
+            "before": 0,
+            "median": 55,
+            "missed": 21,
+            "n": 240,
+            "total": 219
+          }
+        ],
+        "posterior": [
+          {
+            "after": 221,
+            "before": 19,
+            "median": 4,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 221,
+            "before": 19,
+            "median": 4,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          },
+          {
+            "after": 221,
+            "before": 19,
+            "median": 4,
+            "missed": 0,
+            "n": 240,
+            "total": 240
+          }
+        ]
+      }
+    },
+    "exact": {
+      "dense": {
+        "broad": [
+          {
+            "after": 2,
+            "before": 0,
+            "median": 92.5,
+            "missed": 165,
+            "n": 167,
+            "total": 2
+          },
+          {
+            "after": 54,
+            "before": 0,
+            "median": 150.0,
+            "missed": 113,
+            "n": 167,
+            "total": 54
+          },
+          {
+            "after": 161,
+            "before": 0,
+            "median": 215,
+            "missed": 6,
+            "n": 167,
+            "total": 161
+          }
+        ],
+        "informed": [
+          {
+            "after": 79,
+            "before": 0,
+            "median": 62,
+            "missed": 88,
+            "n": 167,
+            "total": 79
+          },
+          {
+            "after": 158,
+            "before": 0,
+            "median": 91.0,
+            "missed": 9,
+            "n": 167,
+            "total": 158
+          },
+          {
+            "after": 167,
+            "before": 0,
+            "median": 94,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ],
+        "posterior": [
+          {
+            "after": 165,
+            "before": 2,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 165,
+            "before": 2,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 165,
+            "before": 2,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ]
+      },
+      "regular": {
+        "broad": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          }
+        ],
+        "informed": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 167,
+            "n": 167,
+            "total": 0
+          }
+        ],
+        "posterior": [
+          {
+            "after": 0,
+            "before": 18,
+            "median": null,
+            "missed": 149,
+            "n": 167,
+            "total": 18
+          },
+          {
+            "after": 0,
+            "before": 20,
+            "median": null,
+            "missed": 147,
+            "n": 167,
+            "total": 20
+          },
+          {
+            "after": 0,
+            "before": 20,
+            "median": null,
+            "missed": 147,
+            "n": 167,
+            "total": 20
+          }
+        ]
+      },
+      "single": {
+        "broad": [
+          {
+            "after": 123,
+            "before": 0,
+            "median": 40,
+            "missed": 44,
+            "n": 167,
+            "total": 123
+          },
+          {
+            "after": 150,
+            "before": 0,
+            "median": 44.0,
+            "missed": 17,
+            "n": 167,
+            "total": 150
+          },
+          {
+            "after": 150,
+            "before": 0,
+            "median": 44.0,
+            "missed": 17,
+            "n": 167,
+            "total": 150
+          }
+        ],
+        "informed": [
+          {
+            "after": 141,
+            "before": 0,
+            "median": 17,
+            "missed": 26,
+            "n": 167,
+            "total": 141
+          },
+          {
+            "after": 152,
+            "before": 0,
+            "median": 18.0,
+            "missed": 15,
+            "n": 167,
+            "total": 152
+          },
+          {
+            "after": 152,
+            "before": 0,
+            "median": 18.0,
+            "missed": 15,
+            "n": 167,
+            "total": 152
+          }
+        ],
+        "posterior": [
+          {
+            "after": 152,
+            "before": 15,
+            "median": 6.0,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 152,
+            "before": 15,
+            "median": 6.0,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 152,
+            "before": 15,
+            "median": 6.0,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ]
+      },
+      "sparse": {
+        "broad": [
+          {
+            "after": 59,
+            "before": 0,
+            "median": 72,
+            "missed": 108,
+            "n": 167,
+            "total": 59
+          },
+          {
+            "after": 163,
+            "before": 0,
+            "median": 95,
+            "missed": 4,
+            "n": 167,
+            "total": 163
+          },
+          {
+            "after": 167,
+            "before": 0,
+            "median": 95,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ],
+        "informed": [
+          {
+            "after": 152,
+            "before": 0,
+            "median": 45.0,
+            "missed": 15,
+            "n": 167,
+            "total": 152
+          },
+          {
+            "after": 167,
+            "before": 0,
+            "median": 49,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 167,
+            "before": 0,
+            "median": 49,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ],
+        "posterior": [
+          {
+            "after": 159,
+            "before": 8,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 159,
+            "before": 8,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          },
+          {
+            "after": 159,
+            "before": 8,
+            "median": 4,
+            "missed": 0,
+            "n": 167,
+            "total": 167
+          }
+        ]
+      }
+    },
+    "imperfect": {
+      "dense": {
+        "broad": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          },
+          {
+            "after": 5,
+            "before": 0,
+            "median": 165,
+            "missed": 68,
+            "n": 73,
+            "total": 5
+          },
+          {
+            "after": 32,
+            "before": 0,
+            "median": 274.5,
+            "missed": 41,
+            "n": 73,
+            "total": 32
+          }
+        ],
+        "informed": [
+          {
+            "after": 7,
+            "before": 0,
+            "median": 90,
+            "missed": 66,
+            "n": 73,
+            "total": 7
+          },
+          {
+            "after": 25,
+            "before": 0,
+            "median": 129,
+            "missed": 48,
+            "n": 73,
+            "total": 25
+          },
+          {
+            "after": 42,
+            "before": 0,
+            "median": 164.5,
+            "missed": 31,
+            "n": 73,
+            "total": 42
+          }
+        ],
+        "posterior": [
+          {
+            "after": 70,
+            "before": 3,
+            "median": 5.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 70,
+            "before": 3,
+            "median": 5.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 70,
+            "before": 3,
+            "median": 5.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          }
+        ]
+      },
+      "regular": {
+        "broad": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          }
+        ],
+        "informed": [
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          },
+          {
+            "after": 0,
+            "before": 0,
+            "median": null,
+            "missed": 73,
+            "n": 73,
+            "total": 0
+          }
+        ],
+        "posterior": [
+          {
+            "after": 0,
+            "before": 33,
+            "median": null,
+            "missed": 40,
+            "n": 73,
+            "total": 33
+          },
+          {
+            "after": 0,
+            "before": 35,
+            "median": null,
+            "missed": 38,
+            "n": 73,
+            "total": 35
+          },
+          {
+            "after": 0,
+            "before": 36,
+            "median": null,
+            "missed": 37,
+            "n": 73,
+            "total": 36
+          }
+        ]
+      },
+      "single": {
+        "broad": [
+          {
+            "after": 11,
+            "before": 0,
+            "median": 42,
+            "missed": 62,
+            "n": 73,
+            "total": 11
+          },
+          {
+            "after": 31,
+            "before": 0,
+            "median": 59,
+            "missed": 42,
+            "n": 73,
+            "total": 31
+          },
+          {
+            "after": 32,
+            "before": 0,
+            "median": 61.0,
+            "missed": 41,
+            "n": 73,
+            "total": 32
+          }
+        ],
+        "informed": [
+          {
+            "after": 22,
+            "before": 0,
+            "median": 28.5,
+            "missed": 51,
+            "n": 73,
+            "total": 22
+          },
+          {
+            "after": 34,
+            "before": 0,
+            "median": 38.5,
+            "missed": 39,
+            "n": 73,
+            "total": 34
+          },
+          {
+            "after": 34,
+            "before": 0,
+            "median": 38.5,
+            "missed": 39,
+            "n": 73,
+            "total": 34
+          }
+        ],
+        "posterior": [
+          {
+            "after": 53,
+            "before": 20,
+            "median": 5,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 53,
+            "before": 20,
+            "median": 5,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 53,
+            "before": 20,
+            "median": 5,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          }
+        ]
+      },
+      "sparse": {
+        "broad": [
+          {
+            "after": 3,
+            "before": 0,
+            "median": 67,
+            "missed": 70,
+            "n": 73,
+            "total": 3
+          },
+          {
+            "after": 36,
+            "before": 0,
+            "median": 128.5,
+            "missed": 37,
+            "n": 73,
+            "total": 36
+          },
+          {
+            "after": 49,
+            "before": 0,
+            "median": 139,
+            "missed": 24,
+            "n": 73,
+            "total": 49
+          }
+        ],
+        "informed": [
+          {
+            "after": 21,
+            "before": 0,
+            "median": 71,
+            "missed": 52,
+            "n": 73,
+            "total": 21
+          },
+          {
+            "after": 52,
+            "before": 0,
+            "median": 86.0,
+            "missed": 21,
+            "n": 73,
+            "total": 52
+          },
+          {
+            "after": 52,
+            "before": 0,
+            "median": 86.0,
+            "missed": 21,
+            "n": 73,
+            "total": 52
+          }
+        ],
+        "posterior": [
+          {
+            "after": 62,
+            "before": 11,
+            "median": 4.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 62,
+            "before": 11,
+            "median": 4.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          },
+          {
+            "after": 62,
+            "before": 11,
+            "median": 4.0,
+            "missed": 0,
+            "n": 73,
+            "total": 73
+          }
+        ]
+      }
+    }
+  }
+}

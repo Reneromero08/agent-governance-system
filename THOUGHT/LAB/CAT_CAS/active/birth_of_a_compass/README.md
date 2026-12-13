@@ -284,6 +284,13 @@ reader recovered 227 of 240 periods and made 153 correct moves in
 left all 177 unresolved. In these cycles exact two-time laws identify
 the map, while the repeating pattern can require three-time laws.
 
+[Missing ticks](missing_ticks/README.md) hides elapsed intervals after
+the initial clock fit. With a 1/16 chance of skipping a tick, feedback
+settled 98 of 177 disputed moves correctly. Counting arrivals settled
+12. A missing tick can be impossible to date even after the current
+offset becomes clear. A separate test challenges all fixed periodic
+patterns up to length 40 before raising a timing alarm.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
