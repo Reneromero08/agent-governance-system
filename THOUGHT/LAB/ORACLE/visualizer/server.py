@@ -12,8 +12,7 @@ import sys
 from pathlib import Path
 
 # Shared lab path resolver (THOUGHT/LAB/_lib/env_paths.py)
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
-_LAB_ROOT = _REPO_ROOT / "THOUGHT" / "LAB"
+_LAB_ROOT = Path(__file__).resolve().parents[2]
 if str(_LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(_LAB_ROOT))
 from _lib import env_paths

@@ -33,13 +33,10 @@ except ImportError:
     verify_receipt_bytes = None
 
 
-def _find_repo_root(start: "Path | None" = None) -> Path:
-    """Walk upward to the repository root (the directory containing .git)."""
-    anchor = (start or Path(__file__)).resolve()
-    for p in (anchor, *anchor.parents):
-        if (p / ".git").exists():
-            return p
-    return Path(__file__).resolve().parents[5]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 
 def cmd_build(args) -> int:
@@ -1485,7 +1482,7 @@ def cmd_geometric_gate_test(args) -> int:
     """
     import sys
     sys.path.insert(0, str(Path(__file__).parent.parent))
-    sys.path.insert(0, str(_find_repo_root() / "CAPABILITY" / "PRIMITIVES"))
+    sys.path.insert(0, str(env_paths.repo_root() / "CAPABILITY" / "PRIMITIVES"))
 
     try:
         from geometric_reasoner import GeometricReasoner

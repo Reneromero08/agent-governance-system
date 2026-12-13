@@ -14,7 +14,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # --------------------------------------------------------------------------------
 
 # Reliable root determination
-REPO_ROOT = Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+REPO_ROOT = env_paths.repo_root()
 MANIFEST_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
 RUN_PY_PATH = REPO_ROOT / "CAPABILITY" / "SKILLS" / "agents" / "qwen-cli" / "run.py"
 
@@ -225,7 +230,7 @@ def main():
     print(f"\nSwarm Complete: {success_count} success, {fail_count} failed")
     
     # Write Report
-    report_path = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+    report_path = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 

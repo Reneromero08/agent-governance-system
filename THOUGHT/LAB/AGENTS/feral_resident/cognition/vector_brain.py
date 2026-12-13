@@ -23,16 +23,14 @@ from datetime import datetime, timezone
 from dataclasses import dataclass
 
 
-def _find_repo_root(start: Path) -> Path:
-    for p in start.resolve().parents:
-        if (p / ".git").exists():
-            return p
-    raise RuntimeError("Repository root (.git) not found")
-
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 # Add imports path
 FERAL_PATH = Path(__file__).parent.parent  # cognition/ -> FERAL_RESIDENT/
-REPO_ROOT = _find_repo_root(Path(__file__))
+REPO_ROOT = env_paths.repo_root()
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 
 if str(CAPABILITY_PATH) not in sys.path:

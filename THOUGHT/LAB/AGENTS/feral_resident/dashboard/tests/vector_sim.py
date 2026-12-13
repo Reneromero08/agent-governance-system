@@ -6,7 +6,12 @@ from pathlib import Path
 import random
 
 # Setup paths
-REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+_LAB_ROOT = Path(__file__).resolve().parents[4]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+REPO_ROOT = env_paths.repo_root()
 FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 

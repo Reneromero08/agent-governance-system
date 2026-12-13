@@ -1,4 +1,5 @@
 """Check all registered moves offline using the actual ledgers and tracked paths."""
+import ast
 import json
 from pathlib import Path
 import sqlite3
@@ -20,15 +21,42 @@ SCHEDULES = graph.CAT / "_lib/family10h_schedule_aliases.json"
 
 
 class RegisteredMoves(unittest.TestCase):
-    def test_cat_root_ignores_empty_lab_marker(self):
+    def test_agent_bootstraps_point_to_lab(self):
+        # Inspect the literals without importing agents that can start jobs.
+        lab = graph.ROOT / graph.LAB
+        paths = graph.git("ls-files", "-z", "--", str(graph.LAB / "AGENTS"),
+                          str(graph.LAB / "ORACLE")).decode().split("\0")
+        checked = set()
+        for name in paths:
+            path = graph.ROOT / name
+            if path.suffix != ".py" or {"_archive", "archive", "evidence"}.intersection(path.parts):
+                continue
+            source = path.read_bytes()
+            if b"_LAB_ROOT = Path(__file__).resolve().parents[" not in source:
+                continue
+            with self.subTest(path=name):
+                for node in ast.parse(source).body:
+                    if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "_LAB_ROOT":
+                        self.assertEqual(path.parents[ast.literal_eval(node.value.slice)], lab)
+                        checked.add(path.relative_to(lab).parts[0])
+                if "turbo_swarm" in path.parts:
+                    self.assertNotIn(b' / "TURBO_SWARM"', source)
+        self.assertEqual(checked, {"AGENTS", "ORACLE"})
+
+    def test_roots_ignore_empty_lab_marker(self):
         lab = graph.ROOT / graph.LAB
         self.assertEqual(cat_paths.repo_root(), graph.ROOT)
+        self.assertEqual(env_paths.repo_root(), graph.ROOT)
         self.assertEqual(cat_paths.eigen_buddy_rust(),
                          lab / "EIGEN_HOLO/eigen_buddy/core/rust_ffi/target/release")
         for marker in (graph.ROOT / ".git/HEAD", graph.ROOT / ".git"):
             with patch.object(Path, "is_file", lambda p: p == marker), \
                  patch.object(Path, "exists", lambda p: p in (lab / ".git", graph.ROOT / ".git")):
                 self.assertEqual(cat_paths.repo_root(), graph.ROOT)
+                self.assertEqual(env_paths.repo_root(), graph.ROOT)
+        with patch.object(Path, "is_file", return_value=False), \
+             patch.object(Path, "exists", return_value=True), self.assertRaises(RuntimeError):
+            env_paths.repo_root()
 
     def test_all_routes(self):
         # Only the ledgers need digests for query_path. Include actual tracked

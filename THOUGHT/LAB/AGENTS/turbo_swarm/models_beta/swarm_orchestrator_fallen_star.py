@@ -50,19 +50,16 @@ from tqdm import tqdm
 # Repo Root
 # --------------------------------------------------------------------------------
 
-def find_repo_root() -> Path:
-    # Try current file location
-    cur = Path(__file__).resolve()
-    for _ in range(8):
-        if (cur / ".git").exists() or (cur / "THOUGHT").exists():
-            return cur
-        cur = cur.parent
-    # Fallback
-    return Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+find_repo_root = env_paths.repo_root
 
 REPO_ROOT = find_repo_root()
 
-DEFAULT_INPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+DEFAULT_INPUT_REPORT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
 ALT_INPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_REPORT.json"
 DEFAULT_OUTPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "CLAW_REPORT.json"
 

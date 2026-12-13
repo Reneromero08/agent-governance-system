@@ -14,7 +14,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # Configuration & Paths
 # --------------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+REPO_ROOT = env_paths.repo_root()
 MANIFEST_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
 
 # 3-Tier Escalation Models
@@ -343,7 +348,7 @@ def main():
     print(f"⏱️  Total: {total_time:.1f}s  Avg: {total_time/len(tasks):.1f}s/file")
     print("="*60)
     
-    out = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+    out = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, indent=2))
     print(f"📋 {out}")

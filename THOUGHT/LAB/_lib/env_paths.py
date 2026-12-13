@@ -31,7 +31,8 @@ def repo_root() -> Path:
     lab = lab_root()
     if lab.name == "LAB" and lab.parent.name == "THOUGHT":
         root = lab.parents[1]
-        if (root / ".git").exists():
+        marker = root / ".git"
+        if marker.is_file() or (marker / "HEAD").is_file():
             return root
     raise RuntimeError(f"Expected the AGS checkout above THOUGHT/LAB, got {lab}")
 

@@ -16,15 +16,13 @@ os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'
 import sys
 from pathlib import Path
 
-def _find_repo_root(start: Path) -> Path:
-    for p in start.resolve().parents:
-        if (p / ".git").exists():
-            return p
-    raise RuntimeError("Repository root (.git) not found")
-
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 # Add feral_resident to path
-REPO_ROOT = _find_repo_root(Path(__file__))
+REPO_ROOT = env_paths.repo_root()
 sys.path.insert(0, str(REPO_ROOT / "THOUGHT" / "LAB" / "AGENTS" / "feral_resident"))
 
 from fastapi import FastAPI

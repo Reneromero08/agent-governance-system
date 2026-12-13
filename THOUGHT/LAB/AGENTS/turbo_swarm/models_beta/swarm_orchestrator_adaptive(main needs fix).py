@@ -56,37 +56,24 @@ force_utf8_stdio()
 # Repo Root
 # --------------------------------------------------------------------------------
 
-def find_repo_root() -> Path:
-    # IMPORTANT: start from the directory, not the file path
-    cur = Path(__file__).resolve().parent
-    for _ in range(10):
-        if (cur / ".git").exists() or (cur / "THOUGHT").exists():
-            return cur
-        parent = cur.parent
-        if parent == cur:
-            break
-        cur = parent
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
-    # Safe fallback: walk up a few levels without indexing errors
-    cur = Path(__file__).resolve().parent
-    for _ in range(4):
-        if (cur / ".git").exists() or (cur / "THOUGHT").exists():
-            return cur
-        cur = cur.parent
-    return Path(__file__).resolve().parent
-
+find_repo_root = env_paths.repo_root
 
 REPO_ROOT = find_repo_root()
 
 # Orchestrator paths
-CADDY_SCRIPT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "swarm_orchestrator_caddy_deluxe.py"
-PROFESSIONAL_SCRIPT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "swarm_orchestrator_professional.py"
+CADDY_SCRIPT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "models_1" / "swarm_orchestrator_caddy_deluxe.py"
+PROFESSIONAL_SCRIPT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "models_1" / "swarm_orchestrator_professional.py"
 
 # Default paths
 DEFAULT_INPUT = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
-DEFAULT_OUTPUT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "ADAPTIVE_REPORT.json"
-CADDY_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
-PROFESSIONAL_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "PROFESSIONAL_REPORT.json"
+DEFAULT_OUTPUT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "ADAPTIVE_REPORT.json"
+CADDY_REPORT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
+PROFESSIONAL_REPORT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "PROFESSIONAL_REPORT.json"
 
 
 # --------------------------------------------------------------------------------
@@ -363,7 +350,7 @@ def run_professional_on_failures(
         logger.error(f"Professional script missing: {PROFESSIONAL_SCRIPT}")
         return []
 
-    professional_manifest_path = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "_professional_fallback.json"
+    professional_manifest_path = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "_professional_fallback.json"
     professional_manifest_path.parent.mkdir(parents=True, exist_ok=True)
 
     midas_input: list[dict[str, Any]] = []

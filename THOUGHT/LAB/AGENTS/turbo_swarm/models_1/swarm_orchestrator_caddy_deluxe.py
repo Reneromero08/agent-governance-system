@@ -45,9 +45,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # Paths
 # --------------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
+REPO_ROOT = env_paths.repo_root()
 MANIFEST_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
-REPORT_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+REPORT_PATH = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
 LOG_PATH = REPO_ROOT / "swarm_debug.log"
 
 OLLAMA_TAGS = "http://localhost:11434/api/tags"

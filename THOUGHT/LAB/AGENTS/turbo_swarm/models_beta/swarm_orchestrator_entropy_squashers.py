@@ -43,9 +43,14 @@ from tqdm import tqdm
 # Config
 # --------------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
-DEFAULT_INPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+REPO_ROOT = env_paths.repo_root()
+
+DEFAULT_INPUT_REPORT = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
 ALT_INPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_REPORT.json"
 DEFAULT_MANIFEST = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
 DEFAULT_OUTPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "SQUAD_REPORT.json"

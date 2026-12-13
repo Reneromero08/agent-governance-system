@@ -23,14 +23,12 @@ if sys.platform == "win32":
     os.environ["PYTHONIOENCODING"] = "utf-8"
 
 # Paths
-def _find_repo_root(start: Path) -> Path:
-    for p in start.resolve().parents:
-        if (p / ".git").exists():
-            return p
-    raise RuntimeError("Repository root (.git) not found")
+_LAB_ROOT = Path(__file__).resolve().parents[2]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
-
-REPO_ROOT = _find_repo_root(Path(__file__))
+REPO_ROOT = env_paths.repo_root()
 INBOX_ROOT = REPO_ROOT / "INBOX" / "agents" / "Local Models"
 LEDGER_PATH = INBOX_ROOT / "DISPATCH_LEDGER.json"
 PENDING_DIR = INBOX_ROOT / "PENDING_TASKS"

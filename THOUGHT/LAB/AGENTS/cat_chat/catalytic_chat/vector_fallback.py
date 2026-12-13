@@ -20,6 +20,7 @@ Budget Philosophy:
 import hashlib
 import json
 from dataclasses import dataclass, field, asdict
+import sys
 from pathlib import Path
 from typing import List, Optional, Callable, Dict, Any
 from datetime import datetime, timezone
@@ -28,14 +29,10 @@ from catalytic_chat.mcp_integration import ChatToolExecutor, McpAccessError
 from catalytic_chat.adaptive_budget import BudgetExceededError
 
 
-def _find_repo_root(start: Optional[Path] = None) -> Path:
-    """Walk upward to the repository root (the directory containing .git)."""
-    anchor = (start or Path(__file__)).resolve()
-    for p in (anchor, *anchor.parents):
-        if (p / ".git").exists():
-            return p
-    return Path(__file__).resolve().parents[5]
-
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 # =============================================================================
 # Default Configuration
@@ -265,7 +262,7 @@ class VectorFallbackResolver:
             log_path: Path to log file (for logger)
         """
         if repo_root is None:
-            repo_root = _find_repo_root()
+            repo_root = env_paths.repo_root()
         self.repo_root = repo_root
 
         self._tool_executor = tool_executor

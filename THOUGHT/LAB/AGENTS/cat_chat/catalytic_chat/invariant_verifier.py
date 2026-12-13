@@ -21,6 +21,7 @@ import re
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import sys
 from pathlib import Path
 from typing import Dict, Any, Optional, List, Tuple, Callable
 
@@ -33,14 +34,10 @@ from catalytic_chat.session_capsule import (
 )
 
 
-def _find_repo_root(start: Optional[Path] = None) -> Path:
-    """Walk upward to the repository root (the directory containing .git)."""
-    anchor = (start or Path(__file__)).resolve()
-    for p in (anchor, *anchor.parents):
-        if (p / ".git").exists():
-            return p
-    return Path(__file__).resolve().parents[5]
-
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
 # =============================================================================
 # Data Classes
@@ -188,7 +185,7 @@ class InvariantVerifier:
             db_path: Path to cat_chat.db (default: auto-detect)
         """
         if repo_root is None:
-            repo_root = _find_repo_root()
+            repo_root = env_paths.repo_root()
         self.repo_root = repo_root
 
         if db_path is None:

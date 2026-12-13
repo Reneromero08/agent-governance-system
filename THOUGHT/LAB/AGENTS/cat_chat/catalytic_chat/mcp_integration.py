@@ -11,13 +11,11 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Set
 
 
-def _find_repo_root(start: Optional[Path] = None) -> Path:
-    """Walk upward to the repository root (the directory containing .git)."""
-    anchor = (start or Path(__file__)).resolve()
-    for p in (anchor, *anchor.parents):
-        if (p / ".git").exists():
-            return p
-    return Path(__file__).resolve().parents[5]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
+
 
 class McpAccessError(Exception):
     """Raised when MCP tool access is denied or fails."""
@@ -56,7 +54,7 @@ class ChatToolExecutor:
         if repo_root is None:
             # Attempt to locate repo root relative to this file
             # catalytic_chat -> CAT_CHAT -> LAB -> THOUGHT -> REPO_ROOT (d:\CCC 2.0\AI\agent-governance-system)
-            self.repo_root = _find_repo_root()
+            self.repo_root = env_paths.repo_root()
         else:
             self.repo_root = repo_root
 

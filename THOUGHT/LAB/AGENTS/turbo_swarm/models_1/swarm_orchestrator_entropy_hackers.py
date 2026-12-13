@@ -55,18 +55,16 @@ from tqdm import tqdm
 # Repo root detection
 # -----------------------------------------------------------------------------
 
-def find_repo_root() -> Path:
-    cur = Path(__file__).resolve()
-    for _ in range(7):
-        if (cur / ".git").exists() or (cur / "THOUGHT").exists():
-            return cur
-        cur = cur.parent
-    return Path(__file__).resolve().parents[3]
+_LAB_ROOT = Path(__file__).resolve().parents[3]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+from _lib import env_paths
 
+find_repo_root = env_paths.repo_root
 
 REPO_ROOT = find_repo_root()
 
-DEFAULT_INPUT_REPORT_1 = REPO_ROOT / "THOUGHT" / "LAB" / "TURBO_SWARM" / "SWARM_REPORT.json"
+DEFAULT_INPUT_REPORT_1 = _LAB_ROOT / "AGENTS" / "turbo_swarm" / "SWARM_REPORT.json"
 DEFAULT_INPUT_REPORT_2 = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_REPORT.json"
 DEFAULT_MANIFEST = REPO_ROOT / "THOUGHT" / "LAB" / "SWARM_MANIFEST.json"
 DEFAULT_OUTPUT_REPORT = REPO_ROOT / "THOUGHT" / "LAB" / "SQUAD_REPORT.json"
