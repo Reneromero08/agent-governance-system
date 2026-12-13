@@ -15,6 +15,11 @@ lead directly to the relevant sections.
 
 ## Where changes belong
 
+- [Exact thin SVD](low_rank.py) supplies [Eigen Buddy calibration](eigen_buddy/cybernetic_truth/_components.py),
+  [HOLO distillation](holo/weights/pipeline/01_distill/distill_0_5b_holo.py) and
+  [MERA rotations](holo/weights/pipeline/02_wormhole/7_modular_compress.py).
+  HOLO stores `U, S·Vh`. MERA splits `√S` across the two factors for low-rank
+  rotations and residuals. Keep centered PCA and randomized SVD separate.
 - Eigen Buddy owns [projection and reconstruction](eigen_buddy/_lib/alignment/eigen_compress.py).
   HOLO uses it for [model archives](holo/weights/pipeline/03_adapter/run_eigen.py)
   and [activations](holo/weights/pipeline/03_adapter/activation_compress.py).
@@ -35,15 +40,15 @@ lead directly to the relevant sections.
   [weight adapters](holo/weights/pipeline/03_adapter/). The
   [symbol compressor](../FORMULA/_lib/spc/canon_symbol/) belongs to FORMULA.
 - Preserve the two benchmark aliases and the CAT_CAS entry points for callers.
-  The [empty sweep records](holo/compression/llm_spectral/sweeps/SWEEP_REPORT.md)
-  contain no scores. The [rank-200 tokenizer](holo/compression/models/eigen_gpt2_k200/)
-  duplicates the [baseline](holo/compression/models/gpt2/) and has no model weights.
-  Check external callers before retiring an entire tokenizer path.
+  Use [GPT-2](holo/compression/models/gpt2/) for the former rank-200 tokenizer.
+  The [sweep report](holo/compression/llm_spectral/sweeps/SWEEP_REPORT.md)
+  identifies which historical runs have saved scores.
 
 ## File coverage
 
 For a specific file use the [Eigen Buddy catalog](eigen_buddy/FILES.md) or
-[HOLO catalog](holo/FILES.md). Both include historical material. The only
-family-level files are [this guide](README.md) and the [coverage checks](test_navigation.py).
+[HOLO catalog](holo/FILES.md). Both include historical material. At family level
+keep [this guide](README.md), the [shared math](low_rank.py) and the
+[coverage checks](test_navigation.py).
 From `THOUGHT/LAB`, run `python3 -IB EIGEN_HOLO/test_navigation.py` to check
 the catalogs, guide links and shared file hashes.

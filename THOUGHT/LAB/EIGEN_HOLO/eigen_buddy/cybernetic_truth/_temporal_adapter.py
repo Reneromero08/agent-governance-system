@@ -13,7 +13,6 @@ import sys
 import math
 import time
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -22,6 +21,7 @@ try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         PhaseAdapter64 as PhaseAdapter,
         TemporalTorusOracle as TorusOracle,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
@@ -52,15 +52,9 @@ def main(argv=None):
         attn = student.model.layers[li].self_attn
         for mn in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
             linear = getattr(attn, mn)
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-            k = min(K, U.shape[1])
-            Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-            if linear.bias is not None: linear.bias.requires_grad = False
+            compress_projection(linear, K, freeze_bias=True)
 
-            adapter = PhaseAdapter(W.shape[0], B).to(device, dtype=torch.bfloat16)
+            adapter = PhaseAdapter(linear.out_features, B).to(device, dtype=torch.bfloat16)
             adapters[(li, mn)] = adapter
             linear._adapter = adapter
 

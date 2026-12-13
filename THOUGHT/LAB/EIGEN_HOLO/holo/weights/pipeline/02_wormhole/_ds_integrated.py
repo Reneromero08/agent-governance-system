@@ -14,6 +14,7 @@ import torch
 _lab = str(Path(__file__).resolve().parents[5])
 sys.path.insert(0, _lab)
 try:
+    from EIGEN_HOLO.low_rank import fold_right, truncated_svd
     _weights = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._deepseek_weights")
 finally:
     sys.path.remove(_lab)
@@ -95,9 +96,7 @@ def _bases(entries, source, device, rank):
     for layer, (key, shard) in sorted(entries.items()):
         matrix = load_int8_weight(shard, key, source_dir=source).to(device)
         if right is None:
-            u, s, vh = torch.linalg.svd(matrix, full_matrices=False)
-            right = s[:rank, None] * vh[:rank]
-            del s, vh
+            u, right = fold_right(*truncated_svd(matrix, rank), dtype=torch.float32)
         else:
             u, _ = torch.linalg.qr(matrix @ right.T)
         bases[layer] = u[:, :rank].contiguous().cpu()

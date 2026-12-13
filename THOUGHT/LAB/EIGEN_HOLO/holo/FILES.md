@@ -6,8 +6,8 @@ Search for the filename or folder. Each row records the file’s role.
 Run experiments explicitly. The [entry-point checks](../test_navigation.py)
 scan Python literals for drive paths and flag common model and I/O calls at import.
 
-Use the baseline `compression/models/gpt2/` tokenizer for new work. The
-rank-200 directory duplicates four files. Keep the compressed model’s own bundle.
+Use [GPT-2](compression/models/gpt2/) for the four tokenizer files previously
+duplicated in `eigen_gpt2_k200`. The compressed model has its own bundle.
 The two benchmark aliases preserve existing commands.
 For model formats use the [weights guide](weights/README.md).
 
@@ -159,9 +159,6 @@ For model formats use the [weights guide](weights/README.md).
 - [sweep_task3.json](compression/llm_spectral/sweeps/sweep_task3.json) — Task 3 data
 - [sweep_task4.json](compression/llm_spectral/sweeps/sweep_task4.json) — Task 4 data
 - [sweep_task5.json](compression/llm_spectral/sweeps/sweep_task5.json) — Task 5 data
-- [sweep_task6.json](compression/llm_spectral/sweeps/sweep_task6.json) — Empty object, no result
-- [sweep_task7.json](compression/llm_spectral/sweeps/sweep_task7.json) — Empty object, no result
-- [sweep_task8.json](compression/llm_spectral/sweeps/sweep_task8.json) — Empty object, no result
 
 ## Compressed GPT-2 bundle · `compression/models/compressed_gpt2`
 
@@ -172,13 +169,6 @@ For model formats use the [weights guide](weights/README.md).
 - [tokenizer.json](compression/models/compressed_gpt2/tokenizer.json) — Tokenizer
 - [tokenizer_config.json](compression/models/compressed_gpt2/tokenizer_config.json) — Tokenizer settings
 - [vocab.json](compression/models/compressed_gpt2/vocab.json) — Vocabulary
-
-## Rank-200 GPT-2 tokenizer bundle, byte-identical to baseline counterparts · `compression/models/eigen_gpt2_k200`
-
-- [merges.txt](compression/models/eigen_gpt2_k200/merges.txt) — BPE merges
-- [special_tokens_map.json](compression/models/eigen_gpt2_k200/special_tokens_map.json) — Special tokens
-- [tokenizer_config.json](compression/models/eigen_gpt2_k200/tokenizer_config.json) — Tokenizer settings
-- [vocab.json](compression/models/eigen_gpt2_k200/vocab.json) — Vocabulary
 
 ## Baseline GPT-2 bundle · `compression/models/gpt2`
 
@@ -348,7 +338,7 @@ For model formats use the [weights guide](weights/README.md).
 - [_ds_wormhole.py](weights/pipeline/02_wormhole/_ds_wormhole.py) — Expert-zero rotations
 - [_extract_aux.py](weights/pipeline/02_wormhole/_extract_aux.py) — Auxiliary extraction owner
 - [_infinity_engine.py](weights/pipeline/02_wormhole/_infinity_engine.py) — Selective expert loading
-- [_k_sweep.py](weights/pipeline/02_wormhole/_k_sweep.py) — DeepSeek rank sweep
+- [_k_sweep.py](weights/pipeline/02_wormhole/_k_sweep.py) — DeepSeek rank sweep, one SVD per distinct expert matrix
 - [_paths.py](weights/pipeline/02_wormhole/_paths.py) — Model path resolution
 - [_pre_extract_ffn.py](weights/pipeline/02_wormhole/_pre_extract_ffn.py) — Shared FFN extraction owner
 - [_r_diag.py](weights/pipeline/02_wormhole/_r_diag.py) — Rotation diagnostics

@@ -11,7 +11,6 @@ from pathlib import Path
 import sys
 import math
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -20,9 +19,11 @@ try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         DeviceTorusOracle as TorusOracle,
         PhaseAdapter128 as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
+        projection_modes,
     )
 finally:
     sys.path.remove(_lab)
@@ -54,25 +55,17 @@ def main(argv=None):
         for mn in projections:
             # Student: compress weight
             linear = getattr(attn, mn)
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-            k = min(K, U.shape[1])
-            Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-            if linear.bias is not None: linear.bias.requires_grad = False
+            compress_projection(linear, K, freeze_bias=True)
 
             # Adapter (bottleneck = min(K, out_dim))
-            out_dim = W.shape[0]
+            out_dim = linear.out_features
             b = min(K, out_dim)
             adapter = PhaseAdapter(out_dim, b).to(device, dtype=torch.bfloat16)
             adapters[(li, mn)] = adapter
             linear._adapter = adapter
 
             # Teacher SVD for mode gating
-            tW = getattr(t_attn, mn).weight.data.float()
-            _, _, tVh = torch.linalg.svd(tW, full_matrices=False)
-            svd_data[(li, mn)] = tVh[:min(K, tVh.shape[0]), :]
+            _, _, svd_data[(li, mn)] = projection_modes(getattr(t_attn, mn), K)
 
     n_adapters = len(adapters)
     print(f"  {n_adapters} adapters across {len(projections)} projections x 24 layers", flush=True)

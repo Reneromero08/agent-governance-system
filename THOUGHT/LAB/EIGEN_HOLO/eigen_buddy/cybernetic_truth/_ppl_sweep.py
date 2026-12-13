@@ -8,13 +8,13 @@ import sys
 import math
 import time
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
 sys.path.insert(0, _lab)
 try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
@@ -83,24 +83,13 @@ def main(argv=None):
         if K:
             for li in range(24):
                 linear = student.model.layers[li].self_attn.q_proj
-                W = linear.weight.data.float()
-                U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-                k = min(K, U.shape[1])
-                Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-                SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-                linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-                if linear.bias is not None: linear.bias.requires_grad = False
+                compress_projection(linear, K, freeze_bias=True)
 
             # Also compress K/V/O for fair comparison
             for mn in ['k_proj', 'v_proj', 'o_proj']:
                 for li in range(24):
                     linear = getattr(student.model.layers[li].self_attn, mn)
-                    W = linear.weight.data.float()
-                    U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-                    k = min(K, U.shape[1])
-                    Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-                    SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-                    linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
+                    compress_projection(linear, K)
 
         student.eval()
         ppl = compute_perplexity(student, token_ids)

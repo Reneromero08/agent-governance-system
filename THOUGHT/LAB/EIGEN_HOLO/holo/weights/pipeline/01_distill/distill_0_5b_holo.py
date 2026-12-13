@@ -14,6 +14,7 @@ from safetensors import safe_open
 _lab = str(Path(__file__).resolve().parents[5])
 sys.path.insert(0, _lab)
 try:
+    from EIGEN_HOLO.low_rank import compress_tensor
     from _lib.env_paths import qwen_05b_dir, qwen_05b_holo
 finally:
     sys.path.remove(_lab)
@@ -23,22 +24,6 @@ OUTPUT_PATH = str(qwen_05b_holo())
 
 RANK_K = 128  # Even smaller rank for 0.5B
 
-def compress_tensor(tensor: torch.Tensor, k: int) -> tuple:
-    if tensor.ndim != 2:
-        return tensor
-    
-    orig_dtype = tensor.dtype
-    t_f32 = tensor.to(torch.float32)
-    U, S, Vh = torch.linalg.svd(t_f32, full_matrices=False)
-    
-    k = min(k, U.size(1))
-    U_k = U[:, :k]
-    S_k = S[:k]
-    Vh_k = Vh[:k, :]
-    
-    SVh_k = (S_k.unsqueeze(1) * Vh_k).to(orig_dtype)
-    U_k = U_k.to(orig_dtype)
-    return U_k, SVh_k
 
 def main(*, output=None):
     source = Path(MODEL_FILE)

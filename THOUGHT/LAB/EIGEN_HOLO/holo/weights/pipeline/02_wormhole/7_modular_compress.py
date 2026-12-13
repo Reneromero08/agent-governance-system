@@ -13,17 +13,23 @@ Usage:
   python 7_modular_compress.py <input.holo> --module visual > visual_wormhole.holo
   python 7_modular_compress.py <input.holo> --module all    > _full_wormhole.holo
 """
-if __package__:
-    from . import _wormhole_loader as _layers
-else:
-    import _wormhole_loader as _layers
-
-import torch, numpy as np, os
 from collections import defaultdict
-if __package__:
-    from . import _paths
-else:
-    import _paths
+from importlib import import_module
+import os
+from pathlib import Path
+import sys
+
+import numpy as np
+import torch
+
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.low_rank import balanced_factors
+    _paths = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._paths")
+    _layers = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._wormhole_loader")
+finally:
+    sys.path.remove(_lab)
 
 MODULES = {
     "llm": {
@@ -131,10 +137,7 @@ def _encode_group(wt, tensors, compressed, stats, rotation_threshold=0.5, quant_
                     comp_bits += 64
                     continue
             if rank:
-                u, values, vh = torch.linalg.svd(rotation, full_matrices=False)
-                roots = values[:rank].sqrt()
-                a = (u[:, :rank] * roots).half()
-                b = (roots[:, None] * vh[:rank]).half()
+                a, b = balanced_factors(rotation, rank, dtype=torch.float16)
                 record = {"R_A": a, "R_B": b}
                 stored = a.float() @ b.float()
             else:

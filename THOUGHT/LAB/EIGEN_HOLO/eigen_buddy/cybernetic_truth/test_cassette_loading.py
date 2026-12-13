@@ -1,4 +1,4 @@
-"""Offline checks of both 0.5B commands using a tiny CPU checkpoint."""
+"""Offline checks of the 0.5B cassette commands and projection calibration."""
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -14,6 +14,7 @@ sys.path.insert(0, _lab)
 try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth import (
         _cassette,
+        _components,
         _oracle_engine,
         test_0_5b_cybernetic,
     )
@@ -129,3 +130,42 @@ def test_rejects_invalid_pairs_before_mutation(fault, message):
     with pytest.raises(ValueError, match=message):
         _cassette.patch_model_with_holo(model, weights)
     torch.testing.assert_close(model.state_dict(), before)
+
+
+@pytest.mark.parametrize("rank, modes, has_bias, freeze_bias", [
+    (2, None, True, False),
+    (128, None, False, True),
+    (3, [2, 0], True, True),
+])
+def test_projection_matches_calibration_math(rank, modes, has_bias, freeze_bias):
+    original = torch.tensor([
+        [3., -0.25, 1., 0.5],
+        [0.75, 1., -2., 0.25],
+        [1.5, 0.5, 1., -1.],
+    ], dtype=torch.bfloat16)
+    linear = nn.Linear(4, 3, bias=has_bias, dtype=original.dtype)
+    with torch.no_grad():
+        linear.weight.copy_(original)
+    bias = linear.bias
+    if bias is not None:
+        original_bias = bias.detach().clone()
+
+    # Independent reference for the former per-script SVD and mode indexing.
+    u, s, vh = torch.linalg.svd(original.float(), full_matrices=False)
+    keep = slice(None, rank) if modes is None else modes
+    u, s, vh = u[:, keep], s[keep], vh[keep, :]
+    expected = u.bfloat16() @ (s.unsqueeze(1) * vh).bfloat16()
+
+    teacher = _components.projection_modes(linear, rank, modes=modes)
+    torch.testing.assert_close(teacher, (u, s, vh), atol=0, rtol=0)
+    torch.testing.assert_close(linear.weight, original)
+    assert linear.weight.requires_grad and all(not tensor.requires_grad for tensor in teacher)
+
+    raw_vh = _components.compress_projection(linear, rank, modes=modes, freeze_bias=freeze_bias)
+    torch.testing.assert_close(raw_vh, vh, atol=0, rtol=0)
+    torch.testing.assert_close(linear.weight, expected, atol=0, rtol=0)
+    assert not linear.weight.requires_grad
+    assert linear.bias is bias
+    if bias is not None:
+        torch.testing.assert_close(bias, original_bias)
+        assert bias.requires_grad == (not freeze_bias)

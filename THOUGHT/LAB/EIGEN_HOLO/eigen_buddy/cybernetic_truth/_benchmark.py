@@ -7,7 +7,6 @@ from pathlib import Path
 import sys
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -16,6 +15,7 @@ try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         CpuTorusOracle as TorusOracle,
         PhaseAdapter128 as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
@@ -42,14 +42,9 @@ def main(argv=None):
         K = 128; adapters_out = {}
         for li in range(24):
             linear = s.model.layers[li].self_attn.q_proj
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-            k = min(K, U.shape[1])
-            Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-            adapter = PhaseAdapter(W.shape[0], K).to(device, dtype=torch.bfloat16)
-            adapters_out[li] = {'adapter': adapter, 'Vh': Vh[:K, :]}
+            Vh = compress_projection(linear, K)
+            adapter = PhaseAdapter(linear.out_features, K).to(device, dtype=torch.bfloat16)
+            adapters_out[li] = {'adapter': adapter, 'Vh': Vh}
             linear._adapter = adapter
             def make_hook(qa):
                 def hook(m, i, o):

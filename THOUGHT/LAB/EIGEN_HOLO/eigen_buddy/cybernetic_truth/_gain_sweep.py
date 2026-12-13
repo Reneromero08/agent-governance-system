@@ -8,7 +8,6 @@ import sys
 import time
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -17,9 +16,11 @@ try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         CpuTorusOracle as TorusOracle,
         PhaseAdapter128 as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
+        projection_modes,
     )
 finally:
     sys.path.remove(_lab)
@@ -44,13 +45,8 @@ def main(argv=None):
         K = 128
         for li in range(24):
             linear = s.model.layers[li].self_attn.q_proj
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-            k = min(K, U.shape[1])
-            Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-            adapter = PhaseAdapter(W.shape[0], K).to(device, dtype=torch.bfloat16)
+            compress_projection(linear, K)
+            adapter = PhaseAdapter(linear.out_features, K).to(device, dtype=torch.bfloat16)
             linear._adapter = adapter
             def make_hook(qa):
                 def hook(m, i, o):
@@ -80,9 +76,7 @@ def main(argv=None):
         for li in range(24):
             linear = s.model.layers[li].self_attn.q_proj
             adapter = linear._adapter
-            tW = teacher.model.layers[li].self_attn.q_proj.weight.data.float()
-            _, _, Vh = torch.linalg.svd(tW, full_matrices=False)
-            Vh = Vh[:K, :]
+            _, _, Vh = projection_modes(teacher.model.layers[li].self_attn.q_proj, K)
 
             for t in range(len(cal_ids)-1):
                 fh = t_out.hidden_states[li+1][0, t+1, :].float()

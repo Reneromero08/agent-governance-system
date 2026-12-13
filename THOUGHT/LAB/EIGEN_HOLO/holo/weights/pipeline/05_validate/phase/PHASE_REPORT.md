@@ -106,6 +106,9 @@ accuracy on new sequences untested.
 
 ## Files
 
+The original layout is shown below. For current runs use the
+[sweep command](../sweeps/sweep.py) and [saved results](../../../../compression/llm_spectral/sweeps/SWEEP_REPORT.md).
+
 ```
 THOUGHT/LAB/TINY_COMPRESS/
   extensions/03_flat_llm/
@@ -115,7 +118,7 @@ THOUGHT/LAB/TINY_COMPRESS/
   llm-spectral/sweeps/
     sweep.py                  — Unified sweep (Tasks 1-8)
     SWEEP_REPORT.md           — Adapter sweep report
-    sweep_task[1-8].json      — Per-task JSON results
+    sweep_task[1-5].json      — Saved results (tasks 6–8 had empty files)
   llm-spectral/phase/
     task1_plv.py              — PLV matrix 144x144
     task2_dispersion.py        — Phase dispersion per-token

@@ -18,6 +18,7 @@ import sys
 _lab = str(Path(__file__).resolve().parents[5])
 sys.path.insert(0, _lab)
 try:
+    from EIGEN_HOLO.low_rank import compress_tensor
     from EIGEN_HOLO.holo.weights.lib import distillation as shared
 finally:
     sys.path.remove(_lab)
@@ -29,29 +30,6 @@ OUTPUT_DIR = shared.output_dir("distill_27b_holo")
 OUTPUT_PATH = str(OUTPUT_DIR / "qwen_27b_k256.holo")
 RANK_K = 256  # Massive rank drop to fit in 2GB-4GB total
 
-def compress_tensor(tensor: torch.Tensor, k: int) -> tuple:
-    """Compresses a 2D matrix into two smaller matrices via SVD."""
-    if tensor.ndim != 2:
-        return tensor  # Don't compress 1D biases or norms
-    
-    # Ensure float32 for stable SVD
-    orig_dtype = tensor.dtype
-    t_f32 = tensor.to(torch.float32)
-    
-    # Perform SVD
-    U, S, Vh = torch.linalg.svd(t_f32, full_matrices=False)
-    
-    # Truncate
-    k = min(k, U.size(1))
-    U_k = U[:, :k]
-    S_k = S[:k]
-    Vh_k = Vh[:k, :]
-    
-    # Absorb S into Vh
-    SVh_k = (S_k.unsqueeze(1) * Vh_k).to(orig_dtype)
-    U_k = U_k.to(orig_dtype)
-    
-    return U_k, SVh_k
 
 def main():
     shared.check_new(OUTPUT_PATH)

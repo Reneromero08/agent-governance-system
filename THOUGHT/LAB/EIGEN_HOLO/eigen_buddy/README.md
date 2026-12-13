@@ -22,7 +22,9 @@ qualifies earlier reports. The [roadmap](ROADMAP.md) lists open tests.
   use [the same iterative core](training/iterative.py) with four cycles by default.
 - For the 0.5B experiments use the [shared adapters](cybernetic_truth/_components.py)
   and [cassette loader](cybernetic_truth/_cassette.py). The loader needs a local
-  checkpoint to supply weights omitted from the cassette.
+  checkpoint to supply weights omitted from the cassette. Calibration keeps the
+  [right singular vectors](../low_rank.py) in FP32 and rounds each projection
+  factor to BF16 before multiplying.
 
 Use the [handoff](HANDOFF.md#7-quick-verification) for local checks.
 Earlier roadmaps in `_archive/` record former decisions. For an unfamiliar

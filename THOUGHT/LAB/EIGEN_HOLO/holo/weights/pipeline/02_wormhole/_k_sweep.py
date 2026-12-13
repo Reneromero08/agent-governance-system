@@ -6,9 +6,17 @@ import json
 import os
 from pathlib import Path
 import struct
+import sys
 
 import numpy as np
 import torch
+
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.low_rank import truncated_svd
+finally:
+    sys.path.remove(_lab)
 
 if __package__:
     from . import _paths
@@ -56,33 +64,41 @@ def load_expert(key, *, index=None):
     return torch.from_numpy(arr).reshape(shape)
 
 
-def main():
-    device = _device()
-    index = _index()
-    # Load one expert-0 weight per type for SVD
-    print(f"Loading expert 0 weights...")
-    expert_weights = {}
-    for wt in ["w1", "w2", "w3"]:
-        expert_weights[wt] = load_expert(f"layers.0.ffn.experts.0.{wt}.weight", index=index).float().to(device)
-        print(f"  {wt}: {list(expert_weights[wt].shape)}")
+def _measure_ranks(index, device, ranks):
+    """Reuse one decomposition per matrix, retaining only the two endpoint bases."""
+    maximum = max(ranks)
+    scores = {k: {} for k in ranks}
+    for wt in ("w1", "w2", "w3"):
+        key = f"layers.0.ffn.experts.0.{wt}.weight"
+        weight = load_expert(key, index=index).float().to(device)
+        print(f"  {wt}: {list(weight.shape)}")
+        u, s, vh = truncated_svd(weight, maximum)
+        if wt == "w1":
+            anchor = u.cpu()
+        for k in ranks:
+            reconstructed = (u[:, :k] * s[:k].unsqueeze(0)) @ vh[:k]
+            scores[k][wt] = torch.nn.functional.cosine_similarity(
+                weight.flatten(), reconstructed.flatten(), dim=0
+            ).item()
+            del reconstructed
+        del u, s, vh, weight
 
     print("\nComparing expert 0 w1 subspaces at layers 0 and 42...")
-    chain_data = {}
+    final_weight = load_expert("layers.42.ffn.experts.0.w1.weight", index=index)
+    final = truncated_svd(final_weight.to(device), maximum)[0].cpu()
+    overlaps = {}
+    for k in ranks:
+        start, end = anchor[:, :k], final[:, :k]
+        projected = start @ (start.T @ end)
+        overlaps[k] = torch.nn.functional.cosine_similarity(
+            end.flatten(), projected.flatten(), dim=0
+        ).item()
+    return scores, overlaps
 
-    for wt in ["w1"]:  # just w1 for chain
-        Us = {}
-        for layer in [0, 42]:
-            key = f"layers.{layer}.ffn.experts.0.{wt}.weight"
-            W = load_expert(key, index=index).float()
-            U_full, S_full, Vh_full = torch.linalg.svd(W.to(device), full_matrices=False)
-            for k in K_VALUES:
-                if k not in Us:
-                    Us[k] = {}
-                Us[k][layer] = U_full[:, :k].cpu()
-            del U_full, S_full, Vh_full, W
-            if device == "cuda":
-                torch.cuda.empty_cache()
-        chain_data[wt] = Us
+
+def main():
+    print("Loading expert 0 weights...")
+    scores, overlaps = _measure_ranks(_index(), _device(), K_VALUES)
 
     print(f"\n{'='*70}")
     print("K SWEEP RESULTS (stable is a cosine decay heuristic, no forward pass)")
@@ -92,19 +108,7 @@ def main():
 
     results = []
     for k in K_VALUES:
-        fids = {}
-        for wt, W_orig in expert_weights.items():
-            U, S, Vh = torch.linalg.svd(W_orig, full_matrices=False)
-            Uk = U[:, :k]
-            Vhk = Vh[:k, :]
-            Sk = S[:k]
-            W_recon = (Uk * Sk.unsqueeze(0)) @ Vhk
-            fid = torch.nn.functional.cosine_similarity(
-                W_orig.flatten(), W_recon.flatten(), dim=0
-            ).item()
-            fids[wt] = fid
-            del U, S, Vh, Uk, Vhk, W_recon
-
+        fids = scores[k]
         mean_fid = np.mean(list(fids.values()))
         std_fid = np.std(list(fids.values()))
 
@@ -118,20 +122,7 @@ def main():
         svh_gb = 12 * k * avg_n / 1024**3
         total_gb = u_gb + svh_gb
 
-        # Chain fidelity
-        if "w1" in chain_data:
-            Us = chain_data["w1"][k]
-            if 0 in Us and 42 in Us:
-                anchor = Us[0].float()
-                final = Us[42].float()
-                R = anchor.T @ final
-                chain_fid = torch.nn.functional.cosine_similarity(
-                    final.flatten(), (anchor @ R).flatten(), dim=0
-                ).item()
-            else:
-                chain_fid = 0
-        else:
-            chain_fid = 0
+        chain_fid = overlaps[k]
 
         # Stability estimate: if mean_fid^LAYERS > threshold
         stable = "YES" if mean_fid ** LAYERS > 1e-6 else "NO"

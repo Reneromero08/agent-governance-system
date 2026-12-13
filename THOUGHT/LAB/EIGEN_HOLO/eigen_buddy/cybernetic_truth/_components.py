@@ -7,6 +7,7 @@ import torch
 import torch.nn as nn
 
 from _lib.env_paths import qwen_05b_dir, qwen_05b_holo
+from EIGEN_HOLO.low_rank import fold_right, truncated_svd
 
 
 def experiment_inputs(description, argv=None, *, holo=False):
@@ -43,6 +44,27 @@ def load_tokenizer(args):
     from transformers import AutoTokenizer
 
     return AutoTokenizer.from_pretrained(args.model_dir, local_files_only=True)
+
+
+@torch.no_grad()
+def projection_modes(linear, rank, *, modes=None):
+    """Keep raw FP32 singular vectors for calibration, optionally after cavity selection."""
+    u, s, vh = truncated_svd(linear.weight, rank)
+    if modes is not None:
+        return u[:, modes], s[modes], vh[modes, :]
+    return u, s, vh
+
+
+@torch.no_grad()
+def compress_projection(linear, rank, *, modes=None, freeze_bias=False):
+    """Freeze the dense BF16 reconstruction and return unscaled FP32 Vh for gating."""
+    u, s, vh = projection_modes(linear, rank, modes=modes)
+    # Round each factor before the matrix product, as in the calibration experiments.
+    left, right = fold_right(u, s, vh, dtype=torch.bfloat16)
+    linear.weight = nn.Parameter(left @ right, requires_grad=False)
+    if freeze_bias and linear.bias is not None:
+        linear.bias.requires_grad_(False)
+    return vh
 
 
 class BottleneckPhaseAdapter(nn.Module):

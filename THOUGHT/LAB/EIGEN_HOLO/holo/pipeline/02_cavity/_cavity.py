@@ -8,6 +8,7 @@ import re
 import torch
 
 from _lib.env_paths import qwen_05b_dir
+from EIGEN_HOLO.low_rank import truncated_svd
 
 
 _patcher = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole.13_patch_model")
@@ -78,9 +79,8 @@ def attention_layers(model_dir, *, first_only=False):
 
 def holo_compress(W, k):
     """Clip the requested rank to the number of singular values."""
-    U, S, Vh = torch.linalg.svd(W.float(), full_matrices=False)
-    k = min(k, len(S))
-    return U[:, :k], S[:k], Vh[:k], k
+    U, S, Vh = truncated_svd(W, k)
+    return U, S, Vh, len(S)
 
 
 def reconstruct(U, S, Vh):

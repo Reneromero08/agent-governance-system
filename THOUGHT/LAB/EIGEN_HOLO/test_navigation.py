@@ -25,7 +25,7 @@ def _files():
 
 def test_catalogs():
     files = _files()
-    covered = {FAMILY / "README.md", Path(__file__).resolve()}
+    covered = {FAMILY / "README.md", FAMILY / "low_rank.py", Path(__file__).resolve()}
     for project in PROJECTS:
         catalog = (project / "FILES.md").read_text()
         entries = re.findall(r"^- \[([^\]]+)\]\(([^)]+)\) \u2014 (\S.*)$", catalog, re.M)

@@ -212,6 +212,62 @@ def test_expert_zero_round_trip(package, lora, store, monkeypatch):
     torch.testing.assert_close(layers[2], data[keys[1] + ".U"])
 
 
+def reference_split(matrix, rank):
+    u, s, vh = torch.linalg.svd(matrix, full_matrices=False)
+    roots = s[:rank].sqrt()
+    return (u[:, :rank] * roots).half(), (roots[:, None] * vh[:rank]).half()
+
+
+@pytest.mark.parametrize("package,rank", [(PIPELINE, 1), (MERA, 4)])
+def test_saved_rotation_factors_and_rank_policies(package, rank, store, monkeypatch):
+    first = torch.eye(3, 2)
+    second = torch.tensor([[2., -1.], [1., 3.], [1., -1.]])
+    rotation = first.T @ second
+    expected = reference_split(rotation, rank)
+    source = store.parent / "weights.holo"
+    torch.save({f"model.layers.{i}.mlp.down_proj.weight.U": u for i, u in ((0, first), (2, second))},
+               source)
+    command(package, "7_modular_compress", monkeypatch, source,
+            "--lora-rank", rank, "--output", store / "modular.holo")
+    modular = read(store / "modular.holo")
+    actual = tuple(modular[f"mlp.down_proj.weight.L2.R_{suffix}"] for suffix in "AB")
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+    torch.save({f"layers.{i}.ffn.experts.0.w1.weight.U": u for i, u in ((0, first), (2, second))},
+               store / EXPERTS)
+    command(package, "_ds_wormhole", monkeypatch, "--lora", rank)
+    expert = read(store / "ds_experts_wormhole.holo")
+    prefix = "experts.0.w1.L2."
+    if rank < rotation.size(0):
+        actual = tuple(expert[prefix + "R_" + suffix] for suffix in "AB")
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    else:
+        # Only the expert writer switches back to a dense rotation at full rank.
+        torch.testing.assert_close(expert[prefix + "R"], rotation.half())
+        assert prefix + "R_A" not in expert and prefix + "R_B" not in expert
+
+
+@pytest.mark.parametrize("rank", [1, 4])
+def test_rectangular_residual_factors_and_first_layer_basis(rank, store, monkeypatch):
+    residual = importlib.import_module(PIPELINE + "._residual_correct")
+    integrated = importlib.import_module(PIPELINE + "._ds_integrated")
+    first = torch.tensor([[3., -1.], [1., 2.], [1., 1.]])
+    second = torch.tensor([[1., 2.], [-2., 1.], [0., 1.]])
+    delta = first - second
+    saved = residual._factor_delta(first, second, rank)
+    assert saved["r"] == min(rank, *delta.shape)
+    torch.testing.assert_close((saved["Ur"], saved["Vhr"]), reference_split(delta, rank),
+                               rtol=0, atol=0)
+
+    matrices = {"first": first, "second": second}
+    monkeypatch.setattr(integrated, "load_int8_weight", lambda shard, key, source_dir: matrices[key])
+    bases = integrated._bases({3: ("second", "b"), 1: ("first", "a")}, store, "cpu", rank)
+    u, s, vh = torch.linalg.svd(first, full_matrices=False)
+    right = s[:rank, None] * vh[:rank]
+    projected, _ = torch.linalg.qr(second @ right.T)
+    torch.testing.assert_close(bases, {1: u[:, :rank], 3: projected})
+
+
 def test_failed_writes_leave_inputs_intact(store):
     store.mkdir()
     source = store / EXPERTS

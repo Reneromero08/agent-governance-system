@@ -11,7 +11,6 @@ import sys
 import time
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -20,6 +19,7 @@ try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         CpuTorusOracle as TorusOracle,
         PhaseAdapter128 as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
@@ -47,15 +47,9 @@ def main(argv=None):
     for li in range(24):
         attn = student.model.layers[li].self_attn
         linear = attn.q_proj
-        W = linear.weight.data.float()
-        U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-        k = min(K, U.shape[1])
-        Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-        SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-        linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-        if linear.bias is not None: linear.bias.requires_grad = False
-        adapter = PhaseAdapter(W.shape[0], K).to(device, dtype=torch.bfloat16)
-        adapters[li] = {'adapter': adapter, 'Vh': Vh[:K, :]}
+        Vh = compress_projection(linear, K, freeze_bias=True)
+        adapter = PhaseAdapter(linear.out_features, K).to(device, dtype=torch.bfloat16)
+        adapters[li] = {'adapter': adapter, 'Vh': Vh}
         linear._adapter = adapter
 
     for li in range(24):

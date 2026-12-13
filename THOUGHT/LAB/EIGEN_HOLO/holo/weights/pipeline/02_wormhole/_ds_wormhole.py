@@ -10,6 +10,7 @@ import torch
 _lab = str(Path(__file__).resolve().parents[5])
 sys.path.insert(0, _lab)
 try:
+    from EIGEN_HOLO.low_rank import balanced_factors
     _weights = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._deepseek_weights")
 finally:
     sys.path.remove(_lab)
@@ -86,10 +87,9 @@ def compress_slim(slim, *, lora=LORA):
             else:
                 codes = torch.zeros(residual.numel(), dtype=torch.int8)
             if 0 < lora < rotation.size(0):
-                u, s, vh = torch.linalg.svd(rotation, full_matrices=False)
-                roots = s[:lora].sqrt()
-                compressed[prefix + ".R_A"] = (u[:, :lora] * roots).half()
-                compressed[prefix + ".R_B"] = (roots[:, None] * vh[:lora]).half()
+                a, b = balanced_factors(rotation, lora, dtype=torch.float16)
+                compressed[prefix + ".R_A"] = a
+                compressed[prefix + ".R_B"] = b
             else:
                 compressed[prefix + ".R"] = rotation.half()
             compressed[prefix + ".res_idx"] = codes.to(torch.int8)

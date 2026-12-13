@@ -11,7 +11,6 @@ import sys
 import math
 import time
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -19,9 +18,11 @@ sys.path.insert(0, _lab)
 try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         BottleneckPhaseAdapter as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
+        projection_modes,
     )
 finally:
     sys.path.remove(_lab)
@@ -87,10 +88,10 @@ def main(argv=None):
     # Phase Cavity first pass: identify which modes to keep
     print("\nPhase Cavity sieving...", flush=True)
     for li in range(24):
-        W = teacher.model.layers[li].self_attn.q_proj.weight.data.float()
-        U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-        k = min(K, U.shape[1])
-        Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
+        projection = teacher.model.layers[li].self_attn.q_proj
+        W = projection.weight.detach().float()
+        Uk, Sk, Vhk = projection_modes(projection, K)
+        k = len(Sk)
 
         # Cavity sieve: test bottom 64 modes (smallest eigenvalues first)
         kept = list(range(k))
@@ -122,22 +123,11 @@ def main(argv=None):
         # Compress and optionally cavity
         for li in range(24):
             linear = s.model.layers[li].self_attn.q_proj
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-
-            if use_cavity:
-                kept = cavity_kept[li]
-                k_use = len(kept)
-                Uk, Sk, Vhk = U[:, kept], S[kept], Vh[kept, :]
-            else:
-                k_use = min(K, U.shape[1])
-                Uk, Sk, Vhk = U[:, :k_use], S[:k_use], Vh[:k_use, :]
-
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
+            modes = cavity_kept[li] if use_cavity else None
+            k_use = len(compress_projection(linear, K, modes=modes))
 
             # Adapter with matching bottleneck
-            adapter = PhaseAdapter(W.shape[0], k_use).to(device, dtype=torch.bfloat16)
+            adapter = PhaseAdapter(linear.out_features, k_use).to(device, dtype=torch.bfloat16)
             linear._adapter = adapter
 
             def make_hook(qa):
@@ -158,14 +148,9 @@ def main(argv=None):
 
             for li in range(24):
                 adapter = s.model.layers[li].self_attn.q_proj._adapter
-                tW = teacher.model.layers[li].self_attn.q_proj.weight.data.float()
-                _, _, tVh = torch.linalg.svd(tW, full_matrices=False)
-                tVh = tVh[:K, :]
-
-                if use_cavity:
-                    tVh = tVh[cavity_kept[li], :]
-                else:
-                    tVh = tVh[:min(K, tVh.shape[0]), :]
+                projection = teacher.model.layers[li].self_attn.q_proj
+                modes = cavity_kept[li] if use_cavity else None
+                _, _, tVh = projection_modes(projection, K, modes=modes)
 
                 for t in range(len(cal_ids)-1):
                     fh = t_out.hidden_states[li+1][0, t+1, :].float()

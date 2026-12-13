@@ -5,8 +5,8 @@
 **Scope** — Eight historical adapter tests. The table labels four passes,
 three failures and one unreliable result.
 
-**Maintenance · 2026-12-13** — The original task 6–8 JSON files contain only
-`{}`. The [sweep command](../../../weights/pipeline/05_validate/sweeps/sweep.py)
+**Maintenance · 2026-12-13** — Tasks 1–5 have saved JSON results. The task 6–8
+placeholders contained only `{}` and were retired. The [sweep command](../../../weights/pipeline/05_validate/sweeps/sweep.py)
 now saves per-layer comparisons for those tasks. Use `--task N --output "$NEW_JSON"`
 outside the checkout. Tasks 6 and 7 fit PCA using training and test texts,
 which limits held-out claims. No historical measurement was regenerated.

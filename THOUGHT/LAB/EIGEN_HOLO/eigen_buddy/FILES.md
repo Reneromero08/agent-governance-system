@@ -180,7 +180,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [_benchmark.py](cybernetic_truth/_benchmark.py) — Prompt benchmark
 - [_cassette.py](cybernetic_truth/_cassette.py) — Validate factors against a local checkpoint before patching
 - [_cavity_calibration.py](cybernetic_truth/_cavity_calibration.py) — Cavity calibration
-- [_components.py](cybernetic_truth/_components.py) — Shared phase adapters and torus oracles
+- [_components.py](cybernetic_truth/_components.py) — Projection compression, shared phase adapters and torus oracles
 - [_eigenbuddy_lmhead.py](cybernetic_truth/_eigenbuddy_lmhead.py) — Replacement output head
 - [_eigenbuddy_scaleup.py](cybernetic_truth/_eigenbuddy_scaleup.py) — Training pair scaling
 - [_full_adapters.py](cybernetic_truth/_full_adapters.py) — QKVO calibration

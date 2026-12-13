@@ -15,6 +15,12 @@ The [HOLO overview](../README.md) explains the two numbering schemes.
 | Packed `wormhole_v1` with numeric layer IDs and `.res_q`, `.res_scale`, `.res_shape` | [02 · Packed codec](pipeline/02_wormhole/run_wormhole.py) | `load_packed_wormhole(path)` rebuilds flat v1 factors on CPU. [Round-trip checks](../tests/test_packed_wormhole.py) cover quantized residuals and malformed records. |
 | Eigen Buddy `model.eigen` plus config and tokenizer | [03 · Adapter commands](pipeline/03_adapter/README.md) | [Generation and training checks](../tests/test_eigen_adapter.py) rebuild dense weights. |
 
+The two exact Qwen distillers, cavity probes and MERA compression share
+[thin SVD](../../low_rank.py). The [expert sweep](pipeline/02_wormhole/_k_sweep.py)
+reuses one decomposition per matrix across ranks. Its endpoint score compares
+the layer 42 basis with its projection into the layer 0 subspace. Measure
+generation quality separately.
+
 ## Decode a packed cassette
 
 From the Lab, supply a packed file and a new path in managed Scratch.

@@ -14,6 +14,68 @@ DISTILL = PIPELINE / "01_distill"
 shared = import_module("EIGEN_HOLO.holo.weights.lib.distillation")
 
 
+@pytest.mark.parametrize("shape, rank", [((8, 4), 2), ((4, 8), 1), ((5, 3), 128)])
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16, torch.float16])
+def test_exact_distillers_share_compact_factors(shape, rank, dtype):
+    exact = import_module("EIGEN_HOLO.low_rank")
+    cavity = import_module("EIGEN_HOLO.holo.pipeline.02_cavity._cavity")
+    source = torch.randn(shape, generator=torch.Generator().manual_seed(831)).to(dtype)
+    u, s, vh = torch.linalg.svd(source.float(), full_matrices=False)
+    k = min(rank, len(s))
+    expected = u[:, :k], s[:k], vh[:k]
+    actual = cavity.holo_compress(source, rank)
+    torch.testing.assert_close(actual[:3], expected, rtol=0, atol=0)
+    assert actual[3] == k
+    for factor in actual[:3]:
+        assert factor.untyped_storage().nbytes() == factor.numel() * factor.element_size()
+
+    flat = u[:, :k].to(dtype), (s[:k, None] * vh[:k]).to(dtype)
+    bias = source[0]
+    for name in ("distill_0_5b_holo", "distill_27b_holo"):
+        compress = runpy.run_path(str(DISTILL / (name + ".py")))["compress_tensor"]
+        assert compress is exact.compress_tensor
+        torch.testing.assert_close(compress(source, k=rank), flat, rtol=0, atol=0)
+        assert compress(bias, k=rank) is bias
+
+
+def test_sweep_decomposes_each_distinct_matrix_once(monkeypatch):
+    sweep = import_module("EIGEN_HOLO.holo.weights.pipeline.02_wormhole._k_sweep")
+    generator = torch.Generator().manual_seed(641)
+    matrices = {f"layers.{layer}.ffn.experts.0.{wt}.weight": torch.randn(9, 7, generator=generator)
+                for layer, wt in [(0, "w1"), (0, "w2"), (0, "w3"), (42, "w1")]}
+    ranks = [1, 2, 3, 4, 5, 6, 12]
+    loads, decompositions = [], []
+    svd = torch.linalg.svd
+
+    def read(key, *, index):
+        loads.append(key)
+        return matrices[key]
+
+    def count_svd(matrix, **kwargs):
+        decompositions.append(matrix.data_ptr())
+        return svd(matrix, **kwargs)
+
+    monkeypatch.setattr(sweep, "load_expert", read)
+    monkeypatch.setattr(torch.linalg, "svd", count_svd)
+    scores, overlaps = sweep._measure_ranks({}, "cpu", ranks)
+    assert sorted(loads) == sorted(matrices)
+    assert sorted(decompositions) == sorted(m.data_ptr() for m in matrices.values())
+
+    # Independently reproduce the original per-rank computation.
+    cosine = torch.nn.functional.cosine_similarity
+    for k in ranks:
+        for wt in ("w1", "w2", "w3"):
+            weight = matrices[f"layers.0.ffn.experts.0.{wt}.weight"]
+            u, s, vh = svd(weight, full_matrices=False)
+            reconstructed = (u[:, :k] * s[:k].unsqueeze(0)) @ vh[:k]
+            score = cosine(weight.flatten(), reconstructed.flatten(), dim=0)
+            assert scores[k][wt] == pytest.approx(score.item(), abs=1e-6)
+        a, b = [svd(matrices[f"layers.{layer}.ffn.experts.0.w1.weight"],
+                    full_matrices=False)[0][:, :k] for layer in (0, 42)]
+        score = cosine(b.flatten(), (a @ (a.T @ b)).flatten(), dim=0)
+        assert overlaps[k] == pytest.approx(score.item(), abs=1e-6)
+
+
 def test_shared_svd_is_deterministic_and_preserves_rng():
     matrix = torch.arange(48, dtype=torch.float32).reshape(8, 6)
     before = torch.random.get_rng_state()

@@ -11,7 +11,6 @@ boosted 2x, misaligned get 0.1x. Loop iterates until calibration stabilizes.
 from pathlib import Path
 import sys
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 _lab = str(Path(__file__).resolve().parents[3])
@@ -19,9 +18,11 @@ sys.path.insert(0, _lab)
 try:
     from EIGEN_HOLO.eigen_buddy.cybernetic_truth._components import (
         PhaseAdapter64 as PhaseAdapter,
+        compress_projection,
         experiment_inputs,
         load_model,
         load_tokenizer,
+        projection_modes,
     )
 finally:
     sys.path.remove(_lab)
@@ -49,23 +50,16 @@ def main(argv=None):
         attn = student.model.layers[li].self_attn
         for mn in ['q_proj']:  # Q-projection only (matches 23 architecture)
             linear = getattr(attn, mn)
-            W = linear.weight.data.float()
-            U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-            k = min(K, U.shape[1])
-            Uk, Sk, Vhk = U[:, :k], S[:k], Vh[:k, :]
-            SVh_k = (Sk.unsqueeze(1) * Vhk).to(torch.bfloat16)
-            linear.weight = nn.Parameter((Uk.to(torch.bfloat16) @ SVh_k), requires_grad=False)
-            if linear.bias is not None: linear.bias.requires_grad = False
-            adapter = PhaseAdapter(W.shape[0], B).to(device, dtype=torch.bfloat16)
+            compress_projection(linear, K, freeze_bias=True)
+            adapter = PhaseAdapter(linear.out_features, B).to(device, dtype=torch.bfloat16)
             adapters[(li, mn)] = adapter
             linear._adapter = adapter
 
     # Store Vh for SVD mode gating
     svd_data = {}
     for li in range(24):
-        W = teacher.model.layers[li].self_attn.q_proj.weight.data.float()
-        U, S, Vh = torch.linalg.svd(W, full_matrices=False)
-        svd_data[li] = {'U': U[:, :K], 'S': S[:K], 'Vh': Vh[:K, :]}
+        U, S, Vh = projection_modes(teacher.model.layers[li].self_attn.q_proj, K)
+        svd_data[li] = {'U': U, 'S': S, 'Vh': Vh}
 
     # Register hooks
     for li in range(24):

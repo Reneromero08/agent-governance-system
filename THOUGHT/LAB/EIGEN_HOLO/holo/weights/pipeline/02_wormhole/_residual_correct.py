@@ -4,8 +4,16 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import re
+import sys
 
 import torch
+
+_lab = str(Path(__file__).resolve().parents[5])
+sys.path.insert(0, _lab)
+try:
+    from EIGEN_HOLO.low_rank import balanced_factors
+finally:
+    sys.path.remove(_lab)
 
 
 _EXPERT = re.compile(r"(?:.*\.)?layers\.(\d+)\.ffn\.experts\.\d+\.(w[123])\.weight")
@@ -21,14 +29,11 @@ def _factor_delta(target, estimate, rank):
     delta = target - estimate
     if not torch.isfinite(delta).all():
         raise ValueError("Nonfinite expert residual")
-    u, s, vh = torch.linalg.svd(delta, full_matrices=False)
-    roots = s[:rank].sqrt()
-    left = (u[:, :len(roots)] * roots).half()
-    right = (roots[:, None] * vh[:len(roots)]).half()
+    left, right = balanced_factors(delta, rank, dtype=torch.float16)
     error = (delta - left.float() @ right.float()).norm()
     if not torch.isfinite(error) or error > delta.norm():
         raise ValueError("Stored expert correction increases reconstruction error")
-    return {"Ur": left, "Vhr": right, "r": len(roots)}
+    return {"Ur": left, "Vhr": right, "r": left.shape[1]}
 
 
 def build_residuals(model_dir, shards_dir, output, *, rank=4):
