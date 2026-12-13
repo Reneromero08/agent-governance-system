@@ -256,6 +256,13 @@ Keeping the surviving family and six counters reaches 77.63%
 certification. A second rule reaches 76.91% while improving all
 70 populations over the earlier 73.61% rule.
 
+[Phase and future observations](phase_transfer/README.md) tracks
+changes in relative phase. Two histories can end at the same phases
+and demand opposite actions. A recipient with a shared clock and
+codebook used up to three bytes to reproduce 30,882 exact three-draw
+probabilities. In this game, predicting each reading and its immediate
+repeat determines the full belief over worlds.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

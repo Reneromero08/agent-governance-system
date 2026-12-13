@@ -1,0 +1,36 @@
+{
+  "cases": 1024,
+  "hashes": {
+    "incidence.json": "60a251df8242ef3ac9c458f13c939f4810e2029b1763c5c928931f21e1b7a528",
+    "rays.py": "9591e15f396e02edc476d141f203befe2e134e1a623f117960832bef7b46403c"
+  },
+  "sign_loan": {
+    "after": "273edd957eb258872eea610ab058418ef9c880af50bc51bbafb1e2a76958427f",
+    "before": "273edd957eb258872eea610ab058418ef9c880af50bc51bbafb1e2a76958427f",
+    "bytes": 1680,
+    "measured": "9eed8cb0d38da4537a848ce11bee3c70ca91e68ae959d57349451429af1d0487"
+  },
+  "turns": [
+    {
+      "different": 180,
+      "false_nulls": 0,
+      "turn": 0
+    },
+    {
+      "different": 0,
+      "false_nulls": 0,
+      "turn": 1
+    },
+    {
+      "different": 180,
+      "false_nulls": 180,
+      "turn": 2
+    },
+    {
+      "different": 0,
+      "false_nulls": 0,
+      "turn": 3
+    }
+  ],
+  "wrong_reference": 768
+}

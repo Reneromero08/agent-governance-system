@@ -1,0 +1,76 @@
+{
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Phase.lean": "d4f58a520694a507aeb0b1b61a0c85aa801e928e770afc794e7aed51d914167b",
+    "Repeat.lean": "0625b0a396430af8bf720fd24be27f347961dff94dab5b07ab859975770f3a71",
+    "phase_proof.py": "ace0a6692a58a0c972ffa77d0e8ee598fb9cb05947d3a58474436f1afc366f1e",
+    "relay.json": "9d954df5f8757d898c6ec8bec2ac34a46476a1f268a90a5bcc48e7d44068aea7"
+  },
+  "reports": {
+    "Phase": {
+      "dependencies": {
+        "closure": [
+          "propext",
+          "Quot.sound"
+        ],
+        "continuation": [
+          "propext"
+        ],
+        "generate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "identicalRays": [],
+        "oneForecast": [],
+        "quadrature": [],
+        "relative": [
+          "propext",
+          "Quot.sound"
+        ],
+        "tick": [
+          "propext"
+        ],
+        "width": []
+      },
+      "lock": "7500f4a09b16bce016a68fd4ca541bae9f6d41e0048035c8f5c2f2ab6a77057c"
+    },
+    "Repeat": {
+      "dependencies": {
+        "forced": [
+          "propext",
+          "Quot.sound"
+        ],
+        "identify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "missingMass": [
+          "propext",
+          "Quot.sound"
+        ],
+        "ordered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "polynomial": [
+          "propext",
+          "Quot.sound"
+        ],
+        "recover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "tickMean": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock": "af0dfcd718e14de5276162c5fb77830a16bccf9fc7d8d1ba82c55eac438c1e35"
+    }
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

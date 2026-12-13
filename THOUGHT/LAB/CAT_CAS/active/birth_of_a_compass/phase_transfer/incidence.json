@@ -1,0 +1,183 @@
+{
+  "frame_count": 48,
+  "hashes": {
+    "../frequency_memory/SHA256SUMS": "394de1cae7342b8d176eae81bb1f368537b06c8dd23aa1c5c3ee02b80d7fc370",
+    "../frequency_memory/counters.json": "081d2e8fc8b7d1649513326cbc088613988a7cbdb9d824effcb4d83698e75460",
+    "../frequency_memory/frequency.json": "65bc66cab0b7f30a6fe050ef9a55737ea30cacc9577a690e3e2410766e16cb91",
+    "../frequency_memory/proofs.json": "f465dc5f6d5de282e823021575d692b49823e5cf361fd82e3b5dfa9a3208d97b",
+    "PROTOCOL.md": "e0c51d882e38a6f250ccdf2dc3d911782104700dd0d36ce3422142c15abd6089",
+    "basis.py": "393e093f6a9f4447d0560be95c1fe925e29c0b44c2c66d4f8802744a78527be7",
+    "incidence.py": "c422deb095163c5039b0dabe7b5c2dadb747886d72149ae46b355da5204a72b8"
+  },
+  "left": [
+    [
+      3,
+      5
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "loans": [
+    {
+      "after": "74805ae6def604e739b47f6a6c32f1994163b364cb830952c95e02ac6b4861ba",
+      "before": "74805ae6def604e739b47f6a6c32f1994163b364cb830952c95e02ac6b4861ba",
+      "bytes": 96,
+      "measured": "dc00219d79c67a3300fc37c442ababbf2bdd3ceaffcff401aa63a1a3d07c7ddc"
+    },
+    {
+      "after": "00499f0a59c8ce6b174ebc9b0f9d1dd7302827bb7fd0352168f400600cb55414",
+      "before": "00499f0a59c8ce6b174ebc9b0f9d1dd7302827bb7fd0352168f400600cb55414",
+      "bytes": 144,
+      "measured": "61fb08efe4fb468929a86de4696a1f5546e135f1a7a5a163cef00c9b61129cfb"
+    }
+  ],
+  "local_stars": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      7,
+      11
+    ],
+    [
+      1,
+      6,
+      8
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      3,
+      4,
+      10
+    ],
+    [
+      3,
+      5,
+      8
+    ],
+    [
+      4,
+      7,
+      9
+    ],
+    [
+      6,
+      10,
+      11
+    ]
+  ],
+  "matches": [
+    10,
+    11
+  ],
+  "one": {
+    "4": 576
+  },
+  "right": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      1,
+      7
+    ]
+  ],
+  "seed": 792310,
+  "single_draw_events": 840,
+  "two": {
+    "1": 2304,
+    "2": 576,
+    "4": 288
+  },
+  "two_draw_events": 10080
+}

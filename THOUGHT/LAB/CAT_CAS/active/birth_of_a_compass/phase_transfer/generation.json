@@ -1,0 +1,389 @@
+{
+  "comparisons": [
+    [
+      {
+        "active": false,
+        "denominator": 311040,
+        "digest": "b75966c589621be0d9a3c63cbf4e3cf2a140d23769be2535d4ef4aa6e451af9a",
+        "public_paths": 1728,
+        "raw_trails": 77760,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            4,
+            -1
+          ],
+          [
+            7,
+            -1
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "ticket": 166940
+      },
+      {
+        "active": true,
+        "denominator": 311040,
+        "digest": "ef20cb4cb8e58da4de9ceb6cfd61437e26b3ea749abd21256e08fdc5506e7603",
+        "public_paths": 2061,
+        "raw_trails": 77760,
+        "sample": [
+          [
+            4,
+            -1
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "ticket": 159239
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 345600,
+        "digest": "e4c470dba2606f128b842ace3d3467409f506c580532fa53229b2cc9e52e1881",
+        "public_paths": 1728,
+        "raw_trails": 77760,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            9,
+            -1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "ticket": 296518
+      },
+      {
+        "active": true,
+        "denominator": 345600,
+        "digest": "942224ff15d5858a85c7ebc85155432178f2a6dd74351a5684702aef12e0155b",
+        "public_paths": 1947,
+        "raw_trails": 77760,
+        "sample": [
+          [
+            4,
+            -1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "ticket": 167182
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 193536,
+        "digest": "373e5734aff1faab6a1340b1b1d3b2cff8b9f568b68a504c04f65db0a7109da8",
+        "public_paths": 1728,
+        "raw_trails": 60480,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            8,
+            -1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            6,
+            -1
+          ]
+        ],
+        "ticket": 160619
+      },
+      {
+        "active": true,
+        "denominator": 193536,
+        "digest": "0fbbcee48927a83664969dff15ccd8c4b7f74f5ccaa324b9d28c0f3e26151df6",
+        "public_paths": 2075,
+        "raw_trails": 60480,
+        "sample": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ticket": 26421
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 193536,
+        "digest": "febdbbc4a69ce2202054ff91981ad023a14d46d4587b63dd6bbe471a31908a4a",
+        "public_paths": 1728,
+        "raw_trails": 60480,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            6,
+            -1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "ticket": 128895
+      },
+      {
+        "active": true,
+        "denominator": 193536,
+        "digest": "4a08b3e43ca396798db74e45949ec5fddfd4eede7e786676d6971a33c019dc36",
+        "public_paths": 1843,
+        "raw_trails": 60480,
+        "sample": [
+          [
+            6,
+            -1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "ticket": 125316
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 17763840,
+        "digest": "541e55b1e47e3f106366dbcbaf8fdb81e7cec7b3e779241b771deeeb8b36d5c7",
+        "public_paths": 1728,
+        "raw_trails": 77760,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            5,
+            -1
+          ],
+          [
+            7,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "ticket": 10565737
+      },
+      {
+        "active": true,
+        "denominator": 17763840,
+        "digest": "d74f0b220ef0ec10535001fc81e5d755edeeeb945008cedb39fd9a9498b5a60b",
+        "public_paths": 2388,
+        "raw_trails": 77760,
+        "sample": [
+          [
+            1,
+            -1
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "ticket": 3545060
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 17763840,
+        "digest": "fe42ce0bd8da093bf75b49f6f95d475b1feee31cb751a6d6c2ee5af4b493a68b",
+        "public_paths": 1728,
+        "raw_trails": 77760,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            5,
+            -1
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            6,
+            -1
+          ]
+        ],
+        "ticket": 8105993
+      },
+      {
+        "active": true,
+        "denominator": 17763840,
+        "digest": "4cf63ab85331d3ede0965a3795291309f146f3d8721f6e0b127266c89b50d4f0",
+        "public_paths": 2021,
+        "raw_trails": 77760,
+        "sample": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "ticket": 1406322
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 69120,
+        "digest": "2d2cdfdb36f3afa754706c4cdffbe0dcb3c36dc44efb11018f7171293fa02160",
+        "public_paths": 1728,
+        "raw_trails": 34560,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            2,
+            -1
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "ticket": 13952
+      },
+      {
+        "active": true,
+        "denominator": 69120,
+        "digest": "cd9cd355edce16df9e390dabd8a7e4ec50a530f4cddde48287e003023763391d",
+        "public_paths": 2479,
+        "raw_trails": 34560,
+        "sample": [
+          [
+            7,
+            -1
+          ],
+          [
+            7,
+            -1
+          ],
+          [
+            8,
+            -1
+          ]
+        ],
+        "ticket": 41813
+      }
+    ],
+    [
+      {
+        "active": false,
+        "denominator": 69120,
+        "digest": "a47690428cfa6ee8d5dd9d0ab0bc6c17f476a365c1fbe62fecc7551c7bac02b1",
+        "public_paths": 1728,
+        "raw_trails": 34560,
+        "redraw_errors": 12,
+        "sample": [
+          [
+            9,
+            -1
+          ],
+          [
+            6,
+            -1
+          ],
+          [
+            6,
+            -1
+          ]
+        ],
+        "ticket": 53237
+      },
+      {
+        "active": true,
+        "denominator": 69120,
+        "digest": "73d9451ea9a0a9a8692da16c88cb55194d2db60a2d9f8c3722c86de2452ed2ee",
+        "public_paths": 2244,
+        "raw_trails": 34560,
+        "sample": [
+          [
+            7,
+            -1
+          ],
+          [
+            7,
+            -1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "ticket": 41528
+      }
+    ]
+  ],
+  "depth": 3,
+  "frame": 17,
+  "hashes": {
+    "GENERATION.md": "d8de2eefdc7acd261ebbeccc9ffa473a966d987eaf35c35fee5b19810a921f56",
+    "generate.py": "8e17436cb0c24b248c78f7bd97503fb64f23387997c26032cf43f660f4ab559e",
+    "relay.json": "9d954df5f8757d898c6ec8bec2ac34a46476a1f268a90a5bcc48e7d44068aea7"
+  },
+  "public": 30882,
+  "raw": 1002240
+}

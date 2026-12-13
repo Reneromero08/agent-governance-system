@@ -1,0 +1,213 @@
+{
+  "elementary": 40320,
+  "experiments": [
+    {
+      "action": "buy",
+      "bytes": 2,
+      "changed_current": 144,
+      "changed_menu": 144,
+      "menu_checks": 576,
+      "offer": 2,
+      "outcomes": {
+        "defer": 1008,
+        "retain": 1488,
+        "upgrade": 96
+      },
+      "packet": "6901",
+      "paths_per_frame": 54,
+      "prefix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "trace": "8beb03b12a103a201199a2f492568e634d89f1495cb16074f5b6fc9433c3dee0",
+      "wrong_maps": 144
+    },
+    {
+      "action": "wait",
+      "bytes": 2,
+      "changed_current": 0,
+      "changed_menu": 0,
+      "menu_checks": 576,
+      "offer": 2,
+      "outcomes": {
+        "defer": 912,
+        "retain": 1632,
+        "upgrade": 48
+      },
+      "packet": "6a01",
+      "paths_per_frame": 54,
+      "prefix": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "trace": "582af73b8306b8a054a0bc9c72170dc6630fd7a0a1a03a4dcc55f3a41e9a5f1c",
+      "wrong_maps": 144
+    },
+    {
+      "action": "buy",
+      "bytes": 2,
+      "changed_current": 144,
+      "changed_menu": 144,
+      "menu_checks": 576,
+      "offer": 2,
+      "outcomes": {
+        "defer": 624,
+        "retain": 1104,
+        "upgrade": 96
+      },
+      "packet": "2e01",
+      "paths_per_frame": 38,
+      "prefix": [
+        0,
+        1,
+        3,
+        3
+      ],
+      "trace": "05508ff5e177d3783194645536064ad05b2b8fab00234280742df6a6bab57d9c",
+      "wrong_maps": 144
+    },
+    {
+      "action": "wait",
+      "bytes": 2,
+      "changed_current": 0,
+      "changed_menu": 0,
+      "menu_checks": 576,
+      "offer": 2,
+      "outcomes": {
+        "defer": 672,
+        "retain": 624,
+        "upgrade": 240
+      },
+      "packet": "2a04",
+      "paths_per_frame": 32,
+      "prefix": [
+        0,
+        0,
+        3,
+        5
+      ],
+      "trace": "0d5603cd92f7c361c53edce3f68d99427f8d2aca4b11b57c01f09209b065c422",
+      "wrong_maps": 144
+    },
+    {
+      "action": "buy",
+      "bytes": 3,
+      "changed_current": 96,
+      "changed_menu": 144,
+      "menu_checks": 576,
+      "offer": 1,
+      "outcomes": {
+        "defer": 1056,
+        "retain": 1008,
+        "upgrade": 48
+      },
+      "packet": "b10904",
+      "paths_per_frame": 44,
+      "prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "trace": "928303d143a941eb26184401532315f6abbf3a10d6993ef6214c6b4169db6072",
+      "wrong_maps": 144
+    },
+    {
+      "action": "wait",
+      "bytes": 3,
+      "changed_current": 0,
+      "changed_menu": 0,
+      "menu_checks": 576,
+      "offer": 1,
+      "outcomes": {
+        "defer": 1056,
+        "retain": 1056
+      },
+      "packet": "a90904",
+      "paths_per_frame": 44,
+      "prefix": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "trace": "4c397765800c91ef4dd0d6abc69b1254e80935f674e1faea8f8bd9f442a4110d",
+      "wrong_maps": 144
+    },
+    {
+      "action": "buy",
+      "bytes": 2,
+      "changed_current": 144,
+      "changed_menu": 144,
+      "menu_checks": 576,
+      "offer": 6,
+      "outcomes": {
+        "defer": 144,
+        "retain": 528,
+        "upgrade": 48
+      },
+      "packet": "a20b",
+      "paths_per_frame": 15,
+      "prefix": [
+        0,
+        0,
+        3,
+        9,
+        10
+      ],
+      "trace": "e78e54ad2bc873c810a4974529e2978418a935ed0cd82dc3adc288b3c79e6d65",
+      "wrong_maps": 144
+    },
+    {
+      "action": "wait",
+      "bytes": 2,
+      "changed_current": 0,
+      "changed_menu": 96,
+      "menu_checks": 576,
+      "offer": 6,
+      "outcomes": {
+        "defer": 96,
+        "retain": 528,
+        "upgrade": 96
+      },
+      "packet": "350f",
+      "paths_per_frame": 15,
+      "prefix": [
+        0,
+        0,
+        3,
+        8,
+        11
+      ],
+      "trace": "7415cf20f413064e1eadd68684a085f3a34425003ff140c6e1b33809536f3ebb",
+      "wrong_maps": 144
+    }
+  ],
+  "hashes": {
+    "forecasts.json": "739371ccb5ae863865a0afdf0376bb8a58cd579ee2b9842f3d32ba7a20078e92",
+    "relay.py": "990a304bab6e81d738879e648acda78c40f18543e92533b596b0a8bc7312be24"
+  },
+  "seed": 792311,
+  "sign_loan": {
+    "after": "273edd957eb258872eea610ab058418ef9c880af50bc51bbafb1e2a76958427f",
+    "before": "273edd957eb258872eea610ab058418ef9c880af50bc51bbafb1e2a76958427f",
+    "bytes": 1680,
+    "measured": "eb240d1e92756c8408b12413936993897ce9f5f1eef284e46273cd60ac4dee31"
+  }
+}
