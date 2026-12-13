@@ -1,0 +1,30 @@
+{
+  "addresses": 410,
+  "charts": "72c0052683737755a1f232af1fc2c1ca7ee739d1052a97376b916ab4e1d3c1af",
+  "checks": {
+    "classes": 1011,
+    "ordered_choices": 246016,
+    "triples": "9d3d4ef79cafed0aa645d38e995354915882cefa1736b79d70832ea03fe38d2d"
+  },
+  "orientations": 24,
+  "registration": {
+    "bytes": 1488,
+    "changed": 189,
+    "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+    "loans": 93
+  },
+  "sources": {
+    "../calibration_stock/replay_stock.py": "518e95d3384b3938edec8eb0e1e6a0901c2a49cd72f0b144820fd6a066cdd620",
+    "../calibration_stock/sixteen.py": "47a4091b76e401d65febd82c0ca931e9a60bab46cb97ee46f9ca12847e085e76",
+    "../collective_obstruction/octets.py": "b294a40393fb7a667f179679228ed056ebee4be700bac6eb8c42cacbfaa0f72f",
+    "proof.json": "07e32ba3f32236eb3118db4f38c26000d9670397e742edc610c988556378d137",
+    "question_plan.py": "abcb5b77f9b993f0e629c1c7353bee9cb5362dd85a9ccbebbff96f7d0b434562",
+    "two_probes.py": "925ca863abff410859690902ff23df44ab0922dd258b670f0df3b0561e485864"
+  },
+  "tape": {
+    "bytes": 6717440,
+    "changed": 2245379,
+    "ledger": "49aa1a8433e2b828f3ccec373e8939a64a3ccc38398ea6d0eff3725988b685d0",
+    "loans": 410
+  }
+}

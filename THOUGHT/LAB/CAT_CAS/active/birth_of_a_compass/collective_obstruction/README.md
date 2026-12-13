@@ -111,6 +111,12 @@ families at minimum stock. The extra seven copies are the largest
 possible difference at this r in the proposed construction. See the
 [short independent argument](AUDIT.md#how-large-can-the-gap-be).
 
+The [calibration follow-up](../probing_cycles/README.md) keeps the
+245-copy placement on the 11-vertex squares case. Ten additional
+reliable questions make it work with identical deployment transcripts.
+The study proves the worst-case price for its question menu and
+measures what adapting the order saves on average.
+
 ## Verification and limits
 
 The [registered test](PROTOCOL.md) is at `cab96133`. The [replay](results.json)
