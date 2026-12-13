@@ -1,0 +1,163 @@
+{
+  "rows": [
+    {
+      "fixed": 8,
+      "refit": 8,
+      "two": 1
+    },
+    {
+      "fixed": 0,
+      "refit": 0,
+      "two": 0
+    },
+    {
+      "fixed": 8,
+      "refit": 4,
+      "two": 8
+    },
+    {
+      "fixed": 5,
+      "refit": 5,
+      "two": 5
+    },
+    {
+      "fixed": 2,
+      "refit": 2,
+      "two": 5
+    },
+    {
+      "fixed": 1,
+      "refit": 1,
+      "two": 1
+    },
+    {
+      "fixed": 6,
+      "refit": 6,
+      "two": 6
+    },
+    {
+      "fixed": 8,
+      "refit": 8,
+      "two": 8
+    },
+    {
+      "fixed": 9,
+      "refit": 6,
+      "two": 8
+    },
+    {
+      "fixed": 3,
+      "refit": 3,
+      "two": 9
+    },
+    {
+      "fixed": 2,
+      "refit": 9,
+      "two": 2
+    },
+    {
+      "fixed": 3,
+      "refit": 3,
+      "two": 3
+    },
+    {
+      "fixed": 9,
+      "refit": 9,
+      "two": 9
+    },
+    {
+      "fixed": 9,
+      "refit": 4,
+      "two": 9
+    },
+    {
+      "fixed": 1,
+      "refit": 1,
+      "two": 1
+    },
+    {
+      "fixed": 7,
+      "refit": 7,
+      "two": 7
+    },
+    {
+      "fixed": 3,
+      "refit": 3,
+      "two": 3
+    },
+    {
+      "fixed": 0,
+      "refit": 0,
+      "two": 0
+    },
+    {
+      "fixed": 4,
+      "refit": 4,
+      "two": 8
+    },
+    {
+      "fixed": 8,
+      "refit": 8,
+      "two": 8
+    },
+    {
+      "fixed": 7,
+      "refit": 7,
+      "two": 7
+    },
+    {
+      "fixed": 0,
+      "refit": 0,
+      "two": 0
+    },
+    {
+      "fixed": 5,
+      "refit": 1,
+      "two": 8
+    },
+    {
+      "fixed": 0,
+      "refit": 5,
+      "two": 7
+    },
+    {
+      "fixed": 7,
+      "refit": 7,
+      "two": 4
+    },
+    {
+      "fixed": 5,
+      "refit": 5,
+      "two": 5
+    },
+    {
+      "fixed": 2,
+      "refit": 8,
+      "two": 2
+    },
+    {
+      "fixed": 0,
+      "refit": 0,
+      "two": 0
+    },
+    {
+      "fixed": 6,
+      "refit": 7,
+      "two": 7
+    }
+  ],
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "catalogue.json": "e2eefe7ff92a9aadd47542436b4a8d5736d734c2fd443f1044c87536df932b9d",
+    "choices.json": "52202a8430321582f284cd64fef97e0fcd9fa86c86698e86d6c1d13765a5d755",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "exchange188.py": "c57848c716f3897d9ada21d94097d21b130693f2ec9591dc0361d94e0d7e76bd",
+    "public.json": "c871ff2310bea978674b3014a3974abafdbd60184792267a11a4e0b43d2cc500"
+  }
+}
