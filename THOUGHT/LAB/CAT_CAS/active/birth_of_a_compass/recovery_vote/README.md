@@ -99,6 +99,14 @@ six vertices and the two ordinary corners fill the cube exactly.
 The [classification](AUDIT.md#why-the-cube-counts-are-2-48-336-343)
 also explains the higher prices.
 
+## Follow-up
+
+[Ambiguous peers](../ambiguous_peers/README.md) removes the fixed-letter
+restriction. It also proves both directions down to a physical decision
+plan. A rival with enough stock to settle later can still invalidate
+the very next question, so the new controller resolves all live
+opponents before committing to a branch.
+
 ## Evidence
 
 * [Protocol](PROTOCOL.md) registered in `6335f4ec`.
