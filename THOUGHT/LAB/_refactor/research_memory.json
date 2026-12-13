@@ -1,0 +1,210 @@
+{
+  "routes": {
+    "31": "CAT_CAS/active/birth_of_a_compass/active_inquiry",
+    "34": "CAT_CAS/active/birth_of_a_compass/hidden_stride"
+  },
+  "checks": {
+    "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/synthesis.py": {
+      "inputs": {
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/depth.json": "bced0f8c7fc216e623af61336de37e64222f61e6749ccb802f0a06d71f6c4520",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/resolution.json": "acfb424d93221a642fcc7d106acfcfbe859fadcfdaef4b6b14cc167e0ff9a6b1",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/inspection.py": "5bf4c4f1c124281a5ae7c2b2ec93295fa70c69fdd83302e6e26bf5241b96c130",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/resolution.py": "3056ee38e52d6d9566bf9ed13250bb557e66341c3a84f4134ab55a803952e7aa",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/task_equivalence/common.json": "b26a85260cd3bb5b276ebd043fc4947d1e310dba68be0fdff84af987d64a4e5a",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/task_equivalence/apparatus_tasks.py": "3d2e985b3d2c2264ae8d210d07eafb70cb28a1774167b35658db3b4bc2155353",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/task_equivalence/discovery.py": "e97058ff0f2dd48714eac8a89942e20a6b9825bdcf4fa6a20edf3213b5e8bf6f",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/task_equivalence/experiment.py": "24e9403348221ca27ff6ce674724b420ca05b5d4caac555d68b208e054cf2ba9"
+      }
+    },
+    "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.py": {
+      "tested_method": [
+        "joint",
+        "shift",
+        "xor"
+      ],
+      "scope": {
+        "file": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py",
+        "original": "34ad66cec1664b819654f0aad98dae1cf0aac14f7989f904082f275f948adc76",
+        "function": "quantum_hadamard_transform_1d",
+        "sha256": "1d94a3d749d2d3962ca3cd22e0c1835e17e08e967661c13e332cb6c72260e64b"
+      },
+      "inputs": {
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.json": "a81d97a11278d68c532a216801554597efb9e0b2948249bf215e7345b3b3999d",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/tape.json": "f4767468638785b801fcefdde870ebed41212994f1d462cc467fbed50937b559",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/source.py": "8f4294ee676113e5eb0988fc7e26d65f6fbec7e36b9b7cb424e01c1abf556c44"
+      }
+    },
+    "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/native_eigen.py": {
+      "inputs": {
+        "THOUGHT/LAB/_lib/native_eigen.py": "1b79dcd76afaa2f94655c741d1838667d6b4965e53e4a9d7884fa39feae7f074"
+      }
+    },
+    "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/lap_law.py": {
+      "inputs": {
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/origin_source.py": "dd288e11ae1abf735436a321d8c94c90124de6bd0bbec4f356cd81a204d440c7",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/design.json": "3f51b094a1d8abe84824409c1b94d1c6963db7909eaffc4a31b5ac9cd97ee322",
+        "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/transfer.json": "f1e2d8316cfae2dfbb08bf1e9aeec4d78bbfc4ea76f432008b750ce96f333105"
+      }
+    }
+  },
+  "findings": [
+    {
+      "questions": [
+        31
+      ],
+      "kind": "limit",
+      "topics": "Compass resonance navigation cosine",
+      "source": "CAT_CAS/active/birth_of_a_compass/README.md",
+      "paragraph": "a641e6b983686642a6bab52eb4600ba0ac087bf19435dd096f20ca1fc27774b3",
+      "finding": "Compass found no advantage over cosine for the tested resonance rule. Choosing a measurement and navigating semantic space are different tasks."
+    },
+    {
+      "questions": [
+        34
+      ],
+      "kind": "limit",
+      "topics": "Eigen Buddy alignment cross model transfer EIGEN_HOLO spectrum geometry",
+      "source": "EIGEN_HOLO/eigen_buddy/vector_communication/README.md",
+      "paragraph": "302bb052c6d27a71e9f53b767d6eb2bd67d399ed1e3d6093b7e8a70566e2a3fa",
+      "finding": "Nomic → MPNet had spectrum correlation 1.0 and 0% unmasked retrieval. Test held-out messages in both directions with matched random controls."
+    },
+    {
+      "questions": [
+        31
+      ],
+      "kind": "reported",
+      "topics": "Compass noisy calibration decision probe uncertainty",
+      "source": "_refactor/DECISION_PROBE.md",
+      "paragraph": "38cebd001ef2c06912a26de48a5d626b3dd1866a00d924bff62fb26bb24801a0",
+      "finding": "Targeting disagreement about the move answered 378 cases versus 343 for map uncertainty. Exploratory comparison on repeated cases.",
+      "reuse": "_refactor/decision_probe.py"
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "replay",
+      "topics": "Joint sampling Walsh XOR HOLO EIGEN_HOLO shared seeds",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "6253cd049b90092a2f12f4bb7aeb9f6425b1ed0ac3039df7b695749074a053c7",
+      "finding": "Walsh products recovered all 192 Joint Sampling cells with XOR-shared seeds. Recheck the wiring assumption before transferring the result.",
+      "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.py",
+      "reuse": "_lib/invariants.py"
+    },
+    {
+      "questions": [
+        31,
+        7
+      ],
+      "kind": "control",
+      "topics": "MERA overlap fault depth EIGEN_HOLO rank compression",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "366de257056b28c7a75eda56b6c2544d8bd34d2bcacae52dbc681e7038cbd347",
+      "finding": "XOR alignment preserved 121,086 answers. Rank 16 kept 96.05% energy yet changed 1,956 answers. Compare decisions after compression.",
+      "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/fault_depth/synthesis.py",
+      "reuse": "_refactor/connection_checks.py"
+    },
+    {
+      "questions": [
+        34,
+        12
+      ],
+      "kind": "reuse",
+      "topics": "Native Eigen Buddy EIGEN_HOLO FORMULA gradients phase Q12",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "d3afa57c9acf1b299c50dc7b1dfb228becfdfd9c7e11d9764f9eac036b9463d0",
+      "finding": "Use NativeEigen for new work. The CPU contract checks outputs and gradients against the frozen Q12 implementation, without settling the hypothesis.",
+      "review": "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/native_eigen.py",
+      "reuse": "_lib/native_eigen.py"
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "replay",
+      "topics": "clock spectrum lost origin phase Fourier Torus HOLO EIGEN_HOLO",
+      "source": "_refactor/CLOCK_SPECTRUM.md",
+      "paragraph": "a883bd00c1e62c3b0f6636dce21e52c0e47c1772879a80cd4b6699ac06e6f7df",
+      "finding": "On eleven sites, count plus any four fixed pair spacings preserve the shape classes. Every fixed triple loses distinctions.",
+      "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/lap_law.py",
+      "reuse": "_refactor/clock_spectrum.py"
+    },
+    {
+      "questions": [
+        34
+      ],
+      "kind": "control",
+      "topics": "Compass compression detector projection missing ticks HOLO",
+      "source": "_refactor/COMPASS_COMPRESSION.md",
+      "paragraph": "d46c6a075c6fea9a3c7f072b74bff043c67d6fa978eb50dd7ca2f0b494179286",
+      "finding": "507 groups preserved 960 sessions exactly. The smaller 34-group table missed two extra faults despite keeping all eleven directions.",
+      "reuse": "_lib/modular_rank.py"
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "limit",
+      "topics": "Compass joint sampling shared seeds wiring",
+      "source": "CAT_CAS/active/birth_of_a_compass/joint_sampling/README.md",
+      "paragraph": "56477fd4e51c1c79cb9076986ddc9265bd4b700b70e69f76f78a1da08635f32c",
+      "finding": "Changing the wiring independently per action produced 228 mistakes, 105 without warning. Test this control before reusing shared seeds."
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "reported",
+      "topics": "Compass instrument invention reversible buttons uncompute borrowed restoration",
+      "source": "CAT_CAS/active/birth_of_a_compass/instrument_invention/README.md",
+      "paragraph": "df9b8a753b2126e69c13c94f23f1ea725c3d566d8fee17b801d3176164480869",
+      "finding": "Reversible buttons separated all corners on 96 simulated devices. The search abstained on all 32 sealed controls."
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "limit",
+      "topics": "Compass observability certainty trust sender",
+      "source": "_refactor/OBSERVABILITY.md",
+      "paragraph": "dbb07fccc0027cc335d4958c5904e7dce2ddf787dea266777fbc2c0688d83707",
+      "finding": "Identical seven-reply distributions can hide different accuracies. The narrower perfect-accuracy test takes four replies per event."
+    },
+    {
+      "questions": [
+        31,
+        34
+      ],
+      "kind": "limit",
+      "topics": "Compass frequency decision memory phase transfer",
+      "source": "_refactor/DECISION_MEMORY.md",
+      "paragraph": "c3dd2e97f07bc4e6fcbfb0631d8d33ada7e4a0a8c3597a795817db4ce7a10025",
+      "finding": "At four readings keep the full Phase Transfer probability record. Preserving purchase decisions alone can lose forecasts."
+    },
+    {
+      "questions": [
+        34
+      ],
+      "kind": "limit",
+      "topics": "HOLO weights MERA qwen spectral projections",
+      "source": "EIGEN_HOLO/holo/weights/README.md",
+      "paragraph": "e31d13b6bfab965a11d7f974385ceea9089be2f8962333afd7256f05b8374aef",
+      "finding": "The MERA scores 0.862 and 0.889 measure the left factor U. Check weight and next-token fidelity separately.",
+      "reuse": "EIGEN_HOLO/holo/analysis/bench_compare.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "AGENTS cat chat embedding CORTEX similarity",
+      "source": "_refactor/CORTEX_AUDIT.md",
+      "paragraph": "3970384f063c0e5c7df5d99eb9f2a20d0b4ce3f1e7feee56273d23d18d21063b",
+      "finding": "The audit matched nine CORTEX and Cat Chat embedding methods. Run the compatibility tests before sharing an implementation.",
+      "reuse": "_refactor/test_embedding_contract.py"
+    }
+  ]
+}

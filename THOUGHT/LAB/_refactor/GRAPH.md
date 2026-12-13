@@ -6,6 +6,7 @@ project inside it. Use the installed command from any directory.
 ```sh
 ags-graph status
 ags-graph overview
+ags-graph research Q34
 ags-graph discover CAT_CAS/active/birth_of_a_compass/joint_sampling --against EIGEN_HOLO
 ags-graph trace _lib/env_paths.py
 ags-graph calls resolve_path --limit 2
@@ -48,11 +49,55 @@ class line and imported base. A library base such as `torch.nn.Module`
 cannot establish a dependency on a repository class named `Module`.
 This check does not execute imports or resolve arbitrary runtime bindings.
 
-The live discovery command checks [reviewed pairs](reviewed_connections.json).
-Each entry has two repository-relative paths with their SHA-256 digests and a
-replay or test path with its digest. Add a pair after checking the evidence.
-A change to either endpoint or the receipt reopens the lead. Reverse queries
-use the same record. Add `--include-reviewed` to revisit prior work.
+## Research map and memory
+
+Start with one question, topic or Lab path. The default is three pointers.
+The short answer combines the current FORMULA status where applicable, a
+related experiment, prior findings and an optional hypothesis. For example,
+Q34 remains open even when a Compass experiment lists Q34 as a target.
+The [generated ledger](../FORMULA/active/v2_3/INDEX.md) owns that status.
+
+```sh
+ags-graph research
+ags-graph research Q31
+ags-graph research "Q34 geometry" --kind target
+ags-graph research "joint sampling" --kind memory
+ags-graph research Q34 --kind reuse
+ags-graph research Q31 --kind lead --no-vault
+ags-graph research Q34 --against vault --limit 1
+```
+
+The live scanner records explicit `CORE_TARGET:` declarations in the first
+60 lines (up to 8 KiB) of eligible Lab sources. A tracked folder contributes
+one pointer per question. Under Compass, group nested work by direct child.
+The parent protocol does not count as another child. The first route can
+be selected in [research memory](research_memory.json) only while that folder
+still declares the target. Narrow broad queries with words from a path or
+target. These associations stay separate from dependency edges.
+
+**Memory** combines curated findings with a matching [board](../HORMIGUA_MESSAGE_BOARD.md)
+headline. Every finding points to a tracked paragraph. New paragraphs above it
+can shift the line number. Changed evidence prompts a recheck, and missing
+sources are skipped. `--kind reuse` selects findings with a current code path.
+These modes and `--kind target` work without the vault. A hypothesis is a
+proposed comparison. For a numbered question, `--kind lead` looks across the
+declaring Compass folders and filters out sources outside them. The default
+query looks near the first route. The selected vault stays in memory only.
+
+**Recording a check.** Keep the original run and verdict intact. Record
+the question numbers, search terms, qualified finding, Lab-relative source
+and optional reusable implementation in [research_memory.json](research_memory.json).
+Use `research.paragraphs(text)` to get a paragraph's normalized SHA-256 and
+line number. For a reviewed transfer, link `review` to a repository-relative
+endpoint in [reviewed_connections.json](reviewed_connections.json). Pin the
+replay, inputs and endpoints. Avoid claiming a replay from a board post.
+
+Discovery checks both directions. Changed inputs, replay code or endpoints
+reopen the pair by default. One explicit exception covers the standalone HOLO
+Walsh transform. Its reviewed function body, signature and imports are checked
+independently of unrelated model paths. Ambiguous bindings invalidate the
+exception. This checks method reuse only. It says nothing about the rest of
+the model. Use `--include-reviewed` to revisit a completed transfer.
 
 ## Local live installation
 

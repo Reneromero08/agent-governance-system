@@ -1,0 +1,265 @@
+"""Read-only Lab question routing and reviewed research. No experiment imports."""
+import ast
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import symtable
+
+if __package__:
+    from . import repo_graph as graph
+else:
+    import repo_graph as graph
+
+LAB = graph.LAB
+COMPASS = graph.connections.COMPASS
+QUESTION = re.compile(r"(?:formula[ /]+)?q0?([1-9]\d?)", re.I)
+MEMORY = Path(__file__).with_name("research_memory.json")
+HISTORY = Path(__file__).with_name("reviewed_connections.json")
+
+
+def read_registry(path):
+    if path.is_symlink():
+        raise ValueError("Linked research registry")
+    with path.open(encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def symbol_hash(data, name):
+    """Fingerprint an explicitly reviewed standalone function and its imports.
+
+    A scientific method can be reused independently of a model's paths. Only
+    allow simple functions with unambiguous module imports and builtins here.
+    Never infer equivalence of whole programs from a matching function.
+    """
+    try:
+        tree = ast.parse(data)
+        symbols = symtable.symtable(data, "<review>", "exec")
+    except (SyntaxError, ValueError, UnicodeError):
+        return None
+    functions = [s for s in tree.body if isinstance(s, ast.FunctionDef) and s.name == name]
+    if len(functions) != 1:
+        return None
+    fn = functions[0]
+    if (fn.decorator_list or fn.returns or fn.args.defaults or any(fn.args.kw_defaults)
+            or any(a.annotation for a in ast.walk(fn) if isinstance(a, ast.arg))):
+        return None
+    tables = [s for s in symbols.get_children() if s.get_lineno() == fn.lineno and s.get_name() == name]
+    if len(tables) != 1:
+        return None
+    # Include names referenced by comprehensions and nested functions.
+    required = {name}
+    while tables:
+        table = tables.pop()
+        required.update(s.get_name() for s in table.get_symbols() if s.is_global())
+        tables.extend(table.get_children())
+    imports = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                bound = alias.asname or alias.name.split(".")[0]
+                if bound == "*" or (bound in required and (
+                        not isinstance(node, ast.Import) or node not in tree.body)):
+                    return None
+                if bound in required:
+                    imports.append((bound, alias.name))
+        elif isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load) and node.id in required:
+            return None
+        elif (isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+              and node is not fn and node.name in required):
+            return None
+    bound = {alias for alias, _ in imports}
+    if (len(bound) != len(imports) or name in bound
+            or required - bound - {name, "range", "enumerate", "len", "int", "float", "abs"}):
+        return None
+    return hashlib.sha256(repr((ast.dump(fn), sorted(imports))).encode()).hexdigest()
+
+
+def reviews(db, valid, memory):
+    """Return the current endpoint pairs. Receipt and input pins are always strict."""
+    pairs = set()
+    for record in read_registry(HISTORY):
+        pair, receipt = record["pair"], record["receipt"]
+        if len(pair) != 2 or not receipt:
+            raise ValueError("Expected two endpoints and a receipt")
+        check = next((memory["checks"][p] for p in pair if p in memory["checks"]), {})
+        if not all(valid(db, p, sha) for pins in (receipt, check.get("inputs", {}))
+                   for p, sha in pins.items()):
+            continue
+        live = {}
+        for p, sha in pair.items():
+            if valid(db, p, sha):
+                live[p] = sha
+                continue
+            scope = check.get("scope", {})
+            if scope.get("file") != p or scope.get("original") != sha:
+                break
+            row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (p,)).fetchone()
+            if not row or not valid(db, p, row[0]):
+                break
+            data = (graph.ROOT / p).read_bytes()
+            if (not scope.get("sha256") or hashlib.sha256(data).hexdigest() != row[0]
+                    or symbol_hash(data, scope["function"]) != scope["sha256"]):
+                break
+            live[p] = row[0]
+        if len(live) == 2:
+            pairs.add(frozenset(live.items()))
+    return pairs
+
+
+def words(text):
+    return set(re.findall(r"[a-z0-9]+", text.casefold()))
+
+
+def topic_number(term):
+    match = QUESTION.fullmatch(term.strip())
+    return int(match[1]) if match else None
+
+
+def targets(db, term, valid):
+    """Group tracked declarations by experiment, preferring short entry points."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_targets'").fetchone():
+        return []
+    number = topic_number(term)
+    tokens = words(term)
+    if not tokens:
+        return []
+    sql = """SELECT path, line, topic, sha FROM research_targets JOIN files USING(path)
+             WHERE tracked=1"""
+    rows = db.execute(sql + " AND question=?", (number,)) if number else db.execute(sql)
+    groups = {}
+    for name, line, topic, sha in rows:
+        if not number and not tokens <= words(name + " " + topic):
+            continue
+        p = Path(name)
+        folder = graph.connections.experiment(p) if p.is_relative_to(COMPASS) else p.parent
+        rank = (p.name != "README.md", p.name != "PROTOCOL.md", len(p.parts), name)
+        groups.setdefault(folder, []).append((rank, name, line, topic, sha))
+    results = []
+    # The Compass root protocol describes the program, not another experiment.
+    if any(p.parent == COMPASS for p in groups):
+        groups.pop(COMPASS, None)
+    for folder, candidates in sorted(groups.items()):
+        for rank, name, line, topic, sha in sorted(candidates):
+            if valid(db, name, sha):
+                results.append((folder, name, line, topic))
+                break
+    if number and results:
+        first = read_registry(MEMORY).get("routes", {}).get(str(number))
+        results.sort(key=lambda row: relative(row[0]) != first)
+    return results
+
+
+def relative(path):
+    return str(path).removeprefix("THOUGHT/LAB/")
+
+
+def counts(rows):
+    areas = Counter("Compass" if folder.is_relative_to(COMPASS) else folder.relative_to(LAB).parts[0]
+                    for folder, *_ in rows)
+    return ", ".join(f"{n} {area}" for area, n in areas.most_common(3))
+
+
+def target_line(row):
+    _, name, line, topic = row
+    return f"[target] {topic} · {relative(name)}:{line}"
+
+
+def paragraphs(text):
+    """Match one reviewed paragraph even when a growing report moves it."""
+    for entry in re.finditer(r"(?m)^(?!\s*$).+?(?=\n[ \t]*\n|\Z)", text, re.S):
+        body = " ".join(entry[0].split())
+        yield hashlib.sha256(body.encode()).hexdigest(), text.count("\n", 0, entry.start()) + 1
+
+
+def current_text(db, path, valid):
+    row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (str(path),)).fetchone()
+    if row and valid(db, str(path), row[0]):
+        data = (graph.ROOT / path).read_bytes()
+        if hashlib.sha256(data).hexdigest() == row[0]:
+            return data.decode("utf-8")
+    return ""
+
+
+def cards(db, term, valid, memory, pairs, *, implementations=False):
+    number = topic_number(term)
+    tokens = words(term)
+    current = {p for pair in pairs for p, _ in pair}
+    for card in memory["findings"]:
+        review = card.get("review")
+        context = " ".join([card["source"], card["topics"], card["finding"],
+                            card.get("reuse", ""), review or ""])
+        if number:
+            if number not in card["questions"]:
+                continue
+        elif not tokens or not tokens <= words(context) | {f"q{n}" for n in card["questions"]}:
+            continue
+        source = LAB / card["source"]
+        text = current_text(db, source, valid)
+        if not text:
+            continue
+        line = dict(paragraphs(text)).get(card["paragraph"])
+        if not line or (review and review not in current):
+            if not implementations:
+                yield f"[recheck] {card['source']} · source, input or replay changed"
+            continue
+        code = card.get("reuse")
+        reuse = f" · reuse {code}" if code and valid(db, str(LAB / code)) else ""
+        if implementations and not reuse:
+            continue
+        yield f"[{card['kind']}] {card['finding']} · {card['source']}:{line}{reuse}"
+
+
+def headline(db, term, valid):
+    """A board mention is a pointer, never a verdict."""
+    text = current_text(db, LAB / "HORMIGUA_MESSAGE_BOARD.md", valid)
+    for tag, title, lanes, _ in graph.board.posts(text):
+        if tag and words(term) and words(term) <= words(title + " " + " ".join(lanes)):
+            return f"[board] {title} · python3 -B _refactor/board.py {tag}"
+
+
+def overview(db, valid):
+    memory = read_registry(MEMORY)
+    yield (f"{len(memory['findings'])} curated findings · "
+           f"{len(reviews(db, valid, memory))}/{len(read_registry(HISTORY))} reviewed pairs current")
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='research_targets'").fetchone():
+        top = db.execute("""SELECT question FROM research_targets JOIN files USING(path)
+                            WHERE tracked=1 GROUP BY question ORDER BY count(*) DESC,question LIMIT 3""")
+        for number, in top:
+            rows = targets(db, f"Q{number}", valid)
+            if rows:
+                yield f"Q{number} · {counts(rows)} folders with declared targets"
+
+
+def lead_line(lead):
+    def point(endpoint):
+        path = relative(endpoint["path"])
+        mark = " (draft)" if not endpoint["tracked"] and not path.startswith("vault/") else ""
+        return f"{path}:{min(endpoint['lines'].values())}{mark}"
+    return f"[hypothesis] {point(lead['source'])} ↔ {point(lead['target'])} · {lead['check']}"
+
+
+def proposed(db, seed, against, overlay, budget, memory, pairs, rows, *, broad=False):
+    """For a question, allow leads only from folders that declare that target."""
+    automatic = overlay is not None and not against
+    covered = {name: set(memory["checks"][name]["tested_method"])
+               for pair in pairs for name, _ in pair
+               if memory["checks"].get(name, {}).get("tested_method")}
+    folders = {row[0] for row in rows}
+    if broad and len(folders) > 1 and all(p.parent == COMPASS for p in folders):
+        seed = COMPASS
+    leads = graph.suggestions(db, str(seed), against, "transfer", min(10, budget + 3),
+                              overlay, reviewed=pairs, vault_slot=automatic)
+    if automatic and budget == 1:
+        leads.sort(key=lambda lead: not lead["target"]["path"].startswith("vault/"))
+    for lead in leads:
+        source = lead["source"]
+        if broad and not any(Path(source["path"]).is_relative_to(p) for p in folders):
+            continue
+        if set(source["lines"]) == covered.get(source["path"]):
+            continue
+        yield lead_line(lead)
+        budget -= 1
+        if not budget:
+            break

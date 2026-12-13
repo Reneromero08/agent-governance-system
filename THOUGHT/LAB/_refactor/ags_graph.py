@@ -2,6 +2,7 @@
 import argparse
 import json
 from collections import Counter
+from itertools import islice
 from contextlib import ExitStack, closing
 from pathlib import Path
 import re
@@ -11,11 +12,12 @@ import sys
 import time
 
 if __package__:
-    from . import live_graph as live, graph_search as engines
+    from . import live_graph as live, graph_search as engines, research
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import live_graph as live
     import graph_search as engines
+    import research
 
 graph = live.graph
 
@@ -62,7 +64,7 @@ def valid(db, name, expected=None):
     return graph.regular(p) and row[0] == graph.digest(p)
 
 
-def question_hits(db, number):
+def question_hits(db, number, *, related=True):
     """The generated active index owns status. The crosswalk is historical."""
     formula = graph.LAB / "FORMULA"
     active = formula / "active/v2_3"
@@ -80,8 +82,22 @@ def question_hits(db, number):
         if not re.fullmatch(rf"q{number:02d}_\w+", slug):
             return
         yield f"{index}:{line} \u00b7 Q{number} {status}"
-        for path in (active / slug / "VERDICT.md",
-                     formula / "baselines/v2_2" / slug / "VERDICT.md",
+        verdict = active / slug / "VERDICT.md"
+        if valid(db, str(verdict)):
+            yield str(verdict)
+        if not related:
+            return
+        rows = research.targets(db, f"Q{number}", valid)
+        if rows:
+            yield (f"{research.counts(rows)} folders · {research.target_line(rows[0])}"
+                   f" · ags-graph research Q{number}")
+        memory = research.read_registry(research.MEMORY)
+        if any(number in item["questions"] for item in memory["findings"]):
+            pairs = research.reviews(db, valid, memory)
+            first = next(research.cards(db, f"Q{number}", valid, memory, pairs), None)
+            if first:
+                yield first
+        for path in (formula / "baselines/v2_2" / slug / "VERDICT.md",
                      active / "V2_2_RECONCILIATION.md"):
             if valid(db, str(path)):
                 yield str(path)
@@ -205,7 +221,7 @@ def navigation(db, term, docs=False):
 
 
 def search(db, mode, query, limit):
-    routes = list(navigation(db, query, docs=mode == "docs"))
+    routes = list(islice(navigation(db, query, docs=mode == "docs"), limit))
     if routes:
         yield from routes[:limit]
         return
@@ -276,18 +292,7 @@ def calls(db, name, limit, include_ambiguous=False):
 
 
 def reviewed_pairs(db):
-    """A changed endpoint or replay reopens a reviewed connection."""
-    history = Path(__file__).with_name("reviewed_connections.json")
-    if history.is_symlink():
-        raise ValueError("Linked connection history")
-    pairs = set()
-    for record in json.loads(history.read_text()):
-        pair, receipt = record["pair"], record["receipt"]
-        if len(pair) != 2 or not receipt:
-            raise ValueError("Expected two endpoints and a receipt")
-        if all(valid(db, p, sha) for p, sha in {**pair, **receipt}.items()):
-            pairs.add(frozenset(pair.items()))
-    return pairs
+    return research.reviews(db, valid, research.read_registry(research.MEMORY))
 
 
 def vault_view(db):
@@ -298,6 +303,69 @@ def vault_view(db):
     return Overlay(db, graph.ROOT)
 
 
+def research_hits(args, db, overlay):
+    # Keep evidence, project routes and proposed transfers distinct.
+    if args.against and args.kind not in (None, "lead"):
+        raise ValueError("--against is for research leads")
+    mode = "lead" if args.against else args.kind
+    if mode not in (None, "target", "memory", "reuse", "lead"):
+        raise ValueError("Choose research --kind target, memory, reuse or lead")
+    term = args.term.strip().removeprefix("THOUGHT/LAB/")
+    if not research.words(term) or Path(term).is_absolute() or ".." in Path(term).parts:
+        raise ValueError("Supply a question, topic or relative project path")
+    number = research.topic_number(term)
+    rows = research.targets(db, term, valid) if mode not in ("memory", "reuse") else []
+    if mode == "target":
+        for row in rows[:args.limit]:
+            yield research.target_line(row)
+        return
+    memory = research.read_registry(research.MEMORY)
+    pairs = research.reviews(db, valid, memory)
+    findings = research.cards(db, term, valid, memory, pairs, implementations=mode == "reuse")
+    if mode == "reuse":
+        yield from islice(findings, args.limit)
+        return
+    results = []
+    known = []
+    if mode != "lead":
+        known = list(findings)
+        board = research.headline(db, term, valid)
+        if board:
+            known.append(board)
+    if mode == "memory":
+        yield from known[:args.limit]
+        return
+    if not mode:
+        if number:
+            status = next(question_hits(db, number, related=False), "")
+            if status:
+                summary = research.relative(status)
+                if rows:
+                    summary += f" · {research.counts(rows)} folders · {research.target_line(rows[0])}"
+                results.append(summary)
+        if known:
+            results.append(known.pop(0))
+        if rows and not number and len(results) < args.limit:
+            results.append(research.target_line(rows[0]))
+    if len(results) < args.limit:
+        try:
+            seed = graph.connections.scope(db, term)
+        except ValueError:
+            seed = rows[0][0] if rows else None
+        if seed is not None:
+            remaining = args.limit - len(results) if mode else 1
+            reviewed = frozenset() if args.include_reviewed else pairs
+            results.extend(research.proposed(db, seed, args.against, overlay, remaining,
+                                             memory, reviewed, rows, broad=bool(number and mode)))
+        elif overlay and not number and args.against in (None, "vault"):
+            for path in overlay.search(term, 1):
+                results.append(f"[vault lead] {path} · topic match only")
+    if not mode:
+        results.extend(known)
+        results.extend(research.target_line(row) for row in rows[1:args.limit])
+    yield from results[:args.limit]
+
+
 def query(args, db, stack):
     mode, term = args.command, args.term
     if mode == "status":
@@ -305,6 +373,9 @@ def query(args, db, stack):
         return
     if mode == "overview":
         yield from overview(db, args.limit)
+        return
+    if mode == "research" and not term:
+        yield from islice(research.overview(db, valid), args.limit)
         return
     if not term and mode != "vault":
         raise ValueError("Supply a path, symbol or query")
@@ -317,8 +388,10 @@ def query(args, db, stack):
     overlay = None
     explicit = (mode == "vault" or args.vault or
                 any(Path(p).parts[:1] == ("vault",) for p in (term, args.against, args.to) if p))
-    automatic = (mode == "discover" and not args.against and not args.no_vault
-                 and args.kind in (None, "transfer", "related"))
+    automatic = not args.against and not args.no_vault and (
+        (mode == "discover" and args.kind in (None, "transfer", "related"))
+        or (mode == "research" and args.kind in (None, "lead"))
+    )
     if explicit and args.no_vault:
         raise ValueError("Vault path supplied with --no-vault")
     if automatic or explicit:
@@ -329,7 +402,9 @@ def query(args, db, stack):
             if explicit:
                 raise ValueError("Cannot load selected vault notes") from exc
             print("Vault unavailable. Showing repository leads only.", file=sys.stderr)
-    if mode == "vault":
+    if mode == "research":
+        yield from research_hits(args, db, overlay)
+    elif mode == "vault":
         notes, files, pairs = db.execute(
             "SELECT count(DISTINCT src),count(DISTINCT dst),count(*) FROM "
             "(SELECT DISTINCT src,dst FROM edges WHERE kind IN ('vault_cites','vault_path'))"
@@ -353,7 +428,7 @@ def query(args, db, stack):
 def main():
     parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
     parser.add_argument("command", nargs="?", default="status",
-                        choices=("status", "overview", "find", "docs", "calls", "trace", "discover", "vault"))
+                        choices=("status", "overview", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
@@ -361,7 +436,7 @@ def main():
     parser.add_argument("--include-ambiguous", action="store_true", help="Show uncertain trace and call matches")
     parser.add_argument("--to")
     parser.add_argument("--against")
-    parser.add_argument("--kind")
+    parser.add_argument("--kind", help="For research, choose target, memory, reuse or lead")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--vault", action="store_true", help="Require the selected vault overlay")
     selection.add_argument("--no-vault", action="store_true", help="Limit discovery to AGS")

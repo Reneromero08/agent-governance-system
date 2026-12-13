@@ -1,0 +1,175 @@
+"""Offline contracts for the bounded Lab research map and review history."""
+from contextlib import ExitStack
+from hashlib import sha256
+from pathlib import Path
+import sqlite3
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import ags_graph as cli, research as r
+else:
+    import ags_graph as cli
+    import research as r
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+class ResearchTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript(r.graph.SCHEMA)
+        self.files = {}
+        self.memory = {"checks": {}, "findings": []}
+        self.history = []
+        for mock in (
+            patch.object(r, "read_registry", lambda p: self.memory if p == r.MEMORY else self.history),
+            patch.object(r.graph, "regular", lambda p: p in self.files),
+            patch.object(r.graph, "digest", lambda p: digest(self.files[p])),
+            patch.object(Path, "read_bytes", lambda p: self.files[p.relative_to(r.graph.ROOT)]),
+            patch.object(Path, "read_text", lambda p: p.read_bytes().decode()),
+        ):
+            mock.start()
+            self.addCleanup(mock.stop)
+        self.index = r.LAB / "FORMULA/active/v2_3/INDEX.md"
+        self.put(self.index, "| Q31 | x | OPEN | - | 0 | - | 0 | q31_compass |\n")
+
+    def put(self, path, text, tracked=True):
+        data = text.encode()
+        self.files[path] = data
+        self.db.execute("INSERT OR REPLACE INTO files VALUES(?,?,?, ?,0)",
+                        (str(path), digest(data), len(data), tracked))
+        self.db.executemany("INSERT OR REPLACE INTO research_targets VALUES(?,?,?,?)",
+                            r.graph.research_targets(path, text))
+        return digest(data)
+
+    def ask(self, term, **kwargs):
+        args = dict(command="research", term=term, kind=None, limit=3, no_vault=True,
+                    vault=False, against=None, to=None, include_reviewed=False)
+        args.update(kwargs)
+        with ExitStack() as stack:
+            return list(cli.query(SimpleNamespace(**args), self.db, stack))
+
+    def test_question_groups_current_tracked_targets_and_keeps_authority(self):
+        folder = r.COMPASS / "worlds"
+        topic = "CORE_TARGET: Q31 test navigation\n"
+        self.put(folder / "README.md", topic)
+        self.put(folder / "probe.py", topic)
+        self.put(folder / "nested/controls.py", topic)
+        self.put(r.COMPASS / "draft/README.md", topic, tracked=False)
+        self.put(r.LAB / "FORMALGEN/examples/README.md", topic)
+        routes = list(cli.search(self.db, "find", "Q31", 3))
+        self.assertIn("Q31 OPEN", routes[0])
+        self.assertIn("1 Compass", routes[1])
+        self.assertIn("1 FORMALGEN", routes[1])
+        self.assertIn("worlds/README.md:1", routes[1])
+        self.assertEqual(len(self.ask("navigation", kind="target")), 2)
+        self.assertEqual(len(self.ask("Q31", limit=1)), 1)
+        self.files[folder / "README.md"] = b"updated"
+        self.assertNotIn("worlds/README", self.ask("Q31", kind="target")[0])
+
+    def test_board_and_memory_remain_distinct_and_move_with_evidence(self):
+        p = r.LAB / "EIGEN_HOLO/report.md"
+        text = "A negative control."
+        self.put(p, "Heading\n\n" + text)
+        self.memory["findings"].append(dict(
+            source=r.relative(p), paragraph=digest(text.encode()), kind="limit",
+            questions=[31], topics="shift control", finding="Only under fixed shifts."))
+        self.put(r.LAB / "HORMIGUA_MESSAGE_BOARD.md",
+                 "## 2026-12-13 | TEST-01 · Shift check\n\n**For** `shift`")
+        result = self.ask("shift", kind="memory")
+        self.assertIn("report.md:3", result[0])
+        self.assertIn("[board]", result[1])
+        self.assertIn("Only under", self.ask("Q31", kind="memory")[0])
+        self.put(p, text)
+        self.assertIn("report.md:1", self.ask("shift", kind="memory")[0])
+        self.put(p, "A changed control.")
+        self.assertTrue(self.ask("shift", kind="memory")[0].startswith("[recheck]"))
+
+    def test_reuse_requires_current_source_and_implementation(self):
+        doc = r.LAB / "example/README.md"
+        lib = r.LAB / "_lib/measure.py"
+        self.put(doc, "A measured result")
+        self.memory["findings"].append(dict(
+            source=r.relative(doc), paragraph=digest(self.files[doc]), kind="reported",
+            questions=[31], topics="measure", finding="Test first", reuse=r.relative(lib)))
+        self.assertFalse(self.ask("Q31", kind="reuse"))
+        self.put(lib, "def measure(): pass")
+        self.assertIn("measure.py", self.ask("Q31 measure", kind="reuse")[0])
+        self.files[doc] = b"unindexed"
+        self.assertFalse(self.ask("Q31", kind="reuse"))
+
+    def test_question_leads_reject_other_folders_and_already_tested_methods(self):
+        src = r.COMPASS / "worlds/README.md"
+        self.put(src, "CORE_TARGET: Q31")
+        point = dict(path=str(src), tracked=True, lines={"xor": 6})
+        other = dict(point, path=str(r.COMPASS / "other/check.py"))
+        lead = dict(source=point, target=other, check="Compare methods.")
+        self.memory["checks"][str(src)] = dict(tested_method=["xor"])
+        pair = frozenset([(str(src), "abc"), (other["path"], "def")])
+        with patch.object(r.graph, "suggestions", return_value=[
+                dict(lead, source=other), lead]), patch.object(r, "reviews", return_value={pair}):
+            self.assertFalse(self.ask("Q31", kind="lead"))
+            self.assertEqual(len(self.ask("Q31", kind="lead", include_reviewed=True)), 1)
+
+    def test_broad_map_counts_children_once_and_uses_only_existing_routes(self):
+        self.put(r.COMPASS / "PROTOCOL.md", "CORE_TARGET: Q31")
+        for name in ("one", "two"):
+            self.put(r.COMPASS / name / "README.md", "CORE_TARGET: Q31")
+        self.memory["routes"] = {"31": r.relative(r.COMPASS / "two")}
+        self.assertIn("2 Compass", self.ask(None)[1])
+        self.assertIn("/two/", self.ask("Q31", kind="target")[0])
+        self.files[r.COMPASS / "two/README.md"] = b"changed"
+        self.assertIn("/one/", self.ask("Q31", kind="target")[0])
+
+    def test_opt_in_scope_preserves_only_the_reviewed_method(self):
+        a, b = r.LAB / "a.py", r.LAB / "b.py"
+        check, feed = r.LAB / "probe.py", r.LAB / "inputs.json"
+        data = "import math\nDIR='v1'\ndef f(x):\n    return math.sqrt(x)\n"
+        h = self.put(b, data)
+        self.history.append({"pair": {str(a): self.put(a, "partner"), str(b): h},
+                             "receipt": {str(check): self.put(check, "run")}})
+        self.memory["checks"][str(a)] = {
+            "inputs": {str(feed): self.put(feed, "[]")},
+            "scope": dict(file=str(b), original=h, function="f", sha256=r.symbol_hash(data, "f")),
+        }
+        def reviewed():
+            return cli.reviewed_pairs(self.db)
+        self.assertTrue(reviewed())
+        changed = data.replace("v1", "v2")
+        new = self.put(b, changed)
+        self.assertIn((str(b), new), next(iter(reviewed())))
+        for edit in (changed.replace("sqrt", "sin"), changed.replace("math\n", "cmath as math\n"),
+                     changed + "\nmath = object()", changed + "\ndef f(x): return x"):
+            self.put(b, edit)
+            self.assertFalse(reviewed())
+        self.put(b, changed)
+        self.put(feed, "[0]")
+        self.assertFalse(reviewed())
+        self.put(feed, "[]")
+        self.put(check, "changed")
+        self.assertFalse(reviewed())
+        self.put(check, "run")
+        self.put(a, "changed")
+        self.assertFalse(reviewed())
+
+    def test_one_vault_hypothesis_inside_budget_and_optional_fallback(self):
+        self.put(r.COMPASS / "blind/README.md", "CORE_TARGET: Q31 blind probes")
+        point = dict(path=str(r.COMPASS / "blind/example.py"), tracked=True, lines={"xor": 9})
+        lead = dict(source=point, target=point, check="Check against scrambled inputs.")
+        note = dict(lead, target=dict(point, path="vault/test.md"))
+        with patch.object(cli, "vault_view", return_value=SimpleNamespace(db=self.db, close=lambda: None)), \
+             patch.object(r.graph, "suggestions", return_value=[lead, note]):
+            result = self.ask("Q31", no_vault=False, limit=2)
+            self.assertEqual(len(result), 2)
+            self.assertIn("vault/test.md", result[1])
+            self.assertIn("[hypothesis]", result[1])
+        with patch.object(cli, "vault_view", side_effect=OSError), \
+             patch.object(r.graph, "suggestions", return_value=[lead]):
+            self.assertIn("example.py", self.ask("Q31", no_vault=False)[1])
+            with self.assertRaisesRegex(ValueError, "vault"):
+                self.ask("Q31", no_vault=False, vault=True)
