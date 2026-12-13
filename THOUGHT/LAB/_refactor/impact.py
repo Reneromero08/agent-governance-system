@@ -463,8 +463,9 @@ def external_bases(tree, local_names):
 
 
 def uncertain_call(candidates, strategy):
-    """A suffix alone does not establish which module owns a method."""
-    return strategy == "suffix_match" or (isinstance(candidates, int) and candidates > 1)
+    """A single matching name in the index cannot establish the caller's binding."""
+    return (strategy in ("suffix_match", "unique_name")
+            or (isinstance(candidates, int) and candidates > 1))
 
 
 def indexed_calls(db, target, symbol, depth, warnings):

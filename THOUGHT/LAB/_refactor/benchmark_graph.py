@@ -205,6 +205,19 @@ def benchmark(db):
                            and has(geom / "atlas.py", lab / "_lib/formula.py", "imports"),
     }
     check("Reference controls", set(controls), {key for key, value in controls.items() if value})
+    # The original recall checks include ambiguous results. Check what
+    # agents actually see separately, with both negative and positive controls.
+    book = str(geom.parent / "phase_transfer/book.py")
+    direct = {src for src, in db.execute(
+        "SELECT src FROM edges WHERE dst=? AND kind='calls' AND basis='indexed'", (book,))}
+    rust_python = db.execute("""SELECT count(*) FROM edges WHERE kind='imports'
+                               AND src LIKE '%.rs' AND dst LIKE '%.py'""").fetchone()[0]
+    precision = {
+        "Rust imports stay separate from Python": not rust_python,
+        "FORMULA open is not Atlas.open": not any(src.startswith(str(lab / "FORMULA") + "/") for src in direct),
+        "Phase Transfer still calls book": str(Path(book).with_name("run_phase.py")) in direct,
+    }
+    check("Resolution controls", set(precision), {k for k, ok in precision.items() if ok})
     verified = db.execute("SELECT count(*),count(DISTINCT dst) FROM edges WHERE kind='verifies'").fetchone()
     print("Schedule receipts, distinct datasets", verified)
     if verified != (36, 6):

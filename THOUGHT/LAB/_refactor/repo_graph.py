@@ -435,11 +435,13 @@ class Graph:
                     external[a] = self._external_bases(Path(a), hashes[a], local_names)
                 if (line, child, parent) in external[a]:
                     continue
-            # A Python import cannot directly name an INI, data file or native source.
-            # Keep independently established data references and load operations.
-            if (kind == "IMPORTS" and a.endswith((".py", ".pyi"))
-                    and b.lower().endswith((".ini", ".json", ".c", ".rs"))):
-                continue
+            # A Rust use (e.g. std::io) cannot import a Python function
+            # named std. Preserve separate references and explicit loaders.
+            if kind == "IMPORTS":
+                if a.endswith(".rs") and b.lower().endswith((".py", ".pyi")):
+                    continue
+                if a.endswith((".py", ".pyi")) and b.lower().endswith((".ini", ".json", ".c", ".rs")):
+                    continue
             if kind == "TESTS":
                 tests.append((a, b, src, dst))
                 continue
@@ -495,7 +497,7 @@ def changes(db):
     yield from sorted(live)
 
 
-def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, include_ambiguous=True):
+def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, include_ambiguous=False):
     """One shortest path per destination. Verify the live endpoints of each hop."""
     source, other = ("src", "dst") if outward else ("dst", "src")
     sql = f"""SELECT {other},kind,basis,line,detail FROM edges WHERE {source}=?
@@ -618,6 +620,7 @@ def main():
     query.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     query.add_argument("--limit", type=int, default=5)
     query.add_argument("--kind", action="append", help="Filter by edge kind. Repeat for multiple types.")
+    query.add_argument("--include-ambiguous", action="store_true", help="Also show uncertain symbol matches")
     for command in (find, query):
         command.add_argument("--vault", action="store_true", help="Join live CAT_CAS notes in memory")
     args = parser.parse_args()
@@ -682,7 +685,8 @@ def main():
             if args.limit < 1:
                 parser.error("Use a positive limit")
             found = False
-            for line in trace(db, args.file, args.out, args.depth, args.kind, args.limit, args.to, overlay):
+            for line in trace(db, args.file, args.out, args.depth, args.kind, args.limit, args.to, overlay,
+                              include_ambiguous=args.include_ambiguous):
                 print(line)
                 found = True
             if not found:

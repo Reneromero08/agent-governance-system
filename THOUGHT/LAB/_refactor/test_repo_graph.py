@@ -175,7 +175,8 @@ class Sibling(nn.Module): pass
         # A good call between the same two files must not promote a bad
         # symbol match. TESTS has no candidates field, and can arrive first.
         self.db.execute("DELETE FROM edges")
-        for i, p in enumerate((self.target, Path("pytest.ini"), Path("suffix.py"), Path("orphan.py")), 4):
+        for i, p in enumerate((self.target, Path("pytest.ini"), Path("suffix.py"), Path("orphan.py"),
+                               Path("book.py"), Path("deploy.rs"), Path("helper.rs")), 4):
             cbm.execute("INSERT INTO nodes(id,file_path) VALUES(?,?)", (i, str(p)))
             cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (str(p), "today"))
             self.db.execute("INSERT OR IGNORE INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
@@ -184,11 +185,20 @@ class Sibling(nn.Module): pass
                 ('ags',1,6,'TESTS','{}'),('ags',1,7,'TESTS','{}'),
                 ('ags',1,4,'CALLS','{"strategy":"lsp_direct"}'),
                 ('ags',1,6,'CALLS','{"strategy":"suffix_match","candidates":1}'),
+                ('ags',1,8,'CALLS','{"strategy":"unique_name","candidates":1,"callee":"open"}'),
+                ('ags',1,8,'TESTS','{}'),
+                ('ags',9,2,'IMPORTS','{"local_name":"HashSet"}'),
+                ('ags',9,2,'REFERENCES_FILE','{}'),
+                ('ags',9,10,'IMPORTS','{}'),
                 ('ags',1,5,'IMPORTS','{"local_name":"pytest"}'),('ags',1,5,'REFERENCES_FILE','{}'),
                 ('ags',1,4,'IMPORTS','{}');
         """)
         self.graph.memory(cbm)
         labels = {(dst, kind, basis) for _, dst, kind, basis, _, _ in self.rows()}
+        self.assertIn(("book.py", "calls", "ambiguous"), labels)
+        self.assertIn(("book.py", "tests", "ambiguous"), labels)
+        rust = {(dst, kind) for src, dst, kind, *_ in self.rows() if src == "deploy.rs"}
+        self.assertEqual(rust, {(str(self.target), "references_file"), ("helper.rs", "imports")})
         self.assertNotIn(("pytest.ini", "imports", "indexed"), labels)
         self.assertIn(("pytest.ini", "references_file", "indexed"), labels)
         self.assertIn((str(self.target), "imports", "indexed"), labels)
@@ -208,6 +218,9 @@ class Sibling(nn.Module): pass
         inherited = [r for r in self.rows() if r[2] == "inherits"]
         self.assertEqual(inherited, [(str(self.source), str(self.target), "inherits", "indexed", 0, "1")])
         with patch.object(rg, "regular", return_value=True), patch.object(rg, "digest", return_value="today"):
+            self.assertFalse(list(rg.trace(self.db, "book.py", False, 1, ["calls"], 10)))
+            self.assertEqual(len(list(rg.trace(self.db, "book.py", False, 1, ["calls"], 10,
+                                               include_ambiguous=True))), 1)
             rows = list(rg.trace(self.db, str(self.source), True, 1, ["tests"], 10, include_ambiguous=False))
             self.assertEqual(rows, [f"{self.source} -[tests/indexed]-> {self.target}"])
 
