@@ -59,7 +59,7 @@ def db_token():
     try:
         st = CBM.stat()
         # Invalidate only the imported relationships when confidence rules change.
-        return f"symbol-pairs-v2-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
+        return f"symbol-pairs-v3-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
     except FileNotFoundError:
         return ""
 

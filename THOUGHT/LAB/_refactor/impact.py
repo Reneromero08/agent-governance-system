@@ -388,6 +388,80 @@ def live_imports(target, depth, warnings):
         frontier = following
 
 
+def external_bases(tree, local_names):
+    """Identify inheritance from imported libraries, never by the class name alone.
+
+    Keep unknown bindings for review by the indexer. Resolve only direct imports,
+    simple aliases and pytest's optional dependency idiom, in declaration order.
+    """
+    external = set()
+
+    def origin(expr, bindings):
+        if isinstance(expr, ast.Name):
+            return bindings.get(expr.id)
+        if isinstance(expr, ast.Attribute):
+            prefix = origin(expr.value, bindings)
+            if prefix:
+                return prefix + "." + expr.attr
+        if (isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute)
+                and expr.func.attr == "importorskip" and origin(expr.func.value, bindings) == "pytest"
+                and expr.args and isinstance(expr.args[0], ast.Constant)
+                and isinstance(expr.args[0].value, str)):
+            return expr.args[0].value
+        return None
+
+    def scan(body, bindings):
+        for node in body:
+            if isinstance(node, ast.Import):
+                for item in node.names:
+                    root = item.name.split(".")[0]
+                    bindings[item.asname or root] = item.name if item.asname else root
+            elif isinstance(node, ast.ImportFrom):
+                for item in node.names:
+                    bindings[item.asname or item.name] = (
+                        None if node.level else f"{node.module}.{item.name}")
+            elif isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        bindings[target.id] = origin(node.value, bindings)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                child = bindings.copy()
+                args = node.args
+                for arg in [*args.posonlyargs, *args.args, *args.kwonlyargs, args.vararg, args.kwarg]:
+                    if arg:
+                        child.pop(arg.arg, None)
+                scan(node.body, child)
+                bindings[node.name] = None
+            elif isinstance(node, ast.ClassDef):
+                foreign, other = set(), set()
+                for base in node.bases:
+                    expr = base.value if isinstance(base, ast.Subscript) else base
+                    name = origin(expr, bindings)
+                    if name:
+                        group = other if name.split(".")[0] in local_names else foreign
+                        group.add(name.split(".")[-1])
+                    elif isinstance(expr, (ast.Name, ast.Attribute)):
+                        other.add(expr.id if isinstance(expr, ast.Name) else expr.attr)
+                external.update((node.lineno, node.name, base) for base in foreign - other)
+                scan(node.body, bindings.copy())
+                bindings[node.name] = None
+            elif isinstance(node, (ast.For, ast.AsyncFor, ast.While, ast.If, ast.With, ast.AsyncWith, ast.Try)):
+                # Imports inside a branch need not bind names in later statements.
+                child = bindings.copy()
+                if isinstance(node, (ast.For, ast.AsyncFor)):
+                    for name in ast.walk(node.target):
+                        if isinstance(name, ast.Name):
+                            child.pop(name.id, None)
+                scan(node.body, child)
+                for handler in getattr(node, "handlers", ()):
+                    scan(handler.body, bindings.copy())
+                scan(getattr(node, "orelse", ()), bindings.copy())
+                scan(getattr(node, "finalbody", ()), bindings.copy())
+
+    scan(tree.body, {})
+    return external
+
+
 def uncertain_call(candidates, strategy):
     """A suffix alone does not establish which module owns a method."""
     return strategy == "suffix_match" or (isinstance(candidates, int) and candidates > 1)

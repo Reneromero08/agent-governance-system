@@ -43,6 +43,10 @@ traversal. Add `--include-ambiguous` to `calls` or `trace` to inspect them.
 Test links require a resolved call between the same two symbols. Suffix
 matches alone are uncertain. Python import matches to INI, JSON, C and Rust
 source files are discarded. Separate file references remain available.
+Python inheritance links are checked against the matching source hash,
+class line and imported base. A library base such as `torch.nn.Module`
+cannot establish a dependency on a repository class named `Module`.
+This check does not execute imports or resolve arbitrary runtime bindings.
 
 The live discovery command checks [reviewed pairs](reviewed_connections.json).
 Each entry has two repository-relative paths with their SHA-256 digests and a

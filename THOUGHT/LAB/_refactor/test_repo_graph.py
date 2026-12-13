@@ -130,12 +130,35 @@ def invalid():
             with self.assertRaisesRegex(ValueError, "Stale"):
                 trace()
 
+    def test_library_bases_are_scoped_and_symbol_specific(self):
+        tree = ast.parse("""import torch.nn as nn
+import pytest
+import project as local
+from torch.nn import Module as Base
+class Real(local.Module): pass
+class External(nn.Module, local.Mixin): pass
+class Direct(Base): pass
+def check():
+    torch = pytest.importorskip('torch')
+    layers = torch.nn
+    for i in range(2):
+        class Nested(layers.Module): pass
+def factory(nn):
+    class Own(nn.Module): pass
+class Both(nn.Module, local.Module): pass
+from . import nn
+class Sibling(nn.Module): pass
+""")
+        self.assertEqual(rg.impact.external_bases(tree, {"project"}), {
+            (6, "External", "Module"), (7, "Direct", "Module"), (12, "Nested", "Module"),
+        })
+
     def test_cross_repository_calls_require_both_endpoint_hashes(self):
         cbm = sqlite3.connect(":memory:")
         self.addCleanup(cbm.close)
         cbm.executescript("""
             CREATE TABLE projects(name,root_path);
-            CREATE TABLE nodes(id,file_path);
+            CREATE TABLE nodes(id,file_path,start_line,name);
             CREATE TABLE edges(project,source_id,target_id,type,properties);
             CREATE TABLE file_hashes(project,rel_path,sha256);
             INSERT INTO edges VALUES('ags',1,2,'CALLS','{"candidates":2}');
@@ -143,7 +166,7 @@ def invalid():
         """)
         cbm.execute("INSERT INTO projects VALUES('ags',?)", (str(rg.ROOT),))
         for i, p in enumerate([self.source, self.target, self.other], 1):
-            cbm.execute("INSERT INTO nodes VALUES(?,?)", (i, str(p)))
+            cbm.execute("INSERT INTO nodes(id,file_path) VALUES(?,?)", (i, str(p)))
             cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (str(p), "old" if i == 3 else "today"))
             self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
         self.graph.memory(cbm)
@@ -153,7 +176,7 @@ def invalid():
         # symbol match. TESTS has no candidates field, and can arrive first.
         self.db.execute("DELETE FROM edges")
         for i, p in enumerate((self.target, Path("pytest.ini"), Path("suffix.py"), Path("orphan.py")), 4):
-            cbm.execute("INSERT INTO nodes VALUES(?,?)", (i, str(p)))
+            cbm.execute("INSERT INTO nodes(id,file_path) VALUES(?,?)", (i, str(p)))
             cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (str(p), "today"))
             self.db.execute("INSERT OR IGNORE INTO files VALUES(?, 'today', 1, 1, 0)", (str(p),))
         cbm.executescript("""
@@ -174,6 +197,16 @@ def invalid():
         self.assertIn(("suffix.py", "calls", "ambiguous"), labels)
         self.assertIn(("suffix.py", "tests", "ambiguous"), labels)
         self.assertIn(("orphan.py", "tests", "ambiguous"), labels)
+        cbm.executescript("""
+            UPDATE nodes SET name='Child', start_line=3 WHERE id=1;
+            UPDATE nodes SET name='Module' WHERE id=2;
+            UPDATE nodes SET name='Mixin' WHERE id=4;
+            INSERT INTO edges VALUES('ags',1,2,'INHERITS','{}'),('ags',1,4,'INHERITS','{}');
+        """)
+        with patch.object(self.graph, "_external_bases", return_value={(3, "Child", "Module")}):
+            self.graph.memory(cbm)
+        inherited = [r for r in self.rows() if r[2] == "inherits"]
+        self.assertEqual(inherited, [(str(self.source), str(self.target), "inherits", "indexed", 0, "1")])
         with patch.object(rg, "regular", return_value=True), patch.object(rg, "digest", return_value="today"):
             rows = list(rg.trace(self.db, str(self.source), True, 1, ["tests"], 10, include_ambiguous=False))
             self.assertEqual(rows, [f"{self.source} -[tests/indexed]-> {self.target}"])

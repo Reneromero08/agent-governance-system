@@ -372,6 +372,22 @@ class Graph:
         self.schedules()
         self.audio_freeze()
 
+    def _external_bases(self, src, sha, local_names):
+        """Only disprove an indexed base using the exact indexed Python source."""
+        path = ROOT / src
+        try:
+            if not regular(src) or path.stat().st_size > 4 * 1024 * 1024:
+                return set()
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != sha:
+                return set()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(data, filename=str(src))
+        except (OSError, SyntaxError, ValueError):
+            return set()
+        return impact.external_bases(tree, local_names)
+
     def memory(self, cbm):
         """Collapse symbol edges to file links only where both hashes match."""
         projects = cbm.execute("SELECT name FROM projects WHERE root_path=?", (str(ROOT),)).fetchall()
@@ -383,16 +399,24 @@ class Graph:
         self.db.executemany("UPDATE files SET cbm=1 WHERE path=?", ((p,) for p in valid))
         rows = cbm.execute("""
             SELECT a.file_path,b.file_path,e.type, json_extract(e.properties,'$.candidates'),
-                   json_extract(e.properties,'$.strategy'),e.source_id,e.target_id
+                   json_extract(e.properties,'$.strategy'),e.source_id,e.target_id,
+                   a.start_line,a.name,b.name
             FROM edges e JOIN nodes a ON e.source_id=a.id JOIN nodes b ON e.target_id=b.id
             WHERE e.project=? AND a.file_path!=b.file_path AND e.type IN
             ('CALLS','IMPORTS','SPAWNS','TESTS','TESTS_FILE','REFERENCES_FILE','INHERITS','DEPENDS_ON')
         """, (project,))
         links = Counter()
         calls, tests = set(), []
-        for a, b, kind, n, strategy, src, dst in rows:
+        local_names = self.resolver.names | {part for p in self.python for part in p.parts[:-1]}
+        external = {}
+        for a, b, kind, n, strategy, src, dst, line, child, parent in rows:
             if a not in valid or b not in valid:
                 continue
+            if kind == "INHERITS" and a.endswith((".py", ".pyi")):
+                if a not in external:
+                    external[a] = self._external_bases(Path(a), hashes[a], local_names)
+                if (line, child, parent) in external[a]:
+                    continue
             # A Python import cannot directly name an INI, data file or native source.
             # Keep independently established data references and load operations.
             if (kind == "IMPORTS" and a.endswith((".py", ".pyi"))
