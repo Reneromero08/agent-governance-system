@@ -1,0 +1,84 @@
+{
+  "first": {
+    "inequalities": 3663,
+    "isolated_fourths": 24,
+    "max_in_coarse_cell": 2,
+    "waves": 24,
+    "zeros": 298
+  },
+  "kernel": {
+    "dependencies": {
+      "NodeGuard.exclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NodeGuard.interpolation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NodeGuard.missTransfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NodeGuard.safeTransfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NodeGuard.threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "a32ea5775a775d01bec2033c2833ec29522b74bef423f5a3ea6c4b1f8cf21c91",
+    "sha256": "54276a809940f02f871eaeb3d33eeb5b8c16ec9008f4139b3a6300111eea94f7",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "scope": "Rational implications only. Real calculus and packet audits are separate.",
+  "sharp": {
+    "chord": "2/9",
+    "dip": "0",
+    "normalized_threshold": "1",
+    "point": "1/3",
+    "same_endpoints": [
+      "1/9",
+      "4/9"
+    ]
+  },
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "NodeGuard.lean": "54276a809940f02f871eaeb3d33eeb5b8c16ec9008f4139b3a6300111eea94f7",
+    "PROTOCOL.md": "184b5b61d326ce34c44f8122ac990b65abd14a7f1f4fbb060e3836d03ac58e80",
+    "audit.json": "0c3ea9aa1eb6e758943e6d8e33c94ab31851a960ef398af51cdf23c637f61dab",
+    "check_guard.py": "14bedb9c027352f08657947c2d3bd0705d1fa6b1a5eeeb6430cb095b966938fb",
+    "enclose.py": "340df36de8065491b8c7a300334c168a46b0a6ba3468f141541a97a4b09c8e85",
+    "fits.json": "9c5ed1f77136d7712979ba24df0789694efec92f98f4ea4daae694dd319e10bf",
+    "forecasts.json": "aabdbb1ca7a69e4b11dafc586109fd4d6509ac73bc188bc599353d8a55546a4a",
+    "grade186.py": "ce28670f06eb67a30cfdc574e7058b7de05dde7b939c8e5bda5fa404f5d131a2",
+    "guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "t186_fits.json": "d5208b518f2134e185bb7be6ddf5af313a0be2c9a1936f6f14ff3aa8202e4244",
+    "t186_forecasts.json": "38d796c691a134fa9e55b15345bd45d50bb9646ad7f8802d3526ef2b10843a12",
+    "t186_results.json": "5a2e2f02702e01ebffaed4df2a1bd7c3ab88dd7654495c9d693d04bc03599fef",
+    "triples.json": "6bd4f18dea9d7d636d3d4b4a9e2e43bb1543d3ac8c32b2a35ae7bf27cf5b30db",
+    "verify_guard.py": "836c206bba2c19c3a9cc2ca146bba54de0e293385103985694e25e8f279ef8b5"
+  },
+  "transfer": {
+    "narrow": {
+      "cells": 1593,
+      "zeros": 371
+    },
+    "wide": {
+      "cells": 1593,
+      "zeros": 371
+    }
+  }
+}
