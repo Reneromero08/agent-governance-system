@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "NOISY.md": "4ed3f16463d9062e543a96cd8eb8640b1b15ce7f6de6edc74e8b69473b5c9f6d",
+    "forecasts.jsonl": "3fd82d8d015d2e40fb9a12f3edb3d2bafd2e7f20299449787c0331db10dc9df0",
+    "freeze_repair.py": "39232e4fc3866fbc93ddfcbf233e33889e9678d2e603d926a21dc54d29ac029f",
+    "geometry.json": "4870921fbc7082c7f082c2d459d3a48044077ac537b74511256a246b7da99573",
+    "learner_repair.py": "aa41f77ac74a9c4a1becb6f54d9172bd2b467703285060b4cf51a33edf4004c1",
+    "private_repair.py": "614e5851f13fbd75b57d220e2605affd7c54806b3f815c0c6c93516d11e6574a"
+  },
+  "paired_arms": 2,
+  "sessions": 192
+}
