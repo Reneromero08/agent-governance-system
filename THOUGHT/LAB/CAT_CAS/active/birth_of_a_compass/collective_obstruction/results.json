@@ -1,0 +1,3380 @@
+{
+  "experiments": {
+    "3": {
+      "exhaust": {
+        "by_savings": [
+          {
+            "e": 1,
+            "graphs": 1,
+            "s": 1
+          },
+          {
+            "e": 2,
+            "graphs": 36,
+            "s": 2
+          },
+          {
+            "e": 2,
+            "graphs": 2,
+            "s": 3
+          },
+          {
+            "e": 3,
+            "graphs": 25,
+            "s": 3
+          }
+        ],
+        "counts": {
+          "identical": 722,
+          "subsets": 896,
+          "switching": 726
+        },
+        "differing": 2,
+        "graphs": 64,
+        "supports": "d0dd0370bef3bfce27a8e023e400454475e893c7c3bfd12c702ed81cc136d689"
+      },
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "calibration": 6,
+        "n": 16,
+        "pairs": 6,
+        "sides": [
+          {
+            "deletions": {
+              "count": 3,
+              "worst": 16
+            },
+            "hidden": 6,
+            "identical": {
+              "assignments": 2016,
+              "base": 30,
+              "fault_paths": 2016,
+              "labels": 32,
+              "low": [
+                1,
+                2
+              ],
+              "one": 62,
+              "packet": "4f24b86935672e8dca397f9ebef5342c5257acd337c5fc0aa2804df61c93ef5c",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "legal": 7,
+            "no": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2
+              ],
+              "one": 61,
+              "packet": "4d329ada79870b595c07df870619b469fb24c2b0fc75d881440f0f3aa2898f33",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "switching": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 2048,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2
+              ],
+              "one": 61,
+              "packet": "b3a393e8cc4eb6b350aaabe478bafc467a389ac02cdb836311a19f7ea8f86b52",
+              "paths": 34,
+              "unequal": 2,
+              "worst": 16
+            },
+            "yes": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2
+              ],
+              "one": 61,
+              "packet": "07719ac8f34dd6fefb0686ca048977c55415d5058324b5ccb6e048ecbe4feeb5",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            }
+          },
+          {
+            "deletions": {
+              "count": 3,
+              "worst": 16
+            },
+            "hidden": 6,
+            "identical": {
+              "assignments": 2016,
+              "base": 30,
+              "fault_paths": 2016,
+              "labels": 32,
+              "low": [
+                4,
+                5
+              ],
+              "one": 62,
+              "packet": "ec4c33524a289adf98c7b192a4b65c923b30ff5913d401a1783d51f5b857fe26",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "legal": 7,
+            "no": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                3,
+                4,
+                5
+              ],
+              "one": 61,
+              "packet": "d2a67f2ec0d01fcbd483b46a7ba3a916109507f64551629884735df2c4fbdc79",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "switching": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 2048,
+              "labels": 32,
+              "low": [
+                3,
+                4,
+                5
+              ],
+              "one": 61,
+              "packet": "6de1984838a8143895553094f294d8bd02bd1cc8174c28027f9e6f1ac6bdd816",
+              "paths": 34,
+              "unequal": 2,
+              "worst": 16
+            },
+            "yes": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                3,
+                4,
+                5
+              ],
+              "one": 61,
+              "packet": "a6bbbddacaa5e120b6b43fd136282658d88430733fc369c76c9bdc54c3b1cff8",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            }
+          }
+        ],
+        "supports": "1a01447c61a6dfd840f8857458e32cd38090c74e4359569cf2a264e31837ad71"
+      },
+      "witnesses": {
+        "chart_digest": "3c1c743423388c80fe083a74a0e55d115500e63364ed745dfd1773307f3af45d",
+        "common": 15,
+        "n": 16,
+        "supplemental": 6
+      }
+    },
+    "4": {
+      "exhaust": {
+        "by_savings": [
+          {
+            "e": 1,
+            "graphs": 1,
+            "s": 1
+          },
+          {
+            "e": 2,
+            "graphs": 828,
+            "s": 2
+          },
+          {
+            "e": 2,
+            "graphs": 92,
+            "s": 3
+          },
+          {
+            "e": 3,
+            "graphs": 2446,
+            "s": 3
+          },
+          {
+            "e": 3,
+            "graphs": 186,
+            "s": 4
+          },
+          {
+            "e": 4,
+            "graphs": 543,
+            "s": 4
+          }
+        ],
+        "counts": {
+          "identical": 83518,
+          "subsets": 122880,
+          "switching": 84914
+        },
+        "differing": 278,
+        "graphs": 4096,
+        "supports": "9760156a87d52a5970f667a80973ca7ad4af1d8a22fa64c373c48a846dabdd05"
+      },
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "calibration": 12,
+        "n": 16,
+        "pairs": 12,
+        "sides": [
+          {
+            "deletions": {
+              "count": 4,
+              "worst": 16
+            },
+            "hidden": 14,
+            "identical": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                1,
+                2,
+                3
+              ],
+              "one": 61,
+              "packet": "55114003220fd49dc66d5bbedbfa8f35d2c15805ebb2554b8134e086ba44799b",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "legal": 15,
+            "no": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 1952,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "one": 60,
+              "packet": "ad6d5af9bc011ab8fdb25e12861a403faa50bafcca913de13043bc926ae3094f",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "switching": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 2080,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "one": 60,
+              "packet": "d8d496b9e1d165c85d3843873e12a4b895848f2c95e7bb370acb173d605e9247",
+              "paths": 36,
+              "unequal": 4,
+              "worst": 16
+            },
+            "yes": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 1952,
+              "labels": 32,
+              "low": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "one": 60,
+              "packet": "b2ca1d122ca1e2e7f9ef61ba3111cc6216f17b3bd3ef38c080712baaa575414f",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 15
+            }
+          },
+          {
+            "deletions": {
+              "count": 4,
+              "worst": 16
+            },
+            "hidden": 14,
+            "identical": {
+              "assignments": 1984,
+              "base": 29,
+              "fault_paths": 1984,
+              "labels": 32,
+              "low": [
+                5,
+                6,
+                7
+              ],
+              "one": 61,
+              "packet": "a520e2c44a317af8fa9ce83ead956aaf9f009f65c92d7b5cb9d3dbbd2c883eb4",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "legal": 15,
+            "no": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 1952,
+              "labels": 32,
+              "low": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 60,
+              "packet": "698b4467b45d9c3dddab5662167e4eb2f2348fa39b41e1809fa38d1632f49ef0",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 16
+            },
+            "switching": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 2016,
+              "labels": 32,
+              "low": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 60,
+              "packet": "b263bcf425883a93e02dfaf2f3c7ed220f8e98235bd1aff3d6b64880d481fa1d",
+              "paths": 34,
+              "unequal": 2,
+              "worst": 16
+            },
+            "yes": {
+              "assignments": 1952,
+              "base": 28,
+              "fault_paths": 1952,
+              "labels": 32,
+              "low": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 60,
+              "packet": "c350d97238c407ba3e62832034bfb081e0884f0fa68c494fd05e7f67ea439c20",
+              "paths": 32,
+              "unequal": 0,
+              "worst": 15
+            }
+          }
+        ],
+        "supports": "d62037fa8041802413ed0789522d75e313923d604578c96c0f0e290fe32f28ac"
+      },
+      "witnesses": {
+        "chart_digest": "9bc8041a4090d02526610a145bc1164227a24e6f4a2859949df8a4dec371179b",
+        "common": 19,
+        "n": 16,
+        "supplemental": 12
+      }
+    },
+    "5": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "calibration": 20,
+        "n": 32,
+        "pairs": 20,
+        "sides": [
+          {
+            "deletions": {
+              "count": 5,
+              "worst": 32
+            },
+            "hidden": 30,
+            "identical": {
+              "assignments": 8000,
+              "base": 60,
+              "fault_paths": 8000,
+              "labels": 64,
+              "low": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "one": 124,
+              "packet": "aecaa733ad7e010179d4aa766059ace96083f13e4a078108ae4b21e0c47139ce",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 31,
+            "no": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "one": 123,
+              "packet": "309ccf1e7feeed1d9c9af274d8dde9423e3830fffd2cecfad6d3419b1a9af3e4",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 8320,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "one": 123,
+              "packet": "96ac99d2dcf5926b7c116bed3692b00fb94eaafc44be3781644e8881bad6c640",
+              "paths": 70,
+              "unequal": 6,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "one": 123,
+              "packet": "562938459399ce6aafebea240e693d52403d2587ac657fb70890b37dbc87e3b0",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          },
+          {
+            "deletions": {
+              "count": 5,
+              "worst": 32
+            },
+            "hidden": 30,
+            "identical": {
+              "assignments": 8000,
+              "base": 60,
+              "fault_paths": 8000,
+              "labels": 64,
+              "low": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 124,
+              "packet": "d8b3a5e2efdb78fc5a09531f0e016dcf84854e4f63b79df7f125ee9541891061",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 31,
+            "no": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 123,
+              "packet": "b6f29fa3fe5cd4a181091cb53c88ab52cb6672ec8daf26f416fce0a2508b724c",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 8064,
+              "labels": 64,
+              "low": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 123,
+              "packet": "fc4ff0f7e8ba4b848237b57609ddbc8faa31a0069cf6d0d1ab7b3f939104db70",
+              "paths": 66,
+              "unequal": 2,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 123,
+              "packet": "8380c972e4738e52da4b55fcd617ec5f791aed3ce5c3a253334f961d60f5177a",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          }
+        ],
+        "supports": "c1a4516d642e1b2b374c4b9646ebd84fda3ca6e17264e952ca677dd26f8f0aeb"
+      },
+      "witnesses": {
+        "chart_digest": "8223da187c29d273a12c5d559cdaf2479a071994f5a1693d6c6f01bfc8acfdb4",
+        "common": 41,
+        "n": 32,
+        "supplemental": 20
+      }
+    },
+    "6": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "calibration": 30,
+        "n": 32,
+        "pairs": 30,
+        "sides": [
+          {
+            "deletions": {
+              "count": 6,
+              "worst": 32
+            },
+            "hidden": 62,
+            "identical": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "one": 123,
+              "packet": "2cfe0fbb2a94628578105697e3faf385f609bdd8799759f5b68e988bad648fc1",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 63,
+            "no": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "one": 122,
+              "packet": "a51899c1c0e1031f26a1cba30af313b77ab824350a086d1405a233e55f2b1d45",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 8384,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "one": 122,
+              "packet": "5d6f6a034456d533ffaae05b4f69b408f4043c6db6494a1c38dd292811a6dfbd",
+              "paths": 72,
+              "unequal": 8,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "one": 122,
+              "packet": "2bf5e9ee5599fe8543f66ebf6df1bd198fb737c31070c53d75f28b5cc71a5c9f",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          },
+          {
+            "deletions": {
+              "count": 6,
+              "worst": 32
+            },
+            "hidden": 62,
+            "identical": {
+              "assignments": 7936,
+              "base": 59,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 123,
+              "packet": "bf80f082925d75f4a5c54098c9acf8594a3f9eee77faae4c1176b0d68ecb219f",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 63,
+            "no": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 122,
+              "packet": "99a981aef1a3829751a0513907d10dce4c07dc7454436700b36f1c2de29b795d",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 8000,
+              "labels": 64,
+              "low": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 122,
+              "packet": "b4ac4a6e811f4d35bb0bc67673b2f8ec99c481e78ae3a67b250fabe0026a1224",
+              "paths": 66,
+              "unequal": 2,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 122,
+              "packet": "2440023e58483ec49100e6e07681ef06b8c93b2f4ef94a7ee1860bfb5fde47df",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          }
+        ],
+        "supports": "d5de3f2351669e64444e137166b35b76ee96db5563de5c8c6ddf359d3ac77851"
+      },
+      "witnesses": {
+        "chart_digest": "60ecab7110c5fe6adbd4c952c9cf503f9c88d861225c0f9597a5096f2deaab79",
+        "common": 49,
+        "n": 32,
+        "supplemental": 30
+      }
+    },
+    "7": {
+      "ordered": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "calibration": 28,
+        "n": 32,
+        "pairs": 42,
+        "sides": [
+          {
+            "hidden": 127,
+            "identical": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "3f898453d5904f0f3b7c21a29df5df9c9da4549a4ddf68e875ddc0cfdf92cd0f",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 15104,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "f497711b6207d656adbe483f39f91106588e52b9b2501eba50abb2ab126f604d",
+              "paths": 178,
+              "unequal": 10,
+              "worst": 32
+            }
+          },
+          {
+            "hidden": 127,
+            "identical": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "5b1fb0e6cfe8be1955e9e4fca96fdddbc3340ba4c07ae802c290bb1d79061502",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "5b1fb0e6cfe8be1955e9e4fca96fdddbc3340ba4c07ae802c290bb1d79061502",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            }
+          }
+        ],
+        "supports": "9507e64796236a160728edd34b6e5cd73505b2ee4a1804ac8e9ca1f36585c46e"
+      },
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "calibration": 42,
+        "n": 32,
+        "pairs": 42,
+        "sides": [
+          {
+            "deletions": {
+              "count": 7,
+              "worst": 32
+            },
+            "hidden": 126,
+            "identical": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 122,
+              "packet": "32a279471426d7a362ddac40ca5b3c45fc040cb41fbc2320c8f63daf46f3cc25",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "no": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "7e02717758f205f58e50a93efe3a32a2f639ac4bffcdc47f4ccb03ffd032738c",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 8448,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "9a8c91ab62e1c94bc73418cf9036d55e217ea8d2c45f60d9f35a892fdf489298",
+              "paths": 74,
+              "unequal": 10,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "e80efa57759bace3aca2e4a65293e35ecdd55aea24314eea3e4ef4b3296d8473",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          },
+          {
+            "deletions": {
+              "count": 7,
+              "worst": 32
+            },
+            "hidden": 126,
+            "identical": {
+              "assignments": 7872,
+              "base": 58,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 122,
+              "packet": "69a0b6f3306515ea23971c7837bc295af1be121e993567d9235d0152e31c063f",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "no": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "8cf056b1a143ce3e2b52c774d15fceca000cb7312c33c43aa0768807eb99ba1e",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7936,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "5f75c12a2800a5e1776dabd10cf75fd99536d8df2eaef819c0663d25dfc7d29f",
+              "paths": 66,
+              "unequal": 2,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "2e3445e0f325eb815b987091df362df0abe4b40b9681c7514e8c94fbcfd20f4c",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          }
+        ],
+        "supports": "8e57e90f5cc7a1eb8f5b76bc8f46ee517609600dda4a95b449bb9cd60af0e334"
+      },
+      "squares": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "calibration": 28,
+        "n": 32,
+        "pairs": 42,
+        "sides": [
+          {
+            "hidden": 49,
+            "identical": {
+              "assignments": 8064,
+              "base": 61,
+              "fault_paths": 8064,
+              "labels": 64,
+              "low": [
+                4,
+                5,
+                6
+              ],
+              "one": 125,
+              "packet": "388577e83297a974c2683d2764ed25e1d34e508d7cffde28cf4b263de0736e07",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 10240,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "one": 121,
+              "packet": "127ec5f47f96226ef6686d929f5fceee7af900d7f81a106207fc4aa3064fc550",
+              "paths": 102,
+              "unequal": 12,
+              "worst": 32
+            }
+          },
+          {
+            "hidden": 49,
+            "identical": {
+              "assignments": 8064,
+              "base": 61,
+              "fault_paths": 8064,
+              "labels": 64,
+              "low": [
+                11,
+                12,
+                13
+              ],
+              "one": 125,
+              "packet": "33178c144a47a23c85f75e7d26b7f8fe729e26c0cc3e3d66182159175b65e615",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 127,
+            "switching": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 8832,
+              "labels": 64,
+              "low": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "one": 121,
+              "packet": "63ed34145a6cde666e9417d5cf8b07bb6654e73e7a0c95daa04742ffa4b2dcc9",
+              "paths": 80,
+              "unequal": 8,
+              "worst": 32
+            }
+          }
+        ],
+        "supports": "ba406ac1ada41106fe8af5cb50f0e83207054a47fa2fadcb022752784e12a3ee"
+      },
+      "witnesses": {
+        "chart_digest": "007c898bf92f04118ea4647a084170cedc521fc10f62c18201281156748102ec",
+        "common": 59,
+        "n": 32,
+        "supplemental": 42
+      }
+    },
+    "8": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "calibration": 56,
+        "n": 32,
+        "pairs": 56,
+        "sides": [
+          {
+            "deletions": {
+              "count": 8,
+              "worst": 32
+            },
+            "hidden": 254,
+            "identical": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 121,
+              "packet": "047202327bb0967a6a9cf9081375e36052605fd0917a276ba6eb60117332d632",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 255,
+            "no": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 7744,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 120,
+              "packet": "4c51f62ff8ec89a328796ee1631a6903f82e8b3610a07a5f2e84cb6ebf5cd502",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 8512,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 120,
+              "packet": "b03c08b63a3cac83cc0961ff9797f0c339d977512d9cc32397f409b8895d5479",
+              "paths": 76,
+              "unequal": 12,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 7744,
+              "labels": 64,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "one": 120,
+              "packet": "c8f146c7c10492af5b2d9cff0a061f434bddb9e120ec1599a617ad79c72b5e26",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          },
+          {
+            "deletions": {
+              "count": 8,
+              "worst": 32
+            },
+            "hidden": 254,
+            "identical": {
+              "assignments": 7808,
+              "base": 57,
+              "fault_paths": 7808,
+              "labels": 64,
+              "low": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "one": 121,
+              "packet": "c876f84f60fc15725f88c2fd363a21ff3f12b1ee32bbab7e774694ec46c338c1",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "legal": 255,
+            "no": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 7744,
+              "labels": 64,
+              "low": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "one": 120,
+              "packet": "ca157ef08d96788d40b519f13a382224647fd78dcb5de335db4951c863ee08b1",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 32
+            },
+            "switching": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 7872,
+              "labels": 64,
+              "low": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "one": 120,
+              "packet": "edae926f466d135eb2457298a0ebd6274a572ffd754649010a4025862c3d3afa",
+              "paths": 66,
+              "unequal": 2,
+              "worst": 32
+            },
+            "yes": {
+              "assignments": 7744,
+              "base": 56,
+              "fault_paths": 7744,
+              "labels": 64,
+              "low": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "one": 120,
+              "packet": "1b1807eaf0dacd2847cc4a0a231559e9aded48f217394355de0279c3ea1630ec",
+              "paths": 64,
+              "unequal": 0,
+              "worst": 31
+            }
+          }
+        ],
+        "supports": "33ae72b6fca97942bbed55ee38a6a8275510039a1104da8d3773c2123405c2bc"
+      },
+      "witnesses": {
+        "chart_digest": "29c4ce8f82899f9604316894c56d6d947a1b30057ebca59a258d2345a9356031",
+        "common": 71,
+        "n": 32,
+        "supplemental": 56
+      }
+    },
+    "9": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "calibration": 72,
+        "n": 64,
+        "pairs": 72,
+        "sides": [
+          {
+            "deletions": {
+              "count": 9,
+              "worst": 64
+            },
+            "hidden": 510,
+            "identical": {
+              "assignments": 31872,
+              "base": 120,
+              "fault_paths": 31872,
+              "labels": 128,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "one": 248,
+              "packet": "a8387e83112f3f863b15edddb26fa17dd9c6a99ac2108c587bb6357b59d5058a",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 511,
+            "no": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "one": 247,
+              "packet": "035c6219540ab6cd17d090abfdff65da92e0aa921b168ba8cd1aa2187cde0c25",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 33536,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "one": 247,
+              "packet": "f0c9342b1ff6af966f606d7659aa199f2571924dd0fef92cd2893b34030a9465",
+              "paths": 142,
+              "unequal": 14,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "one": 247,
+              "packet": "52473e8a8f7c5c43b505876c6d8fd322121ab10fe35c379e1405717cac2ed101",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          },
+          {
+            "deletions": {
+              "count": 9,
+              "worst": 64
+            },
+            "hidden": 510,
+            "identical": {
+              "assignments": 31872,
+              "base": 120,
+              "fault_paths": 31872,
+              "labels": 128,
+              "low": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "one": 248,
+              "packet": "862e8f4dc61b61df9396d4b7b52de8aef5d5ce0067010964629de5244587b4ce",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 511,
+            "no": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "one": 247,
+              "packet": "8bdf1eab8364a76ae7717c0809911648f7d6275324c52b9b8d8031ae93437a42",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 32000,
+              "labels": 128,
+              "low": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "one": 247,
+              "packet": "50910008bba17c590b445e2e3fc02d1da6ae148e4e6695f3638a49e89b93e645",
+              "paths": 130,
+              "unequal": 2,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "one": 247,
+              "packet": "8cf2d5b6d83f126b06cc0179f8d9909547b85531fc7c821442c1e479a6e7a9eb",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          }
+        ],
+        "supports": "1161ebcc9b23940125002938186c492115baf1d6e837dd28c96f517c53ce4b42"
+      },
+      "witnesses": {
+        "chart_digest": "5b7d87b9675a18631fa522e88ab5069db6ec0f23ed7efed24c1bf383840ea759",
+        "common": 117,
+        "n": 64,
+        "supplemental": 72
+      }
+    },
+    "10": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            0
+          ]
+        ],
+        "calibration": 90,
+        "n": 64,
+        "pairs": 90,
+        "sides": [
+          {
+            "deletions": {
+              "count": 10,
+              "worst": 64
+            },
+            "hidden": 1022,
+            "identical": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 247,
+              "packet": "a257abecc2aa47402109ff8ebc5de47c04e4234c3edb81498f71c824ff4f5cca",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 1023,
+            "no": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 246,
+              "packet": "9100e6c6309438f35569f5317b7886e8b33859e6b97448314c9f39a7e10ca4e9",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 33664,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 246,
+              "packet": "b79ab823d4191f9bb4505614b8183da3d6d200e3a52d4620abd7cc8b7625533b",
+              "paths": 144,
+              "unequal": 16,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "one": 246,
+              "packet": "5c34e5e54ac7ecebe22cc656db5f897ca165b1ce303db044e0829609f0071836",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          },
+          {
+            "deletions": {
+              "count": 10,
+              "worst": 64
+            },
+            "hidden": 1022,
+            "identical": {
+              "assignments": 31744,
+              "base": 119,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "one": 247,
+              "packet": "e3042206d84bdb0ea8d8c525a5b4c51b576787e2f824e8ac7bc84e570227c248",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 1023,
+            "no": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "one": 246,
+              "packet": "9fed7601e5f4b5a93178adde464161e698853963f78fabb25fb3e31792035bc3",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31872,
+              "labels": 128,
+              "low": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "one": 246,
+              "packet": "cd50d51defbb72bd35bac64fda13cbee26f9ba16bb4837c85d08dde36911275d",
+              "paths": 130,
+              "unequal": 2,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "one": 246,
+              "packet": "dfd09f212d01f9196a232a8a1da4837009e1149369adc1ecee9700ebd8e20212",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          }
+        ],
+        "supports": "669cf03274a2e7fa8b0f600396a8939ba4b65230517c5bbd96600cf06c6562f0"
+      },
+      "witnesses": {
+        "chart_digest": "1cc513f79a6b53b69706d40bcf6d923ccec98945f94d245abefac0110a81dc8c",
+        "common": 133,
+        "n": 64,
+        "supplemental": 90
+      }
+    },
+    "11": {
+      "ordered": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "calibration": 66,
+        "n": 64,
+        "pairs": 110,
+        "sides": [
+          {
+            "hidden": 2047,
+            "identical": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "079e6c57292336846f0a35d108969b8ddee12a331897769e44bface68223fbb5",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 290816,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "4bc48b9491c3f2fbb6153504c73b286b88647418c6f41fc47e3d8a33b7494b34",
+              "paths": 2154,
+              "unequal": 18,
+              "worst": 64
+            }
+          },
+          {
+            "hidden": 2047,
+            "identical": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "5324ac4db5987b92e00a153b4f98460ebf627ae2688a1c5bcbe1e28b07a4fcbd",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "5324ac4db5987b92e00a153b4f98460ebf627ae2688a1c5bcbe1e28b07a4fcbd",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            }
+          }
+        ],
+        "supports": "5b262b864ece53cd6d4982e8b7a7d4b2169424ff6fe82a894c292eaac8b3abe1"
+      },
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "calibration": 110,
+        "n": 64,
+        "pairs": 110,
+        "sides": [
+          {
+            "deletions": {
+              "count": 11,
+              "worst": 64
+            },
+            "hidden": 2046,
+            "identical": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 246,
+              "packet": "80c6e63324acff67e04ddcd666db16762c637d6a3ed8377bedebf42246ffbc40",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "no": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "a57c30edc476e9014c3156b6b5d4ec98b5725f8535ac41d4ae46d504bc41da2f",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 33792,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "a6c3c74530d23ac3ff9fb506c457627142c9c5c8ea7bcf87da8504037bec5627",
+              "paths": 146,
+              "unequal": 18,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "f408d0d4ab828b05b7a485099cdc66a15835f23fda89efec4ce6a1f97ad5e2e5",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          },
+          {
+            "deletions": {
+              "count": 11,
+              "worst": 64
+            },
+            "hidden": 2046,
+            "identical": {
+              "assignments": 31616,
+              "base": 118,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 246,
+              "packet": "30c35dff94789d22b32d0635ae0422e5113b916da08a2e0e1703382e3877fcd7",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "no": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "dc89e346bd19633f7c1cc0225562d09147d4c01f2ae56c2f7a27dfd036b2cbc3",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31744,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "2fc43651299ed8d4a886d307401d90ea377bf2db2773199340c27a859e84ceff",
+              "paths": 130,
+              "unequal": 2,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "deab8bfcd2b827174e3a9366dbbea121c12f91a7fc7bf7fde775bf0958836927",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          }
+        ],
+        "supports": "35089bfbec04e5618c8f6515058e910743b72085d4b6ebd2aa73c02a6d74fec6"
+      },
+      "squares": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            8
+          ]
+        ],
+        "calibration": 66,
+        "n": 64,
+        "pairs": 110,
+        "sides": [
+          {
+            "hidden": 231,
+            "identical": {
+              "assignments": 32384,
+              "base": 124,
+              "fault_paths": 32384,
+              "labels": 128,
+              "low": [
+                6,
+                7,
+                9,
+                10
+              ],
+              "one": 252,
+              "packet": "a96e92ee7dd1a4ae430e9cefa3371a05f4b308a362440fa0ad6ec3e8584a84fc",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 49408,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "one": 245,
+              "packet": "22baab81ea64e7e931753b62d3b87b4fd1f67389039af3142ad9694c02bffb73",
+              "paths": 268,
+              "unequal": 20,
+              "worst": 64
+            }
+          },
+          {
+            "hidden": 231,
+            "identical": {
+              "assignments": 32384,
+              "base": 124,
+              "fault_paths": 32384,
+              "labels": 128,
+              "low": [
+                17,
+                18,
+                20,
+                21
+              ],
+              "one": 252,
+              "packet": "a5a054114a09fb73cbb529d0b3e7f589db253ac69aee16b95f20d543b49bd469",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 2047,
+            "switching": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 39424,
+              "labels": 128,
+              "low": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "one": 245,
+              "packet": "274b786fd6fec9175a2b0c11154c4ed351d97b05afe10cdb2ef4ff9dd969e311",
+              "paths": 190,
+              "unequal": 18,
+              "worst": 64
+            }
+          }
+        ],
+        "supports": "4a4031c86e9c4415307bc107d3cf5fd1bd86d2907d22872f50a95dab3ea16dea"
+      },
+      "witnesses": {
+        "chart_digest": "aab1f41114c25b93146b6bc4d073350f71a4db8a6345274ee9dfaefe7c0f91ca",
+        "common": 151,
+        "n": 64,
+        "supplemental": 110
+      }
+    },
+    "12": {
+      "ring": {
+        "arcs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "calibration": 132,
+        "n": 64,
+        "pairs": 132,
+        "sides": [
+          {
+            "deletions": {
+              "count": 12,
+              "worst": 64
+            },
+            "hidden": 4094,
+            "identical": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 245,
+              "packet": "6e675c4c1e6670bd62895630a8c6744188079336aae93b3552e2297184861822",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 4095,
+            "no": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 31360,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 244,
+              "packet": "830121375683222a70a9c2b5a080cc83cd6367760d7368d324db96b6b0f263fb",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 33920,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 244,
+              "packet": "5f197af928ce12515f4b48f399ec8368fb2e0c759e3615598003db623a896d50",
+              "paths": 148,
+              "unequal": 20,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 31360,
+              "labels": 128,
+              "low": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "one": 244,
+              "packet": "31e433eb4bdda333f4c19308899028b9e7f0ffff865678db4b811210ee032f4a",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          },
+          {
+            "deletions": {
+              "count": 12,
+              "worst": 64
+            },
+            "hidden": 4094,
+            "identical": {
+              "assignments": 31488,
+              "base": 117,
+              "fault_paths": 31488,
+              "labels": 128,
+              "low": [
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "one": 245,
+              "packet": "a3f16437511ce579309d694aa1537cb612bb5fd3d683825908df3f60e984a75d",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "legal": 4095,
+            "no": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 31360,
+              "labels": 128,
+              "low": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "one": 244,
+              "packet": "28abcbfeb31769fa37e142e7a18fd25c636d94cc5b8450ff719bc3e5fec7c59b",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 64
+            },
+            "switching": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 31616,
+              "labels": 128,
+              "low": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "one": 244,
+              "packet": "839c1ce8f1c78d16d416c9a9a981babe9bb397bb7eec7648eb51d1445e2b9977",
+              "paths": 130,
+              "unequal": 2,
+              "worst": 64
+            },
+            "yes": {
+              "assignments": 31360,
+              "base": 116,
+              "fault_paths": 31360,
+              "labels": 128,
+              "low": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "one": 244,
+              "packet": "18c37d776086ddab8789b885acca3d6b787abbdcc99240a95c129281139c6bd6",
+              "paths": 128,
+              "unequal": 0,
+              "worst": 63
+            }
+          }
+        ],
+        "supports": "5dd263e673123b927ab32d740ea1f9d267ffcf1fad151e552d33cefeb9580925"
+      },
+      "witnesses": {
+        "chart_digest": "464dc88522835a0acaa702c67f96dd843f34b2697e700d7b060ca462246dde3a",
+        "common": 171,
+        "n": 64,
+        "supplemental": 132
+      }
+    }
+  },
+  "programs": "3951eef304d6afc3c383e5571078442dd3223a7df65628a35b53799b0ed42f73",
+  "registration": {
+    "bytes": 1488,
+    "changed": 189,
+    "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+    "loans": 93
+  },
+  "sources": {
+    "../calibration_stock/proof.json": "1cc5fc936d21bd26de01c8f4fce4fbf694f1c429557515bf030c5873fa3c8e5c",
+    "../calibration_stock/replay_stock.py": "518e95d3384b3938edec8eb0e1e6a0901c2a49cd72f0b144820fd6a066cdd620",
+    "../calibration_stock/sixteen.py": "47a4091b76e401d65febd82c0ca931e9a60bab46cb97ee46f9ca12847e085e76",
+    "../calibration_stock/stock_model.py": "eb5138d76f8b9b2abc8ac98e1eef980e11ed0b2011860014286f2b07d4a7b9f8",
+    "../task_equivalence/apparatus_tasks.py": "3d2e985b3d2c2264ae8d210d07eafb70cb28a1774167b35658db3b4bc2155353",
+    "PROTOCOL.md": "a5e854112dd735df537366c85de3cc69301add48dd10d915fb7a37e38510c449",
+    "cycle_routing.py": "3b3520e4adca9737ca054bfc1ac38e9fbe1f73b7a4f06a56fce0991c360466ab",
+    "cycle_survey.py": "f90ae54248b7fa4a206530a020260e4e4a36ddf6cd781994bcb11ce79f968aef",
+    "experiment.py": "18d0d311e44e365072a5e556f59a5efa8cfd954231e15da051d8045ddb722335",
+    "octets.py": "b294a40393fb7a667f179679228ed056ebee4be700bac6eb8c42cacbfaa0f72f"
+  },
+  "tape": {
+    "bytes": 146345104,
+    "changed": 41843799,
+    "ledger": "0e2747adb8957c5bee27b91340a65a10d781e0b35aacf2877028b7ff5fdcd68a",
+    "loans": 87282
+  },
+  "totals": {
+    "assignments": 177882240,
+    "equal": 84458,
+    "fault_paths": 178302528,
+    "paths": 2769210,
+    "programs": 85886
+  }
+}

@@ -146,6 +146,11 @@ a two-block replay at 122 versus 124 copies. These are results for the
 specified calibration answers. The best worst-case calibration tree
 for 16 families remains open.
 
+The [cycle experiment](../collective_obstruction/README.md) extends
+this example to every group size from three upward. In that construction,
+the extra cost of identical transcripts is determined by which directed
+cycles of ambiguity survive calibration.
+
 ## Evidence
 
 * [Protocol](PROTOCOL.md) at `50b6d383`, [measurements](results.json)
