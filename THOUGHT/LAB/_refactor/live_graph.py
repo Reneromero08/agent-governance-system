@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "5"
+VERSION = "6"
 
 
 def boundary():
@@ -159,7 +159,8 @@ def index(db, snapshot, before=None, memory=None):
                      if Path(a) not in affected]
         for p in affected:
             for table, key in (("files", "path"), ("signals", "path"), ("gaps", "src"),
-                               ("pins", "path"), ("replays", "src"), ("qualified_imports", "src")):
+                               ("pins", "path"), ("replays", "src"), ("qualified_imports", "src"),
+                               ("research_targets", "path")):
                 db.execute(f"DELETE FROM {table} WHERE {key}=?", (str(p),))
             db.execute("DELETE FROM edges WHERE src=? AND basis NOT IN ('indexed','ambiguous','sha256')", (str(p),))
             db.execute("DELETE FROM edges WHERE detail=? AND kind IN ('alias','proof_source') AND basis!='sha256'",

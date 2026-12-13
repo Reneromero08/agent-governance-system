@@ -105,6 +105,24 @@ class LiveTests(unittest.TestCase):
     def update(self, stamps):
         return live.index(self.db, ("def", {"pinned": "rev"}, stamps), self.old)
 
+    def test_research_targets_follow_changes_without_creating_dependencies(self):
+        path = live.graph.LAB / "CAT_CAS/active/example/README.md"
+        self.data[path] = b"Q51 is mentioned\nCORE_TARGET: Q7, Q07 and Q31\n"
+        before = {**self.old, path: (1, 1, 1, 1, 1)}
+        self.update(before)
+        rows = "SELECT question,line FROM research_targets ORDER BY question"
+        self.assertEqual(self.db.execute(rows).fetchall(), [(7, 2), (31, 2)])
+        self.assertFalse(self.db.execute("SELECT 1 FROM edges WHERE src=?", (str(path),)).fetchone())
+        self.data[path] = b"CORE_TARGET: Q34\n"
+        after = {**before, path: (1, 2, 2, 1, 1)}
+        live.index(self.db, ("ghi", {}, after), before)
+        self.assertEqual(self.db.execute(rows).fetchall(), [(34, 1)])
+        live.index(self.db, ("jkl", {}, self.old), after)
+        self.assertFalse(self.db.execute(rows).fetchall())
+        for folder in ("baselines", "archive", "_archive", "fixtures"):
+            old = live.graph.LAB / folder / "README.md"
+            self.assertFalse(list(live.graph.research_targets(old, "CORE_TARGET: Q31")))
+
     def test_edit_removes_stale_calls_but_keeps_valid_import(self):
         self.assertEqual(self.kinds(), {"imports", "calls"})
         self.data[self.target] = b"def walsh(): return 3\n"

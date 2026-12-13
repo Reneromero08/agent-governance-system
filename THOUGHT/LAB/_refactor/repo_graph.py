@@ -60,7 +60,22 @@ CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, deta
 CREATE TABLE gaps(src TEXT, line INTEGER, reason TEXT, detail TEXT);
 CREATE TABLE gitlinks(path TEXT PRIMARY KEY, oid TEXT);
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE research_targets(path TEXT, question INTEGER, line INTEGER, topic TEXT,
+                              PRIMARY KEY(path,question)) WITHOUT ROWID;
+CREATE INDEX by_question ON research_targets(question);
 """
+
+
+def research_targets(src, text):
+    """Explicit research intent only. Never turn a target into a verdict or import."""
+    if (not src.is_relative_to(LAB) or not connections.eligible(src)
+            or {"baselines", "fixtures", "vendor", "snapshots"} & set(src.parts)):
+        return
+    for line, raw in enumerate(text[:8192].splitlines()[:60], 1):
+        if raw.startswith("CORE_TARGET:"):
+            topic = " ".join(raw.partition(":")[2].split())[:240]
+            for number in sorted(set(re.findall(r"\bQ0?([1-9]\d?)\b", topic))):
+                yield str(src), int(number), line, topic
 
 
 def git(*args):
@@ -360,6 +375,9 @@ class Graph:
             tree = self.code(src, data) if src.suffix == ".py" else None
             text = data.decode("utf-8", errors="replace")
             connections.index(self.db, src, text, tree)
+            if "CORE_TARGET:" in text[:8192]:
+                self.db.executemany("INSERT OR IGNORE INTO research_targets VALUES(?,?,?,?)",
+                                    research_targets(src, text))
             if src.suffix in connections.SOURCE - {".py", ".lean"}:
                 continue
             self.references(src, text)
