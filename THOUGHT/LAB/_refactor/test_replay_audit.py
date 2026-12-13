@@ -269,6 +269,56 @@ python3 -B ../other.py --check"""
                 with self.assertRaisesRegex(ValueError, "Files differ"):
                     replay.verify_revision(manifest)
 
+    def test_history_uses_original_blobs_without_live_coverage(self):
+        blobs = {p: hashlib.sha1(str(p).encode()).hexdigest() for p in self.g.sha}
+        hashes = {oid: self.g.sha[p] for p, oid in blobs.items()}
+        del self.g.sha[self.helper]
+        name = "spectral_150_160"
+        output = io.StringIO()
+        with patch.object(replay, "read_manifest", return_value=self.saved), \
+             patch.object(replay, "revision_blobs", return_value=blobs), \
+             patch.object(replay, "blob_hashes", return_value=hashes), \
+             patch.object(replay, "live", side_effect=AssertionError("unexpected scan")), redirect_stdout(output):
+            self.assertEqual(replay.main(["audit", name, "--mode", "history"]), 0)
+            self.assertFalse(replay.audit(self.g, [name]))
+        self.assertIn("History 1/1", output.getvalue())
+        self.assertIn("Current 0/1", output.getvalue())
+        self.assertIn(f"missing: {self.helper}", output.getvalue())
+
+    def test_history_failure_does_not_hide_current_match(self):
+        name = "spectral_150_160"
+        output = io.StringIO()
+        with patch.object(replay, "live", return_value=self.g), \
+             patch.object(replay, "read_manifest", return_value=self.saved), \
+             patch.object(replay, "revision_blobs", return_value={}) as read, redirect_stdout(output):
+            self.assertEqual(replay.main(["audit", name, "--mode", "current"]), 0)
+            read.assert_not_called()
+            self.assertEqual(replay.main(["audit", name, "--details"]), 1)
+        self.assertIn("Historical mismatch", output.getvalue())
+        self.assertIn("Current 1/1", output.getvalue())
+
+    def test_history_rejects_redirection_incomplete_and_changed_pins(self):
+        with patch.object(replay, "revision_blobs", return_value={}) as read:
+            for bad in (dict(self.saved, revision="0"*40), dict(self.saved, entry="../other.py"),
+                        dict(self.saved, recorded={}), dict(self.saved, supplemental={"../bad": "a"*64}),
+                        dict(self.saved, supplemental=self.saved["recorded"])):
+                with self.assertRaises(ValueError):
+                    replay.verify_history(self.case, bad, {})
+            read.assert_not_called()
+            read.return_value = {p: "a"*40 for p in self.g.sha}
+            with self.assertRaisesRegex(ValueError, "Historical mismatch"):
+                replay.verify_history(self.case, self.saved, {"a"*40: "b"*64})
+
+    def test_batch_hashes_binary_content_and_rejects_incomplete_objects(self):
+        oid = "a"*40
+        data = b"one\n\x00two"
+        batch = f"{oid} blob {len(data)}\n".encode() + data + b"\n"
+        with patch.object(replay.subprocess, "check_output", side_effect=[batch, batch[:-2], b"missing\n"]):
+            self.assertEqual(replay.blob_hashes([oid]), {oid: hashlib.sha256(data).hexdigest()})
+            for _ in range(2):
+                with self.assertRaises(ValueError):
+                    replay.blob_hashes([oid])
+
     def test_validate_cli_and_inspect_missing_hashes(self):
         for path in ("/etc/passwd", "../outside", "x/../../outside"):
             with self.assertRaises(ValueError):

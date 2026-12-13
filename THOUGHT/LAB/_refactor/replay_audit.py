@@ -4,9 +4,10 @@ Run under THOUGHT/LAB. Never execute experiments, regenerate evidence or
 refresh a baseline during an audit. All CLI paths are Lab-relative.
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -357,10 +358,11 @@ def frozen_files(manifest):
     return {local(path): sha for section in graph.REPLAY_GROUPS for path, sha in manifest[section].items()}
 
 
-def verify_revision(manifest):
-    """Prove both the live SHA-256 and the original Git blob for every file."""
-    files = frozen_files(manifest)
-    raw = graph.git("ls-tree", "-r", "-z", manifest["revision"], "--", str(LAB))
+def revision_blobs(revision):
+    """Object IDs for regular Lab files only, without consulting the checkout."""
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
+        raise ValueError("Expected a full Git revision")
+    raw = graph.git("ls-tree", "-r", "-z", revision, "--", str(LAB))
     blobs = {}
     for row in raw.split(b"\0"):
         if row:
@@ -368,6 +370,62 @@ def verify_revision(manifest):
             mode, kind, oid = meta.split()
             if kind == b"blob" and mode in (b"100644", b"100755"):
                 blobs[Path(os.fsdecode(path)).relative_to(LAB)] = oid.decode()
+    return blobs
+
+
+def blob_hashes(oids):
+    """Hash Git blob contents, never checkout files or textual Git output."""
+    if not oids:
+        return {}
+    raw = subprocess.check_output(
+        ["git", "--no-optional-locks", "-C", str(graph.ROOT), "cat-file", "--batch"],
+        input="".join(oid + "\n" for oid in oids).encode())
+    stream = io.BytesIO(raw)
+    result = {}
+    for oid in oids:
+        header = stream.readline().split()
+        if len(header) != 3 or header[:2] != [oid.encode(), b"blob"]:
+            raise ValueError(f"Missing Git blob {oid}")
+        size = int(header[2])
+        data = stream.read(size)
+        if len(data) != size or stream.read(1) != b"\n":
+            raise ValueError(f"Incomplete Git blob {oid}")
+        result[oid] = hashlib.sha256(data).hexdigest()
+    return result
+
+
+def verify_history(case, manifest, cache):
+    """Check the saved claim against its registered revision, independent of live drift."""
+    home = case.entry.parent
+    roots = [str(home / p) for p in case.records]
+    if (manifest["schema"] != "lab.replay.v1" or manifest["revision"] != case.revision
+            or manifest["entry"] != str(case.entry) or manifest["records"] != roots):
+        raise ValueError("Manifest identity differs from the registered case")
+    pins = {}
+    for section in graph.REPLAY_GROUPS:
+        for name, sha in manifest[section].items():
+            path = Path(name)
+            if (path.is_absolute() or ".." in path.parts or not path.parts or str(path) != name
+                    or path in pins or not graph.SHA256.fullmatch(sha)):
+                raise ValueError(f"Invalid or duplicate historical pin {name}")
+            pins[path] = sha
+    required = {case.entry, *(Path(r) for r in roots)}
+    required.update(Path(os.path.normpath(home / p)) for p in (*case.drivers, *case.support))
+    if required - pins.keys():
+        raise ValueError("Missing registered pins: " + ", ".join(map(str, sorted(required - pins.keys()))))
+
+    blobs = revision_blobs(case.revision)
+    cache.update(blob_hashes(sorted({blobs[p] for p in pins if p in blobs} - cache.keys())))
+    failed = [str(p) for p, sha in pins.items() if p not in blobs or cache[blobs[p]] != sha]
+    if failed:
+        raise ValueError(f"Historical mismatch at {case.revision[:8]}: " + ", ".join(failed))
+    return len(pins)
+
+
+def verify_revision(manifest):
+    """A proposed snapshot must match both the live files and original Git blobs."""
+    files = frozen_files(manifest)
+    blobs = revision_blobs(manifest["revision"])
     failed = []
     for path, sha in files.items():
         data = (graph.ROOT / LAB / local(path)).read_bytes()
@@ -402,28 +460,55 @@ def changes(info, case, baseline):
             yield f"left {group}: {p}"
     if current != baseline:
         yield "manifest differs from current coverage or case definition"
-    else:
-        verify_revision(current)
 
 
-def audit(info, names):
-    passed = True
+def audit(info, names, mode="both", details=False):
+    """Keep the default strict while reporting historical and current evidence separately."""
+    names = tuple(names)
+    cache, drift = {}, Counter()
+    history_ok = current_ok = pins = 0
+    errors = (ValueError, OSError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError)
     for name in names:
         case = CASES[name]
         try:
             saved = read_manifest(name)
-            errors = list(changes(info, case, saved))
-        except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
-            errors = [str(exc)]
-        if errors:
-            passed = False
-            print(f"FAIL {name}")
-            for error in errors:
-                print("  " + error)
-        else:
-            print(f"OK {name} @{case.revision[:8]}: {len(saved['recorded'])} recorded Python files, "
-                  f"{len(saved['supplemental'])} supplemental, {len(saved['support'])} supporting files")
-    return passed
+        except errors as exc:
+            print(f"FAIL {name} · manifest · {exc}")
+            continue
+        if mode != "current":
+            try:
+                pins += verify_history(case, saved, cache)
+            except errors as exc:
+                print(f"FAIL {name} · history · {exc}")
+            else:
+                history_ok += 1
+                if details:
+                    print(f"OK {name} · history @{case.revision[:8]}")
+        if mode != "history":
+            problems = []
+            try:
+                problems.extend(changes(info, case, saved))
+            except errors as exc:
+                problems.append(str(exc))
+            if problems:
+                drift.update(problems)
+                if details:
+                    print(f"DIFF {name} · current")
+                    for problem in problems:
+                        print("  " + problem)
+            else:
+                current_ok += 1
+                if details:
+                    print(f"OK {name} · current")
+    if mode != "current":
+        print(f"History {history_ok}/{len(names)} manifests match Git · {pins} pins verified")
+    if mode != "history":
+        print(f"Current {current_ok}/{len(names)} manifests match live files and coverage")
+        if not details:
+            for problem, count in drift.most_common():
+                print(f"  {count} × {problem}")
+    return ((mode == "current" or history_ok == len(names))
+            and (mode == "history" or current_ok == len(names)))
 
 
 def is_verifier(path):
@@ -491,6 +576,9 @@ def main(argv=None):
     commands = cli.add_subparsers(dest="command", required=True)
     check = commands.add_parser("audit", help="verify saved coverage and Git revisions")
     check.add_argument("case", nargs="?", choices=CASES)
+    check.add_argument("--mode", choices=("history", "current", "both"), default="both",
+                       help="compare with original Git blobs, the live checkout, or both (default)")
+    check.add_argument("--details", action="store_true", help="show individual case outcomes and differences")
     emit = commands.add_parser("snapshot", help="print a Git-verified manifest to stdout for review")
     emit.add_argument("case", choices=CASES)
     plan = commands.add_parser("impact", help="find affected Compass experiments and checks")
@@ -503,13 +591,14 @@ def main(argv=None):
         parser.add_argument("--scope", help="also scan this Lab-relative directory, or . for all Lab")
     args = cli.parse_args(argv)
     try:
+        if args.command == "audit":
+            info = None if args.mode == "history" else live()
+            return 0 if audit(info, [args.case] if args.case else CASES, args.mode, args.details) else 1
         scope = getattr(args, "scope", None) or COMPASS
         scope = Path(".") if scope == "." else local(scope)
         if not (graph.ROOT / LAB / scope).is_dir():
             raise ValueError(f"Unknown Lab directory: {scope}")
         info = live(scope)
-        if args.command == "audit":
-            return 0 if audit(info, [args.case] if args.case else CASES) else 1
         if args.command == "snapshot":
             data = snapshot(info, CASES[args.case])
             verify_revision(data)

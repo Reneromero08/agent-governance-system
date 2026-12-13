@@ -14,6 +14,21 @@ spec.loader.exec_module(impact)
 
 
 class ImpactTests(unittest.TestCase):
+    def test_receipt_search_requires_reviewed_shim_and_default_layout(self):
+        source = impact.HOLO_SHIM
+        data = (impact.LAB.parents[1] / source).read_bytes()
+        def loads(content):
+            return list(impact.file_loads(ast.parse(content), source, data=content))
+        with patch.dict(impact.os.environ, LAB_ROOT=""):
+            self.assertEqual(loads(data), [(impact.PREFIX / "_lib/receipt.py", 72)])
+            self.assertEqual(loads(data + b"\n"), [(None, 72)])
+            with patch.object(Path, "is_file", return_value=True):
+                self.assertEqual(loads(data), [(None, 72)])
+            with patch.object(Path, "is_file", return_value=False):
+                self.assertEqual(loads(data), [(None, 72)])
+        with patch.dict(impact.os.environ, LAB_ROOT="/somewhere/else"):
+            self.assertEqual(loads(data), [(None, 72)])
+
     def script_imports(self, sources, entry="new/main.py"):
         resolver = impact.ScriptImports(set(map(Path, sources)), impact.LAB)
         for name, text in sources.items():

@@ -23,6 +23,9 @@ import warnings as diagnostic
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = Path("THOUGHT/LAB")
+HOLO_SHIM = PREFIX / "EIGEN_HOLO/holo/weights/lib/holo_receipt.py"
+RECEIPT = Path("_lib/receipt.py")
+HOLO_SHIM_SHA = "b917399dc378b4099b98bc1dd4b512325de4743ddc164bb9216cca0202f86170"
 
 
 def path_value(expr, names, depth=0):
@@ -127,7 +130,23 @@ def _guarded_path(function, names):
     return None
 
 
-def file_loads(tree, source, modules=None):
+def reviewed_receipt(data):
+    """Resolve the reviewed HOLO parent search only in the standard Lab layout."""
+    if (data is None or hashlib.sha256(data).hexdigest() != HOLO_SHIM_SHA
+            or os.environ.get("LAB_ROOT") not in (None, "", str(LAB))):
+        return None
+    # _find_receipt_py walks up from the shim. A nearer copy, a redirected
+    # directory or a missing shared file must reopen the computed-loader gap.
+    for parent in HOLO_SHIM.relative_to(PREFIX).parents:
+        file = LAB / parent / RECEIPT
+        if file.resolve() != file:
+            return None
+        if file.is_file():
+            return PREFIX / RECEIPT if file == LAB / RECEIPT else None
+    return None
+
+
+def file_loads(tree, source, modules=None, *, data=None):
     """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
     names = {"__file__": source}
     for stmt in tree.body:
@@ -162,7 +181,10 @@ def file_loads(tree, source, modules=None):
             if ".." not in p.parts and p.suffix == ".py":
                 yield p, node.lineno
                 continue
-        yield None, node.lineno
+        if source == HOLO_SHIM and name == "spec_from_file_location":
+            yield reviewed_receipt(data), node.lineno
+        else:
+            yield None, node.lineno
 
 
 def imports(tree):
@@ -367,7 +389,8 @@ def live_imports(target, depth, warnings):
             try:
                 with diagnostic.catch_warnings():
                     diagnostic.simplefilter("ignore", SyntaxWarning)
-                    tree = ast.parse(real.read_bytes(), filename=str(src))
+                    data = real.read_bytes()
+                    tree = ast.parse(data, filename=str(src))
             except (OSError, SyntaxError, ValueError):
                 warnings.add(f"unreadable: {src}")
                 continue
@@ -379,7 +402,7 @@ def live_imports(target, depth, warnings):
                     yield paths[src]
                     break
             if src not in paths:
-                for dest, line in file_loads(tree, PREFIX / src, modules):
+                for dest, line in file_loads(tree, PREFIX / src, modules, data=data):
                     if dest and dest.is_relative_to(PREFIX) and dest.relative_to(PREFIX) in frontier:
                         paths[src] = ((src, line),) + paths[dest.relative_to(PREFIX)]
                         following.add(src)

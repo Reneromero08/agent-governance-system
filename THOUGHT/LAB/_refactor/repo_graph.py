@@ -170,9 +170,9 @@ class Graph:
                     redirected.add(src.parent.parent / dst.parent.name / dst.name)
                 elif dst:
                     self.gap(src, node.lineno, "missing audio input", dst)
-        for target, line in impact.file_loads(tree, src, modules):
+        for target, line in impact.file_loads(tree, src, modules, data=data):
             if target in self.python:
-                self.add(src, target, "loads", "explicit", line)
+                self.add(src, target, "loads", "inferred" if src == impact.HOLO_SHIM else "explicit", line)
             elif target in redirected:
                 self.gap(src, line, "requires audio_refs.py", target)
             else:

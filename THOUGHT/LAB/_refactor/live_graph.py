@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "6"
+VERSION = "7"
 
 
 def boundary():
@@ -145,6 +145,9 @@ def index(db, snapshot, before=None, memory=None):
         retained = {p: sha for p, sha in db.execute("SELECT path,sha FROM files WHERE cbm=1")}
         # Re-evaluate consumers when a dependency or its resolution changes.
         affected = set(changed)
+        if graph.impact.HOLO_SHIM in paths and any(
+                p.is_relative_to(graph.LAB) and p.parts[-2:] == graph.impact.RECEIPT.parts for p in changed):
+            affected.add(graph.impact.HOLO_SHIM)
         added = paths - old.keys()
         affected.update(local_consumers(paths, added))
         affected.update(import_consumers(db, added))
