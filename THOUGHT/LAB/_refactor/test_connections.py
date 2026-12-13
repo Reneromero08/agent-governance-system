@@ -8,8 +8,9 @@ import unittest
 from unittest.mock import patch
 
 if __package__:
-    from . import connections as c, repo_graph as graph
+    from . import board, connections as c, repo_graph as graph
 else:
+    import board
     import connections as c
     import repo_graph as graph
 
@@ -82,7 +83,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result["kind"], "related")
         self.assertIn("assumptions", result["check"])
 
-    def test_impact_keeps_examples_compact_without_index(self):
+    @patch.object(board, "read", return_value="")
+    def test_impact_keeps_examples_compact_without_index(self, _read):
         with patch.dict(os.environ, {"AGS_DISCOVERY_GRAPH": ""}), patch.object(graph, "regular", return_value=True):
             self.assertFalse(list(graph.impact_hints([self.seed])))
             notes = list(graph.impact_hints(p for p, *_ in c.WORKED))
@@ -98,6 +100,47 @@ class DiscoveryTests(unittest.TestCase):
             c.discover(empty, self.seed, lambda *_: True)
 
 
+class BoardTests(unittest.TestCase):
+    SAMPLE = """# Lab
+## 2026-12-12 | GEOM-01 - Pairs
+**For** `task_equivalence` and `fault_depth`
+Test the pair score.
+## 2026-12-12 | SEED-01 - Purchase
+**For** `buying_stability`
+Check both purchases.
+## 2026-12-11 | Original note
+Original text.
+"""
+
+    def test_headlines_keep_legacy_posts_and_isolate_details(self):
+        posts = list(board.posts(self.SAMPLE))
+        self.assertEqual([tag for tag, *_ in posts], ["GEOM-01", "SEED-01", None])
+        self.assertIn("Test the pair", posts[0][3])
+        self.assertNotIn("Check both purchases", posts[0][3])
+        self.assertEqual(posts[0][2], {"task_equivalence", "fault_depth"})
+
+    def test_impact_limits_to_one_relevant_headline(self):
+        seed = c.COMPASS / "buying_stability/experiment.py"
+        with patch.object(board, "read", return_value=self.SAMPLE):
+            self.assertIn("SEED-01", board.hint([seed]))
+            self.assertIsNone(board.hint([c.COMPASS / "buying_stability_copy/x.py"]))
+            lines = list(graph.impact_hints([seed, c.COMPASS / "fault_depth/inspection.py"]))
+            self.assertEqual(sum(line.startswith("Lab board") for line in lines), 1)
+        with patch.object(board, "read", side_effect=FileNotFoundError):
+            self.assertIsNone(board.hint([seed]))
+
+    def test_since_includes_replies_and_ignores_unchanged_posts(self):
+        import io
+        changed = self.SAMPLE.replace("Test the pair score.", "Test the pair score.\nReply with evidence.")
+        with patch.object(board, "read", return_value=changed), \
+                patch.object(board.subprocess, "run", return_value=unittest.mock.Mock(returncode=0, stdout=self.SAMPLE)), \
+                patch("sys.argv", ["board.py", "--since", "abcdef0"]), patch("sys.stdout", new_callable=io.StringIO) as out:
+            board.main()
+            self.assertEqual(out.getvalue().strip(), "2026-12-12 | GEOM-01 - Pairs")
+        with self.assertRaises(ValueError):
+            board.previous("HEAD:other-file")
+
+
 class TransferTests(unittest.TestCase):
     def setUp(self):
         try:
@@ -109,6 +152,15 @@ class TransferTests(unittest.TestCase):
         else:
             import connection_checks as checks
         self.np, self.checks = np, checks
+
+    def test_placement_groups_on_pinned_calibration(self):
+        result = self.checks.placements()
+        self.assertEqual((result["blocks"], result["peak"], result["placements"]), (15, 6, 105))
+        self.assertEqual(result["by_score"], {2: 56, 3: 28, 4: 14, 5: 7})
+        self.assertEqual(result["by_anchor_sum"], {4: 28, 5: 32, 6: 22, 7: 16, 8: 5, 9: 2})
+
+    def test_purchases_negative_control(self):
+        self.assertEqual(self.checks.purchases(), dict(loss_pairs=28, independent=[12, 64], reused=[0, 8]))
 
     def test_recorded_policy_and_unseen_pair_labels(self):
         result = self.checks.fault()

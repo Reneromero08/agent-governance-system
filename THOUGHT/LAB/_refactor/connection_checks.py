@@ -2,9 +2,11 @@
 import argparse
 from collections import Counter
 import hashlib
-from itertools import combinations
+from itertools import combinations, product
 import json
+from math import gcd
 from pathlib import Path
+from random import Random
 
 import numpy as np
 
@@ -114,6 +116,65 @@ def relabel_control(levels):
                 pairs_by_score=dict(sorted(Counter(map(round, scores)).items())))
 
 
+def placements():
+    """GEOM-01. Reconstruct the pinned calibration, then score letters alone."""
+    record, sha = evidence("task_equivalence", "common.json", "sources",
+                           "apparatus_tasks.py", "discovery.py", "experiment.py")
+    rng = Random(2681000)
+    worlds = rng.sample(list(product(range(-15, 16), (0, 32))), 62)
+    columns = rng.sample(range(-15, 16), 31)
+    alphabets = [rng.sample(range(7), 7) for _ in columns]
+    letters = np.array([[alphabet[gcd(64, sum(world) - p).bit_length() - 1]
+                         for p, alphabet in zip(columns, alphabets)] for world in worlds], dtype=np.uint8)
+    digest = hashlib.sha256(letters.tobytes()).hexdigest()
+    if digest != record["symbols_sha256"]:
+        raise ValueError("Reconstruction differs from recorded calibration")
+    scores = anonymous_scores(letters.T)
+    if not np.allclose(scores, np.rint(scores), atol=1e-9, rtol=0):
+        raise ValueError("Nonintegral overlap on the reconstructed calibration")
+    pairs = dict(zip(combinations(range(31), 2), map(round, scores), strict=True))
+    peak = max(pairs.values())
+    winners = {pair for pair, score in pairs.items() if score == peak}
+    expected = {tuple(sorted(group)) for group, _ in record["blocks"] if len(group) == 2}
+    if winners != expected:
+        raise ValueError("Highest overlaps disagree with recorded blocks")
+    # A frontier follow-up compared both blocks to the remaining family.
+    # Compute the score distribution independently of any reply-depth labels.
+    anchor, = set(range(31)) - set().union(*winners)
+    anchored = {}
+    for group in winners:
+        values = {pairs[tuple(sorted((member, anchor)))] for member in group}
+        if len(values) != 1:
+            raise ValueError("Anchor score depends on representative")
+        anchored[group] = values.pop()
+    bins, sums = Counter(), Counter()
+    for a, b in combinations(sorted(winners), 2):
+        cross = {pairs[tuple(sorted(pair))] for pair in product(a, b)}
+        if len(cross) != 1:
+            raise ValueError("Block score depends on representative")
+        bins[cross.pop()] += 1
+        sums[anchored[a] + anchored[b]] += 1
+    return dict(common_sha256=sha, symbols_sha256=digest, blocks=len(winners), peak=peak,
+                placements=sum(bins.values()), by_score=dict(sorted(bins.items())),
+                anchor=anchor, by_anchor_sum=dict(sorted(sums.items())))
+
+
+def purchases():
+    """SEED-01. Force both purchases on one ordinary two-loss action."""
+    # An affine bijection sends zero to its origin. Its seven other outputs
+    # are the complement, so the identities of the linear maps drop out.
+    masks = list(combinations(range(8), 2))
+    for lost in masks:
+        def event(short, protected):
+            return short in lost and sum((i ^ protected) in lost for i in range(1, 8)) == 2
+
+        independent = sum(event(s, t) for s, t in product(range(8), repeat=2))
+        reused = sum(event(s, s) for s in range(8))
+        if (independent, reused) != (12, 0):
+            raise ValueError(f"Unexpected loss counts for {lost}")
+    return dict(loss_pairs=len(masks), independent=[independent, 64], reused=[reused, 8])
+
+
 def fault():
     record, sha = evidence("fault_depth", "depth.json", "sources", "inspection.py", "synthesis.py")
     p = np.arange(31)
@@ -204,9 +265,10 @@ def joint():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("case", choices=("fault", "joint"))
+    probes = {"fault": fault, "joint": joint, "placements": placements, "purchases": purchases}
+    cli.add_argument("case", choices=probes)
     args = cli.parse_args()
     try:
-        print(json.dumps(fault() if args.case == "fault" else joint(), indent=2))
+        print(json.dumps(probes[args.case](), indent=2))
     except (ValueError, OSError, KeyError) as exc:
         cli.error(str(exc))

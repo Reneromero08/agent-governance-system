@@ -13,9 +13,10 @@ import subprocess
 import warnings
 
 if __package__:
-    from . import audio_refs, connections, impact
+    from . import audio_refs, board, connections, impact
 else:
     import audio_refs
+    import board
     import connections
     import impact
 
@@ -491,6 +492,9 @@ def suggestions(db, seed, against=None, kind=None, limit=3):
 def impact_hints(targets):
     """Offer a worked example or one optional live lead, without blocking impact."""
     targets = sorted(targets)
+    headline = board.hint(targets)
+    if headline:
+        yield headline
     examples = list(connections.hints(targets, regular))
     if examples:
         yield from examples

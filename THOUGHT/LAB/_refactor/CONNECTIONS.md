@@ -1,5 +1,12 @@
 # Cross-project discovery
 
+Check [Hormigua's Lab board](../HORMIGUA_MESSAGE_BOARD.md) for findings that
+have a concrete test in another project. From the Lab directory, run
+`python3 -B _refactor/board.py` for headlines or add `--since <commit>` to
+catch new posts and replies. Keep the commit hash in the handoff. The two
+human-readable impact commands surface at most one matching headline, even
+without a graph database. Board notes never change replay JSON or assign work.
+
 From `THOUGHT/LAB`, start with the question or file being worked on.
 The two CPU probes below need NumPy and read local evidence directly.
 Neither imports an experiment or runs a model.
