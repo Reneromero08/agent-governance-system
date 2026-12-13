@@ -1,0 +1,3989 @@
+{
+  "hashes": {
+    "../hidden_phase/SHA256SUMS": "8f24d8cb01e0cf5a81bbe2e72995961b31c536137d652499f718f9e6cdb0812d",
+    "../hidden_phase/comparison.json": "f7bd75adaa53af34342b102e17d94803609ed68178f8fec3edc58058aabbe6c7",
+    "../hidden_phase/observations.jsonl": "671fa034895dd8b842e109979d684222ee4437aa0ecc040d4a9ce29091cf4e02",
+    "../hidden_phase/proofs.json": "1657f6c1ddd2660d357f9ba380269aeea734abec6465c4814e71296059cd2f47",
+    "PROTOCOL.md": "b2cf9fee89bf1422177e5e7455c6e14708dfb255dcf3c19f162f042526ae4d99",
+    "elapsed.py": "c242999d76674d10a6521307c09b14315c110fffcbb839a6128c415abc85dd66",
+    "filter_ticks.py": "1e0957e48aa1d15ce7e05f0edfb6e795f9fde6abefda18c2760756b4675c8feb",
+    "gap_trials.py": "2b01f6b8eaed43fe885d10b36de13a84d12e5fb68763386d26410797e8f4eb3c",
+    "score_ticks.py": "fa4638ff479be454739957a876ab6eb6db1b4f46a17ed4c4222ee27816410162",
+    "trials.jsonl": "6d2d3d1e19a9b26e1334f104f27ddb03fa8b8438130c70edde4f564c57e858e4"
+  },
+  "paired": {
+    "dense": {
+      "fixed": {
+        "both": 0,
+        "gain": 17,
+        "loss": 0,
+        "neither": 160
+      },
+      "open": {
+        "both": 0,
+        "gain": 17,
+        "loss": 0,
+        "neither": 160
+      },
+      "timed": {
+        "both": 17,
+        "gain": 0,
+        "loss": 132,
+        "neither": 28
+      }
+    },
+    "independent": {
+      "fixed": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 177
+      },
+      "open": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 177
+      }
+    },
+    "regular": {
+      "fixed": {
+        "both": 147,
+        "gain": 2,
+        "loss": 3,
+        "neither": 25
+      },
+      "open": {
+        "both": 86,
+        "gain": 63,
+        "loss": 1,
+        "neither": 27
+      },
+      "timed": {
+        "both": 147,
+        "gain": 2,
+        "loss": 3,
+        "neither": 25
+      }
+    },
+    "single": {
+      "fixed": {
+        "both": 50,
+        "gain": 87,
+        "loss": 0,
+        "neither": 40
+      },
+      "open": {
+        "both": 25,
+        "gain": 112,
+        "loss": 0,
+        "neither": 40
+      },
+      "timed": {
+        "both": 137,
+        "gain": 0,
+        "loss": 15,
+        "neither": 25
+      }
+    },
+    "sparse": {
+      "fixed": {
+        "both": 12,
+        "gain": 86,
+        "loss": 0,
+        "neither": 79
+      },
+      "open": {
+        "both": 3,
+        "gain": 95,
+        "loss": 0,
+        "neither": 79
+      },
+      "timed": {
+        "both": 97,
+        "gain": 1,
+        "loss": 51,
+        "neither": 28
+      }
+    }
+  },
+  "passed": true,
+  "results": {
+    "all": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.7895177,
+          "count_error": 5741,
+          "count_hits": 684,
+          "early": 63,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.46059028,
+          "modes": 12428,
+          "move": {
+            "correct": 63,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.06419962,
+          "count_error": 5741,
+          "count_hits": 684,
+          "early": 63,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.25837136,
+          "modes": 13220,
+          "move": {
+            "correct": 63,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 36
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.43672871,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 187,
+          "early_buys": 39,
+          "empty": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 192,
+            "deferred": 48,
+            "probes": 34338,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 160,
+            "deferred": 80,
+            "probes": 40758,
+            "wrong": 0
+          },
+          "mode_brier": 0.03697917,
+          "modes": 22188,
+          "move": {
+            "correct": 212,
+            "deferred": 28,
+            "probes": 27426,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 225
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.11115713,
+          "count_error": 325,
+          "count_hits": 12827,
+          "early": 80,
+          "early_buys": 4,
+          "empty": 0,
+          "final_count": 130,
+          "forecast": {
+            "correct": 36,
+            "deferred": 204,
+            "probes": 40456,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.17949968,
+          "modes": 16756,
+          "move": {
+            "correct": 80,
+            "deferred": 160,
+            "probes": 33770,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 207
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79804438,
+          "early": 63,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.46423611,
+          "modes": 12344,
+          "move": {
+            "correct": 63,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.095365,
+          "early": 63,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 1,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.26908396,
+          "modes": 13094,
+          "move": {
+            "correct": 63,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 13
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.19610225,
+          "early": 63,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.30440794,
+          "modes": 12553,
+          "move": {
+            "correct": 63,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 1
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.44997793,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 191,
+          "early_buys": 38,
+          "empty": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 199,
+            "deferred": 41,
+            "probes": 34426,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 166,
+            "deferred": 74,
+            "probes": 40918,
+            "wrong": 0
+          },
+          "mode_brier": 0.03632813,
+          "modes": 22203,
+          "move": {
+            "correct": 213,
+            "deferred": 27,
+            "probes": 27357,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 226
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.21454079,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 149,
+          "early_buys": 18,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 84,
+            "deferred": 156,
+            "probes": 39733,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 17,
+            "deferred": 223,
+            "probes": 45909,
+            "wrong": 0
+          },
+          "mode_brier": 0.13398689,
+          "modes": 19307,
+          "move": {
+            "correct": 150,
+            "deferred": 90,
+            "probes": 31582,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 230
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.44997793,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 191,
+          "early_buys": 38,
+          "empty": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 199,
+            "deferred": 41,
+            "probes": 34426,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 166,
+            "deferred": 74,
+            "probes": 40918,
+            "wrong": 0
+          },
+          "mode_brier": 0.03632813,
+          "modes": 22203,
+          "move": {
+            "correct": 213,
+            "deferred": 27,
+            "probes": 27357,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 226
+        },
+        "tracking": {
+          "alarms": 40,
+          "any_wrong": 0,
+          "bits": 0.45282772,
+          "count_error": 381,
+          "count_hits": 21390,
+          "early": 190,
+          "early_buys": 36,
+          "empty": 0,
+          "false_alarms": 40,
+          "final_count": 225,
+          "forecast": {
+            "correct": 196,
+            "deferred": 44,
+            "probes": 34497,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 167,
+            "deferred": 73,
+            "probes": 41055,
+            "wrong": 0
+          },
+          "mode_brier": 0.03931344,
+          "modes": 21872,
+          "move": {
+            "correct": 212,
+            "deferred": 28,
+            "probes": 27526,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 227
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.3973305,
+          "count_error": 240,
+          "count_hits": 8268,
+          "early": 110,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 62,
+            "deferred": 178,
+            "probes": 38694,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 24,
+            "deferred": 216,
+            "probes": 44915,
+            "wrong": 0
+          },
+          "mode_brier": 0.32955729,
+          "modes": 15447,
+          "move": {
+            "correct": 113,
+            "deferred": 127,
+            "probes": 31001,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 25
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.12434172,
+          "count_error": 240,
+          "count_hits": 8268,
+          "early": 88,
+          "early_buys": 3,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 36,
+            "deferred": 204,
+            "probes": 40348,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 2,
+            "deferred": 238,
+            "probes": 46051,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.17693493,
+          "modes": 16983,
+          "move": {
+            "correct": 88,
+            "deferred": 152,
+            "probes": 33139,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 226,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.44402371,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 189,
+          "early_buys": 36,
+          "empty": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 194,
+            "deferred": 46,
+            "probes": 34315,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 160,
+            "deferred": 80,
+            "probes": 40976,
+            "wrong": 0
+          },
+          "mode_brier": 0.03654514,
+          "modes": 22198,
+          "move": {
+            "correct": 215,
+            "deferred": 25,
+            "probes": 27336,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 225
+        },
+        "tracking": {
+          "alarms": 240,
+          "aligned": 229,
+          "any_wrong": 0,
+          "bits": 0.39701803,
+          "count_error": 391,
+          "count_hits": 20366,
+          "early": 177,
+          "early_buys": 36,
+          "empty": 0,
+          "false_alarms": 31,
+          "final_count": 221,
+          "forecast": {
+            "correct": 179,
+            "deferred": 61,
+            "probes": 35730,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 143,
+            "deferred": 97,
+            "probes": 42540,
+            "wrong": 0
+          },
+          "median_detection": 6,
+          "median_steps": 6,
+          "mode_brier": 0.05943585,
+          "modes": 21329,
+          "move": {
+            "correct": 200,
+            "deferred": 40,
+            "probes": 28637,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 223,
+          "still_aligned": 221
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.69104282,
+          "count_error": 1520,
+          "count_hits": 3005,
+          "early": 75,
+          "early_buys": 2,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 35,
+            "deferred": 205,
+            "probes": 40187,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 4,
+            "deferred": 236,
+            "probes": 45892,
+            "wrong": 0
+          },
+          "mode_brier": 0.42847222,
+          "modes": 13168,
+          "move": {
+            "correct": 75,
+            "deferred": 165,
+            "probes": 33236,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 3
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": 0.02548899,
+          "count_error": 1520,
+          "count_hits": 3005,
+          "early": 66,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 29,
+            "deferred": 211,
+            "probes": 40512,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 240,
+            "probes": 46080,
+            "wrong": 0
+          },
+          "mode_brier": 0.22200674,
+          "modes": 14594,
+          "move": {
+            "correct": 66,
+            "deferred": 174,
+            "probes": 33837,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 151
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.43976826,
+          "count_error": 0,
+          "count_hits": 23040,
+          "early": 198,
+          "early_buys": 42,
+          "empty": 0,
+          "final_count": 240,
+          "forecast": {
+            "correct": 189,
+            "deferred": 51,
+            "probes": 34620,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 153,
+            "deferred": 87,
+            "probes": 41002,
+            "wrong": 0
+          },
+          "mode_brier": 0.03689236,
+          "modes": 22190,
+          "move": {
+            "correct": 211,
+            "deferred": 29,
+            "probes": 27269,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 224
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.26937217,
+          "count_error": 370,
+          "count_hits": 17576,
+          "early": 155,
+          "early_buys": 28,
+          "empty": 0,
+          "final_count": 176,
+          "forecast": {
+            "correct": 125,
+            "deferred": 115,
+            "probes": 38084,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 70,
+            "deferred": 170,
+            "probes": 44780,
+            "wrong": 0
+          },
+          "mode_brier": 0.11065586,
+          "modes": 19636,
+          "move": {
+            "correct": 161,
+            "deferred": 79,
+            "probes": 30768,
+            "wrong": 0
+          },
+          "n": 240,
+          "positive": 220
+        }
+      }
+    },
+    "all_exact": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.78375722,
+          "count_error": 3977,
+          "count_hits": 486,
+          "early": 38,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.45633733,
+          "modes": 8716,
+          "move": {
+            "correct": 38,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.05718582,
+          "count_error": 3977,
+          "count_hits": 486,
+          "early": 38,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.2552289,
+          "modes": 9344,
+          "move": {
+            "correct": 38,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 27
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.56081186,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 140,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 153,
+            "deferred": 14,
+            "probes": 23709,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 139,
+            "deferred": 28,
+            "probes": 27201,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 16032,
+          "move": {
+            "correct": 161,
+            "deferred": 6,
+            "probes": 19030,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.15462898,
+          "count_error": 163,
+          "count_hits": 9699,
+          "early": 54,
+          "early_buys": 4,
+          "empty": 0,
+          "final_count": 95,
+          "forecast": {
+            "correct": 22,
+            "deferred": 145,
+            "probes": 29128,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.16288434,
+          "modes": 12042,
+          "move": {
+            "correct": 54,
+            "deferred": 113,
+            "probes": 24571,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 164
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79510563,
+          "early": 38,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.46251248,
+          "modes": 8617,
+          "move": {
+            "correct": 38,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.08823929,
+          "early": 38,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.26670311,
+          "modes": 9193,
+          "move": {
+            "correct": 38,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 9
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.187315,
+          "early": 38,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.30074185,
+          "modes": 8818,
+          "move": {
+            "correct": 38,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 1
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.56053605,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 144,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 157,
+            "deferred": 10,
+            "probes": 23915,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 136,
+            "deferred": 31,
+            "probes": 27605,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 16032,
+          "move": {
+            "correct": 162,
+            "deferred": 5,
+            "probes": 19162,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.24538293,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 112,
+          "early_buys": 17,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 64,
+            "deferred": 103,
+            "probes": 28429,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 16,
+            "deferred": 151,
+            "probes": 31895,
+            "wrong": 0
+          },
+          "mode_brier": 0.12144958,
+          "modes": 13740,
+          "move": {
+            "correct": 113,
+            "deferred": 54,
+            "probes": 22717,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.56053605,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 144,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 157,
+            "deferred": 10,
+            "probes": 23915,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 136,
+            "deferred": 31,
+            "probes": 27605,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 16032,
+          "move": {
+            "correct": 162,
+            "deferred": 5,
+            "probes": 19162,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "tracking": {
+          "alarms": 17,
+          "any_wrong": 0,
+          "bits": 0.53762364,
+          "count_error": 0,
+          "count_hits": 15756,
+          "early": 142,
+          "early_buys": 29,
+          "empty": 0,
+          "false_alarms": 17,
+          "final_count": 167,
+          "forecast": {
+            "correct": 153,
+            "deferred": 14,
+            "probes": 24074,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 138,
+            "deferred": 29,
+            "probes": 27666,
+            "wrong": 0
+          },
+          "mode_brier": 0.00858319,
+          "modes": 15884,
+          "move": {
+            "correct": 160,
+            "deferred": 7,
+            "probes": 19373,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.37225856,
+          "count_error": 167,
+          "count_hits": 5767,
+          "early": 79,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 47,
+            "deferred": 120,
+            "probes": 27415,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 23,
+            "deferred": 144,
+            "probes": 30942,
+            "wrong": 0
+          },
+          "mode_brier": 0.31948603,
+          "modes": 10910,
+          "move": {
+            "correct": 82,
+            "deferred": 85,
+            "probes": 22155,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 22
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.14561827,
+          "count_error": 167,
+          "count_hits": 5767,
+          "early": 61,
+          "early_buys": 3,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 22,
+            "deferred": 145,
+            "probes": 29020,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 2,
+            "deferred": 165,
+            "probes": 32035,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.16830757,
+          "modes": 12142,
+          "move": {
+            "correct": 61,
+            "deferred": 106,
+            "probes": 23978,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 164,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55748768,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 142,
+          "early_buys": 30,
+          "empty": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 154,
+            "deferred": 13,
+            "probes": 23785,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 138,
+            "deferred": 29,
+            "probes": 27503,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 16032,
+          "move": {
+            "correct": 164,
+            "deferred": 3,
+            "probes": 19170,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "tracking": {
+          "alarms": 167,
+          "aligned": 167,
+          "any_wrong": 0,
+          "bits": 0.47548529,
+          "count_error": 4,
+          "count_hits": 15075,
+          "early": 133,
+          "early_buys": 30,
+          "empty": 0,
+          "false_alarms": 12,
+          "final_count": 164,
+          "forecast": {
+            "correct": 144,
+            "deferred": 23,
+            "probes": 24973,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 124,
+            "deferred": 43,
+            "probes": 28805,
+            "wrong": 0
+          },
+          "median_detection": 6,
+          "median_steps": 6,
+          "mode_brier": 0.03009611,
+          "modes": 15467,
+          "move": {
+            "correct": 155,
+            "deferred": 12,
+            "probes": 20247,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167,
+          "still_aligned": 164
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.67925574,
+          "count_error": 1046,
+          "count_hits": 2238,
+          "early": 49,
+          "early_buys": 2,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 21,
+            "deferred": 146,
+            "probes": 28859,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 4,
+            "deferred": 163,
+            "probes": 31876,
+            "wrong": 0
+          },
+          "mode_brier": 0.42115768,
+          "modes": 9280,
+          "move": {
+            "correct": 49,
+            "deferred": 118,
+            "probes": 24086,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 3
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": 0.03872525,
+          "count_error": 1046,
+          "count_hits": 2238,
+          "early": 41,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 152,
+            "probes": 29184,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 167,
+            "probes": 32064,
+            "wrong": 0
+          },
+          "mode_brier": 0.21640881,
+          "modes": 10360,
+          "move": {
+            "correct": 41,
+            "deferred": 126,
+            "probes": 24621,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 112
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55590588,
+          "count_error": 0,
+          "count_hits": 16032,
+          "early": 151,
+          "early_buys": 36,
+          "empty": 0,
+          "final_count": 167,
+          "forecast": {
+            "correct": 151,
+            "deferred": 16,
+            "probes": 23868,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 133,
+            "deferred": 34,
+            "probes": 27422,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 16032,
+          "move": {
+            "correct": 162,
+            "deferred": 5,
+            "probes": 18958,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.34154548,
+          "count_error": 43,
+          "count_hits": 13229,
+          "early": 122,
+          "early_buys": 27,
+          "empty": 0,
+          "final_count": 136,
+          "forecast": {
+            "correct": 106,
+            "deferred": 61,
+            "probes": 26885,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 67,
+            "deferred": 100,
+            "probes": 30838,
+            "wrong": 0
+          },
+          "mode_brier": 0.08526601,
+          "modes": 14264,
+          "move": {
+            "correct": 128,
+            "deferred": 39,
+            "probes": 21847,
+            "wrong": 0
+          },
+          "n": 167,
+          "positive": 167
+        }
+      }
+    },
+    "all_imperfect": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.80269576,
+          "count_error": 1764,
+          "count_hits": 198,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.47031963,
+          "modes": 3712,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.08024491,
+          "count_error": 1764,
+          "count_hits": 198,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.26556029,
+          "modes": 3876,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 9
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.15286725,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 47,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 39,
+            "deferred": 34,
+            "probes": 10629,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 21,
+            "deferred": 52,
+            "probes": 13557,
+            "wrong": 0
+          },
+          "mode_brier": 0.12157534,
+          "modes": 6156,
+          "move": {
+            "correct": 51,
+            "deferred": 22,
+            "probes": 8396,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 58
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.01170785,
+          "count_error": 162,
+          "count_hits": 3128,
+          "early": 26,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 35,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.21751012,
+          "modes": 4714,
+          "move": {
+            "correct": 26,
+            "deferred": 47,
+            "probes": 9199,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 43
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.80476729,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.46817922,
+          "modes": 3727,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.11166628,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 1,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.27453055,
+          "modes": 3901,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 4
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.2162046,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.31279475,
+          "modes": 3735,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 0
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.19705731,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 47,
+          "early_buys": 7,
+          "empty": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 42,
+            "deferred": 31,
+            "probes": 10511,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 30,
+            "deferred": 43,
+            "probes": 13313,
+            "wrong": 0
+          },
+          "mode_brier": 0.11943493,
+          "modes": 6171,
+          "move": {
+            "correct": 51,
+            "deferred": 22,
+            "probes": 8195,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 59
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.1439841,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 37,
+          "early_buys": 1,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 20,
+            "deferred": 53,
+            "probes": 11304,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 1,
+            "deferred": 72,
+            "probes": 14014,
+            "wrong": 0
+          },
+          "mode_brier": 0.16266814,
+          "modes": 5567,
+          "move": {
+            "correct": 37,
+            "deferred": 36,
+            "probes": 8865,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 63
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.19705731,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 47,
+          "early_buys": 7,
+          "empty": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 42,
+            "deferred": 31,
+            "probes": 10511,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 30,
+            "deferred": 43,
+            "probes": 13313,
+            "wrong": 0
+          },
+          "mode_brier": 0.11943493,
+          "modes": 6171,
+          "move": {
+            "correct": 51,
+            "deferred": 22,
+            "probes": 8195,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 59
+        },
+        "tracking": {
+          "alarms": 23,
+          "any_wrong": 0,
+          "bits": 0.25884253,
+          "count_error": 381,
+          "count_hits": 5634,
+          "early": 48,
+          "early_buys": 7,
+          "empty": 0,
+          "false_alarms": 23,
+          "final_count": 58,
+          "forecast": {
+            "correct": 43,
+            "deferred": 30,
+            "probes": 10423,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 29,
+            "deferred": 44,
+            "probes": 13389,
+            "wrong": 0
+          },
+          "mode_brier": 0.10961416,
+          "modes": 5988,
+          "move": {
+            "correct": 52,
+            "deferred": 21,
+            "probes": 8153,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 60
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.45468686,
+          "count_error": 73,
+          "count_hits": 2501,
+          "early": 31,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 15,
+            "deferred": 58,
+            "probes": 11279,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 1,
+            "deferred": 72,
+            "probes": 13973,
+            "wrong": 0
+          },
+          "mode_brier": 0.35259703,
+          "modes": 4537,
+          "move": {
+            "correct": 31,
+            "deferred": 42,
+            "probes": 8846,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 3
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.07566797,
+          "count_error": 73,
+          "count_hits": 2501,
+          "early": 27,
+          "early_buys": 0,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.19667148,
+          "modes": 4841,
+          "move": {
+            "correct": 27,
+            "deferred": 46,
+            "probes": 9161,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 62,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.18445546,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 47,
+          "early_buys": 6,
+          "empty": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 40,
+            "deferred": 33,
+            "probes": 10530,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 22,
+            "deferred": 51,
+            "probes": 13473,
+            "wrong": 0
+          },
+          "mode_brier": 0.1201484,
+          "modes": 6166,
+          "move": {
+            "correct": 51,
+            "deferred": 22,
+            "probes": 8166,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 58
+        },
+        "tracking": {
+          "alarms": 73,
+          "aligned": 62,
+          "any_wrong": 0,
+          "bits": 0.21751073,
+          "count_error": 387,
+          "count_hits": 5291,
+          "early": 44,
+          "early_buys": 6,
+          "empty": 0,
+          "false_alarms": 19,
+          "final_count": 57,
+          "forecast": {
+            "correct": 35,
+            "deferred": 38,
+            "probes": 10757,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 19,
+            "deferred": 54,
+            "probes": 13735,
+            "wrong": 0
+          },
+          "median_detection": 6.0,
+          "median_steps": 6.0,
+          "mode_brier": 0.12655554,
+          "modes": 5862,
+          "move": {
+            "correct": 45,
+            "deferred": 28,
+            "probes": 8390,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 56,
+          "still_aligned": 57
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.71800777,
+          "count_error": 474,
+          "count_hits": 767,
+          "early": 26,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.44520548,
+          "modes": 3888,
+          "move": {
+            "correct": 26,
+            "deferred": 47,
+            "probes": 9150,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.00479121,
+          "count_error": 474,
+          "count_hits": 767,
+          "early": 25,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 59,
+            "probes": 11328,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 73,
+            "probes": 14016,
+            "wrong": 0
+          },
+          "mode_brier": 0.23481296,
+          "modes": 4234,
+          "move": {
+            "correct": 25,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 39
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.17408356,
+          "count_error": 0,
+          "count_hits": 7008,
+          "early": 47,
+          "early_buys": 6,
+          "empty": 0,
+          "final_count": 73,
+          "forecast": {
+            "correct": 38,
+            "deferred": 35,
+            "probes": 10752,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 20,
+            "deferred": 53,
+            "probes": 13580,
+            "wrong": 0
+          },
+          "mode_brier": 0.12128995,
+          "modes": 6158,
+          "move": {
+            "correct": 49,
+            "deferred": 24,
+            "probes": 8311,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 57
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.10426337,
+          "count_error": 327,
+          "count_hits": 4347,
+          "early": 33,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 40,
+          "forecast": {
+            "correct": 19,
+            "deferred": 54,
+            "probes": 11199,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 3,
+            "deferred": 70,
+            "probes": 13942,
+            "wrong": 0
+          },
+          "mode_brier": 0.16873951,
+          "modes": 5372,
+          "move": {
+            "correct": 33,
+            "deferred": 40,
+            "probes": 8921,
+            "wrong": 0
+          },
+          "n": 73,
+          "positive": 53
+        }
+      }
+    },
+    "disputed": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79186594,
+          "count_error": 4259,
+          "count_hits": 515,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.4592161,
+          "modes": 9189,
+          "move": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.06423519,
+          "count_error": 4259,
+          "count_hits": 515,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.25761448,
+          "modes": 9802,
+          "move": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 28
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.45377599,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 124,
+          "early_buys": 39,
+          "empty": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 144,
+            "deferred": 33,
+            "probes": 26782,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 123,
+            "deferred": 54,
+            "probes": 30038,
+            "wrong": 0
+          },
+          "mode_brier": 0.03142655,
+          "modes": 16458,
+          "move": {
+            "correct": 149,
+            "deferred": 28,
+            "probes": 27426,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 167
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.11594094,
+          "count_error": 243,
+          "count_hits": 9445,
+          "early": 17,
+          "early_buys": 4,
+          "empty": 0,
+          "final_count": 94,
+          "forecast": {
+            "correct": 16,
+            "deferred": 161,
+            "probes": 31649,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.17819242,
+          "modes": 12382,
+          "move": {
+            "correct": 17,
+            "deferred": 160,
+            "probes": 33770,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 155
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79590952,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.46339454,
+          "modes": 9118,
+          "move": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.09616317,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.27001336,
+          "modes": 9647,
+          "move": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 8
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.19374911,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.30411762,
+          "modes": 9251,
+          "move": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 1
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.46279119,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 128,
+          "early_buys": 38,
+          "empty": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 147,
+            "deferred": 30,
+            "probes": 26754,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 126,
+            "deferred": 51,
+            "probes": 30056,
+            "wrong": 0
+          },
+          "mode_brier": 0.03095574,
+          "modes": 16466,
+          "move": {
+            "correct": 150,
+            "deferred": 27,
+            "probes": 27357,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 168
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.21823687,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 86,
+          "early_buys": 18,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 60,
+            "deferred": 117,
+            "probes": 30984,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 14,
+            "deferred": 163,
+            "probes": 33848,
+            "wrong": 0
+          },
+          "mode_brier": 0.13222793,
+          "modes": 14269,
+          "move": {
+            "correct": 87,
+            "deferred": 90,
+            "probes": 31582,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 171
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.46279119,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 128,
+          "early_buys": 38,
+          "empty": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 147,
+            "deferred": 30,
+            "probes": 26754,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 126,
+            "deferred": 51,
+            "probes": 30056,
+            "wrong": 0
+          },
+          "mode_brier": 0.03095574,
+          "modes": 16466,
+          "move": {
+            "correct": 150,
+            "deferred": 27,
+            "probes": 27357,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 168
+        },
+        "tracking": {
+          "alarms": 30,
+          "any_wrong": 0,
+          "bits": 0.4634804,
+          "count_error": 245,
+          "count_hits": 15893,
+          "early": 127,
+          "early_buys": 36,
+          "empty": 0,
+          "false_alarms": 30,
+          "final_count": 167,
+          "forecast": {
+            "correct": 145,
+            "deferred": 32,
+            "probes": 26813,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 127,
+            "deferred": 50,
+            "probes": 30103,
+            "wrong": 0
+          },
+          "mode_brier": 0.03473457,
+          "modes": 16224,
+          "move": {
+            "correct": 149,
+            "deferred": 28,
+            "probes": 27526,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 168
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.37515202,
+          "count_error": 177,
+          "count_hits": 6344,
+          "early": 47,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 42,
+            "deferred": 135,
+            "probes": 30032,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 21,
+            "deferred": 156,
+            "probes": 32955,
+            "wrong": 0
+          },
+          "mode_brier": 0.32103343,
+          "modes": 11537,
+          "move": {
+            "correct": 50,
+            "deferred": 127,
+            "probes": 31001,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 21
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.12831782,
+          "count_error": 177,
+          "count_hits": 6344,
+          "early": 25,
+          "early_buys": 3,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 18,
+            "deferred": 159,
+            "probes": 31533,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 2,
+            "deferred": 175,
+            "probes": 33955,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.17454865,
+          "modes": 12626,
+          "move": {
+            "correct": 25,
+            "deferred": 152,
+            "probes": 33139,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 167,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.45389778,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 126,
+          "early_buys": 36,
+          "empty": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 143,
+            "deferred": 34,
+            "probes": 26837,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 123,
+            "deferred": 54,
+            "probes": 30203,
+            "wrong": 0
+          },
+          "mode_brier": 0.03119115,
+          "modes": 16462,
+          "move": {
+            "correct": 152,
+            "deferred": 25,
+            "probes": 27336,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 168
+        },
+        "tracking": {
+          "alarms": 177,
+          "aligned": 170,
+          "any_wrong": 0,
+          "bits": 0.40558352,
+          "count_error": 235,
+          "count_hits": 15141,
+          "early": 114,
+          "early_buys": 36,
+          "empty": 0,
+          "false_alarms": 23,
+          "final_count": 165,
+          "forecast": {
+            "correct": 131,
+            "deferred": 46,
+            "probes": 27867,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 107,
+            "deferred": 70,
+            "probes": 31289,
+            "wrong": 0
+          },
+          "median_detection": 6.0,
+          "median_steps": 6.0,
+          "mode_brier": 0.05476798,
+          "modes": 15825,
+          "move": {
+            "correct": 137,
+            "deferred": 40,
+            "probes": 28637,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 166,
+          "still_aligned": 165
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.68549857,
+          "count_error": 1125,
+          "count_hits": 2310,
+          "early": 12,
+          "early_buys": 2,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 17,
+            "deferred": 160,
+            "probes": 31411,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 4,
+            "deferred": 173,
+            "probes": 33796,
+            "wrong": 0
+          },
+          "mode_brier": 0.42537665,
+          "modes": 9764,
+          "move": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 33236,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 2
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": 0.02789752,
+          "count_error": 1125,
+          "count_hits": 2310,
+          "early": 3,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 12,
+            "deferred": 165,
+            "probes": 31680,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 177,
+            "probes": 33984,
+            "wrong": 0
+          },
+          "mode_brier": 0.22070005,
+          "modes": 10807,
+          "move": {
+            "correct": 3,
+            "deferred": 174,
+            "probes": 33837,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 113
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.45641389,
+          "count_error": 0,
+          "count_hits": 16992,
+          "early": 135,
+          "early_buys": 42,
+          "empty": 0,
+          "final_count": 177,
+          "forecast": {
+            "correct": 142,
+            "deferred": 35,
+            "probes": 26859,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 120,
+            "deferred": 57,
+            "probes": 30040,
+            "wrong": 0
+          },
+          "mode_brier": 0.03172081,
+          "modes": 16453,
+          "move": {
+            "correct": 148,
+            "deferred": 29,
+            "probes": 27269,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 166
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.27843102,
+          "count_error": 228,
+          "count_hits": 13099,
+          "early": 92,
+          "early_buys": 28,
+          "empty": 0,
+          "final_count": 134,
+          "forecast": {
+            "correct": 90,
+            "deferred": 87,
+            "probes": 29730,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 51,
+            "deferred": 126,
+            "probes": 33043,
+            "wrong": 0
+          },
+          "mode_brier": 0.10706838,
+          "modes": 14570,
+          "move": {
+            "correct": 98,
+            "deferred": 79,
+            "probes": 30768,
+            "wrong": 0
+          },
+          "n": 177,
+          "positive": 164
+        }
+      }
+    },
+    "disputed_exact": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.78376383,
+          "count_error": 3107,
+          "count_hits": 399,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.45469961,
+          "modes": 6753,
+          "move": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.0560612,
+          "count_error": 3107,
+          "count_hits": 399,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.2543201,
+          "modes": 7247,
+          "move": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 23
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55964587,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 102,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 121,
+            "deferred": 8,
+            "probes": 18825,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 108,
+            "deferred": 21,
+            "probes": 21150,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 12384,
+          "move": {
+            "correct": 123,
+            "deferred": 6,
+            "probes": 19030,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.15278567,
+          "count_error": 130,
+          "count_hits": 7399,
+          "early": 16,
+          "early_buys": 4,
+          "empty": 0,
+          "final_count": 71,
+          "forecast": {
+            "correct": 12,
+            "deferred": 117,
+            "probes": 23201,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.16457157,
+          "modes": 9261,
+          "move": {
+            "correct": 16,
+            "deferred": 113,
+            "probes": 24571,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 126
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79733021,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.46261305,
+          "modes": 6655,
+          "move": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.09071747,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.2679227,
+          "modes": 7075,
+          "move": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 6
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.18696226,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.3013653,
+          "modes": 6790,
+          "move": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 1
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.55556258,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 106,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 121,
+            "deferred": 8,
+            "probes": 18954,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 104,
+            "deferred": 25,
+            "probes": 21397,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 12384,
+          "move": {
+            "correct": 124,
+            "deferred": 5,
+            "probes": 19162,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.24438255,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 74,
+          "early_buys": 17,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 51,
+            "deferred": 78,
+            "probes": 22560,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 13,
+            "deferred": 116,
+            "probes": 24634,
+            "wrong": 0
+          },
+          "mode_brier": 0.12149292,
+          "modes": 10610,
+          "move": {
+            "correct": 75,
+            "deferred": 54,
+            "probes": 22717,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55556258,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 106,
+          "early_buys": 31,
+          "empty": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 121,
+            "deferred": 8,
+            "probes": 18954,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 104,
+            "deferred": 25,
+            "probes": 21397,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 12384,
+          "move": {
+            "correct": 124,
+            "deferred": 5,
+            "probes": 19162,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "tracking": {
+          "alarms": 14,
+          "any_wrong": 0,
+          "bits": 0.53268229,
+          "count_error": 0,
+          "count_hits": 12173,
+          "early": 104,
+          "early_buys": 29,
+          "empty": 0,
+          "false_alarms": 14,
+          "final_count": 129,
+          "forecast": {
+            "correct": 118,
+            "deferred": 11,
+            "probes": 19104,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 104,
+            "deferred": 25,
+            "probes": 21392,
+            "wrong": 0
+          },
+          "mode_brier": 0.00872431,
+          "modes": 12269,
+          "move": {
+            "correct": 122,
+            "deferred": 7,
+            "probes": 19373,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.35154596,
+          "count_error": 129,
+          "count_hits": 4705,
+          "early": 41,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 37,
+            "deferred": 92,
+            "probes": 21633,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 20,
+            "deferred": 109,
+            "probes": 23782,
+            "wrong": 0
+          },
+          "mode_brier": 0.31177326,
+          "modes": 8523,
+          "move": {
+            "correct": 44,
+            "deferred": 85,
+            "probes": 22155,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 19
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.14738667,
+          "count_error": 129,
+          "count_hits": 4705,
+          "early": 23,
+          "early_buys": 3,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 14,
+            "deferred": 115,
+            "probes": 23085,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 2,
+            "deferred": 127,
+            "probes": 24739,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.16720623,
+          "modes": 9425,
+          "move": {
+            "correct": 23,
+            "deferred": 106,
+            "probes": 23978,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 126,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55193171,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 104,
+          "early_buys": 30,
+          "empty": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 119,
+            "deferred": 10,
+            "probes": 19029,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 105,
+            "deferred": 24,
+            "probes": 21416,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 12384,
+          "move": {
+            "correct": 126,
+            "deferred": 3,
+            "probes": 19170,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "tracking": {
+          "alarms": 129,
+          "aligned": 129,
+          "any_wrong": 0,
+          "bits": 0.47039227,
+          "count_error": 3,
+          "count_hits": 11644,
+          "early": 95,
+          "early_buys": 30,
+          "empty": 0,
+          "false_alarms": 10,
+          "final_count": 127,
+          "forecast": {
+            "correct": 111,
+            "deferred": 18,
+            "probes": 19887,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 92,
+            "deferred": 37,
+            "probes": 22287,
+            "wrong": 0
+          },
+          "median_detection": 6,
+          "median_steps": 6,
+          "mode_brier": 0.0305647,
+          "modes": 11939,
+          "move": {
+            "correct": 117,
+            "deferred": 12,
+            "probes": 20247,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129,
+          "still_aligned": 127
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.67786087,
+          "count_error": 820,
+          "count_hits": 1794,
+          "early": 11,
+          "early_buys": 2,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 13,
+            "deferred": 116,
+            "probes": 22963,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 4,
+            "deferred": 125,
+            "probes": 24580,
+            "wrong": 0
+          },
+          "mode_brier": 0.41876615,
+          "modes": 7198,
+          "move": {
+            "correct": 11,
+            "deferred": 118,
+            "probes": 24086,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 2
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": 0.03885161,
+          "count_error": 820,
+          "count_hits": 1794,
+          "early": 3,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 8,
+            "deferred": 121,
+            "probes": 23232,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 129,
+            "probes": 24768,
+            "wrong": 0
+          },
+          "mode_brier": 0.21562831,
+          "modes": 8028,
+          "move": {
+            "correct": 3,
+            "deferred": 126,
+            "probes": 24621,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 86
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.55575332,
+          "count_error": 0,
+          "count_hits": 12384,
+          "early": 113,
+          "early_buys": 36,
+          "empty": 0,
+          "final_count": 129,
+          "forecast": {
+            "correct": 119,
+            "deferred": 10,
+            "probes": 18924,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 105,
+            "deferred": 24,
+            "probes": 21200,
+            "wrong": 0
+          },
+          "mode_brier": 0.0,
+          "modes": 12384,
+          "move": {
+            "correct": 124,
+            "deferred": 5,
+            "probes": 18958,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.33754828,
+          "count_error": 30,
+          "count_hits": 10208,
+          "early": 84,
+          "early_buys": 27,
+          "empty": 0,
+          "final_count": 108,
+          "forecast": {
+            "correct": 81,
+            "deferred": 48,
+            "probes": 21411,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 48,
+            "deferred": 81,
+            "probes": 23901,
+            "wrong": 0
+          },
+          "mode_brier": 0.0861308,
+          "modes": 10997,
+          "move": {
+            "correct": 90,
+            "deferred": 39,
+            "probes": 21847,
+            "wrong": 0
+          },
+          "n": 129,
+          "positive": 129
+        }
+      }
+    },
+    "disputed_imperfect": {
+      "dense": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.81364036,
+          "count_error": 1152,
+          "count_hits": 116,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.47135417,
+          "modes": 2436,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.0862028,
+          "count_error": 1152,
+          "count_hits": 116,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.26646811,
+          "modes": 2555,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 5
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.1692507,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 22,
+          "early_buys": 8,
+          "empty": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 23,
+            "deferred": 25,
+            "probes": 7957,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 15,
+            "deferred": 33,
+            "probes": 8888,
+            "wrong": 0
+          },
+          "mode_brier": 0.11588542,
+          "modes": 4074,
+          "move": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 8396,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 38
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.01692073,
+          "count_error": 113,
+          "count_hits": 2046,
+          "early": 1,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 23,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.21479844,
+          "modes": 3121,
+          "move": {
+            "correct": 1,
+            "deferred": 47,
+            "probes": 9199,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 29
+        }
+      },
+      "independent": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.79209143,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.46549479,
+          "modes": 2463,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.11079849,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.27563202,
+          "modes": 2572,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 2
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": -0.21198879,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.3115145,
+          "modes": 2461,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 0
+        }
+      },
+      "regular": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": 0.21346808,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 22,
+          "early_buys": 7,
+          "empty": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 7800,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 22,
+            "deferred": 26,
+            "probes": 8659,
+            "wrong": 0
+          },
+          "mode_brier": 0.11414931,
+          "modes": 4082,
+          "move": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 8195,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 39
+        },
+        "open": {
+          "alarms": 0,
+          "any_wrong": 0,
+          "bits": 0.14797032,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 12,
+          "early_buys": 1,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 9,
+            "deferred": 39,
+            "probes": 8424,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 1,
+            "deferred": 47,
+            "probes": 9214,
+            "wrong": 0
+          },
+          "mode_brier": 0.16107828,
+          "modes": 3659,
+          "move": {
+            "correct": 12,
+            "deferred": 36,
+            "probes": 8865,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 42
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.21346808,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 22,
+          "early_buys": 7,
+          "empty": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 7800,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 22,
+            "deferred": 26,
+            "probes": 8659,
+            "wrong": 0
+          },
+          "mode_brier": 0.11414931,
+          "modes": 4082,
+          "move": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 8195,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 39
+        },
+        "tracking": {
+          "alarms": 16,
+          "any_wrong": 0,
+          "bits": 0.27750033,
+          "count_error": 245,
+          "count_hits": 3720,
+          "early": 23,
+          "early_buys": 7,
+          "empty": 0,
+          "false_alarms": 16,
+          "final_count": 38,
+          "forecast": {
+            "correct": 27,
+            "deferred": 21,
+            "probes": 7709,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 23,
+            "deferred": 25,
+            "probes": 8711,
+            "wrong": 0
+          },
+          "mode_brier": 0.10463715,
+          "modes": 3955,
+          "move": {
+            "correct": 27,
+            "deferred": 21,
+            "probes": 8153,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 39
+        }
+      },
+      "single": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.43859328,
+          "count_error": 48,
+          "count_hits": 1639,
+          "early": 6,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 5,
+            "deferred": 43,
+            "probes": 8399,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 1,
+            "deferred": 47,
+            "probes": 9173,
+            "wrong": 0
+          },
+          "mode_brier": 0.34592014,
+          "modes": 3014,
+          "move": {
+            "correct": 6,
+            "deferred": 42,
+            "probes": 8846,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 2
+        },
+        "open": {
+          "alarms": 0,
+          "aligned": 0,
+          "any_wrong": 0,
+          "bits": 0.07707029,
+          "count_error": 48,
+          "count_hits": 1639,
+          "early": 2,
+          "early_buys": 0,
+          "empty": 0,
+          "false_alarms": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "median_detection": null,
+          "median_steps": null,
+          "mode_brier": 0.1942814,
+          "modes": 3201,
+          "move": {
+            "correct": 2,
+            "deferred": 46,
+            "probes": 9161,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 41,
+          "still_aligned": 0
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.19043158,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 22,
+          "early_buys": 6,
+          "empty": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 24,
+            "deferred": 24,
+            "probes": 7808,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 18,
+            "deferred": 30,
+            "probes": 8787,
+            "wrong": 0
+          },
+          "mode_brier": 0.11501736,
+          "modes": 4078,
+          "move": {
+            "correct": 26,
+            "deferred": 22,
+            "probes": 8166,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 39
+        },
+        "tracking": {
+          "alarms": 48,
+          "aligned": 41,
+          "any_wrong": 0,
+          "bits": 0.23141,
+          "count_error": 232,
+          "count_hits": 3497,
+          "early": 19,
+          "early_buys": 6,
+          "empty": 0,
+          "false_alarms": 13,
+          "final_count": 38,
+          "forecast": {
+            "correct": 20,
+            "deferred": 28,
+            "probes": 7980,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 15,
+            "deferred": 33,
+            "probes": 9002,
+            "wrong": 0
+          },
+          "median_detection": 6,
+          "median_steps": 6,
+          "mode_brier": 0.11981428,
+          "modes": 3886,
+          "move": {
+            "correct": 20,
+            "deferred": 28,
+            "probes": 8390,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 37,
+          "still_aligned": 38
+        }
+      },
+      "sparse": {
+        "fixed": {
+          "any_wrong": 0,
+          "bits": -0.70602491,
+          "count_error": 305,
+          "count_hits": 516,
+          "early": 1,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.44314236,
+          "modes": 2566,
+          "move": {
+            "correct": 1,
+            "deferred": 47,
+            "probes": 9150,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 0
+        },
+        "open": {
+          "any_wrong": 0,
+          "bits": -0.0015416,
+          "count_error": 305,
+          "count_hits": 516,
+          "early": 0,
+          "early_buys": 0,
+          "empty": 0,
+          "final_count": 0,
+          "forecast": {
+            "correct": 4,
+            "deferred": 44,
+            "probes": 8448,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "mode_brier": 0.23433033,
+          "modes": 2779,
+          "move": {
+            "correct": 0,
+            "deferred": 48,
+            "probes": 9216,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 27
+        },
+        "timed": {
+          "any_wrong": 0,
+          "bits": 0.18943915,
+          "count_error": 0,
+          "count_hits": 4608,
+          "early": 22,
+          "early_buys": 6,
+          "empty": 0,
+          "final_count": 48,
+          "forecast": {
+            "correct": 23,
+            "deferred": 25,
+            "probes": 7935,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 15,
+            "deferred": 33,
+            "probes": 8840,
+            "wrong": 0
+          },
+          "mode_brier": 0.11697049,
+          "modes": 4069,
+          "move": {
+            "correct": 24,
+            "deferred": 24,
+            "probes": 8311,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 37
+        },
+        "tracking": {
+          "any_wrong": 0,
+          "bits": 0.11955339,
+          "count_error": 198,
+          "count_hits": 2891,
+          "early": 8,
+          "early_buys": 1,
+          "empty": 0,
+          "final_count": 26,
+          "forecast": {
+            "correct": 9,
+            "deferred": 39,
+            "probes": 8319,
+            "wrong": 0
+          },
+          "lost": 0,
+          "map": {
+            "correct": 3,
+            "deferred": 45,
+            "probes": 9142,
+            "wrong": 0
+          },
+          "mode_brier": 0.16333812,
+          "modes": 3573,
+          "move": {
+            "correct": 8,
+            "deferred": 40,
+            "probes": 8921,
+            "wrong": 0
+          },
+          "n": 48,
+          "positive": 35
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3287 @@
+{
+  "across_periods": {
+    "exact": "154592766813272111658966675413272357420579421225028564186287824585011651122762064375542912110543/400191148425713931319712281167035329085176909298639554774239569112932943824702301641104580804760",
+    "noiseless": "21834684499/43713453168"
+  },
+  "correct": {
+    "fitted": 85,
+    "ideal": 89
+  },
+  "events": [
+    {
+      "actual": 22,
+      "case": 0,
+      "changes": 23,
+      "first": 1,
+      "fitted": 23,
+      "ideal": 21
+    },
+    {
+      "actual": 28,
+      "case": 1,
+      "changes": 20,
+      "first": 0,
+      "fitted": 27,
+      "ideal": 27
+    },
+    {
+      "actual": 45,
+      "case": 2,
+      "changes": 34,
+      "first": 0,
+      "fitted": 45,
+      "ideal": 45
+    },
+    {
+      "actual": 32,
+      "case": 3,
+      "changes": 30,
+      "first": 1,
+      "fitted": 31,
+      "ideal": 31
+    },
+    {
+      "actual": 37,
+      "case": 4,
+      "changes": 30,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 10,
+      "case": 5,
+      "changes": 18,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 8
+    },
+    {
+      "actual": 58,
+      "case": 6,
+      "changes": 30,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 15,
+      "case": 7,
+      "changes": 33,
+      "first": 0,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 9,
+      "case": 8,
+      "changes": 27,
+      "first": 1,
+      "fitted": 14,
+      "ideal": 8
+    },
+    {
+      "actual": 43,
+      "case": 9,
+      "changes": 30,
+      "first": 0,
+      "fitted": 35,
+      "ideal": 42
+    },
+    {
+      "actual": 61,
+      "case": 10,
+      "changes": 25,
+      "first": 1,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 60,
+      "case": 11,
+      "changes": 33,
+      "first": 0,
+      "fitted": 59,
+      "ideal": 59
+    },
+    {
+      "actual": 27,
+      "case": 12,
+      "changes": 30,
+      "first": 0,
+      "fitted": 24,
+      "ideal": 24
+    },
+    {
+      "actual": 33,
+      "case": 13,
+      "changes": 28,
+      "first": 0,
+      "fitted": 29,
+      "ideal": 32
+    },
+    {
+      "actual": 47,
+      "case": 14,
+      "changes": 30,
+      "first": 1,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 37,
+      "case": 15,
+      "changes": 34,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 42,
+      "case": 16,
+      "changes": 25,
+      "first": 0,
+      "fitted": 42,
+      "ideal": 42
+    },
+    {
+      "actual": 33,
+      "case": 17,
+      "changes": 16,
+      "first": 0,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 42,
+      "case": 18,
+      "changes": 31,
+      "first": 0,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 53,
+      "case": 19,
+      "changes": 14,
+      "first": 0,
+      "fitted": 50,
+      "ideal": 50
+    },
+    {
+      "actual": 57,
+      "case": 20,
+      "changes": 14,
+      "first": 0,
+      "fitted": 52,
+      "ideal": 55
+    },
+    {
+      "actual": 47,
+      "case": 21,
+      "changes": 24,
+      "first": 1,
+      "fitted": 46,
+      "ideal": 46
+    },
+    {
+      "actual": 59,
+      "case": 22,
+      "changes": 29,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 36,
+      "case": 23,
+      "changes": 26,
+      "first": 0,
+      "fitted": 34,
+      "ideal": 34
+    },
+    {
+      "actual": 47,
+      "case": 24,
+      "changes": 30,
+      "first": 1,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 35,
+      "case": 25,
+      "changes": 29,
+      "first": 1,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 10,
+      "case": 26,
+      "changes": 26,
+      "first": 1,
+      "fitted": 9,
+      "ideal": 9
+    },
+    {
+      "actual": 29,
+      "case": 27,
+      "changes": 37,
+      "first": 1,
+      "fitted": 63,
+      "ideal": 29
+    },
+    {
+      "actual": 42,
+      "case": 28,
+      "changes": 30,
+      "first": 0,
+      "fitted": 41,
+      "ideal": 41
+    },
+    {
+      "actual": 47,
+      "case": 29,
+      "changes": 35,
+      "first": 0,
+      "fitted": 46,
+      "ideal": 46
+    },
+    {
+      "actual": 22,
+      "case": 30,
+      "changes": 21,
+      "first": 1,
+      "fitted": 22,
+      "ideal": 22
+    },
+    {
+      "actual": 52,
+      "case": 31,
+      "changes": 29,
+      "first": 1,
+      "fitted": 52,
+      "ideal": 52
+    },
+    {
+      "actual": 27,
+      "case": 32,
+      "changes": 32,
+      "first": 1,
+      "fitted": 28,
+      "ideal": 28
+    },
+    {
+      "actual": 25,
+      "case": 33,
+      "changes": 30,
+      "first": 0,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 34,
+      "case": 34,
+      "changes": 30,
+      "first": 0,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 61,
+      "case": 35,
+      "changes": 30,
+      "first": 0,
+      "fitted": 54,
+      "ideal": 60
+    },
+    {
+      "actual": 44,
+      "case": 36,
+      "changes": 24,
+      "first": 1,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 16,
+      "case": 37,
+      "changes": 30,
+      "first": 0,
+      "fitted": 16,
+      "ideal": 16
+    },
+    {
+      "actual": 49,
+      "case": 38,
+      "changes": 28,
+      "first": 0,
+      "fitted": 49,
+      "ideal": 49
+    },
+    {
+      "actual": 55,
+      "case": 39,
+      "changes": 33,
+      "first": 0,
+      "fitted": 54,
+      "ideal": 54
+    },
+    {
+      "actual": 24,
+      "case": 40,
+      "changes": 20,
+      "first": 0,
+      "fitted": 22,
+      "ideal": 22
+    },
+    {
+      "actual": 27,
+      "case": 41,
+      "changes": 40,
+      "first": 0,
+      "fitted": 27,
+      "ideal": 27
+    },
+    {
+      "actual": 33,
+      "case": 42,
+      "changes": 20,
+      "first": 1,
+      "fitted": 29,
+      "ideal": 32
+    },
+    {
+      "actual": 40,
+      "case": 43,
+      "changes": 30,
+      "first": 1,
+      "fitted": 39,
+      "ideal": 39
+    },
+    {
+      "actual": 35,
+      "case": 44,
+      "changes": 10,
+      "first": 0,
+      "fitted": 35,
+      "ideal": 35
+    },
+    {
+      "actual": 45,
+      "case": 45,
+      "changes": 24,
+      "first": 0,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 18,
+      "case": 46,
+      "changes": 24,
+      "first": 1,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 49,
+      "case": 47,
+      "changes": 40,
+      "first": 0,
+      "fitted": 49,
+      "ideal": 49
+    },
+    {
+      "actual": 38,
+      "case": 48,
+      "changes": 29,
+      "first": 0,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 58,
+      "case": 49,
+      "changes": 23,
+      "first": 1,
+      "fitted": 52,
+      "ideal": 53
+    },
+    {
+      "actual": 47,
+      "case": 50,
+      "changes": 36,
+      "first": 0,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 56,
+      "case": 51,
+      "changes": 21,
+      "first": 0,
+      "fitted": 50,
+      "ideal": 50
+    },
+    {
+      "actual": 35,
+      "case": 52,
+      "changes": 16,
+      "first": 0,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 15,
+      "case": 53,
+      "changes": 30,
+      "first": 1,
+      "fitted": 15,
+      "ideal": 15
+    },
+    {
+      "actual": 39,
+      "case": 54,
+      "changes": 30,
+      "first": 0,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 49,
+      "case": 55,
+      "changes": 40,
+      "first": 0,
+      "fitted": 48,
+      "ideal": 48
+    },
+    {
+      "actual": 50,
+      "case": 56,
+      "changes": 32,
+      "first": 0,
+      "fitted": 54,
+      "ideal": 54
+    },
+    {
+      "actual": 56,
+      "case": 57,
+      "changes": 40,
+      "first": 0,
+      "fitted": 56,
+      "ideal": 56
+    },
+    {
+      "actual": 62,
+      "case": 58,
+      "changes": 30,
+      "first": 0,
+      "fitted": 60,
+      "ideal": 60
+    },
+    {
+      "actual": 54,
+      "case": 59,
+      "changes": 40,
+      "first": 0,
+      "fitted": 53,
+      "ideal": 53
+    },
+    {
+      "actual": 34,
+      "case": 60,
+      "changes": 27,
+      "first": 0,
+      "fitted": 31,
+      "ideal": 31
+    },
+    {
+      "actual": 19,
+      "case": 61,
+      "changes": 30,
+      "first": 0,
+      "fitted": 21,
+      "ideal": 21
+    },
+    {
+      "actual": 41,
+      "case": 62,
+      "changes": 10,
+      "first": 1,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 41,
+      "case": 63,
+      "changes": 29,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 18,
+      "case": 64,
+      "changes": 26,
+      "first": 0,
+      "fitted": 17,
+      "ideal": 17
+    },
+    {
+      "actual": 50,
+      "case": 65,
+      "changes": 19,
+      "first": 0,
+      "fitted": 48,
+      "ideal": 48
+    },
+    {
+      "actual": 63,
+      "case": 66,
+      "changes": 25,
+      "first": 0,
+      "fitted": 62,
+      "ideal": 62
+    },
+    {
+      "actual": 58,
+      "case": 67,
+      "changes": 31,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 26,
+      "case": 68,
+      "changes": 30,
+      "first": 0,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 47,
+      "case": 69,
+      "changes": 40,
+      "first": 1,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 16,
+      "case": 70,
+      "changes": 30,
+      "first": 0,
+      "fitted": 15,
+      "ideal": 15
+    },
+    {
+      "actual": 40,
+      "case": 71,
+      "changes": 26,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 11,
+      "case": 72,
+      "changes": 30,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 10,
+      "case": 73,
+      "changes": 23,
+      "first": 0,
+      "fitted": 10,
+      "ideal": 10
+    },
+    {
+      "actual": 62,
+      "case": 74,
+      "changes": 25,
+      "first": 1,
+      "fitted": 60,
+      "ideal": 60
+    },
+    {
+      "actual": 25,
+      "case": 75,
+      "changes": 30,
+      "first": 1,
+      "fitted": 23,
+      "ideal": 23
+    },
+    {
+      "actual": 25,
+      "case": 76,
+      "changes": 27,
+      "first": 1,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 38,
+      "case": 77,
+      "changes": 36,
+      "first": 1,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 32,
+      "case": 78,
+      "changes": 30,
+      "first": 0,
+      "fitted": 32,
+      "ideal": 32
+    },
+    {
+      "actual": 38,
+      "case": 79,
+      "changes": 30,
+      "first": 1,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 39,
+      "case": 80,
+      "changes": 29,
+      "first": 1,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 27,
+      "case": 81,
+      "changes": 23,
+      "first": 0,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 10,
+      "case": 82,
+      "changes": 20,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 43,
+      "case": 83,
+      "changes": 25,
+      "first": 1,
+      "fitted": 41,
+      "ideal": 41
+    },
+    {
+      "actual": 50,
+      "case": 84,
+      "changes": 27,
+      "first": 1,
+      "fitted": 52,
+      "ideal": 51
+    },
+    {
+      "actual": 18,
+      "case": 85,
+      "changes": 31,
+      "first": 1,
+      "fitted": 16,
+      "ideal": 16
+    },
+    {
+      "actual": 38,
+      "case": 86,
+      "changes": 27,
+      "first": 1,
+      "fitted": 39,
+      "ideal": 39
+    },
+    {
+      "actual": 17,
+      "case": 87,
+      "changes": 30,
+      "first": 1,
+      "fitted": 17,
+      "ideal": 17
+    },
+    {
+      "actual": 8,
+      "case": 88,
+      "changes": 35,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 32,
+      "case": 89,
+      "changes": 20,
+      "first": 0,
+      "fitted": 27,
+      "ideal": 27
+    },
+    {
+      "actual": 42,
+      "case": 90,
+      "changes": 30,
+      "first": 0,
+      "fitted": 41,
+      "ideal": 41
+    },
+    {
+      "actual": 40,
+      "case": 91,
+      "changes": 40,
+      "first": 1,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 14,
+      "case": 92,
+      "changes": 30,
+      "first": 1,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 9,
+      "case": 93,
+      "changes": 25,
+      "first": 1,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 19,
+      "case": 94,
+      "changes": 29,
+      "first": 1,
+      "fitted": 19,
+      "ideal": 19
+    },
+    {
+      "actual": 33,
+      "case": 95,
+      "changes": 30,
+      "first": 0,
+      "fitted": 32,
+      "ideal": 32
+    },
+    {
+      "actual": 12,
+      "case": 96,
+      "changes": 28,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 20,
+      "case": 97,
+      "changes": 10,
+      "first": 1,
+      "fitted": 20,
+      "ideal": 20
+    },
+    {
+      "actual": 22,
+      "case": 98,
+      "changes": 30,
+      "first": 0,
+      "fitted": 23,
+      "ideal": 23
+    },
+    {
+      "actual": 47,
+      "case": 99,
+      "changes": 29,
+      "first": 1,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 11,
+      "case": 100,
+      "changes": 28,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 54,
+      "case": 101,
+      "changes": 28,
+      "first": 0,
+      "fitted": 51,
+      "ideal": 51
+    },
+    {
+      "actual": 19,
+      "case": 102,
+      "changes": 34,
+      "first": 1,
+      "fitted": 60,
+      "ideal": 19
+    },
+    {
+      "actual": 28,
+      "case": 103,
+      "changes": 33,
+      "first": 0,
+      "fitted": 28,
+      "ideal": 28
+    },
+    {
+      "actual": 50,
+      "case": 104,
+      "changes": 20,
+      "first": 0,
+      "fitted": 45,
+      "ideal": 45
+    },
+    {
+      "actual": 40,
+      "case": 105,
+      "changes": 27,
+      "first": 0,
+      "fitted": 39,
+      "ideal": 39
+    },
+    {
+      "actual": 19,
+      "case": 106,
+      "changes": 27,
+      "first": 0,
+      "fitted": 19,
+      "ideal": 19
+    },
+    {
+      "actual": 18,
+      "case": 107,
+      "changes": 23,
+      "first": 1,
+      "fitted": 17,
+      "ideal": 17
+    },
+    {
+      "actual": 41,
+      "case": 108,
+      "changes": 20,
+      "first": 0,
+      "fitted": 41,
+      "ideal": 41
+    },
+    {
+      "actual": 51,
+      "case": 109,
+      "changes": 22,
+      "first": 0,
+      "fitted": 49,
+      "ideal": 49
+    },
+    {
+      "actual": 49,
+      "case": 110,
+      "changes": 15,
+      "first": 0,
+      "fitted": 55,
+      "ideal": 52
+    },
+    {
+      "actual": 27,
+      "case": 111,
+      "changes": 21,
+      "first": 0,
+      "fitted": 18,
+      "ideal": 18
+    },
+    {
+      "actual": 26,
+      "case": 112,
+      "changes": 19,
+      "first": 1,
+      "fitted": 23,
+      "ideal": 23
+    },
+    {
+      "actual": 57,
+      "case": 113,
+      "changes": 25,
+      "first": 0,
+      "fitted": 56,
+      "ideal": 56
+    },
+    {
+      "actual": 38,
+      "case": 114,
+      "changes": 20,
+      "first": 0,
+      "fitted": 42,
+      "ideal": 42
+    },
+    {
+      "actual": 25,
+      "case": 115,
+      "changes": 21,
+      "first": 0,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 20,
+      "case": 116,
+      "changes": 30,
+      "first": 0,
+      "fitted": 22,
+      "ideal": 22
+    },
+    {
+      "actual": 21,
+      "case": 117,
+      "changes": 35,
+      "first": 1,
+      "fitted": 21,
+      "ideal": 21
+    },
+    {
+      "actual": 52,
+      "case": 118,
+      "changes": 30,
+      "first": 0,
+      "fitted": 50,
+      "ideal": 50
+    },
+    {
+      "actual": 59,
+      "case": 119,
+      "changes": 30,
+      "first": 0,
+      "fitted": 59,
+      "ideal": 59
+    },
+    {
+      "actual": 51,
+      "case": 120,
+      "changes": 28,
+      "first": 0,
+      "fitted": 49,
+      "ideal": 49
+    },
+    {
+      "actual": 19,
+      "case": 121,
+      "changes": 23,
+      "first": 0,
+      "fitted": 9,
+      "ideal": 15
+    },
+    {
+      "actual": 15,
+      "case": 122,
+      "changes": 17,
+      "first": 0,
+      "fitted": 43,
+      "ideal": 13
+    },
+    {
+      "actual": 19,
+      "case": 123,
+      "changes": 30,
+      "first": 1,
+      "fitted": 38,
+      "ideal": 19
+    },
+    {
+      "actual": 60,
+      "case": 124,
+      "changes": 36,
+      "first": 0,
+      "fitted": 59,
+      "ideal": 59
+    },
+    {
+      "actual": 39,
+      "case": 125,
+      "changes": 21,
+      "first": 0,
+      "fitted": 56,
+      "ideal": 37
+    },
+    {
+      "actual": 58,
+      "case": 126,
+      "changes": 28,
+      "first": 0,
+      "fitted": 62,
+      "ideal": 62
+    },
+    {
+      "actual": 9,
+      "case": 127,
+      "changes": 30,
+      "first": 1,
+      "fitted": 9,
+      "ideal": 9
+    },
+    {
+      "actual": 40,
+      "case": 128,
+      "changes": 30,
+      "first": 0,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 49,
+      "case": 129,
+      "changes": 25,
+      "first": 0,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 13,
+      "case": 130,
+      "changes": 27,
+      "first": 1,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 35,
+      "case": 131,
+      "changes": 20,
+      "first": 0,
+      "fitted": 34,
+      "ideal": 34
+    },
+    {
+      "actual": 18,
+      "case": 132,
+      "changes": 30,
+      "first": 1,
+      "fitted": 18,
+      "ideal": 18
+    },
+    {
+      "actual": 57,
+      "case": 133,
+      "changes": 26,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 56
+    },
+    {
+      "actual": 22,
+      "case": 134,
+      "changes": 30,
+      "first": 0,
+      "fitted": 22,
+      "ideal": 22
+    },
+    {
+      "actual": 63,
+      "case": 135,
+      "changes": 20,
+      "first": 1,
+      "fitted": 63,
+      "ideal": 63
+    },
+    {
+      "actual": 56,
+      "case": 136,
+      "changes": 39,
+      "first": 1,
+      "fitted": 45,
+      "ideal": 56
+    },
+    {
+      "actual": 25,
+      "case": 137,
+      "changes": 29,
+      "first": 1,
+      "fitted": 21,
+      "ideal": 21
+    },
+    {
+      "actual": 39,
+      "case": 138,
+      "changes": 27,
+      "first": 0,
+      "fitted": 34,
+      "ideal": 38
+    },
+    {
+      "actual": 43,
+      "case": 139,
+      "changes": 30,
+      "first": 1,
+      "fitted": 43,
+      "ideal": 43
+    },
+    {
+      "actual": 13,
+      "case": 140,
+      "changes": 26,
+      "first": 0,
+      "fitted": 13,
+      "ideal": 13
+    },
+    {
+      "actual": 21,
+      "case": 141,
+      "changes": 30,
+      "first": 0,
+      "fitted": 21,
+      "ideal": 21
+    },
+    {
+      "actual": 57,
+      "case": 142,
+      "changes": 30,
+      "first": 0,
+      "fitted": 57,
+      "ideal": 57
+    },
+    {
+      "actual": 26,
+      "case": 143,
+      "changes": 20,
+      "first": 0,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 35,
+      "case": 144,
+      "changes": 30,
+      "first": 1,
+      "fitted": 35,
+      "ideal": 35
+    },
+    {
+      "actual": 28,
+      "case": 145,
+      "changes": 34,
+      "first": 0,
+      "fitted": 29,
+      "ideal": 29
+    },
+    {
+      "actual": 46,
+      "case": 146,
+      "changes": 20,
+      "first": 0,
+      "fitted": 46,
+      "ideal": 46
+    },
+    {
+      "actual": 25,
+      "case": 147,
+      "changes": 35,
+      "first": 1,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 37,
+      "case": 148,
+      "changes": 16,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 49,
+      "case": 149,
+      "changes": 25,
+      "first": 1,
+      "fitted": 47,
+      "ideal": 47
+    },
+    {
+      "actual": 25,
+      "case": 150,
+      "changes": 30,
+      "first": 1,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 33,
+      "case": 151,
+      "changes": 30,
+      "first": 0,
+      "fitted": 32,
+      "ideal": 32
+    },
+    {
+      "actual": 55,
+      "case": 152,
+      "changes": 30,
+      "first": 0,
+      "fitted": 54,
+      "ideal": 54
+    },
+    {
+      "actual": 32,
+      "case": 153,
+      "changes": 21,
+      "first": 1,
+      "fitted": 36,
+      "ideal": 36
+    },
+    {
+      "actual": 30,
+      "case": 154,
+      "changes": 30,
+      "first": 1,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 43,
+      "case": 155,
+      "changes": 25,
+      "first": 1,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 55,
+      "case": 156,
+      "changes": 32,
+      "first": 1,
+      "fitted": 55,
+      "ideal": 55
+    },
+    {
+      "actual": 37,
+      "case": 157,
+      "changes": 20,
+      "first": 0,
+      "fitted": 37,
+      "ideal": 37
+    },
+    {
+      "actual": 38,
+      "case": 158,
+      "changes": 30,
+      "first": 0,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 34,
+      "case": 159,
+      "changes": 26,
+      "first": 0,
+      "fitted": 56,
+      "ideal": 35
+    },
+    {
+      "actual": 39,
+      "case": 160,
+      "changes": 20,
+      "first": 1,
+      "fitted": 28,
+      "ideal": 28
+    },
+    {
+      "actual": 39,
+      "case": 161,
+      "changes": 30,
+      "first": 1,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 33,
+      "case": 162,
+      "changes": 20,
+      "first": 0,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 61,
+      "case": 163,
+      "changes": 40,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 23,
+      "case": 164,
+      "changes": 32,
+      "first": 0,
+      "fitted": 22,
+      "ideal": 22
+    },
+    {
+      "actual": 33,
+      "case": 165,
+      "changes": 30,
+      "first": 0,
+      "fitted": 27,
+      "ideal": 27
+    },
+    {
+      "actual": 36,
+      "case": 166,
+      "changes": 20,
+      "first": 0,
+      "fitted": 43,
+      "ideal": 43
+    },
+    {
+      "actual": 26,
+      "case": 167,
+      "changes": 40,
+      "first": 0,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 13,
+      "case": 168,
+      "changes": 24,
+      "first": 0,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 17,
+      "case": 169,
+      "changes": 40,
+      "first": 0,
+      "fitted": 16,
+      "ideal": 16
+    },
+    {
+      "actual": 56,
+      "case": 170,
+      "changes": 39,
+      "first": 1,
+      "fitted": 57,
+      "ideal": 57
+    },
+    {
+      "actual": 15,
+      "case": 171,
+      "changes": 23,
+      "first": 0,
+      "fitted": 14,
+      "ideal": 14
+    },
+    {
+      "actual": 47,
+      "case": 172,
+      "changes": 29,
+      "first": 1,
+      "fitted": 48,
+      "ideal": 48
+    },
+    {
+      "actual": 37,
+      "case": 173,
+      "changes": 24,
+      "first": 0,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 8,
+      "case": 174,
+      "changes": 20,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 15,
+      "case": 175,
+      "changes": 23,
+      "first": 1,
+      "fitted": 13,
+      "ideal": 13
+    },
+    {
+      "actual": 36,
+      "case": 176,
+      "changes": 25,
+      "first": 1,
+      "fitted": 33,
+      "ideal": 33
+    },
+    {
+      "actual": 38,
+      "case": 177,
+      "changes": 20,
+      "first": 1,
+      "fitted": 35,
+      "ideal": 35
+    },
+    {
+      "actual": 9,
+      "case": 178,
+      "changes": 26,
+      "first": 0,
+      "fitted": 9,
+      "ideal": 9
+    },
+    {
+      "actual": 52,
+      "case": 179,
+      "changes": 30,
+      "first": 1,
+      "fitted": 51,
+      "ideal": 51
+    },
+    {
+      "actual": 10,
+      "case": 180,
+      "changes": 20,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 18,
+      "case": 181,
+      "changes": 24,
+      "first": 0,
+      "fitted": 18,
+      "ideal": 17
+    },
+    {
+      "actual": 27,
+      "case": 182,
+      "changes": 30,
+      "first": 1,
+      "fitted": 24,
+      "ideal": 24
+    },
+    {
+      "actual": 59,
+      "case": 183,
+      "changes": 32,
+      "first": 0,
+      "fitted": 59,
+      "ideal": 59
+    },
+    {
+      "actual": 25,
+      "case": 184,
+      "changes": 24,
+      "first": 0,
+      "fitted": 24,
+      "ideal": 24
+    },
+    {
+      "actual": 25,
+      "case": 185,
+      "changes": 24,
+      "first": 0,
+      "fitted": 24,
+      "ideal": 24
+    },
+    {
+      "actual": 46,
+      "case": 186,
+      "changes": 26,
+      "first": 0,
+      "fitted": 46,
+      "ideal": 46
+    },
+    {
+      "actual": 61,
+      "case": 187,
+      "changes": 30,
+      "first": 0,
+      "fitted": 57,
+      "ideal": 60
+    },
+    {
+      "actual": 21,
+      "case": 188,
+      "changes": 30,
+      "first": 1,
+      "fitted": 20,
+      "ideal": 20
+    },
+    {
+      "actual": 62,
+      "case": 189,
+      "changes": 20,
+      "first": 1,
+      "fitted": 62,
+      "ideal": 62
+    },
+    {
+      "actual": 62,
+      "case": 190,
+      "changes": 27,
+      "first": 0,
+      "fitted": 55,
+      "ideal": 61
+    },
+    {
+      "actual": 43,
+      "case": 191,
+      "changes": 30,
+      "first": 0,
+      "fitted": 43,
+      "ideal": 43
+    },
+    {
+      "actual": 10,
+      "case": 192,
+      "changes": 28,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 45,
+      "case": 193,
+      "changes": 27,
+      "first": 1,
+      "fitted": 45,
+      "ideal": 45
+    },
+    {
+      "actual": 59,
+      "case": 194,
+      "changes": 30,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 31,
+      "case": 195,
+      "changes": 36,
+      "first": 0,
+      "fitted": 31,
+      "ideal": 31
+    },
+    {
+      "actual": 40,
+      "case": 196,
+      "changes": 28,
+      "first": 1,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 18,
+      "case": 197,
+      "changes": 26,
+      "first": 0,
+      "fitted": 22,
+      "ideal": 12
+    },
+    {
+      "actual": 27,
+      "case": 198,
+      "changes": 38,
+      "first": 0,
+      "fitted": 27,
+      "ideal": 27
+    },
+    {
+      "actual": 18,
+      "case": 199,
+      "changes": 20,
+      "first": 0,
+      "fitted": 16,
+      "ideal": 16
+    },
+    {
+      "actual": 9,
+      "case": 200,
+      "changes": 26,
+      "first": 1,
+      "fitted": 9,
+      "ideal": 9
+    },
+    {
+      "actual": 14,
+      "case": 201,
+      "changes": 30,
+      "first": 0,
+      "fitted": 14,
+      "ideal": 14
+    },
+    {
+      "actual": 51,
+      "case": 202,
+      "changes": 20,
+      "first": 0,
+      "fitted": 39,
+      "ideal": 39
+    },
+    {
+      "actual": 24,
+      "case": 203,
+      "changes": 26,
+      "first": 0,
+      "fitted": 19,
+      "ideal": 19
+    },
+    {
+      "actual": 24,
+      "case": 204,
+      "changes": 31,
+      "first": 1,
+      "fitted": 24,
+      "ideal": 24
+    },
+    {
+      "actual": 55,
+      "case": 205,
+      "changes": 32,
+      "first": 0,
+      "fitted": 55,
+      "ideal": 55
+    },
+    {
+      "actual": 17,
+      "case": 206,
+      "changes": 18,
+      "first": 0,
+      "fitted": 19,
+      "ideal": 19
+    },
+    {
+      "actual": 58,
+      "case": 207,
+      "changes": 30,
+      "first": 0,
+      "fitted": 58,
+      "ideal": 58
+    },
+    {
+      "actual": 45,
+      "case": 208,
+      "changes": 32,
+      "first": 0,
+      "fitted": 46,
+      "ideal": 46
+    },
+    {
+      "actual": 47,
+      "case": 209,
+      "changes": 30,
+      "first": 1,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 35,
+      "case": 210,
+      "changes": 33,
+      "first": 0,
+      "fitted": 34,
+      "ideal": 34
+    },
+    {
+      "actual": 14,
+      "case": 211,
+      "changes": 30,
+      "first": 0,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 50,
+      "case": 212,
+      "changes": 23,
+      "first": 1,
+      "fitted": 37,
+      "ideal": 49
+    },
+    {
+      "actual": 44,
+      "case": 213,
+      "changes": 29,
+      "first": 1,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 9,
+      "case": 214,
+      "changes": 23,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 55,
+      "case": 215,
+      "changes": 14,
+      "first": 0,
+      "fitted": 49,
+      "ideal": 49
+    },
+    {
+      "actual": 30,
+      "case": 216,
+      "changes": 20,
+      "first": 0,
+      "fitted": 30,
+      "ideal": 30
+    },
+    {
+      "actual": 44,
+      "case": 217,
+      "changes": 30,
+      "first": 0,
+      "fitted": 44,
+      "ideal": 44
+    },
+    {
+      "actual": 8,
+      "case": 218,
+      "changes": 26,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 15,
+      "case": 219,
+      "changes": 25,
+      "first": 1,
+      "fitted": 14,
+      "ideal": 14
+    },
+    {
+      "actual": 12,
+      "case": 220,
+      "changes": 31,
+      "first": 0,
+      "fitted": 12,
+      "ideal": 12
+    },
+    {
+      "actual": 32,
+      "case": 221,
+      "changes": 30,
+      "first": 0,
+      "fitted": 40,
+      "ideal": 40
+    },
+    {
+      "actual": 22,
+      "case": 222,
+      "changes": 29,
+      "first": 0,
+      "fitted": 26,
+      "ideal": 26
+    },
+    {
+      "actual": 21,
+      "case": 223,
+      "changes": 30,
+      "first": 0,
+      "fitted": 21,
+      "ideal": 21
+    },
+    {
+      "actual": 29,
+      "case": 224,
+      "changes": 20,
+      "first": 0,
+      "fitted": 29,
+      "ideal": 29
+    },
+    {
+      "actual": 19,
+      "case": 225,
+      "changes": 20,
+      "first": 0,
+      "fitted": 18,
+      "ideal": 18
+    },
+    {
+      "actual": 24,
+      "case": 226,
+      "changes": 17,
+      "first": 0,
+      "fitted": 25,
+      "ideal": 25
+    },
+    {
+      "actual": 34,
+      "case": 227,
+      "changes": 32,
+      "first": 1,
+      "fitted": 34,
+      "ideal": 34
+    },
+    {
+      "actual": 21,
+      "case": 228,
+      "changes": 13,
+      "first": 1,
+      "fitted": 13,
+      "ideal": 12
+    },
+    {
+      "actual": 32,
+      "case": 229,
+      "changes": 20,
+      "first": 0,
+      "fitted": 30,
+      "ideal": 30
+    },
+    {
+      "actual": 9,
+      "case": 230,
+      "changes": 23,
+      "first": 0,
+      "fitted": 8,
+      "ideal": 8
+    },
+    {
+      "actual": 33,
+      "case": 231,
+      "changes": 24,
+      "first": 1,
+      "fitted": 59,
+      "ideal": 33
+    },
+    {
+      "actual": 39,
+      "case": 232,
+      "changes": 30,
+      "first": 0,
+      "fitted": 38,
+      "ideal": 38
+    },
+    {
+      "actual": 46,
+      "case": 233,
+      "changes": 15,
+      "first": 1,
+      "fitted": 42,
+      "ideal": 42
+    },
+    {
+      "actual": 61,
+      "case": 234,
+      "changes": 31,
+      "first": 1,
+      "fitted": 59,
+      "ideal": 59
+    },
+    {
+      "actual": 10,
+      "case": 235,
+      "changes": 40,
+      "first": 1,
+      "fitted": 10,
+      "ideal": 10
+    },
+    {
+      "actual": 13,
+      "case": 236,
+      "changes": 30,
+      "first": 0,
+      "fitted": 13,
+      "ideal": 13
+    },
+    {
+      "actual": 14,
+      "case": 237,
+      "changes": 24,
+      "first": 0,
+      "fitted": 11,
+      "ideal": 11
+    },
+    {
+      "actual": 35,
+      "case": 238,
+      "changes": 25,
+      "first": 0,
+      "fitted": 35,
+      "ideal": 35
+    },
+    {
+      "actual": 28,
+      "case": 239,
+      "changes": 36,
+      "first": 0,
+      "fitted": 29,
+      "ideal": 29
+    }
+  ],
+  "full": {
+    "11": {
+      "chance": 0.40027997739058174,
+      "exact": "13611522052553037299976314345938474675200457477875481932214111149146736944511/34005003550980275371725440609633197316168278364844003668235058266747263139080",
+      "noiseless": "29/56",
+      "shapes": [
+        [
+          0,
+          10,
+          7,
+          15898265611533298809
+        ],
+        [
+          0,
+          20,
+          63,
+          54283504522808500472573698078043683209
+        ],
+        [
+          0,
+          30,
+          105,
+          145074203219797344167303309898072207950332917512420271609
+        ],
+        [
+          0,
+          40,
+          35,
+          348523639160054268494535454909038021126147776486212233622926765066423864009
+        ],
+        [
+          1,
+          10,
+          4,
+          15830550841132984401
+        ],
+        [
+          1,
+          20,
+          36,
+          54160072807440079379630066889796524801
+        ],
+        [
+          1,
+          30,
+          60,
+          144849207224992276537261493606772036910303198661927421201
+        ],
+        [
+          1,
+          40,
+          20,
+          348113507954856246959291614189982683439167521534602178921893533106574473601
+        ]
+      ],
+      "upper": 0.5178571428571429,
+      "words": 330
+    },
+    "22": {
+      "chance": 0.3821296882146011,
+      "exact": "7058112563054554507493473409520064442729373600314238818417482080742547506040293149/18470463773782405193384735850493854153025807591153952628471568363690844171990944520",
+      "noiseless": "6695/13552",
+      "shapes": [
+        [
+          0,
+          4,
+          3,
+          83652489
+        ],
+        [
+          0,
+          5,
+          8,
+          6608977083
+        ],
+        [
+          0,
+          6,
+          3,
+          513383906169
+        ],
+        [
+          0,
+          8,
+          21,
+          2923125410923209
+        ],
+        [
+          0,
+          9,
+          140,
+          216063513927264123
+        ],
+        [
+          0,
+          10,
+          308,
+          15898265611533298809
+        ],
+        [
+          0,
+          11,
+          140,
+          1155921588309152326923
+        ],
+        [
+          0,
+          12,
+          42,
+          83830097555948347032969
+        ],
+        [
+          0,
+          13,
+          434,
+          6023935132752114923258043
+        ],
+        [
+          0,
+          14,
+          2247,
+          432258462134039544638730489
+        ],
+        [
+          0,
+          15,
+          2240,
+          30789766631605797681546931083
+        ],
+        [
+          0,
+          16,
+          2247,
+          2191545738940976092087155840969
+        ],
+        [
+          0,
+          17,
+          764,
+          155041471270728229005434934405243
+        ],
+        [
+          0,
+          18,
+          3552,
+          10965204749699620724606701743298809
+        ],
+        [
+          0,
+          19,
+          6512,
+          771514007463756082399364822759005323
+        ],
+        [
+          0,
+          20,
+          14226,
+          54283504522808500472573698078043683209
+        ],
+        [
+          0,
+          21,
+          6567,
+          3802393301621853796206903563480119041723
+        ],
+        [
+          0,
+          22,
+          4906,
+          266396135498609089716575510451160162178169
+        ],
+        [
+          0,
+          23,
+          5170,
+          18591014933098530267998910727623422758930443
+        ],
+        [
+          0,
+          24,
+          20295,
+          1297831036094798169609148959658971876279372489
+        ],
+        [
+          0,
+          25,
+          16941,
+          90287644545658310688351904145579278516317193083
+        ],
+        [
+          0,
+          26,
+          20388,
+          6283746281146893448946854425045069338837029499769
+        ],
+        [
+          0,
+          27,
+          5690,
+          435972681285776817650322626257557040409064878136843
+        ],
+        [
+          0,
+          28,
+          8740,
+          30262723865589007616472831714479152297458377136278409
+        ],
+        [
+          0,
+          29,
+          11045,
+          2094765482520760058752614444489083822532967487344334523
+        ],
+        [
+          0,
+          30,
+          24360,
+          145074203219797344167303309898072207950332917512420271609
+        ],
+        [
+          0,
+          31,
+          11006,
+          10021466248765212683465355593513067126312128732992577744523
+        ],
+        [
+          0,
+          32,
+          7881,
+          692648386101344752517658797801050073610351799426274495847369
+        ],
+        [
+          0,
+          33,
+          2495,
+          47760851276488249544975671065422923124158736922662019532830843
+        ],
+        [
+          0,
+          34,
+          7128,
+          3295189387356030650001852985878154610725649151338507571673578489
+        ],
+        [
+          0,
+          35,
+          5601,
+          226853143783995292924151162093029556075066038943346865987131763083
+        ],
+        [
+          0,
+          36,
+          7035,
+          15626568880898169283390161187317288432707755680659699511304490482569
+        ],
+        [
+          0,
+          37,
+          1673,
+          1074252831757151124892499116611828465725179803735167282344225984096443
+        ],
+        [
+          0,
+          38,
+          852,
+          73893575350174861134065194769745349447314877770411277049697284773062009
+        ],
+        [
+          0,
+          39,
+          541,
+          5073296773893967406782310444908595965665110783617926640316849162829651723
+        ],
+        [
+          0,
+          40,
+          1190,
+          348523639160054268494535454909038021126147776486212233622926765066423864009
+        ],
+        [
+          0,
+          41,
+          525,
+          23900659638688984846360622042439699916005442659733692952120624085648582035323
+        ],
+        [
+          0,
+          42,
+          336,
+          1640006854374973713397779350443635034169101098525984602169206276740612406440569
+        ],
+        [
+          0,
+          43,
+          28,
+          112347505076502653866544915652306151447788194079047083281781905323663456445759243
+        ],
+        [
+          1,
+          5,
+          8,
+          6608977083
+        ],
+        [
+          1,
+          9,
+          140,
+          216063513927264123
+        ],
+        [
+          1,
+          10,
+          80,
+          15830550841132984401
+        ],
+        [
+          1,
+          11,
+          140,
+          1155921588309152326923
+        ],
+        [
+          1,
+          13,
+          434,
+          6023935132752114923258043
+        ],
+        [
+          1,
+          14,
+          630,
+          430893947455961075839661841
+        ],
+        [
+          1,
+          15,
+          2240,
+          30789766631605797681546931083
+        ],
+        [
+          1,
+          16,
+          630,
+          2185420435387481442209845771521
+        ],
+        [
+          1,
+          17,
+          764,
+          155041471270728229005434934405243
+        ],
+        [
+          1,
+          18,
+          990,
+          10937708265196724087404675022434641
+        ],
+        [
+          1,
+          19,
+          6512,
+          771514007463756082399364822759005323
+        ],
+        [
+          1,
+          20,
+          4320,
+          54160072807440079379630066889796524801
+        ],
+        [
+          1,
+          21,
+          6567,
+          3802393301621853796206903563480119041723
+        ],
+        [
+          1,
+          22,
+          1375,
+          265842050532421238032255845132208153302801
+        ],
+        [
+          1,
+          23,
+          5170,
+          18591014933098530267998910727623422758930443
+        ],
+        [
+          1,
+          24,
+          6270,
+          1295343748686360234292328867234771754782656641
+        ],
+        [
+          1,
+          25,
+          16941,
+          90287644545658310688351904145579278516317193083
+        ],
+        [
+          1,
+          26,
+          6297,
+          6272580847976046466431269813269295163682563901521
+        ],
+        [
+          1,
+          27,
+          5690,
+          435972681285776817650322626257557040409064878136843
+        ],
+        [
+          1,
+          28,
+          2635,
+          30212602236091771386287059535659017507455947121939841
+        ],
+        [
+          1,
+          29,
+          11045,
+          2094765482520760058752614444489083822532967487344334523
+        ],
+        [
+          1,
+          30,
+          7740,
+          144849207224992276537261493606772036910303198661927421201
+        ],
+        [
+          1,
+          31,
+          11006,
+          10021466248765212683465355593513067126312128732992577744523
+        ],
+        [
+          1,
+          32,
+          2403,
+          691638379080674490483112132418398903317616600649332982182401
+        ],
+        [
+          1,
+          33,
+          2495,
+          47760851276488249544975671065422923124158736922662019532830843
+        ],
+        [
+          1,
+          34,
+          2277,
+          3290655465840253605692877603759353717325315161932786035341487441
+        ],
+        [
+          1,
+          35,
+          5601,
+          226853143783995292924151162093029556075066038943346865987131763083
+        ],
+        [
+          1,
+          36,
+          2250,
+          15606216107213860490177207219360892805294501820114201440344173227521
+        ],
+        [
+          1,
+          37,
+          1673,
+          1074252831757151124892499116611828465725179803735167282344225984096443
+        ],
+        [
+          1,
+          38,
+          258,
+          73802211749106016573766730295614261721423076298022940424333754114081041
+        ],
+        [
+          1,
+          39,
+          541,
+          5073296773893967406782310444908595965665110783617926640316849162829651723
+        ],
+        [
+          1,
+          40,
+          380,
+          348113507954856246959291614189982683439167521534602178921893533106574473601
+        ],
+        [
+          1,
+          41,
+          525,
+          23900659638688984846360622042439699916005442659733692952120624085648582035323
+        ],
+        [
+          1,
+          42,
+          105,
+          1638165775394839821555321365986483837035923172796278546246486064216700148818001
+        ],
+        [
+          1,
+          43,
+          28,
+          112347505076502653866544915652306151447788194079047083281781905323663456445759243
+        ]
+      ],
+      "upper": 0.4940230224321133,
+      "words": 319440
+    },
+    "33": {
+      "chance": 0.3764822845647392,
+      "exact": "83010951967988651948541641972051935110486421222817151479873274544224011047238502302790887375/220490990868161945630695471717374836961529977575008019159360644139356993842811185477192606504",
+      "noiseless": "3662410/7526421",
+      "shapes": [
+        [
+          0,
+          3,
+          11,
+          1013643
+        ],
+        [
+          0,
+          4,
+          10,
+          83652489
+        ],
+        [
+          0,
+          5,
+          165,
+          6608977083
+        ],
+        [
+          0,
+          6,
+          770,
+          513383906169
+        ],
+        [
+          0,
+          7,
+          1342,
+          38900553701643
+        ],
+        [
+          0,
+          8,
+          5379,
+          2923125410923209
+        ],
+        [
+          0,
+          9,
+          14388,
+          216063513927264123
+        ],
+        [
+          0,
+          10,
+          38493,
+          15898265611533298809
+        ],
+        [
+          0,
+          11,
+          56089,
+          1155921588309152326923
+        ],
+        [
+          0,
+          12,
+          205348,
+          83830097555948347032969
+        ],
+        [
+          0,
+          13,
+          275474,
+          6023935132752114923258043
+        ],
+        [
+          0,
+          14,
+          637532,
+          432258462134039544638730489
+        ],
+        [
+          0,
+          15,
+          815862,
+          30789766631605797681546931083
+        ],
+        [
+          0,
+          16,
+          2246305,
+          2191545738940976092087155840969
+        ],
+        [
+          0,
+          17,
+          2059522,
+          155041471270728229005434934405243
+        ],
+        [
+          0,
+          18,
+          4570901,
+          10965204749699620724606701743298809
+        ],
+        [
+          0,
+          19,
+          4685306,
+          771514007463756082399364822759005323
+        ],
+        [
+          0,
+          20,
+          10023042,
+          54283504522808500472573698078043683209
+        ],
+        [
+          0,
+          21,
+          7328300,
+          3802393301621853796206903563480119041723
+        ],
+        [
+          0,
+          22,
+          15205085,
+          266396135498609089716575510451160162178169
+        ],
+        [
+          0,
+          23,
+          12040840,
+          18591014933098530267998910727623422758930443
+        ],
+        [
+          0,
+          24,
+          21131075,
+          1297831036094798169609148959658971876279372489
+        ],
+        [
+          0,
+          25,
+          13144740,
+          90287644545658310688351904145579278516317193083
+        ],
+        [
+          0,
+          26,
+          24260355,
+          6283746281146893448946854425045069338837029499769
+        ],
+        [
+          0,
+          27,
+          14833042,
+          435972681285776817650322626257557040409064878136843
+        ],
+        [
+          0,
+          28,
+          22174159,
+          30262723865589007616472831714479152297458377136278409
+        ],
+        [
+          0,
+          29,
+          11811268,
+          2094765482520760058752614444489083822532967487344334523
+        ],
+        [
+          0,
+          30,
+          18669670,
+          145074203219797344167303309898072207950332917512420271609
+        ],
+        [
+          0,
+          31,
+          8864134,
+          10021466248765212683465355593513067126312128732992577744523
+        ],
+        [
+          0,
+          32,
+          11409563,
+          692648386101344752517658797801050073610351799426274495847369
+        ],
+        [
+          0,
+          33,
+          5065126,
+          47760851276488249544975671065422923124158736922662019532830843
+        ],
+        [
+          0,
+          34,
+          6667397,
+          3295189387356030650001852985878154610725649151338507571673578489
+        ],
+        [
+          0,
+          35,
+          2433112,
+          226853143783995292924151162093029556075066038943346865987131763083
+        ],
+        [
+          0,
+          36,
+          2635875,
+          15626568880898169283390161187317288432707755680659699511304490482569
+        ],
+        [
+          0,
+          37,
+          925177,
+          1074252831757151124892499116611828465725179803735167282344225984096443
+        ],
+        [
+          0,
+          38,
+          978791,
+          73893575350174861134065194769745349447314877770411277049697284773062009
+        ],
+        [
+          0,
+          39,
+          258621,
+          5073296773893967406782310444908595965665110783617926640316849162829651723
+        ],
+        [
+          0,
+          40,
+          216445,
+          348523639160054268494535454909038021126147776486212233622926765066423864009
+        ],
+        [
+          0,
+          41,
+          53515,
+          23900659638688984846360622042439699916005442659733692952120624085648582035323
+        ],
+        [
+          0,
+          42,
+          41734,
+          1640006854374973713397779350443635034169101098525984602169206276740612406440569
+        ],
+        [
+          0,
+          43,
+          6182,
+          112347505076502653866544915652306151447788194079047083281781905323663456445759243
+        ],
+        [
+          0,
+          44,
+          2376,
+          7700839514503918960002828539708676526624195817919768886629662311607312367897348489
+        ],
+        [
+          0,
+          45,
+          99,
+          527030816217802719951874641491223244840678183209940856882538233810799140710178641083
+        ],
+        [
+          0,
+          46,
+          10,
+          36090160597876705893015592007316186107021416342232965407209931726967791198953032389369
+        ],
+        [
+          1,
+          3,
+          11,
+          1013643
+        ],
+        [
+          1,
+          4,
+          1,
+          82903041
+        ],
+        [
+          1,
+          5,
+          165,
+          6608977083
+        ],
+        [
+          1,
+          6,
+          275,
+          510022837521
+        ],
+        [
+          1,
+          7,
+          1342,
+          38900553701643
+        ],
+        [
+          1,
+          8,
+          1914,
+          2908040253165441
+        ],
+        [
+          1,
+          9,
+          14388,
+          216063513927264123
+        ],
+        [
+          1,
+          10,
+          12558,
+          15830550841132984401
+        ],
+        [
+          1,
+          11,
+          56089,
+          1155921588309152326923
+        ],
+        [
+          1,
+          12,
+          73117,
+          83526128454080006979201
+        ],
+        [
+          1,
+          13,
+          275474,
+          6023935132752114923258043
+        ],
+        [
+          1,
+          14,
+          207278,
+          430893947455961075839661841
+        ],
+        [
+          1,
+          15,
+          815862,
+          30789766631605797681546931083
+        ],
+        [
+          1,
+          16,
+          764374,
+          2185420435387481442209845771521
+        ],
+        [
+          1,
+          17,
+          2059522,
+          155041471270728229005434934405243
+        ],
+        [
+          1,
+          18,
+          1510118,
+          10937708265196724087404675022434641
+        ],
+        [
+          1,
+          19,
+          4685306,
+          771514007463756082399364822759005323
+        ],
+        [
+          1,
+          20,
+          3255594,
+          54160072807440079379630066889796524801
+        ],
+        [
+          1,
+          21,
+          7328300,
+          3802393301621853796206903563480119041723
+        ],
+        [
+          1,
+          22,
+          5014520,
+          265842050532421238032255845132208153302801
+        ],
+        [
+          1,
+          23,
+          12040840,
+          18591014933098530267998910727623422758930443
+        ],
+        [
+          1,
+          24,
+          6618500,
+          1295343748686360234292328867234771754782656641
+        ],
+        [
+          1,
+          25,
+          13144740,
+          90287644545658310688351904145579278516317193083
+        ],
+        [
+          1,
+          26,
+          7835100,
+          6272580847976046466431269813269295163682563901521
+        ],
+        [
+          1,
+          27,
+          14833042,
+          435972681285776817650322626257557040409064878136843
+        ],
+        [
+          1,
+          28,
+          6758374,
+          30212602236091771386287059535659017507455947121939841
+        ],
+        [
+          1,
+          29,
+          11811268,
+          2094765482520760058752614444489083822532967487344334523
+        ],
+        [
+          1,
+          30,
+          5825092,
+          144849207224992276537261493606772036910303198661927421201
+        ],
+        [
+          1,
+          31,
+          8864134,
+          10021466248765212683465355593513067126312128732992577744523
+        ],
+        [
+          1,
+          32,
+          3388022,
+          691638379080674490483112132418398903317616600649332982182401
+        ],
+        [
+          1,
+          33,
+          5065126,
+          47760851276488249544975671065422923124158736922662019532830843
+        ],
+        [
+          1,
+          34,
+          1988360,
+          3290655465840253605692877603759353717325315161932786035341487441
+        ],
+        [
+          1,
+          35,
+          2433112,
+          226853143783995292924151162093029556075066038943346865987131763083
+        ],
+        [
+          1,
+          36,
+          754974,
+          15606216107213860490177207219360892805294501820114201440344173227521
+        ],
+        [
+          1,
+          37,
+          925177,
+          1074252831757151124892499116611828465725179803735167282344225984096443
+        ],
+        [
+          1,
+          38,
+          274923,
+          73802211749106016573766730295614261721423076298022940424333754114081041
+        ],
+        [
+          1,
+          39,
+          258621,
+          5073296773893967406782310444908595965665110783617926640316849162829651723
+        ],
+        [
+          1,
+          40,
+          57895,
+          348113507954856246959291614189982683439167521534602178921893533106574473601
+        ],
+        [
+          1,
+          41,
+          53515,
+          23900659638688984846360622042439699916005442659733692952120624085648582035323
+        ],
+        [
+          1,
+          42,
+          10615,
+          1638165775394839821555321365986483837035923172796278546246486064216700148818001
+        ],
+        [
+          1,
+          43,
+          6182,
+          112347505076502653866544915652306151447788194079047083281781905323663456445759243
+        ],
+        [
+          1,
+          44,
+          440,
+          7692574910962097952815003816327525841880272636271025348212982566134842806657754241
+        ],
+        [
+          1,
+          45,
+          99,
+          527030816217802719951874641491223244840678183209940856882538233810799140710178641083
+        ],
+        [
+          1,
+          46,
+          1,
+          36053060792577471433194640053630270454512084053320254550253747438318065066982981749521
+        ]
+      ],
+      "upper": 0.4866071137928638,
+      "words": 354816990
+    }
+  },
+  "hashes": {
+    "../hidden_phase/SHA256SUMS": "8f24d8cb01e0cf5a81bbe2e72995961b31c536137d652499f718f9e6cdb0812d",
+    "../hidden_phase/comparison.json": "f7bd75adaa53af34342b102e17d94803609ed68178f8fec3edc58058aabbe6c7",
+    "../hidden_phase/observations.jsonl": "671fa034895dd8b842e109979d684222ee4437aa0ecc040d4a9ce29091cf4e02",
+    "../hidden_phase/proofs.json": "1657f6c1ddd2660d357f9ba380269aeea734abec6465c4814e71296059cd2f47",
+    "PROTOCOL.md": "b2cf9fee89bf1422177e5e7455c6e14708dfb255dcf3c19f162f042526ae4d99",
+    "elapsed.py": "c242999d76674d10a6521307c09b14315c110fffcbb839a6128c415abc85dd66",
+    "location.py": "eee19f9d9a4f762eae9d33436bb4eec801635ae7973f8ead338e658c1807f5fa"
+  },
+  "panel": {
+    "chance": 0.38964226147065967,
+    "exact": "1204526044083797024049104475308135043315093042068641777591348658504992995687/3091363959180025033793221873603017937833479851349454878930459842431569376280",
+    "noiseless": "1693/3360",
+    "shapes": [
+      [
+        0,
+        10,
+        1,
+        15898265611533298809
+      ],
+      [
+        0,
+        14,
+        3,
+        432258462134039544638730489
+      ],
+      [
+        0,
+        15,
+        1,
+        30789766631605797681546931083
+      ],
+      [
+        0,
+        16,
+        3,
+        2191545738940976092087155840969
+      ],
+      [
+        0,
+        17,
+        2,
+        155041471270728229005434934405243
+      ],
+      [
+        0,
+        18,
+        2,
+        10965204749699620724606701743298809
+      ],
+      [
+        0,
+        19,
+        1,
+        771514007463756082399364822759005323
+      ],
+      [
+        0,
+        20,
+        21,
+        54283504522808500472573698078043683209
+      ],
+      [
+        0,
+        21,
+        4,
+        3802393301621853796206903563480119041723
+      ],
+      [
+        0,
+        22,
+        1,
+        266396135498609089716575510451160162178169
+      ],
+      [
+        0,
+        23,
+        6,
+        18591014933098530267998910727623422758930443
+      ],
+      [
+        0,
+        24,
+        7,
+        1297831036094798169609148959658971876279372489
+      ],
+      [
+        0,
+        25,
+        5,
+        90287644545658310688351904145579278516317193083
+      ],
+      [
+        0,
+        26,
+        11,
+        6283746281146893448946854425045069338837029499769
+      ],
+      [
+        0,
+        27,
+        5,
+        435972681285776817650322626257557040409064878136843
+      ],
+      [
+        0,
+        28,
+        8,
+        30262723865589007616472831714479152297458377136278409
+      ],
+      [
+        0,
+        29,
+        4,
+        2094765482520760058752614444489083822532967487344334523
+      ],
+      [
+        0,
+        30,
+        41,
+        145074203219797344167303309898072207950332917512420271609
+      ],
+      [
+        0,
+        31,
+        3,
+        10021466248765212683465355593513067126312128732992577744523
+      ],
+      [
+        0,
+        32,
+        5,
+        692648386101344752517658797801050073610351799426274495847369
+      ],
+      [
+        0,
+        33,
+        5,
+        47760851276488249544975671065422923124158736922662019532830843
+      ],
+      [
+        0,
+        34,
+        3,
+        3295189387356030650001852985878154610725649151338507571673578489
+      ],
+      [
+        0,
+        35,
+        2,
+        226853143783995292924151162093029556075066038943346865987131763083
+      ],
+      [
+        0,
+        36,
+        4,
+        15626568880898169283390161187317288432707755680659699511304490482569
+      ],
+      [
+        0,
+        38,
+        1,
+        73893575350174861134065194769745349447314877770411277049697284773062009
+      ],
+      [
+        0,
+        40,
+        8,
+        348523639160054268494535454909038021126147776486212233622926765066423864009
+      ],
+      [
+        1,
+        10,
+        2,
+        15830550841132984401
+      ],
+      [
+        1,
+        13,
+        1,
+        6023935132752114923258043
+      ],
+      [
+        1,
+        15,
+        1,
+        30789766631605797681546931083
+      ],
+      [
+        1,
+        19,
+        1,
+        771514007463756082399364822759005323
+      ],
+      [
+        1,
+        20,
+        5,
+        54160072807440079379630066889796524801
+      ],
+      [
+        1,
+        21,
+        2,
+        3802393301621853796206903563480119041723
+      ],
+      [
+        1,
+        23,
+        5,
+        18591014933098530267998910727623422758930443
+      ],
+      [
+        1,
+        24,
+        4,
+        1295343748686360234292328867234771754782656641
+      ],
+      [
+        1,
+        25,
+        8,
+        90287644545658310688351904145579278516317193083
+      ],
+      [
+        1,
+        26,
+        2,
+        6272580847976046466431269813269295163682563901521
+      ],
+      [
+        1,
+        27,
+        6,
+        435972681285776817650322626257557040409064878136843
+      ],
+      [
+        1,
+        28,
+        1,
+        30212602236091771386287059535659017507455947121939841
+      ],
+      [
+        1,
+        29,
+        8,
+        2094765482520760058752614444489083822532967487344334523
+      ],
+      [
+        1,
+        30,
+        21,
+        144849207224992276537261493606772036910303198661927421201
+      ],
+      [
+        1,
+        31,
+        3,
+        10021466248765212683465355593513067126312128732992577744523
+      ],
+      [
+        1,
+        32,
+        3,
+        691638379080674490483112132418398903317616600649332982182401
+      ],
+      [
+        1,
+        34,
+        1,
+        3290655465840253605692877603759353717325315161932786035341487441
+      ],
+      [
+        1,
+        35,
+        2,
+        226853143783995292924151162093029556075066038943346865987131763083
+      ],
+      [
+        1,
+        36,
+        1,
+        15606216107213860490177207219360892805294501820114201440344173227521
+      ],
+      [
+        1,
+        37,
+        1,
+        1074252831757151124892499116611828465725179803735167282344225984096443
+      ],
+      [
+        1,
+        39,
+        2,
+        5073296773893967406782310444908595965665110783617926640316849162829651723
+      ],
+      [
+        1,
+        40,
+        3,
+        348113507954856246959291614189982683439167521534602178921893533106574473601
+      ]
+    ],
+    "upper": 0.5038690476190476,
+    "words": 240
+  }
+}
