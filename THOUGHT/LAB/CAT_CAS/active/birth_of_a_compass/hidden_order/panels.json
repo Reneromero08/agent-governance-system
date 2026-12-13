@@ -1,0 +1,48 @@
+{
+  "charts": 8,
+  "hashes": {
+    "../active_cadence/SHA256SUMS": "160d4d0058934dfc4500a00c0675480d071ccf0a5f97858924d7252e7defcb6d",
+    "../active_cadence/ghost.json": "c38dff7d90cea9f9b9b99d299706908228ad9965ecee4c811cadbb7fa357f535",
+    "../active_cadence/proofs.json": "0090eb0ebaacc4045aa0808dd44d99fb92616737f5902baa05b15b0b1e5f49aa",
+    "../active_cadence/rule.json": "73df2777216413e56048cadb228804ebda58e0015dca948259ce3dfbb72f1da9",
+    "PROTOCOL.md": "95c71f84ffb49919df4c78bd095367b03520bb0f021b4e7870be17ae07aaee62",
+    "anonymous_fit.py": "80c035c3990abded484f1e66d1fae727a4b4e0f7d0276abe8f5f57fe38cd8483",
+    "moments.jsonl": "cd25284f6032ff64e65c86621831034b231a3483def4e3ead4c843cc4ebfe62b",
+    "order_source.py": "063826dfbc74d8b5688917fe3ff306a68dce9062f1139ca1fb9555942ef4fb9d",
+    "private_panel.py": "3a3b13616f2ce1c806367c199ce50f17103f1e3ca305b06421c810b61f0a821e"
+  },
+  "numpy": "2.3.5",
+  "restored_bytes": 209715200,
+  "rows": 8388608,
+  "sensor_draws": 1476395008,
+  "settings": [
+    [
+      8,
+      2,
+      30
+    ],
+    [
+      6,
+      2,
+      30
+    ],
+    [
+      8,
+      30,
+      2
+    ],
+    [
+      8,
+      6,
+      24
+    ]
+  ],
+  "sizes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    131072
+  ],
+  "ticket_draws": 201326592
+}

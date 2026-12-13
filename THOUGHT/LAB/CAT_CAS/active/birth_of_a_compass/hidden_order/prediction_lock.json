@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "panels.json": "65b232b867c0c017792125b00b439da05d098780adc45d88bd71ae6386a1163e",
+    "predictions.jsonl": "87006566a0d74548a9227694988b79bc43a2782d022b607b6e9e8feee5421f38",
+    "predictions.py": "88d611519ca7db16fce4c4694bef348e15d8c0c2aee732fe9260d50f8a17611c"
+  },
+  "predictions": 11,
+  "source_for_transfer": 3,
+  "trained_on": [
+    3,
+    2
+  ]
+}
