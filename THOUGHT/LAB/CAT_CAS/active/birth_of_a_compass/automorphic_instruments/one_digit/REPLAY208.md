@@ -16,18 +16,25 @@ Scratch for temporary files and caches. Set `PARI_GP` and
 3.11.2 with Agg, PARI/GP 2.17.3 and Lean 4.35.0. The figure
 check compares PNG bytes and can depend on font rendering.
 
-Run the two blocks in the same Bash session. Use a single
-sequence and one shared CPU set. On this host the example
-limits these processes and their children to four logical CPUs
-at low priority. Adjust the CPU numbers to an allowed small
-set on other hosts. No GPU is required.
+Run the two blocks in the same Bash session, one job at a time.
+The [CPU launcher](../compass_cpu.sh) puts every invocation
+and its children on the same four logical CPUs (8 through 11
+on this workstation), at reduced priority with one thread per
+numerical library. This keeps overlapping processes within a
+shared CPU budget. It makes no persistent changes. On other
+hosts choose an available group of at most four CPUs.
+
+Set `TMPDIR` to a writable managed Scratch payload before
+launching. The launcher checks the disk and cache directories
+and refuses to start Python if this session lacks write
+access. The launcher applies to jobs started through it.
+Other processes keep their own settings.
 
 ```bash
 set -e -o pipefail
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-export MPLCONFIGDIR="$XDG_CACHE_HOME/matplotlib"
+compass_cpu="$(realpath ../compass_cpu.sh)"
 run_compass208() {
-    taskset -c 8-11 nice -n 14 python3 -B "$@"
+    bash "$compass_cpu" "$@"
 }
 run_compass208 reference208.py panel --workers 3 --check
 run_compass208 reader208.py search --workers 3 --check

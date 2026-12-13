@@ -14,6 +14,12 @@ CORE_TARGET: Q34 state identification across automorphic representations
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: numerical comparison on a finite set of published odd Maass forms
 
+For numerical work on this shared machine, use the
+[Compass CPU launcher](compass_cpu.sh) with a writable managed
+Scratch payload. It keeps jobs on the same four logical CPUs
+at low priority. The [208–210 replay](one_digit/REPLAY208.md)
+shows the invocation and the separate verification steps.
+
 ## Later experiments on missing prime weights
 
 In the [170 to 178 experiment](spectral_170_178/README.md), ten
