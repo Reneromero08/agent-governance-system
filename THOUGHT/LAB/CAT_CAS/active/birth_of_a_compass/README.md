@@ -384,6 +384,14 @@ to four. On 36 new panels a supplied change of coordinates raised
 held-out separation from 252 to 976 of 1,008 pairs. Exact elimination
 reached all 984 attainable distinctions at lower acquisition cost.
 
+[Learning to change coordinates](self_expanding_compass/learned_coordinates/README.md)
+keeps the instrument reader fixed. A second EIGEN_BUDDY model learns
+which coordinates to combine. A switch learns when to call it. On 36
+new mixed panels the system recovered 888 of 980 attainable distinctions,
+up from 172 in a fixed frame. A hand alarm matched the learned switch
+with fewer calls. Lean checks that the allowed edits preserve every
+interference cancellation.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass
