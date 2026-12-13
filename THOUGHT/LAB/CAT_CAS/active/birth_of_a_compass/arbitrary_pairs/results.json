@@ -1,0 +1,148 @@
+{
+  "chart_sha": "cc8f737ed4af4565977437168a9b6de0f067322abc36bf13e8864f2a97dc65d3",
+  "charts": 72,
+  "panels": {
+    "7": {
+      "decisions": 3191,
+      "graphs": 493,
+      "history_shapes": 850,
+      "layouts": 1935,
+      "pairs": {
+        "frequency_if_head_checked": 2,
+        "frequency_if_head_unchecked": 8
+      },
+      "price": 6,
+      "replays": [
+        {
+          "labels": [
+            0,
+            3,
+            5,
+            2,
+            1,
+            6,
+            4
+          ],
+          "questions": 6,
+          "strings": 64
+        },
+        {
+          "labels": [
+            0,
+            3,
+            4,
+            2,
+            6,
+            5,
+            1
+          ],
+          "questions": 6,
+          "strings": 64
+        }
+      ],
+      "triple": {
+        "graph": [
+          6,
+          97,
+          97,
+          96,
+          96,
+          30,
+          30
+        ],
+        "lost": 504,
+        "witnesses": {
+          "015": 126,
+          "016": 126,
+          "025": 126,
+          "026": 126,
+          "051": 126,
+          "052": 126,
+          "061": 126,
+          "062": 126
+        }
+      }
+    },
+    "11": {
+      "decisions": 949531,
+      "graphs": 81491,
+      "history_shapes": 107288,
+      "layouts": 170205,
+      "pairs": {
+        "frequency_if_head_checked": 2,
+        "frequency_if_head_unchecked": 8
+      },
+      "price": 10,
+      "replays": [
+        {
+          "labels": [
+            0,
+            1,
+            5,
+            7,
+            8,
+            10,
+            2,
+            3,
+            9,
+            6,
+            4
+          ],
+          "questions": 10,
+          "strings": 1024
+        },
+        {
+          "labels": [
+            0,
+            2,
+            7,
+            10,
+            1,
+            6,
+            5,
+            4,
+            9,
+            3,
+            8
+          ],
+          "questions": 10,
+          "strings": 1024
+        }
+      ],
+      "triple": {}
+    }
+  },
+  "programs": "8b8742fde6468f14c7fa7fb0fd5d204e23b3147480e3c839fdd48485da013d7a",
+  "registration": {
+    "bytes": 1488,
+    "changed": 189,
+    "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+    "loans": 93
+  },
+  "replay": {
+    "assignments": 65486848,
+    "fault_paths": 65486848,
+    "honest": 270336,
+    "programs": 2176
+  },
+  "sources": {
+    "../calibration_stock/replay_stock.py": "518e95d3384b3938edec8eb0e1e6a0901c2a49cd72f0b144820fd6a066cdd620",
+    "../collective_obstruction/octets.py": "b294a40393fb7a667f179679228ed056ebee4be700bac6eb8c42cacbfaa0f72f",
+    "../probing_cycles/proof.json": "07e32ba3f32236eb3118db4f38c26000d9670397e742edc610c988556378d137",
+    "../probing_cycles/question_plan.py": "abcb5b77f9b993f0e629c1c7353bee9cb5362dd85a9ccbebbff96f7d0b434562",
+    "../probing_cycles/repair_deploy.py": "059163a0d4df97af41accc274011d863a09441d7a364eb9c7e78d48114868c96",
+    "../probing_cycles/results.json": "d321e8316f416f86ce446b8857c64bb180009393c8eca64b292ee1dbf012fec0",
+    "../probing_cycles/unrestricted.json": "1fb6d7935bc0fe1ebca27993e42c597ca2f870b7760cb9bf3841148b38a3748a",
+    "../task_equivalence/apparatus_tasks.py": "3d2e985b3d2c2264ae8d210d07eafb70cb28a1774167b35658db3b4bc2155353",
+    "census.json": "e0a999c798adc882a05f0540b6afcc26b824cd73b6e1a4a253f0bc9123a02361",
+    "experiment.py": "d699c4eebffd3128bb7f801cf993c1ad7c32e107a383773e7cd84ee597f08f50",
+    "witnesses.py": "79b09d61385e7121573abd79c0b4ee472da7c5b89a53dc445e5ddd72e5f5c1ca"
+  },
+  "tape": {
+    "bytes": 9596832,
+    "changed": 2542867,
+    "ledger": "e1444b7c45821ee30432a1d00f95c9d8a611719face485c8b68532e3bf564501",
+    "loans": 4428
+  },
+  "worst_zero": 64
+}

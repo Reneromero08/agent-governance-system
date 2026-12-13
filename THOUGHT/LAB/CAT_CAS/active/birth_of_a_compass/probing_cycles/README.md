@@ -113,8 +113,9 @@ At five vertices we also allowed exact frequency readings on any
 pair of the 32 families. The minimum price stays the same for all
 **59,049** labeled graphs in this class. Even the hardest 24 still
 need three readings. This [extra check](unrestricted.json) goes
-beyond the original protocol. At larger sizes, the unrestricted
-calibration optimum is open.
+beyond the original protocol. The [arbitrary-pair study](../arbitrary_pairs/README.md)
+also settles the two larger square patterns. Exact comparisons on
+any pair still require six and ten questions in the worst case.
 
 ## Reproduce
 

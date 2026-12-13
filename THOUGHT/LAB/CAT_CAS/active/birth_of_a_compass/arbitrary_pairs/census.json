@@ -1,0 +1,215 @@
+{
+  "panels": {
+    "11": {
+      "digest": "a8886a14340690ae3869b4fb29371899c13869b140619e22ee7805d5f53a35f7",
+      "levels": [
+        {
+          "acyclic_labelings": 0,
+          "answers": 9,
+          "decisions": 3,
+          "degree_checks": 0,
+          "depth": 0,
+          "fallbacks": 0,
+          "graphs": 1,
+          "layout_witnesses": 55,
+          "marked_graphs": 55,
+          "states": 1
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 51,
+          "decisions": 17,
+          "degree_checks": 0,
+          "depth": 1,
+          "fallbacks": 0,
+          "graphs": 2,
+          "layout_witnesses": 109,
+          "marked_graphs": 246,
+          "states": 3
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 306,
+          "decisions": 104,
+          "degree_checks": 0,
+          "depth": 2,
+          "fallbacks": 0,
+          "graphs": 4,
+          "layout_witnesses": 215,
+          "marked_graphs": 942,
+          "states": 12
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 1584,
+          "decisions": 541,
+          "degree_checks": 0,
+          "depth": 3,
+          "fallbacks": 0,
+          "graphs": 10,
+          "layout_witnesses": 527,
+          "marked_graphs": 3556,
+          "states": 48
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 7439,
+          "decisions": 2549,
+          "degree_checks": 10418,
+          "depth": 4,
+          "fallbacks": 0,
+          "graphs": 27,
+          "layout_witnesses": 1399,
+          "marked_graphs": 10418,
+          "states": 175
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 32545,
+          "decisions": 11176,
+          "degree_checks": 19392,
+          "depth": 5,
+          "fallbacks": 0,
+          "graphs": 66,
+          "layout_witnesses": 3354,
+          "marked_graphs": 19392,
+          "states": 616
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 135129,
+          "decisions": 46456,
+          "degree_checks": 25131,
+          "depth": 6,
+          "fallbacks": 0,
+          "graphs": 164,
+          "layout_witnesses": 8176,
+          "marked_graphs": 25131,
+          "states": 2120
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 536067,
+          "decisions": 184422,
+          "degree_checks": 18833,
+          "depth": 7,
+          "fallbacks": 0,
+          "graphs": 391,
+          "layout_witnesses": 19106,
+          "marked_graphs": 18833,
+          "states": 7077
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 2046324,
+          "decisions": 704263,
+          "degree_checks": 908,
+          "depth": 8,
+          "fallbacks": 8,
+          "graphs": 908,
+          "layout_witnesses": 43418,
+          "marked_graphs": 908,
+          "states": 23145
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 0,
+          "decisions": 0,
+          "degree_checks": 2000,
+          "depth": 9,
+          "fallbacks": 0,
+          "graphs": 2010,
+          "layout_witnesses": 93846,
+          "marked_graphs": 2010,
+          "states": 74091
+        }
+      ],
+      "placements": "3c606224dcaae149d4537598e0667bb4b1509fe5938d4aeffdd2ae1bb0f7cc6d"
+    },
+    "7": {
+      "digest": "cc69f071e33a8df64ae6f41058ba3f4169be879dd63785c4010a72be871bdfd7",
+      "levels": [
+        {
+          "acyclic_labelings": 0,
+          "answers": 6,
+          "decisions": 3,
+          "degree_checks": 0,
+          "depth": 0,
+          "fallbacks": 0,
+          "graphs": 1,
+          "layout_witnesses": 21,
+          "marked_graphs": 21,
+          "states": 1
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 34,
+          "decisions": 17,
+          "degree_checks": 0,
+          "depth": 1,
+          "fallbacks": 0,
+          "graphs": 2,
+          "layout_witnesses": 41,
+          "marked_graphs": 60,
+          "states": 3
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 202,
+          "decisions": 104,
+          "degree_checks": 125,
+          "depth": 2,
+          "fallbacks": 0,
+          "graphs": 4,
+          "layout_witnesses": 79,
+          "marked_graphs": 125,
+          "states": 12
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 1041,
+          "decisions": 540,
+          "degree_checks": 185,
+          "depth": 3,
+          "fallbacks": 2,
+          "graphs": 10,
+          "layout_witnesses": 187,
+          "marked_graphs": 185,
+          "states": 48
+        },
+        {
+          "acyclic_labelings": 0,
+          "answers": 4846,
+          "decisions": 2527,
+          "degree_checks": 25,
+          "depth": 4,
+          "fallbacks": 10,
+          "graphs": 29,
+          "layout_witnesses": 501,
+          "marked_graphs": 29,
+          "states": 174
+        },
+        {
+          "acyclic_labelings": 504,
+          "answers": 0,
+          "decisions": 0,
+          "degree_checks": 46,
+          "depth": 5,
+          "fallbacks": 0,
+          "graphs": 73,
+          "layout_witnesses": 1106,
+          "marked_graphs": 73,
+          "states": 612
+        }
+      ],
+      "placements": "34ec01485e2d55991ecf121aa5969a6a7e794199edd261bdc850dac518adeb0b"
+    }
+  },
+  "sources": {
+    "PROTOCOL.md": "09a106cefb61ae559f3337244c3cb15da8dfdf05e3ca42266d4c586332dc31de",
+    "census.py": "9ec4304df605767564fe928b5dbb757f4963d94976ad47aa6dae54133b7ad15c",
+    "cycles.py": "fdb37865631159ef781a33729cde8e2335ec73b4044dfca2b864d16af27c6dd5",
+    "individuals.py": "fcecdbd6fe868e9372f4b5f17732185eeea46e655cf4a672ff548d6570fbdc42",
+    "layouts.py": "8c133db2730d39cabbb7e1933917dbfd3a884f2cf45289894b97db6afd2e082f"
+  }
+}
