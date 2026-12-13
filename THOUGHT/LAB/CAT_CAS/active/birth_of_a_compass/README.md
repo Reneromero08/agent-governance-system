@@ -263,6 +263,13 @@ codebook used up to three bytes to reproduce 30,882 exact three-draw
 probabilities. In this game, predicting each reading and its immediate
 repeat determines the full belief over worlds.
 
+[Noisy calibration](noisy_calibration/README.md) keeps all
+translations consistent with at most one false reply. Two replies
+to the same query each leave 16 maps. One settles the move and the
+other settles the forecast of the offered symbol. In 128 of 173
+initially disputed trials the reader chose correctly before it
+learned the full translation.
+
 FRAME: calibration
 CARRIER: catalytic_tape
 MOONSHOT_BRANCH: birth_of_a_compass

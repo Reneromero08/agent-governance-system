@@ -1,0 +1,54 @@
+{
+  "aggregate_rows": [
+    "0, 0, 0, true, true, 4",
+    "0, 0, 1, false, false, 12",
+    "0, 0, 1, false, true, 4",
+    "0, 0, 1, true, false, 4",
+    "1, 0, 1, false, true, 8",
+    "1, 3, 1, false, false, 4",
+    "3, 3, 1, false, false, 8",
+    "3, 3, 1, true, false, 8"
+  ],
+  "auditor": "0e63fe965e4abd0bdd2eaa063f90732de15a5c107289f061504821bad3bd2860",
+  "dependencies": {
+    "cardLaw": [
+      "propext",
+      "Quot.sound"
+    ],
+    "census": [],
+    "different": [],
+    "fork": [],
+    "invariant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "passive": [
+      "propext"
+    ],
+    "refuse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "repeated": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "strict": [],
+    "twoBad": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "generation": "FormalGen kernel verification and direct Lean",
+  "hashes": {
+    "Calibration.lean": "5b02a194c4ea623ba51284fdf19df75d50ff15b58365c68420240b82df7097cf",
+    "proof_calibration.py": "7268d02ceaa57f458be78f1dba4da0fab3f5d86edda9f51512802fde2ef1f54b",
+    "separation.json": "a3aa1e31cd24827b98d2d039c07dd79e47a4a0a014d376ee787557f1d97c1690"
+  },
+  "lock": "961527982764ccfe3f809c7587dc97b2944ad0cdebd9d1341b408808800020e9",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
