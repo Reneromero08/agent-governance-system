@@ -9,6 +9,9 @@ import sys
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _lib.observability import choose_probe, decision_overlap as score
+
 HOME = Path(__file__).resolve().parents[1] / "CAT_CAS/active/birth_of_a_compass"
 PINS = {
     "noisy_calibration": "ce088a9c771ccfef1e15834472ab780b8a7d5544ae55e664346ee2af472d573c",
@@ -43,26 +46,10 @@ def frozen():
         sys.path[:] = saved
 
 
-def score(live, buyers, tests):
-    """Collisions of predicted neighbor sets for opposite actions, then for all pairs."""
-    yes, no = live & buyers, live & ~buyers
-    different = total = 0
-    for mask in tests:
-        b, w = (yes & mask).bit_count(), (no & mask).bit_count()
-        different += b*w
-        total += (b+w)**2
-    return different, total
-
-
 def choose(arm, pair, live, buyers, groups):
     if arm == "first":
         return pair[0]
-
-    def cost(u):
-        cross, total = score(live, buyers, groups[u])
-        return (cross, total) if arm == "action" else (total,)
-
-    return min(pair, key=cost)
+    return choose_probe(pair, live, buyers, groups, by_action=arm == "action")
 
 
 def oracle(charts, votes, observe, arm):

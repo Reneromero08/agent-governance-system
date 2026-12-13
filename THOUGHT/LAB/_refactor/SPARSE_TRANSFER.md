@@ -8,6 +8,10 @@ sparser alphabet gives a useful counterexample. Two additional statistics
 separate all 230 sparse shapes. Under noise the improvement concentrated
 on the ambiguous shapes, and the extra detail sometimes hurt.
 
+**13 December follow-up** · [One fourth moment](OBSERVABILITY.md) now
+replaces the two triple energies for the sparse alphabet. The replay checks
+all original IDs, forecasts and scores. The full ternary census is unchanged.
+
 ## Why this test
 
 The CAT_CAS vault's *Complex Toolset* points to [Q51 phase recovery](../_lib/qgt_lib/python/qgt_phase.py#L195).

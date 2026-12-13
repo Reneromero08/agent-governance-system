@@ -1,0 +1,173 @@
+{
+  "dense": {
+    "chosen": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "first_pair_tie": null,
+    "last_ambiguity": {
+      "accuracy": [
+        "2/7",
+        "0"
+      ],
+      "denominator": 7,
+      "packet": 1,
+      "signed_counts": {
+        "0": -1,
+        "1": 2,
+        "11": 1,
+        "12": -1,
+        "13": 1,
+        "15": -1,
+        "17": -1,
+        "28": 1,
+        "3": -1,
+        "46": 1,
+        "5": 1,
+        "58": -1,
+        "7": -1
+      }
+    },
+    "minimum_columns": 4,
+    "profile": [
+      {
+        "known_rates": 0,
+        "order": 0,
+        "pure": 1,
+        "rank": 1
+      },
+      {
+        "known_rates": 0,
+        "order": 2,
+        "pure": 71,
+        "rank": 5
+      },
+      {
+        "known_rates": 0,
+        "order": 4,
+        "pure": 71,
+        "rank": 31
+      },
+      {
+        "known_rates": 71,
+        "order": 6,
+        "pure": 71,
+        "rank": 71
+      }
+    ],
+    "shapes": 71,
+    "words": 2772,
+    "wrong_claim_range": [
+      16,
+      832
+    ]
+  },
+  "next_edge": [
+    "5/36",
+    "3/20"
+  ],
+  "sensor_ranks": [
+    12,
+    12
+  ],
+  "sparse": {
+    "chosen": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D"
+    ],
+    "first_pair_tie": [
+      23,
+      45
+    ],
+    "last_ambiguity": {
+      "accuracy": [
+        "1/6",
+        "0"
+      ],
+      "denominator": 48,
+      "packet": 58,
+      "signed_counts": {
+        "0": -1,
+        "10": -2,
+        "113": 2,
+        "12": 4,
+        "13": 2,
+        "15": -4,
+        "17": -2,
+        "2": 2,
+        "201": 1,
+        "34": 4,
+        "37": 2,
+        "4": 4,
+        "42": -4,
+        "47": -2,
+        "48": 6,
+        "52": -1,
+        "54": 2,
+        "55": -6,
+        "56": -3,
+        "58": 8,
+        "59": 2,
+        "6": -2,
+        "60": 2,
+        "61": -5,
+        "62": -2,
+        "64": -2,
+        "67": 1,
+        "7": -4,
+        "74": -2,
+        "85": -2,
+        "9": 2,
+        "91": 2,
+        "92": 1,
+        "94": 1,
+        "97": -2,
+        "99": -2
+      }
+    },
+    "minimum_columns": 5,
+    "profile": [
+      {
+        "known_rates": 0,
+        "order": 0,
+        "pure": 1,
+        "rank": 1
+      },
+      {
+        "known_rates": 0,
+        "order": 2,
+        "pure": 220,
+        "rank": 5
+      },
+      {
+        "known_rates": 0,
+        "order": 4,
+        "pure": 230,
+        "rank": 35
+      },
+      {
+        "known_rates": 0,
+        "order": 6,
+        "pure": 230,
+        "rank": 135
+      },
+      {
+        "known_rates": 230,
+        "order": 8,
+        "pure": 230,
+        "rank": 230
+      }
+    ],
+    "shapes": 230,
+    "words": 9240,
+    "wrong_claim_range": [
+      1,
+      272
+    ]
+  }
+}

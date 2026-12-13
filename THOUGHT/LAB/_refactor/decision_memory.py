@@ -1,12 +1,18 @@
 """Backward minimization of unspent handoffs, retaining support for certification."""
 from collections import Counter
 from dataclasses import dataclass
+from fractions import Fraction
 from functools import cache
 from hashlib import sha256
 import json
 from math import comb
+from pathlib import Path
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _lib.observability import conflict
 
 if __package__:
     from .draw_ten import WITH, WORLDS, certified, events
@@ -172,12 +178,20 @@ def check_examples(t, pages):
             if t < 10:
                 require(all((p[3] >> h[t]) & 1 == 0 for p, h in zip((a, b), LATE)), "Late prefix")
             else:
-                require(a[:2] == b[:2] and a[2] != b[2] and a[3] == b[3], "Bad late merge")
-    if t == 10:
-        # A generator needs the next edge distribution even when the policy agrees.
-        for history, (num, den) in zip(LATE, ((5, 36), (3, 20))):
-            weights = ARITY[:, history].prod(axis=1, dtype=np.int64)
-            require((weights @ ARITY[:, 0])*den == 12*weights.sum()*num, "Forecast witness")
+                require(a[2] != b[2] and a[3] == b[3], "Bad late merge")
+                require(conflict((a[:2], b[:2]), next_edge_probabilities()) == (0, 1),
+                        "Missing forecast witness")
+
+
+@cache
+def next_edge_probabilities():
+    """Exact probability of edge zero for the two decision-equivalent histories."""
+    result = []
+    for history in LATE:
+        weights = ARITY[:, history].prod(axis=1, dtype=np.int64)
+        result.append(Fraction(int(weights @ ARITY[:, 0]), 12*int(weights.sum())))
+    require(result == [Fraction(5, 36), Fraction(3, 20)], "Forecast witness")
+    return tuple(result)
 
 
 def solve(horizon=HORIZON, verbose=False):

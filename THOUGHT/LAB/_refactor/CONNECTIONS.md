@@ -10,6 +10,10 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[What can a reader learn?](OBSERVABILITY.md) connects memory, probe selection
+and sender accuracy. A single fourth moment preserves all 230 sparse packet
+IDs. Run `../../.venv-linux/bin/python -IB _refactor/observability_study.py --check`.
+
 [Sparse messages](SPARSE_TRANSFER.md) compares 220 pairwise classes with
 230 classes using two additional triple correlations at the same eight-bit
 price. The [shared statistics](../_lib/clock_signatures.py) and

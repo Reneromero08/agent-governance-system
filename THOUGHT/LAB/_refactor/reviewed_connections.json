@@ -5,7 +5,8 @@
       "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/02_wormhole/2_subspace_overlap.py": "d8cae9923f968e43296441e071f93a121e922820cee192437225f47f4490ddde"
     },
     "receipt": {
-      "THOUGHT/LAB/_refactor/connection_checks.py": "86185cd2cc74da0c05842096f0b5a6babc6c0154df8f1794f8088e76c420b9dc"
+      "THOUGHT/LAB/_refactor/connection_checks.py": "45bcfce0b9bc4700e0f8c33d970eb5627dc068e13b91ae3f02e93326fd9eb825",
+      "THOUGHT/LAB/_lib/invariants.py": "58510ad0f91d5506a59a51527170f9d3217ab91c92b94bf8bd478cc8e9c979d1"
     }
   },
   {
@@ -14,7 +15,8 @@
       "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py": "34ad66cec1664b819654f0aad98dae1cf0aac14f7989f904082f275f948adc76"
     },
     "receipt": {
-      "THOUGHT/LAB/_refactor/connection_checks.py": "86185cd2cc74da0c05842096f0b5a6babc6c0154df8f1794f8088e76c420b9dc"
+      "THOUGHT/LAB/_refactor/connection_checks.py": "45bcfce0b9bc4700e0f8c33d970eb5627dc068e13b91ae3f02e93326fd9eb825",
+      "THOUGHT/LAB/_lib/invariants.py": "58510ad0f91d5506a59a51527170f9d3217ab91c92b94bf8bd478cc8e9c979d1"
     }
   },
   {

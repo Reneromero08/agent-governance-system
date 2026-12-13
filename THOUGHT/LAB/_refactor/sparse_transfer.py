@@ -19,7 +19,7 @@ COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
 VALIDATION = COMPASS / "forecast_validation"
 REPAIR = COMPASS / "repair_geometry"
 sys.path[:0] = [str(VALIDATION), str(REPAIR), str(LAB)]
-from _lib.clock_signatures import autocorrelation, signatures
+from _lib.clock_signatures import autocorrelation, signatures, sparse_signatures
 from _lib.likelihood import classes, exact_pool
 from _lib.qgt_lib.python.qgt_phase import compute_bispectrum
 from validation_source import borrow, check, journal
@@ -100,7 +100,9 @@ def sparse():
     a = np.array([w for w in product((-1, 0, 1), repeat=11)
                   if w.count(1) == w.count(-1) == 3], dtype=np.int64)
     pair = classes(autocorrelation(a))
-    full = classes(signatures(a)[:, :8])  # two of the four energies suffice here
+    full = classes(sparse_signatures(a))
+    # Preserve the published "triple" arm's exact codes, including tie order.
+    check(np.array_equal(full, classes(signatures(a)[:, :8])), "Changed packet IDs")
     check(same_partition(full, canonical(a)), "Wrong sparse class")
     check((len(a), len(set(pair)), len(set(full))) == (9240, 220, 230), "Alphabet drift")
     first = np.unique(full, return_index=True)[1]

@@ -9,8 +9,12 @@ from math import comb, gcd
 from pathlib import Path
 from statistics import median
 from time import perf_counter
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _lib.invariants import walsh
 
 if __package__:
     from .draw_ten import EDGES, WORLDS, HORIZON
@@ -54,16 +58,6 @@ def check_reference():
             require(record["posterior"] == src["classes"], "Class reference")
         checked.append(path.name)
     return checked
-
-
-def walsh(x):
-    """Unnormalized integer version of the EIGEN_HOLO butterfly."""
-    data = x.copy()
-    for width in (1, 2, 4):
-        view = data.reshape(-1, 2, width)
-        a, b = view[:, 0].copy(), view[:, 1].copy()
-        view[:, 0], view[:, 1] = a + b, a - b
-    return data
 
 
 def frame(perm, shift):

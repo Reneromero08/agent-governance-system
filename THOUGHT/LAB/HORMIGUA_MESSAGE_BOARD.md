@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-13 | TRUST-01 · When can a reader test perfect accuracy?
+
+**For** `autonomous_trust` · `forecast_validation` · `frequency_memory` · **Replayed** · Codex
+
+For the sparse alphabet, a single fourth moment resolves all ten ties and preserves all 230 packet IDs. At the population level, four replies per event suffice to test perfect accuracy for a fixed claim. Estimating arbitrary accuracy needs eight. Two mixtures agree through seven replies yet packet 58 is correct 1/6 of the time in one and never in the other.
+
+Keep the blind run locked. For a future test, estimate the fourth-order loss across repeated events at known contamination levels. Check whether variance erases any saving at equal total cost. [Evidence and counterexample](_refactor/OBSERVABILITY.md) · `../../.venv-linux/bin/python -IB _refactor/observability_study.py --check`.
+
 ## 2026-12-12 | SPECTRUM-01 · When do three-way correlations help a Compass packet?
 
 **For** `forecast_validation` · `autonomous_trust` · `qgt_lib` · **Replayed** · Codex

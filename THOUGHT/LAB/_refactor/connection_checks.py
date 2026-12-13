@@ -7,8 +7,12 @@ import json
 from math import gcd
 from pathlib import Path
 from random import Random
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from _lib.invariants import anonymous_scores, walsh
 
 if __package__:
     from .connections import COMPASS
@@ -84,15 +88,6 @@ def pair_screen(table):
     winners = {pair for pair, value in scores.items() if value == top}
     before = sorted(pair for pair, value in pr.items() if value < min(pr[p] for p in winners))
     return scores, winners, before
-
-
-def anonymous_scores(letters):
-    """Only equality of symbols within a family is visible here."""
-    groups = letters[:, :, None] == letters[:, None, :]
-    # P[x,y] = 1 / class size for matching letters, otherwise zero.
-    # The inner product of two projectors is the sum of squared principal cosines.
-    projectors = (groups / groups.sum(axis=2, keepdims=True)).reshape(len(letters), -1)
-    return (projectors @ projectors.T)[np.triu_indices(len(letters), 1)]
 
 
 def relabel_control(levels):
@@ -217,21 +212,6 @@ def fault():
                 rank16_energy=float(sum(s[:16]**2) / sum(s**2)),
                 rank16_errors=int(np.count_nonzero(approx != actual)),
                 rank16_unsafe=policy_check(record["policy"], approx)["unsafe"])
-
-
-def walsh(values):
-    """Unnormalized, exact integer Walsh transform along the final axis."""
-    out = np.array(values, dtype=np.int64, copy=True, order="C")
-    n = out.shape[-1]
-    if not n or n & (n - 1):
-        raise ValueError("Expected a power of two")
-    width = 1
-    while width < n:
-        blocks = out.reshape(-1, 2, width)
-        a, b = blocks[:, 0].copy(), blocks[:, 1].copy()
-        blocks[:, 0], blocks[:, 1] = a + b, a - b
-        width *= 2
-    return out
 
 
 def joint_counts(words):
