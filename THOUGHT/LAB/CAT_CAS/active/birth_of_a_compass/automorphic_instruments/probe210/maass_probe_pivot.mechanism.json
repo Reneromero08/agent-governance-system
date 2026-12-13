@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "maass_probe_pivot",
+  "title": "Compute the optimal perturbation to a game with a saddle",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/ProbeGame.lean",
+  "entry_object": "contrast",
+  "exit_object": "saddle",
+  "objects": [
+    {
+      "object_id": "contrast",
+      "description": "Sum and nonnegative gap between the two orders of decision.",
+      "fields": [
+        {
+          "name": "total",
+          "label": "maass_probe_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 2000000
+        },
+        {
+          "name": "gap",
+          "label": "maass_probe_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 2000000
+        }
+      ],
+      "witness": {
+        "total": "5/2",
+        "gap": 2
+      }
+    },
+    {
+      "object_id": "saddle",
+      "description": "Flattening pivot and smallest uniform score displacement admitting a saddle.",
+      "fields": [
+        {
+          "name": "pivotValue",
+          "label": "maass_probe_pivotValue",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 1000000
+        },
+        {
+          "name": "radius",
+          "label": "maass_probe_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 1000000
+        }
+      ],
+      "witness": {
+        "pivotValue": "5/4",
+        "radius": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_probe_pivot",
+      "src": "contrast",
+      "dst": "saddle",
+      "law_expr": "pivotValue = total / 2; radius = gap / 2",
+      "provenance": "derived",
+      "domain_proof_id": "ProbeGame.pivot",
+      "assumptions": [
+        "The inputs come from the span of two attained values for a table under entrywise uniform distance."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

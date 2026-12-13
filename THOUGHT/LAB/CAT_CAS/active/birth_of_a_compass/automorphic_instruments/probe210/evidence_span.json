@@ -1,0 +1,161 @@
+{
+  "excluded_from_credit": [
+    17
+  ],
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "6201464ba0254ad855e81bd0d677a70e2793b38172aa42839ee6505e640a2bc4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "maass_probe_span.mechanism.json",
+    "mechanism_id": "maass_probe_span",
+    "mechanism_receipt_hash": "c3a1cbc72500668a6892b5fe2bfd94f75d59d6e7446022072c2a7706ae15e312",
+    "numerical_results": [
+      {
+        "actual": 32.0,
+        "description": "Exact tables",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tables"
+      },
+      {
+        "actual": 4096.0,
+        "description": "Exact inequalities",
+        "error": null,
+        "passed": true,
+        "predicted": 4096.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "inequalities"
+      }
+    ],
+    "record_sha256": "8322f0a47cc1dea97a4d3062c25341f5a62bd15d56c7650ed547095cdef1127f",
+    "upstream_receipt_hash": ""
+  },
+  "kernel": {
+    "arithmetic": {
+      "axioms": [],
+      "exact_source": "dbdff544f6ca6062ce38025d2a91138b2661a097f10bd384eb61c6c1b50d4ef3",
+      "lock": "8ac349cd01980025f3fb5110dc515bb0ac7f71642a34984b843a1040c1f77f93",
+      "sha256": "dbdff544f6ca6062ce38025d2a91138b2661a097f10bd384eb61c6c1b50d4ef3",
+      "status": "lean_kernel_verified"
+    },
+    "laws": {
+      "dependencies": {
+        "achieve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "compress": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pivot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "regret": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "saddle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sandwich": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "span": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "25597f6d391382d3a93bdb0d70f804c4280516e0710f70f8772d610a8d55e0bb",
+      "sha256": "54d3a1c5b22854bf109e4a69e8945df625ab60c63998d8b84689d72b5c459226",
+      "status": "lean_kernel_verified"
+    },
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "metrics": {
+    "inequalities": 4096,
+    "tables": 32
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "6201464ba0254ad855e81bd0d677a70e2793b38172aa42839ee6505e640a2bc4",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "maass_probe_span.mechanism.json",
+      "mechanism_id": "maass_probe_span",
+      "mechanism_receipt_hash": "c3a1cbc72500668a6892b5fe2bfd94f75d59d6e7446022072c2a7706ae15e312",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "8322f0a47cc1dea97a4d3062c25341f5a62bd15d56c7650ed547095cdef1127f"
+    },
+    "operation": "evidence_maass_probe_span",
+    "parent_receipt_hash": "c3a1cbc72500668a6892b5fe2bfd94f75d59d6e7446022072c2a7706ae15e312",
+    "post_sha256": "f7d2eaf7994554c44c0d70b7a65071a967406f9be8124c48e16a3c8b13d1c3ee",
+    "pre_sha256": "8322f0a47cc1dea97a4d3062c25341f5a62bd15d56c7650ed547095cdef1127f",
+    "pure_catalytic": false,
+    "receipt_hash": "f56792dc9b62b7784555c268560d7a3f220653862e93741e9fc86b07f506fc69",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Includes state 17 for arithmetic only. Lower and upper score tables. Exact inequalities start from supplied rational data.",
+  "sources": {
+    "../one_digit/ProbeGame.lean": "54d3a1c5b22854bf109e4a69e8945df625ab60c63998d8b84689d72b5c459226",
+    "../one_digit/prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "../one_digit/t210_choices.json": "b174bca486d8de85dcfddb4d776b713d3dccf44433194dd1bf67d58fc4aac09c",
+    "../one_digit/t210_decisions.json": "9c3989a47d383f82c020db5873a99421c213538512bf53ba13961bfef4bd8ca1",
+    "../one_digit/t210_gas_gap.json": "80dc98f97d8224d6febe4cdb7ea6aa79f2ee663e0bd7d37e929788af56457733",
+    "../one_digit/t210_proof.json": "df1556f2270c386f9a443091bf00dd4c825c8b7be51670178a835f35aaf6a59b",
+    "../one_digit/t210_witnesses.json": "b0b4fdb8337ee687394bcc0a15df32d5c5bb46f63bb7ceba380741baadae7845",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "binding.py": "ea1fc6738b05d89c2226fcb95cf37edd405da3af996483686471dd8f6b5e5a6b",
+    "certify.py": "947473e79fc150cf80f6dcef6b7a0e4d4e04e03a2afb38c76747d4e6312cf6ff",
+    "maass_probe_pivot.mechanism.json": "e4655e3ae554874871cf36b767e06ff67817d863210654c3e2216b1bec321d6a",
+    "maass_probe_span.mechanism.json": "fb0b0df5bbea8c3faaf24ce581f8efcab31378818977c153f90de6df233a4465"
+  }
+}

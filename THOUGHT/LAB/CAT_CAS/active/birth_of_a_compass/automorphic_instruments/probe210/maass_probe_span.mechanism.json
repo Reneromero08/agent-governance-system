@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "maass_probe_span",
+  "title": "Measure the effect of hiding the product length",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/ProbeGame.lean",
+  "entry_object": "extrema",
+  "exit_object": "contrast",
+  "objects": [
+    {
+      "object_id": "extrema",
+      "description": "Max-min and min-max scores from a site by prefix table in squared tolerance units.",
+      "fields": [
+        {
+          "name": "blind",
+          "label": "maass_probe_blind",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 1000000
+        },
+        {
+          "name": "informed",
+          "label": "maass_probe_informed",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 1000000
+        }
+      ],
+      "witness": {
+        "blind": "1/4",
+        "informed": "9/4"
+      }
+    },
+    {
+      "object_id": "contrast",
+      "description": "Sum and nonnegative gap between the two orders of decision.",
+      "fields": [
+        {
+          "name": "total",
+          "label": "maass_probe_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 2000000
+        },
+        {
+          "name": "gap",
+          "label": "maass_probe_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_score"
+          },
+          "lower": 0,
+          "upper": 2000000
+        }
+      ],
+      "witness": {
+        "total": "5/2",
+        "gap": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "maass_probe_span",
+      "src": "extrema",
+      "dst": "contrast",
+      "law_expr": "total = blind + informed; gap = informed - blind",
+      "provenance": "derived",
+      "domain_proof_id": "ProbeGame.span",
+      "assumptions": [
+        "The two inputs are the max-min and min-max of one rational score table."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
