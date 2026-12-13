@@ -1,0 +1,554 @@
+{
+  "engine": {
+    "cli.py": "ab74fb15dbd88077ea1847643e7b027ee775c8f2ef55339929b146eaf16f94b0",
+    "formalgen/__init__.py": "2575b2ddcffabda2a524ea00a0c98f9190f2cf74e41e55054487cf3d9c633ad2",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "bbe5c32638506b642e13c86aef6540cfcc02eaecfd77fbfb63e3f59479785a50",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "632144f99512f180ee10c6bd85cd786c51785f8159b3e094144c118e02476c9a",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "d86f0ded4e432427a1371b40434ebb6edd45d2ae3bc9d78d4703f85e2bf2b458",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb",
+    "formalgen/loader.py": "9937fb66a4265482c107e80e4312e954e2f0a02a83a65a9687dab48c190c216f",
+    "formalgen/mutators.py": "17329fa3cd461e254e75fe73b829488f6f51405caa4d0a79db7ee3554c0589a0",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "65e59016ebdf776586c1646f4233e31c73e6926992fb02ac888bbd728f456feb",
+    "formalgen/schema.py": "340e66a0c28a8552d118406975aea221545e076423d9bffde15ee395c98a72e3",
+    "formalgen/typing_and_feasibility.py": "666637898e60d9c9d96dbc8b730f89d91802b0f43287baffe5f7d4cefab43f12"
+  },
+  "laws": {
+    "dependencies": {
+      "bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "construct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "coverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "minimum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "packing_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "singleton": []
+    },
+    "lock_sha256": "63ff3c25d45427c911d25956c2f915e0aa50ed773d86cb9ba33cb89fa5d50021",
+    "sha256": "a877bc9bd7a1cb5afd723b324447d28b033d259da3e371b2288893560c165e71",
+    "status": "lean_kernel_verified"
+  },
+  "reports": {
+    "padded": {
+      "arithmetic": {
+        "axioms": [],
+        "counts": {
+          "padded_0_0": 126,
+          "padded_10_0": 126,
+          "padded_11_0": 126,
+          "padded_12_0": 126,
+          "padded_13_0": 126,
+          "padded_14_0": 126,
+          "padded_15_0": 126,
+          "padded_16_0": 126,
+          "padded_17_0": 126,
+          "padded_18_0": 126,
+          "padded_19_0": 126,
+          "padded_1_0": 126,
+          "padded_20_0": 126,
+          "padded_21_0": 126,
+          "padded_22_0": 126,
+          "padded_23_0": 126,
+          "padded_24_0": 126,
+          "padded_25_0": 126,
+          "padded_26_0": 126,
+          "padded_27_0": 126,
+          "padded_28_0": 126,
+          "padded_29_0": 126,
+          "padded_2_0": 126,
+          "padded_30_0": 126,
+          "padded_31_0": 126,
+          "padded_32_0": 126,
+          "padded_33_0": 126,
+          "padded_34_0": 126,
+          "padded_3_0": 126,
+          "padded_4_0": 126,
+          "padded_5_0": 126,
+          "padded_6_0": 126,
+          "padded_7_0": 126,
+          "padded_8_0": 126,
+          "padded_9_0": 126
+        },
+        "exact_source": "62ec69b1379a29b46a202ed38e2824d680006e694f3893c9a158dfd26a89e4a1",
+        "lock": "2fde5a7172ddfface57c9876d0918874cf2f5bb70e072ad9586ade628bf6dc97",
+        "sha256": "62ec69b1379a29b46a202ed38e2824d680006e694f3893c9a158dfd26a89e4a1",
+        "status": "lean_kernel_verified"
+      },
+      "comparisons": 4410,
+      "necessary": {
+        "cuts": [
+          24,
+          26
+        ],
+        "packing": [
+          {
+            "interval": [
+              19,
+              25
+            ],
+            "length_per_site": [
+              23,
+              23,
+              25,
+              21,
+              25,
+              25,
+              19
+            ],
+            "packet": 23
+          },
+          {
+            "interval": [
+              25,
+              27
+            ],
+            "length_per_site": [
+              25,
+              25,
+              26,
+              27,
+              25,
+              26,
+              25
+            ],
+            "packet": 8
+          }
+        ],
+        "shortest": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            20,
+            25
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            22,
+            25
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            26
+          ]
+        ]
+      },
+      "sufficient": {
+        "cuts": [
+          24,
+          26
+        ],
+        "packing": [
+          {
+            "interval": [
+              19,
+              25
+            ],
+            "length_per_site": [
+              23,
+              23,
+              25,
+              21,
+              25,
+              25,
+              19
+            ],
+            "packet": 23
+          },
+          {
+            "interval": [
+              25,
+              27
+            ],
+            "length_per_site": [
+              25,
+              25,
+              26,
+              27,
+              25,
+              26,
+              25
+            ],
+            "packet": 8
+          }
+        ],
+        "shortest": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            20,
+            25
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            22,
+            25
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            26
+          ]
+        ]
+      }
+    },
+    "raw": {
+      "arithmetic": {
+        "axioms": [],
+        "counts": {
+          "raw_0_0": 126,
+          "raw_10_0": 126,
+          "raw_11_0": 126,
+          "raw_12_0": 126,
+          "raw_13_0": 126,
+          "raw_14_0": 126,
+          "raw_15_0": 126,
+          "raw_16_0": 126,
+          "raw_17_0": 126,
+          "raw_18_0": 126,
+          "raw_19_0": 126,
+          "raw_1_0": 126,
+          "raw_20_0": 126,
+          "raw_21_0": 126,
+          "raw_22_0": 126,
+          "raw_23_0": 126,
+          "raw_24_0": 126,
+          "raw_25_0": 126,
+          "raw_26_0": 126,
+          "raw_27_0": 126,
+          "raw_28_0": 126,
+          "raw_29_0": 126,
+          "raw_2_0": 126,
+          "raw_30_0": 126,
+          "raw_31_0": 126,
+          "raw_32_0": 126,
+          "raw_33_0": 126,
+          "raw_34_0": 126,
+          "raw_3_0": 126,
+          "raw_4_0": 126,
+          "raw_5_0": 126,
+          "raw_6_0": 126,
+          "raw_7_0": 126,
+          "raw_8_0": 126,
+          "raw_9_0": 126
+        },
+        "exact_source": "72cddbac490fdd8d0958073519e09db57f1c9030d734acac3b65d15c9a96f88b",
+        "lock": "ce5284472ed117a153b7c1dd71ae5bc8069ec3417d92b1ad227f53714b29a89d",
+        "sha256": "72cddbac490fdd8d0958073519e09db57f1c9030d734acac3b65d15c9a96f88b",
+        "status": "lean_kernel_verified"
+      },
+      "comparisons": 4410,
+      "necessary": {
+        "cuts": [
+          24,
+          26
+        ],
+        "packing": [
+          {
+            "interval": [
+              19,
+              25
+            ],
+            "length_per_site": [
+              23,
+              23,
+              25,
+              21,
+              25,
+              25,
+              19
+            ],
+            "packet": 23
+          },
+          {
+            "interval": [
+              25,
+              27
+            ],
+            "length_per_site": [
+              25,
+              25,
+              25,
+              26,
+              25,
+              25,
+              27
+            ],
+            "packet": 16
+          }
+        ],
+        "shortest": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            20,
+            25
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            22,
+            25
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            26
+          ]
+        ]
+      },
+      "sufficient": {
+        "cuts": [
+          24,
+          26
+        ],
+        "packing": [
+          {
+            "interval": [
+              19,
+              25
+            ],
+            "length_per_site": [
+              23,
+              23,
+              25,
+              21,
+              25,
+              25,
+              19
+            ],
+            "packet": 23
+          },
+          {
+            "interval": [
+              25,
+              27
+            ],
+            "length_per_site": [
+              25,
+              25,
+              25,
+              26,
+              25,
+              25,
+              27
+            ],
+            "packet": 16
+          }
+        ],
+        "shortest": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            20,
+            25
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            21,
+            25
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            22,
+            25
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            26
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "The kernel proves the general law and comparisons on supplied rational numbers. Python links measurements to the incidence tables and checks every protocol up to the minimum. All bounds on the inverse problem are conditional on the admitted boxes and references.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "PrimeCuts.lean": "a877bc9bd7a1cb5afd723b324447d28b033d259da3e371b2288893560c165e71",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "lengths212.py": "e4b0998e7af18e7d4d6f3c28fd3308f830bca9ce1f29e20be5e990fa753a8483",
+    "menu210.py": "118208bc651b8ef1ac832c584a2332fb5e9f903dc1d6136091d7689cbe5cfab6",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "span212.py": "9e7b84cc14a094e0c9004bbad04dd7d48c9edd36c9def3bbfc849d569e0f0907",
+    "t212_decisions.json": "9cce275c859919898399850abc5a400f32d102ecf87b3327605924f4b8b2f79d",
+    "t212_enclosures.json": "e251470938eb77faa460da25928f4ee6ab7cd9c7e3e5ef710cda32f7d146b09b",
+    "t212_lengths.json": "522234561b1bd4d87ae24710e0ef67fe59d314c2f61fccd368632e85dc30e1c1",
+    "t212_span.json": "a6f05c9bdc015064333dd0499c9f3b6703e491a25bfde1003d3edb87fbf1f4de",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
