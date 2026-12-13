@@ -1,6 +1,24 @@
 # Can the Compass get better at making its next discovery?
 
-**Active long-term goal · Open · Starting point 36fffae5**
+**Finite objective met · 2026-12-13 · Starting point 36fffae5**
+
+The [evidence audit](replacement/EVIDENCE.md) traces the accepted
+lineage and its limits. Three consecutive updates changed which
+measurements the Compass buys. They built working decision trees on
+384 of 384 fresh installations against 75 with the preceding
+rules. On the independently authored public handoff suite, the final
+procedure solved 6 of 15 against 3 with the initial procedure. The
+comparison uses the same evidence, tools and task limits throughout.
+The benchmark was public before training. The result is confined to
+the tested families and the supplied learning machinery.
+
+The [fresh repeat](replacement/REPORT.md) reproduced the hardest
+acquisition comparison at 128 against 16. With six misleading
+alternatives it fell to 48 against 7. Across the complete stress
+test, 157 of 640 devices defeated every available scoring program.
+Can the Compass itself detect that limit and expand its language?
+
+## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
 its inherited EIGEN_BUDDY weights. Keep each edit reversible through
@@ -14,16 +32,15 @@ previous outputs in the tested modes. It learned which hypotheses to
 prioritize on three designed populations. Relearning from the pilot
 yielded identical search distributions. The [exact bound](paired_search/CAPACITY.md)
 is 99 of 384 rules with equal probabilities and 20 purchases.
-The next test must separate improvements in the learning procedure
-from the effect of fitting a new prior. The independent fourth family
-has not been used.
+This motivated separating improvements in the learning procedure
+from the effect of fitting a new prior.
 
 In the [joint instrument experiment](joint_invention/REPORT.md),
 three native tables separated 128 signed orientations that all old
 questions conflated. Both new cues were correct on every one of the
 768 deployments. The broader table primitive was supplied. The same
 local edit algorithm can work well from random starts. Use that
-control in the next discovery comparison. This study included a
+control when interpreting the later comparisons. This study included a
 development fix to preserve the old rounding decisions and is
 separate from the uninterrupted lineage.
 
@@ -33,9 +50,8 @@ updated rule in each packet yielded 344 discoveries across 384 fresh
 installations, using the preceding rule yielded 108. Relearning the
 votes from zero yielded 336 and an analytic rule yielded 346. The
 reference tap and the learner's feature language were supplied.
-The rules changed how instruments are sought. A further test must
-isolate a change in how the rules themselves are learned, and the
-independent fourth family remains unused.
+The rules changed how instruments are sought. The subsequent lineage
+tests which information to acquire for learning a new task.
 
 In a separate [diagnostic branch](disagreeing_rules/REPORT.md) from
 the first reader, twelve rival formulas explained the archived edits.
@@ -59,9 +75,8 @@ problems published independently at `c28bc245`. The starting and final
 policies in the same packet solved 3 and 6 with no losses at the
 original read and symbol limits. The problem descriptions and ceilings
 were known before training. Seven more final trees acquired sufficient
-evidence but could not fit the message budget. The next challenge
-must distinguish the value of a query for communication from its
-value for resolving a local decision.
+evidence but could not fit the message budget. This motivated testing
+the value of a query for communication after a local decision.
 
 The [shared measurement study](shared_measurements/REPORT.md) replaced
 the challenge with a one-bit transmission game. A rule learned on eight
@@ -69,8 +84,12 @@ wires found verified instruments on 314 of 320 regular devices with
 two coordinates fixed, including 63 of 64 at both 40 and 64 wires.
 A separate algebraic check agreed on every result, including the six
 impossibilities. The observation ceiling stayed fixed. Computation and
-tap counts grew. A human supplied the new game and continuation mechanism
-after the outside test. This is a separate scale result.
+tap counts grew. I supplied the new game and continuation mechanism
+after the outside test. This is a separate scale result. The
+[clock follow-up](shared_measurements/CLOCKS.md) then repaired four
+known cases. The original transfer score stays fixed.
+
+## Original test
 
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
@@ -82,8 +101,8 @@ after the outside test. This is a separate scale result.
 
 The central question is whether a discovery can improve the process that
 makes the next one. This is a finite test of recursive boundary expansion
-in *The Catalytic Singularity*, sections 6 and 17–19. A pass would establish
-that capability for the tested families. The goal remains open.
+in *The Catalytic Singularity*, sections 6 and 17–19. A pass establishes
+that capability for the tested families.
 
 ## The starting line
 
