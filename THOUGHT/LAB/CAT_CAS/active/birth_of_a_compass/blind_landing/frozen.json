@@ -1,0 +1,27 @@
+{
+  "blocks": 225280,
+  "checkpoints": [
+    32,
+    128,
+    512,
+    2048
+  ],
+  "hashes": {
+    "../hidden_order/private_panel.py": "3a3b13616f2ce1c806367c199ce50f17103f1e3ca305b06421c810b61f0a821e",
+    "../missing_link/SHA256SUMS": "d1049fc3da388a7906c793780b1369a982cbdd99170f2e6f9b44ab95190450fd",
+    "../missing_link/boundary.json": "670f389934d4770b4d99f09d838d7fe316a09f0d8ef665aa7dab24424d6b671e",
+    "../missing_link/proofs.json": "be68a024e2ee46e0572b447538f2290a37919a6b0457ba787e64c2808a777027",
+    "PROTOCOL.md": "9c1d13fe854ac11d221362e04c35d9070dbd9b0938a8687e69e5bc8329e73786",
+    "apparatus.py": "283f2128835e0b92366e63a314bba98be7bfedeb76811e2ca56a6adaaf5cdc05",
+    "detector.py": "a453fb311809a81ba246a7db9109c0066597cd03736d137816b5506c3b4b5e8c",
+    "forecast.jsonl": "c266904d0626cbe907dbc626207b85fa3d1b7f3858a46a7106ebeec3a6efb817",
+    "forecasts.py": "5225664f5f5834fe2dd7ef7094f44dae62ff07457c8e5c97131f74a44642394c",
+    "landing_source.py": "2a5869556b27560861f96e910fa291157fb5f249bf69788b9240956282f12761",
+    "motion.py": "74bc42b2e4986c05aa75175bacb06954ba89334968de5dbb97ab9bb5a447e73b"
+  },
+  "numpy": "2.3.5",
+  "pairs": 3604480,
+  "panels": 8,
+  "paths": 1760,
+  "reads": 7208960
+}
