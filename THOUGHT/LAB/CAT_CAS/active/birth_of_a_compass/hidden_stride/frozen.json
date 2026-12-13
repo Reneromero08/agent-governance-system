@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "../lost_origin/SHA256SUMS": "8ff0d37258f2b70f713104d63bb18347c7176135888132a9dc2f63f7575f5046",
+    "../lost_origin/partial_scores.json": "4c354100af1c73196f97d634f3193c6b0a8937599b564d134f22811f65d398ce",
+    "../lost_origin/proofs.json": "802e34db9c9fd9b2639ad9f0ca4b66a4dd5276a9114d59929b6ac96ab1b573ac",
+    "PROTOCOL.md": "85125bfce2c136f9b896a153e6e7c84ea8fcc0b9c5edf1cd1b4f674c117a4f80",
+    "forecasts.jsonl": "12f02709560b42a495a44468d640ebc6542af68f97ea14b546331afcf5253231",
+    "freeze_stride.py": "2c0df1424be0045583614b88e3f0daf1d8c40b0d0d7fa3217fa121467f0c9312",
+    "private_stride.py": "15436e5647c6057d4bbaa3eccd559f4889d66b96a497eb84daab1a95a669d403",
+    "relations.py": "31800f53d2cc06fb9ee95ce2dfb57917b747dc26be80e60a44737d714c41d4f8",
+    "stride_source.py": "7f8fdeb268b2abb0bcb68ba92507017da5cb3e2263a2005b16110075e0772cda"
+  },
+  "panels": 8,
+  "parent_pins": 636,
+  "prefixes": [
+    8192,
+    32768,
+    131072
+  ],
+  "sites": 11
+}
