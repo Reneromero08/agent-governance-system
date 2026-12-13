@@ -39,6 +39,16 @@ suffices. Adding a column for 47 led to a [new transfer on 182 to
 The original node test stopped at 28. A targeted sample recovered
 two skipped zeros in a separate replay.
 
+A [curvature check and two new bands](node_guard/README.md)
+separate reliable counting from recovering the weight at 47.
+On 186 to 188 two reconstructions both identified all 30 states
+and passed the independent fourth-zero check within .001. One
+recovered all three missing weights within .01 on 7 states, the
+other on 30. A [bound on the direct response](node_guard/THEORY.md)
+explains why the first four zeros can be nearly insensitive to a
+single coefficient. The [intervention](node_guard/visibility.json)
+includes 47 explicitly and holds all other terms fixed.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
