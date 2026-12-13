@@ -149,6 +149,17 @@ showed how leaving a shorter baseline alone can lose a joint
 success even when its weights are accurate. The test protocol
 stays fixed.
 
+[The 218–220 test](BAND218.md) recovered all 35 states
+and all 910 withheld weights through 157. Of 35 weights at
+163, only three met the .03 tolerance. The selective policy
+kept all 13 gas successes and increased joint successes from
+five to eight. Two [exploratory repairs](INTERVENTION218.md)
+passed the gas test at the cost of inaccurate weights.
+[Minimum disclosures](DISCLOSURE218.md) settled three
+open decisions. See the [figure](BAND218.png), [sampling
+diagnostic](PHASE_RESULT218.md), [verification](REPLAY218.md)
+and [next registration](TRANSFER220.md).
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

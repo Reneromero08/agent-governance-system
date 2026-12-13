@@ -181,6 +181,17 @@ targets. Allowing the targets to vary changed the answer.
 See the [figure](one_digit/BAND216.png), [replay](one_digit/REPLAY216.md)
 and [next registration](one_digit/TRANSFER218.md).
 
+[The 218–220 test](one_digit/BAND218.md) recovered all 35 states
+and all 910 withheld weights through 157. Of 35 weights at
+163, only three met the .03 tolerance. The selective policy
+kept all 13 gas successes and increased joint successes from
+five to eight. Two [exploratory repairs](one_digit/INTERVENTION218.md)
+passed the gas test at the cost of inaccurate weights.
+[Minimum disclosures](one_digit/DISCLOSURE218.md) settled three
+open decisions. See the [figure](one_digit/BAND218.png), [sampling
+diagnostic](one_digit/PHASE_RESULT218.md), [verification](one_digit/REPLAY218.md)
+and [next registration](one_digit/TRANSFER220.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
