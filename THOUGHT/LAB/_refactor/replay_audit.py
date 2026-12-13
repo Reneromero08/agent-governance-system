@@ -533,6 +533,8 @@ def main(argv=None):
                 print(json.dumps(groups, indent=2))
             else:
                 report(groups)
+                for hint in graph.impact_hints(LAB / p for p in targets):
+                    print(hint)
     except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         cli.error(str(exc))
     return 0

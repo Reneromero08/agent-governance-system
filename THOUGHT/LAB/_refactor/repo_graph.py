@@ -13,9 +13,10 @@ import subprocess
 import warnings
 
 if __package__:
-    from . import audio_refs, impact
+    from . import audio_refs, connections, impact
 else:
     import audio_refs
+    import connections
     import impact
 
 
@@ -119,7 +120,7 @@ class Graph:
         self.resolver = impact.ScriptImports(self.python, ROOT)
         self.pins = {}
         self.replays = []
-        self.db.executescript(SCHEMA)
+        self.db.executescript(SCHEMA + connections.SCHEMA)
 
     def add(self, src, dst, kind, basis, line=0, detail=""):
         if dst and src != dst and PROTECTED not in (src, dst):
@@ -170,6 +171,7 @@ class Graph:
                 value = impact.path_value(arg, {"__file__": src})
                 if value and value.suffix in (".py", ".sh", ".lean"):
                     self.add(src, relative(src, str(value), self.paths), "invokes", "inferred", node.lineno)
+        return tree
 
     def references(self, src, text):
         ledger = src.parent == LAB / "_archive"
@@ -343,7 +345,7 @@ class Graph:
                 continue
             path = ROOT / src
             size = path.stat().st_size
-            read = src.suffix in (".py", ".md", ".lean", ".json", ".sha256", ".sh", ".yaml", ".yml")
+            read = src.suffix in connections.SOURCE or src.suffix in (".md", ".json", ".sha256", ".sh", ".yaml", ".yml")
             if size > 4 * 1024 * 1024 and read:
                 self.gap(src, 0, "metadata only over 4 MiB")
                 read = False
@@ -353,9 +355,11 @@ class Graph:
                             (str(src), sha, size, src in tracked))
             if data is None:
                 continue
-            if src.suffix == ".py":
-                self.code(src, data)
+            tree = self.code(src, data) if src.suffix == ".py" else None
             text = data.decode("utf-8", errors="replace")
+            connections.index(self.db, src, text, tree)
+            if src.suffix in connections.SOURCE - {".py", ".lean"}:
+                continue
             self.references(src, text)
             if src.suffix == ".json" and (src.parent == REPLAY_DIR or "mechanism" in src.name
                                           or "formalgen_certification" in text
@@ -478,6 +482,33 @@ def trace(db, start, outward, depth, kinds, limit, to=None):
                 return
 
 
+def suggestions(db, seed, against=None, kind=None, limit=3):
+    def current(path, sha):
+        return regular(path) and digest(path) == sha
+    return connections.discover(db, seed, current, against, kind, limit)
+
+
+def impact_hints(targets):
+    """Offer a worked example or one optional live lead, without blocking impact."""
+    targets = sorted(targets)
+    examples = list(connections.hints(targets, regular))
+    if examples:
+        yield from examples
+        return
+    path = os.environ.get("AGS_DISCOVERY_GRAPH")
+    if not path or len(targets) != 1 or not connections.eligible(targets[0]):
+        return
+    try:
+        with closing(readonly(Path(path))) as db:
+            meta = dict(db.execute("SELECT * FROM meta"))
+            if meta.get("root") != str(ROOT):
+                raise ValueError("Expected an AGS graph for this checkout")
+            for lead in suggestions(db, targets[0], limit=1):
+                yield connections.display(lead)
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        yield f"Discovery unavailable | {exc}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -487,6 +518,13 @@ def main():
     build_cmd.add_argument("--tracked-only", action="store_true", help="Exclude untracked work from build and check")
     audit = commands.add_parser("check", help="Check contents and Git membership against the graph")
     audit.add_argument("db", type=Path)
+    find = commands.add_parser("discover", help="Suggest cross-project experiments, reuse and cleanup reviews")
+    find.add_argument("db", type=Path)
+    find.add_argument("seed", help="Repository or Lab relative file or directory")
+    find.add_argument("--against", help="Restrict the other side to a file or directory")
+    find.add_argument("--kind", choices=("transfer", "related", "reuse", "copy"))
+    find.add_argument("--limit", type=int, default=3)
+    find.add_argument("--json", action="store_true")
     query = commands.add_parser("trace", help="Show incoming links by default")
     query.add_argument("db", type=Path)
     query.add_argument("file", help="Repository-relative path")
@@ -511,6 +549,20 @@ def main():
             meta = dict(db.execute("SELECT * FROM meta"))
             if meta.get("root") != str(ROOT):
                 parser.error("Not a completed graph of this repository")
+            if args.command == "discover":
+                if args.limit < 1:
+                    parser.error("Use a positive limit")
+                leads = suggestions(db, args.seed, args.against, args.kind, args.limit)
+                tracked = meta.get("tracked_only") == "1"
+                if args.json:
+                    print(json.dumps(dict(tracked_only=tracked, leads=leads), indent=2))
+                else:
+                    print("Cross-project leads for review" + (" (tracked only)" if tracked else ""))
+                    for lead in leads:
+                        print(connections.display(lead))
+                    if not leads:
+                        print("No qualifying matches in this snapshot.")
+                return
             if meta.get("tracked_only") == "1":
                 print("Tracked files only. Untracked work is outside this snapshot.")
             if args.command == "check":

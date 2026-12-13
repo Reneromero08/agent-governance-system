@@ -481,6 +481,12 @@ def main():
         print(f"{len(traces) - args.limit} more")
     if warnings:
         print(f"{len(warnings)} warnings | " + " | ".join(sorted(warnings)[:2]))
+    if __package__:
+        from . import repo_graph
+    else:
+        import repo_graph
+    for hint in repo_graph.impact_hints([PREFIX / target]):
+        print(hint)
 
 
 if __name__ == "__main__":

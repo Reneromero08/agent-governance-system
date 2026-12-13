@@ -1,0 +1,287 @@
+"""Cross-project discovery. Keep hypotheses separate from dependency edges."""
+import ast
+from collections import defaultdict
+import hashlib
+from pathlib import Path
+import re
+
+
+LAB = Path("THOUGHT/LAB")
+COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
+MERA = LAB / "CAT_CAS/4_holographic/33_mera_compression"
+PIPELINE = LAB / "EIGEN_HOLO/holo/weights/pipeline"
+OVERLAP = PIPELINE / "02_wormhole/2_subspace_overlap.py"
+WALSH = PIPELINE / "01_distill/holographic_cybernetic_engine.py"
+WORKED = (
+    (COMPASS / "fault_depth/synthesis.py", OVERLAP, "MERA", "XOR-align question spaces", "fault"),
+    (COMPASS / "joint_sampling/geometry.py", WALSH, "EIGEN_HOLO", "use Walsh products for shared seeds", "joint"),
+)
+SCHEMA = """
+CREATE TABLE signals(path TEXT, name TEXT, line INTEGER,
+                     PRIMARY KEY(path,name)) WITHOUT ROWID;
+CREATE INDEX signal_names ON signals(name);
+"""
+SOURCE = {".py", ".lean", ".c", ".cpp", ".h", ".rs", ".cu"}
+# Method names and operations, including different spellings in different lanes.
+TERMS = {
+    "walsh": r"walsh|hadamard_(?:transform|matrix)|scipy\.linalg_import_hadamard|fwht", "xor": r"xor|bitwise_xor",
+    "parity": r"parity|even_parity|odd_parity", "popcount": r"popcount|bit_count",
+    "shift": r"shift(?:ed|s)?|translations?|offsets?", "joint": r"joint|coupling|marginals?",
+    "binary": r"binary|bitsets?|bitmask[s]?", "gf2": r"gf_?2|zmod\s+2",
+    "pivot": r"pivots?", "divisibility": r"gcd|trailing_zeros|bit_length|padicvalnat",
+    "hypotheses": r"hypothes[ie]s|survivors?", "permutation": r"permutations?|permute",
+    "overlap": r"subspace_overlap|principal_angles?|grassmann_distance",
+    "participation": r"participation_ratio",
+    "svd": r"svd(?:vals|_lowrank)?|singular_values?", "rank": r"low_rank|rank_k|truncated_svd",
+    "orthogonal": r"orthogon(?:al|ality)|orthonormal|gram_schmidt",
+    "spectrum": r"eigenvalues?|eigenvectors?|eigh|eigvalsh|spectral",
+    "fourier": r"fft|ifft|rfft|fourier|dft|ntt", "convolution": r"convol(?:ve|ution)",
+    "circulant": r"circulant|toeplitz|cyclic_shift", "projection": r"projectors?|projections?",
+    "sparse": r"sparse|sparsity", "quantization": r"quantiz(?:e|ed|ation)|int4|int8",
+    "residual": r"residuals?|error_feedback", "entropy": r"entropy|mutual_information",
+    "hamming": r"hamming|bit_flips?", "syndrome": r"syndromes?|error_correcting",
+    "uncompute": r"uncomput(?:e|ing|ation)|bennett", "reversible": r"reversib(?:le|ility)",
+    "ancilla": r"ancilla[s]?|borrowed_bits?", "replay": r"checkpointing|recomputation",
+    "modular": r"zmod|modulus|modular", "polynomial": r"polynomials?|multilinear",
+    "interpolate": r"lagrange|interpolat(?:e|ion)", "determinant": r"determinant|slogdet",
+    "matching": r"bipartite|perfect_matching", "walk": r"random_walk|markov",
+    "cover": r"hitting_sets?|set_cover", "sat": r"cnf|3sat|dpll",
+    "minimax": r"minimax|adversarial", "bounds": r"lower_bound|upper_bound",
+}
+PATTERN = re.compile(r"(?<![a-z0-9])(?:" + "|".join(
+    f"(?P<{name}>{regex})" for name, regex in TERMS.items()) + r")(?![a-z0-9])")
+
+
+def project(path):
+    """Group experiments, treating the many Compass children as one project."""
+    p = path.parent
+    if not p.is_relative_to(LAB):
+        return Path(*p.parts[:2])
+    parts = p.relative_to(LAB).parts
+    depth = 1
+    if parts[:1] in (("CAT_CAS",), ("FORMULA",), ("AGENTS",)):
+        depth = 2
+        if len(parts) > 1 and (parts[1] in ("active", "baselines") or parts[1][0].isdigit()):
+            depth = 3
+    return LAB.joinpath(*parts[:depth])
+
+
+def eligible(path):
+    if path.suffix not in SOURCE | {".md"} or path.name in {"AGENTS.md", "CHANGELOG.md"}:
+        return False
+    return not any(part.startswith(".") or part in {
+        "_refactor", "_archive", "archive", "generated_source", "node_modules", "vendor",
+    } for part in path.parts)
+
+
+def index(db, path, text, tree=None):
+    if not eligible(path):
+        return
+    hits = {}
+    for n, raw in enumerate(text.splitlines(), 1):
+        if raw.startswith(("FRAME:", "CARRIER:", "CORE_TARGET:", "REPRO:", "MOONSHOT_BRANCH:")):
+            continue
+        line = raw.lower().replace(" ", "_").replace("-", "_")
+        for match in PATTERN.finditer(line):
+            hits.setdefault(match.lastgroup, n)
+    if tree is not None:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitXor):
+                hits["xor"] = min(node.lineno, hits.get("xor", node.lineno))
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.end_lineno - node.lineno >= 14:
+                # Ignore formatting and comments. Keep names, signatures and constants.
+                fingerprint = hashlib.sha256(ast.dump(node).encode()).hexdigest()
+                hits.setdefault("function:" + fingerprint, node.lineno)
+    db.executemany("INSERT INTO signals VALUES(?,?,?)",
+                   ((str(path), name, n) for name, n in hits.items()))
+
+
+# These rules join unlike vocabularies. Require all signals on each side
+# in a single file, and always suggest a falsifiable check.
+BRIDGES = (
+    ({"joint", "xor", "shift"}, {"walsh"},
+     "Compare XOR correlations by Walsh products against every shift and both marginals."),
+    ({"pivot", "divisibility", "binary"}, {"overlap", "svd"},
+     "Compare adjacent question spaces before and after XOR alignment. Check every answer."),
+    ({"overlap", "svd"}, {"participation", "orthogonal", "overlap"},
+     "Predict the participation ratio of summed projectors from principal cosines and check directly."),
+    ({"circulant", "shift"}, {"fourier", "convolution"},
+     "Try cyclic convolution and verify all boundary shifts against direct evaluation."),
+    ({"popcount", "hamming"}, {"syndrome", "gf2"},
+     "Compare syndrome classes against the actual flip budget and surviving hypotheses."),
+    ({"reversible", "ancilla"}, {"uncompute", "replay"},
+     "Replay the inverse with dirty inputs and check borrowed bits and peak live space."),
+)
+
+
+def hints(targets, available):
+    """Tiny pointers to worked examples, including from the originating project."""
+    targets = tuple(targets)
+    for example, origin, label, method, probe in WORKED:
+        folder = example.parent
+        for path in targets:
+            source = path == origin or (origin == OVERLAP and path == MERA / origin.name)
+            if source or path.is_relative_to(folder):
+                if not (available(example) and available(origin)):
+                    break
+                other = folder if source else origin
+                yield (f"Research lead | {label} <-> {folder.name} | {method} | "
+                       f"{other.relative_to(LAB)} | python3 -B _refactor/connection_checks.py {probe}")
+                break
+
+
+def scope(db, value):
+    path = Path(value)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError(f"Expected a repository or Lab relative path: {value}")
+    for base in (path, LAB / path):
+        if db.execute("SELECT 1 FROM files WHERE path=? OR instr(path,?)=1 LIMIT 1",
+                      (str(base), str(base) + "/")).fetchone():
+            return base
+    raise ValueError(f"Outside this graph: {value}. Rebuild to include new work.")
+
+
+def discover(db, seed, current, against=None, kind=None, limit=3):
+    """Diversify leads by project and method. Check both files before reporting."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='signals'").fetchone():
+        raise ValueError("Rebuild the graph to index cross-project signals")
+    source = scope(db, seed)
+    other = scope(db, against) if against else None
+    files = {}
+    projects = {}
+    terms = defaultdict(dict)
+    postings = defaultdict(set)
+    for name, sha, size, tracked in db.execute("SELECT path,sha,bytes,tracked FROM files"):
+        path = Path(name)
+        if not eligible(path) or (path.suffix == ".md" and size > 32768):
+            continue
+        files[name] = (path, sha, tracked)
+        projects[name] = project(path)
+        if path.suffix in SOURCE and size >= 512:
+            terms[name]["file:" + sha] = 1
+    for name, term, line in db.execute("SELECT path,name,line FROM signals"):
+        if name in files:
+            terms[name][term] = line
+    seeds = {name for name, (path, _, _) in files.items() if path.is_relative_to(source)}
+    remote = {name for name, (path, _, _) in files.items() if other is None or path.is_relative_to(other)}
+    if not seeds:
+        raise ValueError("No eligible source or notes in this scope")
+    # Follow same-name imports across projects (e.g. MERA entry points to
+    # shared EIGEN_HOLO implementations). Keep the actual import as evidence.
+    via = {}
+    direct = seeds.copy()
+    selected = remote.copy()
+    for src, dst, line in db.execute(
+            "SELECT src,dst,line FROM edges WHERE kind='imports' ORDER BY src,line"):
+        if (src not in files or dst not in files or files[src][0].name != files[dst][0].name
+                or projects[src] == projects[dst]):
+            continue
+        if src in direct and dst not in direct:
+            via.setdefault(dst, (src, line))
+            seeds.add(dst)
+        elif src in selected and dst not in selected and dst not in direct:
+            via.setdefault(dst, (src, line))
+            remote.add(dst)
+    for name in remote - seeds:
+        for term in terms[name]:
+            postings[term].add(name)
+    # Prefer discriminating evidence. Never join every pair of files under a
+    # common term such as 'shift'. Broad directory queries stay bounded.
+    best = {}
+
+    def offer(a, b, category, score, left, right, check):
+        if (kind and category != kind) or projects[a] == projects[b]:
+            return
+        if category in ("transfer", "related"):
+            if files[a][0].suffix == files[b][0].suffix == ".md":
+                return
+            if files[b][0].suffix == ".md" or files[a][0].suffix == ".md":
+                score *= 0.25
+        example_key = ""
+        if category == "transfer":
+            for example, origin, label, _, probe in WORKED:
+                if {files[a][0], files[b][0]} == {example, origin}:
+                    example_key = probe
+                    check += f" {label} probe | python3 -B _refactor/connection_checks.py {probe}"
+        key = (category, projects[b], example_key)
+        candidate = (not example_key, -score, a, b, left, right, check, example_key)
+        if key not in best or candidate < best[key]:
+            best[key] = candidate
+
+    for a in sorted(seeds):
+        signals = terms[a]
+        for term in signals:
+            if term.startswith("file:"):
+                for b in postings[term]:
+                    offer(a, b, "copy", len(signals), [term], [term],
+                          "Identical SHA-256. Check both consumers and frozen evidence before cleanup.")
+            elif term.startswith("function:"):
+                for b in postings[term]:
+                    if files[a][1] != files[b][1]:
+                        matches = sorted(t for t in signals.keys() & terms[b].keys() if t.startswith("function:"))
+                        if term != matches[0]:
+                            continue
+                        offer(a, b, "reuse", len(matches), matches[:3], matches[:3],
+                              "Matching Python function AST. Compare globals and replay contracts before sharing.")
+        for x, y, check in BRIDGES:
+            for left, right in ((x, y), (y, x)):
+                if left <= signals.keys():
+                    for b in set.intersection(*(postings[t] for t in right)):
+                        offer(a, b, "transfer", len(left | right) + len(signals.keys() & terms[b].keys() & TERMS.keys()),
+                              sorted(left), sorted(right), check)
+        rare = {t for t in signals if ":" not in t and 0 < len(postings[t]) <= 200}
+        for b in set().union(*(postings[t] for t in rare)):
+            if projects[a] == projects[b]:
+                continue
+            shared = signals.keys() & terms[b].keys() & TERMS.keys()
+            if len(shared) < 2 or (len(shared) == 2 and len(shared & rare) < 2) or files[a][1] == files[b][1]:
+                continue
+            strongest = sorted(shared, key=lambda t: (len(postings[t]), t))[:4]
+            score = sum(1 / len(postings[t]) ** 0.5 for t in strongest)
+            offer(a, b, "related", score, strongest, strongest,
+                  "Shared methods only. Compare assumptions and test a small counterexample.")
+    results, seen, methods = [], set(), set()
+    verified = set()
+
+    def evidence(name, keys):
+        path, sha, tracked = files[name]
+        if path not in verified:
+            if not current(path, sha):
+                raise ValueError(f"Stale discovery evidence: {path}. Rebuild the graph.")
+            verified.add(path)
+        info = dict(path=name, tracked=bool(tracked), lines={k: terms[name][k] for k in keys})
+        if name in via and keys:
+            caller, line = via[name]
+            info["via"] = evidence(caller, [])
+            info["via"]["lines"]["imports"] = line
+        return info
+
+    # First round gives research, architecture and cleanup a chance each.
+    queues = {k: sorted(v for (category, _, _), v in best.items() if category == k)
+              for k in ("transfer", "copy", "reuse", "related")}
+    while any(queues.values()):
+        for category, queue in queues.items():
+            while queue:
+                _, _, a, b, left, right, check, probe = queue.pop(0)
+                method = (tuple(left), tuple(right))
+                if (projects[b] in seen and not probe) or (category == "transfer" and method in methods):
+                    continue
+                seen.add(projects[b])
+                if category == "transfer":
+                    methods.add(method)
+                results.append(dict(kind=category, probe=probe or None, source=evidence(a, left),
+                                    target=evidence(b, right), check=check))
+                if len(results) >= limit:
+                    return results
+                break
+    return results
+
+
+def display(result):
+    def point(item):
+        lines = ", ".join(f"{name.split(':')[0]}@{line}" for name, line in item["lines"].items())
+        flag = "" if item["tracked"] else " draft"
+        prefix = point(item["via"]) + " -> " if "via" in item else ""
+        return f"{prefix}{item['path']}{flag} ({lines})"
+    return (f"[{result['kind']}] {point(result['source'])} <-> {point(result['target'])}\n"
+            f"  {result['check']}")

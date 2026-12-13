@@ -1,0 +1,133 @@
+"""In-memory cross-project retrieval and independent numerical controls."""
+import ast
+import hashlib
+import os
+from pathlib import Path
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import connections as c, repo_graph as graph
+else:
+    import connections as c
+    import repo_graph as graph
+
+
+class DiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript(graph.SCHEMA + c.SCHEMA)
+        self.seed = c.COMPASS / "new/geometry.py"
+        self.target = c.LAB / "FORMULA/active/v1/spectrum.py"
+
+    def add(self, path, content, tracked=True):
+        sha = hashlib.sha256(content.encode()).hexdigest()
+        self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
+                        (str(path), sha, len(content), tracked))
+        tree = ast.parse(content) if path.suffix == ".py" else None
+        c.index(self.db, path, content, tree)
+
+    def find(self, **kwargs):
+        return c.discover(self.db, self.seed.relative_to(c.LAB), lambda *_: True, **kwargs)
+
+    def test_transfer_requires_coherent_evidence_across_projects(self):
+        self.add(self.seed, "def joint(a, shift):\n    return a ^ shift\n", False)
+        self.add(c.COMPASS / "other/near.py", "import fwht")
+        self.add(self.target, "# unused\nfrom scipy.linalg import hadamard")
+        self.add(c.LAB / "AGENTS/foo/product.py", "def hadamard(a,b): return a*b")
+        self.add(c.LAB / "AGENTS/bar/other.py", "# shift")
+        self.add(c.LAB / "AGENTS/B/AGENTS.md", "FWHT")
+        self.add(c.LAB / "CAT_CAS/active/alt/again.py", "# walsh")
+        result, = self.find()
+        self.assertEqual(result["kind"], "transfer")
+        self.assertEqual(result["source"]["lines"]["xor"], 2)
+        self.assertIn("draft", c.display(result))
+        self.assertEqual(self.find(against="FORMULA")[0]["target"]["lines"], {"walsh": 2})
+        self.assertEqual(self.find(kind="copy"), [])
+        with self.assertRaisesRegex(ValueError, "Stale discovery"):
+            c.discover(self.db, self.seed, lambda p, _: p == self.seed)
+        with self.assertRaisesRegex(ValueError, "relative path"):
+            self.find(against="../AGENTS.md")
+
+    def test_forward_and_reverse_wrappers_verify_all_hops(self):
+        wrapper = c.MERA / c.OVERLAP.name
+        self.add(wrapper, "# entry")
+        self.add(c.OVERLAP, "# principal angles via svd")
+        self.add(self.seed, "# binary pivot\nfrom math import gcd")
+        self.db.execute("INSERT INTO edges VALUES(?,?,'imports','explicit',8,'')",
+                        (str(wrapper), str(c.OVERLAP)))
+        seen = set()
+        result, = c.discover(self.db, wrapper, lambda p, _: not seen.add(p))
+        self.assertEqual(seen, {wrapper, c.OVERLAP, self.seed})
+        self.assertEqual(result["source"]["via"]["lines"], {"imports": 8})
+        self.assertEqual(self.find(against=c.MERA)[0]["target"], result["source"])
+        with self.assertRaisesRegex(ValueError, "Stale discovery"):
+            c.discover(self.db, wrapper, lambda p, _: p != wrapper)
+
+    def test_copy_and_function_sharing_are_distinct_and_bounded(self):
+        body = "def f():\n" + "".join(f"    x = {i}\n" for i in range(50))
+        self.add(self.seed, body)
+        self.add(self.target, body)
+        self.add(Path("CAPABILITY/PRIMITIVES/helper.py"), "# other globals\n" + body)
+        self.assertEqual([r["kind"] for r in self.find()], ["copy", "reuse"])
+        self.assertEqual(len(self.find(limit=1)), 1)
+        self.assertFalse(self.db.execute("SELECT 1 FROM edges").fetchall())
+
+    def test_related_is_a_hypothesis_without_a_known_rule(self):
+        self.add(self.seed, "# circulant low rank")
+        self.add(self.target, "# toeplitz truncated_svd")
+        result, = self.find()
+        self.assertEqual(result["kind"], "related")
+        self.assertIn("assumptions", result["check"])
+
+    def test_impact_keeps_examples_compact_without_index(self):
+        with patch.dict(os.environ, {"AGS_DISCOVERY_GRAPH": ""}), patch.object(graph, "regular", return_value=True):
+            self.assertFalse(list(graph.impact_hints([self.seed])))
+            notes = list(graph.impact_hints(p for p, *_ in c.WORKED))
+            self.assertEqual(len(notes), 2)
+            self.assertIn("fault", notes[0])
+            self.assertIn("joint", notes[1])
+            self.assertEqual(list(c.hints([c.WALSH], lambda p: p == c.WALSH)), [])
+
+    def test_older_graph_explains_rebuild(self):
+        empty = sqlite3.connect(":memory:")
+        self.addCleanup(empty.close)
+        with self.assertRaisesRegex(ValueError, "Rebuild"):
+            c.discover(empty, self.seed, lambda *_: True)
+
+
+class TransferTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("NumPy required for the numerical probes")
+        if __package__:
+            from . import connection_checks as checks
+        else:
+            import connection_checks as checks
+        self.np, self.checks = np, checks
+
+    def test_recorded_policy_and_unseen_pair_labels(self):
+        result = self.checks.fault()
+        self.assertEqual((result["pairs"], result["strongest"]), (465, 15))
+        self.assertEqual(result["lower_participation"], [(-8, 0), (0, 8)])
+        self.assertEqual((result["exact_answers"], result["leaves"], result["unsafe"]), (121086, 344, 0))
+        self.assertGreater(result["rank16_energy"], 0.95)
+        self.assertGreater(result["rank16_unsafe"], 0)
+
+    def test_walsh_prediction_against_direct_enumeration(self):
+        np = self.np
+        for n in (1, 2, 8, 16):
+            words = np.random.default_rng(n).integers(0, 2, (2, 4, 2, n))
+            bins, spectrum = self.checks.joint_counts(words)
+            for shift in range(n):
+                for pop in range(2):
+                    u, v = words[pop, :, 0], words[pop, :, 1]
+                    hits = (u + 2 * v[:, np.arange(n) ^ shift]).ravel()
+                    np.testing.assert_array_equal(bins[shift, pop], np.bincount(hits, minlength=4))
+            np.testing.assert_array_equal(self.checks.walsh(spectrum), n * (bins[:, 0, 3] - bins[:, 1, 3]))
+        with self.assertRaises(ValueError):
+            self.checks.walsh([1, 2, 3])

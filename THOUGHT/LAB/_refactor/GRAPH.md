@@ -1,5 +1,11 @@
 # AGS dependency queries
 
+**Looking for an idea from another project?** Start with
+[cross-project discovery](CONNECTIONS.md). Run
+`python3 -B _refactor/repo_graph.py discover "$GRAPH" CAT_CAS/active/birth_of_a_compass/fault_depth`
+for up to three leads. Set `AGS_DISCOVERY_GRAPH="$GRAPH"` on a single-file
+impact command to surface one lead alongside its dependencies.
+
 Run from `THOUGHT/LAB`. The first command works directly on the checkout.
 
 ```sh

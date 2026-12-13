@@ -1,0 +1,85 @@
+# Cross-project discovery
+
+From `THOUGHT/LAB`, start with the question or file being worked on.
+The two CPU probes below need NumPy and read local evidence directly.
+Neither imports an experiment or runs a model.
+
+```sh
+python3 -B _refactor/connection_checks.py fault
+python3 -B _refactor/connection_checks.py joint  # only with the Joint Sampling draft present
+```
+
+## Ask the graph for something new
+
+Use [the AGS graph build](GRAPH.md) with a fresh `GRAPH` filename in managed
+disk-backed Scratch. A graph built before discovery was added needs a rebuild.
+Include untracked files to see in-progress experiments. Results mark these
+as drafts according to the snapshot.
+
+```sh
+F=CAT_CAS/active/birth_of_a_compass
+M=CAT_CAS/4_holographic/33_mera_compression
+python3 -B _refactor/repo_graph.py discover "$GRAPH" "$F/fault_depth" --against "$M"
+python3 -B _refactor/repo_graph.py discover "$GRAPH" "$M/2_subspace_overlap.py" --against FORMULA
+python3 -B _refactor/repo_graph.py discover "$GRAPH" EIGEN_HOLO --kind reuse --json
+python3 -B _refactor/repo_graph.py discover "$GRAPH" CAT_CAS/_lib/lean --kind copy
+AGS_DISCOVERY_GRAPH="$GRAPH" python3 -B _refactor/impact.py EIGEN_HOLO/eigen_buddy/_lib/alignment/procrustes.py
+```
+
+`impact.py` and human-readable `replay_audit.py impact` show short pointers
+for the worked examples without a database. With `AGS_DISCOVERY_GRAPH` set,
+other single-file queries can show one new lead. No background process or
+change to replay JSON. Use `discover` for up to three results by default,
+with `--limit` to adjust. A path and `term@line` on each side show where to look.
+
+| Kind | Evidence | Decision |
+| --- | --- | --- |
+| transfer | A rule joins different sets of operations. The two worked examples get priority when their rules match. | Run the proposed countercheck. A probe name means a check exists, not that it just passed. |
+| related | Shared methods with at least one uncommon signal in the target scope | Compare the underlying assumptions before spending more time. |
+| reuse | Matching Python function syntax trees spanning ≥15 lines | Compare globals, callers, and replay pins. EIGEN_HOLO and CAPABILITY share three such functions in their Procrustes modules. |
+| copy | Equal SHA-256 on source files ≥512 bytes | Check both paths, including frozen consumers. The shared Lean library and baseline copies are examples. |
+
+The index scans Python, Lean, C/C++, CUDA, Rust and short Markdown notes.
+Project groups follow folder conventions. Compass counts as one project.
+Same-name imports can lead through wrappers into shared implementations.
+Term matching is heuristic and can miss unfamiliar vocabulary. Add new
+method pairs in `connections.BRIDGES` with a control that could disprove them.
+Keep speculative links out of dependency traversals. The query rechecks
+reported files by hash. A snapshot can miss new consumers. Run `check` and
+inspect the paths before any consolidation. A match never authorizes removal.
+
+## Two worked connections
+
+**MERA × FORMULA × Compass.** Can we identify the ambiguity pairs using only
+the questions? Take the six single-bit [questions](../CAT_CAS/active/birth_of_a_compass/fault_depth/synthesis.py)
+at each pivot, retain the 62 real settings, drop empty columns and normalize.
+Use [MERA's principal angles](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/2_subspace_overlap.py)
+and sum their squared cosines. Across 465 pairs, all 15 maxima scored 5.
+Comparing *after* selection reproduced exactly the 15 pairs in the
+[resolution record](../CAT_CAS/active/birth_of_a_compass/fault_depth/resolution.json).
+This is a retrospective screen for candidate pairs. The [installation proof](../CAT_CAS/active/birth_of_a_compass/fault_depth/INSTALLATIONS.md)
+establishes why the pairs matter.
+
+[FORMULA Q07](../FORMULA/active/v2_3/q07_multiscale/scripts/run_q07_multiscale.py)
+provides a control. For summed projectors, participation ratio equals
+`r² / (r + 2s)`, where r is the sum of ranks and s the score above.
+Direct computation agreed on every pair. Ranking by lowest participation
+alone puts (−8, 0) and (0, 8) first because pivot 0 has rank five instead of six.
+
+A separate exact check works because subtraction and XOR have the same
+lowest differing bit. On all 64 slots adjacent spaces go from mean cosine
+0 to 1 after XOR alignment. Restricting the resulting template to real
+settings preserved all 121,086 answers and all 344 policy stops. A global
+rank-16 approximation retained 96.05% energy but flipped 1,956 answers and
+made 145 stops admit the wrong primary bit in this run. The experiment
+already uses bitsets. No performance gain is assumed.
+
+**EIGEN_HOLO × Joint Sampling (draft).** Adapt the [Walsh transform](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py)
+to integer arithmetic. Multiply the two transformed loss masks per world,
+sum by population, then transform again and divide by eight. The resulting
+joint losses and the marginals reproduce all 192 cells of the draft's
+`joint_sampling/geometry.json`. Only pair (1, 2) has a nonzero difference
+spectrum, `[0,0,0,0,4,4,4,4]`. Its inverse explains the observed double-loss
+difference of +2 at shift 0 and −2 at shift 4 out of 32 trials each.
+This check concerns XOR-shared seeds. It does not establish the wiring
+assumptions for a different experiment.
