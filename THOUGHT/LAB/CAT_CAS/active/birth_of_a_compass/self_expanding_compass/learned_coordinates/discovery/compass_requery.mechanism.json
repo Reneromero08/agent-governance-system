@@ -1,0 +1,195 @@
+{
+  "mechanism_id": "compass_requery",
+  "title": "From the stored family to measured transfer",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learned_coordinates/discovery/Aperture.lean",
+  "entry_object": "discovery",
+  "exit_object": "measurements",
+  "objects": [
+    {
+      "object_id": "discovery",
+      "description": "Measured checkpoint and proof-qualified family recovery on the core presentations.",
+      "fields": [
+        {
+          "name": "resolved",
+          "label": "resolved",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "conflicting_action_count"},
+          "lower": 14,
+          "upper": 14
+        },
+        {
+          "name": "improved",
+          "label": "improved",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "seed_count"},
+          "lower": 5,
+          "upper": 5
+        },
+        {
+          "name": "aperture_mask",
+          "label": "aperture_mask",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "binary_aperture"},
+          "lower": 65534,
+          "upper": 65534
+        },
+        {
+          "name": "reloaded",
+          "label": "reloaded",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "panel_count"},
+          "lower": 96,
+          "upper": 96
+        },
+        {
+          "name": "minimal",
+          "label": "minimal",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "program_count"},
+          "lower": 607,
+          "upper": 607
+        },
+        {
+          "name": "recovered",
+          "label": "recovered",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "program_count"},
+          "lower": 607,
+          "upper": 607
+        },
+        {
+          "name": "panel_ceiling",
+          "label": "panel_ceiling",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1528,
+          "upper": 1528
+        }
+      ],
+      "witness": {
+        "resolved": 14,
+        "improved": 5,
+        "aperture_mask": 65534,
+        "reloaded": 96,
+        "minimal": 607,
+        "recovered": 607,
+        "panel_ceiling": 1528
+      }
+    },
+    {
+      "object_id": "measurements",
+      "description": "Independent held-out separation counts under the archived trial caps and control errors across all arms.",
+      "fields": [
+        {
+          "name": "measured",
+          "label": "measured",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1528,
+          "upper": 1528
+        },
+        {
+          "name": "previous",
+          "label": "previous",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 888,
+          "upper": 888
+        },
+        {
+          "name": "random_views",
+          "label": "random_views",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1260,
+          "upper": 1260
+        },
+        {
+          "name": "one_level",
+          "label": "one_level",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1176,
+          "upper": 1176
+        },
+        {
+          "name": "exact_solver",
+          "label": "exact_solver",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 1528,
+          "upper": 1528
+        },
+        {
+          "name": "increase",
+          "label": "increase",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 640,
+          "upper": 640
+        },
+        {
+          "name": "recursion_gain",
+          "label": "recursion_gain",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "heldout_pair_count"},
+          "lower": 352,
+          "upper": 352
+        },
+        {
+          "name": "false_splits",
+          "label": "false_splits",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "copy_pair_count"},
+          "lower": 0,
+          "upper": 0
+        },
+        {
+          "name": "sealed_installs",
+          "label": "sealed_installs",
+          "math_type": "integer",
+          "dim": {"length": 0, "mass": 0, "time": 0, "current": 0, "temperature": 0, "amount": 0, "luminosity": 0, "domain_unit": "instrument_count"},
+          "lower": 0,
+          "upper": 0
+        }
+      ],
+      "witness": {
+        "measured": 1528,
+        "previous": 888,
+        "random_views": 1260,
+        "one_level": 1176,
+        "exact_solver": 1528,
+        "increase": 640,
+        "recursion_gain": 352,
+        "false_splits": 0,
+        "sealed_installs": 0
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "compass_requery",
+      "src": "discovery",
+      "dst": "measurements",
+      "law_expr": "Use only length-bounded programs and recount held-out separations after the cold restart.",
+      "provenance": "assumed",
+      "domain_proof_id": "Aperture.feasible",
+      "assumptions": [
+        "The observations apply only to the archived software experiment and specified control arms.",
+        "The family theorem assumes correct support queries and complete search. The stress cohort and sealed twins are outside the core totals."
+      ],
+      "nonzero_guards": [
+        "measured == panel_ceiling",
+        "measured == previous + increase",
+        "increase > 0",
+        "measured > random_views",
+        "measured == one_level + recursion_gain",
+        "recursion_gain > 0",
+        "measured == exact_solver",
+        "false_splits == 0",
+        "sealed_installs == 0"
+      ]
+    }
+  ]
+}

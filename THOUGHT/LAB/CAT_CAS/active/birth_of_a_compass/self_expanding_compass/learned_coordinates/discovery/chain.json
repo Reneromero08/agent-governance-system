@@ -1,0 +1,105 @@
+{
+  "chain": "compass_discovery -> compass_requery",
+  "computed_output": {
+    "exact_solver": "1528",
+    "false_splits": "0",
+    "increase": "640",
+    "measured": "1528",
+    "one_level": "1176",
+    "previous": "888",
+    "random_views": "1260",
+    "recursion_gain": "352",
+    "sealed_installs": "0"
+  },
+  "inputs": {
+    "conflicts": "14",
+    "panels": "96",
+    "seeds": "5"
+  },
+  "observations": [
+    {
+      "evidence_sha256": "dc27e42f9be5169310fdd2f007ca9b70aad9ec0ab8a6c9d9c2dfc208e8bb9608",
+      "mechanism_id": "compass_discovery",
+      "method": "sealed_table",
+      "morphism_id": "compass_discovery",
+      "outputs": {
+        "aperture_mask": "65534",
+        "improved": "5",
+        "minimal": "607",
+        "panel_ceiling": "1528",
+        "recovered": "607",
+        "reloaded": "96",
+        "resolved": "14"
+      },
+      "source_sha256": "725f6723899338306f4a47d9a70fb402ba44825098053ec7f5ea3d7b0ff70d44",
+      "theorem": "Aperture.exact_family"
+    },
+    {
+      "evidence_sha256": "17507d8f2875baa766320a1e1662cfe355b14d904633bb7aa64f8c9569d7cbab",
+      "mechanism_id": "compass_requery",
+      "method": "sealed_table",
+      "morphism_id": "compass_requery",
+      "outputs": {
+        "exact_solver": "1528",
+        "false_splits": "0",
+        "increase": "640",
+        "measured": "1528",
+        "one_level": "1176",
+        "previous": "888",
+        "random_views": "1260",
+        "recursion_gain": "352",
+        "sealed_installs": "0"
+      },
+      "source_sha256": "725f6723899338306f4a47d9a70fb402ba44825098053ec7f5ea3d7b0ff70d44",
+      "theorem": "Aperture.feasible"
+    }
+  ],
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "bound_certificate_sha256": "01115bbbe8df81f7949cd5bb389596382b42a43481375e1de069a13862c598c3",
+      "chain_certificate_sha256": "b3feae753363b799cb15d20461c7a0469ff704a5efb63675f89be352d03e66b7",
+      "chain_id": "compass_discovery -> compass_requery",
+      "chain_parent_receipt_hashes": [
+        "72f198e6590bd7332b0790a633b2c97e9aadf91e53d849066fdaad5ba06149e9",
+        "27b03ed6b8ea7fb9b4e72a86c23ff001c53a5791969b7f5b61e17676b2b886c6"
+      ],
+      "combined_assumptions": [
+        "The observations apply only to the archived software experiment and specified control arms.",
+        "The family theorem assumes correct support queries and complete search. The stress cohort and sealed twins are outside the core totals."
+      ],
+      "lean_lock_sha256": "827ab3421f5a7050134ecfd2983dbc99e35337647b41795df1759a381d96d054",
+      "lean_status": "lean_kernel_verified",
+      "mechanisms": [
+        "compass_discovery",
+        "compass_requery"
+      ],
+      "opaque_laws": [],
+      "pipeline": "formalgen",
+      "point_status": "lean_kernel_verified",
+      "reused_proof_count": 2,
+      "scope": "equation_witness",
+      "stage": "compose_discover",
+      "unresolved_conditions": [],
+      "zero_search_assembled": true
+    },
+    "operation": "formalgen_certify_chain",
+    "parent_receipt_hash": "27b03ed6b8ea7fb9b4e72a86c23ff001c53a5791969b7f5b61e17676b2b886c6",
+    "post_sha256": "ab2f7888a1625fff0a37558d435b389dbb77418fa0ffee71dda74f2e780a92a9",
+    "pre_sha256": "6145b518b1c6923d769f4b1bc922b306bc4e8fc2ecd5a42a908d141cfddac040",
+    "pure_catalytic": false,
+    "receipt_hash": "359ecc99b56aed2cba21641476955e07ffb62286c59e942291a0a3cd197d7f75",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "equation_witness",
+  "transferred": {
+    "aperture_mask": "65534",
+    "improved": "5",
+    "minimal": "607",
+    "panel_ceiling": "1528",
+    "recovered": "607",
+    "reloaded": "96",
+    "resolved": "14"
+  }
+}

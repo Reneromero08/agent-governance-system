@@ -1,0 +1,171 @@
+{
+  "compass_files_sha256": {
+    "self_expanding_compass/Pulses.lean": "c0e5f3a387808d7922c87dd375224ea52535df9441429188bc5dfffcd4261c0c",
+    "self_expanding_compass/evaluation.py": "ce5cf005ef219452a36717dfcc6382bfdf06c0c6d9bfc706e7f2fd1b3917b113",
+    "self_expanding_compass/learned_coordinates/discovery/PROTOCOL.md": "cf1e9b9a5f25aea90ed0e9e56e8fab61c9b65881d94142bdfa86185cad462ca8",
+    "self_expanding_compass/learned_coordinates/discovery/RESTART.md": "d8e492e34a77179859673d814e1dd9b2251ae337b7368d37175b89c6bde49ee3",
+    "self_expanding_compass/learned_coordinates/discovery/algebra.holo": "3194d4b622ff73b43a78ed8937f9d73e7dedf2108e7650a611b25b98047faa3d",
+    "self_expanding_compass/learned_coordinates/discovery/aperture.holo": "f8610c356d75632e0ac86d79438f580601c75168c72222e227e3ec4853ce71b9",
+    "self_expanding_compass/learned_coordinates/discovery/census.py": "0355743bd6dfe95a25da98ee15a996b29088710c429c723492e6cbd9eeaba4bb",
+    "self_expanding_compass/learned_coordinates/discovery/certificates.json": "378becad7bc9322408a6312fa1b207cbdf02037a75aa7d0489433b89f87c87e4",
+    "self_expanding_compass/learned_coordinates/discovery/chain.py": "566bef61c728ef96ca4a387edd12a7da9b2b8bc76288f3949503ccafb9cb98ec",
+    "self_expanding_compass/learned_coordinates/discovery/evaluate.py": "9e46534cd37fa996138e847df3eb8f8f1fc5c17df3778fd49a5afd038212cf9f",
+    "self_expanding_compass/learned_coordinates/discovery/experiment.py": "bd701c1670e6f6ae862d9b6e9f09e59b2c893a0fd89e1d391eed4d04339d8b29",
+    "self_expanding_compass/learned_coordinates/discovery/learned.holo": "cc5768299835b01488de344f327dc699dd4b09eacdff79e6ab7022d63f9a3f5c",
+    "self_expanding_compass/learned_coordinates/discovery/old.holo": "8c658e5e6bf270527da97cb5b6b08ba5187251bb99b37feded50bf8a7d42de63",
+    "self_expanding_compass/learned_coordinates/discovery/once.holo": "7bc11c0a156294b41cbc655489af7fb112fe156e5843562414c86e2f9c03f1fd",
+    "self_expanding_compass/learned_coordinates/discovery/proposals.json": "4cf844c520833e2e06b618e8b66536cba42324292b3ce711789cb9d007e93068",
+    "self_expanding_compass/learned_coordinates/discovery/random.holo": "701525df3775340f3cc736b9c5861de56d5adfeffc61e8621b464ee4a059d814",
+    "self_expanding_compass/learned_coordinates/discovery/scores.json": "ea18045c173abad431a5b04f3db719a7be19ca55012efb8a0f0a0aa000f980e1",
+    "self_expanding_compass/learned_coordinates/trial.py": "50219e5d576dfb3c68253f5ef72622d34bae70dd2ebcb439181745ef886d21c9",
+    "self_expanding_compass/loop.py": "27ceaf0217de28d91e0d0385f8e475ab603998ef44dd9abe56134bba3d632abf",
+    "self_expanding_compass/panel.py": "bff5087d67ed868b0b1bb804a32cee5acc8fe16dd5ed4c4b113b1bdb6cce6f91",
+    "self_expanding_compass/reader.py": "af3402b5ea40749035d2fcd2c79cbc0ddcdeb62d306a5761b76c5a5a340dd14b",
+    "self_expanding_compass/reframe.py": "0f7d02e084fd57d48297f43bbfeed98b86e442981c8a41374bf97a0fb055cdac",
+    "self_expanding_compass/verifier.py": "48fd01fe6ec2bfefc73b69ea791ddfc1e7c68d0b106683cc6797caf3474f0de2"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "f7fb396e86c46e285ee5121f04e23ee156a1ada4596bf878764f073b0b12222d",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "compass_requery.mechanism.json",
+    "mechanism_id": "compass_requery",
+    "mechanism_receipt_hash": "9894fad4c7d89f4f03a73ff9a0ba8cd112521de976237f3c6a1a36aeb000e5c0",
+    "numerical_results": [
+      {
+        "actual": 1528.0,
+        "description": "Replay measured",
+        "error": null,
+        "passed": true,
+        "predicted": 1528.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "measured"
+      },
+      {
+        "actual": 888.0,
+        "description": "Replay previous",
+        "error": null,
+        "passed": true,
+        "predicted": 888.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "previous"
+      },
+      {
+        "actual": 1260.0,
+        "description": "Replay random_views",
+        "error": null,
+        "passed": true,
+        "predicted": 1260.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "random_views"
+      },
+      {
+        "actual": 1176.0,
+        "description": "Replay one_level",
+        "error": null,
+        "passed": true,
+        "predicted": 1176.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "one_level"
+      },
+      {
+        "actual": 1528.0,
+        "description": "Replay exact_solver",
+        "error": null,
+        "passed": true,
+        "predicted": 1528.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exact_solver"
+      },
+      {
+        "actual": 640.0,
+        "description": "Replay increase",
+        "error": null,
+        "passed": true,
+        "predicted": 640.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "increase"
+      },
+      {
+        "actual": 352.0,
+        "description": "Replay recursion_gain",
+        "error": null,
+        "passed": true,
+        "predicted": 352.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recursion_gain"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay false_splits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "false_splits"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay sealed_installs",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sealed_installs"
+      }
+    ],
+    "record_sha256": "53c560cea0394beab5e3f92e7ffa413ea62c7104c2979c27d8094db85917de07",
+    "upstream_receipt_hash": "a7d261c82ff2c166074e017822bbebcfd85e917148b20648a22887711e30d722"
+  },
+  "inputs": {
+    "aperture_mask": 65534,
+    "improved": 5,
+    "minimal": 607,
+    "panel_ceiling": 1528,
+    "recovered": 607,
+    "reloaded": 96,
+    "resolved": 14
+  },
+  "metrics": {
+    "exact_solver": 1528,
+    "false_splits": 0,
+    "increase": 640,
+    "measured": 1528,
+    "one_level": 1176,
+    "previous": 888,
+    "random_views": 1260,
+    "recursion_gain": 352,
+    "sealed_installs": 0
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "f7fb396e86c46e285ee5121f04e23ee156a1ada4596bf878764f073b0b12222d",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "compass_requery.mechanism.json",
+      "mechanism_id": "compass_requery",
+      "mechanism_receipt_hash": "9894fad4c7d89f4f03a73ff9a0ba8cd112521de976237f3c6a1a36aeb000e5c0",
+      "numerical_tests_passed": 9,
+      "numerical_tests_run": 9,
+      "producer": "formalgen_evidence",
+      "record_sha256": "53c560cea0394beab5e3f92e7ffa413ea62c7104c2979c27d8094db85917de07"
+    },
+    "operation": "evidence_compass_requery",
+    "parent_receipt_hash": "9894fad4c7d89f4f03a73ff9a0ba8cd112521de976237f3c6a1a36aeb000e5c0",
+    "post_sha256": "cf342ab8924f74f1fa829760f858503f57258e0559e7e18af3483de9e8a52d40",
+    "pre_sha256": "53c560cea0394beab5e3f92e7ffa413ea62c7104c2979c27d8094db85917de07",
+    "pure_catalytic": false,
+    "receipt_hash": "386e537e593ba7fb2867f58dcd8d242b06f8c56206053aa6250d62e14199ee96",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}
