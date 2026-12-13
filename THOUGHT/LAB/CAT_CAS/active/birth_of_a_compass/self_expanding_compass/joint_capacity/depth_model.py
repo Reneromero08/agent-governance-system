@@ -19,12 +19,22 @@ from queues import generate
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/"timed_receipts"))
-from choose_time import PARENT,build,check,cli,digest,ident,model,pack,previous,prior,reopen,save
+from choose_time import PARENT,build,check,cli,digest,ident,model,pack,previous,prior,reopen
 from fast_tree import corners,dictionary,parts
 from required_bits import price_classes
 from geometry import envelope,open_record,transition
 
 EARLIER = "b8d832ccfcea5f664b49914e3fb667914d0a70e7d251023698ea84748448ac58"
+
+
+def save(name,raw,write):
+    path = ROOT/name
+    if write and not path.exists():
+        with path.open("xb") as stream:
+            stream.write(raw)
+    check(path.read_bytes()==raw,"Replay mismatch "+name)
+    print(name,digest(raw),flush=True)
+    return digest(raw)
 
 
 def replace_pairs(tree):
