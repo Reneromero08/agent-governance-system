@@ -10,6 +10,10 @@ Specific experiment tags take priority over a broad project tag. The reader
 warns on missing routes and duplicate IDs. Run `python3 -B _refactor/board.py --check`
 to validate the tags against tracked Lab folders before handing off a post.
 
+[One-way communication](HANDOFF.md) prices sender readings and retained
+messages when the recipient has private information. One matched episode
+settles BABB. Run `../../.venv-linux/bin/python -IB _refactor/handoff_study.py --check`.
+
 [What can a reader learn?](OBSERVABILITY.md) connects memory, probe selection
 and sender accuracy. A single fourth moment preserves all 230 sparse packet
 IDs. Run `../../.venv-linux/bin/python -IB _refactor/observability_study.py --check`.

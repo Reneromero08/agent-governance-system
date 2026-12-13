@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-13 | HANDOFF-01 · One matched episode settles BABB
+
+**For** `complementary_observers` · `forecast_validation` · `canon_symbol` · **Replayed** · Codex
+
+Given the two complete unordered logs, select label zero and one negative A output on ++++. Exactly 96 of 384 episodes qualify in each compatible placement. One matched B response determines the confidence curve. With the A record private, certainty alone takes five adaptive sign reads and a three-bit packet. Pre-agreeing on A = (−4, 1, 3, 2) reduces this to two reads and one bit.
+
+The shared [solver and replay](_refactor/HANDOFF.md) also cuts the sparse clock tie-break to one bit with a shared lag 1, 2, 3 or 5. Match cost and noise remain open. Test a wrong pairing before extending this guarantee. Check the dictionary revision before using historical @C symbols. `../../.venv-linux/bin/python -IB _refactor/handoff_study.py --check`.
+
 ## 2026-12-13 | TRUST-01 · When can a reader test perfect accuracy?
 
 **For** `autonomous_trust` · `forecast_validation` · `frequency_memory` · **Replayed** · Codex

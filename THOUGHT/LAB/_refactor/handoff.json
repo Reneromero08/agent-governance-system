@@ -1,0 +1,41 @@
+{
+  "four_port": {
+    "ambiguous_inputs": 192,
+    "confidence_one_counts": [
+      0,
+      96,
+      192,
+      384
+    ],
+    "contexts": 56,
+    "decisive_contexts": 24,
+    "decisive_frames": 96,
+    "frames": 384,
+    "paired_inputs": 384,
+    "placements": 128
+  },
+  "public_reference": [
+    -4,
+    1,
+    3,
+    2
+  ],
+  "record": "55055f4325d4be07fa9f96b23c3dc385a30239f95e7a89a206504f13957e6170",
+  "tasks": {
+    "clock_0": {"bits": 2, "clique": [0, 1, 4], "code": [0, 1, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2], "columns": [0], "fixed": 1, "inputs": 12, "minimum_depth": 1, "reads": 1, "symbols": 3},
+    "clock_1": {"bits": 1, "clique": [10, 14], "code": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "columns": [0], "fixed": 1, "inputs": 64, "minimum_depth": 1, "reads": 2, "symbols": 2},
+    "clock_2": {"bits": 1, "clique": [1, 7], "code": [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "columns": [0], "fixed": 1, "inputs": 44, "minimum_depth": 1, "reads": 2, "symbols": 2},
+    "clock_3": {"bits": 1, "clique": [1, 7], "code": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "columns": [0], "fixed": 1, "inputs": 63, "minimum_depth": 1, "reads": 2, "symbols": 2},
+    "clock_4": {"bits": 2, "clique": [4, 7, 13], "code": [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "columns": [0], "fixed": 1, "inputs": 61, "minimum_depth": 1, "reads": 2, "symbols": 3},
+    "clock_5": {"bits": 1, "clique": [0, 10], "code": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "columns": [0], "fixed": 1, "inputs": 67, "minimum_depth": 1, "reads": 2, "symbols": 2},
+    "private_certain_probes": {"bits": 4, "clique": [5, 0, 12, 14, 1, 4, 9, 10], "code": [0, 1, 2, 1, 3, 4, 5, 0, 1, 5, 6, 3, 7, 8, 9, 9, 0, 6, 2, 7, 4, 8, 6, 5, 3, 3, 9, 9, 2, 0, 4, 5, 9, 8, 7, 7, 4, 8, 7, 5, 6, 5, 8, 4, 4, 2, 6, 8], "columns": [0, 1], "fixed": 2, "inputs": 48, "minimum_depth": 2, "reads": 2, "symbols": 10, "tape_trials": 12288},
+    "private_certain_signs": {"bits": 3, "clique": [5, 0, 12, 14, 1, 4, 9, 10], "code": [0, 1, 2, 3, 4, 2, 5, 0, 1, 5, 3, 1, 6, 6, 7, 7, 0, 5, 2, 4, 2, 1, 3, 4, 7, 7, 6, 6, 2, 0, 1, 4, 7, 7, 6, 6, 3, 0, 4, 5, 3, 5, 1, 4, 0, 2, 5, 3], "columns": [0, 1, 2, 4, 5, 6], "fixed": 6, "inputs": 48, "minimum_depth": 5, "reads": 5, "symbols": 8, "tape_trials": 7680},
+    "private_curve_probes": {"bits": 4, "clique": [0, 9, 6, 8, 1, 14, 3, 11, 4, 12, 10, 2], "code": [0, 1, 2, 3, 4, 2, 5, 0, 6, 7, 8, 9, 10, 10, 11, 11, 3, 1, 10, 8, 10, 6, 4, 11, 2, 2, 9, 9, 0, 6, 9, 11, 7, 7, 5, 5, 4, 3, 8, 5, 8, 7, 1, 4, 6, 0, 1, 3], "columns": [0, 1, 2], "fixed": 3, "inputs": 48, "minimum_depth": 3, "reads": 3, "symbols": 12, "tape_trials": 14336},
+    "private_curve_signs": {"bits": 4, "clique": [0, 9, 6, 8, 1, 14, 3, 11, 4, 12, 10, 2], "code": [0, 1, 2, 3, 4, 5, 6, 0, 7, 8, 9, 10, 11, 11, 12, 12, 3, 1, 4, 5, 4, 9, 11, 12, 2, 2, 10, 10, 0, 7, 10, 12, 8, 8, 6, 6, 11, 3, 5, 6, 9, 8, 1, 5, 9, 0, 1, 3], "columns": [0, 1, 2, 4, 5, 6, 8], "fixed": 7, "inputs": 48, "minimum_depth": 5, "reads": 5, "symbols": 13, "tape_trials": 7680},
+    "private_curve_six_signs": {"bits": 4, "clique": [0, 9, 6, 8, 1, 14, 3, 11, 4, 12, 10, 2], "code": [0, 1, 2, 3, 4, 2, 5, 0, 6, 7, 8, 9, 10, 10, 11, 11, 9, 1, 10, 8, 10, 6, 4, 11, 2, 2, 3, 3, 7, 5, 9, 11, 0, 0, 6, 6, 4, 9, 8, 5, 8, 7, 1, 4, 5, 7, 1, 3], "columns": [0, 1, 2, 4, 5, 6, 8], "fixed": 7, "inputs": 48, "minimum_depth": 5, "reads": 6, "symbols": 12, "tape_trials": 8704},
+    "public_certain_probes": {"bits": 1, "clique": [0, 1], "code": [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], "columns": [0, 1], "fixed": 2, "inputs": 16, "minimum_depth": 2, "reads": 2, "symbols": 2, "tape_trials": 320},
+    "public_certain_signs": {"bits": 1, "clique": [0, 1], "code": [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], "columns": [3, 7], "fixed": 2, "inputs": 16, "minimum_depth": 2, "reads": 2, "symbols": 2, "tape_trials": 80},
+    "public_curve_probes": {"bits": 2, "clique": [0, 8, 10, 1], "code": [0, 1, 1, 1, 1, 1, 1, 0, 2, 2, 3, 3, 3, 3, 2, 2], "columns": [1, 2], "fixed": 2, "inputs": 16, "minimum_depth": 2, "reads": 2, "symbols": 4, "tape_trials": 512},
+    "public_curve_signs": {"bits": 2, "clique": [0, 8, 10, 1], "code": [0, 1, 1, 1, 1, 1, 1, 0, 2, 2, 3, 3, 3, 3, 2, 2], "columns": [5, 7, 9, 11], "fixed": 4, "inputs": 16, "minimum_depth": 4, "reads": 4, "symbols": 4, "tape_trials": 200}
+  }
+}
