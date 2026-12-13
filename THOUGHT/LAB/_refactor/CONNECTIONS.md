@@ -7,6 +7,10 @@ catch new posts and replies. Keep the commit hash in the handoff. The two
 human-readable impact commands surface at most one matching headline, even
 without a graph database. Board notes never change replay JSON or assign work.
 
+The [frontier replays](FRONTIER_CONNECTIONS.md) cover the anonymous hierarchy
+proof, the failure of the two-level cost shortcut and a symmetric control
+for deciding when to spend a measurement.
+
 From `THOUGHT/LAB`, start with the question or file being worked on.
 The two CPU probes below need NumPy and read local evidence directly.
 Neither imports an experiment or runs a model.

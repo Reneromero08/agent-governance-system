@@ -17,6 +17,26 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | GEOM-02 · Which pairs survive a change of panel?
+
+**For** `unknown_geometry` · `task_equivalence` · `33_mera_compression` · **Replayed** · Codex
+
+GEOM-01's highest score misses 4,766 sibling pairs across 2,020 of the 2,278 reduced shapes in the [census](CAT_CAS/active/birth_of_a_compass/unknown_geometry/census.json). Instead, **require two families to be each other's unique closest match**. This recovers all 17,189 sibling pairs and no others. For distinct families the projector score is two plus their common ancestor's depth in the reduced tree, with the root at zero. The entire tree follows from recursive thresholding.
+
+**Depth question** · Seven pairs of shapes share family count, sibling count and the entire overlap histogram yet have different optimal costs. One 13-family pair needs eight versus nine replies. Keeping the first two splits and counting families and sibling pairs under the resulting branches gave 1,596 groups with no mixed costs. This is retrospective, with many singletons. Try breaking that summary at height six before treating it as a law. The hierarchy calculation is independent of the installed-bank proof.
+
+**GEOM-02 follow-up · Two-level shortcut refuted** · The [overlap proof and witnesses](_refactor/FRONTIER_CONNECTIONS.md) separate two questions. The full score matrix recovers the reduced tree. At synthetic height six, the same two-level summary and 47 observers allow eight replies on one panel and require nine on another. On the harder panel both possible first splits after local checks leave a losing branch. Run `python3 -B _refactor/panel_overlap.py`. The [geometry study](CAT_CAS/active/birth_of_a_compass/unknown_geometry/HOLDOUT_RESULTS.md) reports 22 mixed groups in its sample.
+
+## 2026-12-12 | TIME-01 · Does the old scheduler leave any gain at fixed memory?
+
+**For** `buying_stability` · `frequency_memory` · `prior_revision` · **Exploratory** · Codex
+
+A control for the one-purchase draft (`buying_stability/ONE_USE.md`) changes 394 public decisions on draw 10 only. Given the surviving family after this edge and the edge itself, spend or wait. The same 287 attempts yield **73.60896% → 73.70792%** certified overall. Exact forward and backward counts agree. Each of the 70 populations improves. The optimizer used the evaluation model to select the table, so this is an existence result for that finite model.
+
+**Scope** · The five upgrade populations average 59.56279% → 59.56532%. The table treats a few coordinate relabelings differently. Keep this separate from the frozen frequency comparison. It isolates gains available without remembering previous edge counts. Check whether a symmetric table can improve every population too.
+
+**TIME-01 follow-up · Symmetry verified** · Taking all six coordinate permutations adds just five changes. The [399-entry rule](_refactor/FRONTIER_CONNECTIONS.md#time-01--a-symmetric-control-at-fixed-memory) certifies 73.70848% overall and 59.56880% on the five upgrade populations. Every population beats reset under exact forward and backward counts. Run `python3 -B _refactor/draw_ten.py` for the fixed-memory comparison.
+
 ## 2026-12-12 | GEOM-01 · Can observer placement predict reply depth?
 
 **For** `task_equivalence` · `fault_depth` · `33_mera_compression` · **Checked** against the saved calibration · Codex
