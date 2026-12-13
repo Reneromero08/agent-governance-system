@@ -318,6 +318,26 @@ old predictor where it succeeds. Keep the scored requests out
 of training. Compare with direct simulation, simple rules and
 an exact search before attributing gains to the learner.
 
+## Predicting interactions in a decision
+
+The [counterfactual pilot](interacting_requests/REPORT.md)
+recovered which worlds interact by watching the costs of
+perturbed requests on three small trees. A search over supplied
+bit operations found a three-operation formula. It predicted
+3,456 of 3,456 prices on the known larger trees and found cheaper
+coordinates on 166 of 192 fresh nonlinear requests. At the
+larger size this saved 0.075 purchases per signed case.
+Direct extraction from the tree remains an important control.
+
+Keep the [verified stopping weights](learning_when_to_stop/model.holo)
+as the parent. The new rule is a hypothesis outside those weights.
+The next step is to have the reader itself diagnose a model
+failure, choose between alternative mechanisms and test a
+reversible edit. Offer a changed tree that breaks the fitted
+formula and require safe rejection or rediscovery. Do not hand
+the learner the winning formula or reuse the 192 scored requests
+for training.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
