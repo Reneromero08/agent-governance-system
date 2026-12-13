@@ -1,0 +1,508 @@
+{
+  "assembly": {
+    "1": {
+      "checks": {
+        "other_local": 2176,
+        "readout": 32
+      },
+      "prices": {
+        "80": 1,
+        "81": 1
+      }
+    },
+    "2": {
+      "checks": {
+        "other_local": 8704,
+        "outside": 9216,
+        "readout": 128
+      },
+      "prices": {
+        "160": 1,
+        "161": 2,
+        "162": 1
+      }
+    },
+    "3": {
+      "checks": {
+        "other_local": 26112,
+        "outside": 55296,
+        "readout": 384
+      },
+      "prices": {
+        "240": 1,
+        "241": 3,
+        "242": 3,
+        "243": 1
+      }
+    },
+    "4": {
+      "checks": {
+        "other_local": 69632,
+        "outside": 221184,
+        "readout": 1024
+      },
+      "prices": {
+        "320": 1,
+        "321": 4,
+        "322": 6,
+        "323": 4,
+        "324": 1
+      }
+    },
+    "5": {
+      "checks": {
+        "other_local": 174080,
+        "outside": 737280,
+        "readout": 2560
+      },
+      "prices": {
+        "400": 1,
+        "401": 5,
+        "402": 10,
+        "403": 10,
+        "404": 5,
+        "405": 1
+      }
+    }
+  },
+  "cards": [
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      4,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      4,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      4,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      4,
+      4,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      8,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      8,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      8,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      2,
+      8,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      4,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      4,
+      6,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      10,
+      12,
+      24
+    ],
+    [
+      1,
+      1,
+      10,
+      12,
+      24
+    ]
+  ],
+  "combined": {
+    "ambiguous_outcomes": 86,
+    "pairs": 94,
+    "possible_outcomes": 6755
+  },
+  "lean": {
+    "certificate": "68f8fce654e9252c15295003641d130b4b3379c5f87c06f623058617c15406aa",
+    "dependencies": {
+      "actualPrice": [
+        "propext",
+        "Quot.sound"
+      ],
+      "blockCards": [],
+      "blockSize": [],
+      "blockTwins": [
+        "propext"
+      ],
+      "eachBlock": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "indistinguishable": [],
+      "locality": [
+        "propext"
+      ],
+      "lowerBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "noCross": [
+        "propext"
+      ],
+      "positive": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sameCards": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sharp": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sites": [
+        "propext",
+        "Quot.sound"
+      ],
+      "stockLaw": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sumScan": [
+        "propext",
+        "Quot.sound"
+      ],
+      "timeScan": [
+        "propext"
+      ],
+      "twinsTotal": [
+        "propext",
+        "Quot.sound"
+      ],
+      "zeroWeight": []
+    },
+    "inherited": 26,
+    "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lock": "b29078c3bb09e0e41aef340185dbcb42e4951bf50db75a10b66e2507fe686dc5",
+    "status": "lean_kernel_verified"
+  },
+  "mixed_stock": [
+    {
+      "group": [
+        "++++++..+....++++..+....++++..+..+..+++...++...",
+        "++++++..+....+++..+..+..+++++..+....+++...++...",
+        "++++++...+...++++...+...+++++....+..++++....+..",
+        "++++++...+...++++....+..+++++...+...++++....+.."
+      ],
+      "price": [
+        [
+          81,
+          9
+        ],
+        [
+          81,
+          9
+        ],
+        [
+          80,
+          9
+        ],
+        [
+          80,
+          9
+        ]
+      ],
+      "question": [
+        [
+          1,
+          1,
+          2,
+          2,
+          6,
+          12,
+          24
+        ],
+        [
+          1,
+          1,
+          4,
+          6,
+          12,
+          24
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "group": [
+        "+++++++..+....++++..+....++++..+..+..+++...++....",
+        "+++++++..+....+++..+..+..+++++..+....+++...++....",
+        "+++++++...+...++++...+...+++++....+..++++....+...",
+        "+++++++...+...++++....+..+++++...+...++++....+..."
+      ],
+      "price": [
+        [
+          84,
+          9
+        ],
+        [
+          84,
+          9
+        ],
+        [
+          83,
+          9
+        ],
+        [
+          83,
+          9
+        ]
+      ],
+      "question": [
+        [
+          1,
+          1,
+          2,
+          2,
+          2,
+          6,
+          12,
+          24
+        ],
+        [
+          1,
+          1,
+          2,
+          4,
+          6,
+          12,
+          24
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "receiver": [
+    1,
+    1,
+    4,
+    6,
+    12,
+    24
+  ],
+  "source": [
+    1,
+    1,
+    2,
+    2,
+    6,
+    12,
+    24
+  ],
+  "sources": {
+    "Blocks.lean": "5e5180548cb2132053f0cbb130e1f407050d5c57661f91ac00a95c972a7d90b7",
+    "Hierarchy.lean": "e29f6ace562cb2680d13893d5486994e704c9de1b894e71ea1e8df51daf3f206",
+    "blind.py": "f570a7130829dc05a7f36c861c617f130a69204adc2ef5bb9e8ecc4c1968b4e3",
+    "blocks.py": "f597db30b8f74adc43cead8aa09303cc3e1b262208e94ef21daa0f1c8c1f29e0",
+    "decoder.py": "c4f8f4a4536c0106a228e6f54cbf4005f3e52ff4538a638845c68159c922c0ce",
+    "deeper.py": "81fd5459f63cd590b0f3831f3398caa32ba7fa34aa48f1a27397f01253a1aed7",
+    "holdout.json": "152606252276f34b490b7660ad83bd1ad3604f4e8463020e03bac6382327ce9f",
+    "panels.py": "8a82dc47365bfabff85dc86a8e4c30bdf159472c84e78880ccbe7648e8fc9d92",
+    "proof.json": "60a570efd7226af58a05e3de57a006550b05da9a7a2e1e1d6922136cea90cc5f",
+    "relay.json": "f18bdbe924de1756cdf720c891ee5c0be6a5ab841426ea521a165a7827b37745",
+    "relay_world.py": "748e0cf1b10a36e736cacc6ac620e6cd013a28f67735aa14bbdc7c8543aeb3b0",
+    "test_relay.py": "7cdeb826148101510edb9a82d5b9896e09b2bd69867fba4ec3301b464052df9c"
+  },
+  "tape": {
+    "bytes": 10561536,
+    "changed": 2541383,
+    "ledger": "77a19b54d1900ff75476dc322e9a08be8aaac1cf64831a2d966834203d5fe7af",
+    "loans": 62
+  }
+}

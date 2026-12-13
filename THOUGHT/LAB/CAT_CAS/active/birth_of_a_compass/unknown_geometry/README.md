@@ -20,6 +20,9 @@ setting has to be recovered exactly. We vary which families exist and
 hide their arrangement. The [protocol](PROTOCOL.md) was recorded in
 `f372ab02`. A [second experiment](HOLDOUT_RESULTS.md) asks what happens
 when observers cannot line up their calibration examples.
+The [one-bit test and its limit](RELAY.md) show when a single shared
+example prices both budgets and how repeated independent ambiguities
+force more observations.
 
 ## The general law for installations
 
