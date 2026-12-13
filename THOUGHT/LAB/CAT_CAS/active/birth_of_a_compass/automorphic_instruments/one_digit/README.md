@@ -48,6 +48,13 @@ covered all 14 remaining cases. In the gas follow-up the
 state, with very little sensitivity to dropping 41, 43 and
 47 once the parameter was fixed.
 
+On [198–200](BAND198.md) the observer searched from eleven
+weights alone. All 33 candidates passed both the independent
+fourth and seven gas ratios. The plain fit still missed the
+parameter target on 21. [Eliminating the unknown 37 direction](SEPARATION198.md)
+fixed all 21. A [local spacing comparison](SITES198.md) tested
+whether the two hidden quantities favor different observations.
+
 ## What the observer gets
 
 * Twelve labeled prime coefficients through 37, each at six

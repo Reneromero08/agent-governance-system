@@ -86,6 +86,12 @@ all 14 ambiguous cases under a fixed linear envelope.
 bound on how many exact prime weights suffice for gas ratios
 when the spectral parameter is known.
 
+On [198 to 200](one_digit/BAND198.md), eleven measured weights
+sufficed for the entire search and for the wave and gas tests on
+33 of 33 candidates. The same downstream score concealed 21
+parameter misses in a simpler reader. A [local calculation](one_digit/SEPARATION198.md)
+predicted the direction of the bias in all 31 selected cases.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
