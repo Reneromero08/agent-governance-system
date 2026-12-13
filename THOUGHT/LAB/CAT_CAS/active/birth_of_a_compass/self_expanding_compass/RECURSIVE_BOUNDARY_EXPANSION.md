@@ -61,8 +61,16 @@ original read and symbol limits. The problem descriptions and ceilings
 were known before training. Seven more final trees acquired sufficient
 evidence but could not fit the message budget. The next challenge
 must distinguish the value of a query for communication from its
-value for resolving a local decision. The larger fresh scale remains
-open.
+value for resolving a local decision.
+
+The [shared measurement study](shared_measurements/REPORT.md) replaced
+the challenge with a one-bit transmission game. A rule learned on eight
+wires found verified instruments on 314 of 320 regular devices with
+two coordinates fixed, including 63 of 64 at both 40 and 64 wires.
+A separate algebraic check agreed on every result, including the six
+impossibilities. The observation ceiling stayed fixed. Computation and
+tap counts grew. A human supplied the new game and continuation mechanism
+after the outside test. This is a separate scale result.
 
 > Starting from the verified Compass, produce three successive generations
 > that each diagnose a failure, invent and validate a reusable change, and
