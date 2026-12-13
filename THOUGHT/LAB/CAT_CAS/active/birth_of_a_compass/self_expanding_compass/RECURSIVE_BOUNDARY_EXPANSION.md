@@ -382,6 +382,20 @@ work as observations? Test a stream of fresh tasks without
 extra bills, protect the exact service contract and assess
 whether the system can tell when learning has stalled.
 
+## Learning from ordinary work
+
+The [stream pilot](learning_while_serving/REPORT.md) borrowed
+the price of each completed job. A supplied greedy rule reduced
+excess purchases from 71,064 to 20,664 and identified all
+1,024 correct pairs by job ten. It had a prior minimum
+certificate for 8,052 of 12,288 jobs. A policy demanding that
+certificate from the start could accept just 13 of 192 job
+positions. Every accepted total was uninformative. The
+[strict argument](learning_while_serving/Certainty.lean)
+applies whenever the minimum is independent of the placement.
+Can an observer synthesize an informative reading from the
+timing of purchases while keeping the optimal total intact?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
