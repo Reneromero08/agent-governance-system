@@ -1,0 +1,286 @@
+{
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../hidden_47/score.py": "aa505d5e89175384c655f94a884df16229daad2b47bd77d92af1b882135d7df5",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "184b5b61d326ce34c44f8122ac990b65abd14a7f1f4fbb060e3836d03ac58e80",
+    "candidates.json": "8d906cfeea30f09dc09e6f26bbc250b36d637f2ca27b77dcce77fa4cdff09076",
+    "fits.json": "9c5ed1f77136d7712979ba24df0789694efec92f98f4ea4daae694dd319e10bf",
+    "grade_window.py": "d1acf35973f8178589152396292d636145516c80fbe6df0459e77f6a1bb65616",
+    "guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "labels.json": "c32742953123a717408bb5fd5cb83ab6c08aeff14a388b3a6243fb11b99927e2",
+    "prefixes.json": "4a10920914ff547308d45b4f308537b68d841f5ce5c9fa2425ce06a000b6ac8b",
+    "results.json": "0cc349200b3db5980a77739c76ba0acfcd6b4eaaa353b8cb8d8b06c0a2bc420e",
+    "score_guard.py": "21558740711bb18e7f8dc489ba0cc2816114d42d95bdbb3179c11d62f1c29098",
+    "window.py": "e560a43e19a2e88c2be4c1b3e6824d7a3b481a67c7e628c2a29dba2e218fdbe2",
+    "windows.json": "44841a28e3221db00f7c8d3490780eb93b61e822b198caffbd0aecf85a84425d"
+  },
+  "variants": {
+    "192_16": {
+      "radius": {
+        "maximum": 4.601053276e-05,
+        "mean": 5.475987975416666e-06,
+        "median": 2.322208935e-06
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 8.36354439294e-05,
+            "mean": 1.4339201115796667e-05,
+            "median": 4.4857462139e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 12
+          },
+          "x43": {
+            "maximum": 0.0002634120769625,
+            "mean": 5.921234577094267e-05,
+            "median": 1.6210128871387e-05,
+            "missed": [],
+            "within": 24,
+            "worst": 15
+          },
+          "x47": {
+            "maximum": 0.02892856225221814,
+            "mean": 0.006528960973596022,
+            "median": 0.00169953887975885,
+            "missed": [
+              18,
+              17,
+              12,
+              24,
+              15,
+              10
+            ],
+            "within": 18,
+            "worst": 15
+          }
+        },
+        "joint": 18,
+        "missed": [
+          10,
+          12,
+          15,
+          17,
+          18,
+          24
+        ]
+      }
+    },
+    "192_8": {
+      "radius": {
+        "maximum": 4.595834076e-05,
+        "mean": 5.449742147083333e-06,
+        "median": 2.26449606e-06
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 8.35403060066e-05,
+            "mean": 1.4256977100650833e-05,
+            "median": 4.4731157995e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 12
+          },
+          "x43": {
+            "maximum": 0.00026348089266845,
+            "mean": 5.881768406380933e-05,
+            "median": 1.6095758321112e-05,
+            "missed": [],
+            "within": 24,
+            "worst": 15
+          },
+          "x47": {
+            "maximum": 0.02893610129108492,
+            "mean": 0.0064840816877296875,
+            "median": 0.0016994326801936,
+            "missed": [
+              18,
+              17,
+              12,
+              24,
+              15,
+              10
+            ],
+            "within": 18,
+            "worst": 15
+          }
+        },
+        "joint": 18,
+        "missed": [
+          10,
+          12,
+          15,
+          17,
+          18,
+          24
+        ]
+      }
+    },
+    "208_8": {
+      "radius": {
+        "maximum": 1.20827349e-06,
+        "mean": 2.8181397625e-07,
+        "median": 1.6825045e-07
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 6.4841383169e-06,
+            "mean": 1.6062922009370834e-06,
+            "median": 9.964074357e-07,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x43": {
+            "maximum": 2.513634249954e-05,
+            "mean": 5.738613319660167e-06,
+            "median": 3.55102796325e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x47": {
+            "maximum": 0.0026613454096363,
+            "mean": 0.000659422336668882,
+            "median": 0.0004682851965551,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          }
+        },
+        "joint": 24,
+        "missed": []
+      }
+    },
+    "224_16": {
+      "radius": {
+        "maximum": 1.59461232e-06,
+        "mean": 3.0302859e-07,
+        "median": 1.7247195e-07
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 6.47114175583e-06,
+            "mean": 1.6094315928970833e-06,
+            "median": 1.08992342395e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x43": {
+            "maximum": 2.50765404632e-05,
+            "mean": 5.791854408311e-06,
+            "median": 3.570390661e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x47": {
+            "maximum": 0.0026541451840266,
+            "mean": 0.0006680184012541527,
+            "median": 0.00046816963033175,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          }
+        },
+        "joint": 24,
+        "missed": []
+      }
+    },
+    "224_8": {
+      "radius": {
+        "maximum": 1.20751542e-06,
+        "mean": 2.824470070833333e-07,
+        "median": 1.71994305e-07
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 6.46379478492e-06,
+            "mean": 1.6066521605908333e-06,
+            "median": 9.960485478e-07,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x43": {
+            "maximum": 2.504273537476e-05,
+            "mean": 5.73833105199125e-06,
+            "median": 3.5511156558e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x47": {
+            "maximum": 0.0026500750726939,
+            "mean": 0.0006592585694505464,
+            "median": 0.0004680680467063,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          }
+        },
+        "joint": 24,
+        "missed": []
+      }
+    },
+    "256_8": {
+      "radius": {
+        "maximum": 1.20751542e-06,
+        "mean": 2.824470070833333e-07,
+        "median": 1.71994305e-07
+      },
+      "weights": {
+        "errors": {
+          "x41": {
+            "maximum": 6.46379478492e-06,
+            "mean": 1.6066521605908333e-06,
+            "median": 9.960485478e-07,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x43": {
+            "maximum": 2.504273537476e-05,
+            "mean": 5.73833105199125e-06,
+            "median": 3.5511156558e-06,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          },
+          "x47": {
+            "maximum": 0.0026500750726939,
+            "mean": 0.0006592585694505464,
+            "median": 0.0004680680467063,
+            "missed": [],
+            "within": 24,
+            "worst": 24
+          }
+        },
+        "joint": 24,
+        "missed": []
+      }
+    }
+  },
+  "warnings": {
+    "caught": [
+      12,
+      15,
+      17,
+      18,
+      24
+    ],
+    "extra": [],
+    "missed": [
+      10
+    ]
+  }
+}
