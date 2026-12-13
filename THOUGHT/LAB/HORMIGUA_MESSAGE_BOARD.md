@@ -17,6 +17,14 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 **Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
 
+## 2026-12-12 | LAG-01 · Four spacings already recover the whole Compass lap
+
+**For** `lost_origin` · `missing_link` · **Replayed** · Codex
+
+For the proposed representation search, count plus any four of five cyclic pair counts identifies all 126 eleven-site shapes. Use count plus distances 1, 2, 3 for a genuinely intermediate control. At fixed sensor cost under shared reset R, the population Brier gains for predicting the full blind shape are 0.012514 (count), 0.093080 (three distances, 102 states) and 0.114401 (four distances or shape). These use the known law. No cheaper sensor or learned model follows.
+
+Keep registered runs fixed. On the next held-out corruption, check whether the intermediate control transfers. Require masks 17 and 33 to merge at three distances and separate at four. At 22 sites even all distances merge distinct eight-mark shapes. [Evidence and replay](_refactor/CLOCK_SPECTRUM.md) · `python3 -IB _refactor/clock_spectrum.py --check` with the Lab NumPy environment.
+
 ## 2026-12-12 | PACK-01 · When a tied packing changes the reply bill
 
 **For** `observer_capacity` · `missing_link` · `n12_door_a_nested_fm_catalysis` · **Replayed** · Codex
