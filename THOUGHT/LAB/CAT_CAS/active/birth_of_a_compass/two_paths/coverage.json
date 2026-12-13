@@ -1,0 +1,421 @@
+{
+  "receipt": {
+    "packets": "b1a4203bec89ed992e1c0936e93be91c4ab4f73e0a400b0592e024a4a9c72457",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 444872,
+      "changed": 124011,
+      "ledger": "d386394e0d22816548af5c32f3e8d7718c8d544ea0d6fef9e31fc6b1e6b6f7c1",
+      "loans": 42
+    }
+  },
+  "rows": [
+    {
+      "assignments": 12,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        12
+      ],
+      "by_observed": [
+        12
+      ],
+      "digest": "fba7911ea284cf39f83fcebe24ad1517283eea9c5ea658697f48bd0af0490759",
+      "f": 0,
+      "peers": 4,
+      "replays": 12,
+      "stock": 9
+    },
+    {
+      "assignments": 264,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        12,
+        252
+      ],
+      "by_observed": [
+        12,
+        124
+      ],
+      "digest": "ee98021b0651aa7204b4ebca7cf6fd1b310bd4e4b9d437bffd6a2c259724ea83",
+      "f": 1,
+      "peers": 4,
+      "replays": 136,
+      "stock": 21
+    },
+    {
+      "assignments": 448,
+      "block": 6,
+      "brute": false,
+      "by_faults": [
+        16,
+        432
+      ],
+      "by_observed": [
+        16,
+        210
+      ],
+      "digest": "9a4fe9deda07043ceb276394164ab5b1506ba75c59fe4cfbad6461e3f9a75e00",
+      "f": 1,
+      "peers": 6,
+      "replays": 226,
+      "stock": 27
+    },
+    {
+      "assignments": 15152,
+      "block": 6,
+      "brute": false,
+      "by_faults": [
+        16,
+        688,
+        14448
+      ],
+      "by_observed": [
+        16,
+        338,
+        2404
+      ],
+      "digest": "80e0c1442a34925c3dd7b6bbc84c8bc1ed08d646987e9180dcb0cf6a7aa19a46",
+      "f": 2,
+      "peers": 6,
+      "replays": 2758,
+      "stock": 43
+    },
+    {
+      "assignments": 680,
+      "block": 8,
+      "brute": true,
+      "by_faults": [
+        20,
+        660
+      ],
+      "by_observed": [
+        20,
+        320
+      ],
+      "digest": "9e78571d3ef15a3dcbd03337d65944eb74dfda06e5b2382b1e7105ee56bd5be4",
+      "f": 1,
+      "peers": 8,
+      "replays": 340,
+      "stock": 33
+    },
+    {
+      "assignments": 28640,
+      "block": 8,
+      "brute": true,
+      "by_faults": [
+        20,
+        1060,
+        27560
+      ],
+      "by_observed": [
+        20,
+        520,
+        4418
+      ],
+      "digest": "28ced4276f89c508ae4061e005b129c7a592da777a516d5816789f3744748a86",
+      "f": 2,
+      "peers": 8,
+      "replays": 4958,
+      "stock": 53
+    },
+    {
+      "assignments": 700,
+      "block": 4,
+      "brute": true,
+      "by_faults": [
+        20,
+        680
+      ],
+      "by_observed": [
+        20,
+        320
+      ],
+      "digest": "c270a063392bc19bca56659c7eb8af50b9ecf7e0bfe696acbea6b902b8f7e407",
+      "f": 1,
+      "peers": 8,
+      "replays": 340,
+      "stock": 34
+    },
+    {
+      "assignments": 29720,
+      "block": 4,
+      "brute": true,
+      "by_faults": [
+        20,
+        1080,
+        28620
+      ],
+      "by_observed": [
+        20,
+        520,
+        4404
+      ],
+      "digest": "ee6401f2313ad18e24577663d5ffb5802e9692e2a26fd44434441872756dca78",
+      "f": 2,
+      "peers": 8,
+      "replays": 4944,
+      "stock": 54
+    },
+    {
+      "assignments": 960,
+      "block": 10,
+      "brute": false,
+      "by_faults": [
+        24,
+        936
+      ],
+      "by_observed": [
+        24,
+        436
+      ],
+      "digest": "8937af1b6a38bde5220464c2342ac0cd841b3987876546413d3146345c04c654",
+      "f": 1,
+      "peers": 10,
+      "replays": 460,
+      "stock": 39
+    },
+    {
+      "assignments": 1288,
+      "block": 12,
+      "brute": false,
+      "by_faults": [
+        28,
+        1260
+      ],
+      "by_observed": [
+        28,
+        576
+      ],
+      "digest": "f188d5a2ef0862a6a424b75a1275ebe5f538372ba1be41075b4b6f3237453d02",
+      "f": 1,
+      "peers": 12,
+      "replays": 604,
+      "stock": 45
+    },
+    {
+      "assignments": 1344,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        28,
+        1316
+      ],
+      "by_observed": [
+        28,
+        600
+      ],
+      "digest": "1205502a9f372e788ad3af799a447fdda7fb9d46543849d142fcd0aefee5fffd",
+      "f": 1,
+      "peers": 12,
+      "replays": 628,
+      "stock": 47
+    },
+    {
+      "assignments": 2088,
+      "block": 16,
+      "brute": false,
+      "by_faults": [
+        36,
+        2052
+      ],
+      "by_observed": [
+        36,
+        904
+      ],
+      "digest": "936af5afc5da10347398e079d6b29f32be09a86bc6cd3f493f53b32a968fd6da",
+      "f": 1,
+      "peers": 16,
+      "replays": 940,
+      "stock": 57
+    },
+    {
+      "assignments": 2196,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        36,
+        2160
+      ],
+      "by_observed": [
+        36,
+        958
+      ],
+      "digest": "271da0ae1878774c7b44e04bf967028c05da8e4ba7d73f0b7c84aff209114a9e",
+      "f": 1,
+      "peers": 16,
+      "replays": 994,
+      "stock": 60
+    },
+    {
+      "assignments": 283448,
+      "block": 20,
+      "brute": false,
+      "by_faults": [
+        44,
+        4972,
+        278432
+      ],
+      "by_observed": [
+        44,
+        2296,
+        32766
+      ],
+      "digest": "2a1a1b8897fc901f945a81113341d1c933463449442bcb01e1f1bdb517389e75",
+      "f": 2,
+      "peers": 20,
+      "replays": 35106,
+      "stock": 113
+    },
+    {
+      "assignments": 303776,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        44,
+        5148,
+        298584
+      ],
+      "by_observed": [
+        44,
+        2368,
+        37180
+      ],
+      "digest": "5536b3576d5dd24fc53d8bbc3024d38421765095091a37f0086785de769e5256",
+      "f": 2,
+      "peers": 20,
+      "replays": 39592,
+      "stock": 117
+    },
+    {
+      "assignments": 463424,
+      "block": 24,
+      "brute": false,
+      "by_faults": [
+        52,
+        6916,
+        456456
+      ],
+      "by_observed": [
+        52,
+        3152,
+        50898
+      ],
+      "digest": "44a53eaa16b54ae5e9d1c58894f007fc83a26ede8f04ab1aff7868c3d1c03d36",
+      "f": 2,
+      "peers": 24,
+      "replays": 54102,
+      "stock": 133
+    },
+    {
+      "assignments": 498784,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        52,
+        7176,
+        491556
+      ],
+      "by_observed": [
+        52,
+        3278,
+        58212
+      ],
+      "digest": "a12a4bcba6e9fb6735ba05c4f6483ebfc9bd58fd1a8c4a07fad1887061d77cc6",
+      "f": 2,
+      "peers": 24,
+      "replays": 61542,
+      "stock": 138
+    },
+    {
+      "assignments": 1023536,
+      "block": 32,
+      "brute": false,
+      "by_faults": [
+        68,
+        11764,
+        1011704
+      ],
+      "by_observed": [
+        68,
+        5248,
+        105242
+      ],
+      "digest": "fa51e3e3ee2f86a0cc0da8b82209816c7d17cd7bf95c8c3097cc681356a55a05",
+      "f": 2,
+      "peers": 32,
+      "replays": 110558,
+      "stock": 173
+    },
+    {
+      "assignments": 1107788,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        68,
+        12240,
+        1095480
+      ],
+      "by_observed": [
+        68,
+        5506,
+        121290
+      ],
+      "digest": "3004c1e37cc47f7640d642b104cae0c0a215a7dc25300b1e2bcbde9128825cea",
+      "f": 2,
+      "peers": 32,
+      "replays": 126864,
+      "stock": 180
+    },
+    {
+      "assignments": 7340784,
+      "block": 64,
+      "brute": false,
+      "by_faults": [
+        132,
+        43956,
+        7296696
+      ],
+      "by_observed": [
+        132,
+        18700,
+        585634
+      ],
+      "digest": "6a2ff21fc20dfee143f9c4dfee454f76b70160aad2f4040a57472979c5c5afb1",
+      "f": 2,
+      "peers": 64,
+      "replays": 604466,
+      "stock": 333
+    },
+    {
+      "assignments": 8015964,
+      "block": 4,
+      "brute": false,
+      "by_faults": [
+        132,
+        45936,
+        7969896
+      ],
+      "by_observed": [
+        132,
+        20170,
+        809958
+      ],
+      "digest": "b5f52f8c1881c31dab553636d7e2ee11987c31e9f688e241ce7692898d733263",
+      "f": 2,
+      "peers": 64,
+      "replays": 830260,
+      "stock": 348
+    }
+  ],
+  "sources": {
+    "coverage.py": "359700c5aceef753832f881360858d66f77514ced014284d3705ecce5701e62f",
+    "results.json": "1fbd97511c550effc0d785d37f6ea3a2ff2136becbc4f64ed3c2578cbedf4f05"
+  }
+}

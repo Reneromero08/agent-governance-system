@@ -82,6 +82,14 @@ one additional copy. The [audit](AUDIT.md#when-the-graph-gives-the-price)
 gives the bound and distinguishes the 33,866 graph checks from the
 physical runs.
 
+## Beyond the four-target case
+
+[Two ordered views](../two_paths/README.md) drops the complementary
+graph assumption. Even with just two possible letters per target
+at each observer, the smallest obstruction can be arbitrarily large.
+Two paths also give a direct way to count the extra copies required
+when the remaining questions fit.
+
 ## Evidence and limits
 
 * [Registered predictions](PROTOCOL.md) at `5e83d08a`.

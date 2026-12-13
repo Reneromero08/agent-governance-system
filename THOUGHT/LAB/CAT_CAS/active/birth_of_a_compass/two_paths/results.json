@@ -1,0 +1,2883 @@
+{
+  "benchmarks": {
+    "rows": [
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              3,
+              2,
+              5
+            ]
+          ],
+          "excluded": [
+            5
+          ],
+          "greedy": [
+            5
+          ],
+          "intervals": 1
+        },
+        "copies": 9,
+        "depth": 2,
+        "f": 0,
+        "peers": 4,
+        "replay": {
+          "assignments": 12,
+          "digest": "e9cabe35304300fd6e155956fb3dc165a4def9314487b54ae17610f39b40ff55",
+          "exhaustive": true,
+          "maximum": 6,
+          "minimum": 2
+        },
+        "seed": 12241347
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              3,
+              5,
+              1,
+              4
+            ]
+          ],
+          "excluded": [
+            4
+          ],
+          "greedy": [
+            4
+          ],
+          "intervals": 1
+        },
+        "copies": 21,
+        "depth": 2,
+        "f": 1,
+        "peers": 4,
+        "replay": {
+          "assignments": 264,
+          "digest": "bb7f581b73d530c43b336c9242d07731e4adb70fc733fb64888972784c7eb62b",
+          "exhaustive": true,
+          "maximum": 13,
+          "minimum": 4
+        },
+        "seed": 12241348
+      },
+      {
+        "block": 6,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              5,
+              1,
+              2,
+              4,
+              3,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 27,
+        "depth": 3,
+        "f": 1,
+        "peers": 6,
+        "replay": {
+          "assignments": 448,
+          "digest": "7bd85c6be6536f586a284e8633993d2664b7aafa1e4de40d5dbb1ede0794fce3",
+          "exhaustive": true,
+          "maximum": 16,
+          "minimum": 4
+        },
+        "seed": 12261368
+      },
+      {
+        "block": 6,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              3,
+              6,
+              2,
+              5,
+              4,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 43,
+        "depth": 3,
+        "f": 2,
+        "peers": 6,
+        "replay": {
+          "assignments": 15152,
+          "digest": "6c48f82097cb7e09908d0ed30b3537f380c237dbd44679e57269d13171e38eac",
+          "exhaustive": true,
+          "maximum": 25,
+          "minimum": 5
+        },
+        "seed": 12261369
+      },
+      {
+        "block": 8,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              2,
+              7,
+              6,
+              4,
+              9,
+              8,
+              5
+            ]
+          ],
+          "excluded": [
+            5
+          ],
+          "greedy": [
+            5
+          ],
+          "intervals": 1
+        },
+        "copies": 33,
+        "depth": 4,
+        "f": 1,
+        "names": [
+          3,
+          1,
+          6,
+          5,
+          7,
+          8,
+          2,
+          9,
+          0,
+          4
+        ],
+        "peers": 8,
+        "plan": {
+          "f": 1,
+          "first": 1,
+          "letters": [
+            [],
+            [
+              72,
+              40,
+              640,
+              132,
+              36,
+              1280,
+              768
+            ],
+            [],
+            [
+              132,
+              264,
+              516,
+              48,
+              1088,
+              1280,
+              136
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "low": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "screened": [
+            5,
+            1,
+            3
+          ],
+          "second": 3,
+          "stock": [
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3
+          ],
+          "tree": [
+            3,
+            48,
+            [
+              1,
+              1920,
+              [
+                3,
+                264,
+                [
+                  1,
+                  36,
+                  [
+                    "peer",
+                    0
+                  ],
+                  [
+                    "peer",
+                    7
+                  ]
+                ],
+                [
+                  "peer",
+                  2
+                ]
+              ],
+              [
+                3,
+                136,
+                [
+                  1,
+                  1280,
+                  [
+                    "peer",
+                    4
+                  ],
+                  [
+                    "peer",
+                    8
+                  ]
+                ],
+                [
+                  "peer",
+                  9
+                ]
+              ]
+            ],
+            [
+              "peer",
+              6
+            ]
+          ]
+        },
+        "replay": {
+          "assignments": 680,
+          "digest": "4bef1bee9165af7ddec0adaff14d7e5ad0b7a659650265f8e0821f3fc9806850",
+          "exhaustive": true,
+          "maximum": 19,
+          "minimum": 4
+        },
+        "seed": 12281388,
+        "table": [
+          [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            72,
+            3,
+            40,
+            2044,
+            640,
+            1040,
+            132,
+            36,
+            1280,
+            768
+          ],
+          [
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            132,
+            2044,
+            264,
+            3,
+            516,
+            96,
+            48,
+            1088,
+            1280,
+            136
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "block": 8,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              8,
+              0,
+              4,
+              2,
+              1,
+              6,
+              5,
+              9
+            ]
+          ],
+          "excluded": [
+            9
+          ],
+          "greedy": [
+            9
+          ],
+          "intervals": 1
+        },
+        "copies": 53,
+        "depth": 4,
+        "f": 2,
+        "peers": 8,
+        "replay": {
+          "assignments": 28640,
+          "digest": "00de243c9addf82c01a11268e302db2f60f3e2a87c48becf6ddeb2deb86cfac6",
+          "exhaustive": true,
+          "maximum": 30,
+          "minimum": 5
+        },
+        "seed": 12281389
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              3,
+              2,
+              5
+            ],
+            [
+              4,
+              8,
+              7,
+              6
+            ]
+          ],
+          "excluded": [
+            5,
+            6
+          ],
+          "greedy": [
+            5,
+            6
+          ],
+          "intervals": 3
+        },
+        "copies": 34,
+        "depth": 3,
+        "f": 1,
+        "names": [
+          1,
+          9,
+          0,
+          3,
+          2,
+          5,
+          4,
+          8,
+          7,
+          6
+        ],
+        "peers": 8,
+        "plan": {
+          "f": 1,
+          "first": 1,
+          "letters": [
+            [],
+            [
+              24,
+              1280,
+              1040,
+              576,
+              36,
+              516
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              1536,
+              520,
+              20,
+              384,
+              160,
+              72
+            ]
+          ],
+          "low": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            8
+          ],
+          "screened": [
+            5,
+            6,
+            1,
+            9
+          ],
+          "second": 9,
+          "stock": [
+            3,
+            4,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4
+          ],
+          "tree": [
+            1,
+            612,
+            [
+              9,
+              20,
+              [
+                1,
+                1280,
+                [
+                  "peer",
+                  0
+                ],
+                [
+                  "peer",
+                  2
+                ]
+              ],
+              [
+                "peer",
+                3
+              ]
+            ],
+            [
+              9,
+              72,
+              [
+                1,
+                36,
+                [
+                  "peer",
+                  4
+                ],
+                [
+                  "peer",
+                  7
+                ]
+              ],
+              [
+                "peer",
+                8
+              ]
+            ]
+          ]
+        },
+        "replay": {
+          "assignments": 700,
+          "digest": "106bca0c26ee43df9e243ec75ccfe79d06fd5745e87a2b836dd03fadc64672c1",
+          "exhaustive": true,
+          "maximum": 19,
+          "minimum": 4
+        },
+        "seed": 12281348,
+        "table": [
+          [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            24,
+            3,
+            1280,
+            1040,
+            576,
+            320,
+            160,
+            36,
+            516,
+            2044
+          ],
+          [
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4
+          ],
+          [
+            1536,
+            2044,
+            520,
+            20,
+            384,
+            1040,
+            320,
+            160,
+            72,
+            3
+          ]
+        ]
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              2,
+              4,
+              0,
+              3
+            ],
+            [
+              6,
+              1,
+              7,
+              9
+            ]
+          ],
+          "excluded": [
+            3,
+            9
+          ],
+          "greedy": [
+            3,
+            9
+          ],
+          "intervals": 3
+        },
+        "copies": 54,
+        "depth": 3,
+        "f": 2,
+        "peers": 8,
+        "replay": {
+          "assignments": 29720,
+          "digest": "fc2c61c8f6470d2ac821245f1082303d0cf360eb65262b31b0618bfe579054a7",
+          "exhaustive": true,
+          "maximum": 30,
+          "minimum": 5
+        },
+        "seed": 12281349
+      },
+      {
+        "block": 10,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              3,
+              1,
+              5,
+              9,
+              10,
+              11,
+              0,
+              2,
+              4,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 39,
+        "depth": 4,
+        "f": 1,
+        "peers": 10,
+        "replay": {
+          "assignments": 960,
+          "digest": "8f0ad8e0a86c27e6a68b727a549c5ab9dfd1bddef899e5b2b0a0986ec1dadd2a",
+          "exhaustive": true,
+          "maximum": 21,
+          "minimum": 4
+        },
+        "seed": 12301408
+      },
+      {
+        "block": 10,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              4,
+              7,
+              10,
+              1,
+              6,
+              9,
+              0,
+              8,
+              2,
+              11
+            ]
+          ],
+          "excluded": [
+            11
+          ],
+          "greedy": [
+            11
+          ],
+          "intervals": 1
+        },
+        "copies": 87,
+        "depth": 4,
+        "f": 3,
+        "peers": 10,
+        "replay": {
+          "assignments": 578,
+          "digest": "1c84c4f3ba277e21773f08b9544450d3b1635bbdc776b1c88a12aaf5663ac5e7",
+          "exhaustive": false,
+          "maximum": 47,
+          "seed": 12301410
+        },
+        "seed": 12301410
+      },
+      {
+        "block": 12,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              4,
+              10,
+              3,
+              2,
+              9,
+              12,
+              8,
+              11,
+              13,
+              6,
+              0,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 45,
+        "depth": 4,
+        "f": 1,
+        "peers": 12,
+        "replay": {
+          "assignments": 1288,
+          "digest": "23c18af74c8d2cdc6b01602a6f5976bd73abfe7dce0e3163392112b596cb8a52",
+          "exhaustive": true,
+          "maximum": 23,
+          "minimum": 4
+        },
+        "seed": 12321428
+      },
+      {
+        "block": 12,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              8,
+              11,
+              13,
+              3,
+              6,
+              5,
+              1,
+              9,
+              10,
+              2,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 101,
+        "depth": 4,
+        "f": 3,
+        "peers": 12,
+        "replay": {
+          "assignments": 676,
+          "digest": "ec08804f166b98e9bafec912ef5f89bfa94677f2e1d6847095fe61a0bdde930f",
+          "exhaustive": false,
+          "maximum": 53,
+          "seed": 12321430
+        },
+        "seed": 12321430
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              9,
+              1,
+              5,
+              4
+            ],
+            [
+              6,
+              2,
+              13,
+              11
+            ],
+            [
+              10,
+              8,
+              7,
+              12
+            ]
+          ],
+          "excluded": [
+            4,
+            11,
+            12
+          ],
+          "greedy": [
+            4,
+            11,
+            12
+          ],
+          "intervals": 6
+        },
+        "copies": 47,
+        "depth": 4,
+        "f": 1,
+        "peers": 12,
+        "replay": {
+          "assignments": 1344,
+          "digest": "79608222bd6c39fdd2f5eb2b4b7ddf82fb978cda9f9c7db8e798b9846c5ef736",
+          "exhaustive": true,
+          "maximum": 25,
+          "minimum": 4
+        },
+        "seed": 12321348
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              10,
+              3,
+              7
+            ],
+            [
+              4,
+              13,
+              9,
+              8
+            ],
+            [
+              5,
+              12,
+              2,
+              11
+            ]
+          ],
+          "excluded": [
+            7,
+            8,
+            11
+          ],
+          "greedy": [
+            7,
+            8,
+            11
+          ],
+          "intervals": 6
+        },
+        "copies": 103,
+        "depth": 4,
+        "f": 3,
+        "peers": 12,
+        "replay": {
+          "assignments": 676,
+          "digest": "0c5f1b97d764e3e4ae72583433e68944f336ae62391adb2aa304d0f8f084d727",
+          "exhaustive": false,
+          "maximum": 55,
+          "seed": 12321350
+        },
+        "seed": 12321350
+      },
+      {
+        "block": 16,
+        "certificate": {
+          "attempts": 5,
+          "disjoint": [
+            [
+              9,
+              12,
+              2,
+              0,
+              14,
+              7,
+              13,
+              5,
+              3,
+              6,
+              11,
+              17,
+              1,
+              8,
+              4,
+              16
+            ]
+          ],
+          "excluded": [
+            0
+          ],
+          "greedy": [
+            16
+          ],
+          "intervals": 1
+        },
+        "copies": 57,
+        "depth": 4,
+        "f": 1,
+        "peers": 16,
+        "replay": {
+          "assignments": 2088,
+          "digest": "0572508e35fec86503c9ea40afa016640bc1c7827807c6e40fc29e1513dc10e6",
+          "exhaustive": true,
+          "maximum": 27,
+          "minimum": 4
+        },
+        "seed": 12361468
+      },
+      {
+        "block": 16,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              3,
+              16,
+              5,
+              12,
+              9,
+              1,
+              0,
+              17,
+              13,
+              6,
+              4,
+              8,
+              14,
+              2,
+              15,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 129,
+        "depth": 5,
+        "f": 3,
+        "peers": 16,
+        "replay": {
+          "assignments": 879,
+          "digest": "2c34a45551eab660d3e314cfcea3b581f62f521b7044a0b9b701e4fd193f8148",
+          "exhaustive": false,
+          "maximum": 66,
+          "seed": 12361470
+        },
+        "seed": 12361470
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              14,
+              12,
+              3,
+              9
+            ],
+            [
+              2,
+              5,
+              10,
+              16
+            ],
+            [
+              1,
+              11,
+              4,
+              17
+            ],
+            [
+              0,
+              7,
+              6,
+              15
+            ]
+          ],
+          "excluded": [
+            9,
+            16,
+            17,
+            15
+          ],
+          "greedy": [
+            9,
+            16,
+            17,
+            15
+          ],
+          "intervals": 10
+        },
+        "copies": 60,
+        "depth": 4,
+        "f": 1,
+        "peers": 16,
+        "replay": {
+          "assignments": 2196,
+          "digest": "49e1ee4b25cc0fb9d872bcc711beb7d0665bdf2088cf66bbed759a6137b567f2",
+          "exhaustive": true,
+          "maximum": 30,
+          "minimum": 4
+        },
+        "seed": 12361348
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              5,
+              10,
+              1,
+              15
+            ],
+            [
+              17,
+              2,
+              12,
+              7
+            ],
+            [
+              13,
+              8,
+              0,
+              14
+            ],
+            [
+              6,
+              11,
+              3,
+              16
+            ]
+          ],
+          "excluded": [
+            15,
+            7,
+            14,
+            16
+          ],
+          "greedy": [
+            15,
+            7,
+            14,
+            16
+          ],
+          "intervals": 10
+        },
+        "copies": 132,
+        "depth": 4,
+        "f": 3,
+        "peers": 16,
+        "replay": {
+          "assignments": 877,
+          "digest": "4a9ac1a5a5d774cd47b6a518b4de44e0b69bdf41e289081503ba3735ab29f74a",
+          "exhaustive": false,
+          "maximum": 68,
+          "seed": 12361350
+        },
+        "seed": 12361350
+      },
+      {
+        "block": 20,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              13,
+              8,
+              16,
+              21,
+              11,
+              5,
+              9,
+              10,
+              20,
+              19,
+              0,
+              4,
+              14,
+              12,
+              17,
+              7,
+              6,
+              18,
+              3,
+              15
+            ]
+          ],
+          "excluded": [
+            15
+          ],
+          "greedy": [
+            15
+          ],
+          "intervals": 1
+        },
+        "copies": 113,
+        "depth": 6,
+        "f": 2,
+        "peers": 20,
+        "replay": {
+          "assignments": 728,
+          "digest": "e97017d552ee2b10ecdbd0fd3d867a8be7da42b12c5a99edae40a4638ea84905",
+          "exhaustive": false,
+          "maximum": 56,
+          "seed": 12401509
+        },
+        "seed": 12401509
+      },
+      {
+        "block": 20,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              2,
+              12,
+              20,
+              19,
+              6,
+              15,
+              1,
+              0,
+              9,
+              16,
+              5,
+              13,
+              7,
+              8,
+              17,
+              14,
+              3,
+              4,
+              10,
+              18
+            ]
+          ],
+          "excluded": [
+            18
+          ],
+          "greedy": [
+            18
+          ],
+          "intervals": 1
+        },
+        "copies": 201,
+        "depth": 6,
+        "f": 4,
+        "peers": 20,
+        "replay": {
+          "assignments": 1423,
+          "digest": "a848e47d9790812676f015c2e09a25c21f5209c2f4114acb568b4f21d35e7e43",
+          "exhaustive": false,
+          "maximum": 102,
+          "seed": 12401511
+        },
+        "seed": 12401511
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              6,
+              5,
+              2,
+              16
+            ],
+            [
+              21,
+              8,
+              10,
+              17
+            ],
+            [
+              9,
+              19,
+              11,
+              7
+            ],
+            [
+              3,
+              18,
+              1,
+              14
+            ],
+            [
+              20,
+              12,
+              4,
+              13
+            ]
+          ],
+          "excluded": [
+            16,
+            17,
+            7,
+            14,
+            13
+          ],
+          "greedy": [
+            16,
+            17,
+            7,
+            14,
+            13
+          ],
+          "intervals": 15
+        },
+        "copies": 117,
+        "depth": 5,
+        "f": 2,
+        "peers": 20,
+        "replay": {
+          "assignments": 728,
+          "digest": "6035a3f65cb3390f7918075697f30f963571a6654aa1158fa4c6686cdf183fc3",
+          "exhaustive": false,
+          "maximum": 59,
+          "seed": 12401349
+        },
+        "seed": 12401349
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              4,
+              2,
+              12
+            ],
+            [
+              13,
+              18,
+              1,
+              19
+            ],
+            [
+              17,
+              10,
+              7,
+              14
+            ],
+            [
+              3,
+              9,
+              15,
+              16
+            ],
+            [
+              5,
+              20,
+              6,
+              8
+            ]
+          ],
+          "excluded": [
+            12,
+            19,
+            14,
+            16,
+            8
+          ],
+          "greedy": [
+            12,
+            19,
+            14,
+            16,
+            8
+          ],
+          "intervals": 15
+        },
+        "copies": 205,
+        "depth": 5,
+        "f": 4,
+        "peers": 20,
+        "replay": {
+          "assignments": 1425,
+          "digest": "36eaa6280ecd83d7841e8f49d0c06c0553d3961fe791b7aed49d22e8c1e0b39b",
+          "exhaustive": false,
+          "maximum": 105,
+          "seed": 12401351
+        },
+        "seed": 12401351
+      },
+      {
+        "block": 24,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              2,
+              11,
+              8,
+              24,
+              6,
+              13,
+              17,
+              14,
+              21,
+              16,
+              10,
+              9,
+              0,
+              18,
+              4,
+              19,
+              22,
+              25,
+              15,
+              23,
+              1,
+              3,
+              5,
+              7
+            ]
+          ],
+          "excluded": [
+            7
+          ],
+          "greedy": [
+            7
+          ],
+          "intervals": 1
+        },
+        "copies": 133,
+        "depth": 6,
+        "f": 2,
+        "peers": 24,
+        "replay": {
+          "assignments": 865,
+          "digest": "0af535a1b9400a61623791c3fcd4620374360a7192f2c315aad607af11b8eeea",
+          "exhaustive": false,
+          "maximum": 64,
+          "seed": 12441549
+        },
+        "seed": 12441549
+      },
+      {
+        "block": 24,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              13,
+              6,
+              14,
+              24,
+              0,
+              17,
+              5,
+              18,
+              11,
+              12,
+              25,
+              1,
+              15,
+              3,
+              21,
+              23,
+              2,
+              4,
+              19,
+              16,
+              7,
+              10,
+              9,
+              20
+            ]
+          ],
+          "excluded": [
+            20
+          ],
+          "greedy": [
+            20
+          ],
+          "intervals": 1
+        },
+        "copies": 237,
+        "depth": 6,
+        "f": 4,
+        "peers": 24,
+        "replay": {
+          "assignments": 1686,
+          "digest": "de74ee098bff9b9ff095f3a04380251e8956ac7e21eeed13eb61a6be640e0119",
+          "exhaustive": false,
+          "maximum": 118,
+          "seed": 12441551
+        },
+        "seed": 12441551
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              2,
+              17,
+              12,
+              3
+            ],
+            [
+              8,
+              22,
+              5,
+              24
+            ],
+            [
+              0,
+              18,
+              9,
+              6
+            ],
+            [
+              20,
+              1,
+              23,
+              13
+            ],
+            [
+              21,
+              19,
+              4,
+              15
+            ],
+            [
+              7,
+              14,
+              25,
+              10
+            ]
+          ],
+          "excluded": [
+            3,
+            24,
+            6,
+            13,
+            15,
+            10
+          ],
+          "greedy": [
+            3,
+            24,
+            6,
+            13,
+            15,
+            10
+          ],
+          "intervals": 21
+        },
+        "copies": 138,
+        "depth": 6,
+        "f": 2,
+        "peers": 24,
+        "replay": {
+          "assignments": 858,
+          "digest": "1f870ef6effdb1c6f33d97fb76276588cff4fb7707fb7184247332df5e71e584",
+          "exhaustive": false,
+          "maximum": 69,
+          "seed": 12441349
+        },
+        "seed": 12441349
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              7,
+              2,
+              25,
+              1
+            ],
+            [
+              20,
+              4,
+              18,
+              12
+            ],
+            [
+              5,
+              24,
+              16,
+              15
+            ],
+            [
+              22,
+              17,
+              6,
+              19
+            ],
+            [
+              11,
+              9,
+              14,
+              23
+            ],
+            [
+              3,
+              21,
+              13,
+              8
+            ]
+          ],
+          "excluded": [
+            1,
+            12,
+            15,
+            19,
+            23,
+            8
+          ],
+          "greedy": [
+            1,
+            12,
+            15,
+            19,
+            23,
+            8
+          ],
+          "intervals": 21
+        },
+        "copies": 242,
+        "depth": 5,
+        "f": 4,
+        "peers": 24,
+        "replay": {
+          "assignments": 1686,
+          "digest": "e4b60ced86c8534763f82ab916f1d3e91d077b543db989397bec08f86bb4a441",
+          "exhaustive": false,
+          "maximum": 122,
+          "seed": 12441351
+        },
+        "seed": 12441351
+      },
+      {
+        "block": 32,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              9,
+              7,
+              2,
+              15,
+              11,
+              21,
+              19,
+              33,
+              18,
+              16,
+              27,
+              13,
+              26,
+              23,
+              1,
+              14,
+              24,
+              4,
+              10,
+              32,
+              22,
+              0,
+              17,
+              8,
+              5,
+              31,
+              20,
+              6,
+              3,
+              12,
+              25,
+              30
+            ]
+          ],
+          "excluded": [
+            30
+          ],
+          "greedy": [
+            30
+          ],
+          "intervals": 1
+        },
+        "copies": 173,
+        "depth": 6,
+        "f": 2,
+        "peers": 32,
+        "replay": {
+          "assignments": 1126,
+          "digest": "04f5af2e46d6278164bdc1aec5d5168d90613e2010edf674a2b04a59316eede1",
+          "exhaustive": false,
+          "maximum": 80,
+          "seed": 12521629
+        },
+        "seed": 12521629
+      },
+      {
+        "block": 32,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              9,
+              18,
+              15,
+              4,
+              27,
+              6,
+              0,
+              16,
+              14,
+              21,
+              13,
+              28,
+              33,
+              7,
+              24,
+              25,
+              10,
+              31,
+              3,
+              29,
+              12,
+              8,
+              20,
+              19,
+              2,
+              32,
+              23,
+              5,
+              11,
+              17,
+              1,
+              22
+            ]
+          ],
+          "excluded": [
+            22
+          ],
+          "greedy": [
+            22
+          ],
+          "intervals": 1
+        },
+        "copies": 309,
+        "depth": 5,
+        "f": 4,
+        "peers": 32,
+        "replay": {
+          "assignments": 2218,
+          "digest": "6925cd4490faa492ff8af2a272bf95f60d12d6e223abc26eeae5bb1767d376bc",
+          "exhaustive": false,
+          "maximum": 149,
+          "seed": 12521631
+        },
+        "seed": 12521631
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              0,
+              19,
+              26,
+              1
+            ],
+            [
+              7,
+              6,
+              15,
+              2
+            ],
+            [
+              20,
+              11,
+              16,
+              8
+            ],
+            [
+              27,
+              13,
+              10,
+              9
+            ],
+            [
+              29,
+              21,
+              31,
+              4
+            ],
+            [
+              5,
+              23,
+              25,
+              17
+            ],
+            [
+              14,
+              12,
+              32,
+              24
+            ],
+            [
+              3,
+              18,
+              33,
+              28
+            ]
+          ],
+          "excluded": [
+            1,
+            2,
+            8,
+            9,
+            4,
+            17,
+            24,
+            28
+          ],
+          "greedy": [
+            1,
+            2,
+            8,
+            9,
+            4,
+            17,
+            24,
+            28
+          ],
+          "intervals": 36
+        },
+        "copies": 180,
+        "depth": 5,
+        "f": 2,
+        "peers": 32,
+        "replay": {
+          "assignments": 1137,
+          "digest": "86dc7ce63fd9d3789a7c027850aa5fabe1a692f8af1f582094e20f6ffb8f0ac5",
+          "exhaustive": false,
+          "maximum": 86,
+          "seed": 12521349
+        },
+        "seed": 12521349
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              19,
+              11,
+              0,
+              26
+            ],
+            [
+              15,
+              29,
+              2,
+              28
+            ],
+            [
+              27,
+              18,
+              21,
+              30
+            ],
+            [
+              31,
+              8,
+              22,
+              5
+            ],
+            [
+              13,
+              9,
+              17,
+              16
+            ],
+            [
+              12,
+              25,
+              33,
+              4
+            ],
+            [
+              10,
+              6,
+              7,
+              32
+            ],
+            [
+              3,
+              24,
+              1,
+              20
+            ]
+          ],
+          "excluded": [
+            26,
+            28,
+            30,
+            5,
+            16,
+            4,
+            32,
+            20
+          ],
+          "greedy": [
+            26,
+            28,
+            30,
+            5,
+            16,
+            4,
+            32,
+            20
+          ],
+          "intervals": 36
+        },
+        "copies": 316,
+        "depth": 5,
+        "f": 4,
+        "peers": 32,
+        "replay": {
+          "assignments": 2217,
+          "digest": "384430a609cc5cdbfc9fdd516064a2fabd59d2a07480e51969ae8fae8790c39c",
+          "exhaustive": false,
+          "maximum": 156,
+          "seed": 12521351
+        },
+        "seed": 12521351
+      },
+      {
+        "block": 64,
+        "certificate": {
+          "attempts": 17,
+          "disjoint": [
+            [
+              30,
+              21,
+              19,
+              33,
+              55,
+              63,
+              62,
+              29,
+              44,
+              48,
+              9,
+              58,
+              2,
+              51,
+              6,
+              31,
+              61,
+              56,
+              57,
+              43,
+              59,
+              28,
+              24,
+              3,
+              64,
+              13,
+              5,
+              18,
+              26,
+              20,
+              25,
+              65,
+              8,
+              22,
+              52,
+              17,
+              49,
+              15,
+              23,
+              34,
+              14,
+              16,
+              1,
+              11,
+              54,
+              27,
+              39,
+              0,
+              38,
+              50,
+              36,
+              35,
+              37,
+              4,
+              41,
+              60,
+              47,
+              7,
+              53,
+              32,
+              10,
+              45,
+              46,
+              42
+            ]
+          ],
+          "excluded": [
+            31
+          ],
+          "greedy": [
+            42
+          ],
+          "intervals": 1
+        },
+        "copies": 333,
+        "depth": 6,
+        "f": 2,
+        "peers": 64,
+        "replay": {
+          "assignments": 2225,
+          "digest": "962cda4efdb8fb43a6a6c8fcb571c81ba03ea15afe8b0bf9e6ccd170359b249a",
+          "exhaustive": false,
+          "maximum": 144,
+          "seed": 12841949
+        },
+        "seed": 12841949
+      },
+      {
+        "block": 64,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              51,
+              11,
+              40,
+              54,
+              56,
+              48,
+              52,
+              16,
+              13,
+              3,
+              5,
+              21,
+              29,
+              49,
+              35,
+              45,
+              23,
+              0,
+              43,
+              34,
+              15,
+              24,
+              33,
+              27,
+              53,
+              7,
+              64,
+              60,
+              65,
+              44,
+              20,
+              36,
+              17,
+              22,
+              58,
+              12,
+              39,
+              42,
+              25,
+              6,
+              28,
+              59,
+              32,
+              46,
+              61,
+              37,
+              26,
+              9,
+              63,
+              30,
+              18,
+              47,
+              19,
+              10,
+              41,
+              38,
+              50,
+              1,
+              2,
+              14,
+              57,
+              62,
+              4,
+              55
+            ]
+          ],
+          "excluded": [
+            55
+          ],
+          "greedy": [
+            55
+          ],
+          "intervals": 1
+        },
+        "copies": 729,
+        "depth": 7,
+        "f": 5,
+        "peers": 64,
+        "replay": {
+          "assignments": 5378,
+          "digest": "8bd8795926c8213d6e0003a394578a97c5f3a51bc1c011805dfeb456ba7d585a",
+          "exhaustive": false,
+          "maximum": 346,
+          "seed": 12841952
+        },
+        "seed": 12841952
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              25,
+              39,
+              21,
+              12
+            ],
+            [
+              60,
+              35,
+              36,
+              29
+            ],
+            [
+              50,
+              40,
+              43,
+              41
+            ],
+            [
+              19,
+              4,
+              24,
+              22
+            ],
+            [
+              17,
+              26,
+              13,
+              28
+            ],
+            [
+              34,
+              27,
+              63,
+              58
+            ],
+            [
+              31,
+              2,
+              7,
+              5
+            ],
+            [
+              51,
+              18,
+              48,
+              42
+            ],
+            [
+              52,
+              14,
+              6,
+              33
+            ],
+            [
+              55,
+              62,
+              37,
+              0
+            ],
+            [
+              57,
+              15,
+              3,
+              49
+            ],
+            [
+              20,
+              30,
+              61,
+              56
+            ],
+            [
+              65,
+              10,
+              54,
+              1
+            ],
+            [
+              64,
+              45,
+              47,
+              59
+            ],
+            [
+              23,
+              44,
+              8,
+              16
+            ],
+            [
+              11,
+              9,
+              46,
+              53
+            ]
+          ],
+          "excluded": [
+            12,
+            29,
+            41,
+            22,
+            28,
+            58,
+            5,
+            42,
+            33,
+            0,
+            49,
+            56,
+            1,
+            59,
+            16,
+            53
+          ],
+          "greedy": [
+            12,
+            29,
+            41,
+            22,
+            28,
+            58,
+            5,
+            42,
+            33,
+            0,
+            49,
+            56,
+            1,
+            59,
+            16,
+            53
+          ],
+          "intervals": 136
+        },
+        "copies": 348,
+        "depth": 6,
+        "f": 2,
+        "peers": 64,
+        "replay": {
+          "assignments": 2224,
+          "digest": "14a447730249c8da58874bd20d8d0ecf64542bc94eb6cf7b64cf26aaace9bb99",
+          "exhaustive": false,
+          "maximum": 159,
+          "seed": 12841349
+        },
+        "seed": 12841349
+      },
+      {
+        "block": 4,
+        "certificate": {
+          "attempts": 1,
+          "disjoint": [
+            [
+              10,
+              47,
+              51,
+              21
+            ],
+            [
+              20,
+              15,
+              60,
+              26
+            ],
+            [
+              9,
+              35,
+              52,
+              59
+            ],
+            [
+              0,
+              16,
+              38,
+              46
+            ],
+            [
+              40,
+              11,
+              64,
+              18
+            ],
+            [
+              41,
+              13,
+              54,
+              2
+            ],
+            [
+              5,
+              6,
+              23,
+              56
+            ],
+            [
+              58,
+              53,
+              12,
+              4
+            ],
+            [
+              25,
+              17,
+              3,
+              37
+            ],
+            [
+              49,
+              50,
+              14,
+              39
+            ],
+            [
+              7,
+              45,
+              27,
+              63
+            ],
+            [
+              19,
+              30,
+              22,
+              43
+            ],
+            [
+              57,
+              32,
+              33,
+              48
+            ],
+            [
+              44,
+              55,
+              61,
+              65
+            ],
+            [
+              42,
+              8,
+              29,
+              31
+            ],
+            [
+              1,
+              34,
+              62,
+              36
+            ]
+          ],
+          "excluded": [
+            21,
+            26,
+            59,
+            46,
+            18,
+            2,
+            56,
+            4,
+            37,
+            39,
+            63,
+            43,
+            48,
+            65,
+            31,
+            36
+          ],
+          "greedy": [
+            21,
+            26,
+            59,
+            46,
+            18,
+            2,
+            56,
+            4,
+            37,
+            39,
+            63,
+            43,
+            48,
+            65,
+            31,
+            36
+          ],
+          "intervals": 136
+        },
+        "copies": 744,
+        "depth": 6,
+        "f": 5,
+        "peers": 64,
+        "replay": {
+          "assignments": 5379,
+          "digest": "b9b22db535790b6ccc03564fc3c9a7757d3491c838aa7fdcc7d14fe425e02f5d",
+          "exhaustive": false,
+          "maximum": 360,
+          "seed": 12841352
+        },
+        "seed": 12841352
+      }
+    ],
+    "totals": {
+      "certified": 34,
+      "comparisons": 11,
+      "exhaustive": 83492,
+      "reference_states": 37814,
+      "retried": 2,
+      "sampled": 34989
+    }
+  },
+  "capacity": {
+    "certificate": {
+      "attempts": 3,
+      "disjoint": [
+        [
+          3,
+          11,
+          4,
+          9,
+          0,
+          1,
+          5,
+          2,
+          13,
+          6,
+          8,
+          10
+        ]
+      ],
+      "excluded": [
+        11
+      ],
+      "greedy": [
+        10
+      ],
+      "intervals": 1
+    },
+    "copies": 45,
+    "depth": 4,
+    "final": 9,
+    "first": 2,
+    "names": [
+      12,
+      7,
+      1,
+      10,
+      0,
+      8,
+      9,
+      6,
+      4,
+      13,
+      11,
+      2,
+      3,
+      5
+    ],
+    "replay": {
+      "assignments": 1288,
+      "digest": "feca1f742294c2c6357df650a305b48d8e598a02c11781b50e4522cbb895a68c",
+      "exhaustive": true,
+      "maximum": 23,
+      "minimum": 4
+    },
+    "rows": [
+      {
+        "fits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "m": 4
+      },
+      {
+        "fits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "m": 6
+      },
+      {
+        "fits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "m": 8
+      },
+      {
+        "fits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "m": 10
+      },
+      {
+        "fits": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "m": 12
+      },
+      {
+        "fits": [
+          1,
+          3,
+          6,
+          7,
+          8,
+          9,
+          12,
+          14
+        ],
+        "m": 14
+      },
+      {
+        "fits": [
+          1,
+          8,
+          9,
+          16
+        ],
+        "m": 16
+      },
+      {
+        "fits": [],
+        "m": 18
+      }
+    ]
+  },
+  "orders": {
+    "digest": "7eb33aa5056a6df0075c7b0a216e5f034d0ca8014cf5da20406237daf43214a8",
+    "no_shared_edge": {
+      "4/1": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "5/1": [
+        0,
+        2,
+        4,
+        1,
+        3
+      ],
+      "6/1": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ],
+      "7/1": [
+        0,
+        2,
+        4,
+        1,
+        5,
+        3,
+        6
+      ],
+      "8/1": [
+        0,
+        2,
+        4,
+        1,
+        5,
+        7,
+        3,
+        6
+      ],
+      "8/2": [
+        1,
+        3,
+        0,
+        2,
+        5,
+        7,
+        4,
+        6
+      ]
+    },
+    "rows": [
+      {
+        "by_exclusions": {
+          "1": 16,
+          "2": 8
+        },
+        "by_smallest": {
+          "2": 22,
+          "4": 2
+        },
+        "m": 4,
+        "orders": 24,
+        "subsets": 360
+      },
+      {
+        "by_exclusions": {
+          "1": 64,
+          "2": 56
+        },
+        "by_smallest": {
+          "2": 106,
+          "4": 8,
+          "5": 6
+        },
+        "m": 5,
+        "orders": 120,
+        "subsets": 3720
+      },
+      {
+        "by_exclusions": {
+          "1": 344,
+          "2": 328,
+          "3": 48
+        },
+        "by_smallest": {
+          "2": 630,
+          "4": 20,
+          "5": 24,
+          "6": 46
+        },
+        "m": 6,
+        "orders": 720,
+        "subsets": 45360
+      },
+      {
+        "by_exclusions": {
+          "1": 2280,
+          "2": 2136,
+          "3": 624
+        },
+        "by_smallest": {
+          "2": 4394,
+          "4": 64,
+          "5": 60,
+          "6": 184,
+          "7": 338
+        },
+        "m": 7,
+        "orders": 5040,
+        "subsets": 640080
+      },
+      {
+        "by_exclusions": {
+          "1": 17760,
+          "2": 15984,
+          "3": 6192,
+          "4": 384
+        },
+        "by_smallest": {
+          "2": 35078,
+          "4": 312,
+          "5": 192,
+          "6": 460,
+          "7": 1352,
+          "8": 2926
+        },
+        "m": 8,
+        "orders": 40320,
+        "subsets": 10281600
+      }
+    ]
+  },
+  "receipt": {
+    "packets": "035a7493e344e8b181a5bc562199fd8d955f30826b38cbb20a3ba1f390e6a4b7",
+    "registration": {
+      "bytes": 1488,
+      "changed": 189,
+      "ledger": "0efea79b895f1442625e2e5efbd82616eb80198f4432e2b7b11507f5cbabad1f",
+      "loans": 93
+    },
+    "tape": {
+      "bytes": 2845240,
+      "changed": 817844,
+      "ledger": "8fe782c3cde21fe306b835d423a5ddf1272f5dc9ab89a346c51c77ed8394b156",
+      "loans": 790
+    }
+  },
+  "rejected": [
+    "Reciprocal support",
+    "Cycle in a row",
+    "Branch in a row"
+  ],
+  "restrictions": {
+    "rows": [
+      {
+        "digest": "1965612dd186ab75339da9f7e37f01453fd6a9d0c183261ecfe5bd41fc982b8d",
+        "f": 1,
+        "m": 4,
+        "subsets": 14
+      },
+      {
+        "digest": "fdff29f424b4508c278bc9f9e93cda5326a0c043fff5f7f9ec41e20c2eda4b1b",
+        "f": 2,
+        "m": 6,
+        "subsets": 62
+      },
+      {
+        "digest": "f35ca79bfec96b0221c7c02e1e52dc1a35e5a42763415d532008c3f1e2262cf7",
+        "f": 2,
+        "m": 8,
+        "subsets": 254
+      },
+      {
+        "digest": "50847494bcbb3db844afff94c1734b912d4a3cfe06d46dc73a1f0f76c1e64783",
+        "f": 3,
+        "m": 12,
+        "subsets": 5
+      },
+      {
+        "digest": "259ee56740d60dce02ba3bf909e2e54ce3dc22e5ccf3790bc3e361a2c39eac55",
+        "f": 3,
+        "m": 16,
+        "subsets": 5
+      },
+      {
+        "digest": "f07a93613fc23aa447824815b7ecb085677ee2ef11baf4482a67ba0aa0feed69",
+        "f": 4,
+        "m": 24,
+        "subsets": 5
+      },
+      {
+        "digest": "cb71a6e7ab39932a2a1452ec8e61421e9bd301d94d94d1fbc6274e07bead5a77",
+        "f": 5,
+        "m": 64,
+        "subsets": 5
+      }
+    ],
+    "totals": {
+      "certified": 283,
+      "exhaustive": 102040,
+      "retried": 0,
+      "sampled": 81685,
+      "tiny": 67
+    }
+  },
+  "sources": {
+    "../ambiguous_peers/proof.json": "221092db0855e0dfa901e958812a8d7d0616c3268a9416b64458c9dfeff2519f",
+    "PROTOCOL.md": "f2ee833744a4c96df2ff7160e571edbe4ff2083fc2b78853517b8bb3dd92f428",
+    "cover.py": "6b670315400fcc0ff4d765e27c5647ac7e787d39a1a0a3a082820e08a66da174",
+    "enumerate_orders.py": "751cd73bd7cb38d55f4202d3e535179006e1099e5b79287a623b9e160e3bc906",
+    "experiment.py": "476288e45fa5fcece3b91c9108cb48e4499fad349154d7578b1bc7a953fe6401",
+    "witness.py": "a7cdebc6614a28a54467c760fe7aff54d628d38f8e43f30a74fabe63808b7838"
+  }
+}
