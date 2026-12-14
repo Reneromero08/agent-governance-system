@@ -43,6 +43,36 @@ ARCHIVE = re.compile(r"^([0-9a-f]{64})\s+\*?(THOUGHT/LAB/.*)$")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 
 
+def json_locations(value, literal, pointer=""):
+    """Yield RFC 6901 pointers in document order, rejecting duplicate keys at parse time."""
+    if isinstance(value, str) and value == literal:
+        yield pointer
+    elif isinstance(value, (list, dict)):
+        items = enumerate(value) if isinstance(value, list) else value.items()
+        for key, child in items:
+            escaped = str(key).replace("~", "~0").replace("/", "~1")
+            yield from json_locations(child, literal, pointer + "/" + escaped)
+
+
+def citation_locations(src, text, literal, spec, sha, indexed_sha):
+    hits = [n for n, s in enumerate(text, 1) if literal in s and literal in TOKEN.findall(s)]
+    if spec == "-":
+        if src.suffix != ".md" or len(hits) != 1:
+            raise ValueError("missing or repeated citation")
+        return [(hits[0], "")]
+    # The reviewer approved these positions together, including their surrounding context.
+    if sha != indexed_sha or len(hits) < 2:
+        raise ValueError("reviewed citation context changed")
+    pointers = [""] * len(hits)
+    if src.suffix == ".json":
+        data = json.loads("\n".join(text), object_pairs_hook=evidence_links.unique)
+        pointers = list(json_locations(data, literal))
+    locations = list(zip(hits, pointers, strict=True))
+    if spec != ",".join(str(n) + ("@" + ptr if ptr else "") for n, ptr in locations):
+        raise ValueError("citation locations differ from review")
+    return locations
+
+
 def recorded_hashes(data, pointer=""):
     """Yield exact JSON string values with their RFC 6901 locations."""
     if isinstance(data, str):
@@ -359,6 +389,10 @@ class Graph:
 
     def reviewed_links(self):
         """Revalidate a small explicit list even on registry-only or endpoint-only deltas."""
+        # Also upgrade an existing live snapshot in its next normal write transaction.
+        self.db.execute("""CREATE TABLE IF NOT EXISTS xerj_locations(
+            edge_id TEXT, line INTEGER, pointer TEXT, PRIMARY KEY(edge_id,line)) WITHOUT ROWID""")
+        self.db.execute("DELETE FROM xerj_locations")
         self.db.execute("DELETE FROM edges WHERE basis='xerj_review'")
         self.db.execute("DELETE FROM gaps WHERE src=? AND reason='unverified XERJ link'", (str(XERJ_LINKS),))
         if XERJ_LINKS not in self.paths:
@@ -390,12 +424,14 @@ class Graph:
             self.gap(XERJ_LINKS, 1, "unverified XERJ link", str(exc)[:120])
             return
         seen = set()
+        pairs = set()
         for number, row in enumerate(rows[1:], 2):
             try:
                 key, kind, a, b, literal, line, sha, other, note = row.split("\t")
                 src, dst = LAB / a, LAB / b
                 if (not re.fullmatch("[0-9a-f]{32}", key) or key in seen or not note
-                        or src == dst or src.suffix != ".md"
+                        or src == dst or (src, dst) in pairs
+                        or not (src.suffix == ".md" or (src.suffix == ".json" and kind == "citation"))
                         or any(p not in self.paths or not p.is_relative_to(LAB) or ".." in p.parts
                                for p in (src, dst))):
                     raise ValueError("invalid review or absent endpoint")
@@ -406,10 +442,11 @@ class Graph:
                     # Only this reviewed source/target pair may use the shortened spelling.
                     if "/" not in literal or not b.endswith("/" + literal):
                         raise ValueError("citation target mismatch")
-                    hits = [n for n, s in enumerate(text, 1) if literal in s and literal in TOKEN.findall(s)]
-                    if len(hits) != 1:
-                        raise ValueError("missing or repeated citation")
-                    anchor = hits[0]
+                    locations = citation_locations(src, text, literal, line, sha, indexed(src))
+                    anchor = locations[0][0]
+                    if len(locations) > 1:
+                        self.db.executemany("INSERT INTO xerj_locations VALUES(?,?,?)",
+                                            ((key, n, ptr) for n, ptr in locations))
                 elif kind in ("numeric_match", "protocol_comparison"):
                     anchor = int(line)
                     if indexed(src) != sha or target_sha != other or not 1 <= anchor <= len(text):
@@ -417,7 +454,8 @@ class Graph:
                 else:
                     raise ValueError("unknown review kind")
                 self.add(src, dst, kind, "xerj_review", anchor, key)
-            except (ValueError, OSError) as exc:
+                pairs.add((src, dst))
+            except (ValueError, OSError, RecursionError) as exc:
                 self.gap(XERJ_LINKS, number, "unverified XERJ link", str(exc)[:120])
 
     def scan(self, tracked, *, only=None):
@@ -584,6 +622,8 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
     seen = {start}
     checked = {}
     reviewed = {}
+    have_locations = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='xerj_locations'").fetchone()
 
     def current(name, expected=None):
         if name not in checked:
@@ -630,7 +670,13 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
             label = f"{kind}/{basis}"
             if kind == "reuse" and basis == "ast":
                 label += f" {detail}"
-            if line:
+            locations = []
+            if have_locations and basis == "xerj_review" and kind == "citation":
+                locations = db.execute("SELECT line,pointer FROM xerj_locations WHERE edge_id=? ORDER BY line",
+                                       (detail,)).fetchall()
+            if locations:
+                label += " " + ", ".join(f"L{n} {ptr}".rstrip() for n, ptr in locations)
+            elif line:
                 label += f" L{line}"
             elif kind in ("cites_theorem", "hash_ref", "replay_pin", "holo_input") or kind in evidence_links.TRANSFER_KINDS:
                 label += " " + detail

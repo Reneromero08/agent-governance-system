@@ -81,6 +81,67 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(self.edges("citation"))
         self.assertFalse(self.db.execute("SELECT 1 FROM gaps WHERE src=?", (str(book),)).fetchone())
 
+    def test_reviewed_pair_is_one_edge_in_both_directions_across_refreshes(self):
+        book = live.graph.XERJ_LINKS
+        src = links.LAB / "area/notes.md"
+        dst = links.LAB / "other/old/run.py"
+        original = b"inventory old/run.py\n\npython old/run.py"
+        self.data[src] = original
+        self.data[dst] = b"pass"
+        header = "\t".join(live.graph.XERJ_COLUMNS) + "\n"
+        row = ("a"*32 + "\tcitation\tarea/notes.md\tother/old/run.py\told/run.py\t1,3\t"
+               + digest(original) + "\t-\tinventory and command\n")
+        self.data[book] = (header + row).encode()
+        self.index()
+        for a, b, outward in ((src, dst, True), (dst, src, False)):
+            route, = live.graph.trace(self.db, str(a), outward, 1, ["citation"], 3)
+            self.assertIn("L1, L3", route)
+            self.assertIn(str(b), route)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM edges WHERE kind='citation'").fetchone(), (1,))
+        for changed in (original.replace(b"inventory", b"example"), original + b"\nold/run.py"):
+            self.data[src] = changed
+            self.index()
+            self.assertFalse(self.edges("citation"))
+            self.assertFalse(self.db.execute("SELECT 1 FROM xerj_locations").fetchone())
+            self.data[src] = original
+            self.index()
+            self.assertEqual(self.edges("citation"), {(src, dst)})
+        self.data[book] = (header + row.replace("1,3", "1,2")).encode()
+        self.index()
+        self.assertFalse(self.edges("citation"))
+        self.data[book] = (header + row).encode()
+        self.index()
+        self.data.pop(dst)
+        self.index()
+        self.assertFalse(self.db.execute("SELECT 1 FROM xerj_locations").fetchone())
+
+    def test_reviewed_json_pointers_must_match_the_two_values_in_order(self):
+        book = live.graph.XERJ_LINKS
+        src = links.LAB / "area/routes.json"
+        dst = links.LAB / "other/old/report.md"
+        data = {"routes": [{"source": "old/report.md"}, {"source": "elsewhere"},
+                           {"source": "old/report.md"}]}
+        self.data[src] = raw = json.dumps(data, indent=2).encode()
+        self.data[dst] = b"Results"
+        header = "\t".join(live.graph.XERJ_COLUMNS) + "\n"
+        locations = "4@/routes/0/source,10@/routes/2/source"
+        row = ("b"*32 + "\tcitation\tarea/routes.json\tother/old/report.md\told/report.md\t"
+               + locations + "\t" + digest(raw) + "\t-\tshared report\n")
+        self.data[book] = (header + row).encode()
+        self.index()
+        route, = live.graph.trace(self.db, str(dst), False, 1, ["citation"], 1)
+        self.assertIn("L4 /routes/0/source, L10 /routes/2/source", route)
+        for bad in ("4,10", "-", "4@/routes/2/source,10@/routes/0/source",
+                    "4@/routes/0/source,10@/routes/1/source"):
+            self.data[book] = (header + row.replace(locations, bad)).encode()
+            self.index()
+            self.assertFalse(self.edges("citation"))
+        self.data[book] = (header + row).encode()
+        self.index()
+        self.data.pop(book)
+        self.index()
+        self.assertFalse(self.db.execute("SELECT 1 FROM xerj_locations").fetchone())
+
     def test_comparisons_need_both_hashes_and_never_become_transfers(self):
         book = live.graph.XERJ_LINKS
         src = links.LAB / "area/notes.md"

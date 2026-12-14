@@ -18,16 +18,22 @@ ags-graph trace NAVIGATION/CORTEX/README.md --vault --kind vault_path
 ags-graph trace ORACLE/ORACLE_MASTER_REPORT.md --out --kind citation
 ags-graph trace EIGEN_HOLO/eigen_buddy/docs/PROTOCOL_SPEC.md --out --kind protocol_comparison
 ags-graph trace _lib/qgt_lib/python/results/q34_cross_lingual.json --kind numeric_match
+ags-graph trace FORMULA/baselines/v1/questions/high_q41_1500/q41_geometric_langlands.md --out --kind citation
 ```
 
-The [reviewed XERJ list](xerj_links.tsv) records 64 shortened citations,
+The [reviewed XERJ list](xerj_links.tsv) records 75 shortened citations,
 two numerical matches and one protocol comparison from the historical Lab
-index. Each `xerj_review` edge retains a historical ID. When multiple records
-describe the same citation on one line, the note keeps the additional IDs.
-A citation requires the exact short path on a single line of its reviewed
-source and the recorded destination. If the path occurs on several lines,
-review what each occurrence means before choosing an anchor. The three
-research comparisons require matching hashes at both ends.
+index. Each `xerj_review` edge retains a historical ID. Notes preserve
+additional IDs and the roles of repeated mentions.
+
+Each reviewed pair contributes one edge. A single Markdown citation follows
+the exact short path as lines move. The 11 repeated citations pin the source
+SHA-256 and list every reviewed location in `source_line`. For example,
+`248,275` identifies a Q41 directory entry and its example command.
+The topology matrix pins `46@/routes/0/source,247@/routes/8/source` to
+distinguish two different routes. Trace shows both locations in either
+direction. In SQLite, join `xerj_locations.edge_id` to `edges.detail` for
+the repeated citations. The three research comparisons pin both files.
 If the evidence changes, refresh drops the link and records an
 `unverified XERJ link` gap. Review the source before updating a pin.
 These links support navigation. A numerical match alone cannot establish a
