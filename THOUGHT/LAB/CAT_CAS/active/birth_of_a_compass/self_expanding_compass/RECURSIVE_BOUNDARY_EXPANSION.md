@@ -773,6 +773,18 @@ withheld judgment on every prefix admitting opposite completions.
 The candidate language and acquisition rule were supplied. A
 learner must still discover and revise those choices on its own.
 
+## Widening without changing the inherited reader
+
+The [retention check](widening_the_reader/REPORT.md) widened the
+16-channel reader to 24 channels. Protecting random stand-ins let
+all 1,325 actual scalar responses drift outside tolerance after a
+600-digit write. Restricting writes to 1,536 new input-column
+parameters preserved every actual response and wrote all 600
+digits without using the old prompts for fitting. Three separate
+fresh writes at the original amplitude passed. Keep the accepted
+parent in place. A future learner must choose what to store there,
+check actual retention and demonstrate value after restart.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
