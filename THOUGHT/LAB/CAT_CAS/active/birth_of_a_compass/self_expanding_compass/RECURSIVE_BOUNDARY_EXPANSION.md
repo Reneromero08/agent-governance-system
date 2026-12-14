@@ -1045,6 +1045,23 @@ leave the correct action for a new task ambiguous. Ask whether the
 reader can diagnose that failure and find a useful new comparison.
 Keep the sealed challenges and the new witness out of training.
 
+## When a comparison becomes a new question
+
+The [fourteenth reader](learning_what_to_remember/BUNDLES.md)
+observed that different interventions share a complete prior record.
+Given a way to group wires, it selected which groups to compare,
+learned an overlap law and used it to plan questions. Up to 128
+switches it recovered all 60 new singleton and paired cases. A
+simple bisection tied, using fewer returned bits and more selected
+fields. Both dropped a viable member on all eight three-way ties.
+
+Removing the bound of two left only 34 of the 60 original answers
+uniquely determined. A further comparison identified all eight
+omissions and certified the 26 uncertain successes. The learner
+had the necessary spare query in every case. This extra test was
+ours. Require its successor to discover how to challenge its own
+stopping assumption, keeping these cases outside training.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
