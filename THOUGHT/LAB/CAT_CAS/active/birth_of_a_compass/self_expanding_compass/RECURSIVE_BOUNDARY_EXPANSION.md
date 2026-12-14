@@ -477,6 +477,26 @@ opening any scored cases for learning. Test whether the learner
 can retire an incorrect rule, preserve earlier outputs and
 justify a better selection without being given a repair.
 
+## Learning which disagreement is worth checking
+
+In [choosing a counterexample](choosing_a_counterexample/REPORT.md)
+the reader used the old 41 mistakes to learn a comparison. It
+asked for seven cases in a fresh stream of 4,096. Three eliminated
+32 interpretations, one defeating the incumbent. The later full
+audit retained exactly the same 16. A native pointer to a surviving
+interpretation recovered 760 of 760 new cases against 748 on
+rollback, reducing allowed pairings by 56.3% at unchanged search
+attempts. This uses a fixed veto and a supplied language.
+
+The strongest open limitation is the tie among ways to choose
+questions. Seventeen comparisons fit the history equally well.
+Eight would have missed the failure at the same question budget.
+Can the reader infer which comparisons are trustworthy without
+leaning on enumeration order, and reuse that method when the law
+changes? Keep the previous pool and final transfers out of new
+fitting. Require matched budgets for both question selection and
+verification. Carry unresolved ties forward.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

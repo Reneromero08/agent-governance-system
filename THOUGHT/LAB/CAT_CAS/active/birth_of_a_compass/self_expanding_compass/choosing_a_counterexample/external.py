@@ -15,7 +15,7 @@ import sys
 
 from predict_new import KIND,ROOT,check,digest,ident,open_record,save,seal,transfer
 from balance import enumerate_cuts,exact,validate
-from revisit import STUDENT
+from choosing_a_counterexample.revisit import STUDENT
 
 
 def reject(call):
