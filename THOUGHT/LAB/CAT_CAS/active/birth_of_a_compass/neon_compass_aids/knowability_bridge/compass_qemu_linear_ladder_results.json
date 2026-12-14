@@ -1,0 +1,106 @@
+{
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "guest_elf_bytes": 26984,
+  "qemu_boot_and_exec_s": 0.221,
+  "host_expected_sha256": "f622d4a276979d3a44d20350dfd199f8dbbba38c0d560ffd7ce16b490be05891",
+  "host_sha256_exact_match": true,
+  "tree_and21_h3_host_expected": {
+    "root_all1": 6,
+    "root_mix": 259292,
+    "oblivious_calls_per_level": 129,
+    "catalytic_calls_per_level": 8,
+    "compression_at_h3": 4192.75
+  },
+  "rungs_executed_in_qemu": [
+    {
+      "rung": 1,
+      "m": 3,
+      "t": 4,
+      "s": 6,
+      "clean": 3,
+      "circuit": "AND_6",
+      "terms": 3,
+      "exh_checked": 512,
+      "live_checked": 512,
+      "errors": 0
+    },
+    {
+      "rung": 2,
+      "m": 4,
+      "t": 5,
+      "s": 10,
+      "clean": 6,
+      "circuit": "AND_10",
+      "terms": 118,
+      "exh_checked": 16384,
+      "live_checked": 512,
+      "errors": 0
+    },
+    {
+      "rung": 3,
+      "m": 5,
+      "t": 6,
+      "s": 13,
+      "clean": 8,
+      "circuit": "AND_13",
+      "terms": 2196,
+      "live_checked": 2048,
+      "errors": 0
+    },
+    {
+      "rung": 4,
+      "m": 6,
+      "t": 7,
+      "s": 18,
+      "clean": 12,
+      "circuit": "AND_18",
+      "terms": 390,
+      "live_checked": 2048,
+      "errors": 0
+    },
+    {
+      "rung": 5,
+      "m": 7,
+      "t": 8,
+      "s": 21,
+      "clean": 14,
+      "circuit": "AND_21",
+      "terms": 105,
+      "live_checked": 2048,
+      "errors": 0
+    },
+    {
+      "rung": 6,
+      "m": 15,
+      "t": 16,
+      "s": 60,
+      "clean": 45,
+      "circuit": "AND_60",
+      "dp_states": 270,
+      "live_checked": 256,
+      "errors": 0
+    }
+  ],
+  "qemu_guest_output": {
+    "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "tape_bytes": 4096,
+    "sha_before": "f622d4a276979d3a44d20350dfd199f8dbbba38c0d560ffd7ce16b490be05891",
+    "sha_after": "f622d4a276979d3a44d20350dfd199f8dbbba38c0d560ffd7ce16b490be05891",
+    "tape_restored_exact": true,
+    "rung1_s6_exh512_errs": 0,
+    "rung1_s6_live512_errs": 0,
+    "rung2_s10_exh16384_errs": 0,
+    "rung2_s10_live512_errs": 0,
+    "rung3_s13_live2048_errs": 0,
+    "rung4_s18_live2048_errs": 0,
+    "rung5_s21_live2048_errs": 0,
+    "rung6_s60_live256_errs": 0,
+    "tree_and21_h3_root_all1": 6,
+    "tree_and21_h3_root_mix": 259292,
+    "tree_and21_h3_calls": 56,
+    "random_coset_null_ones_of_256": 136,
+    "nk2_omit_f0_and13_errs_of_256": 84,
+    "nk3_skip_uncompute_and21_detected": true
+  },
+  "elapsed_s": 1.124
+}

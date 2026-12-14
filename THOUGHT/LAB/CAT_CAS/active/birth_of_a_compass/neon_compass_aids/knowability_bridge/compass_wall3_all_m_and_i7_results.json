@@ -1,0 +1,277 @@
+{
+  "kummer_all_m_theorem": {
+    "statement": "For every integer r >= 2 and m = 2^r - 1, taking s = r * m = m * log2(m + 1) dirty bits as an r x m binary matrix R, t = m + 1 = 2^r shifts A_h = h (x) I_m (h in F_2^r), and the SINGLE symmetric degree-m dyadic-multinomial polynomial f_r(R) = sum_{#{c: a_c = b} = 2^b} prod_c R_{a_c, c}, we have sum_{h in F_2^r} f_r(R ^ (h * x^T)) == AND_m(x) (mod 2) identically for all R and x.",
+    "proof_mechanism": "By sum_{h in F_2^r} prod_{c in S} h_{a_c} = 1 iff {a_c: c in S} = {0..r-1}, every surviving subset S has row-counts 1 <= n_b <= 2^b and multiplicity (|S|)! / prod_b (n_b)! (mod 2). By Kummer's theorem, this multinomial is odd iff n_0..n_{r-1} are pairwise bit-disjoint. Strong induction on b=0..r-1 forces n_b = 2^b uniquely (since bits 0..b-1 are occupied by n_0..n_{b-1}), so S = [m] (AND_m(x)) is the unique odd term and every R-dependent term cancels mod 2.",
+    "asymptotic_scaling": "s(m) = m * ceil(log2(m + 1)) = O(m log m) vs quadratic m(m - 1) and triangular m(m + 1)/2",
+    "query_compression_factor": "2^m / (m + 1) exponential compression over oblivious queries",
+    "asymptotic_exp_base": "t^(1/s) = 2^(1/m) -> 1 as m -> infinity"
+  },
+  "i7_m5_s14_obstruction_dissection": {
+    "m": 5,
+    "s": 14,
+    "dim_K": 11,
+    "single_word_I1_to_I5_clear": "2047/2047",
+    "homogeneous_D5_vars": 10010,
+    "homogeneous_D5_eqs_scanned": 9626,
+    "homogeneous_D5_rank": 8100,
+    "homogeneous_D5_consistent": false,
+    "dual_proof_equation_count": 2959,
+    "dual_proof_var_xor": 0,
+    "dual_proof_rhs_xor": 1,
+    "dual_proof_L_degree_histogram": {
+      "|L|=1": 1719,
+      "|L|=2": 1153,
+      "|L|=3": 83,
+      "|L|=4": 3,
+      "|L|=5": 1
+    },
+    "dual_proof_top_L_ge_4_terms": [
+      {
+        "K": [
+          2
+        ],
+        "L": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rhs": 0
+      },
+      {
+        "K": [
+          4
+        ],
+        "L": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rhs": 0
+      },
+      {
+        "K": [
+          9
+        ],
+        "L": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rhs": 0
+      },
+      {
+        "K": [],
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rhs": 1
+      }
+    ],
+    "proof_verified_exact": true,
+    "elapsed_s": 1.549
+  },
+  "intermediate_col_multilinear_verification": [
+    {
+      "m": 3,
+      "r": 2,
+      "t": 4,
+      "s_hamming_tensor": 6,
+      "quadratic_m_m_minus_1": 6,
+      "triangular": 6,
+      "col_multilinear_vars": 24,
+      "col_multilinear_eqs": 19,
+      "col_multilinear_rank": 18,
+      "solvable": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "m": 4,
+      "r": 3,
+      "t": 5,
+      "s_hamming_tensor": 12,
+      "quadratic_m_m_minus_1": 12,
+      "triangular": 10,
+      "col_multilinear_vars": 324,
+      "col_multilinear_eqs": 175,
+      "col_multilinear_rank": 171,
+      "solvable": true,
+      "elapsed_s": 0.001
+    },
+    {
+      "m": 5,
+      "r": 3,
+      "t": 6,
+      "s_hamming_tensor": 15,
+      "quadratic_m_m_minus_1": 20,
+      "triangular": 15,
+      "col_multilinear_vars": 1215,
+      "col_multilinear_eqs": 781,
+      "col_multilinear_rank": 737,
+      "solvable": true,
+      "elapsed_s": 0.006
+    },
+    {
+      "m": 6,
+      "r": 3,
+      "t": 7,
+      "s_hamming_tensor": 18,
+      "quadratic_m_m_minus_1": 30,
+      "triangular": 21,
+      "col_multilinear_vars": 4374,
+      "col_multilinear_eqs": 3367,
+      "col_multilinear_rank": 2995,
+      "solvable": true,
+      "elapsed_s": 0.059
+    },
+    {
+      "m": 7,
+      "r": 3,
+      "t": 8,
+      "s_hamming_tensor": 21,
+      "quadratic_m_m_minus_1": 42,
+      "triangular": 28,
+      "col_multilinear_vars": 15309,
+      "col_multilinear_eqs": 14197,
+      "col_multilinear_rank": 11571,
+      "solvable": true,
+      "elapsed_s": 0.855
+    }
+  ],
+  "kummer_c99_verification": {
+    "m7_t8_s21": {
+      "m": 7,
+      "t": 8,
+      "s": 21,
+      "clean_bits": 14,
+      "quadratic": 42,
+      "triangular": 28,
+      "bits_saved_vs_quadratic": 21,
+      "universal_readout_monomials": 105,
+      "dp30_vs_monomial105_mismatches": 0,
+      "exhaustive_and7_total": 268435456,
+      "exhaustive_and7_errors": 0,
+      "nk2_drop_f0_errors": 35848192,
+      "exhaustive_c99_s": 0.44,
+      "and21_9gate_executions": 1048576,
+      "and21_9gate_errors": 0,
+      "and21_nk2_omit_f0_errors": 71424,
+      "and21_nk3_omit_q8_unrestored": 1048576,
+      "fixed_bijective_gates": 9,
+      "gate_states_bijective_per_gate": 34359738368
+    },
+    "m15_t16_s60": {
+      "m": 15,
+      "t": 16,
+      "s": 60,
+      "clean_bits": 45,
+      "quadratic": 210,
+      "triangular": 120,
+      "bits_saved_vs_quadratic": 150,
+      "oblivious_query_compression": 2048.0,
+      "exact_monomial_count": 675675,
+      "dp_states": 270,
+      "live_tests": 2048,
+      "live_errors": 0,
+      "nk2_drop_f0_errors": 159
+    },
+    "m31_t32_s155": {
+      "m": 31,
+      "t": 32,
+      "s": 155,
+      "clean_bits": 124,
+      "quadratic": 930,
+      "triangular": 496,
+      "bits_saved_vs_quadratic": 775,
+      "oblivious_query_compression": 67108864.0,
+      "dp_states": 4590,
+      "live_tests": 256,
+      "live_errors": 0,
+      "nk2_drop_f0_errors": 17,
+      "c99_total_s": 1.34
+    },
+    "wall_elapsed_s": 1.758
+  },
+  "m6_s17_local_probe": {
+    "restarts": 40,
+    "best_dim_K": 18,
+    "best_s": 18,
+    "s17_found": false,
+    "ker19": [],
+    "elapsed_s": 1.607
+  },
+  "all_m_verified_ladder": [
+    {
+      "m": 3,
+      "t": 4,
+      "quadratic": 6,
+      "triangular": 6,
+      "best_verified_s": 6,
+      "kummer_formula_s": 6,
+      "source": "Kummer r=2 (3 terms)"
+    },
+    {
+      "m": 4,
+      "t": 5,
+      "quadratic": 12,
+      "triangular": 10,
+      "best_verified_s": 10,
+      "kummer_formula_s": 12,
+      "source": "Compass Ten.lean exact min s*=10"
+    },
+    {
+      "m": 5,
+      "t": 6,
+      "quadratic": 20,
+      "triangular": 15,
+      "best_verified_s": 13,
+      "kummer_formula_s": 15,
+      "source": "Wave 22A + Compass Thirteen.lean s=13"
+    },
+    {
+      "m": 6,
+      "t": 7,
+      "quadratic": 30,
+      "triangular": 21,
+      "best_verified_s": 18,
+      "kummer_formula_s": 18,
+      "source": "Wave 23B & Kummer col-ML s=18"
+    },
+    {
+      "m": 7,
+      "t": 8,
+      "quadratic": 42,
+      "triangular": 28,
+      "best_verified_s": 21,
+      "kummer_formula_s": 21,
+      "source": "Wave 24C Kummer r=3 (105 terms, EXHAUSTIVE 268.4M)"
+    },
+    {
+      "m": 15,
+      "t": 16,
+      "quadratic": 210,
+      "triangular": 120,
+      "best_verified_s": 60,
+      "kummer_formula_s": 60,
+      "source": "Wave 24C Kummer r=4 (270-state DP, 0/2048 live)"
+    },
+    {
+      "m": 31,
+      "t": 32,
+      "quadratic": 930,
+      "triangular": 496,
+      "best_verified_s": 155,
+      "kummer_formula_s": 155,
+      "source": "Wave 24C Kummer r=5 (4590-state DP, 0/256 live)"
+    }
+  ],
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "d3fdbd40d308b77f",
+  "elapsed_s": 5.864
+}
