@@ -1,0 +1,325 @@
+{
+  "panels": {
+    "46": {
+      "alarms": {
+        "disjoint": 5,
+        "lost": 8,
+        "overlap": 10
+      },
+      "changed": [],
+      "escaped": [
+        [
+          0,
+          139
+        ],
+        [
+          4,
+          139
+        ],
+        [
+          6,
+          131
+        ],
+        [
+          6,
+          139
+        ],
+        [
+          6,
+          149
+        ],
+        [
+          15,
+          113
+        ],
+        [
+          15,
+          127
+        ],
+        [
+          15,
+          151
+        ],
+        [
+          23,
+          131
+        ],
+        [
+          28,
+          139
+        ]
+      ],
+      "labels": {
+        "both": 19,
+        "empty": 275,
+        "wrong_only": 36
+      },
+      "waves": {
+        "empty": {
+          "flips": [],
+          "pass_count": 26
+        },
+        "full": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prime37": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prior": {
+          "flips": [],
+          "pass_count": 26
+        }
+      }
+    },
+    "50": {
+      "alarms": {
+        "disjoint": 5,
+        "lost": 8,
+        "overlap": 10
+      },
+      "changed": [],
+      "escaped": [
+        [
+          0,
+          139
+        ],
+        [
+          4,
+          139
+        ],
+        [
+          6,
+          131
+        ],
+        [
+          6,
+          139
+        ],
+        [
+          6,
+          149
+        ],
+        [
+          15,
+          113
+        ],
+        [
+          15,
+          127
+        ],
+        [
+          15,
+          151
+        ],
+        [
+          23,
+          131
+        ],
+        [
+          28,
+          139
+        ]
+      ],
+      "labels": {
+        "both": 19,
+        "empty": 275,
+        "wrong_only": 36
+      },
+      "waves": {
+        "empty": {
+          "flips": [],
+          "pass_count": 26
+        },
+        "full": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prime37": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prior": {
+          "flips": [],
+          "pass_count": 26
+        }
+      }
+    },
+    "fine50_54": {
+      "alarms": {
+        "disjoint": 5,
+        "lost": 8,
+        "overlap": 10
+      },
+      "changed": [],
+      "escaped": [
+        [
+          0,
+          139
+        ],
+        [
+          4,
+          139
+        ],
+        [
+          6,
+          131
+        ],
+        [
+          6,
+          139
+        ],
+        [
+          6,
+          149
+        ],
+        [
+          15,
+          113
+        ],
+        [
+          15,
+          127
+        ],
+        [
+          15,
+          151
+        ],
+        [
+          23,
+          131
+        ],
+        [
+          28,
+          139
+        ]
+      ],
+      "labels": {
+        "both": 19,
+        "empty": 275,
+        "wrong_only": 36
+      },
+      "waves": {
+        "empty": {
+          "flips": [],
+          "pass_count": 26
+        },
+        "full": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prime37": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prior": {
+          "flips": [],
+          "pass_count": 26
+        }
+      }
+    },
+    "registered": {
+      "alarms": {
+        "disjoint": 5,
+        "lost": 8,
+        "overlap": 10
+      },
+      "changed": [],
+      "escaped": [
+        [
+          0,
+          139
+        ],
+        [
+          4,
+          139
+        ],
+        [
+          6,
+          131
+        ],
+        [
+          6,
+          139
+        ],
+        [
+          6,
+          149
+        ],
+        [
+          15,
+          113
+        ],
+        [
+          15,
+          127
+        ],
+        [
+          15,
+          151
+        ],
+        [
+          23,
+          131
+        ],
+        [
+          28,
+          139
+        ]
+      ],
+      "labels": {
+        "both": 19,
+        "empty": 275,
+        "wrong_only": 36
+      },
+      "waves": {
+        "empty": {
+          "flips": [],
+          "pass_count": 26
+        },
+        "full": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prime37": {
+          "flips": [],
+          "pass_count": 34
+        },
+        "prior": {
+          "flips": [],
+          "pass_count": 26
+        }
+      }
+    }
+  },
+  "scope": "Post hoc sensitivity. Ratios only. The extra limits reuse the two specified quadratures and the same coefficient vector. No gate is reopened.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "gas_boxes208.py": "94ebee7d118b30c9f5883554873e72fcc07e340741dc89b43a9f8ab6b79d14e9",
+    "queue216.py": "03be48e4c92fcc4b48ae837818969b13423732dc0d684576cf06f462c0ff26bb",
+    "reach218.py": "05ea14d2a4acb9c42a0b44b3a12bb5786a4f221d75de44f96fd2384f9728b757",
+    "sensitivity224.py": "7cc46f9629c03a70c2d46f931f8da9b9175e2d4d7cb722957288349442c26a98",
+    "t224_direct.json": "454082fcad2783d3af5b43d34254f98d9b5c42889ac1abd89bcfd0315c4ed6b6",
+    "t224_queue.json": "367d57073498314d3cdc2ba35b5ed02e211afa79c13ed1ab70c5cbb28a931d5b",
+    "t224_selection.json": "8668feb90797589ed4640b4e9715fc5d6fcfd094cd392d45b77cc3f0634fe622",
+    "t224_sparse.json": "7441e567562bf24b628d3b154fbdf1c5848a43aee5bc20e54e59400adf97cb45",
+    "t224_strategy.json": "c2361b4d1064a4a427bbc64043a19b97e92e10cc7b10068069938b9b48b38712",
+    "t224_synthesis.json": "995d1523c3f4a1abd533aade50c2783aff7818d819e4fc9b8962691ddcddbe47",
+    "t224_wave_score.json": "c131b8411733df51c488a31137f24fd89d29dafd777d722a753b1b4ed60cced8",
+    "t224_weights.json": "f54772aefc76648185d4f645949933bb5ee123a6531177cdeef1b18e74d8fd74",
+    "t224_window_test.json": "88d69e41cabc0c4f71bd58f9ab638e72277e2ce44f39dc33b44e8a6cf8ee6daf",
+    "tail224.py": "7a3d8cd0253ba4fd223668402fb11d02b89c6e4e0eb7fb39d0daf6a9945c60a0",
+    "tail_transfer.json": "f4cab5ba12810e485175609e6f08dc6cf563c85ee60fdc528de8e8fd61d4be1d",
+    "two_heights.py": "601a145cbe84b6a50fcaec32089a159ba5e882cd96604d4e0a87e11f10a772a9",
+    "verify_shift212.py": "a72f997d49451c61281c65e6fad5404732b27bae43a6ebe1ff95e6ebde815a79",
+    "window224.py": "4c5a3bfe630c3017480b997b294bccbb693920960c8c5708ffc364d932facd9c"
+  }
+}
