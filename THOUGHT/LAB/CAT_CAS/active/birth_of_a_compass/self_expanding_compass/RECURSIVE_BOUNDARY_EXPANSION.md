@@ -806,6 +806,30 @@ proofs of attainable solutions. Ask the reader to discover
 which condition applies and decide when to change the available
 observations, continue searching, or keep a feasible plan.
 
+## Which changes of view can expose a distinction?
+
+The [third edit](learning_to_turn_the_frame/REPORT.md) inferred
+a recurrence for finding separating sequences from experiments
+of at most three moves. On a 256-state ring the same instruction
+found shortest sequences up to 63 moves and retained every
+permanently tied pair. On the earlier 42 unfinished tables it
+identified the 17 aliases. A greedy fallback solved the other
+25 without attaining their optimal costs.
+
+With a fixed conjugation probe on four ports, turning the reply
+can recover the full response while leaving the sign question
+undecided. Changing the frame relative to the probe can expose
+more. With all signed reorientations and one visible port across
+repeated readings, every moving probe recovered the frame up
+to global sign. All 16 diagonal probes conceal relative signs.
+The [argument](learning_to_turn_the_frame/ONE_PORT.md) gives
+the assumptions for dimension three and above.
+
+The action maps and procedure for tracing a witness were supplied.
+Next give the reader a family of possible action maps. Require a
+paid calibration or an answer valid under every surviving map.
+Keep the exact transformation and its undo in the cost model.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
