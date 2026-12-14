@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Optional
 
-_ALIAS_CACHE: Optional[List[Tuple[str, str]]] = None
+from .env_paths import PathAliases
+
+_ALIAS_CACHE: Optional[PathAliases] = None
 
 
 def repo_root() -> Path:
@@ -39,41 +41,24 @@ def eigen_buddy_rust() -> Path:
     return repo_root() / "THOUGHT" / "LAB" / "EIGEN_HOLO" / "eigen_buddy" / "core" / "rust_ffi" / "target" / "release"
 
 
-def _load_aliases() -> List[Tuple[str, str]]:
+def _load_aliases() -> PathAliases:
     global _ALIAS_CACHE
     if _ALIAS_CACHE is None:
-        alias_file = cat_cas_root() / "control" / "path_aliases.json"
-        raw_map: Dict[str, str] = {}
-        if alias_file.is_file():
-            data = json.loads(alias_file.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                raw_map = data.get("aliases", data) if isinstance(data.get("aliases"), dict) else data
-        # Read aliases for the six shared family10h inputs are independent of
-        # the historical move ledger. Writers must use package-local paths.
-        schedules = lib_dir() / "family10h_schedule_aliases.json"
-        if schedules.is_file():
-            raw_map.update(json.loads(schedules.read_text(encoding="utf-8")))
-        # Normalize slashes and sort longest old_prefix first for exact boundary matching
-        items = [
-            (str(k).replace("\\", "/").strip("/"), str(v).replace("\\", "/").strip("/"))
-            for k, v in raw_map.items()
-        ]
-        _ALIAS_CACHE = sorted(items, key=lambda kv: (-len(kv[0]), kv[0]))
+        tables = []
+        # Shared schedule redirects are for readers only. Keep them out of
+        # the Lab resolver that also computes experiment output paths.
+        for file in (cat_cas_root() / "control/path_aliases.json",
+                     lib_dir() / "family10h_schedule_aliases.json"):
+            if file.is_file():
+                data = json.loads(file.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    tables.append(data["aliases"] if isinstance(data.get("aliases"), dict) else data)
+        _ALIAS_CACHE = PathAliases(*tables)
     return _ALIAS_CACHE
 
 
-def _rewrite_once(cc_rel: str) -> Optional[str]:
-    norm = cc_rel.strip("/")
-    for old_prefix, new_prefix in _load_aliases():
-        if norm == old_prefix:
-            return new_prefix
-        if norm.startswith(old_prefix + "/"):
-            return new_prefix + norm[len(old_prefix):]
-    return None
-
-
 def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
-    """Resolve a CAT_CAS-relative, repo-relative, or absolute legacy path via path_aliases.json.
+    """Resolve a CAT_CAS-, Lab- or repo-relative input, or an absolute legacy path.
 
     Uses true path-prefix boundary matching (never substring replacement) and supports
     multi-hop alias chains (e.g. Layer-0A -> Wave-2 -> Tier-A).
@@ -103,38 +88,35 @@ def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
                 return cand
         return p
 
-    root = base if base is not None else repo_root()
-    raw = str(rel_path).replace("\\", "/").lstrip("./")
+    root = Path(base) if base is not None else repo_root()
+    raw = Path(str(rel_path).replace("\\", "/"))
     direct = root / raw
-    if direct.exists():
+    if direct.exists() or raw.is_absolute() or ".." in raw.parts:
         return direct
 
     cc = cat_cas_root()
-    prefix = ""
-    cc_rel = raw
-    if raw.startswith("THOUGHT/LAB/CAT_CAS/"):
-        prefix = "THOUGHT/LAB/CAT_CAS/"
-        cc_rel = raw[len(prefix):]
-    elif root == repo_root() and (cc / raw).exists():
-        return cc / raw
-
-    # Follow up to 4 alias hops cleanly
-    cur = cc_rel
-    seen = {cur}
-    for _ in range(4):
-        nxt = _rewrite_once(cur)
-        if nxt is None or nxt in seen:
+    for prefix in (Path("THOUGHT/LAB/CAT_CAS"), Path("CAT_CAS")):
+        if raw.is_relative_to(prefix):
+            local = raw.relative_to(prefix)
             break
-        seen.add(nxt)
-        cand_cc = cc / nxt
-        if cand_cc.exists():
-            return cand_cc
-        cand_root = root / (prefix + nxt)
-        if cand_root.exists():
-            return cand_root
-        cur = nxt
+    else:
+        prefix, local = Path(), raw
 
-    return direct
+    # Keep an explicit base's live paths ahead of redirects. An existing
+    # CAT_CAS input wins over an archived destination with the same name.
+    if prefix.parts or root == repo_root():
+        if (cc / local).exists():
+            return cc / local
+
+    def present(path: Path) -> bool:
+        if path == local:
+            return False  # The original spelling was checked above.
+        return (cc / path).exists() or (root / prefix / path).exists()
+
+    moved = _load_aliases().resolve(local, present)
+    if moved is None:
+        return direct
+    return cc / moved if (cc / moved).exists() else root / prefix / moved
 
 
 def find_exp(prefix: str) -> Path:

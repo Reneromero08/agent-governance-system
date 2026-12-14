@@ -92,8 +92,31 @@ class RegisteredMoves(unittest.TestCase):
             with self.subTest(old=old):
                 dest = graph.CAT / schedules.get(new, cat.get(new, new))
                 self.assertTrue((graph.ROOT / dest).exists() and cli._indexed(db, dest))
-                self.assertEqual(cat_paths.resolve_path(old), graph.ROOT / dest)
+                for name in (old, "CAT_CAS/" + old, str(graph.CAT / old)):
+                    self.assertEqual(cat_paths.resolve_path(name), graph.ROOT / dest, name)
                 self.assertEqual(cli.query_path(db, "CAT_CAS/" + old), str(dest))
+
+    def test_cat_reader_spellings_and_precedence(self):
+        cc = cat_paths.cat_cas_root()
+        current = cc / "control/lessons"
+        for name in (r"CAT_CAS\docs\REPORTS\POLICIES", "./CAT_CAS/docs/REPORTS/POLICIES",
+                     cc / "docs/REPORTS/POLICIES", "CAT_CAS/control/lessons"):
+            self.assertEqual(cat_paths.resolve_path(name), current)
+        for name in ("CAT_CASX/docs/REPORTS/POLICIES", "CAT_CAS/docs/REPORTS/POLICIES2",
+                     ".docs/REPORTS/POLICIES", "../docs/REPORTS/POLICIES"):
+            self.assertEqual(cat_paths.resolve_path(name), graph.ROOT / name)
+        moves = {str(i): str(i + 1) for i in range(6)}
+        moves.update({"6": "control", "control": "wrong", "a": "b", "b": "a"})
+        with patch.object(cat_paths, "_ALIAS_CACHE", env_paths.PathAliases(moves)):
+            self.assertEqual(cat_paths.resolve_path("CAT_CAS/0/lessons"), current)
+            self.assertEqual(cat_paths.resolve_path("CAT_CAS/a"), graph.ROOT / "CAT_CAS/a")
+            self.assertEqual(cat_paths.resolve_path("CAT_CAS/control/lessons"), current)
+
+    def test_cat_reader_respects_explicit_base(self):
+        base = graph.ROOT / graph.LAB
+        with patch.object(cat_paths, "_ALIAS_CACHE", env_paths.PathAliases({"current": "LAB_INDEX.md"})):
+            self.assertEqual(cat_paths.resolve_path("current", base), base / "LAB_INDEX.md")
+            self.assertEqual(cat_paths.resolve_path("current/missing", base), base / "current/missing")
 
     def test_missing_inputs_and_writer_destinations(self):
         lab = env_paths.lab_root()
