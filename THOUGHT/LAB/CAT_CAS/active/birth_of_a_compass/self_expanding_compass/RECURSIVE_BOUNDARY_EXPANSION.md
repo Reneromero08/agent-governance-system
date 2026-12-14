@@ -914,6 +914,28 @@ An exploratory solver supplied after the test recovered all 17
 within budget by insisting on balanced splits. That capability
 has yet to be learned. Keep these cases out of development.
 
+## When to retain a partial question
+
+[Readers seven and eight](learning_to_reconsider/REPORT.md)
+learned two responses to the same obstruction. If a proposed union
+overfills a remaining child, one edit keeps the existing pool and
+skips the tap. The next starts a new pool at the incoming tap.
+The second fit consumed instructions reopened from the first write.
+A third attempt made no improvement and the reader withheld the edit.
+
+On 64 fresh banks the successive results were 25, 43 and 44 complete
+with no loss of earlier resolved rows. Fitted changes to order alone
+solved 32. The eighth reader used more than twice the initial planning
+work. Removing parent reconsideration tied it at lower cost. The
+seventh already recovered all 17 earlier banks. A cold eighth reader
+preserved 1,325 archived and 448 earlier written readings.
+
+The remaining development bank has no legal first pool of eight
+among its sixteen possibilities. Lean checked every mask. This is
+a four-read obstruction. Next distinguish a new preparation from
+extra planning, using an explicit physical access budget and a
+separate case where the old observation quotient itself has aliases.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
