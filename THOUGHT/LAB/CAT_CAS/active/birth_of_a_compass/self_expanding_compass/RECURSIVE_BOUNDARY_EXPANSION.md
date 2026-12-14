@@ -785,6 +785,27 @@ fresh writes at the original amplitude passed. Keep the accepted
 parent in place. A future learner must choose what to store there,
 check actual retention and demonstrate value after restart.
 
+## Learning the price of another question
+
+The [widened reader](learning_to_bound_search/REPORT.md) learned
+an expression for whole-plan cost, then reused that expression
+after restart to correct price estimates and select a cheaper
+search. Both programs passed through new EIGEN_BUDDY columns.
+The 1,325 earlier responses survived both writes and rollback.
+The second edit completed 102 of 144 exact searches under the
+primary cap against 32 for the first. A conventional prefix-code
+bound with the same ordering matched all 102. Greedy found a
+valid plan on all 116 feasible cases, including 45 optimal ones.
+
+On the independent paid challenge the revised reader solved 30/30,
+refused all six impossible controls and spent 152 units against
+150 for the reference planner. Four fixed probes also sufficed
+when interpreted jointly. The remaining 42 unfinished internal
+searches divide into 17 observational aliases and 25 expensive
+proofs of attainable solutions. Ask the reader to discover
+which condition applies and decide when to change the available
+observations, continue searching, or keep a feasible plan.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
