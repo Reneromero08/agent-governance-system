@@ -1,0 +1,138 @@
+{
+  "script": "verify_wall1_gen3_8family.py",
+  "script_sha256": "a08223e5d86b9843fcf73a66c8d1d733644464c0fe663ba9490cdbd669eadef7",
+  "candidate": "cand_stconn_gen3_chain_hopper.py",
+  "candidate_sha256": "a921b25e68759000ff00bb7deec7efc561b6d35e5f370a49c4b982ce724fb7be",
+  "elapsed_sec": 27.183,
+  "families_1_to_4_harness": {
+    "target": "directed_stconn_wall1",
+    "verdict": "CANDIDATE_CROSSING",
+    "space_exp_top": 0.5037,
+    "marginal_vs_n": 0.4961,
+    "ratios_vs_n": [
+      4.625,
+      2.6562,
+      1.5,
+      1.0117,
+      0.7539
+    ],
+    "time_exp_lo": 0.8183,
+    "time_exp_hi": 1.33,
+    "records": [
+      {
+        "n": 64,
+        "peak_bits": 296,
+        "bits_std": 0.0,
+        "ratio_vs_n": 4.625,
+        "peak_ops": 102501,
+        "ops_std": 35310.2878,
+        "tracemalloc_peak_bytes": 10782
+      },
+      {
+        "n": 128,
+        "peak_bits": 340,
+        "bits_std": 0.0,
+        "ratio_vs_n": 2.6562,
+        "peak_ops": 126520,
+        "ops_std": 47415.9751,
+        "tracemalloc_peak_bytes": 11254
+      },
+      {
+        "n": 256,
+        "peak_bits": 384,
+        "bits_std": 0.0,
+        "ratio_vs_n": 1.5,
+        "peak_ops": 318716,
+        "ops_std": 117990.7526,
+        "tracemalloc_peak_bytes": 14606
+      },
+      {
+        "n": 512,
+        "peak_bits": 518,
+        "bits_std": 0.0,
+        "ratio_vs_n": 1.0117,
+        "peak_ops": 833372,
+        "ops_std": 299165.1994,
+        "tracemalloc_peak_bytes": 17398
+      },
+      {
+        "n": 1024,
+        "peak_bits": 772,
+        "bits_std": 0.0,
+        "ratio_vs_n": 0.7539,
+        "peak_ops": 2014425,
+        "ops_std": 683174.0448,
+        "tracemalloc_peak_bytes": 26678
+      }
+    ]
+  },
+  "family_5_single_bridge": {
+    "family": "exact_4reg_single_bridge",
+    "sizes": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "pos": "25/25",
+    "neg": "25/25",
+    "total": "50/50",
+    "false_positives": 0,
+    "peak_bits": 772
+  },
+  "family_6_depth3_broom": {
+    "family": "depth3_buffered_broom",
+    "sizes": [
+      96,
+      192,
+      384,
+      768
+    ],
+    "pos": "20/20",
+    "neg": "20/20",
+    "total": "40/40",
+    "false_positives": 0,
+    "peak_bits": 692
+  },
+  "family_7_6expander_chain": {
+    "family": "exact_4reg_6expander_chain",
+    "sizes": [
+      120,
+      240,
+      480,
+      960
+    ],
+    "pos": "20/20",
+    "neg": "20/20",
+    "total": "40/40",
+    "false_positives": 0,
+    "peak_bits": 752
+  },
+  "family_8_15expander_tree": {
+    "family": "exact_4reg_15expander_tree",
+    "sizes": [
+      240,
+      480,
+      960
+    ],
+    "pos": "15/15",
+    "neg": "15/15",
+    "total": "30/30",
+    "false_positives": 0,
+    "peak_bits": 752
+  },
+  "family_9_double_tree_30exp_redteam": {
+    "family": "exact_4reg_double_tree_30exp",
+    "sizes": [
+      480,
+      720,
+      960
+    ],
+    "pos": "7/15",
+    "neg": "15/15",
+    "total": "22/30",
+    "false_positives": 0,
+    "peak_bits": 752
+  }
+}
