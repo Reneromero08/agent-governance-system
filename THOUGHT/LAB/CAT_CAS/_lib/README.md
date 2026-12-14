@@ -145,12 +145,19 @@ Keep each new implementation's own source hashes in its own records.
 
 ## Verifying a new two-mechanism Compass experiment
 
+Use [compass_pairs](compass_pairs.py) for new Compass verification. It applies
+the pinned Lean version, theorem dependency checks and exact rational bridge
+from [compass_verification](compass_verification.py). The shared
+[FormalGen driver](../../FORMALGEN/formalgen/paired.py) binds each receipt to
+its mechanism ID and filename, checks the upstream hash and requires exactly
+two valid receipts and one certified chain. Leave archived verifier imports intact.
+
 Put `THOUGHT/LAB` on the Python import path. Keep the experiment's replay,
 metric targets, evidence sealing and byte encoding in its own module.
 Use `checks(measured, expected)` inside the seal for zero-tolerance tests.
 
 ```python
-from CAT_CAS._lib.compass_verification import checks, verify_pair
+from CAT_CAS._lib.compass_pairs import checks, verify_pair
 
 audit = verify_pair(
     source=HERE / "Example.lean", theorems=THEOREMS, files=FILES,
@@ -162,8 +169,10 @@ Declare all fully qualified theorems printed by Lean. Order the two local
 mechanism paths, reused proof IDs and evidence names by chain position.
 `seal(replay_result, mechanisms, direct_proof, bridge)` returns two receipts.
 By default each `encode(receipt)` must exactly match the bytes of
-`evidence_<name>.json`. Use `write=True` only for first publication.
-Existing evidence paths are protected. Keep previously pinned scripts intact.
+`evidence_<name>.json`. Use letters, digits, underscores or hyphens in names.
+Use `write=True` only for first publication in a directory tree with no
+`evidence_*.json` files. To check a frozen pair from the Lab root, run
+`python3 -B _refactor/paired_replay.py --replay online_map` with Lean 4.35.0.
 
 ## C11 Timing, Custody, Lock-In & SHA-256 (`_lib/c/`, Passes `L1-03` & Pass 2)
 - `c/timing/rdtsc.h` -- x86_64 `cpuid+rdtsc`/`rdtscp+cpuid`/`clflush` (`clflush_checked()` + `CLOCK_MONOTONIC` fallback), `fnv1a_64()`, `lcg_next()`

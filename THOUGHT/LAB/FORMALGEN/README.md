@@ -441,12 +441,19 @@ first issue only. A differing existing receipt stops the run. The driver
 checks the upstream hash and requires two valid receipts and one screened
 chain in the strict directory audit.
 
-From `THOUGHT/LAB`, run `python3 -B _refactor/paired_replay.py` to check the
-21 pinned Compass drivers and their evidence without running the experiments.
-Add `--replay active_inquiry` or `--replay blind_geometry` to run one of the
-two driver families with its original callbacks. Live replay needs Lean
-4.35.0 and managed disk-backed Scratch. Existing verifier files remain
-part of their recorded experiment hashes.
+Compass experiments that share the standard Lean proof and exact rational
+bridge can use the [Compass adapter](../CAT_CAS/_lib/README.md#verifying-a-new-two-mechanism-compass-experiment).
+It delegates receipt verification to this driver and requires an empty
+evidence set for first publication.
+
+From `THOUGHT/LAB`, run `python3 -B _refactor/paired_replay.py` to check
+29 verifier hashes, 58 saved receipts and 29 typed chains without running
+the experiments. Add `--replay online_map` for one of the eight Compass
+adapter cases, or `--replay active_inquiry` or `--replay blind_geometry` for
+the two older families. Each live replay uses the experiment's own callbacks
+and compares both receipts byte for byte. It needs Lean 4.35.0 and managed
+disk-backed Scratch. The command has no publication mode. A match reproduces
+the recorded outcome, including any failed experiment criteria.
 
 ## 1. Why this exists
 

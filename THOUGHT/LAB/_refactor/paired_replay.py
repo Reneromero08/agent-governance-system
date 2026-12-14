@@ -1,7 +1,8 @@
-"""Check both legacy Compass drivers without editing experiments or regenerating evidence."""
+"""Audit frozen Compass pairs and optionally replay one through FormalGen, read-only."""
 import argparse
 import ast
 import hashlib
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import sys
@@ -15,6 +16,19 @@ GROUPS = (
     ("blind_geometry", "complementary_observers", "discovery_law", "geometry_of_knowability",
      "independent_instruments", "instrument_invention", "teaching_invention"),
 )
+# The eight later verifiers bind these arguments inside their __main__ blocks.
+# Select the original callbacks explicitly, without executing their write CLIs.
+# Each Lean filename matches its theorem namespace.
+COMPASS_PAIRS = {
+    "adaptive_memory": ("Retention", "evaluate", "seal"),
+    "challenge_memory": ("Challenge", "replay_and_audit", "certify"),
+    "commitment_distance": ("Distance", "replay", "certify"),
+    "online_map": ("Online", "evaluate", "seal"),
+    "partial_trust": ("Trust", "evaluate", "seal"),
+    "rule_recall": ("Recall", "replay_and_audit", "seal"),
+    "strategy_audit": ("Strategy", "replay", "seal"),
+    "timing_inquiry": ("Timing", "replay", "certify"),
+}
 
 
 def driver(path):
@@ -24,28 +38,48 @@ def driver(path):
 
 
 def audit(lane):
-    from formalgen.loader import mechanism_from_json
-    from formalgen.paired import audit_pair, check_pair
+    from FORMALGEN.formalgen.loader import mechanism_from_json
+    from FORMALGEN.formalgen.paired import audit_pair, check_pair
     folder = COMPASS / lane
-    receipts = sorted((json.loads(path.read_bytes()) for path in folder.glob("evidence_*.json")),
+    verifier = folder / "verify.py"
+    paths = list(folder.glob("evidence_*.json"))
+    if len(paths) != 2 or any(p.resolve(strict=True) != p for p in [verifier, *paths]):
+        raise ValueError(f"Expected a local verifier and two local receipts in {lane}")
+    receipts = sorted((json.loads(path.read_bytes()) for path in paths),
                       key=lambda obj: "verifier_sha256" in obj)
-    if len(receipts) != 2 or receipts[1]["verifier_sha256"] != hashlib.sha256(
-            (folder / "verify.py").read_bytes()).hexdigest():
+    if ("verifier_sha256" in receipts[0]
+            or receipts[1].get("verifier_sha256") != hashlib.sha256(verifier.read_bytes()).hexdigest()):
         raise ValueError(f"Receipt or verifier hash differs in {lane}")
     files = [folder / obj["formalgen_certification"]["mechanism_file"] for obj in receipts]
-    if any(f.resolve() != f or f.parent != folder for f in files):
+    if files[0] == files[1] or any(f.resolve() != f or f.parent != folder for f in files):
         raise ValueError("Expected local mechanisms")
     mechanisms = [mechanism_from_json(f) for f in files]
     check_pair(files, mechanisms, receipts)
     audit_pair(folder, mechanisms)
 
 
+def replay_compass(lane, verifier):
+    from CAT_CAS._lib.compass_pairs import verify_pair
+    namespace, callback, seal = COMPASS_PAIRS[lane]
+    if callback == "replay_and_audit":
+        def replay():
+            return verifier.replay(), verifier.audit()
+    else:
+        replay = getattr(verifier, callback)
+    return verify_pair(
+        source=COMPASS / lane / f"{namespace}.lean",
+        theorems=[f"{namespace}.{name}" for name in verifier.THEOREMS],
+        files=verifier.FILES, proof_ids=verifier.IDS, names=verifier.NAMES,
+        replay=replay, seal=getattr(verifier, seal), encode=verifier.encode,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", choices=[d for group in GROUPS for d in group],
+    parser.add_argument("--replay", choices=[d for group in GROUPS for d in group] + list(COMPASS_PAIRS),
                         help="Additionally run the selected verifier's original callbacks and Lean")
     args = parser.parse_args()
-    sys.path.insert(0, str(LAB / "FORMALGEN"))
+    sys.path.insert(0, str(LAB))
     patterns = set()
     for group in GROUPS:
         pattern = driver(COMPASS / group[0] / "verify.py")
@@ -58,14 +92,26 @@ def main():
             audit(lane)
         print(f"Checked {len(group)} verifier hashes, receipt pairs and typed chains ({group[0]} family)",
               flush=True)
+    for lane in COMPASS_PAIRS:
+        audit(lane)
+    print(f"Checked {len(COMPASS_PAIRS)} verifier hashes, receipt pairs and typed chains (Compass policy)",
+          flush=True)
     if args.replay:
-        from formalgen.paired import verify_pair
-        sys.path.insert(0, str(COMPASS / args.replay))
-        import verify
-        if verify.HERE != COMPASS / args.replay:
+        folder = COMPASS / args.replay
+        sys.path.insert(0, str(folder))
+        spec = find_spec("verify")
+        if spec is None or spec.origin != str(folder / "verify.py"):
             raise ValueError("Unexpected verifier")
-        verify_pair(verify.HERE, verify.NAMES, verify.FILES, proof=verify.proof, bridge=verify.bridge,
-                    replay=verify.replay, seal=verify.seal, encode=verify.encode)
+        import verify
+        if args.replay in COMPASS_PAIRS:
+            replay_compass(args.replay, verify)
+        else:
+            # Older lanes import FormalGen as a top-level package and provide their own proof policy.
+            from formalgen.paired import verify_pair
+            if verify.HERE != folder:
+                raise ValueError("Unexpected verifier directory")
+            verify_pair(verify.HERE, verify.NAMES, verify.FILES, proof=verify.proof, bridge=verify.bridge,
+                        replay=verify.replay, seal=verify.seal, encode=verify.encode)
         print("Exact replay passed", args.replay)
 
 

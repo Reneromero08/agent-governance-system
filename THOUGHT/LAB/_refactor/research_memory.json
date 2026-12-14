@@ -260,6 +260,15 @@
     },
     {
       "questions": [],
+      "kind": "reuse",
+      "topics": "Compass verification FormalGen paired replay receipts Lean proofs typed chains mechanism evidence",
+      "source": "CAT_CAS/_lib/README.md",
+      "paragraph": "31f2c7834c669dc412554b27a6c66f986525f3b1194b26b5ce501ddaa7de1395",
+      "finding": "Use compass_pairs.verify_pair for new Compass pairs. Keep replay, metrics and sealing local. Check a frozen example with python3 -B _refactor/paired_replay.py --replay online_map.",
+      "reuse": "CAT_CAS/_lib/compass_pairs.py"
+    },
+    {
+      "questions": [],
       "kind": "control",
       "topics": "AGENTS model tests persistent state executor reasoning",
       "source": "AGENTS/model_tests/docs/FINDINGS.md",
