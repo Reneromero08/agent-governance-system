@@ -750,6 +750,16 @@ them or the reader demonstrates that the decision is invariant.
 Demand abstention when two indistinguishable models require
 different repairs.
 
+## What a public record guarantees
+
+[All finite adaptive policies](testing_the_second_question/REPORT.md)
+retain the same confidence tetrahedron in the uniform four-port
+conjugation experiment. The local inequality held on every reachable
+cell and every legal next question. One adaptive policy attains a new
+point inside. Pooling complete replies into four bins instead produces
+(1, 0, 0), outside the tetrahedron. When the model assumptions hold,
+that violation diagnoses a change in the retained evidence.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
