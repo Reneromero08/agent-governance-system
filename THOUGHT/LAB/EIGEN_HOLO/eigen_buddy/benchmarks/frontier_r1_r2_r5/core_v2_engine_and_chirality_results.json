@@ -1,0 +1,104 @@
+{
+  "benchmark": "core_v2_engine_and_chirality",
+  "elapsed_s": 130.22,
+  "multitask_4domain": {
+    "legacy_native": {
+      "params": 57415,
+      "train_s": 9.24,
+      "t1_arith_all": 0.716,
+      "t1_arith_mul": 0.6791,
+      "t2_unseen_mod": 0.5146,
+      "t3_parity_6bit_20heldout": 0.35,
+      "t4_phase_order": 0.8267,
+      "mean_4task": 0.6018
+    },
+    "v2_attn_no_curve": {
+      "params": 57413,
+      "train_s": 6.97,
+      "t1_arith_all": 0.848,
+      "t1_arith_mul": 0.791,
+      "t2_unseen_mod": 0.3167,
+      "t3_parity_6bit_20heldout": 0.15,
+      "t4_phase_order": 0.94,
+      "mean_4task": 0.5637
+    },
+    "v2_native": {
+      "params": 57417,
+      "train_s": 9.2,
+      "t1_arith_all": 0.882,
+      "t1_arith_mul": 0.8507,
+      "t2_unseen_mod": 0.5125,
+      "t3_parity_6bit_20heldout": 0.15,
+      "t4_phase_order": 0.9733,
+      "mean_4task": 0.6295
+    },
+    "v2_catalytic": {
+      "params": 43593,
+      "train_s": 18.19,
+      "t1_arith_all": 0.936,
+      "t1_arith_mul": 0.8433,
+      "t2_unseen_mod": 0.5813,
+      "t3_parity_6bit_20heldout": 0.5,
+      "t4_phase_order": 0.9733,
+      "mean_4task": 0.7476
+    }
+  },
+  "parity_8bit": {
+    "legacy_native": {
+      "train_acc_180": 0.6833,
+      "test_acc_76_unseen": 0.5789
+    },
+    "v2_native": {
+      "train_acc_180": 0.9722,
+      "test_acc_76_unseen": 0.3421
+    },
+    "v2_catalytic": {
+      "train_acc_180": 0.9889,
+      "test_acc_76_unseen": 0.8553
+    }
+  },
+  "primonorder_chirality": {
+    "exact_conjugation_err": 0.0,
+    "nearest_id_under_reflection_mag_only": "48/48",
+    "mag_gallery_confuses_with_reflection": "96/96",
+    "regimes": {
+      "calibrated_frame_no_bit": {
+        "mag_only_v2": {
+          "calibrated_order_acc_96": 0.5729,
+          "calibrated_weight_mae": 0.5912,
+          "unannounced_reflected_order_acc_96": 0.5729,
+          "unannounced_reflected_exchanged_acc_96": 0.4271
+        },
+        "v2_native": {
+          "calibrated_order_acc_96": 1.0,
+          "calibrated_weight_mae": 0.019,
+          "unannounced_reflected_order_acc_96": 0.0,
+          "unannounced_reflected_exchanged_acc_96": 1.0
+        },
+        "v2_catalytic": {
+          "calibrated_order_acc_96": 1.0,
+          "calibrated_weight_mae": 0.017,
+          "unannounced_reflected_order_acc_96": 0.0,
+          "unannounced_reflected_exchanged_acc_96": 1.0
+        }
+      },
+      "mixed_reflections_plus_1bit": {
+        "mag_only_v2": {
+          "mixed_with_1bit_order_acc_96": 0.5417,
+          "mixed_with_1bit_weight_mae": 0.5854,
+          "wrong_orientation_bit_control_acc_96": 0.5417
+        },
+        "v2_native": {
+          "mixed_with_1bit_order_acc_96": 1.0,
+          "mixed_with_1bit_weight_mae": 0.0334,
+          "wrong_orientation_bit_control_acc_96": 0.0
+        },
+        "v2_catalytic": {
+          "mixed_with_1bit_order_acc_96": 1.0,
+          "mixed_with_1bit_weight_mae": 0.0217,
+          "wrong_orientation_bit_control_acc_96": 0.0
+        }
+      }
+    }
+  }
+}

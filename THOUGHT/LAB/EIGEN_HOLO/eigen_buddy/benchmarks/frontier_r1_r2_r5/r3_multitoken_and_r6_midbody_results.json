@@ -1,0 +1,603 @@
+{
+  "benchmark": "r3_multitoken_and_r6_midbody",
+  "elapsed_s": 85.04,
+  "r3_multitoken_v248k": {
+    "vocab_size": 248000,
+    "uniform_ce": 12.4212,
+    "autograd_used": false,
+    "weight_transport_used": false,
+    "init_wout_bout_cosine": 0.00012,
+    "train_s": 41.03,
+    "steps": 85,
+    "tape_mutated_steps": "85/85",
+    "tape_restored_steps": "85/85",
+    "train": {
+      "ce": 1.4567,
+      "token_acc": 0.6686,
+      "suffix4_exact_match": 0.11,
+      "per_pos_acc": [
+        0.49,
+        0.79,
+        0.53,
+        0.9,
+        1.0,
+        0.34,
+        0.63
+      ],
+      "n_sequences": 100,
+      "n_targets": 700
+    },
+    "test": {
+      "ce": 1.3459,
+      "token_acc": 0.5952,
+      "suffix4_exact_match": 0.0833,
+      "per_pos_acc": [
+        0.3333,
+        0.6389,
+        0.3611,
+        0.8889,
+        1.0,
+        0.3056,
+        0.6389
+      ],
+      "n_sequences": 36,
+      "n_targets": 252
+    },
+    "controls": {
+      "shuffled_target_null_test": {
+        "ce": 5.7537,
+        "token_acc": 0.0317,
+        "suffix4_exact_match": 0.0,
+        "per_pos_acc": [
+          0.0,
+          0.0,
+          0.0278,
+          0.1389,
+          0.0,
+          0.0,
+          0.0556
+        ],
+        "n_sequences": 36,
+        "n_targets": 252
+      },
+      "corrupt_uncompute_tape_restored": false
+    }
+  },
+  "r6_midbody_scope_vsa": {
+    "raw_no_scope_vsa": {
+      "dim": 8192,
+      "ast_valid": "0/12",
+      "exec_unit_tests_passed": "0/12",
+      "token_acc": 0.0965,
+      "mean_consecutive_correct": 0.0,
+      "max_consecutive_correct": 0,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "max_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "min_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "count_pos",
+          "consec": 0,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "sum_squares",
+          "consec": 0,
+          "expected_len": 6,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "clamp_val",
+          "consec": 0,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "square_plus",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "dot_scale",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "abs_diff",
+          "consec": 0,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "power_int",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 0,
+          "expected_len": 12,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        }
+      ]
+    },
+    "header_only_vsa": {
+      "dim": 8192,
+      "ast_valid": "4/12",
+      "exec_unit_tests_passed": "0/12",
+      "token_acc": 0.2281,
+      "mean_consecutive_correct": 0.5,
+      "max_consecutive_correct": 4,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "max_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "min_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "count_pos",
+          "consec": 0,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "sum_squares",
+          "consec": 0,
+          "expected_len": 6,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "clamp_val",
+          "consec": 0,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "square_plus",
+          "consec": 1,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "dot_scale",
+          "consec": 1,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "abs_diff",
+          "consec": 0,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "power_int",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 4,
+          "expected_len": 12,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        }
+      ]
+    },
+    "scope_aware_catalytic_vsa_k4": {
+      "dim": 8192,
+      "ast_valid": "4/12",
+      "exec_unit_tests_passed": "2/12",
+      "token_acc": 0.3246,
+      "mean_consecutive_correct": 2.58,
+      "max_consecutive_correct": 6,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "max_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "min_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "count_pos",
+          "consec": 2,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "sum_squares",
+          "consec": 6,
+          "expected_len": 6,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "clamp_val",
+          "consec": 2,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "square_plus",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "dot_scale",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "abs_diff",
+          "consec": 2,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "power_int",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 4,
+          "expected_len": 12,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        }
+      ]
+    },
+    "scope_aware_catalytic_vsa_k8": {
+      "dim": 8192,
+      "ast_valid": "9/12",
+      "exec_unit_tests_passed": "6/12",
+      "token_acc": 0.5702,
+      "mean_consecutive_correct": 5.17,
+      "max_consecutive_correct": 12,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 3,
+          "expected_len": 10,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "max_of_two",
+          "consec": 8,
+          "expected_len": 8,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "min_of_two",
+          "consec": 8,
+          "expected_len": 8,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "count_pos",
+          "consec": 4,
+          "expected_len": 11,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "sum_squares",
+          "consec": 6,
+          "expected_len": 6,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "clamp_val",
+          "consec": 5,
+          "expected_len": 20,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "square_plus",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "dot_scale",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        },
+        {
+          "name": "abs_diff",
+          "consec": 2,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "power_int",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 12,
+          "expected_len": 12,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true
+        }
+      ]
+    },
+    "phase_stripped_null": {
+      "dim": 8192,
+      "ast_valid": "0/12",
+      "exec_unit_tests_passed": "0/12",
+      "token_acc": 0.0,
+      "mean_consecutive_correct": 0.0,
+      "max_consecutive_correct": 0,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "max_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "min_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "count_pos",
+          "consec": 0,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "sum_squares",
+          "consec": 0,
+          "expected_len": 6,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "clamp_val",
+          "consec": 0,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "square_plus",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "dot_scale",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "abs_diff",
+          "consec": 0,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "power_int",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 0,
+          "expected_len": 12,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true
+        }
+      ]
+    }
+  }
+}

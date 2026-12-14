@@ -1,0 +1,268 @@
+{
+  "benchmark": "wall3_and4_adaptive_scaling_and_opaque_settlement",
+  "script_sha256": "f7a0955510198a1f48b0e7c427460517ac7147d5e78f46f62805cc603a1b3b57",
+  "elapsed_s": 7.04,
+  "part_a_opaque_agl4_t4_exhaustive": {
+    "n_orbits": 11,
+    "orbit_size_sum": 2520,
+    "total_quotient_triples_checked": 43066496,
+    "total_sat_hits": 0,
+    "verdict": "UNSAT_EXHAUSTIVE",
+    "elapsed_s": 6.57,
+    "per_orbit": [
+      {
+        "orbit": 0,
+        "rep_C1": [
+          1,
+          2,
+          4
+        ],
+        "orbit_size_in_2520": 168,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 1,
+        "rep_C1": [
+          1,
+          2,
+          8
+        ],
+        "orbit_size_in_2520": 126,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 2,
+        "rep_C1": [
+          1,
+          2,
+          9
+        ],
+        "orbit_size_in_2520": 252,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 3,
+        "rep_C1": [
+          1,
+          2,
+          11
+        ],
+        "orbit_size_in_2520": 126,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 4,
+        "rep_C1": [
+          1,
+          2,
+          12
+        ],
+        "orbit_size_in_2520": 504,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 5,
+        "rep_C1": [
+          1,
+          8,
+          10
+        ],
+        "orbit_size_in_2520": 252,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 6,
+        "rep_C1": [
+          1,
+          9,
+          10
+        ],
+        "orbit_size_in_2520": 252,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 7,
+        "rep_C1": [
+          1,
+          10,
+          12
+        ],
+        "orbit_size_in_2520": 504,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 8,
+        "rep_C1": [
+          8,
+          9,
+          10
+        ],
+        "orbit_size_in_2520": 126,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 9,
+        "rep_C1": [
+          9,
+          10,
+          11
+        ],
+        "orbit_size_in_2520": 42,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      },
+      {
+        "orbit": 10,
+        "rep_C1": [
+          9,
+          10,
+          12
+        ],
+        "orbit_size_in_2520": 168,
+        "quotient_triples_checked": 3915136,
+        "sat_hits": 0
+      }
+    ]
+  },
+  "part_b_controlled_shift_linear_family": {
+    "controlled_shift_1d1c_2s": {
+      "AND_3": {
+        "dirty_bits": 1,
+        "clean_bits": 1,
+        "calls_t": 6,
+        "verified": "16/16"
+      },
+      "AND_4": {
+        "dirty_bits": 1,
+        "clean_bits": 1,
+        "calls_t": 8,
+        "verified": "32/32"
+      },
+      "AND_5": {
+        "dirty_bits": 1,
+        "clean_bits": 1,
+        "calls_t": 10,
+        "verified": "64/64"
+      },
+      "AND_6": {
+        "dirty_bits": 1,
+        "clean_bits": 1,
+        "calls_t": 12,
+        "verified": "128/128"
+      }
+    },
+    "controlled_shift_3d1c_2s_minus_2": {
+      "AND_3": {
+        "dirty_bits": 3,
+        "clean_bits": 1,
+        "calls_t": 4,
+        "verified": "64/64"
+      },
+      "AND_4": {
+        "dirty_bits": 3,
+        "clean_bits": 1,
+        "calls_t": 6,
+        "verified": "128/128"
+      },
+      "AND_5": {
+        "dirty_bits": 3,
+        "clean_bits": 1,
+        "calls_t": 8,
+        "verified": "256/256"
+      },
+      "AND_6": {
+        "dirty_bits": 3,
+        "clean_bits": 1,
+        "calls_t": 10,
+        "verified": "512/512"
+      }
+    }
+  },
+  "part_c_dim3_vs_dim4_boundary": {
+    "f2_3_exhaustive_4096_sat_hits": 0,
+    "f2_4_explicit_witness_verified": "64/64",
+    "f2_4_shifts": {
+      "d2": [
+        1,
+        2
+      ],
+      "d3": [
+        4,
+        8
+      ]
+    },
+    "f2_4_tables": {
+      "f1": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "f2": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "f3": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "part_d_lean_proof": {
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "file": "AdaptiveCatalysis.lean",
+    "sha256": "dace30a86ed3b50eee62d503c4852151ff7cca93d7a7f527ec15778319472a5d",
+    "exit_code": 0,
+    "sorry_free": true,
+    "elapsed_s": 0.42
+  }
+}

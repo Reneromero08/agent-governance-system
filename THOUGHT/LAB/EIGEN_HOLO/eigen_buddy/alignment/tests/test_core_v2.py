@@ -17,6 +17,8 @@ from EIGEN_HOLO.eigen_buddy.core.catalytic_core_v2 import (
     CatalyticFeistelV2,
     SiCoupledCurvatureV2,
 )
+from EIGEN_HOLO.eigen_buddy.core.engine_v2 import NativeEigenCoreV2
+from EIGEN_HOLO.eigen_buddy.core.forward_adapter_v2 import CatalyticForwardAdapterV2
 
 PINNED_ATTN_SHA256 = "a606fbba789394ed8de24ca9a40cdbb58ae8b0575b2e2a07eb04ca1dfbd98c5f"
 
@@ -90,3 +92,39 @@ def test_catalytic_core_v2_end_to_end():
     loss = out.abs().mean()
     loss.backward()
     assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in core.parameters())
+
+
+def test_native_eigen_core_v2_end_to_end_and_single_pass_metrics():
+    torch.manual_seed(5)
+    core = NativeEigenCoreV2(d=32, heads=4, layers=2, geo_init=True)
+    z = torch.complex(torch.randn(3, 5, 32), torch.randn(3, 5, 32))
+    out, coh = core(z)
+    assert out.shape == z.shape and 0.0 <= float(coh.item()) <= 1.0001
+    # Verify vr init is fixed and si_gain gets gradients
+    vr_std = float(core.layers[0]["attn"].vr.weight.std().item())
+    vi_std = float(core.layers[0]["attn"].vi.weight.std().item())
+    assert abs(vr_std - vi_std) < 0.01
+    loss = out.real.pow(2).mean()
+    loss.backward()
+    assert core.layers[0]["curve"].si_gain.grad is not None
+    # Single-pass head_metrics + reinit/prune controls
+    m = core.head_metrics(z)
+    assert m["head_coh"].shape == (4,) and m["head_si_signed"].shape == (4,)
+    mask = torch.tensor([True, False, False, False])
+    assert core.prune_heads(mask) == 2
+    assert float(core.layers[0]["attn"].qr.weight[:8].abs().sum().item()) == 0.0
+    assert core.reinit_heads(mask) == 2
+    assert float(core.layers[0]["attn"].qr.weight[:8].abs().sum().item()) > 0.0
+
+
+def test_catalytic_forward_adapter_v2_no_grad_and_tape_restoration():
+    adapter = CatalyticForwardAdapterV2(vocab_size=256, d=16, heads=4, layers=2, seed=7)
+    x = torch.tensor([[1, 2, 3, 4], [5, 6, 7, 8]], dtype=torch.long)
+    y = torch.tensor([[2, 3, 4, 5], [6, 7, 8, 9]], dtype=torch.long)
+    tape = torch.randint(-100000, 100000, (512,), dtype=torch.int32, generator=torch.Generator().manual_seed(11))
+    r1 = adapter.catalytic_dfa_step(x, y, lr=0.25, dirty_tape=tape, corrupt_uncompute=False)
+    assert r1["tape_mutated"] is True and r1["tape_restored"] is True
+    for p in adapter.parameters():
+        assert p.grad is None
+    r_bad = adapter.catalytic_dfa_step(x, y, lr=0.25, dirty_tape=tape, corrupt_uncompute=True)
+    assert r_bad["tape_restored"] is False
