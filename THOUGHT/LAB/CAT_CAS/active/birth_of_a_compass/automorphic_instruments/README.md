@@ -307,6 +307,15 @@ nearest identity on 48 new products while exchanging the two
 split-prime estimates. The [count comparison](one_digit/TRADE232.md)
 finds a working eight-reading design through 632 at height .05.
 
+[Four angular pairs](one_digit/PAIRS233.md) bring that peak down
+to 396. Three distinct nonzero magnitudes fail even with both signs
+and a free zero reading through 632. Six arbitrary sites remain open.
+[Two readers](one_digit/ANCHOR233.md) using disjoint angles aligned
+their labels with one sign from a shared reference. Of 288 questions
+on three other prime pairs, 210 received correct signs and 78 were
+withheld. At height .05 the largest possible gap at $5+2i$ can
+still be confused with a tie.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
