@@ -1,0 +1,181 @@
+{
+  "benchmark": "eigen_buddy_r3_forward_credit_248k",
+  "script_sha256": "cdab2ed2738df6e12ffc21a6f30938c78e14c8558973a5c3c413585432ae6c3b",
+  "vocab_size": 248000,
+  "uniform_ce": 12.421184,
+  "n_train": 181,
+  "n_test_disjoint": 46,
+  "total_s": 607.0,
+  "regimes": {
+    "regime_A_frozen_w_out": {
+      "M0_hebbian_legacy": {
+        "autograd_used": false,
+        "train_s": 8.9,
+        "train": {
+          "ce": 12.4227,
+          "top1_pct": 0.0
+        },
+        "test": {
+          "ce": 12.4226,
+          "top1_pct": 0.0
+        }
+      },
+      "M1_dfa_phase_broadcast": {
+        "autograd_used": false,
+        "train_s": 50.43,
+        "train": {
+          "ce": 10.0881,
+          "top1_pct": 18.23
+        },
+        "test": {
+          "ce": 10.2373,
+          "top1_pct": 21.74
+        }
+      },
+      "M2_catalytic_pert_spsa": {
+        "autograd_used": false,
+        "catalytic_sha256_restorations": "60/60",
+        "train_s": 34.51,
+        "train": {
+          "ce": 12.4192,
+          "top1_pct": 0.0
+        },
+        "test": {
+          "ce": 12.4189,
+          "top1_pct": 0.0
+        }
+      },
+      "M3_pepita_two_forward": {
+        "autograd_used": false,
+        "train_s": 66.56,
+        "train": {
+          "ce": 12.4215,
+          "top1_pct": 0.0
+        },
+        "test": {
+          "ce": 12.4216,
+          "top1_pct": 0.0
+        }
+      },
+      "M4_backprop_ceiling": {
+        "autograd_used": true,
+        "train_s": 61.58,
+        "train": {
+          "ce": 8.8134,
+          "top1_pct": 48.07
+        },
+        "test": {
+          "ce": 8.7624,
+          "top1_pct": 54.35
+        }
+      },
+      "M5_shuffled_target_null": {
+        "autograd_used": false,
+        "train_s": 49.55,
+        "train": {
+          "ce": 11.0065,
+          "top1_pct": 0.55
+        },
+        "test": {
+          "ce": 11.3853,
+          "top1_pct": 0.0
+        }
+      }
+    },
+    "regime_B_joint_no_backward": {
+      "M0_hebbian_legacy": {
+        "autograd_used": false,
+        "train_s": 19.53,
+        "train": {
+          "ce": 12.4219,
+          "top1_pct": 0.0
+        },
+        "test": {
+          "ce": 12.4218,
+          "top1_pct": 0.0
+        }
+      },
+      "M1_dfa_phase_broadcast": {
+        "autograd_used": false,
+        "train_s": 53.86,
+        "train": {
+          "ce": 0.5806,
+          "top1_pct": 92.82
+        },
+        "test": {
+          "ce": 1.1676,
+          "top1_pct": 84.78
+        }
+      },
+      "M2_catalytic_pert_spsa": {
+        "autograd_used": false,
+        "catalytic_sha256_restorations": "60/60",
+        "train_s": 56.78,
+        "train": {
+          "ce": 12.4159,
+          "top1_pct": 0.55
+        },
+        "test": {
+          "ce": 12.4152,
+          "top1_pct": 2.17
+        }
+      },
+      "M3_pepita_two_forward": {
+        "autograd_used": false,
+        "train_s": 69.55,
+        "train": {
+          "ce": 12.4203,
+          "top1_pct": 0.0
+        },
+        "test": {
+          "ce": 12.4204,
+          "top1_pct": 0.0
+        }
+      },
+      "M4_backprop_ceiling": {
+        "autograd_used": true,
+        "train_s": 75.13,
+        "train": {
+          "ce": 0.0129,
+          "top1_pct": 100.0
+        },
+        "test": {
+          "ce": 0.0377,
+          "top1_pct": 97.83
+        }
+      },
+      "M5_shuffled_target_null": {
+        "autograd_used": false,
+        "train_s": 50.91,
+        "train": {
+          "ce": 9.3727,
+          "top1_pct": 29.28
+        },
+        "test": {
+          "ce": 9.3371,
+          "top1_pct": 21.74
+        }
+      }
+    }
+  },
+  "r3_ce_lt_4_cleared_frozen_w_out": {
+    "M0_hebbian_legacy": false,
+    "M1_dfa_phase_broadcast": false,
+    "M2_catalytic_pert_spsa": false,
+    "M3_pepita_two_forward": false,
+    "M4_backprop_ceiling": false,
+    "M5_shuffled_target_null": false
+  },
+  "r3_ce_lt_4_cleared_joint": {
+    "M0_hebbian_legacy": false,
+    "M1_dfa_phase_broadcast": true,
+    "M2_catalytic_pert_spsa": false,
+    "M3_pepita_two_forward": false,
+    "M4_backprop_ceiling": false,
+    "M5_shuffled_target_null": false
+  },
+  "honest_limits": [
+    "Structured synthetic Python-code vocabulary embedded inside the exact V=248,000 softmax space (uniform CE=12.4212), not raw Qwen 27B natural-language pretraining weights.",
+    "Regime A freezes W_out completely so any CE drop below 12.4212 proves genuine forward-only credit assignment into the 2-layer complex NativeEigenCore."
+  ]
+}

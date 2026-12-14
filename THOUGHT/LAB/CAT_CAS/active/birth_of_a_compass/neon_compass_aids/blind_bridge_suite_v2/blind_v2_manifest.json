@@ -1,0 +1,157 @@
+{
+  "suite": "blind_bridge_suite_v2_suppressed_triple_paid_coupling",
+  "suite_v2_sha256": "636fcbb7b593adf88697e60840d11c4404a9c23e1986f175c41564615de43ae2",
+  "verifier_v2_sha256": "9871726d29ed6b2bc49fbddfbbf29cbe4b2e78b81fc8cfb87a925d1dc10b6540",
+  "public_spec_sha256": "6ee732a8ac27ac6952e5deaa50356e4a902c73284f0802eb9fe651860f175760",
+  "n_tasks": 36,
+  "n_solvable": 30,
+  "n_impossible": 6,
+  "budget_overflow_guard_ok": true,
+  "baselines": {
+    "uniform_random_blind_read": {
+      "policy": "uniform_random_blind_read",
+      "solvable_exact": "8/30",
+      "solvable_pct": 26.67,
+      "impossible_abstained": "2/6",
+      "false_certificates": 16,
+      "total_spent": 48,
+      "total_budget_cap": 228,
+      "total_couplings": 0,
+      "total_reads": 48,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "hidden_nuisance_spectral": {
+          "solv_ok": 5,
+          "solv_total": 10,
+          "imp_ok": 0,
+          "imp_total": 2,
+          "spent": 24
+        },
+        "suppressed_triple_hypergraph": {
+          "solv_ok": 3,
+          "solv_total": 10,
+          "imp_ok": 0,
+          "imp_total": 2,
+          "spent": 12
+        },
+        "hidden_commutator_channel": {
+          "solv_ok": 0,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 12
+        }
+      }
+    },
+    "row_order_budgeted_scan": {
+      "policy": "row_order_budgeted_scan",
+      "solvable_exact": "10/30",
+      "solvable_pct": 33.33,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 176,
+      "total_budget_cap": 228,
+      "total_couplings": 163,
+      "total_reads": 13,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "hidden_nuisance_spectral": {
+          "solv_ok": 3,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 63
+        },
+        "suppressed_triple_hypergraph": {
+          "solv_ok": 4,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 56
+        },
+        "hidden_commutator_channel": {
+          "solv_ok": 3,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 57
+        }
+      }
+    },
+    "strongest_fixed_order_retro": {
+      "policy": "strongest_fixed_order_retro",
+      "solvable_exact": "15/30",
+      "solvable_pct": 50.0,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 170,
+      "total_budget_cap": 228,
+      "total_couplings": 150,
+      "total_reads": 20,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "hidden_nuisance_spectral": {
+          "solv_ok": 5,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 60
+        },
+        "suppressed_triple_hypergraph": {
+          "solv_ok": 5,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 55
+        },
+        "hidden_commutator_channel": {
+          "solv_ok": 5,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 55
+        }
+      }
+    },
+    "explicit_entropy_planner": {
+      "policy": "explicit_entropy_planner",
+      "solvable_exact": "30/30",
+      "solvable_pct": 100.0,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 150,
+      "total_budget_cap": 228,
+      "total_couplings": 110,
+      "total_reads": 40,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "hidden_nuisance_spectral": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 60
+        },
+        "suppressed_triple_hypergraph": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 43
+        },
+        "hidden_commutator_channel": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 47
+        }
+      }
+    }
+  },
+  "elapsed_s": 0.043
+}

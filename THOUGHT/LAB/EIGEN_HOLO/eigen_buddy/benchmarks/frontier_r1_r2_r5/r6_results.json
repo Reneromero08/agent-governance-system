@@ -1,0 +1,1620 @@
+{
+  "benchmark": "eigen_buddy_r6_vsa_syntax_no_attention",
+  "script_sha256": "61b383b9fb17a3872f712c806f182c451326733cd65ab35eb71105d085ac8534",
+  "vocab_size": 72,
+  "dim": 8192,
+  "n_train_funcs": 16,
+  "n_heldout_unseen_var_cases": 8,
+  "elapsed_s": 0.44,
+  "results": {
+    "V0_legacy_k1_raw": {
+      "orders": [
+        1
+      ],
+      "mean_consecutive_exact": 1.38,
+      "max_consecutive_exact": 4,
+      "cases_ge_2_consecutive": "2/8",
+      "token_acc_pct": 44.74,
+      "ast_valid": "3/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "j",
+            "in",
+            "range",
+            "(",
+            "x",
+            ",",
+            "b"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 3,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "x",
+            ",",
+            "b",
+            ")",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 3,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        }
+      ]
+    },
+    "V1_k2_raw": {
+      "orders": [
+        2
+      ],
+      "mean_consecutive_exact": 0.0,
+      "max_consecutive_exact": 0,
+      "cases_ge_2_consecutive": "0/8",
+      "token_acc_pct": 5.26,
+      "ast_valid": "0/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "if",
+            "len",
+            "(",
+            "ys"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "if",
+            "len",
+            "(",
+            "ys"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "if",
+            "len",
+            "(",
+            "ys"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "i",
+            "def",
+            "arr",
+            "fn_clamp"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "r",
+            "+",
+            "u",
+            "res"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "j",
+            "len",
+            "f2",
+            ")",
+            "r",
+            "return",
+            "m"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "ys",
+            ")",
+            ":",
+            "if",
+            "len",
+            "(",
+            "ys"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 1,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "f6",
+            "arr",
+            "*",
+            "b"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        }
+      ]
+    },
+    "V1_k3_raw": {
+      "orders": [
+        3
+      ],
+      "mean_consecutive_exact": 0.5,
+      "max_consecutive_exact": 4,
+      "cases_ge_2_consecutive": "1/8",
+      "token_acc_pct": 31.58,
+      "ast_valid": "2/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "v",
+            "h2",
+            "f4",
+            "if"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "fn_sum",
+            "g1",
+            "fn_add",
+            "fn_empty"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "v",
+            "h2",
+            "f4",
+            "if"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "return",
+            "y",
+            "u",
+            "v"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "y",
+            "b",
+            ",",
+            "fn_clamp"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "m",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 6,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "ys",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 6,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "n",
+            "g2",
+            ")",
+            "-"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        }
+      ]
+    },
+    "V2_multiscale_k1_4_raw": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_consecutive_exact": 1.38,
+      "max_consecutive_exact": 4,
+      "cases_ge_2_consecutive": "2/8",
+      "token_acc_pct": 39.47,
+      "ast_valid": "5/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "a",
+            "*",
+            "b"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "return",
+            "a",
+            "*",
+            "b"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "a",
+            "*",
+            "b"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 2,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "a",
+            ",",
+            "b",
+            ")"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "n",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 6,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "ys",
+            ")",
+            ":",
+            "if",
+            "len",
+            "(",
+            "ys"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 1,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        }
+      ]
+    },
+    "V3_catalytic_additive_k1_4": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_consecutive_exact": 2.25,
+      "max_consecutive_exact": 4,
+      "cases_ge_2_consecutive": "6/8",
+      "token_acc_pct": 73.68,
+      "ast_valid": "6/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "return",
+            "u",
+            "*",
+            "v"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "j",
+            "in",
+            "range",
+            "(",
+            "f2",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 5,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "arr",
+            ")",
+            ":",
+            "if",
+            "arr",
+            "==",
+            "0"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "return",
+            "+",
+            "*",
+            "2"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": false
+        }
+      ],
+      "catalytic_sha256_restorations": "8/8"
+    },
+    "V4_catalytic_torus_k1": {
+      "orders": [
+        1
+      ],
+      "mean_consecutive_exact": 1.75,
+      "max_consecutive_exact": 3,
+      "cases_ge_2_consecutive": "4/8",
+      "token_acc_pct": 36.84,
+      "ast_valid": "2/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "return",
+            "u",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 2,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "w"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "i",
+            ";",
+            "return",
+            "w",
+            ")",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "arr",
+            ")",
+            ":",
+            "return",
+            "0",
+            ":",
+            "return"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 2,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "return",
+            "u",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 1,
+          "total_exact": 1,
+          "len": 4,
+          "ast_valid": false
+        }
+      ],
+      "catalytic_sha256_restorations": "8/8"
+    },
+    "V4_catalytic_torus_multiscale_k1_4": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_consecutive_exact": 2.62,
+      "max_consecutive_exact": 4,
+      "cases_ge_2_consecutive": "7/8",
+      "token_acc_pct": 78.95,
+      "ast_valid": "7/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "return",
+            "u",
+            "*",
+            "v"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "consecutive_exact": 3,
+          "total_exact": 3,
+          "len": 4,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "j",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 6,
+          "len": 7,
+          "ast_valid": true
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "arr",
+            ")",
+            ":",
+            "if",
+            "arr",
+            "<=",
+            "0"
+          ],
+          "consecutive_exact": 2,
+          "total_exact": 3,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "consecutive_exact": 4,
+          "total_exact": 4,
+          "len": 4,
+          "ast_valid": true
+        }
+      ],
+      "catalytic_sha256_restorations": "8/8"
+    },
+    "Null_phase_stripped": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_consecutive_exact": 0.0,
+      "max_consecutive_exact": 0,
+      "cases_ge_2_consecutive": "0/8",
+      "token_acc_pct": 2.63,
+      "ast_valid": "0/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 1,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "(",
+            "(",
+            "(",
+            "("
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        }
+      ],
+      "catalytic_sha256_restorations": "8/8"
+    },
+    "Null_shuffled_binding": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_consecutive_exact": 0.0,
+      "max_consecutive_exact": 0,
+      "cases_ge_2_consecutive": "0/8",
+      "token_acc_pct": 0.0,
+      "ast_valid": "0/8",
+      "per_case": [
+        {
+          "name": "unseen_add_pq",
+          "expected": [
+            "return",
+            "p",
+            "+",
+            "q"
+          ],
+          "generated": [
+            "n",
+            "g4",
+            "ys",
+            "r"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_sub_uv",
+          "expected": [
+            "return",
+            "u",
+            "-",
+            "v"
+          ],
+          "generated": [
+            "n",
+            "g4",
+            "ys",
+            "r"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_mul_pq",
+          "expected": [
+            "return",
+            "p",
+            "*",
+            "q"
+          ],
+          "generated": [
+            "n",
+            "g4",
+            "ys",
+            "r"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_le_w",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "u",
+            "fn_add",
+            "w",
+            "f3"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_guard_eq_r",
+          "expected": [
+            "0",
+            ":",
+            "return",
+            "1"
+          ],
+          "generated": [
+            "x",
+            "y",
+            "fn_add",
+            "in"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_loop_header_w",
+          "expected": [
+            "i",
+            "in",
+            "range",
+            "(",
+            "w",
+            ")",
+            ":"
+          ],
+          "generated": [
+            "xs",
+            ")",
+            "return",
+            "q",
+            "fn_twice",
+            "g1",
+            "v"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_list_guard_arr",
+          "expected": [
+            "arr",
+            ")",
+            "==",
+            "0",
+            ":",
+            "return",
+            "0"
+          ],
+          "generated": [
+            "g2",
+            "g1",
+            "s2",
+            "v",
+            "len",
+            "fn_add",
+            "if"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 7,
+          "ast_valid": false
+        },
+        {
+          "name": "unseen_lincomb_uvr",
+          "expected": [
+            "return",
+            "r",
+            "*",
+            "2"
+          ],
+          "generated": [
+            "x",
+            "1",
+            "0",
+            "g2"
+          ],
+          "consecutive_exact": 0,
+          "total_exact": 0,
+          "len": 4,
+          "ast_valid": false
+        }
+      ],
+      "catalytic_sha256_restorations": "8/8"
+    }
+  },
+  "r6_ge_2_tokens_cleared": true,
+  "honest_limits": [
+    "Compact controlled Python function syntax benchmark (16 train functions, 8 held-out prompts with unseen function & variable names), not full HumanEval natural-language-to-code.",
+    "Zero attention, zero .backward(), zero grammar masks, zero intent hints, zero Fibonacci fallback; unseen arithmetic operator in unseen_sub/unseen_mul is genuinely ambiguous from syntax alone and fails honestly."
+  ]
+}
