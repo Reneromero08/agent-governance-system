@@ -1,0 +1,229 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "compass_separated_relay_seed",
+  "exit_object": "catalytic_relay_audit_state",
+  "mechanism_id": "cat_cas_cw01_nonlinear_s5_palindrome_relay",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Same-side right-multiplication gates r_k <- r_k * r_{k-1}^{u_{k-1}} cancel adjacent inverses by pure group associativity without requiring commutativity",
+        "GF(2) read-only controlled AND distributes over XOR so affine-in-dirty multilinear shears cancel in two passes of length 4d",
+        "Dirty-by-dirty fan-in (r_1 & r_2 in GF(2) or [r_1, r_2] in S_5) breaks two-pass cancellation; S_5 dirty commutators further break 4-pass FMGMFMGM via non-abelian conjugation",
+        "Over GF(2) with N = 2^m, the cyclic difference operator D = I + S is nilpotent (D^N = 0), enabling O(log N) adaptive binary search of the degree threshold h_zero"
+      ],
+      "description": "Lifts instrument_invention's 4d two-pass palindrome catalytic relay and teaching_invention's D^h binary search from linear GF(2) to nonlinear multilinear shears and non-abelian S_5, isolating the exact algebraic wall boundary.",
+      "domain_proof_id": "proof_cw01_same_side_s5_and_multilinear_4d_relay",
+      "dst": "catalytic_relay_audit_state",
+      "law_expr": "controlled_word_len == 4 * relay_depth_d; restoration_fidelity == 1.0 (same-side S_5 & GF(2) multilinear); dirty_bilinear_min_len == 8 (GF(2)), > 8 (S_5 comm)",
+      "morphism_id": "lift_palindrome_relay_to_nonlinear_s5",
+      "nonzero_guards": [
+        "relay_depth_d > 0"
+      ],
+      "parameters": [
+        [
+          "max_depth_d",
+          4.0
+        ],
+        [
+          "barrington_4_pow_d",
+          256.0
+        ],
+        [
+          "linear_word_len_4d",
+          16.0
+        ],
+        [
+          "dirty_gf2_and_min_len",
+          8.0
+        ],
+        [
+          "dh_max_ring_size",
+          64.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "compass_separated_relay_seed"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Separated catalytic relay seed inherited from birth_of_a_compass (instrument_relay / blind_resolve): 16 recovered states and 1 extracted bit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "corner_count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "recovered",
+          "lower": 16,
+          "math_type": "integer",
+          "name": "recovered",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bit_count",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "extra_bits",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "extra_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "compass_separated_relay_seed",
+      "witness": {
+        "extra_bits": 1,
+        "recovered": 16
+      }
+    },
+    {
+      "description": "Verified nonlinear and non-abelian S_5 same-side 4d catalytic relay state with bit-exact restoration and linear 4d gate length.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "relay_depth_d",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "relay_depth_d",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "controlled_word_len",
+          "lower": 4,
+          "math_type": "integer",
+          "name": "controlled_word_len",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 32
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "s5_commutator_4pass_max_rate",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "s5_commutator_4pass_max_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.25
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "controlled_word_len",
+              1.0
+            ],
+            [
+              "relay_depth_d",
+              -4.0
+            ]
+          ],
+          "description": "Two-pass palindrome relay word length equals exactly 4*d",
+          "rhs": 0.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "catalytic_relay_audit_state",
+      "witness": {
+        "controlled_word_len": 16,
+        "relay_depth_d": 4,
+        "restoration_fidelity": 1.0,
+        "s5_commutator_4pass_max_rate": 0.16
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "instrument_relay",
+    "blind_resolve",
+    "teaching_search"
+  ],
+  "predeclared_test_criteria": [
+    "GF(2) multilinear controlled AND computes exact t ^= s & u_1 & ... & u_{d-1} with 100% restoration across all 2^(2d+1) states for d=1..4 in 4d gates",
+    "Non-abelian S_5 same-side controlled relay computes exact t <- t * s^{prod u} with 100% restoration across d=1..4 in 4d gates (16 vs Barrington 256 at d=4)",
+    "Mixed left/right S_5 relay collapses (< 0.15 accuracy) and all 64 balanced signed 4-pass FMGMFMGM patterns fail on dirty S_5 commutators (max match <= 0.20)",
+    "Dirty-by-dirty GF(2) quadratic shear r_3 ^= r_1 & r_2 fails 2-pass (40/64), hits exact shortest word FMGMFMGM (len=8), and restoring all 3 dirty bits needs > 14 gates",
+    "Adaptive D^h = (I + S)^h locates exact nilpotency threshold in log2(N) probes on non-periodic nonlinear S_5-derived GF(2) tables (N=16,32,64) while S_5-valued differences fail to annihilate in <= 64 steps"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw01_nonlinear_s5_palindrome_relay.py",
+  "title": "CW-01 Nonlinear Multilinear Shears, Same-Side S_5 4d Palindrome Relays & Adaptive D^h Boundary"
+}

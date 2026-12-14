@@ -1,0 +1,220 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "wall2_quotient_audit_input",
+  "exit_object": "wall2_quotient_verdict_state",
+  "mechanism_id": "cat_cas_cw03_wall2_quotient_killcheck",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Future-output state quotienting (anonymous_memory / MEM-02) merges states sharing identical continuation outputs across downstream contexts",
+        "Abelian linear_xor_control collapses 64 sibling pairs to 1 class at depth >= 4, confirming quotient compression works on linear circuits",
+        "Unrestricted S_5 core_wall2_harness oracles (balanced_s5_pingpong and coupled_2tape_nonoblivious) saturate 120/120 equivalence classes across independent context seeds",
+        "Unrestricted tall_skinny_treeeval saturates 39/39 (100% of its single-layer 64->64 random-map image) across rem_H in {4, 6, 8}, yielding zero height compression (H -> o(H) pruned)"
+      ],
+      "description": "Adversarial kill-check of anonymous_memory / MEM-02 future-output quotient call-stack compression directly against all three unrestricted C-Wall 2 immutable oracles in core_wall2_harness.py.",
+      "domain_proof_id": "proof_cw03_wall2_quotient_saturation_killcheck",
+      "dst": "wall2_quotient_verdict_state",
+      "law_expr": "s5_pingpong_sat == 1.0; coupled_2tape_sat == 1.0; treeeval_img_sat == 1.0 (39/39 reachable); abelian_ctrl == 1/64 => naive quotient call-stack PRUNED",
+      "morphism_id": "audit_wall2_quotient_saturation",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "s5_group_order",
+          120.0
+        ],
+        [
+          "treeeval_pair_states",
+          64.0
+        ],
+        [
+          "treeeval_layer1_image",
+          39.0
+        ],
+        [
+          "context_seeds",
+          5.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "wall2_quotient_audit_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Verified catalytic separation regime entering the C-Wall 2 quotient call-stack saturation kill-check.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "legal_shift_separation_rate",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "legal_shift_separation_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "wall2_quotient_audit_input",
+      "witness": {
+        "legal_shift_separation_rate": 1.0,
+        "restoration_fidelity": 1.0
+      }
+    },
+    {
+      "description": "Measured quotient equivalence-class saturation across all three unrestricted core_wall2_harness.py oracles vs. abelian linear_xor_control.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "s5_pingpong_saturation_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "s5_pingpong_saturation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coupled_2tape_saturation_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "coupled_2tape_saturation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "treeeval_image_saturation_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "treeeval_image_saturation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "abelian_collapse_ratio",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "abelian_collapse_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.05
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "s5_pingpong_saturation_ratio",
+              1.0
+            ],
+            [
+              "abelian_collapse_ratio",
+              -1.0
+            ]
+          ],
+          "description": "Sharp separation between non-abelian S_5 full quotient saturation and abelian linear collapse",
+          "rhs": 0.95,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "wall2_quotient_verdict_state",
+      "witness": {
+        "abelian_collapse_ratio": 0.015625,
+        "coupled_2tape_saturation_ratio": 1.0,
+        "s5_pingpong_saturation_ratio": 1.0,
+        "treeeval_image_saturation_ratio": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw02_dihedral_commutator_audit"
+  ],
+  "predeclared_test_criteria": [
+    "Abelian linear_xor_control collapses 64 sibling pairs to 1/64 (0.015625) at rem_H >= 4",
+    "Unrestricted balanced_s5_pingpong saturates 120/120 (1.0000) equivalence classes across rem_sweeps in {1, 2, 4} and 5 independent seeds",
+    "Unrestricted coupled_2tape_nonoblivious saturates 120/120 (1.0000) equivalence classes across 5 independent seeds",
+    "Unrestricted tall_skinny_treeeval hits its exact single-layer random-map image ceiling 39/39 (100% of reachable states, 39/64 raw) across rem_H in {4, 6, 8} with zero height compression"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw03_wall2_quotient_killcheck.py",
+  "title": "CW-03 C-Wall 2 Future-Output Quotient Saturation Kill-Check Against core_wall2_harness"
+}

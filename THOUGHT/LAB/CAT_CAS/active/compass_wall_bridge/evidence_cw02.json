@@ -1,0 +1,201 @@
+{
+  "experiment": "CW-02",
+  "title": "C-Wall 0 Dihedral Fold (d <-> N - d) Commutator Access & Moving-Reference Audit",
+  "verdict": "HARDENED_IN_LAB",
+  "branch_status": "OPEN",
+  "dihedral_commutator_sweep": {
+    "moduli_rows": [
+      {
+        "modulus_N": 15,
+        "sealed_shifts": [
+          0
+        ],
+        "nondegenerate_pairs": 7,
+        "sealed_trials": 105,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 210,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 16,
+        "sealed_shifts": [
+          0,
+          8
+        ],
+        "nondegenerate_pairs": 7,
+        "sealed_trials": 224,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 224,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 21,
+        "sealed_shifts": [
+          0
+        ],
+        "nondegenerate_pairs": 10,
+        "sealed_trials": 210,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 420,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 32,
+        "sealed_shifts": [
+          0,
+          16
+        ],
+        "nondegenerate_pairs": 15,
+        "sealed_trials": 960,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 960,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 35,
+        "sealed_shifts": [
+          0
+        ],
+        "nondegenerate_pairs": 17,
+        "sealed_trials": 595,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 1190,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 64,
+        "sealed_shifts": [
+          0,
+          32
+        ],
+        "nondegenerate_pairs": 31,
+        "sealed_trials": 3968,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 3968,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      },
+      {
+        "modulus_N": 77,
+        "sealed_shifts": [
+          0
+        ],
+        "nondegenerate_pairs": 38,
+        "sealed_trials": 2926,
+        "sealed_sep_rate": 0.0,
+        "orientation_trials": 5852,
+        "legal_T1_sep_rate": 1.0,
+        "legal_T1_restore_rate": 1.0,
+        "untrusted_negT1_flip_rate": 1.0
+      }
+    ],
+    "moduli_count": 7,
+    "total_sealed_trials": 8988,
+    "total_sealed_separated": 0,
+    "total_orientation_trials": 12824,
+    "total_legal_separated": 12824,
+    "total_legal_restored": 12824,
+    "total_untrusted_flipped": 12824,
+    "mean_sealed_sep_rate": 0.0,
+    "std_sealed_sep_rate": 0.0,
+    "mean_legal_sep_rate": 1.0,
+    "std_legal_sep_rate": 0.0,
+    "ci95_legal_sep_rate": 0.0,
+    "mean_restore_rate": 1.0,
+    "std_restore_rate": 0.0,
+    "mean_untrusted_flip_rate": 1.0,
+    "std_untrusted_flip_rate": 0.0
+  },
+  "summary_metrics": {
+    "restoration_fidelity": 1.0,
+    "sealed_separation_rate": 0.0,
+    "legal_shift_separation_rate": 1.0,
+    "untrusted_flip_rate": 1.0
+  },
+  "honest_scope_ceiling": "Exhaustively proves the finite commutator access criterion [T_a, tau] = 0 <=> 2a == 0 mod N and 3-read catalytic recovery + moving_reference sign-flip failure across N in {15..77}. Does NOT claim a sub-exponential quantum or classical Dihedral HSP solver (C-Wall 0 remains OPEN).",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_cw02_dihedral_commutator_audit",
+    "mechanism_file": "cw02_dihedral_commutator_audit.mechanism.json",
+    "accepted": true,
+    "record_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "9d20e5d8b88ba3a22ec52fecd7e9b9375e8ebfc3b41085d2bd10c3e0b8bdea37",
+    "mechanism_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+    "upstream_receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8",
+    "numerical_results": [
+      {
+        "test_id": "cw02_sealed_commutator_zero_sep",
+        "description": "All reflection-commuting shifts (2a == 0 mod N) separate 0/8988 pairs",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw02_legal_t1_full_sep",
+        "description": "Calibrated T_1 separates 12824/12824 (100%) orientations across all 7 moduli",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw02_legal_t1_exact_restore",
+        "description": "3-read catalytic protocol restores dirty phase 12824/12824 (100%) bit-exact",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw02_untrusted_neg_t1_full_inversion",
+        "description": "Untrusted reversed reference (-T_1) silently inverts 12824/12824 (100%) orientations",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "cw02_dihedral_commutator_audit",
+    "pre_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
+    "post_sha256": "d52b6649ec3f1b31d2800693a566ec10382095b9aa715da856c11b51712c1d0b",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_cw02_dihedral_commutator_audit",
+      "mechanism_file": "cw02_dihedral_commutator_audit.mechanism.json",
+      "record_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
+      "mechanism_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "9d20e5d8b88ba3a22ec52fecd7e9b9375e8ebfc3b41085d2bd10c3e0b8bdea37",
+      "numerical_tests_run": 4,
+      "numerical_tests_passed": 4
+    },
+    "receipt_hash": "a7752d637236838eb77eb49c1fb1a45f5b950d52cc5f8ef3e8968a7b70b69af2"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "dihedral_catalytic_access_input",
+  "exit_object": "dihedral_access_verified_state",
+  "mechanism_id": "cat_cas_cw02_dihedral_commutator_audit",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Coset fold tau(x) = -x mod N identifies +d and -d = N - d under unsigned dihedral distance reads",
+        "Any translation T_a commuting with tau satisfies T_a(tau(x)) = tau(T_a(x)) iff 2a == 0 mod N, sealing all adaptive histories against separating +d from -d",
+        "A calibrated shift T_1 with 2 != 0 mod N breaks [T_1, tau] = 0 and separates 100% of non-degenerate pairs (+d != -d) via a 3-read catalytic phase protocol while restoring dirty phase bit-exact",
+        "An uncalibrated reference sign flip (-T_1) silently inverts 100% of recovered orientations (moving_reference failure mode)"
+      ],
+      "description": "Applies birth_of_a_compass commutator sealing (Blind.lean / Instrument.lean) and reference-drift auditing (moving_reference) directly to the C-Wall 0 dihedral fold d <-> N - d across odd composite and power-of-two moduli.",
+      "domain_proof_id": "proof_cw02_dihedral_commutator_access_criterion",
+      "dst": "dihedral_access_verified_state",
+      "law_expr": "[T_a, tau] == 0 <=> 2a == 0 mod N => sep_rate == 0.0; [T_1, tau] != 0 => legal_sep_rate == 1.0 & restore == 1.0; untrusted(-T_1) => flip_rate == 1.0",
+      "morphism_id": "dihedral_commutator_access_audit",
+      "nonzero_guards": [
+        "relay_depth_d > 0"
+      ],
+      "parameters": [
+        [
+          "moduli_count",
+          7.0
+        ],
+        [
+          "total_orientation_trials",
+          12824.0
+        ],
+        [
+          "total_sealed_trials",
+          8988.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "dihedral_catalytic_access_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Restored catalytic relay capability entering the C-Wall 0 dihedral commutator access audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "relay_depth_d",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "relay_depth_d",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "dihedral_catalytic_access_input",
+      "witness": {
+        "relay_depth_d": 4,
+        "restoration_fidelity": 1.0
+      }
+    },
+    {
+      "description": "Exhaustively audited C-Wall 0 dihedral orientation separation and dirty-phase restoration across N in {15, 16, 21, 32, 35, 64, 77}.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "sealed_separation_rate",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "sealed_separation_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.01
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "legal_shift_separation_rate",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "legal_shift_separation_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "untrusted_flip_rate",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "untrusted_flip_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "legal_shift_separation_rate",
+              1.0
+            ],
+            [
+              "sealed_separation_rate",
+              -1.0
+            ]
+          ],
+          "description": "Exact commutator separation gap between legal symmetry-breaking shift T_1 and sealed family [T_a, tau] = 0",
+          "rhs": 0.99,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "dihedral_access_verified_state",
+      "witness": {
+        "legal_shift_separation_rate": 1.0,
+        "restoration_fidelity": 1.0,
+        "sealed_separation_rate": 0.0,
+        "untrusted_flip_rate": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw01_nonlinear_s5_palindrome_relay"
+  ],
+  "predeclared_test_criteria": [
+    "Every reflection-commuting action T_a (2a == 0 mod N) separates 0/8988 non-degenerate pairs across N in {15, 16, 21, 32, 35, 64, 77}",
+    "Calibrated shift T_1 via 3-read catalytic protocol separates 12824/12824 (100%) pairs and restores dirty phase 12824/12824 (100%) bit-exact",
+    "Untrusted reference reversal (-T_1) silently inverts 12824/12824 (100%) orientations"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw02_dihedral_commutator_audit.py",
+  "title": "CW-02 C-Wall 0 Dihedral Fold (d <-> N - d) Commutator Access & Moving-Reference Audit"
+}

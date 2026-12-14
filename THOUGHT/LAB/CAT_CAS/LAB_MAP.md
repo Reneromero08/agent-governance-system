@@ -27,6 +27,7 @@ For current file counts, run `python3 -B CAT_CAS/tools/build_lab_map.py --counts
 - `CAT_CAS/active/birth_of_a_distinction/` -- [The Birth of a Distinction](active/birth_of_a_distinction/README.md) - learning and reusing reversible phase measurements
 - `CAT_CAS/active/c_wall_0_dihedral/` -- 50.14 fold, encoding wall (50_5_10), wall_and_dynamics_audit (E1-E235)
 - `CAT_CAS/active/c_wall_2_multitape/` -- moonshot_core/ C-Wall 0..4 search tree & immutable harness
+- `CAT_CAS/active/compass_wall_bridge/`
 - `CAT_CAS/active/entropy_hardening/`
 - `CAT_CAS/active/external_frontiers/` -- Exp 51 Poseidon, 61-63 live bounty lanes
 - `CAT_CAS/active/p_vs_np_constraint_trace/` -- constraint_relational_trace_v1 (public 3-CNF phase carrier)

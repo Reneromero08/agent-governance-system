@@ -46,7 +46,9 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 | `C-Wall 2` | Direct `Z/2^W`, `F_2`, `GF(2^W)` folding | 2-adic 1-Lipschitzness fails under bit-rev/rot; ANF & `GF(2^W)` saturate in 1-3 rounds. |
 | `C-Wall 2` | Li-Tell Range Avoidance win-win (`TR26-233`) | Severed at 5 gates (`prBP*L = prL`, worst-case lift for `T << 2^n`, random-index trivialization). |
 | `C-Wall 2` | Parameter carving (`Axis 1..15`) | Leaves unrestricted `S_cat * S_clean = T` untouched (`n15..n44` archived). |
+| `C-Wall 2` | Naive future-output state quotienting (`MEM-02`, `CW-03`) | `120/120` saturation on `balanced_s5_pingpong` & `coupled_2tape_nonoblivious`; `39/39` (`100%` layer-1 image) on `tall_skinny_treeeval` with zero height drop. |
 | `C-Wall 3` | Oblivious linear / free-NC register programs | Hard `k_1`-ceiling & Jordan shift non-commutative barrier (`n11-nc`). |
+| `C-Wall 3` | 2-pass dirty-by-dirty fan-in, mixed-side `S_5`, `S_5` `D^h` (`CW-01`) | Dirty `r_1 & r_2` forces 4-pass (`len=8`/`18`); mixed `S_5` conjugates (`5.4%`); dirty `S_5` `[r_1, r_2]` breaks 4-pass (`<=16%`); `S_5` `D^h` fails (`A_5` non-nilpotent). |
 
 ---
 
@@ -54,8 +56,8 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 
 | Branch | Target Wall(s) | Untested Assumption Being Attacked | Entry Test | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Branch 1: Catalytic Call-Stack Compression (`H -> o(H)`)** | `C-Wall 2` + `C-Wall 3` | Cook-Mertz reuses dirty bits for values (`b`) but holds `H * log b` clean stack bits (`alpha_1..alpha_H`). No `Omega(H)` lower bound is known for tall-skinny `TreeEval` (`H >> b`). | `tall_skinny_treeeval`: nested/higher-order catalytic stack reuse or pointerless reversible recursion. | OPEN |
-| **Branch 2: Nonlinear / Batched / Non-Abelian / Adaptive Catalytic LDCs** | `C-Wall 3` -> `C-Wall 2` | Known LDCs (`Z_6` matching vectors) are linear, pointwise, non-adaptive. Catalytic machines can run nonlinear reversible shears (`R_i <- R_i + p(R_{!=i})`), batched block reads, `S_5`/`SL_2` commutator codes, or adaptive uncomputed queries on dirty residues. | 10-line math kill-check + `< 150`-line prototype testing whether nonlinear/adaptive queries beat linear `h_lin(s)` or `O(H log b)`. | OPEN |
+| **Branch 1: Catalytic Call-Stack Compression (`H -> o(H)`)** | `C-Wall 2` + `C-Wall 3` | Cook-Mertz reuses dirty bits for values (`b`) but holds `H * log b` clean stack bits (`alpha_1..alpha_H`). Naive state quotienting pruned (`CW-03`); no `Omega(H)` lower bound is known for tall-skinny `TreeEval` (`H >> b`). | `tall_skinny_treeeval`: nested/higher-order catalytic stack reuse or pointerless reversible recursion. | OPEN |
+| **Branch 2: Nonlinear / Batched / Non-Abelian / Adaptive Catalytic LDCs** | `C-Wall 3` -> `C-Wall 2` | Known LDCs (`Z_6` matching vectors) are linear, pointwise, non-adaptive. `CW-01` proved read-only multilinear shears AND same-side `S_5` relays run in linear `4d` (vs Barrington `4^d`), and adaptive `D^h` finds `h_zero` in `log2(N)` probes on nonlinear `GF(2)` tables; dirty-by-dirty fan-in remains the cliff. | `compass_wall_bridge/cw01`: combine `4d` same-side `S_5`/multilinear relays + adaptive `D^h` into a concrete query separation beating linear `h_lin(s)` or `O(H log b)`. | OPEN |
 | **Branch 3: Direct `C-Wall 1` (`[BBRS98]`) or `C-Wall 4` (Weak ETH) Strike** | `C-Wall 1` / `C-Wall 4` | `[BBRS98]` stalls at `2^{sqrt(log n)}` via oblivious Savitch/Wigderson hops; Family 378 stalls at `1 / sqrt(log n)` via disjoint sparsification. | Build dedicated `< 200`-line immutable core oracle first if pivoting here. | OPEN |
 
 ---

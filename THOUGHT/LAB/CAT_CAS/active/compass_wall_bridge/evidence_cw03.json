@@ -1,0 +1,213 @@
+{
+  "experiment": "CW-03",
+  "title": "C-Wall 2 Future-Output Quotient Saturation Kill-Check Against core_wall2_harness",
+  "verdict": "PRUNED_IN_LAB",
+  "branch_status": "PRUNED",
+  "abelian_linear_control": {
+    "rows": [
+      {
+        "rem_H": 1,
+        "distinct_classes": 8,
+        "ratio_of_64": 0.125
+      },
+      {
+        "rem_H": 2,
+        "distinct_classes": 8,
+        "ratio_of_64": 0.125
+      },
+      {
+        "rem_H": 3,
+        "distinct_classes": 8,
+        "ratio_of_64": 0.125
+      },
+      {
+        "rem_H": 4,
+        "distinct_classes": 1,
+        "ratio_of_64": 0.015625
+      },
+      {
+        "rem_H": 6,
+        "distinct_classes": 1,
+        "ratio_of_64": 0.015625
+      },
+      {
+        "rem_H": 8,
+        "distinct_classes": 1,
+        "ratio_of_64": 0.015625
+      }
+    ],
+    "deep_collapse_ratio": 0.015625
+  },
+  "balanced_s5_pingpong": {
+    "rows": [
+      {
+        "rem_sweeps": 1,
+        "seeds": 5,
+        "mean_saturation_ratio": 1.0,
+        "std_saturation_ratio": 0.0,
+        "ci95_saturation_ratio": 0.0
+      },
+      {
+        "rem_sweeps": 2,
+        "seeds": 5,
+        "mean_saturation_ratio": 1.0,
+        "std_saturation_ratio": 0.0,
+        "ci95_saturation_ratio": 0.0
+      },
+      {
+        "rem_sweeps": 4,
+        "seeds": 5,
+        "mean_saturation_ratio": 1.0,
+        "std_saturation_ratio": 0.0,
+        "ci95_saturation_ratio": 0.0
+      }
+    ],
+    "min_saturation_ratio": 1.0
+  },
+  "coupled_2tape_nonoblivious": {
+    "w": 8,
+    "steps": 16,
+    "seeds": 5,
+    "mean_saturation_ratio": 1.0,
+    "std_saturation_ratio": 0.0,
+    "ci95_saturation_ratio": 0.0
+  },
+  "tall_skinny_treeeval": {
+    "single_layer_image_size": 39,
+    "single_layer_total_pairs": 64,
+    "random_map_expected_image": 40.6409,
+    "rows": [
+      {
+        "rem_H": 1,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.125,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 0.205128,
+        "std_image_saturation_ratio": 0.0
+      },
+      {
+        "rem_H": 2,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.125,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 0.205128,
+        "std_image_saturation_ratio": 0.0
+      },
+      {
+        "rem_H": 3,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.125,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 0.205128,
+        "std_image_saturation_ratio": 0.0
+      },
+      {
+        "rem_H": 4,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.609375,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 1.0,
+        "std_image_saturation_ratio": 0.0
+      },
+      {
+        "rem_H": 6,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.609375,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 1.0,
+        "std_image_saturation_ratio": 0.0
+      },
+      {
+        "rem_H": 8,
+        "seeds": 5,
+        "mean_raw_ratio_of_64": 0.609375,
+        "std_raw_ratio_of_64": 0.0,
+        "mean_image_saturation_ratio": 1.0,
+        "std_image_saturation_ratio": 0.0
+      }
+    ],
+    "deep_min_image_saturation_ratio": 1.0,
+    "deep_min_raw_ratio": 0.609375
+  },
+  "summary_metrics": {
+    "s5_pingpong_saturation_ratio": 1.0,
+    "coupled_2tape_saturation_ratio": 1.0,
+    "treeeval_image_saturation_ratio": 1.0,
+    "abelian_collapse_ratio": 0.015625
+  },
+  "honest_scope_ceiling": "Prunes naive anonymous_memory / MEM-02 future-output state quotienting across all three unrestricted core_wall2_harness.py oracles: 120/120 saturation on balanced_s5_pingpong and coupled_2tape_nonoblivious, and 39/39 (100% of reachable layer-1 random-map image, 39/64 raw) across rem_H in {4, 6, 8} on tall_skinny_treeeval with zero height compression. Not a general impossibility proof; overall Branch 1 and C-Wall 2 remain OPEN.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_cw03_wall2_quotient_killcheck",
+    "mechanism_file": "cw03_wall2_quotient_killcheck.mechanism.json",
+    "accepted": true,
+    "record_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "7878630c55948a39fe69a051c6025d3ef2ee0c6bfd900732a9dde2d3a21e7bbd",
+    "mechanism_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+    "upstream_receipt_hash": "a7752d637236838eb77eb49c1fb1a45f5b950d52cc5f8ef3e8968a7b70b69af2",
+    "numerical_results": [
+      {
+        "test_id": "cw03_abelian_control_collapses",
+        "description": "Abelian linear_xor_control collapses to 1/64 (0.015625) at rem_H=8",
+        "predicted": 0.015625,
+        "rel_tol": 1e-12,
+        "actual": 0.015625,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw03_s5_pingpong_full_saturation",
+        "description": "Unrestricted balanced_s5_pingpong saturates 120/120 (1.0000) across rem_sweeps=1,2,4",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw03_coupled_2tape_full_saturation",
+        "description": "Unrestricted coupled_2tape_nonoblivious saturates 120/120 (1.0000)",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw03_treeeval_layer1_image_saturation",
+        "description": "Unrestricted tall_skinny_treeeval saturates 39/39 (100% of layer-1 image) across rem_H=4,6,8",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "cw03_wall2_quotient_killcheck",
+    "pre_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
+    "post_sha256": "1fe23a372337164c964a953ca6caa8bc2a912cab5f76408183d9290862a8a4d1",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_cw03_wall2_quotient_killcheck",
+      "mechanism_file": "cw03_wall2_quotient_killcheck.mechanism.json",
+      "record_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
+      "mechanism_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "7878630c55948a39fe69a051c6025d3ef2ee0c6bfd900732a9dde2d3a21e7bbd",
+      "numerical_tests_run": 4,
+      "numerical_tests_passed": 4
+    },
+    "receipt_hash": "a84eef08e9472e7bdae5fda454ec2335a8287d5b73ae2929bb4112b15e08e507"
+  }
+}
