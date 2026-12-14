@@ -1,0 +1,2421 @@
+{
+  "inputs": {
+    "fit244.json": "586df87ad34a99aceb5975ddbb79486837a363b77996b2b7e92b91c159815069",
+    "forecast245.json": "a0c666e4cc4d7a398de2e2785367d92e830728c2b0eb54fa2ef6bb263e340df0",
+    "grade244.py": "04708c9da5ec41b0a57a10b41b566002edb39a6e09a0403e539e1512a5a0f38b",
+    "grade245.py": "bece4469240ce92b02ee51d4daa083e27e7f183e6ea0c9f823ba85ff82cd5c6b",
+    "trained245.json": "31412398d6d0b35bf1e6d7d81da27ede91d63bd5c4a93fb493ab75992a262ba0"
+  },
+  "results": {
+    "nominal": {
+      "checked": 27101,
+      "heavy": [
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            28,
+            38,
+            82
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            2,
+            28,
+            38,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            2,
+            28,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            36,
+            38,
+            82
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            38,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            29,
+            39,
+            83
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            3,
+            29,
+            39,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            3,
+            29,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            37,
+            39,
+            83
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            39,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            28,
+            32,
+            54,
+            106
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            28,
+            32,
+            106,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            28,
+            38,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            29,
+            33,
+            55,
+            107
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            29,
+            33,
+            107,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            29,
+            39,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            30,
+            62,
+            98,
+            100
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            31,
+            63,
+            99,
+            101
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            34,
+            60,
+            104,
+            132
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            35,
+            61,
+            105,
+            133
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            42,
+            58,
+            140,
+            144
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            43,
+            59,
+            141,
+            145
+          ],
+          "width": 4
+        }
+      ],
+      "pair": {
+        "bits": 1,
+        "free": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "paid": [
+          2,
+          16,
+          68,
+          82
+        ],
+        "x_pilot": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y_pilot": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      "panels": {
+        "all": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1221,
+                "total": 1221
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3492,
+                "total": 3492
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1192,
+                "total": 1192
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2688,
+                "total": 2688
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1192,
+                "total": 1192
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2688,
+                "total": 2688
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2786,
+                "outside": 2680,
+                "rotation": 2380,
+                "total": 5158
+              },
+              "possible": {
+                "double": 2939,
+                "outside": 2827,
+                "rotation": 5364,
+                "total": 8289
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 665,
+                "total": 665
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1526,
+                "total": 1526
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 10383,
+          "hindsight_nonzero": {
+            "1": 6199,
+            "2": 2086,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2748,
+            "2": 2388,
+            "4": 22
+          },
+          "warnings_by_width": {
+            "1": 2901,
+            "2": 5366,
+            "4": 22
+          },
+          "witness": {}
+        },
+        "early": {
+          "fixed_hindsight": {
+            "bits": 2,
+            "code": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              1,
+              2,
+              0,
+              1,
+              0,
+              3,
+              0,
+              3,
+              1,
+              0,
+              1,
+              3,
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            "symbols": 4
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 19,
+                "total": 19
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 297,
+                "total": 297
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 83,
+                "total": 83
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 249,
+                "total": 249
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 83,
+                "total": 83
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 249,
+                "total": 249
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 315,
+                "outside": 295,
+                "rotation": 166,
+                "total": 481
+              },
+              "possible": {
+                "double": 368,
+                "outside": 348,
+                "rotation": 498,
+                "total": 866
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 146,
+                "total": 146
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 1032,
+          "hindsight_nonzero": {
+            "1": 700,
+            "2": 166
+          },
+          "senders_by_width": {
+            "1": 309,
+            "2": 168,
+            "4": 4
+          },
+          "warnings_by_width": {
+            "1": 362,
+            "2": 500,
+            "4": 4
+          },
+          "witness": {}
+        },
+        "historical": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3195,
+                "total": 3195
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2439,
+                "total": 2439
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2439,
+                "total": 2439
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2471,
+                "outside": 2385,
+                "rotation": 2214,
+                "total": 4677
+              },
+              "possible": {
+                "double": 2571,
+                "outside": 2479,
+                "rotation": 4866,
+                "total": 7423
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 602,
+                "total": 602
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1380,
+                "total": 1380
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 9351,
+          "hindsight_nonzero": {
+            "1": 5499,
+            "2": 1920,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2439,
+            "2": 2220,
+            "4": 18
+          },
+          "warnings_by_width": {
+            "1": 2539,
+            "2": 4866,
+            "4": 18
+          },
+          "witness": {}
+        },
+        "late": {
+          "fixed_hindsight": {
+            "bits": 1,
+            "code": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "symbols": 2
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 51,
+                "total": 51
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 0,
+                "total": 64
+              },
+              "possible": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 126,
+                "total": 190
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 12,
+                "total": 12
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 190,
+          "hindsight_nonzero": {
+            "1": 190
+          },
+          "senders_by_width": {
+            "1": 64
+          },
+          "warnings_by_width": {
+            "1": 64,
+            "2": 126
+          },
+          "witness": {}
+        },
+        "mixed": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3144,
+                "total": 3144
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2376,
+                "total": 2376
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2376,
+                "total": 2376
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2407,
+                "outside": 2321,
+                "rotation": 2214,
+                "total": 4613
+              },
+              "possible": {
+                "double": 2507,
+                "outside": 2415,
+                "rotation": 4740,
+                "total": 7233
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 602,
+                "total": 602
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1368,
+                "total": 1368
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 9161,
+          "hindsight_nonzero": {
+            "1": 5309,
+            "2": 1920,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2375,
+            "2": 2220,
+            "4": 18
+          },
+          "warnings_by_width": {
+            "1": 2475,
+            "2": 4740,
+            "4": 18
+          },
+          "witness": {}
+        }
+      },
+      "record_hash": "09f7738be1ce4f8b81e491b9be59445b405357cd6f0afe20be21f3c03675b937",
+      "samples": {
+        "12": [
+          1,
+          2,
+          28,
+          38
+        ],
+        "18": [
+          0,
+          2,
+          28,
+          38
+        ],
+        "24": [
+          2,
+          3,
+          28,
+          29
+        ],
+        "26": [
+          2,
+          28,
+          32,
+          38
+        ],
+        "28": [
+          2,
+          28,
+          32,
+          54
+        ],
+        "30": [
+          2,
+          28,
+          32,
+          130
+        ],
+        "31": [
+          2,
+          28,
+          38,
+          82
+        ]
+      },
+      "slack": [
+        7404933135,
+        124414671601485172676036
+      ],
+      "support": "85d5164896ee5e26fe2132cd4968fa06e38ab0160e936c6ffb7f70bf1bb76778"
+    },
+    "stress": {
+      "checked": 27101,
+      "heavy": [
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            28,
+            38,
+            82
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            2,
+            28,
+            38,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            2,
+            28,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            36,
+            38,
+            82
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            2,
+            38,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            29,
+            39,
+            83
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            3,
+            29,
+            39,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            3,
+            29,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            37,
+            39,
+            83
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            3,
+            39,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            28,
+            32,
+            54,
+            106
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            28,
+            32,
+            106,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            28,
+            38,
+            82,
+            130
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            29,
+            33,
+            55,
+            107
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            29,
+            33,
+            107,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            29,
+            39,
+            83,
+            131
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            30,
+            62,
+            98,
+            100
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 3,
+          "rows": [
+            31,
+            63,
+            99,
+            101
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            34,
+            60,
+            104,
+            132
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 2,
+          "rows": [
+            35,
+            61,
+            105,
+            133
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            42,
+            58,
+            140,
+            144
+          ],
+          "width": 4
+        },
+        {
+          "actual": true,
+          "hindsight": 1,
+          "rows": [
+            43,
+            59,
+            141,
+            145
+          ],
+          "width": 4
+        }
+      ],
+      "pair": {
+        "bits": 1,
+        "free": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "paid": [
+          2,
+          16,
+          68,
+          82
+        ],
+        "x_pilot": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y_pilot": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      "panels": {
+        "all": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1221,
+                "total": 1221
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3345,
+                "total": 3345
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1192,
+                "total": 1192
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2679,
+                "total": 2679
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1192,
+                "total": 1192
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2679,
+                "total": 2679
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2939,
+                "outside": 2833,
+                "rotation": 2380,
+                "total": 5311
+              },
+              "possible": {
+                "double": 3092,
+                "outside": 2980,
+                "rotation": 5346,
+                "total": 8424
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 665,
+                "total": 665
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1525,
+                "total": 1525
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 10518,
+          "hindsight_nonzero": {
+            "1": 6334,
+            "2": 2086,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2901,
+            "2": 2388,
+            "4": 22
+          },
+          "warnings_by_width": {
+            "1": 3054,
+            "2": 5348,
+            "4": 22
+          },
+          "witness": {}
+        },
+        "early": {
+          "fixed_hindsight": {
+            "bits": 2,
+            "code": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              1,
+              2,
+              0,
+              1,
+              0,
+              3,
+              0,
+              3,
+              1,
+              0,
+              1,
+              3,
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            "symbols": 4
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 19,
+                "total": 19
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 214,
+                "total": 214
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 83,
+                "total": 83
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 249,
+                "total": 249
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 83,
+                "total": 83
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 249,
+                "total": 249
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 315,
+                "outside": 295,
+                "rotation": 166,
+                "total": 481
+              },
+              "possible": {
+                "double": 368,
+                "outside": 348,
+                "rotation": 498,
+                "total": 866
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 146,
+                "total": 146
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 1032,
+          "hindsight_nonzero": {
+            "1": 700,
+            "2": 166
+          },
+          "senders_by_width": {
+            "1": 309,
+            "2": 168,
+            "4": 4
+          },
+          "warnings_by_width": {
+            "1": 362,
+            "2": 500,
+            "4": 4
+          },
+          "witness": {}
+        },
+        "historical": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3131,
+                "total": 3131
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2430,
+                "total": 2430
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2430,
+                "total": 2430
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2624,
+                "outside": 2538,
+                "rotation": 2214,
+                "total": 4830
+              },
+              "possible": {
+                "double": 2724,
+                "outside": 2632,
+                "rotation": 4848,
+                "total": 7558
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 602,
+                "total": 602
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1379,
+                "total": 1379
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 9486,
+          "hindsight_nonzero": {
+            "1": 5634,
+            "2": 1920,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2592,
+            "2": 2220,
+            "4": 18
+          },
+          "warnings_by_width": {
+            "1": 2692,
+            "2": 4848,
+            "4": 18
+          },
+          "witness": {}
+        },
+        "late": {
+          "fixed_hindsight": {
+            "bits": 1,
+            "code": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "symbols": 2
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 51,
+                "total": 51
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 63,
+                "total": 63
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 0,
+                "total": 64
+              },
+              "possible": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 126,
+                "total": 190
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 12,
+                "total": 12
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 190,
+          "hindsight_nonzero": {
+            "1": 190
+          },
+          "senders_by_width": {
+            "1": 64
+          },
+          "warnings_by_width": {
+            "1": 64,
+            "2": 126
+          },
+          "witness": {}
+        },
+        "mixed": {
+          "fixed_hindsight": {
+            "bits": 3,
+            "code": [
+              5,
+              1,
+              3,
+              0,
+              6,
+              0,
+              2,
+              1,
+              6,
+              3,
+              4,
+              2,
+              3,
+              4,
+              0,
+              0,
+              1,
+              1,
+              5,
+              3,
+              4,
+              6,
+              2,
+              5
+            ],
+            "symbols": 7
+          },
+          "grades": {
+            "abstract244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3080,
+                "total": 3080
+              }
+            },
+            "active": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            },
+            "anchor0": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2367,
+                "total": 2367
+              }
+            },
+            "anchor1": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor2": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 6,
+                "total": 6
+              }
+            },
+            "anchor3": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1109,
+                "total": 1109
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 2367,
+                "total": 2367
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2560,
+                "outside": 2474,
+                "rotation": 2214,
+                "total": 4766
+              },
+              "possible": {
+                "double": 2660,
+                "outside": 2568,
+                "rotation": 4722,
+                "total": 7368
+              }
+            },
+            "online244": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 602,
+                "total": 602
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1367,
+                "total": 1367
+              }
+            },
+            "passive": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              }
+            }
+          },
+          "hindsight_bits": 9296,
+          "hindsight_nonzero": {
+            "1": 5444,
+            "2": 1920,
+            "3": 4
+          },
+          "senders_by_width": {
+            "1": 2528,
+            "2": 2220,
+            "4": 18
+          },
+          "warnings_by_width": {
+            "1": 2628,
+            "2": 4722,
+            "4": 18
+          },
+          "witness": {}
+        }
+      },
+      "record_hash": "9079ba209b816150a3b6b088b2011b27dcc84eb6ce2ddfbee591ce84909da2ad",
+      "samples": {
+        "12": [
+          1,
+          2,
+          28,
+          38
+        ],
+        "18": [
+          0,
+          2,
+          28,
+          38
+        ],
+        "24": [
+          2,
+          3,
+          28,
+          29
+        ],
+        "26": [
+          2,
+          28,
+          32,
+          38
+        ],
+        "28": [
+          2,
+          28,
+          32,
+          54
+        ],
+        "30": [
+          2,
+          28,
+          32,
+          130
+        ],
+        "31": [
+          2,
+          28,
+          38,
+          82
+        ]
+      },
+      "slack": [
+        6884938501,
+        87639394418485172676036
+      ],
+      "support": "a1e7876f4db326dfa0f56ee176ee79b754eb94d857e7efdfb605ef2c6468e435"
+    }
+  }
+}

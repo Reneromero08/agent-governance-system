@@ -1,0 +1,417 @@
+{
+  "boundary": 771,
+  "exposed": {
+    "common": [
+      35943361854739823087201506,
+      35943361854739823087201506,
+      80535365396387788250832478,
+      80535365396387788250832478
+    ],
+    "patterns": [
+      24,
+      8
+    ],
+    "public_bits": 1,
+    "rows": [
+      88,
+      92,
+      94,
+      146
+    ],
+    "same_symbol": 0,
+    "words": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ]
+    ],
+    "x": [
+      1285843313195,
+      1332745544886,
+      2941715252503,
+      2956399313418
+    ]
+  },
+  "inputs": {
+    "../../neon_compass_aids/knowability_bridge/compass_primon243_self_expanding.py": "10700d80217bb34304e6c29eadcc8797b874514d4ce336493148703124a71b1f",
+    "audit245.py": "3656d04524ccf88d739a40b4246f9cff67443698425b66aa41d31ac023bb5555",
+    "forecast245.json": "a0c666e4cc4d7a398de2e2785367d92e830728c2b0eb54fa2ef6bb263e340df0",
+    "grade245.json": "35cacc7db7008655ab667746575cca0445d8d0d621417826206f47635e3f28d6",
+    "trained245.json": "31412398d6d0b35bf1e6d7d81da27ede91d63bd5c4a93fb493ab75992a262ba0"
+  },
+  "peer": [
+    {
+      "bits": 1,
+      "groups": {
+        "compiled": {
+          "exact": 8,
+          "peer_assertion": "Closure must match exact true stabilizer!"
+        },
+        "first": {
+          "exact": 4,
+          "generated": 4
+        }
+      },
+      "missed": 0,
+      "motions": [
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      "reads": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "scores": [
+        6,
+        6,
+        12,
+        12,
+        6,
+        6
+      ]
+    },
+    {
+      "bits": 1,
+      "groups": {
+        "compiled": {
+          "exact": 8,
+          "peer_assertion": "Closure must match exact true stabilizer!"
+        },
+        "first": {
+          "exact": 4,
+          "generated": 4
+        }
+      },
+      "missed": 0,
+      "motions": [
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "reads": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "scores": [
+        6,
+        12,
+        6,
+        6,
+        12,
+        6
+      ]
+    },
+    {
+      "bits": 1,
+      "groups": {
+        "compiled": {
+          "exact": 8,
+          "peer_assertion": "Closure must match exact true stabilizer!"
+        },
+        "first": {
+          "exact": 4,
+          "generated": 4
+        }
+      },
+      "missed": 0,
+      "motions": [
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "reads": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "scores": [
+        12,
+        6,
+        6,
+        6,
+        6,
+        12
+      ]
+    }
+  ],
+  "price": {
+    "critical": [
+      {
+        "patterns": [
+          30,
+          31
+        ],
+        "slot": [
+          0,
+          3
+        ],
+        "widths": [
+          2,
+          4
+        ]
+      },
+      {
+        "patterns": [
+          16,
+          18
+        ],
+        "slot": [
+          0,
+          2
+        ],
+        "widths": [
+          0,
+          2
+        ]
+      },
+      {
+        "patterns": [
+          8,
+          12
+        ],
+        "slot": [
+          1,
+          3
+        ],
+        "widths": [
+          0,
+          2
+        ]
+      },
+      {
+        "patterns": [
+          16,
+          24
+        ],
+        "slot": [
+          2,
+          3
+        ],
+        "widths": [
+          0,
+          1
+        ]
+      },
+      {
+        "patterns": [
+          8,
+          24
+        ],
+        "slot": [
+          0,
+          1
+        ],
+        "widths": [
+          0,
+          1
+        ]
+      }
+    ],
+    "patterns": {
+      "0": 0,
+      "8": 0,
+      "12": 2,
+      "16": 0,
+      "18": 2,
+      "24": 1,
+      "26": 2,
+      "28": 2,
+      "30": 2,
+      "31": 4
+    },
+    "tree": [
+      [
+        0,
+        2
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          0,
+          [
+            [
+              0,
+              1
+            ],
+            0,
+            1
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        2,
+        4
+      ]
+    ],
+    "worst": 4
+  },
+  "renamed": {
+    "check": {
+      "ok": true,
+      "verified": 132
+    },
+    "layout": [
+      0,
+      6,
+      1,
+      4,
+      3,
+      5,
+      2
+    ],
+    "queries": 875
+  },
+  "twins": [
+    {
+      "bits": 0,
+      "patterns": [
+        16,
+        0
+      ],
+      "rows": [
+        24,
+        46,
+        68,
+        110
+      ],
+      "x": [
+        898432776917,
+        945632168892,
+        967196949859,
+        1027934482723
+      ],
+      "x_pilot": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "y_pilot": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bits": 4,
+      "patterns": [
+        31,
+        31
+      ],
+      "rows": [
+        28,
+        32,
+        54,
+        106
+      ],
+      "x": [
+        1998065163912,
+        2018669319709,
+        2018742550661,
+        2035253346802
+      ],
+      "x_pilot": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "y_pilot": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}
