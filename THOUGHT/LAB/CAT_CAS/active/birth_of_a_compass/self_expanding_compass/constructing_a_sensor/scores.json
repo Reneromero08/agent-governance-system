@@ -1,0 +1,3985 @@
+{
+  "input": "3d05027934d5de80b7020fc900cf5e6b6c775d3956560d729778ac1f7c68b558",
+  "rows": [
+    {
+      "clean": 93,
+      "detector_rank": 21,
+      "determined": 22,
+      "independent": 1,
+      "key": [
+        "color_code:memory_xyz",
+        3,
+        7,
+        1
+      ],
+      "n": 28,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 21,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 69,
+          "exact_costs": [
+            2
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 59
+          },
+          "single_distinguishes": false,
+          "taps": 28,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                9
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                9
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 69,
+          "exact_costs": [
+            2
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 57
+          },
+          "single_distinguishes": false,
+          "taps": 14,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 69,
+          "exact_costs": [
+            3
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 54
+          },
+          "single_distinguishes": false,
+          "taps": 28,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 29,
+      "repeat": 6,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 4322,
+      "detector_rank": 4032,
+      "determined": 4033,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_x",
+        15,
+        18,
+        1
+      ],
+      "n": 4257,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 4032,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 56,
+          "exact_costs": [
+            64
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 72,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 71
+          },
+          "single_distinguishes": false,
+          "taps": 4257,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                56
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                56
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 56,
+          "exact_costs": [
+            64
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 72,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 67
+          },
+          "single_distinguishes": false,
+          "taps": 2128,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                72
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 56,
+          "exact_costs": [
+            15
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 72,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 66
+          },
+          "single_distinguishes": false,
+          "taps": 4257,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                17
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                17
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 4258,
+      "repeat": 224,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 594,
+      "detector_rank": 480,
+      "determined": 481,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_x",
+        7,
+        10,
+        1
+      ],
+      "n": 529,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 480,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 61,
+          "exact_costs": [
+            10
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 71
+          },
+          "single_distinguishes": false,
+          "taps": 529,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                21
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                21
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 61,
+          "exact_costs": [
+            10
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 73
+          },
+          "single_distinguishes": false,
+          "taps": 264,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                37
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 61,
+          "exact_costs": [
+            7
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 57
+          },
+          "single_distinguishes": false,
+          "taps": 529,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 530,
+      "repeat": 48,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 300,
+      "detector_rank": 234,
+      "determined": 235,
+      "independent": 1,
+      "key": [
+        "repetition_code:memory",
+        19,
+        12,
+        1
+      ],
+      "n": 235,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 234,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 67,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false,
+            "single": true
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 67,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 235,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                4
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                4
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 67,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": true,
+            "single": true
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 128,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 117,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 67,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false,
+            "single": true
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 67,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 235,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 236,
+      "repeat": 0,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 594,
+      "detector_rank": 480,
+      "determined": 481,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_z",
+        7,
+        10,
+        1
+      ],
+      "n": 529,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 480,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 67,
+          "exact_costs": [
+            17
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 67
+          },
+          "single_distinguishes": false,
+          "taps": 529,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                20
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                20
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 67,
+          "exact_costs": [
+            17
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 55
+          },
+          "single_distinguishes": false,
+          "taps": 264,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                21
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 67,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 61,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 73
+          },
+          "single_distinguishes": false,
+          "taps": 529,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 530,
+      "repeat": 48,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 122,
+      "detector_rank": 48,
+      "determined": 49,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_x",
+        3,
+        6,
+        1
+      ],
+      "n": 57,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 48,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 64,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 66
+          },
+          "single_distinguishes": false,
+          "taps": 57,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 64,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 60
+          },
+          "single_distinguishes": false,
+          "taps": 28,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                10
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 64,
+          "exact_costs": [
+            3
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 64
+          },
+          "single_distinguishes": false,
+          "taps": 57,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 58,
+      "repeat": 8,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 282,
+      "detector_rank": 192,
+      "determined": 193,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_z",
+        5,
+        8,
+        1
+      ],
+      "n": 217,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 192,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 64,
+          "exact_costs": [
+            16
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 58
+          },
+          "single_distinguishes": false,
+          "taps": 217,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                13
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                13
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 64,
+          "exact_costs": [
+            16
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 58
+          },
+          "single_distinguishes": false,
+          "taps": 108,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                15
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 64,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 64,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 73
+          },
+          "single_distinguishes": false,
+          "taps": 217,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 218,
+      "repeat": 24,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 138,
+      "detector_rank": 60,
+      "determined": 61,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        3,
+        5,
+        1
+      ],
+      "n": 73,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 60,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 54,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 74,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 73
+          },
+          "single_distinguishes": false,
+          "taps": 73,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 54,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 74,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 51
+          },
+          "single_distinguishes": false,
+          "taps": 36,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                14
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 54,
+          "exact_costs": [
+            4
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 74,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 54
+          },
+          "single_distinguishes": false,
+          "taps": 73,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 74,
+      "repeat": 12,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 499,
+      "detector_rank": 384,
+      "determined": 386,
+      "independent": 2,
+      "key": [
+        "surface_code:rotated_memory_x",
+        5,
+        8,
+        2
+      ],
+      "n": 434,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 384,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "exact_costs": [
+            17,
+            20
+          ],
+          "exact_dimension": 2,
+          "expected": "multiple",
+          "single_distinguishes": false,
+          "taps": 434,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                17,
+                20
+              ],
+              "spans": true,
+              "status": "multiple"
+            },
+            {
+              "correct": true,
+              "costs": [
+                17,
+                20
+              ],
+              "spans": true,
+              "status": "multiple"
+            }
+          ]
+        },
+        "partial": {
+          "exact_costs": [
+            17,
+            20
+          ],
+          "exact_dimension": 2,
+          "expected": "multiple",
+          "single_distinguishes": false,
+          "taps": 217,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                16,
+                31
+              ],
+              "spans": true,
+              "status": "multiple"
+            }
+          ]
+        },
+        "wire": {
+          "exact_costs": [
+            5,
+            5
+          ],
+          "exact_dimension": 2,
+          "expected": "multiple",
+          "single_distinguishes": false,
+          "taps": 434,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                5,
+                5
+              ],
+              "spans": true,
+              "status": "multiple"
+            },
+            {
+              "correct": true,
+              "costs": [
+                5,
+                5
+              ],
+              "spans": true,
+              "status": "multiple"
+            }
+          ]
+        }
+      },
+      "probes": 435,
+      "repeat": 48,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 831,
+      "detector_rank": 675,
+      "determined": 676,
+      "independent": 1,
+      "key": [
+        "color_code:memory_xyz",
+        11,
+        15,
+        1
+      ],
+      "n": 766,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 675,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 73,
+          "exact_costs": [
+            45
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 55,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 58
+          },
+          "single_distinguishes": false,
+          "taps": 766,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                35
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                35
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 73,
+          "exact_costs": [
+            45
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 55,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 72
+          },
+          "single_distinguishes": false,
+          "taps": 383,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                50
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 73,
+          "exact_costs": [
+            11
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 55,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 68
+          },
+          "single_distinguishes": false,
+          "taps": 766,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 767,
+      "repeat": 90,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 386,
+      "detector_rank": 280,
+      "determined": 281,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        5,
+        7,
+        1
+      ],
+      "n": 321,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 280,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 61,
+          "exact_costs": [
+            18
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 59
+          },
+          "single_distinguishes": false,
+          "taps": 321,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                20
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                20
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 61,
+          "exact_costs": [
+            18
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 62
+          },
+          "single_distinguishes": false,
+          "taps": 160,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                19
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 61,
+          "exact_costs": [
+            6
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 67,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 57
+          },
+          "single_distinguishes": false,
+          "taps": 321,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                6
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                6
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 322,
+      "repeat": 40,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 4322,
+      "detector_rank": 4032,
+      "determined": 4033,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_z",
+        15,
+        18,
+        1
+      ],
+      "n": 4257,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 4032,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 57,
+          "exact_costs": [
+            60
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 71,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 64
+          },
+          "single_distinguishes": false,
+          "taps": 4257,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                63
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                63
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 57,
+          "exact_costs": [
+            60
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 71,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 68
+          },
+          "single_distinguishes": false,
+          "taps": 2128,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                80
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 57,
+          "exact_costs": [
+            15
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 71,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 69
+          },
+          "single_distinguishes": false,
+          "taps": 4257,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                23
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                23
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 4258,
+      "repeat": 224,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 386,
+      "detector_rank": 280,
+      "determined": 281,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        5,
+        7,
+        1
+      ],
+      "n": 321,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 280,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 51,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 77,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 62
+          },
+          "single_distinguishes": false,
+          "taps": 321,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                19
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                19
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 51,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 77,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 77
+          },
+          "single_distinguishes": false,
+          "taps": 160,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                25
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 51,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 77,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 64
+          },
+          "single_distinguishes": false,
+          "taps": 321,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 322,
+      "repeat": 40,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 924,
+      "detector_rank": 858,
+      "determined": 859,
+      "independent": 1,
+      "key": [
+        "repetition_code:memory",
+        67,
+        12,
+        1
+      ],
+      "n": 859,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 858,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 62,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": true,
+            "single": true
+          },
+          "positive": 66,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 128,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 859,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 62,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false,
+            "single": true
+          },
+          "positive": 66,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 62,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 429,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                4
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 62,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": true,
+            "single": true
+          },
+          "positive": 66,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 128,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 859,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 860,
+      "repeat": 0,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 144,
+      "detector_rank": 78,
+      "determined": 79,
+      "independent": 1,
+      "key": [
+        "repetition_code:memory",
+        7,
+        12,
+        1
+      ],
+      "n": 79,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 78,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 68,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false,
+            "single": true
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 68,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 79,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                6
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                6
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 68,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false,
+            "single": true
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 68,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 39,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                4
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 68,
+          "exact_costs": [
+            1
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": true,
+            "single": true
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 128,
+            "single": 128
+          },
+          "single_distinguishes": true,
+          "taps": 79,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                1
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 80,
+      "repeat": 0,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 300,
+      "detector_rank": 198,
+      "determined": 199,
+      "independent": 1,
+      "key": [
+        "color_code:memory_xyz",
+        7,
+        11,
+        1
+      ],
+      "n": 235,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 198,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 68,
+          "exact_costs": [
+            20
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 68
+          },
+          "single_distinguishes": false,
+          "taps": 235,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                14
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                14
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 68,
+          "exact_costs": [
+            20
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 65
+          },
+          "single_distinguishes": false,
+          "taps": 117,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                24
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 68,
+          "exact_costs": [
+            7
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 61
+          },
+          "single_distinguishes": false,
+          "taps": 235,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 236,
+      "repeat": 36,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 282,
+      "detector_rank": 192,
+      "determined": 193,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_x",
+        5,
+        8,
+        1
+      ],
+      "n": 217,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 192,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 71,
+          "exact_costs": [
+            11
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 69
+          },
+          "single_distinguishes": false,
+          "taps": 217,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                13
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                13
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 71,
+          "exact_costs": [
+            11
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 63
+          },
+          "single_distinguishes": false,
+          "taps": 108,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                12
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 71,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 71
+          },
+          "single_distinguishes": false,
+          "taps": 217,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 218,
+      "repeat": 24,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 1794,
+      "detector_rank": 1584,
+      "determined": 1585,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        9,
+        11,
+        1
+      ],
+      "n": 1729,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 1584,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 69,
+          "exact_costs": [
+            43
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 63
+          },
+          "single_distinguishes": false,
+          "taps": 1729,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                47
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                47
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 69,
+          "exact_costs": [
+            43
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 67
+          },
+          "single_distinguishes": false,
+          "taps": 864,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                31
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 69,
+          "exact_costs": [
+            16
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 59,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 68
+          },
+          "single_distinguishes": false,
+          "taps": 1729,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                12
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                12
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 1730,
+      "repeat": 144,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 165,
+      "detector_rank": 81,
+      "determined": 82,
+      "independent": 1,
+      "key": [
+        "color_code:memory_xyz",
+        5,
+        9,
+        1
+      ],
+      "n": 100,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 81,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 68,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 64
+          },
+          "single_distinguishes": false,
+          "taps": 100,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                14
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                14
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 68,
+          "exact_costs": [
+            9
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 59
+          },
+          "single_distinguishes": false,
+          "taps": 50,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                18
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 68,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 65
+          },
+          "single_distinguishes": false,
+          "taps": 100,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                5
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 101,
+      "repeat": 18,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 138,
+      "detector_rank": 60,
+      "determined": 61,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        3,
+        5,
+        1
+      ],
+      "n": 73,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 60,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 70,
+          "exact_costs": [
+            7
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 58,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 63
+          },
+          "single_distinguishes": false,
+          "taps": 73,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 70,
+          "exact_costs": [
+            7
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 58,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 66
+          },
+          "single_distinguishes": false,
+          "taps": 36,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                8
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 70,
+          "exact_costs": [
+            3
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 58,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 72
+          },
+          "single_distinguishes": false,
+          "taps": 73,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 74,
+      "repeat": 12,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 1866,
+      "detector_rank": 1680,
+      "determined": 1681,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_z",
+        11,
+        14,
+        1
+      ],
+      "n": 1801,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 1680,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 71,
+          "exact_costs": [
+            46
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 65
+          },
+          "single_distinguishes": false,
+          "taps": 1801,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                35
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                35
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 71,
+          "exact_costs": [
+            46
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 67
+          },
+          "single_distinguishes": false,
+          "taps": 900,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                44
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 71,
+          "exact_costs": [
+            13
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 57,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 70
+          },
+          "single_distinguishes": false,
+          "taps": 1801,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 1802,
+      "repeat": 120,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 1794,
+      "detector_rank": 1584,
+      "determined": 1585,
+      "independent": 1,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        9,
+        11,
+        1
+      ],
+      "n": 1729,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 1584,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 55,
+          "exact_costs": [
+            47
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 73,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 72
+          },
+          "single_distinguishes": false,
+          "taps": 1729,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                36
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                36
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 55,
+          "exact_costs": [
+            47
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 73,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 66
+          },
+          "single_distinguishes": false,
+          "taps": 864,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                36
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 55,
+          "exact_costs": [
+            16
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 73,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 63
+          },
+          "single_distinguishes": false,
+          "taps": 1729,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                10
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                10
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 1730,
+      "repeat": 144,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 1866,
+      "detector_rank": 1680,
+      "determined": 1681,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_x",
+        11,
+        14,
+        1
+      ],
+      "n": 1801,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 1680,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 68,
+          "exact_costs": [
+            39
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 70
+          },
+          "single_distinguishes": false,
+          "taps": 1801,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                47
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                47
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 68,
+          "exact_costs": [
+            39
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 67
+          },
+          "single_distinguishes": false,
+          "taps": 900,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                28
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 68,
+          "exact_costs": [
+            17
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 60,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 59
+          },
+          "single_distinguishes": false,
+          "taps": 1801,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                11
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 1802,
+      "repeat": 120,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    },
+    {
+      "clean": 122,
+      "detector_rank": 48,
+      "determined": 49,
+      "independent": 1,
+      "key": [
+        "surface_code:rotated_memory_z",
+        3,
+        6,
+        1
+      ],
+      "n": 57,
+      "panels": {
+        "detectors": {
+          "exact_costs": [],
+          "exact_dimension": 0,
+          "expected": "missing_access",
+          "single_distinguishes": false,
+          "taps": 48,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": true,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [],
+              "spans": true,
+              "status": "missing_access"
+            }
+          ]
+        },
+        "mixed": {
+          "always_equal": 65,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 63,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 70
+          },
+          "single_distinguishes": false,
+          "taps": 57,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                7
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "partial": {
+          "always_equal": 65,
+          "exact_costs": [
+            5
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 63,
+          "scores": {
+            "exact": 128,
+            "learned": 128,
+            "same_cost": 58
+          },
+          "single_distinguishes": false,
+          "taps": 28,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": false,
+              "costs": [],
+              "spans": false,
+              "status": "unbuildable"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        },
+        "wire": {
+          "always_equal": 65,
+          "exact_costs": [
+            3
+          ],
+          "exact_dimension": 1,
+          "expected": "ready",
+          "guaranteed": {
+            "exact": true,
+            "first": true,
+            "learned": true,
+            "same_cost": false
+          },
+          "positive": 63,
+          "scores": {
+            "exact": 128,
+            "first": 128,
+            "learned": 128,
+            "same_cost": 62
+          },
+          "single_distinguishes": false,
+          "taps": 57,
+          "trials": 128,
+          "variants": [
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            },
+            {
+              "correct": true,
+              "costs": [
+                3
+              ],
+              "spans": true,
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "probes": 58,
+      "repeat": 8,
+      "test_pairs": 128,
+      "validated": true,
+      "zero_pairs": 64
+    }
+  ],
+  "summary": {
+    "panels": {
+      "detectors": {
+        "false_release": 0,
+        "first_panels": 0,
+        "issues": 0,
+        "last_panels": 24,
+        "missing_access": 24
+      },
+      "mixed": {
+        "always_equal": 1479,
+        "cost": 511,
+        "exact": 2944,
+        "exact_cost": 485,
+        "false_release": 0,
+        "first": 2944,
+        "first_panels": 24,
+        "full_exact": 23,
+        "full_first": 23,
+        "full_learned": 23,
+        "full_same_cost": 1,
+        "full_single": 3,
+        "individual": 3,
+        "issues": 23,
+        "last_panels": 24,
+        "learned": 2944,
+        "multiple": 1,
+        "ready": 23,
+        "same_cost": 1575,
+        "single": 384,
+        "tests": 2944
+      },
+      "partial": {
+        "always_equal": 1479,
+        "cost": 565,
+        "exact": 2944,
+        "exact_cost": 485,
+        "false_release": 0,
+        "first_panels": 0,
+        "full_exact": 23,
+        "full_learned": 23,
+        "full_same_cost": 1,
+        "full_single": 3,
+        "individual": 3,
+        "issues": 23,
+        "last_panels": 24,
+        "learned": 2944,
+        "multiple": 1,
+        "ready": 23,
+        "same_cost": 1536,
+        "single": 384,
+        "tests": 2944
+      },
+      "wire": {
+        "always_equal": 1479,
+        "cost": 160,
+        "exact": 2944,
+        "exact_cost": 171,
+        "false_release": 0,
+        "first": 2944,
+        "first_panels": 24,
+        "full_exact": 23,
+        "full_first": 23,
+        "full_learned": 23,
+        "full_same_cost": 2,
+        "full_single": 3,
+        "individual": 3,
+        "issues": 23,
+        "last_panels": 24,
+        "learned": 2944,
+        "multiple": 1,
+        "ready": 23,
+        "same_cost": 1613,
+        "single": 384,
+        "tests": 2944
+      }
+    },
+    "totals": {
+      "clean": 22264,
+      "n": 20704,
+      "probes": 20728,
+      "test_pairs": 3072,
+      "zero_pairs": 1536
+    }
+  }
+}

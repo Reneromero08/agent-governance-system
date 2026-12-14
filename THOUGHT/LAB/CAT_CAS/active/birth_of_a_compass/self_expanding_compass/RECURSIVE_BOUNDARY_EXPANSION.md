@@ -537,6 +537,27 @@ to any logical labels, and preserve alternatives if no permitted
 measurement suffices. Check the new observation on unknown
 events and account for its cost and identifiability.
 
+## A learned measurement on records the reader has never seen
+
+The [sensor study](constructing_a_sensor/REPORT.md) gave the reader
+raw measurement taps and anonymous clean repeats. It learned to
+combine stable measurements, then 447 counterexamples prompted
+an update that intersects them with what the taps can realize.
+Both programs survived in the inherited EIGEN_BUDDY weights.
+On the half-access port the second program gave 2,944 of 2,944
+correct comparisons between unknown records with matching detectors.
+It retained two independent dimensions on the paired control and
+refused a unique answer on every detector-only port. This required
+the new raw access, a supplied language and a supplied game.
+
+An exact linear control matched the measurements with 485 taps
+across the partial-port recipes against 565. Can the reader find
+the cost defect in its own output on fresh unlabeled systems?
+Let it construct cheaper combinations, demonstrate that the
+new reading has the same meaning and change how it searches.
+Keep all scored circuit data out of learning. Distinguish a
+shorter equivalent measurement from a new channel.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
