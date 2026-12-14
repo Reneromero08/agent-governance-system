@@ -1213,6 +1213,24 @@ wrong answers replaced 92. A conservative single-error analysis
 left all 510 open. Focus next on the information needed to recover
 from a faulty reply, retaining every incompatible hypothesis.
 
+## The first exact cost of a bad reading in the two-device game
+
+[One unreliable bit](learning_what_to_remember/FAULT.md) leaves
+four names impossible with distinct probes. At five names, finding
+every singleton and pair while avoiding all false claims costs
+exactly ten adaptive questions versus twenty fixed ones. Two
+independent finite searches rejected nine, including one permitting
+repetition. Lean verified the mismatch identity and collision lemma.
+It did not certify the search code.
+
+The ten-question tree passed all 557 metered runs. Using the learned
+uniqueness check across zero or one correction recovered 42 more
+triples at unchanged cost. All 297 issued answers were right, 260
+remained open. The experimenter supplied the error model, tree
+search and correction loop. The last learned reader remains 21.
+Can it reconstruct how to deal with faulty observations and extend
+that strategy to new sizes without copying a solved tree?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
