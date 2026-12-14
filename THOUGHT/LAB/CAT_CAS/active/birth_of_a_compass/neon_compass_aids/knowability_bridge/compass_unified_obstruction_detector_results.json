@@ -1,0 +1,159 @@
+{
+  "script": "compass_unified_obstruction_detector.py",
+  "script_sha256": "8225d0045769cd65d35c1a130059d1d4946ef91877f2df0c3943efcdf817c85c",
+  "elapsed_sec": 5.068,
+  "catalytic_tape_sha256_restored": true,
+  "discover33_practice_48": {
+    "lb_hist": {
+      "5": 46,
+      "6": 2
+    },
+    "flagged_ge6": [
+      {
+        "practice_id": 13,
+        "n": 6,
+        "lb": 6,
+        "mechanism": "cell_cover_subcube_star",
+        "exact_k5": false
+      },
+      {
+        "practice_id": 43,
+        "n": 6,
+        "lb": 6,
+        "mechanism": "cell_cover_subcube_star",
+        "exact_k5": false
+      }
+    ],
+    "unsound": 0
+  },
+  "real_compass_panels_1920": {
+    "star_fresh.holo": {
+      "total": 480,
+      "win4": 196,
+      "cap4_reject": 176,
+      "capacity_admitted_failures": 108,
+      "old_star_flagged": 57,
+      "unified_detector_caught": 86,
+      "still_unobstructed": 22,
+      "unsound_on_win4": 0,
+      "mechanisms": {
+        "small_center_star": 57,
+        "refusal_center_pop3_star": 22,
+        "cell_pigeonhole_1ply": 5,
+        "cell_pigeonhole_2ply": 2
+      },
+      "elapsed_sec": 1.686
+    },
+    "past31.holo": {
+      "total": 480,
+      "win4": 208,
+      "cap4_reject": 182,
+      "capacity_admitted_failures": 90,
+      "old_star_flagged": 52,
+      "unified_detector_caught": 79,
+      "still_unobstructed": 11,
+      "unsound_on_win4": 0,
+      "mechanisms": {
+        "small_center_star": 52,
+        "refusal_center_pop3_star": 20,
+        "cell_pigeonhole_1ply": 5,
+        "cell_pigeonhole_2ply": 2
+      },
+      "elapsed_sec": 0.264
+    },
+    "raw31.holo": {
+      "total": 480,
+      "win4": 207,
+      "cap4_reject": 188,
+      "capacity_admitted_failures": 85,
+      "old_star_flagged": 53,
+      "unified_detector_caught": 72,
+      "still_unobstructed": 13,
+      "unsound_on_win4": 0,
+      "mechanisms": {
+        "small_center_star": 53,
+        "refusal_center_pop3_star": 17,
+        "cell_pigeonhole_1ply": 2
+      },
+      "elapsed_sec": 1.328
+    },
+    "score33.holo": {
+      "flagged_5step_checked": 61,
+      "unsound_at_k5": 0,
+      "elapsed_sec": 0.034
+    },
+    "raw32.holo": {
+      "total": 288,
+      "cap4_reject": 103,
+      "old_star_flagged": 39,
+      "unified_detector_caught": 58,
+      "n8_flagged_exact_verified": 21,
+      "n8_unsound": 0,
+      "mechanisms": {
+        "small_center_star": 39,
+        "refusal_center_pop3_star": 12,
+        "cell_pigeonhole_1ply": 2,
+        "cell_pigeonhole_2ply": 5
+      },
+      "elapsed_sec": 0.322
+    }
+  },
+  "n8_remaining_exact_audit": {
+    "star_fresh.holo": [
+      {
+        "seed": 107158004,
+        "cap4": 14,
+        "seen_len": 16,
+        "exact_k4_solvable": false
+      },
+      {
+        "seed": 107158025,
+        "cap4": 12,
+        "seen_len": 172,
+        "exact_k4_solvable": false
+      },
+      {
+        "seed": 107158063,
+        "cap4": 16,
+        "seen_len": 64,
+        "exact_k4_solvable": false
+      },
+      {
+        "seed": 107158084,
+        "cap4": 13,
+        "seen_len": 21,
+        "exact_k4_solvable": true
+      },
+      {
+        "seed": 107158093,
+        "cap4": 16,
+        "seen_len": 64,
+        "exact_k4_solvable": false
+      }
+    ],
+    "raw31.holo": [
+      {
+        "seed": 101428036,
+        "cap4": 14,
+        "seen_len": 16,
+        "exact_k4_solvable": false
+      },
+      {
+        "seed": 101428039,
+        "cap4": 12,
+        "seen_len": 172,
+        "exact_k4_solvable": false
+      },
+      {
+        "seed": 101428094,
+        "cap4": 10,
+        "seen_len": 14,
+        "exact_k4_solvable": true
+      }
+    ]
+  },
+  "n128_zero_2n_scale_check": {
+    "passed": "30/30",
+    "avg_ms_per_instance": 3.894
+  }
+}
