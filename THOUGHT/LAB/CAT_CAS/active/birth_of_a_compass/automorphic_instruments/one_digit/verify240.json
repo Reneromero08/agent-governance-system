@@ -1,0 +1,221 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "bound0": 15,
+      "bound105": 15,
+      "bound120": 15,
+      "bound135": 15,
+      "bound15": 15,
+      "bound150": 15,
+      "bound165": 15,
+      "bound180": 15,
+      "bound195": 15,
+      "bound210": 6,
+      "bound30": 15,
+      "bound45": 15,
+      "bound60": 15,
+      "bound75": 15,
+      "bound90": 15
+    },
+    "exact_source": "0d87840f779e917bcd7566d6f5ac01f69c68a50753e0f706561f2108d604d635",
+    "lock": "130eb81f8015aa49dccce786270837b5614769d3c8493e657c60108a8e4f7422",
+    "sha256": "0d87840f779e917bcd7566d6f5ac01f69c68a50753e0f706561f2108d604d635",
+    "status": "lean_kernel_verified"
+  },
+  "engine": {
+    "cli.py": "3cc64f323f158d18091e8bd481029c75211b0dff9ff0484ce23bf7e7552c88ba",
+    "formalgen/__init__.py": "697ca80c8a8c3e395b9d7a886dc2a4cd1f5640a66ffa4b43a3add0b8fe9de794",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "83acd3db361d411b5d91c910fc5bc804b42f2a67ecd9dbdc9c5bdf5e28b219eb",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "07824dddf277f9dec0e3ad234bb6403ae618502438b1991091480f50befe2ce5",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "b3b01997139384582211ae3c324ba8c46ce7fd8f2910f5b29721f4eab461a90c",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "908de7f3e951aa55a8fb645263d13cbbc3949b00d18a41cf3937b2db966cb625",
+    "formalgen/loader.py": "61870a027d52b99825f61f6d7ddf111d261d7250788890266f594c2f9bf7b61f",
+    "formalgen/mutators.py": "7de7276fdfd1d2b3ef27cd5bd1f9c903edf6cc97862acb9de4d8da2eefa5a408",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "92f18ded2f1b5eca04a228cea4d0c7c594fc9fd4dd8b5a8c86e4ec9e8ebd268b",
+    "formalgen/schema.py": "81c21975bba5dc30c68b4d44f02e094204e21c94665b1a9c19c31fe02d042b12",
+    "formalgen/typing_and_feasibility.py": "5f200c80fb33c5e02dc17a66d028e7c32746cd0e1e7655fde9c49ee8a6200e52"
+  },
+  "law": {
+    "BothSides": {
+      "dependencies": {
+        "both": [
+          "propext"
+        ],
+        "coordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "permutations": [
+          "propext",
+          "Quot.sound"
+        ],
+        "xPairs": [
+          "propext"
+        ],
+        "yPairs": [
+          "propext"
+        ]
+      },
+      "lock_sha256": "e16720630dc0c6e2af25402c0fb71aee76389188b7acce5cce8aef34adfecdad",
+      "sha256": "1576ede44d20b5355ffd1fd7f2276a6a295688d4322d0cfcbaf2c9a5e058dd59",
+      "status": "lean_kernel_verified"
+    },
+    "LinkWindow": {
+      "dependencies": {
+        "convex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "crossing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "hexagon": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "labeled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "otherSwaps": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pick": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pureWindow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "signedScale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "swap12": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "7963e275a135858d20082576de87d2d959563bcc64f35d35f5a4842bd3c29ce0",
+      "sha256": "b2948812507abeb00ba1bd501b66413bddc63668d9ad639595d5537ddc4de260",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "scope": "Interval matching, rational hexagon, necessary gap and conditional witness, six supplied histories forcing both recorders and arithmetic comparisons. Numerical spectra, reduction to scalar boxes, exhaustive searches and the remaining finite code costs are computational evidence.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "ANCHOR_PLAN240.md": "229e9ac1e33664c42b5f59aa894e7b79f0fb374c563cabffc8996ea13a44894c",
+    "BothSides.lean": "1576ede44d20b5355ffd1fd7f2276a6a295688d4322d0cfcbaf2c9a5e058dd59",
+    "HORIZON_PLAN240.md": "7ee497a71e9177d1c2a1a531649d5a838e621eca3a78ab09d34f7fc45d182127",
+    "LinkWindow.lean": "b2948812507abeb00ba1bd501b66413bddc63668d9ad639595d5537ddc4de260",
+    "MIX_PLAN240.md": "2cf303217521cb2096cf904aa5e37d96a87ae8cd27d873b4a7d3c81a2f53e40d",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "certificate239.py": "90235edbe70349cbc22157b734a18cb452bf31157e9f940c97da294d31002b2a",
+    "colour238.py": "9ab7390ef36ae3c472830bcbc0cbdd5f4e9b03a9183b3b949e64299bd26a1552",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "companion240.py": "9daf02ec503026890dccce7ce8990cadebd77fbbb81cb2b0a3a25229e1c991ad",
+    "cosine239.py": "19d51abf211e21c5245649b2b129a4d98e7242918083ae2eff55091f110326f3",
+    "cost240.json": "5e3ad318cc1a218107e1c737b41dd8edd82755b502d4fd8df496805aeca71e80",
+    "cost240.py": "ad2e3aa25c6abf9d583f119e74b2e3ce7f24593948c2fb3c55a53edb989ea02d",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "even230.py": "dd5b4e3119b0fb1dcd3de182d25d9b7de75aeaa18ce2a1c7a931e6594a8ef40f",
+    "extend240.json": "3a8e4472896193aefb621b15684aeeafe86147cd706cd28cea081a088693acc7",
+    "extend240.py": "159370a25c020e1411b6517376e7e89342d8bbaa248b4d557179401e7e14e8a8",
+    "forecast240.json": "b9748df5d15519302caaf39846adcc19a86bdc21f79af6a29cb8d07500987e68",
+    "forecast240.py": "5c2e4f762c3ef5ab629a67721f46396550977a36b30b3993a3a9e7c0f967b8b6",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas240.py": "c3e4dc11b0b84a3ab1b6b2db9ef606410bdfe202999f8dd03eca4189f10a604f",
+    "grade230.py": "a15ea1ded7a600ec555b580768f63706aa8d2baa063b002c835aaad8eb10617e",
+    "graph239.py": "5b19d407cb32c19f5c01e1844c208f8b5a076b4f76ba4030eb84703182ac42e2",
+    "high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "inspect240.json": "6faf05a8918b10c047eeb53c474e2ae42348425fa39b939a6427c93df02a7c11",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "levels240.json": "b7c73781ce630f192a9f18d8ac1516d3cd46e50e2c42990831133d91fefbbe44",
+    "levels240.py": "38feb336a76aa4bbc9ec900c5ed7889b3ae1194895793e601c39331355e373d0",
+    "low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "match240.json": "392ceb274066521f3e05336ba64ba767fb02ed21e438811f7bf54c7279b94dc9",
+    "match240.py": "025aea4767e2e0eed079184101c640f1cad9db5fbfe0835e7d60754c5236bcc6",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "pairs239.py": "d283d7eb6a16ce374611cf1c2cb66315f1eac1c5d7e4d0bb8518949d7efda1a9",
+    "panel234.py": "ff3e6bd40b8229b8c99b3824ba28e29a9ede349c6ae0c5b0fa6854c1c4be7bac",
+    "panel235.py": "0f37cd41622dd24be54bc0019e457cfc6e71d03b24258c317c51d8d5536981a5",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "pilot238.py": "2452101af2d7b48e1bd97c8a7c07fdd253fbfc3c37f49cead7ee1c51e397baec",
+    "predict238.py": "e2d3ac1f404890827ecbc2ff33286bb55d774d75a2eb8fcf4e2965a294753d54",
+    "produce230.py": "1723d00b6bcdca19eb32678608d5da6d190098963318d478b0639ba14e092ce1",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "read239.py": "05eb42b4deaf95ee6cc7371a8f0a36bc2563a5d6aba67117f82c6b0ae4e252e5",
+    "review238.py": "cd74990ccea614353d0e825ee1c479d818d7c29c6076cf647cafe14435bf8414",
+    "scan239.json": "5a83543585690d23b5efa621ac3835418042db5d90cc993d366f6a9538ba17bd",
+    "scan239.py": "ae8e2e736f45c465a0281b49a97468027ad3eb7cca3e21e0a62f758a612b1953",
+    "test_240.py": "fba2aaea57d872a8416bcbdaf9d4509da094e77074b6e39f916d1ea859136efb",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify240.py": "c0565a4baf58d473c7a2e5111c5448f4aad3e3093e2eb68293c746b1e1d7bae1",
+    "wave239.py": "f51390d98d214054e39ed9bcf88221c34ca326ced83620401ea5acc99af24b49",
+    "witness236.py": "1ba2b2be769f92d1fc5e0d34e662f91339be87541a642f6117b09bf3d56bd312",
+    "witness240.json": "6a7d6bec0f961964867d148a1514fa1b3ab3d19ebc34c4f5a2d0040d5d09a4ed",
+    "witness240.py": "a2a0a198541e2833fd36de757bc20bdf6bbb6055ca7369bdf96ce2b1699938bd"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

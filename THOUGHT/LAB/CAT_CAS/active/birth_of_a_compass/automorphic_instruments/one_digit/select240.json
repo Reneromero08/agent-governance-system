@@ -1,0 +1,145 @@
+{
+  "groups": {
+    "mixed": {
+      "actual_first": 31744,
+      "digest": "a4cca9ef0ee6ad51018ac340e9ed30bc4ed8f52fdc0a6e26fc2ea5333473301c",
+      "flags": [
+        {
+          "after": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                5
+              ]
+            ]
+          ],
+          "before": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                5
+              ]
+            ]
+          ],
+          "index": 29685,
+          "triple": [
+            28,
+            32,
+            54
+          ]
+        },
+        {
+          "after": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                3
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                5
+              ]
+            ]
+          ],
+          "before": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                3
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                5
+              ]
+            ]
+          ],
+          "index": 30276,
+          "triple": [
+            29,
+            33,
+            55
+          ]
+        }
+      ],
+      "guaranteed": 31744,
+      "n": 31744,
+      "probes": 31746
+    },
+    "new": {
+      "actual_first": 4960,
+      "digest": "fb8835696a915cf8351bbc15ac6197c53f2a144bf5b3ed9b366996fcb4c6c81f",
+      "flags": [],
+      "guaranteed": 4960,
+      "n": 4960,
+      "probes": 4960
+    },
+    "stress": {
+      "actual_first": 4960,
+      "digest": "abfc6c777eac42aabee01a464edfa4f7ee7c2caf3460eb71f31116da0129622e",
+      "flags": [],
+      "guaranteed": 4960,
+      "n": 4960,
+      "probes": 4960
+    }
+  },
+  "inputs": {
+    "HORIZON_PLAN240.md": "7ee497a71e9177d1c2a1a531649d5a838e621eca3a78ab09d34f7fc45d182127",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "extend240.json": "3a8e4472896193aefb621b15684aeeafe86147cd706cd28cea081a088693acc7",
+    "forecast240.py": "5c2e4f762c3ef5ab629a67721f46396550977a36b30b3993a3a9e7c0f967b8b6",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas240.py": "c3e4dc11b0b84a3ab1b6b2db9ef606410bdfe202999f8dd03eca4189f10a604f",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "match240.json": "392ceb274066521f3e05336ba64ba767fb02ed21e438811f7bf54c7279b94dc9",
+    "match240.py": "025aea4767e2e0eed079184101c640f1cad9db5fbfe0835e7d60754c5236bcc6",
+    "pairs239.py": "d283d7eb6a16ce374611cf1c2cb66315f1eac1c5d7e4d0bb8518949d7efda1a9",
+    "panel234.py": "ff3e6bd40b8229b8c99b3824ba28e29a9ede349c6ae0c5b0fa6854c1c4be7bac",
+    "pilot238.py": "2452101af2d7b48e1bd97c8a7c07fdd253fbfc3c37f49cead7ee1c51e397baec",
+    "read239.py": "05eb42b4deaf95ee6cc7371a8f0a36bc2563a5d6aba67117f82c6b0ae4e252e5",
+    "select240.py": "9348877079374e0b91b92b258e770f22feb7354e84fca6dd5de1043ac63c5527"
+  }
+}

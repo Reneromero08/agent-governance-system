@@ -366,7 +366,16 @@ pairs at the source predicted all 182 full-record ties among 3,840
 mixed triples. A parity bit from the other recorder fixed 180. The
 two remaining triples required four different x messages. Across
 these observations a fixed pair of separate rank encoders needs
-four x messages and six y messages. The fitted code awaits fresh data.
+four x messages and six y messages.
+
+[The frozen code on 16 further candidates](one_digit/HORIZON240.md)
+separated every rival on 4,960 new triples. Combining old and new
+waves exposed ten possible message collisions despite zero actual
+errors. On the same 31,744 mixed histories, changing probes 0 and 5
+to 7 and 6 reduced the minimum separate rank alphabets from six by
+six to two by six. A retrospective replay bought probe 6 only twice.
+The [three-way rotation](one_digit/HEXAGON240.png) has an exact noise
+window when both mixed lists are anonymous.
 
 ## The connection to the Canon
 
