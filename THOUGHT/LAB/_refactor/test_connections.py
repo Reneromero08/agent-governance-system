@@ -272,10 +272,47 @@ Original text.
         if "CAL-01" in routes:
             self.assertIn("live_small_wall", routes["CAL-01"])
 
+    def test_separate_handoff_card_and_reply(self):
+        card_text = (
+            "## 2026-12-13 | FRONTA-01 · Fresh evidence\n"
+            "**For** `task_equivalence`\n**From** A\n**To** B\n**State** Request\n"
+        )
+        reply = (
+            "## 2026-12-13 | FRONTB-02 · Result\n"
+            "**For** `task_equivalence`\n**From** B\n**To** A\n**State** Done\n"
+            "**Reply to** FRONTA-01\n"
+        )
+        self.assertEqual(board.card("FRONTA-01.md", card_text), card_text.strip())
+        combined = board.merge(self.SAMPLE, [reply, card_text])
+        self.assertEqual(board.thread(combined, "FRONTA-01"), [reply.strip()])
+        self.assertEqual(list(board.check_threads(combined)), [])
+        self.assertIn("missing post", next(board.check_threads(reply)))
+        recursive = card_text + "**Reply to** FRONTB-02\n"
+        self.assertIn("circular reply", next(board.check_threads(recursive + reply)))
+        with self.assertRaisesRegex(ValueError, "matching ID"):
+            board.card("FRONTB-02.md", card_text)
+        with self.assertRaisesRegex(ValueError, "valid"):
+            board.card("FRONTB-02.md", reply.replace("FRONTA-01", "not an ID"))
+        with self.assertRaisesRegex(ValueError, "State"):
+            board.card("FRONTB-02.md", reply.replace("**State** Done\n", ""))
+
+    def test_since_includes_local_cards_and_skips_committed_card(self):
+        import io
+        head = "## 2026-12-13 | FRONTA-01 · Frozen card\n**For** `task_equivalence`\n"
+        local = "## 2026-12-13 | FRONTB-02 · Local reply\n**For** `task_equivalence`\n"
+        with patch.object(board, "read", return_value=board.merge(self.SAMPLE, [local, head])), \
+                patch.object(board, "previous_cards", return_value=[head]), \
+                patch.object(board.subprocess, "run", return_value=unittest.mock.Mock(returncode=0, stdout=self.SAMPLE)), \
+                patch("sys.argv", ["board.py", "--since", "abcdef0", "--lane", "task_equivalence"]), \
+                patch("sys.stdout", new_callable=io.StringIO) as out:
+            board.main()
+        self.assertEqual(out.getvalue().strip(), local.splitlines()[0][3:])
+
     def test_since_includes_replies_and_ignores_unchanged_posts(self):
         import io
         changed = self.SAMPLE.replace("Test the pair score.", "Test the pair score.\nReply with evidence.")
         with patch.object(board, "read", return_value=changed), \
+                patch.object(board, "previous_cards", return_value=[]), \
                 patch.object(board.subprocess, "run", return_value=unittest.mock.Mock(returncode=0, stdout=self.SAMPLE)), \
                 patch("sys.argv", ["board.py", "--since", "abcdef0"]), patch("sys.stdout", new_callable=io.StringIO) as out:
             board.main()

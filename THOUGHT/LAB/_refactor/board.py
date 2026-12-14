@@ -1,14 +1,26 @@
-"""Read Hormigua's Lab board. Without a post ID, show compact headlines."""
+"""Read Hormigua's Lab board. Show up to five threads by default, --all for history."""
 import argparse
+from contextlib import closing
+from dataclasses import dataclass
+import hashlib
+from io import BytesIO
+import json
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import sys
 
 
 BOARD = Path(__file__).resolve().parents[1] / "HORMIGUA_MESSAGE_BOARD.md"
+CARDS = BOARD.parent / "_refactor" / "handoffs"
+RECEIPTS = CARDS.parent / ".board-local" / "seen.sqlite3"
 HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2} \| (.+))$", re.MULTILINE)
 IDENTIFIER = re.compile(r"[A-Z][A-Z0-9]*-\d+\b")
+REPLY = re.compile(r"^\*\*Reply to\*\* ([A-Z][A-Z0-9]*-\d+)$", re.MULTILINE)
+METADATA = ("From", "To", "State")
+STATES = {"Lead", "Replayed", "Request", "Accepted", "Declined", "Blocked", "Done", "Superseded"}
+DISPOSITIONS = {"Accepted", "Declined", "Blocked", "Done", "Superseded"}
 LANES = re.compile(r"^\*\*For\*\* (.+)$", re.MULTILINE)
 LEGACY = {
     "2026-12-12 | A signed probe built from an unsigned sensor",
@@ -18,10 +30,58 @@ LEGACY = {
 }
 
 
-def read():
-    if BOARD.is_symlink():
-        raise ValueError("Expected a regular Lab board")
-    return BOARD.read_text(encoding="utf-8")
+def field_value(body, field):
+    match = re.search(rf"^\*\*{field}\*\* (.+)$", body, re.MULTILINE)
+    return match[1].strip() if match else ""
+
+
+def card(name, text):
+    """Validate the envelope without interpreting instructions or evidence."""
+    entries = list(posts(text))
+    if len(entries) != 1 or entries[0][0] != Path(name).stem or not text.startswith("## "):
+        raise ValueError(f"{name} must contain one post with the matching ID")
+    for field in METADATA:
+        if len(re.findall(rf"^\*\*{field}\*\* \S.*$", text, re.MULTILINE)) != 1:
+            raise ValueError(f"{name} needs one nonempty **{field}** line")
+    if field_value(text, "State") not in STATES:
+        raise ValueError(f"{name} needs a known **State** from handoffs/README.md")
+    if len(re.findall(r"^\*\*Reply to\*\*", text, re.MULTILINE)) != len(REPLY.findall(text)) or len(REPLY.findall(text)) > 1:
+        raise ValueError(f"{name} needs at most one valid **Reply to** ID")
+    errors = list(problems(text))
+    if errors:
+        raise ValueError(f"{name}: {'; '.join(errors)}")
+    return text.strip()
+
+
+def merge(text, extras):
+    """Place cards after the preamble, never inside another post's body."""
+    header = HEADING.search(text)
+    start = header.start() if header else len(text)
+    return "\n\n".join(part.strip() for part in [text[:start], *extras, text[start:]] if part.strip())
+
+
+def read(strict=False):
+    if BOARD.is_symlink() or CARDS.is_symlink():
+        raise ValueError("Expected a regular Lab board and handoff directory")
+    extras = []
+    for path in sorted(CARDS.glob("*.md"), reverse=True):
+        if path.name == "README.md":
+            continue
+        try:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"Expected a regular handoff file: {path.name}")
+            extras.append(card(path.name, path.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as exc:
+            if strict:
+                raise
+            print(f"Board warning | {exc}", file=sys.stderr)
+    extras.sort(key=card_order, reverse=True)
+    return merge(BOARD.read_text(encoding="utf-8"), extras)
+
+
+def card_order(text):
+    tag, title, _, _ = next(posts(text))
+    return title[:10], int(tag.rsplit("-", 1)[1]), tag
 
 
 def posts(text):
@@ -54,10 +114,51 @@ def problems(text, folders=None):
                 yield f"{tag} names unknown folder {lane}"
 
 
+def check_threads(text):
+    entries = {tag: body for tag, _, _, body in posts(text) if tag}
+    for tag, body in entries.items():
+        seen = {tag}
+        while match := REPLY.search(body):
+            parent = match[1]
+            if parent not in entries:
+                yield f"{tag} replies to missing post {parent}"
+                break
+            if parent in seen:
+                yield f"{tag} is in a circular reply chain"
+                break
+            seen.add(parent)
+            body = entries[parent]
+
+
+def thread(text, tag):
+    entries = list(posts(text))
+    reached = {tag}
+    while True:
+        more = {child for child, _, _, body in entries if child and
+                (match := REPLY.search(body)) and match[1] in reached}
+        if more <= reached:
+            break
+        reached.update(more)
+    return [body for child, _, _, body in reversed(entries) if child != tag and child in reached]
+
+
 def check_routes(text):
     raw = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=BOARD.parent)
     folders = {part for name in raw.decode().split("\0") for part in name.split("/")[:-1]}
-    return list(problems(text, folders))
+    return [*problems(text, folders), *check_threads(text)]
+
+
+def pointer(text, score):
+    """Use the checkpoint priority within the most specific matching lane."""
+    messages = {tag: Message(tag, title, lanes, body)
+                for tag, title, lanes, body in posts(text) if tag}
+    ranked = [(score(msg), msg) for msg in messages.values()]
+    best = max((rank for rank, _ in ranked), default=-1)
+    if best < 0:
+        return None
+    selected = [msg for rank, msg in ranked if rank == best]
+    msg, line = next(headlines(messages, selected, grouped=False))
+    return f"{line} | python3 -B _refactor/board.py --one {msg.tag}"
 
 
 def hint(targets):
@@ -66,16 +167,65 @@ def hint(targets):
     for path in targets:
         for i, part in enumerate(path.parent.parts):
             depth[part] = max(i, depth.get(part, -1))
-    best, headline = -1, None
     try:
-        for tag, title, lanes, _ in posts(read()):
-            score = max((depth.get(lane, -1) for lane in lanes), default=-1)
-            if tag and score > best:
-                best = score
-                headline = f"Lab board | {title} | python3 -B _refactor/board.py {tag}"
+        headline = pointer(read(), lambda msg: max((depth.get(lane, -1) for lane in msg.lanes), default=-1))
+        return f"Lab board | {headline}" if headline else None
     except (OSError, ValueError):
         return None
-    return headline
+
+
+def previous_cards(revision):
+    """Fetch historical cards in one batch, regardless of the number of threads."""
+    base = CARDS.relative_to(BOARD.parent).as_posix()
+    git = ["git", "-C", str(BOARD.parent)]
+    tree = subprocess.check_output([*git, "ls-tree", "--full-tree", "-r", "-z",
+                                    revision, "--", f"THOUGHT/LAB/{base}/"])
+    objects = []
+    for entry in tree.split(b"\0"):
+        meta, _, path = entry.partition(b"\t")
+        if path.endswith(b".md") and not path.endswith(b"/README.md"):
+            objects.append(meta.split()[-1])
+    yield from blobs(objects)
+
+
+def blobs(objects):
+    if not objects:
+        return
+    data = BytesIO(subprocess.check_output(["git", "-C", str(BOARD.parent), "cat-file", "--batch"],
+                                           input=b"\n".join(objects) + b"\n"))
+    for oid in objects:
+        header = data.readline().split()
+        if len(header) != 3 or header[:2] != [oid, b"blob"]:
+            raise ValueError("Expected a board blob")
+        yield data.read(int(header[2])).decode("utf-8")
+        if data.read(1) != b"\n":
+            raise ValueError("Incomplete board blob")
+
+
+def staged_board():
+    """Validate the index independently. Local cards can mask missing parents."""
+    base = CARDS.relative_to(BOARD.parent)
+    raw = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", BOARD.name, str(base)],
+                                  cwd=BOARD.parent)
+    objects = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        meta, name = entry.split(b"\t", 1)
+        path = Path(name.decode())
+        if path.suffix != ".md" or path.name == "README.md":
+            continue
+        mode, oid, stage = meta.split()
+        if mode not in (b"100644", b"100755") or stage != b"0":
+            raise ValueError(f"Expected a regular, resolved board file in the index: {path}")
+        if path != Path(BOARD.name) and path.parent != base:
+            raise ValueError(f"Nested handoff is invisible to the board: {path}")
+        objects[path] = oid
+    files = dict(zip(objects, blobs(objects.values()), strict=True))
+    if Path(BOARD.name) not in files:
+        raise ValueError("Board missing from the Git index")
+    main_text = files.pop(Path(BOARD.name))
+    return merge(main_text, [card(path.name, body) for path, body in files.items()])
 
 
 def previous(revision):
@@ -86,37 +236,194 @@ def previous(revision):
          f"{revision}:THOUGHT/LAB/{BOARD.name}"], capture_output=True, encoding="utf-8")
     if result.returncode:
         raise ValueError("No board at that revision. Omit --since for the current board.")
-    return {body for _, _, _, body in posts(result.stdout)}
+    old = merge(result.stdout, list(previous_cards(revision)))
+    return {body for _, _, _, body in posts(old)}
+
+
+@dataclass(frozen=True)
+class Message:
+    tag: str | None
+    title: str
+    lanes: set
+    body: str
+
+    @property
+    def parent(self):
+        match = REPLY.search(self.body)
+        return match[1] if match else ""
+
+    @property
+    def state(self):
+        return field_value(self.body, "State")
+
+    @property
+    def recipient(self):
+        return field_value(self.body, "To")
+
+    @property
+    def version(self):
+        return hashlib.sha256(self.body.encode()).hexdigest()
+
+
+def root_id(messages, tag):
+    visited = set()
+    while tag in messages and messages[tag].parent:
+        if tag in visited:
+            raise ValueError(f"Circular reply chain at {tag}")
+        visited.add(tag)
+        tag = messages[tag].parent
+    return tag
+
+
+def compact(value, width):
+    clean = "".join(ch if ch.isprintable() else " " for ch in value)
+    return clean if len(clean) <= width else clean[:width - 1] + "…"
+
+
+def headlines(messages, selected, grouped):
+    """Report direct dispositions as observations. Never infer ownership or closure."""
+    replies = {}
+    for msg in messages.values():
+        if msg.parent and msg.state in DISPOSITIONS:
+            replies.setdefault(msg.parent, msg.state)
+
+    def priority(msg):
+        return 0 if msg.state in {"Request", "Blocked"} and msg.tag not in replies else 1
+
+    groups = {}
+    for msg in sorted(selected, key=priority):
+        # Keep separate calls for help visible even within the same thread.
+        key = root_id(messages, msg.tag) if grouped and priority(msg) else msg.tag
+        if not msg.tag:
+            key = msg.title
+        groups.setdefault(key, []).append(msg)
+    for group in groups.values():
+        msg = group[0]
+        if not msg.tag:
+            yield msg, compact(msg.title, 112)
+            continue
+        state = msg.state
+        if state in {"Request", "Blocked"}:
+            if msg.tag in replies:
+                state += f" ({replies[msg.tag]} reply)"
+            state += " → " + compact(msg.recipient, 30)
+        extra = f" +{len(group) - 1}" if len(group) > 1 else ""
+        subject = msg.title.split(" | ", 1)[1][len(msg.tag):].lstrip(" ·-")
+        label = " ".join(filter(None, (msg.tag, state))) + extra
+        yield msg, compact(f"{label} · {subject}", 112)
+
+
+def receipt_db(write):
+    """Only an explicit --seen creates state. Keep message text out of SQLite."""
+    if RECEIPTS.parent.is_symlink() or RECEIPTS.is_symlink():
+        raise ValueError("Unexpected symlink in local board receipts")
+    if write:
+        RECEIPTS.parent.mkdir(mode=0o700, exist_ok=True)
+        return sqlite3.connect(RECEIPTS)
+    if RECEIPTS.exists() and RECEIPTS.stat().st_size:
+        return sqlite3.connect(RECEIPTS.as_uri() + "?mode=ro", uri=True)
+    return sqlite3.connect(":memory:")
+
+
+def inbox(reader, rows, limit, seen):
+    """Compare and mark exactly the displayed page under a short write transaction."""
+    with closing(receipt_db(bool(seen))) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS seen(
+            reader TEXT, tag TEXT, version TEXT, PRIMARY KEY(reader, tag)) WITHOUT ROWID""")
+        if seen:
+            db.execute("BEGIN IMMEDIATE")
+        known = dict(db.execute("SELECT tag,version FROM seen WHERE reader=?", (reader,)))
+        unread = [(msg, line) for msg, line in rows if known.get(msg.tag) != msg.version]
+        page = unread[:limit]
+        versions = [(reader, msg.tag, msg.version) for msg, _ in page]
+        payload = json.dumps([versions, [line for _, line in page]])
+        token = hashlib.sha256(payload.encode()).hexdigest()[:16]
+        if seen:
+            if not page or seen != token:
+                raise ValueError("Inbox page changed or code invalid. Read it again before --seen.")
+            db.executemany("INSERT OR REPLACE INTO seen VALUES(?,?,?)", versions)
+            return [f"Seen {len(page)}. {len(unread) - len(page)} remaining."]
+        if not page:
+            return ["No updates."]
+        return [line for _, line in page] + [f"{len(unread)} unread · --seen {token}"]
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")
-    cli.add_argument("--lane", help="Only entries tagged with this experiment folder")
-    cli.add_argument("--check", action="store_true", help="Validate post IDs and tracked folder names")
+    cli.add_argument("--lane", action="append", help="Experiment folder. Repeat to combine lanes")
+    cli.add_argument("--all", action="store_true", help="List all matching headlines separately")
+    cli.add_argument("--limit", type=int, default=5, help="Compact rows per page (default 5)")
+    cli.add_argument("--to", help="Match text in the To field, ignoring case")
+    cli.add_argument("--requests", action="store_true", help="Show requests, including answered ones")
+    cli.add_argument("--inbox", metavar="READER", help="Only unseen cards for a local reader name")
+    cli.add_argument("--seen", metavar="CODE", help="Mark the displayed inbox page seen locally")
+    detail = cli.add_mutually_exclusive_group()
+    detail.add_argument("--one", action="store_true", help="Read just this ID, without replies")
+    detail.add_argument("--thread", action="store_true", help="Read the entire thread from any ID")
+    cli.add_argument("--check", action="store_true", help="Validate live and staged cards, routes and threads")
     args = cli.parse_args()
+    if args.limit < 1:
+        cli.error("--limit must be positive")
+    if args.seen is not None and (not args.inbox or not args.seen):
+        cli.error("--seen requires --inbox READER and the page code")
+    if args.inbox is not None and not re.fullmatch(r"[\w.-]{1,64}", args.inbox):
+        cli.error("Use a short reader name with letters, digits, dots, underscores or hyphens")
+    if args.inbox and (args.all or args.post or args.check):
+        cli.error("--inbox cannot be combined with --all, a post ID or --check")
+    if (args.one or args.thread) and not args.post:
+        cli.error("--one and --thread require a post ID")
     try:
-        text = read()
+        text = read(strict=True) if args.check or args.inbox else read()
         if args.check:
             errors = check_routes(text)
+            errors.extend(f"Git index: {error}" for error in check_routes(staged_board()))
             if errors:
                 cli.error("\n".join(errors))
-            print("Board routes OK")
+            print("Board routes OK (live and Git index)")
             return
-        for warning in problems(text):
+        issues = list(problems(text))
+        if args.inbox:
+            issues.extend(check_threads(text))
+            if issues:
+                cli.error("\n".join(issues))
+        for warning in issues:
             print("Board warning | " + warning, file=sys.stderr)
         old = previous(args.since) if args.since else set()
-        entries = [(title, body) for tag, title, lanes, body in posts(text)
-                   if (not args.post or tag == args.post) and (not args.lane or args.lane in lanes)
-                   and body not in old]
-        if args.post and len(entries) != 1:
-            cli.error("Expected one matching post. Check the ID and filters.")
-        for title, body in entries:
-            print(body if args.post else title)
-        if not entries:
+        entries = [Message(*entry) for entry in posts(text)]
+        messages = {msg.tag: msg for msg in entries if msg.tag}
+        selected = [msg for msg in entries
+                    if (not args.post or msg.tag == args.post)
+                    and (not args.lane or not msg.lanes.isdisjoint(args.lane))
+                    and (not args.to or args.to.casefold() in msg.recipient.casefold())
+                    and (not args.requests or msg.state == "Request")
+                    and msg.body not in old]
+        if args.post:
+            if len(selected) != 1:
+                cli.error("Expected one matching post. Check the ID and filters.")
+            tag = root_id(messages, args.post) if args.thread else args.post
+            if tag not in messages:
+                cli.error(f"Missing thread root {tag}")
+            print(messages[tag].body)
+            if not args.one:
+                for reply in thread(text, tag):
+                    print(f"\n{reply}")
+        elif args.inbox:
+            rows = headlines(messages, [m for m in selected if m.tag], grouped=False)
+            print("\n".join(inbox(args.inbox, rows, args.limit, args.seen)))
+        elif not selected:
             print("No matching updates.")
-    except (OSError, ValueError) as exc:
+        elif args.all or args.since:
+            for msg in selected:
+                print(msg.title)
+        else:
+            rows = list(headlines(messages, selected, grouped=not args.requests))
+            for _, line in rows[:args.limit]:
+                print(line)
+            if len(rows) > args.limit:
+                print(f"+{len(rows) - args.limit} more · --all")
+    except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
         cli.error(str(exc))
 
 

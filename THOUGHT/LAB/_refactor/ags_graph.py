@@ -393,8 +393,8 @@ def research_hits(args, db, overlay):
     if mode != "lead":
         known = [*research.transfers(db, term, valid), *findings]
         board = research.headline(db, term, valid)
-        if board:
-            known.append(board)
+        if board and mode == "memory":
+            known.insert(1, board)
     if mode == "memory":
         yield from known[:args.limit]
         return
@@ -410,6 +410,8 @@ def research_hits(args, db, overlay):
             results.append(known.pop(0))
         if rows and not number and len(results) < args.limit:
             results.append(research.target_line(rows[0]))
+        if board and len(results) < args.limit:
+            results.append(board)
     if len(results) < args.limit:
         try:
             seed = graph.connections.scope(db, term)

@@ -130,6 +130,26 @@ class ResearchTests(unittest.TestCase):
         self.put(p, "A changed control.")
         self.assertTrue(self.ask("shift", kind="memory")[0].startswith("[recheck]"))
 
+    def test_research_shows_one_current_tracked_handoff_inside_limit(self):
+        folder = r.LAB / "_refactor/handoffs"
+        def handoff(tag, state):
+            return (f"## 2026-12-14 | {tag} · Sample\n**For** `bridge_lane`\n"
+                    f"**From** One\n**To** Two\n**State** {state}\nPrivate body")
+        first = folder / "ASK-01.md"
+        self.put(first, handoff("ASK-01", "Request"))
+        self.put(folder / "LAB-02.md", handoff("LAB-02", "Replayed"))
+        self.put(folder / "LOCAL-03.md", handoff("LOCAL-03", "Request"), tracked=False)
+        self.put(folder / "BAD-04.md", handoff("BAD-04", "Typo"))
+        for kind in (None, "memory"):
+            line, = self.ask("bridge_lane", kind=kind, limit=1)
+            self.assertIn("[board]", line)
+            self.assertIn("--one ASK-01", line)
+            self.assertNotIn("Private body", line)
+        self.files[first] = b"changed"
+        line, = self.ask("bridge lane", kind="memory")
+        self.assertIn("--one LAB-02", line)
+        self.assertFalse(self.ask("bridge lane", kind="reuse"))
+
     def test_reuse_requires_current_source_and_implementation(self):
         doc = r.LAB / "example/README.md"
         lib = r.LAB / "_lib/measure.py"

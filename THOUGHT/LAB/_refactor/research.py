@@ -247,11 +247,31 @@ def cards(db, term, valid, memory, pairs, *, implementations=False):
 
 
 def headline(db, term, valid):
-    """A board mention is a pointer, never a verdict."""
+    """Offer one current, tracked handoff or legacy headline within the search budget."""
+    tokens = words(term)
+    if not tokens:
+        return None
+    folder = LAB / "_refactor/handoffs"
+    cards = []
+    for name, in db.execute("SELECT path FROM files WHERE tracked=1 AND path GLOB ?",
+                            (f"{folder}/*.md",)):
+        path = Path(name)
+        if path.parent != folder or path.name == "README.md":
+            continue
+        try:
+            body = current_text(db, path, valid)
+            if body:
+                cards.append(board.card(path.name, body))
+        except (OSError, ValueError):
+            continue
+    cards.sort(key=board.card_order, reverse=True)
     text = current_text(db, LAB / "HORMIGUA_MESSAGE_BOARD.md", valid)
-    for tag, title, lanes, _ in board.posts(text):
-        if tag and words(term) and words(term) <= words(title + " " + " ".join(lanes)):
-            return f"[board] {title} · python3 -B _refactor/board.py {tag}"
+
+    def match(msg):
+        return 1 if tokens <= words(msg.title + " " + " ".join(msg.lanes)) else -1
+
+    result = board.pointer(board.merge(text, cards), match)
+    return f"[board] {result}" if result else None
 
 
 def overview(db, valid):

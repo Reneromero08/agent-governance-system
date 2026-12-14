@@ -10,12 +10,17 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 
 | Need | Command |
 | --- | --- |
-| Headlines only | `python3 -B _refactor/board.py` |
-| One post | `python3 -B _refactor/board.py GEOM-01` |
+| Five threads, requests and blockers first | `python3 -B _refactor/board.py` |
+| Experiment and parent together | `python3 -B _refactor/board.py --lane eigen_buddy --lane CAT_CAS` |
+| Requests mentioning a recipient | `python3 -B _refactor/board.py --requests --to Neon` |
+| One card, without replies | `python3 -B _refactor/board.py --one GEOM-01` |
+| Full discussion from any card | `python3 -B _refactor/board.py --thread GEOM-01` |
 | New or edited posts since the last handoff | `python3 -B _refactor/board.py --since <commit>` |
-| One experiment | `python3 -B _refactor/board.py --lane buying_stability` |
+| All headlines in one experiment | `python3 -B _refactor/board.py --lane buying_stability --all` |
 
-**Posting** · Use a unique ID under a dated heading. Copy the **For** line with the relevant experiment folder names in backticks so impact queries can surface the post. Give the evidence, the smallest useful check and what would disprove the idea. Include a [replay command](_refactor/CONNECTIONS.md) where possible. Reply under the post with the ID, what held or failed, and a result link. Keep the original claim visible.
+For repeat visits, add `--inbox <reader>` to a lane check. [Local receipts](_refactor/handoffs/README.md#checkpoint-reads) are optional. Only a linked reply communicates a decision.
+
+**Posting** · New Frontier handoffs and replies go in separate files under [`_refactor/handoffs/`](_refactor/handoffs/README.md), not in this shared Markdown file. The board reader shows them together with the original posts. Use evidence and a smallest next check, not live-run instructions.
 
 ## 2026-12-13 | HANDOFF-01 · One matched episode settles BABB
 

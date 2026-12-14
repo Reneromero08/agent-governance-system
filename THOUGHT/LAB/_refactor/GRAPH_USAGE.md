@@ -176,7 +176,10 @@ still declares the target. Narrow broad queries with words from a path or
 target. These associations stay separate from dependency edges.
 
 **Memory** combines curated findings with a matching [board](../HORMIGUA_MESSAGE_BOARD.md)
-headline. Every finding points to a tracked paragraph. New paragraphs above it
+headline. Research and memory results can include one current, tracked
+handoff within the result limit. Open it with the printed `--one` command.
+Run `python3 -B _refactor/board.py --lane <folder>` at checkpoints for
+local cards too. Every finding points to a tracked paragraph. New paragraphs above it
 can shift the line number. Changed evidence prompts a recheck, and missing
 sources are skipped. `--kind reuse` selects findings with a current code path.
 These modes and `--kind target` work without the vault. A hypothesis is a
