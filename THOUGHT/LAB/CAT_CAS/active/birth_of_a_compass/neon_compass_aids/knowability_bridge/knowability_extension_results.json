@@ -1,0 +1,74 @@
+{
+  "elapsed_s": 6.98,
+  "heldout_family_transfer": {
+    "a_actions": 201,
+    "a_classes": 10,
+    "arms": {
+      "A_local_full_6144": {
+        "mean_coverage": 0.25171,
+        "regret": 0.07856,
+        "reversal_coverage": 0.30441
+      },
+      "A_plus_B_complementary_6144": {
+        "mean_coverage": 0.26028,
+        "regret": 0.06998,
+        "reversal_coverage": 0.30149
+      },
+      "A_plus_shuffled_B_6144": {
+        "mean_coverage": 0.22526,
+        "regret": 0.105,
+        "reversal_coverage": 0.29456
+      },
+      "B_local_full_6144": {
+        "mean_coverage": 0.26116,
+        "regret": 0.0691,
+        "reversal_coverage": 0.27986
+      },
+      "oracle_exact": {
+        "mean_coverage": 0.33026,
+        "regret": 0.0,
+        "reversal_coverage": 0.37503
+      },
+      "uniform_blind": {
+        "mean_coverage": 0.21388,
+        "regret": 0.11639,
+        "reversal_coverage": 0.27941
+      }
+    },
+    "b_actions": 183,
+    "b_classes": 10,
+    "conjugacy_classes": 20,
+    "equal_total_budget": 6144,
+    "test_menus": 512
+  },
+  "study": "geometry_of_knowability_complementary_and_2probe",
+  "two_probe_polytope": {
+    "confidence_values": [
+      "1/2",
+      "2/3",
+      "3/4",
+      "1"
+    ],
+    "distinct_1probe_profiles": 6,
+    "distinct_2probe_profiles": 6,
+    "exact_polytope_invariant_1probe_eq_2probe": true,
+    "one_probe_max_gap_pct": 58.3333,
+    "orbit_rep_pair_distribution_by_uvw": {
+      "['0', '0', '0']": 4912,
+      "['1', '1', '0']": 88,
+      "['1', '1', '1']": 16976,
+      "['1', '1/4', '1/4']": 288,
+      "['1/2', '1/2', '1/2']": 688,
+      "['1/4', '1/4', '1/4']": 88
+    },
+    "orbit_reps": 60,
+    "threshold_levels": [
+      "2/3",
+      "3/4",
+      "1"
+    ],
+    "total_ordered_2probe_pairs_covered": 147456,
+    "unanimity_rate_1probe": 0.03125,
+    "unanimity_rate_2probe_orbit_reps": 0.73681
+  }
+}

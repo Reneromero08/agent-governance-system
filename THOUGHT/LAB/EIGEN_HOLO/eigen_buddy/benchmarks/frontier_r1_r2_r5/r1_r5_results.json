@@ -1,0 +1,166 @@
+{
+  "benchmark": "eigen_buddy_r1_r5_zero_lookup",
+  "elapsed_s": 114.49,
+  "pinned_attention_sha256": "a606fbba789394ed8de24ca9a40cdbb58ae8b0575b2e2a07eb04ca1dfbd98c5f",
+  "results": {
+    "M0_legacy_no_lookup_vr_bug": {
+      "held_out_all": 0.5472,
+      "held_out_ops": {
+        "*": 0.3392,
+        "+": 0.6263,
+        "-": 0.4358,
+        "/": 0.7722
+      },
+      "params": 16450,
+      "zero_shot_all": 0.24,
+      "zero_shot_ops": {
+        "*": 0.0,
+        "+": 0.45,
+        "-": 0.16,
+        "/": 0.35
+      }
+    },
+    "M0b_legacy_no_lookup_vr_fixed": {
+      "held_out_all": 0.6681,
+      "held_out_ops": {
+        "*": 0.4327,
+        "+": 0.7421,
+        "-": 0.7207,
+        "/": 0.7611
+      },
+      "params": 16450,
+      "zero_shot_all": 0.19,
+      "zero_shot_ops": {
+        "*": 0.25,
+        "+": 0.28,
+        "-": 0.09,
+        "/": 0.14
+      }
+    },
+    "M1_complex_re_only_readout": {
+      "held_out_all": 0.8681,
+      "held_out_ops": {
+        "*": 0.731,
+        "+": 0.9947,
+        "-": 0.7989,
+        "/": 0.9333
+      },
+      "params": 18627,
+      "zero_shot_all": 0.2075,
+      "zero_shot_ops": {
+        "*": 0.0,
+        "+": 0.09,
+        "-": 0.39,
+        "/": 0.35
+      }
+    },
+    "M2_complex_re_im_readout": {
+      "held_out_all": 0.7847,
+      "held_out_ops": {
+        "*": 0.5146,
+        "+": 0.9579,
+        "-": 0.8101,
+        "/": 0.8333
+      },
+      "params": 20675,
+      "zero_shot_all": 0.11,
+      "zero_shot_ops": {
+        "*": 0.05,
+        "+": 0.09,
+        "-": 0.1,
+        "/": 0.2
+      }
+    },
+    "M2b_complex_re_im_vr_fixed": {
+      "held_out_all": 0.8264,
+      "held_out_ops": {
+        "*": 0.6725,
+        "+": 0.8632,
+        "-": 0.8324,
+        "/": 0.9278
+      },
+      "params": 20675,
+      "zero_shot_all": 0.265,
+      "zero_shot_ops": {
+        "*": 0.18,
+        "+": 0.32,
+        "-": 0.23,
+        "/": 0.33
+      }
+    },
+    "M3_complex_re_im_plus_si": {
+      "held_out_all": 0.9236,
+      "held_out_ops": {
+        "*": 0.7485,
+        "+": 0.9947,
+        "-": 0.9721,
+        "/": 0.9667
+      },
+      "params": 22979,
+      "zero_shot_all": 0.235,
+      "zero_shot_ops": {
+        "*": 0.28,
+        "+": 0.23,
+        "-": 0.08,
+        "/": 0.35
+      }
+    },
+    "M4_complex_log_phase_re_im": {
+      "held_out_all": 0.9403,
+      "held_out_ops": {
+        "*": 0.7953,
+        "+": 0.9789,
+        "-": 0.9832,
+        "/": 0.9944
+      },
+      "params": 22979,
+      "zero_shot_all": 0.51,
+      "zero_shot_ops": {
+        "*": 0.96,
+        "+": 0.53,
+        "-": 0.14,
+        "/": 0.41
+      }
+    },
+    "M5_real_matched_linear_enc": {
+      "held_out_all": 0.8514,
+      "held_out_ops": {
+        "*": 0.7544,
+        "+": 0.9789,
+        "-": 0.7039,
+        "/": 0.9556
+      },
+      "params": 37249,
+      "zero_shot_all": 0.1025,
+      "zero_shot_ops": {
+        "*": 0.03,
+        "+": 0.03,
+        "-": 0.08,
+        "/": 0.27
+      }
+    },
+    "M6_real_matched_log_enc": {
+      "held_out_all": 0.9389,
+      "held_out_ops": {
+        "*": 0.7485,
+        "+": 0.9947,
+        "-": 1.0,
+        "/": 1.0
+      },
+      "params": 37249,
+      "zero_shot_all": 0.2325,
+      "zero_shot_ops": {
+        "*": 0.02,
+        "+": 0.05,
+        "-": 0.16,
+        "/": 0.7
+      }
+    }
+  },
+  "split": {
+    "strictly_disjoint": true,
+    "test": 720,
+    "train": 2880,
+    "zero_shot": 400
+  }
+}

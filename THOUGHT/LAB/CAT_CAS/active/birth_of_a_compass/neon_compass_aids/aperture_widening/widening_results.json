@@ -1,0 +1,31 @@
+{
+  "params": {
+    "d16": 2097,
+    "d24": 4681,
+    "d32": 8289
+  },
+  "rank_ceiling": {
+    "d16_measured": 1792,
+    "d24_headroom_above_1325": 2899,
+    "d24_measured": 4224
+  },
+  "revision_holo_sha256": "568f8aa7e95e3cf84bdda9d8134c49782190eae5f28c51b90c907bfe8ba778fe",
+  "stress_write_1925_targets": {
+    "decoded_digits_exact": "600/600",
+    "digit_max_jitter": 2.8688162956314045e-13,
+    "final_max_residual": 1.3322676295501878e-15,
+    "impossible_in_d16": true,
+    "legacy_max_residual_after": 1.3322676295501878e-15,
+    "legacy_preserved": 1325,
+    "new_base4_digits": 600,
+    "newton_elapsed_s": 5.15,
+    "newton_steps": 5,
+    "rollback_max_err": 6.661338147750939e-16,
+    "total_constraints": 1925
+  },
+  "total_elapsed_s": 48.91,
+  "zero_residual_init": {
+    "d24_max_err": 6.661338147750939e-16,
+    "d32_max_err": 6.661338147750939e-16
+  }
+}

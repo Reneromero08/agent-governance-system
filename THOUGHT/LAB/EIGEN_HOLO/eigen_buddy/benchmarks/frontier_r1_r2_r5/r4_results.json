@@ -1,0 +1,34 @@
+{
+  "benchmark": "eigen_buddy_r4_df_stability_100cycles",
+  "elapsed_s": 1.84,
+  "results": {
+    "global_phase_noise": {
+      "df_cycle_100": 47.4591,
+      "df_cycle_50": 52.4748,
+      "df_start": 56.7319,
+      "rel_drop_pct": 16.34,
+      "within_10pct": false
+    },
+    "orthogonal_repulsion": {
+      "df_cycle_100": 53.0661,
+      "df_cycle_50": 54.3257,
+      "df_start": 56.7319,
+      "rel_drop_pct": 6.46,
+      "within_10pct": true
+    },
+    "per_dim_phase_noise": {
+      "df_cycle_100": 56.1436,
+      "df_cycle_50": 56.2116,
+      "df_start": 56.7319,
+      "rel_drop_pct": 1.04,
+      "within_10pct": true
+    },
+    "raw": {
+      "df_cycle_100": 47.264,
+      "df_cycle_50": 52.5673,
+      "df_start": 56.7319,
+      "rel_drop_pct": 16.69,
+      "within_10pct": false
+    }
+  }
+}

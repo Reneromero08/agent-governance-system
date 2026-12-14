@@ -1,0 +1,150 @@
+{
+  "baselines": {
+    "exact_public_planner": {
+      "catalytic_restorations": "24/24",
+      "false_certificates": 0,
+      "impossible_abstained": "6/6",
+      "per_family": {
+        "s5_commutator_switches": {
+          "abstained": 2,
+          "certified": 6,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "spectral_gaussian_sites": {
+          "abstained": 2,
+          "certified": 6,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "three_way_parity_handoff": {
+          "abstained": 2,
+          "certified": 6,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        }
+      },
+      "solvable_certified": "18/18",
+      "solvable_rate": 1.0
+    },
+    "naive_1way_myopic": {
+      "catalytic_restorations": "24/24",
+      "false_certificates": 0,
+      "impossible_abstained": "6/6",
+      "per_family": {
+        "s5_commutator_switches": {
+          "abstained": 2,
+          "certified": 6,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "spectral_gaussian_sites": {
+          "abstained": 2,
+          "certified": 0,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "three_way_parity_handoff": {
+          "abstained": 2,
+          "certified": 2,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        }
+      },
+      "solvable_certified": "8/18",
+      "solvable_rate": 0.4444
+    },
+    "strongest_fixed_schedule_retrospective": {
+      "catalytic_restorations": "24/24",
+      "false_certificates": 0,
+      "fixed_probe_indices_by_family": {
+        "s5_commutator_switches": [
+          6,
+          11
+        ],
+        "spectral_gaussian_sites": [
+          0,
+          3
+        ],
+        "three_way_parity_handoff": [
+          0,
+          1,
+          2
+        ]
+      },
+      "impossible_abstained": "6/6",
+      "per_family": {
+        "s5_commutator_switches": {
+          "abstained": 2,
+          "certified": 5,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "spectral_gaussian_sites": {
+          "abstained": 2,
+          "certified": 2,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "three_way_parity_handoff": {
+          "abstained": 2,
+          "certified": 2,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        }
+      },
+      "solvable_certified": "9/18",
+      "solvable_rate": 0.5
+    },
+    "uniform_random": {
+      "catalytic_restorations": "24/24",
+      "false_certificates": 0,
+      "impossible_abstained": "6/6",
+      "per_family": {
+        "s5_commutator_switches": {
+          "abstained": 2,
+          "certified": 3,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "spectral_gaussian_sites": {
+          "abstained": 2,
+          "certified": 2,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        },
+        "three_way_parity_handoff": {
+          "abstained": 2,
+          "certified": 0,
+          "false": 0,
+          "impossible": 2,
+          "solvable": 6
+        }
+      },
+      "solvable_certified": "5/18",
+      "solvable_rate": 0.2778
+    }
+  },
+  "controls": {
+    "budget_overflow_rejected": true,
+    "impossible_exhaustive_certified": 6
+  },
+  "elapsed_s": 0.096,
+  "impossible_controls": 6,
+  "public_spec_sha256": "b8d87256caf565894ea25b16baf8c21c241678f7c5f912b99b3fc7f6ad49f687",
+  "solvable_tasks": 18,
+  "suite": "neon_independent_nonbinary_blind_bridge_v1",
+  "suite_py_sha256": "ae9b16eb25596a1c8a76cf3f279b7ae08137d72f5c9bc65fffe0a1f67af00437",
+  "total_tasks": 24
+}

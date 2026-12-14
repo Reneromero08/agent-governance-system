@@ -1,0 +1,195 @@
+{
+  "band228_public_mpmath": {
+    "hecke_vs_public_checked": 190,
+    "hecke_vs_public_max_diff": 5e-07,
+    "independent_mpmath_euler_s25": [
+      {
+        "L_partial_2p5": "1.1230402668",
+        "form": "11"
+      },
+      {
+        "L_partial_2p5": "0.895410342527",
+        "form": "13"
+      },
+      {
+        "L_partial_2p5": "1.21604787214",
+        "form": "14"
+      },
+      {
+        "L_partial_2p5": "1.07221829732",
+        "form": "16"
+      },
+      {
+        "L_partial_2p5": "0.708890622188",
+        "form": "17"
+      }
+    ],
+    "joint228_keys": [
+      "coordinates",
+      "primes",
+      "rows",
+      "sources"
+    ],
+    "joint228_sha256": "09c36eef14a5978bc21a126d463a35a90e7dbd9b67d811aea1269a1335b0dd4f",
+    "public228_sha256": "64d71936cea51ce6d18c395484964d756b6fe5405cfa49e9819620a6c06bded1"
+  },
+  "band229_euler_mpmath": {
+    "all_48_forecast_grades": {
+      "eight_site_max_err": 0.013128159,
+      "eight_site_misses_gt_003": 0,
+      "four_site_return_max_err": 0.696012377,
+      "four_site_return_misses_gt_003": 48
+    },
+    "euler_vs_lattice_max_log_diff": 8.939817751528375e-09,
+    "euler_vs_lattice_rows_checked": 12,
+    "euler_vs_lattice_sites_checked": 96,
+    "forecast229_sha256": "ad37845df29bd62fabe0747e3dac190ac2fdab45b9973de93760902004165a21",
+    "readings229_sha256": "bfbf08f23dd0e06f75bc65396299dc54091c8c00366a14a9d4d6bea42121ac01"
+  },
+  "elapsed_s": 7.36,
+  "seven_site_gaussian_tail_search": {
+    "best_7_anchored_0_40_80_120": {
+      "all6": [
+        0.002596,
+        0.034509,
+        0.036053,
+        0.565495,
+        3.35963,
+        1.858617
+      ],
+      "beats_003": false,
+      "cond": 8541.7,
+      "peak3": 0.036053,
+      "sites": [
+        0,
+        40,
+        80,
+        120,
+        275,
+        569,
+        673
+      ]
+    },
+    "best_7_unconstrained": {
+      "all6": [
+        0.001644,
+        0.01559,
+        0.015543,
+        0.473555,
+        1.371562,
+        1.906976
+      ],
+      "beats_003": true,
+      "cond": 11908.9,
+      "peak3": 0.01559,
+      "sites": [
+        0,
+        35,
+        109,
+        286,
+        572,
+        860,
+        1145
+      ]
+    },
+    "mpmath_iv_40dps_certified": {
+      "neon_7site_unconstrained": {
+        "all6": [
+          0.001661,
+          0.015834,
+          0.015823,
+          0.477631,
+          1.377335,
+          1.922719
+        ],
+        "certified_lt_003": true,
+        "peak3": 0.015834,
+        "sites": [
+          0,
+          35,
+          109,
+          286,
+          572,
+          860,
+          1145
+        ]
+      },
+      "ref_8_plan229": {
+        "all6": [
+          0.003428,
+          0.028219,
+          0.027072,
+          1.335863,
+          1.504898,
+          3.203065
+        ],
+        "certified_lt_003": true,
+        "peak3": 0.028219,
+        "sites": [
+          0,
+          40,
+          80,
+          120,
+          286,
+          572,
+          858,
+          1144
+        ]
+      }
+    },
+    "ref_7_plan229": {
+      "all6": [
+        0.002983,
+        0.040294,
+        0.031913,
+        0.885613,
+        2.855327,
+        2.6533
+      ],
+      "cond": 15501.0,
+      "peak3": 0.040294,
+      "sites": [
+        0,
+        40,
+        80,
+        120,
+        71,
+        142,
+        213
+      ]
+    },
+    "ref_8_plan229": {
+      "all6": [
+        0.003399,
+        0.027478,
+        0.026548,
+        1.322201,
+        1.497229,
+        3.158296
+      ],
+      "cond": 18602.3,
+      "peak3": 0.027478,
+      "sites": [
+        0,
+        40,
+        80,
+        120,
+        286,
+        572,
+        858,
+        1144
+      ]
+    },
+    "tail_cutoff_H": 64
+  },
+  "split228_mpmath": {
+    "all_8_enclosures_matched": true,
+    "max_3site_rel_diff": 4.4051338974441086e-16,
+    "mpmath_dps": 60,
+    "site4_pi_rel_diff_ppm": 1808.3937,
+    "split_fault228_sha256": "e1ca6d1ec773c17b02a192c998edd6414bcf73ab2f20276608f00142f86ebf3b"
+  },
+  "tool": "independent_mpmath_crosscheck_228_229",
+  "zero_collocation_imports": true,
+  "zero_flint_imports": true
+}

@@ -1,0 +1,29 @@
+{
+  "benchmark": "catvm_differential_arbitrary_dirty_eigen_buddy",
+  "catvm_protocol_sha256": "b59852d800f6a7a4e793a0282354198fc06a4e1bbdf73d63278b01e389dbd217",
+  "catvm_service_sha256": "a16eea2411b2855c5dd467a660bf6e0e33dcebe723e32bd8b3ae1d5b2a79f081",
+  "depth": 64,
+  "differential_neg_scalar": 9,
+  "differential_pos_scalar": -9,
+  "dirty_state_invariance": {
+    "unique_neg": 1,
+    "unique_pos": 1
+  },
+  "eigen_buddy_native_separated": "64/64",
+  "elapsed_s": 2.21,
+  "equal_magnitude_antipodal": true,
+  "family": 1,
+  "intermediate_mutation_verified": "64/64",
+  "n_dirty_tapes": 64,
+  "negative_controls": {
+    "eigen_mag_only_all_tied": true,
+    "eigen_real_only_all_tied": true,
+    "eigen_zero_phase_all_tied": true,
+    "mismatched_start_exact_hit_rate": 0.0156,
+    "omitted_inverse_rejected": "64/64",
+    "raw_single_read_pos_sign_rate": 0.5625
+  },
+  "restoration_verified": "64/64",
+  "stages_per_arm": 256,
+  "start_state_match_verified": "64/64"
+}

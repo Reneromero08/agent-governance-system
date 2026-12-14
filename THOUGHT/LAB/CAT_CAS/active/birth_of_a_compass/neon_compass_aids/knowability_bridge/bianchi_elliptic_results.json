@@ -1,0 +1,35 @@
+{
+  "curves": [
+    {
+      "ainvs": [
+        "1+1i",
+        "0+1i",
+        "1+0i",
+        "0+0i",
+        "1+0i"
+      ],
+      "discriminant": "-929+506i",
+      "discriminant_norm": 1119077,
+      "eight_site_max_err": 0.00373166,
+      "good_at_fit6": true,
+      "hasse_normalized_weights": [
+        1.414213562,
+        -0.894427191,
+        0.894427191
+      ],
+      "name": "E1_nonBC_Qi",
+      "raw_ap": {
+        "1+i": 2,
+        "2+i": -2,
+        "2-i": 2
+      },
+      "seven_site_max_err": 0.0024543
+    }
+  ],
+  "curves_verified": 1,
+  "elapsed_s": 3.47,
+  "lmfdb_note": "LMFDB API returned 3 non-BC records (2.0.4.1-65.2-a, 2.0.4.1-65.3-a, 2.0.4.1-106.1-a) before triggering reCAPTCHA; stopped external HTTP immediately.",
+  "normalization": "Hasse-normalized a_pi / sqrt(N(pi)) in [-2, 2], angular index n=12, sigma=6",
+  "note": "Genuine non-base-change E/Q(i) cuspidal Bianchi weights via elementary point-counting; magnitudes synthesized from Euler product (calibration check only, NOT an independent hyperbolic wave oracle).",
+  "orientation": "pi = 2+i at arg(2+i) > 0, conjugate 2-i at -arg(2+i); z(pi) = (conj(pi)/|pi|)^12 * |pi|^(-6 - i*t)"
+}
