@@ -1,0 +1,362 @@
+{
+  "direct": {
+    "dependencies": {
+      "Inference.conserved": [
+        "propext"
+      ],
+      "Inference.policy": [],
+      "Inference.redraw": [
+        "propext"
+      ],
+      "Inference.unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "9e42adbc3238f9dbf43e526e2aaaa51b02129a5715bb3b25ceb09f5583f8f45a",
+    "sha256": "897b6c75b49cd3bb88842977f265c5a509ab7f951a76227370a4972112cd15e9",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "c041608bc5185b273f4885f4f11bee2d3e3c89e46336e6a67735d61d5adcad8f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "condition_source.mechanism.json",
+    "mechanism_id": "condition_source",
+    "mechanism_receipt_hash": "ff7897c6e7e16395843f53aeff9efa3ca8618fc074c6fbf5610e3d965b61bd98",
+    "numerical_results": [
+      {
+        "actual": 3.0,
+        "description": "Exact replay of states",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "states"
+      },
+      {
+        "actual": 36868608.0,
+        "description": "Exact replay of mass",
+        "error": null,
+        "passed": true,
+        "predicted": 36868608.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mass"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of action",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "action"
+      },
+      {
+        "actual": 2322722304.0,
+        "description": "Exact replay of denominator",
+        "error": null,
+        "passed": true,
+        "predicted": 2322722304.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "denominator"
+      }
+    ],
+    "record_sha256": "c80fef19257471dc71e2ab44c2d5ae54bd2a7037f6c6be243ac3a9f985312a5a",
+    "upstream_receipt_hash": ""
+  },
+  "learner_sha256": "9cd1e7d8835cc2371397accb97b896c3bf07550ff2d2d658f6c997de1f691453",
+  "learning_sha256": "31813f57f4ecd1354e9b333d7fb88f45cfa9128bf8a95b57b77ad72473036298",
+  "metrics": {
+    "action": 1,
+    "denominator": 2322722304,
+    "mass": 36868608,
+    "states": 3
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "c041608bc5185b273f4885f4f11bee2d3e3c89e46336e6a67735d61d5adcad8f",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "condition_source.mechanism.json",
+      "mechanism_id": "condition_source",
+      "mechanism_receipt_hash": "ff7897c6e7e16395843f53aeff9efa3ca8618fc074c6fbf5610e3d965b61bd98",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "c80fef19257471dc71e2ab44c2d5ae54bd2a7037f6c6be243ac3a9f985312a5a"
+    },
+    "operation": "evidence_condition_source",
+    "parent_receipt_hash": "ff7897c6e7e16395843f53aeff9efa3ca8618fc074c6fbf5610e3d965b61bd98",
+    "post_sha256": "f5e654087cb8307e1601f626bfd60d7fcef052a5e0666cace6db4a5a414c0bf7",
+    "pre_sha256": "c80fef19257471dc71e2ab44c2d5ae54bd2a7037f6c6be243ac3a9f985312a5a",
+    "pure_catalytic": false,
+    "receipt_hash": "bc581505ddef96a8f9fa51ee3e08f30e5e98becabee3b8f5503a58ad2dbf831c",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "witness": {
+    "choices": [
+      {
+        "action": 0,
+        "continuation": 1677964654,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            1037244,
+            11335966,
+            5963558
+          ],
+          "scores": [
+            852468860,
+            822675110,
+            891808034,
+            279224536,
+            833499810,
+            275967748
+          ]
+        },
+        "miss": {
+          "joint": [
+            11453262,
+            1277831,
+            5800747
+          ],
+          "scores": [
+            305551150,
+            738913387,
+            375845017,
+            786156620,
+            347678937,
+            742602770
+          ]
+        },
+        "value": 2833181038
+      },
+      {
+        "action": 1,
+        "continuation": 1561588497,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            7570474,
+            9359733,
+            7843937
+          ],
+          "scores": [
+            824152394,
+            1057030817,
+            895169771,
+            673992164,
+            834472491,
+            646194934
+          ]
+        },
+        "miss": {
+          "joint": [
+            4920032,
+            3254064,
+            3920368
+          ],
+          "scores": [
+            333867616,
+            504557680,
+            372483280,
+            391388992,
+            346706256,
+            372375584
+          ]
+        },
+        "value": 3122359569
+      },
+      {
+        "action": 2,
+        "continuation": 1659318807,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            1826482,
+            11561913,
+            6704021
+          ],
+          "scores": [
+            892425554,
+            894385109,
+            938109479,
+            344171828,
+            876627303,
+            336826606
+          ]
+        },
+        "miss": {
+          "joint": [
+            10664024,
+            1051884,
+            5060284
+          ],
+          "scores": [
+            265594456,
+            667203388,
+            329543572,
+            721209328,
+            304551444,
+            681743912
+          ]
+        },
+        "value": 2925141015
+      },
+      {
+        "action": 3,
+        "continuation": 1638864279,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            10301400,
+            1068012,
+            5601852
+          ],
+          "scores": [
+            282409560,
+            676927548,
+            347090580,
+            718301808,
+            321313428,
+            677427624
+          ]
+        },
+        "miss": {
+          "joint": [
+            2189106,
+            11545785,
+            6162453
+          ],
+          "scores": [
+            875610450,
+            884660949,
+            920562471,
+            347079348,
+            859865319,
+            341142894
+          ]
+        },
+        "value": 2708053911
+      },
+      {
+        "action": 4,
+        "continuation": 1623442931,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            1618138,
+            10780109,
+            6328665
+          ],
+          "scores": [
+            834236154,
+            833958297,
+            876803475,
+            318741700,
+            819407571,
+            311750982
+          ]
+        },
+        "miss": {
+          "joint": [
+            10872368,
+            1833688,
+            5435640
+          ],
+          "scores": [
+            323783856,
+            727630200,
+            390849576,
+            746639456,
+            361771176,
+            706819536
+          ]
+        },
+        "value": 2803238387
+      },
+      {
+        "action": 5,
+        "continuation": 1605654341,
+        "fixed": 1561588497,
+        "hit": {
+          "joint": [
+            9897412,
+            1420834,
+            4872730
+          ],
+          "scores": [
+            277925380,
+            647535514,
+            338426782,
+            676428072,
+            313100574,
+            639983996
+          ]
+        },
+        "miss": {
+          "joint": [
+            2593094,
+            11192963,
+            6891575
+          ],
+          "scores": [
+            880094630,
+            914052983,
+            929226269,
+            388953084,
+            868078173,
+            378586522
+          ]
+        },
+        "value": 2625685829
+      }
+    ],
+    "mass": 36868608,
+    "selected": {
+      "action": 1,
+      "continuation": 1561588497,
+      "fixed": 1561588497,
+      "hit": {
+        "joint": [
+          7570474,
+          9359733,
+          7843937
+        ],
+        "scores": [
+          824152394,
+          1057030817,
+          895169771,
+          673992164,
+          834472491,
+          646194934
+        ]
+      },
+      "miss": {
+        "joint": [
+          4920032,
+          3254064,
+          3920368
+        ],
+        "scores": [
+          333867616,
+          504557680,
+          372483280,
+          391388992,
+          346706256,
+          372375584
+        ]
+      },
+      "value": 3122359569
+    },
+    "total": 2322722304
+  }
+}

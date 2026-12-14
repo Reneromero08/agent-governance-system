@@ -666,6 +666,24 @@ Include independent redraws and unannounced changes. Preserve
 ambiguous sources and their predicted decisions. Keep the
 selected witness and switch points out of new training.
 
+## Learning the hidden sources
+
+The [one-bit study](learning_the_hidden_sources/REPORT.md) withheld
+both source models and the clock. The reader selected a construction
+rule on fresh observations, carried it and a fitted example through
+the inherited EIGEN_BUDDY weights and rebuilt competing predictors
+on 80 new installations. On 48 persistent installations the learned
+reader scored 78.62% after calibration against 64.79% fixed and
+77.30% for immediate reward. Searching all windows effectively tied
+the learned rule. The experimenter enlarged the readout allocation
+search after an initial rank failure.
+
+Charging calibration reverses the comparison with stay-on-success,
+65.50% versus 70.84%. When persistence suddenly disappeared, the
+reader dropped from 82.39% to 59.34%. Can the reader revise its own
+learning schedule and the weight it assigns to a temporal explanation?
+Keep the full bill and test both loss and recovery of persistence.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

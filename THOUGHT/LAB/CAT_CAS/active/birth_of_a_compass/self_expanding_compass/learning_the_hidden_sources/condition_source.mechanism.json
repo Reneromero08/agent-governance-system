@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "condition_source",
+  "title": "Check conditional mass in the learned example",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_hidden_sources/Inference.lean",
+  "entry_object": "learned_states",
+  "exit_object": "branch_mass",
+  "objects": [
+    {
+      "object_id": "learned_states",
+      "description": "States in the learned demonstration model with uniform initial probability.",
+      "fields": [
+        {
+          "name": "states",
+          "label": "states",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "state_count"
+          },
+          "lower": 3,
+          "upper": 3
+        }
+      ],
+      "witness": {
+        "states": 3
+      }
+    },
+    {
+      "object_id": "branch_mass",
+      "description": "Joint mass of the hit and miss branches over the common denominator 36868608.",
+      "fields": [
+        {
+          "name": "mass",
+          "label": "mass",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probability_numerator"
+          },
+          "lower": 36868608,
+          "upper": 36868608
+        }
+      ],
+      "witness": {
+        "mass": 36868608
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "condition_source",
+      "src": "learned_states",
+      "dst": "branch_mass",
+      "law_expr": "Separate success and failure numerators at each source and successor, then sum both joint vectors.",
+      "provenance": "derived",
+      "domain_proof_id": "Inference.conserved",
+      "assumptions": [
+        "Uniform starting state",
+        "The two response weights sum to 63",
+        "Each transition row uses the same denominator after rescaling"
+      ]
+    }
+  ]
+}

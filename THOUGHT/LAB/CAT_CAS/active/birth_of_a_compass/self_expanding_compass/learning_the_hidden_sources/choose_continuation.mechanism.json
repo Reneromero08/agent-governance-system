@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "choose_continuation",
+  "title": "Check the value of responding to the measurement",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_hidden_sources/Inference.lean",
+  "entry_object": "branch_mass",
+  "exit_object": "two_searches",
+  "objects": [
+    {
+      "object_id": "branch_mass",
+      "description": "Joint mass of the hit and miss branches over the common denominator 36868608.",
+      "fields": [
+        {
+          "name": "mass",
+          "label": "mass",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "probability_numerator"
+          },
+          "lower": 36868608,
+          "upper": 36868608
+        }
+      ],
+      "witness": {
+        "mass": 36868608
+      }
+    },
+    {
+      "object_id": "two_searches",
+      "description": "Maximum total expected hits over two purchases in units of 1/2322722304.",
+      "fields": [
+        {
+          "name": "value",
+          "label": "value",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "reward_numerator"
+          },
+          "lower": 3122359569,
+          "upper": 3122359569
+        }
+      ],
+      "witness": {
+        "value": 3122359569
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "choose_continuation",
+      "src": "branch_mass",
+      "dst": "two_searches",
+      "law_expr": "Sum immediate reward and both optimal branch scores and maximize over the six possible first searches.",
+      "provenance": "derived",
+      "domain_proof_id": "Inference.policy",
+      "assumptions": [
+        "A finite action set with the demonstrated fitted rates",
+        "Scores are joint numerators",
+        "A continuation is chosen after the first response"
+      ]
+    }
+  ]
+}
