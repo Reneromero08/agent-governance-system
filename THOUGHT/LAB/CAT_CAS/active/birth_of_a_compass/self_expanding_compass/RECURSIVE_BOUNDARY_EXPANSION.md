@@ -1441,6 +1441,19 @@ Wide devices spent 327 extra proposal calls for no change of choice.
 Next, test whether a successful preview can be carried into action
 without buying an additional answer or a separate cache.
 
+## Using surviving explanations to recover the paid word
+
+[Reader 32](learning_what_to_remember/LOAN.md) inferred how to locate
+a discrepancy by comparing surviving predictions. On 288 new two-law
+devices this freed room in the response record to reuse 94 inspected
+queries versus 15 with one anchor. A clean register held all 120.
+Every action matched. All 192 forced interruptions restored the
+original record. On longer four-law openings the first anchor already
+sufficed. The method spends computation and exploits conditional
+redundancy. Its result concerns the question payload alone. The
+other avoidable cost is inspecting policies when the next question
+must fail under every policy.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
