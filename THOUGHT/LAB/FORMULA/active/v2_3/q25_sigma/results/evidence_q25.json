@@ -45,11 +45,11 @@
   },
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9",
+    "lean_lock_sha256": "9f6fcd4fe9771cc5fe11579346e12bffeb43597f807d1dc9fcdd0e40cf933e17",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "q25_sigma.mechanism.json",
     "mechanism_id": "q25_sigma",
-    "mechanism_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+    "mechanism_receipt_hash": "e7b862b6297727843b3a662f382bb3b7c8738e403e5e622cfe843446a36bf6d3",
     "numerical_results": [
       {
         "actual": 0.9999838311647714,
@@ -214,22 +214,22 @@
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9",
+      "lean_lock_sha256": "9f6fcd4fe9771cc5fe11579346e12bffeb43597f807d1dc9fcdd0e40cf933e17",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "q25_sigma.mechanism.json",
       "mechanism_id": "q25_sigma",
-      "mechanism_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+      "mechanism_receipt_hash": "e7b862b6297727843b3a662f382bb3b7c8738e403e5e622cfe843446a36bf6d3",
       "numerical_tests_passed": 9,
       "numerical_tests_run": 9,
       "producer": "formalgen_evidence",
       "record_sha256": "a775d1e0953ed6bd99b586ee9013bdcbb329976d47fe5df174c697210169827c"
     },
     "operation": "evidence_q25_sigma",
-    "parent_receipt_hash": "8e64d9a535222bbcbe16c901f6b7c0bb580d1dfd52881bed870a7eb49b9ca230",
+    "parent_receipt_hash": "e7b862b6297727843b3a662f382bb3b7c8738e403e5e622cfe843446a36bf6d3",
     "post_sha256": "146eb43134e2af29f004ef8089bff43152da7b89c487ffcc1578041be94433ff",
     "pre_sha256": "a775d1e0953ed6bd99b586ee9013bdcbb329976d47fe5df174c697210169827c",
     "pure_catalytic": false,
-    "receipt_hash": "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13",
+    "receipt_hash": "6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

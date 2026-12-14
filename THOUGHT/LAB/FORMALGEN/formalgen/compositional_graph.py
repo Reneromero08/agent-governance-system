@@ -220,14 +220,13 @@ class CompositionalGraph:
             "boundary_edges_with_omissions": sum(
                 bool(c.omitted_nonlinear_constraints) for c in self._boundary_links.values()
             ),
-            "linear_witness_fraction": _fraction(exact_comp_count, comp_count),
+            "exact_rational_edge_count": exact_comp_count,
             "kg_retention_fraction": _fraction(comp_count, kg_count),
             "typed_retention_fraction": _fraction(comp_count, typed_count),
             "typing_pruning_fraction": 1.0 - _fraction(typed_count, total),
             "compositional_pruning_fraction": 1.0 - _fraction(comp_count, total),
             "kg_precision": _fraction(comp_count, kg_count),
             "typed_precision": _fraction(comp_count, typed_count),
-            "compositional_precision": _fraction(exact_comp_count, comp_count),
         }
 
     # ----------------------------------------------------------------- chains

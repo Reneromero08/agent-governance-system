@@ -39,7 +39,7 @@ EVIDENCE_PATH = Q57_DIR / "results" / "evidence_q57.json"
 RUNNER_PATH = SCRIPT_DIR / "run_q57_mera_holography.py"
 
 EXPECTED_Q25_UPSTREAM_HASH = (
-    "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+    "6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a"
 )
 
 if str(FORMALGEN_DIR) not in sys.path:
@@ -487,7 +487,7 @@ def main() -> int:
         f"realized_by_PrimaryMERA(N=32,R=2,L=2,off=0)={realized_cut_n32_l2} (match={witness_realized})"
     )
     print(
-        f"  CompositionalGraph([Q57, EH11]): compositional_precision={cg_bench['compositional_precision']}, "
+        f"  CompositionalGraph([Q57, EH11]): exact_rational_edges={cg_bench['exact_rational_edge_count']}, "
         f"total_certified_chains={cg_chains['total_certified_chains']}, "
         f"chain_ids={[c['chain_id'] for c in cg_chains['sample_chains']]}"
     )
@@ -501,7 +501,7 @@ def main() -> int:
         and witness_realized
         and bridge_lock_match
         and bridge_cert_match
-        and cg_bench["compositional_precision"] == 1.0
+        and cg_bench["exact_rational_edge_count"] == cg_bench["compositional_edge_count"] > 0
         and cg_chains["total_certified_chains"] == 1
     ):
         findings.append("R3-BRIDGE: cross-lab Q57 -> EH-11 bridge verification failed")

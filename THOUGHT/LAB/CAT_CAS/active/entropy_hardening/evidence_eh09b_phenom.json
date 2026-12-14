@@ -1,375 +1,375 @@
 {
-  "experiment": "EH-09b",
-  "title": "Live Phenom II X6 1090T Cross-Cache Silicon Verification (Exact Phase 5.8R Geometry, P0 Locked)",
-  "verdict": "SHARPENED_BOUNDARY",
-  "empirical_classification": "PHENOM_CACHE_TIER_MICROARCHITECTURE_CONFIRMED",
-  "host": "catcas (AMD Phenom II X6 1090T, isolcpus=2-5, idle=poll, core=3, P0 locked)",
-  "msr_p0_verified": "0",
-  "total_restoration_failures": 0,
   "cycles_per_byte_by_tier": {
+    "DRAM_8MB_tape_16MB_ws": 9.1364,
+    "DRAM_over_L1_ratio": 1.139,
     "L1D_4KB": 8.0183,
     "L2_64KB": 8.0672,
-    "L3_512KB": 9.0188,
-    "DRAM_8MB_tape_16MB_ws": 9.1364,
-    "DRAM_over_L1_ratio": 1.139
+    "L3_512KB": 9.0188
   },
-  "phenom_sweep_rows": [
-    {
-      "tape_bytes": 256,
-      "working_set_bytes": 512,
-      "n_trials": 2560,
-      "restore_fails": 0,
-      "median_cyc": 2123.0,
-      "cyc_per_byte": 8.293,
-      "std_cyc_trimmed": 0.47,
-      "cv_thickness": 0.000222,
-      "rel_iqr_thickness": 0.000471,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 1.205042,
-        "mean_radius": 2.076686,
-        "D_eff": 1.990881,
-        "spectral_entropy": 0.912371
-      }
-    },
-    {
-      "tape_bytes": 512,
-      "working_set_bytes": 1024,
-      "n_trials": 2560,
-      "restore_fails": 0,
-      "median_cyc": 4171.0,
-      "cyc_per_byte": 8.1465,
-      "std_cyc_trimmed": 0.49,
-      "cv_thickness": 0.000117,
-      "rel_iqr_thickness": 0.00024,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 1.564301,
-        "mean_radius": 2.632984,
-        "D_eff": 3.065122,
-        "spectral_entropy": 1.257961
-      }
-    },
-    {
-      "tape_bytes": 1024,
-      "working_set_bytes": 2048,
-      "n_trials": 2560,
-      "restore_fails": 0,
-      "median_cyc": 8267.0,
-      "cyc_per_byte": 8.0732,
-      "std_cyc_trimmed": 0.61,
-      "cv_thickness": 7.4e-05,
-      "rel_iqr_thickness": 0.000121,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 1.326999,
-        "mean_radius": 2.937403,
-        "D_eff": 2.12978,
-        "spectral_entropy": 1.023211
-      }
-    },
-    {
-      "tape_bytes": 2048,
-      "working_set_bytes": 4096,
-      "n_trials": 2560,
-      "restore_fails": 0,
-      "median_cyc": 16459.0,
-      "cyc_per_byte": 8.0366,
-      "std_cyc_trimmed": 0.47,
-      "cv_thickness": 2.8e-05,
-      "rel_iqr_thickness": 6.1e-05,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 0.901633,
-        "mean_radius": 2.947551,
-        "D_eff": 2.194094,
-        "spectral_entropy": 1.039836
-      }
-    },
-    {
-      "tape_bytes": 4096,
-      "working_set_bytes": 8192,
-      "n_trials": 2560,
-      "restore_fails": 0,
-      "median_cyc": 32843.0,
-      "cyc_per_byte": 8.0183,
-      "std_cyc_trimmed": 0.46,
-      "cv_thickness": 1.4e-05,
-      "rel_iqr_thickness": 3e-05,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 1.239585,
-        "mean_radius": 2.863029,
-        "D_eff": 2.385187,
-        "spectral_entropy": 1.131872
-      }
-    },
-    {
-      "tape_bytes": 16384,
-      "working_set_bytes": 32768,
-      "n_trials": 1280,
-      "restore_fails": 0,
-      "median_cyc": 131152.0,
-      "cyc_per_byte": 8.0049,
-      "std_cyc_trimmed": 0.0,
-      "cv_thickness": 0.0,
-      "rel_iqr_thickness": 0.0,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 0.585162,
-        "mean_radius": 1.877038,
-        "D_eff": 1.406834,
-        "spectral_entropy": 0.464345
-      }
-    },
-    {
-      "tape_bytes": 32768,
-      "working_set_bytes": 65536,
-      "n_trials": 1280,
-      "restore_fails": 0,
-      "median_cyc": 262270.0,
-      "cyc_per_byte": 8.0038,
-      "std_cyc_trimmed": 0.36,
-      "cv_thickness": 1e-06,
-      "rel_iqr_thickness": 0.0,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 0.890964,
-        "mean_radius": 2.763141,
-        "D_eff": 2.262857,
-        "spectral_entropy": 0.995145
-      }
-    },
-    {
-      "tape_bytes": 65536,
-      "working_set_bytes": 131072,
-      "n_trials": 640,
-      "restore_fails": 0,
-      "median_cyc": 528691.0,
-      "cyc_per_byte": 8.0672,
-      "std_cyc_trimmed": 2.23,
-      "cv_thickness": 4e-06,
-      "rel_iqr_thickness": 6e-06,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 2.589959,
-        "mean_radius": 3.364729,
-        "D_eff": 3.792115,
-        "spectral_entropy": 1.665454
-      }
-    },
-    {
-      "tape_bytes": 262144,
-      "working_set_bytes": 524288,
-      "n_trials": 320,
-      "restore_fails": 0,
-      "median_cyc": 2332645.0,
-      "cyc_per_byte": 8.8983,
-      "std_cyc_trimmed": 839.86,
-      "cv_thickness": 0.00036,
-      "rel_iqr_thickness": 0.000492,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 2.832093,
-        "mean_radius": 3.483438,
-        "D_eff": 3.845744,
-        "spectral_entropy": 1.621335
-      }
-    },
-    {
-      "tape_bytes": 524288,
-      "working_set_bytes": 1048576,
-      "n_trials": 320,
-      "restore_fails": 0,
-      "median_cyc": 4728438.0,
-      "cyc_per_byte": 9.0188,
-      "std_cyc_trimmed": 864.28,
-      "cv_thickness": 0.000183,
-      "rel_iqr_thickness": 0.000272,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 2.388901,
-        "mean_radius": 3.347128,
-        "D_eff": 3.839632,
-        "spectral_entropy": 1.556921
-      }
-    },
-    {
-      "tape_bytes": 2097152,
-      "working_set_bytes": 4194304,
-      "n_trials": 240,
-      "restore_fails": 0,
-      "median_cyc": 19045057.5,
-      "cyc_per_byte": 9.0814,
-      "std_cyc_trimmed": 3029.24,
-      "cv_thickness": 0.000159,
-      "rel_iqr_thickness": 0.000198,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 2.512641,
-        "mean_radius": 3.106338,
-        "D_eff": 3.128806,
-        "spectral_entropy": 1.505864
-      }
-    },
-    {
-      "tape_bytes": 8388608,
-      "working_set_bytes": 16777216,
-      "n_trials": 160,
-      "restore_fails": 0,
-      "median_cyc": 76641366.0,
-      "cyc_per_byte": 9.1364,
-      "std_cyc_trimmed": 22590.48,
-      "cv_thickness": 0.000295,
-      "rel_iqr_thickness": 0.000414,
-      "phase58_geometry": {
-        "n_windows": 20,
-        "boundary_thickness_nn_mean": 2.158381,
-        "mean_radius": 3.296798,
-        "D_eff": 2.300272,
-        "spectral_entropy": 1.240835
-      }
-    }
-  ],
-  "fits_l1_only_256B_to_4KB": {
-    "phase58_thickness": {
-      "volume_N": {
-        "R2": 0.11603,
-        "BIC": -12.833,
-        "n_params": 2
-      },
-      "area_N_2_3": {
-        "R2": 0.142349,
-        "BIC": -12.984,
-        "n_params": 2
-      },
-      "log2_N": {
-        "R2": 0.154418,
-        "BIC": -13.055,
-        "n_params": 2
-      }
-    }
-  },
+  "empirical_classification": "PHENOM_CACHE_TIER_MICROARCHITECTURE_CONFIRMED",
+  "experiment": "EH-09b",
   "fits_cross_tier_256B_to_8MB": {
-    "median_cyc": {
-      "volume_N": {
-        "R2": 0.999997,
-        "BIC": 257.066,
-        "n_params": 2
-      },
+    "cv_thickness": {
       "area_N_2_3": {
-        "R2": 0.973744,
-        "BIC": 366.104,
+        "BIC": -216.035,
+        "R2": 0.282886,
         "n_params": 2
       },
       "log2_N": {
-        "R2": 0.44381,
-        "BIC": 402.742,
+        "BIC": -214.481,
+        "R2": 0.183687,
         "n_params": 2
       },
       "phenom_cache_tier_null": {
-        "R2": 1.0,
+        "BIC": -212.897,
+        "R2": 0.384407,
+        "n_params": 4
+      },
+      "volume_N": {
+        "BIC": -215.365,
+        "R2": 0.2417,
+        "n_params": 2
+      }
+    },
+    "median_cyc": {
+      "area_N_2_3": {
+        "BIC": 366.104,
+        "R2": 0.973744,
+        "n_params": 2
+      },
+      "log2_N": {
+        "BIC": 402.742,
+        "R2": 0.44381,
+        "n_params": 2
+      },
+      "phenom_cache_tier_null": {
         "BIC": 225.048,
+        "R2": 1.0,
         "n_params": 5
+      },
+      "volume_N": {
+        "BIC": 257.066,
+        "R2": 0.999997,
+        "n_params": 2
       }
     },
     "phase58_thickness_nn_mean": {
-      "volume_N": {
-        "R2": 0.097374,
-        "BIC": -3.498,
-        "n_params": 2
-      },
       "area_N_2_3": {
-        "R2": 0.169104,
         "BIC": -4.492,
+        "R2": 0.169104,
         "n_params": 2
       },
       "log2_N": {
-        "R2": 0.437145,
         "BIC": -9.166,
+        "R2": 0.437145,
         "n_params": 2
       },
       "phenom_cache_tier_null": {
-        "R2": 0.896007,
         "BIC": -24.46,
+        "R2": 0.896007,
         "n_params": 4
-      }
-    },
-    "cv_thickness": {
-      "volume_N": {
-        "R2": 0.2417,
-        "BIC": -215.365,
-        "n_params": 2
       },
+      "volume_N": {
+        "BIC": -3.498,
+        "R2": 0.097374,
+        "n_params": 2
+      }
+    }
+  },
+  "fits_l1_only_256B_to_4KB": {
+    "phase58_thickness": {
       "area_N_2_3": {
-        "R2": 0.282886,
-        "BIC": -216.035,
+        "BIC": -12.984,
+        "R2": 0.142349,
         "n_params": 2
       },
       "log2_N": {
-        "R2": 0.183687,
-        "BIC": -214.481,
+        "BIC": -13.055,
+        "R2": 0.154418,
         "n_params": 2
       },
-      "phenom_cache_tier_null": {
-        "R2": 0.384407,
-        "BIC": -212.897,
-        "n_params": 4
+      "volume_N": {
+        "BIC": -12.833,
+        "R2": 0.11603,
+        "n_params": 2
       }
     }
   },
   "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh09b_phenom_cross_cache",
-    "mechanism_file": "eh09b_phenom_cross_cache.mechanism.json",
     "accepted": true,
-    "record_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548",
+    "lean_lock_sha256": "d8a6d086d540d7adccc556412a9179e7460c156a16c9bbfff269dfa7786f23a3",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "63ab6ed0f2583f1c57c7d84c5248855fd3b1856806648b8d5fd976cd4807865a",
-    "mechanism_receipt_hash": "4b0280a52f87f1579d4b913d7c0b97f9a02a888e996f3ed9ad9c0415a6640c32",
-    "upstream_receipt_hash": "054a6c1a254f34a288c9ae0ec5e70386473afd3d5e838e87e06f1182e84d0711",
+    "mechanism_file": "eh09b_phenom_cross_cache.mechanism.json",
+    "mechanism_id": "cat_cas_eh09b_phenom_cross_cache",
+    "mechanism_receipt_hash": "36cd20b612f1a8b15e7352f4278f4678b30ed207128b0d9abf29203391739ff9",
     "numerical_results": [
       {
-        "test_id": "eh09b_phenom_tier_null_latency_r2",
+        "actual": 1.0,
         "description": "Phenom II core 3 cross-tier latency fits Hardware Cache-Tier Null (R^2 ~ 1.0)",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 0.02,
-        "actual": 1.0,
         "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "test_id": "eh09b_phenom_tier_null_latency_r2"
       },
       {
-        "test_id": "eh09b_phenom_zero_restoration_failures",
+        "actual": 0.0,
         "description": "Bit-exact FNV-1a catalytic restoration achieves 0 failures through 16MB DRAM",
+        "error": null,
+        "passed": true,
         "predicted": 0.0,
         "rel_tol": 1e-09,
-        "actual": 0.0,
         "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "test_id": "eh09b_phenom_zero_restoration_failures"
       }
-    ]
+    ],
+    "record_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548",
+    "upstream_receipt_hash": "dfd1a1bebbd8c8737f9e1a75db5af3034ef7e130a14e718524aef158dd719a2f"
   },
-  "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
-    "layer": "formula_evidence",
-    "operation": "eh09b_phenom_cross_cache_probe",
-    "pre_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548",
-    "post_sha256": "f3d8d0a0e1efcd8b93b28191b6cb91b8f43c38214ebd045f03229e2779ba14a7",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "4b0280a52f87f1579d4b913d7c0b97f9a02a888e996f3ed9ad9c0415a6640c32",
-    "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh09b_phenom_cross_cache",
-      "mechanism_file": "eh09b_phenom_cross_cache.mechanism.json",
-      "record_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548",
-      "mechanism_receipt_hash": "4b0280a52f87f1579d4b913d7c0b97f9a02a888e996f3ed9ad9c0415a6640c32",
-      "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "63ab6ed0f2583f1c57c7d84c5248855fd3b1856806648b8d5fd976cd4807865a",
-      "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+  "host": "catcas (AMD Phenom II X6 1090T, isolcpus=2-5, idle=poll, core=3, P0 locked)",
+  "msr_p0_verified": "0",
+  "phenom_sweep_rows": [
+    {
+      "cv_thickness": 0.000222,
+      "cyc_per_byte": 8.293,
+      "median_cyc": 2123.0,
+      "n_trials": 2560,
+      "phase58_geometry": {
+        "D_eff": 1.990881,
+        "boundary_thickness_nn_mean": 1.205042,
+        "mean_radius": 2.076686,
+        "n_windows": 20,
+        "spectral_entropy": 0.912371
+      },
+      "rel_iqr_thickness": 0.000471,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.47,
+      "tape_bytes": 256,
+      "working_set_bytes": 512
     },
-    "receipt_hash": "24df36c57d2136e24f1a5ecd434fa35cf48e3dbb50eb27c1f22c7d7271b31d98"
-  }
+    {
+      "cv_thickness": 0.000117,
+      "cyc_per_byte": 8.1465,
+      "median_cyc": 4171.0,
+      "n_trials": 2560,
+      "phase58_geometry": {
+        "D_eff": 3.065122,
+        "boundary_thickness_nn_mean": 1.564301,
+        "mean_radius": 2.632984,
+        "n_windows": 20,
+        "spectral_entropy": 1.257961
+      },
+      "rel_iqr_thickness": 0.00024,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.49,
+      "tape_bytes": 512,
+      "working_set_bytes": 1024
+    },
+    {
+      "cv_thickness": 7.4e-05,
+      "cyc_per_byte": 8.0732,
+      "median_cyc": 8267.0,
+      "n_trials": 2560,
+      "phase58_geometry": {
+        "D_eff": 2.12978,
+        "boundary_thickness_nn_mean": 1.326999,
+        "mean_radius": 2.937403,
+        "n_windows": 20,
+        "spectral_entropy": 1.023211
+      },
+      "rel_iqr_thickness": 0.000121,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.61,
+      "tape_bytes": 1024,
+      "working_set_bytes": 2048
+    },
+    {
+      "cv_thickness": 2.8e-05,
+      "cyc_per_byte": 8.0366,
+      "median_cyc": 16459.0,
+      "n_trials": 2560,
+      "phase58_geometry": {
+        "D_eff": 2.194094,
+        "boundary_thickness_nn_mean": 0.901633,
+        "mean_radius": 2.947551,
+        "n_windows": 20,
+        "spectral_entropy": 1.039836
+      },
+      "rel_iqr_thickness": 6.1e-05,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.47,
+      "tape_bytes": 2048,
+      "working_set_bytes": 4096
+    },
+    {
+      "cv_thickness": 1.4e-05,
+      "cyc_per_byte": 8.0183,
+      "median_cyc": 32843.0,
+      "n_trials": 2560,
+      "phase58_geometry": {
+        "D_eff": 2.385187,
+        "boundary_thickness_nn_mean": 1.239585,
+        "mean_radius": 2.863029,
+        "n_windows": 20,
+        "spectral_entropy": 1.131872
+      },
+      "rel_iqr_thickness": 3e-05,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.46,
+      "tape_bytes": 4096,
+      "working_set_bytes": 8192
+    },
+    {
+      "cv_thickness": 0.0,
+      "cyc_per_byte": 8.0049,
+      "median_cyc": 131152.0,
+      "n_trials": 1280,
+      "phase58_geometry": {
+        "D_eff": 1.406834,
+        "boundary_thickness_nn_mean": 0.585162,
+        "mean_radius": 1.877038,
+        "n_windows": 20,
+        "spectral_entropy": 0.464345
+      },
+      "rel_iqr_thickness": 0.0,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.0,
+      "tape_bytes": 16384,
+      "working_set_bytes": 32768
+    },
+    {
+      "cv_thickness": 1e-06,
+      "cyc_per_byte": 8.0038,
+      "median_cyc": 262270.0,
+      "n_trials": 1280,
+      "phase58_geometry": {
+        "D_eff": 2.262857,
+        "boundary_thickness_nn_mean": 0.890964,
+        "mean_radius": 2.763141,
+        "n_windows": 20,
+        "spectral_entropy": 0.995145
+      },
+      "rel_iqr_thickness": 0.0,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 0.36,
+      "tape_bytes": 32768,
+      "working_set_bytes": 65536
+    },
+    {
+      "cv_thickness": 4e-06,
+      "cyc_per_byte": 8.0672,
+      "median_cyc": 528691.0,
+      "n_trials": 640,
+      "phase58_geometry": {
+        "D_eff": 3.792115,
+        "boundary_thickness_nn_mean": 2.589959,
+        "mean_radius": 3.364729,
+        "n_windows": 20,
+        "spectral_entropy": 1.665454
+      },
+      "rel_iqr_thickness": 6e-06,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 2.23,
+      "tape_bytes": 65536,
+      "working_set_bytes": 131072
+    },
+    {
+      "cv_thickness": 0.00036,
+      "cyc_per_byte": 8.8983,
+      "median_cyc": 2332645.0,
+      "n_trials": 320,
+      "phase58_geometry": {
+        "D_eff": 3.845744,
+        "boundary_thickness_nn_mean": 2.832093,
+        "mean_radius": 3.483438,
+        "n_windows": 20,
+        "spectral_entropy": 1.621335
+      },
+      "rel_iqr_thickness": 0.000492,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 839.86,
+      "tape_bytes": 262144,
+      "working_set_bytes": 524288
+    },
+    {
+      "cv_thickness": 0.000183,
+      "cyc_per_byte": 9.0188,
+      "median_cyc": 4728438.0,
+      "n_trials": 320,
+      "phase58_geometry": {
+        "D_eff": 3.839632,
+        "boundary_thickness_nn_mean": 2.388901,
+        "mean_radius": 3.347128,
+        "n_windows": 20,
+        "spectral_entropy": 1.556921
+      },
+      "rel_iqr_thickness": 0.000272,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 864.28,
+      "tape_bytes": 524288,
+      "working_set_bytes": 1048576
+    },
+    {
+      "cv_thickness": 0.000159,
+      "cyc_per_byte": 9.0814,
+      "median_cyc": 19045057.5,
+      "n_trials": 240,
+      "phase58_geometry": {
+        "D_eff": 3.128806,
+        "boundary_thickness_nn_mean": 2.512641,
+        "mean_radius": 3.106338,
+        "n_windows": 20,
+        "spectral_entropy": 1.505864
+      },
+      "rel_iqr_thickness": 0.000198,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 3029.24,
+      "tape_bytes": 2097152,
+      "working_set_bytes": 4194304
+    },
+    {
+      "cv_thickness": 0.000295,
+      "cyc_per_byte": 9.1364,
+      "median_cyc": 76641366.0,
+      "n_trials": 160,
+      "phase58_geometry": {
+        "D_eff": 2.300272,
+        "boundary_thickness_nn_mean": 2.158381,
+        "mean_radius": 3.296798,
+        "n_windows": 20,
+        "spectral_entropy": 1.240835
+      },
+      "rel_iqr_thickness": 0.000414,
+      "restore_fails": 0,
+      "std_cyc_trimmed": 22590.48,
+      "tape_bytes": 8388608,
+      "working_set_bytes": 16777216
+    }
+  ],
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "d8a6d086d540d7adccc556412a9179e7460c156a16c9bbfff269dfa7786f23a3",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "eh09b_phenom_cross_cache.mechanism.json",
+      "mechanism_id": "cat_cas_eh09b_phenom_cross_cache",
+      "mechanism_receipt_hash": "36cd20b612f1a8b15e7352f4278f4678b30ed207128b0d9abf29203391739ff9",
+      "numerical_tests_passed": 2,
+      "numerical_tests_run": 2,
+      "producer": "formalgen_evidence",
+      "record_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548"
+    },
+    "operation": "eh09b_phenom_cross_cache_probe",
+    "parent_receipt_hash": "36cd20b612f1a8b15e7352f4278f4678b30ed207128b0d9abf29203391739ff9",
+    "post_sha256": "f3d8d0a0e1efcd8b93b28191b6cb91b8f43c38214ebd045f03229e2779ba14a7",
+    "pre_sha256": "23035f59ecb642c2899701d994a822dff2d430922fa0ad26256fc34252577548",
+    "pure_catalytic": false,
+    "receipt_hash": "7e71b613c4521f0f38ce95862d5d1502fc518cbb70a8db8ca70274a6bfaa9fac",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "Live Phenom II X6 1090T Cross-Cache Silicon Verification (Exact Phase 5.8R Geometry, P0 Locked)",
+  "total_restoration_failures": 0,
+  "verdict": "SHARPENED_BOUNDARY"
 }

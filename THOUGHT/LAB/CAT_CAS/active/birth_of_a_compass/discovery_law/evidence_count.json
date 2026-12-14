@@ -19,11 +19,11 @@
   },
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "4785acbb93f38b384f4cfdc92332fb6d649815c3a9d365b62b0ba35d32cab415",
+    "lean_lock_sha256": "1e29f19013179bc23d98b4fee68e2ec278f0886ef03194421f1c66869f91e7db",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "discovery_count.mechanism.json",
     "mechanism_id": "discovery_count",
-    "mechanism_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+    "mechanism_receipt_hash": "617a35d7efd4a7117b86f4459d91d786c1628033894571c93fa0c435d2606ebc",
     "numerical_results": [
       {
         "actual": 0.0,
@@ -137,7 +137,7 @@
       }
     ],
     "record_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202",
-    "upstream_receipt_hash": "aaef3b51f93a4a6f61843d714d41e4ddddbe34de60b2836ad7bc7ca9e483f1b2"
+    "upstream_receipt_hash": "3ee6d10746b568adc945244e328e452a258f5db673a3b9684587f96bbc99b495"
   },
   "metrics": {
     "direct_comparisons": 444420,
@@ -156,22 +156,22 @@
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "4785acbb93f38b384f4cfdc92332fb6d649815c3a9d365b62b0ba35d32cab415",
+      "lean_lock_sha256": "1e29f19013179bc23d98b4fee68e2ec278f0886ef03194421f1c66869f91e7db",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "discovery_count.mechanism.json",
       "mechanism_id": "discovery_count",
-      "mechanism_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+      "mechanism_receipt_hash": "617a35d7efd4a7117b86f4459d91d786c1628033894571c93fa0c435d2606ebc",
       "numerical_tests_passed": 11,
       "numerical_tests_run": 11,
       "producer": "formalgen_evidence",
       "record_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202"
     },
     "operation": "evidence_discovery_count",
-    "parent_receipt_hash": "7d01e5201481b6af35fee07ab3ae7ebdaad0c3a71c1b0492ec6aef4f344c1440",
+    "parent_receipt_hash": "617a35d7efd4a7117b86f4459d91d786c1628033894571c93fa0c435d2606ebc",
     "post_sha256": "404dbe6311f1a3cfdce6ccb27daa56580ffcffa5ef69129a4ffa9e7a0179783f",
     "pre_sha256": "ece889d67db6dfcc3d40a5859943fd0aef77f29ea39813db52a0f8d7f5a34202",
     "pure_catalytic": false,
-    "receipt_hash": "a8302243b5253e7c364aeaebc84194e5709e6d05b5de9059db16ea4f65eef69f",
+    "receipt_hash": "2d56458e5e26fae6ebd44cd3402da4b56b6795910b9dca7ecb93c73ee5361acd",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

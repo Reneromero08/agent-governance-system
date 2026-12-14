@@ -258,10 +258,16 @@ def _register(
     pipeline: FormalGenPipeline,
     mech: MechanismRecord,
     parent_receipt_hash: Optional[str],
+    *,
+    require_equations: bool = False,
 ) -> Dict[str, Any]:
     """Register one mechanism, converting any pipeline error into a report row."""
     try:
-        record = pipeline.register_mechanism(mech, parent_receipt_hash=parent_receipt_hash)
+        record = pipeline.register_mechanism(
+            mech,
+            parent_receipt_hash=parent_receipt_hash,
+            require_equations=require_equations,
+        )
     except (KeyError, ValueError) as exc:
         return {
             "mechanism_id": mech.mechanism_id,
@@ -347,7 +353,7 @@ def _verify_graph(
     only_gap = Counter()
     scopes = Counter()
     for path in paths:
-        result = pipeline.certify_chain(path["mechanisms"])
+        result = pipeline.certify_chain(path["mechanisms"], require_equations=False)
         chain_id = result["chain_id"]
         digest = result.get("bound_certificate_sha256")
         reason = result["reason"]
@@ -704,7 +710,11 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     failures: List[str] = []
 
-    index_bytes_reader = (lambda p: read(p).encode("utf-8")) if files is not None else None
+    index_bytes_reader = (
+        (lambda p: read(p).encode("utf-8") if p in files else p.read_bytes())
+        if files is not None
+        else None
+    )
     remaining = [rel for rel in records if files is None or root / rel in files]
     with use_index_reader(index_bytes_reader):
         staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
@@ -955,7 +965,7 @@ def run_chain(targets: Sequence[str], require_equations: bool = False) -> Tuple[
     pipeline = FormalGenPipeline()
     rows = [_register(pipeline, m, None) for m in mechanisms]
     failures = _failure_rows(rows)
-    result = pipeline.certify_chain([m.mechanism_id for m in mechanisms])
+    result = pipeline.certify_chain([m.mechanism_id for m in mechanisms], require_equations=require_equations)
     if not result["certified"]:
         failures.append(result["reason"])
     elif require_equations and not result["equation_witness_verified"]:
@@ -1144,7 +1154,7 @@ def _print_graph(payload: Dict[str, Any]) -> None:
         f"compositional={bench['compositional_pruning_fraction']:.4f} "
         f"retention(kg)={bench['kg_retention_fraction']:.4f} "
         f"retention(typed)={bench['typed_retention_fraction']:.4f} "
-        f"linear_witness_fraction={bench['linear_witness_fraction']:.4f}"
+        f"exact_rational={bench['exact_rational_edge_count']}"
     )
     controls = bench.get("reference_controls")
     if controls:

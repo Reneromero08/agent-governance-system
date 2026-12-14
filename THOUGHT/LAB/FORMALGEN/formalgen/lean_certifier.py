@@ -218,6 +218,16 @@ def extract_locked_skeleton(lean_source: str) -> Tuple[str, str]:
     return norm, digest
 
 
+def equation_lock_sha256(point_lean: str) -> str:
+    """Canonical SHA-256 of the executable Lean 4.35 equation proof (comments excluded)."""
+    lines = [
+        ln.rstrip()
+        for ln in point_lean.splitlines()
+        if ln.strip() and not ln.lstrip().startswith("--")
+    ]
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
 def verify_repair_preserves_lock(original_lean: str, repaired_lean: str) -> Tuple[bool, str]:
     """Fail closed if a proof-repair candidate touched ANY definition, assumption, or theorem statement."""
     _, orig_hash = extract_locked_skeleton(original_lean)

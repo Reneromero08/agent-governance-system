@@ -1,199 +1,199 @@
 {
-  "experiment": "EH-14",
-  "title": "L=256 Critical CFT Continuum Limit (Calabrese-Cardy AdS2 Geodesics & Bisognano-Wichmann Lorentz Boost)",
-  "verdict": "HARDENED_IN_LAB",
   "critical_cft_continuum": {
-    "fit_inputs": {
-      "chord_log_4": 1.3858927336,
-      "entropy_4": 1.1866912681,
-      "chord_log_8": 2.0778346443,
-      "entropy_8": 1.4184144465,
-      "chord_log_12": 2.4812896764,
-      "entropy_12": 1.5530532532,
-      "chord_log_16": 2.7661549208,
-      "entropy_16": 1.6480603957,
-      "chord_log_24": 3.1635543668,
-      "entropy_24": 1.7805635521,
-      "chord_log_32": 3.4399003797,
-      "entropy_32": 1.8726916204,
-      "chord_log_48": 3.8126873128,
-      "entropy_48": 1.9969629682,
-      "chord_log_64": 4.0538739684,
-      "entropy_64": 2.0773616364,
-      "chord_log_96": 4.3212739667,
-      "entropy_96": 2.1664970498,
-      "chord_log_128": 4.4004475586,
-      "entropy_128": 2.1928886779,
-      "boost_1": 0.9382079636,
-      "hopping_1": 2.9561936028,
-      "boost_2": 1.7524675047,
-      "hopping_2": 5.5567520196,
-      "boost_3": 2.4422881437,
-      "hopping_3": 7.8167009905,
-      "boost_4": 3.0072543585,
-      "hopping_4": 9.7339144594,
-      "boost_5": 3.4470258345,
-      "hopping_5": 11.2908085498,
-      "boost_6": 3.7613376699,
-      "hopping_6": 12.4541917985,
-      "boost_7": 3.950000535,
-      "hopping_7": 13.1798477358,
-      "boost_8": 4.0129007863,
-      "hopping_8": 13.4273077804,
-      "boost_9": 3.950000535,
-      "hopping_9": 13.1798477358,
-      "boost_10": 3.7613376699,
-      "hopping_10": 12.4541917985,
-      "boost_11": 3.4470258345,
-      "hopping_11": 11.2908085498,
-      "boost_12": 3.0072543585,
-      "hopping_12": 9.7339144594,
-      "boost_13": 2.4422881437,
-      "hopping_13": 7.8167009905,
-      "boost_14": 1.7524675047,
-      "hopping_14": 5.5567520196,
-      "boost_15": 0.9382079636,
-      "hopping_15": 2.9561936028
-    },
-    "n_sites_L": 256,
-    "hilbert_dim_log10": 77.06,
     "S_global_bits": 0.0,
+    "bisognano_wichmann_boost_R2": 0.99786,
+    "bisognano_wichmann_commutator_norm": 2.8387489917272437e-15,
+    "bisognano_wichmann_hopping_R2": 0.99786,
+    "bisognano_wichmann_interval_l_comm": 32,
+    "bisognano_wichmann_mp60_interval_l": 16,
+    "bisognano_wichmann_scale_ratio": 3.28713,
+    "bisognano_wichmann_spectrum_R2": 0.99998,
+    "calabrese_cardy_ads2_R2": 0.99999933,
     "calabrese_cardy_central_charge_c": 1.000931,
     "calabrese_cardy_exact_c": 1.0,
-    "calabrese_cardy_ads2_R2": 0.99999933,
-    "bisognano_wichmann_interval_l_comm": 32,
-    "bisognano_wichmann_commutator_norm": 2.8387489917272437e-15,
-    "bisognano_wichmann_mp60_interval_l": 16,
-    "bisognano_wichmann_hopping_R2": 0.99786,
-    "bisognano_wichmann_spectrum_R2": 0.99998,
-    "bisognano_wichmann_boost_R2": 0.99786,
-    "bisognano_wichmann_scale_ratio": 3.28713,
     "entropy_scaling_rows": [
       {
-        "subregion_l": 4,
+        "S_exact_nats": 1.186691,
         "ads2_chord_log": 1.385893,
-        "S_exact_nats": 1.186691
+        "subregion_l": 4
       },
       {
-        "subregion_l": 8,
+        "S_exact_nats": 1.418414,
         "ads2_chord_log": 2.077835,
-        "S_exact_nats": 1.418414
+        "subregion_l": 8
       },
       {
-        "subregion_l": 12,
+        "S_exact_nats": 1.553053,
         "ads2_chord_log": 2.48129,
-        "S_exact_nats": 1.553053
+        "subregion_l": 12
       },
       {
-        "subregion_l": 16,
+        "S_exact_nats": 1.64806,
         "ads2_chord_log": 2.766155,
-        "S_exact_nats": 1.64806
+        "subregion_l": 16
       },
       {
-        "subregion_l": 24,
+        "S_exact_nats": 1.780564,
         "ads2_chord_log": 3.163554,
-        "S_exact_nats": 1.780564
+        "subregion_l": 24
       },
       {
-        "subregion_l": 32,
+        "S_exact_nats": 1.872692,
         "ads2_chord_log": 3.4399,
-        "S_exact_nats": 1.872692
+        "subregion_l": 32
       },
       {
-        "subregion_l": 48,
+        "S_exact_nats": 1.996963,
         "ads2_chord_log": 3.812687,
-        "S_exact_nats": 1.996963
+        "subregion_l": 48
       },
       {
-        "subregion_l": 64,
+        "S_exact_nats": 2.077362,
         "ads2_chord_log": 4.053874,
-        "S_exact_nats": 2.077362
+        "subregion_l": 64
       },
       {
-        "subregion_l": 96,
+        "S_exact_nats": 2.166497,
         "ads2_chord_log": 4.321274,
-        "S_exact_nats": 2.166497
+        "subregion_l": 96
       },
       {
-        "subregion_l": 128,
+        "S_exact_nats": 2.192889,
         "ads2_chord_log": 4.400448,
-        "S_exact_nats": 2.192889
+        "subregion_l": 128
       }
-    ]
+    ],
+    "fit_inputs": {
+      "boost_1": 0.9382079636,
+      "boost_10": 3.7613376699,
+      "boost_11": 3.4470258345,
+      "boost_12": 3.0072543585,
+      "boost_13": 2.4422881437,
+      "boost_14": 1.7524675047,
+      "boost_15": 0.9382079636,
+      "boost_2": 1.7524675047,
+      "boost_3": 2.4422881437,
+      "boost_4": 3.0072543585,
+      "boost_5": 3.4470258345,
+      "boost_6": 3.7613376699,
+      "boost_7": 3.950000535,
+      "boost_8": 4.0129007863,
+      "boost_9": 3.950000535,
+      "chord_log_12": 2.4812896764,
+      "chord_log_128": 4.4004475586,
+      "chord_log_16": 2.7661549208,
+      "chord_log_24": 3.1635543668,
+      "chord_log_32": 3.4399003797,
+      "chord_log_4": 1.3858927336,
+      "chord_log_48": 3.8126873128,
+      "chord_log_64": 4.0538739684,
+      "chord_log_8": 2.0778346443,
+      "chord_log_96": 4.3212739667,
+      "entropy_12": 1.5530532532,
+      "entropy_128": 2.1928886779,
+      "entropy_16": 1.6480603957,
+      "entropy_24": 1.7805635521,
+      "entropy_32": 1.8726916204,
+      "entropy_4": 1.1866912681,
+      "entropy_48": 1.9969629682,
+      "entropy_64": 2.0773616364,
+      "entropy_8": 1.4184144465,
+      "entropy_96": 2.1664970498,
+      "hopping_1": 2.9561936028,
+      "hopping_10": 12.4541917985,
+      "hopping_11": 11.2908085498,
+      "hopping_12": 9.7339144594,
+      "hopping_13": 7.8167009905,
+      "hopping_14": 5.5567520196,
+      "hopping_15": 2.9561936028,
+      "hopping_2": 5.5567520196,
+      "hopping_3": 7.8167009905,
+      "hopping_4": 9.7339144594,
+      "hopping_5": 11.2908085498,
+      "hopping_6": 12.4541917985,
+      "hopping_7": 13.1798477358,
+      "hopping_8": 13.4273077804,
+      "hopping_9": 13.1798477358
+    },
+    "hilbert_dim_log10": 77.06,
+    "n_sites_L": 256
   },
-  "honest_scope_ceiling": "Numerical fits on one 256-site free-fermion chain. The fitted central charge is within 1% of 1. The 16-site hopping and low-energy spectrum fits exceed R^2 = 0.995. These observations do not establish a continuum theorem.",
+  "experiment": "EH-14",
   "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
-    "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
     "accepted": true,
-    "record_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
+    "lean_lock_sha256": "1c7fbb98070a3515a75c1128548d6d1e2267aad66404a500097a1dac9127146e",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "86c88657beaf2904f06388dbe2ca9f283dcf3d747fac3c0b0e92023f126b9497",
-    "mechanism_receipt_hash": "16402360dc1e5c96b983c23ad3e0f1759383a2961cc1f5c7ffeff0120f2bb1d5",
-    "upstream_receipt_hash": "699f120721e0126f506b69075a6ef6d5da821401d96142a56033a5744621500a",
+    "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+    "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
+    "mechanism_receipt_hash": "4604686b3ffc489b4d51df1069e94faf9ee224f3bcfecfde4c655dd01f726c4c",
     "numerical_results": [
       {
-        "test_id": "eh14_calabrese_cardy_central_charge",
+        "actual": 1.000931,
         "description": "Extracted L=256 Calabrese-Cardy central charge matches c=1.0 within 1%",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 0.01,
-        "actual": 1.000931,
         "relative_error": 0.0009310000000000151,
-        "passed": true,
-        "error": null
+        "test_id": "eh14_calabrese_cardy_central_charge"
       },
       {
-        "test_id": "eh14_calabrese_cardy_r2",
+        "actual": 0.99999933,
         "description": "Calabrese-Cardy AdS_2 geodesic chord fit achieves R^2 > 0.9999",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 0.0001,
-        "actual": 0.99999933,
         "relative_error": 6.700000000359196e-07,
-        "passed": true,
-        "error": null
+        "test_id": "eh14_calabrese_cardy_r2"
       },
       {
-        "test_id": "eh14_bw_commutator_norm",
+        "actual": 2.8387489917272437e-15,
         "description": "Bisognano-Wichmann boost operator commutes with C_A to < 1e-12",
+        "error": null,
+        "passed": true,
         "predicted": 0.0,
         "rel_tol": 1e-12,
-        "actual": 2.8387489917272437e-15,
         "relative_error": 2.8387489917272437e-15,
-        "passed": true,
-        "error": null
+        "test_id": "eh14_bw_commutator_norm"
       },
       {
-        "test_id": "eh14_bw_hopping_r2",
+        "actual": 0.99786,
         "description": "60-digit modular Hamiltonian hopping matches relativistic Lorentz boost envelope (R^2 > 0.995)",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 0.005,
-        "actual": 0.99786,
         "relative_error": 0.0021400000000000308,
-        "passed": true,
-        "error": null
+        "test_id": "eh14_bw_hopping_r2"
       }
-    ]
+    ],
+    "record_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
+    "upstream_receipt_hash": "b33f31b8487e3839f5e057ad22f37420665f6387c4694bddb9babb6d19e531b1"
   },
+  "honest_scope_ceiling": "Numerical fits on one 256-site free-fermion chain. The fitted central charge is within 1% of 1. The 16-site hopping and low-energy spectrum fits exceed R^2 = 0.995. These observations do not establish a continuum theorem.",
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh14_critical_cft_and_lorentz_boost",
-    "pre_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
-    "post_sha256": "1df91fb2211401ecc865088827b4d435f70e1ff89f0bcbd7b10f1ec80d25d9e4",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "16402360dc1e5c96b983c23ad3e0f1759383a2961cc1f5c7ffeff0120f2bb1d5",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
-      "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
-      "record_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
-      "mechanism_receipt_hash": "16402360dc1e5c96b983c23ad3e0f1759383a2961cc1f5c7ffeff0120f2bb1d5",
+      "lean_lock_sha256": "1c7fbb98070a3515a75c1128548d6d1e2267aad66404a500097a1dac9127146e",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "86c88657beaf2904f06388dbe2ca9f283dcf3d747fac3c0b0e92023f126b9497",
+      "mechanism_file": "eh14_critical_cft_and_lorentz_boost.mechanism.json",
+      "mechanism_id": "cat_cas_eh14_critical_cft_lorentz",
+      "mechanism_receipt_hash": "4604686b3ffc489b4d51df1069e94faf9ee224f3bcfecfde4c655dd01f726c4c",
+      "numerical_tests_passed": 4,
       "numerical_tests_run": 4,
-      "numerical_tests_passed": 4
+      "producer": "formalgen_evidence",
+      "record_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c"
     },
-    "receipt_hash": "ffa8da17139ffe1990b568c6b4365d480af24cbbd72173b4959ce9f775a636fe"
-  }
+    "operation": "eh14_critical_cft_and_lorentz_boost",
+    "parent_receipt_hash": "4604686b3ffc489b4d51df1069e94faf9ee224f3bcfecfde4c655dd01f726c4c",
+    "post_sha256": "1df91fb2211401ecc865088827b4d435f70e1ff89f0bcbd7b10f1ec80d25d9e4",
+    "pre_sha256": "1f60f6cac20f07f18392a30e0e945d9562cb383fa0e27f74e4a582340b8d570c",
+    "pure_catalytic": false,
+    "receipt_hash": "5bacd6eb1f83f1a1c06b14267781f728a6b6993e6a03d68b1c6dc8999eaad890",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "L=256 Critical CFT Continuum Limit (Calabrese-Cardy AdS2 Geodesics & Bisognano-Wichmann Lorentz Boost)",
+  "verdict": "HARDENED_IN_LAB"
 }

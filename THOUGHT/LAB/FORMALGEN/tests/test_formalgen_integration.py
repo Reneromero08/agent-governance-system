@@ -56,7 +56,8 @@ def test_compositional_graph_prunes_traps_and_certifies_savant_chains():
     assert bench["total_directed_object_pairs"] > 500
     assert bench["kg_edge_count"] > bench["typed_edge_count"] >= bench["compositional_edge_count"] > 0
     assert bench["compositional_pruning_fraction"] > 0.5
-    assert bench["compositional_precision"] == 1.0
+    assert "compositional_precision" not in bench
+    assert bench["exact_rational_edge_count"] == bench["compositional_edge_count"] > 0
 
     # Every declared Savant cross-lab bridge pair must appear as a compositional edge
     comp_pairs = {

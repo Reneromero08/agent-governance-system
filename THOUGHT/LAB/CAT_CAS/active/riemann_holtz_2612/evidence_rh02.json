@@ -1,163 +1,163 @@
 {
   "experiment": "RH-02",
-  "source_arxiv": "arXiv:2612.03144v1",
-  "title": "Holtz Lemma 2.1 Fourth-Power Mellin Quadrature & Pole Preservation",
-  "verdict": "HARDENED_IN_LAB",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "65172acb341a4a23135abad241b1ec64e09f95c2a444b23bdc7798d6380bd602",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
+    "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
+    "mechanism_receipt_hash": "de6e85f1935417c610128c6f5abab1190ce3aa5e59770c2bccda6a11304df7ff",
+    "numerical_results": [
+      {
+        "actual": 1.000023089,
+        "description": "Fourth-power quadrature preserves synthetic beta=0.75 Mellin pole with ratio 1.0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0001,
+        "relative_error": 2.3088999999920645e-05,
+        "test_id": "rh02_offline_pole_preservation_ratio"
+      },
+      {
+        "actual": 1.155e-05,
+        "description": "Difference Q_pole(s) - M_pole(s) converges to finite holomorphic constant 4*gamma_Euler",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.001,
+        "relative_error": 1.155e-05,
+        "test_id": "rh02_holomorphic_diff_4gamma"
+      },
+      {
+        "actual": 0.0001323989,
+        "description": "Quadrature unit-interval error at sigma=0.75 decays sharply from j=2 to j=16 (< 0.1)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.0001323989,
+        "test_id": "rh02_sigma075_tail_decay"
+      }
+    ],
+    "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
+    "upstream_receipt_hash": "c3ded9f6efd4d6572611b0e71b3cfef1d591fda60acd6f975c64eaa6f6946071"
+  },
+  "honest_scope_ceiling": "Verifies Holtz Lemma 2.1 quadrature tail decay for Re(s) > 1/2 on exact weighted inert-prime sums up to y = 18^4 = 104,976 and exact off-line pole preservation (ratio -> 1.00000, holomorphic difference -> 4*gamma_Euler). Depends on upstream RH-01 for the one-sided bound.",
   "lemma_21_quadrature": {
-    "deterministic_note": "Deterministic prime-sum Mellin quadrature and exact mpmath zeta residue (std=0.0, no empirical variance).",
     "T_max": 18,
-    "y_max_T4": 104976,
+    "deterministic_note": "Deterministic prime-sum Mellin quadrature and exact mpmath zeta residue (std=0.0, no empirical variance).",
+    "holomorphic_diff_vs_4gamma_err": 1.155e-05,
+    "pole_preservation_rows": [
+      {
+        "M_pole_exact": 100.0,
+        "Q_pole_fourth_power": 102.320482,
+        "holomorphic_diff_Q_minus_M": 2.320482099,
+        "pole_preservation_ratio": 1.023204821,
+        "s_minus_beta": 0.01
+      },
+      {
+        "M_pole_exact": 1000.0,
+        "Q_pole_fourth_power": 1002.310027,
+        "holomorphic_diff_Q_minus_M": 2.310027403,
+        "pole_preservation_ratio": 1.002310027,
+        "s_minus_beta": 0.001
+      },
+      {
+        "M_pole_exact": 10000.0,
+        "Q_pole_fourth_power": 10002.308979,
+        "holomorphic_diff_Q_minus_M": 2.308979163,
+        "pole_preservation_ratio": 1.000230898,
+        "s_minus_beta": 0.0001
+      },
+      {
+        "M_pole_exact": 100000.0,
+        "Q_pole_fourth_power": 100002.308874,
+        "holomorphic_diff_Q_minus_M": 2.30887421,
+        "pole_preservation_ratio": 1.000023089,
+        "s_minus_beta": 1e-05
+      }
+    ],
     "sigma_quadrature_rows": [
       {
-        "sigma": 0.65,
-        "theoretical_dyadic_exponent_2_minus_4sigma": -0.6,
-        "total_integral_M_T": 11.002671,
-        "max_unit_quadrature_err": 0.7222282,
         "j16_over_j2_err_ratio": 0.0003200155,
+        "max_unit_quadrature_err": 0.7222282,
         "sample_unit_errs": {
+          "j_16": 0.0002311242,
           "j_2": 0.7222282,
           "j_4": 0.08098595,
-          "j_8": 0.01079498,
-          "j_16": 0.0002311242
-        }
+          "j_8": 0.01079498
+        },
+        "sigma": 0.65,
+        "theoretical_dyadic_exponent_2_minus_4sigma": -0.6,
+        "total_integral_M_T": 11.002671
       },
       {
-        "sigma": 0.75,
-        "theoretical_dyadic_exponent_2_minus_4sigma": -1.0,
-        "total_integral_M_T": 9.070981,
-        "max_unit_quadrature_err": 0.6355323,
         "j16_over_j2_err_ratio": 0.0001323989,
+        "max_unit_quadrature_err": 0.6355323,
         "sample_unit_errs": {
+          "j_16": 7.671132e-05,
           "j_2": 0.5793956,
           "j_4": 0.04737492,
-          "j_8": 0.004351719,
-          "j_16": 7.671132e-05
-        }
+          "j_8": 0.004351719
+        },
+        "sigma": 0.75,
+        "theoretical_dyadic_exponent_2_minus_4sigma": -1.0,
+        "total_integral_M_T": 9.070981
       },
       {
-        "sigma": 0.9,
-        "theoretical_dyadic_exponent_2_minus_4sigma": -1.6,
-        "total_integral_M_T": 7.173986,
-        "max_unit_quadrature_err": 1.408158,
         "j16_over_j2_err_ratio": 3.540756e-05,
+        "max_unit_quadrature_err": 1.408158,
         "sample_unit_errs": {
+          "j_16": 1.460832e-05,
           "j_2": 0.4125762,
           "j_4": 0.02096533,
-          "j_8": 0.001088991,
-          "j_16": 1.460832e-05
-        }
+          "j_8": 0.001088991
+        },
+        "sigma": 0.9,
+        "theoretical_dyadic_exponent_2_minus_4sigma": -1.6,
+        "total_integral_M_T": 7.173986
       },
       {
-        "sigma": 1.15,
-        "theoretical_dyadic_exponent_2_minus_4sigma": -2.6,
-        "total_integral_M_T": 5.239658,
-        "max_unit_quadrature_err": 2.459779,
         "j16_over_j2_err_ratio": 3.970619e-06,
+        "max_unit_quadrature_err": 2.459779,
         "sample_unit_errs": {
+          "j_16": 9.115016e-07,
           "j_2": 0.2295616,
           "j_4": 0.005268232,
-          "j_8": 9.943114e-05,
-          "j_16": 9.115016e-07
-        }
+          "j_8": 9.943114e-05
+        },
+        "sigma": 1.15,
+        "theoretical_dyadic_exponent_2_minus_4sigma": -2.6,
+        "total_integral_M_T": 5.239658
       }
     ],
     "synthetic_pole_beta": 0.75,
-    "pole_preservation_rows": [
-      {
-        "s_minus_beta": 0.01,
-        "M_pole_exact": 100.0,
-        "Q_pole_fourth_power": 102.320482,
-        "pole_preservation_ratio": 1.023204821,
-        "holomorphic_diff_Q_minus_M": 2.320482099
-      },
-      {
-        "s_minus_beta": 0.001,
-        "M_pole_exact": 1000.0,
-        "Q_pole_fourth_power": 1002.310027,
-        "pole_preservation_ratio": 1.002310027,
-        "holomorphic_diff_Q_minus_M": 2.310027403
-      },
-      {
-        "s_minus_beta": 0.0001,
-        "M_pole_exact": 10000.0,
-        "Q_pole_fourth_power": 10002.308979,
-        "pole_preservation_ratio": 1.000230898,
-        "holomorphic_diff_Q_minus_M": 2.308979163
-      },
-      {
-        "s_minus_beta": 1e-05,
-        "M_pole_exact": 100000.0,
-        "Q_pole_fourth_power": 100002.308874,
-        "pole_preservation_ratio": 1.000023089,
-        "holomorphic_diff_Q_minus_M": 2.30887421
-      }
-    ],
     "tightest_pole_ratio": 1.000023089,
-    "holomorphic_diff_vs_4gamma_err": 1.155e-05
-  },
-  "honest_scope_ceiling": "Verifies Holtz Lemma 2.1 quadrature tail decay for Re(s) > 1/2 on exact weighted inert-prime sums up to y = 18^4 = 104,976 and exact off-line pole preservation (ratio -> 1.00000, holomorphic difference -> 4*gamma_Euler). Depends on upstream RH-01 for the one-sided bound.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
-    "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
-    "accepted": true,
-    "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "7f50276fcf3e376b13643825a08d1a2a50266183f0a48e9f223382fff6ea9b81",
-    "mechanism_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
-    "upstream_receipt_hash": "1c37ab95b666368f974335aec6b2fd6dd3829603d36f693a069d6d00a37f95f9",
-    "numerical_results": [
-      {
-        "test_id": "rh02_offline_pole_preservation_ratio",
-        "description": "Fourth-power quadrature preserves synthetic beta=0.75 Mellin pole with ratio 1.0",
-        "predicted": 1.0,
-        "rel_tol": 0.0001,
-        "actual": 1.000023089,
-        "relative_error": 2.3088999999920645e-05,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh02_holomorphic_diff_4gamma",
-        "description": "Difference Q_pole(s) - M_pole(s) converges to finite holomorphic constant 4*gamma_Euler",
-        "predicted": 0.0,
-        "rel_tol": 0.001,
-        "actual": 1.155e-05,
-        "relative_error": 1.155e-05,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh02_sigma075_tail_decay",
-        "description": "Quadrature unit-interval error at sigma=0.75 decays sharply from j=2 to j=16 (< 0.1)",
-        "predicted": 0.0,
-        "rel_tol": 0.1,
-        "actual": 0.0001323989,
-        "relative_error": 0.0001323989,
-        "passed": true,
-        "error": null
-      }
-    ]
+    "y_max_T4": 104976
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "rh02_fourth_power_mellin_quadrature",
-    "pre_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
-    "post_sha256": "bc019c3d8165585da2eabf587c8dae0563cd79414b1292df93d931a05294cdc4",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
-      "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
-      "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
-      "mechanism_receipt_hash": "ef5aca2761e808db77b8f09aa092e4a525d20a7415f7d27b80ecc4d24ba3b0a3",
+      "lean_lock_sha256": "65172acb341a4a23135abad241b1ec64e09f95c2a444b23bdc7798d6380bd602",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "7f50276fcf3e376b13643825a08d1a2a50266183f0a48e9f223382fff6ea9b81",
+      "mechanism_file": "rh02_fourth_power_mellin_quadrature.mechanism.json",
+      "mechanism_id": "cat_cas_rh02_fourth_power_mellin_quadrature",
+      "mechanism_receipt_hash": "de6e85f1935417c610128c6f5abab1190ce3aa5e59770c2bccda6a11304df7ff",
+      "numerical_tests_passed": 3,
       "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "producer": "formalgen_evidence",
+      "record_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1"
     },
-    "receipt_hash": "bc972e2f61fa7e12226f2666b3a14dbe00a40bc8af48f346af3b9b3c3e4cc68a"
-  }
+    "operation": "rh02_fourth_power_mellin_quadrature",
+    "parent_receipt_hash": "de6e85f1935417c610128c6f5abab1190ce3aa5e59770c2bccda6a11304df7ff",
+    "post_sha256": "bc019c3d8165585da2eabf587c8dae0563cd79414b1292df93d931a05294cdc4",
+    "pre_sha256": "a7e4fef0c6d25004af91b44ceb2319a85638f617d98195deb80f08cbd16dc2f1",
+    "pure_catalytic": false,
+    "receipt_hash": "dfc87affc68c453f560a342d5bc8e269d17f7fe745cc76c32ab1db11c90c6a91",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "source_arxiv": "arXiv:2612.03144v1",
+  "title": "Holtz Lemma 2.1 Fourth-Power Mellin Quadrature & Pole Preservation",
+  "verdict": "HARDENED_IN_LAB"
 }

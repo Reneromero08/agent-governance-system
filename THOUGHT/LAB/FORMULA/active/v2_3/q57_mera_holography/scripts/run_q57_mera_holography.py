@@ -52,7 +52,7 @@ RESULTS_DIR = Q57_DIR / "results"
 
 # Verified upstream v2_3 receipt hash (Q25 q25_sigma/VERDICT.md)
 UPSTREAM_Q25_RECEIPT_HASH = (
-    "662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13"
+    "6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a"
 )
 
 # Pinned deterministic PRNG seeds (documented in VERDICT.md Provenance)

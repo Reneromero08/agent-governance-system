@@ -1,134 +1,134 @@
 {
-  "experiment": "GROK-FORMALGEN-SCREEN",
-  "title": "FormalGen Typed Compositional Audit of the #8-vs-#12 Boundary Catalysis Debate",
-  "verdict": "HARDENED_IN_LAB",
   "deterministic_evaluation_note": "Exact deterministic evaluation of typed SI/domain object interfaces and cryptographic SHA-256 receipt checks (no empirical variance; std = 0.0 across all checks).",
-  "verified_lab_receipts": {
-    "EH-01": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "6576de90a8782306"
-    },
-    "EH-02": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "737509c73df01567"
-    },
-    "EH-03": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "eeed45eeff999afc"
-    },
-    "EH-04": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "b9e4c1a505e201b6"
-    },
-    "EH-05": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "bb0f6f0c871287f9"
-    },
-    "EH-06": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "4a61bb9d4a0c83a9"
-    },
-    "EH-07": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash_prefix": "50e86301d023251d"
-    }
+  "experiment": "GROK-FORMALGEN-SCREEN",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "6c0aa9f7702c9b7e710cf500a3339c25d687b8bd77eb07570fafdf89f553f231",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
+    "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
+    "mechanism_receipt_hash": "d851393feb18ef4b674806a75292e1a33561e47a05822c0fc1ff00d4cc797f7b",
+    "numerical_results": [
+      {
+        "actual": 6.0,
+        "description": "All 3 valid quantum-catalytic/observer/thermo edges pass 2/2 typed matching (sum=6)",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "grok_screen_accepted_typed_edges"
+      },
+      {
+        "actual": 1.0,
+        "description": "FormalGen prunes untyped bits->m^2 AdS/CFT gravitational metric leap (1 false edge)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "grok_screen_pruned_ads_metric_edges"
+      }
+    ],
+    "record_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
+    "upstream_receipt_hash": "f6138874556395bf64f6f6adc6ae12dc14b8596d202986b54e445fc6afed0bba"
   },
   "formalgen_edge_screens": {
     "edge1_quantum_vs_classical_tm_only": {
-      "grok_claim": "Catalysis applies only to classical space-bounded TMs",
-      "lab_verdict": "REFUTED_IN_LAB",
-      "formalgen_accepted": true,
-      "typed_matches": 2,
       "anchors": [
         "EH-01 (61.77x quantum unitary suppression)",
         "EH-03 (N19/QCSPACE)",
         "EH-04 (S(A|B) = -4.0 < 0)"
-      ]
+      ],
+      "formalgen_accepted": true,
+      "grok_claim": "Catalysis applies only to classical space-bounded TMs",
+      "lab_verdict": "REFUTED_IN_LAB",
+      "typed_matches": 2
     },
     "edge2_observers_and_decoherence_inside_unitarity": {
-      "grok_claim": "Observers and decoherence break reversible catalytic dynamics",
-      "lab_verdict": "REFUTED_IN_LAB",
-      "formalgen_accepted": true,
-      "typed_matches": 2,
       "anchors": [
         "EH-06 (f_ctrl bath-tracking arrow, S_global=0)",
         "EH-07 (Page-Wootters H_FK|Psi>>=0 clock)"
-      ]
+      ],
+      "formalgen_accepted": true,
+      "grok_claim": "Observers and decoherence break reversible catalytic dynamics",
+      "lab_verdict": "REFUTED_IN_LAB",
+      "typed_matches": 2
     },
     "edge3_unitary_copy_and_topological_vs_landauer_erasure": {
-      "grok_claim": "Unitary copy avoids Landauer; global invariants cheaper than Harlow-Hayden microstates",
-      "lab_verdict": "CONFIRMED_SPLIT",
-      "formalgen_accepted": true,
-      "typed_matches": 2,
       "anchors": [
         "EH-02 (O(L) pi_1 winding = 1.000 vs 6641 residue shots)",
         "EH-05 (0.0 J catalytic vs k_B T ln 2 erasure)"
-      ]
+      ],
+      "formalgen_accepted": true,
+      "grok_claim": "Unitary copy avoids Landauer; global invariants cheaper than Harlow-Hayden microstates",
+      "lab_verdict": "CONFIRMED_SPLIT",
+      "typed_matches": 2
     },
     "edge4_ads_cft_gravitational_metric_emergence": {
+      "formalgen_accepted": false,
       "grok_claim": "Complexity catalysis alone does not prove AdS/CFT gravitational spacetime emergence",
       "lab_verdict": "HONESTLY_PRUNED_BY_FORMALGEN",
-      "formalgen_accepted": false,
-      "typed_matches": 0,
       "label_only_false_edges_pruned": 1,
+      "reason": "Dimensionless boundary bits (SI length=0, bits) fail strict SI typing against gravitational RT area / Lorentzian metric (SI length=2, m2).",
+      "typed_matches": 0,
       "unfilled_required": [
         "rt_extremal_area_m2"
-      ],
-      "reason": "Dimensionless boundary bits (SI length=0, bits) fail strict SI typing against gravitational RT area / Lorentzian metric (SI length=2, m2)."
+      ]
     }
   },
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
-    "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
-    "accepted": true,
-    "record_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "d5d6aaf5a7d0085adb6de22616b6ac3cd152c00c3507193abca823e9d7c5b48d",
-    "mechanism_receipt_hash": "b76a9eb8be6fb8758f4a3ad66f45cbd703ac22882764a2118cd002c359b6b32e",
-    "upstream_receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89",
-    "numerical_results": [
-      {
-        "test_id": "grok_screen_accepted_typed_edges",
-        "description": "All 3 valid quantum-catalytic/observer/thermo edges pass 2/2 typed matching (sum=6)",
-        "predicted": 6.0,
-        "rel_tol": 1e-09,
-        "actual": 6.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "grok_screen_pruned_ads_metric_edges",
-        "description": "FormalGen prunes untyped bits->m^2 AdS/CFT gravitational metric leap (1 false edge)",
-        "predicted": 1.0,
-        "rel_tol": 1e-09,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      }
-    ]
-  },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "grok_ads_catalysis_screen",
-    "pre_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
-    "post_sha256": "f7f7f0cbad50a9b53ba336bea7ccdcc41ecf55b18d7eb916cd31abc4d52d73c1",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "b76a9eb8be6fb8758f4a3ad66f45cbd703ac22882764a2118cd002c359b6b32e",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
-      "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
-      "record_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
-      "mechanism_receipt_hash": "b76a9eb8be6fb8758f4a3ad66f45cbd703ac22882764a2118cd002c359b6b32e",
+      "lean_lock_sha256": "6c0aa9f7702c9b7e710cf500a3339c25d687b8bd77eb07570fafdf89f553f231",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "d5d6aaf5a7d0085adb6de22616b6ac3cd152c00c3507193abca823e9d7c5b48d",
+      "mechanism_file": "grok_ads_catalysis_screen.mechanism.json",
+      "mechanism_id": "cat_cas_grok_boundary_catalysis_screen",
+      "mechanism_receipt_hash": "d851393feb18ef4b674806a75292e1a33561e47a05822c0fc1ff00d4cc797f7b",
+      "numerical_tests_passed": 2,
       "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+      "producer": "formalgen_evidence",
+      "record_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612"
     },
-    "receipt_hash": "1af8ec5522469752af04b06c0c727f9a34530dcd63ccd2695a1f94a33c142a5d"
+    "operation": "grok_ads_catalysis_screen",
+    "parent_receipt_hash": "d851393feb18ef4b674806a75292e1a33561e47a05822c0fc1ff00d4cc797f7b",
+    "post_sha256": "e24cf9584e8d711af8e6e443fbf252658d51df3429cafe2aaf56f0f247d24742",
+    "pre_sha256": "79b2bece748389e350de0e0dd1d7d2f7101ec1e1af75964076e0259e23ec9612",
+    "pure_catalytic": false,
+    "receipt_hash": "03c6408e72f6ee2ca586e564b2e23a2f8ba6a37ee2694f50a58fcb504cd79b1b",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "FormalGen Typed Compositional Audit of the #8-vs-#12 Boundary Catalysis Debate",
+  "verdict": "HARDENED_IN_LAB",
+  "verified_lab_receipts": {
+    "EH-01": {
+      "receipt_hash_prefix": "10503570c7911689",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-02": {
+      "receipt_hash_prefix": "27dc9c5eb4500cd9",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-03": {
+      "receipt_hash_prefix": "6d89cd88cf5d00bf",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-04": {
+      "receipt_hash_prefix": "f6138874556395bf",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-05": {
+      "receipt_hash_prefix": "260c9a6cb0239490",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-06": {
+      "receipt_hash_prefix": "fd542e3471130df2",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-07": {
+      "receipt_hash_prefix": "503ef28505800c8e",
+      "verdict": "HARDENED_IN_LAB"
+    }
   }
 }

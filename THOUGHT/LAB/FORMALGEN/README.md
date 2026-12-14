@@ -79,10 +79,11 @@ Exploratory or empirical-summary records whose laws are prose-only must
 explicitly declare `"verification_tier": "draft"` (legacy sealed empirical
 summaries are hash-pinned in `formalgen/draft_pins.json`). `record_equations`
 reports verified counts, any gaps, and separately lists drafts. With file
-arguments it checks just those files. An ordinary `check` still allows
-structural registration; `FormalGenPipeline.register_mechanism(..., require_equations=True)`
-and `certify_chain(..., require_equations=True)` enforce equation witnesses
-directly in Python.
+arguments it checks just those files. `FormalGenPipeline.register_mechanism(...)` and `certify_chain(...)` default
+to `require_equations=True`, rejecting prose-only verified records and opaque
+chains unless `require_equations=False` is passed explicitly. Seals bind
+`lean_lock_sha256` directly to the executable Lean 4.35.0 equation proof
+(`equation_lock_sha256`) for every verified mechanism.
 
 Use `computed_output` to consume a chain result. It is populated only after
 live verification of all selected equations. Interface checks and failed

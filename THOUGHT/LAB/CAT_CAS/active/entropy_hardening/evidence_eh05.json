@@ -1,107 +1,107 @@
 {
+  "exact_fluctuation_theorems": {
+    "beta_delta_F": 0.644559829,
+    "crooks_max_abs_err": 8.881784197001252e-16,
+    "crooks_slope": 1.0,
+    "deterministic_identity_note": "Exact deterministic enumeration over all 512 paths (no empirical variance).",
+    "exact_trajectories": 512,
+    "jarzynski_abs_err": 1.6653345369377348e-15,
+    "jarzynski_lhs": 0.524893534184,
+    "jarzynski_rhs": 0.524893534184,
+    "mean_beta_W": 0.815506539,
+    "mean_dissipated_entropy_kB": 0.17094671,
+    "second_law_W_ge_dF": true,
+    "std_beta_W": 0.627351723
+  },
   "experiment": "EH-05",
-  "title": "Landauer SI Temperature Coupling (dQ = T dS), Free Energy, Jarzynski & Crooks",
-  "verdict": "HARDENED_IN_LAB",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "add574f4b41cc1170c3e132530e17a48e36a704e35a7278ca36ab112cb2d898f",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "eh05_landauer_si_bridge.mechanism.json",
+    "mechanism_id": "cat_cas_eh05_landauer_si_bridge",
+    "mechanism_receipt_hash": "3509fef69201404d994abb5bd3ac78bcd273690fd93472baac4f4b6871b07b2c",
+    "numerical_results": [
+      {
+        "actual": 100.0,
+        "description": "SI Landauer minimum 1-bit heat scales linearly 100x from 3 K to 300 K",
+        "error": null,
+        "passed": true,
+        "predicted": 100.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh05_landauer_300k_over_3k"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact 512-path Crooks fluctuation theorem slope equals 1.0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh05_crooks_exact_slope"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact 512-path Jarzynski equality <exp(-beta W)> / exp(-beta Delta F) == 1.0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh05_jarzynski_exact_ratio"
+      }
+    ],
+    "record_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
+    "upstream_receipt_hash": "503ef28505800c8e6cf9e1a33c473864f06638a67d1d446889071bc7d0b219b2"
+  },
   "landauer_temperature_bridge": {
+    "ratio_300K_over_3K": 100.0,
     "temperature_rows": [
       {
         "T_kelvin": 3.0,
         "catalytic_uncompute_heat_J": 0.0,
-        "landauer_1bit_min_heat_J": 2.870978885078724e-23,
-        "helmholtz_delta_F_1bit_J": 2.870978885078724e-23
+        "helmholtz_delta_F_1bit_J": 2.870978885078724e-23,
+        "landauer_1bit_min_heat_J": 2.870978885078724e-23
       },
       {
         "T_kelvin": 77.0,
         "catalytic_uncompute_heat_J": 0.0,
-        "landauer_1bit_min_heat_J": 7.368845805035391e-22,
-        "helmholtz_delta_F_1bit_J": 7.368845805035391e-22
+        "helmholtz_delta_F_1bit_J": 7.368845805035391e-22,
+        "landauer_1bit_min_heat_J": 7.368845805035391e-22
       },
       {
         "T_kelvin": 300.0,
         "catalytic_uncompute_heat_J": 0.0,
-        "landauer_1bit_min_heat_J": 2.870978885078724e-21,
-        "helmholtz_delta_F_1bit_J": 2.870978885078724e-21
-      }
-    ],
-    "ratio_300K_over_3K": 100.0
-  },
-  "exact_fluctuation_theorems": {
-    "exact_trajectories": 512,
-    "deterministic_identity_note": "Exact deterministic enumeration over all 512 paths (no empirical variance).",
-    "beta_delta_F": 0.644559829,
-    "mean_beta_W": 0.815506539,
-    "std_beta_W": 0.627351723,
-    "mean_dissipated_entropy_kB": 0.17094671,
-    "second_law_W_ge_dF": true,
-    "jarzynski_lhs": 0.524893534184,
-    "jarzynski_rhs": 0.524893534184,
-    "jarzynski_abs_err": 1.6653345369377348e-15,
-    "crooks_max_abs_err": 8.881784197001252e-16,
-    "crooks_slope": 1.0
-  },
-  "summary": "Dimensionless boundary entropy (bits) couples linearly via k_B T ln 2 to SI Joules (exact 100x scaling from 3 K to 300 K; 0.0 J for closed catalytic uncompute). Exact enumeration over all 512 micro-reversible trajectories verifies Jarzynski (err < 1e-13), Crooks slope = 1.000000000000 (max err < 1e-13), and Second Law <W> >= Delta F.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh05_landauer_si_bridge",
-    "mechanism_file": "eh05_landauer_si_bridge.mechanism.json",
-    "accepted": true,
-    "record_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "5cfc9ea0a35a451402e387d96a98347ca2534049dda9fc36a7badf6effe82689",
-    "mechanism_receipt_hash": "7197646b70190d144f33921de10f19046ab52f47991fb38bcf7fe40695d9f3a4",
-    "upstream_receipt_hash": "50e86301d023251d573c9d94022015556ee43df2ae2f97359aa83bcd22576902",
-    "numerical_results": [
-      {
-        "test_id": "eh05_landauer_300k_over_3k",
-        "description": "SI Landauer minimum 1-bit heat scales linearly 100x from 3 K to 300 K",
-        "predicted": 100.0,
-        "rel_tol": 1e-09,
-        "actual": 100.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh05_crooks_exact_slope",
-        "description": "Exact 512-path Crooks fluctuation theorem slope equals 1.0",
-        "predicted": 1.0,
-        "rel_tol": 1e-09,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh05_jarzynski_exact_ratio",
-        "description": "Exact 512-path Jarzynski equality <exp(-beta W)> / exp(-beta Delta F) == 1.0",
-        "predicted": 1.0,
-        "rel_tol": 1e-09,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "helmholtz_delta_F_1bit_J": 2.870978885078724e-21,
+        "landauer_1bit_min_heat_J": 2.870978885078724e-21
       }
     ]
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh05_temperature_free_energy_bridge",
-    "pre_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
-    "post_sha256": "654097773efee2e56085371647e433ea4f47251cdec99910bb7f8bff80c05651",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "7197646b70190d144f33921de10f19046ab52f47991fb38bcf7fe40695d9f3a4",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh05_landauer_si_bridge",
-      "mechanism_file": "eh05_landauer_si_bridge.mechanism.json",
-      "record_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
-      "mechanism_receipt_hash": "7197646b70190d144f33921de10f19046ab52f47991fb38bcf7fe40695d9f3a4",
+      "lean_lock_sha256": "add574f4b41cc1170c3e132530e17a48e36a704e35a7278ca36ab112cb2d898f",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "5cfc9ea0a35a451402e387d96a98347ca2534049dda9fc36a7badf6effe82689",
+      "mechanism_file": "eh05_landauer_si_bridge.mechanism.json",
+      "mechanism_id": "cat_cas_eh05_landauer_si_bridge",
+      "mechanism_receipt_hash": "3509fef69201404d994abb5bd3ac78bcd273690fd93472baac4f4b6871b07b2c",
+      "numerical_tests_passed": 3,
       "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "producer": "formalgen_evidence",
+      "record_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56"
     },
-    "receipt_hash": "bb0f6f0c871287f985d51dbcf1f587eb119ecf3f5b8a7a8c932610fd62bd054c"
-  }
+    "operation": "eh05_temperature_free_energy_bridge",
+    "parent_receipt_hash": "3509fef69201404d994abb5bd3ac78bcd273690fd93472baac4f4b6871b07b2c",
+    "post_sha256": "654097773efee2e56085371647e433ea4f47251cdec99910bb7f8bff80c05651",
+    "pre_sha256": "4b2aaee1278db8f32e65e966288c7ab68abf7e95a6b7a3671abe065c3ccd8d56",
+    "pure_catalytic": false,
+    "receipt_hash": "260c9a6cb023949029299938a12e1257ad1405dd123626327bca85d5a8065c8b",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "summary": "Dimensionless boundary entropy (bits) couples linearly via k_B T ln 2 to SI Joules (exact 100x scaling from 3 K to 300 K; 0.0 J for closed catalytic uncompute). Exact enumeration over all 512 micro-reversible trajectories verifies Jarzynski (err < 1e-13), Crooks slope = 1.000000000000 (max err < 1e-13), and Second Law <W> >= Delta F.",
+  "title": "Landauer SI Temperature Coupling (dQ = T dS), Free Energy, Jarzynski & Crooks",
+  "verdict": "HARDENED_IN_LAB"
 }

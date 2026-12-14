@@ -1,138 +1,138 @@
 {
-  "experiment": "EH-04",
-  "title": "Classical Dirty-Tape Ignorance (S(A|B) >= 0) vs. Quantum Entanglement Boundary (S(A|B) < 0)",
-  "verdict": "HARDENED_IN_LAB",
   "classical_dirty_tapes": {
-    "trials": 1000,
-    "mean_S_A_given_B_bits": 1.565227815,
-    "std_S_A_given_B_bits": 0.150625168,
     "ci95_S_A_given_B_bits": [
       1.555892,
       1.574564
     ],
-    "min_S_A_given_B_bits": 1.041979129,
     "max_S_A_given_B_bits": 1.921213816,
-    "negative_count": 0
+    "mean_S_A_given_B_bits": 1.565227815,
+    "min_S_A_given_B_bits": 1.041979129,
+    "negative_count": 0,
+    "std_S_A_given_B_bits": 0.150625168,
+    "trials": 1000
   },
-  "quantum_pure_bulk_boundaries": {
-    "maximally_entangled_rows": [
+  "experiment": "EH-04",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a3dfab940d6e4265be582b7dd963246e136f2a32bffa1cef04093847676b89b4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
+    "mechanism_id": "cat_cas_eh04_entanglement_boundary",
+    "mechanism_receipt_hash": "e4cfc33933cafbbae22df1d5696981f3449fc15a7ff1020a24fa8c0934cc4c44",
+    "numerical_results": [
       {
-        "subsystem_qubits": 1,
-        "S_AB_global_bits": 0.0,
-        "S_A_boundary_bits": 1.0,
-        "S_A_given_B_pre_bits": -1.0,
-        "S_A_given_B_post_E39_bits": 0.0,
-        "record_bits_dumped": 1.0
+        "actual": -4.0,
+        "description": "Pure |A|=4 maximally entangled bulk yields exact S(A|B)=-4.0 bits",
+        "error": null,
+        "passed": true,
+        "predicted": -4.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh04_max_entangled_k4_negative_cond"
       },
       {
-        "subsystem_qubits": 2,
-        "S_AB_global_bits": -0.0,
-        "S_A_boundary_bits": 2.0,
-        "S_A_given_B_pre_bits": -2.0,
-        "S_A_given_B_post_E39_bits": 0.0,
-        "record_bits_dumped": 2.0
-      },
-      {
-        "subsystem_qubits": 3,
-        "S_AB_global_bits": 0.0,
-        "S_A_boundary_bits": 3.0,
-        "S_A_given_B_pre_bits": -3.0,
-        "S_A_given_B_post_E39_bits": 0.0,
-        "record_bits_dumped": 3.0
-      },
-      {
-        "subsystem_qubits": 4,
-        "S_AB_global_bits": 0.0,
-        "S_A_boundary_bits": 4.0,
-        "S_A_given_B_pre_bits": -4.0,
-        "S_A_given_B_post_E39_bits": 0.0,
-        "record_bits_dumped": 4.0
+        "actual": -3.289889,
+        "description": "Haar-random n=8 pure bulk matches Page negative conditional entropy",
+        "error": null,
+        "passed": true,
+        "predicted": -3.278652,
+        "rel_tol": 0.05,
+        "relative_error": 0.0034273231803802116,
+        "test_id": "eh04_haar_n8_page_match"
       }
     ],
+    "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+    "upstream_receipt_hash": ""
+  },
+  "quantum_pure_bulk_boundaries": {
     "haar_random_pure_bulk_rows": [
       {
-        "total_qubits": 6,
-        "boundary_qubits": 3,
-        "trials": 25,
         "S_AB_global_bits": 0.0,
-        "mean_S_A_bits": 2.313296,
-        "std_S_A_bits": 0.085635,
+        "boundary_qubits": 3,
         "ci95_S_A_bits": [
           2.279727,
           2.346865
         ],
+        "mean_S_A_bits": 2.313296,
+        "mean_S_A_given_B_bits": -2.313296,
         "page_formula_bits": 2.278652,
-        "mean_S_A_given_B_bits": -2.313296
+        "std_S_A_bits": 0.085635,
+        "total_qubits": 6,
+        "trials": 25
       },
       {
-        "total_qubits": 8,
-        "boundary_qubits": 4,
-        "trials": 25,
         "S_AB_global_bits": 0.0,
-        "mean_S_A_bits": 3.289889,
-        "std_S_A_bits": 0.049567,
+        "boundary_qubits": 4,
         "ci95_S_A_bits": [
           3.270459,
           3.309319
         ],
+        "mean_S_A_bits": 3.289889,
+        "mean_S_A_given_B_bits": -3.289889,
         "page_formula_bits": 3.278652,
-        "mean_S_A_given_B_bits": -3.289889
+        "std_S_A_bits": 0.049567,
+        "total_qubits": 8,
+        "trials": 25
       }
-    ]
-  },
-  "summary": "1000/1000 classical dirty-tape distributions satisfy S(A|B) >= 0, whereas pure zero-entropy quantum bulk states (S(AB)=0) look maximally entropic across subsystem boundaries (S(A)=|A|) with strictly negative conditional entropy S(A|B) = -|A| < 0, matching Page's law on Haar-random bulk states and collapsing to >= 0 under E39 projective measurement.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh04_entanglement_boundary",
-    "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
-    "accepted": true,
-    "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "05aa730caf51736433541d2f28f69fcf5ec5f6f122226700db8d4a3883b3fcc7",
-    "mechanism_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
-    "upstream_receipt_hash": "",
-    "numerical_results": [
+    ],
+    "maximally_entangled_rows": [
       {
-        "test_id": "eh04_max_entangled_k4_negative_cond",
-        "description": "Pure |A|=4 maximally entangled bulk yields exact S(A|B)=-4.0 bits",
-        "predicted": -4.0,
-        "rel_tol": 1e-09,
-        "actual": -4.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 1.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "S_A_given_B_pre_bits": -1.0,
+        "record_bits_dumped": 1.0,
+        "subsystem_qubits": 1
       },
       {
-        "test_id": "eh04_haar_n8_page_match",
-        "description": "Haar-random n=8 pure bulk matches Page negative conditional entropy",
-        "predicted": -3.278652,
-        "rel_tol": 0.05,
-        "actual": -3.289889,
-        "relative_error": 0.0034273231803802116,
-        "passed": true,
-        "error": null
+        "S_AB_global_bits": -0.0,
+        "S_A_boundary_bits": 2.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "S_A_given_B_pre_bits": -2.0,
+        "record_bits_dumped": 2.0,
+        "subsystem_qubits": 2
+      },
+      {
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 3.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "S_A_given_B_pre_bits": -3.0,
+        "record_bits_dumped": 3.0,
+        "subsystem_qubits": 3
+      },
+      {
+        "S_AB_global_bits": 0.0,
+        "S_A_boundary_bits": 4.0,
+        "S_A_given_B_post_E39_bits": 0.0,
+        "S_A_given_B_pre_bits": -4.0,
+        "record_bits_dumped": 4.0,
+        "subsystem_qubits": 4
       }
     ]
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh04_negative_conditional_entropy",
-    "pre_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
-    "post_sha256": "41af65df6a341c7fcbdc667fd6118e6d8f89a1786f3bc9fc539898b58dd81932",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh04_entanglement_boundary",
-      "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
-      "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
-      "mechanism_receipt_hash": "33a7db395fc3873d22d99d47e2da5aad7104f5de386167c873c39634a78f0fdd",
+      "lean_lock_sha256": "a3dfab940d6e4265be582b7dd963246e136f2a32bffa1cef04093847676b89b4",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "05aa730caf51736433541d2f28f69fcf5ec5f6f122226700db8d4a3883b3fcc7",
+      "mechanism_file": "eh04_entanglement_boundary.mechanism.json",
+      "mechanism_id": "cat_cas_eh04_entanglement_boundary",
+      "mechanism_receipt_hash": "e4cfc33933cafbbae22df1d5696981f3449fc15a7ff1020a24fa8c0934cc4c44",
+      "numerical_tests_passed": 2,
       "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+      "producer": "formalgen_evidence",
+      "record_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03"
     },
-    "receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89"
-  }
+    "operation": "eh04_negative_conditional_entropy",
+    "parent_receipt_hash": "e4cfc33933cafbbae22df1d5696981f3449fc15a7ff1020a24fa8c0934cc4c44",
+    "post_sha256": "41af65df6a341c7fcbdc667fd6118e6d8f89a1786f3bc9fc539898b58dd81932",
+    "pre_sha256": "b6b64c6dbac4a9a7d966c18f22954d258c2edc5733247a6eeb16c2fec2188d03",
+    "pure_catalytic": false,
+    "receipt_hash": "f6138874556395bf64f6f6adc6ae12dc14b8596d202986b54e445fc6afed0bba",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "summary": "1000/1000 classical dirty-tape distributions satisfy S(A|B) >= 0, whereas pure zero-entropy quantum bulk states (S(AB)=0) look maximally entropic across subsystem boundaries (S(A)=|A|) with strictly negative conditional entropy S(A|B) = -|A| < 0, matching Page's law on Haar-random bulk states and collapsing to >= 0 under E39 projective measurement.",
+  "title": "Classical Dirty-Tape Ignorance (S(A|B) >= 0) vs. Quantum Entanglement Boundary (S(A|B) < 0)",
+  "verdict": "HARDENED_IN_LAB"
 }

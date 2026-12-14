@@ -17,11 +17,11 @@
   },
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "b3c059be7b14683ff631973f50c2cae739d748708a1c2244656f7f84d0b011b9",
+    "lean_lock_sha256": "9a5721957a505673eb22d624cf490f843c47c9babbe95f718a541a6c02d4ba7c",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "repair_minimum.mechanism.json",
     "mechanism_id": "repair_minimum",
-    "mechanism_receipt_hash": "de0677da187794d8d3a2bed659bba0740e902323e13aa075dc9b3e7e639cd801",
+    "mechanism_receipt_hash": "229e725c5536e841211a5c6ed5d9a860712a90a108c028f9c61b1caa5cd69386",
     "numerical_results": [
       {
         "actual": 2.0,
@@ -315,7 +315,7 @@
       }
     ],
     "record_sha256": "e10f9801907a4e748c7e0833febf546a8eaa6dfb79ae896c5526b5c3770abb9c",
-    "upstream_receipt_hash": "ee4e8fd7b5551edad51ecc585c901417f6d820126e40d08ed3de942e98585520"
+    "upstream_receipt_hash": "2d18a9682d8b666cdc76a629e838e675894530c03949c40206a734f4615741ee"
   },
   "metrics": {
     "affine": 192,
@@ -352,22 +352,22 @@
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "b3c059be7b14683ff631973f50c2cae739d748708a1c2244656f7f84d0b011b9",
+      "lean_lock_sha256": "9a5721957a505673eb22d624cf490f843c47c9babbe95f718a541a6c02d4ba7c",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "repair_minimum.mechanism.json",
       "mechanism_id": "repair_minimum",
-      "mechanism_receipt_hash": "de0677da187794d8d3a2bed659bba0740e902323e13aa075dc9b3e7e639cd801",
+      "mechanism_receipt_hash": "229e725c5536e841211a5c6ed5d9a860712a90a108c028f9c61b1caa5cd69386",
       "numerical_tests_passed": 29,
       "numerical_tests_run": 29,
       "producer": "formalgen_evidence",
       "record_sha256": "e10f9801907a4e748c7e0833febf546a8eaa6dfb79ae896c5526b5c3770abb9c"
     },
     "operation": "evidence_repair_minimum",
-    "parent_receipt_hash": "de0677da187794d8d3a2bed659bba0740e902323e13aa075dc9b3e7e639cd801",
+    "parent_receipt_hash": "229e725c5536e841211a5c6ed5d9a860712a90a108c028f9c61b1caa5cd69386",
     "post_sha256": "53732f929d9de10297e7e65675a577aa431886013a46d1b4ec91382f445128a9",
     "pre_sha256": "e10f9801907a4e748c7e0833febf546a8eaa6dfb79ae896c5526b5c3770abb9c",
     "pure_catalytic": false,
-    "receipt_hash": "f0bd0ee213947d9fc5b35a3f16090577f3e3033a51e1afbea1405d0eb8068596",
+    "receipt_hash": "4317bf929576d0a3ca48173d55e5c2f52580b202569f90f05ef46142cb7f6c70",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

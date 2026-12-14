@@ -1,271 +1,271 @@
 {
-  "experiment": "CW-01",
-  "title": "Nonlinear Multilinear Shears, Same-Side S_5 4d Palindrome Relays & Adaptive D^h Boundary",
-  "verdict": "HARDENED_IN_LAB",
   "branch_status": "OPEN",
-  "strike_1a_gf2_multilinear_4d": {
-    "rows": [
+  "experiment": "CW-01",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "7492e3a61967fdbbd4fbf88dfd5ff9a23d01c79dcc981ab568db25a3857959ec",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "cw01_nonlinear_s5_palindrome_relay.mechanism.json",
+    "mechanism_id": "cat_cas_cw01_nonlinear_s5_palindrome_relay",
+    "mechanism_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
+    "numerical_results": [
       {
-        "depth_d": 1,
-        "word_len": 4,
-        "barrington_4_pow_d": 4,
-        "total_states": 8,
-        "compute_exact": 8,
-        "restore_exact": 8,
-        "compute_rate": 1.0,
-        "restore_rate": 1.0
+        "actual": 1.0,
+        "description": "GF(2) multilinear controlled AND achieves 1.0000 compute and restore across d=1..4",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "cw01_gf2_multilinear_4d_exact"
       },
       {
-        "depth_d": 2,
-        "word_len": 8,
-        "barrington_4_pow_d": 16,
-        "total_states": 32,
-        "compute_exact": 32,
-        "restore_exact": 32,
-        "compute_rate": 1.0,
-        "restore_rate": 1.0
+        "actual": 1.0,
+        "description": "Non-abelian S_5 same-side controlled 4d relay achieves 1.0000 compute and restore at d=4 (len=16 vs 256)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "cw01_s5_same_side_4d_exact"
       },
       {
-        "depth_d": 3,
-        "word_len": 12,
-        "barrington_4_pow_d": 64,
-        "total_states": 128,
-        "compute_exact": 128,
-        "restore_exact": 128,
-        "compute_rate": 1.0,
-        "restore_rate": 1.0
+        "actual": 8.0,
+        "description": "Shortest dirty-by-dirty GF(2) r_3 ^= f & g word has exact length 8 (FMGMFMGM)",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "cw01_dirty_gf2_shortest_r3_len_8"
       },
       {
-        "depth_d": 4,
-        "word_len": 16,
-        "barrington_4_pow_d": 256,
-        "total_states": 512,
-        "compute_exact": 512,
-        "restore_exact": 512,
-        "compute_rate": 1.0,
-        "restore_rate": 1.0
+        "actual": 1.0,
+        "description": "Full 3-dirty-bit restore needs > 14 gates and explicit 18-gate T-C8-T-C8 succeeds 64/64",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "cw01_dirty_gf2_full_restore_gt_14_and_18_exact"
+      },
+      {
+        "actual": 6.0,
+        "description": "Adaptive D^h binary search finds exact constant {1} on N=64 nonlinear GF(2) table in 6 probes",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "cw01_dh_adaptive_probes_n64"
       }
     ],
+    "record_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
+    "upstream_receipt_hash": ""
+  },
+  "honest_scope_ceiling": "Proves on finite depths d=1..4 that read-only controlled nonlinearity and same-side non-abelian S_5 relays collapse from Barrington 4^d to linear 4d with bit-exact restoration, while isolating the exact obstruction at dirty-by-dirty fan-in (GF(2) r_1 & r_2 forces 4-pass len=8 / 18-gate full restore; S_5 [r_1, r_2] breaks even 4-pass FMGMFMGM). Does NOT claim a C-Wall 2 or C-Wall 3 crossing.",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "7492e3a61967fdbbd4fbf88dfd5ff9a23d01c79dcc981ab568db25a3857959ec",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "cw01_nonlinear_s5_palindrome_relay.mechanism.json",
+      "mechanism_id": "cat_cas_cw01_nonlinear_s5_palindrome_relay",
+      "mechanism_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a"
+    },
+    "operation": "cw01_nonlinear_s5_palindrome_relay",
+    "parent_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
+    "post_sha256": "268fe62fccc3eedc616c82f591d230b1896351168decb5f44aea492a7be15a13",
+    "pre_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
+    "pure_catalytic": false,
+    "receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "strike_1a_gf2_multilinear_4d": {
     "min_compute_rate": 1.0,
     "min_restore_rate": 1.0,
+    "rows": [
+      {
+        "barrington_4_pow_d": 4,
+        "compute_exact": 8,
+        "compute_rate": 1.0,
+        "depth_d": 1,
+        "restore_exact": 8,
+        "restore_rate": 1.0,
+        "total_states": 8,
+        "word_len": 4
+      },
+      {
+        "barrington_4_pow_d": 16,
+        "compute_exact": 32,
+        "compute_rate": 1.0,
+        "depth_d": 2,
+        "restore_exact": 32,
+        "restore_rate": 1.0,
+        "total_states": 32,
+        "word_len": 8
+      },
+      {
+        "barrington_4_pow_d": 64,
+        "compute_exact": 128,
+        "compute_rate": 1.0,
+        "depth_d": 3,
+        "restore_exact": 128,
+        "restore_rate": 1.0,
+        "total_states": 128,
+        "word_len": 12
+      },
+      {
+        "barrington_4_pow_d": 256,
+        "compute_exact": 512,
+        "compute_rate": 1.0,
+        "depth_d": 4,
+        "restore_exact": 512,
+        "restore_rate": 1.0,
+        "total_states": 512,
+        "word_len": 16
+      }
+    ],
     "std_compute_rate": 0.0,
     "std_restore_rate": 0.0
   },
   "strike_1b_dirty_quadratic_obstruction": {
-    "two_pass_word": "TMFGMTMFGM",
+    "bfs_max_depth_checked": 14,
+    "bfs_states_explored": 2020,
+    "explicit_18_exact_all_64": true,
+    "explicit_18_len": 18,
+    "explicit_18_word": "TFMGMFMGMTFMGMFMGM",
+    "shortest_r3_len": 8,
+    "shortest_r3_word": "FMGMFMGM",
+    "shortest_t_found_le_14": false,
     "two_pass_compute_exact": 40,
     "two_pass_restore_exact": 64,
     "two_pass_total_states": 64,
-    "shortest_r3_word": "FMGMFMGM",
-    "shortest_r3_len": 8,
-    "bfs_max_depth_checked": 14,
-    "bfs_states_explored": 2020,
-    "shortest_t_found_le_14": false,
-    "explicit_18_word": "TFMGMFMGMTFMGMFMGM",
-    "explicit_18_len": 18,
-    "explicit_18_exact_all_64": true
+    "two_pass_word": "TMFGMTMFGM"
   },
   "strike_1c_nonabelian_s5_relays": {
-    "same_side_4d_rows": [
-      {
-        "depth_d": 1,
-        "word_len": 4,
-        "barrington_4_pow_d": 4,
-        "seeds": 5,
-        "trials_per_seed": 200,
-        "mean_compute_rate": 1.0,
-        "std_compute_rate": 0.0,
-        "ci95_compute_rate": 0.0,
-        "mean_restore_rate": 1.0,
-        "std_restore_rate": 0.0
-      },
-      {
-        "depth_d": 2,
-        "word_len": 8,
-        "barrington_4_pow_d": 16,
-        "seeds": 5,
-        "trials_per_seed": 200,
-        "mean_compute_rate": 1.0,
-        "std_compute_rate": 0.0,
-        "ci95_compute_rate": 0.0,
-        "mean_restore_rate": 1.0,
-        "std_restore_rate": 0.0
-      },
-      {
-        "depth_d": 3,
-        "word_len": 12,
-        "barrington_4_pow_d": 64,
-        "seeds": 5,
-        "trials_per_seed": 200,
-        "mean_compute_rate": 1.0,
-        "std_compute_rate": 0.0,
-        "ci95_compute_rate": 0.0,
-        "mean_restore_rate": 1.0,
-        "std_restore_rate": 0.0
-      },
-      {
-        "depth_d": 4,
-        "word_len": 16,
-        "barrington_4_pow_d": 256,
-        "seeds": 5,
-        "trials_per_seed": 200,
-        "mean_compute_rate": 1.0,
-        "std_compute_rate": 0.0,
-        "ci95_compute_rate": 0.0,
-        "mean_restore_rate": 1.0,
-        "std_restore_rate": 0.0
-      }
-    ],
-    "mixed_left_right_d2": {
-      "seeds": 5,
-      "trials_per_seed": 200,
-      "mean_compute_rate": 0.054,
-      "std_compute_rate": 0.015969,
-      "ci95_compute_rate": 0.013997,
-      "mean_restore_rate": 1.0
-    },
     "dirty_s5_commutator_4pass_sweep": {
       "balanced_signed_patterns_tested": 64,
-      "trials_per_pattern": 50,
+      "clean_control_rate": 1.0,
       "max_match_rate": 0.16,
       "mean_match_rate": 0.03375,
       "std_match_rate": 0.02848,
-      "clean_control_rate": 1.0
-    }
+      "trials_per_pattern": 50
+    },
+    "mixed_left_right_d2": {
+      "ci95_compute_rate": 0.013997,
+      "mean_compute_rate": 0.054,
+      "mean_restore_rate": 1.0,
+      "seeds": 5,
+      "std_compute_rate": 0.015969,
+      "trials_per_seed": 200
+    },
+    "same_side_4d_rows": [
+      {
+        "barrington_4_pow_d": 4,
+        "ci95_compute_rate": 0.0,
+        "depth_d": 1,
+        "mean_compute_rate": 1.0,
+        "mean_restore_rate": 1.0,
+        "seeds": 5,
+        "std_compute_rate": 0.0,
+        "std_restore_rate": 0.0,
+        "trials_per_seed": 200,
+        "word_len": 4
+      },
+      {
+        "barrington_4_pow_d": 16,
+        "ci95_compute_rate": 0.0,
+        "depth_d": 2,
+        "mean_compute_rate": 1.0,
+        "mean_restore_rate": 1.0,
+        "seeds": 5,
+        "std_compute_rate": 0.0,
+        "std_restore_rate": 0.0,
+        "trials_per_seed": 200,
+        "word_len": 8
+      },
+      {
+        "barrington_4_pow_d": 64,
+        "ci95_compute_rate": 0.0,
+        "depth_d": 3,
+        "mean_compute_rate": 1.0,
+        "mean_restore_rate": 1.0,
+        "seeds": 5,
+        "std_compute_rate": 0.0,
+        "std_restore_rate": 0.0,
+        "trials_per_seed": 200,
+        "word_len": 12
+      },
+      {
+        "barrington_4_pow_d": 256,
+        "ci95_compute_rate": 0.0,
+        "depth_d": 4,
+        "mean_compute_rate": 1.0,
+        "mean_restore_rate": 1.0,
+        "seeds": 5,
+        "std_compute_rate": 0.0,
+        "std_restore_rate": 0.0,
+        "trials_per_seed": 200,
+        "word_len": 16
+      }
+    ]
   },
   "strike_1d_adaptive_dh_split": {
     "nonlinear_gf2_rows": [
       {
-        "ring_size_N": 16,
+        "adaptive_probes": 4,
         "h_zero": 15,
+        "linear_scan_probes": 15,
         "residue_at_h_zero_minus_1": [
           1
         ],
-        "adaptive_probes": 4,
-        "linear_scan_probes": 15,
+        "ring_size_N": 16,
         "speedup_ratio": 3.75
       },
       {
-        "ring_size_N": 32,
+        "adaptive_probes": 5,
         "h_zero": 32,
+        "linear_scan_probes": 32,
         "residue_at_h_zero_minus_1": [
           1
         ],
-        "adaptive_probes": 5,
-        "linear_scan_probes": 32,
+        "ring_size_N": 32,
         "speedup_ratio": 6.4
       },
       {
-        "ring_size_N": 64,
+        "adaptive_probes": 6,
         "h_zero": 64,
+        "linear_scan_probes": 64,
         "residue_at_h_zero_minus_1": [
           1
         ],
-        "adaptive_probes": 6,
-        "linear_scan_probes": 64,
+        "ring_size_N": 64,
         "speedup_ratio": 10.6667
       }
     ],
     "s5_cyclic_difference_64_steps": {
-      "ring_size_N": 16,
-      "seeds": 5,
       "collapsed_count": 0,
       "mean_distinct_at_step_64": 14.4,
-      "std_distinct_at_step_64": 0.5477,
-      "min_distinct_at_step_64": 14
+      "min_distinct_at_step_64": 14,
+      "ring_size_N": 16,
+      "seeds": 5,
+      "std_distinct_at_step_64": 0.5477
     }
   },
   "summary_metrics": {
-    "restoration_fidelity": 1.0,
-    "relay_depth_d": 4,
     "controlled_word_len": 16,
-    "s5_commutator_4pass_max_rate": 0.16,
     "mixed_side_s5_mean_rate": 0.054,
-    "mixed_side_s5_std_rate": 0.015969
+    "mixed_side_s5_std_rate": 0.015969,
+    "relay_depth_d": 4,
+    "restoration_fidelity": 1.0,
+    "s5_commutator_4pass_max_rate": 0.16
   },
-  "honest_scope_ceiling": "Proves on finite depths d=1..4 that read-only controlled nonlinearity and same-side non-abelian S_5 relays collapse from Barrington 4^d to linear 4d with bit-exact restoration, while isolating the exact obstruction at dirty-by-dirty fan-in (GF(2) r_1 & r_2 forces 4-pass len=8 / 18-gate full restore; S_5 [r_1, r_2] breaks even 4-pass FMGMFMGM). Does NOT claim a C-Wall 2 or C-Wall 3 crossing.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_cw01_nonlinear_s5_palindrome_relay",
-    "mechanism_file": "cw01_nonlinear_s5_palindrome_relay.mechanism.json",
-    "accepted": true,
-    "record_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "7492e3a61967fdbbd4fbf88dfd5ff9a23d01c79dcc981ab568db25a3857959ec",
-    "mechanism_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
-    "upstream_receipt_hash": "",
-    "numerical_results": [
-      {
-        "test_id": "cw01_gf2_multilinear_4d_exact",
-        "description": "GF(2) multilinear controlled AND achieves 1.0000 compute and restore across d=1..4",
-        "predicted": 1.0,
-        "rel_tol": 1e-12,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "cw01_s5_same_side_4d_exact",
-        "description": "Non-abelian S_5 same-side controlled 4d relay achieves 1.0000 compute and restore at d=4 (len=16 vs 256)",
-        "predicted": 1.0,
-        "rel_tol": 1e-12,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "cw01_dirty_gf2_shortest_r3_len_8",
-        "description": "Shortest dirty-by-dirty GF(2) r_3 ^= f & g word has exact length 8 (FMGMFMGM)",
-        "predicted": 8.0,
-        "rel_tol": 1e-12,
-        "actual": 8.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "cw01_dirty_gf2_full_restore_gt_14_and_18_exact",
-        "description": "Full 3-dirty-bit restore needs > 14 gates and explicit 18-gate T-C8-T-C8 succeeds 64/64",
-        "predicted": 1.0,
-        "rel_tol": 1e-12,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "cw01_dh_adaptive_probes_n64",
-        "description": "Adaptive D^h binary search finds exact constant {1} on N=64 nonlinear GF(2) table in 6 probes",
-        "predicted": 6.0,
-        "rel_tol": 1e-12,
-        "actual": 6.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      }
-    ]
-  },
-  "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
-    "layer": "formula_evidence",
-    "operation": "cw01_nonlinear_s5_palindrome_relay",
-    "pre_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
-    "post_sha256": "268fe62fccc3eedc616c82f591d230b1896351168decb5f44aea492a7be15a13",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
-    "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_cw01_nonlinear_s5_palindrome_relay",
-      "mechanism_file": "cw01_nonlinear_s5_palindrome_relay.mechanism.json",
-      "record_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
-      "mechanism_receipt_hash": "541045d31f6c9d991233bb315d08255c8eea6093413015000393123527ffd7ba",
-      "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "7492e3a61967fdbbd4fbf88dfd5ff9a23d01c79dcc981ab568db25a3857959ec",
-      "numerical_tests_run": 5,
-      "numerical_tests_passed": 5
-    },
-    "receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8"
-  }
+  "title": "Nonlinear Multilinear Shears, Same-Side S_5 4d Palindrome Relays & Adaptive D^h Boundary",
+  "verdict": "HARDENED_IN_LAB"
 }

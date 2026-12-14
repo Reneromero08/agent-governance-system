@@ -17,11 +17,11 @@
   "followup_sha256": "a202d2a7737d8a2390f87e2078ae573c812de571783f92ed14649cce87692f17",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "58fe09f61d0ec81bab8143cca5ba314aa6222cbfe96bf56558ed21d877336010",
+    "lean_lock_sha256": "7a173df305face0de2280d7358ba3d41871ff3afa4050f08e69c91d7e6a455b0",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "audit_exclusion.mechanism.json",
     "mechanism_id": "audit_exclusion",
-    "mechanism_receipt_hash": "34248a584a95c0eca3d8ca8ddc947d2e249d74f9b3a7bbde586850f5d2884875",
+    "mechanism_receipt_hash": "e9c262e8a0c31d008b7a50c3280398f33a262c69cf025c6dabd5e158d78ca97f",
     "numerical_results": [
       {
         "actual": 692.0,
@@ -215,7 +215,7 @@
       }
     ],
     "record_sha256": "f88785dbf94f88795e63502fa8853289635286481885607ce8db76ec243d5eeb",
-    "upstream_receipt_hash": "1949ba3b382c2e95a67487b999f93b5a0bf610cfd715717b4a82e1893a47680e"
+    "upstream_receipt_hash": "b60888daff5b16cd4487181f05f4ba2d374c7e04f98eabaaf81842d80eb84113"
   },
   "holdout_sha256": "8e652be468bbd20dc0c382adddc305890024abde071bdd75bb190bdd891226ba",
   "metrics": {
@@ -243,22 +243,22 @@
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "58fe09f61d0ec81bab8143cca5ba314aa6222cbfe96bf56558ed21d877336010",
+      "lean_lock_sha256": "7a173df305face0de2280d7358ba3d41871ff3afa4050f08e69c91d7e6a455b0",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "audit_exclusion.mechanism.json",
       "mechanism_id": "audit_exclusion",
-      "mechanism_receipt_hash": "34248a584a95c0eca3d8ca8ddc947d2e249d74f9b3a7bbde586850f5d2884875",
+      "mechanism_receipt_hash": "e9c262e8a0c31d008b7a50c3280398f33a262c69cf025c6dabd5e158d78ca97f",
       "numerical_tests_passed": 19,
       "numerical_tests_run": 19,
       "producer": "formalgen_evidence",
       "record_sha256": "f88785dbf94f88795e63502fa8853289635286481885607ce8db76ec243d5eeb"
     },
     "operation": "evidence_audit_exclusion",
-    "parent_receipt_hash": "34248a584a95c0eca3d8ca8ddc947d2e249d74f9b3a7bbde586850f5d2884875",
+    "parent_receipt_hash": "e9c262e8a0c31d008b7a50c3280398f33a262c69cf025c6dabd5e158d78ca97f",
     "post_sha256": "79aeba2f8bd64629909892863b1e070720525f8acbe5cdf59648d3fb86d60531",
     "pre_sha256": "f88785dbf94f88795e63502fa8853289635286481885607ce8db76ec243d5eeb",
     "pure_catalytic": false,
-    "receipt_hash": "8519faa563dbeb0d6e449417bb98e67161cf1bd806b29cbbe5915868f488d754",
+    "receipt_hash": "2b3969cf42ed8cb2d5df2597cf69c5886d0ca063a25a35143492f460d78fcc45",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

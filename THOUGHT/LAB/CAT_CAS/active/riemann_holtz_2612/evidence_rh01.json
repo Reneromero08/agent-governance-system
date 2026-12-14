@@ -1,96 +1,96 @@
 {
   "experiment": "RH-01",
-  "source_arxiv": "arXiv:2612.03144v1",
-  "title": "Holtz Lemma 4.1 (Two-Cutoff Removal) & Prop 5.1 (Adelic Volume Comparison)",
-  "verdict": "HARDENED_IN_LAB",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "5b3d41583398c68bd1ffa37eec9cf5b0565cfc5bf4b76dcb7c14ab98f98bcd48",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "rh01_theta_volume_and_cutoffs.mechanism.json",
+    "mechanism_id": "cat_cas_rh01_theta_volume_and_cutoffs",
+    "mechanism_receipt_hash": "0c6f9b9cbbaa15e3e5804522f6166b9872aa19b9eab0332f96fd27276dde961c",
+    "numerical_results": [
+      {
+        "actual": 2.6645352591003757e-15,
+        "description": "Holtz Lemma 4.1 two-cutoff algebraic cancellation holds to < 1e-12 at Q=18480, d=9239",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 2.6645352591003757e-15,
+        "test_id": "rh01_lemma41_identity_err"
+      },
+      {
+        "actual": 2.220446049250313e-15,
+        "description": "Adelic height H(W) is invariant across 20 random GL_3(Q) basis changes (< 1e-12)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 2.220446049250313e-15,
+        "test_id": "rh01_prop51_basis_invariance_err"
+      },
+      {
+        "actual": 0.0,
+        "description": "Proposition 5.1 volume inequality G(W) <= H(W)/n + K_inf has 0/20 violations",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "rh01_prop51_zero_violations"
+      }
+    ],
+    "record_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242",
+    "upstream_receipt_hash": ""
+  },
+  "honest_scope_ceiling": "Verifies exact Lemma 4.1 two-cutoff cancellation at Q=18480, d=9239 and exact Prop 5.1 basis-invariant adelic height H(W) + volume bound G(W) <= H(W)/n + K_inf over Q. The external signed finite-place estimate (A) on iterated theta lifts (Holtz Cor. 5.2) is explicitly tagged 'assumed' and references Alpoge (2026) / Sernau grh-lean.",
   "lemma_41_two_cutoffs": {
     "Q_mod": 18480,
-    "phi_Q": 3840,
+    "X_aux_cutoff": 2000,
     "admissible_prime_d": 9239,
     "all_Q_primes_split_in_Q_sqrt_neg_d": true,
-    "non_coprime_weight_sum": 0.0,
-    "x_cutoff": 40000,
-    "X_aux_cutoff": 2000,
     "double_sum_rel_err": 5.751431878298965e-16,
-    "lemma41_identity_err": 2.6645352591003757e-15
+    "lemma41_identity_err": 2.6645352591003757e-15,
+    "non_coprime_weight_sum": 0.0,
+    "phi_Q": 3840,
+    "x_cutoff": 40000
   },
   "proposition_51_adelic_volume": {
-    "subspace_rank_n": 3,
     "ambient_dim_m": 4,
     "base_adelic_height_H_W": 1.791759469,
     "basis_invariance_trials": 20,
     "max_basis_invariance_err": 2.220446049250313e-15,
-    "std_basis_invariance_err": 6.296875434380829e-16,
+    "prop51_ci95_slack": 0.557546,
+    "prop51_mean_slack": 8.190001,
+    "prop51_min_slack": 5.295795,
+    "prop51_std_slack": 1.272153,
     "prop51_twisted_trials": 20,
     "prop51_violations": 0,
-    "prop51_min_slack": 5.295795,
-    "prop51_mean_slack": 8.190001,
-    "prop51_std_slack": 1.272153,
-    "prop51_ci95_slack": 0.557546
-  },
-  "honest_scope_ceiling": "Verifies exact Lemma 4.1 two-cutoff cancellation at Q=18480, d=9239 and exact Prop 5.1 basis-invariant adelic height H(W) + volume bound G(W) <= H(W)/n + K_inf over Q. The external signed finite-place estimate (A) on iterated theta lifts (Holtz Cor. 5.2) is explicitly tagged 'assumed' and references Alpoge (2026) / Sernau grh-lean.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_rh01_theta_volume_and_cutoffs",
-    "mechanism_file": "rh01_theta_volume_and_cutoffs.mechanism.json",
-    "accepted": true,
-    "record_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "5ca476e0e465bfb022b3f956adf881281f4fdfb66ef3885cc2fd5330fd2aea38",
-    "mechanism_receipt_hash": "f282c0f3bae053b64005bf57b62460119800dad5cdbc08b7d3a503cb952084f1",
-    "upstream_receipt_hash": "",
-    "numerical_results": [
-      {
-        "test_id": "rh01_lemma41_identity_err",
-        "description": "Holtz Lemma 4.1 two-cutoff algebraic cancellation holds to < 1e-12 at Q=18480, d=9239",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 2.6645352591003757e-15,
-        "relative_error": 2.6645352591003757e-15,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh01_prop51_basis_invariance_err",
-        "description": "Adelic height H(W) is invariant across 20 random GL_3(Q) basis changes (< 1e-12)",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 2.220446049250313e-15,
-        "relative_error": 2.220446049250313e-15,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh01_prop51_zero_violations",
-        "description": "Proposition 5.1 volume inequality G(W) <= H(W)/n + K_inf has 0/20 violations",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 0.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      }
-    ]
+    "std_basis_invariance_err": 6.296875434380829e-16,
+    "subspace_rank_n": 3
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "rh01_theta_volume_and_cutoffs",
-    "pre_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242",
-    "post_sha256": "9b23d272383512f2b253644c0c7e4f837ce179fb07efdf3b5cadf873bae427dc",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "f282c0f3bae053b64005bf57b62460119800dad5cdbc08b7d3a503cb952084f1",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_rh01_theta_volume_and_cutoffs",
-      "mechanism_file": "rh01_theta_volume_and_cutoffs.mechanism.json",
-      "record_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242",
-      "mechanism_receipt_hash": "f282c0f3bae053b64005bf57b62460119800dad5cdbc08b7d3a503cb952084f1",
+      "lean_lock_sha256": "5b3d41583398c68bd1ffa37eec9cf5b0565cfc5bf4b76dcb7c14ab98f98bcd48",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "5ca476e0e465bfb022b3f956adf881281f4fdfb66ef3885cc2fd5330fd2aea38",
+      "mechanism_file": "rh01_theta_volume_and_cutoffs.mechanism.json",
+      "mechanism_id": "cat_cas_rh01_theta_volume_and_cutoffs",
+      "mechanism_receipt_hash": "0c6f9b9cbbaa15e3e5804522f6166b9872aa19b9eab0332f96fd27276dde961c",
+      "numerical_tests_passed": 3,
       "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "producer": "formalgen_evidence",
+      "record_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242"
     },
-    "receipt_hash": "1c37ab95b666368f974335aec6b2fd6dd3829603d36f693a069d6d00a37f95f9"
-  }
+    "operation": "rh01_theta_volume_and_cutoffs",
+    "parent_receipt_hash": "0c6f9b9cbbaa15e3e5804522f6166b9872aa19b9eab0332f96fd27276dde961c",
+    "post_sha256": "9b23d272383512f2b253644c0c7e4f837ce179fb07efdf3b5cadf873bae427dc",
+    "pre_sha256": "14e207a09598c444ed7cd5b83b4fc1f272795f558a211c680848f1ffc834d242",
+    "pure_catalytic": false,
+    "receipt_hash": "c3ded9f6efd4d6572611b0e71b3cfef1d591fda60acd6f975c64eaa6f6946071",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "source_arxiv": "arXiv:2612.03144v1",
+  "title": "Holtz Lemma 4.1 (Two-Cutoff Removal) & Prop 5.1 (Adelic Volume Comparison)",
+  "verdict": "HARDENED_IN_LAB"
 }

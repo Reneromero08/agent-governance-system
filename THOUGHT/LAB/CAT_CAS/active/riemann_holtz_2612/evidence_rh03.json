@@ -1,119 +1,119 @@
 {
   "experiment": "RH-03",
-  "source_arxiv": "arXiv:2612.03144v1",
-  "title": "Holtz Lemma 3.1 Heath-Brown Quadratic Large-Sieve Twist Selection",
-  "verdict": "HARDENED_IN_LAB",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "6d922b1479192564b2003dad6667670968be0dd8cb0662ac4838dfe824a47ac5",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
+    "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
+    "mechanism_receipt_hash": "3f1e038374036f1a418494b9006dc5312b4863290b47fa3f1fd8fbc6104f468b",
+    "numerical_results": [
+      {
+        "actual": 0.0,
+        "description": "Dirichlet coefficients of P_d(s) vanish identically for all 1 <= k <= U",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "rh03_mobius_exact_cancellation"
+      },
+      {
+        "actual": 0.968586,
+        "description": "At U=48 over 191 prime twists, good nonvanishing twist fraction exceeds 0.95",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.03141400000000005,
+        "test_id": "rh03_u48_good_twist_survival"
+      },
+      {
+        "actual": 0.5099261140513767,
+        "description": "L2 moment |P_d(s)|^2 at U=48 shrinks below (48/6)^(-0.25) < 0.6 of U=6",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.6,
+        "relative_error": 0.5099261140513767,
+        "test_id": "rh03_l2_moment_shrinkage"
+      }
+    ],
+    "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
+    "upstream_receipt_hash": "dfc87affc68c453f560a342d5bc8e269d17f7fe745cc76c32ab1db11c90c6a91"
+  },
+  "honest_scope_ceiling": "Verifies exact Mobius cancellation (k <= U) in Holtz's mollified polynomial P_d(s) and empirical L2 moment shrinkage + > 95% nonvanishing twist survival across 191 prime twists at s = 0.75 + 14.134725j. Asymptotic all-Z control rests on Heath-Brown (1995) Cor. 2.",
   "lemma_31_large_sieve": {
-    "test_point_s": "0.75 + 14.134725j",
-    "n_prime_twists_in_1500_3000": 191,
     "max_mobius_cancellation_err": 0.0,
-    "u6_mean_Pd_sq": 0.459898,
-    "u48_mean_Pd_sq": 0.234514,
-    "u48_std_Pd_sq": 0.382347,
-    "u48_ci95_Pd_sq": 0.054225,
-    "u48_good_twist_survival_frac": 0.968586,
     "mollifier_sweep_rows": [
       {
         "U_mollifier": 6,
         "V_truncation": 240,
-        "n_prime_twists": 191,
-        "mean_Pd_sq": 0.459898,
-        "std_Pd_sq": 0.51044,
         "ci95_Pd_sq": 0.072391,
-        "good_twist_survival_frac": 0.973822
+        "good_twist_survival_frac": 0.973822,
+        "mean_Pd_sq": 0.459898,
+        "n_prime_twists": 191,
+        "std_Pd_sq": 0.51044
       },
       {
         "U_mollifier": 12,
         "V_truncation": 240,
-        "n_prime_twists": 191,
-        "mean_Pd_sq": 0.392599,
-        "std_Pd_sq": 0.736148,
         "ci95_Pd_sq": 0.104401,
-        "good_twist_survival_frac": 0.968586
+        "good_twist_survival_frac": 0.968586,
+        "mean_Pd_sq": 0.392599,
+        "n_prime_twists": 191,
+        "std_Pd_sq": 0.736148
       },
       {
         "U_mollifier": 24,
         "V_truncation": 240,
-        "n_prime_twists": 191,
-        "mean_Pd_sq": 0.31055,
-        "std_Pd_sq": 0.4949,
         "ci95_Pd_sq": 0.070187,
-        "good_twist_survival_frac": 0.95288
+        "good_twist_survival_frac": 0.95288,
+        "mean_Pd_sq": 0.31055,
+        "n_prime_twists": 191,
+        "std_Pd_sq": 0.4949
       },
       {
         "U_mollifier": 48,
         "V_truncation": 240,
-        "n_prime_twists": 191,
-        "mean_Pd_sq": 0.234514,
-        "std_Pd_sq": 0.382347,
         "ci95_Pd_sq": 0.054225,
-        "good_twist_survival_frac": 0.968586
+        "good_twist_survival_frac": 0.968586,
+        "mean_Pd_sq": 0.234514,
+        "n_prime_twists": 191,
+        "std_Pd_sq": 0.382347
       }
-    ]
-  },
-  "honest_scope_ceiling": "Verifies exact Mobius cancellation (k <= U) in Holtz's mollified polynomial P_d(s) and empirical L2 moment shrinkage + > 95% nonvanishing twist survival across 191 prime twists at s = 0.75 + 14.134725j. Asymptotic all-Z control rests on Heath-Brown (1995) Cor. 2.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
-    "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
-    "accepted": true,
-    "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "50c19693474d7148072be9d43d1f8953a3a9a268b04009fb4462ffc2b20c928b",
-    "mechanism_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
-    "upstream_receipt_hash": "bc972e2f61fa7e12226f2666b3a14dbe00a40bc8af48f346af3b9b3c3e4cc68a",
-    "numerical_results": [
-      {
-        "test_id": "rh03_mobius_exact_cancellation",
-        "description": "Dirichlet coefficients of P_d(s) vanish identically for all 1 <= k <= U",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 0.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh03_u48_good_twist_survival",
-        "description": "At U=48 over 191 prime twists, good nonvanishing twist fraction exceeds 0.95",
-        "predicted": 1.0,
-        "rel_tol": 0.05,
-        "actual": 0.968586,
-        "relative_error": 0.03141400000000005,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "rh03_l2_moment_shrinkage",
-        "description": "L2 moment |P_d(s)|^2 at U=48 shrinks below (48/6)^(-0.25) < 0.6 of U=6",
-        "predicted": 0.0,
-        "rel_tol": 0.6,
-        "actual": 0.5099261140513767,
-        "relative_error": 0.5099261140513767,
-        "passed": true,
-        "error": null
-      }
-    ]
+    ],
+    "n_prime_twists_in_1500_3000": 191,
+    "test_point_s": "0.75 + 14.134725j",
+    "u48_ci95_Pd_sq": 0.054225,
+    "u48_good_twist_survival_frac": 0.968586,
+    "u48_mean_Pd_sq": 0.234514,
+    "u48_std_Pd_sq": 0.382347,
+    "u6_mean_Pd_sq": 0.459898
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "rh03_quadratic_large_sieve_twist",
-    "pre_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
-    "post_sha256": "bf4d53d4065014c5a80cb94149dc38d7a314c6227ba8ad782a6ef69d5bffe53d",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
-      "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
-      "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
-      "mechanism_receipt_hash": "db412feeaa81d2cdf343da0d6818f0b67b9e3ef17845153ec45989f729a17305",
+      "lean_lock_sha256": "6d922b1479192564b2003dad6667670968be0dd8cb0662ac4838dfe824a47ac5",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "50c19693474d7148072be9d43d1f8953a3a9a268b04009fb4462ffc2b20c928b",
+      "mechanism_file": "rh03_quadratic_large_sieve_twist.mechanism.json",
+      "mechanism_id": "cat_cas_rh03_quadratic_large_sieve_twist",
+      "mechanism_receipt_hash": "3f1e038374036f1a418494b9006dc5312b4863290b47fa3f1fd8fbc6104f468b",
+      "numerical_tests_passed": 3,
       "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "producer": "formalgen_evidence",
+      "record_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0"
     },
-    "receipt_hash": "3bffb7768c0d6dee5343748b227eed330d136096368123a6f9d6c922db01350c"
-  }
+    "operation": "rh03_quadratic_large_sieve_twist",
+    "parent_receipt_hash": "3f1e038374036f1a418494b9006dc5312b4863290b47fa3f1fd8fbc6104f468b",
+    "post_sha256": "bf4d53d4065014c5a80cb94149dc38d7a314c6227ba8ad782a6ef69d5bffe53d",
+    "pre_sha256": "facb3f1f2c62582f669fd80f7fbc700d85b91ff059e44a4862630eb6ae8fcda0",
+    "pure_catalytic": false,
+    "receipt_hash": "4bfc06b4ce33ca646d320cd1fd228b50f2e77ab96bf51e67d04e6ab36af6e007",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "source_arxiv": "arXiv:2612.03144v1",
+  "title": "Holtz Lemma 3.1 Heath-Brown Quadratic Large-Sieve Twist Selection",
+  "verdict": "HARDENED_IN_LAB"
 }

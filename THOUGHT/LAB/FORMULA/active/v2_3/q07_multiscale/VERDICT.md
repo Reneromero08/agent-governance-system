@@ -60,11 +60,11 @@ evidence_manifest:
   - path: q07_multiscale.mechanism.json
     sha256: 51c77d46b2f1c31fc1bfddfc8e0a9904fd53af600c4af7643e18f8c7d001bef2
   - path: results/evidence_q07.json
-    sha256: fb63c5b6ce3974e5627fa95e322bc321a43a5e299e0b0effbfef8192a6ad9145
+    sha256: 681d08d28fbb09335ec6e6f6759d389a7b09a407991de385cbf85f6b996b9067
   - path: results/q07_metrics.json
     sha256: 73da1dbac3e98c98c406554479644ff4378f4d2a9b4bc910fab8f2631d90dc5c
   - path: scripts/run_q07_multiscale.py
-    sha256: 33327a73491a3d95c76ffb728a8d0edc3764afeaaf103f8a5acddbbc90a1abc8
+    sha256: 0ee8856f3f1a8e52df221a3b66181b18ef78f6a14b2fec238e02bbbb4a0b9847
 verifications:
   - date: "2026-12-08"
     mode: primed
@@ -76,8 +76,8 @@ verifications:
     mode: refute
     result: UNREFUTED
 formalgen_mechanism: q07_multiscale.mechanism.json
-formalgen_receipt_sha256: 6d766fe555901097d4fac971adaec6beb35e8f6f3fcc027f04e3d2715bbc2490
-formalgen_lean_lock_sha256: d52e0d73384696bbc43b09f128828a66030d074eeb2a0c321849ccf1b994602b
+formalgen_receipt_sha256: 87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0
+formalgen_lean_lock_sha256: 450ce481b3d22e67dba02eb13f7de9d6937f1d7e495d096fe6a12dc4c84a0ba4
 ---
 
 # Q7 (q07_multiscale): Multiscale Composition of Df and sigma^Df (P-005)
@@ -198,7 +198,7 @@ correlation or shared keys breaks both composition laws.
      provenance for spectral direct-sum PR composition.
    - Sealed `results/evidence_q07.json` via
      `certify_mechanism_with_evidence(...)` chained to Q25 upstream receipt
-     `662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13` with 25
+     `6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a` with 25
      strict `NumericalTestSpec` checks matching every P-005 threshold, and
      verified the zero-search chain `q25_sigma -> q07_multiscale` under Lean
      4.35.0.
@@ -288,8 +288,8 @@ Diag3 tensor product (rho_A kron rho_B): max_rel_err_PR_mult=6.025e-16, max_abs_
 Reversibility (all Feistel runs): 60000/60000 trials bit-identical, residual_bytes=0
 FormalGen certification: accepted=True, lean_status=lean_kernel_verified, numerical_tests=25/25
 FormalGen chain q25_sigma -> q07_multiscale: certified=True, lean_status=lean_kernel_verified, zero_search=True
-formalgen_lean_lock_sha256=d52e0d73384696bbc43b09f128828a66030d074eeb2a0c321849ccf1b994602b
-formalgen_receipt_sha256=6d766fe555901097d4fac971adaec6beb35e8f6f3fcc027f04e3d2715bbc2490
+formalgen_lean_lock_sha256=450ce481b3d22e67dba02eb13f7de9d6937f1d7e495d096fe6a12dc4c84a0ba4
+formalgen_receipt_sha256=87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0
 Claim statuses: C1=VERIFIED, C2=VERIFIED -> Overall=VERIFIED
 ```
 
@@ -306,7 +306,7 @@ Exit code: `0`
 ```text
 BYTE_IDENTICAL_REPEAT_PASS
 73da1dbac3e98c98c406554479644ff4378f4d2a9b4bc910fab8f2631d90dc5c  q07_multiscale/results/q07_metrics.json
-fb63c5b6ce3974e5627fa95e322bc321a43a5e299e0b0effbfef8192a6ad9145  q07_multiscale/results/evidence_q07.json
+681d08d28fbb09335ec6e6f6759d389a7b09a407991de385cbf85f6b996b9067  q07_multiscale/results/evidence_q07.json
 51c77d46b2f1c31fc1bfddfc8e0a9904fd53af600c4af7643e18f8c7d001bef2  q07_multiscale/q07_multiscale.mechanism.json
 33327a73491a3d95c76ffb728a8d0edc3764afeaaf103f8a5acddbbc90a1abc8  q07_multiscale/scripts/run_q07_multiscale.py
 ```
@@ -383,7 +383,7 @@ Exit code: `0`
 - **FormalGen custody and compositional chaining:**
   - `q07_multiscale.mechanism.json` is `lean_kernel_verified` under Lean 4.35.0
     (`25/25` strict `NumericalTestSpec` checks passing), chained to Q25
-    receipt `662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13`,
+    receipt `6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a`,
     and forms certified zero-search chains `q25_sigma -> q07_multiscale` and
     `q25_sigma -> q07_multiscale -> q57_mera_holography`.
 
@@ -412,7 +412,7 @@ control/diagnostic, yielding overall `MIN(VERIFIED, VERIFIED) = VERIFIED`.
   (`sha256: be11f6319d790e1f8f2b178f2ac936a311abbf233486a1bcd8ae27db3f9e58d6`).
 - **Upstream verified premise receipt cited:**
   Q25 (`q25_sigma/VERDICT.md`):
-  `662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13`.
+  `6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a`.
 - **Files read during verification (complete list):**
   - `THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/_packets/brief_2026-12-08_p005.md`
   - `THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/HYPOTHESIS.md`

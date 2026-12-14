@@ -32,6 +32,7 @@ if __package__:
         LeanCertificationResult,
         certify_lean_source,
         certify_point,
+        equation_lock_sha256,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
     )
@@ -59,6 +60,7 @@ else:  # executed directly as a script
         LeanCertificationResult,
         certify_lean_source,
         certify_point,
+        equation_lock_sha256,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
     )
@@ -350,7 +352,7 @@ class FormalGenPipeline:
         numerical_tests: Sequence[NumericalTestSpec] = (),
         parent_receipt_hash: Optional[str] = None,
         *,
-        require_equations: bool = False,
+        require_equations: bool = True,
     ) -> PipelineAcceptanceRecord:
         """Run source review, Lean certification, and numerical tests; emit a receipt."""
         if mech.mechanism_id in self._records:
@@ -371,6 +373,7 @@ class FormalGenPipeline:
         lean_info.update(
             scope="structural",
             skeleton_status=lean_result.status,
+            skeleton_lock_sha256=lean_result.lock_sha256,
             evaluated_laws=[],
             point_status="not_run",
             equation_witness_verified=False,
@@ -389,8 +392,13 @@ class FormalGenPipeline:
                              unresolved_conditions=proof.unresolved, observations=proof.observations)
             if proof.evaluated_laws:
                 # Embedded experiment proofs use the original verifier's limit.
-                point = certify_point(proof.lean(record_sha256), timeout_seconds=180 if proof.observations else 30)
-                lean_info.update(point_status=point.status, point_sha256=point.certificate_sha256)
+                point_source = proof.lean(record_sha256)
+                point = certify_point(point_source, timeout_seconds=180 if proof.observations else 30)
+                lean_info.update(
+                    point_status=point.status,
+                    point_sha256=point.certificate_sha256,
+                    lock_sha256=equation_lock_sha256(point_source),
+                )
                 if point.status == "lean_kernel_verified":
                     lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
                                           else "equation_witness")
@@ -446,7 +454,7 @@ class FormalGenPipeline:
         parent_receipt_hash: Optional[str] = None,
         *,
         initial_state: Optional[Mapping[str, str | int | float]] = None,
-        require_equations: bool = False,
+        require_equations: bool = True,
     ) -> Dict[str, Any]:
         """Check a path at a supplied or declared point and receipt the proof scope."""
         ids = tuple(mechanism_ids)
@@ -798,6 +806,7 @@ def _self_test() -> int:
                         upper=0.6,
                     ),
                 ),
+                witness=(("participation_ratio", 0.3),),
             ),
             ObjectSpec(
                 object_id="probe_spectrum",
@@ -812,6 +821,7 @@ def _self_test() -> int:
                         upper=1.0,
                     ),
                 ),
+                witness=(("spectrum_profile", 0.25), ("spectral_entropy", 0.5)),
             ),
         ),
         morphisms=(
@@ -819,7 +829,7 @@ def _self_test() -> int:
                 morphism_id="m1_spectral_map",
                 src="probe_spec",
                 dst="probe_spectrum",
-                law_expr="spectrum(x)",
+                law_expr="out.spectrum_profile = 0.25; out.spectral_entropy = 0.5",
                 provenance="source",
                 domain_proof_id="proof_m1_spectral_map",
                 assumptions=("linear_response_regime",),
@@ -848,6 +858,7 @@ def _self_test() -> int:
                         upper=0.8,
                     ),
                 ),
+                witness=(("spectrum", 0.25),),
             ),
             ObjectSpec(
                 object_id="decay_report",
@@ -861,6 +872,7 @@ def _self_test() -> int:
                         upper=3.0,
                     ),
                 ),
+                witness=(("alpha", 1.5),),
             ),
         ),
         morphisms=(
@@ -868,7 +880,7 @@ def _self_test() -> int:
                 morphism_id="m2_decay_fit",
                 src="spectrum_in",
                 dst="decay_report",
-                law_expr="fit_alpha(x)",
+                law_expr="out.alpha = 1.5",
                 provenance="derived",
                 domain_proof_id="proof_m2_decay_fit",
             ),
@@ -924,7 +936,7 @@ def _self_test() -> int:
     assert abs(benchmark["typing_pruning_fraction"] - 0.75) < 1e-12, benchmark
     assert abs(benchmark["compositional_pruning_fraction"] - 0.875) < 1e-12, benchmark
     assert benchmark["kg_precision"] == 0.5 and benchmark["typed_precision"] == 0.5, benchmark
-    assert benchmark["compositional_precision"] == 1.0, benchmark
+    assert benchmark["exact_rational_edge_count"] == 1, benchmark
 
     chains = graph.enumerate_certified_chains(max_length=3, max_chains=50)
     assert chains["total_certified_chains"] == 1, chains
@@ -945,7 +957,7 @@ def _self_test() -> int:
             morphism_id="m1_entropy_tap",
             src="probe_spectrum",
             dst="entropy_readout",
-            law_expr="entropy_spectrum(x)",
+            law_expr="out.entropy_gradient = in.spectral_entropy",
             provenance="derived",
             domain_proof_id="proof_m1_entropy_tap",
         ),
@@ -962,6 +974,7 @@ def _self_test() -> int:
                         upper=1.0,
                     ),
                 ),
+                witness=(("entropy_gradient", 0.5),),
             ),
         ),
     )

@@ -34,11 +34,11 @@
   },
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "342cdf54d60c4fc437206616504dcc590708894763a61a72044c21c2a4392902",
+    "lean_lock_sha256": "992f8947f2f35e62d53c1f6db5ef6d030f3c62ecd61e55c42494803a0ca4ca3d",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "instrument_barrier.mechanism.json",
     "mechanism_id": "instrument_barrier",
-    "mechanism_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+    "mechanism_receipt_hash": "64d33fb3773b9378cb121bc9f404287608865bc688745c6da763143f4e1d40a6",
     "numerical_results": [
       {
         "actual": 16.0,
@@ -115,22 +115,22 @@
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "342cdf54d60c4fc437206616504dcc590708894763a61a72044c21c2a4392902",
+      "lean_lock_sha256": "992f8947f2f35e62d53c1f6db5ef6d030f3c62ecd61e55c42494803a0ca4ca3d",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "instrument_barrier.mechanism.json",
       "mechanism_id": "instrument_barrier",
-      "mechanism_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+      "mechanism_receipt_hash": "64d33fb3773b9378cb121bc9f404287608865bc688745c6da763143f4e1d40a6",
       "numerical_tests_passed": 6,
       "numerical_tests_run": 6,
       "producer": "formalgen_evidence",
       "record_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f"
     },
     "operation": "evidence_instrument_barrier",
-    "parent_receipt_hash": "c203cceaea289a213451c790ec07291154b80b991206b4dcadc20d89badb4385",
+    "parent_receipt_hash": "64d33fb3773b9378cb121bc9f404287608865bc688745c6da763143f4e1d40a6",
     "post_sha256": "f3e18244bcdeb0f46b33530ed3c242730815b61122ffc5c6708cb16341bbc19f",
     "pre_sha256": "f8858d263d72e9fba7e47372f8095f2c2a62f3a254627f2f70cbce9534c0eb7f",
     "pure_catalytic": false,
-    "receipt_hash": "fdf1eb1773aacfcff6eebee6a52c5e4d78f822e27359d37fcdbb44032a09ea3c",
+    "receipt_hash": "69397fe244963226e0f660ff083b011af70c1cd479fad670f1b634dfc0802b33",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   }

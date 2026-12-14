@@ -1,174 +1,174 @@
 {
-  "experiment": "EH-06",
-  "title": "Operational Arrow of Time: Controlled Catalytic Tape vs. Unmonitored Bath",
-  "verdict": "HARDENED_IN_LAB",
-  "quantum_unitary_control_sweep": {
-    "n_system_qubits": 2,
-    "n_bath_qubits": 6,
-    "mid_scrambled_S_system_bits": 1.916815,
-    "control_sweep_rows": [
-      {
-        "k_controlled_bath_qubits": 6,
-        "n_unmonitored_bath_qubits": 0,
-        "control_fraction_f_ctrl": 1.0,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 1.0,
-        "exact_schur_haar_system_fidelity": 1.0,
-        "exact_schur_haar_S_system_post_bits": -0.0,
-        "mean_pure_shot_fidelity": 1.0,
-        "mean_pure_shot_S_system_post_bits": 0.0
-      },
-      {
-        "k_controlled_bath_qubits": 5,
-        "n_unmonitored_bath_qubits": 1,
-        "control_fraction_f_ctrl": 0.833333,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.253388,
-        "exact_schur_haar_system_fidelity": 0.433113,
-        "exact_schur_haar_S_system_post_bits": 1.877533,
-        "mean_pure_shot_fidelity": 0.472315,
-        "mean_pure_shot_S_system_post_bits": 1.6767
-      },
-      {
-        "k_controlled_bath_qubits": 4,
-        "n_unmonitored_bath_qubits": 2,
-        "control_fraction_f_ctrl": 0.666667,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.066487,
-        "exact_schur_haar_system_fidelity": 0.288991,
-        "exact_schur_haar_S_system_post_bits": 1.992625,
-        "mean_pure_shot_fidelity": 0.289432,
-        "mean_pure_shot_S_system_post_bits": 1.943272
-      },
-      {
-        "k_controlled_bath_qubits": 3,
-        "n_unmonitored_bath_qubits": 3,
-        "control_fraction_f_ctrl": 0.5,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.020748,
-        "exact_schur_haar_system_fidelity": 0.260781,
-        "exact_schur_haar_S_system_post_bits": 1.998728,
-        "mean_pure_shot_fidelity": 0.257707,
-        "mean_pure_shot_S_system_post_bits": 1.955242
-      },
-      {
-        "k_controlled_bath_qubits": 2,
-        "n_unmonitored_bath_qubits": 4,
-        "control_fraction_f_ctrl": 0.333333,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.007643,
-        "exact_schur_haar_system_fidelity": 0.251541,
-        "exact_schur_haar_S_system_post_bits": 1.999855,
-        "mean_pure_shot_fidelity": 0.250179,
-        "mean_pure_shot_S_system_post_bits": 1.959946
-      },
-      {
-        "k_controlled_bath_qubits": 1,
-        "n_unmonitored_bath_qubits": 5,
-        "control_fraction_f_ctrl": 0.166667,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.004857,
-        "exact_schur_haar_system_fidelity": 0.249851,
-        "exact_schur_haar_S_system_post_bits": 1.999956,
-        "mean_pure_shot_fidelity": 0.247751,
-        "mean_pure_shot_S_system_post_bits": 1.956682
-      },
-      {
-        "k_controlled_bath_qubits": 0,
-        "n_unmonitored_bath_qubits": 6,
-        "control_fraction_f_ctrl": 0.0,
-        "S_global_bits": 0.0,
-        "exact_schur_haar_global_fidelity": 0.004361,
-        "exact_schur_haar_system_fidelity": 0.250129,
-        "exact_schur_haar_S_system_post_bits": 1.999982,
-        "mean_pure_shot_fidelity": 0.243693,
-        "mean_pure_shot_S_system_post_bits": 1.961091
-      }
-    ]
-  },
   "classical_feistel_control": {
-    "trials_per_point": 500,
     "feistel_rows": [
       {
-        "n_unmonitored_bits": 0,
         "empirical_exact_reversal_rate": 1.0,
+        "n_unmonitored_bits": 0,
         "theory_exp_minus_dS": 1.0
       },
       {
-        "n_unmonitored_bits": 1,
         "empirical_exact_reversal_rate": 0.538,
+        "n_unmonitored_bits": 1,
         "theory_exp_minus_dS": 0.5
       },
       {
-        "n_unmonitored_bits": 2,
         "empirical_exact_reversal_rate": 0.238,
+        "n_unmonitored_bits": 2,
         "theory_exp_minus_dS": 0.25
       },
       {
-        "n_unmonitored_bits": 4,
         "empirical_exact_reversal_rate": 0.07,
+        "n_unmonitored_bits": 4,
         "theory_exp_minus_dS": 0.0625
       },
       {
-        "n_unmonitored_bits": 8,
         "empirical_exact_reversal_rate": 0.002,
+        "n_unmonitored_bits": 8,
         "theory_exp_minus_dS": 0.003906
       }
-    ]
+    ],
+    "trials_per_point": 500
   },
-  "honest_scope_ceiling": "Demonstrates operational irreversibility emerging continuously from lost inverse tracking (f_ctrl < 1) inside strictly unitary zero-global-entropy dynamics, with zero host-GC bias. Does NOT derive cosmological initial conditions (Past Hypothesis).",
+  "experiment": "EH-06",
   "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh06_operational_arrow",
-    "mechanism_file": "eh06_operational_arrow.mechanism.json",
     "accepted": true,
-    "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+    "lean_lock_sha256": "dad88ffb7099d284fd352363c5aeed5b96a37a8057dd701f378d6ba1f9492df0",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "39183fcd97788787c77133cee00f64c174370173440ca989575cc6b13ead1bb4",
-    "mechanism_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
-    "upstream_receipt_hash": "",
+    "mechanism_file": "eh06_operational_arrow.mechanism.json",
+    "mechanism_id": "cat_cas_eh06_operational_arrow",
+    "mechanism_receipt_hash": "330848a0933981e22248555d994d5ec862038d09e64611d0647d9b1bae5d1fbf",
     "numerical_results": [
       {
-        "test_id": "eh06_controlled_exact_reversal",
+        "actual": 1.0,
         "description": "Full bath tracking f_ctrl=1.0 restores global state with exact fidelity 1.0",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 1e-09,
-        "actual": 1.0,
         "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "test_id": "eh06_controlled_exact_reversal"
       },
       {
-        "test_id": "eh06_unmonitored_entropy_saturation",
+        "actual": 1.999982,
         "description": "Zero bath control f_ctrl=0.0 saturates subsystem entropy near 2.0 bits",
+        "error": null,
+        "passed": true,
         "predicted": 2.0,
         "rel_tol": 0.02,
-        "actual": 1.999982,
         "relative_error": 9.000000000036756e-06,
-        "passed": true,
-        "error": null
+        "test_id": "eh06_unmonitored_entropy_saturation"
       }
-    ]
+    ],
+    "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+    "upstream_receipt_hash": ""
+  },
+  "honest_scope_ceiling": "Demonstrates operational irreversibility emerging continuously from lost inverse tracking (f_ctrl < 1) inside strictly unitary zero-global-entropy dynamics, with zero host-GC bias. Does NOT derive cosmological initial conditions (Past Hypothesis).",
+  "quantum_unitary_control_sweep": {
+    "control_sweep_rows": [
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 1.0,
+        "exact_schur_haar_S_system_post_bits": -0.0,
+        "exact_schur_haar_global_fidelity": 1.0,
+        "exact_schur_haar_system_fidelity": 1.0,
+        "k_controlled_bath_qubits": 6,
+        "mean_pure_shot_S_system_post_bits": 0.0,
+        "mean_pure_shot_fidelity": 1.0,
+        "n_unmonitored_bath_qubits": 0
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.833333,
+        "exact_schur_haar_S_system_post_bits": 1.877533,
+        "exact_schur_haar_global_fidelity": 0.253388,
+        "exact_schur_haar_system_fidelity": 0.433113,
+        "k_controlled_bath_qubits": 5,
+        "mean_pure_shot_S_system_post_bits": 1.6767,
+        "mean_pure_shot_fidelity": 0.472315,
+        "n_unmonitored_bath_qubits": 1
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.666667,
+        "exact_schur_haar_S_system_post_bits": 1.992625,
+        "exact_schur_haar_global_fidelity": 0.066487,
+        "exact_schur_haar_system_fidelity": 0.288991,
+        "k_controlled_bath_qubits": 4,
+        "mean_pure_shot_S_system_post_bits": 1.943272,
+        "mean_pure_shot_fidelity": 0.289432,
+        "n_unmonitored_bath_qubits": 2
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.5,
+        "exact_schur_haar_S_system_post_bits": 1.998728,
+        "exact_schur_haar_global_fidelity": 0.020748,
+        "exact_schur_haar_system_fidelity": 0.260781,
+        "k_controlled_bath_qubits": 3,
+        "mean_pure_shot_S_system_post_bits": 1.955242,
+        "mean_pure_shot_fidelity": 0.257707,
+        "n_unmonitored_bath_qubits": 3
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.333333,
+        "exact_schur_haar_S_system_post_bits": 1.999855,
+        "exact_schur_haar_global_fidelity": 0.007643,
+        "exact_schur_haar_system_fidelity": 0.251541,
+        "k_controlled_bath_qubits": 2,
+        "mean_pure_shot_S_system_post_bits": 1.959946,
+        "mean_pure_shot_fidelity": 0.250179,
+        "n_unmonitored_bath_qubits": 4
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.166667,
+        "exact_schur_haar_S_system_post_bits": 1.999956,
+        "exact_schur_haar_global_fidelity": 0.004857,
+        "exact_schur_haar_system_fidelity": 0.249851,
+        "k_controlled_bath_qubits": 1,
+        "mean_pure_shot_S_system_post_bits": 1.956682,
+        "mean_pure_shot_fidelity": 0.247751,
+        "n_unmonitored_bath_qubits": 5
+      },
+      {
+        "S_global_bits": 0.0,
+        "control_fraction_f_ctrl": 0.0,
+        "exact_schur_haar_S_system_post_bits": 1.999982,
+        "exact_schur_haar_global_fidelity": 0.004361,
+        "exact_schur_haar_system_fidelity": 0.250129,
+        "k_controlled_bath_qubits": 0,
+        "mean_pure_shot_S_system_post_bits": 1.961091,
+        "mean_pure_shot_fidelity": 0.243693,
+        "n_unmonitored_bath_qubits": 6
+      }
+    ],
+    "mid_scrambled_S_system_bits": 1.916815,
+    "n_bath_qubits": 6,
+    "n_system_qubits": 2
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh06_controlled_vs_unmonitored_arrow",
-    "pre_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
-    "post_sha256": "c1c6e0ee206680a17405094d160c124ef4365deed1bff3c9b292ff1144a893f9",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh06_operational_arrow",
-      "mechanism_file": "eh06_operational_arrow.mechanism.json",
-      "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
-      "mechanism_receipt_hash": "9e18e8d87eb2f0a57552b61eadd995ef57071221027475e55d9e225a6b3062f3",
+      "lean_lock_sha256": "dad88ffb7099d284fd352363c5aeed5b96a37a8057dd701f378d6ba1f9492df0",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "39183fcd97788787c77133cee00f64c174370173440ca989575cc6b13ead1bb4",
+      "mechanism_file": "eh06_operational_arrow.mechanism.json",
+      "mechanism_id": "cat_cas_eh06_operational_arrow",
+      "mechanism_receipt_hash": "330848a0933981e22248555d994d5ec862038d09e64611d0647d9b1bae5d1fbf",
+      "numerical_tests_passed": 2,
       "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+      "producer": "formalgen_evidence",
+      "record_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817"
     },
-    "receipt_hash": "4a61bb9d4a0c83a9777294cf4cd832cc709076794f78f1b5e0a70e75d0fbcd9d"
-  }
+    "operation": "eh06_controlled_vs_unmonitored_arrow",
+    "parent_receipt_hash": "330848a0933981e22248555d994d5ec862038d09e64611d0647d9b1bae5d1fbf",
+    "post_sha256": "c1c6e0ee206680a17405094d160c124ef4365deed1bff3c9b292ff1144a893f9",
+    "pre_sha256": "d75abd0bf53321ccd6ffa059d1e71ec8dfad57c3f498c164f6a5c1e9a57e8817",
+    "pure_catalytic": false,
+    "receipt_hash": "fd542e3471130df2c66355edec3bc4d0c038e7f11618293f325cccb9a0654372",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "Operational Arrow of Time: Controlled Catalytic Tape vs. Unmonitored Bath",
+  "verdict": "HARDENED_IN_LAB"
 }

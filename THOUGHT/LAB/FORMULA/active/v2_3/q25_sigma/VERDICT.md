@@ -48,7 +48,7 @@ evidence_manifest:
   - path: q25_sigma.mechanism.json
     sha256: 2adf3ad293e676a9f994b9fec467dbfa84750d12d44dab6ef29c3bad04865118
   - path: results/evidence_q25.json
-    sha256: 080fa52f5d04113e709be08485e9aae2ec699e733b8b94fbbd452454ea1a8dcc
+    sha256: 73f8b27b032b63c62b0693e580cb1061557cc726cd1bae41c79bc0bfc82ee583
   - path: results/q25_metrics.json
     sha256: 340d734ad9be0fa3fffece8f9eba2f77bd662a5528d969f1fd6d83ce459d3540
   - path: scripts/run_q25_sigma.py
@@ -64,8 +64,8 @@ verifications:
     mode: refute
     result: UNREFUTED
 formalgen_mechanism: q25_sigma.mechanism.json
-formalgen_receipt_sha256: 662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13
-formalgen_lean_lock_sha256: 7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9
+formalgen_receipt_sha256: 6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a
+formalgen_lean_lock_sha256: 9f6fcd4fe9771cc5fe11579346e12bffeb43597f807d1dc9fcdd0e40cf933e17
 ---
 
 # Q25 (q25_sigma): First-Principles Derivation of Feistel Survival Factor sigma
@@ -191,8 +191,8 @@ Control 3 (multi-round DF-FEISTEL-01, seed=20261212):
 Control 3 summary: OLS R2=0.99998721, slope=0.999527, intercept=-0.001412, outliers_th=0/6, outliers_emp=0/6
 Reversibility (all experiments): 7400/7400 trials bit-identical, residual_bytes=0
 FormalGen certification: accepted=True, lean_status=lean_kernel_verified, numerical_tests=9/9
-formalgen_lean_lock_sha256=7754bbc6c3dc232c3a68270f0b0c44f8fa8931f13cb7731b425490fdab6cbfc9
-formalgen_receipt_sha256=662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13
+formalgen_lean_lock_sha256=9f6fcd4fe9771cc5fe11579346e12bffeb43597f807d1dc9fcdd0e40cf933e17
+formalgen_receipt_sha256=6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a
 Overall earned status: VERIFIED
 ```
 

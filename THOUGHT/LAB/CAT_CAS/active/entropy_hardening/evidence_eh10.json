@@ -1,141 +1,141 @@
 {
   "experiment": "EH-10",
-  "title": "Hardened Buhrman Entangling Catalytic Runtime/Readout Decoupling & Moonshot Handoff",
-  "verdict": "HARDENED_IN_LAB",
-  "runtime_vs_readout_decoupling": {
-    "circuit": "4-qubit Quantum Buhrman Catalytic Toffoli (3 fine qubits + 1 dirty catalyst qubit)",
-    "mid_flight_mutual_info_I_S_C_bits": 1.810262,
-    "mid_flight_non_product_trace_dist": 0.700889,
-    "end_mutual_info_I_S_C_bits": 0.0,
-    "max_fine_correlator_err": 4.163336342344337e-17,
-    "end_state_fidelity": 1.0,
-    "dirty_tape_restore_trace_dist": 1.1102230246251565e-16,
-    "universal_pure_dirty_0_1_max_err": 0.0,
-    "harlow_hayden_decode_calls_during_runtime": 0,
-    "formalgen_runtime_to_macro_query_accepted": true,
-    "formalgen_runtime_to_micro_decode_pruned": true,
-    "formalgen_micro_decode_false_edges_pruned": 1
-  },
-  "verified_stage1_to_4_receipt_ledger": {
-    "EH-01": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "6576de90a8782306ac87777d720a1303f0c7b297cff694b8ce1fc4fd32016a17"
-    },
-    "EH-02": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "737509c73df0156723fb2ee9a5afa64b4c34a6084edb4e114b1c0821c62ef6da"
-    },
-    "EH-03": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "eeed45eeff999afca621358af90ed577fc19a2af9ef4e0b056dc3958605b1636"
-    },
-    "EH-04": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89"
-    },
-    "EH-05": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "bb0f6f0c871287f985d51dbcf1f587eb119ecf3f5b8a7a8c932610fd62bd054c"
-    },
-    "EH-06": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "4a61bb9d4a0c83a9777294cf4cd832cc709076794f78f1b5e0a70e75d0fbcd9d"
-    },
-    "EH-07": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "50e86301d023251d573c9d94022015556ee43df2ae2f97359aa83bcd22576902"
-    },
-    "GROK-FG": {
-      "verdict": "HARDENED_IN_LAB",
-      "receipt_hash": "1af8ec5522469752af04b06c0c727f9a34530dcd63ccd2695a1f94a33c142a5d"
-    },
-    "EH-08": {
-      "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "9986870ec9684d921380f0d9505ac7fa14714538e95247045eb83837d38a45e2"
-    },
-    "EH-09": {
-      "verdict": "SHARPENED_BOUNDARY",
-      "receipt_hash": "054a6c1a254f34a288c9ae0ec5e70386473afd3d5e838e87e06f1182e84d0711"
-    }
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "80119eec3ea19b35b5c25e943f5ae2b95af355938cfde6f77045ae1174ce2b74",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
+    "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
+    "mechanism_receipt_hash": "ef8c27c95135e066a0770b0d9994aacb559eb730ef40b7222b35e29ad1e5aad1",
+    "numerical_results": [
+      {
+        "actual": 1.0,
+        "description": "4-qubit Quantum Buhrman Catalytic Toffoli reproduces standalone fine state (fid=1.0)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh10_buhrman_end_state_fidelity"
+      },
+      {
+        "actual": 0.0,
+        "description": "Fine-grained internal runtime invokes 0 Harlow-Hayden bulk decoding calls",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh10_zero_harlow_hayden_decode_calls"
+      }
+    ],
+    "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+    "upstream_receipt_hash": "6d89cd88cf5d00bff6b1bd9f8bc9ead683cdcb4336a28844792824c0edf9d10c"
   },
   "moonshot_factory_handoff": {
-    "target_ledger": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md",
     "branch_status": "OPEN",
     "formula_index_bridges": [
       "THOUGHT/LAB/FORMULA/baselines/v2_2/q57_mera_holography/test_mera_rt.py (multi-scale Feistel RT min-cut <= R vs linear 4L)",
       "THOUGHT/LAB/FORMULA/baselines/v2_2/q25_sigma/verify_q25.py (first-principles Feistel hash sigma = 2^{-h})",
       "THOUGHT/LAB/FORMULA/baselines/v4/FORMALIZATION/HARDENING_RESULTS.md (QEC sequential holdout & honest GR structural scope)"
     ],
+    "target_ledger": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md",
     "weapons_handed_off": [
       {
         "from_track": "EH-01",
-        "tool": "Max-entropy dirty-tape operator-norm conservation (||rho_t||_infty <= 2^{-H_min}, 61.77x Bad suppression)",
-        "moonshot_target": "Branch 1 (tall_skinny_treeeval) & Branch 2 (nonlinear catalytic LDCs)"
+        "moonshot_target": "Branch 1 (tall_skinny_treeeval) & Branch 2 (nonlinear catalytic LDCs)",
+        "tool": "Max-entropy dirty-tape operator-norm conservation (||rho_t||_infty <= 2^{-H_min}, 61.77x Bad suppression)"
       },
       {
         "from_track": "EH-03",
-        "tool": "Mid-flight scrambled CSPACE / N19 non-restoring Bad telescoping & QCSPACE Thm 9 evasion",
-        "moonshot_target": "Branch 1 (catalytic call-stack compression H * log b -> o(H))"
+        "moonshot_target": "Branch 1 (catalytic call-stack compression H * log b -> o(H))",
+        "tool": "Mid-flight scrambled CSPACE / N19 non-restoring Bad telescoping & QCSPACE Thm 9 evasion"
       },
       {
         "from_track": "EH-07",
-        "tool": "Commuting E14 zero-tick internal loops vs non-commuting record writes",
-        "moonshot_target": "Branch 2 (adaptive reversible uncomputed queries on dirty residues)"
-      }
-    ]
-  },
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
-    "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
-    "accepted": true,
-    "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "464eb3c0516f82cb1aaf527e3048f9c19802bc52acea7260cc3c9fa70aeaff2b",
-    "mechanism_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
-    "upstream_receipt_hash": "eeed45eeff999afca621358af90ed577fc19a2af9ef4e0b056dc3958605b1636",
-    "numerical_results": [
-      {
-        "test_id": "eh10_buhrman_end_state_fidelity",
-        "description": "4-qubit Quantum Buhrman Catalytic Toffoli reproduces standalone fine state (fid=1.0)",
-        "predicted": 1.0,
-        "rel_tol": 1e-09,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh10_zero_harlow_hayden_decode_calls",
-        "description": "Fine-grained internal runtime invokes 0 Harlow-Hayden bulk decoding calls",
-        "predicted": 0.0,
-        "rel_tol": 1e-09,
-        "actual": 0.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "moonshot_target": "Branch 2 (adaptive reversible uncomputed queries on dirty residues)",
+        "tool": "Commuting E14 zero-tick internal loops vs non-commuting record writes"
       }
     ]
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh10_moonshot_handoff_and_decoupling",
-    "pre_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
-    "post_sha256": "8df9a1e87c6e13e3c0eb4e5a5d751c9adada12187719c3de80cf7ec807ca18ff",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
-      "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
-      "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
-      "mechanism_receipt_hash": "4998f18d5692f060f509f36a2726699c48317c037e7ab9cd9a15495743b40c1e",
+      "lean_lock_sha256": "80119eec3ea19b35b5c25e943f5ae2b95af355938cfde6f77045ae1174ce2b74",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "464eb3c0516f82cb1aaf527e3048f9c19802bc52acea7260cc3c9fa70aeaff2b",
+      "mechanism_file": "eh10_runtime_readout_decoupling.mechanism.json",
+      "mechanism_id": "cat_cas_eh10_runtime_readout_decoupling",
+      "mechanism_receipt_hash": "ef8c27c95135e066a0770b0d9994aacb559eb730ef40b7222b35e29ad1e5aad1",
+      "numerical_tests_passed": 2,
       "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+      "producer": "formalgen_evidence",
+      "record_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5"
     },
-    "receipt_hash": "e6337a7749323e94e77e61a6281a2864aedcedaefacd966cf1ea6ba804651bd4"
+    "operation": "eh10_moonshot_handoff_and_decoupling",
+    "parent_receipt_hash": "ef8c27c95135e066a0770b0d9994aacb559eb730ef40b7222b35e29ad1e5aad1",
+    "post_sha256": "b3a12b636950b3bfd44a961a9d3ab091ab788b91fd35c3ba97e1e657966739ac",
+    "pre_sha256": "d2d998d176a9bf534da894fb1c5b83401377ca6f2b71ba2ea333f04552d05dc5",
+    "pure_catalytic": false,
+    "receipt_hash": "8c3195ad9831bbbf11dc7229ce7e02a30d4938ae1d0420e1c7e6532fb7991335",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "runtime_vs_readout_decoupling": {
+    "circuit": "4-qubit Quantum Buhrman Catalytic Toffoli (3 fine qubits + 1 dirty catalyst qubit)",
+    "dirty_tape_restore_trace_dist": 1.1102230246251565e-16,
+    "end_mutual_info_I_S_C_bits": 0.0,
+    "end_state_fidelity": 1.0,
+    "formalgen_micro_decode_false_edges_pruned": 1,
+    "formalgen_runtime_to_macro_query_accepted": true,
+    "formalgen_runtime_to_micro_decode_pruned": true,
+    "harlow_hayden_decode_calls_during_runtime": 0,
+    "max_fine_correlator_err": 4.163336342344337e-17,
+    "mid_flight_mutual_info_I_S_C_bits": 1.810262,
+    "mid_flight_non_product_trace_dist": 0.700889,
+    "universal_pure_dirty_0_1_max_err": 0.0
+  },
+  "title": "Hardened Buhrman Entangling Catalytic Runtime/Readout Decoupling & Moonshot Handoff",
+  "verdict": "HARDENED_IN_LAB",
+  "verified_stage1_to_4_receipt_ledger": {
+    "EH-01": {
+      "receipt_hash": "10503570c7911689a8a5b48a2fb7561eb2e6571291a00f9285833002deca6a82",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-02": {
+      "receipt_hash": "27dc9c5eb4500cd90c9911530ddfd8477fc2545e662cb4bdc12467af5b1c799e",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-03": {
+      "receipt_hash": "6d89cd88cf5d00bff6b1bd9f8bc9ead683cdcb4336a28844792824c0edf9d10c",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-04": {
+      "receipt_hash": "f6138874556395bf64f6f6adc6ae12dc14b8596d202986b54e445fc6afed0bba",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-05": {
+      "receipt_hash": "260c9a6cb023949029299938a12e1257ad1405dd123626327bca85d5a8065c8b",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-06": {
+      "receipt_hash": "fd542e3471130df2c66355edec3bc4d0c038e7f11618293f325cccb9a0654372",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-07": {
+      "receipt_hash": "503ef28505800c8e6cf9e1a33c473864f06638a67d1d446889071bc7d0b219b2",
+      "verdict": "HARDENED_IN_LAB"
+    },
+    "EH-08": {
+      "receipt_hash": "8ee104016e78c4561949f00fceb0dff54851e97801615c1ddad3b316c383b9fd",
+      "verdict": "SHARPENED_BOUNDARY"
+    },
+    "EH-09": {
+      "receipt_hash": "dfd1a1bebbd8c8737f9e1a75db5af3034ef7e130a14e718524aef158dd719a2f",
+      "verdict": "SHARPENED_BOUNDARY"
+    },
+    "GROK-FG": {
+      "receipt_hash": "03c6408e72f6ee2ca586e564b2e23a2f8ba6a37ee2694f50a58fcb504cd79b1b",
+      "verdict": "HARDENED_IN_LAB"
+    }
   }
 }

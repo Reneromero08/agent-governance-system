@@ -60,11 +60,11 @@ evidence_manifest:
   - path: q57_mera_holography.mechanism.json
     sha256: bc0d95acb5fa21cb9b798b96209eae2e8c332f395dbf83e1660445024e45d08f
   - path: results/evidence_q57.json
-    sha256: d96709d2494e88d67c3c5486487de0a84364f8bd617f4919b5a72da2f7f87201
+    sha256: 76ded6f093c74994e86f2200d10e56059a1694e759a205a8e1b61ead2ced9de2
   - path: results/q57_metrics.json
     sha256: a914aee54261a676d60d4f2c583a1cb6a11c8f3b6d40d606ad9ae0cf72557815
   - path: scripts/run_q57_mera_holography.py
-    sha256: 922d345d55de93c7472cf31ae975ed7f58cd067d6a52f90e83606bef23789353
+    sha256: 3b0851ad8adc3c8fccbce102e7960baa039f5ba8da73916ec69b7c9ee36c2db9
 verifications:
   - date: "2026-12-08"
     mode: primed
@@ -76,8 +76,8 @@ verifications:
     mode: refute
     result: UNREFUTED
 formalgen_mechanism: q57_mera_holography.mechanism.json
-formalgen_receipt_sha256: eae60d7d3f70237aa6a3b6a6d6c174d27d00eff170e2ba29f7b7267a73791e54
-formalgen_lean_lock_sha256: 3a0ac4fd9df3b17a567117ae72c8f7de25c2cc19b602f839dc0b27058b70ef0f
+formalgen_receipt_sha256: bdde0efb63ad9fe6346f4c572b28af1e08a890ba1db45d113a5d80e3a1a5957d
+formalgen_lean_lock_sha256: 9a10ed22b0040669466cd440cd6d1ca3dd072ae4f7bce045d3b9387f489a7a0b
 ---
 
 # Q57 (q57_mera_holography): Multi-Scale MERA Feistel Subregion Min-Cut Bound vs Standard Feistel Scaling
@@ -277,9 +277,9 @@ Reversibility total: 300/300 bit-identical, residual_bits=0
 
 --- FormalGen Custody & Cross-Lab EH-11 Bridge ---
 FormalGen certification: accepted=True, lean_status=lean_kernel_verified, numerical_tests=13/13
-upstream_q25_receipt_hash=662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13
-formalgen_lean_lock_sha256=3a0ac4fd9df3b17a567117ae72c8f7de25c2cc19b602f839dc0b27058b70ef0f
-formalgen_receipt_sha256=eae60d7d3f70237aa6a3b6a6d6c174d27d00eff170e2ba29f7b7267a73791e54
+upstream_q25_receipt_hash=6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a
+formalgen_lean_lock_sha256=9a10ed22b0040669466cd440cd6d1ca3dd072ae4f7bce045d3b9387f489a7a0b
+formalgen_receipt_sha256=bdde0efb63ad9fe6346f4c572b28af1e08a890ba1db45d113a5d80e3a1a5957d
 Cross-lab bridge: q57_mera_holography -> cat_cas_eh11_holographic_rt_geometry -> zero_search=True, certified=True, lean_status=lean_kernel_verified, witness={'d:rt_mincut_bits': 1.0, 'd:global_bulk_bits': 32.0}, physical=True
 Overall earned status: VERIFIED
 ```
@@ -362,7 +362,7 @@ Verbatim stdout:
   - Repeat execution produced byte-for-byte identical `results/q57_metrics.json`
     (`a914aee54261a676d60d4f2c583a1cb6a11c8f3b6d40d606ad9ae0cf72557815`) and
     `results/evidence_q57.json`
-    (`d96709d2494e88d67c3c5486487de0a84364f8bd617f4919b5a72da2f7f87201`).
+    (`76ded6f093c74994e86f2200d10e56059a1694e759a205a8e1b61ead2ced9de2`).
   - FormalGen certified `q57_mera_holography` with
     `lean_status=lean_kernel_verified` (Lean 4.35.0), `13/13` numerical tests
     passing, receipt chained to Q25's verified receipt hash, and zero-search
@@ -419,7 +419,7 @@ in-experiment controls, yielding overall `MIN(VERIFIED, VERIFIED) = VERIFIED`.
   (`sha256: 4533d2037ba13253dd0c5ee19761585c5b90c20f0c08302d0e9306f415381821`).
 - **Verified upstream lab premise receipt:**
   Q25 (`q25_sigma/VERDICT.md`):
-  `662769caad13c0a7f5df2c0e44608bebd3ca676a016de11513e12882e5bd1f13`.
+  `6d6e99add152015c1a2bb4d19254af4c5c8c8b3ec9da568e1936b1999783aa9a`.
 - **Files read during verification and Stage 6 remediation (complete list):**
   - `THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/_packets/brief_2026-12-08.md`
   - `THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/HYPOTHESIS.md`

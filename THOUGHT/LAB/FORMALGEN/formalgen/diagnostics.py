@@ -16,7 +16,12 @@ from typing import Any, Dict, List, Sequence
 
 from .compositional_graph import CompositionalGraph
 from .equations import record_obligations
-from .lean_certifier import certify_lean_source, certify_point, generate_mechanism_lean
+from .lean_certifier import (
+    certify_lean_source,
+    certify_point,
+    equation_lock_sha256,
+    generate_mechanism_lean,
+)
 from .loader import (
     SKIP_DIR_NAMES,
     _as_float,
@@ -82,7 +87,14 @@ def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[s
         raise ValueError("mechanism record mismatch")
     if cert["lean_status"] != "lean_kernel_verified":
         raise ValueError("receipt does not record live kernel verification")
-    lean_code, lock = generate_mechanism_lean(mech)
+    lean_code, skel_lock = generate_mechanism_lean(mech)
+    proof = record_obligations(mech)
+    if proof.evaluated_laws:
+        point_source = proof.lean(mech.sha256())
+        lock = equation_lock_sha256(point_source)
+    else:
+        point_source = None
+        lock = skel_lock
     if cert["lean_lock_sha256"] != lock:
         raise ValueError("mechanism lock mismatch")
     if verify_lean:
@@ -91,10 +103,9 @@ def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[s
             skel_res = certify_lean_source(lean_code)
             if not skel_res.passed or skel_res.status != "lean_kernel_verified":
                 raise ValueError(f"live Lean verification failed for {mech.mechanism_id}: {skel_res.status}")
-            proof = record_obligations(mech)
-            if proof.evaluated_laws:
+            if point_source is not None:
                 pt_res = certify_point(
-                    proof.lean(rec_sha), timeout_seconds=180 if proof.observations else 30
+                    point_source, timeout_seconds=180 if proof.observations else 30
                 )
                 if not pt_res.passed or pt_res.status != "lean_kernel_verified":
                     raise ValueError(

@@ -1,10 +1,71 @@
 {
   "experiment": "EH-11",
-  "title": "Exact Discrete Holographic Geometry ([[5,1,3]] Perfect Tensor RT + Q57 Feistel + 4 l_P^2 SI Bridge)",
-  "verdict": "HARDENED_IN_LAB",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "824ff96c9b0d83ace5cf36b7b3d18d52afb1148522c5d434bff9c2e536d0226c",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
+    "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
+    "mechanism_receipt_hash": "5f7827f2fd02299cd192d270492748523a956f7b0a6376d3cfcff6506c4b0ddd",
+    "numerical_results": [
+      {
+        "actual": 2.220446049250313e-16,
+        "description": "All 30 non-trivial boundary regions of [[5,1,3]] code obey exact discrete RT area law",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 2.220446049250313e-16,
+        "test_id": "eh11_perfect_tensor_rt_err"
+      },
+      {
+        "actual": 1.0,
+        "description": "All 10 two-qubit boundary erasures recover bulk logical qubit with fidelity 1.0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "eh11_wedge_recovery_fidelity"
+      },
+      {
+        "actual": 8.881784197001252e-16,
+        "description": "Causal shadow mutual information I(bulk:E) vanishes identically across all 10 erasures",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 8.881784197001252e-16,
+        "test_id": "eh11_causal_shadow_mi"
+      },
+      {
+        "actual": 32.0,
+        "description": "Multi-scale Feistel achieves 32x min-cut compression over standard Feistel at L=64",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 1e-06,
+        "relative_error": 0.0,
+        "test_id": "eh11_q57_l64_compression_ratio"
+      }
+    ],
+    "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
+    "upstream_receipt_hash": "0df25f503e216f43e9a019ad03a5b4654c9dd26fa5f3e02efe096b1f53cd1607"
+  },
+  "formalgen_planck_si_bridge": {
+    "area_per_bit_m2": 7.242778067332535e-70,
+    "explicit_4_lP2_bridge_accepted": true,
+    "explicit_4_lP2_typed_matches": 1,
+    "raw_bits_to_m2_pruned": true,
+    "raw_label_only_false_edges": 1
+  },
+  "honest_scope_ceiling": "Proves exact discrete Ryu-Takayanagi area law S(A) = |gamma_A| across all 30 regions of the [[5,1,3]] HaPPY perfect tensor, 10/10 exact unitary entanglement-wedge erasure recoveries, Q57 sub-extensive Feistel min-cuts (<= R vs linear 4L), and explicit 4*l_P^2 SI dimensional bridging. Does NOT derive 4D dynamical Einstein curvature G_uv = 8 pi G T_uv from scratch.",
   "perfect_tensor_rt_code": {
-    "perfect_tensor_cuts_verified": 41,
+    "max_causal_shadow_mutual_info_bits": 8.881784197001252e-16,
     "max_perfect_tensor_entropy_err": 8.881784197001252e-16,
+    "max_rt_area_law_err": 2.220446049250313e-16,
+    "min_entanglement_wedge_recovery_fidelity": 1.0,
+    "perfect_tensor_cuts_verified": 41,
     "rt_boundary_regions_verified": 30,
     "rt_entropy_by_region_size": {
       "1": 1.0,
@@ -12,148 +73,87 @@
       "3": 2.0,
       "4": 1.0
     },
-    "max_rt_area_law_err": 2.220446049250313e-16,
-    "two_qubit_erasures_verified": 10,
-    "min_entanglement_wedge_recovery_fidelity": 1.0,
-    "max_causal_shadow_mutual_info_bits": 8.881784197001252e-16
+    "two_qubit_erasures_verified": 10
   },
   "q57_multiscale_feistel_rt": {
     "N_sites": 256,
     "R_rounds": 8,
-    "max_multiscale_mincut": 4,
     "bound_R_satisfied": true,
+    "max_multiscale_mincut": 4,
     "ratio_at_L64": 32.0,
     "scaling_rows": [
       {
-        "subregion_L": 1,
+        "compression_ratio": 1.0,
         "multiscale_mincut": 2,
         "standard_mincut": 2,
-        "compression_ratio": 1.0
+        "subregion_L": 1
       },
       {
-        "subregion_L": 2,
+        "compression_ratio": 1.33,
         "multiscale_mincut": 3,
         "standard_mincut": 4,
-        "compression_ratio": 1.33
+        "subregion_L": 2
       },
       {
-        "subregion_L": 4,
+        "compression_ratio": 2.0,
         "multiscale_mincut": 4,
         "standard_mincut": 8,
-        "compression_ratio": 2.0
+        "subregion_L": 4
       },
       {
-        "subregion_L": 8,
+        "compression_ratio": 4.0,
         "multiscale_mincut": 4,
         "standard_mincut": 16,
-        "compression_ratio": 4.0
+        "subregion_L": 8
       },
       {
-        "subregion_L": 16,
+        "compression_ratio": 8.0,
         "multiscale_mincut": 4,
         "standard_mincut": 32,
-        "compression_ratio": 8.0
+        "subregion_L": 16
       },
       {
-        "subregion_L": 32,
+        "compression_ratio": 16.0,
         "multiscale_mincut": 4,
         "standard_mincut": 64,
-        "compression_ratio": 16.0
+        "subregion_L": 32
       },
       {
-        "subregion_L": 64,
+        "compression_ratio": 32.0,
         "multiscale_mincut": 4,
         "standard_mincut": 128,
-        "compression_ratio": 32.0
+        "subregion_L": 64
       },
       {
-        "subregion_L": 128,
+        "compression_ratio": 128.0,
         "multiscale_mincut": 2,
         "standard_mincut": 256,
-        "compression_ratio": 128.0
-      }
-    ]
-  },
-  "formalgen_planck_si_bridge": {
-    "raw_bits_to_m2_pruned": true,
-    "raw_label_only_false_edges": 1,
-    "explicit_4_lP2_bridge_accepted": true,
-    "explicit_4_lP2_typed_matches": 1,
-    "area_per_bit_m2": 7.242778067332535e-70
-  },
-  "honest_scope_ceiling": "Proves exact discrete Ryu-Takayanagi area law S(A) = |gamma_A| across all 30 regions of the [[5,1,3]] HaPPY perfect tensor, 10/10 exact unitary entanglement-wedge erasure recoveries, Q57 sub-extensive Feistel min-cuts (<= R vs linear 4L), and explicit 4*l_P^2 SI dimensional bridging. Does NOT derive 4D dynamical Einstein curvature G_uv = 8 pi G T_uv from scratch.",
-  "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
-    "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
-    "accepted": true,
-    "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
-    "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "ed4e630faba5b77db062809013a3bf26c48b6b36dc50c65a9fddecd2ad0296b6",
-    "mechanism_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
-    "upstream_receipt_hash": "eff0353b7059f7ec19aa0f70bda2c187b4ba0f84efdc07b17734fbdb815fafee",
-    "numerical_results": [
-      {
-        "test_id": "eh11_perfect_tensor_rt_err",
-        "description": "All 30 non-trivial boundary regions of [[5,1,3]] code obey exact discrete RT area law",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 2.220446049250313e-16,
-        "relative_error": 2.220446049250313e-16,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh11_wedge_recovery_fidelity",
-        "description": "All 10 two-qubit boundary erasures recover bulk logical qubit with fidelity 1.0",
-        "predicted": 1.0,
-        "rel_tol": 1e-09,
-        "actual": 1.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh11_causal_shadow_mi",
-        "description": "Causal shadow mutual information I(bulk:E) vanishes identically across all 10 erasures",
-        "predicted": 0.0,
-        "rel_tol": 1e-12,
-        "actual": 8.881784197001252e-16,
-        "relative_error": 8.881784197001252e-16,
-        "passed": true,
-        "error": null
-      },
-      {
-        "test_id": "eh11_q57_l64_compression_ratio",
-        "description": "Multi-scale Feistel achieves 32x min-cut compression over standard Feistel at L=64",
-        "predicted": 32.0,
-        "rel_tol": 1e-06,
-        "actual": 32.0,
-        "relative_error": 0.0,
-        "passed": true,
-        "error": null
+        "subregion_L": 128
       }
     ]
   },
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh11_holographic_rt_geometry",
-    "pre_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
-    "post_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
-      "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
-      "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
-      "mechanism_receipt_hash": "d4c3e2a0e3f7a37ccfe6195d673ea828312e27863f433c57cb85f380022a9195",
+      "lean_lock_sha256": "824ff96c9b0d83ace5cf36b7b3d18d52afb1148522c5d434bff9c2e536d0226c",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "ed4e630faba5b77db062809013a3bf26c48b6b36dc50c65a9fddecd2ad0296b6",
+      "mechanism_file": "eh11_holographic_rt_geometry.mechanism.json",
+      "mechanism_id": "cat_cas_eh11_holographic_rt_geometry",
+      "mechanism_receipt_hash": "5f7827f2fd02299cd192d270492748523a956f7b0a6376d3cfcff6506c4b0ddd",
+      "numerical_tests_passed": 4,
       "numerical_tests_run": 4,
-      "numerical_tests_passed": 4
+      "producer": "formalgen_evidence",
+      "record_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f"
     },
-    "receipt_hash": "f1115400a27753d321811a991acc002b14a7f1a543ad4407df87936f13464aea"
-  }
+    "operation": "eh11_holographic_rt_geometry",
+    "parent_receipt_hash": "5f7827f2fd02299cd192d270492748523a956f7b0a6376d3cfcff6506c4b0ddd",
+    "post_sha256": "33671fa78a02caca19b6e58b24ce9f52ae69fd7162e8fc4142da5196a56d0128",
+    "pre_sha256": "e765e84cc37a7e2e27d126b88f4f2557c3048444824d32411d751e86e1fa035f",
+    "pure_catalytic": false,
+    "receipt_hash": "e7a0617319c5d5638acb445a7fde64104662a980ebacddaba77ae3d115e00dc7",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "Exact Discrete Holographic Geometry ([[5,1,3]] Perfect Tensor RT + Q57 Feistel + 4 l_P^2 SI Bridge)",
+  "verdict": "HARDENED_IN_LAB"
 }

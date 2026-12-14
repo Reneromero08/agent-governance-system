@@ -620,21 +620,23 @@ def test_lean_keyword_and_colliding_identifiers_compile_cleanly():
 def test_pipeline_require_equations_api_and_skeleton_vs_point_fields():
     pipe = FormalGenPipeline()
     prose = _model("prose_api", expr="empirical prose law")
-    rec_strict = pipe.register_mechanism(prose, require_equations=True)
+    # Strict by default: prose-only verified mechanism fails registration without explicit opt-out.
+    rec_strict = pipe.register_mechanism(prose)
     assert not rec_strict.accepted
     assert rec_strict.lean_certification["skeleton_status"] == "lean_kernel_verified"
     assert rec_strict.lean_certification["point_status"] == "not_run"
     assert rec_strict.lean_certification["equation_witness_verified"] is False
 
     draft = replace(prose, mechanism_id="prose_draft_api", verification_tier="draft")
-    rec_draft = pipe.register_mechanism(draft, require_equations=True)
+    rec_draft = pipe.register_mechanism(draft)
     assert rec_draft.accepted
 
     exact = _model("exact_api", expr="out.x = in.x")
-    rec_exact = pipe.register_mechanism(exact, require_equations=True)
+    rec_exact = pipe.register_mechanism(exact)
     assert rec_exact.accepted and rec_exact.lean_certification["equation_witness_verified"] is True
 
-    chain_fail = pipe.certify_chain(["prose_draft_api", "exact_api"], require_equations=True)
+    # Strict by default: chain with any opaque law fails certification without explicit opt-out.
+    chain_fail = pipe.certify_chain(["prose_draft_api", "exact_api"])
     assert not chain_fail["certified"]
     assert "opaque laws" in (chain_fail["reason"] or "")
 

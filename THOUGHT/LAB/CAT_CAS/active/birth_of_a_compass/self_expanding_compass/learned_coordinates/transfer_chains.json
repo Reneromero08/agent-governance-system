@@ -17,7 +17,7 @@
     },
     "observations": [
       {
-        "evidence_sha256": "4d9538ef1590bcc7f9f9035e2fea1e56df14b96036f7b1f778f67daf6c8f6160",
+        "evidence_sha256": "349eca2a619e7f22b4440054f0e3e30e34da8aeb3cc103e3b8820df12347e116",
         "mechanism_id": "eigen_absolute_edit",
         "method": "sealed_table",
         "morphism_id": "eigen_absolute_edit",
@@ -32,7 +32,7 @@
         "theorem": "Edit.undo"
       },
       {
-        "evidence_sha256": "04072eb096c6b0114de679cb886c1b46a5996c335452d1f50f8afb46ad8ed3bc",
+        "evidence_sha256": "18060e26f1bc12049b4217653e21b37e0fca3e6e61f0d73595c8bac8d1126479",
         "mechanism_id": "eigen_absolute_transfer",
         "method": "sealed_table",
         "morphism_id": "eigen_absolute_transfer",
@@ -52,12 +52,12 @@
     "receipt": {
       "layer": "formula_evidence",
       "metadata": {
-        "bound_certificate_sha256": "3aebbc8aa2668dfdbf442ac93c1ef6ac6bf967dc71665ea1327762b7fdcfdcfd",
+        "bound_certificate_sha256": "349df5dda8046e43fe0f491817fbf83ddcb86be781ec4da0e97ca80817b5531d",
         "chain_certificate_sha256": "2649b98db9c97701366ed6c2d2654fdaa6cc86c5a03cbcaed0a299d3e30c887c",
         "chain_id": "eigen_absolute_edit -> eigen_absolute_transfer",
         "chain_parent_receipt_hashes": [
-          "b7c1ac9bf048a0c2a5e1e0d67f4bb36513a4d9e8efb416485ba1dfcf20ddee0b",
-          "b2a51e5e28e5f67f1a193f5ca61e50f49ae8cb092fc27bfadbec38c2e7b5e271"
+          "bc6c808191f9e6d06d006162fc973550cebe29e44d8a845c43f1ee9aea8e47fe",
+          "fe10ec475486fda2027acb6c52e8aceee4f45afc9f1814f2cd727bb94c001d7a"
         ],
         "combined_assumptions": [
           "Measured values apply only to the sealed absolute cohort and its frozen policies.",
@@ -80,11 +80,11 @@
         "zero_search_assembled": true
       },
       "operation": "formalgen_certify_chain",
-      "parent_receipt_hash": "b2a51e5e28e5f67f1a193f5ca61e50f49ae8cb092fc27bfadbec38c2e7b5e271",
-      "post_sha256": "13b1828732110fcf4c0efe37d73b0f47eb56e9b9134c7973d63b9dc9b153dcbc",
-      "pre_sha256": "2a0e0444ce56dba877f6797d8370636a517f8e372006194434ea1dae35fcd133",
+      "parent_receipt_hash": "fe10ec475486fda2027acb6c52e8aceee4f45afc9f1814f2cd727bb94c001d7a",
+      "post_sha256": "9d4d0dfb5f34e6ef03984619652332d2fe8554ae05c6f88c6c69dfb6643e460a",
+      "pre_sha256": "a2999e3ff8108233da8c8ad3662d759cba3efd2ebfd8523a8c9b654a5d704c14",
       "pure_catalytic": false,
-      "receipt_hash": "f9280895c3e13ea4958c657fbd21750a0805b78012758d6501c2f613b44de398",
+      "receipt_hash": "e3fa8853efb78520088ed020c9ff20a8e2a34247e8522216d5ae88bb32a17585",
       "restored": false,
       "schema": "thought.catalytic_receipt.v1"
     },
@@ -115,7 +115,7 @@
     },
     "observations": [
       {
-        "evidence_sha256": "56a7eb6a2d450702d9091d9df571e3ba5cf1a5b88029fd20c279f352a47b9913",
+        "evidence_sha256": "d8eac87d366c36bd8b8085f1317814481d52a8a78db98afc7cab1e3705c5b32d",
         "mechanism_id": "eigen_relative_edit",
         "method": "sealed_table",
         "morphism_id": "eigen_relative_edit",
@@ -130,7 +130,7 @@
         "theorem": "Edit.undo"
       },
       {
-        "evidence_sha256": "b6967a4bf389103393753b22cd75cbc5ca17c029d64b5aee41111a49dfc136a1",
+        "evidence_sha256": "43c1f09adffdfa35b3366a77ce1f0c135c726024af7d55468670bc7812d64531",
         "mechanism_id": "eigen_relative_transfer",
         "method": "sealed_table",
         "morphism_id": "eigen_relative_transfer",
@@ -150,12 +150,12 @@
     "receipt": {
       "layer": "formula_evidence",
       "metadata": {
-        "bound_certificate_sha256": "0c3ca5f2abf6098f396a6f7afe23096205a892ef7a80b234877f20f73a5e02a3",
+        "bound_certificate_sha256": "d7417e86e414e573bd14b0c1918616afacef85b0fcb7c26fbcaac21e7561cf87",
         "chain_certificate_sha256": "7d19cad97dc91c8cb1aaae2858c50461e5307cd67f93bf416b0e5a4feb351e9a",
         "chain_id": "eigen_relative_edit -> eigen_relative_transfer",
         "chain_parent_receipt_hashes": [
-          "20aff5aa197d645aaec8f931916efd336e4d96f97104fd0d09be1df98c50a861",
-          "b82d4eafc2df6f4f90730f108845374072b7b571756c87d562d6ce452b5a64ad"
+          "53267e4a1dfa3e91aae5e02749769c480de6f4a7252931a7feaed86e70e33874",
+          "6a789046601db2726c02562a76dc10d1378027c89c47d4558663b8bbf8892d89"
         ],
         "combined_assumptions": [
           "Measured values apply only to the sealed relative cohort and its frozen policies.",
@@ -178,11 +178,11 @@
         "zero_search_assembled": true
       },
       "operation": "formalgen_certify_chain",
-      "parent_receipt_hash": "b82d4eafc2df6f4f90730f108845374072b7b571756c87d562d6ce452b5a64ad",
-      "post_sha256": "07d29a709ad90826015c4c5e0b6e36b6ad6808744df5c43c48a092fc8f7d3d2d",
-      "pre_sha256": "cdd475ed8ebdcf37a5a0ad0a2fce0db1ead3d073795f8070759deb904d702e02",
+      "parent_receipt_hash": "6a789046601db2726c02562a76dc10d1378027c89c47d4558663b8bbf8892d89",
+      "post_sha256": "7c9363d56fedc499afcb97bbb28e74ef3d5bef454ea4d4b98e164474c34ce415",
+      "pre_sha256": "d3fa4bbcf7a3108ffb7ebfd0f75f68dfefef5d571005f2369e39bfbd6e99ca07",
       "pure_catalytic": false,
-      "receipt_hash": "748c4897005d6fe373970577ec4d66141d701e152f6abe3c19b6ed2b36e2bbe8",
+      "receipt_hash": "1ee38c6e5a2f244cd889784a68d5f01da4079a860d0416b89f50803daea560cf",
       "restored": false,
       "schema": "thought.catalytic_receipt.v1"
     },
@@ -213,7 +213,7 @@
     },
     "observations": [
       {
-        "evidence_sha256": "5cbd87ae8f895f1bad9d000df3f9803a9822c4e8ca9721b6aec81149fbc1ad17",
+        "evidence_sha256": "74b0a7a38a5b2e92dac773b2c2fca64253cc181ad48b7cc94213f139a5f1e297",
         "mechanism_id": "eigen_switch_edit",
         "method": "sealed_table",
         "morphism_id": "eigen_switch_edit",
@@ -228,7 +228,7 @@
         "theorem": "Edit.undo"
       },
       {
-        "evidence_sha256": "d628e2e53bf9744a15d1aae7aa3394aec7c00cfba2c4cb1847c8eb8aaa582aa1",
+        "evidence_sha256": "998679bb5cbe0d25069d9819a1d79631b31b29962951d187c0f2eb7440fb53aa",
         "mechanism_id": "eigen_switch_transfer",
         "method": "sealed_table",
         "morphism_id": "eigen_switch_transfer",
@@ -248,12 +248,12 @@
     "receipt": {
       "layer": "formula_evidence",
       "metadata": {
-        "bound_certificate_sha256": "54ce0d0132cc76d92e8494aa25e9c7231f119c9a8f59ce1f8f9160ae9b61dae5",
+        "bound_certificate_sha256": "033d8a5fc553c889a6078db8f36dec83ab8addf1433a8e5b5b045f9334baf7cc",
         "chain_certificate_sha256": "6f06e2841baf3a2f2025abd309a02f4135296902131a217fdd8e843372a04afd",
         "chain_id": "eigen_switch_edit -> eigen_switch_transfer",
         "chain_parent_receipt_hashes": [
-          "e80e6816b5d7e4f12ae725c9ea721982faa8ab8ce48f56e0676aacfdf1bcb974",
-          "28da60831f0087d13f1a658f62d73e9d723080716b836b645b606666b3a7f868"
+          "788c65621a097fa293fbd92776f1181c895186ad121db81b80b3bfe632497aff",
+          "4a4bb7a52be5d6f10c56f589ace99ec692f3ac4cc233c1806d1ffd6b375280fd"
         ],
         "combined_assumptions": [
           "Measured values apply only to the sealed switch cohort and its frozen policies.",
@@ -276,11 +276,11 @@
         "zero_search_assembled": true
       },
       "operation": "formalgen_certify_chain",
-      "parent_receipt_hash": "28da60831f0087d13f1a658f62d73e9d723080716b836b645b606666b3a7f868",
-      "post_sha256": "c282cd8a07af2d33d9f34aa369ed5e43cbe4f7be5f503f07fbc7666b64dbf38b",
-      "pre_sha256": "8b52b49740f9aecf90ab640aaece79314d8d59f6daec4406a5559761b656689c",
+      "parent_receipt_hash": "4a4bb7a52be5d6f10c56f589ace99ec692f3ac4cc233c1806d1ffd6b375280fd",
+      "post_sha256": "cd5a27cb2dbcda8f72424e30d491f35c24d0d83fae1eaeb167d2ac3013dede0f",
+      "pre_sha256": "511f6b59b2498ae35a946e9e9fb2d1644782af6b31f75cc84ff797696152076d",
       "pure_catalytic": false,
-      "receipt_hash": "a9d9cc9419f42c85070870c1dc73dc494e8cfbfcc16b21705dad95ea79462ca2",
+      "receipt_hash": "dc5b65d6524dc96cfe6556a21594d5a7d6c410b7d163a41465283cce556e51f9",
       "restored": false,
       "schema": "thought.catalytic_receipt.v1"
     },

@@ -248,7 +248,8 @@ def test_cli_check_json_passes_and_certifies_the_example(tmp_path: Path) -> None
     assert graph["mechanism_count"] >= 13
     assert EXAMPLE_ID in graph["mechanisms"]
     assert graph["benchmark"]["compositional_edge_count"] > 0
-    assert graph["benchmark"]["compositional_precision"] == 1.0
+    assert "compositional_precision" not in graph["benchmark"]
+    assert graph["benchmark"]["exact_rational_edge_count"] == graph["benchmark"]["compositional_edge_count"]
     assert graph["total_certified_chains"] == sum(graph["chains_by_length"].values())
     assert graph["chains_by_length"].get("2", 0) >= 6
 
@@ -312,7 +313,8 @@ def test_cli_graph_json_reports_fig5_metrics_and_chains(tmp_path: Path) -> None:
     assert benchmark["kg_edge_count"] > benchmark["typed_edge_count"] >= 0
     assert benchmark["typed_edge_count"] >= benchmark["compositional_edge_count"] > 0
     assert benchmark["compositional_pruning_fraction"] > 0.5
-    assert benchmark["compositional_precision"] == 1.0
+    assert "compositional_precision" not in benchmark
+    assert benchmark["exact_rational_edge_count"] == benchmark["compositional_edge_count"]
 
     assert payload["total_certified_chains"] == sum(payload["chains_by_length"].values())
     assert payload["chains_by_length"].get("2", 0) >= 6

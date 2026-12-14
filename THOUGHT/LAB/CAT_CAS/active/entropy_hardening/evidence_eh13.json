@@ -1,182 +1,182 @@
 {
-  "experiment": "EH-13",
-  "title": "Holographic Entanglement First Law (delta S_A = delta <K_A>) & Positive Energy Theorem",
-  "verdict": "HARDENED_IN_LAB",
   "entanglement_first_law": {
-    "n_qubits": 6,
-    "subsystem_A_qubits": 3,
-    "reference_S_A0_nats": 1.110703,
-    "reference_S_A0_nats_12dp": 1.110703335041,
+    "eh05_thermal_dE_TdS_reduction_err": 2.710505431213761e-20,
+    "eps_1e_4_S_rel_ci95_nats": 3.173024e-10,
+    "eps_1e_4_S_rel_mean_nats": 3.81135e-09,
+    "eps_1e_4_S_rel_std_nats": 7.239894e-10,
+    "eps_1e_4_first_law_rel_err_std": 0.0006482307,
+    "eps_1e_4_max_first_law_rel_err": 0.002934495,
+    "exact_identity_max_err": 3.9164092975607634e-16,
     "first_direction": [
       {
-        "eps": 0.0001,
         "S_post_nats": 1.110714419511,
+        "S_rel_nats": 3.462e-09,
         "delta_K_nats": 1.1087932e-05,
-        "S_rel_nats": 3.462e-09
+        "eps": 0.0001
       },
       {
-        "eps": 0.0005,
         "S_post_nats": 1.11075883132,
+        "S_rel_nats": 8.6555e-08,
         "delta_K_nats": 5.5582835e-05,
-        "S_rel_nats": 8.6555e-08
+        "eps": 0.0005
       },
       {
-        "eps": 0.001,
         "S_post_nats": 1.110814512401,
+        "S_rel_nats": 3.4624e-07,
         "delta_K_nats": 0.0001115236,
-        "S_rel_nats": 3.4624e-07
+        "eps": 0.001
       },
       {
-        "eps": 0.005,
         "S_post_nats": 1.111266609052,
+        "S_rel_nats": 8.660105e-06,
         "delta_K_nats": 0.000571934117,
-        "S_rel_nats": 8.660105e-06
+        "eps": 0.005
       },
       {
-        "eps": 0.01,
         "S_post_nats": 1.111848326934,
+        "S_rel_nats": 3.4660658e-05,
         "delta_K_nats": 0.001179652551,
-        "S_rel_nats": 3.4660658e-05
+        "eps": 0.01
       },
       {
-        "eps": 0.05,
         "S_post_nats": 1.11716108336,
+        "S_rel_nats": 0.000870288222,
         "delta_K_nats": 0.007328036541,
-        "S_rel_nats": 0.000870288222
+        "eps": 0.05
       }
     ],
     "max_sampled_S_rel_over_eps_squared": 0.518677,
-    "total_perturbation_checks": 120,
-    "relative_entropy_negative_violations": 0,
     "min_S_rel_observed": 2.293037760419601e-09,
-    "exact_identity_max_err": 3.9164092975607634e-16,
-    "second_order_log_log_slope": 2.000075,
-    "eps_1e_4_max_first_law_rel_err": 0.002934495,
-    "eps_1e_4_first_law_rel_err_std": 0.0006482307,
-    "eps_1e_4_S_rel_mean_nats": 3.81135e-09,
-    "eps_1e_4_S_rel_std_nats": 7.239894e-10,
-    "eps_1e_4_S_rel_ci95_nats": 3.173024e-10,
-    "eh05_thermal_dE_TdS_reduction_err": 2.710505431213761e-20,
+    "n_qubits": 6,
+    "reference_S_A0_nats": 1.110703,
+    "reference_S_A0_nats_12dp": 1.110703335041,
+    "relative_entropy_negative_violations": 0,
     "scaling_rows": [
       {
-        "eps": 0.0001,
-        "n_directions": 20,
-        "mean_S_rel_nats": 3.81135e-09,
-        "std_S_rel_nats": 7.239894e-10,
         "ci95_S_rel_nats": 3.173024e-10,
+        "eps": 0.0001,
         "max_first_law_rel_err": 0.002934495,
+        "mean_S_rel_nats": 3.81135e-09,
+        "n_directions": 20,
+        "std_S_rel_nats": 7.239894e-10,
         "std_first_law_rel_err": 0.0006482307
       },
       {
-        "eps": 0.0005,
-        "n_directions": 20,
-        "mean_S_rel_nats": 9.528517e-08,
-        "std_S_rel_nats": 1.809841e-08,
         "ci95_S_rel_nats": 7.931979e-09,
+        "eps": 0.0005,
         "max_first_law_rel_err": 0.01432379,
+        "mean_S_rel_nats": 9.528517e-08,
+        "n_directions": 20,
+        "std_S_rel_nats": 1.809841e-08,
         "std_first_law_rel_err": 0.003188556
       },
       {
-        "eps": 0.001,
-        "n_directions": 20,
-        "mean_S_rel_nats": 3.811478e-07,
-        "std_S_rel_nats": 7.238703e-08,
         "ci95_S_rel_nats": 3.172502e-08,
+        "eps": 0.001,
         "max_first_law_rel_err": 0.02782117,
+        "mean_S_rel_nats": 3.811478e-07,
+        "n_directions": 20,
+        "std_S_rel_nats": 7.238703e-08,
         "std_first_law_rel_err": 0.006257805
       },
       {
-        "eps": 0.005,
-        "n_directions": 20,
-        "mean_S_rel_nats": 9.530106e-06,
-        "std_S_rel_nats": 1.808353e-06,
         "ci95_S_rel_nats": 7.925456e-07,
+        "eps": 0.005,
         "max_first_law_rel_err": 0.1130245,
+        "mean_S_rel_nats": 9.530106e-06,
+        "n_directions": 20,
+        "std_S_rel_nats": 1.808353e-06,
         "std_first_law_rel_err": 0.0285169
       },
       {
-        "eps": 0.01,
-        "n_directions": 20,
-        "mean_S_rel_nats": 3.812733e-05,
-        "std_S_rel_nats": 7.226803e-06,
         "ci95_S_rel_nats": 3.167286e-06,
+        "eps": 0.01,
         "max_first_law_rel_err": 0.2097451,
+        "mean_S_rel_nats": 3.812733e-05,
+        "n_directions": 20,
+        "std_S_rel_nats": 7.226803e-06,
         "std_first_law_rel_err": 0.0575485
       },
       {
-        "eps": 0.05,
-        "n_directions": 20,
-        "mean_S_rel_nats": 0.0009544126,
-        "std_S_rel_nats": 0.0001793575,
         "ci95_S_rel_nats": 7.86069e-05,
+        "eps": 0.05,
         "max_first_law_rel_err": 5.456953,
+        "mean_S_rel_nats": 0.0009544126,
+        "n_directions": 20,
+        "std_S_rel_nats": 0.0001793575,
         "std_first_law_rel_err": 1.639163
       }
-    ]
+    ],
+    "second_order_log_log_slope": 2.000075,
+    "subsystem_A_qubits": 3,
+    "total_perturbation_checks": 120
   },
-  "honest_scope_ceiling": "Checks the first-law identity and 0 <= S_rel <= eps^2 over 120 sampled perturbations and compares the thermal reduction with EH-05. The fitted quadratic slope is empirical. No claim is made for unsampled perturbations.",
+  "experiment": "EH-13",
   "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh13_entanglement_first_law",
-    "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
     "accepted": true,
-    "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
+    "lean_lock_sha256": "13b7c006936ad30eb8c8b199488d574ec98a277f4439e317b813aab525c81e5b",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "85b78e653664b68b7b5b4d3e8587ffb3c0b99e238fc8f264c7e4764e775c742c",
-    "mechanism_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
-    "upstream_receipt_hash": "b9e4c1a505e201b61fe472de98321ca87c1cedfcba5ce559280de8d5879b0a89",
+    "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
+    "mechanism_id": "cat_cas_eh13_entanglement_first_law",
+    "mechanism_receipt_hash": "1219b1dd5b96777823fd506de72573be70f79f8ac24a9a012eb34e9e3da4e9e5",
     "numerical_results": [
       {
-        "test_id": "eh13_second_order_quadratic_slope",
+        "actual": 2.000075,
         "description": "Mean relative entropy S_rel scales quadratically O(eps^2) with log-log slope 2.0",
+        "error": null,
+        "passed": true,
         "predicted": 2.0,
         "rel_tol": 0.015,
-        "actual": 2.000075,
         "relative_error": 3.74999999999126e-05,
-        "passed": true,
-        "error": null
+        "test_id": "eh13_second_order_quadratic_slope"
       },
       {
-        "test_id": "eh13_exact_identity_err",
+        "actual": 3.9164092975607634e-16,
         "description": "Exact relative entropy identity S_rel == delta<K_A> - delta S_A holds to machine precision",
+        "error": null,
+        "passed": true,
         "predicted": 0.0,
         "rel_tol": 1e-13,
-        "actual": 3.9164092975607634e-16,
         "relative_error": 3.9164092975607634e-16,
-        "passed": true,
-        "error": null
+        "test_id": "eh13_exact_identity_err"
       },
       {
-        "test_id": "eh13_eh05_thermal_reduction_err",
+        "actual": 2.710505431213761e-20,
         "description": "Gibbs thermal reduction delta<K_A> == beta * delta E holds to machine precision",
+        "error": null,
+        "passed": true,
         "predicted": 0.0,
         "rel_tol": 1e-14,
-        "actual": 2.710505431213761e-20,
         "relative_error": 2.710505431213761e-20,
-        "passed": true,
-        "error": null
+        "test_id": "eh13_eh05_thermal_reduction_err"
       }
-    ]
+    ],
+    "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
+    "upstream_receipt_hash": "f6138874556395bf64f6f6adc6ae12dc14b8596d202986b54e445fc6afed0bba"
   },
+  "honest_scope_ceiling": "Checks the first-law identity and 0 <= S_rel <= eps^2 over 120 sampled perturbations and compares the thermal reduction with EH-05. The fitted quadratic slope is empirical. No claim is made for unsampled perturbations.",
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh13_entanglement_first_law",
-    "pre_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
-    "post_sha256": "f53279cab9da5c0dc44d313d8a3dc13ca31d707a6f60306a19295528620de238",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh13_entanglement_first_law",
-      "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
-      "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
-      "mechanism_receipt_hash": "d93ad080b196c7fea679129b3c3ef611b7e74802e6d692b93d36c6602f26baa7",
+      "lean_lock_sha256": "13b7c006936ad30eb8c8b199488d574ec98a277f4439e317b813aab525c81e5b",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "85b78e653664b68b7b5b4d3e8587ffb3c0b99e238fc8f264c7e4764e775c742c",
+      "mechanism_file": "eh13_entanglement_first_law.mechanism.json",
+      "mechanism_id": "cat_cas_eh13_entanglement_first_law",
+      "mechanism_receipt_hash": "1219b1dd5b96777823fd506de72573be70f79f8ac24a9a012eb34e9e3da4e9e5",
+      "numerical_tests_passed": 3,
       "numerical_tests_run": 3,
-      "numerical_tests_passed": 3
+      "producer": "formalgen_evidence",
+      "record_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7"
     },
-    "receipt_hash": "eff0353b7059f7ec19aa0f70bda2c187b4ba0f84efdc07b17734fbdb815fafee"
-  }
+    "operation": "eh13_entanglement_first_law",
+    "parent_receipt_hash": "1219b1dd5b96777823fd506de72573be70f79f8ac24a9a012eb34e9e3da4e9e5",
+    "post_sha256": "f53279cab9da5c0dc44d313d8a3dc13ca31d707a6f60306a19295528620de238",
+    "pre_sha256": "4f3716d64a92fe54960b0ee6de441a95687682368f6592d23132eb174a9ab1d7",
+    "pure_catalytic": false,
+    "receipt_hash": "0df25f503e216f43e9a019ad03a5b4654c9dd26fa5f3e02efe096b1f53cd1607",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "title": "Holographic Entanglement First Law (delta S_A = delta <K_A>) & Positive Energy Theorem",
+  "verdict": "HARDENED_IN_LAB"
 }

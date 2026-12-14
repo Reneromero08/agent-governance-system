@@ -1,85 +1,85 @@
 {
   "experiment": "EH-08",
-  "title": "Non-Circular Dimensionless Living Formula Audit (Kraus Qubit, QEC, Q25 Feistel)",
-  "verdict": "SHARPENED_BOUNDARY",
-  "formalgen_dimensional_screen": {
-    "raw_bits_rejected_by_formalgen": true,
-    "raw_bits_label_only_pruned": 2,
-    "normalized_dimless_accepted_by_formalgen": true,
-    "normalized_typed_matches": 2,
-    "log_base_invariance_max_rel_err": 2.161087914547653e-16
-  },
-  "regime_a_e10_majority_channel": {
-    "held_out_R2_plain_SNR": 0.592,
-    "held_out_R2_R_dimless": 0.070353,
-    "held_out_R2_E10_exact_binomial": 0.991366
-  },
-  "regime_b_noncircular_kraus_depolarizing": {
-    "held_out_R2_plain_SNR": 0.40804,
-    "held_out_R2_ablation_E_sigma_Df": 0.952213,
-    "held_out_R2_R_dimless": 0.770484,
-    "delta_Rdim_minus_SNR": 0.362444,
-    "delta_Rdim_minus_pure_mult": -0.181729
-  },
-  "regime_c_formula_qec_and_q25_feistel": {
-    "qec_repetition_held_out_R2_plain_SNR": 0.4003,
-    "qec_repetition_held_out_R2_ablation_sigma_Df": 0.938369,
-    "qec_repetition_held_out_R2_log_R_dimless": 0.963128,
-    "q25_sha256_feistel_sigma_2_minus_h_R2": 0.999379
-  },
-  "honest_ablation_finding": "Zero-circularity audit across real Kraus quantum channels, real QEC repetition decoding, and real SHA-256 Q25 Feistel rounds confirms: (1) raw bits form fails FormalGen typing, while dimensionless normalization is log-base invariant (< 1e-14); (2) sigma^Df carries genuine out-of-sample predictive power on compounding depth/distance regimes (Kraus & QEC) and exact Q25 first-principles sigma=2^{-h}; (3) the ablation E*sigma^Df vs (E/s_norm)*sigma^Df explicitly tests whether dividing by s_norm adds or subtracts accuracy on each substrate, and E10 exact binomial still dominates single-layer majority voting.",
   "formalgen_certification": {
-    "mechanism_id": "cat_cas_eh08_dimensionless_formula",
-    "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
     "accepted": true,
-    "record_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
+    "lean_lock_sha256": "23c9f1aa71af89e4041bc2d975861ca0df42cccd8b9148de3dcac91da4f2c465",
     "lean_status": "lean_kernel_verified",
-    "lean_lock_sha256": "bd02b8f5abd7ece26c84bcaee5126e971586feb645a5f0cb5ec950052ee23c74",
-    "mechanism_receipt_hash": "da227d818cf08cac6cd165c48a642ecf86a6d8b1ac906238329d6fe86ba0df37",
-    "upstream_receipt_hash": "",
+    "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
+    "mechanism_id": "cat_cas_eh08_dimensionless_formula",
+    "mechanism_receipt_hash": "ae846f30c4bbd53dcdc0b79dc419a1888d7744123228174adef9eb1a9fcdd9db",
     "numerical_results": [
       {
-        "test_id": "eh08_q25_sha256_feistel_r2",
+        "actual": 0.999379,
         "description": "Independent Q25 SHA-256 Feistel byte survival matches sigma=2^-h (R^2 ~ 1.0)",
+        "error": null,
+        "passed": true,
         "predicted": 1.0,
         "rel_tol": 0.01,
-        "actual": 0.999379,
         "relative_error": 0.0006209999999999827,
-        "passed": true,
-        "error": null
+        "test_id": "eh08_q25_sha256_feistel_r2"
       },
       {
-        "test_id": "eh08_qec_log_r_dimless_r2",
+        "actual": 0.963128,
         "description": "Independent Q40 QEC repetition decoding log R_dimless held-out R^2 ~ 0.96",
+        "error": null,
+        "passed": true,
         "predicted": 0.96,
         "rel_tol": 0.05,
-        "actual": 0.963128,
         "relative_error": 0.003258333333333354,
-        "passed": true,
-        "error": null
+        "test_id": "eh08_qec_log_r_dimless_r2"
       }
-    ]
+    ],
+    "record_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
+    "upstream_receipt_hash": ""
   },
+  "formalgen_dimensional_screen": {
+    "log_base_invariance_max_rel_err": 2.161087914547653e-16,
+    "normalized_dimless_accepted_by_formalgen": true,
+    "normalized_typed_matches": 2,
+    "raw_bits_label_only_pruned": 2,
+    "raw_bits_rejected_by_formalgen": true
+  },
+  "honest_ablation_finding": "Zero-circularity audit across real Kraus quantum channels, real QEC repetition decoding, and real SHA-256 Q25 Feistel rounds confirms: (1) raw bits form fails FormalGen typing, while dimensionless normalization is log-base invariant (< 1e-14); (2) sigma^Df carries genuine out-of-sample predictive power on compounding depth/distance regimes (Kraus & QEC) and exact Q25 first-principles sigma=2^{-h}; (3) the ablation E*sigma^Df vs (E/s_norm)*sigma^Df explicitly tests whether dividing by s_norm adds or subtracts accuracy on each substrate, and E10 exact binomial still dominates single-layer majority voting.",
   "receipt": {
-    "schema": "thought.catalytic_receipt.v1",
     "layer": "formula_evidence",
-    "operation": "eh08_dimensionless_formula_test",
-    "pre_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
-    "post_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
-    "pure_catalytic": false,
-    "restored": false,
-    "parent_receipt_hash": "da227d818cf08cac6cd165c48a642ecf86a6d8b1ac906238329d6fe86ba0df37",
     "metadata": {
-      "producer": "formalgen_evidence",
-      "mechanism_id": "cat_cas_eh08_dimensionless_formula",
-      "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
-      "record_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
-      "mechanism_receipt_hash": "da227d818cf08cac6cd165c48a642ecf86a6d8b1ac906238329d6fe86ba0df37",
+      "lean_lock_sha256": "23c9f1aa71af89e4041bc2d975861ca0df42cccd8b9148de3dcac91da4f2c465",
       "lean_status": "lean_kernel_verified",
-      "lean_lock_sha256": "bd02b8f5abd7ece26c84bcaee5126e971586feb645a5f0cb5ec950052ee23c74",
+      "mechanism_file": "eh08_dimensionless_formula.mechanism.json",
+      "mechanism_id": "cat_cas_eh08_dimensionless_formula",
+      "mechanism_receipt_hash": "ae846f30c4bbd53dcdc0b79dc419a1888d7744123228174adef9eb1a9fcdd9db",
+      "numerical_tests_passed": 2,
       "numerical_tests_run": 2,
-      "numerical_tests_passed": 2
+      "producer": "formalgen_evidence",
+      "record_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b"
     },
-    "receipt_hash": "9986870ec9684d921380f0d9505ac7fa14714538e95247045eb83837d38a45e2"
-  }
+    "operation": "eh08_dimensionless_formula_test",
+    "parent_receipt_hash": "ae846f30c4bbd53dcdc0b79dc419a1888d7744123228174adef9eb1a9fcdd9db",
+    "post_sha256": "c0cf67750558be1afb840765cdf8076a7c3d957d2ed466b8b03e16e62cdeffd3",
+    "pre_sha256": "ca8414449bef906a14f06991544a4b19620e9f1d799ab69b37bac5329ae16b0b",
+    "pure_catalytic": false,
+    "receipt_hash": "8ee104016e78c4561949f00fceb0dff54851e97801615c1ddad3b316c383b9fd",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "regime_a_e10_majority_channel": {
+    "held_out_R2_E10_exact_binomial": 0.991366,
+    "held_out_R2_R_dimless": 0.070353,
+    "held_out_R2_plain_SNR": 0.592
+  },
+  "regime_b_noncircular_kraus_depolarizing": {
+    "delta_Rdim_minus_SNR": 0.362444,
+    "delta_Rdim_minus_pure_mult": -0.181729,
+    "held_out_R2_R_dimless": 0.770484,
+    "held_out_R2_ablation_E_sigma_Df": 0.952213,
+    "held_out_R2_plain_SNR": 0.40804
+  },
+  "regime_c_formula_qec_and_q25_feistel": {
+    "q25_sha256_feistel_sigma_2_minus_h_R2": 0.999379,
+    "qec_repetition_held_out_R2_ablation_sigma_Df": 0.938369,
+    "qec_repetition_held_out_R2_log_R_dimless": 0.963128,
+    "qec_repetition_held_out_R2_plain_SNR": 0.4003
+  },
+  "title": "Non-Circular Dimensionless Living Formula Audit (Kraus Qubit, QEC, Q25 Feistel)",
+  "verdict": "SHARPENED_BOUNDARY"
 }

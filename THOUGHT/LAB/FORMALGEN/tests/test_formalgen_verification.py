@@ -118,7 +118,8 @@ def test_reference_controls_expose_a_false_positive_even_with_linear_witnesses()
     bench = cli._graph_payload(corpus)["benchmark"]
     assert bench["kg_retention_fraction"] == bench["kg_precision"]
     assert bench["typed_retention_fraction"] == bench["typed_precision"]
-    assert bench["linear_witness_fraction"] == 1.0
+    assert "compositional_precision" not in bench and "linear_witness_fraction" not in bench
+    assert bench["exact_rational_edge_count"] == bench["compositional_edge_count"]
     controls = bench["reference_controls"]
     assert controls["correct_rejections"] == 2 and controls["false_positives"] == 1
     assert controls["negative_controls"][0]["observed"] == "accepted"
@@ -273,8 +274,8 @@ def test_unresolved_nonlinear_condition_blocks_certification():
     src = replace(obj("src"), nonlinear_constraints=(NonlinearConstraint("unknown(x) = 1"),))
     pipeline = FormalGenPipeline()
     for m in (model(), model("b", src=src)):
-        pipeline.register_mechanism(m)
-    result = pipeline.certify_chain(["a", "b"])
+        pipeline.register_mechanism(m, require_equations=False)
+    result = pipeline.certify_chain(["a", "b"], require_equations=False)
     assert result["unresolved_conditions"] and not result["certified"]
     assert not source_review(model(src=replace(src, nonlinear_constraints=(NonlinearConstraint("x^2 = -1"),)))).passed
 
