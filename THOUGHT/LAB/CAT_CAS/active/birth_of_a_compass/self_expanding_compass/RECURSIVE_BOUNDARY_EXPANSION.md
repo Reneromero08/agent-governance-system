@@ -1023,6 +1023,28 @@ record while requiring opposite choices. Learn to distinguish an
 empirical regularity from a verified condition for using it. Keep
 all scores, counterexamples and missed rings out of further fitting.
 
+## Learning when an old deduction is justified
+
+The [thirteenth reader](learning_what_to_remember/GUARDED.md)
+generated minimal failures of six inherited deductions. It found
+one-way conditions for using each and chose which checks could
+serve multiple deductions. We provided a comparison of two sensor
+responses over the fixture population, a counterexample language
+and the occasion to look for role changes. The checks and schedule
+were learned and stored in the inherited weights. Six locked Lean
+proofs and a separate reconstruction of the inferred facts passed.
+
+Across 48 fresh role changes the number of false deductions fell
+from 1,488 to zero. Missed attainable choices fell from 111,353 to
+70,558 at the same query cap. Eighteen panels got worse and only one
+was solved perfectly. On unchanged sensors the perfect count fell
+from 14/16 to 6/16. Verification itself can cause a sensing deficit.
+
+Even all 45 permitted answers on a constructed pair of devices
+leave the correct action for a new task ambiguous. Ask whether the
+reader can diagnose that failure and find a useful new comparison.
+Keep the sealed challenges and the new witness out of training.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
