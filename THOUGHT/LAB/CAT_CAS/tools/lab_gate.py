@@ -10,6 +10,7 @@ the two regressions the shared critic does not:
   provenance_check  the solver/generator separation (self-test)
   root_check        new Python root searches across the Lab (staged only)
   compass_freeze    staged measurement inputs match the proposed Git tree
+  frontier_board    staged handoff cards, routes and reply chains
   ascii_check       UTF-8 Markdown and ASCII source checks on staged blobs
 
 The strict `THOUGHT/LAB/LAB_CONTRACT.md` scope layer lives on `main` (commit
@@ -64,6 +65,21 @@ def staged_lab_files() -> list[Path]:
     return paths
 
 
+def frontier_check() -> bool:
+    """Include removals and both sides of moves. Skip unrelated Lab commits."""
+    diff = subprocess.run([
+        "git", "diff", "--cached", "--quiet", "--no-renames", "--",
+        "HORMIGUA_MESSAGE_BOARD.md", "_refactor/handoffs/",
+    ], cwd=LAB.parent)
+    if diff.returncode == 0:
+        return True
+    if diff.returncode != 1:
+        print("[lab_gate] FAIL unable to inspect staged board changes")
+        return False
+    return run("frontier_board", [sys.executable, "-B", "_refactor/board.py", "--check-staged"],
+               cwd=LAB.parent)
+
+
 def ascii_check() -> bool:
     bad: list[str] = []
     for path in staged_lab_files():
@@ -116,6 +132,8 @@ def main() -> int:
     if "--self-test" in sys.argv:
         return self_test()
     changed = "--changed" in sys.argv
+    if changed and not frontier_check():
+        return 1
     ok = True
     ok &= run("frame", [sys.executable, str(TOOLS / "frame_lint.py")])
     canon = [sys.executable, str(TOOLS / "canon_lint.py")]

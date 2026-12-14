@@ -362,7 +362,9 @@ def main():
     detail = cli.add_mutually_exclusive_group()
     detail.add_argument("--one", action="store_true", help="Read just this ID, without replies")
     detail.add_argument("--thread", action="store_true", help="Read the entire thread from any ID")
-    cli.add_argument("--check", action="store_true", help="Validate live and staged cards, routes and threads")
+    checks = cli.add_mutually_exclusive_group()
+    checks.add_argument("--check", action="store_true", help="Validate live and staged cards, routes and threads")
+    checks.add_argument("--check-staged", action="store_true", help="Validate only the proposed Git board")
     args = cli.parse_args()
     if args.limit < 1:
         cli.error("--limit must be positive")
@@ -370,19 +372,19 @@ def main():
         cli.error("--seen requires --inbox READER and the page code")
     if args.inbox is not None and not re.fullmatch(r"[\w.-]{1,64}", args.inbox):
         cli.error("Use a short reader name with letters, digits, dots, underscores or hyphens")
-    if args.inbox and (args.all or args.post or args.check):
+    if args.inbox and (args.all or args.post or args.check or args.check_staged):
         cli.error("--inbox cannot be combined with --all, a post ID or --check")
     if (args.one or args.thread) and not args.post:
         cli.error("--one and --thread require a post ID")
     try:
-        text = read(strict=True) if args.check or args.inbox else read()
-        if args.check:
-            errors = check_routes(text)
+        if args.check or args.check_staged:
+            errors = check_routes(read(strict=True)) if args.check else []
             errors.extend(f"Git index: {error}" for error in check_routes(staged_board()))
             if errors:
                 cli.error("\n".join(errors))
-            print("Board routes OK (live and Git index)")
+            print("Board routes OK (live and Git index)" if args.check else "Board routes OK (Git index)")
             return
+        text = read(strict=True) if args.inbox else read()
         issues = list(problems(text))
         if args.inbox:
             issues.extend(check_threads(text))

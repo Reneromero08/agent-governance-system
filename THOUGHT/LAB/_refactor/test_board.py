@@ -67,6 +67,19 @@ class Checkpoints(unittest.TestCase):
                 self.run_board("--check")
             self.assertIn("Git index: C-03 replies to missing post B-02", error.call_args.args[0])
 
+    def test_hook_checks_only_index_and_rejects_missing_parent(self):
+        with patch.object(board, "read", side_effect=AssertionError("opened a draft")), \
+                patch.object(board, "staged_board", return_value=self.text) as staged, \
+                patch.object(board.subprocess, "check_output", return_value=b"A/x\0B/x\0"), \
+                patch("sys.argv", ["board.py", "--check-staged"]), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as errors:
+            board.main()
+            staged.return_value = note("C-03", "Done", "B-02")
+            with self.assertRaises(SystemExit) as failure:
+                board.main()
+            self.assertNotEqual(failure.exception.code, 0)
+            self.assertIn("C-03 replies to missing post B-02", errors.getvalue())
+
     def test_impact_prioritizes_requests_only_within_most_specific_lane(self):
         from pathlib import Path
         self.text += note("ASK-04", "Request", lanes="B") + note("GEN-05", "Blocked", lanes="A")

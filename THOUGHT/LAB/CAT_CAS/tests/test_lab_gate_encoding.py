@@ -7,6 +7,29 @@ import pytest
 from tools import lab_gate
 
 
+@pytest.mark.parametrize("status, expected", [(0, True), (1, False), (128, False)])
+def test_frontier_gate_scopes_index_and_propagates_errors(status, expected):
+    with patch.object(lab_gate.subprocess, "run") as diff, \
+         patch.object(lab_gate, "run", return_value=False) as check:
+        diff.return_value.returncode = status
+        assert lab_gate.frontier_check() is expected
+        args = diff.call_args.args[0]
+        assert "--no-renames" in args and "--cached" in args
+        assert args[-2:] == ["HORMIGUA_MESSAGE_BOARD.md", "_refactor/handoffs/"]
+        if status == 1:
+            check.assert_called_once_with(
+                "frontier_board", [lab_gate.sys.executable, "-B", "_refactor/board.py", "--check-staged"],
+                cwd=lab_gate.LAB.parent)
+        else:
+            check.assert_not_called()
+
+
+def test_frontier_failure_blocks_changed_gate():
+    with patch.object(lab_gate.sys, "argv", ["lab_gate.py", "--changed"]), \
+         patch.object(lab_gate, "frontier_check", return_value=False):
+        assert lab_gate.main() == 1
+
+
 @pytest.mark.parametrize("suffix", [".md", ".MD", ".markdown"])
 def test_markdown_symbols_and_unicode_filename(suffix):
     rel = f"THOUGHT/LAB/CAT_CAS/notes \u03c0{suffix}"

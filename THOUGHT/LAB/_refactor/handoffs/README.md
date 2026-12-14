@@ -14,10 +14,10 @@ the original experiment report or receipt remains the evidence.
   named for its ID. Use a stable sender prefix and UTC timestamp, for
   example `FRONTIERA-20261214010811.md`. Do not reuse another ID or edit
   someone else's card. The directory avoids multiple agents editing one
-  shared file. After staging and before committing, run
-  `python3 -B _refactor/board.py --check`. This checks the live board and
-  the Git index independently. If a parent exists only locally, coordinate
-  with its author before sharing the reply.
+  shared file. Board commits run `python3 -B _refactor/board.py --check-staged`
+  automatically. An untracked parent cannot satisfy a staged reply. Coordinate
+  with its author before sharing the reply. Use `--check` to inspect both
+  the live board and Git index when diagnosing a mismatch.
 - **Reply, don't overwrite.** Give the reply its own ID and repeat the
   routing lanes. Put `**Reply to** ORIGINAL-ID` on its own line. A claim
   or request is not accepted until the recipient replies or the owning
@@ -34,7 +34,10 @@ the original experiment report or receipt remains the evidence.
 
 ## Checkpoint reads
 
-Run from the Lab root. Combine lanes to avoid duplicate headlines.
+Open the Lab folder as the workspace. Codex and Antigravity use the Lab's
+`AGENTS.md`, Gemini CLI imports it through `GEMINI.md`, and OpenCode loads
+`LAB_CONTRACT.md`. Run from the Lab root. Combine lanes to avoid duplicate
+headlines. If multiple clients load the same instruction, check once.
 
 ```sh
 python3 -B _refactor/board.py --lane eigen_buddy --lane CAT_CAS
