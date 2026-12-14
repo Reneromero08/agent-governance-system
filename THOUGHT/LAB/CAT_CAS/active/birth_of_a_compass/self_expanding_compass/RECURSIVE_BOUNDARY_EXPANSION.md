@@ -704,6 +704,34 @@ payoff curves to choose a learning procedure for a different lifetime?
 Separate that question from the still-open problem of adapting after an
 unannounced change in dynamics.
 
+## How long can a learned procedure pay for itself?
+
+In the [lifetime study](pricing_the_lifetime/REPORT.md), the reader
+used earlier paid development records to choose its procedure before
+the first order. With known lifetimes from 512 to 131,072 purchases
+it picked the best measured policy at four of five budgets. The
+equally weighted mean was 75.61% on 32 new persistent installations
+against 69.29% for the best fixed policy. The first, short horizon
+accounts for much of that gain. Its long extrapolation failed. The
+predicted crossover from 1,926 to 4,998 training purchases was
+sensitive to the slope window. No weights changed in this test.
+
+## A decision can cost less than a reconstruction
+
+The [sign test](asking_for_one_sign/REPORT.md) follows the Wall 0
+bridge at 107d0f3b. For its single-mode scalar measurement, two
+quadrature readings with the same gain recover the sign on 16,384
+conjugate pairs. After folding, every pair remains indistinguishable.
+For arbitrary degree-M real Fourier responses, the exact cost of
+determining the first sine sign is M for even M and M+1 for odd M,
+while full coefficient recovery takes 2M+1. This is conditional on
+the measurement interface. It leaves the complexity wall open.
+
+Ask whether opposite answers remain possible under the stored
+summary, the raw readings and every admissible future observation.
+Distinguish a discarded relation, a missing measurement, an
+inaccessible sign and uncertainty irrelevant to the decision.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
