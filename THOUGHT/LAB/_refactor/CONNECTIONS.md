@@ -68,6 +68,15 @@ python3 -B _refactor/connection_checks.py fault
 python3 -B _refactor/connection_checks.py joint  # only with the Joint Sampling draft present
 ```
 
+## Two controls for reusing measurements · 2026-12-14
+
+**Q36 × catalytic phase oracle.** [Q36](../FORMULA/baselines/v2_2/q36_bohm/verify_q36_fabric.py#L142) accepts a positive divisor of the true order in its single-scale score. For base 2 modulo 21 the order is 6. Six grating samples give a unique nonzero-lag autocorrelation maximum at 3. That scores a hit, yet 2³ mod 21 is 8. The [phase oracle](../CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_10_tiny_compress_phase/1_holographic_phase_oracle.py#L108) rejects 3 and accepts 6 and 12. Report divisor hits, modular returns and exact orders separately. This example tests the scoring criteria only.
+
+**Q15 × Compass.** [Test 3](../FORMULA/baselines/v2/q15_bayesian/code/test_v2_q15.py#L556) names a feature `bayesian_posterior` but computes inverse covariance trace. On rows (−½, 0), (0, 0), (½, 0) it returns 4. Doubling every coordinate gives 1. This feature can rank clusters under a fitted threshold. It cannot supply a probability or stopping guarantee. [Compass](../CAT_CAS/active/birth_of_a_compass/phase_confidence/wagers.py#L65) divides each reply weight by its group's mean before rounding the log increment. A common multiplier cancels. Check that normalization and the assumed reply law before using a score for sequential decisions.
+
+Run `python3 -B -m unittest _refactor.test_transfer_controls` for independent
+small examples. These checks leave the original experiment verdicts unchanged.
+
 ## Ask the graph for something new
 
 Use [the AGS graph build](GRAPH.md) with a fresh `GRAPH` filename in managed

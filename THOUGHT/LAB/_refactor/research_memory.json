@@ -497,6 +497,30 @@
       "paragraph": "df1be9f0c8605af102d56d57784a20071f0238a6b7631a24f94b80910d450dbd",
       "finding": "Use bootstrap_ci for a one-sample mean or pass statistic=median. Record the seed and alpha. Use permutation_pvalue for differences in means and benjamini_hochberg across a family of tests.",
       "reuse": "_lib/stats.py"
+    },
+    {
+      "questions": [
+        36
+      ],
+      "kind": "control",
+      "topics": "Bohm catalytic phase oracle FFT autocorrelation modular order",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "ab62975e37e60a72740f96c07bd89d2fc4008b94bc5809b7f9b868c6c1d72cc3",
+      "finding": "Base 2 mod 21 gives a Q36 divisor hit at lag 3, a modular return at 12 and exact order 6. Track all three criteria separately.",
+      "review": "THOUGHT/LAB/CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_10_tiny_compress_phase/1_holographic_phase_oracle.py",
+      "reuse": "_refactor/test_transfer_controls.py"
+    },
+    {
+      "questions": [
+        15
+      ],
+      "kind": "control",
+      "topics": "Compass likelihood precision Bayesian posterior sequential confidence",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "46c6be70f0bd9a18f3656625af19ab0d3e53846e7861c9a558dbed154ef29233",
+      "finding": "Q15 Test 3 uses inverse covariance trace. Doubling all coordinates changed the score from 4 to 1. Check normalization before reusing a ranking score as confidence.",
+      "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/phase_confidence/wagers.py",
+      "reuse": "_refactor/test_transfer_controls.py"
     }
   ]
 }

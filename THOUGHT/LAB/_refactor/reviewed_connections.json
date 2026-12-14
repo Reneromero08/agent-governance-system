@@ -36,5 +36,23 @@
     "receipt": {
       "THOUGHT/LAB/_refactor/clock_spectrum.py": "1443678a6c5e16dc2c6aaadc3d7e7d5c3f8857989340931ca75846af03eb51d7"
     }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_10_tiny_compress_phase/1_holographic_phase_oracle.py": "e89964019ba19db8c3dd8c69ce88f4f811ceccd5e0a0d373458feb9cfc944162",
+      "THOUGHT/LAB/FORMULA/baselines/v2_2/q36_bohm/verify_q36_fabric.py": "72362b3aab4efb77ed7109fc96fbbe7ca3a2570154c119c040ff5405ddae33eb"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_transfer_controls.py": "bfe391627e660a539ce8c1ee16c9a4c7253bc9e72077a2bc1c4feafa46958eb7"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/phase_confidence/wagers.py": "a50b5cfd42ae6e704d597124d43391c0b77af475c2741e0e57b820ff614fb4ab",
+      "THOUGHT/LAB/FORMULA/baselines/v2/q15_bayesian/code/test_v2_q15.py": "faf8e6f05b5d527dcea07268acc74d4d3f35f1b7a939f4b61b9ff1d84f5a765a"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_transfer_controls.py": "bfe391627e660a539ce8c1ee16c9a4c7253bc9e72077a2bc1c4feafa46958eb7"
+    }
   }
 ]
