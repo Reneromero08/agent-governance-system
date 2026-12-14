@@ -22,10 +22,14 @@ total live space (clean + catalytic) AND `poly(n)` time, past `n / 2^{Theta(sqrt
   concrete `SHORT(G, lambda = n^{eps}, S = n^{1 - eps})` attacks (`KC-1` landmark-blocked
   `S`-ball escape, `KC-2` Bloom-filter frontier BFS, `KC-3` random-walk escape & rank-`S`
   sketched powering `(R(I+A)R^T)^lambda`, and `KC-4` `[BBRS98]` quadratic-log recurrence).
+- `moonshot_core/wall1_sinkhorn_killcheck.py` -- Sinkhorn / circulation rebalancing strike:
+  suppresses raw `double_broom` sinks via Handshaking Lemma (`0.333 -> 0.988`), but dies to
+  `Theta(1/k)` decay vs `d^{2k}` local eval time AND depth-`D=16` balanced-corridor sinks.
 
 ## Verification Commands
 
 ```bash
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py --self-test
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_1_stconn/moonshot_core/wall1_bbrs98_killchecks.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_1_stconn/moonshot_core/wall1_sinkhorn_killcheck.py
 ```
