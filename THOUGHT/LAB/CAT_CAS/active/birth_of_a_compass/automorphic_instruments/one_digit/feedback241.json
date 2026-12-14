@@ -1,0 +1,518 @@
+{
+  "inputs": {
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "feedback241.py": "68e6ab6605ae4a7cfa2dd1854784ffbe1d6c55c7c768c02f9929f5eb2a238077",
+    "forecast241.py": "cc319590477137a88530d49eac3bc2ff2a6f10ea1034ea981399f0e4d55a0d5d",
+    "oracle241.json": "0965c17225605f0d99d989c46cc5973dfb163fe8d76d2055bcaf26f770f75c27",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "screen241.json": "46cfb817c8799478de265fddb2bec0ada604069b77f83f16f78510ae137cfc4a",
+    "select240.py": "9348877079374e0b91b92b258e770f22feb7354e84fca6dd5de1043ac63c5527"
+  },
+  "results": {
+    "mixed": {
+      "asked": [
+        4000,
+        5574
+      ],
+      "details": {
+        "24269": {
+          "actual": 1,
+          "replies": [
+            {
+              "lower": 2,
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                0,
+                2
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                0
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 2,
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "worst": 2
+        },
+        "25533": {
+          "actual": 1,
+          "replies": [
+            {
+              "lower": 2,
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                0,
+                1
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                0
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 2,
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "worst": 2
+        },
+        "4000": {
+          "actual": 3,
+          "replies": [
+            {
+              "lower": 3,
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "lower": 3,
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "worst": 3
+        },
+        "5574": {
+          "actual": 3,
+          "replies": [
+            {
+              "lower": 3,
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "lower": 3,
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "worst": 3
+        }
+      },
+      "n": 59136,
+      "untouched": 59132
+    },
+    "mixed_stress": {
+      "asked": [
+        4000,
+        5574
+      ],
+      "details": {
+        "24269": {
+          "actual": 1,
+          "replies": [
+            {
+              "lower": 2,
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                0,
+                2
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                0
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                2
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "worst": 2
+        },
+        "25533": {
+          "actual": 1,
+          "replies": [
+            {
+              "lower": 2,
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                0,
+                1
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                0
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "lower": 1,
+              "message": [
+                1,
+                1
+              ],
+              "size": 1,
+              "targets": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "worst": 2
+        },
+        "4000": {
+          "actual": 3,
+          "replies": [
+            {
+              "lower": 3,
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "lower": 3,
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "worst": 3
+        },
+        "5574": {
+          "actual": 3,
+          "replies": [
+            {
+              "lower": 3,
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "lower": 3,
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "worst": 3
+        }
+      },
+      "n": 59136,
+      "untouched": 59132
+    },
+    "new": {
+      "asked": [],
+      "details": {},
+      "n": 1540,
+      "untouched": 1540
+    },
+    "new_stress": {
+      "asked": [],
+      "details": {},
+      "n": 1540,
+      "untouched": 1540
+    }
+  }
+}

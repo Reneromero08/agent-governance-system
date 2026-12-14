@@ -377,6 +377,13 @@ six to two by six. A retrospective replay bought probe 6 only twice.
 The [three-way rotation](one_digit/HEXAGON240.png) has an exact noise
 window when both mixed lists are anonymous.
 
+[Forecasting the second probe](one_digit/BUY241.md) named all four
+purchases among 59,136 mixed triples before the new angular readings.
+The second probe left all four histories at risk. Two actual replies
+still tied. In both, all six orderings fit the same clean packets.
+[The rank follow-up](one_digit/LABELS241.png) resolved both with
+one three-valued reply apiece in retrospective replay.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
