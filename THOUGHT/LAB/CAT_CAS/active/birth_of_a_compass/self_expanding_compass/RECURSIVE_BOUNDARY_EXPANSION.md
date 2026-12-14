@@ -1429,6 +1429,18 @@ Removing the tape changed no graph answer or operation count.
 One relabeling and repacking defeated the new search. Test memory
 of failed attempts separately from a change in the search schedule.
 
+## Checking the alternatives before paying for a question
+
+[Reader 31](learning_what_to_remember/UNION.md) inferred an order for
+trying to refute generators. It preserved the union of their small-set
+guarantees. On 480 fresh two-law devices each pair reached 206 and all
+three reached 207. Actual answers rose from 318 to 319. Four-law
+guarantees rose by one at small sizes and stayed flat at wide sizes.
+The supplied component procedures and inspection language matter.
+Wide devices spent 327 extra proposal calls for no change of choice.
+Next, test whether a successful preview can be carried into action
+without buying an additional answer or a separate cache.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
