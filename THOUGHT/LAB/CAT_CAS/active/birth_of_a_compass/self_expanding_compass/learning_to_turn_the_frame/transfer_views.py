@@ -13,7 +13,7 @@ from collections import Counter
 from itertools import combinations
 from carry import seal,check,hashes,ident
 from infer_views import groups,direct,refine,path,word_for,inverse
-from frames import G,SAMPLE,observed,engine,score,exhaustive,all_moves_verified
+from signed_views import G,SAMPLE,observed,engine,score,exhaustive,all_moves_verified
 
 
 def census(code):
@@ -111,7 +111,7 @@ def main(mode):
     _,programs = recover_reader()
     code = programs[-1]
     record = dict(reader=THIRD,sources=hashes('carry.py','infer_views.py','transfer_views.py',
-                                              'frames.py','recover_view.py'),
+                                              'signed_views.py','recover_view.py'),
                   rings=rings(code),earlier=retrospective(programs),frames=census(code))
     seal('transfer.holo',mode,record)
 

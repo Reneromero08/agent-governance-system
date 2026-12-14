@@ -1,4 +1,4 @@
-"""Passive observation and legal movements, independent of the fitted programs.
+"""Passive signed observations and legal movements, independent of the fitted programs.
 
 FRAME: calibration
 CARRIER: catalytic_tape
