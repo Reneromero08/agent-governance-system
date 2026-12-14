@@ -1359,6 +1359,18 @@ useful search for larger sets on new development data. Keep the
 480-device and 384-device evaluations sealed from fitting. The
 separate Wave 14 hybrid comparison remains unrun.
 
+## Using the invariant to generate questions
+
+[Reader 27](learning_what_to_remember/GENERATION.md) learned a safe
+rejection test for unfinished questions and a bounded traversal. It
+guaranteed 204/480 fresh four-step cases against 177 for the same
+traversal delaying the bound to completion. Neon earned 203 guarantees
+and resolved 319 actual devices against 318 here. Every claim was
+correct. The learner finished at most six masks per decision and
+computed at most 6n extensions. It used supplied operators and a dense
+opening. Its three confirmed avoidable losses stay outside fitting.
+The next constraint is the cost of constructing the live family itself.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
