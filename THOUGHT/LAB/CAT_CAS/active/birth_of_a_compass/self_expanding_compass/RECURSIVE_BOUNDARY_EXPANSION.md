@@ -421,6 +421,25 @@ outside fitting. Demand controls with the same total number
 of bits, both exact and cheap placement mechanisms, and
 an independent check of every proposed obstruction.
 
+## Reconstructing a failed search rule
+
+In [joint capacity](joint_capacity/REPORT.md) the learned
+procedure followed displaced readings. Its two-round limit
+then failed on a longer chain. A second weight edit retained
+the local comparison and repeated it to closure. On 28 larger
+job queues the parent achieved both placement optima on 11,
+the first edit on 22 and the [new weights](joint_capacity/recursive.holo)
+on all 28. The reader gave matching upper bounds on all 28.
+Four queues were still missing information, and it withheld
+43,008 decisions. A fewest-options-first rule tied the allocation
+result. The measurement grammar, queue design, update interpreter
+and proof rule were supplied. The search resembles an exchange
+algorithm for matroid intersection.
+
+Keep the new instruction frozen on an independently specified
+problem. Test whether the learned comparison and repetition
+transfer before giving credit to a change of representation.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
