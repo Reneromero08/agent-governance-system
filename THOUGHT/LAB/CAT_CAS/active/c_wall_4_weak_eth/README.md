@@ -29,6 +29,12 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
   scaling (`(K_2 Y) = sum_a [0.5<A_a,Y>A_a + 2 A_a Y A_a - 3 A_a^2*Y]`) hitting `var_ov = 1.0000`,
   `raw_unsat = 0` up to `n = 500` (`m = 13,416` clauses), plus direct `K_2` vs `K_3` verification
   on `n = 28` (`2.77x` degree boost at `8.67x` space).
+- `kikuchi_torus_vs_z3_benchmark.py` -- 5-arm zero-cheat race on noisy sub-KS Barthel 3-SAT
+  (`p_0 = 0.240`, `m = 0.26 n^{1.5}`, `alpha = 4.5..6.4`, `n = 300..600`): coupled Matrix-Free
+  Lanczos Kikuchi `K_2` -> 3-body `T^n` phase-torus cavity lock `H_3(theta) = -sum cos(th0+th1+th2-phi_c)`
+  with SHA-256 catalytic tape restoration solves **`4/4`** (`0` unsat, `mean_ov = 0.9932`) vs
+  external C++ `Z3` (`1/4` at `10s` timeout), `K_2` alone (`1/4`), `GF(2)` (`0/4`), unseeded `T^n`
+  (`0/4`), and pairwise+`T^n` (`0/4`), plus honest below-Kikuchi-KS failure at `p_0 = 0.200, c = 0.26`.
 
 ## Verification Commands
 
@@ -37,4 +43,5 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/wall4_nonproduct_code_bound.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/sub_ks_kikuchi_k2_strike.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/matrix_free_kikuchi_scaling.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/kikuchi_torus_vs_z3_benchmark.py
 ```
