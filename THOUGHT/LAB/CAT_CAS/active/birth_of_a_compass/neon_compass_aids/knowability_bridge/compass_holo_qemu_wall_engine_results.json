@@ -1,0 +1,191 @@
+{
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "static_vm_elf_bytes": 31352,
+  "physical_dirty_tape_addr": "0x01000000",
+  "physical_dirty_tape_bytes": 16384,
+  "physical_dirty_tape_sha256_16": "7911f3ffb8a3b451",
+  "compass_holo_continuation_chain": [
+    {
+      "step": "wall3_h5_h6",
+      "pre_digest": "0000000000000000",
+      "input_holo_sha16": "332b2371e5e2b769",
+      "continuation_holo_sha16": "00b5a43eea980b45",
+      "chain_len": 1,
+      "schema_errors": 0
+    },
+    {
+      "step": "wall3_h3_tree",
+      "pre_digest": "00b5a43eea980b45",
+      "input_holo_sha16": "51befaab20663cb5",
+      "continuation_holo_sha16": "66fb54e7b60d7a6e",
+      "chain_len": 2,
+      "schema_errors": 0
+    },
+    {
+      "step": "tseitin_v120_sat",
+      "pre_digest": "66fb54e7b60d7a6e",
+      "input_holo_sha16": "d3d43ab3bc3d74b1",
+      "continuation_holo_sha16": "0fc1cc5b567882e4",
+      "chain_len": 3,
+      "schema_errors": 0
+    },
+    {
+      "step": "tseitin_v120_unsat",
+      "pre_digest": "0fc1cc5b567882e4",
+      "input_holo_sha16": "080d3571ddb55dcc",
+      "continuation_holo_sha16": "4ba118489130df1d",
+      "chain_len": 4,
+      "schema_errors": 0
+    },
+    {
+      "step": "wall4_bethe_rbp_qemu",
+      "pre_digest": "4ba118489130df1d",
+      "input_holo_sha16": "9fd0ea28d99460b3",
+      "continuation_holo_sha16": "5d6626fdb9b3d6be",
+      "chain_len": 5,
+      "schema_errors": 0
+    }
+  ],
+  "qemu_op1_wall3_h5_h6": {
+    "elapsed_s": 0.443,
+    "h5_and155_errs": "0/128",
+    "h6_and378_errs": "0/48",
+    "h6_gamma_calls": "1.44e17x",
+    "h6_width_vs_quad": "378 vs 3906 (10.33x narrower)",
+    "nk2_omit_f0_errs_of_64": 2,
+    "nk3_skip_uncompute_h6_detected": true,
+    "tape_restored_exact": true
+  },
+  "qemu_op2_wall3_sublinear_h3_tree": {
+    "elapsed_s": 0.178,
+    "and49_dirty_cells": 42,
+    "and49_cells_per_input": 0.857,
+    "and49_errs": "0/16",
+    "and49_leaf_calls": 3136,
+    "and343_dirty_cells": 63,
+    "and343_cells_per_input": 0.184,
+    "and343_sublinear_ratio": 5.44,
+    "and343_errs": "0/8",
+    "and343_leaf_calls": 175616,
+    "nk3_skip_uncompute_detected": true,
+    "tape_restored_exact": true
+  },
+  "qemu_op3_wall4_compass_z2_tseitin": {
+    "tseitin_v120_sat": {
+      "n_vars": 180,
+      "m_clauses": 480,
+      "discovered_z2_eqs": 120,
+      "qemu_is_sat": true,
+      "qemu_final_unsat": 0,
+      "qemu_unsat_proof_verified": false,
+      "qemu_total_boot_and_solve_s": 0.126,
+      "kissat_status": "SAT",
+      "kissat_ms": 2.44,
+      "tape_restored_exact": true,
+      "nk_corrupt_detected": true,
+      "nk_skip_uncompute_detected": true
+    },
+    "tseitin_v120_unsat": {
+      "n_vars": 180,
+      "m_clauses": 480,
+      "discovered_z2_eqs": 120,
+      "qemu_is_sat": false,
+      "qemu_final_unsat": 480,
+      "qemu_unsat_proof_verified": true,
+      "qemu_total_boot_and_solve_s": 0.113,
+      "kissat_status": "TIMEOUT",
+      "kissat_ms": 5000.0,
+      "tape_restored_exact": true,
+      "nk_corrupt_detected": true,
+      "nk_skip_uncompute_detected": true
+    }
+  },
+  "qemu_op4_wall4_bethe_rbp_cavity": {
+    "elapsed_s": 0.125,
+    "n_vars": 500,
+    "m_clauses": 2907,
+    "p0": 0.22,
+    "raw_k2_unsat_before_qemu": 273,
+    "after_bethe_unsat_in_qemu": 0,
+    "final_unsat_in_qemu": 0,
+    "external_dimacs_unsat": 0,
+    "corrupt_tape_unsat": 345,
+    "nk_corrupt_detected": true,
+    "nk_skip_uncompute_detected": true,
+    "tape_restored_exact": true
+  },
+  "wall4_hard_cliff_push": {
+    "per_regime": {
+      "n500_p220": {
+        "n": 500,
+        "m": 2907,
+        "p0": 0.22,
+        "v1_bethe_solved": "15/16",
+        "v1_bethe_pure_cavity": "8/16",
+        "v1_med_ms": 216.4,
+        "v2_bethe_rbp_solved": "16/16",
+        "v2_bethe_rbp_pure_cavity": "14/16",
+        "v2_med_ms": 382.9,
+        "v2_sha256_restored": "16/16",
+        "kissat_solved_4s": "3/8",
+        "kissat_timeouts": 5,
+        "kissat_med_ms": 4000.0,
+        "gamma_vs_kissat_lower_bound": 10.45
+      },
+      "n500_p210": {
+        "n": 500,
+        "m": 2907,
+        "p0": 0.21,
+        "v1_bethe_solved": "12/16",
+        "v1_bethe_pure_cavity": "7/16",
+        "v1_med_ms": 458.8,
+        "v2_bethe_rbp_solved": "15/16",
+        "v2_bethe_rbp_pure_cavity": "10/16",
+        "v2_med_ms": 421.2,
+        "v2_sha256_restored": "16/16",
+        "kissat_solved_4s": "2/8",
+        "kissat_timeouts": 6,
+        "kissat_med_ms": 4000.0,
+        "gamma_vs_kissat_lower_bound": 9.5
+      },
+      "n500_p200": {
+        "n": 500,
+        "m": 2907,
+        "p0": 0.2,
+        "v1_bethe_solved": "12/16",
+        "v1_bethe_pure_cavity": "5/16",
+        "v1_med_ms": 489.9,
+        "v2_bethe_rbp_solved": "16/16",
+        "v2_bethe_rbp_pure_cavity": "10/16",
+        "v2_med_ms": 962.7,
+        "v2_sha256_restored": "16/16",
+        "kissat_solved_4s": "3/8",
+        "kissat_timeouts": 5,
+        "kissat_med_ms": 4000.0,
+        "gamma_vs_kissat_lower_bound": 4.15
+      },
+      "n500_p190": {
+        "n": 500,
+        "m": 2907,
+        "p0": 0.19,
+        "v1_bethe_solved": "3/16",
+        "v1_bethe_pure_cavity": "2/16",
+        "v1_med_ms": 980.2,
+        "v2_bethe_rbp_solved": "8/16",
+        "v2_bethe_rbp_pure_cavity": "8/16",
+        "v2_med_ms": 2881.5,
+        "v2_sha256_restored": "16/16",
+        "kissat_solved_4s": "1/8",
+        "kissat_timeouts": 7,
+        "kissat_med_ms": 4000.0,
+        "gamma_vs_kissat_lower_bound": 1.39
+      }
+    },
+    "aggregate_64_pairs_v1_bethe": "42/64 (pure=22/64)",
+    "aggregate_64_pairs_v2_bethe_rbp": "55/64 (pure=42/64)",
+    "aggregate_32_inst_kissat_4s": "9/32",
+    "native_kill_corrupt_unsat": 289,
+    "native_kill_skip_uncompute_restored": false
+  },
+  "elapsed_total_s": 241.06
+}
