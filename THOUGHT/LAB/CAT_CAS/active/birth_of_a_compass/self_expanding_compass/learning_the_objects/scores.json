@@ -1,0 +1,792 @@
+{
+  "answer_digest": "c1f3c011d8494496d41fe6ccb981315b974c276127da8d5ddeb231887a6cc152",
+  "counts": {
+    "all": {
+      "ambiguous": 1210,
+      "cases": 2232,
+      "current": 2227,
+      "earlier": 1337,
+      "exact": 2232,
+      "fewest": 870,
+      "gain": 890,
+      "imbalance": 5,
+      "initial": 1145,
+      "linked": 633,
+      "loss": 0,
+      "open": 0,
+      "restarts": 1235,
+      "short": 1877,
+      "zero": 209
+    },
+    "atlas": {
+      "ambiguous": 641,
+      "cases": 1044,
+      "current": 1044,
+      "earlier": 1044,
+      "exact": 1044,
+      "fewest": 476,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 665,
+      "linked": 401,
+      "loss": 0,
+      "open": 0,
+      "restarts": 712,
+      "short": 950,
+      "zero": 91
+    },
+    "atlas_both": {
+      "ambiguous": 1102,
+      "cases": 2088,
+      "current": 2086,
+      "earlier": 1251,
+      "exact": 2088,
+      "fewest": 862,
+      "gain": 835,
+      "imbalance": 2,
+      "initial": 1114,
+      "linked": 579,
+      "loss": 0,
+      "open": 0,
+      "restarts": 1204,
+      "short": 1836,
+      "zero": 185
+    },
+    "atlas_copies": {
+      "ambiguous": 461,
+      "cases": 1044,
+      "current": 1042,
+      "earlier": 207,
+      "exact": 1044,
+      "fewest": 386,
+      "gain": 835,
+      "imbalance": 2,
+      "initial": 449,
+      "linked": 178,
+      "loss": 0,
+      "open": 0,
+      "restarts": 492,
+      "short": 886,
+      "zero": 94
+    },
+    "distinct": {
+      "ambiguous": 1209,
+      "cases": 2231,
+      "current": 2226,
+      "earlier": 1336,
+      "exact": 2231,
+      "fewest": 869,
+      "gain": 890,
+      "imbalance": 5,
+      "initial": 1144,
+      "linked": 633,
+      "loss": 0,
+      "open": 0,
+      "restarts": 1234,
+      "short": 1876,
+      "zero": 208
+    },
+    "large": {
+      "ambiguous": 108,
+      "cases": 144,
+      "current": 141,
+      "earlier": 86,
+      "exact": 144,
+      "fewest": 8,
+      "gain": 55,
+      "imbalance": 3,
+      "initial": 31,
+      "linked": 54,
+      "loss": 0,
+      "open": 0,
+      "restarts": 31,
+      "short": 41,
+      "zero": 24
+    },
+    "n128_max1": {
+      "ambiguous": 21,
+      "cases": 24,
+      "current": 24,
+      "earlier": 24,
+      "exact": 24,
+      "fewest": 1,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 2,
+      "linked": 14,
+      "loss": 0,
+      "open": 0,
+      "restarts": 2,
+      "short": 2,
+      "zero": 2
+    },
+    "n128_max5": {
+      "ambiguous": 24,
+      "cases": 24,
+      "current": 22,
+      "earlier": 5,
+      "exact": 24,
+      "fewest": 2,
+      "gain": 17,
+      "imbalance": 2,
+      "initial": 5,
+      "linked": 12,
+      "loss": 0,
+      "open": 0,
+      "restarts": 5,
+      "short": 5,
+      "zero": 5
+    },
+    "n16_max1": {
+      "ambiguous": 13,
+      "cases": 24,
+      "current": 24,
+      "earlier": 24,
+      "exact": 24,
+      "fewest": 3,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 7,
+      "linked": 7,
+      "loss": 0,
+      "open": 0,
+      "restarts": 7,
+      "short": 11,
+      "zero": 2
+    },
+    "n16_max5": {
+      "ambiguous": 11,
+      "cases": 24,
+      "current": 23,
+      "earlier": 3,
+      "exact": 24,
+      "fewest": 0,
+      "gain": 20,
+      "imbalance": 1,
+      "initial": 2,
+      "linked": 2,
+      "loss": 0,
+      "open": 0,
+      "restarts": 2,
+      "short": 7,
+      "zero": 1
+    },
+    "n48_max1": {
+      "ambiguous": 20,
+      "cases": 24,
+      "current": 24,
+      "earlier": 24,
+      "exact": 24,
+      "fewest": 1,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 9,
+      "linked": 7,
+      "loss": 0,
+      "open": 0,
+      "restarts": 9,
+      "short": 10,
+      "zero": 8
+    },
+    "n48_max5": {
+      "ambiguous": 19,
+      "cases": 24,
+      "current": 24,
+      "earlier": 6,
+      "exact": 24,
+      "fewest": 1,
+      "gain": 18,
+      "imbalance": 0,
+      "initial": 6,
+      "linked": 12,
+      "loss": 0,
+      "open": 0,
+      "restarts": 6,
+      "short": 6,
+      "zero": 6
+    },
+    "nonzero": {
+      "ambiguous": 1100,
+      "cases": 2023,
+      "current": 2018,
+      "earlier": 1128,
+      "exact": 2023,
+      "fewest": 743,
+      "gain": 890,
+      "imbalance": 5,
+      "initial": 936,
+      "linked": 596,
+      "loss": 0,
+      "open": 0,
+      "restarts": 1026,
+      "short": 1668,
+      "zero": 0
+    },
+    "repeated": {
+      "ambiguous": 512,
+      "cases": 1113,
+      "current": 1108,
+      "earlier": 218,
+      "exact": 1113,
+      "fewest": 386,
+      "gain": 890,
+      "imbalance": 5,
+      "initial": 459,
+      "linked": 203,
+      "loss": 0,
+      "open": 0,
+      "restarts": 502,
+      "short": 901,
+      "zero": 103
+    },
+    "simple": {
+      "ambiguous": 698,
+      "cases": 1119,
+      "current": 1119,
+      "earlier": 1119,
+      "exact": 1119,
+      "fewest": 484,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 686,
+      "linked": 430,
+      "loss": 0,
+      "open": 0,
+      "restarts": 733,
+      "short": 976,
+      "zero": 106
+    },
+    "zero": {
+      "ambiguous": 110,
+      "cases": 209,
+      "current": 209,
+      "earlier": 209,
+      "exact": 209,
+      "fewest": 127,
+      "gain": 0,
+      "imbalance": 0,
+      "initial": 209,
+      "linked": 37,
+      "loss": 0,
+      "open": 0,
+      "restarts": 209,
+      "short": 209,
+      "zero": 209
+    }
+  },
+  "failure_indices": [
+    1001,
+    1379,
+    2122,
+    2208,
+    2231
+  ],
+  "first_examples": {
+    "abstain": {
+      "exact": 5,
+      "index": 1001,
+      "input": [
+        7,
+        [
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "marks": [
+        "conservation",
+        1,
+        "0xc86ac78"
+      ]
+    },
+    "gain": {
+      "exact": 1,
+      "index": 23,
+      "input": [
+        7,
+        [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "marks": [
+        "closed",
+        1,
+        "0xa"
+      ]
+    },
+    "long": {
+      "exact": 1,
+      "index": 131,
+      "input": [
+        7,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      ],
+      "marks": [
+        "closed",
+        49,
+        "0x200e"
+      ]
+    }
+  },
+  "integrity": 3,
+  "offers": "98eb4fff4a1cfbf6900f4e7e610ff7de324adf04a61633ee8603867476674e59",
+  "work": {
+    "all": {
+      "attempts": 5430,
+      "earlier_attempts": 4181,
+      "earlier_jobs": 56438,
+      "earlier_pairs": 429814,
+      "earlier_slots": 56348,
+      "hops": 5170,
+      "jobs": 104217,
+      "pairs": 1995689,
+      "records": 116318,
+      "short_attempts": 4982,
+      "slots": 104072
+    },
+    "atlas": {
+      "attempts": 1829,
+      "earlier_attempts": 1829,
+      "earlier_jobs": 10359,
+      "earlier_pairs": 44156,
+      "earlier_slots": 10294,
+      "hops": 939,
+      "jobs": 10359,
+      "pairs": 44156,
+      "records": 13493,
+      "short_attempts": 1811,
+      "slots": 10294
+    },
+    "atlas_both": {
+      "attempts": 4658,
+      "earlier_attempts": 3699,
+      "earlier_jobs": 20800,
+      "earlier_pairs": 89336,
+      "earlier_slots": 20746,
+      "hops": 3425,
+      "jobs": 32624,
+      "pairs": 242351,
+      "records": 43616,
+      "short_attempts": 4507,
+      "slots": 32577
+    },
+    "atlas_copies": {
+      "attempts": 2829,
+      "earlier_attempts": 1870,
+      "earlier_jobs": 10441,
+      "earlier_pairs": 45180,
+      "earlier_slots": 10452,
+      "hops": 2486,
+      "jobs": 22265,
+      "pairs": 198195,
+      "records": 30123,
+      "short_attempts": 2696,
+      "slots": 22283
+    },
+    "distinct": {
+      "attempts": 5429,
+      "earlier_attempts": 4180,
+      "earlier_jobs": 56438,
+      "earlier_pairs": 429814,
+      "earlier_slots": 56348,
+      "hops": 5170,
+      "jobs": 104217,
+      "pairs": 1995689,
+      "records": 116318,
+      "short_attempts": 4981,
+      "slots": 104072
+    },
+    "large": {
+      "attempts": 772,
+      "earlier_attempts": 482,
+      "earlier_jobs": 35638,
+      "earlier_pairs": 340478,
+      "earlier_slots": 35602,
+      "hops": 1745,
+      "jobs": 71593,
+      "pairs": 1753338,
+      "records": 72702,
+      "short_attempts": 475,
+      "slots": 71495
+    },
+    "n128_max1": {
+      "attempts": 98,
+      "earlier_attempts": 98,
+      "earlier_jobs": 11970,
+      "earlier_pairs": 114242,
+      "earlier_slots": 11977,
+      "hops": 215,
+      "jobs": 11970,
+      "pairs": 114242,
+      "records": 12076,
+      "short_attempts": 63,
+      "slots": 11977
+    },
+    "n128_max5": {
+      "attempts": 181,
+      "earlier_attempts": 89,
+      "earlier_jobs": 11975,
+      "earlier_pairs": 113796,
+      "earlier_slots": 11958,
+      "hops": 558,
+      "jobs": 36025,
+      "pairs": 1054471,
+      "records": 36278,
+      "short_attempts": 67,
+      "slots": 35964
+    },
+    "n16_max1": {
+      "attempts": 66,
+      "earlier_attempts": 66,
+      "earlier_jobs": 1374,
+      "earlier_pairs": 12913,
+      "earlier_slots": 1380,
+      "hops": 83,
+      "jobs": 1374,
+      "pairs": 12913,
+      "records": 1465,
+      "short_attempts": 57,
+      "slots": 1380
+    },
+    "n16_max5": {
+      "attempts": 182,
+      "earlier_attempts": 75,
+      "earlier_jobs": 1396,
+      "earlier_pairs": 13191,
+      "earlier_slots": 1401,
+      "hops": 347,
+      "jobs": 4204,
+      "pairs": 122911,
+      "records": 4536,
+      "short_attempts": 137,
+      "slots": 4222
+    },
+    "n48_max1": {
+      "attempts": 74,
+      "earlier_attempts": 74,
+      "earlier_jobs": 4356,
+      "earlier_pairs": 41473,
+      "earlier_slots": 4335,
+      "hops": 120,
+      "jobs": 4356,
+      "pairs": 41473,
+      "records": 4436,
+      "short_attempts": 58,
+      "slots": 4335
+    },
+    "n48_max5": {
+      "attempts": 171,
+      "earlier_attempts": 80,
+      "earlier_jobs": 4567,
+      "earlier_pairs": 44863,
+      "earlier_slots": 4551,
+      "hops": 422,
+      "jobs": 13664,
+      "pairs": 407328,
+      "records": 13911,
+      "short_attempts": 93,
+      "slots": 13617
+    },
+    "nonzero": {
+      "attempts": 5130,
+      "earlier_attempts": 3881,
+      "earlier_jobs": 48797,
+      "earlier_pairs": 364877,
+      "earlier_slots": 48806,
+      "hops": 5170,
+      "jobs": 88179,
+      "pairs": 1617218,
+      "records": 99811,
+      "short_attempts": 4682,
+      "slots": 88204
+    },
+    "repeated": {
+      "attempts": 3359,
+      "earlier_attempts": 2110,
+      "earlier_jobs": 28377,
+      "earlier_pairs": 217027,
+      "earlier_slots": 28359,
+      "hops": 3813,
+      "jobs": 76156,
+      "pairs": 1782902,
+      "records": 84845,
+      "short_attempts": 2989,
+      "slots": 76083
+    },
+    "simple": {
+      "attempts": 2071,
+      "earlier_attempts": 2071,
+      "earlier_jobs": 28061,
+      "earlier_pairs": 212787,
+      "earlier_slots": 27989,
+      "hops": 1357,
+      "jobs": 28061,
+      "pairs": 212787,
+      "records": 31473,
+      "short_attempts": 1993,
+      "slots": 27989
+    },
+    "zero": {
+      "attempts": 300,
+      "earlier_attempts": 300,
+      "earlier_jobs": 7641,
+      "earlier_pairs": 64937,
+      "earlier_slots": 7542,
+      "hops": 0,
+      "jobs": 16038,
+      "pairs": 378471,
+      "records": 16507,
+      "short_attempts": 300,
+      "slots": 15868
+    }
+  }
+}

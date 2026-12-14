@@ -457,6 +457,26 @@ ever seeing an optimal answer? Require a new weight update to
 retain its search, and test the new representation against simpler
 programs under matched access.
 
+## A change to the objects of search
+
+In [learning the objects](learning_the_objects/REPORT.md)
+the first representation identified records by their endpoints.
+A conservation witness defeated every action treating repeated
+copies identically. The second representation distinguished them,
+keeping the mark table and search fixed. It retained all previous
+answers and gained 890 on 2,232 held-out inputs. It correctly
+declined five. Distinguishing copies increased the size of the
+search. Both programs survived cold restarts. The first writer
+failed at local rank 1,024 for 1,046 constraints. A supplied
+family of token transformations let the writer choose a different
+view and reuse it successfully for the second edit.
+
+The packet still contains 48 surviving interpretations. Use
+their disagreement to generate a fresh diagnostic without
+opening any scored cases for learning. Test whether the learner
+can retire an incorrect rule, preserve earlier outputs and
+justify a better selection without being given a repair.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
