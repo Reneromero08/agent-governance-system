@@ -1,0 +1,354 @@
+{
+  "info": {
+    "mix": {
+      "actual_loss": 1126,
+      "bob_loss": 8806,
+      "events": {
+        "anchor_fixed": 1283,
+        "cycle": 62,
+        "swap": 2678
+      },
+      "local": [
+        [
+          2,
+          38
+        ],
+        [
+          3,
+          39
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          23,
+          39
+        ],
+        [
+          24,
+          46
+        ],
+        [
+          25,
+          47
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          30,
+          62
+        ],
+        [
+          31,
+          63
+        ],
+        [
+          32,
+          54
+        ],
+        [
+          33,
+          55
+        ],
+        [
+          34,
+          60
+        ],
+        [
+          35,
+          61
+        ],
+        [
+          42,
+          58
+        ],
+        [
+          43,
+          59
+        ],
+        [
+          44,
+          62
+        ],
+        [
+          45,
+          63
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 1126
+    },
+    "original": {
+      "actual_loss": 240,
+      "bob_loss": 1476,
+      "events": {
+        "anchor_fixed": 265,
+        "cycle": 8,
+        "swap": 542
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          13,
+          31
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 240
+    },
+    "original_stress": {
+      "actual_loss": 240,
+      "bob_loss": 1476,
+      "events": {
+        "anchor_fixed": 289,
+        "cycle": 8,
+        "swap": 606
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          13,
+          31
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 240
+    },
+    "single": {
+      "actual_loss": 120,
+      "bob_loss": 120,
+      "events": {
+        "anchor_fixed": 129,
+        "swap": 258
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 120
+    },
+    "single_stress": {
+      "actual_loss": 120,
+      "bob_loss": 120,
+      "events": {
+        "anchor_fixed": 129,
+        "swap": 258
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 120
+    },
+    "wide": {
+      "actual_loss": 120,
+      "bob_loss": 120,
+      "events": {
+        "anchor_fixed": 96,
+        "swap": 192
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 120
+    },
+    "wide_stress": {
+      "actual_loss": 120,
+      "bob_loss": 120,
+      "events": {
+        "anchor_fixed": 96,
+        "swap": 192
+      },
+      "local": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "misses": [],
+      "pair_loss": 120
+    }
+  },
+  "inputs": {
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "certificate239.py": "90235edbe70349cbc22157b734a18cb452bf31157e9f940c97da294d31002b2a",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "forecast240.json": "b9748df5d15519302caaf39846adcc19a86bdc21f79af6a29cb8d07500987e68",
+    "forecast240.py": "5c2e4f762c3ef5ab629a67721f46396550977a36b30b3993a3a9e7c0f967b8b6",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas240.py": "c3e4dc11b0b84a3ab1b6b2db9ef606410bdfe202999f8dd03eca4189f10a604f",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "match240.json": "392ceb274066521f3e05336ba64ba767fb02ed21e438811f7bf54c7279b94dc9",
+    "match240.py": "025aea4767e2e0eed079184101c640f1cad9db5fbfe0835e7d60754c5236bcc6",
+    "pairs239.py": "d283d7eb6a16ce374611cf1c2cb66315f1eac1c5d7e4d0bb8518949d7efda1a9",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "review238.py": "cd74990ccea614353d0e825ee1c479d818d7c29c6076cf647cafe14435bf8414"
+  },
+  "slack": [
+    [
+      9931075659,
+      105028794686498666658361
+    ],
+    [
+      8706538418,
+      97330081745932721785622
+    ]
+  ]
+}
