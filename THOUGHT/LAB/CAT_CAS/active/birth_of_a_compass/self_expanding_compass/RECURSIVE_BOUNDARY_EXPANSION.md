@@ -1396,6 +1396,18 @@ guarantees fell from 204 to 155. On 192 wide cases it lost nine
 resolutions. Retain the new ability as a proposal and reject replacing
 the previous policy everywhere. Next, infer where a change is safe.
 
+## Preserving guarantees when switching generators
+
+[Reader 30](learning_what_to_remember/AUTHORITY.md) learned to keep
+the earlier generator until the last small target disappears, then
+use reader 29's questions. It restored all 204 archived guarantees,
+with 322 answers against 318 on the same 1,523 follow-ups. In a
+separate 384-device comparison it preserved all 165 guarantees and
+gained 31 actual answers over the protected beam. Wave 16 won by
+one. The wide comparison improved six over the beam but switching
+to uniform instead won five more. The extra arithmetic at the switch
+was redundant. Keep the verified handoff, including the losses.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
