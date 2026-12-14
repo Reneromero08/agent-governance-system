@@ -45,6 +45,10 @@ python <repo>/CAPABILITY/TOOLS/utilities/lab_scope.py doctor --agent <agent> --c
 python <repo>/CAPABILITY/TOOLS/utilities/lab_scope.py audit --lab-session
 ```
 
+Use `codex` or `opencode` for those clients. Gemini CLI and Antigravity
+use `generic` for root and marker checks. Verify the Lab instructions are
+loaded separately for those clients.
+
 The Lab-session audit classifies the staged commit candidate. It does not
 require the whole worktree to contain only Lab changes. Pure staged main work
 routes through main governance; staged Lab payload mixed with main or boundary
@@ -53,8 +57,8 @@ paths still fails.
 ## Runtime access
 
 Lab isolation does not reduce the agent's ordinary filesystem capability.
-Codex and OpenCode may read or write paths allowed by their normal session
-permissions. The boundary is enforced when changes are classified for commit
+Codex, OpenCode, Gemini CLI and Antigravity retain normal session permissions.
+The boundary is enforced when changes are classified for commit
 or push: Lab payload cannot be mixed with main or boundary-control changes.
 Ordinary Git inspection and staging remain available. Repository pre-commit and
 pre-push hooks enforce the separation when changes leave the working tree.
@@ -62,6 +66,19 @@ pre-push hooks enforce the separation when changes leave the working tree.
 Route `TMPDIR`, `TEMP`, `TMP`, `XDG_CACHE_HOME`, `PYTHONPYCACHEPREFIX`, and
 `COVERAGE_FILE` to the managed, disk-backed Scratch payload supplied by the Lab
 launcher. Never use `/dev/shm`, `/run/shm`, or another RAM filesystem.
+
+## Frontier handoffs
+
+- At start or resume, before choosing cross-lane work and at handoff, run
+  `python3 -B _refactor/board.py --lane <experiment-folder>` from the Lab
+  root. Add `--lane <parent-folder>` in the same call for shared work.
+  Open relevant cards with `--one ID`. Never poll or interrupt a frozen run.
+- Share reusable findings, falsifiers, requests and blockers as separate
+  [cards](_refactor/handoffs/README.md). Name the recipient, pin evidence
+  and replay, and say what can be reused. Acknowledge directed requests
+  with a linked reply. The commit gate checks staged cards automatically.
+- Cards cannot authorize work, change a live lane, registered test, allowlist
+  or claim, or transfer ownership. Ask Raúl before expanding scope.
 
 ## Safety inherited independently of repository governance
 

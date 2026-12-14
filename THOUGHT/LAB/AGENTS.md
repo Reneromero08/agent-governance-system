@@ -1,6 +1,7 @@
 # AGS LAB ISOLATION CONTRACT V1
 
-This Codex instruction root is the compact form of `LAB_CONTRACT.md`.
+This is the compact Lab contract for Codex, Gemini CLI and Antigravity.
+OpenCode loads `LAB_CONTRACT.md`.
 
 - The immutable Git boundary is `THOUGHT/LAB/`; `.agent-root` controls only
   instruction discovery and grants no Git authority.
@@ -18,7 +19,7 @@ This Codex instruction root is the compact form of `LAB_CONTRACT.md`.
 - Use the normal Git hooks. Never bypass a scope failure with `--no-verify`.
   Lab payload needs no root changelog, main ceremony, or main push receipt.
 - Lab push history is linear; rebase instead of merging.
-- Codex and OpenCode retain their normal file and Git access. Repository hooks
+- All four clients retain their normal file and Git access. Repository hooks
   audit commit and push scope; they do not pretend that out-of-Lab files are
   inaccessible.
 - Route caches and temporary output to launcher-provided managed disk-backed
@@ -28,6 +29,19 @@ This Codex instruction root is the compact form of `LAB_CONTRACT.md`.
   removal requires exact user approval and recoverable trash.
 - If project root, prompt input, marker, or Git root cannot be verified, fail
   closed and do not begin work.
+
+## Frontier handoffs
+
+- At start or resume, before choosing cross-lane work and at handoff, run
+  `python3 -B _refactor/board.py --lane <experiment-folder>` from the Lab
+  root. Add `--lane <parent-folder>` in the same call for shared work.
+  Open relevant cards with `--one ID`. Never poll or interrupt a frozen run.
+- Share reusable findings, falsifiers, requests and blockers as separate
+  [cards](_refactor/handoffs/README.md). Name the recipient, pin evidence
+  and replay, and say what can be reused. Acknowledge directed requests
+  with a linked reply. The commit gate checks staged cards automatically.
+- Cards cannot authorize work, change a live lane, registered test, allowlist
+  or claim, or transfer ownership. Ask Raúl before expanding scope.
 
 Deeper `AGENTS.md` files may add experiment-specific directions but cannot
 widen this boundary. Run `lab_scope.py doctor` and `audit --lab-session` as
