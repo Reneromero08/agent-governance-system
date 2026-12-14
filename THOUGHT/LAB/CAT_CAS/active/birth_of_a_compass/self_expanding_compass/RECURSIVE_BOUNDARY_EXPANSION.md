@@ -1339,6 +1339,26 @@ all full-preview choices at half the scored splits. The bound is
 necessary and incomplete. A different sensor language would also
 challenge which worlds belong in the calculation.
 
+## Pause at reader 26 after the mixed sensor test
+
+[Reader 26](learning_what_to_remember/LAW_GROWTH.md) learned parity
+and exactly one hit from 144 noisy, unlabeled six-name devices,
+using a supplied finite-state language. On 384 fresh devices at
+seven to ten names, it matched a supplied four-law vocabulary
+exactly. It answered 230 correctly versus 102 with the prior
+vocabulary. No false claims. On the two new laws it answered
+153/192, one short of the preregistered threshold. The version
+with the capacity fallback disabled answered 240 overall.
+
+Raúl requested a pause. Preserve the verified candidate, its
+negative result and all open families. In all 39 new-law refusals
+the inherited policy had no small target left. It spent the four
+remaining questions without scoring a single split. On resumption,
+test whether it can recognize that loss of purpose and devise a
+useful search for larger sets on new development data. Keep the
+480-device and 384-device evaluations sealed from fitting. The
+separate Wave 14 hybrid comparison remains unrun.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
