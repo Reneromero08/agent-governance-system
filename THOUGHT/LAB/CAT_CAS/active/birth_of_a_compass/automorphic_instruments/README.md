@@ -384,6 +384,19 @@ still tied. In both, all six orderings fit the same clean packets.
 [The rank follow-up](one_digit/LABELS241.png) resolved both with
 one three-valued reply apiece in retrospective replay.
 
+In [Study 242](one_digit/SPATIAL242.md), four signed samples high
+in each wave caught all 30 warnings in 480 flags. Most of their
+signal came from a single prime mode. The signed rule cost more
+flags than the unsigned control on the all-new panel, so it missed
+the registered target. Wave scores can prioritize checks.
+
+The [on-demand Compass reader](one_digit/WINDOW242.md) uses the
+measurement error bounds to decide which groups it can skip.
+In replay it generated 66 candidate triples directly from 471,460
+possibilities. A second filter left 40 full checks. All 30 warnings
+survived, including the 14 actual ties. With shared, addressable
+readings it requested 1,408 of 2,736 scalars.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

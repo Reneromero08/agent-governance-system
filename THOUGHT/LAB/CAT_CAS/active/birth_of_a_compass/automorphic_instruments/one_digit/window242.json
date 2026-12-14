@@ -1,0 +1,5269 @@
+{
+  "inputs": {
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "colour238.py": "9ab7390ef36ae3c472830bcbc0cbdd5f4e9b03a9183b3b949e64299bd26a1552",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "compass_window.py": "428cf3145d3f0fe8530a1a3742e6734b6a1273a520ca9bdf3b0f950c80d663e4",
+    "extend240.json": "3a8e4472896193aefb621b15684aeeafe86147cd706cd28cea081a088693acc7",
+    "feedback241.py": "68e6ab6605ae4a7cfa2dd1854784ffbe1d6c55c7c768c02f9929f5eb2a238077",
+    "first241.json": "0c0713f432613dac82a9bfe0fe09559fdc28afa979a038e014c68025eb431a19",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas242.json": "de6a72930b7250a522c7f927e19397e180b347f40ba30d1a96fe5a50cb503082",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "predict238.py": "e2d3ac1f404890827ecbc2ff33286bb55d774d75a2eb8fcf4e2965a294753d54",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "read239.py": "05eb42b4deaf95ee6cc7371a8f0a36bc2563a5d6aba67117f82c6b0ae4e252e5",
+    "replay_window.py": "e084952e5f3311ba4cde219413927a6f9933632d1b9281660c1d6b23a7408963",
+    "review238.py": "cd74990ccea614353d0e825ee1c479d818d7c29c6076cf647cafe14435bf8414",
+    "sample242.json": "33d3aab83dc9d372f53222ab4e755039c32a689ae2ea2461b69471bf50f9a5ca",
+    "screen241.json": "46cfb817c8799478de265fddb2bec0ada604069b77f83f16f78510ae137cfc4a",
+    "screen242.json": "a69e4855e00a11144b4d60acb3eb348b2212e797ef1a90f317d6b6579aa14eb4",
+    "select240.json": "ca73af282469ac2faf726c41c395e7d2d4b68abfb42d736615259178a2c4938e",
+    "select240.py": "9348877079374e0b91b92b258e770f22feb7354e84fca6dd5de1043ac63c5527",
+    "witness236.py": "1ba2b2be769f92d1fc5e0d34e662f91339be87541a642f6117b09bf3d56bd312"
+  },
+  "panels": {
+    "240_mixed": {
+      "actions": {
+        "29685": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            32,
+            54
+          ]
+        },
+        "30276": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            33,
+            55
+          ]
+        }
+      },
+      "actual_questions": {},
+      "alarms": 2,
+      "available": 1152,
+      "full": 2,
+      "read_rows": {
+        "packet": 12,
+        "paired": 6,
+        "x": 64
+      },
+      "scalars": 272,
+      "steps": {
+        "full": [
+          30276,
+          29685
+        ],
+        "window": [
+          30276,
+          5175,
+          5410,
+          3991,
+          3750,
+          29685
+        ]
+      },
+      "triples": 31744,
+      "window": 6
+    },
+    "240_new": {
+      "actions": {},
+      "actual_questions": {},
+      "alarms": 0,
+      "available": 576,
+      "full": 0,
+      "read_rows": {
+        "packet": 0,
+        "paired": 0,
+        "x": 32
+      },
+      "scalars": 64,
+      "steps": {
+        "full": [],
+        "window": []
+      },
+      "triples": 4960,
+      "window": 0
+    },
+    "240_new_stress": {
+      "actions": {},
+      "actual_questions": {},
+      "alarms": 0,
+      "available": 576,
+      "full": 0,
+      "read_rows": {
+        "packet": 0,
+        "paired": 0,
+        "x": 32
+      },
+      "scalars": 64,
+      "steps": {
+        "full": [],
+        "window": []
+      },
+      "triples": 4960,
+      "window": 0
+    },
+    "241_mixed": {
+      "actions": {
+        "4000": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            2,
+            38,
+            82
+          ]
+        },
+        "5574": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            3,
+            39,
+            83
+          ]
+        },
+        "24269": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            16,
+            64,
+            68
+          ]
+        },
+        "25533": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            17,
+            65,
+            69
+          ]
+        }
+      },
+      "actual_questions": {
+        "3": 2
+      },
+      "alarms": 4,
+      "available": 1548,
+      "full": 4,
+      "read_rows": {
+        "packet": 16,
+        "paired": 12,
+        "x": 86
+      },
+      "scalars": 396,
+      "steps": {
+        "full": [
+          5574,
+          25533,
+          24269,
+          4000
+        ],
+        "window": [
+          38178,
+          5354,
+          5574,
+          5530,
+          45218,
+          25533,
+          24269,
+          3956,
+          44392,
+          4000,
+          37176,
+          3780
+        ]
+      },
+      "triples": 59136,
+      "window": 12
+    },
+    "241_mixed_stress": {
+      "actions": {
+        "4000": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            2,
+            38,
+            82
+          ]
+        },
+        "5574": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            3,
+            39,
+            83
+          ]
+        },
+        "24269": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            16,
+            64,
+            68
+          ]
+        },
+        "25533": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            17,
+            65,
+            69
+          ]
+        }
+      },
+      "actual_questions": {
+        "3": 2
+      },
+      "alarms": 4,
+      "available": 1548,
+      "full": 4,
+      "read_rows": {
+        "packet": 16,
+        "paired": 12,
+        "x": 86
+      },
+      "scalars": 396,
+      "steps": {
+        "full": [
+          5574,
+          25533,
+          24269,
+          4000
+        ],
+        "window": [
+          38178,
+          5354,
+          5574,
+          5530,
+          45218,
+          25533,
+          24269,
+          3956,
+          44392,
+          4000,
+          37176,
+          3780
+        ]
+      },
+      "triples": 59136,
+      "window": 12
+    },
+    "241_new": {
+      "actions": {},
+      "actual_questions": {},
+      "alarms": 0,
+      "available": 396,
+      "full": 0,
+      "read_rows": {
+        "packet": 0,
+        "paired": 0,
+        "x": 22
+      },
+      "scalars": 44,
+      "steps": {
+        "full": [],
+        "window": []
+      },
+      "triples": 1540,
+      "window": 0
+    },
+    "241_new_stress": {
+      "actions": {},
+      "actual_questions": {},
+      "alarms": 0,
+      "available": 396,
+      "full": 0,
+      "read_rows": {
+        "packet": 0,
+        "paired": 0,
+        "x": 22
+      },
+      "scalars": 44,
+      "steps": {
+        "full": [],
+        "window": []
+      },
+      "triples": 1540,
+      "window": 0
+    },
+    "242_mixed": {
+      "actions": {
+        "192410": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            32,
+            106
+          ]
+        },
+        "192434": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            32,
+            130
+          ]
+        },
+        "193862": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            54,
+            106
+          ]
+        },
+        "197087": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            106,
+            130
+          ]
+        },
+        "198318": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            33,
+            107
+          ]
+        },
+        "198342": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            33,
+            131
+          ]
+        },
+        "199770": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            55,
+            107
+          ]
+        },
+        "202973": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            107,
+            131
+          ]
+        },
+        "205998": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            62,
+            98
+          ]
+        },
+        "206000": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            62,
+            100
+          ]
+        },
+        "208285": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            98,
+            100
+          ]
+        },
+        "211774": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            63,
+            99
+          ]
+        },
+        "211776": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            63,
+            101
+          ]
+        },
+        "214047": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            99,
+            101
+          ]
+        },
+        "216830": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            32,
+            54,
+            106
+          ]
+        },
+        "222474": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            33,
+            55,
+            107
+          ]
+        },
+        "228312": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                3
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                4
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                5
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            60,
+            104
+          ]
+        },
+        "228340": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            60,
+            132
+          ]
+        },
+        "231054": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            104,
+            132
+          ]
+        },
+        "233824": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                3
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                4
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                5
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            61,
+            105
+          ]
+        },
+        "233852": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            61,
+            133
+          ]
+        },
+        "236546": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            105,
+            133
+          ]
+        },
+        "269932": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            42,
+            58,
+            144
+          ]
+        },
+        "274916": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            43,
+            59,
+            145
+          ]
+        },
+        "309112": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            50,
+            84,
+            120
+          ]
+        },
+        "313568": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            51,
+            85,
+            121
+          ]
+        },
+        "336267": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            56,
+            122,
+            126
+          ]
+        },
+        "340289": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            57,
+            123,
+            127
+          ]
+        }
+      },
+      "actual_questions": {
+        "2": 2,
+        "3": 12
+      },
+      "alarms": 28,
+      "available": 2736,
+      "full": 38,
+      "read_rows": {
+        "packet": 72,
+        "paired": 58,
+        "x": 152
+      },
+      "scalars": 1344,
+      "steps": {
+        "full": [
+          211776,
+          211774,
+          214047,
+          222474,
+          199770,
+          198318,
+          198342,
+          202973,
+          24762,
+          25422,
+          28326,
+          166101,
+          340289,
+          274912,
+          274916,
+          313568,
+          236546,
+          233824,
+          233852,
+          228340,
+          228312,
+          231054,
+          309112,
+          269932,
+          269928,
+          336267,
+          159803,
+          17798,
+          20702,
+          17138,
+          197087,
+          192434,
+          192410,
+          193862,
+          216830,
+          208285,
+          205998,
+          206000
+        ],
+        "window": [
+          376254,
+          211800,
+          211776,
+          211774,
+          361887,
+          214047,
+          222474,
+          199770,
+          198318,
+          198342,
+          202973,
+          225677,
+          198738,
+          24762,
+          25422,
+          201642,
+          256422,
+          28326,
+          248290,
+          166101,
+          340289,
+          340303,
+          278395,
+          278732,
+          348428,
+          274912,
+          274916,
+          313568,
+          236546,
+          354950,
+          233824,
+          233852,
+          228340,
+          228312,
+          351174,
+          231054,
+          309112,
+          269932,
+          269928,
+          344556,
+          273804,
+          273449,
+          336281,
+          336267,
+          159803,
+          242974,
+          251174,
+          17798,
+          20702,
+          192830,
+          195734,
+          17138,
+          197087,
+          220055,
+          192434,
+          192410,
+          193862,
+          216830,
+          208285,
+          358237,
+          205998,
+          206000,
+          206024,
+          372882
+        ]
+      },
+      "triples": 425700,
+      "wave_last_alert": 38,
+      "wave_order": [
+        313568,
+        309112,
+        198318,
+        192410,
+        25422,
+        17798,
+        222474,
+        216830,
+        166101,
+        159803,
+        233824,
+        233852,
+        228340,
+        228312,
+        340289,
+        336267,
+        236546,
+        231054,
+        274912,
+        269928,
+        199770,
+        193862,
+        198342,
+        202973,
+        24762,
+        17138,
+        197087,
+        192434,
+        28326,
+        20702,
+        211776,
+        206000,
+        214047,
+        208285,
+        274916,
+        269932,
+        211774,
+        205998
+      ],
+      "window": 64
+    },
+    "242_mixed_stress": {
+      "actions": {
+        "192410": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            32,
+            106
+          ]
+        },
+        "192434": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            32,
+            130
+          ]
+        },
+        "193862": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            54,
+            106
+          ]
+        },
+        "197087": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            28,
+            106,
+            130
+          ]
+        },
+        "198318": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            33,
+            107
+          ]
+        },
+        "198342": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            33,
+            131
+          ]
+        },
+        "199770": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            55,
+            107
+          ]
+        },
+        "202973": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            29,
+            107,
+            131
+          ]
+        },
+        "205998": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            62,
+            98
+          ]
+        },
+        "206000": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            62,
+            100
+          ]
+        },
+        "208285": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            30,
+            98,
+            100
+          ]
+        },
+        "211774": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            63,
+            99
+          ]
+        },
+        "211776": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            63,
+            101
+          ]
+        },
+        "214047": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            31,
+            99,
+            101
+          ]
+        },
+        "216830": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            32,
+            54,
+            106
+          ]
+        },
+        "222474": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            33,
+            55,
+            107
+          ]
+        },
+        "228312": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                3
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                4
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                5
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            60,
+            104
+          ]
+        },
+        "228340": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            60,
+            132
+          ]
+        },
+        "231054": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            34,
+            104,
+            132
+          ]
+        },
+        "233824": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                3
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                4
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                5
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            61,
+            105
+          ]
+        },
+        "233852": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            61,
+            133
+          ]
+        },
+        "236546": {
+          "requests": [
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            35,
+            105,
+            133
+          ]
+        },
+        "269932": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            42,
+            58,
+            144
+          ]
+        },
+        "274916": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            43,
+            59,
+            145
+          ]
+        },
+        "309112": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            50,
+            84,
+            120
+          ]
+        },
+        "313568": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            51,
+            85,
+            121
+          ]
+        },
+        "336267": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                2
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            56,
+            122,
+            126
+          ]
+        },
+        "340289": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                0,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                0
+              ],
+              "size": 3,
+              "targets": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2
+                ]
+              ]
+            },
+            {
+              "message": [
+                1,
+                1
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            57,
+            123,
+            127
+          ]
+        }
+      },
+      "actual_questions": {
+        "2": 2,
+        "3": 12
+      },
+      "alarms": 28,
+      "available": 2736,
+      "full": 38,
+      "read_rows": {
+        "packet": 72,
+        "paired": 58,
+        "x": 152
+      },
+      "scalars": 1344,
+      "steps": {
+        "full": [
+          211776,
+          211774,
+          214047,
+          222474,
+          199770,
+          198318,
+          198342,
+          202973,
+          24762,
+          25422,
+          28326,
+          166101,
+          340289,
+          274912,
+          274916,
+          313568,
+          236546,
+          233824,
+          233852,
+          228340,
+          228312,
+          231054,
+          309112,
+          269932,
+          269928,
+          336267,
+          159803,
+          17798,
+          20702,
+          17138,
+          197087,
+          192434,
+          192410,
+          193862,
+          216830,
+          208285,
+          205998,
+          206000
+        ],
+        "window": [
+          376254,
+          211800,
+          211776,
+          211774,
+          361887,
+          214047,
+          222474,
+          199770,
+          198318,
+          198342,
+          202973,
+          225677,
+          198738,
+          24762,
+          25422,
+          201642,
+          256422,
+          28326,
+          248290,
+          166101,
+          340289,
+          340303,
+          278395,
+          278732,
+          348428,
+          274912,
+          274916,
+          313568,
+          236546,
+          354950,
+          233824,
+          233852,
+          228340,
+          228312,
+          351174,
+          231054,
+          309112,
+          269932,
+          269928,
+          344556,
+          273804,
+          273449,
+          336281,
+          336267,
+          159803,
+          242974,
+          251174,
+          17798,
+          20702,
+          192830,
+          195734,
+          17138,
+          197087,
+          220055,
+          192434,
+          192410,
+          193862,
+          216830,
+          208285,
+          358237,
+          205998,
+          206000,
+          206024,
+          372882
+        ]
+      },
+      "triples": 425700,
+      "wave_last_alert": 38,
+      "wave_order": [
+        313568,
+        309112,
+        198318,
+        192410,
+        25422,
+        17798,
+        222474,
+        216830,
+        166101,
+        159803,
+        233824,
+        233852,
+        228340,
+        228312,
+        340289,
+        336267,
+        236546,
+        231054,
+        274912,
+        269928,
+        199770,
+        193862,
+        198342,
+        202973,
+        24762,
+        17138,
+        197087,
+        192434,
+        28326,
+        20702,
+        211776,
+        206000,
+        214047,
+        208285,
+        274916,
+        269932,
+        211774,
+        205998
+      ],
+      "window": 64
+    },
+    "242_new": {
+      "actions": {
+        "33414": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            22,
+            62,
+            64
+          ]
+        },
+        "34278": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            23,
+            63,
+            65
+          ]
+        }
+      },
+      "actual_questions": {},
+      "alarms": 2,
+      "available": 1188,
+      "full": 2,
+      "read_rows": {
+        "packet": 6,
+        "paired": 6,
+        "x": 66
+      },
+      "scalars": 228,
+      "steps": {
+        "full": [
+          34278,
+          33414
+        ],
+        "window": [
+          34278,
+          33414
+        ]
+      },
+      "triples": 45760,
+      "wave_last_alert": 2,
+      "wave_order": [
+        34278,
+        33414
+      ],
+      "window": 2
+    },
+    "242_new_stress": {
+      "actions": {
+        "33414": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            22,
+            62,
+            64
+          ]
+        },
+        "34278": {
+          "requests": [
+            {
+              "message": [
+                0,
+                0
+              ],
+              "size": 2,
+              "targets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "triple": [
+            23,
+            63,
+            65
+          ]
+        }
+      },
+      "actual_questions": {},
+      "alarms": 2,
+      "available": 1188,
+      "full": 2,
+      "read_rows": {
+        "packet": 6,
+        "paired": 6,
+        "x": 66
+      },
+      "scalars": 228,
+      "steps": {
+        "full": [
+          34278,
+          33414
+        ],
+        "window": [
+          34278,
+          33414
+        ]
+      },
+      "triples": 45760,
+      "wave_last_alert": 2,
+      "wave_order": [
+        34278,
+        33414
+      ],
+      "window": 2
+    }
+  },
+  "usage": {
+    "nominal": {
+      "accessed": {
+        "packet": [
+          2,
+          3,
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          42,
+          43,
+          50,
+          51,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          66,
+          67,
+          82,
+          83,
+          84,
+          85,
+          90,
+          91,
+          98,
+          99,
+          100,
+          101,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          112,
+          113,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          130,
+          131,
+          132,
+          133,
+          140,
+          141,
+          144,
+          145,
+          148,
+          149,
+          150,
+          151
+        ],
+        "paired": [
+          2,
+          3,
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          42,
+          43,
+          50,
+          51,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          82,
+          83,
+          84,
+          85,
+          90,
+          91,
+          98,
+          99,
+          100,
+          101,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          126,
+          127,
+          130,
+          131,
+          132,
+          133,
+          140,
+          141,
+          144,
+          145,
+          148,
+          149,
+          150,
+          151
+        ],
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ]
+      },
+      "available": 2736,
+      "scalars": 1408
+    },
+    "stress": {
+      "accessed": {
+        "packet": [
+          2,
+          3,
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          42,
+          43,
+          50,
+          51,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          66,
+          67,
+          82,
+          83,
+          84,
+          85,
+          90,
+          91,
+          98,
+          99,
+          100,
+          101,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          112,
+          113,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          130,
+          131,
+          132,
+          133,
+          140,
+          141,
+          144,
+          145,
+          148,
+          149,
+          150,
+          151
+        ],
+        "paired": [
+          2,
+          3,
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          42,
+          43,
+          50,
+          51,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          82,
+          83,
+          84,
+          85,
+          90,
+          91,
+          98,
+          99,
+          100,
+          101,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          126,
+          127,
+          130,
+          131,
+          132,
+          133,
+          140,
+          141,
+          144,
+          145,
+          148,
+          149,
+          150,
+          151
+        ],
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ]
+      },
+      "available": 2736,
+      "scalars": 1408
+    }
+  }
+}
