@@ -1,0 +1,186 @@
+{
+  "example": {
+    "affected": [
+      166,
+      172,
+      185,
+      188,
+      268,
+      290,
+      302,
+      306,
+      310
+    ],
+    "after": 9,
+    "before": [
+      0,
+      0
+    ],
+    "directly_witnessed_pairs": 14,
+    "distinct": 3572,
+    "first_pivot": {
+      "action": 1,
+      "at": 33,
+      "direct": true,
+      "off": 2049,
+      "on": 2051,
+      "row": 52
+    },
+    "new": 3158,
+    "new_sha256": "69e192650df6cbed55b9ff2f4d1bd5c49c08c062200d080b35386feb8f05b122",
+    "observations": {
+      "166": [
+        [
+          2050,
+          7679
+        ],
+        [
+          2050,
+          15871
+        ]
+      ],
+      "172": [
+        [
+          2050,
+          7679
+        ],
+        [
+          2050,
+          8175
+        ],
+        [
+          2050,
+          15871
+        ],
+        [
+          2050,
+          16367
+        ]
+      ],
+      "185": [
+        [
+          2050,
+          15871
+        ],
+        [
+          2050,
+          16367
+        ]
+      ],
+      "188": [
+        [
+          2050,
+          15871
+        ]
+      ],
+      "268": [
+        [
+          2050,
+          15871
+        ]
+      ],
+      "290": [
+        [
+          2050,
+          15871
+        ]
+      ],
+      "302": [
+        [
+          2050,
+          15871
+        ]
+      ],
+      "306": [
+        [
+          2050,
+          15871
+        ]
+      ],
+      "310": [
+        [
+          2050,
+          15871
+        ]
+      ]
+    },
+    "old": 621,
+    "old_sha256": "52cc40d360eaca5fbd4f6c5631edbce7b5bf904abd5216d0afc8da4c14de4d92",
+    "old_wrong_rows": [
+      166,
+      172,
+      185,
+      188,
+      268,
+      290,
+      302,
+      306,
+      310
+    ],
+    "overlap": 207
+  },
+  "families": {
+    "1->3": {
+      "actually_reversing": 0,
+      "found_by_pool": 0,
+      "reversing_rows": 0,
+      "rows_found_by_pool": 0,
+      "wirings": 11
+    },
+    "1->5": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 77,
+      "rows_found_by_pool": 77,
+      "wirings": 11
+    },
+    "1->7": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 99,
+      "rows_found_by_pool": 99,
+      "wirings": 11
+    },
+    "4->1": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 121,
+      "rows_found_by_pool": 110,
+      "wirings": 11
+    },
+    "4->3": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 198,
+      "rows_found_by_pool": 176,
+      "wirings": 11
+    },
+    "4->5": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 275,
+      "rows_found_by_pool": 253,
+      "wirings": 11
+    },
+    "4->6": {
+      "actually_reversing": 0,
+      "found_by_pool": 0,
+      "reversing_rows": 0,
+      "rows_found_by_pool": 0,
+      "wirings": 11
+    },
+    "4->7": {
+      "actually_reversing": 11,
+      "found_by_pool": 11,
+      "reversing_rows": 297,
+      "rows_found_by_pool": 275,
+      "wirings": 11
+    }
+  },
+  "inputs": {
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "blind247.py": "dd17167e893c24091bcb798a82582c18f321c3cc08cbb6e9192f99a103008730",
+    "pool247.py": "c29f8ae4780f2df9137382255876d4610e29200d50cb3825c8f2519a9d392c1c",
+    "rewire247.json": "ce8467d05990388bf38ae0796dca1f4597ffb442ef4841e7e5e8acd88fb746b9"
+  }
+}

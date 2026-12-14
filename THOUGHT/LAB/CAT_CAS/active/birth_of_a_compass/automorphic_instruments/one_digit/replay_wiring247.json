@@ -1,0 +1,222 @@
+{
+  "depth": {
+    "6": 39,
+    "7": 50
+  },
+  "inputs": {
+    "grade247.json": "fca9b68c4ca62ec4054a709b16ff182aa4aa681715337c4edc4be41e39bb25cf",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "replay_wiring247.py": "6ff6de2f8522169e1b6f627265bfe37394a97d56c13aea83f52521ae6ed84bd2",
+    "rewire247.json": "ce8467d05990388bf38ae0796dca1f4597ffb442ef4841e7e5e8acd88fb746b9"
+  },
+  "variants": {
+    "1->3": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 0
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 0
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 0
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 0
+      }
+    },
+    "1->5": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 1789
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 7
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 25
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 20
+      }
+    },
+    "1->7": {
+      "all": {
+        "decreased_cost": 120,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 1909
+      },
+      "calibration": {
+        "decreased_cost": 2,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 9
+      },
+      "late": {
+        "decreased_cost": 1,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 26
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 20
+      }
+    },
+    "4->1": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 4778
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 11
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 214
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 200
+      }
+    },
+    "4->3": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 5912
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 18
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 214
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 200
+      }
+    },
+    "4->5": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 7701
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 25
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 239
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 220
+      }
+    },
+    "4->6": {
+      "all": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 0
+      },
+      "calibration": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 0
+      },
+      "late": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 0
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 0
+      }
+    },
+    "4->7": {
+      "all": {
+        "decreased_cost": 120,
+        "errors_after": 0,
+        "warnings": 27101,
+        "with_reversal": 7821
+      },
+      "calibration": {
+        "decreased_cost": 2,
+        "errors_after": 0,
+        "warnings": 62,
+        "with_reversal": 27
+      },
+      "late": {
+        "decreased_cost": 1,
+        "errors_after": 0,
+        "warnings": 610,
+        "with_reversal": 240
+      },
+      "late_distinct": {
+        "decreased_cost": 0,
+        "errors_after": 0,
+        "warnings": 576,
+        "with_reversal": 220
+      }
+    }
+  }
+}
