@@ -1309,6 +1309,22 @@ the two-error allowance, hand-supplied search and selection rules
 separate from neural changes. Reader 23 remains the last verified
 weight update.
 
+## A learned switch confuses a guarantee with an attainable goal
+
+[Reader 24](learning_what_to_remember/HORIZON.md) learned to branch
+on the fraction of surviving worlds that are small targets. It
+outperformed both component policies on six and seven names. On
+384 new devices with five budgets, it guaranteed 786 cases versus
+765 for the parent, 784 for direct conflict and 798 when simulating
+both. It failed the transfer threshold and answered 132 fewer cases
+than the parent. No wrong claims. Keep the verified weights as
+an experimental branch. The strongest preview remains available.
+
+In 803 cases the terminal answers would require more distinct
+reply strings than the remaining questions permit. Those account
+for 121 of the lost answers. Can the learner construct a sound
+test for this limit, then improve how it searches in that region?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
