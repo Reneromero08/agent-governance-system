@@ -1,0 +1,2239 @@
+{
+  "arms": {
+    "cold": {
+      "costs": "6767686968646468686e6e6e5f70706b605f645e62626464646464646b676a6b6c6b6b6b70706a6a6c6c676767676969666669656d696b707070706f6f6c66736867686369696066666b6b6866646564646465656665656766666463646366646468686363636363636463646c6c6469696969646566666965666a6a6a696161616a6a6a6a6a6a6f666a696f6a6968696c6c6c6869696a66",
+      "histogram": {
+        "94": 1,
+        "95": 2,
+        "96": 2,
+        "97": 3,
+        "98": 2,
+        "99": 10,
+        "100": 21,
+        "101": 8,
+        "102": 15,
+        "103": 9,
+        "104": 11,
+        "105": 18,
+        "106": 15,
+        "107": 9,
+        "108": 9,
+        "109": 1,
+        "110": 3,
+        "111": 4,
+        "112": 8,
+        "115": 1
+      },
+      "hits": 1,
+      "maximum": 115,
+      "mean": 103.75657894736842,
+      "median": 104.0,
+      "minimum": 94,
+      "trials": 152
+    },
+    "cold_close": {
+      "costs": "6767686868646468686e6e6e5f70706b605f645e62626464646464646a676a6a6b6b6b6b70706a6a6c6b666667666868656569656c696b707070706f6f6c66736867686369696066666b6b6865636463636464656565656766666363646366646468686363636363636463636a6a6368686868626364646863646868686860606069696969696a6f666a696e6a6868686b6b6b6768686965",
+      "histogram": {
+        "94": 1,
+        "95": 2,
+        "96": 5,
+        "98": 3,
+        "99": 18,
+        "100": 19,
+        "101": 9,
+        "102": 10,
+        "103": 7,
+        "104": 26,
+        "105": 11,
+        "106": 10,
+        "107": 12,
+        "108": 3,
+        "110": 4,
+        "111": 3,
+        "112": 8,
+        "115": 1
+      },
+      "hits": 1,
+      "maximum": 115,
+      "mean": 103.29605263157895,
+      "median": 104.0,
+      "minimum": 94,
+      "trials": 152
+    },
+    "matched": {
+      "costs": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e615e5e5e5e5e5e5e5e5e655e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+      "histogram": {
+        "94": 149,
+        "97": 1,
+        "100": 1,
+        "101": 1
+      },
+      "hits": 149,
+      "maximum": 101,
+      "mean": 94.10526315789474,
+      "median": 94.0,
+      "minimum": 94,
+      "trials": 152
+    },
+    "pairs": {
+      "costs": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e675e5e5e5e5e5e5e5e625e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5f5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e675e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e63635e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e675e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e675e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e615e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e635e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5f5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e655e615e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e645e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e625e5e5e5e5e5e5e5e5e5e5e5e5e655e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e675e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e655e5e5e5e5e5e5e5e5e5e5e615e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e615e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+      "histogram": {
+        "94": 5676,
+        "95": 2,
+        "97": 4,
+        "98": 2,
+        "99": 3,
+        "100": 5,
+        "101": 3,
+        "103": 5
+      },
+      "hits": 5676,
+      "maximum": 103,
+      "mean": 94.02333333333333,
+      "median": 94.0,
+      "minimum": 94,
+      "trials": 5700
+    },
+    "planned": {
+      "costs": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5f5f5f5f5f5f5f5f5f5f5f5f5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5f5f5f5f5f5f5f5f5f5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f",
+      "histogram": {
+        "94": 111,
+        "95": 41
+      },
+      "hits": 111,
+      "maximum": 95,
+      "mean": 94.26973684210526,
+      "median": 94.0,
+      "minimum": 94,
+      "trials": 152
+    },
+    "planned_close": {
+      "costs": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+      "histogram": {
+        "94": 152
+      },
+      "hits": 152,
+      "maximum": 94,
+      "mean": 94,
+      "median": 94.0,
+      "minimum": 94,
+      "trials": 152
+    },
+    "shuffled_cold": {
+      "costs": "6d686a676d6f746864726764636f6e6767686865686f6869696f676a69636766686e66676d6565656269646666686662626b6770646368645f686a6e6c676b6e6b6b6a6e62636a6a636f6569636966626e6f65657063636666666f696569676f61736b686a6464666b69686f65696f6e6d6a6c626a64686a6e696e6f6a6c5f6d6a6764656f6d6b6566656367726e696a6162656361706a66",
+      "histogram": {
+        "95": 2,
+        "97": 3,
+        "98": 7,
+        "99": 10,
+        "100": 9,
+        "101": 13,
+        "102": 12,
+        "103": 12,
+        "104": 13,
+        "105": 12,
+        "106": 14,
+        "107": 7,
+        "108": 3,
+        "109": 6,
+        "110": 10,
+        "111": 12,
+        "112": 3,
+        "114": 2,
+        "115": 1,
+        "116": 1
+      },
+      "hits": 0,
+      "maximum": 116,
+      "mean": 104.47368421052632,
+      "median": 104.0,
+      "minimum": 95,
+      "trials": 152
+    },
+    "stale": {
+      "costs": "6e6d6d696d6b73646b68676f6665676b64676964676a6d676566646370626465656f6b6d6b6763636066645f64666567646b6b666965696a6268656e6c676b6468746d6966626d6669636b6e67666b636466666b676a6463646b6863656b7068627468666664676c6b646470656e706b636069626c696d636a6a69736d63656370645f66696a7160676768766b716a6b6b636463686b6668",
+      "histogram": {
+        "95": 2,
+        "96": 3,
+        "98": 5,
+        "99": 13,
+        "100": 17,
+        "101": 10,
+        "102": 14,
+        "103": 13,
+        "104": 9,
+        "105": 10,
+        "106": 7,
+        "107": 19,
+        "108": 3,
+        "109": 9,
+        "110": 4,
+        "111": 2,
+        "112": 5,
+        "113": 2,
+        "115": 2,
+        "116": 2,
+        "118": 1
+      },
+      "hits": 0,
+      "maximum": 118,
+      "mean": 104.11842105263158,
+      "median": 103.0,
+      "minimum": 95,
+      "trials": 152
+    }
+  },
+  "calibration": {
+    "certain": 129,
+    "internal": 39,
+    "samples": 76,
+    "uncertain": 47
+  },
+  "first_planned_trace": [
+    [
+      0,
+      [
+        0
+      ],
+      [
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        1
+      ],
+      [
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        2
+      ],
+      [
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        3
+      ],
+      [
+        [
+          3,
+          1
+        ]
+      ]
+    ],
+    [
+      4,
+      [
+        4
+      ],
+      [
+        [
+          4,
+          1
+        ]
+      ]
+    ],
+    [
+      5,
+      [
+        5
+      ],
+      [
+        [
+          5,
+          1
+        ]
+      ]
+    ],
+    [
+      49,
+      [
+        49
+      ],
+      [
+        [
+          49,
+          1
+        ]
+      ]
+    ],
+    [
+      7,
+      [
+        7
+      ],
+      [
+        [
+          7,
+          1
+        ]
+      ]
+    ],
+    [
+      8,
+      [
+        8
+      ],
+      [
+        [
+          8,
+          1
+        ]
+      ]
+    ],
+    [
+      9,
+      [
+        9
+      ],
+      [
+        [
+          9,
+          1
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        10
+      ],
+      [
+        [
+          10,
+          1
+        ]
+      ]
+    ],
+    [
+      11,
+      [
+        11
+      ],
+      [
+        [
+          11,
+          1
+        ]
+      ]
+    ],
+    [
+      12,
+      [
+        12
+      ],
+      [
+        [
+          12,
+          1
+        ]
+      ]
+    ],
+    [
+      13,
+      [
+        13
+      ],
+      [
+        [
+          13,
+          1
+        ]
+      ]
+    ],
+    [
+      14,
+      [
+        14
+      ],
+      [
+        [
+          14,
+          1
+        ]
+      ]
+    ],
+    [
+      50,
+      [
+        3,
+        49,
+        50
+      ],
+      [
+        [
+          50,
+          1
+        ]
+      ]
+    ],
+    [
+      16,
+      [
+        16
+      ],
+      [
+        [
+          16,
+          1
+        ]
+      ]
+    ],
+    [
+      17,
+      [
+        17
+      ],
+      [
+        [
+          17,
+          1
+        ]
+      ]
+    ],
+    [
+      18,
+      [
+        18
+      ],
+      [
+        [
+          18,
+          1
+        ]
+      ]
+    ],
+    [
+      19,
+      [
+        19
+      ],
+      [
+        [
+          19,
+          1
+        ]
+      ]
+    ],
+    [
+      20,
+      [
+        20
+      ],
+      [
+        [
+          20,
+          1
+        ]
+      ]
+    ],
+    [
+      21,
+      [
+        21
+      ],
+      [
+        [
+          21,
+          1
+        ]
+      ]
+    ],
+    [
+      22,
+      [
+        22
+      ],
+      [
+        [
+          22,
+          1
+        ]
+      ]
+    ],
+    [
+      23,
+      [
+        23
+      ],
+      [
+        [
+          23,
+          1
+        ]
+      ]
+    ],
+    [
+      24,
+      [
+        24
+      ],
+      [
+        [
+          24,
+          1
+        ]
+      ]
+    ],
+    [
+      25,
+      [
+        25
+      ],
+      [
+        [
+          25,
+          1
+        ]
+      ]
+    ],
+    [
+      26,
+      [
+        26
+      ],
+      [
+        [
+          26,
+          1
+        ]
+      ]
+    ],
+    [
+      27,
+      [
+        27
+      ],
+      [
+        [
+          27,
+          1
+        ]
+      ]
+    ],
+    [
+      28,
+      [
+        28
+      ],
+      [
+        [
+          28,
+          1
+        ]
+      ]
+    ],
+    [
+      29,
+      [
+        29
+      ],
+      [
+        [
+          29,
+          1
+        ]
+      ]
+    ],
+    [
+      30,
+      [
+        30
+      ],
+      [
+        [
+          30,
+          1
+        ]
+      ]
+    ],
+    [
+      15,
+      [
+        3,
+        15,
+        49,
+        50
+      ],
+      [
+        [
+          15,
+          1
+        ]
+      ]
+    ],
+    [
+      32,
+      [
+        32
+      ],
+      [
+        [
+          32,
+          1
+        ]
+      ]
+    ],
+    [
+      33,
+      [
+        33
+      ],
+      [
+        [
+          33,
+          1
+        ]
+      ]
+    ],
+    [
+      34,
+      [
+        34
+      ],
+      [
+        [
+          34,
+          1
+        ]
+      ]
+    ],
+    [
+      35,
+      [
+        35
+      ],
+      [
+        [
+          35,
+          1
+        ]
+      ]
+    ],
+    [
+      36,
+      [
+        36
+      ],
+      [
+        [
+          36,
+          1
+        ]
+      ]
+    ],
+    [
+      37,
+      [
+        37
+      ],
+      [
+        [
+          37,
+          1
+        ]
+      ]
+    ],
+    [
+      38,
+      [
+        38
+      ],
+      [
+        [
+          38,
+          1
+        ]
+      ]
+    ],
+    [
+      39,
+      [
+        39
+      ],
+      [
+        [
+          39,
+          1
+        ]
+      ]
+    ],
+    [
+      40,
+      [
+        40
+      ],
+      [
+        [
+          40,
+          1
+        ]
+      ]
+    ],
+    [
+      41,
+      [
+        41
+      ],
+      [
+        [
+          41,
+          1
+        ]
+      ]
+    ],
+    [
+      42,
+      [
+        42
+      ],
+      [
+        [
+          42,
+          1
+        ]
+      ]
+    ],
+    [
+      43,
+      [
+        43
+      ],
+      [
+        [
+          43,
+          1
+        ]
+      ]
+    ],
+    [
+      44,
+      [
+        44
+      ],
+      [
+        [
+          44,
+          1
+        ]
+      ]
+    ],
+    [
+      45,
+      [
+        11,
+        28,
+        45
+      ],
+      [
+        [
+          45,
+          1
+        ]
+      ]
+    ],
+    [
+      46,
+      [
+        37,
+        44,
+        46
+      ],
+      [
+        [
+          46,
+          1
+        ],
+        [
+          37,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          44,
+          3
+        ]
+      ]
+    ],
+    [
+      47,
+      [
+        5,
+        35,
+        47
+      ],
+      [
+        [
+          47,
+          1
+        ]
+      ]
+    ],
+    [
+      48,
+      [
+        48
+      ],
+      [
+        [
+          48,
+          1
+        ]
+      ]
+    ],
+    [
+      62,
+      [
+        3,
+        15,
+        49,
+        50,
+        62
+      ],
+      [
+        [
+          62,
+          1
+        ]
+      ]
+    ],
+    [
+      6,
+      [
+        3,
+        6,
+        15,
+        49,
+        50,
+        62
+      ],
+      [
+        [
+          6,
+          1
+        ]
+      ]
+    ],
+    [
+      51,
+      [
+        4,
+        22,
+        51
+      ],
+      [
+        [
+          51,
+          1
+        ]
+      ]
+    ],
+    [
+      52,
+      [
+        8,
+        17,
+        30,
+        52
+      ],
+      [
+        [
+          52,
+          1
+        ]
+      ]
+    ],
+    [
+      53,
+      [
+        1,
+        14,
+        16,
+        19,
+        27,
+        38,
+        41,
+        53
+      ],
+      [
+        [
+          53,
+          1
+        ]
+      ]
+    ],
+    [
+      74,
+      [
+        1,
+        14,
+        16,
+        18,
+        19,
+        27,
+        38,
+        41,
+        53,
+        74
+      ],
+      [
+        [
+          74,
+          1
+        ]
+      ]
+    ],
+    [
+      55,
+      [
+        12,
+        23,
+        55
+      ],
+      [
+        [
+          55,
+          1
+        ]
+      ]
+    ],
+    [
+      58,
+      [
+        58
+      ],
+      [
+        [
+          58,
+          1
+        ]
+      ]
+    ],
+    [
+      57,
+      [
+        57
+      ],
+      [
+        [
+          57,
+          1
+        ]
+      ]
+    ],
+    [
+      67,
+      [
+        9,
+        58,
+        67
+      ],
+      [
+        [
+          67,
+          1
+        ],
+        [
+          67,
+          2
+        ],
+        [
+          58,
+          2
+        ],
+        [
+          67,
+          3
+        ]
+      ]
+    ],
+    [
+      59,
+      [
+        11,
+        28,
+        45,
+        59
+      ],
+      [
+        [
+          59,
+          1
+        ]
+      ]
+    ],
+    [
+      60,
+      [
+        25,
+        39,
+        40,
+        42,
+        60
+      ],
+      [
+        [
+          60,
+          1
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          60,
+          3
+        ],
+        [
+          40,
+          3
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          40,
+          4
+        ]
+      ]
+    ],
+    [
+      61,
+      [
+        11,
+        21,
+        28,
+        29,
+        45,
+        59,
+        61
+      ],
+      [
+        [
+          61,
+          1
+        ]
+      ]
+    ],
+    [
+      31,
+      [
+        3,
+        6,
+        15,
+        31,
+        49,
+        50,
+        62
+      ],
+      [
+        [
+          31,
+          1
+        ]
+      ]
+    ],
+    [
+      63,
+      [
+        11,
+        21,
+        28,
+        29,
+        45,
+        59,
+        61,
+        63
+      ],
+      [
+        [
+          63,
+          1
+        ]
+      ]
+    ],
+    [
+      64,
+      [
+        5,
+        8,
+        17,
+        30,
+        35,
+        47,
+        52,
+        64
+      ],
+      [
+        [
+          64,
+          1
+        ]
+      ]
+    ],
+    [
+      54,
+      [
+        1,
+        14,
+        16,
+        18,
+        19,
+        27,
+        38,
+        41,
+        53,
+        54,
+        74
+      ],
+      [
+        [
+          54,
+          1
+        ]
+      ]
+    ],
+    [
+      66,
+      [
+        5,
+        8,
+        17,
+        30,
+        32,
+        34,
+        35,
+        47,
+        52,
+        64,
+        66
+      ],
+      [
+        [
+          66,
+          1
+        ]
+      ]
+    ],
+    [
+      56,
+      [
+        9,
+        33,
+        56,
+        58,
+        67
+      ],
+      [
+        [
+          56,
+          1
+        ]
+      ]
+    ],
+    [
+      68,
+      [
+        68
+      ],
+      [
+        [
+          68,
+          1
+        ]
+      ]
+    ],
+    [
+      69,
+      [
+        7,
+        36,
+        69
+      ],
+      [
+        [
+          69,
+          1
+        ]
+      ]
+    ],
+    [
+      70,
+      [
+        11,
+        21,
+        28,
+        29,
+        45,
+        59,
+        61,
+        63,
+        70
+      ],
+      [
+        [
+          70,
+          1
+        ]
+      ]
+    ],
+    [
+      71,
+      [
+        71
+      ],
+      [
+        [
+          71,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          71,
+          3
+        ]
+      ]
+    ],
+    [
+      72,
+      [
+        11,
+        21,
+        28,
+        29,
+        45,
+        59,
+        61,
+        63,
+        70,
+        72
+      ],
+      [
+        [
+          72,
+          1
+        ]
+      ]
+    ],
+    [
+      73,
+      [
+        73
+      ],
+      [
+        [
+          73,
+          1
+        ]
+      ]
+    ],
+    [
+      65,
+      [
+        1,
+        14,
+        16,
+        18,
+        19,
+        27,
+        38,
+        41,
+        53,
+        54,
+        65,
+        74
+      ],
+      [
+        [
+          65,
+          1
+        ]
+      ]
+    ],
+    [
+      75,
+      [
+        1,
+        14,
+        16,
+        18,
+        19,
+        27,
+        38,
+        41,
+        53,
+        54,
+        65,
+        74,
+        75
+      ],
+      [
+        [
+          75,
+          1
+        ],
+        [
+          75,
+          2
+        ]
+      ]
+    ]
+  ],
+  "flexible": {
+    "matched": {
+      "changes": [
+        {
+          "price": 94,
+          "proposal": [
+            61,
+            59
+          ],
+          "second": 71,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            63,
+            72
+          ],
+          "second": 47,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            59,
+            63
+          ],
+          "second": 39,
+          "skipped": 1
+        }
+      ],
+      "hits": 152,
+      "trials": 152
+    },
+    "pairs": {
+      "changes": [
+        {
+          "price": 94,
+          "proposal": [
+            3,
+            6
+          ],
+          "second": 7,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            3,
+            15
+          ],
+          "second": 16,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            3,
+            31
+          ],
+          "second": 32,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            6,
+            3
+          ],
+          "second": 4,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            6,
+            49
+          ],
+          "second": 51,
+          "skipped": 2
+        },
+        {
+          "price": 94,
+          "proposal": [
+            6,
+            50
+          ],
+          "second": 51,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            11,
+            61
+          ],
+          "second": 62,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            15,
+            3
+          ],
+          "second": 4,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            29,
+            63
+          ],
+          "second": 64,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            31,
+            3
+          ],
+          "second": 4,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            41,
+            54
+          ],
+          "second": 55,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            45,
+            61
+          ],
+          "second": 62,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            49,
+            6
+          ],
+          "second": 7,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            50,
+            6
+          ],
+          "second": 7,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            54,
+            41
+          ],
+          "second": 42,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            59,
+            61
+          ],
+          "second": 62,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            59,
+            63
+          ],
+          "second": 64,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            61,
+            11
+          ],
+          "second": 12,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            61,
+            45
+          ],
+          "second": 46,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            61,
+            59
+          ],
+          "second": 60,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            63,
+            29
+          ],
+          "second": 30,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            63,
+            59
+          ],
+          "second": 60,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            63,
+            72
+          ],
+          "second": 73,
+          "skipped": 1
+        },
+        {
+          "price": 94,
+          "proposal": [
+            72,
+            63
+          ],
+          "second": 64,
+          "skipped": 1
+        }
+      ],
+      "hits": 5700,
+      "trials": 5700
+    }
+  },
+  "gas": {
+    "nominal": {
+      "baseline": 1408,
+      "scalars": 1356,
+      "ties": 14,
+      "trace_sha256": "8af3f4b428e156730e91b9b83ab06a1508a43f7e4ff4dfcc8d3c3b9236f1e537",
+      "warnings": 30
+    },
+    "stress": {
+      "baseline": 1408,
+      "scalars": 1356,
+      "ties": 14,
+      "trace_sha256": "8af3f4b428e156730e91b9b83ab06a1508a43f7e4ff4dfcc8d3c3b9236f1e537",
+      "warnings": 30
+    }
+  },
+  "inputs": {
+    "RELIABLE_PLAN242.md": "28ad5dcdc31b85a00ebacce6d282c50db4bb5f6112a163feb620927780ad6983",
+    "arrival242.json": "2320f43bbf29d706c7cb11bdd5db8dafd24c5a90718d9a16386d7fb3a8105653",
+    "arrival242.py": "a9f5f1ce179e7ad298e6524852885435cf887a7a8db281c3443f1a65a1428d11",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "check_arrival242.py": "657d6c0f54dd80fa2834271d78491a64705328f769570237b615b89b01ba83ae",
+    "check_gap242.py": "6550d94abb53788784a0e97f6e020bb6c02bb14c11b36eb81bd342ed1265c126",
+    "check_reliable242.py": "c216ca039df9856bd0f26611f15674f6d7aa5112fa0559ebbc29226ef24b1672",
+    "compass_lazy.py": "2054b6a4174fbc23a0bb58ec62101f58e3b3ed0341156c584c08231c64de8b35",
+    "compass_priority.py": "a9c0068cc1a3f8b6ed62a5af0b3cd7958a10ff59a9b531151a3a306583928c14",
+    "compass_reliable.py": "463618750a4f284cf00dac34e7d048dc4b097f4bb31aa6761f90af89154e8caa",
+    "compass_window.py": "428cf3145d3f0fe8530a1a3742e6734b6a1273a520ca9bdf3b0f950c80d663e4",
+    "extend240.json": "3a8e4472896193aefb621b15684aeeafe86147cd706cd28cea081a088693acc7",
+    "first241.json": "0c0713f432613dac82a9bfe0fe09559fdc28afa979a038e014c68025eb431a19",
+    "forecast240.py": "5c2e4f762c3ef5ab629a67721f46396550977a36b30b3993a3a9e7c0f967b8b6",
+    "forecast241.py": "cc319590477137a88530d49eac3bc2ff2a6f10ea1034ea981399f0e4d55a0d5d",
+    "gap242.json": "78fb448f38b887275bf987964a0f62e1052fb0c3a2590eb5e985671e9767471f",
+    "gap242.py": "d2df8a3aa2a4804fdb449c437a3fb5bb538e916a2916c44484399e6aec9afd6b",
+    "gap_witness242.json": "8452eec893e0b71ce376513604b74ccf539b4bb6fad24cb59f0214a61147756d",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas242.json": "de6a72930b7250a522c7f927e19397e180b347f40ba30d1a96fe5a50cb503082",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "hop242.py": "6e5749f76b3d6373f06e6cece1fc854e181c216afc733fa338ad25c6e9e25ed7",
+    "lazy242.json": "6e23459ae93bbb4c24e29d29e088ac5e3f5879af201c743deab5663b379005f4",
+    "lazy242.py": "f3bf0bd9a13dffe69a76c63e6f5dc5f0b213c346320b09afc22f099896c19784",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "make_gap242.py": "16a2dfb2f61f8ec6101a120888e9a7843406d387990182c3cac349486131a800",
+    "mera242.json": "f0827491b8848146a4876ff95f10c1f4ee1f1c56c5b6a8900896fa7c59146406",
+    "mera242.py": "952880dc270fbc77e997ae70e61ebf39e79c87854d37e58394bbe7031ed3efd1",
+    "offset242.json": "2b9da06a4f44308d7afae10d9fea706427c62b3ea9d3b03503d9adb2dae88836",
+    "partial242.py": "423c1103c60bfe831dc771e4eb45b78f9adebf3170be4bb3b6aafc30f3088d8d",
+    "reliable242.py": "d14edc129e616e3861cf38b7af17e549da905493af905a2b2bceb0eb57e89f24",
+    "replay_window.py": "e084952e5f3311ba4cde219413927a6f9933632d1b9281660c1d6b23a7408963",
+    "sample242.json": "33d3aab83dc9d372f53222ab4e755039c32a689ae2ea2461b69471bf50f9a5ca",
+    "screen242.json": "a69e4855e00a11144b4d60acb3eb348b2212e797ef1a90f317d6b6579aa14eb4",
+    "stream242.json": "609329d7ba9f55c3c4e20f3474f05bd9f8110cabb1c843655151ae778fb50512",
+    "stream242.py": "a5c00e3960971459e8cb31eda7fe9a4427b5e4db263d5acaa9a410f2fc31cd88",
+    "trace_order242.py": "6c4f49b4c47917ffa66a30476f8aaf4b0ecdf1858fd711c9ff0a093c06460cfe",
+    "window242.json": "db7586ff195f6589de2969d414502e6e671059ad29aee10e9c1ed5cc96a0a27e"
+  },
+  "integer_prefixes": 516116,
+  "misses": {
+    "matched": [
+      [
+        59,
+        63,
+        100
+      ],
+      [
+        61,
+        59,
+        97
+      ],
+      [
+        63,
+        72,
+        101
+      ]
+    ],
+    "pairs": [
+      [
+        3,
+        6,
+        103
+      ],
+      [
+        3,
+        15,
+        98
+      ],
+      [
+        3,
+        31,
+        95
+      ],
+      [
+        6,
+        3,
+        103
+      ],
+      [
+        6,
+        49,
+        99
+      ],
+      [
+        6,
+        50,
+        99
+      ],
+      [
+        11,
+        61,
+        100
+      ],
+      [
+        15,
+        3,
+        103
+      ],
+      [
+        29,
+        63,
+        100
+      ],
+      [
+        31,
+        3,
+        103
+      ],
+      [
+        41,
+        54,
+        100
+      ],
+      [
+        45,
+        61,
+        97
+      ],
+      [
+        49,
+        6,
+        99
+      ],
+      [
+        50,
+        6,
+        95
+      ],
+      [
+        54,
+        41,
+        100
+      ],
+      [
+        59,
+        61,
+        101
+      ],
+      [
+        59,
+        63,
+        97
+      ],
+      [
+        61,
+        11,
+        100
+      ],
+      [
+        61,
+        45,
+        98
+      ],
+      [
+        61,
+        59,
+        101
+      ],
+      [
+        63,
+        29,
+        103
+      ],
+      [
+        63,
+        59,
+        101
+      ],
+      [
+        63,
+        72,
+        97
+      ],
+      [
+        72,
+        63,
+        97
+      ]
+    ]
+  },
+  "prior_sha256": "c593d2b0f5e569581f6fe6dada701bae661a4160603a8d3dce0a2b1957d1ca25",
+  "proof": {
+    "exchangeable": {
+      "additional": {
+        "hash": "b0faf36de4f05def574737a05fb472cbface0c0ed42461d4b1e2108bd997da92",
+        "layouts": 68,
+        "pair": [
+          45,
+          61
+        ],
+        "price": 5
+      },
+      "forced": [
+        192,
+        2880
+      ],
+      "new": [
+        48,
+        120
+      ],
+      "old": [
+        4,
+        24
+      ]
+    },
+    "final": 94,
+    "fixed": [
+      {
+        "block": [
+          1,
+          14,
+          16,
+          18,
+          19,
+          27,
+          38,
+          41,
+          53,
+          54,
+          65,
+          74,
+          75
+        ],
+        "states": 1384,
+        "stuck": [
+          [
+            41,
+            54
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "921e293c357c0524d6f97ea7886ad2b7abb374414aa8809de5e6f2f1eed62f7c",
+            "layouts": 1,
+            "pair": [
+              27,
+              41
+            ],
+            "price": 3
+          },
+          {
+            "hash": "d3ee388dbc3c0deabfe59ecde079c13f36d14c11e6442e0fa3bc153f71561342",
+            "layouts": 1,
+            "pair": [
+              41,
+              54
+            ],
+            "price": 3
+          },
+          {
+            "hash": "aa69f48e6396d74101aa33af8d69a1965b0801222de182185fe9c1918269ee7f",
+            "layouts": 1,
+            "pair": [
+              65,
+              74
+            ],
+            "price": 3
+          }
+        ]
+      },
+      {
+        "block": [
+          11,
+          21,
+          28,
+          29,
+          45,
+          59,
+          61,
+          63,
+          70,
+          72
+        ],
+        "states": 579,
+        "stuck": [
+          [
+            11,
+            61
+          ],
+          [
+            29,
+            63
+          ],
+          [
+            45,
+            61
+          ],
+          [
+            59,
+            61
+          ],
+          [
+            59,
+            63
+          ],
+          [
+            63,
+            72
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "7cba772b2900b4adb9200fc177dc9a3f5efc4807b877e4ae61221a4416c2716c",
+            "layouts": 1,
+            "pair": [
+              11,
+              61
+            ],
+            "price": 3
+          },
+          {
+            "hash": "941f751ab03f43173a99bc8887ec289467be52dc15d2da357cb9abd0bcb4063d",
+            "layouts": 1,
+            "pair": [
+              28,
+              29
+            ],
+            "price": 3
+          },
+          {
+            "hash": "1e8d8b3f4dc47f6f1b0418701b5cfa15d6eac8420fe231b17d33c32893c104cb",
+            "layouts": 1,
+            "pair": [
+              29,
+              63
+            ],
+            "price": 3
+          },
+          {
+            "hash": "8292294e0ac440df45603eca96242af9f1638423c00d94a5ca598a4b56244069",
+            "layouts": 1,
+            "pair": [
+              45,
+              61
+            ],
+            "price": 3
+          },
+          {
+            "hash": "3acd2332ae899e62c4bb89518f50cc5d299953258597d4c75293835e953cc8a0",
+            "layouts": 1,
+            "pair": [
+              59,
+              63
+            ],
+            "price": 4
+          },
+          {
+            "hash": "cb350e9513ba4005e68ef9fc44fe10d50a621c44f1a23e7f039b168d704b6c81",
+            "layouts": 1,
+            "pair": [
+              63,
+              72
+            ],
+            "price": 3
+          }
+        ]
+      },
+      {
+        "block": [
+          3,
+          6,
+          15,
+          31,
+          49,
+          50,
+          62
+        ],
+        "states": 92,
+        "stuck": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            6,
+            49
+          ],
+          [
+            6,
+            50
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "c0abc3eeae343bc892b251474cbfbc38ea981e5c707fcd83b0dcccc10b2ec6eb",
+            "layouts": 1,
+            "pair": [
+              3,
+              15
+            ],
+            "price": 3
+          },
+          {
+            "hash": "6e08eaed43a19a800832996ad7e397f27f4c4b4e1932e541d6a5bd9db9bf86c4",
+            "layouts": 1,
+            "pair": [
+              3,
+              31
+            ],
+            "price": 3
+          },
+          {
+            "hash": "426ac6e9c893defbe968eb7acde8bfead9b2915144d903a1a8fe2e81bffaeba4",
+            "layouts": 1,
+            "pair": [
+              6,
+              49
+            ],
+            "price": 3
+          },
+          {
+            "hash": "842b31a6feca053841053d6ca6c4cddf00b2a1a2a2b771023f43979d8cc7e0b3",
+            "layouts": 1,
+            "pair": [
+              6,
+              50
+            ],
+            "price": 3
+          }
+        ]
+      }
+    ],
+    "free": [
+      {
+        "block": [
+          1,
+          14,
+          16,
+          18,
+          19,
+          27,
+          38,
+          41,
+          53,
+          54,
+          65,
+          74,
+          75
+        ],
+        "states": 1384,
+        "stuck": [
+          [
+            41,
+            54
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "3d2320a7210184100313297f5505ebbc3a7987b5920398c70b90a913f69b995f",
+            "layouts": 16,
+            "pair": [
+              27,
+              41
+            ],
+            "price": 3
+          },
+          {
+            "hash": "2de16bd2fb91b9779dcc3985510c6e15030420c8c0a27995034cacf6d9ebc3ef",
+            "layouts": 16,
+            "pair": [
+              41,
+              54
+            ],
+            "price": 3
+          },
+          {
+            "hash": "255f4f39cca64c6269b837a4f591ceee747de28da6c8e6752a9ec7ca3d8732bb",
+            "layouts": 16,
+            "pair": [
+              65,
+              74
+            ],
+            "price": 3
+          }
+        ]
+      },
+      {
+        "block": [
+          11,
+          21,
+          28,
+          29,
+          45,
+          59,
+          61,
+          63,
+          70,
+          72
+        ],
+        "states": 579,
+        "stuck": [
+          [
+            11,
+            61
+          ],
+          [
+            29,
+            63
+          ],
+          [
+            45,
+            61
+          ],
+          [
+            59,
+            61
+          ],
+          [
+            59,
+            63
+          ],
+          [
+            63,
+            72
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "aa10649bd38ef6512378734bd2c159a3d189d445042ffa57427ff9296f7c631f",
+            "layouts": 16,
+            "pair": [
+              11,
+              61
+            ],
+            "price": 3
+          },
+          {
+            "hash": "f87210112dbbc78a0296d187a565d0845525178d65de33fb6dfeadad69cb9cc1",
+            "layouts": 16,
+            "pair": [
+              28,
+              29
+            ],
+            "price": 3
+          },
+          {
+            "hash": "01af1a3038941cfb7a214f94304fadd0d3478246d62a3cdbd60cf20e5d2a5428",
+            "layouts": 16,
+            "pair": [
+              29,
+              63
+            ],
+            "price": 3
+          },
+          {
+            "hash": "a81c4d2aa6dea692411920ff86d2da661124a81be5dea4b89e6aef62dd5e0126",
+            "layouts": 16,
+            "pair": [
+              45,
+              61
+            ],
+            "price": 3
+          },
+          {
+            "hash": "d051c859da599ac0bef7ffcc9de3e55e60bebef4532a27f9f49138b60b9cbcd8",
+            "layouts": 48,
+            "pair": [
+              59,
+              63
+            ],
+            "price": 4
+          },
+          {
+            "hash": "82093437508fa5b7e79e1afd7d56b54d4ebe124deb44cd9a3e39d76b4379c20a",
+            "layouts": 16,
+            "pair": [
+              63,
+              72
+            ],
+            "price": 3
+          }
+        ]
+      },
+      {
+        "block": [
+          3,
+          6,
+          15,
+          31,
+          49,
+          50,
+          62
+        ],
+        "states": 89,
+        "stuck": [
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            6,
+            49
+          ]
+        ],
+        "witnesses": [
+          {
+            "hash": "961c42e9da6f94735227146d68c0f456b14eba7c856d50c6e8ceffddcf8cdb69",
+            "layouts": 16,
+            "pair": [
+              3,
+              15
+            ],
+            "price": 3
+          },
+          {
+            "hash": "edaa966e4566a849707d18e5acc84be46f3c46cdaf8d7d3a8858212bbd8034fe",
+            "layouts": 16,
+            "pair": [
+              3,
+              31
+            ],
+            "price": 3
+          },
+          {
+            "hash": "57b775486f4b340a210a672a55d414e03460be2952b0f4a3d238ccd29a96a5b0",
+            "layouts": 16,
+            "pair": [
+              6,
+              49
+            ],
+            "price": 3
+          }
+        ]
+      }
+    ]
+  },
+  "rebuilt_prefixes": 15428,
+  "reroute_seal": "ee77c8d3b70026f90a5bc4df04d8b351b1f541599d1bcb8747f1d4bbfef21d9c",
+  "seal": "49ff48df008a5b3c42f4954a004ebe86272b19e1663a57f7cc141875704142c8"
+}
