@@ -1,6 +1,7 @@
 """Check all registered moves offline using the actual ledgers and tracked paths."""
 import ast
 import json
+import os
 from pathlib import Path
 import sqlite3
 import unittest
@@ -147,6 +148,55 @@ class RegisteredMoves(unittest.TestCase):
         for logical in json.loads((graph.ROOT / SCHEDULES).read_bytes()):
             # Only readers should ever receive a shared TSV.
             self.assertEqual(env_paths.resolve_path(graph.CAT / logical), graph.ROOT / graph.CAT / logical)
+
+    @unittest.skipIf(os.name == "nt", "POSIX recovery of Windows absolute legacy inputs")
+    def test_windows_absolute_legacy_inputs_on_posix(self):
+        cc = cat_paths.cat_cas_root()
+        rr = cat_paths.repo_root()
+        expected = cat_paths.resolve_path("7_decoder/49_the_decoder", base=cc)
+        self.assertTrue(expected.exists())
+
+        for name in (
+            "D:/old-checkout/THOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder",
+            r"D:\old-checkout\THOUGHT\LAB\CAT_CAS\7_decoder\49_the_decoder",
+            r"\\fileserver\share\old\THOUGHT\LAB\CAT_CAS\7_decoder\49_the_decoder",
+            "D:/THOUGHT/LAB/CAT_CAS/_lib/paths.py",
+        ):
+            with self.subTest(path=name):
+                resolved = cat_paths.resolve_path(name)
+                target = cc / "_lib/paths.py" if name.endswith("paths.py") else expected
+                self.assertEqual(resolved, target)
+
+        for name in (
+            "Z:/models/weights",
+            "D:relative/THOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder",
+            "D:/old/THOUGHT/LAB/CAT_CAS_OLD/7_decoder/49_the_decoder",
+            "D:/old/XTHOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder",
+            "D:/old/THOUGHT/LAB/CAT_CAS",
+            "D:/old/THOUGHT/LAB/CAT_CAS/../_lib/paths.py",
+            "D:/old/C:/THOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder",
+            "D:/old/THOUGHT/LAB/CAT_CAS/E:/7_decoder/49_the_decoder",
+        ):
+            with self.subTest(path=name):
+                raw = Path(name.replace("\\", "/"))
+                self.assertEqual(cat_paths.resolve_path(name), rr / raw)
+                self.assertNotEqual(cat_paths.resolve_path(name), expected)
+
+        missing = "D:/old/THOUGHT/LAB/CAT_CAS/_lib/missing_absent_file.py"
+        self.assertEqual(cat_paths.resolve_path(missing), rr / Path(missing))
+        explicit_base = Path("/explicit-base")
+        windows_path = "D:/THOUGHT/LAB/CAT_CAS/_lib/paths.py"
+        with patch.object(Path, "exists", return_value=True):
+            self.assertEqual(cat_paths.resolve_path(windows_path, base=explicit_base),
+                             explicit_base / windows_path)
+
+        native = cc / "_lib/paths.py"
+        self.assertEqual(cat_paths.resolve_path(native), native)
+        self.assertEqual(cat_paths.resolve_path("7_decoder/49_the_decoder", base=cc), expected)
+        legacy_native = Path("/old/checkout/THOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder")
+        self.assertEqual(cat_paths.resolve_path(legacy_native), expected)
+        lookalike_native = Path("/old/XTHOUGHT/LAB/CAT_CAS/7_decoder/49_the_decoder")
+        self.assertEqual(cat_paths.resolve_path(lookalike_native), lookalike_native)
 
     def test_bad_moves_cannot_redirect_writes(self):
         table = cli.PathAliases({"a": "b", "b": "a", "escape": "../other", "drive": "D:/other",

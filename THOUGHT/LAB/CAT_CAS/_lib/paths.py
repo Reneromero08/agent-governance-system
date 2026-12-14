@@ -8,7 +8,7 @@ paths (e.g. `dormant_gold/d07_pmu_carrier_tomography/.../*.tsv` ->
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Optional
 
 # Both Lab entry points share the same module, including its class identity.
@@ -62,6 +62,29 @@ def _load_aliases() -> PathAliases:
     return _ALIAS_CACHE
 
 
+_LEGACY_MARKER = ("THOUGHT", "LAB", "CAT_CAS")
+
+
+def _legacy_tail(parts):
+    parts = tuple(parts)
+    if any(not part or part in (".", "..") or ":" in part or "\x00" in part
+           or "\\" in part or "/" in part for part in parts):
+        return None
+    for index in range(len(parts) - len(_LEGACY_MARKER)):
+        if parts[index:index + len(_LEGACY_MARKER)] == _LEGACY_MARKER:
+            tail = parts[index + len(_LEGACY_MARKER):]
+            return Path(*tail) if tail else None
+    return None
+
+
+def _legacy_input(parts, cc):
+    tail = _legacy_tail(parts)
+    if tail is None:
+        return None
+    candidate = resolve_path(tail, base=cc)
+    return candidate if candidate.exists() else None
+
+
 def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
     """Resolve a CAT_CAS-, Lab- or repo-relative input, or an absolute legacy path.
 
@@ -83,20 +106,26 @@ def resolve_path(rel_path: str | Path, base: Optional[Path] = None) -> Path:
                     return cand
             except ValueError:
                 pass
-        # Handle legacy depth-mismatched paths containing THOUGHT/LAB/CAT_CAS/
-        raw_abs = p.as_posix()
-        marker = "THOUGHT/LAB/CAT_CAS/"
-        if marker in raw_abs:
-            tail = raw_abs.split(marker, 1)[1]
-            cand = resolve_path(tail, base=cc)
-            if cand.exists():
-                return cand
+        # Handle legacy depth-mismatched paths with exact THOUGHT/LAB/CAT_CAS components.
+        cand = _legacy_input(p.parts[1:], cc)
+        if cand is not None:
+            return cand
         return p
 
     root = Path(base) if base is not None else repo_root()
     raw = Path(str(rel_path).replace("\\", "/"))
     direct = root / raw
-    if direct.exists() or raw.is_absolute() or ".." in raw.parts:
+    if direct.exists() or ".." in raw.parts:
+        return direct
+
+    # On POSIX a Windows drive or UNC path is not Path.is_absolute().
+    win = PureWindowsPath(str(rel_path))
+    if win.is_absolute() and win.drive and win.parts:
+        cand = _legacy_input(win.parts[1:], cat_cas_root())
+        if cand is not None:
+            return cand
+
+    if raw.is_absolute():
         return direct
 
     cc = cat_cas_root()
