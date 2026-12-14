@@ -1,0 +1,262 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "crt_adversary_audit_input",
+  "exit_object": "crt_vs_rand_separation_state",
+  "mechanism_id": "cat_cas_cw07_crt_vs_adversary_ctime_ed",
+  "morphisms": [
+    {
+      "assumptions": [
+        "For any deterministic family of R hash functions h_1..h_R : [U] -> [M] with M < U, pigeonhole guarantees at least one distinct colliding pair per hash",
+        "Planting floor(k/2) disjoint colliding pairs for the first floor(k/2) primes p_r in [M/2, M] into every size-k chunk builds one strictly distinct n-element adversarial input X_adv that forces 100% false positives for any R <= floor(k/2) and Omega(n^2) ops for full prime CRT",
+        "Randomized universal hashing mod Q = 2^61 - 1 on the exact same adversarial input X_adv stays O~(n^1.5) at linear S_cat = 4n with 100% SHA-256 bit-exact restoration",
+        "Eisenstein triple witness A = [0, 0, 7] (duplicate) vs B = [0, 3, 8] (distinct) shares identical freq = 3 and collision variance D_2 = 98, showing global scalar C_0/C_1/C_2 moments cannot break the adversary"
+      ],
+      "description": "Proves a sharp randomized-vs-deterministic non-adaptive CTIME separation for linear-S_cat 1-bit ED_n via constructive small-prime CRT pigeonhole adversary X_adv and exact Eisenstein D_2 moment masking.",
+      "domain_proof_id": "proof_cw07_pigeonhole_crt_adversary_and_eisenstein_mask",
+      "dst": "crt_vs_rand_separation_state",
+      "law_expr": "short_family_adv_fp == 1.0 (R <= k/2); crt_adv_exp ~ 2.0 vs rand_on_adv_exp ~ 1.5; D_2([0,0,7]) - D_2([0,3,8]) == 0",
+      "morphism_id": "prove_crt_adversary_vs_randomized_separation",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "max_n",
+          256.0
+        ],
+        [
+          "linear_scat_factor",
+          4.0
+        ],
+        [
+          "rand_hash_repeats",
+          16.0
+        ],
+        [
+          "eisenstein_d2_value",
+          98.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "crt_adversary_audit_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Verified 1-bit CTIME linear-S_cat trade-off and M=2n birthday barrier from CW-05 entering the deterministic CRT derandomization audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "linear_scat_time_exponent",
+          "lower": 1.2,
+          "math_type": "scalar",
+          "name": "linear_scat_time_exponent",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.65
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "single_hash_m2n_fp_rate",
+          "lower": 0.95,
+          "math_type": "probability",
+          "name": "single_hash_m2n_fp_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "crt_adversary_audit_input",
+      "witness": {
+        "linear_scat_time_exponent": 1.53,
+        "restoration_fidelity": 1.0,
+        "single_hash_m2n_fp_rate": 1.0
+      }
+    },
+    {
+      "description": "Verified deterministic-CRT Omega(n^2) collapse vs randomized O~(n^1.5) persistence on the same constructive adversarial input X_adv plus Eisenstein D_2 masking.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "crt_adversary_time_exponent",
+          "lower": 1.85,
+          "math_type": "scalar",
+          "name": "crt_adversary_time_exponent",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 2.15
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "rand_on_adversary_time_exponent",
+          "lower": 1.35,
+          "math_type": "scalar",
+          "name": "rand_on_adversary_time_exponent",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.68
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "short_family_adv_fp_rate",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "short_family_adv_fp_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "eisenstein_d2_gap",
+          "lower": 0,
+          "math_type": "integer",
+          "name": "eisenstein_d2_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "crt_adversary_time_exponent",
+              1.0
+            ],
+            [
+              "rand_on_adversary_time_exponent",
+              -1.0
+            ]
+          ],
+          "description": "Deterministic CRT collapses to Omega(n^2) on X_adv while randomized universal hashing stays O~(n^1.5) (>= 0.25 exponent gap)",
+          "rhs": 0.25,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "crt_vs_rand_separation_state",
+      "witness": {
+        "crt_adversary_time_exponent": 1.98,
+        "eisenstein_d2_gap": 0,
+        "rand_on_adversary_time_exponent": 1.53,
+        "restoration_fidelity": 1.0,
+        "short_family_adv_fp_rate": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw05_1bit_ctime_element_distinctness"
+  ],
+  "predeclared_test_criteria": [
+    "Short deterministic prime family (R <= floor(k/2)) suffers 100% false-positive failure on strictly distinct adversarial X_adv across n=32..256",
+    "Full deterministic small-prime CRT collapses to exponent in [1.85, 2.15] on X_adv while randomized universal hashing stays in [1.35, 1.68] on the exact same X_adv (>= 0.25 exponent separation)",
+    "All CRT and randomized runs restore dirty arrays 100% SHA-256 bit-exact",
+    "Eisenstein witness A=[0, 0, 7] (duplicate) and B=[0, 3, 8] (distinct) share identical freq=3 and D_2=98 (gap == 0)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw07_crt_vs_adversary_ctime_ed.py",
+  "title": "CW-07 Small-Prime CRT vs. Pigeonhole Adversary Separation & Eisenstein Moment Masking"
+}

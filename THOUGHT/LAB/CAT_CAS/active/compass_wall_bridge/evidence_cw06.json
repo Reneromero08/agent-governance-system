@@ -1,0 +1,165 @@
+{
+  "experiment": "CW-06",
+  "title": "Universal Pure-Linear GF(2) t=3 (s, s-1) Catalysis & Exhaustive GL(4, F_2)^3 Sharpness",
+  "verdict": "HARDENED_IN_LAB",
+  "branch_status": "OPEN",
+  "strike_6a_universal_t3_sweep": {
+    "rows": [
+      {
+        "s_bits": 2,
+        "dirty_bits": 2,
+        "clean_bits": 1,
+        "calls_t": 3,
+        "n11c_oblivious_calls": 3,
+        "states_checked": 128,
+        "exact_compute_and_restore": 128,
+        "accuracy_rate": 1.0
+      },
+      {
+        "s_bits": 3,
+        "dirty_bits": 3,
+        "clean_bits": 2,
+        "calls_t": 3,
+        "n11c_oblivious_calls": 4,
+        "states_checked": 512,
+        "exact_compute_and_restore": 512,
+        "accuracy_rate": 1.0
+      },
+      {
+        "s_bits": 4,
+        "dirty_bits": 4,
+        "clean_bits": 3,
+        "calls_t": 3,
+        "n11c_oblivious_calls": 5,
+        "states_checked": 2048,
+        "exact_compute_and_restore": 2048,
+        "accuracy_rate": 1.0
+      },
+      {
+        "s_bits": 5,
+        "dirty_bits": 5,
+        "clean_bits": 4,
+        "calls_t": 3,
+        "n11c_oblivious_calls": 6,
+        "states_checked": 8192,
+        "exact_compute_and_restore": 8192,
+        "accuracy_rate": 1.0
+      },
+      {
+        "s_bits": 6,
+        "dirty_bits": 6,
+        "clean_bits": 5,
+        "calls_t": 3,
+        "n11c_oblivious_calls": 7,
+        "states_checked": 16384,
+        "exact_compute_and_restore": 16384,
+        "accuracy_rate": 1.0
+      }
+    ],
+    "total_states_checked": 27264,
+    "total_exact": 27264,
+    "min_accuracy_rate": 1.0,
+    "std_accuracy_rate": 0.0
+  },
+  "strike_6b_gl4_exhaustive_sharpness": {
+    "valid_rank3_C_maps": 1504,
+    "quotient_classes_audited": 22560,
+    "equivalent_gl4_triple_space": 8193540096000,
+    "and3_t3_3d1c_solutions": 0,
+    "deg2_x0_and_x1_sanity_sat": true,
+    "z3_and3_t2_3d2c": "unsat"
+  },
+  "strike_6c_hybrid_k1_and3": {
+    "total_states": 64,
+    "exact_compute_and_restore": 64,
+    "accuracy_rate": 1.0,
+    "worst_calls": 5,
+    "naive_shortcircuit_worst_calls": 6,
+    "oblivious_calls": 4,
+    "mean_calls": 3.5,
+    "std_calls": 1.511858,
+    "ci95_calls": 0.370405
+  },
+  "summary_metrics": {
+    "restoration_fidelity": 1.0,
+    "universal_t3_calls": 3,
+    "s3_t3_3d1c_solutions": 0,
+    "and3_hybrid_worst_calls": 5,
+    "and3_hybrid_avg_calls": 3.5
+  },
+  "honest_scope_ceiling": "Proves an explicit pure-linear GF(2) t=3 universal construction on (s dirty, s-1 clean) bits for all Boolean functions on s=2..6, and proves k_clean*=s-1 is sharp for affine GL(4, F_2)^3 programs on AND_3 via exhaustive 22,560-class quotient elimination. Saving 1 clean bit per node still leaves Theta(H*b) clean space on height-H TreeEval, so C-Wall 2 O(H log b) remains OPEN.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_cw06_universal_t3_f2_sharpness",
+    "mechanism_file": "cw06_universal_t3_f2_sharpness.mechanism.json",
+    "accepted": true,
+    "record_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "75ee2bc78255e4ef65bcae94f8875a16864c57810fdcd14f2ebec4e8069095b7",
+    "mechanism_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+    "upstream_receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0",
+    "numerical_results": [
+      {
+        "test_id": "cw06_universal_t3_exact_all_s",
+        "description": "Pure-linear GF(2) t=3 (s, s-1) construction achieves 1.0000 across all 27,264 states (s=2..6)",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw06_gl4_exhaustive_3d1c_unsat",
+        "description": "Exhaustive 22,560-class GL(4, F_2)^3 elimination finds 0 solutions for AND_3 at t=3, 3d+1c",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw06_gl4_deg2_sanity_and_t2_unsat",
+        "description": "Same quotient prover finds SAT for deg-2 x_0&x_1 and Z3 proves t=2 3d+2c UNSAT",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw06_hybrid_k1_and3_worst_5",
+        "description": "Hybrid k_clean=1 AND_3 achieves 64/64 exact with worst_calls=5 and avg_calls=3.50",
+        "predicted": 5.0,
+        "rel_tol": 1e-12,
+        "actual": 5.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "cw06_universal_t3_f2_sharpness",
+    "pre_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
+    "post_sha256": "e84afddbd237ffe3dc214caabb08c910b74b4131282c1acdf7ab5f244321dd25",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_cw06_universal_t3_f2_sharpness",
+      "mechanism_file": "cw06_universal_t3_f2_sharpness.mechanism.json",
+      "record_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
+      "mechanism_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "75ee2bc78255e4ef65bcae94f8875a16864c57810fdcd14f2ebec4e8069095b7",
+      "numerical_tests_run": 4,
+      "numerical_tests_passed": 4
+    },
+    "receipt_hash": "58714e175a8c01753aa1e0fd739642a14ef2975e128e0ea05ac647af8a58323f"
+  }
+}

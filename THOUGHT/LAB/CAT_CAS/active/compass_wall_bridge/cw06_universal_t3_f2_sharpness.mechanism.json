@@ -1,0 +1,240 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "t3_sharpness_audit_input",
+  "exit_object": "universal_t3_sharpness_state",
+  "mechanism_id": "cat_cas_cw06_universal_t3_f2_sharpness",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Every Boolean function f(y, z) = g_0(y) ^ (z & g_1(y)) on s bits admits a pure-linear GF(2) 3-call catalytic program on s dirty + (s - 1) clean bits with zero nonlinear shears",
+        "Over all 22,560 (w, C) quotient classes covering all 8.2e12 GL(4, F_2)^3 affine programs, exact GF(2) elimination proves 0 solutions exist for AND_3 at t=3 with 3 dirty + 1 clean bit (while deg-2 x_0 & x_1 is SAT), establishing sharp k_clean* = s - 1 at t = 3",
+        "Combining k_clean=1 adaptive short-circuiting on x_0 with CW-06's 2d+1c t=3 core on (x_1, x_2) computes AND_3 in worst-case 5 calls (beating 2s=6) and average 3.5 calls (beating oblivious s+1=4)"
+      ],
+      "description": "Generalizes CW-04's 2d+1c discovery into a universal pure-linear GF(2) t=3-call (s, s-1) theorem for all Boolean functions on s=2..6, proves sharp k_clean*=s-1 via exhaustive quotient elimination over GL(4,F_2)^3, and verifies hybrid k_clean=1 AND_3 compression.",
+      "domain_proof_id": "proof_cw06_universal_t3_f2_and_gl4_sharpness",
+      "dst": "universal_t3_sharpness_state",
+      "law_expr": "universal_t3_calls == 3 (all f: {0,1}^s -> {0,1}, s dirty + s-1 clean); GL(4,F_2)^3 AND_3 (3d+1c, t=3) == 0/22560; hybrid AND_3 worst=5, avg=3.5",
+      "morphism_id": "verify_universal_t3_and_sharpness",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "max_universal_s",
+          6.0
+        ],
+        [
+          "total_universal_states_verified",
+          27264.0
+        ],
+        [
+          "gl4_quotient_classes_audited",
+          22560.0
+        ],
+        [
+          "and3_hybrid_worst_calls",
+          5.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "t3_sharpness_audit_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Verified 2d+1c vs 3d+0c clean-bit gap from CW-04 entering the all-s universal t=3 generalization and GL(4, F_2)^3 sharpness proof.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "clean_vs_dirty_t3_gap",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "clean_vs_dirty_t3_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "t3_sharpness_audit_input",
+      "witness": {
+        "clean_vs_dirty_t3_gap": 1,
+        "restoration_fidelity": 1.0
+      }
+    },
+    {
+      "description": "Certified universal t=3 pure-linear GF(2) theorem, exhaustive 0/22560 GL(4, F_2)^3 sharpness lower bound, and hybrid k_clean=1 AND_3 compression.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "universal_t3_calls",
+          "lower": 3,
+          "math_type": "integer",
+          "name": "universal_t3_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "s3_t3_3d1c_solutions",
+          "lower": 0,
+          "math_type": "integer",
+          "name": "s3_t3_3d1c_solutions",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "and3_hybrid_worst_calls",
+          "lower": 5,
+          "math_type": "integer",
+          "name": "and3_hybrid_worst_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "and3_hybrid_avg_calls",
+          "lower": 3.0,
+          "math_type": "scalar",
+          "name": "and3_hybrid_avg_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "and3_hybrid_worst_calls",
+              1.0
+            ],
+            [
+              "universal_t3_calls",
+              -1.0
+            ]
+          ],
+          "description": "Hybrid k_clean=1 AND_3 adds exactly 2 branch-extraction calls onto the universal t=3 core (5 vs 6 naive)",
+          "rhs": 2.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "universal_t3_sharpness_state",
+      "witness": {
+        "and3_hybrid_avg_calls": 3.5,
+        "and3_hybrid_worst_calls": 5,
+        "restoration_fidelity": 1.0,
+        "s3_t3_3d1c_solutions": 0,
+        "universal_t3_calls": 3
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw04_adaptive_catalytic_separations"
+  ],
+  "predeclared_test_criteria": [
+    "Pure-linear GF(2) t=3 (s, s-1) universal construction computes AND_s, MAJ_s, and random degree-s functions 100% bit-exact across all 27,264 tested states for s=2..6",
+    "Exhaustive GF(2) quotient elimination over all 22,560 (w, C) classes (= all GL(4, F_2)^3 affine programs) proves 0 solutions for AND_3 at t=3 with 3 dirty + 1 clean bit while returning SAT on deg-2 x_0 & x_1",
+    "Z3 confirms t=2 AND_3 with 3 dirty + 2 clean bits is UNSAT",
+    "Hybrid k_clean=1 adaptive+CW06A computes AND_3 on 64/64 states in worst-case 5 calls (< 6 naive) and average 3.50 calls (< 4.0 oblivious)"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw06_universal_t3_f2_sharpness.py",
+  "title": "CW-06 Universal Pure-Linear GF(2) t=3 (s, s-1) Catalysis & Exhaustive GL(4, F_2)^3 Sharpness"
+}

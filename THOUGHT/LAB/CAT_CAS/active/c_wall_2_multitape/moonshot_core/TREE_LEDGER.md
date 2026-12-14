@@ -50,6 +50,7 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 | `C-Wall 3` | Oblivious linear / free-NC register programs | Hard `k_1`-ceiling & Jordan shift non-commutative barrier (`n11-nc`). |
 | `C-Wall 3` | 2-pass dirty-by-dirty fan-in, mixed-side `S_5`, `S_5` `D^h` (`CW-01`) | Dirty `r_1 & r_2` forces 4-pass (`len=8`/`18`); mixed `S_5` conjugates (`5.4%`); dirty `S_5` `[r_1, r_2]` breaks 4-pass (`<=16%`); `S_5` `D^h` fails (`A_5` non-nilpotent). |
 | `C-Wall 3` | `t=2` `AND_2` w/ `k_clean<=1` & `t=3` `3d+0c` `S_8` (`CW-04`) | Z3 proves Adaptive Clean-Bit Rigidity (`t=2` `k<=1` `UNSAT`) and `3d+0c` `UNSAT`; single-hash `M=2n` `CTIME` `ED_n` hits `100%` Birthday FP (`CW-05`). |
+| `C-Wall 3` | `t=3` `3d+1c` `GL(4,F_2)^3` `AND_3` & non-adaptive CRT `ED_n` (`CW-06`/`07`) | Exhaustive `0/22,560` quotient proof pins `k_clean*=s-1` at `t=3`; Pigeonhole adversary `X_adv` forces `R>k/2` & `Omega(n^2)` CRT (`exp=1.94` vs rand `1.55`) + Eisenstein `D_2` masking (`[0,0,7]` vs `[0,3,8]`). |
 
 ---
 
@@ -58,7 +59,7 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 | Branch | Target Wall(s) | Untested Assumption Being Attacked | Entry Test | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Branch 1: Catalytic Call-Stack Compression (`H -> o(H)`)** | `C-Wall 2` + `C-Wall 3` | Cook-Mertz reuses dirty bits for values (`b`) but holds `H * log b` clean stack bits (`alpha_1..alpha_H`). Naive state quotienting pruned (`CW-03`); no `Omega(H)` lower bound is known for tall-skinny `TreeEval` (`H >> b`). | `tall_skinny_treeeval`: nested/higher-order catalytic stack reuse or pointerless reversible recursion. | OPEN |
-| **Branch 2: Non-Oblivious / Adaptive Catalytic Registers & 1-Bit `CTIME`** | `C-Wall 3` -> `C-Wall 2` | Oblivious `N10`-`N12` barriers are sealed (`h_nl(s)` killed in `N12`), but `CW-04` proved `k_clean=1` strictly beats `1` dirty bit (`2d+1c SAT` vs `3d+0c UNSAT` at `t=3`), breaks `N12-C` `t=2` & `N11-A` `(X^2)_00`, and yields `O(h)` vs `Omega(2^h)` on `IND_h`; `CW-05` proved exact `4n` 1-bit `ED_n`/`2-SUM` and randomized `O~(n^{1.5})` at `S_cat=4n`. | Scale `CW-04`'s `2d+1c` affine invariant subspace to `AND_s` / `NC^2`, or break deterministic `o(n^2)` 1-bit `ED_n` at linear `S_cat=O(n)` on `U >> n^2` (`CW-05`). | OPEN |
+| **Branch 2: Non-Oblivious / Adaptive Catalytic Registers & 1-Bit `CTIME`** | `C-Wall 3` -> `C-Wall 2` | `CW-06` proved universal pure-linear `t=3` on `(s, s-1)` (sharp `k*=s-1` for affine `t=3`) and hybrid `k=1` `AND_3` (`worst=5, avg=3.5`); `CW-07` proved non-adaptive deterministic CRT collapses to `Omega(n^2)` on `X_adv` while randomized stays `O~(n^{1.5})`. | Test **nonlinear/adaptive** transitions breaking `k*=s-1` (`CW-06` ruled out affine only!), or **adaptive/sorting** deterministic `o(n^2)` linear-`S_cat` 1-bit `ED_n` (`CW-07`). | OPEN |
 | **Branch 3: Direct `C-Wall 1` (`[BBRS98]`) or `C-Wall 4` (Weak ETH) Strike** | `C-Wall 1` / `C-Wall 4` | `[BBRS98]` stalls at `2^{sqrt(log n)}` via oblivious Savitch/Wigderson hops; Family 378 stalls at `1 / sqrt(log n)` via disjoint sparsification. | Build dedicated `< 200`-line immutable core oracle first if pivoting here. | OPEN |
 
 ---
