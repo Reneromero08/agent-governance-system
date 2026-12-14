@@ -9,15 +9,19 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: finite binary measurement search on simulated ports and network topologies
 """
 import sys
+from runpy import run_path
 from forge import (ROOT,PRIOR,check,forecast,represent,combine,by_weight,LIMIT,SLOTS)
 from development import estimate
 from plan_search import launch,choose,execute
-from tiny import exhaustive
-from worlds import draws,build
 from diagnose import diagnose,learn
 from seek import environments,challenge,exercise
 from write_search import (PARENT,restore,decode,parent,sensor,ident,package,digest,
                           save,open_record)
+
+# Legacy readers have their own top-level worlds and tiny modules.
+fixtures = run_path(str(ROOT/"worlds.py"),run_name="join_fixtures")
+draws,build = fixtures["draws"],fixtures["build"]
+exhaustive = run_path(str(ROOT/"tiny.py"),run_name="join_micro")["exhaustive"]
 
 PIN = "44994cb8e616b117cc1e3f45bde01b68e13d715ca72533f3a2009f53a994b5c2"
 KIND = "compass.composed_search_families.v1"
