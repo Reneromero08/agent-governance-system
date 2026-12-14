@@ -233,12 +233,9 @@ def test_certify_mechanism_with_evidence_seals_and_chains_receipts(tmp_path: Pat
     assert sealed["experiment"] == "E1"
     assert sealed["metric"] == 1.0
 
-    lean_bin = find_lean_binary()
-    if lean_bin is not None:
-        assert certification["lean_status"] == "lean_kernel_verified", certification
-        assert receipt["metadata"]["lean_status"] == "lean_kernel_verified"
-    else:
-        assert certification["lean_status"] == "audited_no_lean_binary", certification
+    assert find_lean_binary() is not None
+    assert certification["lean_status"] == "lean_kernel_verified", certification
+    assert receipt["metadata"]["lean_status"] == "lean_kernel_verified"
 
     # Fail-closed numerical control: 100% error with rel_tol=0.01 must reject.
     with pytest.raises(RuntimeError) as excinfo:

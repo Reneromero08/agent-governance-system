@@ -271,9 +271,6 @@ class CompositionalGraph:
             if truncated:
                 return
             if len(chain) >= 2:
-                if total_certified >= max_chains:
-                    truncated = True
-                    return
                 sequence = tuple(chain)
                 try:
                     proof = assemble_domain_chain_proof(
@@ -288,6 +285,9 @@ class CompositionalGraph:
                             {"mechanisms": list(sequence), "reason": str(exc)}
                         )
                 else:
+                    if total_certified >= max_chains:
+                        truncated = True
+                        return
                     total_certified += 1
                     members.update(sequence)
                     unresolved_count += bool(proof.unresolved_conditions)

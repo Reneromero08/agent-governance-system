@@ -382,8 +382,12 @@ class FormalGenPipeline:
                     lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
                                           else "equation_witness")
                 if not point.passed:
-                    lean_info.update(passed=False, status="failed", audit_errors=list(point.audit_errors),
-                                     compiler_output=point.compiler_output)
+                    lean_info.update(
+                        passed=False,
+                        status="audited_no_lean_binary" if point.status == "audited_no_lean_binary" else "failed",
+                        audit_errors=list(point.audit_errors),
+                        compiler_output=point.compiler_output,
+                    )
 
         numerical_results = tuple(run_numerical_test(spec) for spec in numerical_tests)
         numerics_ok = all(result["passed"] for result in numerical_results)
@@ -446,6 +450,13 @@ class FormalGenPipeline:
             return _fail(f"unregistered mechanisms: {missing}")
         rejected = [mid for mid in ids if not self._records[mid].accepted]
         if rejected:
+            if all(
+                self._records[mid].source_review.passed
+                and self._records[mid].lean_certification.get("status") == "audited_no_lean_binary"
+                and all(r["passed"] for r in self._records[mid].numerical_results)
+                for mid in rejected
+            ):
+                return _fail("live Lean verification required")
             return _fail(f"mechanisms failed registration acceptance: {rejected}")
 
         chain_parent_hash: Optional[str]
@@ -668,9 +679,24 @@ def certify_mechanism_with_evidence(
         )
 
     lab_rec = _load_receipt_module()
-    clean_payload = {
+    def _normalize_json_keys(obj: Any) -> Any:
+        if isinstance(obj, dict):
+            normalized: Dict[str, Any] = {}
+            for k, v in obj.items():
+                sk = k if isinstance(k, str) else str(k)
+                if sk in normalized:
+                    raise ValueError(f"Duplicate JSON key after string normalization: {sk!r}")
+                normalized[sk] = _normalize_json_keys(v)
+            return normalized
+        if isinstance(obj, list):
+            return [_normalize_json_keys(item) for item in obj]
+        if isinstance(obj, tuple):
+            return tuple(_normalize_json_keys(item) for item in obj)
+        return obj
+
+    clean_payload = _normalize_json_keys({
         k: v for k, v in evidence_payload.items() if k not in ("receipt", "formalgen_certification")
-    }
+    })
     evidence_sha = sha256_record(clean_payload)
     mech_receipt_hash = rec.canonical_receipt["receipt_hash"]
     ev_receipt = evidence_receipt(

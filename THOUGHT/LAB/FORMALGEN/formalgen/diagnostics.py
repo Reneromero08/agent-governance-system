@@ -129,12 +129,18 @@ def _inspect_evidence(ef, read, summary):
             fail("002", "missing_receipt_files", "missing thought.catalytic_receipt.v1")
             return errors, None
         lab_rec = _load_receipt_module()
+        valid_before = summary["valid_receipts"]
         for rpath, rcpt in receipts:
             errs = lab_rec.verify_receipt(rcpt)
             if errs:
                 fail("001", "invalid_receipts", f"{rpath}: {errs}")
                 continue
             summary["valid_receipts"] += 1
+            # Nested receipts inside the evidence payload (e.g. root tape/holo/chat
+            # custody receipts) must verify structurally, while FormalGen chaining
+            # and Lean-lock linkage apply to the top-level envelope receipt.
+            if rpath not in ("$", "receipt"):
+                continue
             if not str(rcpt.get("parent_receipt_hash", "")).strip():
                 fail("003", "unchained_receipts", f"{rpath}: empty parent_receipt_hash")
             meta = rcpt.get("metadata")
@@ -147,7 +153,7 @@ def _inspect_evidence(ef, read, summary):
                 try:
                     return errors, _check_seal(ef, data, read)
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
-                    summary["valid_receipts"] -= 1
+                    summary["valid_receipts"] = valid_before
                     raise
     except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError) as exc:
         fail("001", "invalid_receipts", str(exc))

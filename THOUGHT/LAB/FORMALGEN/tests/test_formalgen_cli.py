@@ -260,18 +260,14 @@ def test_cli_check_json_passes_and_certifies_the_example(tmp_path: Path) -> None
         "cat_chat_bundle_attest",
     ]
 
-    lean_bin = find_lean_binary()
-    if lean_bin is not None:
-        assert payload["lean_binary"]
-        assert all(row["lean_kernel_verified"] for row in payload["corpus"]["mechanisms"]), (
-            payload["corpus"]["mechanisms"]
-        )
-        assert example_row["lean_kernel_verified"] is True
-        assert example_row["lean_status"] == "lean_kernel_verified"
-        assert chain["lean_status"] == "lean_kernel_verified"
-    else:
-        assert payload["lean_binary"] is None
-        assert example_row["lean_status"] == "audited_no_lean_binary"
+    assert find_lean_binary() is not None
+    assert payload["lean_binary"]
+    assert all(row["lean_kernel_verified"] for row in payload["corpus"]["mechanisms"]), (
+        payload["corpus"]["mechanisms"]
+    )
+    assert example_row["lean_kernel_verified"] is True
+    assert example_row["lean_status"] == "lean_kernel_verified"
+    assert chain["lean_status"] == "lean_kernel_verified"
 
 
 def test_cli_check_single_good_file_exits_zero(tmp_path: Path) -> None:

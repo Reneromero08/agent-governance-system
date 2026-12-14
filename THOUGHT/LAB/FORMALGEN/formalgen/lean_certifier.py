@@ -65,6 +65,21 @@ _FORBIDDEN_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
 )
 
 _IDENT_RE = re.compile(r"[^A-Za-z0-9_]")
+_ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+_AXIOM_LINE_RE = re.compile(
+    r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$"
+)
+_PRINT_AXIOMS_RE = re.compile(r"^\s*#print\s+axioms\s+(\S+)", re.MULTILINE)
+_LEAN_VERSION_RE = re.compile(r"Lean \(version (\d+\.\d+\.\d+),")
+_PINNED_VERSION_RE = re.compile(r":v?(\d+\.\d+\.\d+)$")
+_VERSION_TUPLE_RE = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
+_DECL_THEOREM_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:protected\s+)?(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_'.]*)"
+)
+_NAMESPACE_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)")
+_SECTION_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\b")
+_END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$")
+_VERIFIED_LEAN_CACHE: Dict[Tuple[str, int, int, Optional[str]], bool] = {}
 
 
 def _lean_ident(raw: str) -> str:
@@ -115,6 +130,18 @@ def _strip_comments_and_strings(code: str) -> str:
                 out.append(" " * (j - i))
             i = j
             continue
+        if c == "r" and (i == 0 or not (code[i - 1].isalnum() or code[i - 1] in "_'")):
+            k = i + 1
+            while k < n and code[k] == "#":
+                k += 1
+            hashes = k - (i + 1)
+            if hashes > 0 and k < n and code[k] == '"':
+                close = '"' + ("#" * hashes)
+                end = code.find(close, k + 1)
+                j = n if end < 0 else end + len(close)
+                out.append("".join("\n" if ch == "\n" else " " for ch in code[i:j]))
+                i = j
+                continue
         if c == '"':
             j = i + 1
             while j < n and code[j] != '"':
@@ -326,20 +353,153 @@ class LeanCertificationResult:
     compiler_output: str
 
 
+def _declared_theorems(stripped: str) -> List[str]:
+    """Collect fully qualified non-private theorem/lemma names from stripped Lean source."""
+    scopes: List[Tuple[str, List[str]]] = []
+    decls: List[str] = []
+    for line in stripped.splitlines():
+        m_ns = _NAMESPACE_RE.match(line)
+        if m_ns:
+            scopes.append(("namespace", m_ns.group(1).split(".")))
+            continue
+        m_sec = _SECTION_RE.match(line)
+        if m_sec:
+            name = m_sec.group(1)
+            scopes.append(("section", name.split(".") if name else []))
+            continue
+        m_end = _END_RE.match(line)
+        if m_end:
+            target = m_end.group(1).split(".") if m_end.group(1) else None
+            if target is None:
+                if scopes:
+                    scopes.pop()
+            else:
+                rem = list(target)
+                while rem and scopes:
+                    kind, parts = scopes[-1]
+                    if not parts:
+                        scopes.pop()
+                        continue
+                    if len(rem) >= len(parts) and rem[-len(parts):] == parts:
+                        rem = rem[:-len(parts)]
+                        scopes.pop()
+                    elif parts[-len(rem):] == rem:
+                        scopes[-1] = (kind, parts[:-len(rem)])
+                        rem = []
+                    else:
+                        break
+            continue
+        m_thm = _DECL_THEOREM_RE.match(line)
+        if m_thm:
+            prefix = [p for kind, parts in scopes if kind == "namespace" for p in parts]
+            decls.append(".".join(prefix + [m_thm.group(1)]))
+    return decls
+
+
+def _parse_axiom_output(out: str) -> Tuple[List[str], List[str]]:
+    """Require every Lean compiler output item to be a clean #print axioms report."""
+    records: List[str] = []
+    for raw_line in out.splitlines():
+        if not raw_line.strip():
+            continue
+        if (
+            records
+            and raw_line[0].isspace()
+            and records[-1].startswith("'")
+            and "depends on axioms: [" in records[-1]
+            and not records[-1].endswith("]")
+        ):
+            records[-1] = records[-1] + " " + raw_line.strip()
+        else:
+            records.append(raw_line)
+    seen: List[str] = []
+    errors: List[str] = []
+    for rec in records:
+        m = _AXIOM_LINE_RE.fullmatch(rec)
+        if not m:
+            errors.append(f"LEAN_KERNEL_OUTPUT: unexpected compiler message: {rec}")
+            continue
+        seen.append(m.group(1))
+        if m.group(2) is not None:
+            deps = [d.strip() for d in m.group(2).split(",") if d.strip()]
+            bad = [d for d in deps if d not in _ALLOWED_AXIOMS]
+            if bad:
+                errors.append(
+                    f"LEAN_AXIOM_ERROR: unexpected dependencies for {m.group(1)}: {', '.join(deps)}"
+                )
+    return seen, errors
+
+
+def pinned_lean_version() -> Optional[str]:
+    """Return the Lab's pinned Lean version string (e.g. '4.35.0') when declared."""
+    lab_root = Path(__file__).resolve().parents[2]
+    tc_file = lab_root / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
+    if not tc_file.is_file():
+        return None
+    raw = tc_file.read_text(encoding="utf-8").strip()
+    m = _PINNED_VERSION_RE.search(raw)
+    return m.group(1) if m else None
+
+
+def _toolchain_sort_key(tc_dir: Path) -> Tuple[int, Tuple[int, ...], str]:
+    m = _VERSION_TUPLE_RE.search(tc_dir.name)
+    if m:
+        return (1, tuple(int(g) for g in m.groups()), tc_dir.name)
+    return (0, (), tc_dir.name)
+
+
+def _verify_lean_binary(candidate: str, expected_version: Optional[str]) -> bool:
+    """Confirm candidate is an executable Lean binary matching the pinned version."""
+    path = Path(candidate)
+    if not path.is_file() or not os.access(path, os.X_OK):
+        return False
+    try:
+        st = path.stat()
+        resolved = str(path.resolve())
+    except OSError:
+        return False
+    key = (resolved, st.st_mtime_ns, st.st_size, expected_version)
+    cached = _VERIFIED_LEAN_CACHE.get(key)
+    if cached is not None:
+        return cached
+    try:
+        proc = subprocess.run(
+            [resolved, "--version"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        _VERIFIED_LEAN_CACHE[key] = False
+        return False
+    m = _LEAN_VERSION_RE.search(proc.stdout or "")
+    ok = (
+        proc.returncode == 0
+        and m is not None
+        and (expected_version is None or m.group(1) == expected_version)
+    )
+    _VERIFIED_LEAN_CACHE[key] = ok
+    return ok
+
+
 def find_lean_binary() -> Optional[str]:
-    """Locate Lean 4 binary across env override, PATH, ELAN_HOME/bin, and ELAN_HOME/toolchains."""
+    """Locate and version-verify Lean 4 across env override, PATH, ELAN_HOME/bin, and toolchains."""
+    expected = pinned_lean_version()
     for env_key in ("THOUGHT_LEAN_BIN", "LEAN_BIN"):
         override = os.environ.get(env_key)
-        if override and Path(override).is_file():
-            return override
+        if override:
+            return override if _verify_lean_binary(override, expected) else None
+
     on_path = shutil.which("lean")
-    if on_path:
+    if on_path and _verify_lean_binary(on_path, expected):
         return on_path
 
     elan_home = Path(os.environ.get("ELAN_HOME") or (Path.home() / ".elan"))
     exe_suffix = ".exe" if os.name == "nt" else ""
     direct = elan_home / "bin" / f"lean{exe_suffix}"
-    if direct.is_file():
+    if direct.is_file() and _verify_lean_binary(str(direct), expected):
         return str(direct)
 
     toolchains_dir = elan_home / "toolchains"
@@ -352,11 +512,11 @@ def find_lean_binary() -> Optional[str]:
             if raw:
                 slug = raw.replace("/", "--").replace(":", "---")
                 cand = toolchains_dir / slug / "bin" / f"lean{exe_suffix}"
-                if cand.is_file():
+                if cand.is_file() and _verify_lean_binary(str(cand), expected):
                     return str(cand)
-        for tc in sorted(toolchains_dir.iterdir(), reverse=True):
+        for tc in sorted(toolchains_dir.iterdir(), key=_toolchain_sort_key, reverse=True):
             cand = tc / "bin" / f"lean{exe_suffix}"
-            if cand.is_file():
+            if cand.is_file() and _verify_lean_binary(str(cand), expected):
                 return str(cand)
     return None
 
@@ -366,7 +526,7 @@ def certify_lean_source(
     original_locked_source: Optional[str] = None,
     timeout_seconds: int = 30,
 ) -> LeanCertificationResult:
-    """Audit (and kernel-check if `lean` is installed) a FormalGen Lean 4 certificate."""
+    """Audit and kernel-check a FormalGen Lean 4 certificate, failing closed without live Lean."""
     audit_errs = list(audit_lean_certificate(lean_source))
     _, lock_sha = extract_locked_skeleton(lean_source)
     cert_sha = hashlib.sha256(lean_source.encode("utf-8")).hexdigest()
@@ -390,21 +550,33 @@ def certify_lean_source(
 
     if lean_bin is None:
         return LeanCertificationResult(
-            passed=True,
+            passed=False,
             status="audited_no_lean_binary",
             lean_binary_available=False,
             lock_sha256=lock_sha,
             certificate_sha256=cert_sha,
-            audit_errors=(),
+            audit_errors=("LEAN_UNAVAILABLE: live Lean kernel required; static audit only",),
             compiler_output="lean binary not found on PATH or ELAN_HOME/toolchains; static lock + axiom audit passed",
         )
+
+    stripped = _strip_comments_and_strings(lean_source)
+    explicit_prints = _PRINT_AXIOMS_RE.findall(stripped)
+    injected_decls: List[str] = []
+    stdin_source = lean_source
+    if not explicit_prints:
+        injected_decls = _declared_theorems(stripped)
+        if injected_decls:
+            queries = "\n".join(f"#print axioms _root_.{name}" for name in injected_decls)
+            stdin_source = lean_source.rstrip() + "\n\n" + queries + "\n"
 
     try:
         proc = subprocess.run(
             [lean_bin, "--stdin"],
-            input=lean_source,
+            input=stdin_source,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout_seconds,
         )
     except (subprocess.TimeoutExpired, OSError) as exc:
@@ -428,6 +600,26 @@ def certify_lean_source(
             audit_errors=(f"LEAN_KERNEL_ERROR: exit={proc.returncode}",),
             compiler_output=out,
         )
+    seen_decls, kernel_errors = _parse_axiom_output(out)
+    if explicit_prints and len(seen_decls) != len(explicit_prints):
+        kernel_errors.append(
+            f"LEAN_AXIOM_ERROR: expected {len(explicit_prints)} axiom report(s), got {len(seen_decls)}"
+        )
+    elif injected_decls and sorted(seen_decls) != sorted(injected_decls):
+        kernel_errors.append(
+            f"LEAN_AXIOM_ERROR: theorem axiom report mismatch "
+            f"(expected={sorted(injected_decls)}, got={sorted(seen_decls)})"
+        )
+    if kernel_errors:
+        return LeanCertificationResult(
+            passed=False,
+            status="failed",
+            lean_binary_available=True,
+            lock_sha256=lock_sha,
+            certificate_sha256=cert_sha,
+            audit_errors=tuple(kernel_errors),
+            compiler_output=out,
+        )
     return LeanCertificationResult(
         passed=True,
         status="lean_kernel_verified",
@@ -445,19 +637,14 @@ def certify_point(source: str, *, timeout_seconds: int = 30) -> LeanCertificatio
     if result.status != "lean_kernel_verified":
         return result
     expected = re.findall(r"^theorem (check_\w+) :", source, re.MULTILINE)
+    seen_full, failures = _parse_axiom_output(result.compiler_output)
     seen = []
-    failures = []
-    for line in result.compiler_output.splitlines():
-        m = re.fullmatch(
-            r"'FormalGen\.Point\.(check_\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])",
-            line,
-        )
+    for full_name in seen_full:
+        m = re.fullmatch(r"FormalGen\.Point\.(check_\w+)", full_name)
         if not m:
-            failures.append("unexpected compiler message: " + line)
+            failures.append("unexpected theorem report: " + full_name)
             continue
         seen.append(m[1])
-        if m[2] and set(m[2].split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
-            failures.append("unexpected dependencies: " + m[2])
     if not expected or sorted(expected) != sorted(seen):
         failures.append("missing or duplicate theorem dependency report")
     if failures:

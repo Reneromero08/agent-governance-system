@@ -392,13 +392,15 @@ def fault_check_mutation(
                 issues.append(f"P3: morphism {m.morphism_id!r} claims retention from itself")
             elif parents is not None:
                 parent = parents.get(m.retained_from)
-                if m.retained_from not in ancestors or not _retained_unchanged(mutated, m, parent):
+                if m.retained_from not in ancestors or not _retained_unchanged(
+                    mutated, m, parent, ancestors=ancestors
+                ):
                     issues.append(f"P4: unverified retained law or domain {m.morphism_id!r}")
         elif parents is not None:
             for pid in ancestors:
                 parent = parents[pid]
                 if (any(p.domain_proof_id == m.domain_proof_id for p in parent.morphisms)
-                        and not _retained_unchanged(mutated, m, parent)):
+                        and not _retained_unchanged(mutated, m, parent, ancestors=ancestors)):
                     issues.append(f"P5: changed law {m.morphism_id!r} reuses a parent proof identifier")
                     break
 
@@ -415,15 +417,25 @@ def fault_check_mutation(
     return issues
 
 
-def _retained_unchanged(child, law, parent):
+def _retained_unchanged(child, law, parent, *, ancestors=()):
     """Crossover may namespace identifiers, but cannot alter the retained map."""
     objects = child.object_map()
     original = parent.object_map()
-    prefix = parent.mechanism_id + "__"
+    prefixes = tuple(
+        f"{pid}__"
+        for pid in sorted({parent.mechanism_id, *child.parent_mechanisms, *ancestors}, key=len, reverse=True)
+    )
 
     def matches(actual, expected):
-        while actual != expected and actual.startswith(prefix):
-            actual = actual[len(prefix):]
+        while actual != expected:
+            stripped = None
+            for prefix in prefixes:
+                if actual.startswith(prefix):
+                    stripped = actual[len(prefix):]
+                    break
+            if stripped is None:
+                break
+            actual = stripped
         return actual == expected
 
     for candidate in parent.morphisms:

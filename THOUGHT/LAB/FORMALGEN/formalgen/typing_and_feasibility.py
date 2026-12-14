@@ -147,7 +147,8 @@ def match_object_interfaces(
     typed_count = 0
 
     donor_by_sig: Dict[FieldSignature, List[FieldSpec]] = {}
-    choices = []
+    choices: List[List[Tuple[str, str]]] = []
+    choice_required: List[bool] = []
     donor_labels = set()
     for df in donor.fields:
         sig = field_signature(df, aliases)
@@ -162,20 +163,37 @@ def match_object_interfaces(
         if matched_df is not None:
             typed_count += 1
             choices.append([(df.name, rf.name) for df in sorted(matched_df, key=lambda f: f.name)])
+            choice_required.append(bool(rf.required))
         elif rf.required:
             unfilled.append(rf.name)
 
     bindings = [options[0] for options in choices]
-    if not unfilled and any(len(options) > 1 for options in choices):
-        # Duplicated signatures (including tensor factors) require a joint choice.
+    has_ambiguous = any(len(options) > 1 for options in choices)
+    has_optional = any(not req for req in choice_required)
+    if not unfilled and (has_ambiguous or has_optional):
+        # Duplicated signatures require a joint choice; optional matched fields
+        # prefer binding first but may fall back to unbound if binding conflicts.
         # Never promote an untested alternative when the search budget expires.
-        for candidate in islice(product(*choices), 256):
-            if check_joint_feasibility(donor, recipient, candidate).feasible:
-                bindings = list(candidate)
+        search_space: List[List[Optional[Tuple[str, str]]]] = [
+            list(options) if req else [*options, None]
+            for options, req in zip(choices, choice_required)
+        ]
+        for combo in islice(product(*search_space), 256):
+            candidate = [pair for pair in combo if pair is not None]
+            if candidate and check_joint_feasibility(donor, recipient, candidate).feasible:
+                bindings = candidate
                 break
         else:
-            unfilled.extend(options[0][1] for options in choices if len(options) > 1)
-            bindings = [options[0] for options in choices if len(options) == 1]
+            unfilled.extend(
+                options[0][1]
+                for options, req in zip(choices, choice_required)
+                if req and len(options) > 1
+            )
+            bindings = [
+                options[0]
+                for options, req in zip(choices, choice_required)
+                if req and len(options) == 1
+            ]
 
     return TypingMatchReport(
         donor_object=donor.object_id,
@@ -243,6 +261,71 @@ def point_in_domain(obj: ObjectSpec, values: Mapping[str, Fraction]) -> bool:
         if not {"<=": lhs <= rhs, ">=": lhs >= rhs, "==": lhs == rhs}[constraint.sense]:
             return False
     return True
+
+
+def _scaled_limit_denominator(value: Fraction, max_den: int = 10**9) -> Fraction:
+    if value == 0:
+        return Fraction(0)
+    magnitude = abs(float(value))
+    if not math.isfinite(magnitude) or magnitude == 0.0:
+        return value.limit_denominator(max_den)
+    exp = math.floor(math.log10(magnitude))
+    scale = Fraction(10) ** exp
+    return (value / scale).limit_denominator(max_den) * scale
+
+
+def _refine_equalities_exact(
+    var_names: Sequence[str],
+    eq_rows: Sequence[Tuple[Dict[str, Fraction], Fraction]],
+    proposal: Mapping[str, Fraction],
+) -> Optional[Dict[str, Fraction]]:
+    """Solve small linear equality systems in exact Fraction arithmetic using proposal for free vars."""
+    if not eq_rows or len(eq_rows) > 32 or len(var_names) > 64:
+        return None
+    ncols = len(var_names)
+    idx = {name: i for i, name in enumerate(var_names)}
+    mat: List[List[Fraction]] = []
+    for cmap, rhs in eq_rows:
+        row = [Fraction(0)] * (ncols + 1)
+        for k, coef in cmap.items():
+            row[idx[k]] = coef
+        row[ncols] = rhs
+        mat.append(row)
+
+    pivots: List[Tuple[int, int]] = []
+    r = 0
+    for c in range(ncols):
+        pivot_row = None
+        for rr in range(r, len(mat)):
+            if mat[rr][c] != 0:
+                pivot_row = rr
+                break
+        if pivot_row is None:
+            continue
+        mat[r], mat[pivot_row] = mat[pivot_row], mat[r]
+        pv = mat[r][c]
+        mat[r] = [v / pv for v in mat[r]]
+        for rr in range(len(mat)):
+            if rr != r and mat[rr][c] != 0:
+                factor = mat[rr][c]
+                mat[rr] = [mat[rr][j] - factor * mat[r][j] for j in range(ncols + 1)]
+        pivots.append((r, c))
+        r += 1
+        if r == len(mat):
+            break
+
+    for rr in range(r, len(mat)):
+        if mat[rr][ncols] != 0:
+            return None
+
+    vals = dict(proposal)
+    for rr, c in pivots:
+        rhs = mat[rr][ncols]
+        for j in range(ncols):
+            if j != c and mat[rr][j] != 0:
+                rhs -= mat[rr][j] * vals[var_names[j]]
+        vals[var_names[c]] = rhs
+    return vals
 
 
 def check_joint_feasibility(
@@ -330,16 +413,21 @@ def check_joint_feasibility(
 
     # 2. Collect joint linear constraints
     joint_constraints: List[Tuple[Dict[str, float], str, float]] = []
+    exact_eq_rows: List[Tuple[Dict[str, Fraction], Fraction]] = []
 
     def _add_constraints(prefix_fn, clist: Sequence[LinearConstraint]) -> None:
         for lc in clist:
             cmap: Dict[str, float] = {}
+            exact_cmap: Dict[str, Fraction] = {}
             for fname, coef in lc.coeffs:
                 vkey = prefix_fn(fname)
                 if vkey not in var_index:
                     raise KeyError(f"Constraint references unknown field {fname!r} -> {vkey!r}")
                 cmap[vkey] = cmap.get(vkey, 0.0) + coef
+                exact_cmap[vkey] = exact_cmap.get(vkey, Fraction(0)) + rational(coef)
             joint_constraints.append((cmap, lc.sense, lc.rhs))
+            if lc.sense == "==":
+                exact_eq_rows.append((exact_cmap, rational(lc.rhs)))
 
     _add_constraints(lambda fn: f"d:{fn}", donor.linear_constraints)
     _add_constraints(
@@ -386,6 +474,27 @@ def check_joint_feasibility(
             ub.append(row)
             rhs_ub.append(sign * rhs)
 
+    def _accept_candidate(x_vec: Sequence[float]) -> Optional[FeasibilityResult]:
+        raw = {k: rational(v) for k, v in zip(var_names, x_vec)}
+        limited = {k: v.limit_denominator(10**9) for k, v in raw.items()}
+        scaled = {k: _scaled_limit_denominator(v) for k, v in raw.items()}
+        candidates: List[Dict[str, Fraction]] = [raw, limited, scaled]
+        if exact_eq_rows:
+            for base in (scaled, limited, raw):
+                refined = _refine_equalities_exact(var_names, exact_eq_rows, base)
+                if refined is not None:
+                    candidates.append(refined)
+        for vals in candidates:
+            d = {f.name: vals["d:" + f.name] for f in donor.fields}
+            r = {f.name: d[bind_r_to_d[f.name]] if f.name in bind_r_to_d
+                 else vals["r:" + f.name] for f in recipient.fields}
+            if point_in_domain(donor, d) and point_in_domain(recipient, r):
+                return FeasibilityResult(
+                    True, "feasible", {k: float(v) for k, v in vals.items()}, True, omitted_nl,
+                    {k: str(v) for k, v in vals.items()},
+                )
+        return None
+
     # Preserve deterministic LP witnesses when integral already. Re-solve
     # as a mixed integer model only if the relaxation needs it.
     for mixed in ([False, True] if discrete else [False]):
@@ -397,16 +506,56 @@ def check_joint_feasibility(
         if not res.success or res.x is None:
             reason = "joint_linear_infeasible" if res.status == 2 else "solver_inconclusive"
             return FeasibilityResult(False, reason, None, False, omitted_nl)
-        raw = {k: rational(v) for k, v in zip(var_names, res.x)}
-        # Approximate only the solver proposal. A reconstructed 1/3, for
-        # example, must still satisfy every original decimal constraint.
-        for vals in (raw, {k: v.limit_denominator(10**9) for k, v in raw.items()}):
-            d = {f.name: vals["d:" + f.name] for f in donor.fields}
-            r = {f.name: d[bind_r_to_d[f.name]] if f.name in bind_r_to_d
-                 else vals["r:" + f.name] for f in recipient.fields}
-            if point_in_domain(donor, d) and point_in_domain(recipient, r):
-                return FeasibilityResult(
-                    True, "feasible", {k: float(v) for k, v in vals.items()}, True, omitted_nl,
-                    {k: str(v) for k, v in vals.items()},
+        verified = _accept_candidate(res.x)
+        if verified is not None:
+            return verified
+
+    # Retry open intervals with scale-adaptive tightened interior bounds when
+    # HiGHS tolerances place the initial point on an open endpoint (narrow or
+    # large-magnitude intervals).
+    if has_open:
+        n_vars = len(var_names)
+        base_ub = [row[:n_vars] for row in ub[sum(
+            int(lo is not None and slo) + int(hi is not None and shi)
+            for lo, hi, slo, shi in var_bounds
+        ):]]
+        base_rhs_ub = rhs_ub[sum(
+            int(lo is not None and slo) + int(hi is not None and shi)
+            for lo, hi, slo, shi in var_bounds
+        ):]
+        base_eq = [row[:n_vars] for row in eq]
+        base_int = [int(k in discrete) for k in var_names]
+        for frac in (0.25, 0.0625, 1e-3, 1e-6):
+            tight_bounds: List[Tuple[Optional[float], Optional[float]]] = []
+            valid_bounds = True
+            for lo, hi, slo, shi in var_bounds:
+                nlo, nhi = lo, hi
+                if slo and lo is not None:
+                    delta = ((hi - lo) * frac) if hi is not None else max(abs(lo) * frac, strict_margin * frac)
+                    nlo = lo + delta
+                    if nlo <= lo:
+                        valid_bounds = False
+                        break
+                if shi and hi is not None:
+                    delta = ((hi - lo) * frac) if lo is not None else max(abs(hi) * frac, strict_margin * frac)
+                    nhi = hi - delta
+                    if nhi >= hi:
+                        valid_bounds = False
+                        break
+                if nlo is not None and nhi is not None and nlo > nhi:
+                    valid_bounds = False
+                    break
+                tight_bounds.append((nlo, nhi))
+            if not valid_bounds:
+                continue
+            for mixed in ([False, True] if discrete else [False]):
+                res = linprog(
+                    c=np.zeros(n_vars), A_ub=base_ub or None, b_ub=base_rhs_ub or None,
+                    A_eq=base_eq or None, b_eq=rhs_eq or None, bounds=tight_bounds,
+                    integrality=base_int if mixed else None, method="highs",
                 )
+                if res.success and res.x is not None:
+                    verified = _accept_candidate(res.x)
+                    if verified is not None:
+                        return verified
     return FeasibilityResult(False, "rational_witness_verification_failed", None, False, omitted_nl)

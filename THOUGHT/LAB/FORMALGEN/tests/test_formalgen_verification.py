@@ -468,3 +468,206 @@ def test_changed_check_uses_indexed_nested_files(monkeypatch):
     code, payload = cli.run_check([], changed=True, skip_corpus=True)
     assert code == 1 and payload["staged_evidence_paths"] == [rel]
     assert "payload digest" in payload["failures"][0]
+
+
+# --------------------------------------------------------------------------- #
+# December 14 review regressions: Lean bypasses, pinning, fail-closed, LP,
+# crossover retention, nested receipts, and --changed coverage.
+# --------------------------------------------------------------------------- #
+@LIVE_LEAN
+def test_stop_tactic_and_raw_string_bypasses_are_rejected():
+    from formalgen.lean_certifier import (
+        audit_lean_certificate,
+        certify_lean_source,
+        generate_mechanism_lean,
+    )
+
+    header = "set_option autoImplicit false\n"
+    stop_res = certify_lean_source(header + "theorem bogus : (1:Nat) = 2 := by\n  stop\n  rfl\n")
+    assert not stop_res.passed and stop_res.status == "failed"
+    assert any("LEAN_KERNEL_OUTPUT" in e or "LEAN_AXIOM_ERROR" in e for e in stop_res.audit_errors)
+
+    def_stop = certify_lean_source(header + "def bad : Nat := by\n  stop\n")
+    assert not def_stop.passed and def_stop.status == "failed"
+
+    raw_sorry = header + 'def s : String := r#"a"b"#\ntheorem bogus : (1:Nat) = 2 := by sorry -- "\n'
+    assert any("sorry" in e for e in audit_lean_certificate(raw_sorry))
+    raw_res = certify_lean_source(raw_sorry)
+    assert not raw_res.passed and raw_res.status == "failed"
+
+    raw_axiom = header + 'def s : String := r##"a"#b"##\naxiom cheat : False\n'
+    assert any("axiom" in e for e in audit_lean_certificate(raw_axiom))
+
+    # Repairing a proof slot with `stop` preserves the lock hash but must still fail closed.
+    orig, _ = generate_mechanism_lean(cli.get_mechanism_by_id("cat_cas_xor_tape"))
+    repaired_stop = orig.replace("  exact f.domain_ok x hx", "  stop", 1)
+    rep_res = certify_lean_source(repaired_stop, original_locked_source=orig)
+    assert not rep_res.passed and rep_res.status == "failed"
+
+
+def test_fake_lean_binary_rejected_and_toolchain_sort_is_numeric(monkeypatch, tmp_path):
+    from formalgen.lean_certifier import _toolchain_sort_key, certify_lean_source, generate_mechanism_lean
+
+    monkeypatch.delenv("THOUGHT_LEAN_BIN", raising=False)
+    monkeypatch.setenv("LEAN_BIN", "/bin/true")
+    assert find_lean_binary() is None
+
+    code, _ = generate_mechanism_lean(cli.get_mechanism_by_id("cat_cas_xor_tape"))
+    res = certify_lean_source(code)
+    assert not res.passed and res.status == "audited_no_lean_binary"
+    assert any("LEAN_UNAVAILABLE" in e for e in res.audit_errors)
+
+    wrong_ver = tmp_path / "fake_lean"
+    wrong_ver.write_text("#!/bin/sh\necho 'Lean (version 4.9.0, x86_64-unknown-linux-gnu, Release)'\n")
+    wrong_ver.chmod(0o755)
+    monkeypatch.setenv("LEAN_BIN", str(wrong_ver))
+    assert find_lean_binary() is None
+
+    assert _toolchain_sort_key(Path("leanprover--lean4---v4.35.0")) > _toolchain_sort_key(
+        Path("leanprover--lean4---v4.9.0")
+    )
+
+
+def test_check_and_registration_fail_closed_without_lean(monkeypatch, tmp_path):
+    monkeypatch.setattr("formalgen.lean_certifier.find_lean_binary", lambda: None)
+    monkeypatch.setattr(cli, "find_lean_binary", lambda: None)
+    m = model("no_lean_rec")
+    rec = FormalGenPipeline().register_mechanism(m)
+    assert not rec.accepted
+    assert rec.lean_certification["status"] == "audited_no_lean_binary"
+
+    path = tmp_path / "no_lean_rec.mechanism.json"
+    path.write_text(mechanism_to_json(m))
+    code, payload = cli.run_check([str(path)], changed=False, skip_corpus=True)
+    assert code == 1 and not payload["passed"]
+    assert payload["checked_files"][0]["accepted"] is False
+    assert payload["checked_files"][0]["lean_status"] == "audited_no_lean_binary"
+
+
+def test_feasibility_handles_narrow_and_large_open_intervals_and_small_rationals():
+    narrow = check_joint_feasibility(
+        ObjectSpec("a", (FieldSpec("x", "x", DimensionVec(), "scalar", 0.0, None, strict_lower=True),)),
+        ObjectSpec("b", (FieldSpec("x", "x", DimensionVec(), "scalar", None, 1e-8, strict_upper=True),)),
+        (("x", "x"),),
+    )
+    assert narrow.feasible and narrow.exact_rational_verified
+    x_narrow = Fraction(narrow.exact_witness["d:x"])
+    assert 0 < x_narrow < Fraction("1e-8")
+
+    large = check_joint_feasibility(
+        ObjectSpec("a", (FieldSpec("x", "x", DimensionVec(), "scalar", 1e11, None, strict_lower=True),)),
+        ObjectSpec("b", (FieldSpec("x", "x", DimensionVec(), "scalar", None, 2e11),)),
+        (("x", "x"),),
+    )
+    assert large.feasible and large.exact_rational_verified
+    x_large = Fraction(large.exact_witness["d:x"])
+    assert Fraction("1e11") < x_large <= Fraction("2e11")
+
+    small_eq = solve(field(lo=0.0, hi=1.0), field(lo=0.0, hi=1.0), 1e-10, coefficient=3.0, sense="==")
+    assert small_eq.feasible and small_eq.exact_rational_verified
+    assert small_eq.exact_witness == {"d:x": "1/30000000000"}
+
+    huge_den = solve(field(lo=0.0, hi=1.0), field(lo=0.0, hi=1.0), 1.0, coefficient=float(3**25), sense="==")
+    assert huge_den.feasible and huge_den.exact_rational_verified
+    assert Fraction(huge_den.exact_witness["d:x"]) == Fraction(1, 3**25)
+
+
+def test_optional_recipient_field_does_not_kill_edge_or_report_unfilled():
+    donor = ObjectSpec("d", (field("x", "req", lo=0.0, hi=1.0), field("y", "opt", lo=0.0, hi=0.0)))
+    recip = ObjectSpec("r", (
+        field("x", "req", lo=0.0, hi=1.0),
+        FieldSpec("y", "opt", DimensionVec(), "scalar", 5.0, 5.0, required=False),
+    ))
+    match = match_object_interfaces(donor, recip)
+    assert match.all_required_filled and match.unfilled_required == ()
+    assert match.matched_bindings == (("x", "x"),)
+    assert check_joint_feasibility(donor, recip, match.matched_bindings).feasible
+
+    two_donors = ObjectSpec("d2", (field("a", "opt", lo=0.0, hi=0.0), field("b", "opt", lo=0.0, hi=0.0)))
+    opt_only = ObjectSpec("r2", (FieldSpec("y", "opt", DimensionVec(), "scalar", 5.0, 5.0, required=False),))
+    match2 = match_object_interfaces(two_donors, opt_only)
+    assert match2.unfilled_required == ()
+    assert not match2.all_required_filled
+
+
+def test_crossover_preserves_previously_retained_morphism_across_renaming():
+    from formalgen import mutate_addition, mutate_crossover
+
+    g = model("G")
+    d = mutate_addition(
+        g, "D",
+        added_morphism=MorphismSpec("extra", "dst", "out2", "out.x = in.x", "derived", "p_extra"),
+        extra_objects=(obj("out2", "extra_val"),),
+    )
+    r = model("R")
+    x = mutate_crossover(
+        r, d, "X", ("step",),
+        entry_map=MorphismSpec("xe", "dst", "src", "out.x = in.x", "derived", "p_xe"),
+        exit_map=MorphismSpec("xx", "dst", "dst", "out.x = in.x", "derived", "p_xx"),
+    )
+    parents = {"G": g, "D": d, "R": r}
+    assert fault_check_mutation(x, parents) == []
+    # Mutating the renamed retained law must still trigger P4.
+    tampered = replace(
+        x,
+        morphisms=tuple(
+            replace(m, law_expr="out.x = 1") if m.morphism_id == "D__step" else m
+            for m in x.morphisms
+        ),
+    )
+    assert any("P4:" in issue for issue in fault_check_mutation(tampered, parents))
+
+
+@LIVE_LEAN
+def test_nested_receipt_and_int_key_payload_seal_and_verify(tmp_path):
+    from formalgen import NumericalTestSpec, certify_mechanism_with_evidence
+    from formalgen.diagnostics import audit_evidence_paths
+    from formalgen.pipeline import _load_receipt_module
+
+    mech = model("nested_rec", expr="out.x = in.x")
+    mpath = tmp_path / "nested_rec.mechanism.json"
+    mpath.write_text(mechanism_to_json(mech))
+
+    rec_mod = _load_receipt_module()
+    h = rec_mod.sha256_bytes(b"tape-state")
+    tape_receipt = rec_mod.build_receipt("tape", "xor_roundtrip", h, h)
+    payload = {"tape_receipt": tape_receipt, "buckets": {2: 1, 10: 1}}
+    sealed = certify_mechanism_with_evidence(
+        mpath, payload, numerical_tests=(NumericalTestSpec("t1", "ok", lambda: 1, 1, rel_tol=0),),
+    )
+    ev_path = tmp_path / "evidence_nested.json"
+    ev_path.write_text(json.dumps(sealed))
+    assert audit_evidence_file(ev_path) == []
+
+    # Corrupting the embedded receipt must still fail closed.
+    bad_nested = json.loads(ev_path.read_text())
+    bad_nested["tape_receipt"]["receipt_hash"] = "0" * 64
+    bad_nested_path = tmp_path / "evidence_bad_nested.json"
+    bad_nested_path.write_text(json.dumps(bad_nested))
+    assert any("FG-REC-001" in e for e in audit_evidence_file(bad_nested_path))
+
+    # Corrupting the sealed payload must roll back valid_receipts accounting completely.
+    bad_payload = json.loads(ev_path.read_text())
+    bad_payload["buckets"]["2"] = 99
+    bad_payload_path = tmp_path / "evidence_bad_payload.json"
+    bad_payload_path.write_text(json.dumps(bad_payload))
+    summary = audit_evidence_paths([bad_payload_path])
+    assert summary["valid_receipts"] == 0 and summary["invalid_receipts"]
+
+
+def test_is_science_path_covers_receipt_libs_and_compass_pins():
+    assert cli.is_science_path("THOUGHT/LAB/_lib/receipt.py")
+    assert cli.is_science_path("THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py")
+    assert cli.is_science_path("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/active_inquiry/Inquiry.lean")
+    assert not cli.is_science_path("THOUGHT/LAB/CAT_CAS/README.md")
+
+
+def test_enumeration_does_not_mark_truncated_when_extra_candidate_is_rejected():
+    # a -> b is feasible (out.x = 0 into x in [0,1]); a -> c is rejected at assembly (out.x = 0 into x in [0.5, 1]).
+    a = model("a", expr="out.x = 0")
+    b = model("b", src=obj("src", lo=0.0), dst=obj("dst", "other_b"))
+    c = model("c", src=obj("src", lo=0.5), dst=obj("dst", "other_c"))
+    res = CompositionalGraph([a, b, c]).enumerate_certified_chains(max_length=2, max_chains=1)
+    assert res["screened_chain_count"] == 1
+    assert res["rejected_chain_count"] == 1
+    assert res["truncated"] is False

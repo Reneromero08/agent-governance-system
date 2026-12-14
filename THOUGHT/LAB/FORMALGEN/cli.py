@@ -84,7 +84,30 @@ SCIENCE_PREFIXES: Tuple[str, ...] = (
     "THOUGHT/LAB/FORMALGEN/",
     "THOUGHT/LAB/FORMULA/active/v2_3/",
 )
+SCIENCE_EXACT_FILES: Tuple[str, ...] = (
+    "THOUGHT/LAB/_lib/receipt.py",
+    "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py",
+)
 MECHANISM_SUFFIX = ".mechanism.json"
+
+
+@cache
+def _pinned_compass_paths() -> frozenset[str]:
+    pins_path = FORMALGEN_DIR / "formalgen" / "compass_pins.json"
+    if not pins_path.is_file():
+        return frozenset()
+    data = json.loads(pins_path.read_text(encoding="utf-8"))
+    base = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
+    paths = set()
+    for rel_lean, group in data.items():
+        lean_rel = rel_lean.replace("\\", "/")
+        paths.add(base + lean_rel)
+        parent = Path(lean_rel).parent.as_posix()
+        for pin in group.get("models", {}).values():
+            ev = pin.get("evidence")
+            if ev:
+                paths.add(f"{base}{parent}/{ev}" if parent != "." else base + ev)
+    return frozenset(paths)
 
 GRAPH_MAX_LENGTH = 3
 GRAPH_MAX_CHAINS = 500
@@ -101,6 +124,7 @@ def repo_root() -> Path:
             ["git", "-C", str(LAB_ROOT), "rev-parse", "--show-toplevel"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=30,
         )
     except (OSError, subprocess.SubprocessError):
@@ -116,6 +140,7 @@ def staged_paths(root: Path) -> List[str]:
         ["git", "-C", str(root), "diff", "--cached", "--name-only", "--no-renames", "-z"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=60,
     )
     if proc.returncode != 0:
@@ -130,6 +155,8 @@ def is_science_path(rel_path: str) -> bool:
     posix = rel_path.replace("\\", "/")
     if posix.endswith(MECHANISM_SUFFIX):
         return True
+    if posix in SCIENCE_EXACT_FILES or posix in _pinned_compass_paths():
+        return True
     return any(posix == prefix.rstrip("/") or posix.startswith(prefix) for prefix in SCIENCE_PREFIXES)
 
 
@@ -138,7 +165,7 @@ def _index_snapshot(root: Path):
     proc = subprocess.run(
         ["git", "-C", str(root), "ls-files", "--stage", "-z", "--",
          ":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"],
-        capture_output=True, text=True, timeout=60, check=True,
+        capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
     )
     blobs = {}
     for row in proc.stdout.split("\0"):
@@ -156,7 +183,7 @@ def _index_snapshot(root: Path):
             raise FileNotFoundError(f"Not in index: {path}")
         return subprocess.run(
             ["git", "-C", str(root), "cat-file", "blob", blobs[path]],
-            capture_output=True, text=True, timeout=60, check=True,
+            capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
         ).stdout
 
     return blobs, read
@@ -735,6 +762,7 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
             row["record_sha256"] = seen[mech.mechanism_id]
             if seen[mech.mechanism_id] == mech.sha256():
                 row.update({"accepted": True, "deduplicated": True})
+                discovered_by_dir.setdefault(path.parent, []).append(mech)
             else:
                 row.update(
                     {

@@ -668,19 +668,21 @@ def test_generated_lean_is_lean_4_35_shaped_and_certifies(mech) -> None:
     assert begin and begin == end, "every proof slot must be opened and closed with the same id"
 
     result = certify_lean_source(code)
-    assert result.passed is True, result.audit_errors
-    assert result.audit_errors == ()
     assert result.status in ("lean_kernel_verified", "audited_no_lean_binary")
     assert len(result.certificate_sha256) == 64
 
     from formalgen.lean_certifier import find_lean_binary
 
     if find_lean_binary() is None:
-        # Honest status: static audit passed, no kernel execution available.
+        # Fail closed: static audit passed, but no live kernel execution is available.
+        assert result.passed is False
         assert result.status == "audited_no_lean_binary"
         assert result.lean_binary_available is False
+        assert any("LEAN_UNAVAILABLE" in err for err in result.audit_errors)
         assert "PATH" in result.compiler_output
     else:
+        assert result.passed is True, result.audit_errors
+        assert result.audit_errors == ()
         assert result.status == "lean_kernel_verified"
         assert result.lean_binary_available is True
 
