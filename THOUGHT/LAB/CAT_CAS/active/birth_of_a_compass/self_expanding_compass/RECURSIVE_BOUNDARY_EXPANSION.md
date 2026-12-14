@@ -1194,6 +1194,25 @@ in 510 cases. Keep both tests outside development. Try to infer
 what the observations already certify using only the inherited
 model, then address the separate problem of unreliable evidence.
 
+## Using a learned sensor model to learn when to answer
+
+[Reader 21](learning_what_to_remember/CLOSURE.md) asked its model
+from 20 to simulate four-name problems. The comparison from 19
+found four refusals with only one explanation. On three-name
+virtual words, the learner selected a set representation and
+found that removing one possible name at a time suffices to test
+uniqueness. It installed the procedure in eight learned bytes.
+The lab supplied the grammar and the objective. Lean verified
+the local inference for families defined by an upper set and hit
+requirements. The exact hand solver tied.
+
+No new sensor readings. All 90 additional answers on 16,116
+noiseless cases were correct triples. No gain on the independent
+raw panels. Under the same first-bit corruption as before, 274
+wrong answers replaced 92. A conservative single-error analysis
+left all 510 open. Focus next on the information needed to recover
+from a faulty reply, retaining every incompatible hypothesis.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
