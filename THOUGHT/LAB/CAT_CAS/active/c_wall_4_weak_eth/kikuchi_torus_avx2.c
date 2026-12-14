@@ -828,6 +828,7 @@ static void torus_and_probsat_refine(
     }
 
     double *h3 = (double *)malloc((size_t)n * sizeof(double));
+    double *m_view = (double *)malloc((size_t)n * sizeof(double));
     int *hard = (int *)malloc((size_t)n * sizeof(int));
 
     /* Load initial continuous phase directly into borrowed dirty buffer (mod 2^32) */
@@ -849,22 +850,23 @@ static void torus_and_probsat_refine(
 
     if (best_u > 0 && torus_steps > 0) {
         for (int step = 0; step < torus_steps; ++step) {
+            /* Synchronous readout of current phase state from borrowed dirty buffer */
+            for (int i = 0; i < n; ++i) m_view[i] = cat_tape_read_mag(ct, i);
             memset(h3, 0, (size_t)n * sizeof(double));
             for (int ci = 0; ci < m; ++ci) {
                 int v0 = cl[ci].v[0], v1 = cl[ci].v[1], v2 = cl[ci].v[2];
                 double bc = cl[ci].bc;
-                double m0 = cat_tape_read_mag(ct, v0);
-                double m1 = cat_tape_read_mag(ct, v1);
-                double m2 = cat_tape_read_mag(ct, v2);
+                double m0 = m_view[v0];
+                double m1 = m_view[v1];
+                double m2 = m_view[v2];
                 h3[v0] += bc * m1 * m2;
                 h3[v1] += bc * m0 * m2;
                 h3[v2] += bc * m0 * m1;
             }
             double beta = 0.8 + 0.08 * (double)step;
             for (int i = 0; i < n; ++i) {
-                double old_m = cat_tape_read_mag(ct, i);
                 double nm = tanh(beta * h3[i] * inv_sqrt_deg[i]);
-                double upd = 0.35 * old_m + 0.65 * nm;
+                double upd = 0.35 * m_view[i] + 0.65 * nm;
                 cat_tape_write_mag(ct, i, upd);
                 hard[i] = cat_tape_read_spin(ct, i);
             }
@@ -887,7 +889,7 @@ static void torus_and_probsat_refine(
 
     *out_after_torus_u = best_u;
     *out_torus_ms = now_ms() - t0;
-    free(inv_sqrt_deg); free(h3); free(hard);
+    free(inv_sqrt_deg); free(h3); free(m_view); free(hard);
 
     double t1 = now_ms();
     if (best_u > 0 && max_flips > 0 && !corrupt_tape) {

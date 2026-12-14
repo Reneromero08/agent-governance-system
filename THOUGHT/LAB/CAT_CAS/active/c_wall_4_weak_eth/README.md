@@ -83,6 +83,17 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
     `torus=0`; under tight `flips=200` at `n = 1500`, `torus=40` solves `3/3` (`4,560 ms`) vs
     `1/3` (`6,696 ms`) for `torus=0`.
 
+- `race_full_sota_panel.py` + `sparse_wall_k3_rbp_strike.py` -- Full 6-solver single-threaded
+  external SOTA panel (`Kissat 4.0.4`, `CaDiCaL 3.1.0`, `CryptoMiniSat 5.18.1`, `YalSAT 1.0.1`,
+  `ProbSAT SC13.2`, and `kikuchi_torus_avx2` with load-bearing `Z / 2^32 Z` tape) plus sparse-wall
+  (`m = 4.26 * n`), `K_2 + rBP`, and exact Level-3 `K_3` vs `K_2` verification:
+  - **Full 6-Solver Panel (`22` independent `p_0 = 0.240, m = 0.26 * n^{1.5}` instances, `n = 300..2000`, `10 s` cap; `15 s` at `n = 2000`):**
+    Ours **`22/22` (`100%`, `69 ms` at `n=300`, `294 ms` at `n=600`, `825 ms` at `n=1000`, `3,584 ms` at `n=1500`, `10,315 ms` at `n=2000`, `ov = 0.988..1.000`)** vs `CryptoMiniSat 5.18.1` `11/22` (`0/7` at `n >= 1000`), `Kissat 4.0.4` `10/22` (`0/7` at `n >= 1000`), `CaDiCaL 3.1.0` `8/22` (`0/10` at `n >= 800`), `YalSAT 1.0.1` `0/22`, and `ProbSAT SC13.2` `0/22`.
+  - **Sparse Linear-Density Frontier (`m = 4.26 * n, p_0 = 0.240, n = 300..800`):**
+    Ours solves `3/3` through `n = 500` (`76 ms`, `129 ms`, `385 ms`, `ov = 0.93..0.998`), `1/3` at `n = 600` (where all 5 external SOTA solvers hit `0/3`), and hits the exact `m = Omega(n^{3/2})` `K_2` degree wall at `n = 800` (`0/3`, `ov = 0.022`; `K_2`-seeded non-backtracking 3-SAT `rBP` cannot rescue a `0.02`-overlap seed). At `n = 400..500`, `YalSAT`/`ProbSAT` find non-planted solutions fast (`8..62 ms`) before also collapsing at `n = 600`.
+  - **Deeper Noise (`p_0 = 0.200`):** At `c = 0.26`, CDCL leads at `n = 400` (`3/3` vs `1/3`) and all stall to `1/3` at `n = 500`. At `c = 0.45`, ours hits `3/3` (`ov = 1.000`) and at `n = 800` (`536 ms`) already beats `CaDiCaL` (`659 ms`), `CryptoMiniSat 5` (`765 ms`), `YalSAT` (`0/3`), and `ProbSAT` (`0/3`), trailing only `Kissat` (`359 ms`).
+  - **Exact Level-3 `K_3` vs `K_2` on `n = 36, p_0 = 0.200`:** At sparse `m = 75` (`alpha = 2.08`), `K_2` (`630` rows) is blind (`ov = 0.0556`) while `K_3` (`7,140` rows) recovers `ov = 0.8889` (`1.0000` at `m = 100` vs `K_2`'s `0.7778`), measuring the exact `2.74x` (`std = 0.00`) 2-step degree boost at `11.33x` space (`deg(K_ell) = Theta(ell^3 m^2 / n^3)` -> `ell = Omega(n^{1/3})` required for constant `alpha`).
+
 ## Verification Commands
 
 ```bash
@@ -93,4 +104,6 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/kikuchi_torus_vs_z3_benchmark.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/race_avx2_vs_kissat.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/verify_holo_and_ablations.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/race_full_sota_panel.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/sparse_wall_k3_rbp_strike.py
 ```
