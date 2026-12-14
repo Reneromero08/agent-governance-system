@@ -7,7 +7,8 @@ Pick one query below. Start with three hits and check the source before editing.
 | Task | First query |
 |---|---|
 | Reuse [rank, spectrum or bootstrap code](../_lib/README.md) | `ags-graph research "shared math" --kind reuse` |
-| Navigate experiments, results and replays | `ags-graph map one_digit --band 222` or `ags-graph map _refactor` |
+| Navigate experiments and results | `ags-graph map one_digit --band 222` or `ags-graph map _research` |
+| Find tools or check replay inputs | `ags-graph map _tools` or `ags-graph replay` |
 | Trace shared implementations | `ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse` |
 | Find a project, question or moved file | `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py` |
 | Check results and limitations | `ags-graph research Q34` |

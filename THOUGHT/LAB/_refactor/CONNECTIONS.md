@@ -114,7 +114,7 @@ inspect the paths before any consolidation. A match never authorizes removal.
 
 ## Tracing implementations
 
-Run `ags-graph map _refactor --limit 9` for the research reports and their
+Run `ags-graph map _research --limit 9` for the research reports and their
 drivers. Discovery includes the explicit study list in [connections.py](connections.py).
 Maintenance programs, generated data and test fixtures in this folder stay out.
 

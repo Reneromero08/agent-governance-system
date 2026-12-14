@@ -14,6 +14,51 @@ BAND = re.compile(r"(BAND|REPLAY|TRANSFER)(\d+)\.md$")
 ENTRY = ("README.md", "PROTOCOL.md", "HYPOTHESIS.md", "VERDICT.md", "RESULTS.md",
          "REPLAY.md", "HANDOFF.md", "INDEX.md", "LAB_INDEX.md", "LAB_MAP.md", "PROJECT_CARD.json")
 FIELDS = {"CORE_TARGET": "question", "REPRO": "replay", "BRANCH_STATUS": "status"}
+LEGACY = graph.LAB / "_refactor"
+RESEARCH = graph.LAB / "_research"
+TOOLS = graph.LAB / "_tools"
+
+# Navigation ownership only. Evidence and tests must never become discovery seeds.
+SUPPORT = {
+    "COMPASS_COMPRESSION": ("compass_compression.json",),
+    "DECISION_MEMORY": ("memory_reference.json",),
+    "DECISION_PROBE": ("decision_probe.json",),
+    "FRONTIER_CONNECTIONS": ("draw_ten_flips.txt", "height_six_witnesses.txt"),
+    "HANDOFF": ("handoff.json",),
+    "OBSERVABILITY": ("observability.json",),
+    "PACKING_TRANSFER": ("packing_transfer.json",),
+    "SPARSE_TRANSFER": ("sparse_transfer.json",),
+}
+TOOL_GROUPS = {
+    "graph": """GRAPH.md GRAPH_USAGE.md GRAPH_OPERATIONS.md GRAPH_BENCHMARKS.md
+        ags-knowledge-graph ags_graph.py experiment_map.py graph_search.py live_graph.py
+        install_graph.py benchmark_graph.py repo_graph.py research.py connections.py
+        research_memory.json reviewed_connections.json impact.py board.py audio_refs.py""",
+    "replay": """REPLAY_GUIDE.md COMPASS_REPLAYS.md replay_manifests replay_audit.py
+        replay_doctor.py holo_replay.py compass_freeze.py paired_replay.py canon_handoff.py""",
+    "maintenance": """CORTEX_AUDIT.md PROMPT_PHASE2_CODE_AUDIT.md ABSORPTION_LEDGER.json
+        DUPLICATE_LEDGER.json PINNED_CONTRACT_REFS.json path_aliases.json root_check.py
+        check_pinned_contracts.py apply_flash_thought_outputs.py audit_thought_deterministic.py
+        build_phase2_code_pack.py run_flash_swarm_thought.py test_embedding_contract.py
+        test_native_eigen_contract.py test_path_aliases.py""",
+    "vault": "shizzle_source.py vault_backup.py vault_graph.py vault_results.py vault_source.py",
+    "retired": "execute_batch_0a.py execute_batch_0b.py consolidate_duplicates.py",
+}
+
+
+def legacy_routes():
+    """Keep unsupported drafts visible in the physical map without guessing their role."""
+    routes = {"CONNECTIONS.md": (RESEARCH, "connections"),
+              "connection_checks.py": (RESEARCH, "connections")}
+    for title, drivers in graph.connections.STUDIES.items():
+        for name in (title + ".md", *drivers, *SUPPORT.get(title, ()), f"test_{title.lower()}.py"):
+            routes[name] = (RESEARCH, title)
+    for group, names in TOOL_GROUPS.items():
+        for name in names.split():
+            routes[name] = (TOOLS, group)
+            if name.endswith(".py") and not name.startswith("test_"):
+                routes["test_" + name] = (TOOLS, group)
+    return routes
 
 
 def resolve(db, term):
@@ -54,11 +99,6 @@ def partition(root, files):
     """Group a folder one level at a time. Require local band documents first."""
     groups = defaultdict(list)
     local = [p for p in files if p.parent == root]
-    studies = {}
-    if root == graph.LAB / "_refactor":
-        for title, drivers in graph.connections.STUDIES.items():
-            for name in (title + ".md", *drivers):
-                studies[name] = title
     bands = {m[2] for p in local if (m := BAND.fullmatch(p.name))}
     if bands:
         # The first run sometimes predates the BAND convention.
@@ -67,8 +107,6 @@ def partition(root, files):
         relative = p.relative_to(root)
         if len(relative.parts) > 1:
             key = relative.parts[0] + "/"
-        elif p.name in studies:
-            key = studies[p.name]
         elif bands:
             numbers = bands.intersection(re.findall(r"\d+", p.stem))
             key = numbers.pop() if len(numbers) == 1 else "shared"
@@ -84,10 +122,10 @@ def anchors(root, key, group):
     else:
         names = ENTRY
     folder = root / key if key.endswith("/") else root
-    if folder == graph.LAB / "_refactor" and key in graph.connections.STUDIES:
+    if folder == LEGACY and key in graph.connections.STUDIES:
         names = (key + ".md",)
-    elif folder == graph.LAB / "_refactor":
-        names = ("CONNECTIONS.md", "GRAPH.md", "REPLAY_GUIDE.md")
+    elif folder == LEGACY:
+        names = ("CONNECTIONS.md", "GRAPH.md", "REPLAY_GUIDE.md", "CORTEX_AUDIT.md")
     members = set(group)
     return [folder / name for name in names if folder / name in members]
 
@@ -146,15 +184,31 @@ def early_guides(root, members, files):
                 yield path
 
 
+def indexed(db, root, only=None):
+    prefix = str(root) + "/"
+    return {Path(p): (sha, bool(tracked)) for p, sha, tracked in db.execute(
+        "SELECT path,sha,tracked FROM files WHERE path>=? AND path<? ORDER BY path",
+        (prefix, str(root) + "0")) if only is None or p == str(only)}
+
+
 def build(db, term, valid, band=None, detail=False, limit=3):
     path = resolve(db, term)
     single = db.execute("SELECT 1 FROM files WHERE path=?", (str(path),)).fetchone()
     root = path.parent if single else path
-    prefix = str(root) + "/"
-    files = {Path(p): (sha, bool(tracked)) for p, sha, tracked in db.execute(
-        "SELECT path,sha,tracked FROM files WHERE path>=? AND path<? ORDER BY path",
-        (prefix, str(root) + "0")) if not single or p == str(path)}
-    groups = partition(root, files)
+    files = indexed(db, root, path if single else None)
+    groups = partition(root, files) if root != LEGACY else defaultdict(list)
+    base = root
+    if root == LEGACY or (not single and root in (RESEARCH, TOOLS)):
+        routes = legacy_routes()
+        if root != LEGACY:
+            base = graph.LAB  # Both real and legacy paths are Lab-relative in a combined view.
+        legacy = files if root == LEGACY else indexed(db, LEGACY)
+        for p, meta in legacy.items():
+            owner, key = routes.get(p.relative_to(LEGACY).parts[0], (None, "unassigned"))
+            if root == LEGACY or root == owner:
+                if root != LEGACY:
+                    files[p] = meta
+                groups[key].append(p)
     if band is not None:
         if single or (band != "shared" and not band.isdecimal()) or band not in groups:
             raise ValueError("Choose a numbered band or shared from the folder map")
@@ -164,6 +218,8 @@ def build(db, term, valid, band=None, detail=False, limit=3):
             return 0, -int(key), key
         if key in graph.connections.STUDIES:
             return 0, 0, key
+        if root == TOOLS and key in TOOL_GROUPS:
+            return 0, list(TOOL_GROUPS).index(key), key
         if key == "." and root != graph.LAB:
             return 1, 0, key
         if key.casefold() in ("archive/", "_archive/", "fixtures/"):
@@ -173,20 +229,25 @@ def build(db, term, valid, band=None, detail=False, limit=3):
     keys = sorted(groups, key=priority)
     report = dict(scope=str(root.relative_to(graph.LAB)), groups=len(keys),
                   files=sum(map(len, groups.values())), entries=[])
+    if base != root:
+        report["base"] = "."
     report["bands"] = [key for key in keys if key.isdecimal()]
     report["has_shared"] = "shared" in groups
     if detail:
         report["inventory"] = []
     for key in keys if detail else keys[:limit]:
         members = groups[key]
-        docs = [path] if single else anchors(root, key, members)
+        folder = LEGACY if members[0].is_relative_to(LEGACY) and root in (TOOLS, RESEARCH) else root
+        docs = [path] if single else anchors(folder, key, members)
         fallback = key.isdecimal() and not docs
         if fallback:
             docs = list(early_guides(root, members, files))
         entry = dict(group=key, files=len(members), drafts=sum(not files[p][1] for p in members),
                      roles=dict(Counter(role(p) for p in members)), guides={})
-        if key in graph.connections.STUDIES:
-            entry["drivers"] = [p.name for p in members if p.suffix != ".md" and valid(db, str(p))]
+        if folder == LEGACY and key in graph.connections.STUDIES:
+            drivers = graph.connections.STUDIES[key]
+            entry["drivers"] = [str(p.relative_to(base)) for p in members
+                                if p.name in drivers and valid(db, str(p))]
         for doc in docs:
             if doc.suffix == ".md":
                 info = header(doc, files[doc][0])
@@ -194,7 +255,7 @@ def build(db, term, valid, band=None, detail=False, limit=3):
                 if not valid(db, str(doc)):
                     raise ValueError(f"Changed since indexing: {doc}")
                 info = {}
-            entry["guides"][str(doc.relative_to(root))] = dict(info, draft=not files[doc][1])
+            entry["guides"][str(doc.relative_to(base))] = dict(info, draft=not files[doc][1])
         if single or band or (key == "." and root != graph.LAB):
             entry["links"] = list(references(db, docs, valid))
             if fallback:
@@ -202,7 +263,7 @@ def build(db, term, valid, band=None, detail=False, limit=3):
                 paths = {str(p.relative_to(graph.LAB)) for p in members}
                 entry["links"] = [r for r in entry["links"] if r["target"] in paths]
         if detail:
-            report["inventory"].extend(dict(path=str(p.relative_to(root)), group=key, role=role(p),
+            report["inventory"].extend(dict(path=str(p.relative_to(base)), group=key, role=role(p),
                                              sha256=files[p][0], tracked=files[p][1]) for p in members)
         report["entries"].append(entry)
     return report
@@ -215,6 +276,8 @@ def display(report):
     count = f"{total} file" + ("s" if total != 1 else "")
     more = f" | showing {len(report['entries'])} of {report['groups']} groups" if report["groups"] > 1 else ""
     yield heading + " | " + count + more
+    if scope == "_refactor" and report["groups"] > 1:
+        yield "By purpose | ags-graph map _research · ags-graph map _tools · ags-graph replay"
     if len(report["bands"]) > 1:
         yield "Choose --band | " + " ".join(report["bands"]) + (" shared" if report["has_shared"] else "")
     for entry in report["entries"]:
@@ -237,7 +300,7 @@ def display(report):
                     label = "REPRO" if field == "replay" else field
                     yield f"  {label} ({name}) | {guide[field]}"
                     break
-        guides = {str(Path(scope) / p) for p in entry["guides"]}
+        guides = {str(Path(report.get("base", scope)) / p) for p in entry["guides"]}
         related = defaultdict(list)
         for row in entry["links"]:
             incoming = row["target"] in guides

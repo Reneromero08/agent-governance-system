@@ -263,8 +263,10 @@ python3 -B ../other.py --check"""
         def row(digest):
             return f"100644 blob {digest}\t{replay.LAB / path}\0".encode()
 
-        with patch.object(replay.graph, "git", side_effect=[row(oid), row("0" * 40), b""]):
+        with patch.object(replay.graph, "git", side_effect=[row(oid), row("0" * 40), b""]) as git:
             replay.verify_revision(manifest)
+            self.assertEqual(git.call_args.args[-2:], ("--", str(replay.LAB / path)))
+            self.assertIn("--literal-pathspecs", git.call_args.args)
             for _ in range(2):
                 with self.assertRaisesRegex(ValueError, "Files differ"):
                     replay.verify_revision(manifest)

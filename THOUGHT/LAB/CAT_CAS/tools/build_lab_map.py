@@ -361,6 +361,7 @@ def render_thought_lab_index(tracks_n: int, neon_n: int, audit_n: int, *, inputs
         "",
         "## Shared Cross-Lab Infrastructure & History",
         "",
+        "- [Cross-project studies](_research/README.md) | [Graph and maintenance tools](_tools/README.md) | [Replay checks](_refactor/REPLAY_GUIDE.md)",
         "- [Shared code](_lib/) | [Schemas](_schemas/) | [Current Formula questions](FORMULA/active/v2_3/INDEX.md)",
         "- [Moved paths](_refactor/path_aliases.json) | [Consolidation](_refactor/ABSORPTION_LEDGER.json) | [Duplicates](_refactor/DUPLICATE_LEDGER.json) | [Pinned paths](_refactor/check_pinned_contracts.py) | [Archive](_archive/)",
         "",

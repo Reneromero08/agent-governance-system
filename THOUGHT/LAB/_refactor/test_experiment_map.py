@@ -105,3 +105,36 @@ class ExperimentMapTests(unittest.TestCase):
         self.assertEqual(entry["files"], 2)
         self.assertEqual(list(entry["guides"]), ["README.md"])
         self.assertEqual([Path(r["target"]).name for r in entry["links"]], ["score190.py"])
+
+    def test_logical_maps_preserve_pinned_paths_and_keep_drafts_unassigned(self):
+        self.folder = nav.LEGACY
+        for name in ("HANDOFF.md", "handoff_study.py", "test_handoff.py", "handoff.json",
+                     "GRAPH.md", "ags_graph.py", "replay_manifests/old.json"):
+            self.add(name)
+        self.add("unreviewed.py", tracked=False)
+        for folder in (nav.RESEARCH, nav.TOOLS):
+            self.folder = folder
+            self.add("README.md")
+            self.add("new/README.md")
+
+        def view(name):
+            return nav.build(self.db, name, lambda *_: True, detail=True)
+
+        studies = view("_research")
+        tools = view("_tools")
+        self.assertEqual(studies["base"], ".")
+        handoff = next(e for e in studies["entries"] if e["group"] == "HANDOFF")
+        self.assertEqual(handoff["drivers"], ["_refactor/handoff_study.py"])
+        self.assertEqual(handoff["files"], 4)
+        self.assertIn("_refactor/HANDOFF.md", "\n".join(nav.display(studies)))
+        paths = [m["path"] for v in (studies, tools) for m in v["inventory"]]
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertIn("_refactor/replay_manifests/old.json", paths)
+        self.assertIn("_research/new/README.md", paths)
+        self.assertNotIn("_refactor/unreviewed.py", paths)
+        physical = view("_refactor")
+        other = [m["path"] for m in physical["inventory"] if m["group"] == "unassigned"]
+        self.assertEqual(other, ["unreviewed.py"])
+        self.assertEqual(view(".")["files"], len(self.data))
+        self.assertEqual(view("_research/README.md")["files"], 1)
+        self.assertEqual(view("_tools/README.md")["files"], 1)

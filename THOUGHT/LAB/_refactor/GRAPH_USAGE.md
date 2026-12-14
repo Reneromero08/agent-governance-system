@@ -67,7 +67,9 @@ or numbered band. These read-only queries follow the current graph snapshot.
 
 ```sh
 ags-graph map
-ags-graph map _refactor --limit 9
+ags-graph map _research --limit 9
+ags-graph map _tools
+ags-graph replay
 ags-graph map FORMULA/active/v2_3/q07_multiscale
 ags-graph map one_digit
 ags-graph map one_digit --band 222
@@ -75,7 +77,13 @@ ags-graph map one_digit --band shared
 ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse
 ```
 
-Each folder map counts files once. A band number groups filenames in the
+The [research](../_research/README.md) and [tool](../_tools/README.md) views
+also include reviewed files under `_refactor`. Paths in these two inventories
+are Lab-relative (`base` is `.`). Use `map _refactor --json` for its physical
+inventory, including unassigned drafts. The Lab-wide map counts each file once.
+See the [replay guide](REPLAY_GUIDE.md) for the on-demand dependency check.
+
+A band number groups filenames in the
 same folder as a BAND, REPLAY or TRANSFER document. Shared files include
 unnumbered names and names with conflicting bands. A group alone establishes
 no dependency. The detail view reads the question, status and reproduction

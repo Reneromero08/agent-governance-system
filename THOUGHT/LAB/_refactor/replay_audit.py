@@ -358,11 +358,14 @@ def frozen_files(manifest):
     return {local(path): sha for section in graph.REPLAY_GROUPS for path, sha in manifest[section].items()}
 
 
-def revision_blobs(revision):
-    """Object IDs for regular Lab files only, without consulting the checkout."""
+def revision_blobs(revision, paths):
+    """Read just the requested regular Lab blobs without scanning each entire tree."""
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
         raise ValueError("Expected a full Git revision")
-    raw = graph.git("ls-tree", "-r", "-z", revision, "--", str(LAB))
+    if not paths or any(p.is_absolute() or ".." in p.parts or not p.parts for p in paths):
+        raise ValueError("Expected Lab-relative blob paths")
+    raw = graph.git("--literal-pathspecs", "ls-tree", "-r", "-z", revision, "--",
+                    *(str(LAB / p) for p in paths))
     blobs = {}
     for row in raw.split(b"\0"):
         if row:
@@ -414,7 +417,7 @@ def verify_history(case, manifest, cache):
     if required - pins.keys():
         raise ValueError("Missing registered pins: " + ", ".join(map(str, sorted(required - pins.keys()))))
 
-    blobs = revision_blobs(case.revision)
+    blobs = revision_blobs(case.revision, pins)
     cache.update(blob_hashes(sorted({blobs[p] for p in pins if p in blobs} - cache.keys())))
     failed = [str(p) for p, sha in pins.items() if p not in blobs or cache[blobs[p]] != sha]
     if failed:
@@ -425,7 +428,7 @@ def verify_history(case, manifest, cache):
 def verify_revision(manifest):
     """A proposed snapshot must match both the live files and original Git blobs."""
     files = frozen_files(manifest)
-    blobs = revision_blobs(manifest["revision"])
+    blobs = revision_blobs(manifest["revision"], files)
     failed = []
     for path, sha in files.items():
         data = (graph.ROOT / LAB / local(path)).read_bytes()

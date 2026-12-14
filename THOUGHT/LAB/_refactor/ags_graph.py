@@ -428,6 +428,19 @@ def research_hits(args, db, overlay):
 
 def query(args, db, stack):
     mode, term = args.command, args.term
+    if mode == "replay":
+        if __package__:
+            from . import replay_doctor
+        else:
+            import replay_doctor
+        indexed = replay_doctor.indexed_imports(db)
+        db.rollback()  # Release the read snapshot before an optional full source scan.
+        report = replay_doctor.build(indexed, term, args.full)
+        if args.json:
+            yield json.dumps(report, ensure_ascii=False)
+        else:
+            yield from replay_doctor.display(report, args.limit)
+        return
     if mode == "map":
         if __package__:
             from . import experiment_map
@@ -500,11 +513,12 @@ def query(args, db, stack):
 def main():
     parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
     parser.add_argument("command", nargs="?", default="status",
-                        choices=("status", "overview", "map", "find", "docs", "calls", "trace", "discover", "vault", "research"))
+                        choices=("status", "overview", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     parser.add_argument("--band", help="Focus a map on a numbered band or shared files")
-    parser.add_argument("--json", action="store_true", help="Include the full map inventory as JSON")
+    parser.add_argument("--json", action="store_true", help="Full map inventory or replay diagnostics as JSON")
+    parser.add_argument("--full", action="store_true", help="Rebuild live replay coverage in memory")
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--out", action="store_true")
     parser.add_argument("--include-ambiguous", action="store_true", help="Show uncertain trace and call matches")
@@ -516,8 +530,12 @@ def main():
     selection.add_argument("--no-vault", action="store_true", help="Limit discovery to AGS")
     parser.add_argument("--include-reviewed", action="store_true", help="Also show completed discovery pairs")
     args = parser.parse_args()
-    if (args.band is not None or args.json) and args.command != "map":
-        parser.error("--band and --json apply to map only")
+    if args.band is not None and args.command != "map":
+        parser.error("--band applies to map only")
+    if args.full and args.command != "replay":
+        parser.error("--full applies to replay only")
+    if args.json and args.command not in ("map", "replay"):
+        parser.error("--json applies to map and replay only")
     try:
         live.boundary()
         with ExitStack() as stack:

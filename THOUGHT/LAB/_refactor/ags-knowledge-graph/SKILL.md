@@ -8,7 +8,7 @@ Run `ags-graph status` and `ags-graph overview` for broad questions. Pick one fo
 - Before planning an experiment, use `ags-graph research Q34` or replace Q34 with the topic or folder. Use `--kind memory` for prior work, `reuse` for code, `target` for related experiments or `lead` for hypotheses. A target never changes a verdict.
 - `ags-graph discover <area>` for fresh transfer ideas across projects, including one relevant CAT_CAS vault lead within the same budget. Use `--against <area>` to focus, `--no-vault` for AGS only, or `--include-reviewed` for prior work.
 - `ags-graph vault "topic"` finds selected notes. Use `trace <repo-file> --vault` for backlinks.
-- `ags-graph map <Lab folder>` for experiment guides and evidence. Try `map one_digit --band 222` or `map _refactor` for cross-project studies.
+- `ags-graph map <Lab folder>` for guides and evidence. Try `map one_digit --band 222`, `map _research` for studies or `map _tools` for maintenance. Use `ags-graph replay` for historical pins, current drift and HOLO paths.
 - `ags-graph trace <file>` for inbound links, `--out` for inputs, `--kind reuse` for matching functions, or `ags-graph calls <symbol>`. Shared code alone cannot establish a result.
 - `ags-graph find "concept"` for code or `ags-graph docs "topic"` for documentation.
 

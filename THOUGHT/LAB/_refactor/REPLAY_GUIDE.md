@@ -2,6 +2,51 @@
 
 [Graph guide](GRAPH.md) · See [Compass replay results](COMPASS_REPLAYS.md) for the original checks.
 
+## Start here
+
+```sh
+ags-graph replay
+ags-graph replay partial_trust --json
+ags-graph replay --full --json
+ags-graph replay holo
+```
+
+The first command verifies the registered manifests against Git and compares
+the saved paths with the checkout. It also checks the reviewed HOLO scripts.
+Use a case name for one replay, or a reviewed script path for one HOLO check.
+`--json` shows paths, expected and current hashes, and the reviewed commands.
+`--full` rebuilds the live dependency graph in memory to catch new dependencies
+and loader gaps. These commands execute no experiments. Use the strict
+`replay_audit.py audit` command below when a mismatch should fail a gate.
+
+### Historical HOLO scripts
+
+The [reviewed list](../_tools/holo_sources.sha256) covers 24 CAT_CAS scripts.
+Their first ancestor with a `.git` entry can be the Lab itself, duplicating
+`THOUGHT/LAB` in the import path. Three scripts catch import errors and can
+silently use a different implementation or disable HOLO. The diagnostic checks
+the source of each listed script even if the graph has no matching import edge.
+
+From the Lab, run the API check before considering an experiment.
+
+```sh
+../../.venv-linux/bin/python -IB _refactor/holo_replay.py --check
+```
+
+This imports the shared HOLO module and checks the requested functions.
+Inspect `ags-graph replay holo --json` for absent local inputs. The check
+covers known gold pairs, the Qwen directory and the local Rust extension.
+An absent path makes no claim about the archive. Other environment, model
+and hardware requirements still apply.
+
+Only for a deliberate experiment run, substitute the exact Lab-relative
+path in `../../.venv-linux/bin/python -IB _refactor/holo_replay.py --run PATH`.
+This **executes the experiment** with its normal side effects. It uses the
+current working directory. The launcher requires reviewed source bytes,
+substitutes the verified checkout root for one lookup in memory and uses the
+current HOLO API. Direct invocation still uses the historical lookup. Record
+compatibility runs separately from historical results.
+
 ## Before changing a research implementation
 
 Run the [replay auditor](replay_audit.py) from `THOUGHT/LAB`. Live comparisons build a
@@ -59,6 +104,11 @@ changed. The scan also reached nine additional FormalGen modules and
 [HOLO's receipt loader](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
 These are differences in inputs and coverage. The comparison says nothing
 about whether outputs would change. It did not rerun the experiments.
+
+The later check on the same date also found differences in
+[`CAT_CAS/_lib/paths.py`](../CAT_CAS/_lib/paths.py) across six cases. Across
+all 19, the 12 distinct changed paths account for 156 supplemental comparisons
+and seven support comparisons. All originally recorded hashes still matched.
 
 ## Registered baselines
 
