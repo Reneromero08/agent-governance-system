@@ -1,0 +1,244 @@
+{
+  "actual_screen": 122,
+  "all_messages_screen": 312,
+  "band43": {
+    "all_triples": 568840,
+    "closest": [
+      10,
+      70,
+      94
+    ],
+    "denominator": 27463985491171000000000000,
+    "margin_numerator": 38513040342996325826000,
+    "minimum_ticks": 61402806000,
+    "touching": 86456
+  },
+  "band4_mask": 19,
+  "controls": {
+    "opposite_parity": 28,
+    "touching": 2
+  },
+  "edge_denominator": 27463985491171000000000000,
+  "edge_numerator": 659142453432069650000000,
+  "historical": {
+    "extra": {
+      "cumulative_mask_cases": 332,
+      "lower_bound": 109
+    },
+    "final": {
+      "cumulative_mask_cases": 204,
+      "lower_bound": 94
+    }
+  },
+  "inputs": {
+    "../../neon_compass_aids/knowability_bridge/primon_cross_band_skip_audit.py": "8b156824a7fbf8755ec2895602e8e33ec497f18e3e358fc79f3b67285b11fd39",
+    "../../neon_compass_aids/knowability_bridge/primon_cross_band_skip_audit_results.json": "6895479cfadccb140a3dd302a2e2f9489c7e82a87a958426a9339a5818ed4e8c",
+    "adversary241.py": "c7f8777e021b0e1b0e14bd8b8cd84a2dd3da5e9a52f2f22ea2c07e77251b32f0",
+    "band_audit242.json": "7595a394df5d51ae9476f84e48d5a6b7c8d681b382a7ab441cc8388e1e27c229",
+    "band_audit242.py": "11b5b7b5155458b0983bd287b63d7cd22d44e1e3a6b46f8d48ea158ebf9f256f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "check_gap242.py": "6550d94abb53788784a0e97f6e020bb6c02bb14c11b36eb81bd342ed1265c126",
+    "check_transfer242.py": "b14f0f51df90ec0140d289a2c1f41106b2fb20d55a1830a4e835b8361ba89e7a",
+    "companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "companion241.json": "5754bcb3796034b62ebfd1052bcf01f50dab901c2f7e13ba82c68530eb002d79",
+    "companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "gap_witness242.json": "8452eec893e0b71ce376513604b74ccf539b4bb6fad24cb59f0214a61147756d",
+    "high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "memory242.json": "5adc7aa90cd93fa9af502948bfbcee1265c5eadf4730178c403f75b47cadd20c",
+    "mera242.json": "f0827491b8848146a4876ff95f10c1f4ee1f1c56c5b6a8900896fa7c59146406",
+    "mera242.py": "952880dc270fbc77e997ae70e61ebf39e79c87854d37e58394bbe7031ed3efd1",
+    "modes242.json": "95c69da5d5b388529f4063bfb109af6fe7305960a341cdbd02f31a8cef4c6f1a",
+    "sample242.json": "33d3aab83dc9d372f53222ab4e755039c32a689ae2ea2461b69471bf50f9a5ca",
+    "screen241.json": "46cfb817c8799478de265fddb2bec0ada604069b77f83f16f78510ae137cfc4a",
+    "screen242.json": "a69e4855e00a11144b4d60acb3eb348b2212e797ef1a90f317d6b6579aa14eb4",
+    "window242.json": "db7586ff195f6589de2969d414502e6e671059ad29aee10e9c1ed5cc96a0a27e"
+  },
+  "inside": 4,
+  "late": [
+    [
+      50,
+      84,
+      120
+    ],
+    [
+      51,
+      85,
+      121
+    ]
+  ],
+  "missed": [
+    [
+      30,
+      98,
+      100
+    ],
+    [
+      31,
+      99,
+      101
+    ]
+  ],
+  "point": [
+    [
+      28,
+      32,
+      106
+    ],
+    [
+      29,
+      33,
+      107
+    ],
+    [
+      30,
+      62,
+      100
+    ],
+    [
+      31,
+      63,
+      101
+    ],
+    [
+      32,
+      54,
+      106
+    ],
+    [
+      33,
+      55,
+      107
+    ],
+    [
+      34,
+      60,
+      132
+    ],
+    [
+      35,
+      61,
+      133
+    ],
+    [
+      50,
+      84,
+      120
+    ],
+    [
+      51,
+      85,
+      121
+    ],
+    [
+      56,
+      122,
+      126
+    ],
+    [
+      57,
+      123,
+      127
+    ]
+  ],
+  "reference_error": 1265881581,
+  "touch": 9,
+  "training": {
+    "actual": {
+      "batch": 1.0,
+      "early": [
+        1,
+        19,
+        41
+      ],
+      "future_only": [
+        14,
+        15,
+        16,
+        17,
+        25,
+        27,
+        28,
+        30,
+        31,
+        42
+      ],
+      "latest": [
+        50,
+        53,
+        60,
+        63,
+        66
+      ],
+      "online": 1.0,
+      "participating": [
+        49,
+        50,
+        53,
+        60,
+        61,
+        63,
+        66
+      ],
+      "past_centroid": 0.5275,
+      "pooled_centroid": 0.4945
+    },
+    "warnings": {
+      "batch": 0.9538,
+      "early": [
+        1,
+        8,
+        14,
+        16,
+        19,
+        27,
+        32,
+        34,
+        41
+      ],
+      "future_only": [
+        15,
+        17,
+        21,
+        25,
+        28,
+        29,
+        30,
+        31,
+        42
+      ],
+      "latest": [
+        49,
+        50,
+        52,
+        53,
+        60,
+        63,
+        65,
+        66,
+        72,
+        75
+      ],
+      "online": 0.9783,
+      "participating": [
+        49,
+        50,
+        52,
+        53,
+        54,
+        60,
+        61,
+        63,
+        65,
+        66,
+        72,
+        74,
+        75
+      ],
+      "past_centroid": 0.4846,
+      "pooled_centroid": 0.4462
+    }
+  },
+  "unit": 1000000000000
+}
