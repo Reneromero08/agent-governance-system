@@ -1,0 +1,380 @@
+{
+  "experiment": "CW-04",
+  "title": "Adaptive & Clean-Bit Catalytic Register Separations Against Sealed N11/N12 Oblivious Barriers",
+  "verdict": "HARDENED_IN_LAB",
+  "branch_status": "OPEN",
+  "strike_4a_n12c_t2_break": {
+    "total_states": 12,
+    "exact_compute_and_restore": 12,
+    "accuracy_rate": 1.0,
+    "n12c_oblivious_s_clean_0_solutions": 0,
+    "n12c_oblivious_space_audited": 34992
+  },
+  "strike_4b_z3_clean_vs_dirty_phase_diagram": {
+    "t2_2dirty_0clean": "unsat",
+    "t2_2dirty_1clean": "unsat",
+    "t2_2dirty_2clean": "sat",
+    "t3_2dirty_0clean": "unsat",
+    "t3_3dirty_0clean_all_S8": "unsat",
+    "t3_2dirty_1clean": "sat",
+    "clean_vs_dirty_t3_gap": 1,
+    "t3_2dirty_1clean_witness": {
+      "U0": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "U1": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "U2": [
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "UF": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "H0": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "H1": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "H2": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "H3": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "independent_replay_exact": 16,
+      "independent_replay_total": 16,
+      "raw_3bit_states_computing_and2_up_to_const": 4,
+      "raw_3bit_states_total": 8
+    }
+  },
+  "strike_4c_n11a_m2_f2_hybrid_break": {
+    "total_states": 512,
+    "exact_compute_and_restore": 512,
+    "accuracy_rate": 1.0,
+    "k_clean_used": 2,
+    "nonlinear_vars_supported": 3,
+    "k_clean_1_blocked_by": "AND_2 restriction at x00=0 (t2_2dirty_1clean UNSAT)"
+  },
+  "strike_4d_adaptive_queries_and_handoff": {
+    "and_s_shortcircuit_rows": [
+      {
+        "s_bits": 2,
+        "states_checked": 16,
+        "mean_calls": 3,
+        "std_calls": 1.032796,
+        "ci95_calls": 0.50607,
+        "theory_expected_calls": 3.0,
+        "oblivious_calls": 3,
+        "worst_case_calls": 4
+      },
+      {
+        "s_bits": 3,
+        "states_checked": 64,
+        "mean_calls": 3.5,
+        "std_calls": 1.671422,
+        "ci95_calls": 0.409498,
+        "theory_expected_calls": 3.5,
+        "oblivious_calls": 4,
+        "worst_case_calls": 6
+      },
+      {
+        "s_bits": 4,
+        "states_checked": 256,
+        "mean_calls": 3.75,
+        "std_calls": 2.110664,
+        "ci95_calls": 0.258556,
+        "theory_expected_calls": 3.75,
+        "oblivious_calls": 5,
+        "worst_case_calls": 8
+      },
+      {
+        "s_bits": 6,
+        "states_checked": 1024,
+        "mean_calls": 3.9375,
+        "std_calls": 2.574406,
+        "ci95_calls": 0.157682,
+        "theory_expected_calls": 3.9375,
+        "oblivious_calls": 7,
+        "worst_case_calls": 12
+      },
+      {
+        "s_bits": 8,
+        "states_checked": 4096,
+        "mean_calls": 3.984375,
+        "std_calls": 2.744603,
+        "ci95_calls": 0.084053,
+        "theory_expected_calls": 3.984375,
+        "oblivious_calls": 9,
+        "worst_case_calls": 16
+      }
+    ],
+    "ind_h_rows": [
+      {
+        "h": 1,
+        "total_input_vars": 3,
+        "adaptive_coords_queried": 2,
+        "adaptive_calls": 4,
+        "oblivious_min_coords": 3,
+        "coord_compression_ratio": 0.666667,
+        "seeds": 5,
+        "mean_exact_restore_rate": 1.0,
+        "std_exact_restore_rate": 0.0
+      },
+      {
+        "h": 2,
+        "total_input_vars": 6,
+        "adaptive_coords_queried": 3,
+        "adaptive_calls": 6,
+        "oblivious_min_coords": 6,
+        "coord_compression_ratio": 0.5,
+        "seeds": 5,
+        "mean_exact_restore_rate": 1.0,
+        "std_exact_restore_rate": 0.0
+      },
+      {
+        "h": 3,
+        "total_input_vars": 11,
+        "adaptive_coords_queried": 4,
+        "adaptive_calls": 8,
+        "oblivious_min_coords": 11,
+        "coord_compression_ratio": 0.363636,
+        "seeds": 5,
+        "mean_exact_restore_rate": 1.0,
+        "std_exact_restore_rate": 0.0
+      },
+      {
+        "h": 4,
+        "total_input_vars": 20,
+        "adaptive_coords_queried": 5,
+        "adaptive_calls": 10,
+        "oblivious_min_coords": 20,
+        "coord_compression_ratio": 0.25,
+        "seeds": 5,
+        "mean_exact_restore_rate": 1.0,
+        "std_exact_restore_rate": 0.0
+      },
+      {
+        "h": 5,
+        "total_input_vars": 37,
+        "adaptive_coords_queried": 6,
+        "adaptive_calls": 12,
+        "oblivious_min_coords": 37,
+        "coord_compression_ratio": 0.162162,
+        "seeds": 5,
+        "mean_exact_restore_rate": 1.0,
+        "std_exact_restore_rate": 0.0
+      }
+    ],
+    "handoff_3bit_mux": {
+      "fixed_reads": 3,
+      "adaptive_worst_depth": 2,
+      "adaptive_symbols": 2,
+      "adaptive_vs_fixed_ratio": 0.666667
+    }
+  },
+  "summary_metrics": {
+    "restoration_fidelity": 1.0,
+    "clean_vs_dirty_t3_gap": 1,
+    "mux_adaptive_vs_fixed_ratio": 0.666667,
+    "and_s_expected_calls": 3.984375
+  },
+  "honest_scope_ceiling": "Proves exact finite clean-bit vs dirty-bit and adaptive vs oblivious catalytic register separations via Z3 over all S_8 bijections and exhaustive replays (including 2d+1c SAT vs 3d+0c UNSAT at t=3 on AND_2, and Adaptive Clean-Bit Rigidity at t=2). Does NOT claim an asymptotic NC^2 <= CL or TreeEval in L crossing (C-Wall 3 remains OPEN).",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_cw04_adaptive_catalytic_separations",
+    "mechanism_file": "cw04_adaptive_catalytic_separations.mechanism.json",
+    "accepted": true,
+    "record_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "e9d3af642074554de310122041e64f2800ff0871fa0aaa87ff46d3b9c8cbe256",
+    "mechanism_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+    "upstream_receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8",
+    "numerical_results": [
+      {
+        "test_id": "cw04_n12c_t2_adaptive_exact",
+        "description": "k_clean=1 adaptive branch solves Z_2 -> F_3 at t=2 on 12/12 states",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw04_z3_clean_vs_dirty_t3_gap",
+        "description": "Z3 proves 2d+1c SAT vs 3d+0c UNSAT at t=3 on AND_2 (exact gap = 1)",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw04_z3_t2_rigidity_transition",
+        "description": "Z3 proves t=2 AND_2 is UNSAT at k=0,1 and SAT at k=2",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw04_m2_f2_x2_00_hybrid_exact",
+        "description": "Hybrid passive+adaptive breaks N11-A (X^2)_00 in M_2(F_2) at t=2 with k_clean=2 on 512/512 states",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw04_handoff_3bit_mux_ratio",
+        "description": "_lib/handoff.py confirms 3-bit MUX adaptive depth 2 vs fixed depth 3 (ratio 2/3)",
+        "predicted": 0.6666666666666666,
+        "rel_tol": 1e-05,
+        "actual": 0.666667,
+        "relative_error": 5.00000000069889e-07,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "cw04_adaptive_catalytic_separations",
+    "pre_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
+    "post_sha256": "5887eea89657a7819c6af3fe0b426936c30e8109cb541eff25ff37137793afad",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_cw04_adaptive_catalytic_separations",
+      "mechanism_file": "cw04_adaptive_catalytic_separations.mechanism.json",
+      "record_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
+      "mechanism_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "e9d3af642074554de310122041e64f2800ff0871fa0aaa87ff46d3b9c8cbe256",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0"
+  }
+}

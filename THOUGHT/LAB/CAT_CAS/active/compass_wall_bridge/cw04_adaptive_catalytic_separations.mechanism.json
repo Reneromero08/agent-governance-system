@@ -1,0 +1,220 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "adaptive_catalytic_audit_input",
+  "exit_object": "adaptive_clean_separation_state",
+  "mechanism_id": "cat_cas_cw04_adaptive_catalytic_separations",
+  "morphisms": [
+    {
+      "assumptions": [
+        "All N10-N12 catalytic barriers (N11-A, N12-A, N12-C) assume fixed oblivious register schedules with zero adaptive clean-bit branching",
+        "Saving 1 clean branch bit b <- r and uncomputing bit-exact breaks N12-C's t=2 passive homomorphism barrier (Z_2 -> F_3, 0/34992 oblivious -> 12/12 adaptive)",
+        "Over arbitrary S_8 bijections on 3 work bits at t=3 whole-block XOR calls, Z3 proves 3 dirty + 0 clean is UNSAT while 2 dirty + 1 clean is SAT (pure-affine U1, U2 witness replayed 16/16), establishing a strict 1-clean vs 1-dirty bit separation",
+        "At t=2 whole-block XOR calls on AND_2, Z3 proves k_clean=0 and k_clean=1 are both UNSAT while k_clean=2 is SAT, establishing Adaptive Clean-Bit Rigidity; hybrid passive+adaptive breaks N11-A (X^2)_00 in M_2(F_2) at t=2 with sharp k_clean=2 < 3",
+        "Coordinate-addressed adaptive catalytic Indexing IND_h queries 2(h+1) calls (h+1 coordinates) vs Omega(2^h) oblivious, and _lib/handoff.py confirms 3-bit MUX adaptive worst depth 2 < fixed depth 3"
+      ],
+      "description": "Separates adaptive / clean-bit catalytic register programs from the oblivious N11/N12 barriers via exact Z3 UNSAT/SAT phase transitions, hybrid M_2(F_2) extraction, adaptive IND_h/AND_s protocols, and _lib/handoff.py verification.",
+      "domain_proof_id": "proof_cw04_adaptive_clean_vs_dirty_catalytic_separation",
+      "dst": "adaptive_clean_separation_state",
+      "law_expr": "t3_and2(2d+1c)=SAT != t3_and2(3d+0c)=UNSAT; t2_and2(k=1)=UNSAT < t2_and2(k=2)=SAT; mux_ratio=2/3; E[calls(AND_s)] < 4",
+      "morphism_id": "audit_adaptive_catalytic_separations",
+      "nonzero_guards": [
+        "relay_depth_d > 0"
+      ],
+      "parameters": [
+        [
+          "z3_s8_bijection_order",
+          40320.0
+        ],
+        [
+          "t2_z2_f3_adaptive_exact",
+          12.0
+        ],
+        [
+          "m2_f2_x2_00_exact",
+          512.0
+        ],
+        [
+          "ind_max_h",
+          5.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "adaptive_catalytic_audit_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Restored catalytic relay capability from CW-01 entering the non-oblivious / adaptive register separation audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "relay_depth_d",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "relay_depth_d",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "adaptive_catalytic_audit_input",
+      "witness": {
+        "relay_depth_d": 4,
+        "restoration_fidelity": 1.0
+      }
+    },
+    {
+      "description": "Verified Z3 clean-vs-dirty separation (2d+1c SAT vs 3d+0c UNSAT at t=3), adaptive MUX ratio, and O(1) expected AND_s calls.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "clean_vs_dirty_t3_gap",
+          "lower": 1,
+          "math_type": "integer",
+          "name": "clean_vs_dirty_t3_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mux_adaptive_vs_fixed_ratio",
+          "lower": 0.5,
+          "math_type": "scalar",
+          "name": "mux_adaptive_vs_fixed_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.8
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "and_s_expected_calls",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "and_s_expected_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "and_s_expected_calls",
+              1.0
+            ]
+          ],
+          "description": "Adaptive k_clean=1 short-circuit AND_s expected calls strictly bounded below 4.0 for all s",
+          "rhs": 4.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "adaptive_clean_separation_state",
+      "witness": {
+        "and_s_expected_calls": 3.984375,
+        "clean_vs_dirty_t3_gap": 1,
+        "mux_adaptive_vs_fixed_ratio": 0.666667,
+        "restoration_fidelity": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw01_nonlinear_s5_palindrome_relay"
+  ],
+  "predeclared_test_criteria": [
+    "k_clean=1 breaks N12-C t=2 passive homomorphism barrier (Z_2 -> F_3) on 12/12 states with bit-exact restoration",
+    "Z3 proves AND_2 at t=2 is UNSAT for k_clean in {0, 1} and SAT for k_clean=2",
+    "Z3 proves AND_2 at t=3 is UNSAT for 2d+0c AND 3d+0c (all S_8 bijections), yet SAT for 2d+1c (3 total work bits), with independent 16/16 replay confirming clean b=0 is essential",
+    "Hybrid passive+adaptive breaks N11-A (X^2)_00 in M_2(F_2) at t=2 with k_clean=2 on 512/512 states",
+    "Adaptive short-circuit AND_s achieves E[calls] < 4.0 for s=2..8, IND_h runs in 2(h+1) calls vs 2^h+h oblivious coordinates, and _lib/handoff.py confirms 3-bit MUX adaptive depth 2 < fixed 3"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw04_adaptive_catalytic_separations.py",
+  "title": "CW-04 Adaptive & Clean-Bit Catalytic Register Separations Against Sealed N11/N12 Oblivious Barriers"
+}

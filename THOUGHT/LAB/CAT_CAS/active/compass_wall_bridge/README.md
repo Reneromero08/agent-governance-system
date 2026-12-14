@@ -1,17 +1,18 @@
-# Compass-to-Walls Bridge (`CW-01..CW-03`)
+# Compass-to-Walls Bridge (`CW-01..CW-05`)
 
 **FRAME:** exploration
 **CARRIER:** catalytic_tape
 **MOONSHOT_BRANCH:** branch_0_1_2_compass_bridge
-**CORE_TARGET:** `C-Wall 0` (Dihedral Fold) + `C-Wall 2` (`core_wall2_harness`) + `C-Wall 3` (Nonlinear/Non-Abelian Catalysis)
+**CORE_TARGET:** `C-Wall 0` (Dihedral Fold) + `C-Wall 2` (`core_wall2_harness`) + `C-Wall 3` (Adaptive/Non-Oblivious Catalysis & 1-Bit `CTIME`)
 **BRANCH_STATUS:** OPEN
 
-This directory bridges the frontier first-principles hypercube catalysis work in
-`THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/` (`blind_geometry`,
-`instrument_invention`, `teaching_invention`, `moving_reference`, `anonymous_memory`)
-directly onto the open complexity walls (`C-Wall 0`, `C-Wall 2`, `C-Wall 3`) through
-a chained, FormalGen-certified 3-stage audit (`cw01 -> cw02 -> cw03`) whose entry
-wire (`recovered`, `extra_bits`) connects directly to `instrument_relay` and
+This directory bridges `THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/`
+(`blind_geometry`, `instrument_invention`, `teaching_invention`,
+`moving_reference`, `anonymous_memory`) and `THOUGHT/LAB/_lib/handoff.py`
+directly onto the open complexity walls (`C-Wall 0`, `C-Wall 2`, `C-Wall 3`,
+and 1-bit decision `CTIME`) through a branching, FormalGen-certified 5-stage
+audit (`cw01 -> cw02 -> cw03` and `cw01 -> cw04 -> cw05`) whose entry wire
+(`recovered`, `extra_bits`) connects directly to `instrument_relay` and
 `blind_resolve`.
 
 ---
@@ -24,6 +25,8 @@ wire (`recovered`, `extra_bits`) connects directly to `instrument_relay` and
 | **`CW-01`** (`1B`, `1C`, `1D`) | `C-Wall 3` Branch 2 | **PRUNED** (Exact Obstructions Isolated) | (i) Dirty-by-dirty GF(2) quadratic fan-in `r_3 ^= r_1 & r_2` fails 2-pass (`40/64`), requires 4-pass `FMGMFMGM` (`len=8`) for `r_3`, and `> 14` gates (`18`-gate `T-C8-T-C8` verified) to restore all 3 dirty bits. (ii) Mixed left/right `S_5` relays collapse via conjugation (`5.4% +/- 1.6%`). (iii) All 64 balanced signed 4-pass `FMGMFMGM` words fail on dirty `S_5` commutators `[r_1, r_2]` (`max 16.0%`, `mean 3.4% +/- 2.9%`). (iv) `S_5`-valued cyclic differences fail to annihilate (`14.4 +/- 0.5 / 16` distinct at step 64, `A_5` non-nilpotency). |
 | **`CW-02`** | `C-Wall 0` Dihedral Fold `d <-> N - d` | **SURVIVED** (Exact Commutator Criterion) | Across `N in {15, 16, 21, 32, 35, 64, 77}`: reflection-commuting family `[T_a, tau] = 0` (`2a == 0 mod N`) separates **`0 / 8,988`** (`0.00%`); calibrated `T_1` via 3-read catalytic protocol separates **`12,824 / 12,824`** (`100.00%`) AND restores dirty phase **`12,824 / 12,824`** (`100.00%`); untrusted reversed reference `-T_1` (`moving_reference` failure mode) silently inverts **`12,824 / 12,824`** (`100.00%`). |
 | **`CW-03`** | `C-Wall 2` Branch 1 (`core_wall2_harness`) | **PRUNED** (Naive Quotient Call-Stack) | While abelian `linear_xor_control` collapses `64 -> 1` (`0.015625`), `balanced_s5_pingpong` and `coupled_2tape_nonoblivious` saturate **`120 / 120`** (`1.0000`), and `tall_skinny_treeeval` saturates **`39 / 39`** (`100%` of its static single-layer random-map image `39/64`, `E_rand = 40.64/64`) across `rem_H in {4, 6, 8}` with zero height compression. |
+| **`CW-04`** | `C-Wall 3` Adaptive vs. Oblivious (`N11`/`N12` barriers) | **SURVIVED** (Sharp Clean-vs-Dirty & Adaptive Separations) | (1) `k_clean = 1` adaptive branch breaks `N12-C`'s `t = 2` passive homomorphism barrier (`Z_2 -> F_3`, `12/12` vs `0/34,992` oblivious). (2) Over arbitrary `S_8` bijections on 3 work bits at `t = 3` whole-block XOR calls on `AND_2`, Z3 proves **`3 dirty + 0 clean` is `UNSAT`** while **`2 dirty + 1 clean` is `SAT`** (pure-affine `U_1, U_2`, replayed `16/16`; flipping `b=1` breaks `4/8` states). (3) At `t = 2`, Z3 proves **Adaptive Clean-Bit Rigidity** (`k_clean in {0, 1}` `UNSAT`, `k_clean = 2` `SAT`), and hybrid passive+adaptive breaks `N11-A` `M_2(F_2)` `(X^2)_00` at `t = 2` with sharp `k_clean = 2 < 3` (`512/512`). (4) Adaptive `k_clean = 1` short-circuit `AND_s` (`s = 2..8`) hits `E[calls] < 4.0`, `IND_h` queries `2(h+1)` calls (`6/37` coords at `h=5`) vs `Omega(2^h)` oblivious, and `_lib/handoff.py` confirms 3-bit MUX depth `2 < 3`. |
+| **`CW-05`** | 1-Bit Decision `CTIME` (`ED_n`, `2-SUM`, `3-SUM`) | **SURVIVED** (Exact `4n` & Smooth `T * sqrt(S_cat)` + Birthday Wall) | Extends Orozco-Sheffield-Williams (`arXiv:2610.24377`) to strictly 1-bit decision outputs (zero sorting / zero multi-pass XOR output arrays): (1) Direct 4-pass catalytic second-moment `A = sum freq(v)^2 = n + 2*(#pairs)` solves 1-bit `ED_n` & `2-SUM` in exact **`4n` deterministic ops** (`n=16..256`, `peak_clean = 26` bits at `n=256`, `100%` SHA-256 restore) and `3-SUM` in exact **`4n^2` deterministic ops** in `O(log n)` clean space. (2) On exponential universe `U = 2^60` (25 seeds, `r=16` hashes), block-pair universal hashing yields `exp = 1.0260` at `S_cat = 4n^2` and sub-quadratic **`exp = 1.5329`** (`O~(n^1.5)`) at linear **`S_cat = 4n`** (`100%` recall, `0%` FP, `100%` SHA-256 restore). (3) Negative control confirms single-hash global `F_2` at `M = 2n` suffers **`100%` Birthday Paradox false positives**, leaving deterministic `o(n^2)` 1-bit `ED_n` at linear `S_cat = O(n)` on `U >> n^2` OPEN. |
 
 ---
 
@@ -42,6 +45,9 @@ wire (`recovered`, `extra_bits`) connects directly to `instrument_relay` and
    rely on state-equivalence merging; it requires genuine reversible/catalytic stack
    compression or algebraic structure beyond black-box output signatures.
 
+4. **Obliviousness (`k_clean = 0`) is the true cliff separating `N11`/`N12` barriers from adaptive catalytic registers (`CW-04`).** One clean bit strictly beats one extra dirty bit at identical 3-bit total work space (`2d+1c SAT` vs `3d+0c UNSAT` across all `S_8` bijections at `t=3` on `AND_2`), and breaks `N12-C`'s `t=2` homomorphism barrier (`Z_2 -> F_3`) and `N11-A`'s `(X^2)_00` barrier (`k_clean = 2`), while `t=2` on `AND_2` still obeys Adaptive Clean-Bit Rigidity (`k_clean < 2` `UNSAT`).
+5. **1-bit decision `CTIME` breaks `T * S_clean = Omega(n^2 / log n)` without multi-pass XOR output arrays (`CW-05`).** Exact `4n` deterministic `ED_n`/`2-SUM` (`U <= M`) and randomized `T * sqrt(S_cat) = O~(n^2)` (`U = 2^60`) both hold with `O(log n)` clean bits and 100% SHA-256 restoration; the sharp remaining open wall is **deterministic `o(n^2)` 1-bit `ED_n` with strictly linear `S_cat = O(n)` on `U >> n^2`**.
+
 ---
 
 ## 3. Reproducible Verification
@@ -50,6 +56,8 @@ wire (`recovered`, `extra_bits`) connects directly to `instrument_relay` and
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw01_nonlinear_s5_palindrome_relay.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw02_dihedral_commutator_audit.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw03_wall2_quotient_killcheck.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw04_adaptive_catalytic_separations.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw05_1bit_ctime_element_distinctness.py
 .venv-linux/bin/python THOUGHT/LAB/FORMALGEN/cli.py audit THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge --strict
 ```
 

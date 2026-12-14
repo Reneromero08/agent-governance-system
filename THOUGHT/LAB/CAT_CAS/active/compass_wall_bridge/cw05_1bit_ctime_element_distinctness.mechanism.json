@@ -1,0 +1,337 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "ctime_decision_audit_input",
+  "exit_object": "ctime_ed_tradeoff_verified_state",
+  "mechanism_id": "cat_cas_cw05_1bit_ctime_element_distinctness",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Four-pass catalytic second-moment identity A = sum_v freq(v)^2 = n + 2 * (# duplicate pairs) mod P (P > n^2) cancels unknown dirty array values C[v] identically and restores every cell bit-exact in 4n ops",
+        "Universal hashing mod Mersenne prime Q = 2^61 - 1 into M catalytic cells with chunk size k = floor(sqrt(M/4)) keeps per-pair collision probability <= 1/2 across O(n^2 / M) pairs",
+        "Single-hash global F_2 moment on M = 2n cells suffers ~100% Birthday Paradox false positives on distinct inputs from U = 2^60"
+      ],
+      "description": "Verifies finite 1-bit decision catalytic Element Distinctness (ED_n), 2-SUM, 3-SUM (exact 4n / 4n^2 ops, O(log n) clean bits, SHA-256 bit-exact restoration) and the linear-vs-quadratic S_cat scaling gap on U = 2^60.",
+      "domain_proof_id": "proof_cw05_finite_4n_and_block_pair_ctime_ed",
+      "dst": "ctime_finite_verified_state",
+      "law_expr": "direct_ed_ops_per_n == 4.0; restoration_fidelity == 1.0; single_hash_m2n_fp_rate >= 0.95",
+      "morphism_id": "verify_finite_ctime_ed_sweeps",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "max_direct_n",
+          256.0
+        ],
+        [
+          "max_3sum_n",
+          64.0
+        ],
+        [
+          "mersenne_q_bits",
+          61.0
+        ],
+        [
+          "hash_repeats_r",
+          16.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "ctime_decision_audit_input"
+    },
+    {
+      "assumptions": [
+        "Unit-cost Catalytic Word-RAM model (O(log U)-bit word arithmetic and random universal hash seeds (a, b), consistent with Orozco-Sheffield-Williams arXiv:2610.24377 Sec. 2)",
+        "Asymptotic extrapolation of the finite n=32..256 block-pair trade-off T * sqrt(S_cat) = O~(n^2) to arbitrary n; deterministic o(n^2) 1-bit ED_n with strictly linear S_cat = O(n) on U >> n^2 remains open"
+      ],
+      "description": "Model-dependent Word-RAM asymptotic lift mapping finite measured exponents (quadratic S_cat ~ n^1.0 vs linear S_cat ~ n^1.5) onto the smooth catalytic space-time trade-off curve T * sqrt(S_cat) = O~(n^2).",
+      "domain_proof_id": "proof_cw05_word_ram_asymptotic_tradeoff_assumed",
+      "dst": "ctime_ed_tradeoff_verified_state",
+      "law_expr": "T_lin ~ n^1.5 (S_cat = O(n)); T_quad ~ n^1.0 (S_cat = O(n^2)); S_clean = O(log U)",
+      "morphism_id": "extrapolate_word_ram_ctime_tradeoff",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "theory_linear_exp",
+          1.5
+        ],
+        [
+          "theory_quadratic_exp",
+          1.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "ctime_finite_verified_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Adaptive clean-bit restoration capability from CW-04 entering the 1-bit decision CTIME Element Distinctness audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "and_s_expected_calls",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "and_s_expected_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "ctime_decision_audit_input",
+      "witness": {
+        "and_s_expected_calls": 3.984375,
+        "restoration_fidelity": 1.0
+      }
+    },
+    {
+      "description": "Finite sweep-verified 1-bit decision CTIME measurements prior to asymptotic Word-RAM extrapolation.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "direct_ed_ops_per_n",
+          "lower": 4.0,
+          "math_type": "scalar",
+          "name": "direct_ed_ops_per_n",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "single_hash_m2n_fp_rate",
+          "lower": 0.95,
+          "math_type": "probability",
+          "name": "single_hash_m2n_fp_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "ctime_finite_verified_state",
+      "witness": {
+        "direct_ed_ops_per_n": 4.0,
+        "restoration_fidelity": 1.0,
+        "single_hash_m2n_fp_rate": 1.0
+      }
+    },
+    {
+      "description": "Verified 1-bit decision CTIME Element Distinctness scaling across direct 4n, linear S_cat (n^1.5), quadratic S_cat (n^1.0), and M=2n birthday barrier.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "direct_ed_ops_per_n",
+          "lower": 4.0,
+          "math_type": "scalar",
+          "name": "direct_ed_ops_per_n",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "linear_scat_time_exponent",
+          "lower": 1.2,
+          "math_type": "scalar",
+          "name": "linear_scat_time_exponent",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.65
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "quadratic_scat_time_exponent",
+          "lower": 0.95,
+          "math_type": "scalar",
+          "name": "quadratic_scat_time_exponent",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.05
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "single_hash_m2n_fp_rate",
+          "lower": 0.95,
+          "math_type": "probability",
+          "name": "single_hash_m2n_fp_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "linear_scat_time_exponent",
+              1.0
+            ],
+            [
+              "quadratic_scat_time_exponent",
+              -1.0
+            ]
+          ],
+          "description": "Linear catalytic space S_cat=O(n) pays strictly larger time exponent (~1.5) than quadratic S_cat=O(n^2) (~1.0)",
+          "rhs": 0.2,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "ctime_ed_tradeoff_verified_state",
+      "witness": {
+        "direct_ed_ops_per_n": 4.0,
+        "linear_scat_time_exponent": 1.51,
+        "quadratic_scat_time_exponent": 1.03,
+        "restoration_fidelity": 1.0,
+        "single_hash_m2n_fp_rate": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw04_adaptive_catalytic_separations"
+  ],
+  "predeclared_test_criteria": [
+    "Direct 4-pass catalytic second-moment algorithm solves 1-bit ED_n and 2-SUM in exact 4n ops and 3-SUM in exact 4n^2 ops with O(log n) clean bits and 100% SHA-256 bit-exact dirty-array restoration",
+    "On exponential universe U=2^60, block-pair universal hashing achieves 100% planted-duplicate recall, 0% false positives (r=16), 100% SHA-256 restoration, top time exponent ~1.0 at S_cat=4n^2 and sub-quadratic exponent in [1.2, 1.65] at linear S_cat=4n",
+    "Negative control confirms single-hash global F_2 moment at M=2n suffers >= 95% Birthday Paradox false positives on distinct U=2^60 inputs"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/compass_wall_bridge/cw05_1bit_ctime_element_distinctness.py",
+  "title": "CW-05 1-Bit Decision CTIME Element Distinctness, 2-SUM, 3-SUM & Sub-Quadratic S_cat Trade-Off"
+}

@@ -1,0 +1,296 @@
+{
+  "experiment": "CW-05",
+  "title": "1-Bit Decision CTIME Element Distinctness, 2-SUM, 3-SUM & Sub-Quadratic S_cat Trade-Off",
+  "verdict": "HARDENED_IN_LAB",
+  "branch_status": "OPEN",
+  "strike_5a_direct_4n_deterministic": {
+    "rows": [
+      {
+        "n": 16,
+        "universe_m": 256,
+        "seeds": 5,
+        "ed_exact_rate": 1.0,
+        "two_sum_exact_rate": 1.0,
+        "three_sum_exact_rate": 1.0,
+        "sha256_restore_rate": 1.0,
+        "ops_per_n_mean": 4.0,
+        "ops_per_n_std": 0.0,
+        "peak_clean_bits": 14
+      },
+      {
+        "n": 32,
+        "universe_m": 1024,
+        "seeds": 5,
+        "ed_exact_rate": 1.0,
+        "two_sum_exact_rate": 1.0,
+        "three_sum_exact_rate": 1.0,
+        "sha256_restore_rate": 1.0,
+        "ops_per_n_mean": 4.0,
+        "ops_per_n_std": 0.0,
+        "peak_clean_bits": 17
+      },
+      {
+        "n": 64,
+        "universe_m": 4096,
+        "seeds": 5,
+        "ed_exact_rate": 1.0,
+        "two_sum_exact_rate": 1.0,
+        "three_sum_exact_rate": 1.0,
+        "sha256_restore_rate": 1.0,
+        "ops_per_n_mean": 4.0,
+        "ops_per_n_std": 0.0,
+        "peak_clean_bits": 20
+      },
+      {
+        "n": 128,
+        "universe_m": 16384,
+        "seeds": 5,
+        "ed_exact_rate": 1.0,
+        "two_sum_exact_rate": 1.0,
+        "three_sum_exact_rate": null,
+        "sha256_restore_rate": 1.0,
+        "ops_per_n_mean": 4.0,
+        "ops_per_n_std": 0.0,
+        "peak_clean_bits": 23
+      },
+      {
+        "n": 256,
+        "universe_m": 65536,
+        "seeds": 5,
+        "ed_exact_rate": 1.0,
+        "two_sum_exact_rate": 1.0,
+        "three_sum_exact_rate": null,
+        "sha256_restore_rate": 1.0,
+        "ops_per_n_mean": 4.0,
+        "ops_per_n_std": 0.0,
+        "peak_clean_bits": 26
+      }
+    ],
+    "min_restore_rate": 1.0,
+    "min_ed_exact_rate": 1.0,
+    "direct_ed_ops_per_n": 4.0
+  },
+  "strike_5b_exponential_universe_tradeoff": {
+    "linear_4n": {
+      "rows": [
+        {
+          "n": 32,
+          "m_cells": 128,
+          "seeds": 25,
+          "mean_distinct_ops": 1047.84,
+          "std_distinct_ops": 85.37,
+          "ci95_distinct_ops": 33.46,
+          "mean_planted_ops": 1256.8,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 149
+        },
+        {
+          "n": 64,
+          "m_cells": 256,
+          "seeds": 25,
+          "mean_distinct_ops": 2923.52,
+          "std_distinct_ops": 261.75,
+          "ci95_distinct_ops": 102.61,
+          "mean_planted_ops": 2790.4,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 154
+        },
+        {
+          "n": 128,
+          "m_cells": 512,
+          "seeds": 25,
+          "mean_distinct_ops": 8788.8,
+          "std_distinct_ops": 690.51,
+          "ci95_distinct_ops": 270.68,
+          "mean_planted_ops": 6232,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 159
+        },
+        {
+          "n": 256,
+          "m_cells": 1024,
+          "seeds": 25,
+          "mean_distinct_ops": 25067.52,
+          "std_distinct_ops": 1488.0,
+          "ci95_distinct_ops": 583.29,
+          "mean_planted_ops": 16870.4,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 164
+        }
+      ],
+      "top_time_exponent": 1.532895,
+      "min_restore_rate": 1.0,
+      "min_recall_rate": 1.0,
+      "max_fp_rate": 0.0
+    },
+    "quadratic_4n2": {
+      "rows": [
+        {
+          "n": 32,
+          "m_cells": 4096,
+          "seeds": 25,
+          "mean_distinct_ops": 138.24,
+          "std_distinct_ops": 51.2,
+          "ci95_distinct_ops": 20.07,
+          "mean_planted_ops": 2048,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 149
+        },
+        {
+          "n": 64,
+          "m_cells": 16384,
+          "seeds": 25,
+          "mean_distinct_ops": 276.48,
+          "std_distinct_ops": 70.88,
+          "ci95_distinct_ops": 27.79,
+          "mean_planted_ops": 4096,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 154
+        },
+        {
+          "n": 128,
+          "m_cells": 65536,
+          "seeds": 25,
+          "mean_distinct_ops": 593.92,
+          "std_distinct_ops": 191.57,
+          "ci95_distinct_ops": 75.1,
+          "mean_planted_ops": 8192,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 159
+        },
+        {
+          "n": 256,
+          "m_cells": 262144,
+          "seeds": 25,
+          "mean_distinct_ops": 1146.88,
+          "std_distinct_ops": 339.62,
+          "ci95_distinct_ops": 133.13,
+          "mean_planted_ops": 16384,
+          "planted_recall_rate": 1.0,
+          "distinct_fp_rate": 0.0,
+          "sha256_restore_rate": 1.0,
+          "peak_clean_bits": 164
+        }
+      ],
+      "top_time_exponent": 1.02605,
+      "min_restore_rate": 1.0,
+      "min_recall_rate": 1.0,
+      "max_fp_rate": 0.0
+    }
+  },
+  "strike_5c_birthday_negative_control": {
+    "n": 64,
+    "m_cells": 128,
+    "seeds": 5,
+    "trials_per_seed": 50,
+    "mean_false_positive_rate": 1.0,
+    "std_false_positive_rate": 0.0,
+    "ci95_false_positive_rate": 0.0
+  },
+  "summary_metrics": {
+    "restoration_fidelity": 1.0,
+    "direct_ed_ops_per_n": 4.0,
+    "linear_scat_time_exponent": 1.532895,
+    "quadratic_scat_time_exponent": 1.02605,
+    "single_hash_m2n_fp_rate": 1.0
+  },
+  "honest_scope_ceiling": "Extends Orozco-Sheffield-Williams (arXiv:2610.24377) catalytic array framework to strictly 1-bit decision ED_n, 2-SUM (exact 4n deterministic ops, U <= M), and 3-SUM (4n^2 ops) with zero sorting or multi-pass XOR output, plus randomized O~(n^2 / sqrt(S_cat)) on U=2^60. Asymptotic lift relies on unit-cost Catalytic Word-RAM (tagged 'assumed'); deterministic o(n^2) 1-bit ED_n at linear S_cat=O(n) on U >> n^2 remains OPEN.",
+  "formalgen_certification": {
+    "mechanism_id": "cat_cas_cw05_1bit_ctime_element_distinctness",
+    "mechanism_file": "cw05_1bit_ctime_element_distinctness.mechanism.json",
+    "accepted": true,
+    "record_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "d53452a4126b800a2049b32a29fd2e06b3d95340c8f9cd07c4618cc00ff279b9",
+    "mechanism_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+    "upstream_receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0",
+    "numerical_results": [
+      {
+        "test_id": "cw05_direct_4n_exact_ops",
+        "description": "Direct 4-pass catalytic ED_n runs in exact 4.0 * n ops across n=16..256",
+        "predicted": 4.0,
+        "rel_tol": 1e-12,
+        "actual": 4.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw05_full_sha256_restoration",
+        "description": "All direct and hashed catalytic ED_n/2-SUM/3-SUM runs restore dirty arrays 100% bit-exact",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw05_quadratic_scat_linear_time",
+        "description": "Quadratic S_cat=4n^2 achieves empirical exponent ~1.00 on U=2^60 with 100% recall and 0% FP",
+        "predicted": 1.0,
+        "rel_tol": 0.05,
+        "actual": 1.02605,
+        "relative_error": 0.026049999999999907,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw05_linear_scat_subquadratic_bound",
+        "description": "Linear S_cat=4n achieves sub-quadratic time exponent in [1.2, 1.65] with 100% recall and 0% FP",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "cw05_birthday_negative_control",
+        "description": "Single-hash global F_2 moment at M=2n suffers >= 95% Birthday Paradox false positives",
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "cw05_1bit_ctime_element_distinctness",
+    "pre_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
+    "post_sha256": "6aff999753680fc5906c51b228100a8ffe99f89410daedcbbc3fdd8e71f04ff0",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "cat_cas_cw05_1bit_ctime_element_distinctness",
+      "mechanism_file": "cw05_1bit_ctime_element_distinctness.mechanism.json",
+      "record_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
+      "mechanism_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "d53452a4126b800a2049b32a29fd2e06b3d95340c8f9cd07c4618cc00ff279b9",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "2c8331dbb21a23b3265d6455102eace52df13e736eae3529d0f9e2870f8a476e"
+  }
+}
