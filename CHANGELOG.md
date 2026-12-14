@@ -2,6 +2,13 @@
 
 # Changelog
 
+## 2026-12-13 — Architecture checks for contract run outputs
+
+- Automatic Python discovery skips Git-ignored, untracked files only under
+  `LAW/CONTRACTS/_runs/_tmp/`. This keeps third-party benchmark builds out of
+  source checks. Tracked files, staged additions and explicit targets stay
+  in scope. If Git cannot classify a candidate, the scanner checks it.
+
 ## 2026-12-12 — Current Markdown sources for CORTEX
 
 - Compression proofs now verify a versioned manifest of the selected tracked

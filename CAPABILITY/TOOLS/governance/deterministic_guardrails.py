@@ -27,7 +27,9 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
+import subprocess
 import sys
 import tempfile
 from dataclasses import asdict, dataclass
@@ -35,6 +37,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+RUN_TEMP = Path("LAW/CONTRACTS/_runs/_tmp")
 
 HEAVY_ML_MODULES = frozenset(
     {"torch", "torchvision", "torchaudio", "transformers", "sentence_transformers", "tensorflow"}
@@ -65,12 +68,39 @@ class DiagnosticFinding:
         return asdict(self)
 
 
+def _ignored_run_outputs(root: Path, candidates: Sequence[Path]) -> set[Path]:
+    """Leave tracked inputs and files outside the run scratch area in scope."""
+    names = {
+        os.fsencode(path.relative_to(root).as_posix()): path
+        for path in candidates
+        if path.is_relative_to(root / RUN_TEMP) and not path.is_symlink()
+    }
+    if not names:
+        return set()
+    # Use Git's active index (including a partial commit's index). Without
+    # --no-index, check-ignore never reports tracked or newly staged paths.
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "--stdin", "-z"],
+            cwd=root, input=b"\0".join(names) + b"\0", capture_output=True,
+        )
+    except OSError:
+        return set()
+    if result.returncode != 0:
+        return set()
+    return {names[name] for name in result.stdout.split(b"\0") if name in names}
+
+
 def _iter_python_files(root: Path, subdirs: Sequence[str]) -> Iterable[Path]:
     for rel in subdirs:
         base = root / rel
         if not base.exists():
             continue
-        for p in sorted(base.rglob("*.py")):
+        candidates = sorted(base.rglob("*.py"))
+        ignored = _ignored_run_outputs(root, candidates)
+        for p in candidates:
+            if p in ignored:
+                continue
             parts = set(p.parts)
             if "__pycache__" in parts or ".venv" in parts or ".venv-linux" in parts:
                 continue

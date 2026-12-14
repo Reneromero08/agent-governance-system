@@ -87,6 +87,54 @@ def test_guardrails_pass_on_live_repo():
     assert report["error_count"] == 0, json.dumps(report["errors"][:10], indent=2)
 
 
+def test_guardrails_filter_only_ignored_run_outputs(tmp_path, monkeypatch):
+    guard = _load_module(GUARDRAILS_PATH, "_ags_tan_guardrails_discovery")
+    scratch = "LAW/CONTRACTS/_runs/_tmp/"
+    ignored = scratch + "third party/check_gauss.py"
+    indexed = scratch + "added.py"
+    visible = scratch + "visible.py"
+    outside = "LAW/CONTRACTS/_runs/_tmp_other/source.py"
+    for name in (ignored, indexed, visible, outside):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("print 'legacy'\n", encoding="utf-8")
+
+    calls = []
+
+    def git(cmd, *, cwd, input, capture_output):
+        calls.append(cmd)
+        assert cmd == ["git", "check-ignore", "--stdin", "-z"]
+        assert cwd == tmp_path and capture_output
+        assert set(input.decode().split("\0")) == {ignored, indexed, visible, ""}
+        return subprocess.CompletedProcess(cmd, 0, (ignored + "\0").encode(), b"")
+
+    monkeypatch.setattr(guard.subprocess, "run", git)
+    report = guard.run_guardrails(tmp_path)
+    assert report["files_scanned"] == 3
+    assert {error["path"] for error in report["errors"]} == {indexed, visible, outside}
+    explicit = guard.run_guardrails(tmp_path, paths=[ignored])
+    assert explicit["errors"][0]["rule_id"] == "ARCH-000"
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("status", [1, 128, None])
+def test_guardrails_scan_run_files_unless_git_confirms_ignored(tmp_path, monkeypatch, status):
+    guard = _load_module(GUARDRAILS_PATH, "_ags_tan_guardrails_fallback")
+    path = tmp_path / "LAW/CONTRACTS/_runs/_tmp/build/broken.py"
+    path.parent.mkdir(parents=True)
+    path.write_text("print 'legacy'\n", encoding="utf-8")
+
+    def git(cmd, **kwargs):
+        if status is None:
+            raise FileNotFoundError("git")
+        return subprocess.CompletedProcess(cmd, status, kwargs["input"], b"")
+
+    monkeypatch.setattr(guard.subprocess, "run", git)
+    report = guard.run_guardrails(tmp_path)
+    assert report["error_count"] == 1
+    assert report["errors"][0]["rule_id"] == "ARCH-000"
+
+
 # ---------------------------------------------------------------------------
 # 2. Opt-in Tan skills
 # ---------------------------------------------------------------------------
