@@ -51,7 +51,7 @@ contains chat data and worker logs. Keep it private.
 Verify the archive on the mounted drive with
 
 ```sh
-archive='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/AI/Archive/AGS/02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip'
+archive='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip'
 printf '%s  %s\n' '91f593c085dfdd0ed5e8a897f1459af23562935d53bde3d8f1dc00a51172d5f3' "$archive" | sha256sum --check -
 ```
 
@@ -63,7 +63,7 @@ Check for an existing database before restoring CAT_CHAT.
 
 Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03) are archived off the primary SSD at:
 
-`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`
+`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/01_AGS_ARCHIVE/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`
 
 | Archive Path | Size | Pairs With (`lab/consolidated`) | Contents |
 |--------------|------|---------------------------------|----------|
@@ -72,7 +72,7 @@ Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03
 | `catvm_uncommitted_paths_fix.patch` | ~2 KB | `CAPABILITY/PRIMITIVES/paths.py` | Uncommitted `.git` fallback patch from `agent-governance-system-catvm` (kept outside `LAB_PAYLOAD` per `lab_scope.py`) |
 | `quantum_verification_binaries/` | 168 KB | `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/experiments/` | 9 compiled Linux ELF binaries (`e101_walksat`, `openssl_*`, `rsa_*`) + `SHA256SUMS` archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in Git) |
 
-See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
+See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
 
 ## Rules
 

@@ -1,13 +1,19 @@
 # Lab archive recovery
 
-Start at the [Seagate catalog](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/INDEX.md).
-Both mount paths below reach the same directory. The second path is useful
-when following older receipts.
+Start at the [Seagate catalog](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/INDEX.md) (or the top-level [CCC master catalog](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/INDEX.md)).
+Both mount paths below reach the same directory. The second path is a symlink alias.
 
 ```sh
-archive='/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS'
-alias_path='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/AI/Archive/AGS'
+archive='/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/01_AGS_ARCHIVE'
+alias_path='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/01_AGS_ARCHIVE'
 test "$archive" -ef "$alias_path"
+```
+*(Historical receipts predating 2026-12-13 may cite the former path `CCC/AI/Archive/AGS`.)*
+
+To offload a new batch cleanly (strips `.venv`/`node_modules`/OS junk, blocks unencrypted secrets, writes `SHA256SUMS` + receipt, updates `INDEX.md`, and checks catalog parity):
+
+```sh
+python3 -B _archive/archive_offload.py --source <path> --bucket 02_LAB_RESEARCH --slug <name>
 ```
 
 From `THOUGHT/LAB`, check all catalog links and immediate entries. Add
@@ -26,7 +32,7 @@ python3 -B _archive/check_archive.py "$archive" --verify
 | Dec 4 | `01_FULL_REPO_BACKUPS/agent-governance-system_full_2026-12-04.zip` | [Visual BMP checksums](2026-12-11_visual_bmp.md) use repository-relative names. |
 | Dec 11 | `01_FULL_REPO_BACKUPS/2026-12-11_main_071ad61d/` | Full Git bundle and dependent increment through `0f449054`. See `cleanup-verified.txt`. |
 | Dec 11 | `02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip` | [83 file checksums](2026-12-11_gemini.sha256). The encrypted checkout recovery is a separate sibling directory. |
-| Dec 13 | `02_LAB_RESEARCH/2026-12-13_Lab_Scratch/` | [Batch checksums](2026-12-13_lab_scratch.sha256) and the [mounted recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/02_LAB_RESEARCH/2026-12-13_Lab_Scratch/ARCHIVE_MANIFEST.md). |
+| Dec 13 | `02_LAB_RESEARCH/2026-12-13_Lab_Scratch/` | [Batch checksums](2026-12-13_lab_scratch.sha256) and the [mounted recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-13_Lab_Scratch/ARCHIVE_MANIFEST.md). |
 
 ## December 13 research evidence
 

@@ -6,7 +6,7 @@ The raw PDF corpus originally stored at:
 
 was removed from this repository after confirming it matched the archived copy at:
 
-`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/04_PROMPTS_AND_DOCS/Documents/Research Papers/Arxiv Menu_2/raw/`
+`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/01_AGS_ARCHIVE/04_PROMPTS_AND_DOCS/Documents/Research Papers/Arxiv Menu_2/raw/`
 
 The repo copy contained 99 files, about 195M total. A filename and SHA-256 manifest comparison matched the archive copy exactly.
 
