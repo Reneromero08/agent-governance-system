@@ -16,7 +16,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 TRAINING = "853452f8e9313349494bacb8d55877445bf54645c69b114314bfef3ba058f39a"
-TRANSFER = "PENDING_TRANSFER"
+TRANSFER = "cbce9da6083e3d21e2568a2e79d60a789629006bfbd499e5f8cf20fc10a9e94b"
 
 
 def main():

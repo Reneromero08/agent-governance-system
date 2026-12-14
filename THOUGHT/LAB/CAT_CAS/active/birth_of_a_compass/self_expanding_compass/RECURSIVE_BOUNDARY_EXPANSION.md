@@ -2,10 +2,10 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 41.** The [latest checkpoint](learning_when_to_trust/REPORT.md)
-learns when to follow or reverse a previous observation. Its calibrated
-cutoff suppresses advice on random sequences. Withholding advice still
-costs more work than the unrestricted controller on the tested mixture.
+**2026-12-14 at Reader 42.** The [latest checkpoint](learning_to_revise_strategy/REPORT.md)
+can replace the inherited learning rule after testing its own proposals.
+Editing saved work against a veto, but the editor still cost 9.64% more
+than Reader 41. Keep Reader 41 as the comparison parent.
 
 ## What must keep growing
 
@@ -1664,6 +1664,23 @@ random opportunities versus 60.26% on regular patterns. It still
 cost 8.12% more on patterns than unrestricted Reader 41. Can the
 reader learn the price at which refusing advice is worth the lost
 opportunity and the expense of monitoring?
+
+## Reader 42 · can the editor tell when its strategy is failing?
+
+[Learning to revise a strategy](learning_to_revise_strategy/REPORT.md).
+After costly misses the Compass inferred signed delays from transitions
+and tried the new rule on disagreements. It edited 66 of 128 primary
+streams, 26 repeatedly. Edits saved 4.40% against the same process
+with writing disabled. Immediate adoption was cheaper, and the full
+procedure lost to the parent and the join-only trigger. The first
+development edit survived a fourth EIGEN_BUDDY write and rollback.
+
+The evaluator found 166 rejections caused only by requiring six
+disagreements before the deadline. Of 158 with a full local audit,
+155 rejected rules cost less over the next 64 jobs. A separate
+score failure rejected many harmful rules. Can the Compass learn
+when one more comparison is worth paying for, including the cost
+of searching for a proposal that might never be used?
 
 ## Experiment history
 
