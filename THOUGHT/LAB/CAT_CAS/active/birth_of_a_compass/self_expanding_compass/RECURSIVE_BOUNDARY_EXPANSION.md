@@ -1231,6 +1231,25 @@ search and correction loop. The last learned reader remains 21.
 Can it reconstruct how to deal with faulty observations and extend
 that strategy to new sizes without copying a solved tree?
 
+## Can the Compass infer how far to trust a measurement?
+
+[Reader 22](learning_what_to_remember/RELIABILITY.md) refused to
+choose among three incomparable explanations on independent devices.
+Given optional identity across resets, it bought 129 paired experiments
+and inferred the least consistent error language. Twenty-three models
+still fit. It stored the rule allowing zero or one discrepancy in
+28 new response coordinates. The reset option and compact writer were
+provided.
+
+On 12 new seeds the rule reappeared 12 times against nine with linked
+random questions and zero with independent ones. A simple nested design
+also got all 12 at lower total cost. On fresh externally generated
+panels with one faulty bit, fixed questions yielded 53 correct answers
+out of 60, seven open and no wrong answers. Two faulty bits produced
+seven wrong answers. With the short inherited policy the new reader
+declined all 60 even on clean panels. Can it use its model of what
+went wrong to learn where to spend the next question?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
