@@ -19,6 +19,15 @@ Use a case name for one replay, or a reviewed script path for one HOLO check.
 and loader gaps. These commands execute no experiments. Use the strict
 `replay_audit.py audit` command below when a mismatch should fail a gate.
 
+The short report groups changed files in the same directory when they share
+the same affected cases, role and status. For example, ten shared modules
+across 15 cases account for 150 pin differences. Cases can appear in several
+groups. The first three groups prioritize missing inputs and recorded evidence.
+Use `--limit` to adjust the display. In `--json`, `difference_groups` lists
+every path and affected case. `cases[].differences` retains each case's
+expected and current hashes. A difference alone says nothing about the
+experiment's output.
+
 ### Historical HOLO scripts
 
 The [reviewed list](../_tools/holo_sources.sha256) covers 24 CAT_CAS scripts.

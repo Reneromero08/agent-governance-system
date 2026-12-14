@@ -86,6 +86,50 @@ class HoloTests(unittest.TestCase):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_group_only_shared_paths_with_the_same_role_state_and_cases(self):
+        def diff(path, kind="supplemental", current="now", expected="old"):
+            return dict(path=path, kind=kind, current=current, expected=expected)
+
+        rows = [
+            dict(case="a", verified=6, differences=[
+                diff("pkg/one.py"), diff("pkg/two.py"), diff("pkg/rare.py"),
+                diff("pkg/cli.py", "support"), diff("pkg/absent.py", current=None),
+                diff("elsewhere/helper.py")]),
+            dict(case="b", verified=5, differences=[
+                diff("pkg/two.py"), diff("pkg/one.py", expected="older"),
+                diff("pkg/cli.py", "support"), diff("pkg/absent.py", current=None),
+                diff("elsewhere/helper.py")]),
+            dict(case="c", verified=1, differences=[]),
+            dict(case="d", error="unknown revision"),
+        ]
+        with patch.object(doctor, "comparisons", return_value=rows), patch.object(holo, "inspect", return_value=[]):
+            report = doctor.build(set())
+        groups = report["difference_groups"]
+        self.assertEqual(len(groups), 5)
+        self.assertEqual(sum(g["pins"] for g in groups), 11)
+        self.assertEqual(groups[0]["status"], "absent_or_linked")
+        self.assertEqual(groups[1], dict(kind="supplemental", status="changed", cases=["a", "b"],
+                                         paths=["pkg/one.py", "pkg/two.py"], pins=4))
+        self.assertEqual(report["cases"][1]["differences"][1]["expected"], "older")
+        text = "\n".join(doctor.display(report, 2))
+        self.assertIn("1/3 match", text)
+        self.assertIn("11 pins · recorded 0 · supplemental 9 · support 2", text)
+        self.assertIn("Absent or linked | pkg/absent.py", text)
+        self.assertIn("pkg/ (2 files) · supplemental · 2 cases", text)
+        self.assertIn("3 more groups", text)
+        self.assertNotIn("pkg/rare.py", text)
+        self.assertEqual(doctor.difference_groups(rows[2:]), [])
+
+    def test_group_counts_do_not_merge_roles_or_equal_size_case_sets(self):
+        groups = doctor.difference_groups([
+            dict(case=name, differences=[dict(kind=kind, path=path, current="now")])
+            for name, kind, path in [("x", "supplemental", "pkg/same.py"),
+                                     ("y", "recorded", "pkg/same.py"),
+                                     ("z", "supplemental", "pkg/other.py")]])
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(groups[0]["kind"], "recorded")
+        self.assertEqual(groups[0]["cases"], ["y"])
+
     def test_pin_types_and_live_coverage_are_independent(self):
         name = "partial_trust"
         saved = {"recorded": {"driver.py": "a"}, "supplemental": {"helper.py": "b"},
