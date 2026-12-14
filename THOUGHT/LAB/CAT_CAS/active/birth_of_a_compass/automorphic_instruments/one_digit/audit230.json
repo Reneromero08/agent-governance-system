@@ -1,0 +1,170 @@
+{
+  "inputs": {
+    "angular229.py": "d331ec8d479a7a9447efe11869f3b12a2dd4fd00376883e57f10bc89d2434a66",
+    "audit230.py": "961665e1e04c46269449140e3a71eff9bfb11021fbcf1b2a6608d319cf1f95e3",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "picard230.json": "afed5cd29f7d3d95cac188f9760c944808e5e74c5dad17684fc958448c82c160",
+    "picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "predict230.json": "07a78fd14e622086f8b634f243577ef9dd33a8d477da522006e10fa043422d99",
+    "produce230.py": "1723d00b6bcdca19eb32678608d5da6d190098963318d478b0639ba14e092ce1"
+  },
+  "rows": [
+    {
+      "center": "20.707988805953",
+      "checks": [
+        3,
+        5,
+        5
+      ],
+      "even_norm": 2694172104296242,
+      "extended": [
+        138856,
+        131060,
+        7418002
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 122,
+      "log_floor": "0.957670289",
+      "modes": 3626,
+      "odd_norm": 2467020752855586,
+      "same_radius": [
+        5,
+        5,
+        5
+      ],
+      "seed": "20.70798880"
+    },
+    {
+      "center": "22.962301052841",
+      "checks": [
+        4,
+        9,
+        3
+      ],
+      "even_norm": 3115097151821909,
+      "extended": [
+        127721,
+        242230,
+        8015019
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 194,
+      "log_floor": "0.849232994",
+      "modes": 3626,
+      "odd_norm": 3864212350928139,
+      "same_radius": [
+        5,
+        5,
+        7
+      ],
+      "seed": "22.96230105"
+    },
+    {
+      "center": "23.889784137367",
+      "checks": [
+        4,
+        7,
+        4
+      ],
+      "even_norm": 2730598916007174,
+      "extended": [
+        208084,
+        110497,
+        6032618
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 76,
+      "log_floor": "0.882145583",
+      "modes": 3626,
+      "odd_norm": 2679795060093401,
+      "same_radius": [
+        5,
+        5,
+        8
+      ],
+      "seed": "23.88978413"
+    },
+    {
+      "center": "25.723921691549",
+      "checks": [
+        5,
+        13,
+        4
+      ],
+      "even_norm": 2842291807387766,
+      "extended": [
+        227283,
+        246629,
+        10588974
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 155,
+      "log_floor": "0.837694115",
+      "modes": 3626,
+      "odd_norm": 3157383117289987,
+      "same_radius": [
+        7,
+        6,
+        3
+      ],
+      "seed": "25.72392169"
+    },
+    {
+      "center": "25.918643761841",
+      "checks": [
+        4,
+        11,
+        4
+      ],
+      "even_norm": 2306841435302982,
+      "extended": [
+        284937,
+        184178,
+        8044435
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 87,
+      "log_floor": "0.979053158",
+      "modes": 3626,
+      "odd_norm": 2526433087375498,
+      "same_radius": [
+        4,
+        6,
+        11
+      ],
+      "seed": "25.91864376"
+    },
+    {
+      "center": "27.144984375833",
+      "checks": [
+        5,
+        11,
+        4
+      ],
+      "even_norm": 1979267583371283,
+      "extended": [
+        122919,
+        126189,
+        21062672
+      ],
+      "hecke_count": 4896,
+      "hecke_peak": 108,
+      "log_floor": "0.879340113",
+      "modes": 3626,
+      "odd_norm": 1986194306360763,
+      "same_radius": [
+        10,
+        8,
+        11
+      ],
+      "seed": "27.14498438"
+    }
+  ],
+  "scale": 1000000000000000,
+  "tail": {
+    "absolute": 153524646,
+    "log": 208270368,
+    "radius": 68,
+    "relative": 208270346
+  }
+}
