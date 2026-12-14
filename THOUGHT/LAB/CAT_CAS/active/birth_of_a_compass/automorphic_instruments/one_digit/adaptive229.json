@@ -1,0 +1,83 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "adaptive": 7
+    },
+    "exact_source": "f6b988b5dd585f6b81d3ec647270949111ecbae6eac8211f38b6014335fb081a",
+    "lock": "8457126ccb962223302d95ebbf13d3624c7e13d9246001a1b5863069a7e64f08",
+    "sha256": "f6b988b5dd585f6b81d3ec647270949111ecbae6eac8211f38b6014335fb081a",
+    "status": "lean_kernel_verified"
+  },
+  "engine": {
+    "cli.py": "ab74fb15dbd88077ea1847643e7b027ee775c8f2ef55339929b146eaf16f94b0",
+    "formalgen/__init__.py": "2575b2ddcffabda2a524ea00a0c98f9190f2cf74e41e55054487cf3d9c633ad2",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "bbe5c32638506b642e13c86aef6540cfcc02eaecfd77fbfb63e3f59479785a50",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "632144f99512f180ee10c6bd85cd786c51785f8159b3e094144c118e02476c9a",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "d86f0ded4e432427a1371b40434ebb6edd45d2ae3bc9d78d4703f85e2bf2b458",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb",
+    "formalgen/loader.py": "9937fb66a4265482c107e80e4312e954e2f0a02a83a65a9687dab48c190c216f",
+    "formalgen/mutators.py": "17329fa3cd461e254e75fe73b829488f6f51405caa4d0a79db7ee3554c0589a0",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "65e59016ebdf776586c1646f4233e31c73e6926992fb02ac888bbd728f456feb",
+    "formalgen/schema.py": "340e66a0c28a8552d118406975aea221545e076423d9bffde15ee395c98a72e3",
+    "formalgen/typing_and_feasibility.py": "666637898e60d9c9d96dbc8b730f89d91802b0f43287baffe5f7d4cefab43f12"
+  },
+  "law": {
+    "dependencies": {
+      "apart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "derivative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reserve": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "234874f8f56f582150db4a9e4fd4fe1e0a139d150996dd6c4b8328de61a3d3ee",
+    "sha256": "216cc6db5bc4f0975b66aa13ea4934b620137de91db6c1c504390136e583dec8",
+    "status": "lean_kernel_verified"
+  },
+  "limits": {
+    "numerator_high": "601/512",
+    "numerator_low": "3329/4096",
+    "ratio_high": "19693568/5764801",
+    "ratio_low": "13635584/43046721"
+  },
+  "scope": "Derivative numerator identity, reserve, incompatible errors and rational constants. Complex modulus, calculus, continuous inversion and the circle argument are on paper.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "AdaptiveLaw.lean": "216cc6db5bc4f0975b66aa13ea4934b620137de91db6c1c504390136e583dec8",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "adaptive229.py": "28e526c76e183cd6dea2a950a1311ad81415391ba4abd715e67968b9179be286",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify214.py": "4905694366bd801aa6f63d4a6499acc30d204a08c8119a5e9e0771eb72339a96"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}

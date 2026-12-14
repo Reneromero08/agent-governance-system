@@ -266,6 +266,15 @@ Euler-product class. [New papers](one_digit/PAPERS228.md) also led
 to a [three-reading test](one_digit/SPLIT228.md) on two Gaussian
 primes of equal energy. An extra hidden prime defeats that design.
 
+With all three factors present, [four magnitudes are necessary
+and sufficient](one_digit/RETURN229.md) for their three free weights
+at fixed real part six and unknown gain. If the extra prime is
+optional, [two different returns](one_digit/IDENTIFY229.md) can
+distinguish a short list of candidates above a signal threshold.
+On [48 complete Gaussian character products](one_digit/ANGULAR229.md)
+the four-site estimator missed 90 of 144 targets. Eight sites recovered
+all 144 within .03 in each of three conditions.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
