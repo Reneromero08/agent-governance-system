@@ -54,5 +54,125 @@
     "receipt": {
       "THOUGHT/LAB/_refactor/test_transfer_controls.py": "bfe391627e660a539ce8c1ee16c9a4c7253bc9e72077a2bc1c4feafa46958eb7"
     }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/families.holo": "01a5df40310b266d0e5901d0306c04d24eaf52ab1ed46e63bbcf2530c54bcac2",
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/VERDICT.md": "78ab394aac862ebf75e728ca5b27fcc52fa726cacb1295b72bae1d34430bb2e0"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/audit.json": "c8251ef0390b70efd45900062123dc6be1fc30dbc44e8c63ba3008ab61eb647c",
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/family.py": "e38cdc2f3885acd7e6ada70148fdbdff050441449f120e53d04867fee1eb75ef",
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/wiring.py": "3c15ea247e51669cd2325f1daaee631a01bf86b543ce052ae5d2b6d969965d61",
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/Residual.lean": "3c94c8cf37da116578819ebdc721df355a88366a72e05717b7dc959fef1dcd44",
+      "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/REPORT.md": "b8cc6033c5b07d3974dfae44e23d6e8673aa76d19f3ef24a84f6799ffad45fb2",
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_graph.py": "7ceac4974526e52e885ec71c81bcace3726e3113fb60bdb5cb2603eaa2bc1e77"
+    },
+    "brief": {
+      "key": "cuts",
+      "names": [
+        "Q57",
+        "MERA",
+        "Compass",
+        "carrying_the_cut",
+        "FORMALGEN",
+        "birth_of_a_compass"
+      ],
+      "vault": "MERA",
+      "question": "Can a minimum-cut score replace the family when a later query adds constraints?",
+      "result": "Among 6,296 archived queries, 127 of 325 groups with identical base, counts and attempts have different free-vertex counts.",
+      "limit": "On the same MERA graph with different boundary sites, both reach 50 in four attempts. Pinning vertex 55 inside fails on row 34 and succeeds on row 60. Both allow outside.",
+      "reuse": "family.py · Family.condition and Residual.lean in carrying_the_cut",
+      "next": "Use rows 34 and 60 as a regression pair for any proposed compressed state. Preserve both pin answers and the original unconditioned family.",
+      "test": "test_cut_summary"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/task1_plv.py": "08581bd553e7d12a23adf30a0ae810dbbe40cf47ecb5dc29664c3d91a3501ed0",
+      "THOUGHT/LAB/_lib/receipt.py": "367b5bf33edfdd73d3539839e43350a3768a5ee6b9acd3ec82c20b1a7db0798d"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
+      "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/phase.py": "50a92460f317a8c4b60e0ac69a8c7fffc18be3a5119af5fc14e39ea3e0e8947c",
+      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md": "906c1dd4cf327c131c69885b4eddf162ee9decb107254bf1bf252b6152483a45"
+    },
+    "brief": {
+      "key": "phase",
+      "names": [
+        "Eigen Buddy",
+        "eigen_buddy",
+        "EIGEN_HOLO",
+        "HOLO",
+        "cassette",
+        "catalytic",
+        "restoration"
+      ],
+      "vault": "Eigen Alignment Q34",
+      "question": "Does a matching phase score certify exact tape restoration?",
+      "result": "Doubling a four-token synthetic input preserved Eigen Buddy circular order and matched HOLO's self-loss. The pure catalytic receipt failed R3.",
+      "limit": "Phase ignores positive scale. This control measures neither GPT-2 quality nor compression speed.",
+      "reuse": "_lib/receipt.py · verify_receipt plus the matched phase loss",
+      "next": "Keep exact pre/post bytes for reversible paths. Score phase, norm and held-out token loss separately for lossy paths.",
+      "test": "test_phase_and_restoration"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/_lib/qgt_lib/python/qgt.py": "4d6c52de82fa26ba2b763d4079fc9cbe47268e4aa427661fd682a59fa100a418",
+      "THOUGHT/LAB/FORMULA/baselines/v2_2/q43_qgt/VERDICT.md": "3f460ef7cd2d02cbdb64910a61f036c786946ab1be91bcd5c2e5870da600e823"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
+      "THOUGHT/LAB/_lib/observability.py": "0045cb0da7642fb49b9d6c8bf12d2674e87706b87d042abd89f3167237b8399e",
+      "THOUGHT/LAB/_lib/spectral.py": "d20ccc23e618fa23441dda65dcce290dd44d8fed195367aa3411d4da121ada9b"
+    },
+    "brief": {
+      "key": "geometry",
+      "names": [
+        "Q43",
+        "QGT",
+        "qgt_lib",
+        "quantum geometry",
+        "spectral",
+        "information",
+        "alignment"
+      ],
+      "vault": "QGT",
+      "question": "Which information survives if an agent keeps only the covariance spectrum?",
+      "result": "Four unit vectors and a cyclic relabeling have equal QGT spectra and participation ratios. Paired retrieval fell from 4/4 to 0/4.",
+      "limit": "An unlabeled summary cannot certify correspondence. This is a synthetic control, not a model result.",
+      "reuse": "_lib/observability.py · conflict and _lib/spectral.py · participation_ratio",
+      "next": "Hold out paired rows. Compare the proposed map with a permutation control and report retrieval alongside rank.",
+      "test": "test_geometry_and_labels"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/DISCOVERY_AFFINITY_FIX_LOCAL_PAIRED_SUMMARY.json": "c413259069ca4cd6a28dbf11840a8550f775edb74d82c823191fb80297d8114a",
+      "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/PHASE6_AUTHORITY.json": "192c0fd4fc6c0f846159d47cda924819eb567699f42bebd736e40ab93e139401"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
+      "THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/DISCOVERY_AFFINITY_FIX_LOCAL_PAIRED_SUMMARY.md": "133fe1172146a8a6b590b980bb53ae80057b501206b2c81844d4a16472ff4821"
+    },
+    "brief": {
+      "key": "pmu",
+      "names": [
+        "Small Wall",
+        "small_wall_phase6",
+        "phase6b6",
+        "d07_pmu_carrier_tomography",
+        "hardware"
+      ],
+      "vault": "Small Wall",
+      "question": "What can Family 10h discovery tell the Small Wall reviewers?",
+      "result": "Recomputing primary minus sham from recorded round summaries gives 0.06500 and 0.07306. Both generic envelopes are below 0.25 of the contrast.",
+      "limit": "Discovery emitted no claim. Small Wall remains software-only. The affinity failure invalidated the official attempt.",
+      "reuse": "Discovery summary for the contrast and PHASE6_AUTHORITY.json for scope",
+      "next": "In a software replay, keep invalid acquisition, negative result and exploratory success as separate outcomes.",
+      "test": "test_discovery_and_authority"
+    }
   }
 ]

@@ -6,8 +6,10 @@ import re
 
 if __package__:
     from . import repo_graph as graph
+    from . import lab_routes
 else:
     import repo_graph as graph
+    import lab_routes
 
 
 BAND = re.compile(r"(BAND|REPLAY|TRANSFER)(\d+)\.md$")
@@ -34,7 +36,8 @@ TOOL_GROUPS = {
         ags-knowledge-graph ags_graph.py experiment_map.py graph_search.py live_graph.py
         install_graph.py benchmark_graph.py repo_graph.py research.py connections.py
         research_memory.json reviewed_connections.json research_transfers.json evidence_links.py
-        impact.py board.py audio_refs.py""",
+        impact.py board.py board_ops.py board_research.py board_verify.py board_vectors.py
+        frontier.py lab_routes.py reviewed_calls.tsv audio_refs.py""",
     "replay": """REPLAY_GUIDE.md COMPASS_REPLAYS.md replay_manifests replay_audit.py
         replay_doctor.py holo_replay.py compass_freeze.py paired_replay.py canon_handoff.py""",
     "maintenance": """CORTEX_AUDIT.md PROMPT_PHASE2_CODE_AUDIT.md ABSORPTION_LEDGER.json
@@ -50,7 +53,9 @@ TOOL_GROUPS = {
 def legacy_routes():
     """Keep unsupported drafts visible in the physical map without guessing their role."""
     routes = {"CONNECTIONS.md": (RESEARCH, "connections"),
-              "connection_checks.py": (RESEARCH, "connections")}
+              "connection_checks.py": (RESEARCH, "connections"),
+              "test_transfer_controls.py": (RESEARCH, "connections"),
+              "test_research_bridges.py": (RESEARCH, "connections")}
     for title, drivers in graph.connections.STUDIES.items():
         for name in (title + ".md", *drivers, *SUPPORT.get(title, ()), f"test_{title.lower()}.py"):
             routes[name] = (RESEARCH, title)
@@ -68,15 +73,13 @@ def resolve(db, term):
     if p.is_absolute() or ".." in p.parts:
         raise ValueError("Expected a Lab path or unique Lab folder name")
     base = p if p.is_relative_to(graph.LAB) else graph.LAB / p
-    if db.execute("SELECT 1 FROM files WHERE path=? OR instr(path,?)=1 LIMIT 1",
-                  (str(base), str(base) + "/")).fetchone():
+    if lab_routes.indexed(db, base):
         return base
     if len(p.parts) == 1:
-        matches = set()
-        for name, in db.execute("SELECT path FROM files WHERE instr(path,?)=1 AND instr(path,?)>0",
-                                (str(graph.LAB) + "/", "/" + str(p) + "/")):
-            matches.update(parent for parent in Path(name).parents if parent.name == p.name
-                           and parent.is_relative_to(graph.LAB))
+        prefix = str(graph.LAB) + "/"
+        files = (s[len(prefix):] for s, in db.execute(
+            "SELECT path FROM files WHERE instr(path,?)=1 AND instr(path,?)>0", (prefix, "/" + str(p) + "/")))
+        matches = {graph.LAB / s for s in lab_routes.matches(files, {p.name})[p.name]}
         if len(matches) == 1:
             return matches.pop()
         if matches:
@@ -96,12 +99,44 @@ def role(path):
     return "docs" if suffix == ".md" else "other"
 
 
-def partition(root, files):
+def numbered_guides(root, files):
+    """Later series replaced BAND reports with several reproducible named reports."""
+    if root.name != "one_digit":
+        return {}
+    start = min((int(m[2]) for p, (_, tracked) in files.items()
+                 if tracked and p.parent == root and (m := BAND.fullmatch(p.name))),
+                default=None)
+    if start is None:
+        return {}
+    groups = defaultdict(list)
+    for p, (sha, tracked) in files.items():
+        m = re.fullmatch(r"([A-Z_]+?)(\d+)\.md", p.name)
+        if (not tracked or p.parent != root or not m or "PLAN" in m[1]
+                or int(m[2]) < start or BAND.fullmatch(p.name)):
+            continue
+        groups[m[2]].append(p)
+    found = {}
+    for key, docs in groups.items():
+        if len(docs) < 2 or root / f"BAND{key}.md" in files:
+            continue
+        linked = []
+        for p in sorted(docs):
+            text = header(p, files[p][0]).get("replay", "")
+            scripts = re.findall(r"(?<![\w/])([a-zA-Z_]+(\d+)\.py)\b", text)
+            if any(n == key and files.get(root / name, (None, False))[1] for name, n in scripts):
+                linked.append(p)
+        if len(linked) >= 2:
+            found[key] = linked
+    return found
+
+
+def partition(root, files, additional=()):
     """Group a folder one level at a time. Require local band documents first."""
     groups = defaultdict(list)
     local = [p for p in files if p.parent == root]
     bands = {m[2] for p in local if (m := BAND.fullmatch(p.name))}
     if bands:
+        bands.update(additional)
         # The first run sometimes predates the BAND convention.
         bands.update(m[1] for p in local if (m := re.fullmatch(r"t(\d+)_catalogue.json", p.name)))
     for p in files:
@@ -192,12 +227,64 @@ def indexed(db, root, only=None):
         (prefix, str(root) + "0")) if only is None or p == str(only)}
 
 
+def brief(db, term, valid):
+    """Show explicit guidance and dependencies when there is no reviewed synthesis."""
+    root = resolve(db, term)
+    if db.execute("SELECT 1 FROM files WHERE path=?", (str(root),)).fetchone():
+        root = root.parent
+    prefix = str(root) + "/"
+    docs = [root / name for name in ENTRY if name.endswith(".md")]
+    docs.extend(Path(p) for p, in db.execute(
+        "SELECT path FROM files WHERE path>=? AND path<? AND tracked=1 AND path LIKE '%.md' "
+        "AND instr(substr(path,?),'/')=0 ORDER BY length(path),path LIMIT 3",
+        (prefix, str(root) + "0", len(prefix)+1)))
+    info = {}
+    for path in dict.fromkeys(docs):
+        row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1 AND bytes<=262144",
+                         (str(path),)).fetchone()
+        if not row or not valid(db, str(path), row[0]):
+            continue
+        data = (graph.ROOT / path).read_bytes()
+        if hashlib.sha256(data).hexdigest() != row[0]:
+            continue
+        labels = {"question": "question", "core_target": "question", "finding": "result",
+                  "result": "result", "verdict": "result", "limitation": "limit", "limits": "limit",
+                  "failure": "limit", "off-frame": "off-frame", "reuse": "reuse", "next": "next", "next step": "next",
+                  "repro": "replay", "branch_status": "status", "status": "status"}
+        for n, line in enumerate(data.decode(errors="replace").splitlines(), 1):
+            name, sep, value = line.replace("**", "").partition(":")
+            key = labels.get(name.strip().casefold())
+            if sep and key and value.strip():
+                info.setdefault(key, f"{value.strip()[:160]} · {path.relative_to(root)}:{n}")
+            if line.startswith("# "):
+                info.setdefault("title", f"{line[2:162]} · {path.relative_to(root)}:{n}")
+    scope = root.relative_to(graph.LAB)
+    if "reuse" not in info:
+        for dst, count in db.execute("""
+                SELECT e.dst,count(DISTINCT e.src) FROM edges e
+                JOIN files s ON s.path=e.src JOIN files d ON d.path=e.dst
+                WHERE e.dst>=? AND e.dst<? AND s.tracked=1 AND d.tracked=1
+                AND e.kind IN ('imports','loads','invokes') AND e.basis!='ambiguous'
+                GROUP BY e.dst ORDER BY 2 DESC,e.dst LIMIT 3""", (prefix, str(root) + "0")):
+            if valid(db, dst):
+                info["dependency"] = f"{Path(dst).relative_to(root)} · {count} indexed callers"
+                break
+    yield f"{scope} | Tracked guides and dependencies"
+    for key, backup in (("question", "title"), ("result", "status"), ("limit", "off-frame"),
+                        ("reuse", "dependency"), ("next", "replay")):
+        label = key if key in info or backup not in info else backup
+        if label in info:
+            yield f"{label.title()} | {info[label]}"
+    yield f"Map | ags-graph map {scope}"
+
+
 def build(db, term, valid, band=None, detail=False, limit=3):
     path = resolve(db, term)
     single = db.execute("SELECT 1 FROM files WHERE path=?", (str(path),)).fetchone()
     root = path.parent if single else path
     files = indexed(db, root, path if single else None)
-    groups = partition(root, files) if root != LEGACY else defaultdict(list)
+    extra = numbered_guides(root, files) if not single else {}
+    groups = partition(root, files, extra) if root != LEGACY else defaultdict(list)
     base = root
     if root == LEGACY or (not single and root in (RESEARCH, TOOLS)):
         routes = legacy_routes()
@@ -247,6 +334,8 @@ def build(db, term, valid, band=None, detail=False, limit=3):
         members = groups[key]
         folder = LEGACY if members[0].is_relative_to(LEGACY) and root in (TOOLS, RESEARCH) else root
         docs = [path] if single else anchors(folder, key, members)
+        if not docs and key in extra:
+            docs = extra[key][:limit]
         fallback = key.isdecimal() and not docs
         if fallback:
             docs = list(early_guides(root, members, files))

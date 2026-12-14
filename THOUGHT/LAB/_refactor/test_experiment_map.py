@@ -57,6 +57,29 @@ class ExperimentMapTests(unittest.TestCase):
         self.assertEqual((first["group"], first["drafts"]), ("224", 1))
         self.assertNotIn("inventory", self.report())
 
+    def test_brief_keeps_off_frame_label_and_excludes_drafts_and_child_claims(self):
+        self.add("README.md", "CORE_TARGET: choose a digit\nOFF-FRAME: locate zeros")
+        self.add("RESULTS.md", "Result: unreviewed", tracked=False)
+        self.add("other/README.md", "Result: another experiment")
+        brief = list(nav.brief(self.db, "example", lambda *_: True))
+        self.assertIn("Question | choose a digit · README.md:1", brief)
+        self.assertIn("Off-Frame | locate zeros · README.md:2", brief)
+        self.assertFalse(any(line.startswith("Result") for line in brief))
+
+    def test_numbered_reports_need_two_tracked_replays_in_the_same_series(self):
+        self.folder /= "one_digit"
+        self.add("BAND222.md")
+        for n in ("73", "227", "228", "229", "230"):
+            self.add(f"check{n}.py", tracked=n != "230")
+            self.add(f"REPORT{n}.md", f"REPRO: python3 check{n}.py")
+            script = "227" if n == "228" else n
+            self.add(f"RUN{n}.md", f"REPRO: check{script}.py", tracked=n != "229")
+            self.add(f"PLAN{n}.md", f"REPRO: check{n}.py")
+        files = nav.indexed(self.db, self.folder)
+        found = nav.numbered_guides(self.folder, files)
+        self.assertEqual(list(found), ["227"])
+        self.assertEqual(len(nav.partition(self.folder, files, found)["227"]), 4)
+
     def test_report_replay_proof_and_later_work(self):
         report = self.report(band="222")
         entry, = report["entries"]

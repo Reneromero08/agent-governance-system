@@ -5,6 +5,11 @@
 ```sh
 ags-graph status
 ags-graph overview
+ags-graph brief
+ags-graph brief cuts
+ags-graph brief phase --vault
+ags-graph brief geometry
+ags-graph brief pmu
 ags-graph research Q34
 ags-graph discover CAT_CAS/active/birth_of_a_compass/joint_sampling --against EIGEN_HOLO
 ags-graph trace _lib/env_paths.py
@@ -20,6 +25,23 @@ ags-graph trace EIGEN_HOLO/eigen_buddy/docs/PROTOCOL_SPEC.md --out --kind protoc
 ags-graph trace _lib/qgt_lib/python/results/q34_cross_lingual.json --kind numeric_match
 ags-graph trace FORMULA/baselines/v1/questions/high_q41_1500/q41_geometric_langlands.md --out --kind citation
 ```
+
+Use `brief` to choose a reviewed question. Each answer gives a result,
+its limits, code to reuse, the next check and a test name. The
+[registry](reviewed_connections.json) pins both endpoints and the control
+inputs. A changed pin withholds the answer until review. From the Lab root,
+run the four local CPU checks with
+`../../.venv-linux/bin/python -B -m unittest _refactor.test_research_bridges`.
+The optional `--vault` adds one related note title as a lead. An ordinary
+folder such as `brief one_digit` shows labeled guide excerpts and indexed
+dependencies where available. Treat these as navigation hints.
+
+At a [board checkpoint](handoffs/README.md#checkpoint-reads), a primary
+lane or subscription covering a reviewed source can receive a short
+`GRAPH` hint when another Lab project cites a reviewed endpoint by SHA-256.
+The board checks the live files against the index and remembers the citing
+file version per reader and question. A citation proves a link only.
+The existing refresh and checkpoint handle delivery. No tests run on a read.
 
 The [reviewed XERJ list](xerj_links.tsv) records 75 shortened citations,
 two numerical matches and one protocol comparison from the historical Lab
@@ -100,6 +122,7 @@ ags-graph replay
 ags-graph map FORMULA/active/v2_3/q07_multiscale
 ags-graph map one_digit
 ags-graph map one_digit --band 222
+ags-graph map one_digit --band 227
 ags-graph map one_digit --band shared
 ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse
 ```
@@ -110,8 +133,10 @@ are Lab-relative (`base` is `.`). Use `map _refactor --json` for its physical
 inventory, including unassigned drafts. The Lab-wide map counts each file once.
 See the [replay guide](REPLAY_GUIDE.md) for the on-demand dependency check.
 
-A band number groups filenames in the
-same folder as a BAND, REPLAY or TRANSFER document. Shared files include
+A band number groups filenames in the same folder as a BAND, REPLAY
+or TRANSFER document. In `one_digit`, later numbers also qualify when
+two tracked reports each cite a same-numbered tracked local script in
+`REPRO`. Plans alone cannot create these groups. Shared files include
 unnumbered names and names with conflicting bands. A group alone establishes
 no dependency. The detail view reads the question, status and reproduction
 command from the named guide. A registration may cite an earlier check.

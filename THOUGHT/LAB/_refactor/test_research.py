@@ -73,6 +73,33 @@ class ResearchTests(unittest.TestCase):
         with ExitStack() as stack:
             return list(cli.query(SimpleNamespace(**args), self.db, stack))
 
+    def test_brief_and_alerts_require_current_controls_and_scoped_sha_links(self):
+        left, right = r.LAB / "FORMULA/a/result.md", r.LAB / "CAT_CAS/b/tape.json"
+        test = r.LAB / "_refactor/control.py"
+        pair = {str(p): self.put(p, p.name) for p in (left, right)}
+        info = dict(key="cuts", names=["Q57"], question="same?", result="distinct",
+                    limit="sample", reuse="probe", next="repeat", test="test_cut")
+        self.put(r.LAB / "_refactor/reviewed_connections.json", json.dumps([
+            dict(pair=pair, receipt={str(test): self.put(test, "original")}, brief=info)]))
+        source = r.LAB / "EIGEN_HOLO/trial/log.md"
+        for path, basis in [(source, "sha256"), (r.LAB / "FORMULA/x/log", "sha256"),
+                            (r.LAB / "OTHER/archive/log", "sha256"),
+                            (r.LAB / "OTHER/x/log", "ambiguous")]:
+            self.put(path, str(path))
+            self.db.execute("INSERT INTO edges VALUES(?,?,'hash_ref',?,1,'')",
+                            (str(path), str(left), basis))
+        def alerts(lane="CAT_CAS/b"):
+            return list(r.connections_for_lanes(self.db, cli.valid, {lane}))
+        self.assertEqual(alerts("CAT_CAS/beta"), [])
+        self.assertEqual([a[:2] for a in alerts()], [("cuts", "EIGEN_HOLO/trial/log.md")])
+        self.assertIn("Result | distinct", list(r.brief(self.db, "q57", cli.valid)))
+        self.files[source] = b"drift"
+        self.assertEqual(alerts(), [])
+        self.put(source, str(source))
+        self.put(test, "changed")
+        self.assertEqual(alerts(), [])
+        self.assertIn("Recheck cuts", next(r.brief(self.db, "cuts", cli.valid)))
+
     def test_question_groups_current_tracked_targets_and_keeps_authority(self):
         folder = r.COMPASS / "worlds"
         topic = "CORE_TARGET: Q31 test navigation\n"

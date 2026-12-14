@@ -217,6 +217,79 @@ def current_text(db, path, valid):
     return ""
 
 
+def routes(db, valid):
+    """Only the current tracked registry can route a checked finding to another lane."""
+    path = LAB / "_refactor/reviewed_connections.json"
+    text = current_text(db, path, valid)
+    for record in json.loads(text) if text else ():
+        if "brief" in record and len(record["pair"]) == 2 and record["receipt"]:
+            yield record
+
+
+def confirmed(db, valid, record):
+    for path, expected in (*record["pair"].items(), *record["receipt"].items()):
+        if (not path.startswith(str(LAB) + "/") or ".." in Path(path).parts
+                or not db.execute("SELECT 1 FROM files WHERE path=? AND tracked=1 AND sha=?",
+                                  (path, expected)).fetchone() or not valid(db, path, expected)):
+            return False
+    return True
+
+
+def brief(db, term, valid, overlay=None):
+    """Five short answers, followed by the exact source pair and reproduction entry."""
+    if __package__:
+        from . import experiment_map
+    else:
+        import experiment_map
+    entries = list(routes(db, valid))
+    if not term:
+        for item in entries:
+            info = item["brief"]
+            yield f"{info['key']} | {info['question']}"
+        return
+    key = term.strip().casefold()
+    for item in entries:
+        info = item["brief"]
+        if key not in {s.casefold() for s in [info["key"], *info["names"]]}:
+            continue
+        if not confirmed(db, valid, item):
+            yield f"Recheck {info['key']} | A source or control changed. Withholding the finding."
+            return
+        for name in ("question", "result", "limit", "reuse", "next"):
+            yield f"{name.title()} | {info[name]}"
+        yield "Sources | " + " · ".join(map(relative, item["pair"]))
+        yield "Check | _refactor.test_research_bridges.ResearchBridges." + info["test"]
+        if overlay:
+            for note in overlay.search(info["vault"], 1):
+                yield "Vault lead | " + note
+        return
+    yield from experiment_map.brief(db, term, valid)
+
+
+def connections_for_lanes(db, valid, sources):
+    """A new cross-project receipt is a reference. It does not inherit the original finding."""
+    for record in routes(db, valid):
+        info = record["brief"]
+        if not any(relative(path).startswith(folder + "/") for folder in sources
+                   for path in (*record["pair"], *record["receipt"])):
+            continue
+        if not confirmed(db, valid, record):
+            continue
+        for dst in record["pair"]:
+            for src, kind, sha in db.execute("""
+                    SELECT DISTINCT e.src,e.kind,f.sha FROM edges e JOIN files f ON f.path=e.src
+                    WHERE e.dst=? AND f.tracked=1 AND
+                    e.kind IN ('hash_ref','research_transfer') AND e.basis='sha256'
+                    ORDER BY e.src""", (dst,)):
+                a, b = Path(relative(src)), Path(relative(dst))
+                if (not src.startswith(str(LAB) + "/") or ".." in a.parts or a.is_absolute()
+                        or len(a.parts) < 2 or a.parts[0].startswith("_")
+                        or a.parts[0] == b.parts[0] or "archive" in {part.lower().strip("_") for part in a.parts}
+                        or a.name == "CANONICAL_POINTERS.json" or not valid(db, src, sha)):
+                    continue
+                yield info["key"], str(a), str(b), kind, sha
+
+
 def cards(db, term, valid, memory, pairs, *, implementations=False):
     number = topic_number(term)
     tokens = words(term)

@@ -15,11 +15,13 @@ import time
 
 if __package__:
     from . import board, board_research as research, board_ops as ops, board_verify
+    from .lab_routes import folders
 else:
     import board
     import board_research as research
     import board_ops as ops
     import board_verify
+    from lab_routes import folders
 
 
 LAB = board.BOARD.parent
@@ -297,20 +299,7 @@ def messages():
             for tag, title, lanes, body in board.posts(text) if tag}
 
 
-def folders(tracked, names):
-    """Resolve only unambiguous lane names. Explicit subscriptions use exact paths."""
-    result = {}
-    for path in tracked:
-        parts = path.split("/")[:-1]
-        for i, part in enumerate(parts):
-            if part in names:
-                prefix = "/".join(parts[:i + 1])
-                if result.setdefault(part, prefix) != prefix:
-                    result[part] = None
-    return {k: v for k, v in result.items() if v}
-
-
-LINKS = {"imports", "reuse", "reproduces", "depends_on", "research_transfer", "transfer_input",
+LINKS = {"imports", "loads", "invokes", "reuse", "reproduces", "depends_on", "research_transfer", "transfer_input",
          "evidence_for", "proof_source", "replay_pin", "frozen_input", "holo_input", "verifies"}
 
 
@@ -335,7 +324,7 @@ def links(db, sources, destinations, tracked):
             # directory prefix without treating its underscores as wildcards.
             sql = f"""SELECT a.path,b.path,a.sha,b.sha,e.kind FROM edges e
                 JOIN files a ON a.path=e.{left} JOIN files b ON b.path=e.{right}
-                WHERE a.tracked=1 AND b.tracked=1 AND e.{left}>=? AND e.{left}<?
+                WHERE a.tracked=1 AND b.tracked=1 AND e.basis!='ambiguous' AND e.{left}>=? AND e.{left}<?
                 AND e.{right} GLOB 'THOUGHT/LAB/*' ORDER BY a.path,b.path,e.kind"""
             for a, b, sha, other, kind in db.execute(sql, (prefix + source + "/", prefix + source + "0")):
                 if kind not in LINKS:
@@ -351,16 +340,26 @@ def links(db, sources, destinations, tracked):
     return matches
 
 
-def graph_links(sources, destinations, tracked):
-    if not sources or not destinations:
+def graph_links(sources, destinations, tracked, notices=None):
+    if not sources:
         return {}
     if __package__:
-        from . import live_graph, repo_graph
+        from . import live_graph, repo_graph, research as findings
     else:
-        import live_graph, repo_graph
+        import live_graph, repo_graph, research as findings
     with closing(repo_graph.readonly(live_graph.DB)) as db:
         db.execute("BEGIN")
-        return links(db, sources, destinations, tracked)
+        linked = links(db, sources, destinations, tracked)
+        if notices is not None:
+            def current(index, path, sha):
+                name = findings.relative(path)
+                try:
+                    return name in tracked and digest(name) == sha
+                except (OSError, ValueError):
+                    return False
+
+            notices.extend(findings.connections_for_lanes(db, current, sources))
+        return linked
 
 
 @dataclass(frozen=True)
@@ -470,12 +469,22 @@ def events(db, reader, lanes, now):
     # Avoid routing every project-wide announcement through a single import.
     destinations = {k: v for k, v in destinations.items() if "/" in v}
     try:
-        linked = graph_links({s for s in sources if "/" in s}, destinations, tracked)
+        notices = []
+        linked = graph_links({s for s in sources if "/" in s}, destinations, tracked, notices)
     except (OSError, ValueError, sqlite3.Error, ImportError):
         linked = {}
         yield Event(2, "graph", "offline", "Graph unavailable. Direct alerts still active.")
     else:
         yield Event(2, "graph", "", "")
+        # A receipt proves a reference only. One low-priority hint per reader and record.
+        seen = set()
+        for key, src, dst, kind, sha in notices:
+            if (key, src) in seen:
+                continue
+            seen.add((key, src))
+            yield Event(5, f"bridge:{key}:{src}", sha,
+                        f"GRAPH {kind} · ags-graph brief {key} · {src} -> {Path(dst).name}",
+                        thread="graph-receipt")
     stale = set(escalations(posts, now))
     roots = {board.root_id(posts, msg.tag) for msg in posts.values() if routes & msg.lanes}
     topics = [topic_words(topic) for topic in watches(db, reader)]

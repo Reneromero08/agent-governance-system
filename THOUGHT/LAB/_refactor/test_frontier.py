@@ -287,20 +287,36 @@ class Frontier(unittest.TestCase):
         self.manage("unpin", tag="P-01", path=path)
         self.assertEqual(self.manage("status"), ["No saved subscriptions, watches or pins."])
 
+    def test_graph_receipts_once_per_reader_and_revision(self):
+        def alert(sources, destinations, tracked, notices):
+            notices.extend([("cuts", "lab/peer/code.py", "area/study/input.py",
+                             "hash_ref", self.files["lab/peer/code.py"])] * 2)
+            return {}
+        with patch.object(f, "graph_links", side_effect=alert):
+            self.assertEqual(self.check(preview=True).count("ags-graph brief cuts"), 1)
+            self.assertIn("GRAPH hash_ref", self.check())
+            self.assertEqual(self.check(), "No updates.\n")
+            self.assertIn("GRAPH hash_ref", self.check("al"))
+            self.files["lab/peer/code.py"] = "c" * 64
+            self.assertIn("GRAPH hash_ref", self.check())
+
     def test_graph_is_scoped_current_and_one_hop(self):
         db = self.db
         db.executescript("""CREATE TABLE meta(key,value);
             CREATE TABLE files(path,sha,tracked);
-            CREATE TABLE edges(src,dst,kind);""")
+            CREATE TABLE edges(src,dst,kind,basis);""")
         db.execute("INSERT INTO meta VALUES('root',?)", (str(f.LAB.parents[1]),))
         a, b = ["THOUGHT/LAB/" + p for p in self.files]
         db.executemany("INSERT INTO files VALUES(?,?,1)", zip((a,b), self.files.values()))
-        db.execute("INSERT INTO edges VALUES(?,?,'mentions')", (b,a))
+        db.execute("INSERT INTO edges VALUES(?,?,'mentions','inferred')", (b,a))
         def links():
             return f.links(db, {"area/study"}, {"peer":"lab/peer"}, set(self.files))
         self.assertEqual(links(), {})
-        db.execute("UPDATE edges SET kind='imports'")
-        self.assertEqual(links()["peer"][0], "imports")
+        for kind in ("imports", "loads", "invokes"):
+            db.execute("UPDATE edges SET kind=?,basis='ambiguous'", (kind,))
+            self.assertEqual(links(), {})
+            db.execute("UPDATE edges SET basis='inferred'")
+            self.assertEqual(links()["peer"][0], kind)
         db.execute("UPDATE files SET tracked=0 WHERE path=?", (a,))
         self.assertEqual(links(), {})
         db.execute("UPDATE files SET tracked=1")

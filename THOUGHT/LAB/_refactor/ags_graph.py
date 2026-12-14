@@ -15,11 +15,13 @@ import time
 
 if __package__:
     from . import live_graph as live, graph_search as engines, research
+    from .lab_routes import indexed as _indexed
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import live_graph as live
     import graph_search as engines
     import research
+    from lab_routes import indexed as _indexed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _lib.env_paths import PathAliases, lab_relative
@@ -144,13 +146,6 @@ def _moves(db, *paths):
         if hashlib.sha256(data).hexdigest() == row[0]:
             sources.append(data)
     return _compile_moves(*sources)
-
-
-def _indexed(db, path):
-    """An exact file or a directory with indexed children. Use a literal prefix."""
-    name = str(path)
-    return db.execute("SELECT 1 FROM files WHERE path=? OR (path>=? AND path<?) LIMIT 1",
-                      (name, name + "/", name + "0")).fetchone() is not None
 
 
 def moved_path(db, path):
@@ -438,6 +433,10 @@ def research_hits(args, db, overlay):
 
 def query(args, db, stack):
     mode, term = args.command, args.term
+    if mode == "brief":
+        overlay = stack.enter_context(closing(vault_view(db))) if args.vault else None
+        yield from research.brief(db, term, valid, overlay)
+        return
     if mode == "replay":
         if __package__:
             from . import replay_doctor
@@ -538,7 +537,7 @@ def query(args, db, stack):
 def main():
     parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
     parser.add_argument("command", nargs="?", default="status",
-                        choices=("status", "overview", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
+                        choices=("status", "overview", "brief", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     focus = parser.add_mutually_exclusive_group()
