@@ -1556,6 +1556,23 @@ refused 15 misleading controls. The repair changed code only. The frozen
 reader's independent score remains 30/48. The wide tests still supplied
 the starting move. Learning how to find it remains open.
 
+## Wall 3 · learn an exclusion from the first new failure
+
+[Ten dirty bits suffice and nine fail in the five-shift model](learning_from_contradictions/REPORT.md).
+Every one-bit fold of Neon's eleven-bit witness failed. Those 2,047
+contradictions gave three families of constraints. The first fresh map
+generated under those constraints failed differently. Recompiling its
+proof gave a fourth family. At the same 32-candidate limit the solver
+accepted 0, 0 and 32 with the exclusions disabled, inherited and updated.
+All surviving ten-bit kernels share one geometry up to relabeling.
+
+The circuit passed 2,097,152 executions. Lean checked the readout
+identity and the parity lemma. Two finite programs exclude seven
+independent kernel directions. Reader 36 remains frozen. Its inherited
+group probe recovered the slice extensions at higher cost than doubling.
+The loop derives new exclusions within a supplied proof language.
+Transfer of the proof language itself remains open.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
