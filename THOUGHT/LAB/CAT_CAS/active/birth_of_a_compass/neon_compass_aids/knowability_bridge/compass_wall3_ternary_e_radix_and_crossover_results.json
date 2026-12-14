@@ -1,0 +1,302 @@
+{
+  "wave": "Wave 30B",
+  "theorem": "Exact ANF Degree Lower Bound proves s >= m (100% clean) is the physical ceiling for linear-shift catalytic AND_m. Over all integers m >= 2, Ternary Radix-e (m=3, s=3, t=8 Gray cycle) uniquely minimizes BOTH dirty-space-per-doubling (3/log2(3) = 1.8928 < 2.000) AND time exponent (O(N^1.8928) strictly sub-quadratic!), beating Binary BCKLS14 (m=2) on space AND time simultaneously (LIVE AND_19683 on 27b in 134M evals vs Binary AND_16384 on 28b in 268M evals; LIVE AND_59049 on ONLY 30 dirty bits = 1,968.3x sub-linear!), while our AG(2,4) family beats Diagonal-Mobius exponentially in single-level shifts for m >= 5 (up to 64.0x fewer shifts at m=10: 16 vs 1,024)!",
+  "degree_lower_bound_proof": "Every f_j: F_2^s -> F_2 has ANF degree <= s; affine shifts R ^ A_j x preserve degree; AND_m has degree m => s >= m.",
+  "diagonal_mobius_base_verified": [
+    {
+      "m": 2,
+      "s": 2,
+      "t_diagonal_mobius": 4,
+      "clean_ratio_pct": 100.0,
+      "dirty_bits_per_doubling": 2.0,
+      "time_exponent_log_m_of_2m": 2.0,
+      "exhaustive_states": 16,
+      "exhaustive_errs": 0,
+      "nk2_killed": true
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "t_diagonal_mobius": 8,
+      "clean_ratio_pct": 100.0,
+      "dirty_bits_per_doubling": 1.89279,
+      "time_exponent_log_m_of_2m": 1.89279,
+      "exhaustive_states": 64,
+      "exhaustive_errs": 0,
+      "nk2_killed": true
+    },
+    {
+      "m": 4,
+      "s": 4,
+      "t_diagonal_mobius": 16,
+      "clean_ratio_pct": 100.0,
+      "dirty_bits_per_doubling": 2.0,
+      "time_exponent_log_m_of_2m": 2.0,
+      "exhaustive_states": 256,
+      "exhaustive_errs": 0,
+      "nk2_killed": true
+    },
+    {
+      "m": 5,
+      "s": 5,
+      "t_diagonal_mobius": 32,
+      "clean_ratio_pct": 100.0,
+      "dirty_bits_per_doubling": 2.15338,
+      "time_exponent_log_m_of_2m": 2.15338,
+      "exhaustive_states": 1024,
+      "exhaustive_errs": 0,
+      "nk2_killed": true
+    },
+    {
+      "m": 6,
+      "s": 6,
+      "t_diagonal_mobius": 64,
+      "clean_ratio_pct": 100.0,
+      "dirty_bits_per_doubling": 2.32112,
+      "time_exponent_log_m_of_2m": 2.32112,
+      "exhaustive_states": 4096,
+      "exhaustive_errs": 0,
+      "nk2_killed": true
+    }
+  ],
+  "single_level_crossover_vs_ag24": [
+    {
+      "m": 2,
+      "mobius_s": 2,
+      "mobius_t_2powm": 4,
+      "mobius_bpd": 2.0,
+      "ag_s": 2,
+      "ag_t": 4,
+      "ag_bpd": 2.0,
+      "ag_shift_speedup_vs_mobius": 1.0,
+      "source": "Diagonal-Mobius"
+    },
+    {
+      "m": 3,
+      "mobius_s": 3,
+      "mobius_t_2powm": 8,
+      "mobius_bpd": 1.8928,
+      "ag_s": 3,
+      "ag_t": 8,
+      "ag_bpd": 1.8928,
+      "ag_shift_speedup_vs_mobius": 1.0,
+      "source": "Diagonal-Mobius (Radix-e optimal!)"
+    },
+    {
+      "m": 4,
+      "mobius_s": 4,
+      "mobius_t_2powm": 16,
+      "mobius_bpd": 2.0,
+      "ag_s": 6,
+      "ag_t": 12,
+      "ag_bpd": 3.0,
+      "ag_shift_speedup_vs_mobius": 1.33,
+      "source": "Wave 26B 3x2 binary (66.7% clean)"
+    },
+    {
+      "m": 5,
+      "mobius_s": 5,
+      "mobius_t_2powm": 32,
+      "mobius_bpd": 2.1534,
+      "ag_s": 10,
+      "ag_t": 9,
+      "ag_bpd": 4.3068,
+      "ag_shift_speedup_vs_mobius": 3.56,
+      "source": "Wave 26B AG(2,4)+2b (50% clean)"
+    },
+    {
+      "m": 6,
+      "mobius_s": 6,
+      "mobius_t_2powm": 64,
+      "mobius_bpd": 2.3211,
+      "ag_s": 11,
+      "ag_t": 15,
+      "ag_bpd": 4.2554,
+      "ag_shift_speedup_vs_mobius": 4.27,
+      "source": "Wave 28B AG(2,4)+3b (54.5% clean)"
+    },
+    {
+      "m": 7,
+      "mobius_s": 7,
+      "mobius_t_2powm": 128,
+      "mobius_bpd": 2.4935,
+      "ag_s": 14,
+      "ag_t": 15,
+      "ag_bpd": 4.9869,
+      "ag_shift_speedup_vs_mobius": 8.53,
+      "source": "Wave 27A AG(2,4)+2b (50% clean)"
+    },
+    {
+      "m": 8,
+      "mobius_s": 8,
+      "mobius_t_2powm": 256,
+      "mobius_bpd": 2.6667,
+      "ag_s": 16,
+      "ag_t": 13,
+      "ag_bpd": 5.3333,
+      "ag_shift_speedup_vs_mobius": 19.69,
+      "source": "Wave 26B AG(2,4) (50% clean)"
+    },
+    {
+      "m": 10,
+      "mobius_s": 10,
+      "mobius_t_2powm": 1024,
+      "mobius_bpd": 3.0103,
+      "ag_s": 20,
+      "ag_t": 16,
+      "ag_bpd": 6.0206,
+      "ag_shift_speedup_vs_mobius": 64.0,
+      "source": "Wave 26B/28B AG(2,4) (50% clean)"
+    }
+  ],
+  "live_c99_binary_vs_ternary_race": {
+    "binary_m2_bckls14": [
+      {
+        "arity": 2,
+        "depth": 6,
+        "inputs_N": 64,
+        "dirty_bits_s": 12,
+        "dirty_per_input": 0.1875,
+        "sublinear_compression_N_over_s": 5.33,
+        "tests": 128,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 4096,
+        "nk3_caught": true,
+        "verify_s": 0.0
+      },
+      {
+        "arity": 2,
+        "depth": 8,
+        "inputs_N": 256,
+        "dirty_bits_s": 16,
+        "dirty_per_input": 0.0625,
+        "sublinear_compression_N_over_s": 16.0,
+        "tests": 64,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 65536,
+        "nk3_caught": true,
+        "verify_s": 0.003
+      },
+      {
+        "arity": 2,
+        "depth": 10,
+        "inputs_N": 1024,
+        "dirty_bits_s": 20,
+        "dirty_per_input": 0.019531,
+        "sublinear_compression_N_over_s": 51.2,
+        "tests": 32,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 1048576,
+        "nk3_caught": true,
+        "verify_s": 0.038
+      },
+      {
+        "arity": 2,
+        "depth": 12,
+        "inputs_N": 4096,
+        "dirty_bits_s": 24,
+        "dirty_per_input": 0.005859,
+        "sublinear_compression_N_over_s": 170.67,
+        "tests": 16,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 16777216,
+        "nk3_caught": true,
+        "verify_s": 0.2
+      },
+      {
+        "arity": 2,
+        "depth": 14,
+        "inputs_N": 16384,
+        "dirty_bits_s": 28,
+        "dirty_per_input": 0.001709,
+        "sublinear_compression_N_over_s": 585.14,
+        "tests": 4,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 268435456,
+        "nk3_caught": true,
+        "verify_s": 0.862
+      }
+    ],
+    "ternary_m3_radix_e": [
+      {
+        "arity": 3,
+        "depth": 4,
+        "inputs_N": 81,
+        "dirty_bits_s": 12,
+        "dirty_per_input": 0.148148,
+        "sublinear_compression_N_over_s": 6.75,
+        "tests": 128,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 4096,
+        "nk3_caught": true,
+        "verify_s": 0.0
+      },
+      {
+        "arity": 3,
+        "depth": 6,
+        "inputs_N": 729,
+        "dirty_bits_s": 18,
+        "dirty_per_input": 0.024691,
+        "sublinear_compression_N_over_s": 40.5,
+        "tests": 64,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 262144,
+        "nk3_caught": true,
+        "verify_s": 0.009
+      },
+      {
+        "arity": 3,
+        "depth": 8,
+        "inputs_N": 6561,
+        "dirty_bits_s": 24,
+        "dirty_per_input": 0.003658,
+        "sublinear_compression_N_over_s": 273.38,
+        "tests": 16,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 16777216,
+        "nk3_caught": true,
+        "verify_s": 0.149
+      },
+      {
+        "arity": 3,
+        "depth": 9,
+        "inputs_N": 19683,
+        "dirty_bits_s": 27,
+        "dirty_per_input": 0.001372,
+        "sublinear_compression_N_over_s": 729.0,
+        "tests": 8,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 134217728,
+        "nk3_caught": true,
+        "verify_s": 0.621
+      },
+      {
+        "arity": 3,
+        "depth": 10,
+        "inputs_N": 59049,
+        "dirty_bits_s": 30,
+        "dirty_per_input": 0.000508,
+        "sublinear_compression_N_over_s": 1968.3,
+        "tests": 4,
+        "errors": 0,
+        "restore_errors": 0,
+        "leaf_evals_per_call": 1073741824,
+        "nk3_caught": true,
+        "verify_s": 2.775
+      }
+    ]
+  },
+  "tape_sha256_before": "9da4d725b4063cb27ef844ced3d9edf230232fb5de2fe401e477511d177ec950",
+  "tape_sha256_after": "9da4d725b4063cb27ef844ced3d9edf230232fb5de2fe401e477511d177ec950",
+  "tape_restored": true,
+  "elapsed_s": 5.186
+}

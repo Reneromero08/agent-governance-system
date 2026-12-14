@@ -1,0 +1,73 @@
+{
+  "wave": "Wave 30D",
+  "theorem": "ONE static freestanding bare-metal x86 Multiboot QEMU 10.2.1 -initrd Trinity Mega-VM (zero compiled-in tables, -Wall -Wextra -Werror) executes ALL THREE Wave 30 frontier engines on physical dirty Q32 RAM with FIPS SHA-256 restoration & NK3 kills: (1) LIVE Ternary Radix-e AND_81 (12 cells!), AND_729 (18 cells!), & AND_6561 (24 cells = 273.4x sub-linear!) beating Binary AND_4096 by +60.2% inputs on identical 24 cells & 16.77M evals, (2) LIVE n=64 Self-Falsifying Hidden-Inhibitor Pinpointer (16/16 exact inhibitor + all-4 + reversal witness, 0/192 singletons), and (3) LIVE 48-register Zero-Queue Double-Resonance Join-Assisted Q8 Compass across 12 real metered bench42.py 768-job streams (9,216 jobs, 12/12 bit-exact host match, 0 skipped queue entries, beating Join, Wave 29C, Reader 42, and Fixed)!",
+  "elf_bytes": 21672,
+  "elf_sha256": "797cc05759c8ec1d968ac70d14d7fc097846ddfe0e7fe2ff74e800fddf3504c4",
+  "boot1_op1_radix_e": {
+    "meta": {
+      "packet_bytes": 36,
+      "tape_seed": 805384193
+    },
+    "ternary": {
+      "e81": 0,
+      "e729": 0,
+      "e6561": 0,
+      "ev6561": 16777216,
+      "nk3": 1
+    },
+    "binary": {
+      "e4096": 0,
+      "ev4096": 16777216,
+      "nk3": 1
+    },
+    "qemu_s": 4.07,
+    "tape_sha256": "4df91fa5b9e48a4cc34e1ec2b4839676dbfa2e3dcdeab87f69d5e3e721193a16",
+    "initrd_sha256": "738aaaef23398a097c9b3c42ab4e034ebbee3b8e5ca33b7ff22c691bab3eb6db"
+  },
+  "boot2_op2_inh64": {
+    "meta": {
+      "packet_bytes": 92,
+      "n_trials": 16,
+      "tape_seed": 805449730
+    },
+    "parsed": {
+      "trials": 16,
+      "inh_ok": 16,
+      "all4_ok": 16,
+      "rev_ok": 16,
+      "sum_q": 771,
+      "sing": 0,
+      "nk3": 1
+    },
+    "qemu_s": 0.12,
+    "tape_sha256": "759c09d386b7edd20b705e9805d3969d06afde0ff64e63aab2376b71a454bc35",
+    "initrd_sha256": "44e748d5a7ef5d19ecbc78c6dca244d2aace8e8f34f67d96e96c02dfe0a11f93"
+  },
+  "boot3_op3_zq42": {
+    "meta": {
+      "packet_bytes": 55812,
+      "n_streams": 12,
+      "total_jobs": 9216,
+      "tau_lock": 14,
+      "tau_join": 2,
+      "tape_seed": 805515267
+    },
+    "parsed": {
+      "streams": 12,
+      "jobs": 9216,
+      "host_exact": 12,
+      "skipped": 0,
+      "sum_zq": 676366,
+      "sum_ex": 1008,
+      "sum_join": 689280,
+      "sum_w29": 759272,
+      "sum_r42": 926185,
+      "sum_fix": 982611,
+      "nk3": 1
+    },
+    "qemu_s": 0.121,
+    "tape_sha256": "7f3d4b392c8b4c6ac6296179af94ee99797fd3c8bd29a500516a025d97261924",
+    "initrd_sha256": "53e4b1460f6b1ab5728be0cdaa610b7b6aed377b4494ffec77d79a8e0a09610b"
+  },
+  "elapsed_s": 4.706
+}

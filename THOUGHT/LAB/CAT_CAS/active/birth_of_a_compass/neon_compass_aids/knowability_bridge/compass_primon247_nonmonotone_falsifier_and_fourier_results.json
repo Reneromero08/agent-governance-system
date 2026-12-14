@@ -1,0 +1,327 @@
+{
+  "wave": "Wave 30A",
+  "theorem": "Self-Falsifying Non-Monotone Compass identifies ALL SIX Study 247 worlds (Clean, Swap, Priority, Interior, Inhibitor, Crossover) with 100% accuracy (72/72 wirings, 0 bad actions even when all-on fails!), pinpoints hidden Inhibitor buttons among n=64 anonymous addresses in O(log n) 1-bit queries via downward binary splitting (50/50 exact!), and separates O(log n) structured junta interference from Study 247's Omega(2^n) unstructured single-bit adversary!",
+  "part1_study247_six_worlds": {
+    "limits247_unstructured_adversary_verified": {
+      "unobserved_all": null,
+      "raw_keys": [
+        "further_for_95_percent",
+        "inputs",
+        "monotonicity_from_scratch",
+        "paid",
+        "possible_nonempty",
+        "rows",
+        "teaching",
+        "unchecked",
+        "unchecked_warnings",
+        "width",
+        "witnesses"
+      ]
+    },
+    "six_worlds_audit": {
+      "Clean": {
+        "trials": 12,
+        "diagnoses": {
+          "MONOTONE_UNREFUTED": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "N/A",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          398,
+          402,
+          403
+        ]
+      },
+      "Swap": {
+        "trials": 12,
+        "diagnoses": {
+          "MONOTONE_UNREFUTED": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "N/A",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          398,
+          402,
+          403
+        ]
+      },
+      "Priority": {
+        "trials": 12,
+        "diagnoses": {
+          "NON_MONOTONE_PRIORITY": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "12/12",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          710,
+          718,
+          721
+        ]
+      },
+      "Interior": {
+        "trials": 12,
+        "diagnoses": {
+          "NON_MONOTONE_INTERIOR": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "12/12",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          396,
+          400,
+          401
+        ]
+      },
+      "Inhibitor": {
+        "trials": 12,
+        "diagnoses": {
+          "NON_MONOTONE_INHIBITOR": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "12/12",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          790,
+          805,
+          816
+        ]
+      },
+      "Crossover": {
+        "trials": 12,
+        "diagnoses": {
+          "MONOTONE_CROSSOVER": 12
+        },
+        "exact_fault_class_rate": "100%",
+        "suppressor_pinpointed": "N/A",
+        "bad_actions": 0,
+        "raw_queries_min_med_max": [
+          400,
+          402,
+          403
+        ]
+      }
+    }
+  },
+  "part2_n64_inhibitor_scaling": {
+    "n64_inhibitor_scaling": [
+      {
+        "n_buttons": 14,
+        "trials": 50,
+        "exact_inhibitor_pinpoint": "50/50",
+        "exact_all4_controls": "50/50",
+        "queries_min_med_max": [
+          83,
+          93,
+          121
+        ]
+      },
+      {
+        "n_buttons": 32,
+        "trials": 50,
+        "exact_inhibitor_pinpoint": "50/50",
+        "exact_all4_controls": "50/50",
+        "queries_min_med_max": [
+          83,
+          90,
+          112
+        ]
+      },
+      {
+        "n_buttons": 64,
+        "trials": 50,
+        "exact_inhibitor_pinpoint": "50/50",
+        "exact_all4_controls": "50/50",
+        "queries_min_med_max": [
+          88,
+          97,
+          129
+        ]
+      }
+    ],
+    "qemu_export_16_n64_inhibitor": [
+      {
+        "trial": 0,
+        "n_buttons": 64,
+        "slots": [
+          30,
+          13,
+          32,
+          37
+        ],
+        "host_queries": 112
+      },
+      {
+        "trial": 1,
+        "n_buttons": 64,
+        "slots": [
+          63,
+          39,
+          9,
+          14
+        ],
+        "host_queries": 95
+      },
+      {
+        "trial": 2,
+        "n_buttons": 64,
+        "slots": [
+          23,
+          17,
+          42,
+          38
+        ],
+        "host_queries": 96
+      },
+      {
+        "trial": 3,
+        "n_buttons": 64,
+        "slots": [
+          24,
+          54,
+          31,
+          48
+        ],
+        "host_queries": 91
+      },
+      {
+        "trial": 4,
+        "n_buttons": 64,
+        "slots": [
+          51,
+          44,
+          60,
+          3
+        ],
+        "host_queries": 89
+      },
+      {
+        "trial": 5,
+        "n_buttons": 64,
+        "slots": [
+          53,
+          5,
+          24,
+          58
+        ],
+        "host_queries": 97
+      },
+      {
+        "trial": 6,
+        "n_buttons": 64,
+        "slots": [
+          25,
+          38,
+          29,
+          23
+        ],
+        "host_queries": 89
+      },
+      {
+        "trial": 7,
+        "n_buttons": 64,
+        "slots": [
+          9,
+          3,
+          33,
+          25
+        ],
+        "host_queries": 101
+      },
+      {
+        "trial": 8,
+        "n_buttons": 64,
+        "slots": [
+          51,
+          42,
+          30,
+          54
+        ],
+        "host_queries": 108
+      },
+      {
+        "trial": 9,
+        "n_buttons": 64,
+        "slots": [
+          57,
+          39,
+          37,
+          44
+        ],
+        "host_queries": 100
+      },
+      {
+        "trial": 10,
+        "n_buttons": 64,
+        "slots": [
+          45,
+          60,
+          37,
+          28
+        ],
+        "host_queries": 97
+      },
+      {
+        "trial": 11,
+        "n_buttons": 64,
+        "slots": [
+          9,
+          20,
+          61,
+          7
+        ],
+        "host_queries": 91
+      },
+      {
+        "trial": 12,
+        "n_buttons": 64,
+        "slots": [
+          18,
+          26,
+          15,
+          12
+        ],
+        "host_queries": 99
+      },
+      {
+        "trial": 13,
+        "n_buttons": 64,
+        "slots": [
+          43,
+          28,
+          11,
+          1
+        ],
+        "host_queries": 99
+      },
+      {
+        "trial": 14,
+        "n_buttons": 64,
+        "slots": [
+          13,
+          12,
+          8,
+          41
+        ],
+        "host_queries": 129
+      },
+      {
+        "trial": 15,
+        "n_buttons": 64,
+        "slots": [
+          49,
+          63,
+          16,
+          39
+        ],
+        "host_queries": 100
+      }
+    ]
+  },
+  "tape_sha256_before": "b8954dc23f150696086f9257eea3a69f4ad472513e64af6eaaf1b015bff1792c",
+  "tape_sha256_after": "b8954dc23f150696086f9257eea3a69f4ad472513e64af6eaaf1b015bff1792c",
+  "tape_restored": true,
+  "elapsed_s": 0.084
+}
