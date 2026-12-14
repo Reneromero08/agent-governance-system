@@ -125,12 +125,14 @@ def join(graph, root, notes):
 
 
 class Overlay:
-    def __init__(self, original, root):
+    def __init__(self, original, root, *, decorate=None):
         self.notes = snapshot()
         self.db = sqlite3.connect(":memory:")
         self.db.execute("PRAGMA temp_store=MEMORY")
         original.backup(self.db)
         self.counts, self.gaps = join(self.db, root, self.notes)
+        if decorate:
+            decorate(self.db)
         self.db.execute("PRAGMA query_only=ON")
 
     def close(self):

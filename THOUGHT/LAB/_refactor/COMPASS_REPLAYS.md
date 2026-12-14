@@ -4,6 +4,33 @@
 
 ## Experiments and checks
 
+### FormalGen compatibility check · 2026-12-14
+
+`ags-graph replay --full --json` verified 1,719 historical entries across 19
+manifests. Four had matching inputs. The other 15 had 163 changed pins on 12
+shared paths. Ten FormalGen modules affected all 15. The CLI affected seven
+and the CAT_CAS path resolver affected six. These were 156 supplemental
+and seven support differences. No recorded evidence pin changed.
+
+The current coverage scan also found 156 additional supplemental references
+across 11 paths, including nine FormalGen modules, the HOLO receipt helper
+and the shared environment resolver. Coverage tracks possible dependencies.
+It does not prove each path executed.
+
+With FormalGen at `d9aef17d7`, the resolver at `53ceab530` and Lean 4.35.0,
+all 15 affected case verifiers exited successfully. The seven registered
+strict CLI audits also passed. Adaptive Memory still reports its negative
+result. These checks validate compatibility at those revisions. They do
+not reproduce every original run or change any historical pins.
+
+To repeat, inspect the report's `cases` with nonempty `differences`.
+From the parent of each `entry`, run only the registered `python3 -B verify.py`
+or `python3 -B verify.py --check` and, where listed,
+`python3 -B ../../../../FORMALGEN/cli.py audit . --strict`.
+The check used a read-only checkout, disabled networking and disk-backed
+temporary storage. The [replay guide](REPLAY_GUIDE.md) describes comparison
+against the original inputs.
+
 ### Partial Trust replay · 2026-12-12
 
 The original [scorer](../CAT_CAS/active/birth_of_a_compass/partial_trust/trust.py)

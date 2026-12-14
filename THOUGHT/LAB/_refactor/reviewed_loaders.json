@@ -1,0 +1,350 @@
+[
+  {
+    "file": "AGENTS/cat_chat/archive/legacy/run_swarm_with_chat.py",
+    "line": 23,
+    "sha256": "0b7f566e2a70df66c0a22eb2776fdbc1362a4fafdb9910b1c696067ace8fb01d",
+    "targets": [],
+    "note": "Archived external chat dependency"
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/neon_transfer.py",
+    "line": 32,
+    "sha256": "cbfdfdc25b5cc1b92a5efc445ff2f94d49cbd98f7ddee142e823cfe3d5399cdd",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_reader12_cold_handoff.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_reader12_cold_handoff.py": "ebbe913ea618619946f2d9072b294fba4ec118967961f6a124ec65c0bef87f2f"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E121_sieve_extension.py",
+    "line": 60,
+    "sha256": "ca64b8d960124f284df666699b18effd3c67dbc10177294409571a0e70d66efb",
+    "targets": [
+      "CAT_CAS/baselines/b07_decoder_49/49_2_decodability_gradient/49_2d_kuperberg_sieve.py"
+    ]
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E65_oracle_supply.py",
+    "line": 48,
+    "sha256": "9782992c595806f046c52f0c559a212ce07f823b403da5973c128b48a2518a58",
+    "targets": [
+      "CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_11_contained_holo_verifier/20_11a_contained_holo/contained_holo_verifier.py",
+      "CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_5_catalytic_phase_lasing/experiment.py",
+      "CAT_CAS/3_physics_complexity/20_catalytic_eigen_shor/20_9_eigenbuddy_phase_oracle/experiment.py"
+    ]
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/external_baseline.py",
+    "line": 95,
+    "sha256": "bcea516d41477eb834048f61dda18f9348e44a51579e9e9b67614bd9d85c1047",
+    "targets": [
+      "CAT_CAS/2_substrate_expansion/07_quantum_simulator/v19_factoring_sat/exp_v19_factoring_sat.py"
+    ]
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py",
+    "line": 761,
+    "sha256": "9d57f54eafaf86a45f58d0652b8dc0b03868886d2651830bf5e743ecde005de0",
+    "targets": [],
+    "note": "Caller-supplied candidate"
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py",
+    "line": 606,
+    "sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "targets": [],
+    "note": "Caller-supplied candidate"
+  },
+  {
+    "file": "CAT_CAS/active/small_wall_phase6/combined_observability_campaign/make_executor_source_bundle.py",
+    "line": 148,
+    "sha256": "5ad7b5332cb4c06210ad0a8d7c6b22969b9c82caa9415689d5918010f0b73913",
+    "targets": [],
+    "note": "Imports two generated copies from the requested commit"
+  },
+  {
+    "file": "CAT_CAS/active/small_wall_phase6/frontier_core/carrier_witness_closure/evidence/phase6b5_t48_d32b1bed_20260619/campaign_runner.py",
+    "line": 122,
+    "sha256": "4335d013af94b4ab7fd89671825fafc228287f606ac0b6862156319b8c075941",
+    "targets": [],
+    "note": "Archived runner loads a validator from a historical deployment tree"
+  },
+  {
+    "file": "CAT_CAS/tests/test_family10h_schedule_paths.py",
+    "line": 28,
+    "sha256": "f7253f3aa38dadc9ee21c319d45442ec977c8d4d4f316e4e8dbdae604fe5a5f2",
+    "targets": [
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/relation_spatial_adjudication.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/relation_spatial_physical_adjudication.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1_1_segmented/run_relation_spatial_pair_readout.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_primary_minus_sham_differential_v1/primary_minus_sham_differential_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_primary_minus_sham_local_paired_differential_v1/local_paired_differential_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_balanced_phase_source_off_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_balanced_phase_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_discovery_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_discovery_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_reset_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_loop_reset_screen_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_phase_correction_discovery_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_phase_correction_discovery_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_replay_exclusion_discovery_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_composition_replay_exclusion_discovery_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin2048_ab_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset16_origin3072_ba_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset2_handoff_decay_discovery_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset2_handoff_decay_discovery_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_offset_signed_source_off_sweep_discovery_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_holonomy_source_off_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_holonomy_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_minus_block_source_off_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_palindrome_minus_block_source_off_screen_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_prep_axis_composition_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_prep_axis_composition_screen_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_query_odd_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_source_map_odd_composition_lifecycle_probe_v1/generated_source/relation_spatial_target.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_true_composition_replay_screen_v1/generated_source/relation_spatial_public.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_true_composition_replay_screen_v1/generated_source/relation_spatial_target.py"
+    ],
+    "note": "16 schedule readers and their public modules, two differential modules and three writer dependencies"
+  },
+  {
+    "file": "CAT_CAS/tests/test_lattice_inputs.py",
+    "line": 31,
+    "sha256": "a223a26ab523cb3c7b904fa4be875f1c0540d1311d080a9a66a585d94ea1f880",
+    "targets": [
+      "CAT_CAS/4_holographic/25_lattice_holography/10_catalytic_eigen_shor.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/11_native_eigen_shor.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/3_test_sieve.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/4_holographic_borrowing_svp.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/5_complex_pseudo_inverse.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/6_holo_compress.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/7_holographic_oracle_svp.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/8_eigenbuddy_lwe_oracle.py",
+      "CAT_CAS/4_holographic/25_lattice_holography/9_recursive_qubit_oracle.py",
+      "CAT_CAS/4_holographic/26b_optical_3sat/2_optical_coherent_solver.py",
+      "CAT_CAS/5_topological_proofs/34_zeta_eigenbasis/34_2_holographic_sieves/7_holo_riemann_oracle.py",
+      "EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py",
+      "EIGEN_HOLO/holo/pipeline/qwen_05b.py",
+      "EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py"
+    ]
+  },
+  {
+    "file": "EIGEN_HOLO/holo/tests/test_cavity_entrypoints.py",
+    "line": 37,
+    "sha256": "c9547269e4938699b7ca32b2ac304cb8734eff3db5475141a0b853fe6a57940d",
+    "targets": [
+      "EIGEN_HOLO/holo/pipeline/02_cavity/cavity_full.py",
+      "EIGEN_HOLO/holo/pipeline/02_cavity/fractal_cavity.py",
+      "EIGEN_HOLO/holo/pipeline/02_cavity/phase_cavity_test.py",
+      "EIGEN_HOLO/holo/pipeline/03_wormhole/unified_cavity.py"
+    ]
+  },
+  {
+    "file": "EIGEN_HOLO/holo/tests/test_cavity_entrypoints.py",
+    "line": 58,
+    "sha256": "c9547269e4938699b7ca32b2ac304cb8734eff3db5475141a0b853fe6a57940d",
+    "targets": [
+      "EIGEN_HOLO/holo/pipeline/02_cavity/cavity_full.py",
+      "EIGEN_HOLO/holo/pipeline/02_cavity/fractal_cavity.py",
+      "EIGEN_HOLO/holo/pipeline/02_cavity/phase_cavity_test.py",
+      "EIGEN_HOLO/holo/pipeline/03_wormhole/unified_cavity.py"
+    ]
+  },
+  {
+    "file": "EIGEN_HOLO/holo/tests/test_deepseek_engines.py",
+    "line": 198,
+    "sha256": "3723c8e30e0836a34e2f88f1aea9268a7c2b09859366b27dd84e6c2e95092423",
+    "targets": [
+      "CAT_CAS/4_holographic/33_mera_compression/_infinity_engine.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_tape_engine.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_unified.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_infinity_engine.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_tape_engine.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_unified.py"
+    ]
+  },
+  {
+    "file": "EIGEN_HOLO/holo/tests/test_deepseek_preprocessing.py",
+    "line": 44,
+    "sha256": "48dfd2e4f118c929db9b79ad5a1383ef3f4396990827d3707bf1a719151621c0",
+    "targets": [
+      "CAT_CAS/4_holographic/33_mera_compression/7_modular_compress.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_catalytic_offload.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_ds_integrated.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_ds_wormhole.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_extract_aux.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_pre_extract_ffn.py",
+      "EIGEN_HOLO/holo/analysis/k_sweep.py",
+      "EIGEN_HOLO/holo/pipeline/01_distill/extract_attn.py",
+      "EIGEN_HOLO/holo/pipeline/01_distill/extract_aux.py",
+      "EIGEN_HOLO/holo/pipeline/01_distill/pre_extract_ffn.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/7_modular_compress.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_catalytic_offload.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_integrated.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_ds_wormhole.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_extract_aux.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_pre_extract_ffn.py"
+    ]
+  },
+  {
+    "file": "FORMALGEN/tests/test_formalgen_boundaries.py",
+    "line": 40,
+    "sha256": "eb9d1c95d5373bbf34de36f7a5f113abeeed6cce16dd05b16fabe5e3f6bf97da",
+    "targets": [
+      "CAT_CAS/active/entropy_hardening/eh06_controlled_vs_unmonitored_arrow.py",
+      "CAT_CAS/active/entropy_hardening/eh07_catalytic_page_wootters_clock.py",
+      "CAT_CAS/active/entropy_hardening/eh11_holographic_rt_geometry.py",
+      "CAT_CAS/active/entropy_hardening/eh12_lieb_robinson_light_cone.py",
+      "CAT_CAS/active/entropy_hardening/eh13_entanglement_first_law.py",
+      "CAT_CAS/active/entropy_hardening/eh14_critical_cft_and_lorentz_boost.py"
+    ],
+    "note": "Only the six literal experiment numbers with unique matches"
+  },
+  {
+    "file": "FORMULA/baselines/v1/questions/high_q11_1540/tests/run_q11_all.py",
+    "line": 119,
+    "sha256": "3ac060e3f99b1e905cbfef60a136b3e78f79307ec785ee5ba9ed6594287077a3",
+    "targets": [
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_bayesian_prison.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_entanglement_bridge.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_goedel_construction.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_horizon_extension.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_incommensurability.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_kolmogorov_ceiling.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_qualia_horizon.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_renormalization.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_self_detection.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_semantic_horizon.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_time_asymmetry.py",
+      "FORMULA/baselines/v1/questions/high_q11_1540/tests/test_q11_unknown_unknowns.py"
+    ]
+  },
+  {
+    "file": "FORMULA/baselines/v1/questions/high_q13_1500/tests/run_q13_all.py",
+    "line": 113,
+    "sha256": "d0793a9a1b363cdaa1b182c847bcb0bd7795d6f5e43feaaf9361b27b5d2ced19",
+    "targets": [
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_01_finite_size.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_02_universality.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_03_prediction.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_04_dimensional.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_05_boundary.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_06_bayesian.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_07_causality.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_08_phase.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_09_robustness.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_10_self_consistency.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_11_cross_domain.py",
+      "FORMULA/baselines/v1/questions/high_q13_1500/tests/test_q13_12_blind_prediction.py"
+    ]
+  },
+  {
+    "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28.py",
+    "line": 14,
+    "sha256": "e9582139ec587bb3e961053724c95d5cdbcd202d9efc97f6589d777cc1163bef",
+    "targets": [],
+    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+  },
+  {
+    "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28_dropout.py",
+    "line": 9,
+    "sha256": "829fd8c912d6e779aa8f1b8801a958bf57341bc7b8ab9d8315f065919030d7d9",
+    "targets": [],
+    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+  },
+  {
+    "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28_push.py",
+    "line": 13,
+    "sha256": "fc0c2cd9614756935808c1a433e57322c574f979de831d6fd7146ad2c38031f4",
+    "targets": [],
+    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+  },
+  {
+    "file": "_lib/tests/test_path_repairs.py",
+    "line": 53,
+    "sha256": "66d58e6b2db37f01c8e15bd4bf87b2a529521d782a2cb8925ce326784381970e",
+    "targets": [
+      "AGENTS/model_tests/kimi-K2.5/q51/_q51_paths.py",
+      "CAT_CAS/4_holographic/33_mera_compression/_paths.py",
+      "CAT_CAS/active/small_wall_phase6/combined_observability_campaign/make_executor_source_bundle.py",
+      "EIGEN_HOLO/holo/weights/pipeline/02_wormhole/_paths.py",
+      "_lib/env_paths.py"
+    ],
+    "note": "Fixture copies excluded"
+  },
+  {
+    "file": "_lib/tests/test_qgt_diffgeo.py",
+    "line": 51,
+    "sha256": "c0fd1464981b5bcbdfa5a8b4d0dfea5c664caa8a0eb45561fd9b2383f8f8cd6e",
+    "targets": [
+      "FORMULA/baselines/v2_2/q48_riemann/verify_q48_battery.py",
+      "FORMULA/baselines/v2_2/q48_riemann/verify_q48_berry.py",
+      "FORMULA/baselines/v2_2/q48_riemann/verify_q48_fs.py"
+    ]
+  },
+  {
+    "file": "_refactor/audio_refs.py",
+    "line": 102,
+    "sha256": "7bcc241619d0fba80f15b1f957541de196862d6b3dabb0da13f0553cc9ca6f8a",
+    "targets": [
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_batch_v1/batch_preoracle_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_v2/successor_machine.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_recursive_catalytic_ising_v1/recursive_catalytic_ising_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_recursive_wave_operator_v1/recursive_wave_operator_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_integrated_catalytic_computation_v1/integrated_catalytic_computation_reference.py"
+    ]
+  },
+  {
+    "file": "_refactor/audio_refs.py",
+    "line": 142,
+    "sha256": "7bcc241619d0fba80f15b1f957541de196862d6b3dabb0da13f0553cc9ca6f8a",
+    "targets": [
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_batch_v1/batch_preoracle_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_catalytic_waveform_ising_heldout_v1/heldout_generalization_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_recursive_catalytic_ising_v1/recursive_catalytic_ising_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_recursive_phase_tree_v1/recursive_phase_tree_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/recursive_ising_refs/audio_recursive_wave_operator_v1/recursive_wave_operator_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_catalytic_wave_loop_v1/catalytic_wave_loop_reference.py",
+      "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_integrated_catalytic_computation_v1/integrated_catalytic_computation_reference.py"
+    ]
+  },
+  {
+    "file": "_refactor/panel_overlap.py",
+    "line": 227,
+    "sha256": "dd0f59e5eba08658a7539cedddb55a93e59effc1a8a3b18719b8728f4c0c257e",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/unknown_geometry/rejections.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/unknown_geometry/rejections.py": "24e861cc7bc6f5bab3875d7e46b7cab059bf13b502bd992a6b44c5dcd0f7f603"
+    }
+  },
+  {
+    "file": "_refactor/test_impact.py",
+    "line": 47,
+    "sha256": "e7a831220c8c5911f3420b244bd6b5694172cea077f0ea15d7d2f52f1deb37ef",
+    "targets": [
+      "FORMULA/active/v2_3/_meta/v23_gate.py"
+    ]
+  },
+  {
+    "file": "_refactor/test_research_bridges.py",
+    "line": 17,
+    "sha256": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/family.py",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/wiring.py"
+    ]
+  }
+]

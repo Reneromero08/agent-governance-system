@@ -14,13 +14,14 @@ import sys
 import time
 
 if __package__:
-    from . import live_graph as live, graph_search as engines, research
+    from . import live_graph as live, graph_search as engines, research, graph_audit
     from .lab_routes import indexed as _indexed
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import live_graph as live
     import graph_search as engines
     import research
+    import graph_audit
     from lab_routes import indexed as _indexed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -325,6 +326,7 @@ def calls(db, name, limit, include_ambiguous=False):
     if not live.CBM.is_file():
         raise ValueError("Codebase Memory is still indexing")
     builtins = {}
+    standalone = {}
     reviewed = graph.impact.reviewed_calls()
     with closing(graph.readonly(live.CBM)) as cbm:
         sql = """SELECT DISTINCT a.file_path,coalesce(json_extract(e.properties,'$.line'),a.start_line),
@@ -344,6 +346,11 @@ def calls(db, name, limit, include_ambiguous=False):
                 if uncertain and ((a, b, name, x, y) in reviewed
                                   or graph.impact.builtin_collision(graph.ROOT, Path(a), x, name, builtins)):
                     continue
+                if uncertain and b.endswith(".lean"):
+                    if a not in standalone:
+                        standalone[a] = graph_audit.standalone(a, x)
+                    if standalone[a]:
+                        continue
                 mark = "ambiguous" if uncertain else "indexed"
                 yield f"{a}:{line} -> {b} · {name} ({mark})"
                 limit -= 1
@@ -355,12 +362,12 @@ def reviewed_pairs(db, memory=None):
     return research.reviews(db, valid, memory if memory is not None else research.read_registry(research.MEMORY))
 
 
-def vault_view(db):
+def vault_view(db, decorate=None):
     if __package__:
         from .vault_graph import Overlay
     else:
         from vault_graph import Overlay
-    return Overlay(db, graph.ROOT)
+    return Overlay(db, graph.ROOT, decorate=decorate)
 
 
 def research_hits(args, db, overlay):
@@ -433,6 +440,13 @@ def research_hits(args, db, overlay):
 
 def query(args, db, stack):
     mode, term = args.command, args.term
+    if mode == "audit":
+        report = graph_audit.review(db)
+        if args.json:
+            yield json.dumps(report, ensure_ascii=False)
+        else:
+            yield from graph_audit.display(report)
+        return
     if mode == "brief":
         overlay = stack.enter_context(closing(vault_view(db))) if args.vault else None
         yield from research.brief(db, term, valid, overlay)
@@ -504,7 +518,12 @@ def query(args, db, stack):
         raise ValueError("Vault path supplied with --no-vault")
     if automatic or explicit:
         try:
-            overlay = stack.enter_context(closing(vault_view(db)))
+            if mode == "trace":
+                def decorate(view):
+                    graph_audit.decorate(view, args.kind, args.include_ambiguous)
+                overlay = stack.enter_context(closing(vault_view(db, decorate)))
+            else:
+                overlay = stack.enter_context(closing(vault_view(db)))
             db = overlay.db
         except (ImportError, OSError, ValueError) as exc:
             if explicit:
@@ -538,13 +557,13 @@ def query(args, db, stack):
 def main():
     parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
     parser.add_argument("command", nargs="?", default="status",
-                        choices=("status", "overview", "brief", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
+                        choices=("status", "audit", "overview", "brief", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     focus = parser.add_mutually_exclusive_group()
     focus.add_argument("--band", help="Focus a map on a numbered band or shared files")
     focus.add_argument("--topics", action="store_true", help="Map tracked research topics and their guides")
-    parser.add_argument("--json", action="store_true", help="Full map inventory or replay diagnostics as JSON")
+    parser.add_argument("--json", action="store_true", help="Full map, graph audit or replay diagnostics as JSON")
     parser.add_argument("--full", action="store_true", help="Rebuild live replay coverage in memory")
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--out", action="store_true")
@@ -561,15 +580,25 @@ def main():
         parser.error("--band and --topics apply to map only")
     if args.full and args.command != "replay":
         parser.error("--full applies to replay only")
-    if args.json and args.command not in ("map", "replay"):
-        parser.error("--json applies to map and replay only")
+    if args.json and args.command not in ("map", "replay", "audit"):
+        parser.error("--json applies to map, audit and replay only")
     try:
         live.boundary()
         with ExitStack() as stack:
-            db = stack.enter_context(closing(graph.readonly(live.DB)))
+            local_trace = args.command == "trace" and not (
+                args.vault or any(Path(p).parts[:1] == ("vault",) for p in (args.term, args.against, args.to) if p))
+            if local_trace:
+                # Only temporary tables are writable until the review is installed.
+                uri = live.DB.resolve().as_uri() + "?mode=ro"
+                db = stack.enter_context(closing(sqlite3.connect(uri, uri=True)))
+                db.execute("PRAGMA temp_store=MEMORY")
+            else:
+                db = stack.enter_context(closing(graph.readonly(live.DB)))
             db.execute("BEGIN")
             if dict(db.execute("SELECT * FROM meta")).get("root") != str(graph.ROOT):
                 raise ValueError("Unexpected graph root")
+            if local_trace:
+                graph_audit.decorate(db, args.kind, args.include_ambiguous)
             lines = list(query(args, db, stack))
         if not lines:
             print("No current match. Check ags-graph status before inferring absence.")

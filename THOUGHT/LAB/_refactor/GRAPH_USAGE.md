@@ -107,6 +107,46 @@ class line and imported base. A library base such as `torch.nn.Module`
 cannot establish a dependency on a repository class named `Module`.
 This check does not execute imports or resolve arbitrary runtime bindings.
 
+## Review ambiguous links
+
+Run `ags-graph audit` for three counts. Use `ags-graph audit --json` only
+when investigating individual paths. It includes the indexed candidates
+once per SHA-256, every source pointer, ambiguous call and computed loader
+site. Counts describe this checkout's current index. Check `ags-graph status`
+for refresh delays. Audit results are read-only and never authorize removal.
+
+- **Receipts.** A reviewed packet schema must bind the digest to one safe
+  relative path, size and current tracked file. Trace checks both endpoints.
+  A missing input, empty stream or identical file elsewhere cannot establish
+  provenance. In particular, 15 D07 generated headers differed from the
+  recorded `relation_spatial_runtime.h` digest on 2026-12-14. A screen can
+  [patch its header](../CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_balanced_phase_source_off_screen_v1/).
+  Preserve the recorded inputs and the generated variants separately.
+- **Calls.** Normal queries hide ambiguous matches. With
+  `--include-ambiguous`, calls and traces also suppress cross-file Lean
+  names from current standalone proofs with no imports or only simple
+  `Std` or `Init` imports. The audit retains these candidates. Indexed
+  calls stay intact. A remaining name match alone establishes no dependency.
+- **Loaders.** [Reviewed sites](reviewed_loaders.json) bind caller hashes and
+  lines to specific targets. A `loads/reviewed` edge indicates a possible
+  load. No test or experiment is executed. Recheck callers after edits,
+  including any explicit target pins and directory selections. The three
+  Q28 scripts stop at the first `.git`. A nested Lab marker can produce a
+  doubled `THOUGHT/LAB` path. Their intended Eigen Buddy file is not a
+  verified dependency in this checkout.
+
+```sh
+ags-graph trace FORMALGEN/tests/test_formalgen_boundaries.py --out --kind loads
+ags-graph trace _refactor/test_research_bridges.py --out --kind loads --vault
+```
+
+These reviews apply to interactive trace queries, including vault traces.
+The worker database, status counts and other graph consumers retain the
+raw index. The [2026-12-14 board inventory](board_citations_20261214.tsv)
+records card bodies and citation identities as of `e26f358a4`. The external
+CATVM revision and the superseded Compass draft could not be verified
+locally. A pinned citation alone does not verify a research claim.
+
 ## Experiment navigation
 
 Start with a Lab folder or a unique folder name. Drill down by path, file

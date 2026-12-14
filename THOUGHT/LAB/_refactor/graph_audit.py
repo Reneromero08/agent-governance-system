@@ -1,0 +1,251 @@
+"""Conservative Lab query-time reviews. The background worker keeps its raw evidence."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+
+if __package__:
+    from . import repo_graph as graph
+else:
+    import repo_graph as graph
+
+LAB = "THOUGHT/LAB/"
+LOADERS = Path(__file__).with_name("reviewed_loaders.json")
+# These schemas explicitly use packet-relative names. Remote and archive
+# member lists have a different root and must never inherit this rule.
+PACKETS = {
+    "ORBITSTATE_COPYBACK_MANIFEST_V2": ("entries", "path", "size"),
+    "CAT_CAS_CONFIRMATION_V2_COPYBACK_MANIFEST": ("files", "path", "size"),
+    "CAT_CAS_INDEPENDENT_WINDOW_COPYBACK_MANIFEST_V3": ("files", "path", "size"),
+    "CAT_CAS_PHASE6B6_GATE_A_EVIDENCE_INVENTORY_V1": ("files", "path", "size"),
+    "CAT_CAS_PHASE6B6_GATE_A_FREQUENCY_PRECONDITION_FINAL_INVENTORY_V1": ("files", "path", "size_bytes"),
+    "CAT_CAS_ORBIT_QUERY_FILE_MANIFEST_V1": ("files", "path", "size"),
+    "FAMILY10H_ATTEMPT2_EVIDENCE_INVENTORY_V1": ("files", "relative_path", "size"),
+    "FAMILY10H_ATTEMPT3_EVIDENCE_INVENTORY_V1": ("files", "relative_path", "size"),
+    "catalytic_waveform_ising_heldout_manifest_v1": ("files", "path", "bytes"),
+    "catalytic_waveform_ising_v3_final_manifest_v1": ("files", "path", "bytes"),
+    "catalytic_waveform_ising_v3_six_site_final_manifest_v1": ("files", "path", "bytes"),
+}
+
+
+def current(src, sha):
+    path = Path(src)
+    try:
+        if src.startswith(LAB) and graph.regular(path):
+            data = (graph.ROOT / path).read_bytes()
+            if hashlib.sha256(data).hexdigest() == sha:
+                return data
+    except OSError:
+        pass
+    return None
+
+
+def packet(data, ptr, sha):
+    """Require an unambiguous member list and the precise pin at this pointer."""
+    obj = json.loads(data, object_pairs_hook=graph.evidence_links.unique)
+    if not isinstance(obj, dict) or ("schema" in obj and "schema_id" in obj):
+        return None
+    layout = PACKETS.get(str(obj.get("schema", obj.get("schema_id"))))
+    if not layout:
+        return None
+    group, key, length = layout
+    rows = obj.get(group)
+    if not isinstance(rows, list) or obj.get("entry_count", len(rows)) != len(rows):
+        return None
+    names = set()
+    found = None
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            return None
+        name, size = row.get(key), row.get(length)
+        if not graph.evidence_links.member(name, size) or name in names:
+            return None
+        names.add(name)
+        if ptr == f"/{group}/{index}/sha256" and row.get("sha256") == sha:
+            found = (name, size)
+    return found
+
+
+def hashes(db, *, details=True):
+    sql = """SELECT g.src,g.detail,p.sha,r.dst,r.size,f.sha
+             FROM gaps g JOIN files f ON f.path=g.src AND f.tracked=1
+             JOIN pins p ON p.path=g.src AND p.ptr=g.detail
+             LEFT JOIN receipt_fields r ON r.src=g.src AND r.ptr=g.detail
+             WHERE g.reason='ambiguous file hash' AND g.src GLOB 'THOUGHT/LAB/*'
+             ORDER BY g.src,g.detail"""
+    copies, tracked = {}, {}
+    if details:
+        tracked = dict(db.execute("SELECT path,sha FROM files WHERE tracked=1"))
+        for path, sha in tracked.items():
+            copies.setdefault(sha, []).append(path)
+    for src, ptr, sha, recorded, size, caller in db.execute(sql):
+        row = dict(src=src, pointer=ptr, sha256=sha)
+        if details:
+            row["candidates"] = sorted(copies.get(sha, ()))
+        if re.fullmatch(r"/(?:files|entries)/[0-9]+/sha256", ptr):
+            data = current(src, caller)
+            if data is None:
+                yield dict(row, status="stale source")
+                continue
+            try:
+                field = packet(data, ptr, sha)
+            except (ValueError, RecursionError):
+                field = None
+            if field:
+                name, size = field
+                dst = str(Path(src).parent / name)
+                if dst != src and db.execute(
+                    "SELECT 1 FROM files WHERE path=? AND tracked=1 AND sha=? AND bytes=?",
+                    (dst, sha, size)
+                ).fetchone() and graph.regular(Path(dst)) and graph.digest(Path(dst)) == sha:
+                    yield dict(row, status="verified member", dst=dst)
+                else:
+                    yield dict(row, status="member unavailable or changed", expected=dst)
+                continue
+        if not details:
+            continue
+        expected = recorded or graph.named_input(Path(src), ptr)
+        if expected:
+            row["expected"] = str(expected)
+            actual = tracked.get(str(expected))
+            if actual is None:
+                status = "named path outside tracked set"
+            elif actual != sha:
+                status = "named path differs"
+                row["indexed_sha256"] = actual
+            else:
+                status = "needs receipt review"
+        elif sha == hashlib.sha256(b"").hexdigest():
+            status = "empty content"
+        elif len({Path(p).name for p in row["candidates"]}) == 1:
+            status = "repeated filename and content"
+        else:
+            status = "shared content"
+        yield dict(row, status=status)
+
+
+def selection_matches(entry):
+    """Recheck the two directory-dependent test selections without running code."""
+    base = graph.ROOT / LAB
+    if entry["file"] == "FORMALGEN/tests/test_formalgen_boundaries.py":
+        for name in entry["targets"]:
+            path = base / name
+            if not graph.evidence_links.member(name, 0) or not graph.regular(Path(LAB + name)):
+                return False
+            if list(path.parent.glob(path.name[:5] + "*.py")) != [path]:
+                return False
+    if entry["file"] == "CAT_CAS/tests/test_family10h_schedule_paths.py":
+        folder = base / "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens"
+        if folder.resolve() != folder:
+            return False
+        expected = {base / name for name in entry["targets"]
+                    if name.endswith("/generated_source/relation_spatial_target.py")}
+        if set(folder.glob("*/generated_source/relation_spatial_target.py")) != expected:
+            return False
+    return True
+
+
+def sites(db, registry=LOADERS):
+    reviewed = {}
+    for entry in json.loads(registry.read_bytes(), object_pairs_hook=graph.evidence_links.unique):
+        key = (LAB + entry["file"], entry["line"])
+        if key in reviewed:
+            raise ValueError("Duplicate loader site")
+        reviewed[key] = entry
+    sql = """SELECT DISTINCT src,line,sha FROM gaps JOIN files ON path=src
+             WHERE tracked AND reason='computed loader' AND src GLOB 'THOUGHT/LAB/*' ORDER BY src,line"""
+    checked = {}
+    for src, line, sha in db.execute(sql):
+        row = dict(src=src, line=line, targets=[])
+        entry = reviewed.get((src, line))
+        if not entry:
+            yield dict(row, status="unreviewed")
+            continue
+        if entry["sha256"] != sha or current(src, sha) is None:
+            yield dict(row, status="changed caller")
+            continue
+        if not selection_matches(entry):
+            yield dict(row, status="changed directory selection")
+            continue
+        if "note" in entry:
+            row["note"] = entry["note"]
+        for name in entry["targets"]:
+            if not graph.evidence_links.member(name, 0) or not name.endswith(".py"):
+                raise ValueError("Invalid loader path")
+            dst = LAB + name
+            if dst not in checked:
+                file = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (dst,)).fetchone()
+                checked[dst] = file[0] if file and current(dst, file[0]) is not None else None
+            pin = entry.get("pins", {}).get(name)
+            if checked[dst] and dst != src and (pin is None or checked[dst] == pin):
+                row["targets"].append(dst)
+        if len(row["targets"]) != len(entry["targets"]):
+            yield dict(row, status="target unavailable or changed")
+        else:
+            yield dict(row, status="reviewed targets" if row["targets"] else "deferred")
+
+
+def standalone(src, sha):
+    """Filter only cross-file Lean homonyms in files without project imports."""
+    if not src.startswith(LAB) or not src.endswith(".lean"):
+        return False
+    data = current(src, sha)
+    if data is None:
+        return False
+    other = re.sub(rb"(?m)^[ \t]*import[ \t]+(?:Std|Init)[ \t]*\r?$", b"", data)
+    return not re.search(rb"\bimport\b", other)
+
+
+def calls(db):
+    sources = {}
+    sql = """SELECT e.src,e.dst,e.line,e.detail,f.sha FROM edges e
+             JOIN files f ON f.path=e.src WHERE e.kind='calls' AND e.basis='ambiguous'
+             AND e.src GLOB 'THOUGHT/LAB/*' ORDER BY e.src,e.line,e.dst,e.detail"""
+    for src, dst, line, detail, sha in db.execute(sql):
+        if src not in sources:
+            sources[src] = standalone(src, sha)
+        hidden = sources[src] and dst.endswith(".lean") and src != dst
+        yield dict(src=src, dst=dst, line=line, detail=detail,
+                   status="standalone Lean homonym" if hidden else "unresolved")
+
+
+def review(db):
+    rows = list(hashes(db))
+    candidates = {r["sha256"]: r.pop("candidates") for r in rows}
+    return dict(hashes=rows, calls=list(calls(db)), loaders=list(sites(db)), candidates=candidates)
+
+
+def display(report):
+    for key in ("hashes", "calls", "loaders"):
+        rows = report[key]
+        counts = Counter(row["status"] for row in rows)
+        extra = ""
+        if key == "hashes":
+            extra = f" in {len({row['src'] for row in rows})} files"
+        if key == "loaders":
+            extra = f" · {sum(len(row['targets']) for row in rows)} site-target links"
+        yield f"{len(rows)} {key}{extra} · " + " · ".join(f"{n} {s}" for s, n in sorted(counts.items()))
+
+
+def decorate(db, kind=None, ambiguous=False):
+    """Overlay a read-only file or a private vault snapshot for one trace."""
+    extra = []
+    if kind in (None, "hash_ref"):
+        extra.extend((r["src"], r["dst"], "hash_ref", "sha256", 0, r["pointer"])
+                     for r in hashes(db, details=False) if "dst" in r)
+    if kind in (None, "loads"):
+        extra.extend((r["src"], dst, "loads", "reviewed", r["line"], "")
+                     for r in sites(db) for dst in r["targets"])
+    db.execute("CREATE TEMP TABLE additions(src,dst,kind,basis,line,detail)")
+    db.executemany("INSERT INTO additions VALUES(?,?,?,?,?,?)", extra)
+    where = ""
+    if ambiguous and kind in (None, "calls"):
+        hidden = {r["src"] for r in calls(db) if r["status"] == "standalone Lean homonym"}
+        db.execute("CREATE TEMP TABLE standalone(src TEXT PRIMARY KEY)")
+        db.executemany("INSERT INTO standalone VALUES(?)", ((src,) for src in hidden))
+        where = """WHERE NOT (kind='calls' AND basis='ambiguous' AND src<>dst
+                   AND dst GLOB '*.lean' AND src IN (SELECT src FROM standalone))"""
+    db.execute(f"""CREATE TEMP VIEW edges AS SELECT src,dst,kind,basis,line,detail FROM main.edges
+                   {where} UNION ALL SELECT * FROM additions""")
+    db.execute("PRAGMA query_only=ON")
