@@ -10,11 +10,17 @@ OFF_MOONSHOT: finite binary sensor recipes and software network transfer
 """
 from collections import Counter
 from random import Random
+from runpy import run_path
 import sys
 
-from search import check,forecast,represent,translated,tabulate,by_weight,combine
-from native import ROOT,reopen,decode,sensor,digest,ident,package,open_record,save
+from search import ROOT,check,forecast,represent,translated,tabulate,by_weight,combine
 from panels import instances,system
+
+# The inherited reader imports an earlier module called native. Keep
+# this experiment's weight writer out of that module's namespace.
+controller = run_path(str(ROOT/"native.py"),run_name="price_model")
+reopen,decode,sensor,digest,ident,package,open_record,save = (
+    controller[k] for k in ("reopen","decode","sensor","digest","ident","package","open_record","save"))
 
 PIN = "3320896f454fc4c7ec7dcbe4fd6b4aa9839b7f08d2a99ddce105e3398b55101c"
 KIND = "compass.priced_families.v1"
