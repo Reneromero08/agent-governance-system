@@ -326,6 +326,16 @@ prime pairs. The [one-way communication proof](one_digit/MESSAGE234.md)
 gives an exact worst-case message count in the free Gaussian model
 under a stated asymmetry margin.
 
+[Feedback and shared randomness](one_digit/FEEDBACK235.md) separate
+a worst-case limit on conversation length from the average cost and
+the chance of refusal. On 48 products the five-bit worst case remains
+even with feedback. A public table for six reconstructed Picard levels
+allows a one-bit decision on all 4,032 asymmetric subsets of their 12
+branch views. These are recombinations of known data.
+[Two individually balanced primes](one_digit/JOINT235.md) gave 89
+correct orientations on 96 fresh character triples with seven refusals.
+Rotating only the second prime between rows flipped all 89 decisions.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
