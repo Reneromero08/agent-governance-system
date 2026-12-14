@@ -68,7 +68,7 @@ Every `THOUGHT/LAB/CAT_CAS` research file in these 16 older branches was verifie
 
 Local gitignored artifacts and non-Lab diffs from the dormant worktrees were archived (2026-12-03) to:
 
-**`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`**
+**`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`**
 
 1. **`holo-weights_output/` (9.8 GB):** Trained `.holo` models and `.pt` adapters (`qwen_27b_k256.holo` 3.6 GB, `qwen4b_k512.holo` 2.1 GB, `qwen4b_k256.holo` 1.1 GB, `qwen4b_adapters_r256.pt` 903 MB, etc.) from `../agent-governance-system-holo-weights/THOUGHT/LAB/HOLO_WEIGHTS/output/`. *(The 5.0 GB `.venv-cuda` virtual environment was intentionally not archived.)*
 2. **`family10h_untracked_runs/` (529 MB, 252 files):** Gitignored run files from `../agent-governance-system-family10h/.../carrier_state_tomography/runs/` (the other 395 files in `runs/` are tracked in Git on `lab/consolidated`).
@@ -76,4 +76,4 @@ Local gitignored artifacts and non-Lab diffs from the dormant worktrees were arc
 
 4. **`quantum_verification_binaries/` (168 KB, 9 ELF binaries + `SHA256SUMS`):** Compiled probe binaries (`e101_walksat`, `openssl_*`, `rsa_*`) archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in `50_7_wall_and_dynamics_audit/experiments/`).
 
-Also indexed in `THOUGHT/LAB/CAT_CAS/docs/STORAGE.md`.
+See the [storage manifest](CAT_CAS/docs/STORAGE.md) and the [current recovery guide](_archive/README.md).

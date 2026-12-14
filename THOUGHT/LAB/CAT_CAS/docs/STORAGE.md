@@ -19,6 +19,19 @@ directory so they stay correct across the track reorganization.
 
 ## External Cold Archive (Seagate)
 
+See the [Lab archive guide](../../_archive/README.md) for the mounted index,
+verification commands and recovery paths. Active experiment inputs stay at
+their documented paths.
+
+### Lab Scratch, 2026-12-13
+
+`02_LAB_RESEARCH/2026-12-13_Lab_Scratch/` preserves the QEMU V0/V1
+builds and test records, the Compass S-unit input, GPT-2 and Qwen HOLO
+evidence, graph benchmarks and 29 historical indexes. The
+[SHA-256 receipt](../../_archive/2026-12-13_lab_scratch.sha256) covers
+six ZIPs, the recovery guide and the graph inventory. Only the older QEMU
+payload was captured. The later V11 through V13 workspace stays separate.
+
 ### Gemini SAVANT_PACK and CAT_CHAT, 2026-12-11
 
 The ZIP preserves 83 Git-ignored files from the Antigravity worktree
@@ -50,7 +63,7 @@ Check for an existing database before restoring CAT_CHAT.
 
 Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03) are archived off the primary SSD at:
 
-`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/`
+`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/AI/Archive/AGS/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`
 
 | Archive Path | Size | Pairs With (`lab/consolidated`) | Contents |
 |--------------|------|---------------------------------|----------|
@@ -59,7 +72,7 @@ Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03
 | `catvm_uncommitted_paths_fix.patch` | ~2 KB | `CAPABILITY/PRIMITIVES/paths.py` | Uncommitted `.git` fallback patch from `agent-governance-system-catvm` (kept outside `LAB_PAYLOAD` per `lab_scope.py`) |
 | `quantum_verification_binaries/` | 168 KB | `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/experiments/` | 9 compiled Linux ELF binaries (`e101_walksat`, `openssl_*`, `rsa_*`) + `SHA256SUMS` archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in Git) |
 
-See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
+See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/AI/Archive/AGS/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
 
 ## Rules
 
