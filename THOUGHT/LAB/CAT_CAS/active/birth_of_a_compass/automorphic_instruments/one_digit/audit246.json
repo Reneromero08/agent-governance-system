@@ -1,0 +1,461 @@
+{
+  "inputs": {
+    "audit246.py": "7fb4fba4ced855ab6749bd2afda27e489c27cf5aa66dc90c349ae477fec58521",
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "grade246.py": "b07c3e17e6412a3cc1f75dbc5b88fc8ee2aa7b16d228abf881ad79e6c5db4995",
+    "learned246.json": "dc01781344d8556956e80c12d8f078c60c7dbe0ed760ddfe2e4165cccf6feb13"
+  },
+  "limit": {
+    "alternate": false,
+    "baseline": true,
+    "flipped_setting": 1,
+    "identical_trace": true,
+    "row": 0
+  },
+  "sessions": {
+    "binary14": {
+      "brute": 262128,
+      "coverage": 262144,
+      "single_cost": 224,
+      "singletons": [],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            16,
+            16,
+            16
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 42,
+          "completion": [
+            16,
+            16.0,
+            16
+          ],
+          "last_witness": [
+            0,
+            0.0,
+            0
+          ],
+          "visible": {
+            "0": 42
+          }
+        },
+        "2": {
+          "cases": 546,
+          "completion": [
+            16,
+            74.0,
+            81
+          ],
+          "last_witness": [
+            0,
+            9.0,
+            11
+          ],
+          "visible": {
+            "0": 182,
+            "2": 364
+          }
+        },
+        "3": {
+          "cases": 2184,
+          "completion": [
+            129,
+            135.0,
+            139
+          ],
+          "last_witness": [
+            10,
+            14.0,
+            16
+          ],
+          "visible": {
+            "3": 2184
+          }
+        }
+      }
+    },
+    "binary7": {
+      "brute": 2032,
+      "coverage": 2048,
+      "single_cost": 112,
+      "singletons": [],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            16,
+            16,
+            16
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 21,
+          "completion": [
+            16,
+            16,
+            16
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 21
+          }
+        },
+        "2": {
+          "cases": 126,
+          "completion": [
+            16,
+            72.0,
+            79
+          ],
+          "last_witness": [
+            0,
+            7.0,
+            9
+          ],
+          "visible": {
+            "0": 42,
+            "2": 84
+          }
+        },
+        "3": {
+          "cases": 210,
+          "completion": [
+            127,
+            131.0,
+            135
+          ],
+          "last_witness": [
+            8,
+            10.0,
+            13
+          ],
+          "visible": {
+            "3": 210
+          }
+        }
+      }
+    },
+    "full14": {
+      "brute": 1015746,
+      "coverage": 5423104,
+      "single_cost": 868,
+      "singletons": [
+        4,
+        9,
+        11
+      ],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            62,
+            62,
+            62
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 42,
+          "completion": [
+            89,
+            145.0,
+            162
+          ],
+          "last_witness": [
+            4,
+            5.0,
+            46
+          ],
+          "visible": {
+            "1": 42
+          }
+        },
+        "2": {
+          "cases": 546,
+          "completion": [
+            229,
+            262.0,
+            277
+          ],
+          "last_witness": [
+            6,
+            22.0,
+            29
+          ],
+          "visible": {
+            "2": 546
+          }
+        },
+        "3": {
+          "cases": 2184,
+          "completion": [
+            402,
+            408.0,
+            411
+          ],
+          "last_witness": [
+            27,
+            32.0,
+            35
+          ],
+          "visible": {
+            "3": 2184
+          }
+        }
+      }
+    },
+    "full7": {
+      "brute": 7874,
+      "coverage": 42368,
+      "single_cost": 434,
+      "singletons": [
+        0,
+        3,
+        4
+      ],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            62,
+            62,
+            62
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 21,
+          "completion": [
+            88,
+            144,
+            161
+          ],
+          "last_witness": [
+            3,
+            4,
+            45
+          ],
+          "visible": {
+            "1": 21
+          }
+        },
+        "2": {
+          "cases": 126,
+          "completion": [
+            227,
+            259.0,
+            275
+          ],
+          "last_witness": [
+            5,
+            19.0,
+            27
+          ],
+          "visible": {
+            "2": 126
+          }
+        },
+        "3": {
+          "cases": 210,
+          "completion": [
+            400,
+            404.0,
+            408
+          ],
+          "last_witness": [
+            25,
+            29.0,
+            32
+          ],
+          "visible": {
+            "3": 210
+          }
+        }
+      }
+    },
+    "silent14": {
+      "brute": 196596,
+      "coverage": 196608,
+      "single_cost": 168,
+      "singletons": [],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            12,
+            12,
+            12
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 42,
+          "completion": [
+            12,
+            12.0,
+            12
+          ],
+          "last_witness": [
+            0,
+            0.0,
+            0
+          ],
+          "visible": {
+            "0": 42
+          }
+        },
+        "2": {
+          "cases": 546,
+          "completion": [
+            12,
+            58.0,
+            62
+          ],
+          "last_witness": [
+            0,
+            9.0,
+            11
+          ],
+          "visible": {
+            "0": 182,
+            "2": 364
+          }
+        },
+        "3": {
+          "cases": 2184,
+          "completion": [
+            98,
+            104.0,
+            108
+          ],
+          "last_witness": [
+            10,
+            14.0,
+            16
+          ],
+          "visible": {
+            "3": 2184
+          }
+        }
+      }
+    },
+    "silent7": {
+      "brute": 1524,
+      "coverage": 1536,
+      "single_cost": 84,
+      "singletons": [],
+      "sweep": {
+        "0": {
+          "cases": 1,
+          "completion": [
+            12,
+            12,
+            12
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 1
+          }
+        },
+        "1": {
+          "cases": 21,
+          "completion": [
+            12,
+            12,
+            12
+          ],
+          "last_witness": [
+            0,
+            0,
+            0
+          ],
+          "visible": {
+            "0": 21
+          }
+        },
+        "2": {
+          "cases": 126,
+          "completion": [
+            12,
+            56.0,
+            60
+          ],
+          "last_witness": [
+            0,
+            7.0,
+            9
+          ],
+          "visible": {
+            "0": 42,
+            "2": 84
+          }
+        },
+        "3": {
+          "cases": 210,
+          "completion": [
+            96,
+            100.0,
+            104
+          ],
+          "last_witness": [
+            8,
+            10.0,
+            13
+          ],
+          "visible": {
+            "3": 210
+          }
+        }
+      }
+    }
+  }
+}

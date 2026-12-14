@@ -1,0 +1,295 @@
+{
+  "inputs": {
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "learned246.json": "dc01781344d8556956e80c12d8f078c60c7dbe0ed760ddfe2e4165cccf6feb13",
+    "policy246.py": "235340fb753ebade7c6977ef8901c17dcf639735f219927fba6d4bd9c80df32c"
+  },
+  "models": {
+    "14": {
+      "cheapest": {
+        "train_queries": 78,
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2560,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2560
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        },
+        "worst": 2
+      },
+      "complete": {
+        "train_queries": 179,
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2064,
+            "no": {
+              "ask": 2560,
+              "no": {
+                "family": [
+                  2576
+                ]
+              },
+              "yes": {
+                "family": [
+                  2560
+                ]
+              }
+            },
+            "yes": {
+              "family": [
+                2064,
+                2560
+              ]
+            }
+          },
+          "yes": {
+            "ask": 512,
+            "no": {
+              "ask": 528,
+              "no": {
+                "family": [
+                  2048
+                ]
+              },
+              "yes": {
+                "family": [
+                  528,
+                  2048
+                ]
+              }
+            },
+            "yes": {
+              "ask": 16,
+              "no": {
+                "family": [
+                  512,
+                  2048
+                ]
+              },
+              "yes": {
+                "family": [
+                  16,
+                  512,
+                  2048
+                ]
+              }
+            }
+          }
+        },
+        "worst": 3
+      },
+      "frequency": [
+        [
+          [
+            16,
+            512,
+            2048
+          ],
+          2
+        ],
+        [
+          [
+            512,
+            2048
+          ],
+          27
+        ],
+        [
+          [
+            528,
+            2048
+          ],
+          6
+        ],
+        [
+          [
+            2048
+          ],
+          11
+        ],
+        [
+          [
+            2064,
+            2560
+          ],
+          7
+        ],
+        [
+          [
+            2560
+          ],
+          7
+        ],
+        [
+          [
+            2576
+          ],
+          2
+        ]
+      ],
+      "nested": true,
+      "order": [
+        0,
+        16,
+        512,
+        528,
+        2048,
+        2064,
+        2560,
+        2576
+      ]
+    },
+    "7": {
+      "cheapest": {
+        "train_queries": 78,
+        "tree": {
+          "ask": 16,
+          "no": {
+            "ask": 24,
+            "no": {
+              "recommend": 25
+            },
+            "yes": {
+              "recommend": 24
+            }
+          },
+          "yes": {
+            "recommend": 16
+          }
+        },
+        "worst": 2
+      },
+      "complete": {
+        "train_queries": 179,
+        "tree": {
+          "ask": 16,
+          "no": {
+            "ask": 17,
+            "no": {
+              "ask": 24,
+              "no": {
+                "family": [
+                  25
+                ]
+              },
+              "yes": {
+                "family": [
+                  24
+                ]
+              }
+            },
+            "yes": {
+              "family": [
+                17,
+                24
+              ]
+            }
+          },
+          "yes": {
+            "ask": 8,
+            "no": {
+              "ask": 9,
+              "no": {
+                "family": [
+                  16
+                ]
+              },
+              "yes": {
+                "family": [
+                  9,
+                  16
+                ]
+              }
+            },
+            "yes": {
+              "ask": 1,
+              "no": {
+                "family": [
+                  8,
+                  16
+                ]
+              },
+              "yes": {
+                "family": [
+                  1,
+                  8,
+                  16
+                ]
+              }
+            }
+          }
+        },
+        "worst": 3
+      },
+      "frequency": [
+        [
+          [
+            1,
+            8,
+            16
+          ],
+          2
+        ],
+        [
+          [
+            8,
+            16
+          ],
+          27
+        ],
+        [
+          [
+            9,
+            16
+          ],
+          6
+        ],
+        [
+          [
+            16
+          ],
+          11
+        ],
+        [
+          [
+            17,
+            24
+          ],
+          7
+        ],
+        [
+          [
+            24
+          ],
+          7
+        ],
+        [
+          [
+            25
+          ],
+          2
+        ]
+      ],
+      "nested": true,
+      "order": [
+        0,
+        1,
+        8,
+        9,
+        16,
+        17,
+        24,
+        25
+      ]
+    }
+  }
+}
