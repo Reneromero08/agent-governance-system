@@ -138,7 +138,13 @@ variations and rejected 28 single-coordinate corruptions.
 
 Run `python -B run_reliability.py check` with the lab Python and
 Lean 4.35. The historical replay uses its original pinned verifier
-from Git. A separate live check covers the current verifier.
+from Git. A live update to diagnostics began importing
+`equation_lock_sha256`, unavailable in the original verifier.
+[The historical runner](package_history.py) reads that verifier's
+matching Python package and Compass data pins from the same Git
+tree, in an isolated process. A separate live check covers the
+current verifier. The proofs, receipt checks and frozen scoring
+code are unchanged.
 Use `transfer` for the two held-out checks only.
 
 For section 18 the observation boundary, consistency obstruction,

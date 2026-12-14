@@ -16,7 +16,7 @@ if __name__=='__main__':
     if flags.optimize or argv[1:] not in (['check'],['transfer']):
         raise SystemExit('Use python -B run_reliability.py check with assertions')
     if argv[1]=='check':
-        for step in ('independent_runs','learn_devices','reliable_history','reliable_cold'):
+        for step in ('independent_runs','learn_devices','package_history','reliable_cold'):
             launch(step,'check')
     for step in ('retest_links','score_reliability'):
         launch(step,'check')
