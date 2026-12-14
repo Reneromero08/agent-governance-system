@@ -1112,6 +1112,28 @@ Now test whether the learner can adapt the recovery policy to the
 remaining uncertainty and resource limit while retaining every
 guaranteed singleton and pair. Exclude the scored supports.
 
+## The last two questions reach a conditional ceiling
+
+[Reader sixteen](learning_what_to_remember/SPARE.md) searched 512
+short continuations using the inherited sensor model. It recovered a
+control I had identified in advance. Given a nonempty group, ask
+about all but one switch. A negative identifies the omitted switch
+as the only one in that group. The learned order yielded 116,134
+certified triples at width 512, versus 536 for the parent and 908
+with individual tests and the improved decision rule. It kept all
+131,328 singletons and pairs within 19 replies. A hand order tied
+the exact totals. In 42 fresh simulations the gain was 14 certified
+against 12, at 19.2% more fields and equal paid answers. No wrong
+certificates occurred.
+
+The [branch audit](learning_what_to_remember/last_branches.holo)
+reproduced the counts. With the prefix fixed the remaining zero to
+two answers cannot certify more sets under the noiseless overlap
+law. The reader still covers only 0.52% of triples. Preserve the
+last-step policy and test whether the learner can identify and
+reconstruct the earlier grouping decisions that leave it so little
+time. Charge addressed fields as well as answers.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
