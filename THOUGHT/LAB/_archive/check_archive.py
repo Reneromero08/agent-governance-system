@@ -53,21 +53,26 @@ def verify_receipt(folder, receipt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Mounted AGS cold archive")
-    parser.add_argument("--verify", action="store_true", help="Hash the December 13 Lab batch and paper corpus")
+    parser.add_argument("--verify", action="store_true", help="Hash both December 13 Lab batches and the paper corpus")
     args = parser.parse_args()
     count, errors = check_catalog(args.root)
     if args.verify:
         here = Path(__file__).parent
-        batch = args.root / "02_LAB_RESEARCH/2026-12-13_Lab_Scratch"
         papers = args.root / "04_PROMPTS_AND_DOCS/Documents/Research Papers/Arxiv Menu_2/raw"
-        receipt = here / "2026-12-13_lab_scratch.sha256"
-        if (batch / "SHA256SUMS").read_bytes() != receipt.read_bytes():
-            errors.append("Lab batch checksum lists differ")
-        errors.extend(verify_receipt(batch, receipt))
+        for name in ("2026-12-13_Lab_Scratch", "2026-12-13_QEMU_V13"):
+            batch = args.root / "02_LAB_RESEARCH" / name
+            receipt = here / (name.lower() + ".sha256")
+            sums = batch / "SHA256SUMS"
+            if batch.is_symlink() or sums.is_symlink() or not sums.is_file():
+                errors.append(f"Missing or unsafe checksum list for {name}")
+                continue
+            if sums.read_bytes() != receipt.read_bytes():
+                errors.append(f"Checksum lists differ for {name}")
+            errors.extend(verify_receipt(batch, receipt))
         errors.extend(verify_receipt(papers, here / "2026-12-13_feral_pdfs.sha256"))
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Catalog OK ({count} entries)" + (", Lab batch and PDF hashes OK" if args.verify else ""))
+    print(f"Catalog OK ({count} entries)" + (", both Lab batches and PDF hashes OK" if args.verify else ""))
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ python3 -B _archive/archive_offload.py --source <path> --bucket 02_LAB_RESEARCH 
 ```
 
 From `THOUGHT/LAB`, check all catalog links and immediate entries. Add
-`--verify` to check the December 13 batch and 99 archived PDFs against Git.
+`--verify` to check both December 13 research batches and 99 archived PDFs against Git.
 
 ```sh
 python3 -B _archive/check_archive.py "$archive"
@@ -33,8 +33,24 @@ python3 -B _archive/check_archive.py "$archive" --verify
 | Dec 11 | `01_FULL_REPO_BACKUPS/2026-12-11_main_071ad61d/` | Full Git bundle and dependent increment through `0f449054`. See `cleanup-verified.txt`. |
 | Dec 11 | `02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip` | [83 file checksums](2026-12-11_gemini.sha256). The encrypted checkout recovery is a separate sibling directory. |
 | Dec 13 | `02_LAB_RESEARCH/2026-12-13_Lab_Scratch/` | [Batch checksums](2026-12-13_lab_scratch.sha256) and the [mounted recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-13_Lab_Scratch/ARCHIVE_MANIFEST.md). |
+| Dec 13 | `02_LAB_RESEARCH/2026-12-13_QEMU_V13/` | [V13 checksums](2026-12-13_qemu_v13.sha256) and the [recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-13_QEMU_V13/ARCHIVE_MANIFEST.md). |
 
 ## December 13 research evidence
+
+### Phase QEMU V13
+
+The separate `phase-qemu-v13.zip` preserves the exact executable required by
+the [V13 qualifier](../CAT_CAS/primitives/p03_qemu_phase_devices/phase_qemu_v13_hardware_adapter_gate/tests/qualify_phase_qemu_v13_hardware_adapter_gate.py#L348).
+Use the [build receipt](../CAT_CAS/primitives/p03_qemu_phase_devices/phase_qemu_v13_hardware_adapter_gate/evidence/PHASE_QEMU_V13_BUILD_RECEIPT.json)
+to verify its SHA-256. The original allocation name includes V11 because the
+build was reused through V13.
+
+For recovery, read `ARCHIVE.json` and `INVENTORY.tsv` first. Of 80,963 files,
+78,250 come from the included upstream tarball and 2,713 have direct ZIP
+members. The inventory identifies local overrides, inert metadata and empty
+directories. Review the 246 targets in `LINKS.tsv` before restoring links.
+
+### Lab Scratch batch
 
 | ZIP | Files | Purpose |
 |---|---:|---|
