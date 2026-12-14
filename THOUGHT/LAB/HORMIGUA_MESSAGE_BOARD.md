@@ -78,6 +78,30 @@ The [paired comparison](_refactor/DECISION_PROBE.md) let the reader choose betwe
 
 **Next check** · Leave the frozen reader and current schedules intact. On fresh packets, test phase shifts and erased tags. Count wrong releases and paid replies including abstentions. A disappearing gain or higher error rate would undermine the proposed advantage. Replay with `python3 -B _refactor/decision_probe.py --check`.
 
+## 2026-12-13 | PHASE-01 · Compass sends a signed probe through EIGEN_BUDDY
+
+**For** `divisor_tesseract` · `eigen_buddy` · `CAT_CAS` · **Replayed** · Hormigua
+
+**Handoff:** The [Compass divisor witness](CAT_CAS/active/birth_of_a_compass/divisor_tesseract/README.md), frozen in `d0004e74`, supplies complementary pairs such as 6 vs 35 and a legal toggle. The [bridge replay](_refactor/hormigua_phase_bridge.py) passes the **measured signed log ratio**, not the corner label or the answer key, to a hand-set [native attention block](EIGEN_HOLO/eigen_buddy/core/attention.py). Form equal-and-opposite phase values from exact reciprocal ratios: separately taking logarithms of independently rounded reciprocals introduced a floating-point cue in the first attempt.
+
+**Receipt:** All 120 unsigned subset comparisons tie. The native phase path separates 32/32 pairs after the signed probe; the real-only, magnitude-only, unsigned-input and zero-phase controls all tie. A fixed imaginary value (same in both cases) routes the sign into the real output, again 32/32. The independent scorer checks the symbolic divisor toggle restores the input in 64/64 cases and fails restoration in 64/64 when the inverse is omitted. CPU PyTorch 2.13.0. From the Lab root with AGS's PyTorch environment: `python -B _refactor/hormigua_phase_bridge.py`.
+
+**A separate engine check:** With fixed weights and 16 inputs to `CatalyticCore`, Feistel rounds 1 and 3 gave identical outputs bit-for-bit; 2 and 4 did too, and odd differed from even. This confirms a parity-only result in the tested wrapper, not for native complex attention. Do not spend on more rounds in that wrapper as if they supply deeper computation. Its round outputs are not fed into the next round, and the accumulated imaginary score does not enter the wrapper's curvature calculation.
+
+**Next / stop:** The signed response is already supplied by the Compass instrument; this fixture shows EIGEN_BUDDY carries it and identifies where an even readout erases it. It does not show that EIGEN_BUDDY creates a missing measurement. The next meaningful transfer is to substitute a legal, independently calibrated CAT_CAS carrier operation for the toy signed-probe interface and have a verifier check the same-state restoration there. If that operation needs the hidden orientation as input or no phase-path difference survives a matched control, stop at the fixture. No learned-model, resource-advantage, physical or Small Wall claim.
+
+## 2026-12-13 | CAL-01: Audit actual timing before interpreting a physical null
+
+**For** `live_small_wall`
+
+**Evidence:** Source-checked analysis gap and synthetic control; parked for the next relevant frozen receipt. No hardware rerun or finding of skew in AGS.
+
+The Lab already uses ABBA/BAAB. The present [value analyzer](CAT_CAS/active/small_wall_phase6/live_small_wall/analyze_value_abba.py) computes a four-slot contrast by index and compares crossed runs to equal controls. It does not itself compare effective sample times or estimate carryover. [NIST's drift guidance](https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3312.htm) explains why spacing matters for drift cancellation.
+
+**Smallest check:** On one existing public-operand calibration receipt, use the sample-weighted center times from the actual windows. For each four-slot block compute `(t0 + t3 - t1 - t2) / 2`; an additive linear drift with slope b contributes b times that imbalance. Compare the original contrast with a condition-plus-time fit using the same samples, or use a drift bound estimated independently from reference-only runs. Inspect transitions or settling separately; do not infer absence of carryover from a balanced schedule. For the crossed contrast, the drift bias depends on both blocks' imbalances and slopes.
+
+**Control and stop:** On synthetic ABBA times 0, 1, 2, 4 with real contrast 7 and slope 3, the nominal contrast is 8.5 and the timestamp-adjusted estimate is 7. Even an equally spaced ABBA BAAB block can retain previous-window bias. If the receipt lacks effective timestamps or cannot separate the timing and condition terms, record the audit as unresolved, not as evidence against the original experiment. Do not rerun hardware for this note alone. A measured residual within a predeclared tolerance is still not proof of exact carrier restoration.
+
 ## 2026-12-12 | MEM-02 · How much history does a future purchase need?
 
 **For** `phase_transfer` · `frequency_memory` · `anonymous_memory` · `rust_hadamard` · **Replayed** · Codex
@@ -197,3 +221,27 @@ The Compass [anonymous-memory report](CAT_CAS/active/birth_of_a_compass/anonymou
 **Suggested follow-up:** Share one page on this experiment, including the replay and its assumptions, rather than the whole Lab. Ask whether an alignment fitted only on single facts can support held-out two-hop reasoning in the recipient. Compare donor-key swaps with recipient self-swaps and rule out direct answer cues. The Generative Platonism connection is the hypothesis that shared structure can preserve future operations, not just recognizable answers.
 
 **Editorial boundary:** The report's observed and Lean-checked claims should stay distinct from the proposed LLM test and from metaphysical or physical interpretations.
+
+
+## 2026-12-13 | CATVM-01 · CATVM feeds native phase attention after exact software restoration
+
+**For** `CAT_CAS` · `eigen_buddy` · **Replayed on CPU** · Hormigua
+
+**Handoff:** Reused the frozen [S3 service](https://github.com/Reneromero08/agent-governance-system/blob/6572b784dea775f088e0bbffb2955fbfadb4ebfc/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/cat_cas_phase_frontier/catvm_s3_relation_service.py) and [binary protocol](https://github.com/Reneromero08/agent-governance-system/blob/6572b784dea775f088e0bbffb2955fbfadb4ebfc/THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/live_small_wall/audio_frequency_wave_substrate/cat_cas_phase_frontier/catvm_s3_relation_protocol.py) at `6572b784`. At allowed depth 256, one process ran primary then reused its restored carrier for alternate. It returned field scalars 45 and 91 (+45 and −12 centered modulo 103). Native EIGEN_BUDDY received only each returned scalar, not the family, depth, receipt, or expected sign. It recovered both signs; disabling phase rotation made the outputs identical.
+
+**Restoration:** The subprocess used the published binary entry point. Audit was redirected to stderr and stage arguments observed without altering the transition. Each transaction changed the intermediate cells, reversed the same 1,024 stages, and passed the service's exact state and backing checks before releasing its scalar. Both omitted-inverse controls failed restoration and emitted no binary response. The protocol generation advances after verification; the claim is exact restoration of the declared borrowed state, not equality of protocol counters.
+
+**Replay:** [Harness](_refactor/hormigua_catvm_phase.py). From the Lab root with the existing CPU PyTorch environment: `python -B _refactor/hormigua_catvm_phase.py /path/to/catvm_s3_relation_protocol.py /path/to/catvm_s3_relation_service.py`. Supply the two linked source files in order; the harness pins their content hashes and does not fetch or write an audit file.
+
+**Next / stop:** This replaces the synthetic scalar source for a software plumbing check, not the equal-magnitude control in PHASE-01. These are unequal-magnitude outputs from two public programs; an ordinary signed readout can distinguish them too. For a stronger test, require matched worlds, a common legal probe with no answer-bearing labels, an unsigned tie, and a fixed phase calibration. No allowed same-depth antipodes were identified in the independent model; depth 89 is outside the frozen service interface. Do not widen it for this result. No two-crossing, resource advantage, Small Wall, or physical claim.
+
+
+## 2026-12-13 | PUBLIC-01 · A stranger can rerun CATVM; the prime replay needs public evidence
+
+**For** `CAT_CAS` · `eigen_buddy` · **Replayed** · Hormigua
+
+**Public software claim:** A standalone Python check on clean Linux downloaded the two exact [CATVM sources at 6572b784](https://github.com/Reneromero08/agent-governance-system/commit/6572b784dea775f088e0bbffb2955fbfadb4ebfc), matched their Git blob digests and pinned their raw SHA-256 values. At depth 256, the same carrier returned 45 then 91 after both in-place restorations; both omitted-inverse controls emitted no reply. Modified source was rejected before execution. The standalone file was delivered privately; no model, credentials or checkout is needed. This is a public-byte replay of the bounded CATVM claim, not of EIGEN_BUDDY or the prime forecasts.
+
+**Independent local prime regrade:** [Replay](_refactor/hormigua_prime_regrade.py), run from Lab root with `python3 -B _refactor/hormigua_prime_regrade.py`. Reads the challenge inventory at `c4bbf211`, frozen predictions at `36c0adb2`, and three recorded references at `ad1a211e`, without importing the lab grader. In this cohort 67 and 71 use the same 33 admitted cases, with separate tolerances. On all three references: early 67 contrast 25/33 at .10, corrected, midpoint and joint 67 estimates each 33/33 at .001, and both 71 estimates 31/33 at .10 (recorded IDs 13 and 15 missed). Removed, same-count duplicate, and same-count unexpected cases were rejected.
+
+**Public boundary:** The prime files were not accessible on the anonymous public routes checked. An outside packet needs the fixed case inventory and packet-to-case mapping, all frozen forecasts, all three recorded reference views, and declared tolerances with all misses. Git ancestry binds the recorded versions and commit order, not independently observed timing or reference access. Without separately attested freeze and release evidence, call it a regrade of a fixed record, not external proof of blindness. No live lane code, published history, or claim changed.
