@@ -85,6 +85,22 @@ def recorded_hashes(data, pointer=""):
             yield from recorded_hashes(value, pointer + "/" + escaped)
 
 
+def named_input(src, pointer):
+    """Only recognized filename maps can disambiguate a digest. Never search by basename."""
+    parts = pointer.split("/")
+    if len(parts) not in (3, 4) or parts[1] not in {"sources", "files", "source_hashes", "artifact_sha256"}:
+        return None
+    if len(parts) == 4 and (parts[3] != "sha256" or parts[1] == "artifact_sha256"):
+        return None
+    name = parts[2].replace("~1", "/").replace("~0", "~")
+    path = Path(name)
+    # These same fields also contain role labels and array indices.
+    if (not path.suffix or name.startswith((".", "/", "~")) or "\\" in name or ":" in name
+            or "\x00" in name or ".." in path.parts or path.as_posix() != name):
+        return None
+    return src.parent / path
+
+
 SCHEMA = evidence_links.SCHEMA + """
 CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, tracked INTEGER, cbm INTEGER DEFAULT 0);
 CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, detail TEXT,
@@ -262,7 +278,7 @@ class Graph:
                 return
             if src.is_relative_to(LAB):
                 for sha, pointer in recorded_hashes(obj):
-                    self.pins.setdefault((src, sha), pointer)
+                    self.pins.setdefault((src, sha), []).append(pointer)
         except (ValueError, RecursionError):
             self.gap(src, 0, "json parse")
             return
@@ -314,14 +330,39 @@ class Graph:
                 self.gap(src, 0, "replay pin drift", dst)
         by_hash = {}
         for path, sha in self.db.execute("SELECT path,sha FROM files"):
-            by_hash[sha] = Path(path) if sha not in by_hash else None
-        for (src, sha), pointer in self.pins.items():
-            if sha not in by_hash:
+            by_hash.setdefault(sha, set()).add(Path(path))
+        for (src, sha), pointers in self.pins.items():
+            matches = by_hash.get(sha)
+            if not matches:
                 continue  # May identify an external asset, old version or non-file object.
-            if by_hash[sha] is None:
-                self.gap(src, 0, "ambiguous file hash", pointer)
-            else:
-                self.add(src, by_hash[sha], "hash_ref", "sha256", detail=pointer)
+            if len(matches) == 1:
+                # A unique digest still identifies content across moves. If several
+                # files were named, prefer the surviving file's own citation.
+                dst = next(iter(matches))
+                first = pointers[0]
+                declared = named_input(src, first)
+                if declared is not None and declared != dst:
+                    # A remaining copy with a different name cannot inherit a
+                    # vanished sibling's citation just because it is now unique.
+                    first = next((p for p in pointers if named_input(src, p) == dst), first)
+                    if first == pointers[0] and declared.name != dst.name:
+                        continue
+                self.add(src, dst, "hash_ref", "sha256", detail=first)
+                continue
+            # One receipt can name several distinct files containing identical bytes.
+            # Retain the first exact pointer per destination, in document order.
+            resolved = {}
+            unknown = None
+            for pointer in pointers:
+                target = named_input(src, pointer)
+                if target in matches and target != src:
+                    resolved.setdefault(target, pointer)
+                elif unknown is None:
+                    unknown = pointer
+            for target, pointer in resolved.items():
+                self.add(src, target, "hash_ref", "sha256", detail=pointer)
+            if unknown is not None:
+                self.gap(src, 0, "ambiguous file hash", unknown)
 
     def audio_freeze(self):
         """Follow V3's historical relative paths only with an exact content match."""

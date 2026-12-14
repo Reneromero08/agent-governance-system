@@ -308,10 +308,14 @@ search path. The second query traces a digest in `blind.json` at `/sources/code`
 Keep pinned versions available for replay and review their records before
 changing shared code. A hash match alone cannot establish who produced a file.
 
-`hash_ref` links a complete SHA-256 string value in Lab JSON to a single file
-with those bytes in the snapshot. Each record and digest pair retains its
-first JSON Pointer. Multiple matching paths produce an `ambiguous file hash`
-gap. Old, external and non-file digests may have no local match.
+`hash_ref` connects a full SHA-256 value in Lab JSON to matching bytes in
+the snapshot. A unique match can follow a moved file. When several files
+match, the graph requires an exact path relative to the record in `sources`,
+`files`, `source_hashes` or `artifact_sha256`. The first three also support
+a nested `sha256` field. Each verified destination gets one edge with its
+first matching JSON Pointer. The live index keeps all pointers for refresh.
+Unresolved fields sharing a digest produce one `ambiguous file hash` gap,
+even alongside verified paths. A match alone cannot identify a producer.
 
 ## Scope
 

@@ -50,6 +50,43 @@ from helper import value
         self.assertEqual(self.rows(), [])
         self.assertEqual(self.rows("gaps"), [(str(record), 0, "ambiguous file hash", "/duplicate")])
 
+    def test_same_bytes_keep_distinct_named_inputs_and_unresolved_bare_hash(self):
+        record = self.source.with_suffix(".json")
+        sha = "ab" * 32
+        for name in ("helper.py", "a~b/tool.c", "receipt.json", "run.tsv", "unnamed.py"):
+            self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(record.parent / name), sha))
+        self.graph.records(record, json.dumps({
+            "checksum": sha,
+            "sources": {"helper.py": sha.upper()},
+            "files": {"a~b/tool.c": {"sha256": sha}, "helper.py": sha},
+            "artifact_sha256": {"receipt.json": sha},
+            "source_hashes": {"run.tsv": sha},
+        }))
+        self.graph.link_pins()
+        self.assertCountEqual(self.rows(), [
+            (str(record), str(record.parent / name), "hash_ref", "sha256", 0, pointer)
+            for name, pointer in [("helper.py", "/sources/helper.py"),
+                                  ("a~b/tool.c", "/files/a~0b~1tool.c/sha256"),
+                                  ("receipt.json", "/artifact_sha256/receipt.json"),
+                                  ("run.tsv", "/source_hashes/run.tsv")]])
+        self.assertEqual(self.rows("gaps"), [(str(record), 0, "ambiguous file hash", "/checksum")])
+
+    def test_duplicate_digest_never_guesses_a_file_or_follows_traversal(self):
+        record = self.source.with_suffix(".json")
+        sha = "ab" * 32
+        for p in (self.target, self.other):
+            self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(p), sha))
+        self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(record.parent / "old.py"), "a" * 64))
+        self.graph.records(record, json.dumps({
+            "sources": {key: sha for key in ("old.py", "missing.py", "./helper.py", "sub/../helper.py",
+                                             "/helper.py", r"sub\helper.py", str(self.other))},
+            "unrecognized": {"helper.py": sha},
+            "files": {"helper.py": {"unrelated_sha256": sha}},
+        }))
+        self.graph.link_pins()
+        self.assertEqual(self.rows(), [])
+        self.assertEqual(len(self.rows("gaps")), 1)
+
     def test_file_loads_and_unresolved_paths(self):
         self.graph.code(self.source, b"""
 HERE = Path(__file__).resolve().parent

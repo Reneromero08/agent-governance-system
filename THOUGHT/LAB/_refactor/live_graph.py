@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "9"
+VERSION = "10"  # Re-read receipts whose older cache kept just one pointer per digest.
 
 
 def boundary():
@@ -155,9 +155,10 @@ def index(db, snapshot, before=None, memory=None):
             affected.update(Path(a) for a, in db.execute(
                 """SELECT CASE WHEN kind IN ('alias','proof_source') AND detail!='' THEN detail ELSE src END
                    FROM edges WHERE dst=? AND basis NOT IN ('indexed','ambiguous','sha256')""", (str(p),)))
-        for p, sha, ptr in db.execute("SELECT * FROM pins"):
-            if Path(p) not in affected:
-                g.pins[Path(p), sha] = ptr
+        for p, sha, ptr in db.execute("SELECT * FROM pins ORDER BY rowid"):
+            src = Path(p)
+            if src not in affected:
+                g.pins.setdefault((src, sha), []).append(ptr)
         g.replays = [(Path(a), Path(b), h, k) for a, b, h, k in db.execute("SELECT * FROM replays")
                      if Path(a) not in affected]
         for p in affected:
@@ -193,8 +194,8 @@ def index(db, snapshot, before=None, memory=None):
     if db.execute("SELECT count(*) FROM files").fetchone()[0] != len(paths):
         raise ValueError("Inventory changed during scan. Retrying on next poll.")
     db.executemany("INSERT INTO stamps VALUES(?,?,?,?,?,?)", ((str(p), *stamps[p]) for p in paths & changed))
-    db.executemany("INSERT INTO pins VALUES(?,?,?)", ((str(p), h, v) for (p, h), v in g.pins.items()
-                                                      if p in affected))
+    db.executemany("INSERT INTO pins VALUES(?,?,?)", ((str(p), h, ptr) for (p, h), pointers in g.pins.items()
+                                                      if p in affected for ptr in pointers))
     db.executemany("INSERT INTO replays VALUES(?,?,?,?)", ((str(p), str(q), h, k) for p, q, h, k in g.replays
                                                            if p in affected))
     if memory:

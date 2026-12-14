@@ -291,6 +291,38 @@ class LiveTests(unittest.TestCase):
         self.update({**self.old, self.target: (1, 2, 1, 1, 1)})
         self.assertNotIn("hash_ref", self.kinds())
 
+    def test_repeated_pins_survive_deltas_and_expire_individually(self):
+        record = live.graph.CAT / "example/receipt.json"
+        a, b, other = (record.with_name(n) for n in ("a.md", "b.md", "copy.md"))
+        self.data[a] = self.data[b] = self.data[other] = b"same"
+        sha = hashlib.sha256(self.data[a]).hexdigest()
+        self.data[record] = json.dumps({"files": {a.name: sha, b.name: sha}}).encode()
+        first = {**self.old, **{p: (1, 1, 1, 1, 1) for p in (a, b, other, record)}}
+        self.update(first)
+
+        def links():
+            return list(self.db.execute("SELECT dst,detail FROM edges WHERE kind='hash_ref' ORDER BY dst"))
+
+        pair = [(str(p), "/files/" + p.name) for p in (a, b)]
+        self.assertEqual(links(), pair)
+        live.index(self.db, ("ghi", {}, first), first)
+        self.assertEqual(links(), pair)
+        self.data[a] = b"edited"
+        changed = {**first, a: (1, 2, 2, 1, 1)}
+        live.index(self.db, ("jkl", {}, changed), first)
+        self.assertEqual(links(), pair[1:])
+        self.assertEqual(self.db.execute("SELECT detail FROM gaps WHERE reason='ambiguous file hash'").fetchall(),
+                         [("/files/a.md",)])
+        only_b = {p: sig for p, sig in changed.items() if p != other}
+        live.index(self.db, ("mno", {}, only_b), changed)
+        self.assertEqual(links(), pair[1:])
+        only_copy = {p: sig for p, sig in changed.items() if p != b}
+        live.index(self.db, ("pqr", {}, only_copy), only_b)
+        self.assertFalse(links())
+        live.index(self.db, ("stu", {}, self.old), only_copy)
+        self.assertFalse(links())
+        self.assertFalse(list(self.db.execute("SELECT * FROM pins")))
+
     def test_draft_enters_changed_graph(self):
         new = Path("THOUGHT/LAB/CAT_CAS/demo/test_bridge.py")
         self.data[new] = b"def bridge(x): return x ^ 1\n"
