@@ -50,8 +50,9 @@ def axes(raw,reader,stress):
         center = round(Q(x*site['q'],2*10**14))
         half = site['ceiling']*10**6
         low,high = -width,width
-        for level in reader['y'][:3]:
-            value = round(Q(sum(a*b for a,b in zip(ys,level['weights'],strict=True)),2*10**14))
+        for depth,level in enumerate(reader['y'][:3],1):
+            # Each successive instrument weights only its prefix (1,2,3).
+            value = round(Q(sum(a*b for a,b in zip(ys[:depth],level['weights'],strict=True)),2*10**14))
             low,high = max(low,value-level['cap']),min(high,value+level['cap'])
         check(low<=high,'Unphysical interval')
         return ((max(-width,center-half),min(width,center+half)),(low,high))
@@ -82,8 +83,10 @@ def ranks(values):
 def catalog(row,readers,opts,stress):
     a,x,y,measurements = row
     ref = axes(a,readers[0],stress)
-    first = [z[0] for z in axes(x,readers[1],stress)]
-    second = [z[1] for z in axes(y,readers[1],stress)]
+    # The second instrument publishes the two axes in separate lists.
+    # Align the input layout only. All six associations are still tried.
+    scan = axes([u+v for u,v in zip(x,y,strict=True)],readers[1],stress)
+    first,second = zip(*scan,strict=True)
     bands = []
     for d,raw in zip((opts[0],opts[5]),measurements,strict=True):
         values = [round(Q(observe(t,stress)[0]*d['q'],2*10**14)) for t in raw]
