@@ -133,6 +133,7 @@ run_compass224 sigma224.py --check --workers 1
 run_compass224 -I -S gas_preflight.py
 run_compass224 -I -S shared_log.py
 run_compass224 verify_filter224.py --check --workers 1
+run_compass224 brackets224.py --check --workers 1
 run_compass224 filter224.py --check --workers 1
 run_compass224 harmonic224.py --check --workers 1
 run_compass224 figure_filter224.py --check --workers 1

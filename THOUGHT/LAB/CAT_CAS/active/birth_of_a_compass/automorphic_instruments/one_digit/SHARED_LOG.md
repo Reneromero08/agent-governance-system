@@ -16,6 +16,10 @@ The same instrument works for an infinite product in this
 class. It needs no previously known weight. This is an
 existence bound for one design. Smaller grids may work.
 
+On this same grid the [best possible worst-case error](BRACKETS224.md)
+is at least .012458 in the stated Euler-product class. The
+constructed observer comes within a factor of 2.4 of that bound.
+
 ![A bound and a simulation for each coefficient](SHARED_LOG.png)
 
 ### What changed?
