@@ -1,0 +1,262 @@
+{
+  "benchmark": "compass_reader16_cold_handoff",
+  "script_sha256": "cb8fe4a7fd382226a95fe1229921fc79d7e2c388e6f10c83621d6bf2364d3ab8",
+  "reader16_sha256": "d46fe8376463aa8fc9647f2647f75b9d0d1f9a0134ef42f1570b7d009822c2ce",
+  "elapsed_s": 32.45,
+  "part1_exhaustive_wider_residual_b10": [
+    {
+      "t_spare_bits": 1,
+      "reader16_certified_total": 1,
+      "reader16_singletons": 1,
+      "reader16_multi_switch": 0,
+      "reader16_false": 0,
+      "block_omit_certified_total": 1,
+      "block_omit_formula_2t_minus_t": 1,
+      "block_omit_singletons": 1,
+      "block_omit_multi_switch": 0,
+      "block_omit_false": 0,
+      "gain_factor": 1.0
+    },
+    {
+      "t_spare_bits": 2,
+      "reader16_certified_total": 2,
+      "reader16_singletons": 2,
+      "reader16_multi_switch": 0,
+      "reader16_false": 0,
+      "block_omit_certified_total": 2,
+      "block_omit_formula_2t_minus_t": 2,
+      "block_omit_singletons": 2,
+      "block_omit_multi_switch": 0,
+      "block_omit_false": 0,
+      "gain_factor": 1.0
+    },
+    {
+      "t_spare_bits": 3,
+      "reader16_certified_total": 3,
+      "reader16_singletons": 3,
+      "reader16_multi_switch": 0,
+      "reader16_false": 0,
+      "block_omit_certified_total": 5,
+      "block_omit_formula_2t_minus_t": 5,
+      "block_omit_singletons": 4,
+      "block_omit_multi_switch": 1,
+      "block_omit_false": 0,
+      "gain_factor": 1.67
+    },
+    {
+      "t_spare_bits": 4,
+      "reader16_certified_total": 4,
+      "reader16_singletons": 4,
+      "reader16_multi_switch": 0,
+      "reader16_false": 0,
+      "block_omit_certified_total": 12,
+      "block_omit_formula_2t_minus_t": 12,
+      "block_omit_singletons": 7,
+      "block_omit_multi_switch": 5,
+      "block_omit_false": 0,
+      "gain_factor": 3.0
+    },
+    {
+      "t_spare_bits": 5,
+      "reader16_certified_total": 5,
+      "reader16_singletons": 5,
+      "reader16_multi_switch": 0,
+      "reader16_false": 0,
+      "block_omit_certified_total": 27,
+      "block_omit_formula_2t_minus_t": 27,
+      "block_omit_singletons": 11,
+      "block_omit_multi_switch": 16,
+      "block_omit_false": 0,
+      "gain_factor": 5.4
+    }
+  ],
+  "part2_independent_non_rig_cold_handoff": {
+    "standard_2logn_plus_1": {
+      "parent": {
+        "certified_exact": "12/42",
+        "false_certificates": 0,
+        "abstained": 30,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6
+        },
+        "total_paid_bits": 570,
+        "total_cells": 6223824,
+        "tape_restored": "42/42"
+      },
+      "single": {
+        "certified_exact": "12/42",
+        "false_certificates": 0,
+        "abstained": 30,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6
+        },
+        "total_paid_bits": 570,
+        "total_cells": 6223824,
+        "tape_restored": "42/42"
+      },
+      "learned": {
+        "certified_exact": "13/42",
+        "false_certificates": 0,
+        "abstained": 29,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6,
+          "k=3": 1
+        },
+        "total_paid_bits": 570,
+        "total_cells": 7243413,
+        "tape_restored": "42/42"
+      },
+      "hand": {
+        "certified_exact": "12/42",
+        "false_certificates": 0,
+        "abstained": 30,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6
+        },
+        "total_paid_bits": 570,
+        "total_cells": 7243413,
+        "tape_restored": "42/42"
+      },
+      "block_omit": {
+        "certified_exact": "13/42",
+        "false_certificates": 0,
+        "abstained": 29,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6,
+          "k=3": 1
+        },
+        "total_paid_bits": 570,
+        "total_cells": 7243413,
+        "tape_restored": "42/42"
+      }
+    },
+    "medium_2logn_plus_3": {
+      "parent": {
+        "certified_exact": "12/42",
+        "false_certificates": 0,
+        "abstained": 30,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6
+        },
+        "total_paid_bits": 632,
+        "total_cells": 6317779,
+        "tape_restored": "42/42"
+      },
+      "single": {
+        "certified_exact": "12/42",
+        "false_certificates": 0,
+        "abstained": 30,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6
+        },
+        "total_paid_bits": 632,
+        "total_cells": 6317779,
+        "tape_restored": "42/42"
+      },
+      "learned": {
+        "certified_exact": "13/42",
+        "false_certificates": 0,
+        "abstained": 29,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6,
+          "k=3": 1
+        },
+        "total_paid_bits": 630,
+        "total_cells": 9787999,
+        "tape_restored": "42/42"
+      },
+      "hand": {
+        "certified_exact": "17/42",
+        "false_certificates": 0,
+        "abstained": 25,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6,
+          "k=3": 5
+        },
+        "total_paid_bits": 626,
+        "total_cells": 9725965,
+        "tape_restored": "42/42"
+      },
+      "block_omit": {
+        "certified_exact": "13/42",
+        "false_certificates": 0,
+        "abstained": 29,
+        "by_k": {
+          "k=1": 6,
+          "k=2": 6,
+          "k=3": 1
+        },
+        "total_paid_bits": 632,
+        "total_cells": 9782459,
+        "tape_restored": "42/42"
+      }
+    },
+    "targeted_residual_traps_60": {
+      "parent": {
+        "certified_exact": "0/60",
+        "false_certificates": 0,
+        "abstained": 60,
+        "by_k": {},
+        "total_paid_bits": 1100,
+        "tape_restored": "60/60"
+      },
+      "single": {
+        "certified_exact": "0/60",
+        "false_certificates": 0,
+        "abstained": 60,
+        "by_k": {},
+        "total_paid_bits": 1100,
+        "tape_restored": "60/60"
+      },
+      "learned": {
+        "certified_exact": "0/60",
+        "false_certificates": 0,
+        "abstained": 60,
+        "by_k": {},
+        "total_paid_bits": 1100,
+        "tape_restored": "60/60"
+      },
+      "hand": {
+        "certified_exact": "0/60",
+        "false_certificates": 0,
+        "abstained": 60,
+        "by_k": {},
+        "total_paid_bits": 1100,
+        "tape_restored": "60/60"
+      },
+      "block_omit": {
+        "certified_exact": "0/60",
+        "false_certificates": 0,
+        "abstained": 60,
+        "by_k": {},
+        "total_paid_bits": 1100,
+        "tape_restored": "60/60"
+      }
+    },
+    "non_twin_conjunctive_mirage_20": {
+      "worlds": 20,
+      "k1_exact": "5/5",
+      "kge2_false_certificates": "15/15",
+      "false_last_index_n_minus_1_mirage": "15/15",
+      "tape_restored": "20/20",
+      "diagnosis": "Without twin coupling, (S,ctx)->y flips from disjunctive overlap to conjunctive containment (active <= S), so binary search sees 0 on every split and falsely certifies [n-1]. A 1-bit sanity query on {n-1} catches 15/15 immediately."
+    }
+  },
+  "part3_1bit_noisy_oracle_boundary": {
+    "worlds": 30,
+    "n": 64,
+    "exact": 0,
+    "abstained": 10,
+    "false_certificates": 20,
+    "note": "Confirms SPARE_PLAN.md line 52: noiseless overlap monotonicity is a load-bearing precondition."
+  }
+}

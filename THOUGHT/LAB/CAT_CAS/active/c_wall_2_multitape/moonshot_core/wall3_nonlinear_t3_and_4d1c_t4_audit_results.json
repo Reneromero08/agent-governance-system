@@ -1,0 +1,142 @@
+{
+  "benchmark": "wall3_nonlinear_t3_and_4d1c_t4_audit",
+  "py_sha256": "e0460c02bf0ac06a3def4e8a7fe84a7215be2599162c7b08661aec22c076ff8d",
+  "c_sha256": "284aa663d83cbea28374a8651269e6fe5c87bbe4d54bdbbc8aced59a7939f1f6",
+  "elapsed_s": 29.73,
+  "part1_unconditional_full_SN_t3_theorem": {
+    "theorem_statement": "For ALL s >= 2 and k < s/2, ZERO arbitrary nonlinear U_1, U_2 in S_{2^{s+k}} can compute AND_s at t = 3.",
+    "second_derivative_lemma": {
+      "s=2": {
+        "pairs_checked": 3,
+        "all_second_derivs_nonzero": true
+      },
+      "s=3": {
+        "pairs_checked": 21,
+        "all_second_derivs_nonzero": true
+      },
+      "s=4": {
+        "pairs_checked": 105,
+        "all_second_derivs_nonzero": true
+      },
+      "s=5": {
+        "pairs_checked": 465,
+        "all_second_derivs_nonzero": true
+      }
+    },
+    "nonlinear_t3_audits": {
+      "3d1c_proved_zero": {
+        "s": 3,
+        "k": 1,
+        "2k_lt_s": true,
+        "trials": 500,
+        "and_s_hits": 0
+      },
+      "4d1c_proved_zero": {
+        "s": 4,
+        "k": 1,
+        "2k_lt_s": true,
+        "trials": 200,
+        "and_s_hits": 0
+      },
+      "4d2c_threshold_zero": {
+        "s": 4,
+        "k": 2,
+        "2k_lt_s": false,
+        "trials": 200,
+        "and_s_hits": 0
+      },
+      "3d2c_positive_control": {
+        "s": 3,
+        "k": 2,
+        "2k_lt_s": false,
+        "trials": 200,
+        "and_s_hits": 5
+      }
+    }
+  },
+  "part2_fresh_s16_nonlinear_witness": {
+    "u0": [
+      6,
+      5,
+      9,
+      3,
+      13,
+      14,
+      1,
+      11
+    ],
+    "v_end": [
+      14,
+      6,
+      0,
+      5,
+      12,
+      4,
+      10,
+      15
+    ],
+    "restored_states": "64/64",
+    "full_space_affine_restoration": "16/16",
+    "delta_basis_universality": "8/8",
+    "boolean_functions_covered": 256,
+    "internal_gates_pure_affine_agl4": true,
+    "anf_bit_degrees": {
+      "U1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "U2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "U3": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "boundary_transversal_parity_law": {
+      "odd_parity_nonlinear_hits": "8/8",
+      "even_parity_affine_hits": "0/8",
+      "minimal_1_toffoli_witness_S": [
+        0,
+        2,
+        4,
+        7
+      ]
+    }
+  },
+  "part3_hall_lemma_and_c99_s32_4d1c_t4_probe": {
+    "hall_f2_4_non_identical_tuples_checked": 3374,
+    "hall_f2_4_basis_transversals_found": 3374,
+    "hall_implies_aligned_1bit_coset_affine_s32_impossible": true,
+    "c99_s16_positive_control": {
+      "s": 3,
+      "k": 1,
+      "t": 4,
+      "restarts": 120,
+      "steps": 22000,
+      "restoring_found": 84,
+      "exact_and_hits": 5,
+      "best_contra": 0,
+      "best_rank": 43
+    },
+    "c99_s32_4d1c_t4_unrestricted_search": {
+      "s": 4,
+      "k": 1,
+      "t": 4,
+      "restarts": 160,
+      "steps": 60000,
+      "restoring_found": 36,
+      "deg3_hits": 25,
+      "exact_and_hits": 0,
+      "best_contra": 14,
+      "best_rank": 93
+    }
+  }
+}
