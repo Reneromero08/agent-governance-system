@@ -21,6 +21,7 @@ REPLY = re.compile(r"^\*\*Reply to\*\* ([A-Z][A-Z0-9]*-\d+)$", re.MULTILINE)
 METADATA = ("From", "To", "State")
 STATES = {"Lead", "Replayed", "Request", "Accepted", "Declined", "Blocked", "Done", "Superseded"}
 DISPOSITIONS = {"Accepted", "Declined", "Blocked", "Done", "Superseded"}
+OUTCOMES = ("Supported", "Refuted", "Mixed", "Inconclusive")
 LANES = re.compile(r"^\*\*For\*\* (.+)$", re.MULTILINE)
 LEGACY = {
     "2026-12-12 | A signed probe built from an unsigned sensor",
@@ -45,6 +46,14 @@ def card(name, text):
             raise ValueError(f"{name} needs one nonempty **{field}** line")
     if field_value(text, "State") not in STATES:
         raise ValueError(f"{name} needs a known **State** from handoffs/README.md")
+    if re.search(r"^\*\*Outcome:?\*\*", text, re.MULTILINE):
+        for field in ("Outcome", "Finding", "Conditions", "Evidence:", "Next:", "Limits:"):
+            label = f"**{field}**"
+            rows = [line for line in text.splitlines() if line.startswith(label)]
+            if len(rows) != 1 or not field_value(text, field):
+                raise ValueError(f"{name} needs one nonempty {label} line for a research outcome")
+        if field_value(text, "Outcome") not in OUTCOMES or field_value(text, "State") != "Replayed":
+            raise ValueError(f"{name} needs Replayed and an outcome from {OUTCOMES}")
     if len(re.findall(r"^\*\*Reply to\*\*", text, re.MULTILINE)) != len(REPLY.findall(text)) or len(REPLY.findall(text)) > 1:
         raise ValueError(f"{name} needs at most one valid **Reply to** ID")
     errors = list(problems(text))
@@ -257,6 +266,14 @@ class Message:
         return field_value(self.body, "State")
 
     @property
+    def outcome(self):
+        return field_value(self.body, "Outcome")
+
+    @property
+    def headline(self):
+        return self.title.split(" | ", 1)[1][len(self.tag):].lstrip(" ·-:")
+
+    @property
     def recipient(self):
         return field_value(self.body, "To")
 
@@ -275,9 +292,9 @@ def root_id(messages, tag):
     return tag
 
 
-def compact(value, width):
+def compact(value, width=None):
     clean = "".join(ch if ch.isprintable() else " " for ch in value)
-    return clean if len(clean) <= width else clean[:width - 1] + "…"
+    return clean if width is None or len(clean) <= width else clean[:width - 1] + "…"
 
 
 def alerts(messages, name, lanes, follow):
@@ -465,7 +482,7 @@ def main():
             import frontier
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
-                                  epilog="Local commands (COMMAND --help): checkpoint, claim, renew, "
+                                  epilog="Local commands (COMMAND --help): recall, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")

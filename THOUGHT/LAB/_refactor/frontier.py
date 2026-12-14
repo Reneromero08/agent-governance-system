@@ -19,7 +19,7 @@ else:
 
 LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
-COMMANDS = {"checkpoint", "claim", "renew", "release", "leases", "subscribe",
+COMMANDS = {"checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
             "unsubscribe", "pin", "unpin", "status"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS delivered(
@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS leases(
     id INTEGER PRIMARY KEY, owner TEXT, path TEXT, expires INTEGER);
 CREATE TABLE IF NOT EXISTS subscriptions(
     reader TEXT, path TEXT, PRIMARY KEY(reader,path)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS watches(
+    reader TEXT, topic TEXT, PRIMARY KEY(reader,topic)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS pins(
     reader TEXT, tag TEXT, path TEXT, body TEXT, digest TEXT,
     PRIMARY KEY(reader,tag,path)) WITHOUT ROWID;
@@ -72,6 +74,70 @@ def overlap(a, b):
     return a == b or a.startswith(b + "/") or b.startswith(a + "/")
 
 
+def words(text):
+    return set(re.findall(r"[^\W_]+", text.casefold()))
+
+
+def topic_words(text):
+    result = words(text)
+    if not result:
+        raise ValueError("A topic needs at least one word or number")
+    return result
+
+
+def watches(db, reader):
+    # A read-only preview may precede the first migration of an old checkout.
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='watches'").fetchone():
+        return []
+    return [topic for topic, in db.execute("SELECT topic FROM watches WHERE reader=? ORDER BY topic", (reader,))]
+
+
+def research_words(msg):
+    # Do not turn a recipient or a routing tag into a research match.
+    return words(msg.headline + " " + " ".join(
+        line for line in msg.body.splitlines()[1:]
+        if not line.startswith(("**From**", "**To**", "**For**", "**State**", "**Reply to**"))))
+
+
+def corrections(posts):
+    result = {}
+    for msg in posts.values():
+        if msg.parent and msg.state == "Superseded":
+            result.setdefault(msg.parent, []).append(msg.tag)
+    return result
+
+
+def summary(msg, changes):
+    if msg.tag in changes:
+        return f"RECHECK {msg.tag} (Superseded reply: {', '.join(changes[msg.tag])}) {msg.headline}"
+    if msg.outcome:
+        return (f"{msg.outcome.upper()} {msg.tag} {msg.headline} {board.field_value(msg.body, 'Finding')} "
+                f"[{board.field_value(msg.body, 'Conditions')}]")
+    return f"{msg.state or 'Archive'} {msg.tag} {msg.headline}"
+
+
+def recall(posts, args):
+    terms = topic_words(args.topic) if args.topic is not None else set()
+    changes = corrections(posts)
+    hits = []
+    for msg in posts.values():
+        if not (terms or args.lane or msg.outcome):
+            continue
+        if args.lane and not msg.lanes.intersection(args.lane):
+            continue
+        if args.outcome and msg.outcome != args.outcome:
+            continue
+        if terms and not terms <= research_words(msg):
+            continue
+        # Prefer explicit results, then title matches. Preserve board order on ties.
+        rank = (bool(msg.outcome), len(terms & words(msg.headline)))
+        hits.append((rank, msg))
+    for _, msg in sorted(hits, key=lambda pair: pair[0], reverse=True):
+        print(board.compact(summary(msg, changes)))
+    if not hits:
+        print("No matching cards. Try fewer terms or a broader lane.")
+
+
 def manage(db, args, now):
     """Serialize lease changes only for the duration of the compare and write."""
     action = args.action
@@ -79,6 +145,14 @@ def manage(db, args, now):
         return [f"#{i} {owner} {path} ({end-now}s)" for i, owner, path, end in
                 db.execute("SELECT * FROM leases WHERE expires>? ORDER BY path", (now,))] or ["No active leases."]
     reader = args.reader
+    if action in ("watch", "unwatch"):
+        topic = " ".join(sorted(topic_words(args.topic)))
+        if action == "watch":
+            db.execute("INSERT OR IGNORE INTO watches VALUES(?,?)", (reader, topic))
+            return [f"Watching all terms: {topic}"]
+        if not db.execute("DELETE FROM watches WHERE reader=? AND topic=?", (reader, topic)).rowcount:
+            raise ValueError("No matching watch")
+        return [f"Stopped watching: {topic}"]
     if action in ("claim", "renew", "release"):
         # A new ID on reacquisition prevents stale releases after expiry.
         if action == "claim":
@@ -101,10 +175,11 @@ def manage(db, args, now):
         return [f"Released #{args.id}" if action == "release" else f"Renewed #{args.id} for {args.minutes}m"]
     if action == "status":
         rows = [f"Graph {p}" for p, in db.execute("SELECT path FROM subscriptions WHERE reader=?", (reader,))]
+        rows += [f"Watch {topic}" for topic in watches(db, reader)]
         rows += [f"Pin {tag} {path} {sha[:12]}" for tag, path, sha in
                  db.execute("SELECT tag,path,digest FROM pins WHERE reader=?", (reader,))]
         rows += [e.line for e in pin_events(db, reader, messages(), inventory()) if e.line]
-        return rows or ["No saved subscriptions or pins."]
+        return rows or ["No saved subscriptions, watches or pins."]
     if action in ("unsubscribe", "unpin"):
         path = Path(args.path).as_posix()
         if action == "unsubscribe":
@@ -217,6 +292,7 @@ class Event:
     version: str
     line: str
     why: str = ""
+    thread: str = ""
 
 
 def pin_events(db, reader, posts, tracked):
@@ -320,7 +396,8 @@ def events(db, reader, lanes, now):
     pending = set(outstanding(posts))
     stale = set(escalations(posts, now))
     roots = {board.root_id(posts, msg.tag) for msg in posts.values() if routes & msg.lanes}
-    grouped = set()
+    topics = [topic_words(topic) for topic in watches(db, reader)]
+    changes = corrections(posts)
     for msg in posts.values():
         parent = posts.get(msg.parent)
         root = board.root_id(posts, msg.tag)
@@ -328,6 +405,8 @@ def events(db, reader, lanes, now):
         direct = addressed(reader, msg) or (parent and sender(parent) == reader)
         local = routes & msg.lanes
         peer = origin(msg)
+        terms = research_words(msg) if topics else set()
+        watched = any(topic <= terms for topic in topics)
         why = ""
         if msg.parent in pins and msg.state == "Superseded":
             priority, label = 0, "RECHECK"
@@ -341,6 +420,8 @@ def events(db, reader, lanes, now):
             continue
         elif direct or msg.parent in pins:
             priority, label = 3, "REPLY" if parent else "DIRECT"
+        elif watched:
+            priority, label = 3, "WATCH"
         elif local:
             priority, label = 4, msg.state.upper() or "LANE"
         elif root in roots and msg.parent:
@@ -351,16 +432,20 @@ def events(db, reader, lanes, now):
             why = f"{kind} via {src} and {dst}"
         else:
             continue
-        if priority >= 4 and root in grouped:
-            continue
-        grouped.add(root)
-        title = msg.title.split(" | ", 1)[1][len(msg.tag):].lstrip(" ·-")
         prefix = "escalation" if msg.tag in stale else "card"
-        line = f"{label} {msg.tag} {title}"
-        yield Event(priority, f"{prefix}:{msg.tag}", msg.version, line, why)
+        version = msg.version
+        if msg.tag in changes:
+            version += ":" + ",".join(changes[msg.tag])
+            priority, line = 0, summary(msg, changes)
+        elif msg.outcome:
+            priority = min(priority, 3)
+            line = (label + " " if label != "REPLAYED" else "") + summary(msg, changes)
+        else:
+            line = f"{label} {msg.tag} {msg.headline}"
+        yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "")
 
 
-def deliver(db, reader, candidates, preview, explain):
+def deliver(db, reader, candidates, preview, explain, show_all=False):
     """Serialize only local delivery. Never turn a notice into an acknowledgment."""
     if explain:
         for item in candidates:
@@ -376,17 +461,18 @@ def deliver(db, reader, candidates, preview, explain):
                        [(reader, e.key) for e in candidates if not e.version and e.key in known])
     queue = sorted((e for e in candidates if e.version and known.get(e.key) != e.version),
                    key=lambda e: e.priority)
-    page = []
+    # Group only unseen routine messages. A delivered headline must never
+    # suppress its siblings, and a deferred card never earns a receipt.
+    page, threads = [], set()
     for item in queue:
-        if item.why and any(row.why for row in page):
+        if not show_all and item.thread and item.thread in threads:
             continue
         page.append(item)
-        if len(page) == 3:
-            break
+        threads.add(item.thread)
     for event in page:
-        print(board.compact(event.line, 76))
+        print(board.compact(event.line))
     if len(queue) > len(page):
-        print(f"+{len(queue) - len(page)} pending")
+        print(f"+{len(queue) - len(page)} pending in these threads (checkpoint --all)")
     if not page:
         print("No updates.")
     sys.stdout.flush()
@@ -400,11 +486,18 @@ def main(argv):
     sub = cli.add_subparsers(dest="action", required=True)
     for action in sorted(COMMANDS):
         cmd = sub.add_parser(action)
-        if action != "leases":
+        if action not in ("leases", "recall"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
+        if action == "recall":
+            cmd.add_argument("topic", nargs="?", help="All terms in a card. Omit filters for all structured findings")
+            cmd.add_argument("--lane", action="append", default=[], help="Restrict to these lanes")
+            cmd.add_argument("--outcome", choices=board.OUTCOMES, type=str.capitalize)
+        if action in ("watch", "unwatch"):
+            cmd.add_argument("topic", help="Quoted terms to match together across lanes at checkpoints")
         if action == "checkpoint":
             cmd.add_argument("--lane", action="append", default=[], help="Specific folder first, optional parent next")
             cmd.add_argument("--preview", action="store_true", help="Do not record delivery")
+            cmd.add_argument("--all", action="store_true", help="Include every pending reply in each thread")
             cmd.add_argument("--explain", metavar="ID", help="Show the graph edge behind a card")
         if action in ("claim", "renew"):
             cmd.add_argument("--minutes", type=int, default=30)
@@ -426,11 +519,13 @@ def main(argv):
     preview = args.action in ("status", "leases") or (args.action == "checkpoint" and
                                                     (args.preview or args.explain))
     try:
+        if args.action == "recall":
+            return recall(messages(), args)
         with closing(database(preview)) as db, db:
             now = int(time.time())
             if args.action == "checkpoint":
                 items = list(events(db, args.reader, args.lane, now))
-                deliver(db, args.reader, items, preview, args.explain)
+                deliver(db, args.reader, items, preview, args.explain, args.all)
             else:
                 for line in manage(db, args, now):
                     print(line)

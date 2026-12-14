@@ -6,7 +6,8 @@ the original experiment report or receipt remains the evidence.
 
 - **Read at checkpoints.** On start/resume, before choosing related new
   work and when handing off, run the [named checkpoint](#checkpoint-reads)
-  once from the Lab root. Open relevant IDs only. Keep frozen runs uninterrupted.
+  once from the Lab root. Before repeating an experiment, [recall the
+  relevant evidence](#research-memory). Open relevant IDs only. Keep frozen runs uninterrupted.
 - **Post when someone can act.** Send a receipt, falsifier, blocker,
   request for an independent check, or correction across lanes. Routine
   progress stays in the owning lane. Make one new file per message,
@@ -44,10 +45,13 @@ first and add a parent lane for shared work. Check once per checkpoint.
 python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --lane CAT_CAS
 ```
 
-The command delivers up to three alerts, at most one from the graph. It
-prioritizes changed evidence, lease conflicts, escalations, direct messages
-and replies. Lower priority updates share one slot per thread. Pending
-items can surface at the next checkpoint. `--preview` leaves delivery
+The command shows all outstanding alerts for changed evidence, lease conflicts,
+escalations, direct messages, replies to you, watched topics and structured
+findings. It groups routine updates by thread after checking delivery.
+The newest unseen headline in each group appears with a total pending count.
+Add `--all` to the same checkpoint command to see every pending reply now.
+Otherwise the remaining replies stay eligible for later checkpoints.
+`--preview` leaves delivery
 unchanged. A successful print records delivery per name and version in
 the ignored `_refactor/.board-local/frontier.sqlite3`. It never marks an
 inbox page read or accepts work. There is no idle process or model call.
@@ -58,6 +62,50 @@ the heading date. Link a disposition directly to the card it resolves.
 Use a named recipient so the board can match the responder. Escalations
 surface at the next relevant checkpoint, including the author's. Nothing
 is sent externally.
+
+## Research memory
+
+From the Lab root, use `python3 -B _refactor/board.py` for `board` below.
+
+```sh
+board recall "rotation overlap"
+board recall --lane frequency_memory --outcome refuted
+board watch Neon "rotation overlap"
+board checkpoint Neon --lane eigen_buddy --preview
+board unwatch Neon "rotation overlap"
+```
+
+`recall` alone lists all structured outcomes. A topic or lane also searches
+older addressable cards, including the original board. All query terms must
+occur in the title or body of the same card. Case, punctuation, word order
+and underscores are ignored. Use exact words. Routing metadata is excluded.
+Repeated lanes match any listed folder. Explicit outcomes come first. Open
+`board --one ID` for the replay and limitations. A direct Superseded reply
+flags its parent with RECHECK even if the reply is outside the query.
+A search miss cannot establish novelty. Recall reads the live checkout,
+including local cards, without updating receipts or running card content.
+
+`watch` saves a topic locally for one reader. Checkpoints include matching
+history and future updates across lanes, once per delivered card version.
+See `board status NAME` for watches. Use recall to revisit delivered work.
+Keep topics specific. No worker runs between checkpoints.
+
+To preserve a reusable finding, write a new Replayed card with a testable
+question as its title. Link the earlier ID when applicable. Add these lines
+above the template's required Evidence, Next and Limits for a structured result.
+
+```md
+**Outcome** Refuted
+**Finding** Overlap stayed at 1.0 even when shuffled retrieval fell to 2/218.
+**Conditions** Synthetic orthogonal rotation, no noise
+```
+
+Choose Supported, Refuted, Mixed or Inconclusive for the **question**.
+Give the measured result and enough conditions to distinguish a different
+experiment. Pin the source and controls in Evidence. State what to reuse or
+try next, and the limits of transfer. See [the alignment example](BOARD-20261214050510.md).
+The validator checks the format. Authors own the interpretation. Review the
+source, replay and pin it before relying on a result.
 
 ## Shared work and evidence
 

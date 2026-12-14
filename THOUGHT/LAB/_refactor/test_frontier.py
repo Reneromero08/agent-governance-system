@@ -24,6 +24,17 @@ def note(tag, state="Replayed", author="Sage", to="Other", lane="study", reply=N
     return f.board.Message(*next(f.board.posts(body + "private evidence")))
 
 
+def finding(tag="RESULT-01", **options):
+    body = note(tag, **options).body + """
+**Outcome** Refuted
+**Finding** Overlap misses rotation gain
+**Conditions** Orthogonal transforms only
+**Evidence:** Synthetic benchmark with shuffled pairs
+**Next:** Test paired retrieval
+**Limits:** No field data"""
+    return f.board.Message(*next(f.board.posts(body)))
+
+
 class Frontier(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
@@ -42,13 +53,13 @@ class Frontier(unittest.TestCase):
         with self.db:
             return f.manage(self.db, args, now)
 
-    def check(self, reader="ada", now=NOW, preview=False, explain=None, lanes=("study",)):
+    def check(self, reader="ada", now=NOW, preview=False, explain=None, lanes=("study",), show_all=False):
         stream = io.StringIO()
         with self.db, redirect_stdout(stream):
-            f.deliver(self.db, reader, list(f.events(self.db, reader, list(lanes), now)), preview, explain)
+            f.deliver(self.db, reader, list(f.events(self.db, reader, list(lanes), now)), preview, explain, show_all)
         return stream.getvalue()
 
-    def test_delivery_budget_deduplication_and_priority(self):
+    def test_independent_alerts_deduplication_and_priority(self):
         for i in range(7):
             tag = f"MSG-0{i}"
             self.posts[tag] = note(tag)
@@ -57,15 +68,90 @@ class Frontier(unittest.TestCase):
         self.assertEqual(preview, self.check())
         self.assertTrue(preview.startswith("REQUEST HELP-01"))
         self.assertNotIn("private evidence", preview)
-        self.assertIn("+5 pending", preview)
+        self.assertNotIn("pending", preview)
+        self.assertEqual(preview.count("REPLAYED MSG-"), 7)
         other = self.check("al")
         self.assertNotIn("HELP-01", other)
         self.assertIn("MSG-00", other)
-        second, third = self.check(), self.check()
-        self.assertEqual((preview + second + third).count("MSG-0"), 14)  # ID and synthetic title
         self.assertEqual(self.check(), "No updates.\n")
         self.posts["MSG-01"] = note("MSG-01", "Done")
         self.assertIn("DONE MSG-01", self.check())
+
+    def test_read_headline_cannot_mask_unseen_siblings_or_edits(self):
+        self.posts["NEW-03"] = note("NEW-03", reply="OLD-01")
+        self.posts["MID-02"] = note("MID-02", reply="OLD-01")
+        self.posts["OLD-01"] = note("OLD-01")
+        first = self.check()
+        self.assertIn("NEW-03", first)
+        self.assertIn("+2 pending", first)
+        self.assertNotIn("OLD-01", first)
+        self.assertIn("MID-02", self.check())
+        self.assertIn("OLD-01", self.check())
+        self.assertEqual(self.check(), "No updates.\n")
+        self.posts["MID-02"] = note("MID-02", state="Done", reply="OLD-01")
+        self.assertIn("DONE MID-02", self.check())
+        preview = self.check("ben", preview=True, show_all=True)
+        self.assertEqual(len(preview.splitlines()), 3)
+        self.assertEqual(preview, self.check("ben", show_all=True))
+        self.assertEqual(self.check("ben"), "No updates.\n")
+
+    def test_outcome_envelope_requires_replayed_result_and_boundaries(self):
+        body = finding().body
+        f.board.card("RESULT-01.md", body)
+        for broken in (body.replace("Refuted", "Maybe"), body.replace("Replayed", "Lead"),
+                       body + "\n**Outcome** Supported", body.replace("**Conditions**", ""),
+                       body.replace("**Evidence:**", ""), body.replace("**Next:**", ""),
+                       body.replace("**Limits:**", ""), body.replace("**Finding**", "")):
+            with self.assertRaises(ValueError):
+                f.board.card("RESULT-01.md", broken)
+
+    def test_recall_includes_legacy_history_and_out_of_lane_corrections_without_writes(self):
+        self.posts["RESULT-01"] = finding()
+        self.posts["OLD-01"] = f.board.Message("OLD-01", "2026-12-12 | OLD-01 · Old control",
+                                              {"study"}, "## Old\nRotation and overlap")
+        def recall(*args):
+            with patch.object(f, "database", side_effect=AssertionError), redirect_stdout(io.StringIO()) as out:
+                f.main(["recall", *args])
+                return out.getvalue()
+        self.assertNotIn("OLD-01", recall())
+        self.assertIn("Archive OLD-01", recall("rotation_OVERLAP"))
+        self.assertIn("[Orthogonal transforms only]", recall("--outcome", "refuted"))
+        self.assertNotIn("RESULT-01", recall("overlap missing"))
+        self.assertNotIn("RESULT-01", recall("Other"))
+        self.assertNotIn("RESULT-01", recall("--lane", "elsewhere"))
+        self.posts["FIX-02"] = note("FIX-02", "Superseded", lane="elsewhere", reply="RESULT-01")
+        result = recall("rotation", "--lane", "study")
+        self.assertIn("RECHECK RESULT-01", result)
+        self.assertIn("FIX-02", result)
+        self.assertNotIn("REFUTED", result)
+
+    def test_watch_cross_lane_results_deduplication_and_corrections(self):
+        self.posts["RESULT-01"] = finding(lane="other")
+        self.posts["RESULT-02"] = finding("RESULT-02", reply="RESULT-01", lane="other")
+        self.assertEqual(self.check(), "No updates.\n")
+        self.manage("watch", topic="rotation OVERLAP")
+        self.assertIn("Watch overlap rotation", self.manage("status"))
+        self.assertEqual(self.check("ben"), "No updates.\n")
+        self.assertEqual(self.check().count("WATCH REFUTED"), 2)
+        self.assertEqual(self.check(lanes=("other",)), "No updates.\n")
+        self.posts["FIX-02"] = note("FIX-02", "Superseded", lane="elsewhere", reply="RESULT-01")
+        self.assertIn("RECHECK RESULT-01 (Superseded reply: FIX-02)", self.check())
+        self.manage("unwatch", topic="overlap rotation")
+        self.posts["RESULT-03"] = finding("RESULT-03", lane="other")
+        self.assertEqual(self.check(), "No updates.\n")
+        with self.assertRaises(ValueError):
+            self.manage("watch", topic="***")
+
+    def test_every_lane_finding_keeps_its_conditions_even_in_one_thread(self):
+        self.posts["RESULT-01"] = finding()
+        for n in range(2, 7):
+            tag = f"RESULT-0{n}"
+            self.posts[tag] = finding(tag, reply="RESULT-01")
+        output = self.check()
+        self.assertEqual(output.count("REFUTED RESULT-"), 6)
+        self.assertEqual(output.count("[Orthogonal transforms only]"), 6)
+        self.assertNotIn("private evidence", output)
+        self.assertEqual(self.check(), "No updates.\n")
 
     def test_escalation_is_separate_from_delivery_and_not_consent(self):
         self.posts["ASK-01"] = note("ASK-01", "Request", "Ada", "Ben")
@@ -126,7 +212,7 @@ class Frontier(unittest.TestCase):
         self.posts["P-02"] = note("P-02", "Superseded", lane="unknown", reply="P-01")
         self.assertIn("RECHECK P-02", self.check())
         self.manage("unpin", tag="P-01", path=path)
-        self.assertEqual(self.manage("status"), ["No saved subscriptions or pins."])
+        self.assertEqual(self.manage("status"), ["No saved subscriptions, watches or pins."])
 
     def test_graph_is_scoped_current_and_one_hop(self):
         db = self.db
@@ -151,7 +237,7 @@ class Frontier(unittest.TestCase):
         with self.assertRaises(ValueError):
             links()
 
-    def test_subscription_and_graph_budget(self):
+    def test_subscription_and_independent_graph_results(self):
         with patch.object(f.Path, "is_dir", return_value=True):
             self.manage("subscribe", path="area/study")
         self.assertIn("Graph area/study", self.manage("status"))
@@ -159,8 +245,8 @@ class Frontier(unittest.TestCase):
         with patch.object(f, "graph_links", return_value={"peer":("reuse","source","peer")}) as graph:
             self.assertIn("reuse via source and peer", self.check(lanes=(), explain="X-01"))
             self.assertEqual(graph.call_args.args[0], {"area/study"})
-            self.assertEqual(self.check(lanes=()).count("GRAPH"), 1)
-            self.assertIn("GRAPH X-02", self.check(lanes=()))
+            self.assertEqual(self.check(lanes=()).count("GRAPH"), 2)
+            self.assertEqual(self.check(lanes=()), "No updates.\n")
         self.manage("unsubscribe", path="area/study")
         self.assertEqual(self.check(lanes=()), "No updates.\n")
 
