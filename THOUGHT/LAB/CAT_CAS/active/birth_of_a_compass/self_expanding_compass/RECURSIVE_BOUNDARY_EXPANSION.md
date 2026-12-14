@@ -1371,6 +1371,20 @@ computed at most 6n extensions. It used supplied operators and a dense
 opening. Its three confirmed avoidable losses stay outside fitting.
 The next constraint is the cost of constructing the live family itself.
 
+## Turning the forward model around
+
+[Reader 28](learning_what_to_remember/INVERSE.md) used finite state
+closure to invert four earlier laws. After 2n paid probes it can
+generate the entire surviving family from a quadratic number of
+candidates, including large possible supports. It matched every
+audited family through 128 names. At 128, four more readings lifted
+five resolved to 25 of 48. The small four-law competitive test failed,
+251 answers against 252 for the stronger parent and 294 for the
+larger draw control. [Wave 16](learning_what_to_remember/WAVE16_REPLAY.md)
+pointed to the value of proposing experiments from surviving supports.
+The next question is whether the observer can invert a disagreement
+between rival explanations to construct an unused question.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
