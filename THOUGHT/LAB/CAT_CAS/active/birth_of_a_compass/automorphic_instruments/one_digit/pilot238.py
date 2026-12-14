@@ -77,7 +77,10 @@ def compact(obj):
 def run(write):
     ctx.threads,ctx.prec = 1,192
     reg = load("register238.json")
-    need(reg==dict(inputs=pins(*INPUTS)),"Registration drift")
+    fix = load("repair238.json")
+    need(fix["inputs"]==pins(*fix["inputs"]),"Correction drift")
+    need(dict(reg["inputs"],**fix["replacements"])==pins(*INPUTS),"Registration drift")
+    need(set(fix["replacements"])=={"pilot238.py","predict238.py","freeze238.py"},"Rule drift")
     seed = digest(lock("register238.json"))
     readers,opts = load("bound235.json")["readers"],load("bound236.json")["options"]
     first,calls = {},{}
@@ -90,7 +93,8 @@ def run(write):
         for name in (("nominal",) if k=="picard" else ("nominal","stress")):
             calls[k][name] = [plan(row,readers,opts,prefix(k),name=="stress",False,task) for row in rows]
         print(k,len(rows),flush=True)
-    body = compact(dict(inputs=pins("register238.json",*INPUTS),seed=seed,rows=first,calls=calls))
+    body = compact(dict(inputs=pins("register238.json","repair238.json",*INPUTS),
+                        seed=seed,rows=first,calls=calls))
     save("pilot238.json",body,write)
     print(digest(body))
 

@@ -12,7 +12,7 @@ OFF-FRAME: tests a supplied instrument and supplied angular readings
 
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import product
+from itertools import combinations, product
 from math import ceil, floor
 
 from common236 import feasible, overlap
@@ -85,35 +85,21 @@ def labels(states,task):
     return {s if task=="sign" else i for s,i,j in states}
 
 
+def margin(groups):
+    # A smaller box within one target cannot reduce the least signed gap
+    # to another target. Containment is tested up to permutation. No width
+    # cutoff is safe for the signed cross-endpoint score.
+    from expose238 import simplify
+    bags = [{tuple(sorted(u)) for u in simplify(boxes)}
+            for boxes in groups.values()]
+    return min(separation(u,v) for a,b in combinations(bags,2) for u in a for v in b)
+
+
 def design(worlds,d,task,box=False):
-    # One entry per unordered box, with the set of possible answers it implies.
-    table = {}
+    groups = {}
     for key,rows in worlds:
-        bag = tuple(sorted(forecast(rows,d,box)))
-        table.setdefault(bag,set()).add(key)
-    classes = {b:labels(keys,task) for b,keys in table.items()}
-    # Distinct targets within one bag also count as a collision.
-    # No signed bottleneck can beat the negative of the narrowest
-    # participating interval. Visit wider boxes first and prune exact ties.
-    def width(b):
-        return min(v-u for u,v in b)
-    ordered = sorted(table,key=width,reverse=True)
-    gap = None
-    for i,v in enumerate(ordered):
-        if gap is not None and gap<=-width(v):
-            break
-        if len(classes[v])>1:
-            gap = -width(v)
-            break
-        for t in range(i):
-            u = ordered[t]
-            if classes[u]==classes[v]:
-                continue
-            g = separation(u,v)
-            if gap is None or g<gap:
-                gap = g
-    need(gap is not None,"No competing labels")
-    return Q(gap,2*d["cap"])
+        groups.setdefault(key[0 if task=="sign" else 1],[]).append(forecast(rows,d,box))
+    return Q(margin(groups),2*d["cap"])
 
 
 def choose(worlds,opts,menu,task="sign",box=False):
