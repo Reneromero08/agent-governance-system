@@ -2,10 +2,10 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 38.** The [latest checkpoint](learning_to_distinguish/REPORT.md)
-detects incompatible replies, constructs a new observation and recovers
-its operation on two changed interfaces. A cached direct checker remains
-slightly ahead at fixed work.
+**2026-12-14 at Reader 39.** The [latest checkpoint](learning_when_to_change/REPORT.md)
+learns to combine two shorter searches and changes search direction
+using the last stopping site. The split transfers to earlier tasks.
+Switching helps on persistent streams and backfires on alternation.
 
 ## What must keep growing
 
@@ -1619,6 +1619,27 @@ a separate transfer needed zero new additions. The cached direct
 checker scored 11,710 against 11,701 for the learned route. Can the
 Compass identify when to buy a new observation and when its existing
 checker is already cheaper?
+
+## Reader 39 · split the work and learn when to change direction
+
+[Learning when to change](learning_when_to_change/REPORT.md). Two
+comparisons survived the 1,093 old examples. The cheaper one adds the
+whole left total to a right sum, then looks for the complementary left
+sum. Lean verified this under cancellation. On a 40-symbol circuit the
+two sets held 1,572,862 sums in place of an exact unsplit count of
+549,755,813,887. On 6,752 new offers the fixed split reduced metered
+work 44.5% against Reader 38 without errors. All 39 previous programs
+survived the compact weight write and exact rollback.
+
+The learned controller remembers which end it reserved and switches
+using the last stopping site. It saved 12.13% over the best fixed
+method on 4,096 primary jobs, yet lost 79 of 128 streams. An elementary
+switch on failed joins came within 0.17%. Reordering identical fresh
+jobs in blocks of 16 saved 32.97% against fixed. Alternating the same
+jobs cost 30.08% extra. This was an exploratory control. The search
+language, split, feedback channel and installation were supplied.
+Can the learner infer when the last result is predictive enough to
+pay for using it?
 
 ## Experiment history
 
