@@ -1,0 +1,156 @@
+{
+  "benchmark": "wall3_theorem7_single_clean_bit_family",
+  "script_sha256": "9fdf5afbae7531eb72295ebb4267db0f076bdf21c2871c4be35bca2f601e1291",
+  "elapsed_s": 1.638,
+  "theorem_formula": "t(s) = 3 * 2^(s - 3) for ALL s >= 4 with k = 1 single clean bit (vs 2^(s - 1) + 1 oblivious)",
+  "verified_instances": [
+    {
+      "s_dirty": 4,
+      "k_clean": 1,
+      "t_theorem7": 6,
+      "t_old_oblivious_2_pow_s_minus_1_plus_1": 9,
+      "calls_saved": 3,
+      "call_reduction_pct": 33.33,
+      "gate_bijectivity": "all 7 gates 32/32 bijective + closed-form inv",
+      "and_s_verification": "exhaustive 512/512",
+      "nk2_drop_gr_errors": 16,
+      "nk3_corrupt_ufin_restored": 0,
+      "elapsed_s": 0.006,
+      "max_gate_anf_degree": 2
+    },
+    {
+      "s_dirty": 5,
+      "k_clean": 1,
+      "t_theorem7": 12,
+      "t_old_oblivious_2_pow_s_minus_1_plus_1": 17,
+      "calls_saved": 5,
+      "call_reduction_pct": 29.41,
+      "gate_bijectivity": "all 13 gates 64/64 bijective + closed-form inv",
+      "and_s_verification": "exhaustive 2048/2048",
+      "nk2_drop_gr_errors": 32,
+      "nk3_corrupt_ufin_restored": 0,
+      "elapsed_s": 0.049,
+      "max_gate_anf_degree": 2,
+      "all_32_single_point_deltas_exhaustive_2048": "32/32",
+      "B1s_s5_t12": [
+        [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        [
+          3,
+          6,
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          4,
+          6,
+          8,
+          17
+        ],
+        [
+          17,
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          6,
+          21,
+          8,
+          1
+        ],
+        [
+          7,
+          4,
+          6,
+          0,
+          17
+        ],
+        [
+          3,
+          6,
+          7,
+          8,
+          2
+        ],
+        [
+          6,
+          21,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          16,
+          8,
+          0
+        ],
+        [
+          3,
+          6,
+          7,
+          0,
+          2
+        ],
+        [
+          6,
+          21,
+          16,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "s_dirty": 6,
+      "k_clean": 1,
+      "t_theorem7": 24,
+      "t_old_oblivious_2_pow_s_minus_1_plus_1": 33,
+      "calls_saved": 9,
+      "call_reduction_pct": 27.27,
+      "gate_bijectivity": "all 25 gates 128/128 bijective + closed-form inv",
+      "and_s_verification": "exhaustive 8192/8192",
+      "nk2_drop_gr_errors": 192,
+      "nk3_corrupt_ufin_restored": 0,
+      "elapsed_s": 0.412,
+      "max_gate_anf_degree": 2
+    },
+    {
+      "s_dirty": 7,
+      "k_clean": 1,
+      "t_theorem7": 48,
+      "t_old_oblivious_2_pow_s_minus_1_plus_1": 65,
+      "calls_saved": 17,
+      "call_reduction_pct": 26.15,
+      "gate_bijectivity": "all 49 gates 256/256 bijective + closed-form inv",
+      "and_s_verification": "stratified 512/512 (incl. 128 all-ones)",
+      "nk2_drop_gr_errors": 14,
+      "nk3_corrupt_ufin_restored": 0,
+      "elapsed_s": 0.1
+    },
+    {
+      "s_dirty": 8,
+      "k_clean": 1,
+      "t_theorem7": 96,
+      "t_old_oblivious_2_pow_s_minus_1_plus_1": 129,
+      "calls_saved": 33,
+      "call_reduction_pct": 25.58,
+      "gate_bijectivity": "all 97 gates (1552 left/right inverse pairs verified)",
+      "and_s_verification": "stratified 512/512 (incl. 128 all-ones)",
+      "nk2_drop_gr_errors": 15,
+      "nk3_corrupt_ufin_restored": 0,
+      "elapsed_s": 0.132
+    }
+  ]
+}
