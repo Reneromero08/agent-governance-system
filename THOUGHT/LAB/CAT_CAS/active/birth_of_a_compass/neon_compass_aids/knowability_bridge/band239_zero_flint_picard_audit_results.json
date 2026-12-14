@@ -1,0 +1,47 @@
+{
+  "benchmark": "band239_zero_flint_picard_audit",
+  "script_sha256": "855fe404f1fe51ed544e3bc894bc8f3420a79c5cab69105c4b654442720803aa",
+  "elapsed_s": 0.033,
+  "part_a_binding239_exact": {
+    "runs_audited": [
+      "both",
+      "mirror",
+      "nominal",
+      "stress"
+    ],
+    "nominal_n": 560,
+    "nominal_guaranteed_by_encoder": {
+      "frozen": 532,
+      "pair": 532,
+      "one": 558,
+      "split": 560,
+      "x_only": 438,
+      "joint": 560
+    },
+    "nominal_frozen_vs_pair_identical_ties": true,
+    "nominal_split_12msg_guaranteed": "560/560",
+    "independent_2x6_rectangle_triples": [
+      74,
+      156
+    ],
+    "exact_stats_match_low_binding239": true,
+    "exact_rectangles_match_low_binding239": true
+  },
+  "part_b_6cycle_matching_theorem": {
+    "bipartite_3x3_graphs_exhaustively_checked": 512,
+    "same_parity_pm_iff_6cycle_exact": "512/512",
+    "graphs_with_6cycle": 34,
+    "low_cycle239_nominal_pos0_sufficient": "552/560",
+    "low_cycle239_nominal_pos5_sufficient": "558/560"
+  },
+  "part_c_primonprune_observable_theorem": {
+    "minimal_counterexample_0_1_e1_reply_minus1": true,
+    "observable_equality_iff_useless_trials": "500/500",
+    "mutual_2e_contained_yet_decisive_cases": 284
+  },
+  "part_d_low_binding239_digests": {
+    "pinned_files_checked": 13,
+    "mismatches": 0,
+    "all_digests_intact": true
+  }
+}

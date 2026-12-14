@@ -1,0 +1,73 @@
+{
+  "benchmark": "wall3_theorem6_full_universality_and_tm_barrier",
+  "script_sha256": "400a4b191105df0f7d85b08f53dc340df0f9af6f8a8d1e4e9afc23c4a83a153a",
+  "elapsed_s": 7.02,
+  "part1_exhaustive_m3_universal": {
+    "m": 3,
+    "s_dirty": 6,
+    "k_clean": 3,
+    "calls_t": 4,
+    "affine_floor": 5,
+    "all_5_gates_512_bijective_and_closed_form_inverse": true,
+    "delta_basis_64_of_64_exhaustive_4096": "64/64",
+    "boolean_functions_universally_covered": "2^64 (18,446,744,073,709,551,616)",
+    "random_arbitrary_f6_exhaustive_4096": "20/20",
+    "negative_kill_drop_gr_errors": "1056/4096"
+  },
+  "part2_all_m_4_to_7_universal": [
+    {
+      "m": 4,
+      "s_dirty": 12,
+      "k_clean": 8,
+      "calls_t": 5,
+      "affine_floor_t": 6,
+      "exp_f2m_floor": 17,
+      "zero_gr_all_degrees_0_to_m_minus_1": true,
+      "closed_form_gate_inverse_checks": "800/800",
+      "arbitrary_multideg_exec_checks": "40/40"
+    },
+    {
+      "m": 5,
+      "s_dirty": 20,
+      "k_clean": 15,
+      "calls_t": 6,
+      "affine_floor_t": 7,
+      "exp_f2m_floor": 33,
+      "zero_gr_all_degrees_0_to_m_minus_1": true,
+      "closed_form_gate_inverse_checks": "960/960",
+      "arbitrary_multideg_exec_checks": "40/40"
+    },
+    {
+      "m": 6,
+      "s_dirty": 30,
+      "k_clean": 24,
+      "calls_t": 7,
+      "affine_floor_t": 8,
+      "exp_f2m_floor": 65,
+      "zero_gr_all_degrees_0_to_m_minus_1": true,
+      "closed_form_gate_inverse_checks": "1120/1120",
+      "arbitrary_multideg_exec_checks": "40/40"
+    },
+    {
+      "m": 7,
+      "s_dirty": 42,
+      "k_clean": 35,
+      "calls_t": 8,
+      "affine_floor_t": 9,
+      "exp_f2m_floor": 129,
+      "zero_gr_all_degrees_0_to_m_minus_1": true,
+      "closed_form_gate_inverse_checks": "1280/1280",
+      "arbitrary_multideg_exec_checks": "40/40"
+    }
+  ],
+  "part3_tm_barrier_analysis": {
+    "clean_peeling_m_conservation": "For any k_1 <= k bits peeled at Call 1, residual (s - k_1) - (k - k_1) = s - k = m is invariant; slice {c = 1^k} has cardinality 2^s so global bijectivity forbids expanding into clean space on p=1.",
+    "6d3c_t3_nonlinear_audit": {
+      "s": 6,
+      "k": 3,
+      "t": 3,
+      "trials": 40,
+      "and6_hits": 0
+    }
+  }
+}

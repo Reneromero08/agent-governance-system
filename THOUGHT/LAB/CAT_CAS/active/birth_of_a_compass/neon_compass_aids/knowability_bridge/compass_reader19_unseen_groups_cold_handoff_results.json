@@ -1,0 +1,161 @@
+{
+  "benchmark": "compass_reader19_unseen_groups_cold_handoff",
+  "script_sha256": "dbbd8198b8f7c1b0e214c250391ce5f39bac102e7c1d88e0b417bddff0a9e5e0",
+  "reader19_sha256": "6eaceeef7fdb0f99f783d96168ece5958864b9657cbbb66c1b56549ed4298d53",
+  "elapsed_s": 0.24,
+  "unseen_non_abelian_domains": {
+    "S4_trivial_center": {
+      "group_meta": {
+        "order": 24,
+        "center_size": 1,
+        "non_abelian": true
+      },
+      "reader19_counts": {
+        "input_pairs": 576,
+        "histories": 146,
+        "identities": 78,
+        "distinct": 78,
+        "useful": 11,
+        "messages": 48,
+        "bits": 6,
+        "attempts": 145,
+        "cached_pairs": 6336,
+        "book": "155e70acf4fd555a284ac9e8b8a48db0e082273941d66208d6b1ed0060b43206"
+      },
+      "group_transfer_verify_cells": 3784,
+      "greedy_vs_dsatur": {
+        "greedy_messages": 48,
+        "greedy_bits": 6,
+        "dsatur_messages": 48,
+        "dsatur_bits": 6,
+        "greedy_gap_msgs": 0
+      },
+      "menu_2item": {
+        "menu_size": 2,
+        "trials": 200,
+        "routing_ok": "172/172",
+        "vote_ok": "172/172",
+        "impossible_refused": "28/28",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      },
+      "menu_3item": {
+        "menu_size": 3,
+        "trials": 200,
+        "routing_ok": "173/173",
+        "vote_ok": "173/173",
+        "impossible_refused": "27/27",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      }
+    },
+    "Q16_quaternion_nonsplit": {
+      "group_meta": {
+        "order": 16,
+        "center_size": 2,
+        "non_abelian": true,
+        "non_split_extension": true
+      },
+      "reader19_counts": {
+        "input_pairs": 256,
+        "histories": 46,
+        "identities": 19,
+        "distinct": 19,
+        "useful": 6,
+        "messages": 17,
+        "bits": 5,
+        "attempts": 23,
+        "cached_pairs": 1536,
+        "book": "37480535ddf68a1e025e7d2f8366534b266e4bac7074c015c554e72e283ab000"
+      },
+      "group_transfer_verify_cells": 436,
+      "greedy_vs_dsatur": {
+        "greedy_messages": 17,
+        "greedy_bits": 5,
+        "dsatur_messages": 17,
+        "dsatur_bits": 5,
+        "greedy_gap_msgs": 0
+      },
+      "menu_2item": {
+        "menu_size": 2,
+        "trials": 200,
+        "routing_ok": "157/157",
+        "vote_ok": "157/157",
+        "impossible_refused": "43/43",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      },
+      "menu_3item": {
+        "menu_size": 3,
+        "trials": 200,
+        "routing_ok": "156/156",
+        "vote_ok": "156/156",
+        "impossible_refused": "44/44",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      }
+    },
+    "A4xZ2_tetrahedral": {
+      "group_meta": {
+        "order": 24,
+        "center_size": 2,
+        "non_abelian": true
+      },
+      "reader19_counts": {
+        "input_pairs": 576,
+        "histories": 84,
+        "identities": 20,
+        "distinct": 20,
+        "useful": 6,
+        "messages": 20,
+        "bits": 5,
+        "attempts": 27,
+        "cached_pairs": 3456,
+        "book": "d9a0ab74c37c6d0aba112b8486554a41dfc36b9d8b89092c6c746f23cf4593fb"
+      },
+      "group_transfer_verify_cells": 1056,
+      "greedy_vs_dsatur": {
+        "greedy_messages": 20,
+        "greedy_bits": 5,
+        "dsatur_messages": 20,
+        "dsatur_bits": 5,
+        "greedy_gap_msgs": 0
+      },
+      "menu_2item": {
+        "menu_size": 2,
+        "trials": 200,
+        "routing_ok": "144/144",
+        "vote_ok": "144/144",
+        "impossible_refused": "56/56",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      },
+      "menu_3item": {
+        "menu_size": 3,
+        "trials": 200,
+        "routing_ok": "145/145",
+        "vote_ok": "145/145",
+        "impossible_refused": "55/55",
+        "false_certificates": 0,
+        "tape_restored": "200/200"
+      }
+    }
+  },
+  "multi_context_progression_17_18_19": {
+    "reader17": {
+      "cross_context_safe_permitted": false,
+      "cross_tag_safe_permitted": false,
+      "same_ctx_tag_conflict_vetoed": true
+    },
+    "reader18": {
+      "cross_context_safe_permitted": false,
+      "cross_tag_safe_permitted": true,
+      "same_ctx_tag_conflict_vetoed": true
+    },
+    "reader19": {
+      "cross_context_safe_permitted": true,
+      "cross_tag_safe_permitted": true,
+      "same_ctx_tag_conflict_vetoed": true
+    }
+  }
+}
