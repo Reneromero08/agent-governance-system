@@ -1,0 +1,544 @@
+{
+  "benchmark": "r6_block_tag_and_r3_rollout",
+  "elapsed_s": 115.38,
+  "r6_catalytic_block_tag_vsa": {
+    "scope_k8_no_block_baseline": {
+      "dim": 8192,
+      "ast_valid": "4/12",
+      "exec_unit_tests_passed": "3/12",
+      "token_acc": 0.4211,
+      "mean_consecutive_correct": 3.5,
+      "max_consecutive_correct": 10,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "running = lim <NL> if PARAM1 < running : <NL>"
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "prod_v = num <NL> if PARAM1 < prod_v : <NL>"
+        },
+        {
+          "name": "max_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "best = lhs <NL> if rhs < best"
+        },
+        {
+          "name": "min_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "low_v = px <NL> if py < low_v"
+        },
+        {
+          "name": "count_pos",
+          "consec": 2,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "hits = items <NL> if PARAM1 < hits : <NL> <INDENT>"
+        },
+        {
+          "name": "sum_squares",
+          "consec": 6,
+          "expected_len": 6,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "k_i <NL> <DEDENT> return tot_sq <EOS>"
+        },
+        {
+          "name": "clamp_val",
+          "consec": 2,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "out_v = raw_v <NL> if lo_b < out_v : <NL> <INDENT> out_v = raw_v <NL> if lo_b < out_v :"
+        },
+        {
+          "name": "square_plus",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "return sq_v + 1 <EOS>"
+        },
+        {
+          "name": "dot_scale",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "return tmp_s * 2 <EOS>"
+        },
+        {
+          "name": "abs_diff",
+          "consec": 2,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "delta = ax <NL> if ay < delta :"
+        },
+        {
+          "name": "power_int",
+          "consec": 2,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "acc_p = base_v <NL> if exp_v < acc_p : <NL>"
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 10,
+          "expected_len": 12,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "alpha = beta <NL> beta = rem_v <NL> <DEDENT> return rem_v <EOS>"
+        }
+      ]
+    },
+    "scope_k8_catalytic_block_tag": {
+      "dim": 8192,
+      "ast_valid": "12/12",
+      "exec_unit_tests_passed": "11/12",
+      "token_acc": 0.9561,
+      "mean_consecutive_correct": 9.08,
+      "max_consecutive_correct": 20,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 5,
+          "expected_len": 10,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "running = running + idx_v * idx_v <NL> <DEDENT> return"
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 10,
+          "expected_len": 10,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "prod_v = prod_v * step_k <NL> <DEDENT> return prod_v <EOS>"
+        },
+        {
+          "name": "max_of_two",
+          "consec": 8,
+          "expected_len": 8,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "best = rhs <NL> <DEDENT> return best <EOS>"
+        },
+        {
+          "name": "min_of_two",
+          "consec": 8,
+          "expected_len": 8,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "low_v = py <NL> <DEDENT> return low_v <EOS>"
+        },
+        {
+          "name": "count_pos",
+          "consec": 11,
+          "expected_len": 11,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "hits = hits + 1 <NL> <DEDENT> <DEDENT> return hits <EOS>"
+        },
+        {
+          "name": "sum_squares",
+          "consec": 6,
+          "expected_len": 6,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "k_i <NL> <DEDENT> return tot_sq <EOS>"
+        },
+        {
+          "name": "clamp_val",
+          "consec": 20,
+          "expected_len": 20,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "out_v = lo_b <NL> <DEDENT> if out_v > hi_b : <NL> <INDENT> out_v = hi_b <NL> <DEDENT> return out_v <EOS>"
+        },
+        {
+          "name": "square_plus",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "return sq_v + 1 <EOS>"
+        },
+        {
+          "name": "dot_scale",
+          "consec": 5,
+          "expected_len": 5,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "return tmp_s * 2 <EOS>"
+        },
+        {
+          "name": "abs_diff",
+          "consec": 9,
+          "expected_len": 9,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "delta = - delta <NL> <DEDENT> return delta <EOS>"
+        },
+        {
+          "name": "power_int",
+          "consec": 10,
+          "expected_len": 10,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "acc_p = acc_p * base_v <NL> <DEDENT> return acc_p <EOS>"
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 12,
+          "expected_len": 12,
+          "ast_valid": true,
+          "exec_unit_tests_pass": true,
+          "tape_restored": true,
+          "generated": "alpha = beta <NL> beta = rem_v <NL> <DEDENT> return alpha <EOS>"
+        }
+      ]
+    },
+    "corrupt_block_tag_null": {
+      "dim": 8192,
+      "ast_valid": "2/12",
+      "exec_unit_tests_passed": "0/12",
+      "token_acc": 0.1228,
+      "mean_consecutive_correct": 0.58,
+      "max_consecutive_correct": 2,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 1,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "running <DEDENT> <NL> > idx_v - return ( for 2"
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "h_fac in num <EOS>"
+        },
+        {
+          "name": "max_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": true,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "best = PARAM2 <NL> <DEDENT> return best <EOS>"
+        },
+        {
+          "name": "min_of_two",
+          "consec": 2,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "low_v = return < <NL> def h_min low_v"
+        },
+        {
+          "name": "count_pos",
+          "consec": 2,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "hits = 0 <NL> <BOS> <DEDENT> = <EOS>"
+        },
+        {
+          "name": "sum_squares",
+          "consec": 0,
+          "expected_len": 6,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "<NL> : % = PARAM1 <INDENT>"
+        },
+        {
+          "name": "clamp_val",
+          "consec": 0,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "< : <BOS> 2 <NL> h_clmp while return in raw_v , + while > != in ( ) <NL> 1"
+        },
+        {
+          "name": "square_plus",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "in PARAM1 , % 1"
+        },
+        {
+          "name": "dot_scale",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "1 ) 0 return u_val"
+        },
+        {
+          "name": "abs_diff",
+          "consec": 0,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "return 0 def h_adif ( ax , ay )"
+        },
+        {
+          "name": "power_int",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "range 0 > base_v exp_v def 0 <INDENT> != def"
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 0,
+          "expected_len": 12,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "if PARAM2 <INDENT> <DEDENT> > in 2 2 <DEDENT> <DEDENT> < rem_v"
+        }
+      ]
+    },
+    "phase_stripped_null": {
+      "dim": 8192,
+      "ast_valid": "0/12",
+      "exec_unit_tests_passed": "0/12",
+      "token_acc": 0.0,
+      "mean_consecutive_correct": 0.0,
+      "max_consecutive_correct": 0,
+      "tape_restored": "12/12",
+      "cases": [
+        {
+          "name": "sum_to_n",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != !="
+        },
+        {
+          "name": "factorial_loop",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != !="
+        },
+        {
+          "name": "max_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != !="
+        },
+        {
+          "name": "min_of_two",
+          "consec": 0,
+          "expected_len": 8,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != !="
+        },
+        {
+          "name": "count_pos",
+          "consec": 0,
+          "expected_len": 11,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != != !="
+        },
+        {
+          "name": "sum_squares",
+          "consec": 0,
+          "expected_len": 6,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != !="
+        },
+        {
+          "name": "clamp_val",
+          "consec": 0,
+          "expected_len": 20,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != != != != != != != != != != != !="
+        },
+        {
+          "name": "square_plus",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != !="
+        },
+        {
+          "name": "dot_scale",
+          "consec": 0,
+          "expected_len": 5,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != !="
+        },
+        {
+          "name": "abs_diff",
+          "consec": 0,
+          "expected_len": 9,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != !="
+        },
+        {
+          "name": "power_int",
+          "consec": 0,
+          "expected_len": 10,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != !="
+        },
+        {
+          "name": "gcd_loop",
+          "consec": 0,
+          "expected_len": 12,
+          "ast_valid": false,
+          "exec_unit_tests_pass": false,
+          "tape_restored": true,
+          "generated": "!= != != != != != != != != != != !="
+        }
+      ]
+    }
+  },
+  "r3_free_running_rollout_v248k": {
+    "vocab_size": 248000,
+    "uniform_ce": 12.4212,
+    "autograd_used": false,
+    "weight_transport_used": false,
+    "init_wout_bout_cosine": 0.00012,
+    "train_s": 50.57,
+    "steps": 110,
+    "tape_mutated_steps": "110/110",
+    "tape_restored_steps": "110/110",
+    "train": {
+      "n_sequences": 96,
+      "suffix_len": 4,
+      "teacher_forced_ce": 0.8427,
+      "teacher_forced_suffix_tok_acc": 0.9036,
+      "teacher_forced_exact_4tok": "59/96",
+      "free_running_tok_acc": 0.8906,
+      "free_running_per_step_acc": [
+        0.9479,
+        0.9375,
+        0.7292,
+        0.9479
+      ],
+      "free_running_exact_4tok": "59/96",
+      "free_running_exact_4tok_rate": 0.6146
+    },
+    "test": {
+      "n_sequences": 36,
+      "suffix_len": 4,
+      "teacher_forced_ce": 1.3018,
+      "teacher_forced_suffix_tok_acc": 0.8958,
+      "teacher_forced_exact_4tok": "21/36",
+      "free_running_tok_acc": 0.8472,
+      "free_running_per_step_acc": [
+        0.8056,
+        0.9444,
+        0.8333,
+        0.8056
+      ],
+      "free_running_exact_4tok": "21/36",
+      "free_running_exact_4tok_rate": 0.5833
+    },
+    "controls": {
+      "shuffled_target_null_test": {
+        "n_sequences": 36,
+        "suffix_len": 4,
+        "teacher_forced_ce": 6.7444,
+        "teacher_forced_suffix_tok_acc": 0.1042,
+        "teacher_forced_exact_4tok": "0/36",
+        "free_running_tok_acc": 0.1319,
+        "free_running_per_step_acc": [
+          0.1944,
+          0.0,
+          0.2778,
+          0.0556
+        ],
+        "free_running_exact_4tok": "0/36",
+        "free_running_exact_4tok_rate": 0.0
+      },
+      "corrupt_uncompute_tape_restored": false
+    }
+  }
+}

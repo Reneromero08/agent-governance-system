@@ -123,13 +123,17 @@ class SiCoupledCurvatureV2(nn.Module):
         self.si_gain = nn.Parameter(torch.tensor(0.15))
 
     def forward(self, z: torch.Tensor, si: torch.Tensor) -> torch.Tensor:
-        if z.shape[1] >= 3:
+        S = z.shape[1]
+        if S >= 3:
             ratio = z[:, 1:] / (z[:, :-1] + 1e-8)
             d2 = torch.angle(ratio)[:, 1:] - torch.angle(ratio)[:, :-1]
-            curv = F.pad(d2.abs(), (0, 0, 1, 1))
+            # Strictly causal backward second difference (depends only on t, t-1, t-2; zero t+1 peek)
+            curv = F.pad(d2.abs(), (0, 0, 2, 0))
         else:
             curv = torch.zeros_like(z.real)
-        si_tok = torch.tanh(si.mean(dim=(1, 3))).unsqueeze(-1)
+        # Strictly causal prefix mean over j <= i (invariant to total sequence length S)
+        causal_den = torch.arange(1, S + 1, device=si.device, dtype=si.dtype).view(1, S)
+        si_tok = torch.tanh(si.sum(dim=-1).mean(dim=1) / causal_den).unsqueeze(-1)
         z_dir = z / (z.abs() + 1e-8)
         rot = torch.polar(torch.ones_like(si_tok), self.si_gain * si_tok)
         return (z + self.weight * curv * z_dir) * rot

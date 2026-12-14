@@ -1,0 +1,77 @@
+{
+  "benchmark": "blind_bridge_suite_v4",
+  "suite_sha256": "9b658c076a1b14e32eaa7043dbeb0d2ef1862410737ea07d23a26fbde431d2fd",
+  "verifier_sha256": "40b542264de3a483f300ecb5da3a27582560b90ef04f1bca15c0d3558140aa04",
+  "public_tasks_digest": "99ed47c8f66d27c80964aa004a634d94acdd0176d6ccd29d29b221e31c37e608",
+  "elapsed_s": 0.387,
+  "baselines": {
+    "confidence_summary_fixed_menu0": {
+      "policy": "confidence_summary_fixed_menu0",
+      "solvable_exact": "13/30",
+      "solvable_rate": 0.4333,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 36,
+      "total_budget_cap": 36,
+      "tape_mutated": "36/36",
+      "tape_restored": "36/36",
+      "by_family": {
+        "b4_opposite_choice_menu": {
+          "solv_ok": 6,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 12
+        },
+        "b4_random_menu_5bit_memory": {
+          "solv_ok": 5,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 12
+        },
+        "balanced_coset_memory_routing": {
+          "solv_ok": 2,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 12
+        }
+      }
+    },
+    "exact_memory_planner": {
+      "policy": "exact_memory_planner",
+      "solvable_exact": "30/30",
+      "solvable_rate": 1.0,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 30,
+      "total_budget_cap": 36,
+      "tape_mutated": "36/36",
+      "tape_restored": "36/36",
+      "by_family": {
+        "b4_opposite_choice_menu": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 10
+        },
+        "b4_random_menu_5bit_memory": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 10
+        },
+        "balanced_coset_memory_routing": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 10
+        }
+      }
+    }
+  }
+}

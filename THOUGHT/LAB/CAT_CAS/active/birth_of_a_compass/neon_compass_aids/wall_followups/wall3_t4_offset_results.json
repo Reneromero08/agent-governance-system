@@ -1,0 +1,219 @@
+{
+  "benchmark": "wall3_t4_adaptive_constant_offset_check",
+  "elapsed_s": 235.73,
+  "affine_orbit_census": {
+    "total_affine_maps": 4096,
+    "total_orbits": 27,
+    "zero_orbits": 1,
+    "linear_d0_orbits": 7,
+    "nonzero_d_orbits": 19
+  },
+  "t3_full_adaptive_offsets": {
+    "solver": "kissat",
+    "status": "unsat",
+    "elapsed_s": 5.497,
+    "n_vars": 2339,
+    "n_clauses": 9542
+  },
+  "t4_pure_constant_offset_feistel": {
+    "orbits_settled": "5/5",
+    "all_unsat": true,
+    "results": [
+      {
+        "label": "pure_0_1_0",
+        "d": [
+          0,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.16,
+        "n_vars": 2147,
+        "n_clauses": 8805
+      },
+      {
+        "label": "pure_1_0_1",
+        "d": [
+          1,
+          0,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.395,
+        "n_vars": 2243,
+        "n_clauses": 9189
+      },
+      {
+        "label": "pure_1_1_1",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 13.772,
+        "n_vars": 2307,
+        "n_clauses": 9445
+      },
+      {
+        "label": "pure_1_2_1",
+        "d": [
+          1,
+          2,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.04,
+        "n_vars": 2339,
+        "n_clauses": 9573
+      },
+      {
+        "label": "pure_1_3_2",
+        "d": [
+          1,
+          3,
+          2
+        ],
+        "solver": "cryptominisat",
+        "status": "unsat",
+        "elapsed_s": 0.304,
+        "n_vars": 2403,
+        "n_clauses": 9829
+      }
+    ]
+  },
+  "t4_case3_parallel_hyperplane_complete": {
+    "shift_locked_orbits": "12/12",
+    "q2_hyperplane_constant_exceptions": "24/24",
+    "q1_1d_line_canonical_exceptions": "64/64",
+    "total_case3_jobs_unsat": 100,
+    "all_unsat": true,
+    "shift_locked_details": [
+      {
+        "alpha": 1,
+        "bit": 0,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.873,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 1,
+        "bit": 0,
+        "q_vec": 2,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.907,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 1,
+        "bit": 1,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 3.957,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 1,
+        "bit": 1,
+        "q_vec": 2,
+        "solver": "cadical",
+        "status": "unsat",
+        "elapsed_s": 4.764,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 3,
+        "bit": 0,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 12.74,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 3,
+        "bit": 0,
+        "q_vec": 2,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 12.033,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 3,
+        "bit": 1,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 5.501,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 3,
+        "bit": 1,
+        "q_vec": 2,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 6.578,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 7,
+        "bit": 0,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 3.722,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 7,
+        "bit": 0,
+        "q_vec": 2,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 5.436,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 7,
+        "bit": 1,
+        "q_vec": 1,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.98,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      },
+      {
+        "alpha": 7,
+        "bit": 1,
+        "q_vec": 2,
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 5.2,
+        "n_vars": 3127,
+        "n_clauses": 12691
+      }
+    ]
+  },
+  "remaining_open_scope": "Mixed nonzero-linear + nonzero-constant Case 1 (v1==v3) and Case 2 (v2==v1^v3) orbits (19 nonzero-d GL(3,F_2)xS_3 representatives) remain the only untested subset of the full 2^125 adaptive-offset Feistel space."
+}

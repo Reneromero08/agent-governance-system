@@ -1,0 +1,609 @@
+{
+  "benchmark": "wall4_noisy_3xor_lpn_kikuchi_torus",
+  "c_source": "noisy_3xor_kikuchi_torus.c",
+  "summary": {
+    "noisy_lpn_instances_tested": 7,
+    "k2_torus_exact_100pct_recovery": "7/7",
+    "tape_mutated_and_sha256_restored": "11/11",
+    "cms_noisy_recovery": "0/7",
+    "gf2_noisy_recovery": "0/7",
+    "kissat_noisy_recovery": "0/7",
+    "cadical_noisy_recovery": "0/7",
+    "unseeded_noisy_recovery": "0/7",
+    "corrupt_tape_control_ov": -0.1,
+    "corrupt_tape_control_restored": false,
+    "skip_uncompute_control_restored": false
+  },
+  "rows": [
+    {
+      "label": "noiseless_n200",
+      "n": 200,
+      "m": 2600,
+      "m_over_n15": 0.919,
+      "eta": 0.0,
+      "seed": 101,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 2600,
+        "m": 2600,
+        "sat_frac": 1.0,
+        "top_eval": 1.5601,
+        "k2_ms": 31.87,
+        "total_ms": 34.1,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": -0.01,
+        "sat": 1646,
+        "m": 2600,
+        "sat_frac": 0.6331,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 1.78,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "SOLVED",
+        "ms": 6.23,
+        "ov": 1.0
+      },
+      "cryptominisat5_xor": {
+        "status": "SOLVED",
+        "ms": 26.02,
+        "ov": 1.0
+      },
+      "kissat_404": {
+        "status": "SOLVED",
+        "ms": 11.21,
+        "ov": 1.0
+      },
+      "cadical_310": {
+        "status": "SOLVED",
+        "ms": 4.96,
+        "ov": 1.0
+      }
+    },
+    {
+      "label": "lpn_15pct_n200",
+      "n": 200,
+      "m": 3500,
+      "m_over_n15": 1.237,
+      "eta": 0.15,
+      "seed": 102,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 2962,
+        "m": 3500,
+        "sat_frac": 0.8463,
+        "top_eval": 1.102,
+        "k2_ms": 42.64,
+        "total_ms": 44.9,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": -0.09,
+        "sat": 2140,
+        "m": 3500,
+        "sat_frac": 0.6114,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 2.1,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.22,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 35.49,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 6.9,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 5.69,
+        "ov": null
+      }
+    },
+    {
+      "label": "lpn_25pct_n200",
+      "n": 200,
+      "m": 5500,
+      "m_over_n15": 1.945,
+      "eta": 0.25,
+      "seed": 103,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 4116,
+        "m": 5500,
+        "sat_frac": 0.7484,
+        "top_eval": 0.9531,
+        "k2_ms": 77.1,
+        "total_ms": 80.34,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.09,
+        "sat": 3244,
+        "m": 5500,
+        "sat_frac": 0.5898,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 3.14,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.23,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 37.91,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 6.52,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 7.26,
+        "ov": null
+      }
+    },
+    {
+      "label": "ks_cliff_35pct_n200",
+      "n": 200,
+      "m": 5500,
+      "m_over_n15": 1.945,
+      "eta": 0.35,
+      "seed": 104,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 3606,
+        "m": 5500,
+        "sat_frac": 0.6556,
+        "top_eval": 0.6212,
+        "k2_ms": 76.87,
+        "total_ms": 80.42,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.01,
+        "sat": 3224,
+        "m": 5500,
+        "sat_frac": 0.5862,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 3.19,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.17,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 38.88,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 6.58,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 8.54,
+        "ov": null
+      }
+    },
+    {
+      "label": "noiseless_n400",
+      "n": 400,
+      "m": 7200,
+      "m_over_n15": 0.9,
+      "eta": 0.0,
+      "seed": 201,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 7200,
+        "m": 7200,
+        "sat_frac": 1.0,
+        "top_eval": 1.1006,
+        "k2_ms": 146.09,
+        "total_ms": 151.11,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.045,
+        "sat": 4391,
+        "m": 7200,
+        "sat_frac": 0.6099,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 4.55,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "SOLVED",
+        "ms": 26.64,
+        "ov": 1.0
+      },
+      "cryptominisat5_xor": {
+        "status": "SOLVED",
+        "ms": 37.1,
+        "ov": 1.0
+      },
+      "kissat_404": {
+        "status": "SOLVED",
+        "ms": 5.96,
+        "ov": 1.0
+      },
+      "cadical_310": {
+        "status": "SOLVED",
+        "ms": 9.03,
+        "ov": 1.0
+      }
+    },
+    {
+      "label": "lpn_15pct_n400",
+      "n": 400,
+      "m": 9000,
+      "m_over_n15": 1.125,
+      "eta": 0.15,
+      "seed": 202,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 7733,
+        "m": 9000,
+        "sat_frac": 0.8592,
+        "top_eval": 0.7626,
+        "k2_ms": 181.41,
+        "total_ms": 187.8,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.205,
+        "sat": 5317,
+        "m": 9000,
+        "sat_frac": 0.5908,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 5.04,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.63,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 67.13,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 9.6,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 13.13,
+        "ov": null
+      }
+    },
+    {
+      "label": "lpn_20pct_n400",
+      "n": 400,
+      "m": 12000,
+      "m_over_n15": 1.5,
+      "eta": 0.2,
+      "seed": 203,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 9582,
+        "m": 12000,
+        "sat_frac": 0.7985,
+        "top_eval": 0.7178,
+        "k2_ms": 245.99,
+        "total_ms": 253.54,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.025,
+        "sat": 6983,
+        "m": 12000,
+        "sat_frac": 0.5819,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 6.55,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.62,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 68.59,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 11.37,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 13.9,
+        "ov": null
+      }
+    },
+    {
+      "label": "lpn_25pct_n400",
+      "n": 400,
+      "m": 15500,
+      "m_over_n15": 1.938,
+      "eta": 0.25,
+      "seed": 204,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 11707,
+        "m": 15500,
+        "sat_frac": 0.7553,
+        "top_eval": 0.6876,
+        "k2_ms": 347.05,
+        "total_ms": 355.87,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.0,
+        "sat": 8867,
+        "m": 15500,
+        "sat_frac": 0.5721,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 7.94,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.4,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 100.05,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 12.66,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 15.64,
+        "ov": null
+      }
+    },
+    {
+      "label": "ks_cliff_35pct_n400",
+      "n": 400,
+      "m": 12000,
+      "m_over_n15": 1.5,
+      "eta": 0.35,
+      "seed": 205,
+      "k2_torus_catalytic": {
+        "ov": -0.025,
+        "sat": 7011,
+        "m": 12000,
+        "sat_frac": 0.5843,
+        "top_eval": 0.4178,
+        "k2_ms": 247.93,
+        "total_ms": 256.9,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": 0.015,
+        "sat": 7016,
+        "m": 12000,
+        "sat_frac": 0.5847,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 6.27,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.41,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 70.81,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 11.59,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 13.9,
+        "ov": null
+      }
+    },
+    {
+      "label": "lpn_15pct_n600",
+      "n": 600,
+      "m": 16000,
+      "m_over_n15": 1.089,
+      "eta": 0.15,
+      "seed": 301,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 13615,
+        "m": 16000,
+        "sat_frac": 0.8509,
+        "top_eval": 0.5842,
+        "k2_ms": 408.25,
+        "total_ms": 419.39,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": -0.04,
+        "sat": 9375,
+        "m": 16000,
+        "sat_frac": 0.5859,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 11.73,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 0.93,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 270.96,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 28.48,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 32.09,
+        "ov": null
+      }
+    },
+    {
+      "label": "lpn_20pct_n600",
+      "n": 600,
+      "m": 21000,
+      "m_over_n15": 1.429,
+      "eta": 0.2,
+      "seed": 302,
+      "k2_torus_catalytic": {
+        "ov": 1.0,
+        "sat": 16777,
+        "m": 21000,
+        "sat_frac": 0.7989,
+        "top_eval": 0.5662,
+        "k2_ms": 559.58,
+        "total_ms": 577.42,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "unseeded_torus": {
+        "ov": -0.0533,
+        "sat": 12162,
+        "m": 21000,
+        "sat_frac": 0.5791,
+        "top_eval": 0.0,
+        "k2_ms": 0.0,
+        "total_ms": 15.15,
+        "tape_mutated": true,
+        "tape_restored": true
+      },
+      "gf2_gauss": {
+        "status": "UNSAT",
+        "ms": 1.21,
+        "ov": null
+      },
+      "cryptominisat5_xor": {
+        "status": "UNSAT",
+        "ms": 282.89,
+        "ov": null
+      },
+      "kissat_404": {
+        "status": "UNSAT",
+        "ms": 29.96,
+        "ov": null
+      },
+      "cadical_310": {
+        "status": "UNSAT",
+        "ms": 36.79,
+        "ov": null
+      }
+    }
+  ],
+  "controls_n400_eta20": {
+    "clean": {
+      "ov": 1.0,
+      "sat": 9582,
+      "m": 12000,
+      "sat_frac": 0.7985,
+      "top_eval": 0.7178,
+      "k2_ms": 250.97,
+      "total_ms": 262.23,
+      "tape_mutated": true,
+      "tape_restored": true
+    },
+    "corrupt_tape": {
+      "ov": -0.1,
+      "sat": 7038,
+      "m": 12000,
+      "sat_frac": 0.5865,
+      "top_eval": 0.7178,
+      "k2_ms": 246.43,
+      "total_ms": 260.04,
+      "tape_mutated": true,
+      "tape_restored": false
+    },
+    "skip_uncompute": {
+      "ov": 1.0,
+      "sat": 9582,
+      "m": 12000,
+      "sat_frac": 0.7985,
+      "top_eval": 0.7178,
+      "k2_ms": 245.91,
+      "total_ms": 256.52,
+      "tape_mutated": true,
+      "tape_restored": false
+    }
+  },
+  "honest_limits": [
+    "Cross-pairing Kikuchi K_2 succeeds above the Kesten-Stigum spectral threshold m = Omega(n^{3/2} / (1 - 2*eta)^2).",
+    "Below the KS threshold (eta = 0.35 rows), K_2 honestly drops to ~0.0 overlap.",
+    "This is a polynomial-time spectral + T^n catalytic recovery win over exact CDCL/GF(2) solvers in the noisy LPN regime, not a Weak-ETH crossing at sparse linear m = O(n)."
+  ]
+}

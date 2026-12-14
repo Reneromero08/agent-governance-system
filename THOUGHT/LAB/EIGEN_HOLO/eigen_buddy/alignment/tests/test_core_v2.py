@@ -128,3 +128,22 @@ def test_catalytic_forward_adapter_v2_no_grad_and_tape_restoration():
         assert p.grad is None
     r_bad = adapter.catalytic_dfa_step(x, y, lr=0.25, dirty_tape=tape, corrupt_uncompute=True)
     assert r_bad["tape_restored"] is False
+
+
+def test_strict_causal_prefix_invariance():
+    """Verify NativeEigenCoreV2, CatalyticCoreV2, and CatalyticForwardAdapterV2 have zero future leakage."""
+    torch.manual_seed(9)
+    z_full = torch.complex(torch.randn(2, 7, 16), torch.randn(2, 7, 16))
+    for cls in (NativeEigenCoreV2, CatalyticCoreV2):
+        m = cls(d=16, heads=4, layers=2)
+        with torch.no_grad():
+            y_full = m(z_full)[0]
+            y_pref = m(z_full[:, :4])[0]
+        assert float((y_full[:, :4] - y_pref).abs().max().item()) < 1e-5
+
+    adapter = CatalyticForwardAdapterV2(vocab_size=256, d=16, heads=4, layers=2, seed=9)
+    x_full = torch.tensor([[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14]], dtype=torch.long)
+    with torch.no_grad():
+        l_full = adapter.forward_states(x_full)[0]
+        l_pref = adapter.forward_states(x_full[:, :4])[0]
+    assert float((l_full[:, :4] - l_pref).abs().max().item()) < 1e-5
