@@ -849,6 +849,29 @@ learn when calibration is trustworthy and what to do when
 reference models disagree. Keep the third reader for independent
 transfer and distinguish supplied translations from discovery.
 
+## When the reader needs to construct a question
+
+The [fourth instruction](learning_to_build_questions/REPORT.md)
+learned a way to combine individual buttons when a primitive plan
+leaves possibilities unresolved. On seven taps, five probes and
+an active pair or none, no first singleton works. Its tree solved
+22 of 22 with 100 probes in aggregate. On six taps and four probes,
+no first pool works. The capacity test for rejecting this latter
+case was supplied after the search hit it.
+
+The cold reader preserved 1,325 archived responses and 192 previous
+writes. In Neon's independent Round 3 it solved 30 of 30 versus
+20 with primitive questions and correctly refused six. A simple
+balanced prefix also solved all 30. The revision paid 227, the
+reference paid 217. Under uniform enumeration of all public pool
+rows their ordering reversed. A costly path to the empty state
+explains the reversal. We supplied the physical joint operation,
+calibration fixtures and protocol translations.
+
+Next test whether the reader can diagnose costly paths in its own
+tree and predict how changing a question redistributes their cost.
+Keep the paid sessions out of development.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
