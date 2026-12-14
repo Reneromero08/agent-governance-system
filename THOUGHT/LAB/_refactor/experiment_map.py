@@ -38,7 +38,7 @@ TOOL_GROUPS = {
         research_memory.json reviewed_connections.json research_transfers.json evidence_links.py
         impact.py board.py board_ops.py board_research.py board_verify.py board_vectors.py
         frontier.py lab_routes.py reviewed_calls.tsv audio_refs.py graph_audit.py
-        reviewed_loaders.json board_citations_20261214.tsv hormigua_catvm_phase.py
+        d07_headers.py reviewed_d07.tsv reviewed_loaders.json board_citations_20261214.tsv hormigua_catvm_phase.py
         hormigua_phase_bridge.py hormigua_prime_regrade.py""",
     "replay": """REPLAY_GUIDE.md COMPASS_REPLAYS.md replay_manifests replay_audit.py
         replay_doctor.py holo_replay.py compass_freeze.py paired_replay.py canon_handoff.py""",

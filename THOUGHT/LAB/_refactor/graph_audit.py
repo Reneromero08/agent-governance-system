@@ -6,9 +6,10 @@ from pathlib import Path
 import re
 
 if __package__:
-    from . import repo_graph as graph
+    from . import repo_graph as graph, d07_headers as d07
 else:
     import repo_graph as graph
+    import d07_headers as d07
 
 LAB = "THOUGHT/LAB/"
 LOADERS = Path(__file__).with_name("reviewed_loaders.json")
@@ -79,10 +80,31 @@ def hashes(db, *, details=True):
         tracked = dict(db.execute("SELECT path,sha FROM files WHERE tracked=1"))
         for path, sha in tracked.items():
             copies.setdefault(sha, []).append(path)
+    reviewed = None
+    checked = {}
+
+    def read(path, expected=None):
+        name = str(path)
+        if name not in checked:
+            file = db.execute("SELECT sha FROM files WHERE tracked=1 AND path=?", (name,)).fetchone()
+            checked[name] = (file[0], current(name, file[0])) if file else (None, None)
+        digest, data = checked[name]
+        return data if expected is None or digest == expected else None
+
     for src, ptr, sha, recorded, size, caller in db.execute(sql):
         row = dict(src=src, pointer=ptr, sha256=sha)
         if details:
             row["candidates"] = sorted(copies.get(sha, ()))
+        if ptr == d07.POINTER and src.startswith(str(d07.LANE / "screens") + "/"):
+            if reviewed is None:
+                reviewed = d07.registry()
+            proof = d07.review(reviewed, Path(src), sha, read)
+            if proof:
+                yield dict(row, **proof)
+                continue
+            if details:
+                yield dict(row, status="header provenance needs review")
+            continue
         if re.fullmatch(r"/(?:files|entries)/[0-9]+/sha256", ptr):
             data = current(src, caller)
             if data is None:
@@ -231,9 +253,15 @@ def display(report):
 def decorate(db, kind=None, ambiguous=False):
     """Overlay a read-only file or a private vault snapshot for one trace."""
     extra = []
-    if kind in (None, "hash_ref"):
-        extra.extend((r["src"], r["dst"], "hash_ref", "sha256", 0, r["pointer"])
-                     for r in hashes(db, details=False) if "dst" in r)
+    if kind in (None, "hash_ref", "derived_from", "generated_by"):
+        for row in hashes(db, details=False):
+            if "dst" in row and kind in (None, "hash_ref"):
+                extra.append((row["src"], row["dst"], "hash_ref", "sha256", 0, row["pointer"]))
+            if "variant" in row:
+                if kind in (None, "derived_from"):
+                    extra.append((row["variant"], row["dst"], "derived_from", "reconstructed", 0, ""))
+                if kind in (None, "generated_by"):
+                    extra.append((row["variant"], row["runners"][-1], "generated_by", "reviewed", 0, ""))
     if kind in (None, "loads"):
         extra.extend((r["src"], dst, "loads", "reviewed", r["line"], "")
                      for r in sites(db) for dst in r["targets"])

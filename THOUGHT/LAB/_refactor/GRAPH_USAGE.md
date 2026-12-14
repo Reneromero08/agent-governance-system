@@ -118,10 +118,19 @@ for refresh delays. Audit results are read-only and never authorize removal.
 - **Receipts.** A reviewed packet schema must bind the digest to one safe
   relative path, size and current tracked file. Trace checks both endpoints.
   A missing input, empty stream or identical file elsewhere cannot establish
-  provenance. In particular, 15 D07 generated headers differed from the
-  recorded `relation_spatial_runtime.h` digest on 2026-12-14. A screen can
-  [patch its header](../CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/screens/family10h_relation_balanced_phase_source_off_screen_v1/).
-  Preserve the recorded inputs and the generated variants separately.
+  provenance.
+- **D07 headers · 2026-12-14.** All 15 generated header differences
+  [reconstruct byte for byte](test_d07_headers.py) from the segmented package
+  and [reviewed runners](reviewed_d07.tsv). The other official package has
+  the same input header but a different source bundle. The copied manifest
+  matches the segmented one after CRLF to LF conversion. Its `hash_ref`
+  points to the input header. From a generated header, trace outward with
+  `--kind derived_from` for the input or `--kind generated_by` for the screen
+  runner. The JSON audit lists the entire runner chain. Fourteen source
+  package receipts also match the patched bytes. Query Odd has reconstruction
+  evidence only. Preserve all 15 copies, including identical outputs from
+  distinct screens. To recheck without running the experiments, use
+  `python3 -B -m unittest _refactor.test_d07_headers` from the Lab root.
 - **Calls.** Normal queries hide ambiguous matches. With
   `--include-ambiguous`, calls and traces also suppress cross-file Lean
   names from current standalone proofs with no imports or only simple
