@@ -32,6 +32,7 @@ For current file counts, run `python3 -B CAT_CAS/tools/build_lab_map.py --counts
 - `CAT_CAS/active/compass_wall_bridge/`
 - `CAT_CAS/active/entropy_hardening/`
 - `CAT_CAS/active/external_frontiers/` -- Exp 51 Poseidon, 61-63 live bounty lanes
+- `CAT_CAS/active/lpn_sparse_3xor/`
 - `CAT_CAS/active/p_vs_np_constraint_trace/` -- constraint_relational_trace_v1 (public 3-CNF phase carrier)
 - `CAT_CAS/active/riemann_holtz_2612/`
 - `CAT_CAS/active/small_wall_phase6/` -- Phase 6B.6 (SOFTWARE_ENTERED_ONLY / FAILED_CLOSED_PRECONDITION_TEMP_FREQ)
