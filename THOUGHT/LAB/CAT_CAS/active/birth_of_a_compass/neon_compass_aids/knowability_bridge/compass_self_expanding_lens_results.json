@@ -1,0 +1,142 @@
+{
+  "worlds": {
+    "world1_used_mask_exhaustion": {
+      "law": "Used-Mask Exhaustion (History-Aliased OR/AND)",
+      "self_expanding": {
+        "meta": {
+          "sym_mode": "full_Sn_dual",
+          "group_order": 1440,
+          "aliasing_initial_L0": 1,
+          "synthesized_observables": [
+            "obs_used_pressure"
+          ],
+          "aliasing_after_expansion": 0,
+          "compiled_motifs": 11
+        },
+        "cold_holdout_n7_8": {
+          "catch": "89/89 (100.0%)",
+          "unsound": "0/31",
+          "unsound_cnt": 0,
+          "catch_cnt": 89,
+          "imp_tot": 89
+        }
+      },
+      "fixed_L0_ablation": {
+        "meta": {
+          "sym_mode": "full_Sn_dual",
+          "group_order": 1440,
+          "aliasing_initial_L0": 1,
+          "synthesized_observables": [],
+          "aliasing_after_expansion": 1,
+          "compiled_motifs": 3
+        },
+        "cold_holdout_n7_8": {
+          "catch": "82/89 (92.1%)",
+          "unsound": "0/31",
+          "unsound_cnt": 0,
+          "catch_cnt": 82,
+          "imp_tot": 89
+        }
+      }
+    },
+    "world2_chiral_clock_ring": {
+      "law": "Chiral Clock Ring (Oriented C_n Bond Sensor, S_n Broken)",
+      "self_expanding": {
+        "meta": {
+          "sym_mode": "cyclic_Cn_dual",
+          "group_order": 14,
+          "aliasing_initial_L0": 1,
+          "synthesized_observables": [
+            "obs_parity_class"
+          ],
+          "aliasing_after_expansion": 0,
+          "compiled_motifs": 2
+        },
+        "cold_holdout_n8_10_12": {
+          "catch": "70/70 (100.0%)",
+          "unsound": "0/80",
+          "unsound_cnt": 0,
+          "catch_cnt": 70,
+          "imp_tot": 70
+        }
+      },
+      "hardcoded_Sn_ablation": {
+        "meta": {
+          "sym_mode": "full_Sn",
+          "group_order": -1,
+          "aliasing_initial_L0": 1,
+          "synthesized_observables": [],
+          "aliasing_after_expansion": 1,
+          "compiled_motifs": 1
+        },
+        "cold_holdout_n8_10_12": {
+          "catch": "37/70 (52.9%)",
+          "unsound": "0/80",
+          "unsound_cnt": 0,
+          "catch_cnt": 37,
+          "imp_tot": 70
+        }
+      }
+    },
+    "world3_parity_bipartite": {
+      "law": "Parity-Bank Bipartite Wires (Even=OR, Odd=Threshold-2)",
+      "self_expanding": {
+        "meta": {
+          "sym_mode": "parity_Sn_dual",
+          "group_order": 72,
+          "aliasing_initial_L0": 3,
+          "synthesized_observables": [
+            "obs_parity_class"
+          ],
+          "aliasing_after_expansion": 0,
+          "compiled_motifs": 66
+        },
+        "cold_holdout_n8_10_12": {
+          "catch": "38/93 (40.9%)",
+          "unsound": "0/50",
+          "unsound_cnt": 0,
+          "catch_cnt": 38,
+          "imp_tot": 93
+        }
+      },
+      "hardcoded_Sn_ablation": {
+        "meta": {
+          "sym_mode": "full_Sn",
+          "group_order": -1,
+          "aliasing_initial_L0": 7,
+          "synthesized_observables": [],
+          "aliasing_after_expansion": 7,
+          "compiled_motifs": 39
+        },
+        "cold_holdout_n8_10_12": {
+          "catch": "44/93 (47.3%)",
+          "unsound": "3/50",
+          "unsound_cnt": 3,
+          "catch_cnt": 44,
+          "imp_tot": 93
+        }
+      }
+    },
+    "world4_occam_control": {
+      "law": "Pure Symmetric OR/AND Control (Occam Zero-Expansion Check)",
+      "self_expanding": {
+        "meta": {
+          "sym_mode": "full_Sn_dual",
+          "group_order": 1440,
+          "aliasing_initial_L0": 0,
+          "synthesized_observables": [],
+          "aliasing_after_expansion": 0,
+          "compiled_motifs": 41
+        },
+        "cold_holdout_n8_10": {
+          "catch": "12/48 (25.0%)",
+          "unsound": "0/71",
+          "unsound_cnt": 0
+        }
+      }
+    }
+  },
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "3f478f521386e767",
+  "elapsed_s": 0.338
+}
