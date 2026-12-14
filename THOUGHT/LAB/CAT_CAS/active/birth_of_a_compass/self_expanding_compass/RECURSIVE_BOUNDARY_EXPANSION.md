@@ -1533,6 +1533,18 @@ true afterward. Word choice is consequential even with exact restoration.
 The best XOR model leaves 19 bits. The four-way arithmetic observer
 needs 18. Can a policy turn its own order-two move into a longer cycle?
 
+## Reader 36 · expand a coupled move into a longer cycle
+
+[Learned turns](learning_what_to_remember/TURNS.md). The new response
+program extended Reader 35's half turn to all four settings on the known
+sampler. It reached the maximal family on 30/48 fresh small clocks by
+itself and 48/48 with the initial move supplied. Conditioned on that
+move, all 48 expanding wide families reached full order through 256
+bits. All 48 broken clocks stopped at two. Simple binary recovery was
+cheaper on expanding clocks. The installed program uses the same 896
+writable weights with a supplied two-view readout. Preserve the 18
+missing seeds for regression. Learn from earlier practice traces alone.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
