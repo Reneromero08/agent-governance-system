@@ -1,0 +1,57 @@
+{
+  "benchmark": "band239_full_transfer_zero_flint_audit",
+  "script_sha256": "755937d8275a9cf272b7d8560ebdb3ee4aa5193f9ca013d9d4b4db7ae8ff08bf",
+  "elapsed_s": 0.142,
+  "part_a_high_560_binding": {
+    "upper_block_n": 560,
+    "exact_stats_match_high_binding239": true,
+    "nominal_guaranteed": {
+      "frozen": 532,
+      "pair": 532,
+      "one": 560,
+      "split": 560,
+      "x_only": 504,
+      "joint": 560
+    },
+    "frozen_and_pair_identical_28_ties": true,
+    "split_2x6_upper_guaranteed": "560/560"
+  },
+  "part_b_mixed_4x6_and_2603_2830": {
+    "mixed_nominal_2x6_parity_failures": [
+      2603,
+      2830
+    ],
+    "mixed_nominal_4x6_failures": [],
+    "all_blocks_all_runs_4x6_zero_collisions": true,
+    "exact_x_conflict_edges_count": 11,
+    "exact_x_clique_omega": 4,
+    "exact_x_chromatic_chi": 4,
+    "explicit_K4_clique_witness": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "triple_2603_alone_forces_K4": {
+      "omega": 4,
+      "chi": 4,
+      "clique": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "part_c_primonloop_36_self_loops": {
+    "y_rank_pair_vertices_total": 36,
+    "vertices_with_self_loop": "36/36",
+    "distinct_vertex_pairs_conflicting": "630/630",
+    "y_only_encoder_impossible": true
+  },
+  "part_d_limits_and_digests": {
+    "limits239_pure_6cycle_zero_2swaps_verified": true,
+    "certificate239_pinned_digests_intact": "16/16",
+    "mismatches": 0
+  }
+}
