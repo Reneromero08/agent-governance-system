@@ -1479,6 +1479,20 @@ The program language, screen and weight-writing repair were supplied.
 The next boundary is to recognize when more search cannot help before
 spending on it, while retaining the unresolved larger targets.
 
+## The Gen-5 island hopper uses the Compass register
+
+The [paired replay](learning_what_to_remember/HOP_BITS.md) gives a
+second example of an invariant that yields a generator. For four-way
+choices the 32-bit recurrence factors through its low 18 bits. A
+smaller recurrence reproduced every neighbor request on 20 graphs.
+The ignored bits change decisions on other graphs. A different fixed
+starting word found 24 of 24 connected paths on fresh 800-island
+chains against 21 for the default, with identical perfect negative
+scores. Only three pairs differed. An ordinary same-seed comparison
+retains the walks. The arithmetic reduction was supplied. Neither
+autonomous discovery of that reduction nor a storage advantage from
+borrowing has been demonstrated.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
