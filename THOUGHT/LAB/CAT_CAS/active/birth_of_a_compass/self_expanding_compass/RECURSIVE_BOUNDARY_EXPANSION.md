@@ -1092,6 +1092,26 @@ eliminated all 223 errors, inferred only 14 additional facts on the
 masked panels, and fell to one perfect symmetric panel. Buying
 every check is expensive. Keep these worlds out of fitting.
 
+## When the stopping model is too small
+
+[Reader fifteen](learning_what_to_remember/REOPEN.md) found 35
+ambiguous stops in virtual devices generated with its own prior
+observation rule. It selected the same test as our post-score audit
+without those examples. We supplied the broader simulated family,
+three features of a name and four recovery procedures. On 54 new
+physical simulations with the original budget, certified answers
+rose from ten to eighteen. Thirty-six false answers became open
+cases. No larger support was solved on that primary sample.
+
+A post-score interval count certifies every singleton and pair at
+width 256 in 17 replies. The reader also resolves 268 triples out
+of 2,763,520. On the medium budget, restarting after the check
+beat the learner's individual follow-up by 45 to 33. Hand binary
+splitting used fewer observations for a complete wide-budget tie.
+Now test whether the learner can adapt the recovery policy to the
+remaining uncertainty and resource limit while retaining every
+guaranteed singleton and pair. Exclude the scored supports.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
