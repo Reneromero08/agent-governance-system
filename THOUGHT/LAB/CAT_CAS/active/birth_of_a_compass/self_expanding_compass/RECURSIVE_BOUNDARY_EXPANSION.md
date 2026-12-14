@@ -1509,6 +1509,19 @@ flip. A previous fixed word found 23. The observer, group test and
 writer repair logic were supplied. The ten-bit parity failure retained
 1,024 states for only two behaviors. Can a joint change close this gap?
 
+## Reader 35 · generating changes invisible to future observations
+
+[Joint changes and five-question schedules](learning_what_to_remember/JOINT_MOVES.md).
+The inherited support rule found all ten coordinates in parity. The new
+program chose XOR differences at a failed merge. From one retained bit
+it generated nine independent invisible moves. On fresh sensors it
+certified 59 of 64 feasible schedules and refused all 32 impossible
+controls. Every accepted schedule survived every allowed corruption.
+Direct algebra solved all 64. The five misses and 12 suboptimal nonlinear
+translation models expose a choice of fallback and a separate limit of the
+language. Keep the scored cases out of training. The next writer also
+needs to account for how many independent responses a new view adds.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
