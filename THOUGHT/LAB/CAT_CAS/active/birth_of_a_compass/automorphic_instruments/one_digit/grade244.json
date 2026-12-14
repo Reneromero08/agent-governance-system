@@ -1,0 +1,2858 @@
+{
+  "evaluations": {
+    "nominal": {
+      "check": {
+        "checked": 24047,
+        "hashes": {
+          "possible": "359896ac28d205a230fe472f3324024496ea16b8c05d8381960192733cf42298",
+          "sent": "70c92b1e4cbace339552e264109e84309ec03bf99fc2423e2d448120a87cc2ef"
+        },
+        "records": "36aad8dff590e184237d479f2df45e7c30e272e96c78564b82a341fd121b7ad6",
+        "slack": [
+          7404933135,
+          124414671601485172676036
+        ],
+        "support": "85d5164896ee5e26fe2132cd4968fa06e38ab0160e936c6ffb7f70bf1bb76778",
+        "total": 19250495
+      },
+      "panels": {
+        "historical": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3997,
+                  "total": 3997
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2433,
+                  "outside": 2379,
+                  "rotation": 1764,
+                  "total": 4193
+                },
+                "possible": {
+                  "double": 2559,
+                  "outside": 2479,
+                  "rotation": 4054,
+                  "total": 6599
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2427,
+                  "outside": 2377,
+                  "rotation": 2198,
+                  "total": 4619
+                },
+                "possible": {
+                  "double": 2559,
+                  "outside": 2479,
+                  "rotation": 4836,
+                  "total": 7385
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2427,
+                  "outside": 2377,
+                  "rotation": 1212,
+                  "total": 3637
+                },
+                "possible": {
+                  "double": 2559,
+                  "outside": 2479,
+                  "rotation": 2756,
+                  "total": 5305
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2433,
+                  "outside": 2379,
+                  "rotation": 1764,
+                  "total": 4193
+                },
+                "possible": {
+                  "double": 2559,
+                  "outside": 2479,
+                  "rotation": 4054,
+                  "total": 6599
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3997,
+                  "total": 3997
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1175,
+                "total": 1175
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3132,
+                "total": 3132
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3922,
+                "total": 3922
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2394,
+                "outside": 2308,
+                "rotation": 2172,
+                "total": 4558
+              },
+              "possible": {
+                "double": 2490,
+                "outside": 2398,
+                "rotation": 4776,
+                "total": 7252
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3922,
+                "total": 3922
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3195,
+                "total": 3195
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3997,
+                "total": 3997
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2471,
+                "outside": 2385,
+                "rotation": 2214,
+                "total": 4677
+              },
+              "possible": {
+                "double": 2571,
+                "outside": 2479,
+                "rotation": 4866,
+                "total": 7423
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3997,
+                "total": 3997
+              }
+            }
+          },
+          "population": 19250495
+        },
+        "late": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 0,
+                  "total": 0
+                },
+                "possible": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 114,
+                  "total": 114
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 63,
+                  "total": 127
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 126,
+                  "total": 190
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 24,
+                  "total": 88
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 63,
+                  "total": 127
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 0,
+                  "total": 0
+                },
+                "possible": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 114,
+                  "total": 114
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 48,
+                "total": 48
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 108,
+                "total": 108
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 56,
+                "outside": 56,
+                "rotation": 0,
+                "total": 56
+              },
+              "possible": {
+                "double": 56,
+                "outside": 56,
+                "rotation": 120,
+                "total": 176
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 108,
+                "total": 108
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 51,
+                "total": 51
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 114,
+                "total": 114
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 0,
+                "total": 64
+              },
+              "possible": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 126,
+                "total": 190
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 114,
+                "total": 114
+              }
+            }
+          },
+          "population": 720720
+        },
+        "overlap": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3883,
+                  "total": 3883
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2369,
+                  "outside": 2315,
+                  "rotation": 1764,
+                  "total": 4129
+                },
+                "possible": {
+                  "double": 2495,
+                  "outside": 2415,
+                  "rotation": 3991,
+                  "total": 6472
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2363,
+                  "outside": 2313,
+                  "rotation": 2198,
+                  "total": 4555
+                },
+                "possible": {
+                  "double": 2495,
+                  "outside": 2415,
+                  "rotation": 4710,
+                  "total": 7195
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2363,
+                  "outside": 2313,
+                  "rotation": 1212,
+                  "total": 3573
+                },
+                "possible": {
+                  "double": 2495,
+                  "outside": 2415,
+                  "rotation": 2732,
+                  "total": 5217
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2369,
+                  "outside": 2315,
+                  "rotation": 1764,
+                  "total": 4129
+                },
+                "possible": {
+                  "double": 2495,
+                  "outside": 2415,
+                  "rotation": 3991,
+                  "total": 6472
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3883,
+                  "total": 3883
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1175,
+                "total": 1175
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3084,
+                "total": 3084
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3814,
+                "total": 3814
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2338,
+                "outside": 2252,
+                "rotation": 2172,
+                "total": 4502
+              },
+              "possible": {
+                "double": 2434,
+                "outside": 2342,
+                "rotation": 4656,
+                "total": 7076
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3814,
+                "total": 3814
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3144,
+                "total": 3144
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3883,
+                "total": 3883
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2407,
+                "outside": 2321,
+                "rotation": 2214,
+                "total": 4613
+              },
+              "possible": {
+                "double": 2507,
+                "outside": 2415,
+                "rotation": 4740,
+                "total": 7233
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3883,
+                "total": 3883
+              }
+            }
+          },
+          "population": 18529775
+        }
+      }
+    },
+    "stress": {
+      "check": {
+        "checked": 24047,
+        "hashes": {
+          "possible": "c85edb09c54104ec7be95d9c8364e05e47751ebfa5f3bb2259632883ac3ba928",
+          "sent": "a9c8217965e85dbbcf21599091dc4bcd78a13b9fb44d89cfb12126a1c5d7bcca"
+        },
+        "records": "83c1b36ca806109d682b16de7e54915e85db01bb12eb7ed1585170f2a0a0c818",
+        "slack": [
+          6884938501,
+          87639394418485172676036
+        ],
+        "support": "a1e7876f4db326dfa0f56ee176ee79b754eb94d857e7efdfb605ef2c6468e435",
+        "total": 19250495
+      },
+      "panels": {
+        "historical": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3980,
+                  "total": 3980
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2586,
+                  "outside": 2532,
+                  "rotation": 1764,
+                  "total": 4346
+                },
+                "possible": {
+                  "double": 2712,
+                  "outside": 2632,
+                  "rotation": 3972,
+                  "total": 6670
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2580,
+                  "outside": 2530,
+                  "rotation": 2198,
+                  "total": 4772
+                },
+                "possible": {
+                  "double": 2712,
+                  "outside": 2632,
+                  "rotation": 4820,
+                  "total": 7522
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2580,
+                  "outside": 2530,
+                  "rotation": 1212,
+                  "total": 3790
+                },
+                "possible": {
+                  "double": 2712,
+                  "outside": 2632,
+                  "rotation": 2754,
+                  "total": 5456
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2586,
+                  "outside": 2532,
+                  "rotation": 1764,
+                  "total": 4346
+                },
+                "possible": {
+                  "double": 2712,
+                  "outside": 2632,
+                  "rotation": 3972,
+                  "total": 6670
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3980,
+                  "total": 3980
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1175,
+                "total": 1175
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3068,
+                "total": 3068
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3905,
+                "total": 3905
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2546,
+                "outside": 2460,
+                "rotation": 2172,
+                "total": 4710
+              },
+              "possible": {
+                "double": 2642,
+                "outside": 2550,
+                "rotation": 4758,
+                "total": 7386
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3905,
+                "total": 3905
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3131,
+                "total": 3131
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3980,
+                "total": 3980
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2624,
+                "outside": 2538,
+                "rotation": 2214,
+                "total": 4830
+              },
+              "possible": {
+                "double": 2724,
+                "outside": 2632,
+                "rotation": 4848,
+                "total": 7558
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3980,
+                "total": 3980
+              }
+            }
+          },
+          "population": 19250495
+        },
+        "late": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 0,
+                  "total": 0
+                },
+                "possible": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 114,
+                  "total": 114
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 63,
+                  "total": 127
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 126,
+                  "total": 190
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 24,
+                  "total": 88
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 0,
+                  "total": 64
+                },
+                "possible": {
+                  "double": 64,
+                  "outside": 64,
+                  "rotation": 63,
+                  "total": 127
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 0,
+                  "total": 0
+                },
+                "possible": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 114,
+                  "total": 114
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 48,
+                "total": 48
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 108,
+                "total": 108
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 56,
+                "outside": 56,
+                "rotation": 0,
+                "total": 56
+              },
+              "possible": {
+                "double": 56,
+                "outside": 56,
+                "rotation": 120,
+                "total": 176
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 108,
+                "total": 108
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 51,
+                "total": 51
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 114,
+                "total": 114
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 0,
+                "total": 64
+              },
+              "possible": {
+                "double": 64,
+                "outside": 64,
+                "rotation": 126,
+                "total": 190
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 0,
+                "total": 0
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 114,
+                "total": 114
+              }
+            }
+          },
+          "population": 720720
+        },
+        "overlap": {
+          "controls": [
+            [
+              [
+                0,
+                1
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3866,
+                  "total": 3866
+                }
+              }
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2522,
+                  "outside": 2468,
+                  "rotation": 1764,
+                  "total": 4282
+                },
+                "possible": {
+                  "double": 2648,
+                  "outside": 2568,
+                  "rotation": 3909,
+                  "total": 6543
+                }
+              }
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2516,
+                  "outside": 2466,
+                  "rotation": 2198,
+                  "total": 4708
+                },
+                "possible": {
+                  "double": 2648,
+                  "outside": 2568,
+                  "rotation": 4694,
+                  "total": 7332
+                }
+              }
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              {
+                "actual": {
+                  "double": 2516,
+                  "outside": 2466,
+                  "rotation": 1212,
+                  "total": 3726
+                },
+                "possible": {
+                  "double": 2648,
+                  "outside": 2568,
+                  "rotation": 2730,
+                  "total": 5368
+                }
+              }
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 2522,
+                  "outside": 2468,
+                  "rotation": 1764,
+                  "total": 4282
+                },
+                "possible": {
+                  "double": 2648,
+                  "outside": 2568,
+                  "rotation": 3909,
+                  "total": 6543
+                }
+              }
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              {
+                "actual": {
+                  "double": 0,
+                  "outside": 0,
+                  "rotation": 1898,
+                  "total": 1898
+                },
+                "possible": {
+                  "double": 2,
+                  "outside": 0,
+                  "rotation": 3866,
+                  "total": 3866
+                }
+              }
+            ]
+          ],
+          "distinct": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1175,
+                "total": 1175
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3020,
+                "total": 3020
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3797,
+                "total": 3797
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2490,
+                "outside": 2404,
+                "rotation": 2172,
+                "total": 4654
+              },
+              "possible": {
+                "double": 2586,
+                "outside": 2494,
+                "rotation": 4638,
+                "total": 7210
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1862,
+                "total": 1862
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3797,
+                "total": 3797
+              }
+            }
+          },
+          "grades": {
+            "abstract": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1202,
+                "total": 1202
+              },
+              "possible": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 3080,
+                "total": 3080
+              }
+            },
+            "all_swaps": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3866,
+                "total": 3866
+              }
+            },
+            "base": {
+              "actual": {
+                "double": 2560,
+                "outside": 2474,
+                "rotation": 2214,
+                "total": 4766
+              },
+              "possible": {
+                "double": 2660,
+                "outside": 2568,
+                "rotation": 4722,
+                "total": 7368
+              }
+            },
+            "outside": {
+              "actual": {
+                "double": 0,
+                "outside": 0,
+                "rotation": 1898,
+                "total": 1898
+              },
+              "possible": {
+                "double": 2,
+                "outside": 0,
+                "rotation": 3866,
+                "total": 3866
+              }
+            }
+          },
+          "population": 18529775
+        }
+      }
+    }
+  },
+  "inputs": {
+    "fit244.json": "586df87ad34a99aceb5975ddbb79486837a363b77996b2b7e92b91c159815069",
+    "forecast243.json": "5b21bf21564a2539f89eab37d229d42a5bc072dd85fe24f7e3337c9bc4951246",
+    "grade243.json": "bef423e970979e42e1c39b5b3c4daef94244768ceb9ae2964d9213280bd58c28",
+    "grade243.py": "87a69452ed5de6c3275d450472ba2d1144c356bffdd9ddea8f4ea42994a4ee15",
+    "grade244.py": "04708c9da5ec41b0a57a10b41b566002edb39a6e09a0403e539e1512a5a0f38b"
+  },
+  "online": {
+    "changes": {
+      "53": {
+        "examples": [
+          {
+            "source": [
+              2,
+              3,
+              38,
+              39
+            ],
+            "words": [
+              0,
+              7
+            ]
+          },
+          {
+            "source": [
+              2,
+              3,
+              38,
+              39
+            ],
+            "words": [
+              1,
+              6
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              1,
+              22
+            ]
+          },
+          {
+            "source": [
+              2,
+              28,
+              32,
+              38
+            ],
+            "words": [
+              2,
+              13
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              3,
+              11
+            ]
+          },
+          {
+            "source": [
+              2,
+              28,
+              32,
+              38
+            ],
+            "words": [
+              3,
+              12
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              3,
+              20
+            ]
+          },
+          {
+            "source": [
+              3,
+              29,
+              33,
+              83
+            ],
+            "words": [
+              4,
+              19
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              5,
+              9
+            ]
+          },
+          {
+            "source": [
+              3,
+              29,
+              33,
+              83
+            ],
+            "words": [
+              5,
+              18
+            ]
+          },
+          {
+            "source": [
+              29,
+              33,
+              55,
+              107
+            ],
+            "words": [
+              6,
+              17
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              7,
+              23
+            ]
+          },
+          {
+            "source": [
+              2,
+              28,
+              32,
+              82
+            ],
+            "words": [
+              8,
+              15
+            ]
+          },
+          {
+            "source": [
+              2,
+              28,
+              32,
+              82
+            ],
+            "words": [
+              9,
+              14
+            ]
+          },
+          {
+            "source": [
+              28,
+              32,
+              54,
+              106
+            ],
+            "words": [
+              9,
+              18
+            ]
+          },
+          {
+            "source": [
+              2,
+              32,
+              82,
+              106
+            ],
+            "words": [
+              10,
+              21
+            ]
+          },
+          {
+            "source": [
+              29,
+              33,
+              55,
+              107
+            ],
+            "words": [
+              11,
+              12
+            ]
+          },
+          {
+            "source": [
+              2,
+              32,
+              82,
+              106
+            ],
+            "words": [
+              11,
+              20
+            ]
+          },
+          {
+            "source": [
+              29,
+              33,
+              55,
+              107
+            ],
+            "words": [
+              12,
+              20
+            ]
+          },
+          {
+            "source": [
+              29,
+              33,
+              55,
+              107
+            ],
+            "words": [
+              14,
+              18
+            ]
+          },
+          {
+            "source": [
+              2,
+              32,
+              82,
+              106
+            ],
+            "words": [
+              16,
+              23
+            ]
+          },
+          {
+            "source": [
+              2,
+              32,
+              82,
+              106
+            ],
+            "words": [
+              17,
+              22
+            ]
+          }
+        ],
+        "model": {
+          "bits": 2,
+          "clique": [
+            3,
+            11,
+            12,
+            20
+          ],
+          "code": [
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            1,
+            2,
+            2,
+            0,
+            2,
+            1,
+            1,
+            2,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "comparison_failures": [
+            [
+              [
+                0,
+                1
+              ],
+              5
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              7
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              5
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              10
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              7
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              10
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              22
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              4,
+              19
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              18
+            ],
+            [
+              6,
+              17
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              20
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              16,
+              23
+            ],
+            [
+              17,
+              22
+            ]
+          ],
+          "lookup": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "odd_cycle": [
+            3,
+            11,
+            12
+          ],
+          "reads": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "solutions": [],
+          "symbol_min": 4,
+          "symbols_used": 4,
+          "trials": [
+            1,
+            6,
+            1
+          ]
+        }
+      }
+    },
+    "examples": [
+      {
+        "source": [
+          2,
+          3,
+          38,
+          39
+        ],
+        "words": [
+          0,
+          7
+        ]
+      },
+      {
+        "source": [
+          2,
+          3,
+          38,
+          39
+        ],
+        "words": [
+          1,
+          6
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          1,
+          22
+        ]
+      },
+      {
+        "source": [
+          2,
+          28,
+          32,
+          38
+        ],
+        "words": [
+          2,
+          13
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          3,
+          11
+        ]
+      },
+      {
+        "source": [
+          2,
+          28,
+          32,
+          38
+        ],
+        "words": [
+          3,
+          12
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          3,
+          20
+        ]
+      },
+      {
+        "source": [
+          3,
+          29,
+          33,
+          83
+        ],
+        "words": [
+          4,
+          19
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          5,
+          9
+        ]
+      },
+      {
+        "source": [
+          3,
+          29,
+          33,
+          83
+        ],
+        "words": [
+          5,
+          18
+        ]
+      },
+      {
+        "source": [
+          29,
+          33,
+          55,
+          107
+        ],
+        "words": [
+          6,
+          17
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          7,
+          23
+        ]
+      },
+      {
+        "source": [
+          2,
+          28,
+          32,
+          82
+        ],
+        "words": [
+          8,
+          15
+        ]
+      },
+      {
+        "source": [
+          2,
+          28,
+          32,
+          82
+        ],
+        "words": [
+          9,
+          14
+        ]
+      },
+      {
+        "source": [
+          28,
+          32,
+          54,
+          106
+        ],
+        "words": [
+          9,
+          18
+        ]
+      },
+      {
+        "source": [
+          2,
+          32,
+          82,
+          106
+        ],
+        "words": [
+          10,
+          21
+        ]
+      },
+      {
+        "source": [
+          29,
+          33,
+          55,
+          107
+        ],
+        "words": [
+          11,
+          12
+        ]
+      },
+      {
+        "source": [
+          2,
+          32,
+          82,
+          106
+        ],
+        "words": [
+          11,
+          20
+        ]
+      },
+      {
+        "source": [
+          29,
+          33,
+          55,
+          107
+        ],
+        "words": [
+          12,
+          20
+        ]
+      },
+      {
+        "source": [
+          29,
+          33,
+          55,
+          107
+        ],
+        "words": [
+          14,
+          18
+        ]
+      },
+      {
+        "source": [
+          2,
+          32,
+          82,
+          106
+        ],
+        "words": [
+          16,
+          23
+        ]
+      },
+      {
+        "source": [
+          2,
+          32,
+          82,
+          106
+        ],
+        "words": [
+          17,
+          22
+        ]
+      }
+    ],
+    "final": {
+      "bits": 2,
+      "clique": [
+        3,
+        11,
+        12,
+        20
+      ],
+      "code": [
+        3,
+        3,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "comparison_failures": [
+        [
+          [
+            0,
+            1
+          ],
+          5
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          7
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          5
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          10
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          7
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          10
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          4,
+          19
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          17,
+          22
+        ]
+      ],
+      "lookup": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "odd_cycle": [
+        3,
+        11,
+        12
+      ],
+      "reads": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "solutions": [],
+      "symbol_min": 4,
+      "symbols_used": 4,
+      "trials": [
+        1,
+        6,
+        1
+      ]
+    },
+    "replay": {
+      "nominal": {
+        "actual": {
+          "double": 0,
+          "outside": 0,
+          "rotation": 602,
+          "total": 602
+        },
+        "possible": {
+          "double": 0,
+          "outside": 0,
+          "rotation": 1380,
+          "total": 1380
+        }
+      },
+      "stress": {
+        "actual": {
+          "double": 0,
+          "outside": 0,
+          "rotation": 602,
+          "total": 602
+        },
+        "possible": {
+          "double": 0,
+          "outside": 0,
+          "rotation": 1379,
+          "total": 1379
+        }
+      }
+    },
+    "trace": [
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 43,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 44,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 45,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 46,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 47,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 48,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 49,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 50,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 51,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 1,
+        "before": 1,
+        "edges": 8,
+        "first": [],
+        "level": 52,
+        "minimum": 2,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 1,
+        "edges": 22,
+        "first": [
+          [
+            28,
+            32,
+            54,
+            106
+          ]
+        ],
+        "level": 53,
+        "minimum": 4,
+        "missed": 2,
+        "new": 14
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 54,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 55,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 56,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 57,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 58,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 59,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 60,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 61,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 62,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 63,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 64,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 65,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 66,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 67,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 68,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 69,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 70,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 71,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 72,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 73,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 74,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      },
+      {
+        "actual": 0,
+        "after": 2,
+        "before": 2,
+        "edges": 22,
+        "first": [],
+        "level": 75,
+        "minimum": 4,
+        "missed": 0,
+        "new": 0
+      }
+    ]
+  },
+  "wave": {
+    "rows": "cddc6bda0a7bdae42f3a02555f041c5127e3370039738035648bff74f652d61b",
+    "tape": "ddb077d739201188c4f67f55a05c8021600e125f298938e6fd2e120f4d7708e4",
+    "values": "af2895443f2f66d11cf81b8f19015e955941b4ac48d378375671fa3daed87513"
+  }
+}
