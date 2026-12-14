@@ -1,0 +1,76 @@
+{
+  "wave": "Wave 28D",
+  "theorem": "ONE static freestanding bare-metal x86 Multiboot QEMU 10.2.1 -initrd Mega-VM (zero compiled-in tables, -Wall -Wextra -Werror) executes ALL THREE Wave 28 frontier engines on physical dirty Q32 RAM with FIPS 180-4 SHA-256 restoration & NK3 kills: (1) LIVE 10-ary sub-linear AND_100 (40 cells, 0/16) & AND_1000 (60 cells = 16.67x sub-linear, 0/8, 409,600 evals), (2) LIVE closed-loop complex-phase Wall-1 corridor navigator (16/16 reach vs phase-erased ablation & random walk), and (3) LIVE 20-register Q8 10-lag RegimeCompass across 1,536 real metered jobs (16/16 bit-exact host match, beating Guard41, Wave 27C, Fixed & Null)!",
+  "elf_bytes": 20124,
+  "elf_sha256": "686e71dd77dd8c8e2ba3ae1d65e56c2c05566197582c8aa8bfee7cf07bf2c46b",
+  "boot1_op1_tree10": {
+    "meta": {
+      "packet_bytes": 28876,
+      "pre16_bytes": 22880,
+      "tape_seed": 671164417
+    },
+    "parsed_and100": {
+      "tests": 16,
+      "dirty": 40,
+      "errs": 0,
+      "leaf_evals": 2560
+    },
+    "parsed_and1000": {
+      "tests": 8,
+      "dirty": 60,
+      "errs": 0,
+      "leaf_evals": 409600,
+      "nk3": 1
+    },
+    "qemu_s": 1.673,
+    "tape_sha256": "5c1a66c9af8904b4c13085c6d5f95c601a94390b37b69dfa5f4511fd08a68ede",
+    "initrd_sha256": "60fdd2fbc9fed12b23e0bbccc956dedec5f85f640117610b177feeb107425930"
+  },
+  "boot2_op2_wall1_complex": {
+    "meta": {
+      "packet_bytes": 37948,
+      "n_graphs": 16,
+      "total_edges": 6016,
+      "total_geodesic": 313,
+      "tape_seed": 671229954
+    },
+    "parsed": {
+      "graphs": 16,
+      "geo_sum": 313,
+      "phase_reach": 16,
+      "phase_hops": 631,
+      "erased_reach": 0,
+      "erased_hops": 1252,
+      "rand_reach": 0,
+      "rand_hops": 1252,
+      "nk3": 1
+    },
+    "qemu_s": 0.129,
+    "tape_sha256": "983efe934856c1bbc8f5afe4dd48bd417555b23f7fdf163eb55169b954259436",
+    "initrd_sha256": "73b99c06a1ab670fbb4954f29e57b3ff171e87c81e2b50721aee5a8bc3562cf9"
+  },
+  "boot3_op3_q8_multilag": {
+    "meta": {
+      "packet_bytes": 9696,
+      "n_streams": 16,
+      "total_jobs": 1536,
+      "tau": 8,
+      "tape_seed": 671295491
+    },
+    "parsed": {
+      "streams": 16,
+      "jobs": 1536,
+      "host_exact": 16,
+      "sum_q8": 118517,
+      "sum_g41": 122107,
+      "sum_w27": 134002,
+      "sum_fix": 160512,
+      "sum_null": 169729,
+      "nk3": 1
+    },
+    "qemu_s": 0.131,
+    "tape_sha256": "eb1f7df67692ba79d7f01bd6bc25395f3661ddb25650a8e122eeab6cdb84b699",
+    "initrd_sha256": "20508bf9e4302b1d0911e981e6eba8f442c94377e8fafdadb3e6cd182b07ff05"
+  },
+  "elapsed_s": 2.526
+}

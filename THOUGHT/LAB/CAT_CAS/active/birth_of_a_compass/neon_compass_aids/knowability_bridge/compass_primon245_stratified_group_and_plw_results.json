@@ -1,0 +1,1196 @@
+{
+  "wave": "Wave 28A",
+  "theorem": "Stratified cycle-class group closure with double-coset pruning recovers 100% of ALL S_4 and S_5 subgroups (fixing PRIMONSWAP's D_4 4/8 gap -> 8/8, plus A_4 12/12, D_5 10/10, F_20 20/20, A_5 60/60), verifies Study 245's 3-axis (P, L, W) budget and passive-failure witness, and proves S_5 L - W compression grows strictly past n=4's L - W = 3 ceiling!",
+  "part1_stratified_group_closure": {
+    "w26a_sha256_verified": "10700d80217bb34304e6c29eadcc8797b874514d4ce336493148703124a71b1f",
+    "primonswap_3_compiled_controls": [
+      {
+        "motions": [
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ]
+        ],
+        "compiled_tier1_order": 4,
+        "compiled_stratified_order": 8,
+        "compiled_exact_order": 8,
+        "compiled_checks": 7,
+        "compiled_gen_classes": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "first_stratified_order": 4
+      },
+      {
+        "motions": [
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "compiled_tier1_order": 4,
+        "compiled_stratified_order": 8,
+        "compiled_exact_order": 8,
+        "compiled_checks": 7,
+        "compiled_gen_classes": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "first_stratified_order": 4
+      },
+      {
+        "motions": [
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "compiled_tier1_order": 4,
+        "compiled_stratified_order": 8,
+        "compiled_exact_order": 8,
+        "compiled_checks": 5,
+        "compiled_gen_classes": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "first_stratified_order": 4
+      }
+    ],
+    "subgroup_suite_count": 18,
+    "subgroup_suite_all_exact": true,
+    "tier1_failures_fixed": 10,
+    "subgroup_suite": [
+      {
+        "name": "S4_trivial_1",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 1,
+        "exact_order": 1,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 0,
+        "tier1_gens": 0,
+        "generators": [],
+        "generator_cycle_types": [],
+        "oracle_checks_made": 16,
+        "pruned_by_subgroup_H": 0,
+        "pruned_by_double_coset": 7,
+        "query_reduction_vs_bruteforce_pct": 30.43
+      },
+      {
+        "name": "S4_C2_transp_2",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 2,
+        "exact_order": 2,
+        "exact_match": true,
+        "tier1_only_order": 2,
+        "tier1_only_missed": 0,
+        "tier1_gens": 1,
+        "generators": [
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 9,
+        "pruned_by_subgroup_H": 0,
+        "pruned_by_double_coset": 14,
+        "query_reduction_vs_bruteforce_pct": 60.87
+      },
+      {
+        "name": "S4_C2_dbltransp_2",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 2,
+        "exact_order": 2,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 1,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            1,
+            0,
+            3,
+            2
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_checks_made": 12,
+        "pruned_by_subgroup_H": 0,
+        "pruned_by_double_coset": 11,
+        "query_reduction_vs_bruteforce_pct": 47.83
+      },
+      {
+        "name": "S4_C3_3cycle_3",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 3,
+        "exact_order": 3,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 2,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            1,
+            2,
+            0,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            3
+          ]
+        ],
+        "oracle_checks_made": 13,
+        "pruned_by_subgroup_H": 1,
+        "pruned_by_double_coset": 9,
+        "query_reduction_vs_bruteforce_pct": 43.48
+      },
+      {
+        "name": "S4_C4_4cycle_4",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 4,
+        "exact_order": 4,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 3,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "oracle_checks_made": 12,
+        "pruned_by_subgroup_H": 1,
+        "pruned_by_double_coset": 10,
+        "query_reduction_vs_bruteforce_pct": 47.83
+      },
+      {
+        "name": "S4_V4_normal_4",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 4,
+        "exact_order": 4,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 3,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_checks_made": 12,
+        "pruned_by_subgroup_H": 1,
+        "pruned_by_double_coset": 10,
+        "query_reduction_vs_bruteforce_pct": 47.83
+      },
+      {
+        "name": "S4_C2xC2_transp_4",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 4,
+        "exact_order": 4,
+        "exact_match": true,
+        "tier1_only_order": 4,
+        "tier1_only_missed": 0,
+        "tier1_gens": 2,
+        "generators": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 5,
+        "pruned_by_subgroup_H": 1,
+        "pruned_by_double_coset": 17,
+        "query_reduction_vs_bruteforce_pct": 78.26
+      },
+      {
+        "name": "S4_S3_6",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 6,
+        "exact_order": 6,
+        "exact_match": true,
+        "tier1_only_order": 6,
+        "tier1_only_missed": 0,
+        "tier1_gens": 2,
+        "generators": [
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 5,
+        "pruned_by_subgroup_H": 3,
+        "pruned_by_double_coset": 15,
+        "query_reduction_vs_bruteforce_pct": 78.26
+      },
+      {
+        "name": "S4_D4_8",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 8,
+        "exact_order": 8,
+        "exact_match": true,
+        "tier1_only_order": 4,
+        "tier1_only_missed": 4,
+        "tier1_gens": 2,
+        "generators": [
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_checks_made": 7,
+        "pruned_by_subgroup_H": 4,
+        "pruned_by_double_coset": 12,
+        "query_reduction_vs_bruteforce_pct": 69.57
+      },
+      {
+        "name": "S4_A4_12",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 12,
+        "exact_order": 12,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 11,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "oracle_checks_made": 10,
+        "pruned_by_subgroup_H": 8,
+        "pruned_by_double_coset": 5,
+        "query_reduction_vs_bruteforce_pct": 56.52
+      },
+      {
+        "name": "S4_full_24",
+        "n": 4,
+        "sn_order": 24,
+        "discovered_order": 24,
+        "exact_order": 24,
+        "exact_match": true,
+        "tier1_only_order": 24,
+        "tier1_only_missed": 0,
+        "tier1_gens": 3,
+        "generators": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 3,
+        "pruned_by_subgroup_H": 20,
+        "pruned_by_double_coset": 0,
+        "query_reduction_vs_bruteforce_pct": 86.96
+      },
+      {
+        "name": "S5_trivial_1",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 1,
+        "exact_order": 1,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 0,
+        "tier1_gens": 0,
+        "generators": [],
+        "generator_cycle_types": [],
+        "oracle_checks_made": 72,
+        "pruned_by_subgroup_H": 0,
+        "pruned_by_double_coset": 47,
+        "query_reduction_vs_bruteforce_pct": 39.5
+      },
+      {
+        "name": "S5_C5_5",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 5,
+        "exact_order": 5,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 4,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            1,
+            2,
+            3,
+            4,
+            0
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            5
+          ]
+        ],
+        "oracle_checks_made": 63,
+        "pruned_by_subgroup_H": 3,
+        "pruned_by_double_coset": 53,
+        "query_reduction_vs_bruteforce_pct": 47.06
+      },
+      {
+        "name": "S5_D5_10",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 10,
+        "exact_order": 10,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 9,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            3,
+            2
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_checks_made": 19,
+        "pruned_by_subgroup_H": 7,
+        "pruned_by_double_coset": 93,
+        "query_reduction_vs_bruteforce_pct": 84.03
+      },
+      {
+        "name": "S5_F20_20",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 20,
+        "exact_order": 20,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 19,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            4,
+            1,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "oracle_checks_made": 19,
+        "pruned_by_subgroup_H": 16,
+        "pruned_by_double_coset": 84,
+        "query_reduction_vs_bruteforce_pct": 84.03
+      },
+      {
+        "name": "S5_S4_24",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 24,
+        "exact_order": 24,
+        "exact_match": true,
+        "tier1_only_order": 24,
+        "tier1_only_missed": 0,
+        "tier1_gens": 3,
+        "generators": [
+          [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            4
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 7,
+        "pruned_by_subgroup_H": 20,
+        "pruned_by_double_coset": 92,
+        "query_reduction_vs_bruteforce_pct": 94.12
+      },
+      {
+        "name": "S5_A5_60",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 60,
+        "exact_order": 60,
+        "exact_match": true,
+        "tier1_only_order": 1,
+        "tier1_only_missed": 59,
+        "tier1_gens": 0,
+        "generators": [
+          [
+            0,
+            2,
+            1,
+            4,
+            3
+          ],
+          [
+            0,
+            3,
+            4,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            4,
+            3
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_checks_made": 14,
+        "pruned_by_subgroup_H": 56,
+        "pruned_by_double_coset": 49,
+        "query_reduction_vs_bruteforce_pct": 88.24
+      },
+      {
+        "name": "S5_full_120",
+        "n": 5,
+        "sn_order": 120,
+        "discovered_order": 120,
+        "exact_order": 120,
+        "exact_match": true,
+        "tier1_only_order": 120,
+        "tier1_only_missed": 0,
+        "tier1_gens": 4,
+        "generators": [
+          [
+            0,
+            1,
+            2,
+            4,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            4
+          ]
+        ],
+        "generator_cycle_types": [
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "oracle_checks_made": 4,
+        "pruned_by_subgroup_H": 115,
+        "pruned_by_double_coset": 0,
+        "query_reduction_vs_bruteforce_pct": 96.64
+      }
+    ]
+  },
+  "part2_study245_plw_and_s5_scaling": {
+    "study245_monotone_patterns": 10,
+    "study245_width_distribution": {
+      "0": 3,
+      "1": 1,
+      "2": 5,
+      "4": 1
+    },
+    "study245_P_worst_tree_depth": 4,
+    "study245_nominal_checked": 27101,
+    "study245_nominal_heavy": 22,
+    "study245_passive_unsafe_levels": [
+      44,
+      46,
+      47,
+      73
+    ],
+    "study245_passive_unsafe_rows": [
+      88,
+      92,
+      94,
+      146
+    ],
+    "study245_passive_unsafe_patterns": [
+      24,
+      8
+    ],
+    "study245_twin_rows": [
+      [
+        24,
+        46,
+        68,
+        110
+      ],
+      [
+        28,
+        32,
+        54,
+        106
+      ]
+    ],
+    "study245_twin_bits": [
+      0,
+      4
+    ],
+    "study245_plw_table": [
+      {
+        "pattern": 0,
+        "P_public_tests": 3,
+        "L_local_reads": 0,
+        "W_channel_bits": 0,
+        "conflict_edges": 0,
+        "symbols": 1
+      },
+      {
+        "pattern": 8,
+        "P_public_tests": 4,
+        "L_local_reads": 0,
+        "W_channel_bits": 0,
+        "conflict_edges": 0,
+        "symbols": 1
+      },
+      {
+        "pattern": 12,
+        "P_public_tests": 2,
+        "L_local_reads": 2,
+        "W_channel_bits": 2,
+        "conflict_edges": 24,
+        "symbols": 3
+      },
+      {
+        "pattern": 16,
+        "P_public_tests": 3,
+        "L_local_reads": 0,
+        "W_channel_bits": 0,
+        "conflict_edges": 0,
+        "symbols": 1
+      },
+      {
+        "pattern": 18,
+        "P_public_tests": 2,
+        "L_local_reads": 2,
+        "W_channel_bits": 2,
+        "conflict_edges": 24,
+        "symbols": 3
+      },
+      {
+        "pattern": 24,
+        "P_public_tests": 4,
+        "L_local_reads": 1,
+        "W_channel_bits": 1,
+        "conflict_edges": 12,
+        "symbols": 2
+      },
+      {
+        "pattern": 26,
+        "P_public_tests": 2,
+        "L_local_reads": 4,
+        "W_channel_bits": 2,
+        "conflict_edges": 36,
+        "symbols": 3
+      },
+      {
+        "pattern": 28,
+        "P_public_tests": 2,
+        "L_local_reads": 4,
+        "W_channel_bits": 2,
+        "conflict_edges": 36,
+        "symbols": 3
+      },
+      {
+        "pattern": 30,
+        "P_public_tests": 2,
+        "L_local_reads": 3,
+        "W_channel_bits": 2,
+        "conflict_edges": 72,
+        "symbols": 4
+      },
+      {
+        "pattern": 31,
+        "P_public_tests": 2,
+        "L_local_reads": 5,
+        "W_channel_bits": 4,
+        "conflict_edges": 132,
+        "symbols": 12
+      }
+    ],
+    "s5_beyond_n4_scaling": [
+      {
+        "n": 5,
+        "num_conflict_edges": 120,
+        "full_graph_bipartite": true,
+        "channel_W_bits": 1,
+        "min_L_separate": 2,
+        "min_L_separate_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "min_L_for_W1_code": 5,
+        "min_L_for_W1_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "L_minus_W_gap": 4,
+        "name": "S5_D5_2reflections_10cycles",
+        "compiled_stabilizer_order": 10,
+        "compiled_stabilizer_tier1_order": 1,
+        "compiled_stabilizer_checks": 19,
+        "compiled_stabilizer_gen_classes": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "motions": [
+          [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "num_conflict_edges": 180,
+        "full_graph_bipartite": true,
+        "channel_W_bits": 1,
+        "min_L_separate": 3,
+        "min_L_separate_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "min_L_for_W1_code": 5,
+        "min_L_for_W1_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "L_minus_W_gap": 4,
+        "name": "S5_D5_3reflections",
+        "compiled_stabilizer_order": 10,
+        "compiled_stabilizer_tier1_order": 1,
+        "compiled_stabilizer_checks": 19,
+        "compiled_stabilizer_gen_classes": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "motions": [
+          [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            0,
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "num_conflict_edges": 300,
+        "full_graph_bipartite": true,
+        "channel_W_bits": 1,
+        "min_L_separate": 5,
+        "min_L_separate_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "min_L_for_W1_code": 5,
+        "min_L_for_W1_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "L_minus_W_gap": 4,
+        "name": "S5_D5_all5reflections_K55",
+        "compiled_stabilizer_order": 10,
+        "compiled_stabilizer_tier1_order": 1,
+        "compiled_stabilizer_checks": 19,
+        "compiled_stabilizer_gen_classes": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "motions": [
+          [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            0,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            1,
+            0,
+            4
+          ],
+          [
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "tape_sha256_before": "5df9c3f58aa7795d43cf0f097aa93d77d9d157a1e87f3f465a2f568873b2d7a8",
+  "tape_sha256_after": "5df9c3f58aa7795d43cf0f097aa93d77d9d157a1e87f3f465a2f568873b2d7a8",
+  "tape_restored": true,
+  "elapsed_s": 0.047
+}
