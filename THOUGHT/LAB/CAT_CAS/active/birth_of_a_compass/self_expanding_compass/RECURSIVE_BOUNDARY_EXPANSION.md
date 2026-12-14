@@ -830,6 +830,25 @@ Next give the reader a family of possible action maps. Require a
 paid calibration or an answer valid under every surviving map.
 Keep the exact transformation and its undo in the cost model.
 
+## When the calibration question depends on the sample
+
+The [uncertain wiring test](learning_to_turn_the_frame/CALIBRATION.md)
+kept six possible meanings of every move. Sample evidence alone
+settled 576 of 2,304 sign decisions. A reference attached to the
+same wiring gave no additional distinction. One independent
+reference reading settled the remaining 1,728. In an exploratory
+replay the reader could request one comparison bit after seeing
+the sample. This retained all 2,304 decisions. The best of all
+64 fixed encodings settled 1,536. Lean verified the reduced
+16/24 versus 24/24 comparison and the executable audit checked
+all 96 instances per combination.
+
+The wiring hypotheses, reference status, comparator and order
+of acquisition were supplied. A joint controller must still
+learn when calibration is trustworthy and what to do when
+reference models disagree. Keep the third reader for independent
+transfer and distinguish supplied translations from discovery.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
