@@ -894,6 +894,26 @@ deadlines. Test whether the learner can generate a valid stopping
 condition on fresh data. Keep the 50 out of training. Separately,
 the trustworthiness of population estimates remains open.
 
+## When one more tap changes nothing
+
+On a fresh eight-row device the reader reproduced a premature
+stop at prefix hit counts 1, 2, 2, 4. Its [sixth edit](learning_to_build_questions/STOPPING.md)
+inferred that 2k + 1 ≥ n suffices for k hits among n possible
+rows. Lean checked the score bound and its sharpness. The reader
+reproduced all 55 full scans while making 59.5% fewer extensions
+and using 2.52% less total planning work than full scanning.
+A simple halfway rule produced the same trees. Cold recovery
+preserved 1,325 archived and 320 earlier written responses.
+
+Retrying previously incomplete banks raised coverage from 31 to
+38 of 55. The full-repair acceptance rule left 511 rows unresolved
+because some partial improvements sacrificed previously solved
+rows. Both historical interval banks closed. Every remaining bank
+had exactly as many possibilities as binary response strings.
+An exploratory solver supplied after the test recovered all 17
+within budget by insisting on balanced splits. That capability
+has yet to be learned. Keep these cases out of development.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
