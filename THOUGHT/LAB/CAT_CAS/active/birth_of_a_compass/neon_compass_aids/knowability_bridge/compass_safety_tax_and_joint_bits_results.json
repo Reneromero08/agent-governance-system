@@ -1,0 +1,234 @@
+{
+  "benchmark": "compass_safety_tax_and_joint_bits",
+  "script_sha256": "56819049cbbc30d2b25444b05b0e0a67b43ab1f204dc694429463c4a2257331b",
+  "elapsed_s": 24.19,
+  "part_a_safety_tax_frontier": {
+    "symmetric_18": {
+      "reader12_old": {
+        "perfect": "8/18",
+        "wrong_deductions": 0,
+        "lost_2way": 570,
+        "possible_2way": 35658,
+        "missed_3way": 33,
+        "future_3way": 1574,
+        "paid_bits": 3675,
+        "derived_bits": 3769,
+        "tape_restored": "18/18"
+      },
+      "reader13_learned": {
+        "perfect": "1/18",
+        "wrong_deductions": 0,
+        "lost_2way": 2838,
+        "possible_2way": 35658,
+        "missed_3way": 167,
+        "future_3way": 1574,
+        "paid_bits": 3681,
+        "derived_bits": 2847,
+        "tape_restored": "18/18"
+      },
+      "reader13_leaner": {
+        "perfect": "1/18",
+        "wrong_deductions": 0,
+        "lost_2way": 6016,
+        "possible_2way": 35658,
+        "missed_3way": 314,
+        "future_3way": 1574,
+        "paid_bits": 3744,
+        "derived_bits": 246,
+        "tape_restored": "18/18"
+      },
+      "adaptive_spot_guard": {
+        "perfect": "2/18",
+        "wrong_deductions": 0,
+        "lost_2way": 937,
+        "possible_2way": 35658,
+        "missed_3way": 62,
+        "future_3way": 1574,
+        "paid_bits": 3697,
+        "derived_bits": 3575,
+        "tape_restored": "18/18"
+      },
+      "lazy_demand_guard": {
+        "perfect": "1/18",
+        "wrong_deductions": 0,
+        "lost_2way": 3404,
+        "possible_2way": 35658,
+        "missed_3way": 189,
+        "future_3way": 1574,
+        "paid_bits": 3744,
+        "derived_bits": 1413,
+        "tape_restored": "18/18"
+      }
+    },
+    "uniform_asymmetric": {
+      "reader12_old": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1258,
+        "possible_2way": 5874,
+        "missed_3way": 64,
+        "future_3way": 215,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "reader13_learned": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1506,
+        "possible_2way": 5874,
+        "missed_3way": 80,
+        "future_3way": 215,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "reader13_leaner": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1401,
+        "possible_2way": 5874,
+        "missed_3way": 78,
+        "future_3way": 215,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "adaptive_spot_guard": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1438,
+        "possible_2way": 5874,
+        "missed_3way": 79,
+        "future_3way": 215,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "lazy_demand_guard": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1401,
+        "possible_2way": 5874,
+        "missed_3way": 78,
+        "future_3way": 215,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      }
+    },
+    "pilot_masked_asymmetric": {
+      "reader12_old": {
+        "perfect": "0/3",
+        "wrong_deductions": 223,
+        "lost_2way": 1395,
+        "possible_2way": 6119,
+        "missed_3way": 64,
+        "future_3way": 230,
+        "paid_bits": 858,
+        "derived_bits": 870,
+        "tape_restored": "3/3"
+      },
+      "reader13_learned": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1338,
+        "possible_2way": 6119,
+        "missed_3way": 63,
+        "future_3way": 230,
+        "paid_bits": 864,
+        "derived_bits": 14,
+        "tape_restored": "3/3"
+      },
+      "reader13_leaner": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1159,
+        "possible_2way": 6119,
+        "missed_3way": 44,
+        "future_3way": 230,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "adaptive_spot_guard": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1180,
+        "possible_2way": 6119,
+        "missed_3way": 44,
+        "future_3way": 230,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      },
+      "lazy_demand_guard": {
+        "perfect": "0/3",
+        "wrong_deductions": 0,
+        "lost_2way": 1159,
+        "possible_2way": 6119,
+        "missed_3way": 44,
+        "future_3way": 230,
+        "paid_bits": 864,
+        "derived_bits": 0,
+        "tape_restored": "3/3"
+      }
+    }
+  },
+  "part_b_neural_joint_bit_cliff": {
+    "n_distinct_balanced_frame_sets": 1119,
+    "train_s": 23.83,
+    "bit_cliff": [
+      {
+        "bits": 5,
+        "codes_used": 32,
+        "routing_ok": "185/200",
+        "routing_acc": 0.925,
+        "transcript_blind_vote_certified": "58/200",
+        "vote_cert_acc": 0.29,
+        "ambiguous_refusals": 142,
+        "false_certificates": 0
+      },
+      {
+        "bits": 6,
+        "codes_used": 64,
+        "routing_ok": "188/200",
+        "routing_acc": 0.94,
+        "transcript_blind_vote_certified": "68/200",
+        "vote_cert_acc": 0.34,
+        "ambiguous_refusals": 131,
+        "false_certificates": 1
+      },
+      {
+        "bits": 8,
+        "codes_used": 256,
+        "routing_ok": "193/200",
+        "routing_acc": 0.965,
+        "transcript_blind_vote_certified": "134/200",
+        "vote_cert_acc": 0.67,
+        "ambiguous_refusals": 65,
+        "false_certificates": 1
+      },
+      {
+        "bits": 10,
+        "codes_used": 1024,
+        "routing_ok": "200/200",
+        "routing_acc": 1.0,
+        "transcript_blind_vote_certified": "192/200",
+        "vote_cert_acc": 0.96,
+        "ambiguous_refusals": 8,
+        "false_certificates": 0
+      },
+      {
+        "bits": 11,
+        "codes_used": 1119,
+        "routing_ok": "200/200",
+        "routing_acc": 1.0,
+        "transcript_blind_vote_certified": "200/200",
+        "vote_cert_acc": 1.0,
+        "ambiguous_refusals": 0,
+        "false_certificates": 0
+      }
+    ]
+  }
+}

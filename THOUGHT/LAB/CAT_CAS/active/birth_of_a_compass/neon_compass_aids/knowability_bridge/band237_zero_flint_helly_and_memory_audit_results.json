@@ -1,0 +1,60 @@
+{
+  "benchmark": "band237_zero_flint_helly_and_memory_audit",
+  "script_sha256": "aa5af0c4e5e80d75271656189d87cc5087cf847d3f8d2a7bcf659328a2247e67",
+  "elapsed_s": 0.119,
+  "part_a_helly_three_strip": {
+    "packet": "normal[12]",
+    "probes_triple": [
+      1,
+      2,
+      6
+    ],
+    "true_sign_pos1_all_rows_feasible": true,
+    "reversed_sign_neg1_row0_all_3_pairs_feasible": true,
+    "reversed_sign_neg1_row0_triple_feasible": false,
+    "x_at_most_probes_1_2": 0.05864569,
+    "x_at_least_probes_1_6": 0.05977908,
+    "disjoint_gap": 0.00113339,
+    "exact_rational_match_helly237_json": true
+  },
+  "part_b_memory_tableaux": {
+    "small_12_bruteforce_exact_match": true,
+    "exact_bits_lower_upper_narrow": [
+      490,
+      499,
+      444
+    ],
+    "exact_match_count237_bits": true,
+    "narrow_narayana_n3_exact_match": [
+      {
+        "diameter_2e": 232631621028,
+        "half_e": 116315810514,
+        "exact_match": true
+      },
+      {
+        "diameter_2e": 415054117464,
+        "half_e": 207527058732,
+        "exact_match": true
+      }
+    ],
+    "lower_bound_closed_form_exact_match": true,
+    "streaming_message_upper_bits": 499,
+    "distinguishable_future_lower_bits": 490,
+    "gap_between_upper_and_lower_bits": 9
+  },
+  "part_c_picard_tag_collisions": {
+    "total_picard_3subsets": 220,
+    "unique_link_subsets_3_distinct_levels": 160,
+    "mirror_colliding_subsets_with_conjugate_pair": 60,
+    "closed_form_check": "C(6,1)*(12-2) = 60 colliding, C(6,3)*2^3 = 160 unique",
+    "grade237_new_character_unique": "192/192",
+    "grade237_replay_wrong_detected": "89/89",
+    "wave237_picard_keys_checked": [
+      "counts",
+      "gap",
+      "inputs",
+      "twin",
+      "values"
+    ]
+  }
+}
