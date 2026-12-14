@@ -15,15 +15,23 @@ VERIFICATION INPUTS:
   Exact sign comparison sign(Im(C_hat)) vs sign(sin(2*pi*d/N)) across all conjugate pairs
   (d, N - d), post-fold symmetric null check (n=0), and M-mode Vandermonde aliasing rank check.
 
-Directly bridges the fresh one_digit/SPLIT228.md (commit 73ffc655) + SplitLaw.lean result to
+Directly bridges the fresh one_digit/SPLIT228.md (commit 73ffc655) + SplitLaw.lean AND
+asking_for_one_sign/REPORT.md + OneSign.lean (commit 065c08ee) results to
 C-Wall 0 (d <-> N - d) and CW-02 ([T_a, tau] != 0):
-  1. Pre-fold asymmetric twist (3 scalar magnitude probes at {0, 2pi/3, 4pi/3}): cancels unknown
-     common gain G and recovers 65/65 (100%) conjugate dihedral sin signs across D_15..D_64.
-  2. Post-fold symmetric oracle (SPLIT228 n=0 analog): 0/65 (0%) separation at every probe angle.
-  3. M-mode aliasing scaling (generalizing SPLIT228's 3rd-prime 1+i counterexample & ANGULAR_PLAN229):
-     recovering M unknown complex modes + unknown gain from real log-magnitudes requires >= 2M + 1
-     phase sites (rank deficit = (2M + 1) - K > 0 whenever K <= 2M), explaining why scalar twists
-     scale linearly Omega(M) on M-mode interference vs Kuperberg's 2^{O(sqrt n)} quantum sieve on D_{2^n}.
+  1. Pre-fold asymmetric twist:
+     - 3 scalar magnitude probes at {0, 2pi/3, 4pi/3}: cancels unknown gain G, recovers
+       all 3 parameters and 65/65 (100%) conjugate dihedral sin signs across D_15..D_64.
+     - 2-probe exact sign selector at {+pi/2, -pi/2} (065c08ee OneSign.compare):
+       sign(Y_- - Y_+) == sign(sin(theta)) exactly with zero log/small-r approximation,
+       recovering 65/65 (100%) conjugate pairs with 1 fewer reading when only orientation is needed.
+  2. Post-fold symmetric oracle (SPLIT228 n=0 / OneSign.folded analog): 0/65 (0%) separation at every probe angle.
+  3. M-mode aliasing scaling (combining 107d0f3b full recovery and 065c08ee single-sign Toeplitz bound):
+     - Full recovery of M complex modes + unknown gain requires >= 2M + 1 probes (Jacobian rank).
+     - Recovering ONLY the first sine orientation sign(b_1) halves the exact worst-case (including
+       deterministic adaptive readers) to 2 * ceil(M / 2) via q = M + 2 skipping {0, pi} and the
+       skew-tridiagonal Toeplitz rank T_{ab} = L(e^{i(a-b)x}) (OneSign.aliases & OneSign.kernel).
+     - Because 2 * ceil(M / 2) = Theta(M) remains linear in M, pre-fold classical scalar probes
+       still cannot beat Kuperberg's 2^{O(sqrt n)} quantum sieve on 2^n-mode D_{2^n}.
 """
 from __future__ import annotations
 
@@ -73,6 +81,7 @@ def main() -> int:
     for N in (15, 21, 35, 64):
         pairs = [(d, N - d) for d in range(1, (N + 1) // 2) if d != N - d]
         pre_ok = 0
+        pre_2pt_ok = 0
         post_ok = 0
         errs = []
         for d, _nd in pairs:
@@ -85,6 +94,12 @@ def main() -> int:
                     cmath.exp(-1j * ph) * math.log(y) for ph, y in zip(phis, ys)
                 )
                 return c_hat.imag
+
+            def decode_pre_2pt_diff(angle: float) -> float:
+                # 065c08ee OneSign.compare: Y_- - Y_+ has the exact sign of sin(angle)
+                y_plus = gain / abs(1.0 - r_rad * cmath.exp(1j * (angle + math.pi / 2.0)))
+                y_minus = gain / abs(1.0 - r_rad * cmath.exp(1j * (angle - math.pi / 2.0)))
+                return y_minus - y_plus
 
             def decode_post(angle: float) -> float:
                 ys = [
@@ -105,6 +120,8 @@ def main() -> int:
             errs.append(abs(im_pos - math.sin(th)))
             if im_pos > 0.0 and im_neg < 0.0:
                 pre_ok += 1
+            if decode_pre_2pt_diff(th) > 0.0 and decode_pre_2pt_diff(-th) < 0.0:
+                pre_2pt_ok += 1
             if abs(decode_post(th) - decode_post(-th)) > 1e-12:
                 post_ok += 1
 
@@ -117,48 +134,105 @@ def main() -> int:
             "N": N,
             "conjugate_pairs": len(pairs),
             "pre_fold_3pt_ok": pre_ok,
+            "pre_fold_2pt_onesign_ok": pre_2pt_ok,
             "post_fold_n0_ok": post_ok,
             "max_sin_abs_err": round(max(errs), 6),
             "std_sin_abs_err": round(statistics.pstdev(errs), 6),
         })
 
-    # M-mode linear-response Jacobian rank check: 1 unknown gain + M complex modes (2M real coords)
-    # probed at K equally spaced angles -> exact rank = min(K, 2M + 1) => nullspace dim >= 1 whenever K <= 2M!
+    # M-mode linear-response Jacobian rank check (full recovery = 2M + 1) PLUS
+    # 065c08ee OneSign single-sign exact threshold 2 * ceil(M / 2) via q = M + 2 skipping {0, pi}
+    # and skew-tridiagonal Toeplitz matrix T_{ab} = L(e^{i(a-b)x}) (rank = 2 * ceil(M / 2)).
     mode_rows = []
-    for M in (1, 2, 3, 4):
+    onesign_rows = []
+    onesign_errs: List[float] = []
+    for M in (1, 2, 3, 4, 5, 6):
         n_unknowns = 2 * M + 1
-        # Test K = 2M (underdetermined, aliasing guaranteed!) vs K = 2M + 1 (exact!)
-        for K in (2 * M, 2 * M + 1):
-            angles = [2.0 * math.pi * j / float(K) for j in range(K)]
-            jac = []
-            for ph in angles:
-                row = [1.0]
-                for freq in range(1, M + 1):
-                    row.append(math.cos(freq * ph))
-                    row.append(math.sin(freq * ph))
-                jac.append(row)
-            rk = real_rank(jac)
-            mode_rows.append({
-                "modes_M": M,
-                "unknowns_2M_plus_1": n_unknowns,
-                "probes_K": K,
-                "jacobian_rank": rk,
-                "aliasing_nullity": n_unknowns - rk,
-            })
+        if M <= 4:
+            for K in (2 * M, 2 * M + 1):
+                angles = [2.0 * math.pi * j / float(K) for j in range(K)]
+                jac = []
+                for ph in angles:
+                    row = [1.0]
+                    for freq in range(1, M + 1):
+                        row.append(math.cos(freq * ph))
+                        row.append(math.sin(freq * ph))
+                    jac.append(row)
+                rk = real_rank(jac)
+                mode_rows.append({
+                    "modes_M": M,
+                    "unknowns_2M_plus_1": n_unknowns,
+                    "probes_K": K,
+                    "jacobian_rank": rk,
+                    "aliasing_nullity": n_unknowns - rk,
+                })
+
+        # Verify 065c08ee single-sign construction: q = M + 2, x_j = 2*pi*j/q skipping sin(x_j) == 0
+        q = M + 2
+        active_xs = [
+            2.0 * math.pi * j / float(q)
+            for j in range(1, q)
+            if abs(math.sin(2.0 * math.pi * j / float(q))) > 1e-12
+        ]
+        exact_cost = 2 * ((M + 1) // 2)
+        assert len(active_xs) == exact_cost
+
+        # Verify exact recovery of b_1 across arbitrary nuisance harmonics a_0..a_M, b_2..b_M
+        a0 = 1.73
+        a_cos = [(-1) ** k * (0.41 * k + 0.19) for k in range(1, M + 1)]
+        b_sin = [0.63] + [(-1) ** (k + 1) * (0.77 * k - 0.11) for k in range(2, M + 1)]
+        b1_hat = (2.0 / float(q)) * sum(
+            math.sin(x)
+            * (
+                a0
+                + sum(
+                    a_cos[k - 1] * math.cos(k * x) + b_sin[k - 1] * math.sin(k * x)
+                    for k in range(1, M + 1)
+                )
+            )
+            for x in active_xs
+        )
+        err_b1 = abs(b1_hat - b_sin[0])
+        onesign_errs.append(err_b1)
+
+        # Verify real skew-tridiagonal Toeplitz rank of -i * T_{ab} on 0..M (off-diagonals +1 / -1)
+        t_mat = [[0.0] * (M + 1) for _ in range(M + 1)]
+        for a in range(M + 1):
+            if a + 1 <= M:
+                t_mat[a][a + 1] = -1.0
+                t_mat[a + 1][a] = 1.0
+        t_rk = real_rank(t_mat)
+        assert t_rk == exact_cost
+        onesign_rows.append({
+            "modes_M": M,
+            "full_recovery_2M_plus_1": n_unknowns,
+            "one_sign_probes_2_ceil_M_div_2": exact_cost,
+            "toeplitz_rank": t_rk,
+            "b1_abs_err": round(err_b1, 14),
+        })
 
     report = {
         "script": "wall0_split228_phase_bridge.py",
         "branch_status": "OPEN",
-        "frontier_anchor": "birth_of_a_compass/automorphic_instruments/one_digit/SPLIT228.md (73ffc655)",
-        "dihedral_3pt_twist": {
-            "pre_fold_rate_mean": round(statistics.mean(pre_rates), 4),
-            "pre_fold_rate_std": round(statistics.pstdev(pre_rates), 4),
+        "frontier_anchors": [
+            "birth_of_a_compass/automorphic_instruments/one_digit/SPLIT228.md (73ffc655)",
+            "birth_of_a_compass/self_expanding_compass/asking_for_one_sign/REPORT.md (065c08ee)",
+        ],
+        "dihedral_pre_vs_post_fold": {
+            "pre_fold_3pt_rate_mean": round(statistics.mean(pre_rates), 4),
+            "pre_fold_3pt_rate_std": round(statistics.pstdev(pre_rates), 4),
+            "pre_fold_2pt_onesign_total": f"{sum(r['pre_fold_2pt_onesign_ok'] for r in dihedral_rows)}/{sum(r['conjugate_pairs'] for r in dihedral_rows)}",
             "post_fold_rate_mean": round(statistics.mean(post_rates), 4),
             "max_sin_err_mean": round(statistics.mean(max_imag_errs), 6),
             "max_sin_err_std": round(statistics.pstdev(max_imag_errs), 6),
             "rows": dihedral_rows,
         },
-        "m_mode_aliasing_scaling": mode_rows,
+        "m_mode_full_recovery_aliasing": mode_rows,
+        "m_mode_one_sign_065c08ee_bound": {
+            "b1_err_max": round(max(onesign_errs), 14),
+            "b1_err_std": round(statistics.pstdev(onesign_errs), 14),
+            "rows": onesign_rows,
+        },
         "elapsed_sec": round(time.perf_counter() - t0, 4),
     }
     print(json.dumps(report, indent=2))

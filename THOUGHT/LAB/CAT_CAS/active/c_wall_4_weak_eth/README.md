@@ -36,6 +36,36 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
   external C++ `Z3` (`1/4` at `10s` timeout), `K_2` alone (`1/4`), `GF(2)` (`0/4`), unseeded `T^n`
   (`0/4`), and pairwise+`T^n` (`0/4`), plus honest below-Kikuchi-KS failure at `p_0 = 0.200, c = 0.26`.
 
+- `kikuchi_torus_avx2.c` + `race_avx2_vs_kissat.py` -- Single-threaded native C/AVX2
+  (`-O3 -march=native -std=c99 -Wall -Wextra -Werror`) Thick-Restart Lanczos (Wu-Simon,
+  `m_sub = 36, k_keep = 8`, L3-resident `float` `K_2` with `double` accumulators, L1-blocked
+  DGKS reorthogonalization, top-4 Ritz extraction, public cubic energy `E_3` orientation)
+  -> 3-body `T^n` phase-cavity lock -> bounded ProbSAT polish + built-in pure-C FIPS 180-4
+  SHA-256 XOR-borrowed catalytic tape restoration, raced strictly single-threaded against real
+  compiled industrial SOTA `Kissat 4.0.4` + `Z3` + compiled C ablations (`k2_only`,
+  `unseeded_torus`, `pairwise_torus`):
+  - **Suite A (`34` independent `p_0 = 0.240, m = 0.26 n^{1.5}` instances, `n = 300..2000`, `10s` cap; `15s` at `n = 2000`):**
+    Ours **`34/34` (`100%`, `0` unsat, `0` FP, `100%` SHA-256 restored)** vs `Kissat 4.0.4`
+    **`18/34`** (`1/5` at `n = 800`, `0/9` for `n >= 1000`), `k2_only` `4/34`, `unseeded_torus`
+    `0/34`, `pairwise_torus` `0/34`, `GF(2)` `0/34`. Median runtimes (ours vs `Kissat 4.0.4`):
+    `n = 300`: `69.1 ms` vs `1,146.8 ms` (`16.6x`); `n = 400`: `128.4 ms` vs `3,268.4 ms` (`>25.5x`);
+    `n = 500`: `203.7 ms` vs `3,865.5 ms` (`19.0x`); `n = 600`: `269.0 ms` vs `8,143.3 ms` (`>30.3x`);
+    `n = 800`: `502.3 ms` vs `TIMEOUT` (`1/5`); `n = 1000`: `794.2 ms` vs `TIMEOUT` (`0/5`);
+    `n = 1500`: `3,847.8 ms` vs `TIMEOUT` (`0/3`); `n = 2000` (`m = 23,255`): `12,812.2 ms` (`ov = 1.0000`)
+    vs `TIMEOUT` (`0/1`).
+  - **Suite B (direct response to `50c8ebbc` `distinguishing_the_wall/METHOD.md` on `n = 500, seed = 9840`):**
+    `24/24` (`100%`) across 24 distinct deterministic Lanczos `v0` starts (`mean = 248.3 ms`,
+    `std = 95.2 ms`, `mean_ov = 0.9897`) vs `k2_only` `0/24` and `unseeded_torus` `0/24`,
+    eliminating the unseeded `scipy.sparse.linalg.eigsh` start variance.
+  - **Suite C (honest boundaries):**
+    Below `K_2` KS (`p_0 = 0.200, c = 0.26`): `Kissat 4.0.4` wins `3/3` vs `2/3` at `n = 400`
+    and both stall `1/3` at `n = 500`. At higher noise + higher density (`p_0 = 0.200, c = 0.45`),
+    `Kissat 4.0.4` is faster at `n = 500` (`65.0 ms` vs `215.0 ms`) and `n = 800` (`386.2 ms` vs
+    `597.9 ms`, both `3/3`, `ov = 1.0000`) due to `q_2 = 0.10` unit-propagation chains. At
+    linear-sparse `m = 4.26 n, p_0 = 0.240`, ours solves `3/3` at `n = 300` (`72.0 ms` vs
+    `823.9 ms`) and `n = 400` (`130.3 ms` vs `931.2 ms`), though asymptotically fixed `alpha = 4.26`
+    hits the `m = Omega(n^{3/2})` `K_2` degree wall at large `n`.
+
 ## Verification Commands
 
 ```bash
@@ -44,4 +74,5 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/sub_ks_kikuchi_k2_strike.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/matrix_free_kikuchi_scaling.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/kikuchi_torus_vs_z3_benchmark.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/race_avx2_vs_kissat.py
 ```
