@@ -1,0 +1,366 @@
+{
+  "inputs": {
+    "PLAN247.md": "f8f95fcec2a7bb445649941b54288204732521214d64268ca77612bc95876f2c",
+    "blind247.py": "dd17167e893c24091bcb798a82582c18f321c3cc08cbb6e9192f99a103008730",
+    "learn246.py": "2ff7044ef61f5408c6a077ea542723f2c3f24cc77d3930ee4f2e95760287b749",
+    "learn247.py": "ea4e2a36075d7f92360b19df55f5cafe8f1f3c036936c0893ed09e88a380acf0",
+    "learned246.json": "dc01781344d8556956e80c12d8f078c60c7dbe0ed760ddfe2e4165cccf6feb13",
+    "train245.py": "7146779b235ffe1910340f4ff258efdbf3f5b9089441a1cc45f3feb79f4d4242"
+  },
+  "layout": [
+    10,
+    7,
+    9,
+    11,
+    5,
+    1,
+    12,
+    2,
+    13,
+    6,
+    8,
+    4,
+    0,
+    3
+  ],
+  "rows": 331,
+  "tape": "f385d7950c717a2d72d4ae745034a5e1205413ba81b38aa9d877b11a5efdf9a0",
+  "warnings": 62,
+  "wave": {
+    "rows": "e43511772ee854ee8094fc95ba5620b750ac8b82ae80ca9ecdf0ac2253df64a2",
+    "tape": "a2dc35f1cd6d6d321b623a12f329560df3fa251dfc7361970c097478f77fdaae",
+    "values": "4c95145894d88242bad8389cf4241bcb7981dc5e9c9a40de3b035d18597f1d0d"
+  },
+  "worlds": {
+    "clean": {
+      "actions": [
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": null,
+      "pivots": {
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 17526,
+      "questions": 3158,
+      "reversal": null,
+      "reversal_paid_at": null,
+      "subcube_paid": true,
+      "trace_sha256": "69e192650df6cbed55b9ff2f4d1bd5c49c08c062200d080b35386feb8f05b122",
+      "tree": {
+        "ask": 2048,
+        "no": {
+          "ask": 2560,
+          "no": {
+            "recommend": 2576
+          },
+          "yes": {
+            "recommend": 2560
+          }
+        },
+        "yes": {
+          "recommend": 2048
+        }
+      }
+    },
+    "crossover": {
+      "actions": [
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": [
+        26,
+        59,
+        2048,
+        528
+      ],
+      "pivots": {
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 17726,
+      "questions": 3193,
+      "reversal": null,
+      "reversal_paid_at": null,
+      "subcube_paid": true,
+      "trace_sha256": "a98fd17ded53bbcf628d6fee4712c4ab50eacf1c6fb3a25b9bd18774a423dc39",
+      "tree": {
+        "ask": 512,
+        "no": {
+          "ask": 2048,
+          "no": {
+            "ask": 2560,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2560
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        },
+        "yes": {
+          "recommend": 512
+        }
+      }
+    },
+    "inhibitor": {
+      "actions": [
+        1,
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": null,
+      "pivots": {
+        "1": [
+          10,
+          2048,
+          2050,
+          1
+        ],
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 18352,
+      "questions": 3549,
+      "reversal": [
+        10,
+        2048,
+        2050
+      ],
+      "reversal_paid_at": 1968,
+      "subcube_paid": true,
+      "trace_sha256": "82aeecfe59efab77842c04353f7c15c0417f184c743d3ccb46fc82af328f4477",
+      "tree": {
+        "ask": 2048,
+        "no": {
+          "ask": 2560,
+          "no": {
+            "recommend": 2576
+          },
+          "yes": {
+            "recommend": 2560
+          }
+        },
+        "yes": {
+          "recommend": 2048
+        }
+      }
+    },
+    "interior": {
+      "actions": [
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": null,
+      "pivots": {
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 17370,
+      "questions": 3145,
+      "reversal": [
+        26,
+        2048,
+        2560
+      ],
+      "reversal_paid_at": 2000,
+      "subcube_paid": true,
+      "trace_sha256": "3aa965e642fadfa57ad6ca5027427db5a46d66811a22227f7f9e21248eccbe79",
+      "tree": {
+        "ask": 2048,
+        "no": {
+          "ask": 2064,
+          "no": {
+            "recommend": 2576
+          },
+          "yes": {
+            "recommend": 2064
+          }
+        },
+        "yes": {
+          "recommend": 2048
+        }
+      }
+    },
+    "priority": {
+      "actions": [
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": null,
+      "pivots": {
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 17918,
+      "questions": 3484,
+      "reversal": [
+        26,
+        2048,
+        2560
+      ],
+      "reversal_paid_at": 2000,
+      "subcube_paid": true,
+      "trace_sha256": "e0def61afe3d28b869da4fed5110fe75c292544d395250d38c455992418409e7",
+      "tree": {
+        "ask": 2048,
+        "no": {
+          "ask": 2064,
+          "no": {
+            "recommend": null
+          },
+          "yes": {
+            "recommend": 2064
+          }
+        },
+        "yes": {
+          "recommend": 2048
+        }
+      }
+    },
+    "swap": {
+      "actions": [
+        4,
+        9,
+        11
+      ],
+      "clear_rows_probed": 4,
+      "crossing": null,
+      "pivots": {
+        "4": [
+          256,
+          0,
+          16,
+          0
+        ],
+        "9": [
+          10,
+          0,
+          512,
+          0
+        ],
+        "11": [
+          10,
+          0,
+          2048,
+          0
+        ]
+      },
+      "presses": 17526,
+      "questions": 3158,
+      "reversal": null,
+      "reversal_paid_at": null,
+      "subcube_paid": true,
+      "trace_sha256": "fe71d9189fcf5af4908ee17cce62961776de293a4db02bfb8de1b9d611448abd",
+      "tree": {
+        "ask": 512,
+        "no": {
+          "ask": 2560,
+          "no": {
+            "recommend": 2576
+          },
+          "yes": {
+            "recommend": 2560
+          }
+        },
+        "yes": {
+          "recommend": 512
+        }
+      }
+    }
+  }
+}
