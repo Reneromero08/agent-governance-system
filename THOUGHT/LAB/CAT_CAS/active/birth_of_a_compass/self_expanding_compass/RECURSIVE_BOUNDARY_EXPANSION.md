@@ -1454,6 +1454,18 @@ redundancy. Its result concerns the question payload alone. The
 other avoidable cost is inspecting policies when the next question
 must fail under every policy.
 
+## A boundary priced in questions
+
+[Disjoint regions](learning_what_to_remember/STAR.md) account for
+53 of the 85 remaining raw31 misses. On 480 fresh two-law devices
+the local screen identified 57 families, each proved impossible
+at four adaptive readings and resolved by the existing generators
+at five. Fixed lists would require at least nine. The five-step
+policy spent more on previews but used 186 rather than 198 actual
+readings on those devices. The detector is supplied, the question
+strategies are inherited, and the two four-law controls yielded no
+hits. Can the observer generate a strategy from the obstruction?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
