@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "cycle": 220,
+    "multiple": 60,
+    "unique": 160
+  },
+  "gap": 1095295681929,
+  "inputs": {
+    "panel231.py": "cd0a7b19c1f5e8b80e78461b5dcc5da22de8c1edaa03566b63c0cdf9355435ee",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "produce230.py": "1723d00b6bcdca19eb32678608d5da6d190098963318d478b0639ba14e092ce1",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "tag237.py": "27dfe3004aabb99de3fbdf88d81af12adba317570ce3dda58ad51f0471acec65",
+    "wave237.py": "d0bb8adf1c6a40910d6bd7c871af8b6c81966639a5c8d4eaf5fc90dfb3cd6fa4"
+  },
+  "twin": 0,
+  "values": [
+    -8078933633140,
+    -8078933633140,
+    31529690523616,
+    31529690523616,
+    -25854684734893,
+    -25854684734893,
+    32879900700491,
+    32879900700491,
+    -3890990262295,
+    -3890990262295,
+    -26949980416822,
+    -26949980416822
+  ]
+}

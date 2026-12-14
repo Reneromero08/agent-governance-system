@@ -342,6 +342,14 @@ one decision per set over a matched control. The advantage vanished
 under the stress shift. The [reading note](one_digit/CONNECTIONS236.md)
 compares this test with possibility theory and bounded-error estimation.
 
+[Binding and three-way consistency](one_digit/GEOMETRY237.md)
+show why a mirror can satisfy every pair of readings and fail all
+three together. An invariant tag recovered all links in 192 new
+character triples, while 60 of 220 Picard subsets had a mirror tie.
+[Memory for repeated measurements](one_digit/MEMORY237.md) gives
+a 499-bit streaming encoding of the two mixed projections and a
+490-bit worst-case lower bound under the free scalar model.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

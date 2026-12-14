@@ -1,0 +1,130 @@
+{
+  "inputs": {
+    "blind235.json": "cebc076db4acde4b6c8d72fb0e39bbff4af0d442a371ec82d55a233642b7a7a0",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "confirm236.py": "7a99a709b4742efea0dbeede2ddc77af0a5dc701a0076c17f985b4cadc777af8",
+    "correlate233.json": "37956b89be479c3cec2071242cbffd845e55573f447edc04c6434e1b734a7411",
+    "grade233.py": "155c5e025e954234c808414280ab0097db735a11c3d80e7b438e7e1b2b2b0128",
+    "grade235.py": "ddbc379a3bc56e4137b3f32aab91d6ca933080fb1b898bf27d95378ed2eef5f7",
+    "grade236.py": "d643afc8994a41938e24db735cfc8b79cef035152a3aaa7eec03e526e885956c",
+    "grade237.py": "3a85fa3bf8c3ad24f4d937d49085272acead4a6120860950fee5ec86bd9f4f26",
+    "instrument233.json": "b4377827d7691a6fe29bda0b42fcb654f9f9c5dfd9c84dfff24602c4fe5d60df",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "rank237.py": "f0d42968825244d1a06dd1937baac337f594d2f4d31b6977d592917f574ac846",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "read237.json": "51c59680ca936c991182899cb3a02a501de32aac7a6736d5e8f613e4f22a4c71",
+    "read237.py": "7f2aeb2b26ee7849d57b11c3296882012b8d483653bfb1536b1967d3d844bb66",
+    "register237.json": "bdd93a6713cfc55652501fdd4294b7167cc8717e85d36a776bc5b506cbfa276b",
+    "stream237.json": "6c1e3feef06ba50b5c3bb805cd65194712c7ec12380deb32940d15139e45d186",
+    "stream237.py": "44fa671580a4320842444daa89d9433dfe03b073bb341b11206c49914f0a4938",
+    "tag237.json": "fa4daaf87042898221e3ba09e848f0a43172f654f11c8c6adcdfd4d90fcbc769",
+    "tag237.py": "27dfe3004aabb99de3fbdf88d81af12adba317570ce3dda58ad51f0471acec65"
+  },
+  "memory": {
+    "balanced": {
+      "cover": {
+        "3": 1,
+        "4": 8,
+        "5": 52,
+        "6": 131
+      },
+      "stats": {
+        "all": 86,
+        "eight": 86,
+        "one": 85,
+        "rows": 96,
+        "two": 86,
+        "two_changed_mask": 0,
+        "two_changed_sign": 0,
+        "two_exact": 0
+      }
+    },
+    "faint": {
+      "cover": {
+        "3": 1,
+        "4": 3,
+        "5": 61,
+        "6": 127
+      },
+      "stats": {
+        "all": 59,
+        "eight": 58,
+        "one": 53,
+        "rows": 96,
+        "two": 55,
+        "two_changed_mask": 7,
+        "two_changed_sign": 4,
+        "two_exact": 0
+      }
+    },
+    "picard": {
+      "cover": {
+        "3": 1,
+        "4": 16,
+        "5": 140,
+        "6": 283
+      },
+      "stats": {
+        "all": 220,
+        "eight": 220,
+        "one": 220,
+        "rows": 220,
+        "two": 220,
+        "two_changed_mask": 0,
+        "two_changed_sign": 0,
+        "two_exact": 0
+      }
+    }
+  },
+  "tags": {
+    "balanced": {
+      "clean_three": 96,
+      "clean_xy": 87,
+      "n": 96,
+      "old_wrong": 87,
+      "tag_orient": 87,
+      "tag_reject": 96,
+      "tag_reject_wrong": 87,
+      "tag_unique": 96,
+      "three_correct_link_broken": 8,
+      "three_detect": 88,
+      "three_orient": 94,
+      "three_position": 84,
+      "three_wrong": 0,
+      "z_alone": 94
+    },
+    "faint": {
+      "clean_three": 96,
+      "clean_xy": 72,
+      "n": 96,
+      "old_wrong": 72,
+      "tag_orient": 72,
+      "tag_reject": 96,
+      "tag_reject_wrong": 72,
+      "tag_unique": 96,
+      "three_correct_link_broken": 24,
+      "three_detect": 71,
+      "three_orient": 93,
+      "three_position": 60,
+      "three_wrong": 1,
+      "z_alone": 93
+    },
+    "replay": {
+      "clean_three": 95,
+      "clean_xy": 89,
+      "n": 96,
+      "old_wrong": 89,
+      "tag_orient": 89,
+      "tag_reject": 96,
+      "tag_reject_wrong": 89,
+      "tag_unique": 96,
+      "three_correct_link_broken": 5,
+      "three_detect": 89,
+      "three_orient": 94,
+      "three_position": 87,
+      "three_wrong": 1,
+      "z_alone": 94
+    }
+  }
+}
