@@ -1,0 +1,165 @@
+{
+  "inputs": {
+    "audit247.py": "65cb689a3a2a4cd5c9261712ea96f796296f0273fbe027e42f0d6ab2930dac11",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6"
+  },
+  "worlds": {
+    "clean": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": false,
+        "actual_reversal": false,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      },
+      "questions": [
+        3147,
+        3213
+      ],
+      "rounds": 32
+    },
+    "crossover": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": true,
+        "actual_reversal": false,
+        "best_depth": 3,
+        "crossing_correct": true,
+        "depth": 3,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 10,
+        "reversal_correct": true
+      },
+      "questions": [
+        3182,
+        3248
+      ],
+      "rounds": 32
+    },
+    "inhibitor": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      },
+      "questions": [
+        3539,
+        3599
+      ],
+      "rounds": 32
+    },
+    "interior": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 6,
+        "reversal_correct": true
+      },
+      "questions": [
+        3134,
+        3200
+      ],
+      "rounds": 32
+    },
+    "priority": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 6,
+        "reversal_correct": true
+      },
+      "questions": [
+        3429,
+        3539
+      ],
+      "rounds": 32
+    },
+    "swap": {
+      "passes": {
+        "crossing_correct": 32,
+        "exact_support": 32,
+        "no_training_errors": 32,
+        "optimal_depth": 32,
+        "reversal_correct": 32
+      },
+      "primary": {
+        "actual_crossing": false,
+        "actual_reversal": false,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      },
+      "questions": [
+        3147,
+        3224
+      ],
+      "rounds": 32
+    }
+  }
+}

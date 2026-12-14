@@ -1,0 +1,953 @@
+{
+  "inputs": {
+    "grade247.json": "fca9b68c4ca62ec4054a709b16ff182aa4aa681715337c4edc4be41e39bb25cf",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6",
+    "novel247.py": "5e7e77371c3b0658fcbfeb27077cf1385fbe2e1f8d2a1377754fcc496db8c78c"
+  },
+  "worlds": {
+    "clean": {
+      "folds": [
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 120,
+          "before": "failed",
+          "bits": "0000000100000001",
+          "hidden_count": 2,
+          "late": 1,
+          "questions_train": 3079,
+          "recommend": 2560,
+          "tree_queries": 1,
+          "verified": 2576,
+          "verified_queries": 7
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1789,
+          "before": "wasteful",
+          "bits": "0000010100000101",
+          "hidden_count": 7,
+          "late": 25,
+          "questions_train": 2914,
+          "recommend": 2576,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 6
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1134,
+          "before": "right",
+          "bits": "0001010100010101",
+          "hidden_count": 7,
+          "late": 0,
+          "questions_train": 2914,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 4
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4778,
+          "before": "wasteful",
+          "bits": "0101010101010101",
+          "hidden_count": 11,
+          "late": 214,
+          "questions_train": 2784,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 3137,
+          "before": "right",
+          "bits": "0101011101010111",
+          "hidden_count": 6,
+          "late": 68,
+          "questions_train": 2949,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111101011111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2289,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111101111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3070,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 7
+        },
+        "archive_types": 7,
+        "before": {
+          "failed": 1,
+          "right": 4,
+          "wasteful": 2
+        },
+        "calibration_types": 7,
+        "later_types": 6,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          10,
+          2
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          25,
+          7
+        ]
+      }
+    },
+    "crossover": {
+      "folds": [
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 120,
+          "before": "failed",
+          "bits": "0000000100000001",
+          "hidden_count": 2,
+          "late": 1,
+          "questions_train": 3114,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2576,
+          "verified_queries": 7
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1789,
+          "before": "right",
+          "bits": "0000010100000101",
+          "hidden_count": 7,
+          "late": 25,
+          "questions_train": 2949,
+          "recommend": 2560,
+          "tree_queries": 3,
+          "verified": 2560,
+          "verified_queries": 4
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 552,
+          "before": "right",
+          "bits": "0000011100000111",
+          "hidden_count": 4,
+          "late": 0,
+          "questions_train": 3048,
+          "recommend": 2560,
+          "tree_queries": 3,
+          "verified": 2560,
+          "verified_queries": 4
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 2380,
+          "before": "right",
+          "bits": "0000111100001111",
+          "hidden_count": 5,
+          "late": 103,
+          "questions_train": 3017,
+          "recommend": 512,
+          "tree_queries": 2,
+          "verified": 512,
+          "verified_queries": 2
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 582,
+          "before": "right",
+          "bits": "0001010100010101",
+          "hidden_count": 3,
+          "late": 0,
+          "questions_train": 3081,
+          "recommend": 2560,
+          "tree_queries": 3,
+          "verified": 2560,
+          "verified_queries": 4
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1598,
+          "before": "right",
+          "bits": "0001111100011111",
+          "hidden_count": 4,
+          "late": 38,
+          "questions_train": 3050,
+          "recommend": 512,
+          "tree_queries": 2,
+          "verified": 512,
+          "verified_queries": 2
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 2398,
+          "before": "right",
+          "bits": "0101010101010101",
+          "hidden_count": 6,
+          "late": 111,
+          "questions_train": 2984,
+          "recommend": 2048,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 2
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1539,
+          "before": "right",
+          "bits": "0101011101010111",
+          "hidden_count": 2,
+          "late": 30,
+          "questions_train": 3116,
+          "recommend": 2048,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 2
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111101011111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2324,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111101111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3105,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 10
+        },
+        "archive_types": 10,
+        "before": {
+          "failed": 1,
+          "right": 9
+        },
+        "calibration_types": 10,
+        "later_types": 8,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          21,
+          3
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          29,
+          7
+        ]
+      }
+    },
+    "inhibitor": {
+      "folds": [
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 120,
+          "before": "failed",
+          "bits": "0000000100000000",
+          "hidden_count": 2,
+          "late": 1,
+          "questions_train": 3469,
+          "recommend": 2560,
+          "tree_queries": 1,
+          "verified": 2576,
+          "verified_queries": 14
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1789,
+          "before": "wasteful",
+          "bits": "0000010100000000",
+          "hidden_count": 7,
+          "late": 25,
+          "questions_train": 3269,
+          "recommend": 2576,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 10
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1134,
+          "before": "right",
+          "bits": "0001010100000000",
+          "hidden_count": 7,
+          "late": 0,
+          "questions_train": 3269,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4778,
+          "before": "wasteful",
+          "bits": "0101010100000000",
+          "hidden_count": 11,
+          "late": 214,
+          "questions_train": 3099,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 6
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 3137,
+          "before": "right",
+          "bits": "0101011100000011",
+          "hidden_count": 6,
+          "late": 68,
+          "questions_train": 3299,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111100001111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2489,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            1,
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111100111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3449,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 7
+        },
+        "archive_types": 7,
+        "before": {
+          "failed": 1,
+          "right": 4,
+          "wasteful": 2
+        },
+        "calibration_types": 7,
+        "later_types": 6,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          10,
+          2
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          38,
+          14
+        ]
+      }
+    },
+    "interior": {
+      "folds": [
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1909,
+          "before": "failed",
+          "bits": "0000000100000001",
+          "hidden_count": 9,
+          "late": 26,
+          "questions_train": 2835,
+          "recommend": 2064,
+          "tree_queries": 1,
+          "verified": 2576,
+          "verified_queries": 7
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1134,
+          "before": "wasteful",
+          "bits": "0001000100010001",
+          "hidden_count": 7,
+          "late": 0,
+          "questions_train": 2901,
+          "recommend": 2576,
+          "tree_queries": 1,
+          "verified": 2064,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4778,
+          "before": "wasteful",
+          "bits": "0101000101010001",
+          "hidden_count": 11,
+          "late": 214,
+          "questions_train": 2771,
+          "recommend": 2064,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 3137,
+          "before": "right",
+          "bits": "0101001101010011",
+          "hidden_count": 6,
+          "late": 68,
+          "questions_train": 2936,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111101011111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2276,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111101111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3057,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 6
+        },
+        "archive_types": 6,
+        "before": {
+          "failed": 1,
+          "right": 3,
+          "wasteful": 2
+        },
+        "calibration_types": 6,
+        "later_types": 5,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          7,
+          2
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          20,
+          7
+        ]
+      }
+    },
+    "priority": {
+      "folds": [
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1909,
+          "before": "failed",
+          "bits": "0000000000000000",
+          "hidden_count": 9,
+          "late": 26,
+          "questions_train": 2835,
+          "recommend": 2064,
+          "tree_queries": 1,
+          "verified": null,
+          "verified_queries": 7
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1134,
+          "before": "missed",
+          "bits": "0001000000010000",
+          "hidden_count": 7,
+          "late": 0,
+          "questions_train": 3240,
+          "recommend": null,
+          "tree_queries": 1,
+          "verified": 2064,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4778,
+          "before": "wasteful",
+          "bits": "0101000001010000",
+          "hidden_count": 11,
+          "late": 214,
+          "questions_train": 3110,
+          "recommend": 2064,
+          "tree_queries": 2,
+          "verified": 2048,
+          "verified_queries": 5
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 3137,
+          "before": "right",
+          "bits": "0101001101010011",
+          "hidden_count": 6,
+          "late": 68,
+          "questions_train": 3275,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111101011111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2615,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111101111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3396,
+          "recommend": 2048,
+          "tree_queries": 1,
+          "verified": 2048,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 6
+        },
+        "archive_types": 6,
+        "before": {
+          "failed": 1,
+          "missed": 1,
+          "right": 3,
+          "wasteful": 1
+        },
+        "calibration_types": 6,
+        "later_types": 5,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          7,
+          2
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          20,
+          7
+        ]
+      }
+    },
+    "swap": {
+      "folds": [
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 120,
+          "before": "failed",
+          "bits": "0000000100000001",
+          "hidden_count": 2,
+          "late": 1,
+          "questions_train": 3079,
+          "recommend": 2560,
+          "tree_queries": 1,
+          "verified": 2576,
+          "verified_queries": 7
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1789,
+          "before": "wasteful",
+          "bits": "0000010100000101",
+          "hidden_count": 7,
+          "late": 25,
+          "questions_train": 2914,
+          "recommend": 2576,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 6
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 1134,
+          "before": "right",
+          "bits": "0000011100000111",
+          "hidden_count": 7,
+          "late": 0,
+          "questions_train": 2914,
+          "recommend": 2560,
+          "tree_queries": 2,
+          "verified": 2560,
+          "verified_queries": 4
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4778,
+          "before": "right",
+          "bits": "0000111100001111",
+          "hidden_count": 11,
+          "late": 214,
+          "questions_train": 2784,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 3137,
+          "before": "right",
+          "bits": "0001111100011111",
+          "hidden_count": 6,
+          "late": 68,
+          "questions_train": 2949,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 11298,
+          "before": "right",
+          "bits": "0101111101011111",
+          "hidden_count": 27,
+          "late": 184,
+          "questions_train": 2289,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        },
+        {
+          "actions": [
+            4,
+            9,
+            11
+          ],
+          "after": "right",
+          "archive": 4845,
+          "before": "right",
+          "bits": "0111111101111111",
+          "hidden_count": 2,
+          "late": 118,
+          "questions_train": 3070,
+          "recommend": 512,
+          "tree_queries": 1,
+          "verified": 512,
+          "verified_queries": 1
+        }
+      ],
+      "summary": {
+        "after": {
+          "right": 7
+        },
+        "archive_types": 7,
+        "before": {
+          "failed": 1,
+          "right": 5,
+          "wasteful": 1
+        },
+        "calibration_types": 7,
+        "later_types": 6,
+        "later_unrepresented": 0,
+        "tree_queries": [
+          9,
+          2
+        ],
+        "unrepresented": 0,
+        "verified_queries": [
+          21,
+          7
+        ]
+      }
+    }
+  }
+}

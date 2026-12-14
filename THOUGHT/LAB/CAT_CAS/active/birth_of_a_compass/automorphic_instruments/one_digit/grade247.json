@@ -1,0 +1,1380 @@
+{
+  "inputs": {
+    "companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "gas242.json": "de6a72930b7250a522c7f927e19397e180b347f40ba30d1a96fe5a50cb503082",
+    "grade246.json": "460ee787baafd9b8c761797003446e09483188289551f4170b32253c83a5ca45",
+    "grade246.py": "b07c3e17e6412a3cc1f75dbc5b88fc8ee2aa7b16d228abf881ad79e6c5db4995",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "law246.py": "d706fba55342c5e68bbd72637e9fec0e94dd3788c8ba50dc67be7cf324a9b3b2",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6",
+    "policy246.json": "f43f1c79d8397a9d035bef1b7ce0bc5f672960b52844cfcde82894d114ea4bd9",
+    "screen242.py": "fad84bc9c2a5df5fcc9a11854e4886644c949be2d96b440dcc5bfc25ba93bc1f"
+  },
+  "tags": {
+    "nominal": {
+      "clean_baselines": 21346949,
+      "evaluated": 27101,
+      "records_sha256": "a15f4af10564b952d2eaf5345dbc50bb1f36bdd9fb8ba460b05650dc87e1f8ba",
+      "signed_quartets": 21374050,
+      "worlds": {
+        "clean": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "crossover": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 40167,
+                "questions": 37124,
+                "worst": 3
+              },
+              "old": {
+                "errors": 3978,
+                "optimal": 23123,
+                "presses": 41143,
+                "questions": 34122,
+                "wasteful": 3978,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 4465,
+                "questions": 4076,
+                "worst": 3
+              },
+              "old": {
+                "errors": 181,
+                "optimal": 2873,
+                "presses": 4194,
+                "questions": 3624,
+                "wasteful": 181,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 829,
+                "questions": 803,
+                "worst": 3
+              },
+              "old": {
+                "errors": 141,
+                "optimal": 469,
+                "presses": 944,
+                "questions": 777,
+                "wasteful": 141,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 34873,
+                "questions": 32245,
+                "worst": 3
+              },
+              "old": {
+                "errors": 3656,
+                "optimal": 19781,
+                "presses": 36005,
+                "questions": 29721,
+                "wasteful": 3656,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "inhibitor": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 7821,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 7821,
+              "reversal": 27101,
+              "warnings": 27101,
+              "x_to_all": 4778,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 696,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 696,
+              "reversal": 3054,
+              "warnings": 3054,
+              "x_to_all": 307,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 240,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 240,
+              "reversal": 610,
+              "warnings": 610,
+              "x_to_all": 214,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 6885,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 6885,
+              "reversal": 23437,
+              "warnings": 23437,
+              "x_to_all": 4257,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "interior": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 1134,
+                "optimal": 25967,
+                "presses": 33187,
+                "questions": 30144,
+                "wasteful": 1134,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 7915,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 7915
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 109,
+                "optimal": 2945,
+                "presses": 3832,
+                "questions": 3443,
+                "wasteful": 109,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 425,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 425
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 282,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 282
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 1025,
+                "optimal": 22412,
+                "presses": 28693,
+                "questions": 26065,
+                "wasteful": 1025,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 7208,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 7208
+            }
+          }
+        },
+        "priority": {
+          "examples": {
+            "impossible": {
+              "levels": [
+                44,
+                46,
+                49,
+                50
+              ],
+              "replies": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                88,
+                92,
+                98,
+                100
+              ]
+            },
+            "rescued": {
+              "levels": [
+                43,
+                54,
+                74,
+                75
+              ],
+              "replies": [
+                false,
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                86,
+                108,
+                148,
+                150
+              ]
+            },
+            "x_to_xp": {
+              "levels": [
+                43,
+                54,
+                74,
+                75
+              ],
+              "replies": [
+                false,
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                86,
+                108,
+                148,
+                150
+              ]
+            }
+          },
+          "panels": {
+            "all": {
+              "all_fails": 7821,
+              "impossible": 1909,
+              "new": {
+                "errors": 0,
+                "optimal": 25192,
+                "presses": 33187,
+                "questions": 30144,
+                "unavailable": 1909,
+                "worst": 2
+              },
+              "old": {
+                "errors": 3043,
+                "failed": 3043,
+                "optimal": 24058,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 5912,
+              "reversal": 9049,
+              "warnings": 27101,
+              "x_to_all": 4778,
+              "x_to_xp": 7915
+            },
+            "early": {
+              "all_fails": 696,
+              "impossible": 280,
+              "new": {
+                "errors": 0,
+                "optimal": 2774,
+                "presses": 3832,
+                "questions": 3443,
+                "unavailable": 280,
+                "worst": 2
+              },
+              "old": {
+                "errors": 389,
+                "failed": 389,
+                "optimal": 2665,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 416,
+              "reversal": 534,
+              "warnings": 3054,
+              "x_to_all": 307,
+              "x_to_xp": 425
+            },
+            "late": {
+              "all_fails": 240,
+              "impossible": 26,
+              "new": {
+                "errors": 0,
+                "optimal": 584,
+                "presses": 662,
+                "questions": 636,
+                "unavailable": 26,
+                "worst": 2
+              },
+              "old": {
+                "errors": 26,
+                "failed": 26,
+                "optimal": 584,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 214,
+              "reversal": 282,
+              "warnings": 610,
+              "x_to_all": 214,
+              "x_to_xp": 282
+            },
+            "mixed": {
+              "all_fails": 6885,
+              "impossible": 1603,
+              "new": {
+                "errors": 0,
+                "optimal": 21834,
+                "presses": 28693,
+                "questions": 26065,
+                "unavailable": 1603,
+                "worst": 2
+              },
+              "old": {
+                "errors": 2628,
+                "failed": 2628,
+                "optimal": 20809,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 5282,
+              "reversal": 8233,
+              "warnings": 23437,
+              "x_to_all": 4257,
+              "x_to_xp": 7208
+            }
+          }
+        },
+        "swap": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 7915,
+                "optimal": 19186,
+                "presses": 49017,
+                "questions": 38059,
+                "wasteful": 7915,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 425,
+                "optimal": 2629,
+                "presses": 4682,
+                "questions": 3868,
+                "wasteful": 425,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 282,
+                "optimal": 328,
+                "presses": 1226,
+                "questions": 918,
+                "wasteful": 282,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 7208,
+                "optimal": 16229,
+                "presses": 43109,
+                "questions": 33273,
+                "wasteful": 7208,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        }
+      }
+    },
+    "stress": {
+      "clean_baselines": 21346949,
+      "evaluated": 27101,
+      "records_sha256": "a15f4af10564b952d2eaf5345dbc50bb1f36bdd9fb8ba460b05650dc87e1f8ba",
+      "signed_quartets": 21374050,
+      "worlds": {
+        "clean": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "crossover": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 40167,
+                "questions": 37124,
+                "worst": 3
+              },
+              "old": {
+                "errors": 3978,
+                "optimal": 23123,
+                "presses": 41143,
+                "questions": 34122,
+                "wasteful": 3978,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 4465,
+                "questions": 4076,
+                "worst": 3
+              },
+              "old": {
+                "errors": 181,
+                "optimal": 2873,
+                "presses": 4194,
+                "questions": 3624,
+                "wasteful": 181,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 829,
+                "questions": 803,
+                "worst": 3
+              },
+              "old": {
+                "errors": 141,
+                "optimal": 469,
+                "presses": 944,
+                "questions": 777,
+                "wasteful": 141,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 34873,
+                "questions": 32245,
+                "worst": 3
+              },
+              "old": {
+                "errors": 3656,
+                "optimal": 19781,
+                "presses": 36005,
+                "questions": 29721,
+                "wasteful": 3656,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "inhibitor": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 7821,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 7821,
+              "reversal": 27101,
+              "warnings": 27101,
+              "x_to_all": 4778,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 696,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 696,
+              "reversal": 3054,
+              "warnings": 3054,
+              "x_to_all": 307,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 240,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 240,
+              "reversal": 610,
+              "warnings": 610,
+              "x_to_all": 214,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 6885,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 6885,
+              "reversal": 23437,
+              "warnings": 23437,
+              "x_to_all": 4257,
+              "x_to_xp": 0
+            }
+          }
+        },
+        "interior": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 1134,
+                "optimal": 25967,
+                "presses": 33187,
+                "questions": 30144,
+                "wasteful": 1134,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 7915,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 7915
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 109,
+                "optimal": 2945,
+                "presses": 3832,
+                "questions": 3443,
+                "wasteful": 109,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 425,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 425
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 282,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 282
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 1025,
+                "optimal": 22412,
+                "presses": 28693,
+                "questions": 26065,
+                "wasteful": 1025,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 7208,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 7208
+            }
+          }
+        },
+        "priority": {
+          "examples": {
+            "impossible": {
+              "levels": [
+                44,
+                46,
+                49,
+                50
+              ],
+              "replies": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                88,
+                92,
+                98,
+                100
+              ]
+            },
+            "rescued": {
+              "levels": [
+                43,
+                54,
+                74,
+                75
+              ],
+              "replies": [
+                false,
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                86,
+                108,
+                148,
+                150
+              ]
+            },
+            "x_to_xp": {
+              "levels": [
+                43,
+                54,
+                74,
+                75
+              ],
+              "replies": [
+                false,
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "signed": [
+                86,
+                108,
+                148,
+                150
+              ]
+            }
+          },
+          "panels": {
+            "all": {
+              "all_fails": 7821,
+              "impossible": 1909,
+              "new": {
+                "errors": 0,
+                "optimal": 25192,
+                "presses": 33187,
+                "questions": 30144,
+                "unavailable": 1909,
+                "worst": 2
+              },
+              "old": {
+                "errors": 3043,
+                "failed": 3043,
+                "optimal": 24058,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "rescued": 5912,
+              "reversal": 9049,
+              "warnings": 27101,
+              "x_to_all": 4778,
+              "x_to_xp": 7915
+            },
+            "early": {
+              "all_fails": 696,
+              "impossible": 280,
+              "new": {
+                "errors": 0,
+                "optimal": 2774,
+                "presses": 3832,
+                "questions": 3443,
+                "unavailable": 280,
+                "worst": 2
+              },
+              "old": {
+                "errors": 389,
+                "failed": 389,
+                "optimal": 2665,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "rescued": 416,
+              "reversal": 534,
+              "warnings": 3054,
+              "x_to_all": 307,
+              "x_to_xp": 425
+            },
+            "late": {
+              "all_fails": 240,
+              "impossible": 26,
+              "new": {
+                "errors": 0,
+                "optimal": 584,
+                "presses": 662,
+                "questions": 636,
+                "unavailable": 26,
+                "worst": 2
+              },
+              "old": {
+                "errors": 26,
+                "failed": 26,
+                "optimal": 584,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "rescued": 214,
+              "reversal": 282,
+              "warnings": 610,
+              "x_to_all": 214,
+              "x_to_xp": 282
+            },
+            "mixed": {
+              "all_fails": 6885,
+              "impossible": 1603,
+              "new": {
+                "errors": 0,
+                "optimal": 21834,
+                "presses": 28693,
+                "questions": 26065,
+                "unavailable": 1603,
+                "worst": 2
+              },
+              "old": {
+                "errors": 2628,
+                "failed": 2628,
+                "optimal": 20809,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "rescued": 5282,
+              "reversal": 8233,
+              "warnings": 23437,
+              "x_to_all": 4257,
+              "x_to_xp": 7208
+            }
+          }
+        },
+        "swap": {
+          "examples": {},
+          "panels": {
+            "all": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 27101,
+                "presses": 33187,
+                "questions": 30144,
+                "worst": 2
+              },
+              "old": {
+                "errors": 7915,
+                "optimal": 19186,
+                "presses": 49017,
+                "questions": 38059,
+                "wasteful": 7915,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 27101,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "early": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 3054,
+                "presses": 3832,
+                "questions": 3443,
+                "worst": 2
+              },
+              "old": {
+                "errors": 425,
+                "optimal": 2629,
+                "presses": 4682,
+                "questions": 3868,
+                "wasteful": 425,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 3054,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "late": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 610,
+                "presses": 662,
+                "questions": 636,
+                "worst": 2
+              },
+              "old": {
+                "errors": 282,
+                "optimal": 328,
+                "presses": 1226,
+                "questions": 918,
+                "wasteful": 282,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 610,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            },
+            "mixed": {
+              "all_fails": 0,
+              "impossible": 0,
+              "new": {
+                "errors": 0,
+                "optimal": 23437,
+                "presses": 28693,
+                "questions": 26065,
+                "worst": 2
+              },
+              "old": {
+                "errors": 7208,
+                "optimal": 16229,
+                "presses": 43109,
+                "questions": 33273,
+                "wasteful": 7208,
+                "worst": 2
+              },
+              "rescued": 0,
+              "reversal": 0,
+              "warnings": 23437,
+              "x_to_all": 0,
+              "x_to_xp": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

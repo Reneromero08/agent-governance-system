@@ -12,6 +12,7 @@ OFF-FRAME: classify finite responses on archived numerical levels
 from collections import Counter
 from functools import lru_cache
 from itertools import combinations
+import json
 
 from blind247 import discover
 from bound235 import pins
@@ -67,7 +68,10 @@ def audit():
     worlds = {}
     for world in WORLDS:
         primary = calibration["worlds"][world]
-        need(simulate(world, truth, layout, discover) == primary, "Reader trace did not replay")
+        # JSON serializes integer pivot keys as strings. Use the same transport
+        # as the saved record and compare every field including the trace hash.
+        replay = json.loads(encoded(simulate(world, truth, layout, discover)))
+        need(replay == primary, "Reader trace did not replay")
         summary = verify(world, truth, layout, primary)
         passes = Counter()
         costs = []

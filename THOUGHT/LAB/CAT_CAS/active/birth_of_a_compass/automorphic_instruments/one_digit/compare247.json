@@ -1,0 +1,441 @@
+{
+  "inputs": {
+    "alternate247.py": "03a2c8c61ea2ac8b46479a7373cd025348d88f7f0d034b60cc019d5b7e0ca482",
+    "audit247.py": "65cb689a3a2a4cd5c9261712ea96f796296f0273fbe027e42f0d6ab2930dac11",
+    "compare247.py": "ee4f7f0c5e14cd2f03feb12ef50b512b65b710c494036f2988f2bd9cd569fe0b",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6"
+  },
+  "panels": {
+    "clean": {
+      "calibration": {
+        "actions": [
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": null,
+        "pivots": {
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 17344,
+        "questions": 2315,
+        "reversal": null,
+        "reversal_paid_at": null,
+        "subcube_paid": true,
+        "trace_sha256": "54faf48a82a2c3217ec47082ee1c2a5e8ecd9a0deabf7aca48181cae67404a00",
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2560,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2560
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": false,
+        "actual_reversal": false,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      }
+    },
+    "crossover": {
+      "calibration": {
+        "actions": [
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": [
+          26,
+          59,
+          2048,
+          14335
+        ],
+        "pivots": {
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 17344,
+        "questions": 2315,
+        "reversal": null,
+        "reversal_paid_at": null,
+        "subcube_paid": true,
+        "trace_sha256": "5172c8edf9cbec80fb578d6c976aa07417d22582414e72898003758a0d29a2b4",
+        "tree": {
+          "ask": 512,
+          "no": {
+            "ask": 2064,
+            "no": {
+              "ask": 2560,
+              "no": {
+                "recommend": 2576
+              },
+              "yes": {
+                "recommend": 2560
+              }
+            },
+            "yes": {
+              "ask": 2048,
+              "no": {
+                "recommend": 2064
+              },
+              "yes": {
+                "recommend": 2048
+              }
+            }
+          },
+          "yes": {
+            "recommend": 512
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": true,
+        "actual_reversal": false,
+        "best_depth": 3,
+        "crossing_correct": true,
+        "depth": 3,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 10,
+        "reversal_correct": true
+      }
+    },
+    "inhibitor": {
+      "calibration": {
+        "actions": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": null,
+        "pivots": {
+          "1": [
+            10,
+            2048,
+            2050,
+            1
+          ],
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 21762,
+        "questions": 3019,
+        "reversal": [
+          10,
+          2048,
+          15871
+        ],
+        "reversal_paid_at": 25,
+        "subcube_paid": true,
+        "trace_sha256": "e08f7723239ff4fae4cb5198c9042da36886bd6a6da26b4d24092032710fee8a",
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2560,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2560
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      }
+    },
+    "interior": {
+      "calibration": {
+        "actions": [
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": null,
+        "pivots": {
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 17344,
+        "questions": 2315,
+        "reversal": [
+          26,
+          2048,
+          16367
+        ],
+        "reversal_paid_at": 107,
+        "subcube_paid": true,
+        "trace_sha256": "0835b8992ce295ac607b24e8e60058cfce94e945f5da012d993835002321f39f",
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2064,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2064
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 6,
+        "reversal_correct": true
+      }
+    },
+    "priority": {
+      "calibration": {
+        "actions": [
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": null,
+        "pivots": {
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 19720,
+        "questions": 2513,
+        "reversal": [
+          26,
+          2048,
+          16383
+        ],
+        "reversal_paid_at": 102,
+        "subcube_paid": true,
+        "trace_sha256": "7b1144e18de3a19b4facddc6a4aa530b03120cbac4845a90effe5ea6eaf981bb",
+        "tree": {
+          "ask": 2048,
+          "no": {
+            "ask": 2064,
+            "no": {
+              "recommend": null
+            },
+            "yes": {
+              "recommend": 2064
+            }
+          },
+          "yes": {
+            "recommend": 2048
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": false,
+        "actual_reversal": true,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 6,
+        "reversal_correct": true
+      }
+    },
+    "swap": {
+      "calibration": {
+        "actions": [
+          4,
+          9,
+          11
+        ],
+        "clear_rows_probed": 269,
+        "crossing": null,
+        "pivots": {
+          "4": [
+            256,
+            0,
+            16,
+            0
+          ],
+          "9": [
+            10,
+            0,
+            512,
+            0
+          ],
+          "11": [
+            10,
+            0,
+            2048,
+            0
+          ]
+        },
+        "presses": 17344,
+        "questions": 2315,
+        "reversal": null,
+        "reversal_paid_at": null,
+        "subcube_paid": true,
+        "trace_sha256": "66bc193d478133f246ce55c908aa5176943a31a5de3780d000fe90a425e0eaee",
+        "tree": {
+          "ask": 512,
+          "no": {
+            "ask": 2560,
+            "no": {
+              "recommend": 2576
+            },
+            "yes": {
+              "recommend": 2560
+            }
+          },
+          "yes": {
+            "recommend": 512
+          }
+        }
+      },
+      "verify": {
+        "actual_crossing": false,
+        "actual_reversal": false,
+        "best_depth": 2,
+        "crossing_correct": true,
+        "depth": 2,
+        "exact_support": true,
+        "no_training_errors": true,
+        "optimal_depth": true,
+        "profiles": 7,
+        "reversal_correct": true
+      }
+    }
+  },
+  "totals": {
+    "presses": [
+      106418,
+      110858
+    ],
+    "questions": [
+      19687,
+      14792
+    ]
+  }
+}

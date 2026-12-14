@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6",
+    "shadow247.py": "578cdf9368214cab7e33d3d470304e5b1012033dd885ca6e6558543b7dd14260"
+  },
+  "old_retrained": {
+    "clean": {
+      "false_block": 0,
+      "false_clear": 0,
+      "questions": 407,
+      "wrong_rows": 0
+    },
+    "crossover": {
+      "false_block": 0,
+      "false_clear": 0,
+      "questions": 409,
+      "wrong_rows": 0
+    },
+    "inhibitor": {
+      "false_block": 158720,
+      "false_clear": 0,
+      "questions": 277,
+      "wrong_rows": 62
+    },
+    "interior": {
+      "false_block": 0,
+      "false_clear": 34816,
+      "questions": 428,
+      "wrong_rows": 17
+    },
+    "priority": {
+      "false_block": 0,
+      "false_clear": 71680,
+      "questions": 437,
+      "wrong_rows": 24
+    },
+    "swap": {
+      "false_block": 0,
+      "false_clear": 0,
+      "questions": 409,
+      "wrong_rows": 0
+    }
+  },
+  "twin": {
+    "failed_superset": 2049,
+    "row": 16,
+    "success": 2048,
+    "unchanged_both": true,
+    "untested_by_both": 5419427
+  }
+}
