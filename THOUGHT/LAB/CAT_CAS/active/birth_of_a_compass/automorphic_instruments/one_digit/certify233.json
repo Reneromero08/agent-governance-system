@@ -1,0 +1,30 @@
+{
+  "certificates": {
+    "lp": 103,
+    "mix": 14538,
+    "odd": 2389
+  },
+  "even": 79079,
+  "first": 30001,
+  "inputs": {
+    "certify233.py": "1728e4e4d82015cff185dcb97a4bdfeeddbd714e45bec519882af854ced550ce",
+    "cover233.json": "e1fab60315cd80a1a51225f8476a8602da87c0cbc950aebf17b59df252cd894f",
+    "cover233.py": "2eac8fa0717bb1fa0f56bcccf9aaac6d00d75ba06cbbbaa46261179a5504e617"
+  },
+  "largest_set": 73,
+  "log": 9960591933081,
+  "mask_digest": "82b20c549975c1c4267d72d6caeb583d5962d3088ca8de7c676aaeccf782b6de",
+  "mass": 3817828871382314,
+  "newly_covered": {
+    "lp": 104,
+    "mix": 18643,
+    "odd": 547130
+  },
+  "peak_offset": 2840301535200410,
+  "relative": 9960691147461,
+  "scale": 1000000,
+  "tail": 591933081,
+  "triples": 644956,
+  "uncovered": 0,
+  "unit": 1000000000000000000
+}
