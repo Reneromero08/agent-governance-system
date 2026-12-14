@@ -1408,6 +1408,17 @@ one. The wide comparison improved six over the beam but switching
 to uniform instead won five more. The extra arithmetic at the switch
 was redundant. Keep the verified handoff, including the losses.
 
+## What steers a hop
+
+The [island audit](learning_what_to_remember/ISLAND_CHECK.md) showed
+a causal role for queueing new regions on the six-block chain and
+none for the original register round trip. A separate
+[reversible control](learning_what_to_remember/BORROW.md) placed
+the sampler state in borrowed bits for both graph edges and Compass
+questions. Its trajectories changed with the initial word. The same
+seed in an ordinary register matched it exactly without reversal
+costs. Keep reader 30 unchanged. No memory advantage is established.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
