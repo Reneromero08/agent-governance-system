@@ -1,0 +1,185 @@
+{
+  "direct": {
+    "dependencies": {
+      "Revision.account": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Revision.difference": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Revision.forget": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Revision.past": [
+        "propext"
+      ]
+    },
+    "lock_sha256": "5f43f64b7ffb529d496c87cd7c540c5a0848796fd2c8924ffc1086384591b023",
+    "sha256": "3838f4afcd8bbef694bd849b22049c64a6c3c8e7c3d0ee8ca889c63684667893",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "example": {
+    "constant": 166,
+    "delta": 7632,
+    "expired": -40040,
+    "installation": 3,
+    "outcome": 1,
+    "previous": -16034,
+    "temporal": 238,
+    "time": 11625,
+    "updated": 31638,
+    "width": 256
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "511ad0ecb66ebac7be086544436995106a7a07a579b8b1d78103bb600a6d65e2",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "shadow_score.mechanism.json",
+    "mechanism_id": "shadow_score",
+    "mechanism_receipt_hash": "21ef739bcc4de543b5850905e00308ed69e84f5ae658d2fd19d4e04242db9344",
+    "numerical_results": [
+      {
+        "actual": 238.0,
+        "description": "Exact replay of temporal",
+        "error": null,
+        "passed": true,
+        "predicted": 238.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "temporal"
+      },
+      {
+        "actual": 7632.0,
+        "description": "Exact replay of delta",
+        "error": null,
+        "passed": true,
+        "predicted": 7632.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "delta"
+      },
+      {
+        "actual": 256.0,
+        "description": "Exact replay of width",
+        "error": null,
+        "passed": true,
+        "predicted": 256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "width"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of outcome",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outcome"
+      },
+      {
+        "actual": 11625.0,
+        "description": "Exact replay of time",
+        "error": null,
+        "passed": true,
+        "predicted": 11625.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "time"
+      },
+      {
+        "actual": 166.0,
+        "description": "Exact replay of constant",
+        "error": null,
+        "passed": true,
+        "predicted": 166.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "constant"
+      },
+      {
+        "actual": 2785760.0,
+        "description": "Exact replay of training",
+        "error": null,
+        "passed": true,
+        "predicted": 2785760.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "training"
+      },
+      {
+        "actual": 211424.0,
+        "description": "Exact replay of predictions",
+        "error": null,
+        "passed": true,
+        "predicted": 211424.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "predictions"
+      },
+      {
+        "actual": 24689.0,
+        "description": "Exact replay of gain",
+        "error": null,
+        "passed": true,
+        "predicted": 24689.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 5022.0,
+        "description": "Exact replay of shorter",
+        "error": null,
+        "passed": true,
+        "predicted": 5022.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shorter"
+      }
+    ],
+    "record_sha256": "2803409f23c5acf53663ee433ba655ea8f2e13957724a7d92c79c4198ef468a1",
+    "upstream_receipt_hash": ""
+  },
+  "learning_sha256": "978b4bd2e5e349cdca8f2588c7d585af38e43a633572512f9c0455e7c73d9214",
+  "metrics": {
+    "constant": 166,
+    "delta": 7632,
+    "gain": 24689,
+    "outcome": 1,
+    "predictions": 211424,
+    "shorter": 5022,
+    "temporal": 238,
+    "time": 11625,
+    "training": 2785760,
+    "width": 256
+  },
+  "reader_sha256": "568f8aa7e95e3cf84bdda9d8134c49782190eae5f28c51b90c907bfe8ba778fe",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "511ad0ecb66ebac7be086544436995106a7a07a579b8b1d78103bb600a6d65e2",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "shadow_score.mechanism.json",
+      "mechanism_id": "shadow_score",
+      "mechanism_receipt_hash": "21ef739bcc4de543b5850905e00308ed69e84f5ae658d2fd19d4e04242db9344",
+      "numerical_tests_passed": 10,
+      "numerical_tests_run": 10,
+      "producer": "formalgen_evidence",
+      "record_sha256": "2803409f23c5acf53663ee433ba655ea8f2e13957724a7d92c79c4198ef468a1"
+    },
+    "operation": "evidence_shadow_score",
+    "parent_receipt_hash": "21ef739bcc4de543b5850905e00308ed69e84f5ae658d2fd19d4e04242db9344",
+    "post_sha256": "c32634a2aa74caca5b2ce04e8b4336382360ec9961f72739f8b8eac69f368442",
+    "pre_sha256": "2803409f23c5acf53663ee433ba655ea8f2e13957724a7d92c79c4198ef468a1",
+    "pure_catalytic": false,
+    "receipt_hash": "44b56894be5cd6cd31c9a782b06b928915add6e4342cfce3f3ab31c114b61676",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  }
+}

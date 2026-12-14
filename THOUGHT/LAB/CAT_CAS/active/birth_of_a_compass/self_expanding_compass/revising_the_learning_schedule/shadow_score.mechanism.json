@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "shadow_score",
+  "title": "Compare two predictions of the same outcome",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/revising_the_learning_schedule/Revision.lean",
+  "entry_object": "committed_probe",
+  "exit_object": "shadow_difference",
+  "objects": [
+    {
+      "object_id": "committed_probe",
+      "description": "Temporal prediction over 255 for validation session 3, purchase index 11625.",
+      "fields": [
+        {
+          "name": "temporal",
+          "label": "temporal",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "forecast_numerator"
+          },
+          "lower": 238,
+          "upper": 238
+        }
+      ],
+      "witness": {
+        "temporal": 238
+      }
+    },
+    {
+      "object_id": "shadow_difference",
+      "description": "Difference in squared errors on the same purchased success, constant minus temporal, scaled by 255 squared.",
+      "fields": [
+        {
+          "name": "delta",
+          "label": "delta",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "squared_loss_units"
+          },
+          "lower": 7632,
+          "upper": 7632
+        }
+      ],
+      "witness": {
+        "delta": 7632
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "shadow_score",
+      "src": "committed_probe",
+      "dst": "shadow_difference",
+      "law_expr": "The difference in squared losses factors into the product of a forecast difference and the sum of the two residuals.",
+      "provenance": "derived",
+      "domain_proof_id": "Revision.difference",
+      "assumptions": [
+        "Both predictions are for the selected order",
+        "The observed bit is one",
+        "The constant prediction is 166 over 255"
+      ]
+    }
+  ]
+}

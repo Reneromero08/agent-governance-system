@@ -1,0 +1,244 @@
+{
+  "bridge": {
+    "chain_sha256": "2e7e0bea37ed9df386b48923ba85b50441103434d464b4ce1d964f95aca38b0c",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "5ce9c9443f145168c549b0bcf8e6cf379b33fcea3e8c067dbfb8caba4aa82077",
+    "proof_ids": [
+      "shadow_score:Revision.difference",
+      "expire_evidence:Revision.forget"
+    ],
+    "witness": [
+      {
+        "d:delta": 7632.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "502d9bfdc7085d84f3262eda9428ac768e85e850f8917106c3eb4ed812a5cbfe",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "expire_evidence.mechanism.json",
+    "mechanism_id": "expire_evidence",
+    "mechanism_receipt_hash": "5973cc0ec020d2327e5786d2693242d809108a34fbb605a58cb526dfd7b3bbbd",
+    "numerical_results": [
+      {
+        "actual": 31638.0,
+        "description": "Exact replay of updated",
+        "error": null,
+        "passed": true,
+        "predicted": 31638.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "updated"
+      },
+      {
+        "actual": 2325664.0,
+        "description": "Exact replay of forecasts",
+        "error": null,
+        "passed": true,
+        "predicted": 2325664.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "forecasts"
+      },
+      {
+        "actual": 13200.0,
+        "description": "Exact replay of decisions",
+        "error": null,
+        "passed": true,
+        "predicted": 13200.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "decisions"
+      },
+      {
+        "actual": 16.0,
+        "description": "Exact replay of attacks",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "attacks"
+      },
+      {
+        "actual": 72.0,
+        "description": "Exact replay of n",
+        "error": null,
+        "passed": true,
+        "predicted": 72.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "n"
+      },
+      {
+        "actual": 9369782640.0,
+        "description": "Exact replay of visits",
+        "error": null,
+        "passed": true,
+        "predicted": 9369782640.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "visits"
+      },
+      {
+        "actual": 361.0,
+        "description": "Exact replay of rejection",
+        "error": null,
+        "passed": true,
+        "predicted": 361.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rejection"
+      },
+      {
+        "actual": 786744.0,
+        "description": "Exact replay of duration",
+        "error": null,
+        "passed": true,
+        "predicted": 786744.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "duration"
+      },
+      {
+        "actual": 612147.0,
+        "description": "Exact replay of fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 612147.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 775183.0,
+        "description": "Exact replay of immediate",
+        "error": null,
+        "passed": true,
+        "predicted": 775183.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "immediate"
+      },
+      {
+        "actual": 754861.0,
+        "description": "Exact replay of online",
+        "error": null,
+        "passed": true,
+        "predicted": 754861.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "online"
+      },
+      {
+        "actual": 711064.0,
+        "description": "Exact replay of parent",
+        "error": null,
+        "passed": true,
+        "predicted": 711064.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "parent"
+      },
+      {
+        "actual": 786557.0,
+        "description": "Exact replay of proposed",
+        "error": null,
+        "passed": true,
+        "predicted": 786557.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "proposed"
+      },
+      {
+        "actual": 778632.0,
+        "description": "Exact replay of short",
+        "error": null,
+        "passed": true,
+        "predicted": 778632.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "short"
+      },
+      {
+        "actual": 706701.0,
+        "description": "Exact replay of stay",
+        "error": null,
+        "passed": true,
+        "predicted": 706701.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "stay"
+      },
+      {
+        "actual": 711192.0,
+        "description": "Exact replay of trust",
+        "error": null,
+        "passed": true,
+        "predicted": 711192.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "trust"
+      }
+    ],
+    "record_sha256": "79e88d617dac5d25c5e63fe046cc457b6984790ca5aca5b9f9e17a7ddc62e4f9",
+    "upstream_receipt_hash": "44b56894be5cd6cd31c9a782b06b928915add6e4342cfce3f3ab31c114b61676"
+  },
+  "inputs": [
+    "c9fe9c9c15230fb09bedc19aee2a489c2323381a6ae8ece56f5f06004ec2986f",
+    "24feef6e62e195ed20f8dd852ec9f5e2b3367c5ddebab0ff6f8c86043e5f2f6a"
+  ],
+  "metrics": {
+    "attacks": 16,
+    "decisions": 13200,
+    "duration": 786744,
+    "fixed": 612147,
+    "forecasts": 2325664,
+    "immediate": 775183,
+    "n": 72,
+    "online": 754861,
+    "parent": 711064,
+    "proposed": 786557,
+    "rejection": 361,
+    "short": 778632,
+    "stay": 706701,
+    "trust": 711192,
+    "updated": 31638,
+    "visits": 9369782640
+  },
+  "proof_sha256": "3838f4afcd8bbef694bd849b22049c64a6c3c8e7c3d0ee8ca889c63684667893",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "502d9bfdc7085d84f3262eda9428ac768e85e850f8917106c3eb4ed812a5cbfe",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "expire_evidence.mechanism.json",
+      "mechanism_id": "expire_evidence",
+      "mechanism_receipt_hash": "5973cc0ec020d2327e5786d2693242d809108a34fbb605a58cb526dfd7b3bbbd",
+      "numerical_tests_passed": 16,
+      "numerical_tests_run": 16,
+      "producer": "formalgen_evidence",
+      "record_sha256": "79e88d617dac5d25c5e63fe046cc457b6984790ca5aca5b9f9e17a7ddc62e4f9"
+    },
+    "operation": "evidence_expire_evidence",
+    "parent_receipt_hash": "5973cc0ec020d2327e5786d2693242d809108a34fbb605a58cb526dfd7b3bbbd",
+    "post_sha256": "9e2cb0af77216f78ae875402f3dcfa7da130bcb1229677642ec513b9669032d4",
+    "pre_sha256": "79e88d617dac5d25c5e63fe046cc457b6984790ca5aca5b9f9e17a7ddc62e4f9",
+    "pure_catalytic": false,
+    "receipt_hash": "28b5c91e1a8ea8bef461bf7c8d72d79bf605ded132769c9afedc5e2e78b1568f",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scores_sha256": "d1dd94d63751c74ca2ec89252abaa1eac51194c6d855c14291ffdea0ff4f8db1",
+  "source": {
+    "expiry.py": "483ddf2c51315adbbf1666cfb0defc357570129e231b0ddbe38eda8c6e1dcb3c",
+    "read_transfer.py": "47418240efbb214ce2f5797c1b31e87a533508b1160e31c3a63ea5329cfba08b",
+    "receipt_audit.py": "f15c581d6fe6f81b8080720cf27d65ea07dbccd90f85670a3373220005ac678d",
+    "run.py": "4086e573d94f0e33aa26d943f4be787c9ae54a93daa95f2237ca3c2f78be7a4e",
+    "trust_audit.py": "525120127a09798beed234201095c4bfe4b0e70d037b357db58c260ca9df6915",
+    "verify_revision.py": "29213d4c2e0cc20c890d81f75620744f6f58cf47974402285865fb0a8000773f"
+  },
+  "verifier_sha256": "29213d4c2e0cc20c890d81f75620744f6f58cf47974402285865fb0a8000773f"
+}

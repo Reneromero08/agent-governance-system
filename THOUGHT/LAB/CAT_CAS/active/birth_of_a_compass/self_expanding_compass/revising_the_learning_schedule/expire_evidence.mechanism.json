@@ -1,0 +1,77 @@
+{
+  "mechanism_id": "expire_evidence",
+  "title": "Remove the oldest entry from a full trust window",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/revising_the_learning_schedule/Revision.lean",
+  "entry_object": "shadow_difference",
+  "exit_object": "new_trust",
+  "objects": [
+    {
+      "object_id": "shadow_difference",
+      "description": "Difference in squared errors on the same purchased success, constant minus temporal, scaled by 255 squared.",
+      "fields": [
+        {
+          "name": "delta",
+          "label": "delta",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "squared_loss_units"
+          },
+          "lower": 7632,
+          "upper": 7632
+        }
+      ],
+      "witness": {
+        "delta": 7632
+      }
+    },
+    {
+      "object_id": "new_trust",
+      "description": "Trailing difference after the last observation displaces the oldest.",
+      "fields": [
+        {
+          "name": "updated",
+          "label": "updated",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "squared_loss_units"
+          },
+          "lower": 31638,
+          "upper": 31638
+        }
+      ],
+      "witness": {
+        "updated": 31638
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "expire_evidence",
+      "src": "shadow_difference",
+      "dst": "new_trust",
+      "law_expr": "Adding the new score and removing the oldest is equivalent to summing the new window.",
+      "provenance": "derived",
+      "domain_proof_id": "Revision.forget",
+      "assumptions": [
+        "The last 256 scores have sum -16034",
+        "The oldest score was -40040",
+        "The bias is zero"
+      ]
+    }
+  ]
+}

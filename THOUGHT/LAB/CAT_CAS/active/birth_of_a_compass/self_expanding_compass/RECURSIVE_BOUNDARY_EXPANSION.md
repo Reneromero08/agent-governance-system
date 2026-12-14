@@ -684,6 +684,26 @@ reader dropped from 82.39% to 59.34%. Can the reader revise its own
 learning schedule and the weight it assigns to a temporal explanation?
 Keep the full bill and test both loss and recovery of persistence.
 
+## Revising the cost of learning
+
+The [schedule experiment](revising_the_learning_schedule/REPORT.md)
+let the reader compare the price of its initial survey with an
+online reference and try alternatives at full cost. It chose 1,926
+purchases in place of 6,948. Across 72 new installations the neural
+descendant scored 72.17% versus 65.23% for its parent, 69.25% for
+stay-on-success and 71.43% for a good short preset. The preset
+comparison is unresolved. The change improved total reward at this
+horizon and reduced the reward on the final 8,192 purchases.
+
+The reader also proposed a 256-observation trust rule. On fresh
+development data it lost 361 hits, and the reader rejected it.
+In the held-out comparison it helped while the source kept redrawing
+and hurt after persistence returned. The current schedule is fixed
+across installations. Can the reader use its own measured costs and
+payoff curves to choose a learning procedure for a different lifetime?
+Separate that question from the still-open problem of adapting after an
+unannounced change in dynamics.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
