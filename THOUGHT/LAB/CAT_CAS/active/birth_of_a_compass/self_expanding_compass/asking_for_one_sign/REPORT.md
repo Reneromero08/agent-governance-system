@@ -2,7 +2,7 @@
 
 FRAME: calibration
 CARRIER: catalytic_tape
-REPRO: python -B run.py check
+REPRO: python -B replay_pinned.py check
 MOONSHOT_BRANCH: birth_of_a_compass
 CORE_TARGET: Q31 and Q34, find how many readings determine a target sign when other coefficients stay unknown
 BRANCH_STATUS: OPEN
@@ -132,7 +132,11 @@ linear factorization and trigonometric proof above are mathematical
 arguments outside those checks. The [verification record](verified.json)
 also covers 19 invalid certificates or damaged inputs.
 
-Run `python -B run.py check` in the Lab environment. A fresh replay
+Use `python -B replay_pinned.py check` in the Lab environment after
+the Wall 0 update at 41b4c8a7. It reads the exact blob at 107d0f3b
+via Git, checks its SHA-256 and uses the unchanged experiment and
+verifier. The original `run.py check` requires the earlier file
+in place and rejects a modified peer script. A fresh replay
 regenerated the 133,608-byte restored packet, [results](results.json)
 and receipt in 9.17 seconds elapsed, 3.82 seconds of user CPU, with
 peak RSS 719,800 KiB. Every comparison is at a fixed mathematical
@@ -148,5 +152,5 @@ the distinction exists in the raw measurement before adding probes.
 carrier: catalytic_tape
 geometry: equivalent response families and a single signed projection
 tape-native loop: store the rival unresolved functions and decoding law in a borrowed region, uncompute and compare SHA-256 digests
-repro: python -B run.py check
+repro: python -B replay_pinned.py check
 hardware dependency: none
