@@ -1271,6 +1271,23 @@ question to cover all surviving targets safely. That diagnosis
 was supplied after scoring. Test whether the model can use an
 earlier different question at the original budget.
 
+## When to back up and when to ask for more evidence
+
+[Simulating earlier questions](learning_what_to_remember/REVISIT.md)
+found three changes to the learned policy. At the original budgets the
+repaired reader covered 358/358 small worlds at five, seven, eight,
+nine and ten names. A direct conflict rule with the same opportunity
+also covered all 358 with much less planning. Neither made a false
+claim across 59,190 trials per strategy with at most one bad reading.
+
+[The stopping theorem](learning_what_to_remember/LAST_READING.md)
+explains why allowing two errors at the end left all 816 external
+traces open. Any pair still possible before the last question can
+survive one further answer at one higher tolerance. Three local Lean
+theorems checked without axioms. Additional inquiry is necessary.
+The backward search and larger error allowance are supplied controls.
+Reader 23 is still the last neural edit.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
