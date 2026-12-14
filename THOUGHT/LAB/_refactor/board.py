@@ -80,11 +80,21 @@ def compatible(mode, state):
 
 
 def research_fields(msg):
-    for field in ("Requires", "Verification", "Effect"):
+    for field in ("Requires", "Verification", "Effect", "Saved seconds", "Question"):
         rows = re.findall(rf"^\*\*{field}:?\*\*.*$", msg.body, re.MULTILINE)
         if rows and (len(rows) != 1 or not field_value(msg.body, field)):
             raise ValueError(f"{msg.tag} needs one nonempty **{field}** line")
     links = dependencies(msg.tag, msg.body)
+    if "**Artifact" in msg.body:
+        if __package__:
+            from . import board_verify
+        else:
+            import board_verify
+        board_verify.artifacts(msg.body)
+    saved = field_value(msg.body, "Saved seconds")
+    if saved and not (msg.effect and re.fullmatch("[0-9]+", saved) and
+                      field_value(msg.body, "Baseline")):
+        raise ValueError(f"{msg.tag} needs an Effect, whole Saved seconds and measured Baseline")
     if msg.requires and (msg.state != "Request" or not msg.requires.keys() <= links.keys()):
         raise ValueError(f"{msg.tag} needs a Request with pinned prerequisites from board.py require")
     if msg.verification and (msg.verification not in VERDICTS or msg.state != "Replayed"
@@ -577,7 +587,8 @@ def main():
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
                                   epilog="Local commands (COMMAND --help): discover, recall, cite, impact, require, tasks, reviews, "
-                                         "metrics, watch, unwatch, checkpoint, claim, renew, "
+                                         "metrics, audit, verify, artifact, take, extend, drop, decisions, "
+                                         "preflight, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")

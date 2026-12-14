@@ -1,5 +1,7 @@
 """Research views computed from the board. Only discover invokes the local encoder."""
 from collections import Counter, defaultdict
+from datetime import datetime
+from statistics import median
 import json
 import subprocess
 
@@ -35,7 +37,7 @@ def discover(posts, args, changes, summarize, read_current):
     cards = [m for m in posts.values() if not args.lane or m.lanes.intersection(args.lane)]
     if not cards:
         print("No cards in scope.")
-        return
+        return set()
     if any(not q.strip() for q in args.queries):
         raise ValueError("Provide a research question")
     rankings = similarities(args.queries, cards)
@@ -44,6 +46,7 @@ def discover(posts, args, changes, summarize, read_current):
     current = read_current()
     if {k: m.version for k, m in posts.items()} != {k: m.version for k, m in current.items()}:
         raise ValueError("Board changed during discovery. Rerun for current results.")
+    shown = set()
     for query, scores in zip(args.queries, rankings, strict=True):
         ranked = sorted(zip(scores, cards, strict=True), key=lambda p: -p[0])
         # Show the leading cluster separated by the biggest score drop
@@ -54,9 +57,11 @@ def discover(posts, args, changes, summarize, read_current):
         count = len(cards) if args.all or not gaps else max(gaps)[1]
         print(f"Leads for {board.compact(query)} ({count}/{len(cards)})")
         for score, msg in ranked[:count]:
+            shown.add(msg.tag)
             print(f"{score:.3f} {board.compact(summarize(msg, changes))}")
         if count < len(cards):
             print("Use --all for the full ranking.")
+    return shown
 
 
 def reviews(posts, changes):
@@ -107,7 +112,7 @@ def gates(posts, changes, addressed):
         parent = posts.get(msg.parent)
         while parent and parent.tag not in changes:
             if parent.state == "Request":
-                if parent.author != msg.author and addressed(msg.author, parent):
+                if parent.author != msg.author and (parent.recipient.casefold() == "open" or addressed(msg.author, parent)):
                     completed.add(parent.tag)
                 break
             if parent.state not in ("Accepted", "Blocked") or parent.author != msg.author:
@@ -128,7 +133,7 @@ def gates(posts, changes, addressed):
     return waiting
 
 
-def task_lines(posts, pending, changes, waiting, lanes):
+def task_lines(posts, pending, changes, waiting, lanes, claims=None, now=0):
     for tag in pending:
         msg = posts[tag]
         if lanes and not msg.lanes.intersection(lanes):
@@ -140,7 +145,32 @@ def task_lines(posts, pending, changes, waiting, lanes):
         else:
             status = {"Request": "READY", "Accepted": "ACTIVE", "Blocked": "BLOCKED"}[msg.state]
         owner = msg.recipient if msg.state == "Request" else msg.author
+        claim = (claims or {}).get(tag)
+        if claim and tag not in changes and not waiting.get(tag):
+            number, name, end = claim
+            if end > now:
+                status, owner = f"HELD #{number} ({end-now}s)", name
+            else:
+                status = f"AVAILABLE after #{number}"
         yield board.compact(f"{status} {tag} · {owner} · {msg.headline}")
+
+
+def reproduction_seconds(reports):
+    def stamp(tag):
+        value = tag.split("-")[-1]
+        if len(value) == 14:
+            try:
+                return datetime.strptime(value, "%Y%m%d%H%M%S")
+            except ValueError:
+                pass
+        return None
+    for tag, group in reports.items():
+        start = stamp(tag)
+        if start and verdict(group) == "Reproduced":
+            ends = [end for m in group if m.verification == "Reproduced"
+                    and (end := stamp(m.tag)) and end >= start]
+            if ends:
+                yield int((min(ends) - start).total_seconds())
 
 
 def metrics(db, posts, changes, pending, waiting):
@@ -152,6 +182,16 @@ def metrics(db, posts, changes, pending, waiting):
     print("Reviewed sources · " + " · ".join(f"{name} {counts[name]}" for name in
           ("Reproduced", "Disputed", "Inconclusive")))
     print("Reported effects · " + " · ".join(f"{name} {effects[name]}" for name in board.EFFECTS))
+    overturned = {m.parent for m in posts.values() if m.state == "Superseded" and m.parent in posts
+                  and posts[m.parent].outcome and m.tag not in changes}
+    times = list(reproduction_seconds(reports))
+    saved = [int(v) for m in posts.values() if m.effect and m.tag not in changes
+             and (v := board.field_value(m.body, "Saved seconds"))]
+    print(f"Superseded findings {len(overturned)} · disputed sources {counts['Disputed']}")
+    latency = f"{median(times):g}s median ({len(times)} sources)" if times else "unknown"
+    print(f"First reproduction · {latency}")
+    print(f"Reported compute saved · {sum(saved)}s across {len(saved)} receipts" if saved
+          else "Reported compute saved · no measured baseline")
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='checkpoint_totals'").fetchone():
         totals = db.execute("SELECT runs,empty,alerts,output_bytes FROM checkpoint_totals").fetchone()
     else:

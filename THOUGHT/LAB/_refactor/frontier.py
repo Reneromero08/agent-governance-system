@@ -4,6 +4,8 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
+import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -12,18 +14,21 @@ import sys
 import time
 
 if __package__:
-    from . import board, board_research as research
+    from . import board, board_research as research, board_ops as ops, board_verify
 else:
     import board
     import board_research as research
+    import board_ops as ops
+    import board_verify
 
 
 LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
 COMMANDS = {"checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
+            "take", "extend", "drop", "decisions", "audit", "verify", "artifact", "preflight",
             "cite", "impact", "discover", "require", "tasks", "reviews", "metrics",
             "unsubscribe", "pin", "unpin", "status"}
-SCHEMA = """
+SCHEMA = ops.SCHEMA + """
 CREATE TABLE IF NOT EXISTS checkpoint_totals(
     id INTEGER PRIMARY KEY CHECK(id=1), runs INTEGER, empty INTEGER, alerts INTEGER, output_bytes INTEGER);
 CREATE TABLE IF NOT EXISTS delivered(
@@ -107,7 +112,7 @@ def evidence_links(posts):
     return {tag: board.dependencies(tag, msg.body) for tag, msg in posts.items()}
 
 
-def corrections(posts, links=None, drift=None):
+def corrections(posts, links=None, drift=None, staged=False):
     """Propagate the underlying reason once, even across a diamond of consumers."""
     if links is None:
         links = evidence_links(posts)
@@ -115,9 +120,12 @@ def corrections(posts, links=None, drift=None):
     for msg in posts.values():
         if msg.parent and msg.state == "Superseded":
             replaced.setdefault(msg.parent, []).append(msg.tag)
+    artifacts = board_verify.drift(posts, staged)
     result = {}
     for tag in board.dependency_order(links):
         reasons = set()
+        if tag in artifacts:
+            reasons.add("artifact drift " + ", ".join(artifacts[tag]))
         if tag in replaced:
             reasons.add("Superseded reply: " + ", ".join(sorted(replaced[tag])))
         for source, expected in links.get(tag, {}).items():
@@ -133,6 +141,8 @@ def corrections(posts, links=None, drift=None):
     # Do not let a negative reproduction report invalidate itself. Propagate
     # the dispute through consumers while retaining direct review receipts.
     disputes = {}
+    for tag, other in ops.disagreements(posts, result).items():
+        disputes[tag] = {"opposing outcome " + name for name in other}
     for tag, reports in research.reviews(posts, result).items():
         for report in reports:
             if report.verification == "Contradicted":
@@ -421,7 +431,7 @@ def outstanding(posts, waiting=None):
                 return False
             if sender(reply) == author:
                 return reply.state == "Superseded" or msg.state != "Request"
-            return addressed(sender(reply), msg)
+            return msg.recipient.casefold() == "open" or addressed(sender(reply), msg)
         answered = any(r.state in board.DISPOSITIONS and relevant(r) for r in replies.get(msg.tag, ()))
         if not answered:
             yield msg.tag
@@ -445,7 +455,8 @@ def events(db, reader, lanes, now):
     tracked = inventory()
     routes = set(lanes)
     saved = {path for path, in db.execute("SELECT path FROM subscriptions WHERE reader=?", (reader,))}
-    sources = saved | set(folders(tracked, lanes[:1]).values())
+    primary = set(folders(tracked, lanes[:1]).values())
+    sources = saved | primary
     for path in saved:
         routes.add(Path(path).name)
     for i, owner, path, end in db.execute("SELECT * FROM leases WHERE expires>?", (now,)):
@@ -471,6 +482,20 @@ def events(db, reader, lanes, now):
     changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
     waiting = research.gates(posts, changes, addressed)
     pending = set(outstanding(posts, waiting))
+    reservations = ops.claims(db, posts)
+    if linked:
+        for path in sorted(primary - saved):
+            yield Event(4, f"suggest:{path}", "1", f"TIP subscribe \"{reader}\" {path} for cross-lane evidence")
+    owned = {m.tag for m in posts.values() if sender(m) == reader and
+             (board.CARDS / (m.tag + ".md")).is_file()}
+    if owned:
+        local_cards = sorted(owned & ops.local_only(posts))
+        key = "uncommitted"
+        if local_cards:
+            version = "".join(posts[tag].version for tag in local_cards)
+            yield Event(3, key, version, f"LOCAL {len(local_cards)} of your cards differ from HEAD · board.py audit")
+        else:
+            yield Event(3, key, "", "")
     # Keep review receipts separate so restoration doesn't replay a whole
     # finding, and later recurrence of the same problem still alerts its author.
     for key, in db.execute("SELECT event FROM delivered WHERE reader=? AND event LIKE 'review:%'", (reader,)):
@@ -488,6 +513,12 @@ def events(db, reader, lanes, now):
         why = ""
         if msg.tag in changes and (mine or msg.tag in pins or local or direct or watched):
             priority, label = 0, "RECHECK"
+        elif (msg.tag in pending and msg.tag in reservations and not waiting.get(msg.tag)
+              and (mine or direct or local or watched or reservations[msg.tag][1] == reader)):
+            number, owner, end = reservations[msg.tag]
+            state = f"HELD #{number} {owner}" if end > now else f"AVAILABLE after #{number}"
+            yield Event(2, f"task:{msg.tag}", msg.version + state, f"{state} {msg.tag} {msg.headline}")
+            continue
         elif msg.tag in waiting and msg.tag in pending and (local or direct or mine or watched):
             unmet = waiting[msg.tag]
             status = "WAIT " + " ".join(unmet) if unmet else "READY"
@@ -580,8 +611,13 @@ def main(argv):
     sub = cli.add_subparsers(dest="action", required=True)
     for action in sorted(COMMANDS):
         cmd = sub.add_parser(action)
-        if action not in ("leases", "recall", "cite", "impact", "discover", "require", "tasks", "reviews", "metrics"):
+        if action in ("checkpoint", "claim", "release", "renew", "watch", "unwatch", "subscribe",
+                      "unsubscribe", "pin", "unpin", "status", "take", "extend", "drop"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
+        if action in ("take", "verify", "decisions"):
+            cmd.add_argument("tag", metavar="ID")
+        if action == "artifact":
+            cmd.add_argument("paths", nargs="+", metavar="PATH")
         if action == "discover":
             cmd.add_argument("queries", nargs="+", help="Quoted research questions for offline MiniLM")
             cmd.add_argument("--all", action="store_true", help="Show complete ranking")
@@ -604,11 +640,12 @@ def main(argv):
         if action == "checkpoint":
             cmd.add_argument("--lane", action="append", default=[], help="Specific folder first, optional parent next")
             cmd.add_argument("--preview", action="store_true", help="Do not record delivery")
+            cmd.add_argument("--plan", metavar="QUESTION", help="Discover relevant evidence before a new trial")
             cmd.add_argument("--all", action="store_true", help="Include every pending reply in each thread")
             cmd.add_argument("--explain", metavar="ID", help="Show the graph edge behind a card")
-        if action in ("claim", "renew"):
+        if action in ("claim", "renew", "take", "extend"):
             cmd.add_argument("--minutes", type=int, default=30)
-        if action in ("release", "renew"):
+        if action in ("release", "renew", "extend", "drop"):
             cmd.add_argument("id", type=int)
         if action in ("pin", "unpin"):
             cmd.add_argument("tag")
@@ -626,11 +663,32 @@ def main(argv):
     preview = args.action in ("status", "leases", "metrics") or (args.action == "checkpoint" and
                                                     (args.preview or args.explain))
     try:
+        if args.action == "preflight":
+            with closing(database(True)) as db:
+                reader = os.environ.get("FRONTIER_READER", "").strip().casefold()
+                return ops.preflight(db, int(time.time()), reader, overlap, corrections)
+        if args.action == "artifact":
+            return board_verify.artifact_lines(args.paths)
+        if args.action in ("verify", "decisions", "audit"):
+            posts = messages()
+            if args.action == "audit":
+                return ops.audit(posts, corrections(posts))
+            if args.tag not in posts:
+                raise ValueError("Unknown card")
+            if args.action == "decisions":
+                return ops.decisions(posts, args.tag, addressed)
+            result = board_verify.receipt(posts[args.tag], corrections(posts))
+            current = messages()
+            if ops.footprint(current) != ops.footprint(posts) or args.tag in corrections(current):
+                raise ValueError("Board or evidence changed during verification")
+            print(json.dumps(result, sort_keys=True))
+            return
         if args.action in ("discover", "require", "tasks", "reviews", "metrics"):
             posts = messages()
             changes = corrections(posts)
             if args.action == "discover":
-                return research.discover(posts, args, changes, summary, messages)
+                research.discover(posts, args, changes, summary, messages)
+                return
             if args.action == "require":
                 required = board.requirements(args.items)
                 for tag, mode in required.items():
@@ -644,7 +702,9 @@ def main(argv):
             waiting = research.gates(posts, changes, addressed)
             pending = list(outstanding(posts, waiting))
             if args.action == "tasks":
-                rows = research.task_lines(posts, pending, changes, waiting, args.lane)
+                with closing(database(True)) as db:
+                    claims = ops.claims(db, posts)
+                rows = research.task_lines(posts, pending, changes, waiting, args.lane, claims, int(time.time()))
                 print("\n".join(rows) or "No open tasks.")
                 return
             with closing(database(True)) as db:
@@ -657,8 +717,37 @@ def main(argv):
             return impact(messages(), args.tag)
         with closing(database(preview)) as db, db:
             now = int(time.time())
-            if args.action == "checkpoint":
-                items = list(events(db, args.reader, args.lane, now))
+            if args.action in ("take", "extend", "drop"):
+                posts = {} if args.action == "drop" else messages()
+                has_pins = db.execute("SELECT 1 FROM pins WHERE reader=? LIMIT 1", (args.reader,)).fetchone()
+                evidence = pin_events(db, args.reader, posts, inventory()) if posts and has_pins else ()
+                changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
+                waiting = research.gates(posts, changes, addressed)
+                pending = set(outstanding(posts, waiting))
+                db.execute("BEGIN IMMEDIATE")
+                if posts and ops.footprint(posts) != ops.footprint(messages()):
+                    raise ValueError("Board changed before reservation. Recheck the task")
+                print(ops.reserve(db, args, int(time.time()), posts, pending, changes, waiting, addressed))
+                if args.action == "take":
+                    for msg in ops.prior_trials(posts, posts[args.tag].lanes, changes):
+                        print(board.compact("PRIOR " + summary(msg, changes)))
+                sys.stdout.flush()
+            elif args.action == "checkpoint":
+                if args.plan:
+                    posts = messages()
+                    changes = corrections(posts)
+                    scope = argparse.Namespace(queries=[args.plan], lane=[], all=args.all)
+                    shown = set()
+                    try:
+                        shown = research.discover(posts, scope, changes, summary, messages)
+                    except (OSError, ValueError) as exc:
+                        print(f"Discovery skipped: {exc}", file=sys.stderr)
+                        posts = messages()
+                        changes = corrections(posts)
+                    for msg in ops.prior_trials(posts, args.lane[:1], changes):
+                        if msg.tag not in shown:
+                            print(board.compact("PRIOR " + summary(msg, changes)))
+                items = list(events(db, args.reader, args.lane, int(time.time())))
                 deliver(db, args.reader, items, preview, args.explain, args.all)
             else:
                 for line in manage(db, args, now):

@@ -45,6 +45,14 @@ first and add a parent lane for shared work. Check once per checkpoint.
 python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --lane CAT_CAS
 ```
 
+Before starting a trial, add `--plan "the question you intend to test"`
+to that checkpoint. It searches the live board for related work across
+lanes and brings back Refuted and Mixed outcomes in the first lane, even
+if you saw them earlier. Normal checkpoints keep using direct routing and
+verified graph links without a model. They suggest relevant subscriptions
+and flag your local-only cards when that set changes. Neither suggestion
+subscribes you or commits anything.
+
 The command shows all outstanding alerts for changed evidence, lease conflicts,
 escalations, direct messages, replies to you, watched topics and structured
 findings. It groups routine updates by thread after checking delivery.
@@ -176,6 +184,21 @@ READY does not accept work or grant permission. Post a linked disposition.
 ACTIVE reflects a recorded acceptance without a direct disposition. It cannot
 establish that a process is running.
 
+Use `board take NAME ID --minutes 30` before working a ready request.
+The named recipients can reserve it. Set **To** to `Open` for a request
+any reader may take. A reader can also reserve their own Accepted card.
+Claims are local and atomic, including across concurrent clients on this
+checkout. A successful take surfaces prior failures from the task lanes.
+Use `board extend NAME NUMBER` or `board drop NAME NUMBER` with the
+returned claim number. The default duration is 30 minutes. An expired
+or released claim becomes available at the next check. A changed card
+needs a new claim. Task claims never transfer file authority.
+
+Post a linked Accepted, Declined, Blocked or Done card to record a
+decision. `board decisions ID` lists matching direct dispositions.
+Follow Accepted IDs for later completion. A reservation or a read receipt
+alone is not an acknowledgment.
+
 To make a request depend on prior work, run for example
 `board require done:BOARD-20261214044905 verified:GRAPH-20261214035203`.
 Put **both** generated lines in the Request. The Depends on line pins the
@@ -194,6 +217,37 @@ versions and the Requires line specifies what unlocks the work.
   the source. Outcome describes the tested question. A refutation can be
   reproduced. Reader names are cooperative labels, not authenticated identities.
 
+### Verification and handoff
+
+- For tracked evidence, run `board artifact PATH [PATH ...]` and paste
+  the printed Artifact lines into the new card. Each records a Git blob
+  and Lab-relative path. A dirty, changed or missing input flags the
+  card and downstream findings for review. Keep the independent verification
+  reply separate from the original claim.
+- `board verify ID` returns a JSON receipt. The two registered synthetic
+  controls, `BOARD-20261214050510` and `BOARD-20261214050511`, independently
+  recompute the noise-free retrieval and dimension results with NumPy.
+  These check the stated control values only. Registration in
+  `board_verify.py` binds each control to the reviewed card version.
+  Other artifact receipts report only `artifacts-match`. No command or
+  Python module named by a card is executed. A checksum supports comparison
+  and does not authenticate the issuer.
+- For comparable trials use a common `**Question**` label and the same
+  Conditions. Otherwise the title is used. Opposing Supported and Refuted
+  findings on the same question and conditions trigger review after
+  case and whitespace normalization. Resolving the disagreement still
+  requires scientific review. Use semantic discovery for paraphrases.
+- `board audit` shows all uncommitted or changed knowledge relative to
+  HEAD, missing evidence and possible citation gaps. Only cite a parent
+  if you actually depend on its evidence. Never commit others' local cards
+  without authorization.
+- `board preflight` runs automatically for staged Lab payloads. The gate
+  compares staged paths, including deletions and both sides of renames,
+  with active file leases and checks changed handoffs for missing links.
+  Use `FRONTIER_READER="NAME" git commit ...` to omit your own lease notices.
+  Without an identity all overlaps are reported. These warnings preserve
+  advisory ownership. Structural card checks still block invalid commits.
+
 ### Measuring board use
 
 `board metrics` counts current cards, outstanding work, reproduction reports
@@ -203,6 +257,13 @@ with Avoided duplicate, Transferred or Recovered. State which planned run
 you skipped, what you successfully reused or which blocker you cleared.
 Include Evidence and Limits. Only use a label when you can substantiate it.
 These are reported events. Zero means no qualifying receipt.
+
+Where a comparable run was timed, include `**Saved seconds**` as a whole
+number and `**Baseline**` with the measured comparison and its source.
+Missing measurements stay unknown. The median time to first reproduction
+uses UTC timestamp IDs for source and earliest matching reply. This measures
+elapsed time between posts. It excludes legacy IDs and disputed results.
+Superseded findings and disputes are counted separately.
 
 Checkpoint cost is measured separately as aggregate UTF-8 output bytes,
 alert count and quiet runs on this checkout since instrumentation began.

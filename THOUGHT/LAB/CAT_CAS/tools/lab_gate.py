@@ -66,7 +66,11 @@ def staged_lab_files() -> list[Path]:
 
 
 def frontier_check() -> bool:
-    """Include removals and both sides of moves. Skip unrelated Lab commits."""
+    """Advise on overlapping edits. Enforce board structure independently."""
+    advice = subprocess.run([sys.executable, "-B", "_refactor/board.py", "preflight"],
+                            cwd=LAB.parent)
+    if advice.returncode:
+        print("[lab_gate] Board advisories unavailable. Staged validation still applies.")
     diff = subprocess.run([
         "git", "diff", "--cached", "--quiet", "--no-renames", "--",
         "HORMIGUA_MESSAGE_BOARD.md", "_refactor/handoffs/",
