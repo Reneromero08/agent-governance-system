@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "audit228.py": "a15c369e83f18eb7e4d69507df06ab93f096da3470d43ce95f9a794f7a895527",
+    "bound228.json": "013cb8d9c58e701d1343d86f492a4bb48b090bd5f3204966255071b8b59bf343",
+    "joint228.json": "09c36eef14a5978bc21a126d463a35a90e7dbd9b67d811aea1269a1335b0dd4f",
+    "joint228.py": "dc1bb28055003ba8141ab154624b45dfff82ef985a88fa56cea699f40fd754a2",
+    "wave228_0.txt": "97eee7dbbfc18003d8e14ab5610eec2ad76bd82a428871a3694574b88271f7df",
+    "wave228_1.txt": "cdc587ace7baa9730237f46642b26e4c2bdcd0cc0c628247e19dc15ea6fb0fb3",
+    "wave228_2.txt": "1720181a23ffcdd7e2b364fcbd98b65e14da2473f4012be64e97ef6ad71eb944",
+    "wave228_3.txt": "c30c93738c184e2850e2490da2c0996c347f5b2d4bf3d5833a3cf57cf8da8edb",
+    "wave228_4.txt": "c5692bfa282dbc3e56f356d070d49e38b355acb10ffece264ef1f5dc507c28de"
+  },
+  "limits": {
+    "full": 1078,
+    "minus": 2011,
+    "plus": 2009,
+    "prefix": 2362,
+    "short": 2152
+  },
+  "units": "1e-15"
+}

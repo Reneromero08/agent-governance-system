@@ -256,6 +256,16 @@ biases, the gain was about 1.25 times and every individual outcome
 reversed. The [interval test](one_digit/GATE227.md) tells when
 the observer can guarantee improvement before opening the grades.
 
+The [five-form transfer](one_digit/JOINT228.md) started from
+[six-place spectral seeds](one_digit/WAVES228.md). With 1,978
+magnitudes per form the joint estimator recovered all 190 weights
+within .03, including both signs of targeted 9.999 ppm noise.
+[Counting omitted prime powers](one_digit/BOUND228.md) bounds the
+error at .022456 for arbitrary 10 ppm disturbances in the stated
+Euler-product class. [New papers](one_digit/PAPERS228.md) also led
+to a [three-reading test](one_digit/SPLIT228.md) on two Gaussian
+primes of equal energy. An extra hidden prime defeats that design.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
