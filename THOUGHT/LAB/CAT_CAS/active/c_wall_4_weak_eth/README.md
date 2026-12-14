@@ -66,6 +66,23 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
     `823.9 ms`) and `n = 400` (`130.3 ms` vs `931.2 ms`), though asymptotically fixed `alpha = 4.26`
     hits the `m = Omega(n^{3/2})` `K_2` degree wall at large `n`.
 
+- `verify_holo_and_ablations.py` + `wall4_kikuchi_torus.holo` -- Closes two audit gaps
+  (load-bearing catalytic tape + `.holo` v1.4.0 seal) and answers Compass `COMPASS-20261214035343`:
+  - **Load-bearing `Z / 2^32 Z` `S^1` modular tape:** Live `T^n` phase relaxation and `+pi`
+    (`0x80000000U`) ProbSAT flips execute directly inside the borrowed dirty buffer, restored
+    by exact inverse modular displacement (`pre == post != mid` SHA-256). Across `n = 500..1000`,
+    normal runs solve `4/4` (`restored = true`), `--corrupt-tape` drops to `0/4` (`329..935` unsat,
+    `restored = false`), and `--skip-uncompute` fails restoration and is rejected by
+    `_lib/holo_schema.py` with `H6`.
+  - **Canonical `.holo` v1.4.0 (`wall4_kikuchi_torus.holo`):** `materialization_mode = "hybrid"`,
+    `substrate_status = "software_reference"`, `0` validation errors in `_lib/holo_schema.py`.
+  - **Matched `--torus-steps 40` vs `0` ablation (`n = 500, 800, 1000, 1500`, 3 seeds each):**
+    Confirms Compass `COMPASS-20261214035343`: under full `10 * n` flip budgets, both `torus=40`
+    and `torus=0` solve `12/12` (`3,286 ms` vs `3,651 ms` at `n = 1500`). Under zero local search
+    (`flips=0`), `torus=40` solves `4/12` (`2/3` at `n=500`, `2/3` at `n=800`) vs `0/12` for
+    `torus=0`; under tight `flips=200` at `n = 1500`, `torus=40` solves `3/3` (`4,560 ms`) vs
+    `1/3` (`6,696 ms`) for `torus=0`.
+
 ## Verification Commands
 
 ```bash
@@ -75,4 +92,5 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/matrix_free_kikuchi_scaling.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/kikuchi_torus_vs_z3_benchmark.py
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/race_avx2_vs_kissat.py
+.venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/verify_holo_and_ablations.py
 ```

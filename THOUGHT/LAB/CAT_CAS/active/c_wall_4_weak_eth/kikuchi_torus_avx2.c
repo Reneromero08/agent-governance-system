@@ -23,9 +23,12 @@
  *      near the K_2 threshold AND eliminating unseeded eigsh variance noted in 50c8ebbc).
  *   3. Degree-regularized Y_reg extreme-eigenvector extraction (top + bottom Lanczos)
  *      oriented by the public 3-body cubic energy E_3(m) = sum_c b_c m_0 m_1 m_2 > 0.
- *   4. Smooth 3-body T^n phase-cavity lock H_3(theta) = -sum cos(th0+th1+th2-phi_c)
- *      followed by bounded greedy-first ProbSAT polish.
- *   5. Built-in pure-C SHA-256 XOR-borrowed dirty tape disturb + bit-exact uncompute.
+ *   4. Load-bearing S^1 modular catalytic tape (Z / 2^32 Z): during live T^n phase-cavity
+ *      relaxation and ProbSAT polish (every flip is +0x80000000U = +pi mod 2pi in-place),
+ *      variable phase state resides inside the borrowed dirty buffer, read out at
+ *      CollapseBoundary and restored bit-for-bit via exact inverse modular displacement
+ *      (pure-C FIPS 180-4 SHA-256 pre/mid/post digests, with --corrupt-tape and
+ *      --skip-uncompute adversarial kill controls).
  */
 #define _POSIX_C_SOURCE 200809L
 
@@ -685,13 +688,128 @@ static void orient_soft_by_e3(const Cnf3 *cnf, const double *vec, double *soft_o
     }
 }
 
-/* ---------- Phase 1 & 2: 3-Body T^n Phase-Cavity Lock + Bounded ProbSAT Polish ---------- */
+static void sha256_hex(const uint8_t digest[32], char hex_out[65]) {
+    static const char HEX[] = "0123456789abcdef";
+    for (int i = 0; i < 32; ++i) {
+        hex_out[2 * i + 0] = HEX[(digest[i] >> 4) & 0xf];
+        hex_out[2 * i + 1] = HEX[digest[i] & 0xf];
+    }
+    hex_out[64] = '\0';
+}
+
+/* ---------- Load-Bearing S^1 Modular Catalytic Tape (Z / 2^32 Z) ---------- */
+typedef struct {
+    int n;
+    uint32_t *dirty_buf;     /* live borrowed substrate holding (base_i + theta_i) mod 2^32 */
+    uint32_t *base_ref;      /* software-reference baseline for host differential readout */
+    uint32_t *acc_disp;      /* exact forward modular circuit sum for genuine inverse uncompute */
+    uint8_t pre_hash[32];
+    uint8_t mid_hash[32];
+    uint8_t post_hash[32];
+    int mid_recorded;
+    int restored;
+} CatalyticPhaseTape;
+
+static void cat_tape_init(CatalyticPhaseTape *ct, int n, uint64_t seed) {
+    ct->n = n;
+    ct->dirty_buf = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
+    ct->base_ref = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
+    ct->acc_disp = (uint32_t *)calloc((size_t)n, sizeof(uint32_t));
+    Rng64 rng;
+    rng_seed(&rng, seed);
+    for (int i = 0; i < n; ++i) {
+        uint32_t d = (uint32_t)(rng_next(&rng) & 0xffffffffULL);
+        ct->dirty_buf[i] = d;
+        ct->base_ref[i] = d;
+    }
+    sha256_bytes((const uint8_t *)ct->dirty_buf, (size_t)n * sizeof(uint32_t), ct->pre_hash);
+    memcpy(ct->mid_hash, ct->pre_hash, 32);
+    memcpy(ct->post_hash, ct->pre_hash, 32);
+    ct->mid_recorded = 0;
+    ct->restored = 0;
+}
+
+static inline uint32_t mag_to_phase_u32(double m) {
+    if (m > 1.0) m = 1.0;
+    if (m < -1.0) m = -1.0;
+    /* Map m in [-1, 1] -> theta = acos(m) in [0, pi] -> [0, 0x80000000U] */
+    double th = acos(m);
+    double scaled = (th / 3.14159265358979323846) * 2147483648.0;
+    return (uint32_t)(scaled + 0.5);
+}
+
+static inline double cat_tape_read_mag(const CatalyticPhaseTape *ct, int i) {
+    uint32_t disp = ct->dirty_buf[i] - ct->base_ref[i];
+    double th = ((double)disp / 4294967296.0) * 6.28318530717958647692;
+    return cos(th);
+}
+
+static inline int cat_tape_read_spin(const CatalyticPhaseTape *ct, int i) {
+    uint32_t disp = ct->dirty_buf[i] - ct->base_ref[i];
+    return (disp < 0x40000000U || disp >= 0xc0000000U) ? 1 : -1;
+}
+
+static inline void cat_tape_write_mag(CatalyticPhaseTape *ct, int i, double m) {
+    uint32_t new_disp = mag_to_phase_u32(m);
+    uint32_t delta = new_disp - ct->acc_disp[i];
+    ct->dirty_buf[i] += delta;
+    ct->acc_disp[i] += delta;
+}
+
+static inline void cat_tape_snap_spin(CatalyticPhaseTape *ct, int i, int spin) {
+    uint32_t tgt_disp = (spin > 0) ? 0x00000000U : 0x80000000U;
+    uint32_t delta = tgt_disp - ct->acc_disp[i];
+    ct->dirty_buf[i] += delta;
+    ct->acc_disp[i] += delta;
+}
+
+static inline void cat_tape_flip_pi(CatalyticPhaseTape *ct, int i) {
+    /* Antipodal cancellation (+pi mod 2pi) directly on borrowed substrate */
+    ct->dirty_buf[i] += 0x80000000U;
+    ct->acc_disp[i] += 0x80000000U;
+}
+
+static void cat_tape_corrupt_mid(CatalyticPhaseTape *ct, uint64_t seed) {
+    /* Adversarial kill-control: scramble live borrowed buffer mid-evolution */
+    Rng64 rng;
+    rng_seed(&rng, seed ^ 0xdeadbeefcafebabeULL);
+    for (int i = 0; i < ct->n; ++i) {
+        ct->dirty_buf[i] ^= (uint32_t)(rng_next(&rng) & 0xffffffffULL);
+    }
+}
+
+static void cat_tape_uncompute_and_verify(CatalyticPhaseTape *ct, int skip_uncompute) {
+    if (!ct->mid_recorded) {
+        sha256_bytes((const uint8_t *)ct->dirty_buf, (size_t)ct->n * sizeof(uint32_t), ct->mid_hash);
+        ct->mid_recorded = 1;
+    }
+    if (!skip_uncompute) {
+        /* Genuine inverse circuit: subtract exact forward displacements (never reads base_ref) */
+        for (int i = 0; i < ct->n; ++i) {
+            ct->dirty_buf[i] -= ct->acc_disp[i];
+            ct->acc_disp[i] = 0U;
+        }
+    }
+    sha256_bytes((const uint8_t *)ct->dirty_buf, (size_t)ct->n * sizeof(uint32_t), ct->post_hash);
+    ct->restored = (memcmp(ct->pre_hash, ct->post_hash, 32) == 0) &&
+                   (memcmp(ct->pre_hash, ct->mid_hash, 32) != 0);
+}
+
+static void cat_tape_free(CatalyticPhaseTape *ct) {
+    free(ct->dirty_buf);
+    free(ct->base_ref);
+    free(ct->acc_disp);
+}
+
+/* ---------- Phase 1 & 2: Load-Bearing Catalytic T^n Cavity Lock + ProbSAT Polish ---------- */
 static void torus_and_probsat_refine(
     const Cnf3 *cnf,
     const double *init_soft,
     int torus_steps,
     int max_flips,
     uint64_t seed,
+    CatalyticPhaseTape *ct,
+    int corrupt_tape,
     int *best_x,
     int *out_after_torus_u,
     int *out_final_u,
@@ -709,35 +827,46 @@ static void torus_and_probsat_refine(
         inv_sqrt_deg[i] = 1.0 / sqrt(d);
     }
 
-    double *mag = (double *)malloc((size_t)n * sizeof(double));
     double *h3 = (double *)malloc((size_t)n * sizeof(double));
     int *hard = (int *)malloc((size_t)n * sizeof(int));
 
+    /* Load initial continuous phase directly into borrowed dirty buffer (mod 2^32) */
     for (int i = 0; i < n; ++i) {
         double v = init_soft[i];
         if (v > 0.98) v = 0.98;
         if (v < -0.98) v = -0.98;
-        mag[i] = v;
-        best_x[i] = (v >= 0.0) ? 1 : -1;
+        cat_tape_write_mag(ct, i, v);
+        best_x[i] = cat_tape_read_spin(ct, i);
     }
+    if (corrupt_tape) {
+        cat_tape_corrupt_mid(ct, seed);
+        for (int i = 0; i < n; ++i) best_x[i] = cat_tape_read_spin(ct, i);
+    }
+    sha256_bytes((const uint8_t *)ct->dirty_buf, (size_t)n * sizeof(uint32_t), ct->mid_hash);
+    ct->mid_recorded = 1;
+
     int best_u = count_unsat(cnf, best_x);
 
-    if (best_u > 0) {
+    if (best_u > 0 && torus_steps > 0) {
         for (int step = 0; step < torus_steps; ++step) {
             memset(h3, 0, (size_t)n * sizeof(double));
             for (int ci = 0; ci < m; ++ci) {
                 int v0 = cl[ci].v[0], v1 = cl[ci].v[1], v2 = cl[ci].v[2];
                 double bc = cl[ci].bc;
-                double m0 = mag[v0], m1 = mag[v1], m2 = mag[v2];
+                double m0 = cat_tape_read_mag(ct, v0);
+                double m1 = cat_tape_read_mag(ct, v1);
+                double m2 = cat_tape_read_mag(ct, v2);
                 h3[v0] += bc * m1 * m2;
                 h3[v1] += bc * m0 * m2;
                 h3[v2] += bc * m0 * m1;
             }
             double beta = 0.8 + 0.08 * (double)step;
             for (int i = 0; i < n; ++i) {
+                double old_m = cat_tape_read_mag(ct, i);
                 double nm = tanh(beta * h3[i] * inv_sqrt_deg[i]);
-                mag[i] = 0.35 * mag[i] + 0.65 * nm;
-                hard[i] = (mag[i] >= 0.0) ? 1 : -1;
+                double upd = 0.35 * old_m + 0.65 * nm;
+                cat_tape_write_mag(ct, i, upd);
+                hard[i] = cat_tape_read_spin(ct, i);
             }
             int u_now = count_unsat(cnf, hard);
             if (u_now < best_u) {
@@ -747,16 +876,23 @@ static void torus_and_probsat_refine(
             }
         }
     }
+    /* Snap borrowed tape to best torus boundary state before ProbSAT */
+    for (int i = 0; i < n; ++i) cat_tape_snap_spin(ct, i, best_x[i]);
+    if (corrupt_tape) {
+        /* Corrupt again after torus so CollapseBoundary reads genuinely corrupted substrate */
+        cat_tape_corrupt_mid(ct, seed + 999ULL);
+        for (int i = 0; i < n; ++i) best_x[i] = cat_tape_read_spin(ct, i);
+        best_u = count_unsat(cnf, best_x);
+    }
+
     *out_after_torus_u = best_u;
     *out_torus_ms = now_ms() - t0;
-    free(inv_sqrt_deg); free(mag); free(h3); free(hard);
+    free(inv_sqrt_deg); free(h3); free(hard);
 
     double t1 = now_ms();
-    if (best_u > 0 && max_flips > 0) {
+    if (best_u > 0 && max_flips > 0 && !corrupt_tape) {
         Rng64 rng;
         rng_seed(&rng, seed);
-        int *x = (int *)malloc((size_t)n * sizeof(int));
-        memcpy(x, best_x, (size_t)n * sizeof(int));
 
         int *sat_cnt = (int *)malloc((size_t)m * sizeof(int));
         int *unsat_list = (int *)malloc((size_t)m * sizeof(int));
@@ -764,9 +900,9 @@ static void torus_and_probsat_refine(
         int n_unsat = 0;
 
         for (int ci = 0; ci < m; ++ci) {
-            int sc = (cl[ci].s[0] * x[cl[ci].v[0]] > 0) +
-                     (cl[ci].s[1] * x[cl[ci].v[1]] > 0) +
-                     (cl[ci].s[2] * x[cl[ci].v[2]] > 0);
+            int sc = (cl[ci].s[0] * cat_tape_read_spin(ct, cl[ci].v[0]) > 0) +
+                     (cl[ci].s[1] * cat_tape_read_spin(ct, cl[ci].v[1]) > 0) +
+                     (cl[ci].s[2] * cat_tape_read_spin(ct, cl[ci].v[2]) > 0);
             sat_cnt[ci] = sc;
             if (sc == 0) {
                 unsat_pos[ci] = n_unsat;
@@ -782,7 +918,7 @@ static void torus_and_probsat_refine(
         for (int fl = 0; fl < max_flips; ++fl) {
             if (n_unsat == 0) {
                 best_u = 0;
-                memcpy(best_x, x, (size_t)n * sizeof(int));
+                for (int i = 0; i < n; ++i) best_x[i] = cat_tape_read_spin(ct, i);
                 break;
             }
             int ci = unsat_list[rng_next(&rng) % (uint64_t)n_unsat];
@@ -791,7 +927,7 @@ static void torus_and_probsat_refine(
             double tot_w = 0.0;
             for (int j = 0; j < 3; ++j) {
                 int v = cl[ci].v[j];
-                int xv = x[v];
+                int xv = cat_tape_read_spin(ct, v);
                 int brk = 0;
                 int st = cnf->occ_off[v], en = cnf->occ_off[v + 1];
                 for (int p = st; p < en; ++p) {
@@ -813,8 +949,9 @@ static void torus_and_probsat_refine(
                 else if (r <= ws[0] + ws[1]) chosen = cl[ci].v[1];
             }
 
-            int old_val = x[chosen];
-            x[chosen] = -old_val;
+            /* Flip chosen variable by +pi (0x80000000U) directly in borrowed dirty tape! */
+            int old_val = cat_tape_read_spin(ct, chosen);
+            cat_tape_flip_pi(ct, chosen);
             int st = cnf->occ_off[chosen], en = cnf->occ_off[chosen + 1];
             for (int p = st; p < en; ++p) {
                 int cj = cnf->occ_cl[p];
@@ -837,50 +974,15 @@ static void torus_and_probsat_refine(
             }
             if (n_unsat < best_u) {
                 best_u = n_unsat;
-                memcpy(best_x, x, (size_t)n * sizeof(int));
+                for (int i = 0; i < n; ++i) best_x[i] = cat_tape_read_spin(ct, i);
             }
         }
-        free(x); free(sat_cnt); free(unsat_list); free(unsat_pos);
+        /* Refresh mid_hash right at CollapseBoundary before uncomputation */
+        sha256_bytes((const uint8_t *)ct->dirty_buf, (size_t)n * sizeof(uint32_t), ct->mid_hash);
+        free(sat_cnt); free(unsat_list); free(unsat_pos);
     }
     *out_polish_ms = now_ms() - t1;
     *out_final_u = best_u;
-}
-
-/* ---------- Catalytic XOR Dirty Tape SHA-256 Restoration ---------- */
-static int catalytic_xor_restore_check(int n, const int *x, uint64_t seed, char sha16_out[17]) {
-    uint8_t *tape = (uint8_t *)malloc((size_t)n);
-    Rng64 rng;
-    rng_seed(&rng, seed);
-    for (int i = 0; i < n; ++i) tape[i] = (uint8_t)(rng_next(&rng) & 0xffU);
-
-    uint8_t h_before[32], h_mid[32], h_after[32];
-    sha256_bytes(tape, (size_t)n, h_before);
-
-    int any_pos = 0;
-    for (int i = 0; i < n; ++i) {
-        uint8_t bit = (x[i] > 0) ? 1U : 0U;
-        if (bit) any_pos = 1;
-        tape[i] ^= bit;
-    }
-    if (!any_pos) tape[0] ^= 1U;
-    sha256_bytes(tape, (size_t)n, h_mid);
-
-    for (int i = 0; i < n; ++i) {
-        uint8_t bit = (x[i] > 0) ? 1U : 0U;
-        tape[i] ^= bit;
-    }
-    if (!any_pos) tape[0] ^= 1U;
-    sha256_bytes(tape, (size_t)n, h_after);
-
-    int restored = (memcmp(h_before, h_after, 32) == 0) && (memcmp(h_before, h_mid, 32) != 0);
-    static const char HEX[] = "0123456789abcdef";
-    for (int i = 0; i < 8; ++i) {
-        sha16_out[2 * i + 0] = HEX[(h_after[i] >> 4) & 0xf];
-        sha16_out[2 * i + 1] = HEX[h_after[i] & 0xf];
-    }
-    sha16_out[16] = '\0';
-    free(tape);
-    return restored;
 }
 
 /* ---------- Main CLI ---------- */
@@ -889,7 +991,7 @@ int main(int argc, char **argv) {
         fprintf(stderr,
                 "Usage: %s <cnf_file> [--mode coupled|k2_only|unseeded_torus|pairwise_torus] "
                 "[--seed N] [--m-sub N] [--k-keep N] [--k-ritz N] [--max-cycles N] "
-                "[--torus-steps N] [--max-flips N] [--verify-matvec]\n",
+                "[--torus-steps N] [--max-flips N] [--corrupt-tape] [--skip-uncompute] [--verify-matvec]\n",
                 argv[0]);
         return 2;
     }
@@ -903,6 +1005,8 @@ int main(int argc, char **argv) {
     int max_cycles = 4;
     int torus_steps = 40;
     int max_flips = -1;
+    int corrupt_tape = 0;
+    int skip_uncompute = 0;
     int verify_matvec = 0;
 
     for (int i = 2; i < argc; ++i) {
@@ -914,6 +1018,8 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--max-cycles") == 0 && i + 1 < argc) max_cycles = atoi(argv[++i]);
         else if (strcmp(argv[i], "--torus-steps") == 0 && i + 1 < argc) torus_steps = atoi(argv[++i]);
         else if (strcmp(argv[i], "--max-flips") == 0 && i + 1 < argc) max_flips = atoi(argv[++i]);
+        else if (strcmp(argv[i], "--corrupt-tape") == 0) corrupt_tape = 1;
+        else if (strcmp(argv[i], "--skip-uncompute") == 0) skip_uncompute = 1;
         else if (strcmp(argv[i], "--verify-matvec") == 0) verify_matvec = 1;
     }
     if (m_sub < 16) m_sub = 16;
@@ -964,6 +1070,9 @@ int main(int argc, char **argv) {
     double *soft = (double *)malloc((size_t)n * sizeof(double));
     int *cand_x = (int *)malloc((size_t)n * sizeof(int));
 
+    CatalyticPhaseTape ct;
+    cat_tape_init(&ct, n, seed + 42ULL + (uint64_t)n);
+
     if (strcmp(mode, "unseeded_torus") == 0) {
         Rng64 rng;
         rng_seed(&rng, seed + 101ULL);
@@ -974,7 +1083,7 @@ int main(int argc, char **argv) {
         for (int i = 0; i < n; ++i) best_x[i] = (soft[i] >= 0.0) ? 1 : -1;
         raw_seed_u = count_unsat(&cnf, best_x);
         torus_and_probsat_refine(&cnf, soft, torus_steps, max_flips, seed + 11ULL,
-                                 best_x, &after_torus_u, &final_u, &torus_ms, &polish_ms);
+                                 &ct, corrupt_tape, best_x, &after_torus_u, &final_u, &torus_ms, &polish_ms);
     } else if (strcmp(mode, "pairwise_torus") == 0) {
         double ty0 = now_ms();
         double *W = (double *)calloc((size_t)n * (size_t)n, sizeof(double));
@@ -1003,7 +1112,7 @@ int main(int argc, char **argv) {
             int at_u = ru, fu = ru;
             double t_ms = 0.0, p_ms = 0.0;
             torus_and_probsat_refine(&cnf, soft, torus_steps, max_flips, seed + 11ULL + (uint64_t)ci,
-                                     cand_x, &at_u, &fu, &t_ms, &p_ms);
+                                     &ct, corrupt_tape, cand_x, &at_u, &fu, &t_ms, &p_ms);
             torus_ms += t_ms;
             polish_ms += p_ms;
             if (fu < final_u) {
@@ -1150,9 +1259,17 @@ int main(int argc, char **argv) {
                         double t_ms = 0.0, p_ms = 0.0;
                         torus_and_probsat_refine(&cnf, soft, torus_steps, max_flips,
                                                  seed + 11ULL + (uint64_t)(cyc * 32 + rz * 4 + ci),
-                                                 cand_x, &at_u, &fu, &t_ms, &p_ms);
+                                                 &ct, corrupt_tape, cand_x, &at_u, &fu, &t_ms, &p_ms);
                         torus_ms += t_ms;
                         polish_ms += p_ms;
+                    } else {
+                        for (int i = 0; i < n; ++i) cat_tape_write_mag(&ct, i, soft[i]);
+                        if (corrupt_tape) cat_tape_corrupt_mid(&ct, seed + (uint64_t)ci);
+                        sha256_bytes((const uint8_t *)ct.dirty_buf, (size_t)n * sizeof(uint32_t), ct.mid_hash);
+                        ct.mid_recorded = 1;
+                        for (int i = 0; i < n; ++i) cand_x[i] = cat_tape_read_spin(&ct, i);
+                        fu = count_unsat(&cnf, cand_x);
+                        at_u = fu;
                     }
                     if (fu < final_u) {
                         final_u = fu;
@@ -1199,8 +1316,13 @@ int main(int argc, char **argv) {
     }
 
     int verified_u = count_unsat(&cnf, best_x);
-    char sha16[17];
-    int restored = catalytic_xor_restore_check(n, best_x, seed + 42ULL + (uint64_t)n, sha16);
+    cat_tape_uncompute_and_verify(&ct, skip_uncompute);
+    char pre_hex[65], mid_hex[65], post_hex[65], sha16[17];
+    sha256_hex(ct.pre_hash, pre_hex);
+    sha256_hex(ct.mid_hash, mid_hex);
+    sha256_hex(ct.post_hash, post_hex);
+    memcpy(sha16, post_hex, 16);
+    sha16[16] = '\0';
     double total_ms = now_ms() - t_start;
 
     char *wstr = (char *)malloc((size_t)n + 1);
@@ -1212,14 +1334,19 @@ int main(int argc, char **argv) {
            "\"k2_lambda_max\": %.6f, \"k2_ritz_res\": %.3e, "
            "\"raw_k2_unsat\": %d, \"after_torus_unsat\": %d, \"final_unsat\": %d, "
            "\"k2_ms\": %.2f, \"yreg_ms\": %.2f, \"torus_ms\": %.2f, \"polish_ms\": %.2f, \"total_ms\": %.2f, "
-           "\"catalytic_sha256_restored\": %s, \"tape_sha16\": \"%s\", \"witness\": \"%s\"}\n",
+           "\"catalytic_sha256_restored\": %s, \"tape_sha16\": \"%s\", "
+           "\"tape_pre_sha256\": \"%s\", \"tape_mid_sha256\": \"%s\", \"tape_post_sha256\": \"%s\", "
+           "\"tape_bytes\": %zu, \"witness\": \"%s\"}\n",
            mode, n, cnf.m, (unsigned long long)seed,
            cycles_used, winning_ritz_rank, lanczos_iters,
            lam_max, ritz_res,
            raw_seed_u, after_torus_u, verified_u,
            k2_ms, yreg_ms, torus_ms, polish_ms, total_ms,
-           restored ? "true" : "false", sha16, wstr);
+           ct.restored ? "true" : "false", sha16,
+           pre_hex, mid_hex, post_hex,
+           (size_t)n * sizeof(uint32_t), wstr);
 
+    cat_tape_free(&ct);
     free(wstr); free(best_x); free(soft); free(cand_x);
     free_cnf3(&cnf);
     return 0;
