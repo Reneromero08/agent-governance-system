@@ -1,0 +1,1257 @@
+{
+  "training_summary": {
+    "k=1": {
+      "count": 0,
+      "used_dependent_count": 0,
+      "motifs": []
+    },
+    "k=2": {
+      "count": 3,
+      "used_dependent_count": 0,
+      "motifs": [
+        {
+          "k": 2,
+          "n_worlds": 5,
+          "active_bits": 4,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 1,
+          "train_hits": 1
+        },
+        {
+          "k": 2,
+          "n_worlds": 6,
+          "active_bits": 4,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 2,
+          "train_hits": 1
+        },
+        {
+          "k": 2,
+          "n_worlds": 5,
+          "active_bits": 4,
+          "world_types": [
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 3,
+          "train_hits": 1
+        }
+      ]
+    },
+    "k=3": {
+      "count": 4,
+      "used_dependent_count": 0,
+      "motifs": [
+        {
+          "k": 3,
+          "n_worlds": 5,
+          "active_bits": 4,
+          "world_types": [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 1,
+          "train_hits": 1
+        },
+        {
+          "k": 3,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 2,
+          "train_hits": 1
+        },
+        {
+          "k": 3,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 3,
+          "train_hits": 1
+        },
+        {
+          "k": 3,
+          "n_worlds": 7,
+          "active_bits": 5,
+          "world_types": [
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              1,
+              1
+            ],
+            [
+              4,
+              1,
+              1,
+              1
+            ],
+            [
+              4,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 4,
+          "train_hits": 1
+        }
+      ]
+    },
+    "k=4": {
+      "count": 7,
+      "used_dependent_count": 0,
+      "motifs": [
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 1,
+          "train_hits": 6
+        },
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 2,
+          "train_hits": 2
+        },
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 3,
+          "train_hits": 1
+        },
+        {
+          "k": 4,
+          "n_worlds": 5,
+          "active_bits": 4,
+          "world_types": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 4,
+          "train_hits": 1
+        },
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 5,
+          "train_hits": 4
+        },
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 6,
+          "train_hits": 2
+        },
+        {
+          "k": 4,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              2,
+              1
+            ]
+          ],
+          "restricted_patterns": [],
+          "used_dependent": false,
+          "motif_id": 7,
+          "train_hits": 2
+        }
+      ]
+    },
+    "k=5": {
+      "count": 4,
+      "used_dependent_count": 4,
+      "motifs": [
+        {
+          "k": 5,
+          "n_worlds": 7,
+          "active_bits": 6,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [
+            {
+              "pattern": 120,
+              "max_allowed": 0,
+              "m_bit_count": 1
+            }
+          ],
+          "used_dependent": true,
+          "motif_id": 1,
+          "train_hits": 2
+        },
+        {
+          "k": 5,
+          "n_worlds": 6,
+          "active_bits": 5,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [
+            {
+              "pattern": 56,
+              "max_allowed": 0,
+              "m_bit_count": 1
+            }
+          ],
+          "used_dependent": true,
+          "motif_id": 2,
+          "train_hits": 1
+        },
+        {
+          "k": 5,
+          "n_worlds": 5,
+          "active_bits": 4,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [
+            {
+              "pattern": 24,
+              "max_allowed": 0,
+              "m_bit_count": 1
+            }
+          ],
+          "used_dependent": true,
+          "motif_id": 3,
+          "train_hits": 1
+        },
+        {
+          "k": 5,
+          "n_worlds": 4,
+          "active_bits": 3,
+          "world_types": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restricted_patterns": [
+            {
+              "pattern": 8,
+              "max_allowed": 0,
+              "m_bit_count": 1
+            }
+          ],
+          "used_dependent": true,
+          "motif_id": 4,
+          "train_hits": 1
+        }
+      ]
+    }
+  },
+  "benchmark1_discover33": {
+    "trained_only_on_id": 13,
+    "referee_flagged_ids": [
+      13,
+      43
+    ],
+    "unseen_id43_caught_cold": true,
+    "referee_unsound_on_46_solvable": 0,
+    "player_guaranteed_wins": "46/46",
+    "player_avg_cands_per_decision": 4.6
+  },
+  "benchmark2_score27_480_ablation": {
+    "online_greedy_WITH_traps": {
+      "guaranteed": 188,
+      "correct": 316,
+      "extra_measurements": 1543,
+      "wrong": 0,
+      "r27_baseline_guaranteed": 204,
+      "vs_r27": {
+        "both": 185,
+        "player_only": 3,
+        "r27_only": 19,
+        "union": 207
+      },
+      "total_decisions": 2074,
+      "total_cands_eval": 161306,
+      "total_trap_vetoes": 20,
+      "total_trap_repairs_succeeded": 0,
+      "n12_avg_cands": 87.8,
+      "n12_speedup_vs_brute": 46.62,
+      "elapsed_s": 34.506,
+      "per_n": [
+        {
+          "n": 8,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 40,
+          "player_corr": 66,
+          "player_extra": 312,
+          "cands_eval": 21532,
+          "decisions": 490,
+          "trap_vetoes": 6,
+          "trap_repairs_ok": 0,
+          "brute_masks": 254,
+          "avg_cands_per_decision": 43.9,
+          "speedup_vs_brute_2n": 5.78
+        },
+        {
+          "n": 9,
+          "total": 96,
+          "r27_guar": 40,
+          "player_guar": 39,
+          "player_corr": 61,
+          "player_extra": 309,
+          "cands_eval": 28385,
+          "decisions": 371,
+          "trap_vetoes": 2,
+          "trap_repairs_ok": 0,
+          "brute_masks": 510,
+          "avg_cands_per_decision": 76.5,
+          "speedup_vs_brute_2n": 6.67
+        },
+        {
+          "n": 10,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 37,
+          "player_corr": 62,
+          "player_extra": 301,
+          "cands_eval": 35427,
+          "decisions": 353,
+          "trap_vetoes": 8,
+          "trap_repairs_ok": 0,
+          "brute_masks": 1022,
+          "avg_cands_per_decision": 100.4,
+          "speedup_vs_brute_2n": 10.18
+        },
+        {
+          "n": 11,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 32,
+          "player_corr": 62,
+          "player_extra": 307,
+          "cands_eval": 36706,
+          "decisions": 413,
+          "trap_vetoes": 3,
+          "trap_repairs_ok": 0,
+          "brute_masks": 2046,
+          "avg_cands_per_decision": 88.9,
+          "speedup_vs_brute_2n": 23.02
+        },
+        {
+          "n": 12,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 40,
+          "player_corr": 65,
+          "player_extra": 314,
+          "cands_eval": 39256,
+          "decisions": 447,
+          "trap_vetoes": 1,
+          "trap_repairs_ok": 0,
+          "brute_masks": 4094,
+          "avg_cands_per_decision": 87.8,
+          "speedup_vs_brute_2n": 46.62
+        }
+      ]
+    },
+    "online_greedy_WITHOUT_traps": {
+      "guaranteed": 188,
+      "correct": 316,
+      "extra_measurements": 1543,
+      "wrong": 0,
+      "r27_baseline_guaranteed": 204,
+      "vs_r27": {
+        "both": 185,
+        "player_only": 3,
+        "r27_only": 19,
+        "union": 207
+      },
+      "total_decisions": 2151,
+      "total_cands_eval": 164841,
+      "total_trap_vetoes": 0,
+      "total_trap_repairs_succeeded": 0,
+      "n12_avg_cands": 86.6,
+      "n12_speedup_vs_brute": 47.26,
+      "elapsed_s": 34.379,
+      "per_n": [
+        {
+          "n": 8,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 40,
+          "player_corr": 66,
+          "player_extra": 312,
+          "cands_eval": 22172,
+          "decisions": 502,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 254,
+          "avg_cands_per_decision": 44.2,
+          "speedup_vs_brute_2n": 5.75
+        },
+        {
+          "n": 9,
+          "total": 96,
+          "r27_guar": 40,
+          "player_guar": 39,
+          "player_corr": 61,
+          "player_extra": 309,
+          "cands_eval": 29153,
+          "decisions": 389,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 510,
+          "avg_cands_per_decision": 74.9,
+          "speedup_vs_brute_2n": 6.81
+        },
+        {
+          "n": 10,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 37,
+          "player_corr": 62,
+          "player_extra": 301,
+          "cands_eval": 36165,
+          "decisions": 373,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 1022,
+          "avg_cands_per_decision": 97.0,
+          "speedup_vs_brute_2n": 10.54
+        },
+        {
+          "n": 11,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 32,
+          "player_corr": 62,
+          "player_extra": 307,
+          "cands_eval": 37590,
+          "decisions": 428,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 2046,
+          "avg_cands_per_decision": 87.8,
+          "speedup_vs_brute_2n": 23.3
+        },
+        {
+          "n": 12,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 40,
+          "player_corr": 65,
+          "player_extra": 314,
+          "cands_eval": 39761,
+          "decisions": 459,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 4094,
+          "avg_cands_per_decision": 86.6,
+          "speedup_vs_brute_2n": 47.26
+        }
+      ]
+    },
+    "dual_proof_beam_WITH_traps": {
+      "guaranteed": 208,
+      "correct": 317,
+      "extra_measurements": 1534,
+      "wrong": 0,
+      "r27_baseline_guaranteed": 204,
+      "vs_r27": {
+        "both": 202,
+        "player_only": 6,
+        "r27_only": 2,
+        "union": 210
+      },
+      "total_decisions": 2370,
+      "total_cands_eval": 163874,
+      "total_trap_vetoes": 32,
+      "total_trap_repairs_succeeded": 1,
+      "n12_avg_cands": 73.4,
+      "n12_speedup_vs_brute": 55.78,
+      "elapsed_s": 34.777,
+      "per_n": [
+        {
+          "n": 8,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 48,
+          "player_corr": 67,
+          "player_extra": 307,
+          "cands_eval": 21494,
+          "decisions": 519,
+          "trap_vetoes": 11,
+          "trap_repairs_ok": 1,
+          "brute_masks": 254,
+          "avg_cands_per_decision": 41.4,
+          "speedup_vs_brute_2n": 6.13
+        },
+        {
+          "n": 9,
+          "total": 96,
+          "r27_guar": 40,
+          "player_guar": 41,
+          "player_corr": 61,
+          "player_extra": 308,
+          "cands_eval": 28447,
+          "decisions": 395,
+          "trap_vetoes": 3,
+          "trap_repairs_ok": 0,
+          "brute_masks": 510,
+          "avg_cands_per_decision": 72.0,
+          "speedup_vs_brute_2n": 7.08
+        },
+        {
+          "n": 10,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 39,
+          "player_corr": 62,
+          "player_extra": 300,
+          "cands_eval": 35216,
+          "decisions": 366,
+          "trap_vetoes": 8,
+          "trap_repairs_ok": 0,
+          "brute_masks": 1022,
+          "avg_cands_per_decision": 96.2,
+          "speedup_vs_brute_2n": 10.62
+        },
+        {
+          "n": 11,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 37,
+          "player_corr": 62,
+          "player_extra": 307,
+          "cands_eval": 37687,
+          "decisions": 531,
+          "trap_vetoes": 4,
+          "trap_repairs_ok": 0,
+          "brute_masks": 2046,
+          "avg_cands_per_decision": 71.0,
+          "speedup_vs_brute_2n": 28.83
+        },
+        {
+          "n": 12,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 43,
+          "player_corr": 65,
+          "player_extra": 312,
+          "cands_eval": 41030,
+          "decisions": 559,
+          "trap_vetoes": 6,
+          "trap_repairs_ok": 0,
+          "brute_masks": 4094,
+          "avg_cands_per_decision": 73.4,
+          "speedup_vs_brute_2n": 55.78
+        }
+      ]
+    },
+    "dual_proof_beam_WITHOUT_traps": {
+      "guaranteed": 208,
+      "correct": 317,
+      "extra_measurements": 1534,
+      "wrong": 0,
+      "r27_baseline_guaranteed": 204,
+      "vs_r27": {
+        "both": 202,
+        "player_only": 6,
+        "r27_only": 2,
+        "union": 210
+      },
+      "total_decisions": 2468,
+      "total_cands_eval": 167753,
+      "total_trap_vetoes": 0,
+      "total_trap_repairs_succeeded": 0,
+      "n12_avg_cands": 72.7,
+      "n12_speedup_vs_brute": 56.28,
+      "elapsed_s": 34.533,
+      "per_n": [
+        {
+          "n": 8,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 48,
+          "player_corr": 67,
+          "player_extra": 307,
+          "cands_eval": 22246,
+          "decisions": 547,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 254,
+          "avg_cands_per_decision": 40.7,
+          "speedup_vs_brute_2n": 6.25
+        },
+        {
+          "n": 9,
+          "total": 96,
+          "r27_guar": 40,
+          "player_guar": 41,
+          "player_corr": 61,
+          "player_extra": 308,
+          "cands_eval": 29215,
+          "decisions": 413,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 510,
+          "avg_cands_per_decision": 70.7,
+          "speedup_vs_brute_2n": 7.21
+        },
+        {
+          "n": 10,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 39,
+          "player_corr": 62,
+          "player_extra": 300,
+          "cands_eval": 36150,
+          "decisions": 389,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 1022,
+          "avg_cands_per_decision": 92.9,
+          "speedup_vs_brute_2n": 11.0
+        },
+        {
+          "n": 11,
+          "total": 96,
+          "r27_guar": 38,
+          "player_guar": 37,
+          "player_corr": 62,
+          "player_extra": 307,
+          "cands_eval": 38602,
+          "decisions": 548,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 2046,
+          "avg_cands_per_decision": 70.4,
+          "speedup_vs_brute_2n": 29.05
+        },
+        {
+          "n": 12,
+          "total": 96,
+          "r27_guar": 44,
+          "player_guar": 43,
+          "player_corr": 65,
+          "player_extra": 312,
+          "cands_eval": 41540,
+          "decisions": 571,
+          "trap_vetoes": 0,
+          "trap_repairs_ok": 0,
+          "brute_masks": 4094,
+          "avg_cands_per_decision": 72.7,
+          "speedup_vs_brute_2n": 56.28
+        }
+      ]
+    }
+  },
+  "benchmark3_weak_policy_seeds": {
+    "recovered": "2/2",
+    "cases": [
+      {
+        "panel": "star_fresh.holo",
+        "seed": 107158084,
+        "n": 8,
+        "n_live_worlds": 21,
+        "solved_guaranteed_k4": true,
+        "cands_eval": 147,
+        "decisions": 18,
+        "trap_vetoes": 5,
+        "trap_repairs_ok": 0
+      },
+      {
+        "panel": "raw31.holo",
+        "seed": 101428094,
+        "n": 8,
+        "n_live_worlds": 14,
+        "solved_guaranteed_k4": true,
+        "cands_eval": 46,
+        "decisions": 8,
+        "trap_vetoes": 0,
+        "trap_repairs_ok": 0
+      }
+    ]
+  },
+  "benchmark4_giant_boards_n32_64_128": {
+    "per_n": [
+      {
+        "n": 32,
+        "brute_space_log2": 32,
+        "feasible_games": 10,
+        "games_guaranteed": "10/10",
+        "adversarial_2flip_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 18.6,
+        "max_depth": 6,
+        "trap_vetoes": 0,
+        "trap_repairs_ok": 0,
+        "ms_per_game": 9.1,
+        "referee_giant_traps_caught": "5/5",
+        "referee_ms_per_board": 0.066
+      },
+      {
+        "n": 64,
+        "brute_space_log2": 64,
+        "feasible_games": 10,
+        "games_guaranteed": "10/10",
+        "adversarial_2flip_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 16.7,
+        "max_depth": 6,
+        "trap_vetoes": 0,
+        "trap_repairs_ok": 0,
+        "ms_per_game": 9.9,
+        "referee_giant_traps_caught": "5/5",
+        "referee_ms_per_board": 0.066
+      },
+      {
+        "n": 128,
+        "brute_space_log2": 128,
+        "feasible_games": 10,
+        "games_guaranteed": "9/10",
+        "adversarial_2flip_replays_exact": "90/90",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 16.9,
+        "max_depth": 6,
+        "trap_vetoes": 0,
+        "trap_repairs_ok": 0,
+        "ms_per_game": 11.79,
+        "referee_giant_traps_caught": "5/5",
+        "referee_ms_per_board": 0.069
+      }
+    ]
+  },
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "88353ba7952ac0be",
+  "elapsed_s": 154.884
+}
