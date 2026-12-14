@@ -26,6 +26,7 @@ Usage
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -63,6 +64,40 @@ def staged_lab_files() -> list[Path]:
         if rel.startswith("THOUGHT/LAB/CAT_CAS/"):
             paths.append(ROOT / rel)
     return paths
+
+
+def staged_touches_formalgen() -> bool:
+    """Return True if any staged path touches FormalGen or its pinned dependencies."""
+    proc = subprocess.run(
+        ["git", "-C", str(ROOT), "diff", "--cached", "--name-only", "--no-renames", "-z"],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return True  # fail closed
+    staged = [os.fsdecode(p).replace("\\", "/") for p in proc.stdout.split(b"\0") if p]
+    if not staged:
+        return False
+    exact = {
+        "THOUGHT/LAB/_lib/receipt.py",
+        "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py",
+    }
+    pins_file = LAB.parent / "FORMALGEN" / "formalgen" / "compass_pins.json"
+    if pins_file.is_file():
+        pins = json.loads(pins_file.read_text(encoding="utf-8"))
+        base = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
+        for rel_lean, group in pins.items():
+            lean_rel = rel_lean.replace("\\", "/")
+            exact.add(base + lean_rel)
+            parent = Path(lean_rel).parent.as_posix()
+            for pin in group.get("models", {}).values():
+                ev = pin.get("evidence")
+                if ev:
+                    exact.add(f"{base}{parent}/{ev}" if parent != "." else base + ev)
+    return any(
+        p.startswith("THOUGHT/LAB/FORMALGEN/") or p in exact
+        for p in staged
+    )
 
 
 def frontier_check() -> bool:
@@ -157,10 +192,27 @@ def main() -> int:
         ok &= run("lab_map", map_cmd)
     formalgen_cli = LAB.parent / "FORMALGEN" / "cli.py"
     if formalgen_cli.is_file():
-        fg_cmd = [sys.executable, str(formalgen_cli), "check"]
+        fg_cmd = [sys.executable, str(formalgen_cli), "check", "--require-equations"]
         if changed:
             fg_cmd.append("--changed")
         ok &= run("formalgen", fg_cmd)
+        fast_gate = LAB.parent / "FORMALGEN" / "tests" / "test_formalgen_fast_gate.py"
+        if fast_gate.is_file() and (not changed or staged_touches_formalgen()):
+            ok &= run(
+                "formalgen_fast_gate",
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "pytest",
+                    "-p",
+                    "no:cacheprovider",
+                    str(fast_gate),
+                    "-q",
+                    "--no-header",
+                ],
+                cwd=ROOT,
+            )
     if changed:
         ok &= run("root_check", [sys.executable, "-B", "-m", "_refactor.root_check", "--staged"],
                   cwd=LAB.parent)

@@ -47,6 +47,7 @@ from .pipeline import (
 )
 from .schema import (
     PROVENANCE_TAGS,
+    VERIFICATION_TIERS,
     CommutativityClaim,
     DimensionVec,
     FieldSpec,
@@ -56,6 +57,7 @@ from .schema import (
     NonlinearConstraint,
     ObjectSpec,
     canonical_json_bytes,
+    effective_verification_tier,
     sha256_record,
 )
 from .typing_and_feasibility import (
@@ -71,6 +73,7 @@ from .typing_and_feasibility import (
 
 __all__ = [
     "PROVENANCE_TAGS",
+    "VERIFICATION_TIERS",
     "CertifiedChainProof",
     "CommutativityClaim",
     "ComposedPath",
@@ -102,6 +105,7 @@ __all__ = [
     "check_joint_feasibility",
     "compose_path",
     "diagonal_morphism",
+    "effective_verification_tier",
     "extract_locked_skeleton",
     "fault_check_mutation",
     "field_signature",

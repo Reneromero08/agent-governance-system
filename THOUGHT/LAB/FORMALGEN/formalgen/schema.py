@@ -16,9 +16,11 @@ import json
 import math
 from dataclasses import asdict, dataclass, field
 from fractions import Fraction
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 PROVENANCE_TAGS = ("source", "derived", "standard", "assumed")
+VERIFICATION_TIERS = ("verified", "draft")
 
 VALID_MATH_TYPES = (
     "scalar",
@@ -265,6 +267,14 @@ class MechanismRecord:
     predeclared_test_criteria: Tuple[str, ...] = ()
     parent_mechanisms: Tuple[str, ...] = ()
     mutation_operator: Optional[str] = None
+    verification_tier: str = "verified"
+
+    def __post_init__(self) -> None:
+        if self.verification_tier not in VERIFICATION_TIERS:
+            raise ValueError(
+                f"Invalid verification_tier {self.verification_tier!r} on {self.mechanism_id!r}; "
+                f"expected one of {VERIFICATION_TIERS}"
+            )
 
     def object_map(self) -> Dict[str, ObjectSpec]:
         return {o.object_id: o for o in self.objects}
@@ -273,7 +283,7 @@ class MechanismRecord:
         return {m.morphism_id: m for m in self.morphisms}
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        payload = {
             "mechanism_id": self.mechanism_id,
             "title": self.title,
             "door": self.door,
@@ -287,9 +297,30 @@ class MechanismRecord:
             "parent_mechanisms": list(self.parent_mechanisms),
             "mutation_operator": self.mutation_operator,
         }
+        if self.verification_tier != "verified":
+            payload["verification_tier"] = self.verification_tier
+        return payload
 
     def sha256(self) -> str:
         return sha256_record(self.to_dict())
+
+
+_DRAFT_PINS_PATH = Path(__file__).with_name("draft_pins.json")
+_DRAFT_PINS: Dict[str, Dict[str, str]] = (
+    json.loads(_DRAFT_PINS_PATH.read_text(encoding="utf-8"))
+    if _DRAFT_PINS_PATH.is_file()
+    else {}
+)
+
+
+def effective_verification_tier(mech: MechanismRecord) -> str:
+    """Return 'draft' for explicit drafts or hash-pinned legacy empirical summaries, else 'verified'."""
+    if mech.verification_tier == "draft":
+        return "draft"
+    pin = _DRAFT_PINS.get(mech.mechanism_id)
+    if pin is not None and pin.get("record_sha256") == mech.sha256():
+        return "draft"
+    return "verified"
 
 
 def canonical_json_bytes(obj: Any) -> bytes:

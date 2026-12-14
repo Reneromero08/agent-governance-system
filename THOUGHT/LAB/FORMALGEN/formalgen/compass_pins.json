@@ -499,6 +499,51 @@
       }
     }
   },
+  "self_expanding_compass/learning_the_hidden_sources/Inference.lean": {
+    "lean_sha256": "897b6c75b49cd3bb88842977f265c5a509ab7f951a76227370a4972112cd15e9",
+    "models": {
+      "choose_continuation": {
+        "evidence": "evidence_continuation.json",
+        "evidence_sha256": "83484c48b5eb11c561c02062406d1528e73adbb136435ef9c440340f971e988b",
+        "record_sha256": "dfe9ff95ad1b0e06011ad0051e3c1c7fa585e09117b252504ec421ee06084fb0"
+      },
+      "condition_source": {
+        "evidence": "evidence_source.json",
+        "evidence_sha256": "aac2b489e1e98a02d365d079bb28e44efb992ec513fe9cd69e7916f7c3f6727b",
+        "record_sha256": "c80fef19257471dc71e2ab44c2d5ae54bd2a7037f6c6be243ac3a9f985312a5a"
+      }
+    }
+  },
+  "self_expanding_compass/reusing_a_full_index/Batches.lean": {
+    "lean_sha256": "39b3e9c77c95211adf1624019ec6f682de076563aff3fb758eb665f1e5b56b78",
+    "models": {
+      "certify_batches": {
+        "evidence": "evidence_minimum.json",
+        "evidence_sha256": "ebcd376ca0b5302b2985ed9adb886107d11da997748aa25793c1fea1ddc70205",
+        "record_sha256": "85b36d02b588a4f0acadc5ec038d7cab1f85f27e7c782ee989fb603e463540fa"
+      },
+      "index_batches": {
+        "evidence": "evidence_batches.json",
+        "evidence_sha256": "42ca20b19a707c2557ccc384f0b097d6bfe881117a819fa2da6f90b96bb30dd3",
+        "record_sha256": "c8555479ee866732a1800a8ac2c5eec50cbc1eec718385c883167ae1d1c6a1f0"
+      }
+    }
+  },
+  "self_expanding_compass/revising_the_learning_schedule/Revision.lean": {
+    "lean_sha256": "3838f4afcd8bbef694bd849b22049c64a6c3c8e7c3d0ee8ca889c63684667893",
+    "models": {
+      "expire_evidence": {
+        "evidence": "evidence_expiry.json",
+        "evidence_sha256": "25e369bf51f832e5a133df9245d99e2cee3ad1d6dadcabe3d1f5ce9a366b3d1a",
+        "record_sha256": "79e88d617dac5d25c5e63fe046cc457b6984790ca5aca5b9f9e17a7ddc62e4f9"
+      },
+      "shadow_score": {
+        "evidence": "evidence_difference.json",
+        "evidence_sha256": "5db52a25a5ac3afac0bd6526d3598be75058a364b21bcb79763e271100b400c5",
+        "record_sha256": "2803409f23c5acf53663ee433ba655ea8f2e13957724a7d92c79c4198ef468a1"
+      }
+    }
+  },
   "strategy_audit/Strategy.lean": {
     "lean_sha256": "517ef7d65a0045378ad30da02e16221ca9d51c9465428f5257cffecae4f1b0ed",
     "models": {

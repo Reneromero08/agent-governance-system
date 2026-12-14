@@ -1,0 +1,30 @@
+{
+  "cat_cas_cw01_nonlinear_s5_palindrome_relay": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a"
+  },
+  "cat_cas_cw02_dihedral_commutator_audit": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7"
+  },
+  "cat_cas_cw03_wall2_quotient_killcheck": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0"
+  },
+  "cat_cas_cw04_adaptive_catalytic_separations": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81"
+  },
+  "cat_cas_cw05_1bit_ctime_element_distinctness": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89"
+  },
+  "cat_cas_cw06_universal_t3_f2_sharpness": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf"
+  },
+  "cat_cas_cw07_crt_vs_adversary_ctime_ed": {
+    "reason": "empirical Python audit summary sealed before verification_tier; no closed-form Lean equation",
+    "record_sha256": "72abe023b2b60211376df58a46c322defa4f7f82f0971fce69b959023ea77532"
+  }
+}

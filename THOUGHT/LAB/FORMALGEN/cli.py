@@ -57,6 +57,7 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
     build_lab_mechanism_corpus,
     get_mechanism_by_id,
 )
+from formalgen.compass import use_index_reader  # noqa: E402
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
 from formalgen.diagnostics import audit_evidence_file, audit_evidence_paths, audit_theory_directory  # noqa: E402
 from formalgen.equations import record_obligations  # noqa: E402
@@ -71,7 +72,11 @@ from formalgen.loader import (  # noqa: E402
     mechanism_from_text,
 )
 from formalgen.pipeline import FormalGenPipeline  # noqa: E402
-from formalgen.schema import MechanismRecord, sha256_record  # noqa: E402
+from formalgen.schema import (  # noqa: E402
+    MechanismRecord,
+    effective_verification_tier,
+    sha256_record,
+)
 from formalgen.typing_and_feasibility import canonical_wire_vocabulary  # noqa: E402
 
 SAVANT_CUSTODY_CHAIN: Tuple[str, ...] = (
@@ -161,10 +166,13 @@ def is_science_path(rel_path: str) -> bool:
 
 
 def _index_snapshot(root: Path):
-    """Read the indexed blobs, including unchanged mechanisms backing staged evidence."""
+    """Read the indexed blobs, including unchanged mechanisms and pinned Compass proofs."""
+    pathspecs = [":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"]
+    compass_base = root / "THOUGHT" / "LAB" / "CAT_CAS" / "active" / "birth_of_a_compass"
+    if compass_base.is_dir():
+        pathspecs.append(":(glob)THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/**/*.lean")
     proc = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "--stage", "-z", "--",
-         ":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"],
+        ["git", "-C", str(root), "ls-files", "--stage", "-z", "--", *pathspecs],
         capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
     )
     blobs = {}
@@ -259,6 +267,7 @@ def _register(
         "mechanism_id": mech.mechanism_id,
         "registered": True,
         "accepted": bool(record.accepted),
+        "verification_tier": effective_verification_tier(mech),
         "record_sha256": record.record_sha256,
         "source_review_passed": bool(record.source_review.passed),
         "source_review_issues": list(record.source_review.issues),
@@ -642,13 +651,23 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     read = lambda path: path.read_text(encoding="utf-8")
     candidates = [rel for rel in staged if Path(rel).match("evidence_*.json")]
     records = [rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
-    if (candidates or records) and (root / ".git").exists():
+    pinned_staged = [rel for rel in staged if rel.replace("\\", "/") in _pinned_compass_paths()]
+    if (candidates or records or pinned_staged) and (root / ".git").exists():
         files, read = _index_snapshot(root)
     staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
-    # A staged record change can invalidate an unchanged seal in the same index.
+    # A staged record or pinned Compass Lean change can invalidate unchanged seals/models in the index.
     affected = {rel for rel in staged_evidence if files is None or root / rel in files}
     if files is not None:
         changed_dirs = {(root / rel).parent for rel in records}
+        for rel in pinned_staged:
+            if rel.endswith(".lean"):
+                pdir = (root / rel).parent
+                changed_dirs.add(pdir)
+                for path in files:
+                    if path.parent == pdir and path.name.endswith(MECHANISM_SUFFIX):
+                        rel_mech = path.relative_to(root).as_posix()
+                        if rel_mech not in records:
+                            records.append(rel_mech)
         # EH-10 commits to all previous stage seals, including the Grok screen.
         for rel in staged_evidence:
             ledger = (root / rel).with_name("evidence_eh10.json")
@@ -678,8 +697,10 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     failures: List[str] = []
 
+    index_bytes_reader = (lambda p: read(p).encode("utf-8")) if files is not None else None
     remaining = [rel for rel in records if files is None or root / rel in files]
-    staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
+    with use_index_reader(index_bytes_reader):
+        staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
     payload["staged_mechanisms"] = staged_rows
     failures.extend(_failure_rows(staged_rows))
 
@@ -840,12 +861,19 @@ def run_check(
     rows = [*payload.get("corpus", {}).get("mechanisms", []), *payload.get("discovered", []),
             *payload.get("staged_mechanisms", []), *payload.get("checked_files", [])]
     records = [row for row in rows if not row.get("deduplicated")]
-    gaps = [r for r in records if not (r.get("accepted") and r.get("lean_kernel_verified")
+    drafts = [r for r in records if r.get("verification_tier") == "draft"]
+    verified_records = [r for r in records if r.get("verification_tier") != "draft"]
+    gaps = [r for r in verified_records if not (r.get("accepted") and r.get("lean_kernel_verified")
             and r.get("point_status") == "lean_kernel_verified" and r.get("scope") == "equation_witness")]
-    payload["record_equations"] = {
-        "required": require_equations, "checked": len(records), "verified": len(records) - len(gaps),
+    eq_report: Dict[str, Any] = {
+        "required": require_equations,
+        "checked": len(verified_records),
+        "verified": len(verified_records) - len(gaps),
         "gaps": [r.get("mechanism_id") or r.get("path") for r in gaps],
     }
+    if drafts:
+        eq_report["drafts"] = [r.get("mechanism_id") or r.get("path") for r in drafts]
+    payload["record_equations"] = eq_report
     if require_equations:
         if not records:
             payload["failures"].append("No records available for equation verification")
@@ -1066,7 +1094,8 @@ def _print_check(payload: Dict[str, Any]) -> None:
             )
     if "record_equations" in payload:
         equations = payload["record_equations"]
-        print(f"[formalgen] record equations={equations['verified']}/{equations['checked']}")
+        draft_note = f" drafts={len(equations['drafts'])}" if equations.get("drafts") else ""
+        print(f"[formalgen] record equations={equations['verified']}/{equations['checked']}{draft_note}")
     if "evidence_custody" in payload:
         ev = payload["evidence_custody"]
         print(f"[formalgen] seals={ev['verified_seals']}/{ev['files_scanned']} "

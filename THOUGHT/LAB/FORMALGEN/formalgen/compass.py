@@ -10,10 +10,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import permutations, product
 from pathlib import Path
+from typing import Callable, Optional
 
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import rational
@@ -22,6 +25,70 @@ _ROOT = Path(__file__).resolve().parents[2] / "CAT_CAS/active/birth_of_a_compass
 _PINS = json.loads(Path(__file__).with_name("compass_pins.json").read_text(encoding="utf-8"))
 _INDEX = {mid: (source, group["lean_sha256"], pin)
           for source, group in _PINS.items() for mid, pin in group["models"].items()}
+_INDEX_READ_BYTES: ContextVar[Optional[Callable[[Path], bytes]]] = ContextVar(
+    "formalgen_compass_index_read_bytes", default=None
+)
+_NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)")
+_SEC_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\b")
+_END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$")
+_PRINT_RE = re.compile(r"^#print axioms (\S+)")
+
+
+@contextmanager
+def use_index_reader(reader: Optional[Callable[[Path], bytes]]):
+    """Read pinned Compass artifacts from a Git index snapshot during --changed checks."""
+    token = _INDEX_READ_BYTES.set(reader)
+    try:
+        yield
+    finally:
+        _INDEX_READ_BYTES.reset(token)
+
+
+def _printed_axioms_qualified(lean: str) -> list[str]:
+    """Resolve #print axioms names against open Lean namespaces."""
+    scopes: list[tuple[str, list[str]]] = []
+    found: list[str] = []
+    for line in lean.splitlines():
+        m_ns = _NS_RE.match(line)
+        if m_ns:
+            scopes.append(("namespace", m_ns.group(1).split(".")))
+            continue
+        m_sec = _SEC_RE.match(line)
+        if m_sec:
+            name = m_sec.group(1)
+            scopes.append(("section", name.split(".") if name else []))
+            continue
+        m_end = _END_RE.match(line)
+        if m_end:
+            target = m_end.group(1).split(".") if m_end.group(1) else None
+            if target is None:
+                if scopes:
+                    scopes.pop()
+            else:
+                rem = list(target)
+                while rem and scopes:
+                    kind, parts = scopes[-1]
+                    if not parts:
+                        scopes.pop()
+                        continue
+                    if len(rem) >= len(parts) and rem[-len(parts):] == parts:
+                        rem = rem[:-len(parts)]
+                        scopes.pop()
+                    elif parts[-len(rem):] == rem:
+                        scopes[-1] = (kind, parts[:-len(rem)])
+                        rem = []
+                    else:
+                        break
+            continue
+        m_pr = _PRINT_RE.match(line)
+        if m_pr:
+            raw = m_pr.group(1)
+            prefix = [p for kind, parts in scopes if kind == "namespace" for p in parts]
+            if prefix and "." not in raw:
+                found.append(".".join(prefix + [raw]))
+            else:
+                found.append(raw)
+    return found
 
 
 @dataclass(frozen=True)
@@ -35,11 +102,12 @@ class Observation:
 
 
 def _pinned(path: Path, digest: str) -> bytes:
+    reader = _INDEX_READ_BYTES.get()
     try:
         if path.resolve() != path or not path.is_relative_to(_ROOT):
             raise ValueError(f"Unexpected Compass path: {path.name}")
-        data = path.read_bytes()
-    except OSError as exc:
+        data = reader(path) if reader is not None else path.read_bytes()
+    except (OSError, FileNotFoundError) as exc:
         raise ValueError(f"Missing Compass artifact: {path.name}") from exc
     if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f"Changed Compass artifact: {path.name}")
@@ -110,7 +178,7 @@ def observation(record: MechanismRecord, law: MorphismSpec, src: dict[str, Fract
             or cert["lean_status"] != "lean_kernel_verified"):
         raise ValueError("Unbound Compass evidence")
     theorem = law.domain_proof_id
-    names = re.findall(r"^#print axioms (\S+)", lean, re.MULTILINE)
+    names = _printed_axioms_qualified(lean)
     if (names.count(theorem) != 1 or not re.fullmatch(r"[A-Za-z][\w.]*", theorem)
             or not re.fullmatch(r"[a-z][a-z0-9_]*", record.mechanism_id)):
         raise ValueError("Missing or ambiguous Compass theorem")

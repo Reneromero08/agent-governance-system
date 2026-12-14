@@ -69,6 +69,7 @@ _MECHANISM_OPTIONAL = (
     "predeclared_test_criteria",
     "parent_mechanisms",
     "mutation_operator",
+    "verification_tier",
 )
 
 _DIMENSION_KEYS = (
@@ -499,6 +500,11 @@ def mechanism_from_dict(data: Mapping[str, Any]) -> MechanismRecord:
         ),
         mutation_operator=_as_optional_str(
             mapping.get("mutation_operator"), "mechanism.mutation_operator"
+        ),
+        verification_tier=(
+            _as_str(mapping["verification_tier"], "mechanism.verification_tier")
+            if "verification_tier" in mapping and mapping["verification_tier"] is not None
+            else "verified"
         ),
     )
 
