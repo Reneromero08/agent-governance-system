@@ -1288,6 +1288,27 @@ theorems checked without axioms. Additional inquiry is necessary.
 The backward search and larger error allowance are supplied controls.
 Reader 23 is still the last neural edit.
 
+## A stricter guard changes which experiment to buy
+
+[Four follow-ups](learning_what_to_remember/AFTER.md) recovered
+598 of the 816 previously open trials under the two-error guard.
+Every issued answer was right. Direct conflict recovered 511 but
+guaranteed the entire small-target family at six more prefixes.
+
+On [384 fresh panels](learning_what_to_remember/SELECTION.md), a
+supplied selector covered all 127 histories guaranteed by at least
+one of the two strategies, versus 118 and 123 separately. It added
+only one actual answer over the learned score. A [matched replay
+with Neon](learning_what_to_remember/MATCHED.md) changes the ranking
+with the allowance. At four extra probes the learned score leads
+598 to 555, at six it trails 616 to 629. Neither was wrong.
+
+The live frontier is learning the choice of search and stopping
+rule itself from reported ambiguity and prospective cost. Keep
+the two-error allowance, hand-supplied search and selection rules
+separate from neural changes. Reader 23 remains the last verified
+weight update.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
