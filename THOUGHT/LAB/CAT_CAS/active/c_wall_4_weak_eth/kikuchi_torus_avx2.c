@@ -2,10 +2,11 @@
  * kikuchi_torus_avx2.c - Single-threaded native C/AVX2 Thick-Restart Lanczos Kikuchi K_2
  *                        + 3-Body T^n Phase-Cavity Lock + Catalytic SHA-256 Tape Engine.
  *
- * Build (single-threaded, zero external dependencies, strictly outside git):
+ * Build (single-threaded, zero external dependencies, in gitignored repo scratch):
+ *   mkdir -p LAW/CONTRACTS/_runs/_tmp/sat_bench
  *   gcc -O3 -march=native -std=c99 -Wall -Wextra -Werror \
  *       THOUGHT/LAB/CAT_CAS/active/c_wall_4_weak_eth/kikuchi_torus_avx2.c \
- *       -lm -o /tmp/opencode/kikuchi_torus_avx2
+ *       -lm -o LAW/CONTRACTS/_runs/_tmp/sat_bench/kikuchi_torus_avx2
  *
  * Input:  Raw DIMACS 3-CNF file only (zero witness / planted-assignment access).
  * Output: JSON record with exact clause-verified witness, phase timings, spectral

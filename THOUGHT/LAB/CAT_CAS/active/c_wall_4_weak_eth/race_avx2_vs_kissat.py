@@ -9,7 +9,7 @@ CORE_TARGET: MISSION_MOONSHOT_below_KS_3SAT_higher_order_cavity
 BRANCH_STATUS: OPEN
 
 CONSTRUCTION INPUTS:
-  Raw public DIMACS 3-CNF files written to /tmp/opencode/race_cnfs/ only.
+  Raw public DIMACS 3-CNF files written to LAW/CONTRACTS/_runs/_tmp/sat_bench/race_cnfs/ only.
   Neither Kissat 4.0.4 nor kikuchi_torus_avx2 receives x_star, p_0, or instance metadata.
 VERIFICATION INPUTS:
   Independent pure-Python clause verification against the raw DIMACS clauses for every
@@ -46,10 +46,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import z3
 
-KISSAT_BIN = "/tmp/opencode/kissat-build/build/kissat"
-AVX2_BIN = "/tmp/opencode/kikuchi_torus_avx2"
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".."))
+SCRATCH_ROOT = os.path.join(REPO_ROOT, "LAW", "CONTRACTS", "_runs", "_tmp", "sat_bench")
+KISSAT_BIN = os.environ.get("KISSAT_BIN", os.path.join(SCRATCH_ROOT, "kissat-build", "build", "kissat"))
+AVX2_BIN = os.path.join(SCRATCH_ROOT, "kikuchi_torus_avx2")
 AVX2_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kikuchi_torus_avx2.c")
-CNF_DIR = "/tmp/opencode/race_cnfs"
+CNF_DIR = os.path.join(SCRATCH_ROOT, "race_cnfs")
 
 
 def ensure_binaries() -> None:
