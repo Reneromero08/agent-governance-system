@@ -1,0 +1,38 @@
+{
+  "further_for_95_percent": 5151248,
+  "inputs": {
+    "audit246.py": "7fb4fba4ced855ab6749bd2afda27e489c27cf5aa66dc90c349ae477fec58521",
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "learn247.py": "ea4e2a36075d7f92360b19df55f5cafe8f1f3c036936c0893ed09e88a380acf0",
+    "learned246.json": "dc01781344d8556956e80c12d8f078c60c7dbe0ed760ddfe2e4165cccf6feb13",
+    "limits247.py": "e1d135ddd8f78fdf16f9e5b98c7f21a6a109e249618136923ee96afed3feff57"
+  },
+  "monotonicity_from_scratch": 5422581,
+  "paid": 407,
+  "possible_nonempty": 5422773,
+  "rows": 331,
+  "teaching": 192,
+  "unchecked": 5422366,
+  "unchecked_warnings": 1015339,
+  "width": 14,
+  "witnesses": {
+    "hidden_loss": {
+      "changed": 513,
+      "identical_trace": true,
+      "reversal": [
+        512,
+        513
+      ],
+      "row": 10
+    },
+    "hidden_win": {
+      "changed": 3,
+      "identical_trace": true,
+      "reversal": [
+        3,
+        13823
+      ],
+      "row": 10
+    }
+  }
+}
