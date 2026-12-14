@@ -760,6 +760,19 @@ point inside. Pooling complete replies into four bins instead produces
 (1, 0, 0), outside the tetrahedron. When the model assumptions hold,
 that violation diagnoses a change in the retained evidence.
 
+## Learning just enough of an instrument
+
+The [independent suite](calibrating_the_wall/REPORT.md) returned
+18/18 certified decisions with 6/6 control refusals. The translated
+span rule tied the exact public planner and beat fixed indices
+(9/18, or 13/18 when conditioned on menu shape). With normalized
+coefficients concealed, the reader could pay to check one candidate
+decoder at a time. It used 10,283 calibration entries versus 11,815
+for row order across 32 presentations of the same 24 tasks. It
+withheld judgment on every prefix admitting opposite completions.
+The candidate language and acquisition rule were supplied. A
+learner must still discover and revise those choices on its own.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
