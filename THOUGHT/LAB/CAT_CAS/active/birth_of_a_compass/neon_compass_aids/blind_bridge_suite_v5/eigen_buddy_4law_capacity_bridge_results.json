@@ -1,0 +1,460 @@
+{
+  "script": "eigen_buddy_4law_capacity_bridge.py",
+  "script_sha256": "e52893fdc0fe425c04baf6ef59e3be77ae4792534ed472f96a6f437c5a6f6ccb",
+  "elapsed_sec": 20.959,
+  "n": 7,
+  "L": 21,
+  "n_laws": 4,
+  "n_worlds": 508,
+  "n_train": 380,
+  "n_test": 128,
+  "train_sec": 18.511,
+  "tapes_restored": 384,
+  "tapes_total": 384,
+  "capacity_rule_root_split": {
+    "feasible_le_16": 287,
+    "over_capacity_gt_16": 97,
+    "cap_veto_steps_taken": 185
+  },
+  "by_k": {
+    "k=0": {
+      "n_test": 128,
+      "raw_neural_exact": 72,
+      "law_4class_correct": 108,
+      "policies": {
+        "flat_wave13": {
+          "all_curve_128": [
+            42,
+            47,
+            54,
+            63,
+            73
+          ],
+          "mono_curve_64": [
+            0,
+            2,
+            4,
+            8,
+            13
+          ],
+          "nonmono_curve_64": [
+            42,
+            45,
+            50,
+            55,
+            60
+          ],
+          "mean_extra": 2.391,
+          "wrong": 0,
+          "adv_lie_p4_128": 78
+        },
+        "slack_comb": {
+          "all_curve_128": [
+            42,
+            54,
+            61,
+            64,
+            67
+          ],
+          "mono_curve_64": [
+            0,
+            4,
+            6,
+            9,
+            12
+          ],
+          "nonmono_curve_64": [
+            42,
+            50,
+            55,
+            55,
+            55
+          ],
+          "mean_extra": 2.273,
+          "wrong": 0,
+          "adv_lie_p4_128": 69
+        },
+        "neural_slack": {
+          "all_curve_128": [
+            42,
+            54,
+            59,
+            71,
+            76
+          ],
+          "mono_curve_64": [
+            0,
+            4,
+            5,
+            12,
+            16
+          ],
+          "nonmono_curve_64": [
+            42,
+            50,
+            54,
+            59,
+            60
+          ],
+          "mean_extra": 2.234,
+          "wrong": 0,
+          "adv_lie_p4_128": 80
+        },
+        "capacity_gated_neural": {
+          "all_curve_128": [
+            42,
+            54,
+            59,
+            71,
+            76
+          ],
+          "mono_curve_64": [
+            0,
+            4,
+            5,
+            12,
+            16
+          ],
+          "nonmono_curve_64": [
+            42,
+            50,
+            54,
+            59,
+            60
+          ],
+          "mean_extra": 2.234,
+          "wrong": 0,
+          "adv_lie_p4_128": 80
+        }
+      }
+    },
+    "k=1": {
+      "n_test": 128,
+      "raw_neural_exact": 51,
+      "law_4class_correct": 102,
+      "policies": {
+        "flat_wave13": {
+          "all_curve_128": [
+            51,
+            59,
+            73,
+            87,
+            101
+          ],
+          "mono_curve_64": [
+            3,
+            6,
+            14,
+            26,
+            39
+          ],
+          "nonmono_curve_64": [
+            48,
+            53,
+            59,
+            61,
+            62
+          ],
+          "mean_extra": 1.891,
+          "wrong": 0,
+          "adv_lie_p4_128": 107
+        },
+        "slack_comb": {
+          "all_curve_128": [
+            51,
+            64,
+            75,
+            92,
+            100
+          ],
+          "mono_curve_64": [
+            3,
+            6,
+            15,
+            31,
+            39
+          ],
+          "nonmono_curve_64": [
+            48,
+            58,
+            60,
+            61,
+            61
+          ],
+          "mean_extra": 1.797,
+          "wrong": 0,
+          "adv_lie_p4_128": 106
+        },
+        "neural_slack": {
+          "all_curve_128": [
+            51,
+            66,
+            77,
+            89,
+            100
+          ],
+          "mono_curve_64": [
+            3,
+            8,
+            17,
+            29,
+            39
+          ],
+          "nonmono_curve_64": [
+            48,
+            58,
+            60,
+            60,
+            61
+          ],
+          "mean_extra": 1.789,
+          "wrong": 0,
+          "adv_lie_p4_128": 110
+        },
+        "capacity_gated_neural": {
+          "all_curve_128": [
+            51,
+            64,
+            77,
+            92,
+            100
+          ],
+          "mono_curve_64": [
+            3,
+            6,
+            17,
+            32,
+            39
+          ],
+          "nonmono_curve_64": [
+            48,
+            58,
+            60,
+            60,
+            61
+          ],
+          "mean_extra": 1.781,
+          "wrong": 0,
+          "adv_lie_p4_128": 106
+        }
+      }
+    },
+    "k=2": {
+      "n_test": 128,
+      "raw_neural_exact": 27,
+      "law_4class_correct": 103,
+      "policies": {
+        "flat_wave13": {
+          "all_curve_128": [
+            78,
+            95,
+            106,
+            113,
+            117
+          ],
+          "mono_curve_64": [
+            25,
+            37,
+            43,
+            50,
+            54
+          ],
+          "nonmono_curve_64": [
+            53,
+            58,
+            63,
+            63,
+            63
+          ],
+          "mean_extra": 0.938,
+          "wrong": 0,
+          "adv_lie_p4_128": null
+        },
+        "slack_comb": {
+          "all_curve_128": [
+            78,
+            95,
+            105,
+            113,
+            117
+          ],
+          "mono_curve_64": [
+            25,
+            37,
+            43,
+            50,
+            54
+          ],
+          "nonmono_curve_64": [
+            53,
+            58,
+            62,
+            63,
+            63
+          ],
+          "mean_extra": 0.945,
+          "wrong": 0,
+          "adv_lie_p4_128": null
+        },
+        "neural_slack": {
+          "all_curve_128": [
+            78,
+            96,
+            104,
+            111,
+            114
+          ],
+          "mono_curve_64": [
+            25,
+            37,
+            43,
+            49,
+            51
+          ],
+          "nonmono_curve_64": [
+            53,
+            59,
+            61,
+            62,
+            63
+          ],
+          "mean_extra": 0.961,
+          "wrong": 0,
+          "adv_lie_p4_128": null
+        },
+        "capacity_gated_neural": {
+          "all_curve_128": [
+            78,
+            96,
+            104,
+            112,
+            116
+          ],
+          "mono_curve_64": [
+            25,
+            37,
+            43,
+            49,
+            53
+          ],
+          "nonmono_curve_64": [
+            53,
+            59,
+            61,
+            63,
+            63
+          ],
+          "mean_extra": 0.953,
+          "wrong": 0,
+          "adv_lie_p4_128": null
+        }
+      }
+    }
+  },
+  "totals_384": {
+    "flat_wave13": {
+      "all_384": [
+        171,
+        201,
+        233,
+        263,
+        291
+      ],
+      "monotone_192": [
+        28,
+        45,
+        61,
+        84,
+        106
+      ],
+      "nonmonotone_192": [
+        143,
+        156,
+        172,
+        179,
+        185
+      ],
+      "mean_extra_probes": 1.74,
+      "adv_lie_256": 185,
+      "wrong": 0
+    },
+    "slack_comb": {
+      "all_384": [
+        171,
+        213,
+        241,
+        269,
+        284
+      ],
+      "monotone_192": [
+        28,
+        47,
+        64,
+        90,
+        105
+      ],
+      "nonmonotone_192": [
+        143,
+        166,
+        177,
+        179,
+        179
+      ],
+      "mean_extra_probes": 1.672,
+      "adv_lie_256": 175,
+      "wrong": 0
+    },
+    "neural_slack": {
+      "all_384": [
+        171,
+        216,
+        240,
+        271,
+        290
+      ],
+      "monotone_192": [
+        28,
+        49,
+        65,
+        90,
+        106
+      ],
+      "nonmonotone_192": [
+        143,
+        167,
+        175,
+        181,
+        184
+      ],
+      "mean_extra_probes": 1.661,
+      "adv_lie_256": 190,
+      "wrong": 0
+    },
+    "capacity_gated_neural": {
+      "all_384": [
+        171,
+        214,
+        240,
+        275,
+        292
+      ],
+      "monotone_192": [
+        28,
+        47,
+        65,
+        93,
+        108
+      ],
+      "nonmonotone_192": [
+        143,
+        167,
+        175,
+        182,
+        184
+      ],
+      "mean_extra_probes": 1.656,
+      "adv_lie_256": 186,
+      "wrong": 0
+    }
+  }
+}

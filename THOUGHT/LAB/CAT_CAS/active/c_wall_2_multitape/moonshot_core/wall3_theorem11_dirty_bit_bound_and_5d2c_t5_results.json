@@ -1,0 +1,107 @@
+{
+  "script": "wall3_theorem11_dirty_bit_bound_and_5d2c_t5.py",
+  "script_sha256": "ce971090963acbe537375f8fb535cadc1d3a4f62867f8660a90c80a360efaa51",
+  "elapsed_sec": 6.991,
+  "theorem11_dirty_bit_bound": {
+    "theorem": "Theorem 11: Universal s >= 2m Dirty-Bit Lower Bound at t = m + 1 (Forced K_{m+1} Rank Clique + Grassmann Kill)",
+    "corollary_b3_doubly_minimal": "At m=3: Theorem 10 proves t >= 4 and Theorem 11 proves s >= 6 for ALL peeled piecewise-affine circuits. Hence B_3 (6d + 3c, t = 4) is 100% DOUBLY MINIMAL, and (5d + 2c, t = 4) is unconditionally IMPOSSIBLE across all 2^{45} shift triples!",
+    "verifications": [
+      {
+        "m": 2,
+        "max_forbidden_s": 3,
+        "t_calls": 3,
+        "trials": 25,
+        "killed_0_eq_1": 25,
+        "lemma1_kills": 20,
+        "grassmann_intersection_kills": 5,
+        "minimal_s_lower_bound": 4
+      },
+      {
+        "m": 3,
+        "max_forbidden_s": 5,
+        "t_calls": 4,
+        "trials": 25,
+        "killed_0_eq_1": 25,
+        "lemma1_kills": 10,
+        "grassmann_intersection_kills": 15,
+        "minimal_s_lower_bound": 6
+      },
+      {
+        "m": 4,
+        "max_forbidden_s": 7,
+        "t_calls": 5,
+        "trials": 25,
+        "killed_0_eq_1": 25,
+        "lemma1_kills": 12,
+        "grassmann_intersection_kills": 13,
+        "minimal_s_lower_bound": 8
+      },
+      {
+        "m": 5,
+        "max_forbidden_s": 9,
+        "t_calls": 6,
+        "trials": 25,
+        "killed_0_eq_1": 25,
+        "lemma1_kills": 6,
+        "grassmann_intersection_kills": 19,
+        "minimal_s_lower_bound": 10
+      }
+    ]
+  },
+  "m4_t5_empirical_wall": {
+    "gf16_mds_s8_hits": "0/182",
+    "random_sweep_s8_to_s12": {
+      "s=8": {
+        "tested": 147,
+        "pair_or_triple_killed": 147
+      },
+      "s=9": {
+        "tested": 208,
+        "pair_or_triple_killed": 208
+      },
+      "s=10": {
+        "tested": 227,
+        "pair_or_triple_killed": 227
+      },
+      "s=11": {
+        "tested": 238,
+        "pair_or_triple_killed": 238
+      },
+      "s=12": {
+        "tested": 243,
+        "pair_or_triple_killed": 232
+      }
+    },
+    "exact_b4_s12_obstructed": false
+  },
+  "compact_5d2c_t5_witnesses": {
+    "c5_single_5d2c": {
+      "s": 5,
+      "k": 2,
+      "clean_ratio": 0.4,
+      "t_calls": 5,
+      "oblivious_t": 9,
+      "pct_reduction": 44.44,
+      "base_oblivious": 1.51572,
+      "base_c5": 1.37973,
+      "c5_rank3_graph_edges": 10,
+      "gates_exhaustive_128_bijective": "6/6",
+      "exhaustive_exec_verified": "2048/2048",
+      "exhaustive_all_deltas_verified": "32/32",
+      "nk2_drop_g_failures": "96/512",
+      "nk3_corrupt_restored": "0/32"
+    },
+    "c5_squared_10d4c": {
+      "s": 10,
+      "k": 4,
+      "clean_ratio": 0.4,
+      "t_calls": 25,
+      "oblivious_t": 65,
+      "pct_reduction": 61.54,
+      "base_oblivious": 1.51572,
+      "base_c5_sq": 1.37973,
+      "gate_inverse_checks": 1040,
+      "exec_verified": "512/512"
+    }
+  }
+}
