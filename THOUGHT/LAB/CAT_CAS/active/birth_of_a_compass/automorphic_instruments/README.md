@@ -359,6 +359,15 @@ The [joint projection count](one_digit/CAPACITY238.md) closes the
 previous 490 to 499 bit gap at exactly 497 bits for preserving every
 possible future consistency test in that two-probe scalar model.
 
+[Transfer to 16 higher Picard candidates](one_digit/TRANSFER239.md)
+broke the three-symbol rule. Even the complete y rank record left
+28 ties in each set of 560 triples. Before mixing the groups, testing
+pairs at the source predicted all 182 full-record ties among 3,840
+mixed triples. A parity bit from the other recorder fixed 180. The
+two remaining triples required four different x messages. Across
+these observations a fixed pair of separate rank encoders needs
+four x messages and six y messages. The fitted code awaits fresh data.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

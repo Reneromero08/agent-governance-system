@@ -1,0 +1,156 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "bound0": 15,
+      "bound15": 15,
+      "bound30": 13
+    },
+    "exact_source": "99e95fdc95be0f218291ba1acb207ef4b0e71c6571980d46d2fa9350743429de",
+    "lock": "7eb7cf5686dacad99e38907f9af75f28d08cd44e32ac835a0f850f3f35574a93",
+    "sha256": "99e95fdc95be0f218291ba1acb207ef4b0e71c6571980d46d2fa9350743429de",
+    "status": "lean_kernel_verified"
+  },
+  "engine": {
+    "cli.py": "83eb95b2d795d98d00e79a93e04c30dca4c666b655b79eb9279dc3f759759283",
+    "formalgen/__init__.py": "697ca80c8a8c3e395b9d7a886dc2a4cd1f5640a66ffa4b43a3add0b8fe9de794",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "83acd3db361d411b5d91c910fc5bc804b42f2a67ecd9dbdc9c5bdf5e28b219eb",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "d3000eb64c202bb7e5b754d5895135336a2a499bec7bedac1220c31974446777",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "9e2e30c651e47acafe48a4a6aeb59e8e1dc48b7c568805e4f135739e6fc13ca1",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "8c6488c8cb6358576dac90903ea1362794f2f82ba97d626f20cfb01754bd219a",
+    "formalgen/loader.py": "3ac598f53769c28b53d769c8d0db2d080b20a6a02226a8dba65f42ac1df32f9a",
+    "formalgen/mutators.py": "505402f5c0e37df4b7bcddf0199d615f009b54e7fb2c78efcf5cf0455bb9fbe1",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "b03606ca44e89a507fef1675ebb9cbdcb1ada3aa3794c6dd89fc465971bc79b5",
+    "formalgen/schema.py": "81c21975bba5dc30c68b4d44f02e094204e21c94665b1a9c19c31fe02d042b12",
+    "formalgen/typing_and_feasibility.py": "c84dae37fdc1e1c7829a0c09c55402c199b87028de07dcf75ee4d96e1e9953dd"
+  },
+  "law": {
+    "dependencies": {
+      "compose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "cycle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "denseInputs": [
+        "propext"
+      ],
+      "denseSeparate": [
+        "propext"
+      ],
+      "enumeration": [
+        "propext",
+        "Quot.sound"
+      ],
+      "extension": [],
+      "fourInputs": [
+        "propext"
+      ],
+      "noYOnly": [
+        "propext"
+      ],
+      "separate": [
+        "propext"
+      ],
+      "sixInputs": [
+        "propext"
+      ],
+      "sufficient": [
+        "propext"
+      ]
+    },
+    "lock_sha256": "5522831f26555fb7cdbb36dd9507f6f2e13483da884c45b78085a42d20d76b18",
+    "sha256": "0cceb3a5248b45f83e36325542c160255aac2cf8d64686cb0238d8c2574368f5",
+    "status": "lean_kernel_verified"
+  },
+  "scope": "Rank algebra, integer witnesses at two supplied histories and a synthetic grid, conditional independent message lower bounds, coloring at supplied edges, and arithmetic on supplied counts. Numerical spectra, search and reduction to the graph are separate computations.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "MIX_PLAN239.md": "eb3db7ea5b050ef014bba25a0bfbfad08cb7a71852a2a0ad8d7198641d1b0cc7",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "PacketRanks.lean": "0cceb3a5248b45f83e36325542c160255aac2cf8d64686cb0238d8c2574368f5",
+    "SPLIT_PLAN239.md": "b81cbb52e70ba54aac03ca9224e34a9c35a24edde5ab47beda96a108ae8c1b83",
+    "TRANSFER_PLAN239.md": "887bd5791c34eb9ca4a58a512fff4960438c1936c5754cdf2aee115ec42d51c1",
+    "angular229.py": "d331ec8d479a7a9447efe11869f3b12a2dd4fd00376883e57f10bc89d2434a66",
+    "ask238.py": "23e1c07dd1496d7bc499af29092ca0fb3b6d6e46a2e364951b94e56de951aa76",
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "certificate239.json": "c2c3c83801c7d71a0608cb15664e8ae35d0d4057ca0418091255fabd6929e81d",
+    "certificate239.py": "90235edbe70349cbc22157b734a18cb452bf31157e9f940c97da294d31002b2a",
+    "colour238.json": "57df4d4448bc56d776010f815d5a62765631c70b2ece704b7b709a35189b8a8d",
+    "colour238.py": "9ab7390ef36ae3c472830bcbc0cbdd5f4e9b03a9183b3b949e64299bd26a1552",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "cosine239.py": "19d51abf211e21c5245649b2b129a4d98e7242918083ae2eff55091f110326f3",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "cycle239.py": "0b3d4dc064b34f0b38ad1b5e461395401c1d4f9fb63b5958fba97aebb1a37eb7",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "even230.py": "dd5b4e3119b0fb1dcd3de182d25d9b7de75aeaa18ce2a1c7a931e6594a8ef40f",
+    "grade230.py": "a15ea1ded7a600ec555b580768f63706aa8d2baa063b002c835aaad8eb10617e",
+    "grade238.json": "2edaeb56772ae4101c5c166f6a6cda89646cdb7d952259fb339aa9f6992509ac",
+    "graph239.json": "2e40550f3e9ccac968339d65abd05d85c36b3131c8650da7a0a35bc05610179c",
+    "graph239.py": "5b19d407cb32c19f5c01e1844c208f8b5a076b4f76ba4030eb84703182ac42e2",
+    "high_binding239.json": "d048863cedbc3e6e32f979f468c048d8ef39d3a66ea1847a98d1d715d49809ee",
+    "high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "high_cycle239.json": "25d16639e1da6a05d82a353679550887217e0f0895e38d64b11d0e80b488e26a",
+    "high_read239.json": "7fa9e2c0b831fa026d7c91e67eb815fa6afb570ca0ae35b424999fb01e7edca1",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "limits239.json": "d16afd93a895242d93dd12559958eafb6b4769d19a132fcbf0d7998b4209f853",
+    "limits239.py": "b77b3e8b9b2cc75e451ae45d34174d0f43e160e6771026acb99b021698041e04",
+    "low_binding239.json": "696c758703bde3c698fc313d0e3f0ade24f0f4e2de992534afd3c4d4f7d6fa45",
+    "low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "low_cycle239.json": "46cec6a5a32e89d67ccdfe002b42dd55edbbdff2e7e54225ca56e45f2017e45a",
+    "low_read239.json": "62efc155634acff1dc37c502fb38b2100bc2e899f978e7a10f95ad276a41af7a",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "mix239.json": "ea547c9f7992d2b4780c3589ed40247da3ff8e17b051e54b50c77c391e97b9f8",
+    "mix239.py": "010f7c7efde937ec7fd4bebb4a181aed49397611f6541695a80e56e7ffe15ab6",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "pairs239.json": "4f44601b22636598882e2a9f358396b94c9e4de2821ef90365a04404b79d6f64",
+    "pairs239.py": "d283d7eb6a16ce374611cf1c2cb66315f1eac1c5d7e4d0bb8518949d7efda1a9",
+    "panel234.py": "ff3e6bd40b8229b8c99b3824ba28e29a9ede349c6ae0c5b0fa6854c1c4be7bac",
+    "panel235.py": "0f37cd41622dd24be54bc0019e457cfc6e71d03b24258c317c51d8d5536981a5",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "pilot238.json": "3ff2cf020109d80dd9dabb84c76b58b8f13a1da789b35e5c039cd02a9b0b84b8",
+    "pilot238.py": "2452101af2d7b48e1bd97c8a7c07fdd253fbfc3c37f49cead7ee1c51e397baec",
+    "predict238.py": "e2d3ac1f404890827ecbc2ff33286bb55d774d75a2eb8fcf4e2965a294753d54",
+    "produce230.py": "1723d00b6bcdca19eb32678608d5da6d190098963318d478b0639ba14e092ce1",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "read239.py": "05eb42b4deaf95ee6cc7371a8f0a36bc2563a5d6aba67117f82c6b0ae4e252e5",
+    "review238.json": "0f6608bfa2d4914926d077246e6b55604e1546c036648c715854468334bcc3f0",
+    "review238.py": "cd74990ccea614353d0e825ee1c479d818d7c29c6076cf647cafe14435bf8414",
+    "review239.json": "6a71e18dc789a46cec5e44eb0049ffa9d15adf766205ecce81a84cfc45b46d2b",
+    "review239.py": "a926d872135ffba99b834370716dd094ef53b6c4a8d39f853808c1504cbe9704",
+    "scan239.json": "5a83543585690d23b5efa621ac3835418042db5d90cc993d366f6a9538ba17bd",
+    "scan239.py": "ae8e2e736f45c465a0281b49a97468027ad3eb7cca3e21e0a62f758a612b1953",
+    "test_239.py": "a110520e17c57b1458ecd6f3592af92ce14aa37a31df2f2663d54f39dcb3721d",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify239.py": "5dca4b1db69df6ba49d082df936eb423c6ab2d9cd55cb3cca5a0cb23fe27b03c",
+    "wave239.py": "f51390d98d214054e39ed9bcf88221c34ca326ced83620401ea5acc99af24b49",
+    "witness236.py": "1ba2b2be769f92d1fc5e0d34e662f91339be87541a642f6117b09bf3d56bd312"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
