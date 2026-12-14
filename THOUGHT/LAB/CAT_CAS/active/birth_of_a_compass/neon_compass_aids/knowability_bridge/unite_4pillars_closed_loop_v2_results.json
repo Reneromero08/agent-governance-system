@@ -1,0 +1,289 @@
+{
+  "frame": "bridge",
+  "branch_status": "OPEN",
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "unified_vm_v2_source": "holo_qemu_unified_4pillar_vm_v2.c",
+  "unified_vm_v2_elf_bytes": 71448,
+  "unified_vm_v2_opcodes": 10,
+  "compiled_in_problem_tables": 0,
+  "expected_tape_sha256": "7911f3ffb8a3b451c3f9426e45853ebd74039ca599e7e2c276008f14f2148017",
+  "holo_v140_chain": {
+    "schema_family": "CAT_CAS_HOLO_GEOMETRY",
+    "schema_version": "1.4.0",
+    "schema_validation_errors": 0,
+    "steps_chained": 7,
+    "final_chain_sha256": "1a2033b962f1edd7fa67a6596b0f3b764c2b3292bea1ea09ad7201cb8671096b",
+    "steps": [
+      {
+        "step": 1,
+        "step_id": "step1_op8_eb_compass_wall1",
+        "opcode": 8,
+        "holo_json_sha256": "65c6684bbc0ed0edd499f8745ee95046a3b7985baf13f5f3f3f85f22e304dedb",
+        "initrd_sha256": "41cc7a345d972eb58bbc0e0c45a16da0ece5b2c098822e4197ff515fc9aba207",
+        "initrd_bytes": 147516,
+        "qemu_s": 8.957,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 2,
+        "step_id": "step2_op9_reader41_lag_vs_q8",
+        "opcode": 9,
+        "holo_json_sha256": "f717eb3a2814bfdaac90692323e155f16668bcba1448747e2bf328b1198a416e",
+        "initrd_sha256": "8bc8ceb49ca57363cd0ace16ad6ec2948e96b9845f56ef2b9e793c4c1a52a178",
+        "initrd_bytes": 17056,
+        "qemu_s": 0.582,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 3,
+        "step_id": "step3_op10_and4096_sublinear",
+        "opcode": 10,
+        "holo_json_sha256": "39685f959316cc88a5087d68233c1439c72e49e0f34c90fd752e68a1a9e06855",
+        "initrd_sha256": "25a9bdd10dcadf47c54611a2274787acc08636ecd4591e515ffae312299e032a",
+        "initrd_bytes": 7208,
+        "qemu_s": 6.574,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 4,
+        "step_id": "step4_op5_oh5_and153",
+        "opcode": 5,
+        "holo_json_sha256": "b4e69c6f38824d2cf1a8a1530d6821901568905c3fa4808b47a37f96d90b7140",
+        "initrd_sha256": "8cd8562ca17b5209932ae4a80a1624401c90c8cb8f8f121512cfea514e779800",
+        "initrd_bytes": 56608,
+        "qemu_s": 1.178,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 5,
+        "step_id": "step5_op6_compass_score27",
+        "opcode": 6,
+        "holo_json_sha256": "af98dd4a24531f2410f5f86db92888a62590e4ef6c4b020434c2e62956cb98e7",
+        "initrd_sha256": "d09d031e644b8f13f70fbaf474dd9b742a7d3ca355810e78cbf33b3a2645721b",
+        "initrd_bytes": 3680,
+        "qemu_s": 0.14,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 6,
+        "step_id": "step6_op4_p180_s770002",
+        "opcode": 4,
+        "holo_json_sha256": "a2a9305c070a6640707631a8f2a600e3ba6bf5fae1b7d888bbc9c13a203292f0",
+        "initrd_sha256": "9e34eec81e791bc931360f06783cc1e317ee70d89eda89c5f63d4bd447bfad35",
+        "initrd_bytes": 18522,
+        "qemu_s": 0.176,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 7,
+        "step_id": "step6_op4_p170_s780006",
+        "opcode": 4,
+        "holo_json_sha256": "39e0f00d974215ebf4c4bc13f01b67b7d4bb378f4dc478207394e611e6f9adff",
+        "initrd_sha256": "911bed7c19d4b22a0dde176f0dc571d931e8ccbfe03d1872c01c52f5e538732c",
+        "initrd_bytes": 18522,
+        "qemu_s": 0.152,
+        "tape_restored_exact": true
+      }
+    ]
+  },
+  "op8_closed_loop_eigen_buddy_compass_wall1": {
+    "qemu_s": 8.957,
+    "pytorch_train_s": 12.874,
+    "n_unseen_graphs": 32,
+    "n_pos": 16,
+    "n_neg": 16,
+    "beam_k": 2,
+    "max_steps": 160,
+    "dirty_cells_used": 329,
+    "full_pos_solved": 16,
+    "full_neg_fp": 0,
+    "full_per_family": {
+      "double_broom_sink_source_trap": 4,
+      "layered_binary_dag": 4,
+      "expander_coupled_long_path": 4,
+      "reconvergent_bbrs_comb": 4
+    },
+    "zero_phase_pos_solved": 8,
+    "zero_phase_neg_fp": 0,
+    "zero_phase_per_family": {
+      "double_broom_sink_source_trap": 4,
+      "layered_binary_dag": 0,
+      "expander_coupled_long_path": 0,
+      "reconvergent_bbrs_comb": 4
+    },
+    "blind_pos_solved": 0,
+    "blind_neg_fp": 0,
+    "corrupt_ram_pos_solved": 0,
+    "corrupt_ram_neg_fp": 0,
+    "nk_skip_uncompute_detected": true
+  },
+  "op9_compass_reader41_vs_neon_q8_vs_gated_qemu": {
+    "qemu_s": 0.582,
+    "n_streams": 22,
+    "total_jobs": 2112,
+    "bit_exact_host_match": true,
+    "blocks_1536_jobs": {
+      "fixed": 114889,
+      "reader41_lag10": 94526,
+      "neon_q8_2lag": 106866,
+      "fused_gated_w24": 97163
+    },
+    "switch_576_jobs": {
+      "fixed": 41957,
+      "reader41_lag10": 42070,
+      "neon_q8_2lag": 41794,
+      "fused_gated_w24": 40398
+    },
+    "combined_2112_jobs": {
+      "fixed": 156846,
+      "reader41_lag10": 136596,
+      "neon_q8_2lag": 148660,
+      "fused_gated_w24": 137561
+    },
+    "nk_corrupt_detected": true,
+    "nk_skip_uncompute_detected": true
+  },
+  "op10_wall3_sublinear_and4096_qemu": {
+    "qemu_s": 6.574,
+    "and64": {
+      "cells": 32,
+      "tests": 32,
+      "errs": 0,
+      "leaf_evals": 1352
+    },
+    "and512": {
+      "cells": 48,
+      "tests": 16,
+      "errs": 0,
+      "leaf_evals": 140608
+    },
+    "and4096": {
+      "cells": 64,
+      "tests": 4,
+      "errs": 0,
+      "leaf_evals": 14623232,
+      "sublinear_x": 64.0
+    },
+    "nk3_skip_uncompute_detected": true
+  },
+  "op5_oh5_and153_on_v2_vm": {
+    "qemu_s": 1.178,
+    "dirty_cells": 153,
+    "tests": 64,
+    "errs": 0,
+    "nk2_errs": 6
+  },
+  "op6_compass_score27_on_v2_vm": {
+    "qemu_s": 0.14,
+    "n_boards": 16,
+    "cap_safe": 16,
+    "bit_exact_host": true
+  },
+  "op4_wall4_live_qemu_p180_p170": {
+    "p180_s770002": {
+      "p0": 0.18,
+      "seed": 770002,
+      "qemu_s": 0.176,
+      "initial_unsat": 307,
+      "final_unsat": 0,
+      "corrupt_tape_unsat": 352,
+      "kissat_5s_status": "SAT",
+      "kissat_5s_ms": 4343.3,
+      "v4_host_ms": 399.7
+    },
+    "p170_s780006": {
+      "p0": 0.17,
+      "seed": 780006,
+      "qemu_s": 0.152,
+      "initial_unsat": 330,
+      "final_unsat": 0,
+      "corrupt_tape_unsat": 351,
+      "kissat_5s_status": "TIMEOUT",
+      "kissat_5s_ms": 5000.0,
+      "v4_host_ms": 543.9
+    }
+  },
+  "wall4_v4_cliff_and_n1000": {
+    "n500_total_instances": 20,
+    "v4_total_solved": 19,
+    "v4_pure_cavity": 19,
+    "v3_total_solved": 15,
+    "kissat_4s_solved": 3,
+    "kissat_4s_tested": 12,
+    "by_p0": {
+      "p0_0.180": {
+        "p0": 0.18,
+        "n_instances": 8,
+        "v4_solved": 8,
+        "v4_pure_cavity": 8,
+        "v4_median_ms": 2136.2,
+        "v3_solved": 8,
+        "v3_median_ms": 2020.4,
+        "kissat_4s_solved_of_4": 1,
+        "kissat_4s_median_ms": 4000.0
+      },
+      "p0_0.170": {
+        "p0": 0.17,
+        "n_instances": 8,
+        "v4_solved": 8,
+        "v4_pure_cavity": 8,
+        "v4_median_ms": 22846.6,
+        "v3_solved": 4,
+        "v3_median_ms": 15290.7,
+        "kissat_4s_solved_of_4": 0,
+        "kissat_4s_median_ms": 4000.0
+      },
+      "p0_0.160": {
+        "p0": 0.16,
+        "n_instances": 4,
+        "v4_solved": 3,
+        "v4_pure_cavity": 3,
+        "v4_median_ms": 8520.7,
+        "v3_solved": 3,
+        "v3_median_ms": 3919.4,
+        "kissat_4s_solved_of_4": 2,
+        "kissat_4s_median_ms": 3830.6
+      }
+    },
+    "n1000_scaling": [
+      {
+        "n": 1000,
+        "m": 5814,
+        "p0": 0.23,
+        "seed": 811001,
+        "v4_final_unsat": 0,
+        "v4_pure_unsat": 0,
+        "v4_ms": 1158.0,
+        "kissat_5s_status": "TIMEOUT",
+        "kissat_5s_ms": 5000.0
+      },
+      {
+        "n": 1000,
+        "m": 5814,
+        "p0": 0.23,
+        "seed": 811002,
+        "v4_final_unsat": 0,
+        "v4_pure_unsat": 0,
+        "v4_ms": 13296.1,
+        "kissat_5s_status": "TIMEOUT",
+        "kissat_5s_ms": 5000.0
+      },
+      {
+        "n": 1000,
+        "m": 5814,
+        "p0": 0.22,
+        "seed": 812001,
+        "v4_final_unsat": 0,
+        "v4_pure_unsat": 0,
+        "v4_ms": 15246.6,
+        "kissat_5s_status": "TIMEOUT",
+        "kissat_5s_ms": 5000.0
+      }
+    ],
+    "v4_kill_controls": {
+      "corrupt_tape_unsat": 331,
+      "skip_uncompute_restored": false
+    }
+  },
+  "total_runtime_s": 581.4
+}
