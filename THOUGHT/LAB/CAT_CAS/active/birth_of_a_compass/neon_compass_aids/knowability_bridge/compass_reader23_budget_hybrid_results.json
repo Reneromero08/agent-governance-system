@@ -1,0 +1,593 @@
+{
+  "script": "compass_reader23_budget_hybrid.py",
+  "script_sha256": "be57128d231ea84de520d3abcef089e1527d695cdd08f3d8d203d21a02f062e9",
+  "elapsed_sec": 33.25,
+  "compass_audit": {
+    "score23_actual_n_values": [
+      9,
+      10,
+      11
+    ],
+    "score23_card_typo_acknowledged": "Wave 13 card wrote n=9,13,19; actual score23.holo sizes are n=9,10,11",
+    "matched23_sha256_16": "781341dd6d34e1bc",
+    "selection_sha256_16": "72339a8e0ba071cc",
+    "matched23_owner_pin_verified": true,
+    "matched23_delayed_flips": 189,
+    "matched23_results": {
+      "indexed_carry": [
+        0,
+        101,
+        254,
+        466,
+        555,
+        612,
+        629,
+        2443,
+        2908
+      ],
+      "indexed_clean": [
+        0,
+        101,
+        258,
+        498,
+        570,
+        618,
+        628,
+        2407,
+        2851
+      ],
+      "learned_carry": [
+        0,
+        178,
+        370,
+        547,
+        598,
+        610,
+        616,
+        2169,
+        2593
+      ],
+      "learned_clean": [
+        0,
+        178,
+        368,
+        560,
+        600,
+        608,
+        614,
+        2158,
+        2582
+      ],
+      "prefix_carry": [
+        0,
+        101,
+        254,
+        465,
+        555,
+        613,
+        631,
+        2444,
+        2908
+      ],
+      "prefix_clean": [
+        0,
+        101,
+        258,
+        498,
+        570,
+        618,
+        628,
+        2407,
+        2851
+      ]
+    },
+    "selection_total_verified": {
+      "correct": [
+        233,
+        165,
+        234
+      ],
+      "eligible": 384,
+      "extra": [
+        1243,
+        1302,
+        1244
+      ],
+      "guaranteed": [
+        118,
+        123,
+        127
+      ],
+      "paired": [
+        [
+          0,
+          383,
+          1
+        ],
+        [
+          13,
+          289,
+          82
+        ]
+      ],
+      "prefix": 4084,
+      "switches": 9,
+      "trials": 384
+    },
+    "selection_wrong_claims": 0
+  },
+  "fresh_calibration_training": {
+    "n_calib_prefixes": 144,
+    "calib_sizes": [
+      8,
+      9
+    ],
+    "seed_range": "91000000..91009999 (disjoint from score23.holo and selection.holo)",
+    "candidates_evaluated": {
+      "learned_with_fallback": {
+        "h4_solved": 77,
+        "h4_extra": 458,
+        "h6_solved": 89,
+        "h6_extra": 583,
+        "h6_curve": [
+          0,
+          11,
+          40,
+          67,
+          77,
+          86,
+          89
+        ]
+      },
+      "learned_plus_cblock2_cert1": {
+        "h4_solved": 78,
+        "h4_extra": 459,
+        "h6_solved": 91,
+        "h6_extra": 581,
+        "h6_curve": [
+          0,
+          10,
+          39,
+          68,
+          78,
+          88,
+          91
+        ]
+      },
+      "learned_plus_cblock2_cert_all": {
+        "h4_solved": 28,
+        "h4_extra": 511,
+        "h6_solved": 33,
+        "h6_extra": 740,
+        "h6_curve": [
+          0,
+          16,
+          22,
+          27,
+          28,
+          31,
+          33
+        ]
+      },
+      "slack_comb_sym_cert_all": {
+        "h4_solved": 28,
+        "h4_extra": 513,
+        "h6_solved": 32,
+        "h6_extra": 742,
+        "h6_curve": [
+          0,
+          16,
+          22,
+          26,
+          28,
+          30,
+          32
+        ]
+      },
+      "slack_comb_hybrid_cert_all": {
+        "h4_solved": 28,
+        "h4_extra": 513,
+        "h6_solved": 32,
+        "h6_extra": 742,
+        "h6_curve": [
+          0,
+          16,
+          22,
+          26,
+          28,
+          30,
+          32
+        ]
+      },
+      "tier631_hybrid_cert_all": {
+        "h4_solved": 27,
+        "h4_extra": 513,
+        "h6_solved": 33,
+        "h6_extra": 745,
+        "h6_curve": [
+          0,
+          16,
+          22,
+          25,
+          27,
+          29,
+          33
+        ]
+      },
+      "tier421_sym_cert_all": {
+        "h4_solved": 27,
+        "h4_extra": 512,
+        "h6_solved": 32,
+        "h6_extra": 744,
+        "h6_curve": [
+          0,
+          16,
+          22,
+          26,
+          27,
+          29,
+          32
+        ]
+      },
+      "tier631_sym_cert_last2": {
+        "h4_solved": 73,
+        "h4_extra": 454,
+        "h6_solved": 89,
+        "h6_extra": 583,
+        "h6_curve": [
+          0,
+          9,
+          43,
+          66,
+          77,
+          86,
+          89
+        ]
+      }
+    },
+    "selected_anytime": "learned_plus_cblock2_cert1",
+    "selected_short_h4": "learned_plus_cblock2_cert1",
+    "selected_deep_h6": "learned_plus_cblock2_cert1"
+  },
+  "cold_score23_816": {
+    "total_traces": 816,
+    "tapes_restored_verified": 4896,
+    "wrong_claims": 0,
+    "results": {
+      "compass_learned_clean": [
+        0,
+        178,
+        368,
+        560,
+        600,
+        608,
+        614,
+        2158,
+        2582
+      ],
+      "anytime_hybrid_clean": [
+        0,
+        176,
+        365,
+        559,
+        613,
+        630,
+        638,
+        2164,
+        2553
+      ],
+      "budget_scheduled_clean": [
+        0,
+        176,
+        365,
+        559,
+        613,
+        630,
+        638,
+        2164,
+        2553
+      ],
+      "compass_learned_carry": [
+        0,
+        178,
+        370,
+        547,
+        598,
+        610,
+        616,
+        2169,
+        2593
+      ],
+      "anytime_hybrid_carry": [
+        0,
+        176,
+        367,
+        550,
+        612,
+        630,
+        645,
+        2171,
+        2561
+      ],
+      "budget_scheduled_carry": [
+        0,
+        176,
+        367,
+        550,
+        612,
+        630,
+        645,
+        2171,
+        2561
+      ]
+    },
+    "by_support_size": {
+      "compass_learned_clean": {
+        "size_1": [
+          204,
+          203,
+          204
+        ],
+        "size_2": [
+          408,
+          397,
+          407
+        ],
+        "size_3": [
+          102,
+          0,
+          3
+        ],
+        "size_4": [
+          102,
+          0,
+          0
+        ]
+      },
+      "anytime_hybrid_clean": {
+        "size_1": [
+          204,
+          202,
+          204
+        ],
+        "size_2": [
+          408,
+          396,
+          403
+        ],
+        "size_3": [
+          102,
+          15,
+          26
+        ],
+        "size_4": [
+          102,
+          0,
+          5
+        ]
+      },
+      "budget_scheduled_clean": {
+        "size_1": [
+          204,
+          202,
+          204
+        ],
+        "size_2": [
+          408,
+          396,
+          403
+        ],
+        "size_3": [
+          102,
+          15,
+          26
+        ],
+        "size_4": [
+          102,
+          0,
+          5
+        ]
+      },
+      "compass_learned_carry": {
+        "size_1": [
+          204,
+          203,
+          204
+        ],
+        "size_2": [
+          408,
+          393,
+          407
+        ],
+        "size_3": [
+          102,
+          2,
+          5
+        ],
+        "size_4": [
+          102,
+          0,
+          0
+        ]
+      },
+      "anytime_hybrid_carry": {
+        "size_1": [
+          204,
+          202,
+          204
+        ],
+        "size_2": [
+          408,
+          392,
+          403
+        ],
+        "size_3": [
+          102,
+          18,
+          33
+        ],
+        "size_4": [
+          102,
+          0,
+          5
+        ]
+      },
+      "budget_scheduled_carry": {
+        "size_1": [
+          204,
+          202,
+          204
+        ],
+        "size_2": [
+          408,
+          392,
+          403
+        ],
+        "size_3": [
+          102,
+          18,
+          33
+        ],
+        "size_4": [
+          102,
+          0,
+          5
+        ]
+      }
+    }
+  },
+  "cold_selection_384": {
+    "total_panels": 384,
+    "tapes_restored_verified": 768,
+    "arms": {
+      "compass_learned_recorded_h4": {
+        "guaranteed": 118,
+        "correct": 233,
+        "extra": 1243,
+        "wrong": 0
+      },
+      "compass_conflict_recorded_h4": {
+        "guaranteed": 123,
+        "correct": 165,
+        "extra": 1302,
+        "wrong": 0
+      },
+      "compass_selector_recorded_h4": {
+        "guaranteed": 127,
+        "correct": 234,
+        "extra": 1244,
+        "wrong": 0
+      },
+      "anytime_hybrid": {
+        "h4_guaranteed": 116,
+        "h4_union_with_compass_selector": 127,
+        "h4_exclusive_over_compass_selector": 0,
+        "h4_correct": 242,
+        "h4_extra": 1245,
+        "h6_correct": 293,
+        "h6_extra": 1505,
+        "wrong": 0,
+        "by_support_size": {
+          "1": {
+            "n": 96,
+            "h4_corr": 87,
+            "h6_corr": 96
+          },
+          "2": {
+            "n": 192,
+            "h4_corr": 141,
+            "h6_corr": 161
+          },
+          "3": {
+            "n": 96,
+            "h4_corr": 14,
+            "h6_corr": 36
+          }
+        },
+        "by_schedule_pattern": {
+          "0": {
+            "n": 96,
+            "h4_corr": 72,
+            "h6_corr": 81,
+            "h4_guar": 3
+          },
+          "1": {
+            "n": 96,
+            "h4_corr": 77,
+            "h6_corr": 82,
+            "h4_guar": 60
+          },
+          "2": {
+            "n": 96,
+            "h4_corr": 36,
+            "h6_corr": 56,
+            "h4_guar": 16
+          },
+          "3": {
+            "n": 96,
+            "h4_corr": 57,
+            "h6_corr": 74,
+            "h4_guar": 37
+          }
+        }
+      },
+      "budget_scheduled": {
+        "h4_guaranteed": 116,
+        "h4_union_with_compass_selector": 127,
+        "h4_exclusive_over_compass_selector": 0,
+        "h4_correct": 242,
+        "h4_extra": 1245,
+        "h6_correct": 293,
+        "h6_extra": 1505,
+        "wrong": 0,
+        "by_support_size": {
+          "1": {
+            "n": 96,
+            "h4_corr": 87,
+            "h6_corr": 96
+          },
+          "2": {
+            "n": 192,
+            "h4_corr": 141,
+            "h6_corr": 161
+          },
+          "3": {
+            "n": 96,
+            "h4_corr": 14,
+            "h6_corr": 36
+          }
+        },
+        "by_schedule_pattern": {
+          "0": {
+            "n": 96,
+            "h4_corr": 72,
+            "h6_corr": 81,
+            "h4_guar": 3
+          },
+          "1": {
+            "n": 96,
+            "h4_corr": 77,
+            "h6_corr": 82,
+            "h4_guar": 60
+          },
+          "2": {
+            "n": 96,
+            "h4_corr": 36,
+            "h6_corr": 56,
+            "h4_guar": 16
+          },
+          "3": {
+            "n": 96,
+            "h4_corr": 57,
+            "h6_corr": 74,
+            "h4_guar": 37
+          }
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "nk1_3error_overflow_true_world_eliminated": true,
+    "nk1_note": "Honest scope boundary: <=2-error guard requires total flips <= 2; 3 flips exits guard envelope"
+  }
+}
