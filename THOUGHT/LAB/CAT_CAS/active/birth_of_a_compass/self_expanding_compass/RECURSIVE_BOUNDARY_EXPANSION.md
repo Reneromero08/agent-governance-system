@@ -558,6 +558,27 @@ new reading has the same meaning and change how it searches.
 Keep all scored circuit data out of learning. Distinguish a
 shorter equivalent measurement from a new channel.
 
+## Predicting its own search bill
+
+In [pricing a measurement](pricing_a_measurement/REPORT.md) the
+reader exposed 1,938 cases of excess cost. It measured two supplied
+searches and wrote two work formulas into the inherited weights.
+On 374 fresh requests both predictions agreed with exact counts,
+including algebraic counts for runs that exceeded the budget.
+The learned controller certified 246 minima against 244 for a
+budget split and 322 for a simple shortest-combinations-first
+search. All 128 refusals came from the two largest networks.
+The reader knew the price of its procedures and lacked another
+way to search. No new observation was involved.
+
+A post-score combination would certify 360. Preserve this control
+as a strong incumbent. On separate development data can the
+learner expose its own failure, generate a way to join shorter
+partial answers and model the bill and likelihood of success?
+Require new graphs, new random cases, a fixed memory account,
+matched search budgets, independent optimality checks and cold
+replay. Keep every scored request and its optimum out of fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
