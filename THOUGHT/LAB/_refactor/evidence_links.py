@@ -14,9 +14,13 @@ MAX_BYTES = 16 * 1024 * 1024
 SHA = re.compile("[0-9a-f]{64}")
 PMU = LAB / "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography"
 WALL = LAB / "CAT_CAS/active/small_wall_phase6/phase6b6/evidence"
+RECONCILIATIONS = {"POST_SEAL_GIT_OBJECT_RECONCILIATION.json",
+                   "110_detect_worktree_vs_git_blob_hash_mismatch.json",
+                   "111_enumerate_every_mismatched_inventory_entry.json"}
 PACKETS = {"SOURCE_PACKAGE_RECEIPT.json", "DISCOVERY_CONTROLLER_RESULT.json",
+           "OFFICIAL_SOURCE_PACKAGE_RECEIPT.json", "OFFICIAL_DEPLOYMENT_RECEIPT.json",
            "FINAL_BINDINGS.json", "FINAL_EVIDENCE_INVENTORY.json", "TARGET_EVIDENCE_INVENTORY.json",
-           "superseded_root_inventory.json", "negative_test_summary.json", "result.json"}
+           "superseded_root_inventory.json", "negative_test_summary.json", "result.json"} | RECONCILIATIONS
 TRANSFER_KINDS = {"research_transfer", "transfer_evidence", "transfer_input"}
 SCHEMA = """
 CREATE TABLE holo_pins(src TEXT, dst TEXT, field TEXT, sha TEXT,
@@ -41,9 +45,35 @@ def member(name, size):
             and type(size) is int and 0 <= size < 2**63)
 
 
+def official_members(src, obj):
+    """Local paired runs name a separate official science package in deployment custody."""
+    nested = src.name == "OFFICIAL_DEPLOYMENT_RECEIPT.json"
+    if nested and obj.get("schema") != "FAMILY10H_LOCAL_PAIRED_DEPLOYMENT_RECEIPT_V1":
+        return
+    pkg = obj.get("source_package") if nested else obj
+    if not isinstance(pkg, dict) or pkg.get("schema") != "FAMILY10H_LOCAL_PAIRED_SOURCE_PACKAGE_RECEIPT_V1":
+        return
+    custody = pkg.get("deployment_custody")
+    if not isinstance(custody, dict) or custody.get("schema") != "FAMILY10H_RELATION_SPATIAL_DEPLOYMENT_CUSTODY_V1":
+        return
+    package = custody.get("science_package_id")
+    run = custody.get("local_paired_transaction_run_id")
+    if (not re.fullmatch(r"family10h_relation_spatial_[a-z0-9_]+", str(package))
+            or not re.fullmatch(r"family10h_primary_minus_sham_local_paired_differential_v1_\d+", str(run))
+            or not re.fullmatch(package + r"_\d+", str(custody.get("transaction_run_id")))):
+        return
+    attempt = PMU / "runs" / run / "attempt_1"
+    if src.parent in (attempt, attempt / "preflight_failed_0"):
+        prefix = "/source_package/files/" if nested else "/files/"
+        yield from source_members(pkg, prefix, PMU / "official" / package)
+
+
 def pmu_members(src, obj):
     """Screen packages store generated_source beneath source/ inside the tarball."""
     if not isinstance(obj, dict):
+        return
+    if src.name in ("OFFICIAL_SOURCE_PACKAGE_RECEIPT.json", "OFFICIAL_DEPLOYMENT_RECEIPT.json"):
+        yield from official_members(src, obj)
         return
     if src.name == "DISCOVERY_CONTROLLER_RESULT.json":
         pkg = obj.get("package")
@@ -63,11 +93,42 @@ def pmu_members(src, obj):
     screen = PMU / "screens" / run[1]
     if pkg is obj and src.parent != screen:
         return
+    yield from source_members(pkg, prefix, screen / "generated_source")
+
+
+def source_members(pkg, prefix, base):
+    if not isinstance(pkg.get("files"), dict):
+        return
     for key, item in pkg["files"].items():
         if not isinstance(item, dict) or not key.startswith("source/") or not member(key, item.get("size_bytes")):
             continue
         pointer = prefix + key.replace("~", "~0").replace("/", "~1") + "/sha256"
-        yield pointer, screen / "generated_source" / key[7:], item["size_bytes"]
+        yield pointer, base / key[7:], item["size_bytes"]
+
+
+def reconciled_members(src, obj):
+    """Only match the Git bytes, never the superseded CRLF inventory digest."""
+    if not isinstance(obj, dict):
+        return
+    base = src.parent
+    if src.name == "POST_SEAL_GIT_OBJECT_RECONCILIATION.json":
+        schema = "CAT_CAS_PHASE6B6_POST_SEAL_GIT_OBJECT_RECONCILIATION_V1"
+    else:
+        schema = "CAT_CAS_PHASE6B6_GIT_OBJECT_MISMATCH_DETECTION_V1"
+        if base.parts[-2:] != ("local", "git_object_reconciliation"):
+            return
+        base = base.parent.parent
+    rows = obj.get("mismatches")
+    if (obj.get("schema_id") != schema or base.parent != WALL
+            or not re.fullmatch(r"nonhardware_qualification_[a-f0-9]{8}_subject_[a-f0-9]{8}", base.name)
+            or not isinstance(rows, list) or len(rows) != obj.get("mismatch_count")):
+        return
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or row.get("difference_class") != "CRLF_WORKTREE_VS_LF_GIT_BLOB":
+            continue
+        name, size = row.get("relative_path"), row.get("git_blob_byte_size")
+        if member(name, size):
+            yield f"/mismatches/{i}/git_blob_sha256", base / name, size
 
 
 def stream_members(base, row, prefix):
@@ -93,6 +154,9 @@ def packet_members(src, obj):
         yield from pmu_members(src, obj)
         return
     if not src.is_relative_to(WALL):
+        return
+    if src.name in RECONCILIATIONS:
+        yield from reconciled_members(src, obj)
         return
     base, prefix = src.parent, ""
     schema = obj.get("schema_id") if isinstance(obj, dict) else None

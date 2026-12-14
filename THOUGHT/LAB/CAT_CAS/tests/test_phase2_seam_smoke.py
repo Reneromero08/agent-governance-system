@@ -11,7 +11,6 @@ import importlib
 import importlib.util
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -211,18 +210,9 @@ def test_formula_v23_predecessors_and_validators(tmp_path: Path):
     for pred in preds:
         assert (REPO_ROOT / pred).exists(), f"Missing predecessor path: {pred}"
 
-    # generate_index --check and test_generator
-    r_idx = subprocess.run(
-        [sys.executable, str(v23_root / "_meta/generate_index.py"), "--root", str(v23_root), "--check"],
-        capture_output=True, text=True,
-    )
-    assert r_idx.returncode == 0, r_idx.stderr
-
-    r_fix = subprocess.run(
-        [sys.executable, str(v23_root / "_meta/test_generator.py")],
-        capture_output=True, text=True,
-    )
-    assert r_fix.returncode == 0, r_fix.stdout + r_fix.stderr
+    # This smoke test always requires fixtures, even when the CLI can skip them.
+    gate = _load_module_from_path("v23_gate_smoke", v23_root / "_meta/v23_gate.py")
+    assert gate.check_catalog(v23_root)
 
     # Validator edge checks: invalid tier, duplicate claim id, key_results substring spoof, backslash traversal
     vv = _load_module_from_path("v23_validate_verdict_smoke", v23_root / "_meta/validate_verdict.py")

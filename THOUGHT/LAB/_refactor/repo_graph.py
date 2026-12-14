@@ -261,6 +261,14 @@ class Graph:
         modules = {}
         for target, line, basis in self.resolver.targets(src, tree, modules=modules):
             self.add(src, target, "imports", basis, line)
+            if target == LAB / "_lib/env_paths.py" and any(
+                    isinstance(stmt, ast.ImportFrom) and stmt.module == "_lib" and not stmt.level
+                    and stmt.lineno == line and any(a.name == "env_paths" and not a.asname for a in stmt.names)
+                    for stmt in tree.body):
+                modules["env_paths"] = (line, "lab-env")
+        for script, line in impact.invoked_scripts(tree, src, modules):
+            if script in self.python:
+                self.add(src, script, "invokes", "inferred", line)
         redirected = set()
         if src in AUDIO_INPUTS and AUDIO_LAUNCHER in self.python:
             for node in tree.body:
@@ -686,6 +694,7 @@ class Graph:
         """, (project,))
         links = Counter()
         calls, tests, collisions, builtins = set(), [], set(), {}
+        reviewed = impact.reviewed_calls()
         local_names = self.resolver.names | {part for p in self.python for part in p.parts[:-1]}
         external = {}
         for a, b, kind, n, strategy, src, dst, line, child, parent in rows:
@@ -708,8 +717,10 @@ class Graph:
                 tests.append((a, b, src, dst))
                 continue
             uncertain = impact.uncertain_call(n, strategy)
-            if (kind == "CALLS" and uncertain and parent in impact.BUILTIN_CALLS
-                    and impact.builtin_collision(ROOT, Path(a), hashes[a], parent, builtins)):
+            if kind == "CALLS" and uncertain and (
+                    (a, b, parent, hashes[a], hashes[b]) in reviewed
+                    or (parent in impact.BUILTIN_CALLS
+                        and impact.builtin_collision(ROOT, Path(a), hashes[a], parent, builtins))):
                 collisions.add((src, dst))
                 continue
             if kind == "CALLS" and not uncertain:

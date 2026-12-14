@@ -68,6 +68,8 @@ def path_value(expr, names, depth=0):
                     and leaf.value and Path(leaf.value).name == leaf.value and leaf.value != ".."):
                 return base.with_name(leaf.value)
         name = ast.unparse(func) if isinstance(func, (ast.Name, ast.Attribute)) else ""
+        if not expr.args and name == "env_paths.repo_root" and names.get("env_paths") == "lab-env":
+            return Path()
         if not expr.args and isinstance(func, ast.Name):
             return names.get(name + "()")
         if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:
@@ -316,6 +318,58 @@ def file_loads(tree, source, modules=None, *, data=None):
             unresolved = True
         if unresolved:
             yield None, node.lineno
+
+
+def python_launches(tree):
+    """Follow the script slot of sys.executable, including a single local command wrapper."""
+    functions = [f for f in tree.body if isinstance(f, ast.FunctionDef)]
+    bindings = _local_bindings(tree)
+    if bindings["subprocess"] != 1 or bindings["sys"] != 1:
+        return
+    imports = {item.name for stmt in tree.body if isinstance(stmt, ast.Import)
+               for item in stmt.names if not item.asname}
+    if not {"subprocess", "sys"} <= imports:
+        return
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess"
+                and node.func.attr in ("run", "Popen", "call", "check_call", "check_output")
+                and node.args and not any(k.arg in ("shell", "executable", None) for k in node.keywords)):
+            continue
+        command = node.args[0]
+        if isinstance(command, (ast.List, ast.Tuple)):
+            yield command, node.lineno
+            continue
+        if not isinstance(command, ast.Name):
+            continue
+        for fn in functions:
+            params = [arg.arg for arg in fn.args.args]
+            if (bindings[fn.name] != 1 or fn.decorator_list or fn.args.posonlyargs or command.id not in params
+                    or not fn.lineno < node.lineno <= fn.end_lineno
+                    or _local_bindings(fn)[command.id] != 1):
+                continue
+            slot = params.index(command.id)
+            for call in ast.walk(tree):
+                if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                        and call.func.id == fn.name and call.lineno > fn.end_lineno
+                        and len(call.args) > slot and isinstance(call.args[slot], (ast.List, ast.Tuple))):
+                    yield call.args[slot], call.lineno
+
+
+def invoked_scripts(tree, source, modules):
+    for command, line in python_launches(tree):
+        if len(command.elts) < 2 or ast.unparse(command.elts[0]) != "sys.executable":
+            continue
+        script = command.elts[1]
+        # A bare relative script is cwd-dependent. Require a path expression.
+        if isinstance(script, ast.Constant):
+            continue
+        names = _module_paths(tree, source, modules, before=line)
+        scope = next((f for f in tree.body if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                      and f.lineno < line <= f.end_lineno), None)
+        target = path_value(script, _local_paths(scope, names, line) if scope else names)
+        if target and target.suffix == ".py" and not target.is_absolute() and ".." not in target.parts:
+            yield target, line
 
 
 def imports(tree):
@@ -632,6 +686,23 @@ def external_bases(tree, local_names):
 
 
 BUILTIN_CALLS = frozenset({"open", "next", "hash", "print"})
+CALL_REVIEW = LAB / "_refactor/reviewed_calls.tsv"
+CALL_REVIEW_SHA = "b08ba13bd4253cdbeb97a5286fdac0d8fcb3b4c6c91d222398da4f47916880e6"
+
+
+def reviewed_calls():
+    """Exclude only reviewed symbol collisions, scoped to both paths and both digests."""
+    try:
+        if CALL_REVIEW.resolve() != CALL_REVIEW or CALL_REVIEW.stat().st_size > 262144:
+            return set()
+        data = CALL_REVIEW.read_bytes()
+    except (OSError, RuntimeError):
+        return set()
+    if hashlib.sha256(data).hexdigest() != CALL_REVIEW_SHA:
+        return set()
+    rows = (line.split("\t") for line in data.decode().splitlines()[1:])
+    return {(src, dst, symbol, x, y) for decision, symbol, src, dst, x, y, note in rows
+            if decision == "exclude"}
 
 
 def bare_builtins(tree):
@@ -700,6 +771,8 @@ def indexed_calls(db, target, symbol, depth, warnings):
     root = Path(root)
     target = LAB.relative_to(root) / target
     checked, builtins = {}, {}
+    reviewed = reviewed_calls()
+    prefix = PREFIX if root == LAB else Path()
 
     def current(path):
         if path not in checked:
@@ -724,9 +797,9 @@ def indexed_calls(db, target, symbol, depth, warnings):
         node, chain = queue.popleft()
         if len(chain) >= depth:
             continue
-        for caller, filename, line, candidates, strategy, callee in db.execute("""
+        for caller, filename, line, candidates, strategy, callee, dest in db.execute("""
             SELECT n.id, n.file_path, coalesce(json_extract(e.properties,'$.line'), n.start_line),
-                   json_extract(e.properties,'$.candidates'), json_extract(e.properties,'$.strategy'), t.name
+                   json_extract(e.properties,'$.candidates'), json_extract(e.properties,'$.strategy'), t.name, t.file_path
             FROM edges e JOIN nodes n ON n.id=e.source_id JOIN nodes t ON t.id=e.target_id
             WHERE e.project=? AND e.target_id=? AND e.type='CALLS'
             ORDER BY n.file_path, n.start_line""", (project, node)):
@@ -737,6 +810,8 @@ def indexed_calls(db, target, symbol, depth, warnings):
                 warnings.add(f"stale: {path}")
                 continue
             if uncertain_call(candidates, strategy):
+                if (str(prefix / path), str(prefix / dest), callee, checked[path], checked.get(Path(dest))) in reviewed:
+                    continue
                 if builtin_collision(root, path, checked[path], callee, builtins):
                     continue
                 line = f"{line}?"

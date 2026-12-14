@@ -37,6 +37,17 @@ def _run(label: str, cmd: list[str]) -> bool:
     return True
 
 
+def check_catalog(root: Path, *, fixtures: bool = True) -> bool:
+    """Shared by the full gate and CAT_CAS smoke tests. Run both checks on failure."""
+    ok = _run(
+        "index_check",
+        [sys.executable, str(META / "generate_index.py"), "--root", str(root), "--check"],
+    )
+    if fixtures:
+        ok &= _run("schema_fixtures", [sys.executable, str(META / "test_generator.py")])
+    return ok
+
+
 def _check_ascii(root: Path) -> bool:
     bad: list[str] = []
     for p in sorted(root.rglob("*")):
@@ -82,15 +93,8 @@ def main(argv: list[str] | None = None) -> int:
     if not verdicts:
         print("[v23_gate] verdicts: 0 live q*/VERDICT.md files (fresh campaign ready)")
 
-    # 2. Check INDEX.md is byte-current
-    ok &= _run(
-        "index_check",
-        [sys.executable, str(META / "generate_index.py"), "--root", str(root), "--check"],
-    )
-
-    # 3. Run all red-team & positive schema fixtures
-    if not args.skip_fixtures and (META / "test_generator.py").is_file():
-        ok &= _run("schema_fixtures", [sys.executable, str(META / "test_generator.py")])
+    # 2-3. The CLI permits installations without optional fixture tooling.
+    ok &= check_catalog(root, fixtures=not args.skip_fixtures and (META / "test_generator.py").is_file())
 
     # 4. Run FormalGen compositional + evidence custody audit over v2_3
     if FORMALGEN_CLI.is_file():

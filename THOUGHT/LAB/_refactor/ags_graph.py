@@ -330,6 +330,7 @@ def calls(db, name, limit, include_ambiguous=False):
     if not live.CBM.is_file():
         raise ValueError("Codebase Memory is still indexing")
     builtins = {}
+    reviewed = graph.impact.reviewed_calls()
     with closing(graph.readonly(live.CBM)) as cbm:
         sql = """SELECT DISTINCT a.file_path,coalesce(json_extract(e.properties,'$.line'),a.start_line),
                  b.file_path,coalesce(json_extract(e.properties,'$.candidates'),1),x.sha256,y.sha256,
@@ -345,7 +346,8 @@ def calls(db, name, limit, include_ambiguous=False):
             if uncertain and not include_ambiguous:
                 continue
             if valid(db, a, x) and valid(db, b, y):
-                if uncertain and graph.impact.builtin_collision(graph.ROOT, Path(a), x, name, builtins):
+                if uncertain and ((a, b, name, x, y) in reviewed
+                                  or graph.impact.builtin_collision(graph.ROOT, Path(a), x, name, builtins)):
                     continue
                 mark = "ambiguous" if uncertain else "indexed"
                 yield f"{a}:{line} -> {b} · {name} ({mark})"

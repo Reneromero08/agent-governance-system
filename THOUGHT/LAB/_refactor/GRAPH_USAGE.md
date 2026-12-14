@@ -262,6 +262,16 @@ Inspect with `journalctl --user -u ags-graph-vault.service -n 5`.
 
 ## Reading an answer
 
+- For a Python subprocess, follow `invokes` from the caller to the script.
+  The graph follows `sys.executable` through one local command wrapper.
+  For example, CAT_CAS's [smoke test](../CAT_CAS/tests/test_phase2_seam_smoke.py)
+  loads the [FORMULA gate](../FORMULA/active/v2_3/_meta/v23_gate.py).
+  Its shared `check_catalog` runs the index check and the fixture suite.
+  CAT_CAS requires both. The full gate retains its own fixture option.
+- [Reviewed call pairs](reviewed_calls.tsv) record why an ambiguous name
+  matched across projects. Exclusions require the exact symbol, both paths,
+  both hashes and the reviewed table digest. Confirmed calls stay visible.
+  Entries marked `review` include runtime callbacks and dynamic execution.
 - `impact.py` checks current Lab Python imports and a subset of dynamic file loads.
   The loader scan handles single assignments in top-level functions,
   aliased `pathlib.Path`, literal `Path.with_name` siblings and one direct
@@ -340,6 +350,13 @@ named screen's `generated_source/`. Small Wall phase6b6 inventories and
 negative-test streams use their recorded packet and case directories.
 A null `primary_ptr` marks these path hints. The file must match both size
 and SHA-256. A missing or changed copy leaves the ambiguity visible.
+
+Local paired PMU deployments identify a separate science package. Follow
+the package named in the custody record only when both run IDs agree with
+their respective locations. For Small Wall reconciliation reports, match
+the Git blob size and digest at the recorded path. The old CRLF inventory
+describes different bytes. Empty streams often share a digest across many
+runs and need independent path evidence.
 
 ## Scope
 

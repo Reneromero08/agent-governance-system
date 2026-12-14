@@ -72,6 +72,46 @@ class EvidenceTests(unittest.TestCase):
         pkg["files"] = {"source/../escape.c": item}
         self.assertFalse(list(links.packet_members(receipt, pkg)))
 
+    def test_official_receipts_use_deployment_custody(self):
+        run = "family10h_primary_minus_sham_local_paired_differential_v1_0"
+        folder = links.PMU / "runs" / run / "attempt_1"
+        package = "family10h_relation_spatial_demo"
+        dst = links.PMU / "official" / package / "a.c"
+        src = folder / "OFFICIAL_DEPLOYMENT_RECEIPT.json"
+        self.data[dst] = self.data[self.home / "a.c"] = b"x" * 128
+        custody = dict(schema="FAMILY10H_RELATION_SPATIAL_DEPLOYMENT_CUSTODY_V1",
+                       local_paired_transaction_run_id=run, science_package_id=package,
+                       transaction_run_id=package + "_0")
+        pkg = dict(schema="FAMILY10H_LOCAL_PAIRED_SOURCE_PACKAGE_RECEIPT_V1", deployment_custody=custody,
+                   files={"source/a.c": dict(sha256=digest(self.data[dst]), size_bytes=128)})
+        obj = dict(schema="FAMILY10H_LOCAL_PAIRED_DEPLOYMENT_RECEIPT_V1", source_package=pkg)
+        self.data[src] = json.dumps(obj).encode()
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(src, dst)})
+        custody["transaction_run_id"] = "different_0"
+        self.data[src] = json.dumps(obj).encode()
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+
+    def test_reconciliation_requires_git_bytes_at_the_recorded_location(self):
+        folder = links.WALL / "nonhardware_qualification_12345678_subject_abcdef12"
+        src = folder / "POST_SEAL_GIT_OBJECT_RECONCILIATION.json"
+        dst = folder / "a.txt"
+        self.data[dst] = self.data[self.home / "b.txt"] = b"x" * 128
+        row = dict(difference_class="CRLF_WORKTREE_VS_LF_GIT_BLOB", relative_path="a.txt",
+                   git_blob_byte_size=128, git_blob_sha256=digest(self.data[dst]))
+        obj = dict(schema_id="CAT_CAS_PHASE6B6_POST_SEAL_GIT_OBJECT_RECONCILIATION_V1",
+                   mismatch_count=1, mismatches=[row])
+        self.data[src] = json.dumps(obj).encode()
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(src, dst)})
+        row["git_blob_byte_size"] = 129
+        self.data[src] = json.dumps(obj).encode()
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+        row["relative_path"] = "../a.txt"
+        self.assertFalse(list(links.packet_members(src, obj)))
+
     def test_negative_streams_require_matching_root_and_case(self):
         base = links.WALL / "a/target/final_01234567_root/results/negative_tests"
         src = base / "case/result.json"

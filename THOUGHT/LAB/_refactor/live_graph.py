@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "12"  # Re-evaluate packet members and loader paths in existing records.
+VERSION = "13"  # Re-evaluate script invocations and packet members.
 
 
 def boundary():
@@ -59,7 +59,8 @@ def db_token():
     try:
         st = CBM.stat()
         # Invalidate only the imported relationships when confidence rules change.
-        return f"symbol-pairs-v6-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
+        reviewed = bool(graph.impact.reviewed_calls())
+        return f"symbol-pairs-v7-{reviewed}-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
     except FileNotFoundError:
         return ""
 

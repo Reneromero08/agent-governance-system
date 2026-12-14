@@ -14,6 +14,48 @@ spec.loader.exec_module(impact)
 
 
 class ImpactTests(unittest.TestCase):
+    def test_review_requires_pinned_content(self):
+        self.assertEqual(len(impact.reviewed_calls()), 44)
+        with patch.object(impact, "CALL_REVIEW_SHA", "changed"):
+            self.assertFalse(impact.reviewed_calls())
+
+    def test_script_slot_and_wrapper_do_not_promote_arguments(self):
+        text = """import subprocess, sys
+HERE = Path(__file__).resolve().parent
+def run(label, cmd):
+    return subprocess.run(cmd)
+def audit():
+    root = HERE / 'scripts'
+    run('check', [sys.executable, str(root / 'check.py'), str(root / 'data.py')])
+    subprocess.run([sys.executable, str(root / 'direct.py')], cwd=HERE)
+    subprocess.run([sys.executable, '-m', str(root / 'unknown.py')])
+    subprocess.run([sys.executable, str(root / 'shell.py')], shell=True)
+def unknown(HERE):
+    subprocess.run([sys.executable, str(HERE / 'missing.py')])
+"""
+        def scan(code):
+            return list(impact.invoked_scripts(ast.parse(code), Path("demo/run.py"), {}))
+
+        direct = (Path("demo/scripts/direct.py"), 8)
+        self.assertEqual(scan(text), [(Path("demo/scripts/check.py"), 7), direct])
+        self.assertEqual(scan(text.replace("return subprocess.run", "cmd = other; return subprocess.run")), [direct])
+        self.assertEqual(scan(text + "run = other"), [direct])
+        self.assertFalse(scan(text + "subprocess = other"))
+
+    def test_formula_catalog_does_not_hide_failure_or_skip_required_fixtures(self):
+        path = impact.LAB / "FORMULA/active/v2_3/_meta/v23_gate.py"
+        gate_spec = importlib.util.spec_from_file_location("gate", path)
+        gate = importlib.util.module_from_spec(gate_spec)
+        gate_spec.loader.exec_module(gate)
+        for results in ([False, True], [True, False], [True, True]):
+            with patch.object(gate, "_run", side_effect=results) as run:
+                self.assertEqual(gate.check_catalog(Path("custom root")), all(results))
+                self.assertEqual([c.args[0] for c in run.call_args_list], ["index_check", "schema_fixtures"])
+                self.assertEqual(run.call_args_list[0].args[1][-3:], ["--root", "custom root", "--check"])
+        with patch.object(gate, "_run", return_value=True) as run:
+            self.assertTrue(gate.check_catalog(Path("custom root"), fixtures=False))
+            run.assert_called_once()
+
     def test_builtin_filter_rejects_possible_shadowing(self):
         tree = ast.parse("print(hash(next(open(path))))")
         self.assertEqual(impact.bare_builtins(tree), {"print", "open", "next", "hash"})
@@ -243,6 +285,12 @@ def check(name):
 
         self.assertEqual(paths(1), [((middle, "20?"),)])
         self.assertEqual(paths(4), [((middle, "20?"),), ((test, 30), (middle, "20?"))])
+        key = (str(impact.PREFIX / middle), str(impact.PREFIX / target), "f",
+               *(hashlib.sha256((impact.LAB / p).read_bytes()).hexdigest() for p in (middle, target)))
+        with patch.object(impact, "reviewed_calls", return_value={key}):
+            self.assertEqual(paths(4), [])
+        with patch.object(impact, "reviewed_calls", return_value={key[:-1] + ("old",)}):
+            self.assertEqual(paths(1), [((middle, "20?"),)])
         db.execute("UPDATE file_hashes SET sha256 = '' WHERE rel_path = ?", (str(middle),))
         self.assertEqual(paths(4), [])
         self.assertIn(f"stale: {middle}", warnings)
