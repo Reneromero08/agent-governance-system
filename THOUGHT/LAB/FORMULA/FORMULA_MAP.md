@@ -10,7 +10,7 @@ FORMULA is a falsification lab for the single relational formula R = (E / nabla_
 2. For a new test, use the [runbook](active/v2_3/_meta/RUNBOOK.md), [verdict schema](active/v2_3/_meta/VERDICT_SCHEMA.md), [variables](active/v2_3/VARIABLES.md) and [predictions](active/v2_3/PREDICTIONS.md).
 3. Use this map for lineage. The older [Formula text](../../../LAW/CANON/archive/FORMULA.md) is archived. The [v2_2 reconciliation](active/v2_3/V2_2_RECONCILIATION.md) explains earlier verdicts.
 
-v4 is the empirical baseline corpus, not authority. Its own INDEX.md says no v4 claim is confirmed until a locked mapping, executable test, external or independent data, baseline, and verdict exist. The v4 QEC paper reports alpha 0.82 with R2 0.94 at d=9, but that fit included d=13 in training. v4/FORMALIZATION/HARDENING_RESULTS.md gives the honest sequential holdout: alpha stabilizes at about 0.66, and hbar_sem != hbar. Cite HARDENING_RESULTS for the number and v2_3 for the claim status. v4/FORMALIZATION/RESOLUTION_HBAR_SEM.md remains TRENDING.
+v4 is the empirical baseline corpus, not authority. Its own [INDEX.md](baselines/v4/INDEX.md) says no v4 claim is confirmed until a locked mapping, executable test, external or independent data, baseline, and verdict exist. The v4 QEC paper reports alpha 0.82 with R2 0.94 at d=9, but that fit included d=13 in training. [HARDENING_RESULTS.md](baselines/v4/FORMALIZATION/HARDENING_RESULTS.md) gives the honest sequential holdout: alpha stabilizes at about 0.66, and hbar_sem != hbar. Cite HARDENING_RESULTS for the number and v2_3 for the claim status. [RESOLUTION_HBAR_SEM.md](baselines/v4/FORMALIZATION/RESOLUTION_HBAR_SEM.md) remains TRENDING.
 
 v3 is a March incubator, not a successor. v2_2 is the last pre-restart verdict ledger; cite it as evidence with its reconciliation caveats, never as authority.
 
@@ -72,7 +72,7 @@ Key drifts that must not be smoothed over:
 | sigma_Feistel | sigma = 2^(-h), h = popcount(mask), SIGMA-FEISTEL-01 | Feistel/XOR single-round byte survival | Varies with h; h=3 gives 0.125 | Not the embedding noise floor. |
 | sigma_embedding_noise_floor | Inverse participation ratio of normalized Gram eigenvalues, SIGMA-EMB-01 | Embedding covariance noise floor | Domain-dependent, varies about 15x | Not the Feistel 2^(-h) value. |
 
-The registry in v2_3/VARIABLES.md is append-only. A verdict must cite the registry ID for every reported R, E, nabla_S, sigma, or Df. In q57 and q06 code, the local symbol R means the number of Feistel rounds, not resonance; that round count maps to DF-FEISTEL-01.
+The registry in [VARIABLES.md](active/v2_3/VARIABLES.md) is append-only. A verdict must cite the registry ID for every reported R, E, nabla_S, sigma, or Df. In q57 and q06 code, the local symbol R means the number of Feistel rounds, not resonance; that round count maps to DF-FEISTEL-01.
 
 ## 7. Data and Shared Code
 

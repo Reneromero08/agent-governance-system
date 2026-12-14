@@ -91,7 +91,7 @@
   {
     "pair": {
       "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/task1_plv.py": "08581bd553e7d12a23adf30a0ae810dbbe40cf47ecb5dc29664c3d91a3501ed0",
-      "THOUGHT/LAB/_lib/receipt.py": "367b5bf33edfdd73d3539839e43350a3768a5ee6b9acd3ec82c20b1a7db0798d"
+      "THOUGHT/LAB/_lib/receipt.py": "23d3d62be471265ef1479a169b3b50233b43a438d0289c2b14f8f0babf374304"
     },
     "receipt": {
       "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",

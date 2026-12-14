@@ -49,7 +49,8 @@ def benchmark(db):
         raise ValueError("Historical benchmark changed. Expected 43 consumers.")
     check("Schedule resolver call files", readers, sources(cat / "_lib/paths.py", "calls"))
     writer = d07 / "official/family10h_relation_spatial_pair_readout_v1_1_segmented/run_relation_spatial_pair_readout.py"
-    other = {writer, cat / "tests/test_family10h_schedule_paths.py", cat / "tests/test_refactor_pass2_integrity.py"}
+    other = {writer, cat / "tests/test_family10h_schedule_paths.py", cat / "tests/test_refactor_pass2_integrity.py",
+             lab / "_refactor/test_path_aliases.py"}
     check("Writer and tests", other, sources(cat / "_lib/paths.py", "calls") - readers, True)
     check("Schedule resolver imports", readers, sources(cat / "_lib/paths.py", "imports"))
     bench = holo / "analysis/bench_compare.py"
@@ -190,7 +191,7 @@ def benchmark(db):
             for name in ("spectral_150_160.json", "spectral_160_170.json")),
         "shared_verifier": has(replay / "strategy_audit.json", cat / "_lib/compass_verification.py", "replay_pin"),
         "receipt_loader": has(lab / "FORMALGEN/formalgen/pipeline.py", lab / "_lib/receipt.py", "loads")
-                          and has(lab / "_lib/receipt.py", cat / "_lib/evidence_custody.py", "loads"),
+                          and has(lab / "_lib/receipt.py", cat / "_lib/evidence_custody.py", "imports"),
         "caller_path": has(bands / "spectral_100_110/recover.py", bands / "hardening/collocation.py", "imports"),
         "deferred_import": has(geom.parent / "coordinate_invention/transfer.py",
                                geom.parent / "autonomous_expansion/range_world.py", "imports"),
