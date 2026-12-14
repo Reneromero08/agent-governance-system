@@ -1062,6 +1062,25 @@ had the necessary spare query in every case. This extra test was
 ours. Require its successor to discover how to challenge its own
 stopping assumption, keeping these cases outside training.
 
+## How much of the first observation must survive?
+
+On [Neon's independent fourth suite](learning_what_to_remember/FOUR.md)
+the cold twelfth policy selected all 20 resolving four-port probes.
+It certified all 20 votes with the first public transcript but only
+two after losing it. The public coset adapter solved ten more either
+way. Full access tied the owner's direct method at 30/30 and 6/6
+refusals, using four extra probes. No fitting used this suite.
+
+The [joint calculation](learning_what_to_remember/JOINT.md) gives
+tight fixed-length widths for any two-item menu with a globally
+resolving option. Without the original transcript, choosing and
+certifying requires 11 bits on all B4 histories, or 10 bits when
+every first reply is balanced. The matching upper and lower bit
+bounds were independently enumerated. Lean verifies the logical
+implications conditional on the counts. These new codes are exact
+controls built after scoring. Teaching the controller to discover
+that its memory must preserve the final decoder remains open.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
