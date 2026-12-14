@@ -579,6 +579,28 @@ Require new graphs, new random cases, a fixed memory account,
 matched search budgets, independent optimality checks and cold
 replay. Keep every scored request and its optimum out of fitting.
 
+## Turning measurements into reusable fragments
+
+The [fragment reader](joining_partial_answers/REPORT.md)
+challenged its incumbent on fresh problems. It inferred the
+matching key and the mask operation from 256 possibilities,
+recovered the coverage and work equations, and wrote them into
+EIGEN_BUDDY. I supplied the indexing template, grammar and
+budget optimizer. The new search certified 129 of 144 independent
+minima against 99 with the old combination, with no lost cases.
+The fixed balanced index matched every outcome and cost. The
+gain came from the additional way of searching. No new physical
+access was involved.
+
+On 96 inputs two layers take 4,656 entries, more than the
+4,096 available. The learner discards the entire second layer.
+Can it diagnose a limitation of its own memory schedule and
+find a way to repeat work instead? A successful search must
+certify that no unexamined fragment hides a shorter solution.
+Keep all earlier outcomes out of new training. Reuse the
+verified joining rule, retest its predecessor and retain the
+balanced policy as an equal-strength control.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

@@ -1,0 +1,2607 @@
+{
+  "audit": [
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 213052,
+      "group": "bounded",
+      "initial": 17,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 5,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 21,
+      "minimum": 12
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 8,
+      "minimum": 8
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 9,
+      "minimum": 5
+    },
+    {
+      "examined": 1176,
+      "group": "bounded",
+      "initial": 15,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 12,
+      "minimum": 7
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 4
+    },
+    {
+      "examined": 213052,
+      "group": "bounded",
+      "initial": 13,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 21,
+      "minimum": 10
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 13,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 7,
+      "minimum": 7
+    },
+    {
+      "examined": 213052,
+      "group": "bounded",
+      "initial": 9,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 18472,
+      "group": "bounded",
+      "initial": 9,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 11,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 16,
+      "minimum": 8
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 8,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 1176,
+      "group": "bounded",
+      "initial": 17,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 6,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 13,
+      "minimum": 7
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 9,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 7,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 5,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 8,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 48,
+      "group": "bounded",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 1176,
+      "group": "bounded",
+      "initial": 17,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 7,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 10,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 12,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 6,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 48,
+      "group": "bounded",
+      "initial": 10,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 48,
+      "group": "bounded",
+      "initial": 11,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 14,
+      "minimum": 7
+    },
+    {
+      "examined": 18472,
+      "group": "bounded",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 11,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 9,
+      "minimum": 9
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 13,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 6,
+      "minimum": 4
+    },
+    {
+      "examined": 48,
+      "group": "bounded",
+      "initial": 14,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 7,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 9,
+      "minimum": 4
+    },
+    {
+      "examined": 1176,
+      "group": "bounded",
+      "initial": 13,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 14,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 15,
+      "minimum": 1
+    },
+    {
+      "examined": 18472,
+      "group": "bounded",
+      "initial": 12,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 11,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 6,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 11,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 1176,
+      "group": "bounded",
+      "initial": 13,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 11,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 5,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 13,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 10,
+      "minimum": 9
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 10,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 11,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 18,
+      "minimum": 13
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 10,
+      "minimum": 7
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 5,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 13,
+      "minimum": 7
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 12,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 18472,
+      "group": "bounded",
+      "initial": 12,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 11,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 8,
+      "minimum": 6
+    },
+    {
+      "examined": 213052,
+      "group": "bounded",
+      "initial": 12,
+      "minimum": 5
+    },
+    {
+      "examined": 48,
+      "group": "bounded",
+      "initial": 11,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 6,
+      "minimum": 5
+    },
+    {
+      "examined": 18472,
+      "group": "bounded",
+      "initial": 17,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 16,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 8,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "tutte_graph",
+      "initial": 9,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "truncated_cube_graph",
+      "initial": 4,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "desargues_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 15,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 3
+    },
+    {
+      "examined": 3469496,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 9,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 96,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 10,
+      "minimum": 2
+    },
+    {
+      "examined": 4656,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 9,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 5,
+      "minimum": 5
+    },
+    {
+      "examined": 147536,
+      "group": "bounded",
+      "initial": 31,
+      "minimum": 4
+    },
+    {
+      "examined": 4656,
+      "group": "bounded",
+      "initial": 21,
+      "minimum": 3
+    },
+    {
+      "examined": 4656,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 15,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 9,
+      "minimum": 2
+    },
+    {
+      "examined": 3469496,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 34,
+      "minimum": 28
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 7
+    },
+    {
+      "examined": 96,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 6,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 30,
+      "minimum": 17
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 4,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 5
+    },
+    {
+      "examined": 4656,
+      "group": "bounded",
+      "initial": 22,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 15,
+      "minimum": 3
+    },
+    {
+      "examined": 147536,
+      "group": "bounded",
+      "initial": 24,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 9,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 2
+    },
+    {
+      "examined": 147536,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 34,
+      "minimum": 22
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 31,
+      "minimum": 22
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 24,
+      "minimum": 21
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 11,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 15,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 10,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 14,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 147536,
+      "group": "bounded",
+      "initial": 29,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 3469496,
+      "group": "bounded",
+      "initial": 21,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 8,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 7,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 23,
+      "minimum": 15
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 8,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 96,
+      "group": "bounded",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 11,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 23,
+      "minimum": 15
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 24,
+      "minimum": 18
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 7,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 12,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 21,
+      "minimum": 18
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 12,
+      "minimum": 7
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 1,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 96,
+      "group": "bounded",
+      "initial": 21,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 23,
+      "minimum": 19
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 6,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 10,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 18,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 7,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 8,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 15,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 29,
+      "minimum": 17
+    },
+    {
+      "examined": 4656,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 3
+    },
+    {
+      "examined": 96,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 8,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 9,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 2,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 9,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 6,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 9,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 3,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 3,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 23,
+      "minimum": 16
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 23,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 7,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 3,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 4,
+      "minimum": 4
+    },
+    {
+      "examined": 0,
+      "group": "hoffman_singleton_graph",
+      "initial": 4,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 6
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 9,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 10,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 0,
+      "group": "dodecahedral_graph",
+      "initial": 8,
+      "minimum": 3
+    },
+    {
+      "examined": 3469496,
+      "group": "bounded",
+      "initial": 21,
+      "minimum": 5
+    },
+    {
+      "examined": 0,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 2,
+      "minimum": 1
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3
+    },
+    {
+      "examined": 0,
+      "group": "les_miserables_graph",
+      "initial": 5,
+      "minimum": 2
+    },
+    {
+      "examined": 147536,
+      "group": "bounded",
+      "initial": 13,
+      "minimum": 4
+    }
+  ],
+  "inputs": [
+    "4f9e1146db4404f9c8a075ecee78ac7ed400bb833e29214846d1f85a34193a61",
+    "90298268a9e449d3c64835ecbbf12fc2c9026096cbdfe2b7515a089f8e17776a"
+  ],
+  "metrics": {
+    "all": {
+      "half": {
+        "done": 263,
+        "paid": 1254,
+        "slots": 4075,
+        "visits": 2523766
+      },
+      "inherited": 2600,
+      "learned": {
+        "done": 263,
+        "paid": 1254,
+        "slots": 4075,
+        "visits": 2523766
+      },
+      "minimum": 1063,
+      "n": 288,
+      "old": {
+        "done": 220,
+        "paid": 1560,
+        "slots": 2048,
+        "visits": 5613836
+      },
+      "random": {
+        "done": 242,
+        "paid": 1407,
+        "slots": 3388,
+        "visits": 4133628
+      },
+      "scratch": {
+        "done": 242,
+        "paid": 1390,
+        "slots": 4089,
+        "visits": 3506038
+      },
+      "sparse": {
+        "done": 192,
+        "paid": 1705,
+        "slots": 0,
+        "visits": 7450636
+      },
+      "vs_half": {
+        "gain": 0,
+        "losses": 0,
+        "wins": 0
+      },
+      "vs_old": {
+        "gain": 0.14930555555555555,
+        "losses": 0,
+        "wins": 43
+      }
+    },
+    "by_type": {
+      "bounded": {
+        "half": {
+          "done": 41,
+          "paid": 276,
+          "slots": 1176,
+          "visits": 554587
+        },
+        "inherited": 846,
+        "learned": {
+          "done": 41,
+          "paid": 276,
+          "slots": 1176,
+          "visits": 554587
+        },
+        "minimum": 140,
+        "n": 48,
+        "old": {
+          "done": 26,
+          "paid": 471,
+          "slots": 0,
+          "visits": 1521028
+        },
+        "random": {
+          "done": 35,
+          "paid": 364,
+          "slots": 1176,
+          "visits": 941184
+        },
+        "scratch": {
+          "done": 41,
+          "paid": 276,
+          "slots": 1176,
+          "visits": 554587
+        },
+        "sparse": {
+          "done": 26,
+          "paid": 471,
+          "slots": 0,
+          "visits": 1521028
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.3125,
+          "losses": 0,
+          "wins": 15
+        }
+      },
+      "generated": {
+        "half": {
+          "done": 40,
+          "paid": 162,
+          "slots": 4075,
+          "visits": 654042
+        },
+        "inherited": 282,
+        "learned": {
+          "done": 40,
+          "paid": 162,
+          "slots": 4075,
+          "visits": 654042
+        },
+        "minimum": 155,
+        "n": 48,
+        "old": {
+          "done": 25,
+          "paid": 222,
+          "slots": 0,
+          "visits": 1635686
+        },
+        "random": {
+          "done": 33,
+          "paid": 196,
+          "slots": 3388,
+          "visits": 1221653
+        },
+        "scratch": {
+          "done": 40,
+          "paid": 162,
+          "slots": 4075,
+          "visits": 654042
+        },
+        "sparse": {
+          "done": 25,
+          "paid": 222,
+          "slots": 0,
+          "visits": 1635686
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.3125,
+          "losses": 0,
+          "wins": 15
+        }
+      },
+      "nullity": {
+        "half": {
+          "done": 24,
+          "paid": 330,
+          "slots": 0,
+          "visits": 8288
+        },
+        "inherited": 468,
+        "learned": {
+          "done": 24,
+          "paid": 330,
+          "slots": 0,
+          "visits": 8288
+        },
+        "minimum": 330,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 330,
+          "slots": 0,
+          "visits": 8288
+        },
+        "random": {
+          "done": 24,
+          "paid": 330,
+          "slots": 0,
+          "visits": 8288
+        },
+        "scratch": {
+          "done": 3,
+          "paid": 466,
+          "slots": 4089,
+          "visits": 1415666
+        },
+        "sparse": {
+          "done": 0,
+          "paid": 468,
+          "slots": 0,
+          "visits": 1572864
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      },
+      "rank": {
+        "half": {
+          "done": 24,
+          "paid": 37,
+          "slots": 2048,
+          "visits": 183880
+        },
+        "inherited": 105,
+        "learned": {
+          "done": 24,
+          "paid": 37,
+          "slots": 2048,
+          "visits": 183880
+        },
+        "minimum": 37,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 37,
+          "slots": 2048,
+          "visits": 183880
+        },
+        "random": {
+          "done": 24,
+          "paid": 37,
+          "slots": 2048,
+          "visits": 183880
+        },
+        "scratch": {
+          "done": 24,
+          "paid": 37,
+          "slots": 435,
+          "visits": 3467
+        },
+        "sparse": {
+          "done": 24,
+          "paid": 37,
+          "slots": 0,
+          "visits": 3579
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      }
+    },
+    "calibration": {
+      "bins": {
+        "3-0": [
+          12,
+          0.4166666666666667,
+          0.7040816326530612
+        ],
+        "3-1": [
+          23,
+          0.6956521739130435,
+          0.5258103241296519
+        ],
+        "4-0": [
+          7,
+          0.8571428571428571,
+          0.8520408163265306
+        ],
+        "5-0": [
+          10,
+          1,
+          0.7408163265306122
+        ],
+        "5-1": [
+          23,
+          1,
+          0.8014842300556585
+        ],
+        "guaranteed": [
+          69,
+          1,
+          1.0
+        ]
+      },
+      "brier": 0.08247546296251909,
+      "constant": 0.1300846869359989
+    },
+    "cohort0": {
+      "half": {
+        "done": 72,
+        "paid": 259,
+        "slots": 2326,
+        "visits": 159447
+      },
+      "inherited": 612,
+      "learned": {
+        "done": 72,
+        "paid": 259,
+        "slots": 2326,
+        "visits": 159447
+      },
+      "minimum": 259,
+      "n": 72,
+      "old": {
+        "done": 57,
+        "paid": 340,
+        "slots": 2048,
+        "visits": 1201448
+      },
+      "random": {
+        "done": 67,
+        "paid": 285,
+        "slots": 2048,
+        "visits": 595931
+      },
+      "scratch": {
+        "done": 63,
+        "paid": 304,
+        "slots": 4089,
+        "visits": 724446
+      },
+      "sparse": {
+        "done": 45,
+        "paid": 387,
+        "slots": 0,
+        "visits": 1923757
+      },
+      "vs_half": {
+        "gain": 0,
+        "losses": 0,
+        "wins": 0
+      },
+      "vs_old": {
+        "gain": 0.20833333333333334,
+        "losses": 0,
+        "wins": 15
+      }
+    },
+    "cohort1": {
+      "half": {
+        "done": 57,
+        "paid": 546,
+        "slots": 4075,
+        "visits": 1241350
+      },
+      "inherited": 1089,
+      "learned": {
+        "done": 57,
+        "paid": 546,
+        "slots": 4075,
+        "visits": 1241350
+      },
+      "minimum": 403,
+      "n": 72,
+      "old": {
+        "done": 42,
+        "paid": 720,
+        "slots": 2048,
+        "visits": 2147434
+      },
+      "random": {
+        "done": 49,
+        "paid": 642,
+        "slots": 3388,
+        "visits": 1759074
+      },
+      "scratch": {
+        "done": 45,
+        "paid": 637,
+        "slots": 4075,
+        "visits": 1903316
+      },
+      "sparse": {
+        "done": 30,
+        "paid": 811,
+        "slots": 0,
+        "visits": 2809400
+      },
+      "vs_half": {
+        "gain": 0,
+        "losses": 0,
+        "wins": 0
+      },
+      "vs_old": {
+        "gain": 0.20833333333333334,
+        "losses": 0,
+        "wins": 15
+      }
+    },
+    "curves": {
+      "16384": {
+        "half": {
+          "done": 124,
+          "paid": 828,
+          "slots": 1957,
+          "visits": 571908
+        },
+        "inherited": 1701,
+        "learned": {
+          "done": 124,
+          "paid": 828,
+          "slots": 1957,
+          "visits": 571908
+        },
+        "minimum": 662,
+        "n": 144,
+        "old": {
+          "done": 95,
+          "paid": 1098,
+          "slots": 1024,
+          "visits": 994720
+        },
+        "random": {
+          "done": 111,
+          "paid": 942,
+          "slots": 1957,
+          "visits": 771129
+        },
+        "scratch": {
+          "done": 101,
+          "paid": 966,
+          "slots": 1957,
+          "visits": 868490
+        },
+        "sparse": {
+          "done": 71,
+          "paid": 1236,
+          "slots": 0,
+          "visits": 1293478
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.2013888888888889,
+          "losses": 0,
+          "wins": 29
+        }
+      },
+      "4096": {
+        "half": {
+          "done": 108,
+          "paid": 952,
+          "slots": 256,
+          "visits": 215794
+        },
+        "inherited": 1701,
+        "learned": {
+          "done": 108,
+          "paid": 952,
+          "slots": 256,
+          "visits": 215794
+        },
+        "minimum": 662,
+        "n": 144,
+        "old": {
+          "done": 89,
+          "paid": 1139,
+          "slots": 256,
+          "visits": 303572
+        },
+        "random": {
+          "done": 96,
+          "paid": 1058,
+          "slots": 256,
+          "visits": 263126
+        },
+        "scratch": {
+          "done": 84,
+          "paid": 1090,
+          "slots": 496,
+          "visits": 282130
+        },
+        "sparse": {
+          "done": 65,
+          "paid": 1277,
+          "slots": 0,
+          "visits": 370240
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.13194444444444445,
+          "losses": 0,
+          "wins": 19
+        }
+      },
+      "65536": {
+        "half": {
+          "done": 129,
+          "paid": 805,
+          "slots": 4075,
+          "visits": 1400797
+        },
+        "inherited": 1701,
+        "learned": {
+          "done": 129,
+          "paid": 805,
+          "slots": 4075,
+          "visits": 1400797
+        },
+        "minimum": 662,
+        "n": 144,
+        "old": {
+          "done": 99,
+          "paid": 1060,
+          "slots": 2048,
+          "visits": 3348882
+        },
+        "random": {
+          "done": 116,
+          "paid": 927,
+          "slots": 3388,
+          "visits": 2355005
+        },
+        "scratch": {
+          "done": 108,
+          "paid": 941,
+          "slots": 4089,
+          "visits": 2627762
+        },
+        "sparse": {
+          "done": 75,
+          "paid": 1198,
+          "slots": 0,
+          "visits": 4733157
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.20833333333333334,
+          "losses": 0,
+          "wins": 30
+        }
+      }
+    },
+    "intervals": {
+      "half": [
+        0.0,
+        0.0
+      ],
+      "old": [
+        0.14583333333333334,
+        0.2777777777777778
+      ]
+    },
+    "named": {
+      "desargues_graph": {
+        "half": {
+          "done": 24,
+          "paid": 57,
+          "slots": 0,
+          "visits": 49152
+        },
+        "inherited": 101,
+        "learned": {
+          "done": 24,
+          "paid": 57,
+          "slots": 0,
+          "visits": 49152
+        },
+        "minimum": 57,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 57,
+          "slots": 0,
+          "visits": 49152
+        },
+        "random": {
+          "done": 24,
+          "paid": 57,
+          "slots": 0,
+          "visits": 49152
+        },
+        "scratch": {
+          "done": 24,
+          "paid": 57,
+          "slots": 465,
+          "visits": 7742
+        },
+        "sparse": {
+          "done": 24,
+          "paid": 57,
+          "slots": 0,
+          "visits": 109191
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      },
+      "dodecahedral_graph": {
+        "half": {
+          "done": 24,
+          "paid": 62,
+          "slots": 0,
+          "visits": 49152
+        },
+        "inherited": 120,
+        "learned": {
+          "done": 24,
+          "paid": 62,
+          "slots": 0,
+          "visits": 49152
+        },
+        "minimum": 62,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 62,
+          "slots": 0,
+          "visits": 49152
+        },
+        "random": {
+          "done": 24,
+          "paid": 62,
+          "slots": 0,
+          "visits": 49152
+        },
+        "scratch": {
+          "done": 24,
+          "paid": 62,
+          "slots": 465,
+          "visits": 8648
+        },
+        "sparse": {
+          "done": 24,
+          "paid": 62,
+          "slots": 0,
+          "visits": 128347
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      },
+      "hoffman_singleton_graph": {
+        "half": {
+          "done": 24,
+          "paid": 48,
+          "slots": 175,
+          "visits": 5510
+        },
+        "inherited": 189,
+        "learned": {
+          "done": 24,
+          "paid": 48,
+          "slots": 175,
+          "visits": 5510
+        },
+        "minimum": 48,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 48,
+          "slots": 0,
+          "visits": 168773
+        },
+        "random": {
+          "done": 24,
+          "paid": 48,
+          "slots": 175,
+          "visits": 65871
+        },
+        "scratch": {
+          "done": 24,
+          "paid": 48,
+          "slots": 175,
+          "visits": 5510
+        },
+        "sparse": {
+          "done": 24,
+          "paid": 48,
+          "slots": 0,
+          "visits": 168773
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      },
+      "les_miserables_graph": {
+        "half": {
+          "done": 21,
+          "paid": 70,
+          "slots": 254,
+          "visits": 264286
+        },
+        "inherited": 152,
+        "learned": {
+          "done": 21,
+          "paid": 70,
+          "slots": 254,
+          "visits": 264286
+        },
+        "minimum": 58,
+        "n": 24,
+        "old": {
+          "done": 15,
+          "paid": 96,
+          "slots": 0,
+          "visits": 791487
+        },
+        "random": {
+          "done": 17,
+          "paid": 90,
+          "slots": 254,
+          "visits": 626810
+        },
+        "scratch": {
+          "done": 21,
+          "paid": 70,
+          "slots": 254,
+          "visits": 264286
+        },
+        "sparse": {
+          "done": 15,
+          "paid": 96,
+          "slots": 0,
+          "visits": 791487
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.25,
+          "losses": 0,
+          "wins": 6
+        }
+      },
+      "truncated_cube_graph": {
+        "half": {
+          "done": 24,
+          "paid": 82,
+          "slots": 0,
+          "visits": 196608
+        },
+        "inherited": 162,
+        "learned": {
+          "done": 24,
+          "paid": 82,
+          "slots": 0,
+          "visits": 196608
+        },
+        "minimum": 82,
+        "n": 24,
+        "old": {
+          "done": 24,
+          "paid": 82,
+          "slots": 0,
+          "visits": 196608
+        },
+        "random": {
+          "done": 24,
+          "paid": 82,
+          "slots": 0,
+          "visits": 196608
+        },
+        "scratch": {
+          "done": 24,
+          "paid": 82,
+          "slots": 642,
+          "visits": 33829
+        },
+        "sparse": {
+          "done": 20,
+          "paid": 89,
+          "slots": 0,
+          "visits": 509899
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        }
+      },
+      "tutte_graph": {
+        "half": {
+          "done": 17,
+          "paid": 130,
+          "slots": 2397,
+          "visits": 558261
+        },
+        "inherited": 175,
+        "learned": {
+          "done": 17,
+          "paid": 130,
+          "slots": 2397,
+          "visits": 558261
+        },
+        "minimum": 94,
+        "n": 24,
+        "old": {
+          "done": 10,
+          "paid": 155,
+          "slots": 0,
+          "visits": 1009782
+        },
+        "random": {
+          "done": 13,
+          "paid": 141,
+          "slots": 2397,
+          "visits": 791030
+        },
+        "scratch": {
+          "done": 17,
+          "paid": 130,
+          "slots": 2397,
+          "visits": 558261
+        },
+        "sparse": {
+          "done": 10,
+          "paid": 155,
+          "slots": 0,
+          "visits": 1009782
+        },
+        "vs_half": {
+          "gain": 0,
+          "losses": 0,
+          "wins": 0
+        },
+        "vs_old": {
+          "gain": 0.2916666666666667,
+          "losses": 0,
+          "wins": 7
+        }
+      }
+    },
+    "useful": true
+  }
+}
