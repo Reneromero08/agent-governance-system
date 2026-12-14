@@ -96,6 +96,14 @@ class RegisteredMoves(unittest.TestCase):
                     self.assertEqual(cat_paths.resolve_path(name), graph.ROOT / dest, name)
                 self.assertEqual(cli.query_path(db, "CAT_CAS/" + old), str(dest))
 
+    def test_shared_reader_is_also_visible_to_dependency_scans(self):
+        self.assertIs(cat_paths.PathAliases, env_paths.PathAliases)
+        reader = graph.CAT / "_lib/paths.py"
+        shared = graph.LAB / "_lib/env_paths.py"
+        resolver = graph.impact.ScriptImports({reader, shared}, graph.ROOT)
+        tree = ast.parse((graph.ROOT / reader).read_bytes())
+        self.assertIn(shared, {dst for dst, _, _ in resolver.targets(reader, tree)})
+
     def test_cat_reader_spellings_and_precedence(self):
         cc = cat_paths.cat_cas_root()
         current = cc / "control/lessons"

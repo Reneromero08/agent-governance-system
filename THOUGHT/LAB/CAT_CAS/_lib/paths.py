@@ -11,7 +11,12 @@ import json
 from pathlib import Path
 from typing import Optional
 
-from .env_paths import PathAliases
+# Both Lab entry points share the same module, including its class identity.
+# Fully qualified checkout imports have their own enclosing package.
+if __package__ in ("_lib", "CAT_CAS._lib"):
+    from _lib.env_paths import PathAliases
+else:
+    from .env_paths import PathAliases
 
 _ALIAS_CACHE: Optional[PathAliases] = None
 
