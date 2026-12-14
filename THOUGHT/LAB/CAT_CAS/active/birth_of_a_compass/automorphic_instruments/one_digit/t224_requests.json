@@ -1,0 +1,129 @@
+{
+  "costs": {
+    "high": {
+      "per_packet": {
+        "15": [
+          5,
+          6
+        ],
+        "19": [
+          5,
+          6
+        ]
+      },
+      "total": 4,
+      "unique": 4
+    },
+    "proposal": {
+      "per_packet": {
+        "15": [
+          4,
+          6
+        ],
+        "19": [
+          2,
+          3
+        ]
+      },
+      "total": 4,
+      "unique": 4
+    }
+  },
+  "labels": [
+    "3.5",
+    "4.5",
+    "t=1",
+    "t=5",
+    "t=20",
+    "t=50",
+    "t=100"
+  ],
+  "orders": [
+    {
+      "high": [
+        6,
+        5
+      ],
+      "p": 131,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "high": [
+        6,
+        5
+      ],
+      "p": 139,
+      "packet": 19,
+      "proposal": [
+        2,
+        3
+      ]
+    }
+  ],
+  "scope": "Both selections precede comparison. No borrowing across products, packets or methods.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "REACH218.md": "4c075753a8be9842d7d0af090c904d82418b4c00867dd86fa542e716818fd52f",
+    "SelectivePrefix.lean": "1d822bf7ca4e5da89fd971ed427b7c5855c4a678dfa33f3c5239f0003bfa4bec",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "TRANSFER216.md": "5f08d78af9b9bfe608f363a67f794df5113d1775249277db208b1c61f6be649d",
+    "TRANSFER218.md": "3f5ab02a58fa2ab9ec45a41af83fe0e405f3d6c87d690bbdcea60a5e85138757",
+    "TRANSFER220.md": "1e1a05b408fd85a34cd81a5d4263bf05743e38c33df06d90d77d9f9979b23c0a",
+    "TRANSFER222.md": "ccb46b01a4932a49ff44c7e980f776b91383311f52893e9368c7221d4cf2bf70",
+    "TRANSFER224.md": "0f59395fc0ed32848a3bd7f40b4a00681ec40cf750408e33f2f5780c9a4b264a",
+    "ask220.py": "d3cbb2c93513117457bca217e0604025b472dffe787f9e689bd728cb50e23159",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "band216.py": "09d3d7a3e8449ed72755bbe7af0b594353d19287a4392845825e057ac6ea98e8",
+    "band218.py": "2d98a8fb71df372fa9655931900dfb3745fc1fe388337a7cc670fba2ace51915",
+    "band220.py": "a224ca97a225cf997c04c85337dfe3d991aff689d2a6ef218cdb93f709d9eb1e",
+    "band222.py": "6abd30639555b4959432a03862c8e81b0b6cbce49489038503bfba86a33304ba",
+    "band224.py": "380d69412e7bd1a6d54b4b2b8a4102742886b0e313020f721b4475a122bdb473",
+    "choose188.py": "05cc19908c70e27c0eba1facea6012f09992694f84b7f37b5acacb897775ee73",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "gas_boxes208.py": "94ebee7d118b30c9f5883554873e72fcc07e340741dc89b43a9f8ab6b79d14e9",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "policy216.py": "37d5d9099485a0465b2330fd9998205842257ed842ef87983692f18f80a7c50c",
+    "queries222.py": "81fa929e001a0c911f425cf328e1d093ebbd7b6e7dbb3481d82b5e506d7973aa",
+    "queue216.py": "03be48e4c92fcc4b48ae837818969b13423732dc0d684576cf06f462c0ff26bb",
+    "reach218.py": "05ea14d2a4acb9c42a0b44b3a12bb5786a4f221d75de44f96fd2384f9728b757",
+    "repeat224.py": "85c9dc6d658a4828cd716c208a45405ec5b6d0f23cb8c72cfd6497f2c0d51cf5",
+    "rules218.py": "a991b89825f006fdca010eb58317b295465c6761c061b19c892b7a1f544a036a",
+    "shift212.py": "29ccf2ece96e1c2c18cc3f7568637aa98fc462fcc5bfebfd2a7cc1dc11c0924e",
+    "strategy218.py": "de68959d7a885d4a219be69c0ea38493dead8c774dc2a65f25b6981d88501726",
+    "t218_rules.json": "5f912e1150548fe4654b6bc2e257ffcd098f2f17bf0498244d457bbedf9e4ea4",
+    "t224_policy.json": "982abe463d871630fc9c1e3734cbc711b4beac1ec4d100dedae1a3e4f9b04d1d",
+    "t224_queue.json": "367d57073498314d3cdc2ba35b5ed02e211afa79c13ed1ab70c5cbb28a931d5b",
+    "t224_reach.json": "3400c8d658c70eb2ba48ea91fe081047ddcecc11d821db7a132848b4e57922a3",
+    "t224_selection.json": "8668feb90797589ed4640b4e9715fc5d6fcfd094cd392d45b77cc3f0634fe622",
+    "t224_sparse.json": "7441e567562bf24b628d3b154fbdf1c5848a43aee5bc20e54e59400adf97cb45",
+    "t224_strategy.json": "c2361b4d1064a4a427bbc64043a19b97e92e10cc7b10068069938b9b48b38712",
+    "theory218.py": "cd92ce9c91e1bb493ba649d2fb067450b3187207d9aeeabec4369d231938fd54",
+    "verify_shift212.py": "a72f997d49451c61281c65e6fad5404732b27bae43a6ebe1ff95e6ebde815a79"
+  }
+}
