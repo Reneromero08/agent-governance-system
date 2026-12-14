@@ -91,3 +91,17 @@ class ExperimentMapTests(unittest.TestCase):
         report = nav.build(self.db, "other", lambda *_: True, limit=1)
         self.assertEqual(report["entries"][0]["group"], ".")
         self.assertIn("A study", "\n".join(nav.display(report)))
+
+    def test_initial_band_needs_a_matching_reproduction_command(self):
+        self.add("README.md", "REPRO: python3 -B ./score190.py --check\n")
+        self.add("PROTOCOL.md", "REPRO: python3 -B score1190.py\n")
+        self.add("t190_catalogue.json")
+        self.add("score190.py")
+        for script in ("score190.py", "check222.py"):
+            self.db.execute("INSERT INTO edges VALUES(?,?,'reproduces','inferred',1,'')",
+                            (str(self.folder / "README.md"), str(self.folder / script)))
+        report = self.report(band="190")
+        entry, = report["entries"]
+        self.assertEqual(entry["files"], 2)
+        self.assertEqual(list(entry["guides"]), ["README.md"])
+        self.assertEqual([Path(r["target"]).name for r in entry["links"]], ["score190.py"])

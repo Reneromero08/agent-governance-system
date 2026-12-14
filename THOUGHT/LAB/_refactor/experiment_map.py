@@ -135,6 +135,17 @@ def references(db, documents, valid):
                            basis=basis, target=str(dest.relative_to(graph.LAB)))
 
 
+def early_guides(root, members, files):
+    """Older runs sometimes document their command only in the folder guide."""
+    scripts = {p.name for p in members if role(p) == "code"}
+    for name in ("README.md", "PROTOCOL.md"):
+        path = root / name
+        if path in files:
+            command = header(path, files[path][0]).get("replay", "")
+            if any(token.removeprefix("./") in scripts for token in command.split()):
+                yield path
+
+
 def build(db, term, valid, band=None, detail=False, limit=3):
     path = resolve(db, term)
     single = db.execute("SELECT 1 FROM files WHERE path=?", (str(path),)).fetchone()
@@ -169,6 +180,9 @@ def build(db, term, valid, band=None, detail=False, limit=3):
     for key in keys if detail else keys[:limit]:
         members = groups[key]
         docs = [path] if single else anchors(root, key, members)
+        fallback = key.isdecimal() and not docs
+        if fallback:
+            docs = list(early_guides(root, members, files))
         entry = dict(group=key, files=len(members), drafts=sum(not files[p][1] for p in members),
                      roles=dict(Counter(role(p) for p in members)), guides={})
         if key in graph.connections.STUDIES:
@@ -183,6 +197,10 @@ def build(db, term, valid, band=None, detail=False, limit=3):
             entry["guides"][str(doc.relative_to(root))] = dict(info, draft=not files[doc][1])
         if single or band or (key == "." and root != graph.LAB):
             entry["links"] = list(references(db, docs, valid))
+            if fallback:
+                # A shared README may also discuss later runs in this folder.
+                paths = {str(p.relative_to(graph.LAB)) for p in members}
+                entry["links"] = [r for r in entry["links"] if r["target"] in paths]
         if detail:
             report["inventory"].extend(dict(path=str(p.relative_to(root)), group=key, role=role(p),
                                              sha256=files[p][0], tracked=files[p][1]) for p in members)
@@ -193,7 +211,10 @@ def build(db, term, valid, band=None, detail=False, limit=3):
 def display(report):
     scope = report["scope"]
     heading = "THOUGHT/LAB" if scope == "." else scope
-    yield f"{heading} | {report['files']} files | showing {len(report['entries'])} of {report['groups']} groups"
+    total = report["files"]
+    count = f"{total} file" + ("s" if total != 1 else "")
+    more = f" | showing {len(report['entries'])} of {report['groups']} groups" if report["groups"] > 1 else ""
+    yield heading + " | " + count + more
     if len(report["bands"]) > 1:
         yield "Choose --band | " + " ".join(report["bands"]) + (" shared" if report["has_shared"] else "")
     for entry in report["entries"]:
@@ -202,7 +223,7 @@ def display(report):
         names.extend(entry.get("drivers", []))
         counts = ", ".join(f"{v} {k}" for k, v in entry["roles"].items())
         label = "band " + key if key.isdecimal() else key
-        drafts = f", {entry['drafts']} drafts" if entry["drafts"] else ""
+        drafts = f", drafts {entry['drafts']}" if entry["drafts"] else ""
         guides_text = " | " + " · ".join(names) if names else ""
         yield f"{label} | {counts}{drafts}{guides_text}"
         first = next(iter(entry["guides"].values()), {})
@@ -213,7 +234,8 @@ def display(report):
         for field in ("title", "question", "status", "replay"):
             for name, guide in entry["guides"].items():
                 if field in guide:
-                    yield f"  {field} ({name}) | {guide[field]}"
+                    label = "REPRO" if field == "replay" else field
+                    yield f"  {label} ({name}) | {guide[field]}"
                     break
         guides = {str(Path(scope) / p) for p in entry["guides"]}
         related = defaultdict(list)
