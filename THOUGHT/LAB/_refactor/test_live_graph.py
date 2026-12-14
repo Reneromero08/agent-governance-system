@@ -323,6 +323,27 @@ class LiveTests(unittest.TestCase):
         self.assertFalse(links())
         self.assertFalse(list(self.db.execute("SELECT * FROM pins")))
 
+    def test_inventory_rechecks_unchanged_receipt_and_expires_metadata(self):
+        src = live.graph.CAT / "example/EVIDENCE_INVENTORY.json"
+        a, b = src.with_name("a.md"), src.with_name("b.md")
+        self.data[a] = self.data[b] = b"x" * 24  # Fixture stat() reports 24 bytes.
+        rows = [dict(path=p.name, size=len(self.data[p]), sha256=hashlib.sha256(self.data[p]).hexdigest())
+                for p in (a, b)]
+        self.data[src] = json.dumps(dict(schema_id="CAT_CAS_PHASE6B6_GATE_A_TARGET_NONEXEC_EVIDENCE_INVENTORY_V1",
+                                         file_count=2, files=rows)).encode()
+        states = {**self.old, **{p: (1, 1, 1, 1, 1) for p in (a, b, src)}}
+        self.update(states)
+        query = "SELECT dst FROM edges WHERE kind='hash_ref' ORDER BY dst"
+        self.assertEqual(list(self.db.execute(query)), [(str(a),), (str(b),)])
+        self.data[a] = b"edited"
+        changed = {**states, a: (1, 2, 2, 1, 1)}
+        live.index(self.db, ("ghi", {}, changed), states)
+        self.assertEqual(list(self.db.execute(query)), [(str(b),)])
+        self.assertEqual(self.db.execute("SELECT reason FROM gaps").fetchone(), ("receipt input drift",))
+        live.index(self.db, ("jkl", {}, self.old), changed)
+        self.assertFalse(list(self.db.execute("SELECT * FROM receipt_fields")))
+        self.assertFalse(list(self.db.execute(query)))
+
     def test_draft_enters_changed_graph(self):
         new = Path("THOUGHT/LAB/CAT_CAS/demo/test_bridge.py")
         self.data[new] = b"def bridge(x): return x ^ 1\n"

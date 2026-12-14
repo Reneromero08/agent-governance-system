@@ -19,7 +19,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "10"  # Re-read receipts whose older cache kept just one pointer per digest.
+VERSION = "11"  # Rebuild receipt bindings, symbol links and loader dependencies.
 
 
 def boundary():
@@ -59,7 +59,7 @@ def db_token():
     try:
         st = CBM.stat()
         # Invalidate only the imported relationships when confidence rules change.
-        return f"symbol-pairs-v4-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
+        return f"symbol-pairs-v5-{st.st_ino}-{st.st_size}-{st.st_mtime_ns}"
     except FileNotFoundError:
         return ""
 
@@ -164,12 +164,12 @@ def index(db, snapshot, before=None, memory=None):
         for p in affected:
             for table, key in (("files", "path"), ("signals", "path"), ("gaps", "src"),
                                ("pins", "path"), ("replays", "src"), ("holo_pins", "src"), ("qualified_imports", "src"),
-                               ("research_targets", "path")):
+                               ("research_targets", "path"), ("receipt_fields", "src")):
                 db.execute(f"DELETE FROM {table} WHERE {key}=?", (str(p),))
             db.execute("DELETE FROM edges WHERE src=? AND basis NOT IN ('indexed','ambiguous','sha256')", (str(p),))
             db.execute("DELETE FROM edges WHERE detail=? AND kind IN ('alias','proof_source') AND basis!='sha256'",
                        (str(p),))
-        db.execute("""DELETE FROM gaps WHERE reason IN ('replay pin drift','ambiguous file hash',
+        db.execute("""DELETE FROM gaps WHERE reason IN ('replay pin drift','ambiguous file hash','receipt input drift',
                    'holo pin drift','invalid research registry','unverified transfer',
                    'unverified frozen input','missing receipt','ambiguous receipt','receipt mismatch',
                    'wrong schedule path','hash mismatch','invalid audio freeze')""")

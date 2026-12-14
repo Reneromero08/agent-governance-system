@@ -77,6 +77,9 @@ Test links require a resolved call between the same two symbols. Suffix
 matches and unique names alone are uncertain. The graph rejects Python
 imports into INI, JSON, C and Rust files, and Rust imports into Python
 files or stubs. Explicit file references remain available.
+For ambiguous Python calls, the graph checks the exact indexed source
+before dropping name collisions with `open`, `next`, `print` and `hash`.
+It keeps possible local bindings, imports, methods and resolved calls.
 Python inheritance links are checked against the matching source hash,
 class line and imported base. A library base such as `torch.nn.Module`
 cannot establish a dependency on a repository class named `Module`.
@@ -274,6 +277,9 @@ Inspect with `journalctl --user -u ags-graph-vault.service -n 5`.
   simple top-level `sys.path.insert` and `append` calls, including path constants
   exported by imported helpers. A sibling caller can supply a missing search
   path when the resolved callers agree. These edges remain `inferred`.
+  Loader paths can use `from helper import ROOT as BASE` when the helper
+  defines an unambiguous path inside the checkout before use. The scanner
+  follows simple derived paths without running the helper.
   The simulation follows up to 64 modules per entry point. Environment settings,
   conditional changes and arbitrary Python code can alter runtime resolution.
 - `repo_graph.py trace` accepts repository-relative paths. The default shows up
@@ -316,6 +322,14 @@ a nested `sha256` field. Each verified destination gets one edge with its
 first matching JSON Pointer. The live index keeps all pointers for refresh.
 Unresolved fields sharing a digest produce one `ambiguous file hash` gap,
 even alongside verified paths. A match alone cannot identify a producer.
+
+For Family10h spatial source manifests and Small Wall Gate A final bindings,
+trace shows both the named file and its corroborating authority field on one
+edge when the two hashes agree. The Small Wall V1 target and V2 Git-object
+evidence inventories require the exact packet-relative path, byte count and
+SHA-256 for every entry, including empty logs. A different copy cannot
+replace a missing inventory entry. Inspect `receipt_fields` for the source
+pointers and `edges` for the verified links.
 
 ## Scope
 

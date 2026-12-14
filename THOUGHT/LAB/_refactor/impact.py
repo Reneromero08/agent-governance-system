@@ -146,18 +146,45 @@ def reviewed_receipt(data):
     return None
 
 
-def file_loads(tree, source, modules=None, *, data=None):
-    """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
+def _module_paths(tree, source, modules=None, before=None):
+    """Evaluate unambiguous module constants in statement order, without executing imports."""
+    bound = Counter()
+    todo = list(tree.body)
+    while todo:
+        node = todo.pop()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound[node.name] += 1
+            continue
+        if isinstance(node, ast.alias):
+            bound[node.asname or node.name.split(".")[0]] += 1
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            bound[node.id] += 1
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            bound[node.name] += 1
+        elif isinstance(node, (ast.MatchAs, ast.MatchStar)):
+            bound[node.name] += 1
+        todo.extend(ast.iter_child_nodes(node))
+    if bound["*"] or bound["__file__"]:
+        return {}
     names = {"__file__": source}
     for stmt in tree.body:
+        if before is not None and stmt.lineno >= before:
+            break
+        if modules and isinstance(stmt, (ast.ImportFrom, ast.Import)):
+            for alias in stmt.names:
+                key = alias.asname or alias.name.split(".")[0]
+                if key in modules and modules[key][0] == stmt.lineno and bound[key] == 1:
+                    names[key] = modules[key][1]
         if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
             name = stmt.targets[0].id
-            value = path_value(stmt.value, names)
-            names[name] = value if name not in names else None
+            if bound[name] == 1:
+                names[name] = path_value(stmt.value, names)
+    return names
+
+
+def file_loads(tree, source, modules=None, *, data=None):
+    """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
     functions = [s for s in tree.body if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))]
-    for function in functions:
-        if candidate := _guarded_path(function, names):
-            names[function.name + "()"] = candidate
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
@@ -171,10 +198,10 @@ def file_loads(tree, source, modules=None, *, data=None):
         arg = node.args[position] if len(node.args) > position else next(
             (kw.value for kw in node.keywords if kw.arg in ("location", "path_name", "path")), None)
         scope = next((f for f in functions if f.lineno < node.lineno <= f.end_lineno), None)
-        visible = names.copy()
-        for alias, (line, paths) in (modules or {}).items():
-            if line < node.lineno and alias not in visible:
-                visible[alias] = paths
+        visible = _module_paths(tree, source, modules, before=node.lineno)
+        for function in functions:
+            if function.lineno < node.lineno and (candidate := _guarded_path(function, visible)):
+                visible[function.name + "()"] = candidate
         p = path_value(arg, _local_paths(scope, visible, node.lineno) if scope else visible)
         if p and not p.is_absolute():
             p = Path(os.path.normpath(p))
@@ -261,6 +288,7 @@ class ScriptImports:
         self.root = root
         self.read = read
         self.steps = {}
+        self.constants = {}
         self.names = {p.parent.name if p.name == "__init__.py" else p.stem for p in files}
         self.siblings = {}
         for p in files:
@@ -281,10 +309,19 @@ class ScriptImports:
                     with diagnostic.catch_warnings():
                         diagnostic.simplefilter("ignore", SyntaxWarning)
                         tree = ast.parse(data, filename=str(src))
-                    self.steps[src] = tuple(_script_steps(tree))
+                    self._remember(src, tree)
             except (OSError, SyntaxError, ValueError):
                 pass
         return self.steps[src]
+
+    def _remember(self, src, tree):
+        self.steps[src] = tuple(_script_steps(tree))
+        self.constants.pop(src, None)
+        if any(op == "bind" for op, _, _ in self.steps[src]):
+            self.constants[src] = {key: value.relative_to(self.root)
+                                   for key, value in _module_paths(tree, self.root / src).items()
+                                   if key != "__file__" and isinstance(value, Path)
+                                   and value.is_relative_to(self.root) and ".." not in value.parts}
 
     def _simulate(self, entry, watch, modules=None, prefix=Path()):
         # Each entry starts a fresh interpreter. Imported modules can export
@@ -323,7 +360,12 @@ class ScriptImports:
                             modules[alias] = (node.lineno, relative)
                     elif isinstance(node, ast.ImportFrom):
                         for alias in node.names:
-                            names[alias.asname or alias.name] = exports.get(dest, {}).get(alias.name)
+                            local = alias.asname or alias.name
+                            names[local] = exports.get(dest, {}).get(alias.name)
+                            if src == watch and modules is not None:
+                                path = self.constants.get(dest, {}).get(alias.name)
+                                if path is not None:
+                                    modules[local] = (node.lineno, prefix / path)
 
         visit(entry)
         return found, loaded
@@ -340,7 +382,7 @@ class ScriptImports:
         return {key: next(iter(paths)) for key, paths in choices.items() if len(paths) == 1}
 
     def targets(self, source, tree, *, modules=None, prefix=Path()):
-        self.steps[source] = tuple(_script_steps(tree))
+        self._remember(source, tree)
         direct, loaded = self._simulate(source, source, modules, prefix)
         callers = None
         for name, level, line in imports(tree):
@@ -485,6 +527,60 @@ def external_bases(tree, local_names):
     return external
 
 
+BUILTIN_CALLS = frozenset({"open", "next", "hash", "print"})
+
+
+def bare_builtins(tree):
+    """Only exclude names whose uses are unshadowed calls throughout this file."""
+    candidates = set()
+    bound = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id == "exec":
+                return set()
+            if node.func.id in BUILTIN_CALLS:
+                candidates.add(node.func.id)
+        elif isinstance(node, ast.alias):
+            if node.name == "*":
+                return set()
+            bound.add(node.asname or node.name.split(".")[0])
+        elif isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
+            bound.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            bound.add(node.attr)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            bound.update(node.names)
+        elif isinstance(node, ast.MatchMapping):
+            bound.add(node.rest)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                               ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+            bound.add(node.name)
+    return candidates - bound
+
+
+def builtin_collision(root, path, sha, symbol, cache):
+    """Inspect only hash-matched Python callers with uncertain matches."""
+    if symbol not in BUILTIN_CALLS or path.suffix != ".py":
+        return False
+    if path not in cache:
+        cache[path] = set()
+        file = root / path
+        try:
+            if (path.is_absolute() or ".." in path.parts or file.resolve() != file
+                    or not file.is_file() or file.stat().st_size > 4 * 1024 * 1024):
+                return False
+            data = file.read_bytes()
+            if hashlib.sha256(data).hexdigest() == sha:
+                with diagnostic.catch_warnings():
+                    diagnostic.simplefilter("ignore", SyntaxWarning)
+                    cache[path] = bare_builtins(ast.parse(data, filename=str(path)))
+        except (SyntaxError, ValueError, OSError, RecursionError):
+            return False
+    return symbol in cache[path]
+
+
 def uncertain_call(candidates, strategy):
     """A single matching name in the index cannot establish the caller's binding."""
     return (strategy in ("suffix_match", "unique_name")
@@ -499,15 +595,16 @@ def indexed_calls(db, target, symbol, depth, warnings):
     project, root = project[0]
     root = Path(root)
     target = LAB.relative_to(root) / target
-    checked = {}
+    checked, builtins = {}, {}
 
     def current(path):
         if path not in checked:
             row = db.execute("SELECT sha256 FROM file_hashes WHERE project=? AND rel_path=?",
                              (project, str(path))).fetchone()
             file = root / path
-            checked[path] = bool(row and path != Path("AGENTS.md") and not path.is_absolute() and file.resolve() == file
-                                 and file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == row[0])
+            checked[path] = row[0] if (row and path != Path("AGENTS.md") and not path.is_absolute()
+                                      and file.resolve() == file and file.is_file()
+                                      and hashlib.sha256(file.read_bytes()).hexdigest() == row[0]) else None
         return checked[path]
 
     if not current(target):
@@ -523,10 +620,10 @@ def indexed_calls(db, target, symbol, depth, warnings):
         node, chain = queue.popleft()
         if len(chain) >= depth:
             continue
-        for caller, filename, line, candidates, strategy in db.execute("""
+        for caller, filename, line, candidates, strategy, callee in db.execute("""
             SELECT n.id, n.file_path, coalesce(json_extract(e.properties,'$.line'), n.start_line),
-                   json_extract(e.properties,'$.candidates'), json_extract(e.properties,'$.strategy')
-            FROM edges e JOIN nodes n ON n.id=e.source_id
+                   json_extract(e.properties,'$.candidates'), json_extract(e.properties,'$.strategy'), t.name
+            FROM edges e JOIN nodes n ON n.id=e.source_id JOIN nodes t ON t.id=e.target_id
             WHERE e.project=? AND e.target_id=? AND e.type='CALLS'
             ORDER BY n.file_path, n.start_line""", (project, node)):
             if caller in seen:
@@ -535,10 +632,12 @@ def indexed_calls(db, target, symbol, depth, warnings):
             if not current(path):
                 warnings.add(f"stale: {path}")
                 continue
-            seen.add(caller)
             if uncertain_call(candidates, strategy):
+                if builtin_collision(root, path, checked[path], callee, builtins):
+                    continue
                 line = f"{line}?"
                 warnings.add("ambiguous symbol matches marked ?")
+            seen.add(caller)
             trace = ((path, line),) + chain
             queue.append((caller, trace))
             if path != target:

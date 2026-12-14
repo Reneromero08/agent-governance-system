@@ -87,6 +87,43 @@ from helper import value
         self.assertEqual(self.rows(), [])
         self.assertEqual(len(self.rows("gaps")), 1)
 
+    def test_schema_bound_alias_preserves_both_pointers_on_one_edge(self):
+        src = self.source.with_name("FINAL_BINDINGS.json")
+        dst = src.with_name("AUTHORITY_ARTIFACT.json")
+        sha = "ab" * 32
+        obj = dict(schema_id="CAT_CAS_PHASE6B6_GATE_A_FINAL_BINDINGS_V1",
+                   authority_sha256=sha, artifact_sha256={dst.name: sha})
+        self.assertFalse(list(rg.receipt_fields(src, dict(obj, schema_id="other"))))
+        self.assertFalse(list(rg.receipt_fields(src, dict(obj, authority_sha256="cd" * 32))))
+        self.graph.records(src, json.dumps(obj))
+        for f in (src, dst, self.other):
+            self.db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(f), sha))
+        self.graph.link_pins()
+        self.assertEqual(self.rows("gaps"), [])
+        self.assertEqual(len(self.rows()), 1)
+        with patch.object(rg, "regular", return_value=True), patch.object(rg, "digest", return_value=sha):
+            for start in (src, dst):
+                line, = rg.trace(self.db, str(start), start == src, 1, ["hash_ref"], 3)
+                self.assertIn("/artifact_sha256/AUTHORITY_ARTIFACT.json, /authority_sha256", line)
+
+    def test_inventory_requires_exact_safe_path_size_and_hash(self):
+        src = self.source.with_name("EVIDENCE_INVENTORY.json")
+        sha = "ab" * 32
+        for schema, (group, key, length) in rg.INVENTORIES.items():
+            row = {key: "logs/empty.txt", length: 0, "sha256": sha}
+            obj = {"schema_id": schema, group: [row], "file_count": 1}
+            self.assertEqual(list(rg.receipt_fields(src, obj)), [("logs/empty.txt", 0, (f"/{group}/0/sha256",))])
+            for name in ("../empty", "/empty", "a//b", "./empty", "D:/log", r"logs\empty", src.name):
+                with self.assertRaises(ValueError):
+                    list(rg.receipt_fields(src, {**obj, group: [{**row, key: name}]}))
+            with self.assertRaises(ValueError):
+                list(rg.receipt_fields(src, {**obj, group: [row, row], "file_count": 2}))
+        self.db.execute("INSERT INTO files(path,sha,bytes) VALUES(?,?,0)", (str(self.other), sha))
+        self.graph.records(src, json.dumps(obj))
+        self.graph.link_pins()
+        self.assertFalse(self.rows())  # No fallback to the only surviving copy.
+        self.assertEqual(self.rows("gaps")[0][2], "receipt input drift")
+
     def test_file_loads_and_unresolved_paths(self):
         self.graph.code(self.source, b"""
 HERE = Path(__file__).resolve().parent
@@ -244,6 +281,18 @@ class Sibling(nn.Module): pass
         self.assertIn(("suffix.py", "calls", "ambiguous"), labels)
         self.assertIn(("suffix.py", "tests", "ambiguous"), labels)
         self.assertIn(("orphan.py", "tests", "ambiguous"), labels)
+        cbm.execute("UPDATE nodes SET name='open' WHERE id=8")
+        self.db.execute("DELETE FROM edges")
+        with patch.object(rg.impact, "builtin_collision", return_value=True):
+            self.graph.memory(cbm)
+        self.assertFalse([row for row in self.rows() if row[1] == "book.py"])
+        cbm.execute("INSERT INTO edges VALUES('ags',1,8,'CALLS','{}')")
+        with patch.object(rg.impact, "builtin_collision", return_value=True):
+            self.graph.memory(cbm)
+        self.assertEqual({row[2:4] for row in self.rows() if row[1] == "book.py"},
+                         {("calls", "indexed"), ("tests", "indexed")})
+        cbm.execute("DELETE FROM edges WHERE target_id=8 AND type='CALLS' AND properties='{}'")
+        self.db.execute("DELETE FROM edges")
         cbm.executescript("""
             UPDATE nodes SET name='Child', start_line=3 WHERE id=1;
             UPDATE nodes SET name='Module' WHERE id=2;

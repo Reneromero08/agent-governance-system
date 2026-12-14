@@ -101,11 +101,69 @@ def named_input(src, pointer):
     return src.parent / path
 
 
+INVENTORIES = {
+    "CAT_CAS_PHASE6B6_GATE_A_TARGET_NONEXEC_EVIDENCE_INVENTORY_V1": ("files", "path", "size"),
+    "CAT_CAS_PHASE6B6_NONHARDWARE_GIT_OBJECT_EVIDENCE_INVENTORY_V2": ("entries", "relative_path", "byte_size"),
+}
+
+
+def inventory_fields(obj, layout):
+    """The recorded host root is historical. Bind each entry only within this packet."""
+    group, key, length = layout
+    rows = obj.get(group)
+    if not isinstance(rows, list) or type(obj.get("file_count")) is not int or obj["file_count"] != len(rows):
+        raise ValueError("inventory count")
+    seen = set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise ValueError("inventory entry")
+        name, size, digest = row.get(key), row.get(length), row.get("sha256")
+        if (not isinstance(name, str) or not name or name.startswith(("/", "~")) or ":" in name
+                or "\\" in name or "\x00" in name or set(name.split("/")) & {"", ".", ".."}
+                or name == "EVIDENCE_INVENTORY.json" or name in seen
+                or type(size) is not int or not 0 <= size < 2**63
+                or not isinstance(digest, str) or not SHA256.fullmatch(digest)):
+            raise ValueError(f"inventory entry {index}")
+        seen.add(name)
+        yield name, size, (f"/{group}/{index}/sha256",)
+
+
+def receipt_fields(src, obj):
+    """Yield schema-bound paths and every field that attests to their bytes."""
+    if not isinstance(obj, dict):
+        return
+    if src.name == "EVIDENCE_INVENTORY.json":
+        layout = INVENTORIES.get(str(obj.get("schema_id")))
+        if layout:
+            yield from inventory_fields(obj, layout)
+        return
+    if (src.name == "RELATION_SPATIAL_SOURCE_HASHES.json"
+            and obj.get("schema") == "FAMILY10H_RELATION_SPATIAL_SOURCE_HASHES_V1"):
+        name = "relation_spatial_pmu_preflight.c"
+        helper = obj.get("pmu_preflight_helper_authority")
+        files = obj.get("files")
+        item = files.get(name) if isinstance(files, dict) else None
+        if (isinstance(helper, dict) and helper.get("present") is True and isinstance(item, dict)
+                and type(item.get("size_bytes")) is int and 0 <= item["size_bytes"] < 2**63
+                and SHA256.fullmatch(str(item.get("sha256"))) and item["sha256"] == helper.get("helper_c_sha256")):
+            yield name, item["size_bytes"], ("/files/" + name + "/sha256",
+                                             "/pmu_preflight_helper_authority/helper_c_sha256")
+    elif (src.name == "FINAL_BINDINGS.json"
+          and obj.get("schema_id") == "CAT_CAS_PHASE6B6_GATE_A_FINAL_BINDINGS_V1"):
+        name = "AUTHORITY_ARTIFACT.json"
+        files = obj.get("artifact_sha256")
+        if (isinstance(files, dict) and SHA256.fullmatch(str(files.get(name)))
+                and files[name] == obj.get("authority_sha256")):
+            yield name, None, ("/artifact_sha256/" + name, "/authority_sha256")
+
+
 SCHEMA = evidence_links.SCHEMA + """
 CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, tracked INTEGER, cbm INTEGER DEFAULT 0);
 CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, detail TEXT,
                    PRIMARY KEY(src, dst, kind, basis, line, detail)) WITHOUT ROWID;
 CREATE TABLE gaps(src TEXT, line INTEGER, reason TEXT, detail TEXT);
+CREATE TABLE receipt_fields(src TEXT, ptr TEXT, dst TEXT, size INTEGER, primary_ptr TEXT,
+                            PRIMARY KEY(src,ptr)) WITHOUT ROWID;
 CREATE TABLE gitlinks(path TEXT PRIMARY KEY, oid TEXT);
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE research_targets(path TEXT, question INTEGER, line INTEGER, topic TEXT,
@@ -260,7 +318,9 @@ class Graph:
 
     def records(self, src, text):
         try:
-            obj = json.loads(text)
+            receipt = src.is_relative_to(CAT) and src.name in {
+                "RELATION_SPATIAL_SOURCE_HASHES.json", "FINAL_BINDINGS.json", "EVIDENCE_INVENTORY.json"}
+            obj = json.loads(text, object_pairs_hook=evidence_links.unique if receipt else None)
             if src.parent == REPLAY_DIR:
                 # A later audit must never count as original evidence.
                 if (not isinstance(obj, dict) or obj.get("schema") != "lab.replay.v1"
@@ -277,6 +337,16 @@ class Graph:
                             self.replays.append((src, dst, sha, group))
                 return
             if src.is_relative_to(LAB):
+                if receipt:
+                    try:
+                        bindings = list(receipt_fields(src, obj))
+                    except ValueError as exc:
+                        self.gap(src, 0, "invalid receipt", exc)
+                        return
+                    for name, size, fields in bindings:
+                        self.db.executemany("INSERT INTO receipt_fields VALUES(?,?,?,?,?)",
+                                            ((str(src), ptr, str(src.parent / name), size, fields[0])
+                                             for ptr in fields))
                 for sha, pointer in recorded_hashes(obj):
                     self.pins.setdefault((src, sha), []).append(pointer)
         except (ValueError, RecursionError):
@@ -328,11 +398,34 @@ class Graph:
                 self.add(src, dst, "replay_pin", "sha256", detail=group)
             else:
                 self.gap(src, 0, "replay pin drift", dst)
-        by_hash = {}
-        for path, sha in self.db.execute("SELECT path,sha FROM files"):
-            by_hash.setdefault(sha, set()).add(Path(path))
+        bound = {}
+        for src, ptr, dst, size, primary in self.db.execute("SELECT * FROM receipt_fields"):
+            bound.setdefault(Path(src), {})[ptr] = (Path(dst), size, primary)
+        by_hash, sizes = {}, {}
+        for path, sha, size in self.db.execute("SELECT path,sha,bytes FROM files"):
+            target = Path(path)
+            by_hash.setdefault(sha, set()).add(target)
+            sizes[target] = size
         for (src, sha), pointers in self.pins.items():
             matches = by_hash.get(sha)
+            if src in bound:
+                remaining = []
+                for ptr in pointers:
+                    if ptr not in bound[src]:
+                        remaining.append(ptr)
+                        continue
+                    dst, size, primary = bound[src][ptr]
+                    if ptr != primary:
+                        continue
+                    if matches and dst in matches and (size is None or sizes[dst] == size):
+                        self.add(src, dst, "hash_ref", "sha256", detail=primary)
+                    elif matches and len(matches) > 1:
+                        self.gap(src, 0, "ambiguous file hash", primary)
+                    else:
+                        self.gap(src, 0, "receipt input drift", primary)
+                pointers = remaining
+                if not pointers:
+                    continue
             if not matches:
                 continue  # May identify an external asset, old version or non-file object.
             if len(matches) == 1:
@@ -579,7 +672,7 @@ class Graph:
             ('CALLS','IMPORTS','SPAWNS','TESTS','TESTS_FILE','REFERENCES_FILE','INHERITS','DEPENDS_ON')
         """, (project,))
         links = Counter()
-        calls, tests = set(), []
+        calls, tests, collisions, builtins = set(), [], set(), {}
         local_names = self.resolver.names | {part for p in self.python for part in p.parts[:-1]}
         external = {}
         for a, b, kind, n, strategy, src, dst, line, child, parent in rows:
@@ -601,12 +694,18 @@ class Graph:
                 tests.append((a, b, src, dst))
                 continue
             uncertain = impact.uncertain_call(n, strategy)
+            if (kind == "CALLS" and uncertain and parent in impact.BUILTIN_CALLS
+                    and impact.builtin_collision(ROOT, Path(a), hashes[a], parent, builtins)):
+                collisions.add((src, dst))
+                continue
             if kind == "CALLS" and not uncertain:
                 calls.add((src, dst))
             links[a, b, kind.lower(), "ambiguous" if uncertain else "indexed"] += 1
         # CBM drops resolution details on derived TESTS edges. Only the same
         # symbol pair can support one, even if another call in this file is sound.
         for a, b, src, dst in tests:
+            if (src, dst) in collisions and (src, dst) not in calls:
+                continue
             links[a, b, "tests", "indexed" if (src, dst) in calls else "ambiguous"] += 1
         for (a, b, kind, basis), count in links.items():
             self.add(a, b, kind, basis, 0, str(count))
@@ -665,6 +764,8 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
     reviewed = {}
     have_locations = db.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='xerj_locations'").fetchone()
+    have_fields = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipt_fields'").fetchone()
 
     def current(name, expected=None):
         if name not in checked:
@@ -719,6 +820,11 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 label += " " + ", ".join(f"L{n} {ptr}".rstrip() for n, ptr in locations)
             elif line:
                 label += f" L{line}"
+            elif kind == "hash_ref" and have_fields:
+                pair = (item, path) if outward else (path, item)
+                extra = db.execute("SELECT ptr FROM receipt_fields WHERE src=? AND dst=? AND primary_ptr=? AND ptr!=?",
+                                   (*pair, detail, detail))
+                label += " " + ", ".join([detail, *(p for p, in extra)])
             elif kind in ("cites_theorem", "hash_ref", "replay_pin", "holo_input") or kind in evidence_links.TRANSFER_KINDS:
                 label += " " + detail
             step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path

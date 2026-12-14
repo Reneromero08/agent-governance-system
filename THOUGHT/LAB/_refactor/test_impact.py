@@ -14,6 +14,20 @@ spec.loader.exec_module(impact)
 
 
 class ImpactTests(unittest.TestCase):
+    def test_builtin_filter_rejects_possible_shadowing(self):
+        tree = ast.parse("print(hash(next(open(path))))")
+        self.assertEqual(impact.bare_builtins(tree), {"print", "open", "next", "hash"})
+        for binding in ("def open(): pass", "from io import open", "from io import *",
+                        "import my_reader as open", "open = alt", "obj.open()", "def f(open): pass",
+                        "exec(code)", "match value:\n case open: pass", "try: pass\nexcept Error as open: pass"):
+            with self.subTest(binding=binding):
+                self.assertFalse(impact.bare_builtins(ast.parse(binding + "\nopen(path)")))
+        path = Path("_refactor/test_impact.py")
+        with patch.object(Path, "read_bytes", return_value=b"open(path)"):
+            self.assertFalse(impact.builtin_collision(impact.LAB, path, "stale", "open", {}))
+            sha = hashlib.sha256(b"open(path)").hexdigest()
+            self.assertTrue(impact.builtin_collision(impact.LAB, path, sha, "open", {}))
+
     def test_receipt_search_requires_reviewed_shim_and_default_layout(self):
         source = impact.HOLO_SHIM
         data = (impact.LAB.parents[1] / source).read_bytes()
@@ -97,6 +111,28 @@ def shadow(env):
         self.assertIn((Path("lib/formalgen/__init__.py"), 3, "inferred"), deps)
         self.assertEqual(list(impact.file_loads(tree, impact.PREFIX / entry, modules)),
                          [(impact.PREFIX / "new/experiment.py", 4), (None, 6)])
+
+    def test_imported_path_constants_support_aliases_and_guard_shadowing(self):
+        entry = Path("new/main.py")
+        provider = Path("new/base.py")
+        source = "HERE = Path(__file__).parent\nROOT = HERE.parent / 'old'"
+        load = "run_path(str(target))"
+        use = "from base import ROOT as PREV\ntarget = PREV / 'run.py'\n"
+
+        def resolve(main, helper=source):
+            modules = {}
+            resolver = impact.ScriptImports({entry, provider}, impact.LAB, read=lambda _: helper.encode())
+            tree = ast.parse(main)
+            list(resolver.targets(entry, tree, modules=modules, prefix=impact.PREFIX))
+            return list(impact.file_loads(tree, impact.PREFIX / entry, modules))
+
+        self.assertEqual(resolve(use + load), [(impact.PREFIX / "old/run.py", 3)])
+        for main, helper in [(load + "\n" + use, source), (use + load, source + "\nROOT = unknown"),
+                             (use + load, "ROOT = dynamic()"), (use + load, "ROOT = Path('/etc')"),
+                             (use + "if flag: PREV = other\n" + load, source),
+                             (use + "def test(target):\n    " + load, source)]:
+            with self.subTest(main=main, helper=helper):
+                self.assertIsNone(resolve(main, helper)[0][0])
 
     def test_loader_rejects_late_rebound_or_computed_module_paths(self):
         source = Path("new/main.py")
