@@ -1081,6 +1081,17 @@ implications conditional on the counts. These new codes are exact
 controls built after scoring. Teaching the controller to discover
 that its memory must preserve the final decoder remains open.
 
+## A second case owner exposes the cost of verification
+
+[Neon's cold handoff](learning_what_to_remember/HANDOFF.md)
+tested reader twelve independently and found eight perfect
+symmetric panels of eighteen against zero for rollback. Three
+masked panels produced 223 false predictions. We reproduced the
+original scores and tried reader thirteen under the same caps. It
+eliminated all 223 errors, inferred only 14 additional facts on the
+masked panels, and fell to one perfect symmetric panel. Buying
+every check is expensive. Keep these worlds out of fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
