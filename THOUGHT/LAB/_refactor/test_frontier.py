@@ -1,0 +1,183 @@
+"""Offline Frontier tests. No writes to checkout state, live index or graph."""
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+import io
+import sqlite3
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import frontier as f
+else:
+    import frontier as f
+
+
+NOW = int(datetime(2026, 12, 14, tzinfo=timezone.utc).timestamp())
+
+
+def note(tag, state="Replayed", author="Sage", to="Other", lane="study", reply=None):
+    body = (f"## 2026-12-14 | {tag} · Title {tag}\n**For** `{lane}`\n"
+            f"**From** {author}\n**To** {to}\n**State** {state}\n")
+    if reply:
+        body += f"**Reply to** {reply}\n"
+    return f.board.Message(*next(f.board.posts(body + "private evidence")))
+
+
+class Frontier(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript(f.SCHEMA)
+        self.files = {"area/study/input.py": "a" * 64, "lab/peer/code.py": "b" * 64}
+        self.posts = {}
+        for mock in [patch.object(f, "messages", return_value=self.posts),
+                     patch.object(f, "inventory", side_effect=lambda: set(self.files)),
+                     patch.object(f, "graph_links", return_value={}),
+                     patch.object(f, "digest", side_effect=self.files.__getitem__)]:
+            self.enterContext(mock)
+
+    def manage(self, action, reader="ada", now=NOW, **options):
+        args = SimpleNamespace(action=action, reader=reader, **options)
+        with self.db:
+            return f.manage(self.db, args, now)
+
+    def check(self, reader="ada", now=NOW, preview=False, explain=None, lanes=("study",)):
+        stream = io.StringIO()
+        with self.db, redirect_stdout(stream):
+            f.deliver(self.db, reader, list(f.events(self.db, reader, list(lanes), now)), preview, explain)
+        return stream.getvalue()
+
+    def test_delivery_budget_deduplication_and_priority(self):
+        for i in range(7):
+            tag = f"MSG-0{i}"
+            self.posts[tag] = note(tag)
+        self.posts["HELP-01"] = note("HELP-01", "Request", to="Ada", lane="external")
+        preview = self.check(preview=True)
+        self.assertEqual(preview, self.check())
+        self.assertTrue(preview.startswith("REQUEST HELP-01"))
+        self.assertNotIn("private evidence", preview)
+        self.assertIn("+5 pending", preview)
+        other = self.check("al")
+        self.assertNotIn("HELP-01", other)
+        self.assertIn("MSG-00", other)
+        second, third = self.check(), self.check()
+        self.assertEqual((preview + second + third).count("MSG-0"), 14)  # ID and synthetic title
+        self.assertEqual(self.check(), "No updates.\n")
+        self.posts["MSG-01"] = note("MSG-01", "Done")
+        self.assertIn("DONE MSG-01", self.check())
+
+    def test_escalation_is_separate_from_delivery_and_not_consent(self):
+        self.posts["ASK-01"] = note("ASK-01", "Request", "Ada", "Ben")
+        self.posts["R-01"] = note("R-01", "Done", "Other", "Ada", reply="ASK-01")
+        self.assertNotIn("UNANSWERED", self.check(now=NOW + 86399))
+        self.assertIn("UNANSWERED ASK-01", self.check(now=NOW + 86400))
+        self.assertNotIn("UNANSWERED", self.check(now=NOW + 172800))
+        self.posts["R-02"] = note("R-02", "Accepted", "Ben", "Ada", reply="ASK-01")
+        self.assertEqual(set(f.escalations(self.posts, NOW + 172800)), {"R-02"})
+        self.posts["R-03"] = note("R-03", "Done", "Ben", "Ada", reply="R-02")
+        self.assertFalse(list(f.escalations(self.posts, NOW + 172800)))
+        self.assertNotIn("REQUEST ASK-01", self.check("ben", now=NOW + 172800))
+        self.posts["R-04"] = note("R-04", "Blocked", "Ben", "Ada", reply="R-02")
+        self.assertIn("STALLED R-04", self.check(now=NOW + 86400))
+
+    def test_output_failure_cannot_consume_a_delivery(self):
+        self.posts["N-01"] = note("N-01")
+        with redirect_stdout(io.StringIO()) as out:
+            with patch.object(out, "flush", side_effect=BrokenPipeError), self.assertRaises(BrokenPipeError):
+                with self.db:
+                    f.deliver(self.db, "ada", list(f.events(self.db, "ada", ["study"], NOW)), False, None)
+        self.assertIn("N-01", self.check())
+
+    def test_lease_overlap_renewal_expiry_and_stale_release(self):
+        folder = "_refactor"
+        child = "_refactor/board.py"
+        self.manage("claim", path=child, minutes=2)
+        with self.assertRaisesRegex(ValueError, "Conflict"):
+            self.manage("claim", "ben", path=folder, minutes=1)
+        with self.assertRaises(ValueError):
+            self.manage("renew", "ben", id=1, minutes=3)
+        self.manage("renew", now=NOW+60, id=1, minutes=3)
+        self.assertIn("LEASE #1", self.check("ben", now=NOW+180, lanes=(folder,)))
+        self.assertEqual(self.manage("leases", now=NOW+240), ["No active leases."])
+        self.manage("claim", now=NOW+240, path=folder, minutes=1)
+        with self.assertRaises(ValueError):
+            self.manage("release", now=NOW+241, id=1)
+        self.manage("release", now=NOW+241, id=2)
+        self.assertFalse(f.overlap("area/test", "area/test2"))
+
+    def test_pins_detect_edit_restoration_missing_file_and_supersession(self):
+        path = "area/study/input.py"
+        self.posts["P-01"] = note("P-01", lane="unknown")
+        with self.assertRaises(ValueError):
+            self.manage("pin", path=path, tag="P-01", sha256="0"*64)
+        self.manage("pin", path=path, tag="P-01", sha256=None)
+        self.assertEqual(self.check(), "No updates.\n")
+        for _ in range(2):
+            self.files[path] = "b" * 64
+            self.assertIn("RECHECK P-01 file", self.check())
+            self.assertEqual(self.check(), "No updates.\n")
+            self.files[path] = "a" * 64
+            self.check()
+        self.posts["P-01"] = note("P-01", "Done", lane="unknown")
+        self.assertIn("RECHECK P-01 card", self.check())
+        self.files.pop(path)
+        self.assertIn("untracked", self.check())
+        self.posts["P-02"] = note("P-02", "Superseded", lane="unknown", reply="P-01")
+        self.assertIn("RECHECK P-02", self.check())
+        self.manage("unpin", tag="P-01", path=path)
+        self.assertEqual(self.manage("status"), ["No saved subscriptions or pins."])
+
+    def test_graph_is_scoped_current_and_one_hop(self):
+        db = self.db
+        db.executescript("""CREATE TABLE meta(key,value);
+            CREATE TABLE files(path,sha,tracked);
+            CREATE TABLE edges(src,dst,kind);""")
+        db.execute("INSERT INTO meta VALUES('root',?)", (str(f.LAB.parents[1]),))
+        a, b = ["THOUGHT/LAB/" + p for p in self.files]
+        db.executemany("INSERT INTO files VALUES(?,?,1)", zip((a,b), self.files.values()))
+        db.execute("INSERT INTO edges VALUES(?,?,'mentions')", (b,a))
+        def links():
+            return f.links(db, {"area/study"}, {"peer":"lab/peer"}, set(self.files))
+        self.assertEqual(links(), {})
+        db.execute("UPDATE edges SET kind='imports'")
+        self.assertEqual(links()["peer"][0], "imports")
+        db.execute("UPDATE files SET tracked=0 WHERE path=?", (a,))
+        self.assertEqual(links(), {})
+        db.execute("UPDATE files SET tracked=1")
+        self.files["area/study/input.py"] = "changed"
+        self.assertEqual(links(), {})
+        db.execute("UPDATE meta SET value='another root'")
+        with self.assertRaises(ValueError):
+            links()
+
+    def test_subscription_and_graph_budget(self):
+        with patch.object(f.Path, "is_dir", return_value=True):
+            self.manage("subscribe", path="area/study")
+        self.assertIn("Graph area/study", self.manage("status"))
+        self.posts.update({tag: note(tag, lane="peer") for tag in ("X-01", "X-02")})
+        with patch.object(f, "graph_links", return_value={"peer":("reuse","source","peer")}) as graph:
+            self.assertIn("reuse via source and peer", self.check(lanes=(), explain="X-01"))
+            self.assertEqual(graph.call_args.args[0], {"area/study"})
+            self.assertEqual(self.check(lanes=()).count("GRAPH"), 1)
+            self.assertIn("GRAPH X-02", self.check(lanes=()))
+        self.manage("unsubscribe", path="area/study")
+        self.assertEqual(self.check(lanes=()), "No updates.\n")
+
+    def test_offline_graph_does_not_block_direct_reply(self):
+        self.posts["X-01"] = note("X-01", to="Ada and Ben", lane="peer")
+        with patch.object(f, "graph_links", side_effect=sqlite3.OperationalError):
+            out = self.check()
+            self.assertIn("Graph unavailable", out)
+            self.assertIn("DIRECT X-01", out)
+            self.assertEqual(self.check(), "No updates.\n")
+
+    def test_reject_unsafe_paths_and_ambiguous_routes(self):
+        for name in (".", "../file", "/etc/hosts", ".git/config", "_refactor/.board-local/db"):
+            with self.assertRaises(ValueError):
+                f.relative(name)
+        self.assertEqual(f.folders({"a/x/item", "b/x/item"}, ["x"]), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

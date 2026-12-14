@@ -456,7 +456,17 @@ def inbox_page(args, old):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    # Post IDs are uppercase. Keep the hook and ordinary reads independent
+    # of the optional coordination commands and graph client.
+    if len(sys.argv) > 1 and sys.argv[1][:1].islower():
+        if __package__:
+            from . import frontier
+        else:
+            import frontier
+        return frontier.main(sys.argv[1:])
+    cli = argparse.ArgumentParser(description=__doc__,
+                                  epilog="Local commands (COMMAND --help): checkpoint, claim, renew, "
+                                         "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")
     cli.add_argument("--lane", action="append", help="Experiment folder. Repeat to combine lanes")
