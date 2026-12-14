@@ -12,17 +12,20 @@ import sys
 import time
 
 if __package__:
-    from . import board
+    from . import board, board_research as research
 else:
     import board
+    import board_research as research
 
 
 LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
 COMMANDS = {"checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
-            "cite", "impact",
+            "cite", "impact", "discover", "require", "tasks", "reviews", "metrics",
             "unsubscribe", "pin", "unpin", "status"}
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS checkpoint_totals(
+    id INTEGER PRIMARY KEY CHECK(id=1), runs INTEGER, empty INTEGER, alerts INTEGER, output_bytes INTEGER);
 CREATE TABLE IF NOT EXISTS delivered(
     reader TEXT, event TEXT, version TEXT, PRIMARY KEY(reader,event)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS leases(
@@ -97,7 +100,7 @@ def research_words(msg):
     # Do not turn a recipient or a routing tag into a research match.
     return words(msg.headline + " " + " ".join(
         line for line in msg.body.splitlines()[1:]
-        if not line.startswith(("**From**", "**To**", "**For**", "**State**", "**Reply to**", "**Depends on**"))))
+        if not line.startswith(("**From**", "**To**", "**For**", "**State**", "**Reply to**", "**Depends on**", "**Requires**"))))
 
 
 def evidence_links(posts):
@@ -127,6 +130,20 @@ def corrections(posts, links=None, drift=None):
             reasons.update(result.get(source, ()))
         if reasons:
             result[tag] = sorted(reasons)
+    # Do not let a negative reproduction report invalidate itself. Propagate
+    # the dispute through consumers while retaining direct review receipts.
+    disputes = {}
+    for tag, reports in research.reviews(posts, result).items():
+        for report in reports:
+            if report.verification == "Contradicted":
+                disputes.setdefault(tag, set()).add(f"disputed by {report.tag}")
+    if disputes:
+        for tag in board.dependency_order(links):
+            for source in links.get(tag, {}):
+                if source in disputes and not (posts[tag].verification and posts[tag].parent == source):
+                    disputes.setdefault(tag, set()).update(disputes[source])
+        for tag, issues in disputes.items():
+            result[tag] = sorted(issues.union(result.get(tag, ())))
     return result
 
 
@@ -160,10 +177,11 @@ def impact(posts, tag):
 def summary(msg, changes):
     if msg.tag in changes:
         return f"RECHECK {msg.tag} ({' / '.join(changes[msg.tag])}) {msg.headline}"
+    badge = f" [{msg.verification}]" if msg.verification else ""
     if msg.outcome:
-        return (f"{msg.outcome.upper()} {msg.tag} {msg.headline} {board.field_value(msg.body, 'Finding')} "
+        return (f"{msg.outcome.upper()} {msg.tag}{badge} {msg.headline} {board.field_value(msg.body, 'Finding')} "
                 f"[{board.field_value(msg.body, 'Conditions')}]")
-    return f"{msg.state or 'Archive'} {msg.tag} {msg.headline}"
+    return f"{msg.state or 'Archive'} {msg.tag}{badge} {msg.headline}"
 
 
 def recall(posts, args):
@@ -370,7 +388,7 @@ def pin_events(db, reader, posts, tracked):
 
 
 def sender(msg):
-    return board.field_value(msg.body, "From").split(" (", 1)[0].strip().casefold()
+    return msg.author
 
 
 def addressed(name, msg):
@@ -389,7 +407,7 @@ def age(msg, now):
     return now - start.replace(tzinfo=timezone.utc).timestamp()
 
 
-def outstanding(posts):
+def outstanding(posts, waiting=None):
     """A third party's reply cannot settle a request to someone else."""
     replies = {}
     for msg in posts.values():
@@ -399,6 +417,8 @@ def outstanding(posts):
             continue
         author = sender(msg)
         def relevant(reply):
+            if waiting and waiting.get(msg.tag) and reply.state not in ("Superseded", "Declined"):
+                return False
             if sender(reply) == author:
                 return reply.state == "Superseded" or msg.state != "Request"
             return addressed(sender(reply), msg)
@@ -445,11 +465,12 @@ def events(db, reader, lanes, now):
         yield Event(2, "graph", "offline", "Graph unavailable. Direct alerts still active.")
     else:
         yield Event(2, "graph", "", "")
-    pending = set(outstanding(posts))
     stale = set(escalations(posts, now))
     roots = {board.root_id(posts, msg.tag) for msg in posts.values() if routes & msg.lanes}
     topics = [topic_words(topic) for topic in watches(db, reader)]
     changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
+    waiting = research.gates(posts, changes, addressed)
+    pending = set(outstanding(posts, waiting))
     # Keep review receipts separate so restoration doesn't replay a whole
     # finding, and later recurrence of the same problem still alerts its author.
     for key, in db.execute("SELECT event FROM delivered WHERE reader=? AND event LIKE 'review:%'", (reader,)):
@@ -467,6 +488,14 @@ def events(db, reader, lanes, now):
         why = ""
         if msg.tag in changes and (mine or msg.tag in pins or local or direct or watched):
             priority, label = 0, "RECHECK"
+        elif msg.tag in waiting and msg.tag in pending and (local or direct or mine or watched):
+            unmet = waiting[msg.tag]
+            status = "WAIT " + " ".join(unmet) if unmet else "READY"
+            yield Event(2, f"task:{msg.tag}", msg.version + status,
+                        f"{status} {msg.tag} {msg.headline}")
+            continue
+        elif waiting.get(msg.tag):
+            continue
         elif msg.parent in pins and msg.state == "Superseded":
             priority, label = 0, "RECHECK"
         elif msg.tag in stale and (mine or direct or local):
@@ -494,10 +523,10 @@ def events(db, reader, lanes, now):
         prefix = "escalation" if msg.tag in stale else "card"
         version = msg.version
         if msg.tag in changes:
-            prefix = "review"
+            prefix = "task" if msg.tag in waiting else "review"
             version += ":" + ",".join(changes[msg.tag])
             priority, line = 0, summary(msg, changes)
-        elif msg.outcome:
+        elif msg.outcome or msg.verification:
             priority = min(priority, 3)
             line = (label + " " if label != "REPLAYED" else "") + summary(msg, changes)
         else:
@@ -529,14 +558,19 @@ def deliver(db, reader, candidates, preview, explain, show_all=False):
             continue
         page.append(item)
         threads.add(item.thread)
-    for event in page:
-        print(board.compact(event.line))
+    lines = [board.compact(event.line) for event in page]
     if len(queue) > len(page):
-        print(f"+{len(queue) - len(page)} pending in these threads (checkpoint --all)")
+        lines.append(f"+{len(queue) - len(page)} pending in these threads (checkpoint --all)")
     if not page:
-        print("No updates.")
+        lines.append("No updates.")
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
     sys.stdout.flush()
     if not preview:
+        db.execute("""INSERT INTO checkpoint_totals VALUES(1,1,?,?,?)
+                      ON CONFLICT(id) DO UPDATE SET runs=runs+1, empty=empty+excluded.empty,
+                      alerts=alerts+excluded.alerts, output_bytes=output_bytes+excluded.output_bytes""",
+                   (int(not page), len(page), len(output.encode())))
         db.executemany("INSERT OR REPLACE INTO delivered VALUES(?,?,?)",
                        [(reader, e.key, e.version) for e in page])
 
@@ -546,8 +580,17 @@ def main(argv):
     sub = cli.add_subparsers(dest="action", required=True)
     for action in sorted(COMMANDS):
         cmd = sub.add_parser(action)
-        if action not in ("leases", "recall", "cite", "impact"):
+        if action not in ("leases", "recall", "cite", "impact", "discover", "require", "tasks", "reviews", "metrics"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
+        if action == "discover":
+            cmd.add_argument("queries", nargs="+", help="Quoted research questions for offline MiniLM")
+            cmd.add_argument("--all", action="store_true", help="Show complete ranking")
+        if action in ("tasks", "discover"):
+            cmd.add_argument("--lane", action="append", default=[], help="Restrict to these lanes")
+        if action == "require":
+            cmd.add_argument("items", nargs="+", metavar="MODE:ID", help="done:ID or verified:ID")
+        if action == "reviews":
+            cmd.add_argument("tag", metavar="ID", help="Inspect reproduction reports")
         if action == "cite":
             cmd.add_argument("tags", nargs="+", metavar="ID", help="Generate a versioned Depends on line")
         if action == "impact":
@@ -580,9 +623,32 @@ def main(argv):
             cli.error("Use a stable, printable reader name (1-80 characters)")
     if not 1 <= getattr(args, "minutes", 1) <= 1440:
         cli.error("Lease duration must be 1 to 1440 minutes")
-    preview = args.action in ("status", "leases") or (args.action == "checkpoint" and
+    preview = args.action in ("status", "leases", "metrics") or (args.action == "checkpoint" and
                                                     (args.preview or args.explain))
     try:
+        if args.action in ("discover", "require", "tasks", "reviews", "metrics"):
+            posts = messages()
+            changes = corrections(posts)
+            if args.action == "discover":
+                return research.discover(posts, args, changes, summary, messages)
+            if args.action == "require":
+                required = board.requirements(args.items)
+                for tag, mode in required.items():
+                    if tag not in posts or not board.compatible(mode, posts[tag].state):
+                        raise ValueError(f"Unknown or incompatible prerequisite {mode}:{tag}")
+                cite(posts, required)
+                print("**Requires**", *args.items)
+                return
+            if args.action == "reviews":
+                return research.review_lines(posts, changes, args.tag)
+            waiting = research.gates(posts, changes, addressed)
+            pending = list(outstanding(posts, waiting))
+            if args.action == "tasks":
+                rows = research.task_lines(posts, pending, changes, waiting, args.lane)
+                print("\n".join(rows) or "No open tasks.")
+                return
+            with closing(database(True)) as db:
+                return research.metrics(db, posts, changes, pending, waiting)
         if args.action == "recall":
             return recall(messages(), args)
         if args.action == "cite":

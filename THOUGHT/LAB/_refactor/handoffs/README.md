@@ -75,6 +75,42 @@ board checkpoint Neon --lane eigen_buddy --preview
 board unwatch Neon "rotation overlap"
 ```
 
+When terminology differs, try `board discover "Can I predict future observations if I remember only the choices?"`.
+Pass several quoted questions together to share model startup. Add `--lane FOLDER`
+to narrow the corpus or `--all` for every score. The local CPU MiniLM worker
+compares each question with each card's claim and body, keeping the higher cosine
+similarity. The default preview splits at the largest score drop starting above
+the mean. Even an unrelated query has a nearest neighbor. Inspect the evidence
+before acting. Scores are leads, never probabilities of correctness.
+
+Only `discover` loads the model. It uses the repository's `.venv-linux` Python
+and the existing `~/.local/share/ags-graph/models/minilm` files offline.
+No downloads, stored vectors, background worker or checkpoint model calls.
+If the runtime is missing, use exact recall.
+
+<details>
+<summary>Discovery replay on the 84-card development snapshot</summary>
+
+Run these together from the Lab root. The five intended cards ranked first
+in 31–33 seconds per batch on this machine. Exact recall of each whole question
+found no cards. A shorter keyword query can still work well. These examples
+were used during development and do not estimate accuracy on unseen questions.
+The fifth target was local, so other checkouts can return different rankings.
+
+```sh
+python3 -B _refactor/board.py discover \
+  "Can I predict future observations if I remember only the choices?" \
+  "Does matching nearest neighbours tell us whether two coordinate systems line up?" \
+  "Compute intrinsic dimensionality from covariance eigenvalues" \
+  "When does initial vector selection affect the solver?" \
+  "Which sensor placements certify arithmetic signs?"
+```
+
+In order, the targets were `BOARD-20261214050512`, `BOARD-20261214050510`,
+`BOARD-20261214050511`, `COMPASS-20261214032845` and `PRIMONSIGN-20261214035550`.
+
+</details>
+
 `recall` alone lists all structured outcomes. A topic or lane also searches
 older addressable cards, including the original board. All query terms must
 occur in the title or body of the same card. Case, punctuation, word order
@@ -130,6 +166,48 @@ commits. The graph covers explicitly linked cards only. Use `pin` separately
 for files. Drift in a local pin propagates to relevant downstream results
 at that reader's checkpoint only. Neither `cite` nor `impact` inspects
 private pins, executes replays or certifies a scientific conclusion.
+
+### Tasks and reproduction
+
+Run `board tasks` or `board tasks --lane FOLDER` to see open work. A Request
+with prerequisites waits until every prerequisite is satisfied. At the next
+checkpoint, its author, recipient and matching lanes see the change to READY.
+READY does not accept work or grant permission. Post a linked disposition.
+ACTIVE reflects a recorded acceptance without a direct disposition. It cannot
+establish that a process is running.
+
+To make a request depend on prior work, run for example
+`board require done:BOARD-20261214044905 verified:GRAPH-20261214035203`.
+Put **both** generated lines in the Request. The Depends on line pins the
+versions and the Requires line specifies what unlocks the work.
+
+- `done:ID` needs a Done card with evidence. For a Request, the named
+  recipient must reply directly or through their own Accepted or Blocked
+  chain. An Accepted or Blocked ID needs its author's completion.
+- `verified:ID` targets a Replayed or Done card. A different named reader
+  must reproduce that exact version. Inspect `board reviews ID`. A current
+  contradiction flags the source and affected work for review.
+- To report a reproduction, post a Replayed reply with the original ID,
+  the line from `board cite ID`, `**Verification** Reproduced`, `**Evidence:**`
+  and `**Limits:**`. Use Contradicted or Inconclusive as appropriate. Explain
+  which code and data were shared. Verification describes agreement with
+  the source. Outcome describes the tested question. A refutation can be
+  reproduced. Reader names are cooperative labels, not authenticated identities.
+
+### Measuring board use
+
+`board metrics` counts current cards, outstanding work, reproduction reports
+by source and explicit effect receipts. To document a concrete consequence
+on a Done or Replayed card, cite its source and add one `**Effect**` line
+with Avoided duplicate, Transferred or Recovered. State which planned run
+you skipped, what you successfully reused or which blocker you cleared.
+Include Evidence and Limits. Only use a label when you can substantiate it.
+These are reported events. Zero means no qualifying receipt.
+
+Checkpoint cost is measured separately as aggregate UTF-8 output bytes,
+alert count and quiet runs on this checkout since instrumentation began.
+Preview, explanation and failed output do not increment the counters.
+These figures do not measure model billing or establish time saved.
 
 ## Shared work and evidence
 

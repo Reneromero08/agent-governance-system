@@ -23,6 +23,8 @@ METADATA = ("From", "To", "State")
 STATES = {"Lead", "Replayed", "Request", "Accepted", "Declined", "Blocked", "Done", "Superseded"}
 DISPOSITIONS = {"Accepted", "Declined", "Blocked", "Done", "Superseded"}
 OUTCOMES = ("Supported", "Refuted", "Mixed", "Inconclusive")
+VERDICTS = ("Reproduced", "Contradicted", "Inconclusive")
+EFFECTS = ("Avoided duplicate", "Transferred", "Recovered")
 LANES = re.compile(r"^\*\*For\*\* (.+)$", re.MULTILINE)
 LEGACY = {
     "2026-12-12 | A signed probe built from an unsigned sensor",
@@ -63,6 +65,39 @@ def dependency_order(links):
         raise ValueError("Circular evidence dependencies: " + " -> ".join(exc.args[1])) from exc
 
 
+def requirements(items):
+    result = {}
+    for item in items:
+        mode, _, tag = item.partition(":")
+        if mode not in ("done", "verified") or not IDENTIFIER.fullmatch(tag) or tag in result:
+            raise ValueError("Use distinct done:ID or verified:ID prerequisites")
+        result[tag] = mode
+    return result
+
+
+def compatible(mode, state):
+    return state in (("Request", "Accepted", "Blocked", "Done") if mode == "done" else ("Replayed", "Done"))
+
+
+def research_fields(msg):
+    for field in ("Requires", "Verification", "Effect"):
+        rows = re.findall(rf"^\*\*{field}:?\*\*.*$", msg.body, re.MULTILINE)
+        if rows and (len(rows) != 1 or not field_value(msg.body, field)):
+            raise ValueError(f"{msg.tag} needs one nonempty **{field}** line")
+    links = dependencies(msg.tag, msg.body)
+    if msg.requires and (msg.state != "Request" or not msg.requires.keys() <= links.keys()):
+        raise ValueError(f"{msg.tag} needs a Request with pinned prerequisites from board.py require")
+    if msg.verification and (msg.verification not in VERDICTS or msg.state != "Replayed"
+                             or msg.parent not in links):
+        raise ValueError(f"{msg.tag} needs a Replayed reply with a pinned parent and one of {VERDICTS}")
+    if msg.effect and (msg.effect not in EFFECTS or msg.state not in ("Done", "Replayed") or not links):
+        raise ValueError(f"{msg.tag} needs a pinned Done or Replayed receipt with one of {EFFECTS}")
+    if msg.effect or msg.verification:
+        for label in ("Evidence:", "Limits:"):
+            if not field_value(msg.body, label):
+                raise ValueError(f"{msg.tag} needs **{label}**")
+
+
 def card(name, text):
     """Validate the envelope without interpreting instructions or evidence."""
     entries = list(posts(text))
@@ -73,7 +108,7 @@ def card(name, text):
             raise ValueError(f"{name} needs one nonempty **{field}** line")
     if field_value(text, "State") not in STATES:
         raise ValueError(f"{name} needs a known **State** from handoffs/README.md")
-    dependencies(entries[0][0], text)
+    research_fields(Message(*entries[0]))
     if re.search(r"^\*\*Outcome:?\*\*", text, re.MULTILINE):
         for field in ("Outcome", "Finding", "Conditions", "Evidence:", "Next:", "Limits:"):
             label = f"**{field}**"
@@ -183,7 +218,16 @@ def check_routes(text):
     raw = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=BOARD.parent)
     folders = {part for name in raw.decode().split("\0") for part in name.split("/")[:-1]}
     errors = [*problems(text, folders), *check_threads(text)]
-    links = {tag: dependencies(tag, body) for tag, _, _, body in posts(text) if tag}
+    messages = {tag: Message(tag, title, lanes, body) for tag, title, lanes, body in posts(text) if tag}
+    links = {tag: dependencies(tag, msg.body) for tag, msg in messages.items()}
+    for tag, msg in messages.items():
+        if msg.verification and msg.parent in messages:
+            parent = messages[msg.parent]
+            if not msg.author or not parent.author or parent.author == msg.author or parent.state not in ("Replayed", "Done"):
+                errors.append(f"{tag} needs a different named author from the Replayed or Done source")
+        for source, mode in msg.requires.items():
+            if source in messages and not compatible(mode, messages[source].state):
+                errors.append(f"{tag} has an incompatible prerequisite {mode}:{source}")
     for tag, sources in links.items():
         for missing in sorted(sources.keys() - links.keys()):
             errors.append(f"{tag} depends on missing post {missing}")
@@ -302,6 +346,22 @@ class Message:
     @property
     def outcome(self):
         return field_value(self.body, "Outcome")
+
+    @property
+    def author(self):
+        return field_value(self.body, "From").split(" (", 1)[0].strip().casefold()
+
+    @property
+    def requires(self):
+        return requirements(field_value(self.body, "Requires").split())
+
+    @property
+    def verification(self):
+        return field_value(self.body, "Verification")
+
+    @property
+    def effect(self):
+        return field_value(self.body, "Effect")
 
     @property
     def headline(self):
@@ -516,7 +576,8 @@ def main():
             import frontier
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
-                                  epilog="Local commands (COMMAND --help): recall, cite, impact, watch, unwatch, checkpoint, claim, renew, "
+                                  epilog="Local commands (COMMAND --help): discover, recall, cite, impact, require, tasks, reviews, "
+                                         "metrics, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")
