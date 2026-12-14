@@ -1,0 +1,259 @@
+{
+  "lawA_spatial_adjacent_pair": {
+    "law_name": "spatial_1d_singleton_or_adjacent_1err",
+    "discovered_symmetries": {
+      "wire_sn_certified": false,
+      "wire_sn_tests": 4,
+      "wire_sn_collisions": 1,
+      "wire_sn_collision_witness": {
+        "swap": [
+          0,
+          4
+        ],
+        "orig_unsat": true,
+        "swapped_unsat": false,
+        "orig_worlds": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            1
+          ]
+        ],
+        "swapped_worlds": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            28,
+            0,
+            1
+          ]
+        ]
+      },
+      "spatial_shift_certified": true,
+      "spatial_reversal_certified": true,
+      "spatial_tests": 80,
+      "tag_swap_certified": false,
+      "tag_swap_tests": 0,
+      "tag_swap_collisions": 0,
+      "tag_swap_collision_witness": null
+    },
+    "adaptive_lens_cold_n7_9": {
+      "n_motifs": 67,
+      "solvable": 44,
+      "subcap_unsat": 76,
+      "caught": 71,
+      "unsound": 0,
+      "catch_pct": 93.4
+    },
+    "elapsed_s": 0.371,
+    "hardcoded_sn_control_cold_n7_9": {
+      "n_motifs": 61,
+      "solvable": 44,
+      "subcap_unsat": 76,
+      "caught": 76,
+      "unsound": 36,
+      "catch_pct": 100.0
+    },
+    "live_spatial_play_n8_32_64": [
+      {
+        "n": 8,
+        "wins": "3/10",
+        "replays": "30/30",
+        "wrong": 0
+      },
+      {
+        "n": 32,
+        "wins": "5/10",
+        "replays": "50/50",
+        "wrong": 0
+      },
+      {
+        "n": 64,
+        "wins": "6/10",
+        "replays": "60/60",
+        "wrong": 0
+      }
+    ]
+  },
+  "lawB_three_error_switchbank_duality": {
+    "law_name": "binary_switchbank_3err",
+    "discovered_symmetries": {
+      "wire_sn_certified": true,
+      "wire_sn_tests": 764,
+      "wire_sn_collisions": 0,
+      "wire_sn_collision_witness": null,
+      "spatial_shift_certified": true,
+      "spatial_reversal_certified": true,
+      "spatial_tests": 80,
+      "tag_swap_certified": true,
+      "tag_swap_tests": 120,
+      "tag_swap_collisions": 0,
+      "tag_swap_collision_witness": null
+    },
+    "adaptive_lens_cold_n7_9": {
+      "n_motifs": 103,
+      "solvable": 80,
+      "subcap_unsat": 40,
+      "caught": 14,
+      "unsound": 0,
+      "catch_pct": 35.0
+    },
+    "elapsed_s": 1.07,
+    "ablation_without_tag_duality_cold_n7_9": {
+      "n_motifs": 112,
+      "solvable": 80,
+      "subcap_unsat": 40,
+      "caught": 10,
+      "unsound": 0,
+      "catch_pct": 25.0
+    }
+  },
+  "lawC_asymmetric_sensor_control": {
+    "law_name": "asymmetric_or_vs_exact1hit_1err",
+    "discovered_symmetries": {
+      "wire_sn_certified": true,
+      "wire_sn_tests": 732,
+      "wire_sn_collisions": 0,
+      "wire_sn_collision_witness": null,
+      "spatial_shift_certified": true,
+      "spatial_reversal_certified": true,
+      "spatial_tests": 80,
+      "tag_swap_certified": false,
+      "tag_swap_tests": 69,
+      "tag_swap_collisions": 1,
+      "tag_swap_collision_witness": {
+        "orig_unsat": false,
+        "flipped_unsat": true,
+        "orig_worlds": [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            0
+          ],
+          [
+            16,
+            1,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0
+          ]
+        ],
+        "flipped_worlds": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            0
+          ],
+          [
+            17,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    "adaptive_lens_cold_n7_9": {
+      "n_motifs": 5,
+      "solvable": 114,
+      "subcap_unsat": 6,
+      "caught": 0,
+      "unsound": 0,
+      "catch_pct": 0.0
+    },
+    "elapsed_s": 0.315
+  },
+  "lawD_ternary_overlap": {
+    "law_name": "ternary_3outcome_overlap_1err",
+    "discovered_symmetries": {
+      "wire_sn_certified": true,
+      "wire_sn_tests": 772,
+      "wire_sn_collisions": 0,
+      "wire_sn_collision_witness": null,
+      "spatial_shift_certified": true,
+      "spatial_reversal_certified": true,
+      "spatial_tests": 80,
+      "tag_swap_certified": false,
+      "tag_swap_tests": 0,
+      "tag_swap_collisions": 0,
+      "tag_swap_collision_witness": null
+    },
+    "adaptive_lens_cold_n7_9": {
+      "n_motifs": 34,
+      "solvable": 29,
+      "subcap_unsat": 91,
+      "caught": 89,
+      "unsound": 0,
+      "catch_pct": 97.8
+    },
+    "elapsed_s": 0.697
+  },
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "225f109145ad2f00",
+  "elapsed_s": 2.454
+}
