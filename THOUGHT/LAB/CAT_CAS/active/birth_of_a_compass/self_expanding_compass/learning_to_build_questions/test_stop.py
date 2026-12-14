@@ -58,8 +58,9 @@ def study(programs,t,d):
         return result
     def record(name,tree,groups,counts):
         paid = replay(tree,t,d,groups)
+        # The singleton control never increments the Counter's extension key.
         results[name] = dict(id=ident(tree),miss=sum(map(len,groups)),work=counts['work'],
-                             extensions=counts['extensions'],paid=paid)
+                             extensions=counts.get('extensions',0),paid=paid)
     old = survey('old',script)
     full = survey('full',script[:3]+[0])
     survey('balanced',[1,1,0,2])
