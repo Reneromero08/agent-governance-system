@@ -14,6 +14,12 @@ ceiling) and `MISSION_MOONSHOT.md` Tier 5 #1 (coupled `GF(2)` parity collapse + 
 
 ## Files
 
+- `TECHNICAL_REPORT_SUB_KS_KIKUCHI_TORUS.md` -- Self-contained, referee-ready technical report
+  packaging the 6-solver SOTA sweep (`22/22` vs `Kissat 4.0.4`, `CaDiCaL 3.1.0`, `CryptoMiniSat 5.18.1`,
+  `YalSAT 1.0.1`, `ProbSAT SC13.2`), independent Neon (`7-0`, `p=0.0156`) and Compass (`24/24`)
+  audits, load-bearing `Z / 2^32 Z` catalytic tape `.holo` v1.4.0 controls, and honest sparse
+  `m = 4.26 * n` / Level-3 `K_3` limits.
+
 - `wall4_weak_eth_spectral_killcheck.py` -- Pure-stdlib audit of Family 378's `M_0 = V_0 f(W_0)`:
   proves Chebyshev degree-2 oscillation improves constants (`4` shells vs `3`), while ANY
   degree-`d` polynomial fixes at most `2d` shells -> `d / sqrt(Q) >= 1.125`, locking `1 / sqrt(log n)`.
