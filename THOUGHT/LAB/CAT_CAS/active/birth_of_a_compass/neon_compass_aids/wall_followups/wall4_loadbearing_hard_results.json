@@ -1,0 +1,1928 @@
+{
+  "benchmark": "wall4_loadbearing_4277b8cf_hard_regime",
+  "script_sha256": "f5c0bc2d26b76b995988734b622c17935b21ae98a319c3dd2434c0b9328ce61b",
+  "prior_receipt_commit": "2dfb3b22",
+  "tested_commit": "4277b8cf",
+  "c_source_sha256": "37f525d9995891848bd79171173233b931cccb73192ec5b572de29b471bd6d53",
+  "generator_sha256": "9db3897abaecd2f5f09324657221a529c3c307d086c984f315713f1912cc8126",
+  "catalytic_sha256_restorations": "160/160",
+  "load_bearing_negative_controls": {
+    "--corrupt-tape": {
+      "final_unsat": 330,
+      "catalytic_sha256_restored": false
+    },
+    "--skip-uncompute": {
+      "final_unsat": 47,
+      "catalytic_sha256_restored": false
+    }
+  },
+  "aggregate_concordance": {
+    "total_pairs": 80,
+    "both": 64,
+    "t40_only": 7,
+    "t0_only": 0,
+    "neither": 9,
+    "mcnemar_two_sided_p": 0.015625
+  },
+  "elapsed_s": 96.64,
+  "regimes": {
+    "n500_p230": {
+      "n": 500,
+      "m": 2907,
+      "p0": 0.23,
+      "n_pairs": 16,
+      "solved_t0": "16/16",
+      "solved_t40": "16/16",
+      "prelocal_t0": "0/16",
+      "prelocal_t40": "5/16",
+      "concordance": {
+        "both": 16,
+        "t40_only": 0,
+        "t0_only": 0,
+        "neither": 0,
+        "mcnemar_p": 1.0
+      },
+      "median_ms_all": {
+        "t0": 200.51,
+        "t40": 203.85
+      },
+      "rows": [
+        {
+          "inst": 710001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 20,
+            "after_torus_unsat": 20,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 211.75,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 20,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 215.67,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710001,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 39,
+            "after_torus_unsat": 39,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 421.12,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 39,
+            "after_torus_unsat": 0,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 469.44,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 314,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 415.7,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 268,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 436.95,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710002,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 292,
+            "after_torus_unsat": 292,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 395.82,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 292,
+            "after_torus_unsat": 265,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 424.97,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 66,
+            "after_torus_unsat": 66,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 196.36,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 66,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 197.15,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710003,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 98,
+            "after_torus_unsat": 98,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 193.11,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 98,
+            "after_torus_unsat": 5,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 192.49,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 43,
+            "after_torus_unsat": 43,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 192.23,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 43,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 193.98,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710004,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 15,
+            "after_torus_unsat": 15,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 191.62,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 15,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 190.65,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 115,
+            "after_torus_unsat": 115,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 190.82,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 115,
+            "after_torus_unsat": 43,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 191.59,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710005,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 98,
+            "after_torus_unsat": 98,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 410.54,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 98,
+            "after_torus_unsat": 5,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 443.4,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 254,
+            "after_torus_unsat": 254,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 197.1,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 254,
+            "after_torus_unsat": 36,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 200.39,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710006,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 279,
+            "after_torus_unsat": 286,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 400.02,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 279,
+            "after_torus_unsat": 243,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 206.35,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 245,
+            "after_torus_unsat": 245,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 204.27,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 245,
+            "after_torus_unsat": 89,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 209.18,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710007,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 214,
+            "after_torus_unsat": 214,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 196.71,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 214,
+            "after_torus_unsat": 96,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 201.35,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 134,
+            "after_torus_unsat": 134,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 203.93,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 134,
+            "after_torus_unsat": 21,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 208.59,
+            "restored": true
+          }
+        },
+        {
+          "inst": 710008,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 174,
+            "after_torus_unsat": 174,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 196.54,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 174,
+            "after_torus_unsat": 90,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 199.08,
+            "restored": true
+          }
+        }
+      ]
+    },
+    "n500_p220": {
+      "n": 500,
+      "m": 2907,
+      "p0": 0.22,
+      "n_pairs": 16,
+      "solved_t0": "12/16",
+      "solved_t40": "13/16",
+      "prelocal_t0": "0/16",
+      "prelocal_t40": "1/16",
+      "concordance": {
+        "both": 12,
+        "t40_only": 1,
+        "t0_only": 0,
+        "neither": 3,
+        "mcnemar_p": 1.0
+      },
+      "median_ms_all": {
+        "t0": 324.34,
+        "t40": 463.56
+      },
+      "rows": [
+        {
+          "inst": 720001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 305,
+            "after_torus_unsat": 305,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 212.48,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 255,
+            "after_torus_unsat": 202,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 461.29,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720001,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 271,
+            "after_torus_unsat": 271,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 657.18,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 271,
+            "after_torus_unsat": 203,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 695.53,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 304,
+            "after_torus_unsat": 304,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 428.09,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 304,
+            "after_torus_unsat": 262,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 479.95,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720002,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 281,
+            "after_torus_unsat": 302,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 630.56,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 281,
+            "after_torus_unsat": 242,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 470.07,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 34,
+            "raw_k2_unsat": 296,
+            "after_torus_unsat": 333,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 838.02,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 35,
+            "raw_k2_unsat": 296,
+            "after_torus_unsat": 258,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 938.45,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720003,
+          "start": 202,
+          "t0": {
+            "final_unsat": 34,
+            "raw_k2_unsat": 294,
+            "after_torus_unsat": 326,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 873.17,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 34,
+            "raw_k2_unsat": 294,
+            "after_torus_unsat": 265,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 943.78,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 266,
+            "after_torus_unsat": 266,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 203.5,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 266,
+            "after_torus_unsat": 214,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 205.19,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720004,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 246,
+            "after_torus_unsat": 246,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 196.69,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 246,
+            "after_torus_unsat": 201,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 202.09,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 59,
+            "after_torus_unsat": 59,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 195.17,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 59,
+            "after_torus_unsat": 4,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 203.41,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720005,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 68,
+            "after_torus_unsat": 68,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 197.66,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 68,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 199.35,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 286,
+            "after_torus_unsat": 286,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 213.64,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 286,
+            "after_torus_unsat": 128,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 221.24,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720006,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 172,
+            "after_torus_unsat": 172,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 209.13,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 172,
+            "after_torus_unsat": 65,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 214.59,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 44,
+            "raw_k2_unsat": 321,
+            "after_torus_unsat": 355,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 849.01,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 321,
+            "after_torus_unsat": 273,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 465.83,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720007,
+          "start": 202,
+          "t0": {
+            "final_unsat": 43,
+            "raw_k2_unsat": 324,
+            "after_torus_unsat": 324,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 856.93,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 45,
+            "raw_k2_unsat": 324,
+            "after_torus_unsat": 292,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 945.38,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 90,
+            "after_torus_unsat": 90,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 632.23,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 90,
+            "after_torus_unsat": 2,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 698.35,
+            "restored": true
+          }
+        },
+        {
+          "inst": 720008,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 291,
+            "after_torus_unsat": 291,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 220.59,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 291,
+            "after_torus_unsat": 233,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 226.94,
+            "restored": true
+          }
+        }
+      ]
+    },
+    "n500_p215": {
+      "n": 500,
+      "m": 2907,
+      "p0": 0.215,
+      "n_pairs": 16,
+      "solved_t0": "16/16",
+      "solved_t40": "16/16",
+      "prelocal_t0": "0/16",
+      "prelocal_t40": "3/16",
+      "concordance": {
+        "both": 16,
+        "t40_only": 0,
+        "t0_only": 0,
+        "neither": 0,
+        "mcnemar_p": 1.0
+      },
+      "median_ms_all": {
+        "t0": 214.62,
+        "t40": 219.96
+      },
+      "rows": [
+        {
+          "inst": 730001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 282,
+            "after_torus_unsat": 282,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 205.95,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 282,
+            "after_torus_unsat": 203,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 213.55,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730001,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 299,
+            "after_torus_unsat": 299,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 222.95,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 299,
+            "after_torus_unsat": 181,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 222.58,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 102,
+            "after_torus_unsat": 102,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 420.14,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 323,
+            "after_torus_unsat": 231,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 253.81,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730002,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 55,
+            "after_torus_unsat": 55,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 214.47,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 55,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 220.42,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 266,
+            "after_torus_unsat": 266,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 626.11,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 266,
+            "after_torus_unsat": 216,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 678.06,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730003,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 262,
+            "after_torus_unsat": 262,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 630.36,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 282,
+            "after_torus_unsat": 206,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 457.91,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 242,
+            "after_torus_unsat": 242,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 424.67,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 242,
+            "after_torus_unsat": 143,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 466.21,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730004,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 214,
+            "after_torus_unsat": 214,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 412.26,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 214,
+            "after_torus_unsat": 133,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 472.54,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 301,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 208.83,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 255,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 220.01,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730005,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 293,
+            "after_torus_unsat": 293,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 209.01,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 293,
+            "after_torus_unsat": 245,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 211.81,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 155,
+            "after_torus_unsat": 155,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 429.68,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 307,
+            "after_torus_unsat": 187,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 210.77,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730006,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 150,
+            "after_torus_unsat": 150,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 201.98,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 150,
+            "after_torus_unsat": 78,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 214.42,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 173,
+            "after_torus_unsat": 173,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 209.07,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 173,
+            "after_torus_unsat": 95,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 215.46,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730007,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 136,
+            "after_torus_unsat": 136,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 205.75,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 136,
+            "after_torus_unsat": 7,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 199.9,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 185,
+            "after_torus_unsat": 185,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 210.39,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 185,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 215.73,
+            "restored": true
+          }
+        },
+        {
+          "inst": 730008,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 164,
+            "after_torus_unsat": 164,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 214.77,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 164,
+            "after_torus_unsat": 0,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 219.91,
+            "restored": true
+          }
+        }
+      ]
+    },
+    "n500_p210": {
+      "n": 500,
+      "m": 2907,
+      "p0": 0.21,
+      "n_pairs": 16,
+      "solved_t0": "5/16",
+      "solved_t40": "10/16",
+      "prelocal_t0": "0/16",
+      "prelocal_t40": "0/16",
+      "concordance": {
+        "both": 5,
+        "t40_only": 5,
+        "t0_only": 0,
+        "neither": 6,
+        "mcnemar_p": 0.0625
+      },
+      "median_ms_all": {
+        "t0": 848.41,
+        "t40": 704.47
+      },
+      "rows": [
+        {
+          "inst": 740001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 45,
+            "raw_k2_unsat": 307,
+            "after_torus_unsat": 399,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 870.49,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 47,
+            "raw_k2_unsat": 307,
+            "after_torus_unsat": 296,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 1009.76,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740001,
+          "start": 202,
+          "t0": {
+            "final_unsat": 43,
+            "raw_k2_unsat": 306,
+            "after_torus_unsat": 372,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 844.66,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 306,
+            "after_torus_unsat": 260,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 438.1,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 184,
+            "after_torus_unsat": 184,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 418.42,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 184,
+            "after_torus_unsat": 32,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 453.62,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740002,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 340,
+            "after_torus_unsat": 351,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 212.25,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 340,
+            "after_torus_unsat": 165,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 219.2,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 320,
+            "after_torus_unsat": 320,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 408.43,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 299,
+            "after_torus_unsat": 275,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 701.44,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740003,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 341,
+            "after_torus_unsat": 341,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 201.65,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 341,
+            "after_torus_unsat": 294,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 202.43,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 47,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 375,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 863.0,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 44,
+            "raw_k2_unsat": 301,
+            "after_torus_unsat": 299,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 945.69,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740004,
+          "start": 202,
+          "t0": {
+            "final_unsat": 44,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 372,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 854.49,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 42,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 316,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 969.47,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 47,
+            "raw_k2_unsat": 293,
+            "after_torus_unsat": 371,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 875.07,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 293,
+            "after_torus_unsat": 276,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 1032.03,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740005,
+          "start": 202,
+          "t0": {
+            "final_unsat": 46,
+            "raw_k2_unsat": 309,
+            "after_torus_unsat": 332,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 872.85,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 309,
+            "after_torus_unsat": 266,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 707.49,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 39,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 337,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 872.36,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 231,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 667.94,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740006,
+          "start": 202,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 215,
+            "after_torus_unsat": 215,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 200.48,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 215,
+            "after_torus_unsat": 118,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 200.65,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 47,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 313,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 824.72,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 313,
+            "after_torus_unsat": 234,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 231.86,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740007,
+          "start": 202,
+          "t0": {
+            "final_unsat": 45,
+            "raw_k2_unsat": 321,
+            "after_torus_unsat": 329,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 839.03,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 45,
+            "raw_k2_unsat": 321,
+            "after_torus_unsat": 285,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 914.87,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 42,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 332,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 882.25,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 43,
+            "raw_k2_unsat": 302,
+            "after_torus_unsat": 326,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 967.62,
+            "restored": true
+          }
+        },
+        {
+          "inst": 740008,
+          "start": 202,
+          "t0": {
+            "final_unsat": 39,
+            "raw_k2_unsat": 305,
+            "after_torus_unsat": 349,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 852.17,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 43,
+            "raw_k2_unsat": 305,
+            "after_torus_unsat": 288,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 938.11,
+            "restored": true
+          }
+        }
+      ]
+    },
+    "n800_p230": {
+      "n": 800,
+      "m": 5883,
+      "p0": 0.23,
+      "n_pairs": 8,
+      "solved_t0": "7/8",
+      "solved_t40": "8/8",
+      "prelocal_t0": "0/8",
+      "prelocal_t40": "0/8",
+      "concordance": {
+        "both": 7,
+        "t40_only": 1,
+        "t0_only": 0,
+        "neither": 0,
+        "mcnemar_p": 1.0
+      },
+      "median_ms_all": {
+        "t0": 541.1,
+        "t40": 575.9
+      },
+      "rows": [
+        {
+          "inst": 750001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 644,
+            "after_torus_unsat": 644,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 505.11,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 644,
+            "after_torus_unsat": 586,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 532.58,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 462,
+            "after_torus_unsat": 462,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 517.97,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 462,
+            "after_torus_unsat": 306,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 532.95,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 603,
+            "after_torus_unsat": 603,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1083.52,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 603,
+            "after_torus_unsat": 508,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1119.59,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 561,
+            "after_torus_unsat": 561,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 544.7,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 561,
+            "after_torus_unsat": 160,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 577.95,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 358,
+            "after_torus_unsat": 358,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1071.37,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 358,
+            "after_torus_unsat": 240,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1148.43,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 176,
+            "raw_k2_unsat": 614,
+            "after_torus_unsat": 705,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 2076.18,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 614,
+            "after_torus_unsat": 484,
+            "cycles_used": 4,
+            "lanczos_iters": 120,
+            "total_ms": 2243.52,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 590,
+            "after_torus_unsat": 590,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 508.15,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 590,
+            "after_torus_unsat": 509,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 524.38,
+            "restored": true
+          }
+        },
+        {
+          "inst": 750008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 616,
+            "after_torus_unsat": 616,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 537.5,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 616,
+            "after_torus_unsat": 428,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 573.85,
+            "restored": true
+          }
+        }
+      ]
+    },
+    "n1000_p230": {
+      "n": 1000,
+      "m": 8222,
+      "p0": 0.23,
+      "n_pairs": 8,
+      "solved_t0": "8/8",
+      "solved_t40": "8/8",
+      "prelocal_t0": "0/8",
+      "prelocal_t40": "0/8",
+      "concordance": {
+        "both": 8,
+        "t40_only": 0,
+        "t0_only": 0,
+        "neither": 0,
+        "mcnemar_p": 1.0
+      },
+      "median_ms_all": {
+        "t0": 1215.62,
+        "t40": 1260.58
+      },
+      "rows": [
+        {
+          "inst": 760001,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 311,
+            "after_torus_unsat": 311,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 743.68,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 311,
+            "after_torus_unsat": 254,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 760.03,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760002,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 908,
+            "after_torus_unsat": 908,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 775.16,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 908,
+            "after_torus_unsat": 855,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 798.1,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760003,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 719,
+            "after_torus_unsat": 719,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 2368.66,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 719,
+            "after_torus_unsat": 538,
+            "cycles_used": 3,
+            "lanczos_iters": 92,
+            "total_ms": 2539.44,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760004,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 865,
+            "after_torus_unsat": 865,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 776.82,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 865,
+            "after_torus_unsat": 769,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 795.76,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760005,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 826,
+            "after_torus_unsat": 826,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 790.99,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 826,
+            "after_torus_unsat": 720,
+            "cycles_used": 1,
+            "lanczos_iters": 36,
+            "total_ms": 810.93,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760006,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 868,
+            "after_torus_unsat": 868,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1735.4,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 868,
+            "after_torus_unsat": 780,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1775.39,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760007,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 582,
+            "after_torus_unsat": 582,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1660.34,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 582,
+            "after_torus_unsat": 420,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1710.23,
+            "restored": true
+          }
+        },
+        {
+          "inst": 760008,
+          "start": 101,
+          "t0": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 601,
+            "after_torus_unsat": 601,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1640.24,
+            "restored": true
+          },
+          "t40": {
+            "final_unsat": 0,
+            "raw_k2_unsat": 601,
+            "after_torus_unsat": 530,
+            "cycles_used": 2,
+            "lanczos_iters": 64,
+            "total_ms": 1714.94,
+            "restored": true
+          }
+        }
+      ]
+    }
+  }
+}

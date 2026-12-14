@@ -1,0 +1,73 @@
+{
+  "benchmark": "eigen_buddy_core_v2_multitask_and_multiline_r6",
+  "script_sha256": "c712f2a1239cd88157a9cc5a61d2f0fd0a4424ea8291e6d4aa7dec29d8d38f4d",
+  "multitask_4domain_curriculum": {
+    "legacy_native": {
+      "params": 55847,
+      "train_s": 39.24,
+      "t1_arith_all": 79.8,
+      "t1_arith_mul": 57.46,
+      "t2_unseen_mod_17_29": 69.79,
+      "t3_unseen_4bit_parity": 75.0,
+      "t4_phase_order_sign": 97.33,
+      "mean_4task_pct": 80.48
+    },
+    "legacy_catalytic": {
+      "params": 55847,
+      "train_s": 45.03,
+      "t1_arith_all": 77.2,
+      "t1_arith_mul": 56.72,
+      "t2_unseen_mod_17_29": 38.54,
+      "t3_unseen_4bit_parity": 75.0,
+      "t4_phase_order_sign": 97.33,
+      "mean_4task_pct": 72.02
+    },
+    "v2_attention": {
+      "params": 55845,
+      "train_s": 30.32,
+      "t1_arith_all": 87.6,
+      "t1_arith_mul": 70.9,
+      "t2_unseen_mod_17_29": 52.71,
+      "t3_unseen_4bit_parity": 50.0,
+      "t4_phase_order_sign": 96.67,
+      "mean_4task_pct": 71.74
+    },
+    "v2_catalytic": {
+      "params": 42025,
+      "train_s": 82.94,
+      "t1_arith_all": 90.0,
+      "t1_arith_mul": 74.63,
+      "t2_unseen_mod_17_29": 67.71,
+      "t3_unseen_4bit_parity": 50.0,
+      "t4_phase_order_sign": 97.0,
+      "mean_4task_pct": 76.18
+    }
+  },
+  "r6_multiline_humaneval_style": {
+    "raw_token_no_role_vsa": {
+      "mean_consec": 0.2,
+      "max_consec": 2,
+      "cases_ge_2": "1/10",
+      "token_acc_pct": 7.84,
+      "ast_valid": "2/10",
+      "sha256_restored": "n/a"
+    },
+    "auto_header_catalytic_role_vsa": {
+      "mean_consec": 4.7,
+      "max_consec": 11,
+      "cases_ge_2": "9/10",
+      "token_acc_pct": 96.08,
+      "ast_valid": "9/10",
+      "sha256_restored": "10/10"
+    },
+    "null_phase_stripped": {
+      "mean_consec": 0.0,
+      "max_consec": 0,
+      "cases_ge_2": "0/10",
+      "token_acc_pct": 0.0,
+      "ast_valid": "0/10",
+      "sha256_restored": "10/10"
+    }
+  },
+  "elapsed_s": 206.32
+}

@@ -1,0 +1,194 @@
+{
+  "benchmark": "wall3_t4_exact_reversible_settlement",
+  "script_sha256": "740254a3de07a6cfced9fa2d02797574bd08eab8a915bf4f7c3b5f7f29e02548",
+  "strict_reversible_t4_m0_identity": {
+    "fix_m0_identity": true,
+    "solver": "cadical",
+    "status": "sat",
+    "elapsed_s": 3.448,
+    "n_vars": 1166,
+    "n_clauses": 7065,
+    "verified_reversible_64": "64/64",
+    "witness": {
+      "f_tables": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "M0": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "M_adaptive": {
+        "M1": {
+          "c0": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "c1": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "M2": {
+          "c0": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "c1": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        "M3": {
+          "c0": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "c1": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "strict_reversible_t4_m0_free": null,
+  "oblivious_linear_nonlinear_readout_t4": {
+    "solver": "cadical",
+    "status": "timeout",
+    "elapsed_s": 45.556,
+    "n_vars": 1143,
+    "n_clauses": 7009,
+    "verified_64": "0/64"
+  },
+  "elapsed_s": 49.18
+}
