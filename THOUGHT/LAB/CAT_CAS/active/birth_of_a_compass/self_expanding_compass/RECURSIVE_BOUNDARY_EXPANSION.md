@@ -2,9 +2,9 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**Paused 2026-12-14 at Reader 36.** The [latest checkpoint](learning_what_to_remember/TURNS.md)
-separates the learned rule for expanding a symmetry from the code that
-recovers a missing first move.
+**2026-12-14 at Reader 37.** The [latest checkpoint](learning_to_compose_proofs/REPORT.md)
+uses a disagreement to revise a learned rule and builds a six-call
+circuit. A separate reward-trained scorer still trails shortest-first.
 
 ## What must keep growing
 
@@ -1572,6 +1572,28 @@ independent kernel directions. Reader 36 remains frozen. Its inherited
 group probe recovered the slice extensions at higher cost than doubling.
 The loop derives new exclusions within a supplied proof language.
 Transfer of the proof language itself remains open.
+
+## Reader 37 · a counterexample, a smaller circuit and an observation limit
+
+[Learning to compose proofs](learning_to_compose_proofs/REPORT.md).
+A symbolic program recovered four exclusion classes from two failed
+maps with the reference answer and catalog disabled. On five inputs,
+one query rejected the first of five rules tied on all practice data.
+The corrected rule needed 58,544 literal checks against 103,060 direct.
+Both reached 13 dirty bits starting with the earlier kernel. Without
+the inherited geometry the same greedy procedure used 15. Lean checked
+the five-input identity. A separate reversible implementation passed
+134,217,728 cases. Thirteen is minimal among extensions of the specific
+parent by a finite enumeration. The global minimum remains open.
+
+The program survives a cold read alongside 37 older programs. On 96
+new panels fixed round robin earned more coverage for more work.
+Separate EIGEN_BUDDY gradients on future rejections beat the untrained
+parent and lost overall to shuffled payoffs and shortest-first. With
+frozen weights, limiting anonymous names to the practice vocabulary
+repaired all 32 fresh graph starts. This intervention was supplied.
+On 35 of the original 96 neural panels, identical observations required
+opposite answers. Can the learner request the missing distinction?
 
 ## Experiment history
 
