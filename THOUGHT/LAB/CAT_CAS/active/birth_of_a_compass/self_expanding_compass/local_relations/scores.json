@@ -1,0 +1,954 @@
+{
+  "input": "ad6858bb2daa5c57423f8445e51412040ee99eecd092b668db9821a4b18a394f",
+  "issued": {
+    "basis": 127536,
+    "exact": 127536,
+    "learned": 127536,
+    "positive": 36928,
+    "predicted_positive": 36928,
+    "replay_correct": 1273,
+    "replay_positive": 317,
+    "replays": 1273,
+    "same": 90608,
+    "weight": 62692
+  },
+  "rows": [
+    {
+      "audit_pairs": 7412,
+      "counts": {
+        "basis": 1025,
+        "exact": 1025,
+        "learned": 1025,
+        "positive": 19,
+        "predicted_positive": 19,
+        "replay_correct": 64,
+        "replay_positive": 0,
+        "replays": 64,
+        "same": 1006,
+        "weight": 416
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        19,
+        589,
+        157
+      ],
+      "joint": 577,
+      "key": [
+        "repetition_code:memory",
+        65,
+        8
+      ],
+      "local_witnesses": 1024,
+      "observations": 1601,
+      "order": 3,
+      "rank": 576,
+      "shape": [
+        1025,
+        1025,
+        1025,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 27550,
+      "counts": {
+        "basis": 439,
+        "exact": 439,
+        "learned": 439,
+        "positive": 110,
+        "predicted_positive": 110,
+        "replay_correct": 64,
+        "replay_positive": 16,
+        "replays": 64,
+        "same": 329,
+        "weight": 212
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        0,
+        22,
+        302
+      ],
+      "joint": 45,
+      "key": [
+        "surface_code:rotated_memory_z",
+        4,
+        3
+      ],
+      "local_witnesses": 438,
+      "observations": 483,
+      "order": 3,
+      "rank": 44,
+      "shape": [
+        439,
+        439,
+        439,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 737468,
+      "counts": {
+        "basis": 6957,
+        "exact": 6957,
+        "learned": 6957,
+        "positive": 576,
+        "predicted_positive": 576,
+        "replay_correct": 64,
+        "replay_positive": 2,
+        "replays": 64,
+        "same": 6381,
+        "weight": 3372
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        5,
+        51,
+        1665
+      ],
+      "joint": 443,
+      "key": [
+        "surface_code:rotated_memory_x",
+        8,
+        7
+      ],
+      "local_witnesses": 6956,
+      "observations": 7399,
+      "order": 3,
+      "rank": 442,
+      "shape": [
+        6957,
+        6957,
+        6957,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 3328476,
+      "counts": {
+        "basis": 27961,
+        "exact": 27961,
+        "learned": 27961,
+        "positive": 11117,
+        "predicted_positive": 11117,
+        "replay_correct": 64,
+        "replay_positive": 24,
+        "replays": 64,
+        "same": 16844,
+        "weight": 13738
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        188,
+        2213,
+        24195
+      ],
+      "joint": 1575,
+      "key": [
+        "surface_code:rotated_memory_x",
+        12,
+        11
+      ],
+      "local_witnesses": 27960,
+      "observations": 29535,
+      "order": 3,
+      "rank": 1574,
+      "shape": [
+        27961,
+        27961,
+        27961,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 223236,
+      "counts": {
+        "basis": 2419,
+        "exact": 2419,
+        "learned": 2419,
+        "positive": 968,
+        "predicted_positive": 968,
+        "replay_correct": 64,
+        "replay_positive": 21,
+        "replays": 64,
+        "same": 1451,
+        "weight": 1194
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        16,
+        247,
+        1801
+      ],
+      "joint": 177,
+      "key": [
+        "surface_code:rotated_memory_x",
+        6,
+        5
+      ],
+      "local_witnesses": 2418,
+      "observations": 2595,
+      "order": 3,
+      "rank": 176,
+      "shape": [
+        2419,
+        2419,
+        2419,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 0,
+      "counts": {
+        "basis": 403,
+        "exact": 403,
+        "learned": 0,
+        "positive": 174,
+        "predicted_positive": 0,
+        "replay_correct": 0,
+        "replay_positive": 23,
+        "replays": 64,
+        "same": 229,
+        "weight": 200
+      },
+      "joint": 41,
+      "key": [
+        "surface_code:rotated_memory_z",
+        3,
+        5
+      ],
+      "local_counterexample": [
+        29,
+        195,
+        343
+      ],
+      "local_witnesses": 403,
+      "observations": 443,
+      "order": null,
+      "rank": 40,
+      "shape": [
+        403,
+        403,
+        403,
+        0
+      ],
+      "status": "abstained"
+    },
+    {
+      "audit_pairs": 3116152,
+      "counts": {
+        "basis": 9225,
+        "exact": 9225,
+        "learned": 9225,
+        "positive": 4589,
+        "predicted_positive": 4589,
+        "replay_correct": 64,
+        "replay_positive": 35,
+        "replays": 64,
+        "same": 4636,
+        "weight": 4577
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        0,
+        2464,
+        4321
+      ],
+      "joint": 301,
+      "key": [
+        "color_code:memory_xyz",
+        9,
+        10
+      ],
+      "local_witnesses": 9224,
+      "observations": 9525,
+      "order": 3,
+      "rank": 300,
+      "shape": [
+        9225,
+        9225,
+        9225,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 1402968,
+      "counts": {
+        "basis": 13113,
+        "exact": 13113,
+        "learned": 13113,
+        "positive": 3336,
+        "predicted_positive": 3336,
+        "replay_correct": 64,
+        "replay_positive": 19,
+        "replays": 64,
+        "same": 9777,
+        "weight": 6496
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        15,
+        799,
+        6654
+      ],
+      "joint": 785,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        8,
+        7
+      ],
+      "local_witnesses": 13112,
+      "observations": 13897,
+      "order": 3,
+      "rank": 784,
+      "shape": [
+        13113,
+        13113,
+        13113,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 3328406,
+      "counts": {
+        "basis": 27951,
+        "exact": 27951,
+        "learned": 27951,
+        "positive": 5849,
+        "predicted_positive": 5849,
+        "replay_correct": 64,
+        "replay_positive": 14,
+        "replays": 64,
+        "same": 22102,
+        "weight": 13783
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        29,
+        3285,
+        12505
+      ],
+      "joint": 1573,
+      "key": [
+        "surface_code:rotated_memory_z",
+        12,
+        11
+      ],
+      "local_witnesses": 27950,
+      "observations": 29523,
+      "order": 3,
+      "rank": 1572,
+      "shape": [
+        27951,
+        27951,
+        27951,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 56744,
+      "counts": {
+        "basis": 823,
+        "exact": 823,
+        "learned": 823,
+        "positive": 153,
+        "predicted_positive": 153,
+        "replay_correct": 64,
+        "replay_positive": 13,
+        "replays": 64,
+        "same": 670,
+        "weight": 408
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        47,
+        24,
+        802
+      ],
+      "joint": 73,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        4,
+        3
+      ],
+      "local_witnesses": 822,
+      "observations": 895,
+      "order": 3,
+      "rank": 72,
+      "shape": [
+        823,
+        823,
+        823,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 429756,
+      "counts": {
+        "basis": 4495,
+        "exact": 4495,
+        "learned": 4495,
+        "positive": 2087,
+        "predicted_positive": 2087,
+        "replay_correct": 64,
+        "replay_positive": 31,
+        "replays": 64,
+        "same": 2408,
+        "weight": 2248
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        10,
+        1183,
+        2629
+      ],
+      "joint": 301,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        6,
+        5
+      ],
+      "local_witnesses": 4494,
+      "observations": 4795,
+      "order": 3,
+      "rank": 300,
+      "shape": [
+        4495,
+        4495,
+        4495,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 27628,
+      "counts": {
+        "basis": 449,
+        "exact": 449,
+        "learned": 449,
+        "positive": 55,
+        "predicted_positive": 55,
+        "replay_correct": 64,
+        "replay_positive": 6,
+        "replays": 64,
+        "same": 394,
+        "weight": 232
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        8,
+        144,
+        283
+      ],
+      "joint": 47,
+      "key": [
+        "surface_code:rotated_memory_x",
+        4,
+        3
+      ],
+      "local_witnesses": 448,
+      "observations": 495,
+      "order": 3,
+      "rank": 46,
+      "shape": [
+        449,
+        449,
+        449,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 342,
+      "counts": {
+        "basis": 57,
+        "exact": 57,
+        "learned": 57,
+        "positive": 14,
+        "predicted_positive": 14,
+        "replay_correct": 57,
+        "replay_positive": 14,
+        "replays": 57,
+        "same": 43,
+        "weight": 22
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        1,
+        0,
+        21
+      ],
+      "joint": 33,
+      "key": [
+        "repetition_code:memory",
+        5,
+        7
+      ],
+      "local_witnesses": 56,
+      "observations": 89,
+      "order": 3,
+      "rank": 32,
+      "shape": [
+        57,
+        57,
+        57,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 1562,
+      "counts": {
+        "basis": 225,
+        "exact": 225,
+        "learned": 225,
+        "positive": 35,
+        "predicted_positive": 35,
+        "replay_correct": 64,
+        "replay_positive": 8,
+        "replays": 64,
+        "same": 190,
+        "weight": 93
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        2,
+        104,
+        52
+      ],
+      "joint": 127,
+      "key": [
+        "repetition_code:memory",
+        15,
+        8
+      ],
+      "local_witnesses": 224,
+      "observations": 351,
+      "order": 3,
+      "rank": 126,
+      "shape": [
+        225,
+        225,
+        225,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "joint": 16,
+      "key": [
+        "color_code:memory_xyz",
+        3,
+        5
+      ],
+      "observations": 251,
+      "order": null,
+      "physical": 267,
+      "rank": 15,
+      "shape": [
+        236,
+        236,
+        236,
+        0
+      ],
+      "status": "alignment_failed",
+      "unique": 251
+    },
+    {
+      "audit_pairs": 1389824,
+      "counts": {
+        "basis": 13015,
+        "exact": 13015,
+        "learned": 13015,
+        "positive": 2307,
+        "predicted_positive": 2307,
+        "replay_correct": 64,
+        "replay_positive": 13,
+        "replays": 64,
+        "same": 10708,
+        "weight": 6470
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        48,
+        2083,
+        13061
+      ],
+      "joint": 785,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        8,
+        7
+      ],
+      "local_witnesses": 13014,
+      "observations": 13799,
+      "order": 3,
+      "rank": 784,
+      "shape": [
+        13015,
+        13015,
+        13015,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 223166,
+      "counts": {
+        "basis": 2409,
+        "exact": 2409,
+        "learned": 2409,
+        "positive": 423,
+        "predicted_positive": 423,
+        "replay_correct": 64,
+        "replay_positive": 14,
+        "replays": 64,
+        "same": 1986,
+        "weight": 1167
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        2,
+        59,
+        988
+      ],
+      "joint": 175,
+      "key": [
+        "surface_code:rotated_memory_z",
+        6,
+        5
+      ],
+      "local_witnesses": 2408,
+      "observations": 2583,
+      "order": 3,
+      "rank": 174,
+      "shape": [
+        2409,
+        2409,
+        2409,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 0,
+      "counts": {
+        "basis": 727,
+        "exact": 727,
+        "learned": 0,
+        "positive": 121,
+        "predicted_positive": 0,
+        "replay_correct": 0,
+        "replay_positive": 8,
+        "replays": 64,
+        "same": 606,
+        "weight": 329
+      },
+      "joint": 61,
+      "key": [
+        "surface_code:unrotated_memory_x",
+        3,
+        5
+      ],
+      "local_counterexample": [
+        6,
+        27,
+        701
+      ],
+      "local_witnesses": 727,
+      "observations": 787,
+      "order": null,
+      "rank": 60,
+      "shape": [
+        727,
+        727,
+        727,
+        0
+      ],
+      "status": "abstained"
+    },
+    {
+      "audit_pairs": 0,
+      "counts": {
+        "basis": 21,
+        "exact": 21,
+        "learned": 0,
+        "positive": 11,
+        "predicted_positive": 0,
+        "replay_correct": 0,
+        "replay_positive": 11,
+        "replays": 21,
+        "same": 10,
+        "weight": 9
+      },
+      "joint": 13,
+      "key": [
+        "repetition_code:memory",
+        3,
+        5
+      ],
+      "local_counterexample": [
+        0,
+        13,
+        22
+      ],
+      "local_witnesses": 21,
+      "observations": 33,
+      "order": null,
+      "rank": 12,
+      "shape": [
+        21,
+        21,
+        21,
+        0
+      ],
+      "status": "abstained"
+    },
+    {
+      "audit_pairs": 1194421,
+      "counts": {
+        "basis": 4083,
+        "exact": 4083,
+        "learned": 4083,
+        "positive": 1295,
+        "predicted_positive": 1295,
+        "replay_correct": 64,
+        "replay_positive": 23,
+        "replays": 64,
+        "same": 2788,
+        "weight": 1997
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        21,
+        138,
+        2762
+      ],
+      "joint": 145,
+      "key": [
+        "color_code:memory_xyz",
+        7,
+        8
+      ],
+      "local_witnesses": 4082,
+      "observations": 4227,
+      "order": 3,
+      "rank": 144,
+      "shape": [
+        4083,
+        4083,
+        4083,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 737398,
+      "counts": {
+        "basis": 6947,
+        "exact": 6947,
+        "learned": 6947,
+        "positive": 2399,
+        "predicted_positive": 2399,
+        "replay_correct": 64,
+        "replay_positive": 21,
+        "replays": 64,
+        "same": 4548,
+        "weight": 3416
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        3,
+        225,
+        4827
+      ],
+      "joint": 441,
+      "key": [
+        "surface_code:rotated_memory_z",
+        8,
+        7
+      ],
+      "local_witnesses": 6946,
+      "observations": 7387,
+      "order": 3,
+      "rank": 440,
+      "shape": [
+        6947,
+        6947,
+        6947,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 0,
+      "counts": {
+        "basis": 1101,
+        "exact": 1101,
+        "learned": 0,
+        "positive": 386,
+        "predicted_positive": 0,
+        "replay_correct": 0,
+        "replay_positive": 19,
+        "replays": 64,
+        "same": 715,
+        "weight": 550
+      },
+      "joint": 55,
+      "key": [
+        "color_code:memory_xyz",
+        5,
+        6
+      ],
+      "local_counterexample": [
+        11,
+        360,
+        837
+      ],
+      "local_witnesses": 1101,
+      "observations": 1155,
+      "order": null,
+      "rank": 54,
+      "shape": [
+        1101,
+        1101,
+        1101,
+        0
+      ],
+      "status": "abstained"
+    },
+    {
+      "audit_pairs": 439060,
+      "counts": {
+        "basis": 4565,
+        "exact": 4565,
+        "learned": 4565,
+        "positive": 1305,
+        "predicted_positive": 1305,
+        "replay_correct": 64,
+        "replay_positive": 23,
+        "replays": 64,
+        "same": 3260,
+        "weight": 2219
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        4,
+        837,
+        1691
+      ],
+      "joint": 301,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        6,
+        5
+      ],
+      "local_witnesses": 4564,
+      "observations": 4865,
+      "order": 3,
+      "rank": 300,
+      "shape": [
+        4565,
+        4565,
+        4565,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 62208,
+      "counts": {
+        "basis": 865,
+        "exact": 865,
+        "learned": 865,
+        "positive": 270,
+        "predicted_positive": 270,
+        "replay_correct": 64,
+        "replay_positive": 17,
+        "replays": 64,
+        "same": 595,
+        "weight": 421
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        14,
+        156,
+        455
+      ],
+      "joint": 73,
+      "key": [
+        "surface_code:unrotated_memory_z",
+        4,
+        3
+      ],
+      "local_witnesses": 864,
+      "observations": 937,
+      "order": 3,
+      "rank": 72,
+      "shape": [
+        865,
+        865,
+        865,
+        1
+      ],
+      "status": "verified"
+    },
+    {
+      "audit_pairs": 3668,
+      "counts": {
+        "basis": 513,
+        "exact": 513,
+        "learned": 513,
+        "positive": 21,
+        "predicted_positive": 21,
+        "replay_correct": 64,
+        "replay_positive": 3,
+        "replays": 64,
+        "same": 492,
+        "weight": 211
+      },
+      "difference_rank": 0,
+      "indistinguishable_relabelling": [
+        7,
+        233,
+        381
+      ],
+      "joint": 289,
+      "key": [
+        "repetition_code:memory",
+        33,
+        8
+      ],
+      "local_witnesses": 512,
+      "observations": 801,
+      "order": 3,
+      "rank": 288,
+      "shape": [
+        513,
+        513,
+        513,
+        1
+      ],
+      "status": "verified"
+    }
+  ],
+  "totals": {
+    "abstained": 4,
+    "alignment_failed": 1,
+    "independent_pairs": 16737445,
+    "lookups": 4301615,
+    "observations": 138451,
+    "relations": 129768,
+    "verified": 20
+  }
+}
