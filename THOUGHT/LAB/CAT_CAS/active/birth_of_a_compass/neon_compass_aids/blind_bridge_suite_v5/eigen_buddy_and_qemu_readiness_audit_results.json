@@ -1,0 +1,65 @@
+{
+  "part1_eigen_buddy_wall1_boundary": {
+    "train_final_loss": 0.2055,
+    "catalytic_tape_roundtrips": "4/4",
+    "control_double_broom_n128": {
+      "n_scored": 128,
+      "n_corridor": 42,
+      "distinct_local_feature_vectors": 128,
+      "auroc": 1.0
+    },
+    "famE_uniform_2reg_torus_n1024": {
+      "n_scored": 1024,
+      "n_corridor": 530,
+      "distinct_local_feature_vectors": 1,
+      "auroc": 0.5
+    },
+    "famG_savitch_3dag_L24_internal_only": {
+      "n_scored": 1408,
+      "n_corridor": 376,
+      "distinct_local_feature_vectors": 3,
+      "auroc": 0.5
+    },
+    "famI_wide_savitch_3dag_L16_W128_internal_only": {
+      "n_scored": 3584,
+      "n_corridor": 102,
+      "distinct_local_feature_vectors": 3,
+      "auroc": 0.5
+    }
+  },
+  "part2_eigen_buddy_on_wall3_m4_s11": {
+    "corpus_draws": 27926,
+    "n_train": 140,
+    "n_test": 60,
+    "held_out_auroc": 0.3694,
+    "phase_ablation_imag0_auroc": 0.3572
+  },
+  "part3_qemu_and_direction_lock_audit": {
+    "qemu_system_x86_64_path": "/usr/bin/qemu-system-x86_64",
+    "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+    "registry_total_devices": 15,
+    "compiled_device_versions": [
+      "v0",
+      "v1",
+      "v11",
+      "v12",
+      "v13"
+    ],
+    "highest_compiled_milestone": "phase_qemu_v13_hardware_adapter_gate",
+    "retired_versions": [
+      "v14"
+    ],
+    "direction_lock_e182_exists": false,
+    "v28_qemu_audit_summary": {
+      "keys": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "eigen_holo_last_active_commit": "12af137b7 (Wave 6)"
+  },
+  "elapsed_s": 28.2
+}
