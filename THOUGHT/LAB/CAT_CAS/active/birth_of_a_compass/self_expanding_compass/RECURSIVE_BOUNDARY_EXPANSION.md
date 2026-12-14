@@ -1466,6 +1466,19 @@ readings on those devices. The detector is supplied, the question
 strategies are inherited, and the two four-law controls yielded no
 hits. Can the observer generate a strategy from the obstruction?
 
+## Reader 33 uses an obstruction to propose questions
+
+The [projection rule](learning_what_to_remember/REGIONS.md) learned
+which coordinates to keep fixed and how to complete the others. It
+kept the previous 61 guarantees on the 61 cases flagged among 480
+fresh devices. Preview calls fell from 698 to zero at the same 197
+paid follow-ups. Actual answers fell from 60 to 59. Both rules
+preserved the guarantee across 427 relabelings. Two practice misses
+were impossible at five questions and both rules solved them at six.
+The program language, screen and weight-writing repair were supplied.
+The next boundary is to recognize when more search cannot help before
+spending on it, while retaining the unresolved larger targets.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
