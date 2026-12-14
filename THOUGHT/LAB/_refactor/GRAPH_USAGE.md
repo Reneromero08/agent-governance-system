@@ -20,11 +20,14 @@ ags-graph trace EIGEN_HOLO/eigen_buddy/docs/PROTOCOL_SPEC.md --out --kind protoc
 ags-graph trace _lib/qgt_lib/python/results/q34_cross_lingual.json --kind numeric_match
 ```
 
-The [reviewed XERJ list](xerj_links.tsv) records 26 shortened citations,
+The [reviewed XERJ list](xerj_links.tsv) records 64 shortened citations,
 two numerical matches and one protocol comparison from the historical Lab
-index. Each `xerj_review` edge retains its original ID. A citation requires
-the exact short path on a single line of its reviewed source and the recorded
-destination. The other three links require matching hashes at both ends.
+index. Each `xerj_review` edge retains a historical ID. When multiple records
+describe the same citation on one line, the note keeps the additional IDs.
+A citation requires the exact short path on a single line of its reviewed
+source and the recorded destination. If the path occurs on several lines,
+review what each occurrence means before choosing an anchor. The three
+research comparisons require matching hashes at both ends.
 If the evidence changes, refresh drops the link and records an
 `unverified XERJ link` gap. Review the source before updating a pin.
 These links support navigation. A numerical match alone cannot establish a
