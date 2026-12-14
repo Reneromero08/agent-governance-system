@@ -1,0 +1,106 @@
+{
+  "checked": 16162,
+  "inputs": {
+    "gap_witness242.json": "8452eec893e0b71ce376513604b74ccf539b4bb6fad24cb59f0214a61147756d",
+    "memory242.json": "5adc7aa90cd93fa9af502948bfbcee1265c5eadf4730178c403f75b47cadd20c",
+    "panel_memory242.py": "c26f1256add4a7cf75e8f9dfb986f3b7f5a355552d2ab82b9c6f6ff34b9b2f6c"
+  },
+  "parts": [
+    {
+      "checked": 15914,
+      "fee": 1,
+      "minimum": 20,
+      "projections": 1096,
+      "reasons": {
+        "extra_readings": 7486,
+        "missing_joint_rule": 5815,
+        "rejected_safe": 2613
+      },
+      "required": [
+        11,
+        29,
+        41,
+        45,
+        54,
+        59,
+        61,
+        63,
+        72
+      ],
+      "seal": "19daf5da4aea97ec4645f2ccfdcb9faae0b4f375789e60ec22d1034136f02d70",
+      "sector": [
+        1,
+        11,
+        14,
+        16,
+        18,
+        19,
+        21,
+        27,
+        28,
+        29,
+        38,
+        41,
+        45,
+        53,
+        54,
+        59,
+        61,
+        63,
+        65,
+        70,
+        72,
+        74,
+        75
+      ]
+    },
+    {
+      "checked": 1,
+      "fee": 0,
+      "minimum": 7,
+      "projections": 228,
+      "reasons": {
+        "extra_readings": 1
+      },
+      "required": [
+        3,
+        6,
+        15,
+        31,
+        49,
+        50
+      ],
+      "seal": "13741b6358c9e7b4b8bee612bc2d843bd30bd662ce2a3595a46dcc692f249f42",
+      "sector": [
+        3,
+        6,
+        15,
+        31,
+        49,
+        50,
+        62
+      ]
+    },
+    {
+      "checked": 247,
+      "fee": 7,
+      "minimum": 7,
+      "projections": 281,
+      "reasons": {
+        "extra_readings": 247
+      },
+      "required": [],
+      "seal": "dbf3a1456ebb498b2f8c8a20c17ba01e007f87e808dda6922b7bbdd6d72c7c85",
+      "sector": [
+        9,
+        33,
+        37,
+        44,
+        46,
+        56,
+        58,
+        67
+      ]
+    }
+  ]
+}
