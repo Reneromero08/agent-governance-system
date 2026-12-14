@@ -1,0 +1,141 @@
+{
+  "benchmark": "band241_zero_flint_independent_replay",
+  "script_sha256": "9549ce22408db137b7b82cf790764523b79b700289e1619f4fcefe07e02bcaed",
+  "elapsed_s": 0.019,
+  "part_a_forecast_and_18_possible": {
+    "mixed_triples": 59136,
+    "new_triples": 1540,
+    "forecast_ideal_and_neighbors_exact_match": [
+      4000,
+      5574,
+      24269,
+      25533
+    ],
+    "possible_error_truth_alarms_count": 18,
+    "cycles_alarms_count": 20,
+    "diameter_alarms_count": 32,
+    "actual_probe7_buys_nominal_and_stress": [
+      4000,
+      5574,
+      24269,
+      25533
+    ],
+    "actual_probe7_message_ties_nominal_and_stress": [
+      4000,
+      5574
+    ],
+    "non_triggered_truth_alarms_count": 14,
+    "adversary241_excluded_records": 2
+  },
+  "part_b_post_probe6_surviving_classes": {
+    "four_triggered_cases_verified": [
+      "4000",
+      "5574",
+      "24269",
+      "25533"
+    ],
+    "all_four_retain_parity_ties_after_probe6": true,
+    "actual_ties_after_probe6": [
+      4000,
+      5574
+    ],
+    "per_case": {
+      "4000": {
+        "surviving_parity_tie_buckets": 2,
+        "max_parity_class_size": 3,
+        "actual_message_bucket_size": 3,
+        "actual_message_ties": true,
+        "conflict_graph_edges": 15,
+        "oracle_guaranteed_links": 6,
+        "stress_matches_nominal": true
+      },
+      "5574": {
+        "surviving_parity_tie_buckets": 2,
+        "max_parity_class_size": 3,
+        "actual_message_bucket_size": 3,
+        "actual_message_ties": true,
+        "conflict_graph_edges": 15,
+        "oracle_guaranteed_links": 6,
+        "stress_matches_nominal": true
+      },
+      "24269": {
+        "surviving_parity_tie_buckets": 1,
+        "max_parity_class_size": 2,
+        "actual_message_bucket_size": 1,
+        "actual_message_ties": false,
+        "conflict_graph_edges": 4,
+        "oracle_guaranteed_links": 2,
+        "stress_matches_nominal": true
+      },
+      "25533": {
+        "surviving_parity_tie_buckets": 1,
+        "max_parity_class_size": 2,
+        "actual_message_bucket_size": 1,
+        "actual_message_ties": false,
+        "conflict_graph_edges": 4,
+        "oracle_guaranteed_links": 2,
+        "stress_matches_nominal": true
+      }
+    }
+  },
+  "part_c_oracle_and_feedback": {
+    "conditional_followup_asked": [
+      4000,
+      5574
+    ],
+    "per_case": {
+      "4000": {
+        "oracle_cells": 8,
+        "oracle_possible_entries": 8,
+        "actual_tie_size": 3,
+        "message_classes_verified": 2,
+        "total_targets_resolved_uniquely": 6,
+        "all_lower_bounds_tight": true
+      },
+      "5574": {
+        "oracle_cells": 8,
+        "oracle_possible_entries": 8,
+        "actual_tie_size": 3,
+        "message_classes_verified": 2,
+        "total_targets_resolved_uniquely": 6,
+        "all_lower_bounds_tight": true
+      },
+      "24269": {
+        "oracle_cells": 24,
+        "oracle_possible_entries": 8,
+        "actual_tie_size": 1,
+        "message_classes_verified": 4,
+        "total_targets_resolved_uniquely": 6,
+        "all_lower_bounds_tight": true
+      },
+      "25533": {
+        "oracle_cells": 24,
+        "oracle_possible_entries": 8,
+        "actual_tie_size": 1,
+        "message_classes_verified": 4,
+        "total_targets_resolved_uniquely": 6,
+        "all_lower_bounds_tight": true
+      }
+    }
+  },
+  "part_d_digests_and_lean": {
+    "pinned_digests_verified": "45/45",
+    "parity_window_lean_status": "lean_kernel_verified",
+    "parity_window_theorems": [
+      "allSix",
+      "common",
+      "cycle",
+      "ideal",
+      "noBit",
+      "overlap",
+      "peak",
+      "select",
+      "shared",
+      "sharp",
+      "span",
+      "third",
+      "twoSides"
+    ],
+    "mismatches": 0
+  }
+}

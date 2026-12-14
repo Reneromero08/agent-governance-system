@@ -1,0 +1,201 @@
+{
+  "benchmark": "eigen_buddy_noise_aug_and_followup",
+  "script_sha256": "0156d6b8a2b2e817818e963d2c89090eb4d0047d191be78fc75e6abe3e090dfd",
+  "elapsed_s": 23.22,
+  "domain": {
+    "n_names": 7,
+    "L_base_queries": 21,
+    "train_pairs": 190,
+    "heldout_unseen": 64
+  },
+  "models": {
+    "clean_trained": {
+      "k=0": {
+        "neural_bit_f1": 1.0,
+        "neural_sensor_acc": 0.9531,
+        "raw_right": 64,
+        "raw_wrong": 0,
+        "g1_plus0_right": 6,
+        "g1_plus0_wrong": 0,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 1,
+            "wrong": 0,
+            "abstain": 63
+          },
+          "+2": {
+            "right": 4,
+            "wrong": 0,
+            "abstain": 60
+          },
+          "+4": {
+            "right": 12,
+            "wrong": 0,
+            "abstain": 52
+          }
+        },
+        "g2_adv_lying_plus4": {
+          "right": 13,
+          "wrong": 0,
+          "abstain": 51
+        },
+        "mean_extra_probes_at_cap4": 3.75,
+        "tape_restored": "64/64"
+      },
+      "k=1": {
+        "neural_bit_f1": 0.9381,
+        "neural_sensor_acc": 0.9531,
+        "raw_right": 36,
+        "raw_wrong": 28,
+        "g1_plus0_right": 31,
+        "g1_plus0_wrong": 0,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 1,
+            "wrong": 0,
+            "abstain": 63
+          },
+          "+2": {
+            "right": 13,
+            "wrong": 0,
+            "abstain": 51
+          },
+          "+4": {
+            "right": 36,
+            "wrong": 0,
+            "abstain": 28
+          }
+        },
+        "g2_adv_lying_plus4": {
+          "right": 39,
+          "wrong": 0,
+          "abstain": 25
+        },
+        "mean_extra_probes_at_cap4": 3.28,
+        "tape_restored": "64/64"
+      },
+      "k=2": {
+        "neural_bit_f1": 0.8621,
+        "neural_sensor_acc": 0.9531,
+        "raw_right": 16,
+        "raw_wrong": 48,
+        "g1_plus0_right": 0,
+        "g1_plus0_wrong": 15,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 10,
+            "wrong": 0,
+            "abstain": 54
+          },
+          "+2": {
+            "right": 36,
+            "wrong": 0,
+            "abstain": 28
+          },
+          "+4": {
+            "right": 54,
+            "wrong": 0,
+            "abstain": 10
+          }
+        },
+        "g2_adv_lying_plus4": null,
+        "mean_extra_probes_at_cap4": 1.83,
+        "tape_restored": "64/64"
+      }
+    },
+    "noise_aug_1bit": {
+      "k=0": {
+        "neural_bit_f1": 0.9978,
+        "neural_sensor_acc": 0.9531,
+        "raw_right": 63,
+        "raw_wrong": 1,
+        "g1_plus0_right": 6,
+        "g1_plus0_wrong": 0,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 1,
+            "wrong": 0,
+            "abstain": 63
+          },
+          "+2": {
+            "right": 4,
+            "wrong": 0,
+            "abstain": 60
+          },
+          "+4": {
+            "right": 12,
+            "wrong": 0,
+            "abstain": 52
+          }
+        },
+        "g2_adv_lying_plus4": {
+          "right": 13,
+          "wrong": 0,
+          "abstain": 51
+        },
+        "mean_extra_probes_at_cap4": 3.75,
+        "tape_restored": "64/64"
+      },
+      "k=1": {
+        "neural_bit_f1": 0.9422,
+        "neural_sensor_acc": 0.9531,
+        "raw_right": 41,
+        "raw_wrong": 23,
+        "g1_plus0_right": 39,
+        "g1_plus0_wrong": 0,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 2,
+            "wrong": 0,
+            "abstain": 62
+          },
+          "+2": {
+            "right": 13,
+            "wrong": 0,
+            "abstain": 51
+          },
+          "+4": {
+            "right": 36,
+            "wrong": 0,
+            "abstain": 28
+          }
+        },
+        "g2_adv_lying_plus4": {
+          "right": 39,
+          "wrong": 0,
+          "abstain": 25
+        },
+        "mean_extra_probes_at_cap4": 3.28,
+        "tape_restored": "64/64"
+      },
+      "k=2": {
+        "neural_bit_f1": 0.8725,
+        "neural_sensor_acc": 0.9688,
+        "raw_right": 19,
+        "raw_wrong": 45,
+        "g1_plus0_right": 0,
+        "g1_plus0_wrong": 17,
+        "g2_followup_curve": {
+          "+0": {
+            "right": 13,
+            "wrong": 0,
+            "abstain": 51
+          },
+          "+2": {
+            "right": 36,
+            "wrong": 0,
+            "abstain": 28
+          },
+          "+4": {
+            "right": 54,
+            "wrong": 0,
+            "abstain": 10
+          }
+        },
+        "g2_adv_lying_plus4": null,
+        "mean_extra_probes_at_cap4": 1.83,
+        "tape_restored": "64/64"
+      }
+    }
+  }
+}

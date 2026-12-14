@@ -1,0 +1,202 @@
+{
+  "benchmark": "compass_reader23_extra_question_upgrade",
+  "script_sha256": "ad9ac91b0b297388d214b9f1b96b0fc0309347c4ae8b9ebda691ee78bb899ced",
+  "elapsed_s": 1.338,
+  "part_a_union_traps": {
+    "late_joint_obstructions_verified": "9/9",
+    "passing_pair_checks_verified": "53/53",
+    "union_law_triple_witnesses_verified": 9,
+    "resolved_with_one_extra_query_k_plus_1": "9/9"
+  },
+  "part_b_reader23_extra_question_upgrade": {
+    "traces_audited": 816,
+    "tape_restored": "816/816",
+    "reader23_1err_baseline": {
+      "k=0": {
+        "total": 48,
+        "right": 36,
+        "wrong": 0,
+        "open": 12
+      },
+      "k=1": {
+        "total": 720,
+        "right": 544,
+        "wrong": 0,
+        "open": 176
+      },
+      "k=2": {
+        "total": 48,
+        "right": 0,
+        "wrong": 33,
+        "open": 15
+      }
+    },
+    "mean_extra_queries_at_cap6": 3.49,
+    "budget2_clean_followup_curve": {
+      "+0": {
+        "k=0": {
+          "total": 48,
+          "right": 0,
+          "wrong": 0,
+          "open": 48
+        },
+        "k=1": {
+          "total": 720,
+          "right": 0,
+          "wrong": 0,
+          "open": 720
+        },
+        "k=2": {
+          "total": 48,
+          "right": 0,
+          "wrong": 0,
+          "open": 48
+        }
+      },
+      "+1": {
+        "k=0": {
+          "total": 48,
+          "right": 0,
+          "wrong": 0,
+          "open": 48
+        },
+        "k=1": {
+          "total": 720,
+          "right": 101,
+          "wrong": 0,
+          "open": 619
+        },
+        "k=2": {
+          "total": 48,
+          "right": 0,
+          "wrong": 0,
+          "open": 48
+        }
+      },
+      "+2": {
+        "k=0": {
+          "total": 48,
+          "right": 3,
+          "wrong": 0,
+          "open": 45
+        },
+        "k=1": {
+          "total": 720,
+          "right": 251,
+          "wrong": 0,
+          "open": 469
+        },
+        "k=2": {
+          "total": 48,
+          "right": 4,
+          "wrong": 0,
+          "open": 44
+        }
+      },
+      "+3": {
+        "k=0": {
+          "total": 48,
+          "right": 26,
+          "wrong": 0,
+          "open": 22
+        },
+        "k=1": {
+          "total": 720,
+          "right": 460,
+          "wrong": 0,
+          "open": 260
+        },
+        "k=2": {
+          "total": 48,
+          "right": 12,
+          "wrong": 0,
+          "open": 36
+        }
+      },
+      "+4": {
+        "k=0": {
+          "total": 48,
+          "right": 33,
+          "wrong": 0,
+          "open": 15
+        },
+        "k=1": {
+          "total": 720,
+          "right": 519,
+          "wrong": 0,
+          "open": 201
+        },
+        "k=2": {
+          "total": 48,
+          "right": 18,
+          "wrong": 0,
+          "open": 30
+        }
+      },
+      "+6": {
+        "k=0": {
+          "total": 48,
+          "right": 37,
+          "wrong": 0,
+          "open": 11
+        },
+        "k=1": {
+          "total": 720,
+          "right": 559,
+          "wrong": 0,
+          "open": 161
+        },
+        "k=2": {
+          "total": 48,
+          "right": 32,
+          "wrong": 0,
+          "open": 16
+        }
+      }
+    },
+    "budget2_adversarial_lying_followup_curve": {
+      "+2": {
+        "k_prefix=0": {
+          "total": 48,
+          "right": 2,
+          "wrong": 0,
+          "open": 46
+        },
+        "k_prefix=1": {
+          "total": 720,
+          "right": 176,
+          "wrong": 0,
+          "open": 544
+        }
+      },
+      "+4": {
+        "k_prefix=0": {
+          "total": 48,
+          "right": 24,
+          "wrong": 0,
+          "open": 24
+        },
+        "k_prefix=1": {
+          "total": 720,
+          "right": 487,
+          "wrong": 0,
+          "open": 233
+        }
+      },
+      "+6": {
+        "k_prefix=0": {
+          "total": 48,
+          "right": 37,
+          "wrong": 0,
+          "open": 11
+        },
+        "k_prefix=1": {
+          "total": 720,
+          "right": 570,
+          "wrong": 0,
+          "open": 150
+        }
+      }
+    }
+  }
+}
