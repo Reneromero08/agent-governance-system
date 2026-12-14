@@ -69,10 +69,14 @@ launcher. Never use `/dev/shm`, `/run/shm`, or another RAM filesystem.
 
 ## Frontier handoffs
 
-- At start or resume, before choosing cross-lane work and at handoff, run
-  `python3 -B _refactor/board.py --lane <experiment-folder>` from the Lab
-  root. Add `--lane <parent-folder>` in the same call for shared work.
-  Open relevant cards with `--one ID`. Never poll or interrupt a frozen run.
+- At start/resume, before choosing cross-lane work and at handoff, run once
+  from the Lab root with your stable From name and specific folder first
+  using `python3 -B _refactor/board.py checkpoint "NAME" --lane FOLDER`.
+  Add `--lane PARENT` for shared work. Open relevant cards with `--one ID`.
+  Never poll or interrupt a frozen run.
+- For overlapping edits, check `leases` and `claim NAME PATH` before work.
+  Release your advisory lease at handoff. Use `pin NAME ID PATH` when
+  relying on another card's evidence. Review RECHECK alerts before reuse.
 - Share reusable findings, falsifiers, requests and blockers as separate
   [cards](_refactor/handoffs/README.md). Name the recipient, pin evidence
   and replay, and say what can be reused. Acknowledge directed requests
