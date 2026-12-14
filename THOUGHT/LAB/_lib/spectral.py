@@ -67,7 +67,7 @@ def _positive_spectrum(eigenvalues) -> List[float]:
     return vals
 
 
-def participation_ratio(eigenvalues) -> float:
+def participation_ratio(eigenvalues, *, atol=0.0, rtol=0.0) -> float:
     """Compute PR = (sum lambda)^2 / sum(lambda^2).
 
     This is the effective number of modes carrying variance. It matches
@@ -76,19 +76,32 @@ def participation_ratio(eigenvalues) -> float:
     all-zero spectrum returns NaN here, while qgt returns 0.0.
 
     Args:
-        eigenvalues: iterable of non-negative variances.
+        eigenvalues: iterable of non-negative variances, not observations.
+        atol: discard values at or below this absolute floor.
+        rtol: also discard values at or below rtol times the largest mode.
 
     Returns:
-        float: PR >= 1 for any non-empty positive spectrum, or NaN if the
-        spectrum has no positive finite eigenvalue.
+        float: PR >= 1 for retained modes, or NaN if none survive.
     """
+    for floor in (atol, rtol):
+        if isinstance(floor, bool) or not math.isfinite(floor) or floor < 0:
+            raise ValueError("Spectrum floors must be finite and nonnegative")
     vals = _positive_spectrum(eigenvalues)
     if not vals:
         return NAN
+    largest = vals[0]
+    cutoff = max(atol, rtol * largest)
+    if cutoff:
+        vals = [v for v in vals if v > cutoff]
+        if not vals:
+            return NAN
+    # Keep the original summation for ordinary inputs. PR is scale invariant,
+    # so normalize before squaring when the numerator may overflow or the
+    # denominator would start with a subnormal term.
+    if largest >= math.sqrt(sys.float_info.max) / len(vals) or largest < math.sqrt(sys.float_info.min):
+        vals = [v / largest for v in vals]
     total = math.fsum(vals)
     total_sq = math.fsum(v * v for v in vals)
-    if total_sq <= 0.0 or not math.isfinite(total_sq):
-        return NAN
     return (total * total) / total_sq
 
 

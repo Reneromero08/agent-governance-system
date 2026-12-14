@@ -1,0 +1,79 @@
+# Shared Lab mathematics
+
+From `THOUGHT/LAB`, use `ags-graph research "shared math" --kind reuse` for
+three starting points. Keep the original implementation for historical
+replays. Before comparing results, match the input representation, estimator
+and numerical conventions.
+
+## Binary and prime-field rank
+
+All three binary inputs use the same [GF(2) elimination](modular_rank.py).
+The packed and sparse routes work with Python alone. Dense rank uses NumPy.
+
+```python
+from _lib.modular_rank import gf2_rank_bits, gf2_rank_indices, rank_mod
+
+assert gf2_rank_bits([0b011, 0b110, 0b101]) == 2
+assert gf2_rank_indices(3, [(0, 1), (1, 2), (0, 2)]) == 2
+rows = [[1, 1, 0], [0, 1, 1], [1, 0, 1]]
+assert rank_mod(rows, 2) == 2
+assert rank_mod(rows, 3) == 3
+```
+
+Bit zero is column zero. Packed rows are nonnegative integers of arbitrary
+width. Sparse indices contribute once per occurrence, so two occurrences
+cancel. If an edge represents set membership, deduplicate its vertices first.
+Dense integers are reduced modulo the prime. A rank drop at one prime does
+not establish a rank drop over the rationals.
+
+## Spectral concentration
+
+Pass **eigenvalues** to [participation_ratio](spectral.py). Square singular
+values and apply the source's covariance normalization first. An absolute
+cutoff depends on that normalization. The helper retains finite positive
+values strictly above both floors and returns NaN if none survive.
+
+| Reference | Input convention | Selection |
+|---|---|---|
+| [HOLO text](../EIGEN_HOLO/holo/compression/image/vector_quant/manifold_text.py) | Centered sample covariance | `atol=1e-10` |
+| [QGT](qgt_lib/python/qgt.py) | Embeddings, row normalization on by default | `atol=1e-10`. QGT returns zero for an empty spectrum |
+| [FORMULA Q07](../FORMULA/active/v2_3/q07_multiscale/scripts/run_q07_multiscale.py) | Symmetrized matrix | `rtol=1e-12`. Q07 rejects a nonpositive maximum |
+
+For the number of modes retaining a target variance use
+`effective_rank_at_threshold`. [Eigen Buddy training](../EIGEN_HOLO/eigen_buddy/training/thermo.py)
+tracks phase diversity via the Kuramoto order parameter. Its similarly named
+metric measures a different quantity.
+
+## Bootstrap intervals
+
+```python
+from statistics import median
+from _lib.stats import bootstrap_ci
+
+sample = [1, 2, 4, 8, 100]
+mean_bounds = bootstrap_ci(sample, n_boot=2000, alpha=0.05, seed=42)
+median_bounds = bootstrap_ci(sample, n_boot=2000, alpha=0.05, seed=42, statistic=median)
+```
+
+[bootstrap_ci](stats.py) resamples one finite numeric sample and returns
+`(low, high)` with linear percentile interpolation. Convert Boolean trials
+to 0 and 1 explicitly. For paired mean differences, preserve pairs when
+filtering and resample their differences. Independent groups need a separate
+resampling design. Record the statistic, sample unit, seed, draw count and
+alpha. A NumPy generator and Python's local random stream differ even with
+the same seed.
+
+## Checks · 2026-12-13
+
+Run `python -B -m pytest -q -p no:cacheprovider _lib/tests/test_shared_math.py`
+in the Lab environment. The [tests](tests/test_shared_math.py) enumerate
+all 512 binary 3×3 matrices and check scale invariance and seeded intervals.
+
+The migration comparison used the arithmetic functions at `63b78d75`
+with 150 seeded cases per reference. It checked the [N15](../CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n15_wall2_twotape_phase_transitions/wall2_sim.py)
+and [N33](../CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/verify_n33_bpspace_sketch_and_gfp_crt.py)
+packed solvers, [E1](../CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E1_bare_cycle.py)
+on distinct edge endpoints, the three spectral references above with QGT
+normalization disabled, and the prior shared defaults. The comparison ran
+isolated arithmetic on synthetic inputs. The historical experiments retain
+their original results.

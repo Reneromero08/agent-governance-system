@@ -8,7 +8,7 @@ guarantees to be stable for a fixed seed. Two runs with the same seed return
 bit-identical output.
 
 Primitives:
-  bootstrap_ci        percentile bootstrap confidence interval for the mean
+  bootstrap_ci        percentile bootstrap interval for a mean or scalar statistic
   permutation_pvalue  two-sided permutation test on a difference of means
   spearman_corr       rank correlation with average ranks for ties
   benjamini_hochberg  step-up false-discovery-rate control with adjusted p
@@ -26,7 +26,7 @@ import math
 import numbers
 import random
 import sys
-from typing import Dict, List, Sequence, Tuple
+from typing import Callable, Dict, List, Sequence, Tuple
 
 NAN = float("nan")
 
@@ -81,18 +81,21 @@ def _shuffle(pool: List[float], rng: random.Random) -> None:
         pool[i], pool[j] = pool[j], pool[i]
 
 
-def bootstrap_ci(values, n_boot: int = 500, alpha: float = 0.05, seed: int = 0) -> Tuple[float, float]:
-    """Percentile bootstrap confidence interval for the sample mean.
+def bootstrap_ci(values, n_boot: int = 500, alpha: float = 0.05, seed: int = 0, *,
+                 statistic: Callable[[Sequence[float]], float] | None = None) -> Tuple[float, float]:
+    """Percentile bootstrap confidence interval for a one-sample statistic.
 
     Args:
         values: numeric sample.
         n_boot: resample count, must be >= 1.
         alpha: two-sided error rate in (0, 1); interval is 1 - alpha.
         seed: PRNG seed for exact reproducibility.
+        statistic: deterministic function of a resampled sequence of floats.
+            Omit for the original sample mean and its exact summation order.
 
     Returns:
         (low, high) as floats, or (NaN, NaN) for an empty sample. A one-value
-        sample returns (value, value).
+        sample returns the statistic at that value for both bounds.
 
     Raises:
         ValueError: n_boot < 1 or alpha outside (0, 1).
@@ -109,20 +112,33 @@ def bootstrap_ci(values, n_boot: int = 500, alpha: float = 0.05, seed: int = 0) 
     if not (math.isfinite(alpha_f) and 0.0 < alpha_f < 1.0):
         raise ValueError("alpha must be in (0, 1), got %r" % (alpha,))
     n = len(vals)
+    if statistic is not None and not callable(statistic):
+        raise TypeError("statistic must be callable")
     if n == 0:
         return (NAN, NAN)
+
+    def estimate(sample):
+        value = statistic(sample)
+        if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(value):
+            raise ValueError("statistic must return a finite real number")
+        return float(value)
+
     if n == 1:
-        return (vals[0], vals[0])
+        value = vals[0] if statistic is None else estimate(vals)
+        return (value, value)
 
     rng = random.Random(seed)
-    means: List[float] = []
+    estimates: List[float] = []
     for _ in range(int(n_boot)):
-        total = 0.0
-        for _ in range(n):
-            total += vals[_uniform_index(rng, n)]
-        means.append(total / n)
-    means.sort()
-    return (_percentile(means, alpha_f / 2.0), _percentile(means, 1.0 - alpha_f / 2.0))
+        if statistic is None:
+            total = 0.0
+            for _ in range(n):
+                total += vals[_uniform_index(rng, n)]
+            estimates.append(total / n)
+        else:
+            estimates.append(estimate([vals[_uniform_index(rng, n)] for _ in range(n)]))
+    estimates.sort()
+    return (_percentile(estimates, alpha_f / 2.0), _percentile(estimates, 1.0 - alpha_f / 2.0))
 
 
 def permutation_pvalue(a, b, n_perm: int = 500, seed: int = 0) -> float:

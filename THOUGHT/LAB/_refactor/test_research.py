@@ -18,6 +18,24 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+class SharedMathRoutes(unittest.TestCase):
+    def test_registered_helpers_resolve_to_current_sources(self):
+        memory = r.read_registry(r.MEMORY)
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.executescript(r.graph.SCHEMA)
+        for module in ("modular_rank", "spectral", "stats"):
+            path = r.LAB / "_lib" / (module + ".py")
+            db.execute("INSERT INTO files(path,sha,tracked) VALUES(?,?,1)",
+                       (str(path), r.graph.digest(path)))
+        for term, symbol in (("GF(2) rank", "gf2_rank_bits"), ("participation ratio", "participation_ratio"),
+                             ("bootstrap median", "bootstrap_ci")):
+            hits = list(r.cards(db, term, cli.valid, memory, set(), implementations=True))
+            self.assertTrue(any(symbol in hit for hit in hits), (term, hits))
+        hits = list(r.cards(db, "shared math", cli.valid, memory, set(), implementations=True))
+        self.assertEqual(len(hits), 3)
+
+
 class ResearchTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")

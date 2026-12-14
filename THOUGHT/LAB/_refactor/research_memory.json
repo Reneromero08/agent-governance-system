@@ -429,10 +429,19 @@
     {
       "questions": [],
       "kind": "reuse",
-      "topics": "prime field modular rank exact rational integer matrix",
+      "topics": "prime field modular rank exact rational integer matrix rank_mod",
       "source": "_lib/modular_rank.py",
       "paragraph": "41c40cf119f4f8afec0ee46f2347ad32fe4bb0c2d82bcbae1539543fc52917ce",
       "finding": "Rank modulo a prime gives a lower bound on rational rank. Full rank certifies full rational rank. A drop at one prime needs another check.",
+      "reuse": "_lib/modular_rank.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "shared math GF(2) GF2 rank binary XOR bit masks dense sparse incidence edges parity matrix",
+      "source": "_lib/modular_rank.py",
+      "paragraph": "9ce3a45ec120f64ddcb6a5a40b0b6077567c4aabddcff9331946952193dd5229",
+      "finding": "Use gf2_rank_bits(rows) for packed integers, gf2_rank_indices(width, rows) for column lists or rank_mod(matrix, 2) for dense inputs. Repeated indices cancel.",
       "reuse": "_lib/modular_rank.py"
     },
     {
@@ -465,19 +474,19 @@
     {
       "questions": [],
       "kind": "reuse",
-      "topics": "Eigen Buddy HOLO effective rank spectrum participation variance",
+      "topics": "shared math Eigen Buddy HOLO FORMULA QGT effective rank spectrum spectral participation ratio eigenvalues thresholds variance",
       "source": "_lib/spectral.py",
-      "paragraph": "8368f8309f8f02d248372f35ac95a34843b8b253409df8af4ceb4a3b435ec395",
-      "finding": "Measure mode concentration with participation ratio and retained variance with effective_rank_at_threshold. Pair both with a task-level control when evaluating compression.",
+      "paragraph": "cb431c9b6a5922b73e8f4fda8502e2ec2033355f981a2c253db80ad26e96cfe0",
+      "finding": "Use participation_ratio on eigenvalues. HOLO's text projector uses atol=1e-10 and FORMULA Q07 uses rtol=1e-12. Check preprocessing and empty spectra. For retained variance use effective_rank_at_threshold.",
       "reuse": "_lib/spectral.py"
     },
     {
       "questions": [],
       "kind": "reuse",
-      "topics": "statistics bootstrap permutation null multiple testing FDR",
+      "topics": "shared math statistics bootstrap confidence intervals mean median percentile permutation null multiple testing FDR",
       "source": "_lib/stats.py",
-      "paragraph": "98178b9ccb0757976291c2916732ee95518a2d4a7e53c6e7968fb97dc0ef152a",
-      "finding": "Use a permutation test for differences in means, bootstrap intervals for means and Benjamini-Hochberg adjustment across a family of tests.",
+      "paragraph": "df1be9f0c8605af102d56d57784a20071f0238a6b7631a24f94b80910d450dbd",
+      "finding": "Use bootstrap_ci for a one-sample mean or pass statistic=median. Record the seed and alpha. Use permutation_pvalue for differences in means and benjamini_hochberg across a family of tests.",
       "reuse": "_lib/stats.py"
     }
   ]
