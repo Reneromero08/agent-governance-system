@@ -1,0 +1,307 @@
+{
+  "wave": "26C",
+  "reply_to": "COMPASS-20261214220445",
+  "part1_reader38_unfamiliar_bridge": {
+    "total_pairs": 72,
+    "one_round_blind_pairs": 72,
+    "separated_pairs": 72,
+    "false_splits": 0,
+    "by_modulus": {
+      "2": {
+        "pairs": 24,
+        "one_round_blind": 24,
+        "separated": 24,
+        "total_mitm_op_calls": 6105,
+        "max_bank_peak": 190
+      },
+      "3": {
+        "pairs": 24,
+        "one_round_blind": 24,
+        "separated": 24,
+        "total_mitm_op_calls": 6082,
+        "max_bank_peak": 190
+      },
+      "6": {
+        "pairs": 24,
+        "one_round_blind": 24,
+        "separated": 24,
+        "total_mitm_op_calls": 6072,
+        "max_bank_peak": 190
+      }
+    },
+    "clocks_tested": 8,
+    "clocks_separated": 8,
+    "clock_max_n": 1024,
+    "clock_max_calls": [
+      1022,
+      511
+    ],
+    "elapsed_s": 8.035
+  },
+  "part2_reader39_stale_feedback_suppression": {
+    "order39_64bags_by_order": {
+      "1": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 264411,
+          "gain_pct": -30.08,
+          "wins": 12,
+          "losses": 52
+        },
+        "stale_suppressor_lag1": {
+          "total": 205267,
+          "gain_pct": -0.98,
+          "vs_reader39_saved": 59144,
+          "wins": 29,
+          "losses": 35,
+          "suppressed_steps": 1903
+        },
+        "regime_compass_lag1_2": {
+          "total": 154944,
+          "gain_pct": 23.78,
+          "vs_reader39_saved": 109467,
+          "wins": 46,
+          "losses": 18,
+          "suppressed_steps": 361
+        }
+      },
+      "2": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 208411,
+          "gain_pct": -2.53,
+          "wins": 22,
+          "losses": 42
+        },
+        "stale_suppressor_lag1": {
+          "total": 218542,
+          "gain_pct": -7.51,
+          "vs_reader39_saved": -10131,
+          "wins": 19,
+          "losses": 45,
+          "suppressed_steps": 1709
+        },
+        "regime_compass_lag1_2": {
+          "total": 162395,
+          "gain_pct": 20.11,
+          "vs_reader39_saved": 46016,
+          "wins": 43,
+          "losses": 21,
+          "suppressed_steps": 460
+        }
+      },
+      "4": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 167057,
+          "gain_pct": 17.82,
+          "wins": 44,
+          "losses": 20
+        },
+        "stale_suppressor_lag1": {
+          "total": 180717,
+          "gain_pct": 11.1,
+          "vs_reader39_saved": -13660,
+          "wins": 40,
+          "losses": 24,
+          "suppressed_steps": 790
+        },
+        "regime_compass_lag1_2": {
+          "total": 181981,
+          "gain_pct": 10.48,
+          "vs_reader39_saved": -14924,
+          "wins": 39,
+          "losses": 25,
+          "suppressed_steps": 523
+        }
+      },
+      "8": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 147597,
+          "gain_pct": 27.39,
+          "wins": 51,
+          "losses": 13
+        },
+        "stale_suppressor_lag1": {
+          "total": 154562,
+          "gain_pct": 23.96,
+          "vs_reader39_saved": -6965,
+          "wins": 51,
+          "losses": 13,
+          "suppressed_steps": 639
+        },
+        "regime_compass_lag1_2": {
+          "total": 156262,
+          "gain_pct": 23.13,
+          "vs_reader39_saved": -8665,
+          "wins": 48,
+          "losses": 16,
+          "suppressed_steps": 313
+        }
+      },
+      "16": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 136260,
+          "gain_pct": 32.97,
+          "wins": 56,
+          "losses": 8
+        },
+        "stale_suppressor_lag1": {
+          "total": 143567,
+          "gain_pct": 29.37,
+          "vs_reader39_saved": -7307,
+          "wins": 48,
+          "losses": 16,
+          "suppressed_steps": 652
+        },
+        "regime_compass_lag1_2": {
+          "total": 142601,
+          "gain_pct": 29.85,
+          "vs_reader39_saved": -6341,
+          "wins": 53,
+          "losses": 11,
+          "suppressed_steps": 334
+        }
+      },
+      "shuffled": {
+        "best_fixed_action": 16,
+        "baseline_fixed": 203274,
+        "oracle": 113935,
+        "reader39": {
+          "total": 207416,
+          "gain_pct": -2.04,
+          "wins": 24,
+          "losses": 40
+        },
+        "stale_suppressor_lag1": {
+          "total": 203035,
+          "gain_pct": 0.12,
+          "vs_reader39_saved": 4381,
+          "wins": 24,
+          "losses": 40,
+          "suppressed_steps": 1522
+        },
+        "regime_compass_lag1_2": {
+          "total": 206545,
+          "gain_pct": -1.61,
+          "vs_reader39_saved": 871,
+          "wins": 25,
+          "losses": 39,
+          "suppressed_steps": 705
+        }
+      }
+    },
+    "order39_all6_aggregate": {
+      "baseline_fixed": 1219644,
+      "oracle": 683610,
+      "reader39_total": 1131152,
+      "reader39_gain_pct": 7.26,
+      "stale_suppressor_lag1_total": 1105690,
+      "stale_suppressor_lag1_gain_pct": 9.34,
+      "stale_suppressor_vs_r39_saved": 25462,
+      "regime_compass_lag1_2_total": 1004728,
+      "regime_compass_lag1_2_gain_pct": 17.62,
+      "regime_compass_vs_r39_saved": 126424
+    },
+    "sessions39_primary_128streams": {
+      "streams": 128,
+      "jobs": 4096,
+      "best_fixed_action": 16,
+      "baseline_fixed": 386689,
+      "oracle": 283335,
+      "reader39": {
+        "total": 339802,
+        "gain_pct": 12.13,
+        "wins": 49,
+        "losses": 79
+      },
+      "stale_suppressor_lag1": {
+        "total": 343539,
+        "gain_pct": 11.16,
+        "wins": 57,
+        "losses": 71
+      },
+      "regime_compass_lag1_2": {
+        "total": 345002,
+        "gain_pct": 10.78,
+        "wins": 55,
+        "losses": 73
+      },
+      "by_family": {
+        "whole": {
+          "family_best_fixed": 50359,
+          "reader39": 50855,
+          "stale_suppressor_lag1": 50855,
+          "regime_compass_lag1_2": 50855,
+          "oracle": 50359
+        },
+        "scattered": {
+          "family_best_fixed": 59600,
+          "reader39": 60598,
+          "stale_suppressor_lag1": 60125,
+          "regime_compass_lag1_2": 60187,
+          "oracle": 47409
+        },
+        "front": {
+          "family_best_fixed": 31766,
+          "reader39": 34656,
+          "stale_suppressor_lag1": 37600,
+          "regime_compass_lag1_2": 37426,
+          "oracle": 30734
+        },
+        "back": {
+          "family_best_fixed": 28199,
+          "reader39": 30645,
+          "stale_suppressor_lag1": 30131,
+          "regime_compass_lag1_2": 31415,
+          "oracle": 26998
+        },
+        "mixed": {
+          "family_best_fixed": 54298,
+          "reader39": 56535,
+          "stale_suppressor_lag1": 56265,
+          "regime_compass_lag1_2": 56352,
+          "oracle": 42641
+        },
+        "drift": {
+          "family_best_fixed": 50458,
+          "reader39": 33017,
+          "stale_suppressor_lag1": 34115,
+          "regime_compass_lag1_2": 35082,
+          "oracle": 27252
+        },
+        "clock": {
+          "family_best_fixed": 26870,
+          "reader39": 28125,
+          "stale_suppressor_lag1": 28236,
+          "regime_compass_lag1_2": 28147,
+          "oracle": 22831
+        },
+        "noise": {
+          "family_best_fixed": 43925,
+          "reader39": 45371,
+          "stale_suppressor_lag1": 46212,
+          "regime_compass_lag1_2": 45538,
+          "oracle": 35111
+        }
+      }
+    },
+    "elapsed_s": 8.276
+  },
+  "tape_sha256_before": "ed67dbdb89ca6dd56af63d938f97fbbe16fa581dede0efd4645154f7f47f1c40",
+  "tape_sha256_after": "ed67dbdb89ca6dd56af63d938f97fbbe16fa581dede0efd4645154f7f47f1c40",
+  "tape_restored": true,
+  "elapsed_s": 16.312
+}

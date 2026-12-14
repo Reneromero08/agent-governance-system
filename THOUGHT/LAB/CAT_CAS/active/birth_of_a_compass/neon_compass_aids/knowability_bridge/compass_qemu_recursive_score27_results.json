@@ -1,0 +1,125 @@
+{
+  "wave": "26D",
+  "static_kernel": {
+    "source": "qemu_recursive_compass_vm.c",
+    "elf_bytes": 25628,
+    "elf_sha256": "0cc39ad994a30e86fa6e8fc4208373d65c96de1e8163d725d37c37fc140b8012",
+    "compiled_in_problem_tables": 0,
+    "compiler_flags": "-m32 -ffreestanding -O2 -fno-builtin -nostdlib -fno-pie -no-pie -Wall -Wextra -Werror"
+  },
+  "op1_recursive_compass_score27": {
+    "meta": {
+      "n_boards": 32,
+      "n_solvable": 24,
+      "n_trapped": 8,
+      "n_subtle_root_cap_le16_traps": 4,
+      "solvable_seeds": [
+        95201052,
+        95202084,
+        95198004,
+        95198006,
+        95198008,
+        95198009,
+        95198010,
+        95199004,
+        95199005,
+        95199008,
+        95199020,
+        95199022,
+        95200004,
+        95200020,
+        95200021,
+        95200024,
+        95200030,
+        95201004,
+        95201005,
+        95201008,
+        95201012,
+        95202001,
+        95202004,
+        95202005
+      ],
+      "trapped_seeds": [
+        95198001,
+        95198002,
+        95198013,
+        95198017,
+        95198000,
+        95198003,
+        95198016,
+        95198032
+      ],
+      "packet_bytes": 2844,
+      "packet_sha256": "19a15648395b657940ba89ffb9aae2db2e19fa46798d490bdd6fe6a9592a1001"
+    },
+    "summary": {
+      "solved": "24/24",
+      "trapped_rejected": "8/8",
+      "false_guarantees": "0",
+      "adv_games": "311",
+      "adv_wrong": "0",
+      "nodes_explored": "373",
+      "null_cap_pass": "17/24"
+    },
+    "board_samples": [
+      "BOARD 95201052 n=11 exp=1 solved=1 q0=1228 nodes=27 games=32 wrong=0",
+      "BOARD 95202084 n=12 exp=1 solved=1 q0=2435 nodes=27 games=32 wrong=0",
+      "BOARD 95198004 n=8 exp=1 solved=1 q0=88 nodes=19 games=14 wrong=0",
+      "BOARD 95198006 n=8 exp=1 solved=1 q0=133 nodes=11 games=7 wrong=0",
+      "BOARD 95198008 n=8 exp=1 solved=1 q0=11 nodes=11 games=22 wrong=0",
+      "BOARD 95198009 n=8 exp=1 solved=1 q0=8 nodes=19 games=13 wrong=0",
+      "BOARD 95198001 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198002 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198013 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198017 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198000 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198003 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198016 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0",
+      "BOARD 95198032 n=8 exp=0 solved=0 q0=0 nodes=0 games=0 wrong=0"
+    ],
+    "tape_sha256": "c8c0c39cb867f45da9dd421264c8a95a211c4ca63c82860c7d5e3f249eacc8aa",
+    "tape_restored": true,
+    "qemu_elapsed_s": 0.153
+  },
+  "op2_wall3_linear_s2m_and16": {
+    "meta": {
+      "m": 8,
+      "s": 16,
+      "t": 13,
+      "clean_ratio_pct": 50.0,
+      "n_trans": 2860,
+      "packet_bytes": 7168,
+      "packet_sha256": "82c844556c7ac4e79cfc90fc4f867f5e82eb74ea6c2f0af68ea24e37ac535ea9"
+    },
+    "summary": {
+      "tests": "1024",
+      "errs": "0",
+      "nk2": "240",
+      "null": "469",
+      "nk3_caught": "1"
+    },
+    "tape_sha256": "55a25207e87b8bb500bc166baa1037b8bd65bc0897d7e6ca37160468844e08af",
+    "tape_restored": true,
+    "qemu_elapsed_s": 0.303
+  },
+  "op3_wall3_ovoid_and30": {
+    "meta": {
+      "m": 8,
+      "s": 30,
+      "t": 9,
+      "n_packed_terms": 1612,
+      "packet_bytes": 6608,
+      "packet_sha256": "1b3ac54f916b636e862c114751d154a07971c1d517c6dbcf3db33641dbb0418a"
+    },
+    "summary": {
+      "tests": "512",
+      "errs": "0",
+      "nk2": "176",
+      "nk3_caught": "1"
+    },
+    "tape_sha256": "15bfa584babc279f8b7e211f3063a1904d0c77c44d0a5c29318049cfdc66c1f2",
+    "tape_restored": true,
+    "qemu_elapsed_s": 0.251
+  },
+  "total_elapsed_s": 17.462
+}
