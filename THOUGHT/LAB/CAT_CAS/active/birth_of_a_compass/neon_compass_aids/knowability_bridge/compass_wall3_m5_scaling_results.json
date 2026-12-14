@@ -1,0 +1,261 @@
+{
+  "scaling_table": [
+    {
+      "m": 3,
+      "t": 4,
+      "naive_m_m_minus_1": 6,
+      "triangular": 6,
+      "verified_s": 6,
+      "status": "EXHAUSTIVE_VERIFIED",
+      "errors": 0,
+      "checked": 512
+    },
+    {
+      "m": 4,
+      "t": 5,
+      "naive_m_m_minus_1": 12,
+      "triangular": 10,
+      "verified_s": 10,
+      "status": "EXHAUSTIVE_VERIFIED_EXACT_MIN",
+      "errors": 0,
+      "checked": 16384
+    },
+    {
+      "m": 5,
+      "t": 6,
+      "naive_m_m_minus_1": 20,
+      "triangular": 15,
+      "verified_s": 13,
+      "status": "EXHAUSTIVE_VERIFIED_PLUS_AND13_CIRCUIT",
+      "errors": 0,
+      "checked": 262144
+    },
+    {
+      "m": 6,
+      "t": 7,
+      "naive_m_m_minus_1": 30,
+      "triangular": 21,
+      "candidate_s": 20,
+      "status": "OBSTRUCTION_FREE_KERNEL_CANDIDATE_READOUT_SYNTHESIS_OPEN"
+    }
+  ],
+  "m5_s13_breakthrough": {
+    "m": 5,
+    "t": 6,
+    "s": 13,
+    "dim_K": 12,
+    "slot_ranks": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "shift_cols": [
+      [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      [
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      [
+        33,
+        66,
+        136,
+        268,
+        532
+      ],
+      [
+        1024,
+        2048,
+        260,
+        392,
+        4096
+      ],
+      [
+        1029,
+        2062,
+        264,
+        396,
+        4120
+      ]
+    ],
+    "anf_solver": {
+      "n_vars": 11895,
+      "n_eqs": 10236,
+      "rank": 8411,
+      "elapsed_s": 0.623
+    },
+    "anf_term_counts": [
+      564,
+      79,
+      286,
+      391,
+      386,
+      490
+    ],
+    "exhaustive_and5_errors": 0,
+    "exhaustive_and5_total": 262144,
+    "kernel_words_checked": 4095,
+    "and13_reversible_circuit": {
+      "dirty_bits": 13,
+      "clean_bits": 8,
+      "output_bits": 1,
+      "queries": 6,
+      "fixed_bijective_gates": 7,
+      "gate_states_verified_bijective": 14680064,
+      "executions_verified": 1048576,
+      "active_executions_exhaustive": 524288,
+      "inactive_executions_verified": 524288,
+      "execution_errors": 0,
+      "loan_sha256_restored": true,
+      "loan_sha256_16": "af7fad404bc5da61",
+      "neg_control_omit_f0_errors": 393728,
+      "neg_control_omit_q6_unrestored": 1048510,
+      "elapsed_s": 0.659
+    },
+    "one_bit_folds": {
+      "total_folds_checked": 8191,
+      "folds_refuted": 8191,
+      "folds_surviving": 0,
+      "elapsed_s": 0.609
+    }
+  },
+  "compass_low_rank_projection_ladder_m5": [
+    {
+      "r_low_cap": 2,
+      "best_dim_K": 8,
+      "best_s": 17,
+      "slot_ranks": [
+        2,
+        4,
+        4,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "r_low_cap": 3,
+      "best_dim_K": 9,
+      "best_s": 16,
+      "slot_ranks": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "r_low_cap": 4,
+      "best_dim_K": 10,
+      "best_s": 15,
+      "slot_ranks": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "r_low_cap": 5,
+      "best_dim_K": 10,
+      "best_s": 15,
+      "slot_ranks": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ],
+  "m6_t7_obstruction_free_probe": {
+    "m": 6,
+    "t": 7,
+    "ambient_dim": 36,
+    "dim_K": 16,
+    "s_candidate": 20,
+    "naive_quadratic_m_m_minus_1": 30,
+    "triangular_m_m_plus_1_half": 21,
+    "slot_ranks": [
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "kernel_words_exhaustively_checked_obstruction_free": 65535,
+    "readout_status": "OBSTRUCTION_FREE_KERNEL_CANDIDATE_READOUT_SYNTHESIS_OPEN",
+    "shift_cols": [
+      [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      [
+        65,
+        130,
+        264,
+        524,
+        1044,
+        4096
+      ],
+      [
+        8192,
+        16384,
+        516,
+        776,
+        32768,
+        65536
+      ],
+      [
+        8197,
+        16398,
+        520,
+        780,
+        32792,
+        131072
+      ],
+      [
+        262144,
+        219272,
+        277352,
+        524288,
+        1031744,
+        337984
+      ]
+    ],
+    "elapsed_s": 4.011
+  },
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "b8fd3d58c6782444",
+  "elapsed_s": 10.064
+}

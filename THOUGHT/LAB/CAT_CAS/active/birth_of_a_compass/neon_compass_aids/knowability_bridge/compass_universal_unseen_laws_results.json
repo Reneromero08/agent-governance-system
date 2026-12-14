@@ -1,0 +1,636 @@
+{
+  "unseen_law1_ternary_overlap": {
+    "law_name": "ternary_3outcome_overlap_1err",
+    "alphabet_q": 3,
+    "max_errors_r": 1,
+    "train_n": 5,
+    "k_ref": 2,
+    "train_subcap_unsat_found": 673,
+    "learned_motifs_counts": {
+      "k=2": 29
+    },
+    "learned_motifs_sample": [
+      {
+        "k": 2,
+        "n_worlds": 3,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 1,
+        "train_hits": 67
+      },
+      {
+        "k": 2,
+        "n_worlds": 3,
+        "active_bits": 3,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ]
+        ],
+        "motif_id": 2,
+        "train_hits": 49
+      },
+      {
+        "k": 2,
+        "n_worlds": 3,
+        "active_bits": 3,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 3,
+        "train_hits": 147
+      },
+      {
+        "k": 2,
+        "n_worlds": 3,
+        "active_bits": 3,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ]
+        ],
+        "motif_id": 4,
+        "train_hits": 31
+      },
+      {
+        "k": 2,
+        "n_worlds": 3,
+        "active_bits": 4,
+        "world_types": [
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 5,
+        "train_hits": 61
+      }
+    ],
+    "cold_holdout_n7_9": {
+      "total_boards": 90,
+      "solvable_boards": 23,
+      "subcap_unsat_boards": 67,
+      "traps_caught_cold": 67,
+      "unsound_flags": 0,
+      "catch_rate_pct": 100.0
+    },
+    "live_play_n8_32_64": [
+      {
+        "n": 8,
+        "games_guaranteed": "9/10",
+        "adversarial_replays_exact": "90/90",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 25.0,
+        "ms_per_game": 12.3,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 32,
+        "games_guaranteed": "9/10",
+        "adversarial_replays_exact": "90/90",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 23.7,
+        "ms_per_game": 12.04,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 64,
+        "games_guaranteed": "8/10",
+        "adversarial_replays_exact": "80/80",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 21.0,
+        "ms_per_game": 13.28,
+        "giant_traps_caught_at_n": "5/5"
+      }
+    ],
+    "elapsed_s": 1.205
+  },
+  "unseen_law2_three_error_switchbank": {
+    "law_name": "binary_switchbank_3err",
+    "alphabet_q": 2,
+    "max_errors_r": 3,
+    "train_n": 5,
+    "k_ref": 5,
+    "train_subcap_unsat_found": 157,
+    "learned_motifs_counts": {
+      "k=4": 6,
+      "k=5": 140
+    },
+    "learned_motifs_sample": [
+      {
+        "k": 5,
+        "n_worlds": 3,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 1,
+        "train_hits": 1
+      },
+      {
+        "k": 5,
+        "n_worlds": 3,
+        "active_bits": 4,
+        "world_types": [
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ]
+        ],
+        "motif_id": 2,
+        "train_hits": 1
+      },
+      {
+        "k": 5,
+        "n_worlds": 3,
+        "active_bits": 4,
+        "world_types": [
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 3,
+        "train_hits": 2
+      },
+      {
+        "k": 5,
+        "n_worlds": 3,
+        "active_bits": 3,
+        "world_types": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ]
+        ],
+        "motif_id": 4,
+        "train_hits": 1
+      },
+      {
+        "k": 5,
+        "n_worlds": 3,
+        "active_bits": 3,
+        "world_types": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            0
+          ]
+        ],
+        "motif_id": 5,
+        "train_hits": 1
+      }
+    ],
+    "cold_holdout_n7_9": {
+      "total_boards": 90,
+      "solvable_boards": 64,
+      "subcap_unsat_boards": 26,
+      "traps_caught_cold": 8,
+      "unsound_flags": 0,
+      "catch_rate_pct": 30.8
+    },
+    "live_play_n8_32_64": [
+      {
+        "n": 8,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 9.8,
+        "ms_per_game": 27.28,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 32,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 10.2,
+        "ms_per_game": 24.82,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 64,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 9.2,
+        "ms_per_game": 26.12,
+        "giant_traps_caught_at_n": "5/5"
+      }
+    ],
+    "elapsed_s": 1.2
+  },
+  "unseen_law3_nonmonotone_exact1hit": {
+    "law_name": "nonmonotone_exact1hit_1err",
+    "alphabet_q": 2,
+    "max_errors_r": 1,
+    "train_n": 5,
+    "k_ref": 3,
+    "train_subcap_unsat_found": 17,
+    "learned_motifs_counts": {
+      "k=3": 8
+    },
+    "learned_motifs_sample": [
+      {
+        "k": 3,
+        "n_worlds": 5,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ]
+        ],
+        "motif_id": 1,
+        "train_hits": 2
+      },
+      {
+        "k": 3,
+        "n_worlds": 6,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ]
+        ],
+        "motif_id": 2,
+        "train_hits": 2
+      },
+      {
+        "k": 3,
+        "n_worlds": 6,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ]
+        ],
+        "motif_id": 3,
+        "train_hits": 2
+      },
+      {
+        "k": 3,
+        "n_worlds": 5,
+        "active_bits": 4,
+        "world_types": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ]
+        ],
+        "motif_id": 4,
+        "train_hits": 3
+      },
+      {
+        "k": 3,
+        "n_worlds": 5,
+        "active_bits": 4,
+        "world_types": [
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "motif_id": 5,
+        "train_hits": 1
+      }
+    ],
+    "cold_holdout_n7_9": {
+      "total_boards": 90,
+      "solvable_boards": 87,
+      "subcap_unsat_boards": 3,
+      "traps_caught_cold": 2,
+      "unsound_flags": 0,
+      "catch_rate_pct": 66.7
+    },
+    "live_play_n8_32_64": [
+      {
+        "n": 8,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 27.1,
+        "ms_per_game": 6.68,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 32,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 25.3,
+        "ms_per_game": 9.12,
+        "giant_traps_caught_at_n": "5/5"
+      },
+      {
+        "n": 64,
+        "games_guaranteed": "10/10",
+        "adversarial_replays_exact": "100/100",
+        "wrong_answers": 0,
+        "avg_cands_per_decision": 21.3,
+        "ms_per_game": 7.99,
+        "giant_traps_caught_at_n": "5/5"
+      }
+    ],
+    "elapsed_s": 0.576
+  },
+  "tape_sha256_restored": true,
+  "tape_sha256_16": "29477c1b43279401",
+  "elapsed_s": 2.981
+}
