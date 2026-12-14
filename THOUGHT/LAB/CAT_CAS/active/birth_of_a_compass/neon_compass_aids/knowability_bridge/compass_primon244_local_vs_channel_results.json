@@ -1,0 +1,312 @@
+{
+  "wave": "27B",
+  "reply_to": "PRIMONBIT-20261214221609",
+  "suite1_two_of_three_motion_control": {
+    "subsets": [
+      {
+        "n_motions": 0,
+        "motions": [],
+        "n_edges": 0,
+        "single_survivors": [
+          "v[0]<v[1]",
+          "v[0]<v[2]",
+          "v[0]<v[3]",
+          "v[1]<v[2]",
+          "v[1]<v[3]",
+          "v[2]<v[3]"
+        ],
+        "symbol_min_chi": 1,
+        "channel_width_bits_W": 0,
+        "local_reads_L": 0,
+        "compression_gap_L_minus_W": 0,
+        "selected_local_reads": [],
+        "odd_cycle_len": 0,
+        "clique_len": 1,
+        "x_slot_group_order": 24,
+        "total_3list_group_order": 27648
+      },
+      {
+        "n_motions": 1,
+        "motions": [
+          "1032"
+        ],
+        "n_edges": 12,
+        "single_survivors": [
+          "v[0]<v[1]",
+          "v[2]<v[3]"
+        ],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 1,
+        "compression_gap_L_minus_W": 0,
+        "selected_local_reads": [
+          "v[0]<v[1]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 4,
+        "total_3list_group_order": 192
+      },
+      {
+        "n_motions": 1,
+        "motions": [
+          "2301"
+        ],
+        "n_edges": 12,
+        "single_survivors": [
+          "v[0]<v[2]",
+          "v[1]<v[3]"
+        ],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 1,
+        "compression_gap_L_minus_W": 0,
+        "selected_local_reads": [
+          "v[0]<v[2]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 4,
+        "total_3list_group_order": 192
+      },
+      {
+        "n_motions": 1,
+        "motions": [
+          "3210"
+        ],
+        "n_edges": 12,
+        "single_survivors": [
+          "v[0]<v[3]",
+          "v[1]<v[2]"
+        ],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 1,
+        "compression_gap_L_minus_W": 0,
+        "selected_local_reads": [
+          "v[0]<v[3]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 4,
+        "total_3list_group_order": 192
+      },
+      {
+        "n_motions": 2,
+        "motions": [
+          "1032",
+          "2301"
+        ],
+        "n_edges": 24,
+        "single_survivors": [],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 4,
+        "compression_gap_L_minus_W": 3,
+        "selected_local_reads": [
+          "v[0]<v[1]",
+          "v[0]<v[2]",
+          "v[2]<v[3]",
+          "v[1]<v[3]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 8,
+        "total_3list_group_order": 1152
+      },
+      {
+        "n_motions": 2,
+        "motions": [
+          "1032",
+          "3210"
+        ],
+        "n_edges": 24,
+        "single_survivors": [],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 4,
+        "compression_gap_L_minus_W": 3,
+        "selected_local_reads": [
+          "v[0]<v[1]",
+          "v[2]<v[3]",
+          "v[0]<v[3]",
+          "v[1]<v[2]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 4,
+        "total_3list_group_order": 384
+      },
+      {
+        "n_motions": 2,
+        "motions": [
+          "2301",
+          "3210"
+        ],
+        "n_edges": 24,
+        "single_survivors": [],
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 4,
+        "compression_gap_L_minus_W": 3,
+        "selected_local_reads": [
+          "v[0]<v[2]",
+          "v[1]<v[3]",
+          "v[0]<v[3]",
+          "v[1]<v[2]"
+        ],
+        "odd_cycle_len": 0,
+        "clique_len": 2,
+        "x_slot_group_order": 8,
+        "total_3list_group_order": 1152
+      },
+      {
+        "n_motions": 3,
+        "motions": [
+          "1032",
+          "2301",
+          "3210"
+        ],
+        "n_edges": 36,
+        "single_survivors": [],
+        "symbol_min_chi": 4,
+        "channel_width_bits_W": 2,
+        "local_reads_L": 3,
+        "compression_gap_L_minus_W": 1,
+        "selected_local_reads": [
+          "v[0]<v[1]",
+          "v[0]<v[2]",
+          "v[0]<v[3]"
+        ],
+        "odd_cycle_len": 3,
+        "clique_len": 4,
+        "x_slot_group_order": 2,
+        "total_3list_group_order": 96
+      }
+    ],
+    "matched_audit244_json_8_of_8": true,
+    "s4_equivariance_passed": "24/24"
+  },
+  "suite2_real_study244_level53_transition": {
+    "arrival_trace": [
+      {
+        "level": 43,
+        "cum_edges": 0,
+        "symbol_min_chi": 1,
+        "channel_width_bits_W": 0,
+        "local_reads_L": 0,
+        "selected_local_reads": [],
+        "odd_cycle_len": 0
+      },
+      {
+        "level": 45,
+        "cum_edges": 2,
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 1,
+        "selected_local_reads": [
+          "v[0]<v[1]"
+        ],
+        "odd_cycle_len": 0
+      },
+      {
+        "level": 52,
+        "cum_edges": 8,
+        "symbol_min_chi": 2,
+        "channel_width_bits_W": 1,
+        "local_reads_L": 1,
+        "selected_local_reads": [
+          "v[0]<v[1]"
+        ],
+        "odd_cycle_len": 0
+      },
+      {
+        "level": 53,
+        "cum_edges": 22,
+        "symbol_min_chi": 4,
+        "channel_width_bits_W": 2,
+        "local_reads_L": 2,
+        "selected_local_reads": [
+          "v[0]<v[1]",
+          "v[0]<v[3]"
+        ],
+        "odd_cycle_len": 3
+      },
+      {
+        "level": 75,
+        "cum_edges": 22,
+        "symbol_min_chi": 4,
+        "channel_width_bits_W": 2,
+        "local_reads_L": 2,
+        "selected_local_reads": [
+          "v[0]<v[1]",
+          "v[0]<v[3]"
+        ],
+        "odd_cycle_len": 3
+      }
+    ],
+    "full_archive_all_double_swaps": {
+      "n_edges": 22,
+      "chi": 4,
+      "W_bits": 2,
+      "L_reads": 2,
+      "reads": [
+        "v[0]<v[1]",
+        "v[0]<v[3]"
+      ],
+      "x_slot_group_order": 2,
+      "total_3list_group_order": 96
+    },
+    "ablation_sent_only": {
+      "n_edges": 11,
+      "chi": 2,
+      "W_bits": 1,
+      "L_reads": 1,
+      "reads": [
+        "v[0]<v[1]"
+      ]
+    },
+    "ablation_omit_quartet_14_16_27_53": {
+      "n_edges": 12,
+      "chi": 2,
+      "W_bits": 1,
+      "L_reads": 1,
+      "reads": [
+        "v[0]<v[1]"
+      ],
+      "compression_gap_L_minus_W": 0,
+      "x_slot_group_order": 4
+    }
+  },
+  "suite3_cross_domain_compression": {
+    "stage_a_bipartite_compression": {
+      "single_survivors": [],
+      "L_reads": 2,
+      "W_bits": 1,
+      "compression_gap": 1,
+      "selected_reads": [
+        "bit[1]",
+        "bit[0]"
+      ],
+      "odd_cycle_len": 0
+    },
+    "stage_b_triangle_obstruction": {
+      "chi": 4,
+      "L_reads": 2,
+      "W_bits": 2,
+      "selected_reads": [
+        "bit[1]",
+        "bit[0]"
+      ],
+      "odd_cycle_certificate": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "tape_sha256_before": "c45078ccbc8350cd966d4b7b3631b8cf87ead8fb313a73d99aa130959c187baa",
+  "tape_sha256_after": "c45078ccbc8350cd966d4b7b3631b8cf87ead8fb313a73d99aa130959c187baa",
+  "tape_restored": true,
+  "elapsed_s": 4.561
+}

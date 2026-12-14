@@ -1,0 +1,75 @@
+{
+  "wave": "27D",
+  "static_kernel": {
+    "source": "qemu_wave27_tree_and_regime_vm.c",
+    "elf_bytes": 15692,
+    "elf_sha256": "ef155d0cec28f68543a4697f98e61b61437f50d1cb8b8ead5fd8748eee34f272",
+    "compiled_in_problem_tables": 0,
+    "compiler_flags": "-m32 -ffreestanding -O2 -fno-builtin -nostdlib -fno-pie -no-pie -Wall -Wextra -Werror"
+  },
+  "op1_sublinear_s2m_trees": {
+    "meta": {
+      "packet_bytes": 7168,
+      "packet_sha256": "75ac87206a474d5e2a7b0ca8a648dc95a0a9e924df2c2778ef9ca0592c4af22c"
+    },
+    "AND_64": {
+      "tests": "32",
+      "dirty_cells": "32",
+      "errs": "0",
+      "leaf_evals": "1352"
+    },
+    "AND_512": {
+      "tests": "16",
+      "dirty_cells": "48",
+      "errs": "0",
+      "leaf_evals": "140608",
+      "nk3_caught": "1"
+    },
+    "tape_sha256": "9ac4a5029a0dfb2a0a084377612c2c89cc388b54b6459cba1224edf92146a4f8",
+    "tape_restored": true,
+    "qemu_elapsed_s": 3.352
+  },
+  "op2_baremetal_q8_regime_compass": {
+    "meta": {
+      "n_streams": 20,
+      "total_jobs": 640,
+      "stream_tags": [
+        "order_1_bag0",
+        "order_1_bag1",
+        "order_2_bag0",
+        "order_2_bag1",
+        "order_4_bag0",
+        "order_4_bag1",
+        "order_8_bag0",
+        "order_8_bag1",
+        "order_16_bag0",
+        "order_16_bag1",
+        "order_shuffled_bag0",
+        "order_shuffled_bag1",
+        "drift_alt->persist_bag0",
+        "drift_alt->persist_bag1",
+        "drift_persist->alt_bag0",
+        "drift_persist->alt_bag1",
+        "drift_shuf->alt_bag0",
+        "drift_shuf->alt_bag1",
+        "drift_alt->shuf_bag0",
+        "drift_alt->shuf_bag1"
+      ],
+      "packet_bytes": 5468,
+      "packet_sha256": "ef0281fcb1f6e671fc07b05abe39c1ea09b05347ce204c695bfc4b512f32805a"
+    },
+    "summary": {
+      "streams": "20",
+      "exact_match": "20/20",
+      "sum_fix": "62170",
+      "sum_r39": "53062",
+      "sum_null": "57157",
+      "sum_q8": "44373",
+      "nk3_caught": "1"
+    },
+    "tape_sha256": "fd8246ff8fa954c316a461815d1c84faddb35a4a71a053e928d81a279760aa84",
+    "tape_restored": true,
+    "qemu_elapsed_s": 0.118
+  },
+  "total_elapsed_s": 3.908
+}
