@@ -275,6 +275,21 @@ On [48 complete Gaussian character products](one_digit/ANGULAR229.md)
 the four-site estimator missed 90 of 144 targets. Eight sites recovered
 all 144 within .03 in each of three conditions.
 
+The [weight-zero Picard comparison](one_digit/PICARD230.md) starts from
+six published odd modes and grades by a separate even inversion.
+A reconstructed Hecke branch passed 18/18 at the original eight
+sites. Feeding the pure odd difference to the same algorithm passed
+0/18. The branch label requires an orientation convention.
+
+[Changing the sampling times](one_digit/CLOCKS230.md) gives an
+exact minimum of four magnitudes for the three free weights in
+the full bounded Gaussian product at real part six and unknown
+gain, if the height is unrestricted. Four needed a maximum height
+of 2390.84 in this construction. Six worked below 69. Neon's seven
+gave the smallest bound, .015678. All five schedules passed 144/144
+on a new character panel under each of three conditions. Two readings
+suffice for the sign on a supplied branch with gap at least .096.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
