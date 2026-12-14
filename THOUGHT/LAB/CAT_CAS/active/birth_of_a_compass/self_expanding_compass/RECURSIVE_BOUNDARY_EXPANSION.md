@@ -974,6 +974,30 @@ in the code from useful variation in the signal when the code itself
 changes with the action? Demand new instrument discovery and a separate
 follow-up after restart, with the same budget for the previous strategy.
 
+## How much of an ambiguity must the planner remember?
+
+[The four-port test](learning_to_reconsider/FUTURES.md) found two
+histories with the same 12 reply groups by size, each balanced 16
+against 16. Flipping port 2 makes every group unanimous in one
+history and leaves all replies tied in the other. Reversing the
+port order reverses the result. The confidence tetrahedron alone
+cannot specify a control policy.
+
+Applying reader ten's veto to 175 public partitions and checking
+every successor gave 96 codes for predicting guaranteed resolution
+after any fixed continuation. An independent construction keeps
+only the maximal sets of probes that a remaining sign-changing
+symmetry survives. For one final menu, optimal choice needs exactly
+51 codes with arbitrary past probes or 32 with exactly one prior
+probe. On 28,237,824 equally weighted two-option cases after one
+probe, the five-bit code matched complete history and recovered
+776,488 cases over the best policy using the confidence profile.
+This excludes storage for the shared codebook and the actual
+observer. The coding algorithm was supplied. The next challenge is
+to discover such useful distinctions from feedback without giving
+the learner the full response table, the symmetry characterization,
+the optimal rankings or the final evaluation menus.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
