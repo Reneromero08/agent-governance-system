@@ -350,6 +350,15 @@ character triples, while 60 of 220 Picard subsets had a mirror tie.
 a 499-bit streaming encoding of the two mixed projections and a
 490-bit worst-case lower bound under the free scalar model.
 
+[Choosing the third probe](one_digit/PREDICT238.md) recovered 17 of
+62 unresolved directions on new character triples. Nine were guaranteed
+in advance. No single remaining probe resolved the other 45. On reused
+Picard triples the 20 ambiguous row matches all survived anonymous
+probes. Measuring a chosen packet settled each one in the simulation.
+The [joint projection count](one_digit/CAPACITY238.md) closes the
+previous 490 to 499 bit gap at exactly 497 bits for preserving every
+possible future consistency test in that two-probe scalar model.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

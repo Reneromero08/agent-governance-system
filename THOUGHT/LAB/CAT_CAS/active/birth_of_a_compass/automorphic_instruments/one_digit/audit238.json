@@ -1,0 +1,29 @@
+{
+  "bits": [
+    497,
+    497
+  ],
+  "cells": [
+    1981941195566,
+    3058972222842
+  ],
+  "inputs": {
+    "audit238.py": "4a090c4a39fe69888a49d99f2fd9dc8aa57ccff6db5460664912925132b34030",
+    "bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "capacity238.json": "d7e92c97797115b568dc072eecb996433d1695eb1036f3ced252fd85bfa6f445",
+    "capacity238.py": "721d59df90a958e089cc4eae8236b98e3ece50ef65674c0f32a65d1fb7e24766",
+    "codec238.py": "18d8bd1cdbc44f0fdd30da7f8aed9c97a9453f893c2f9b48f8cd795a40ccd49f",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "rank237.py": "f0d42968825244d1a06dd1937baac337f594d2f4d31b6977d592917f574ac846",
+    "read237.json": "51c59680ca936c991182899cb3a02a501de32aac7a6736d5e8f613e4f22a4c71",
+    "read237.py": "7f2aeb2b26ee7849d57b11c3296882012b8d483653bfb1536b1967d3d844bb66",
+    "stream237.json": "6c1e3feef06ba50b5c3bb805cd65194712c7ec12380deb32940d15139e45d186"
+  },
+  "terms": 20,
+  "visits": {
+    "balanced": 3072,
+    "faint": 3072,
+    "picard": 7040
+  }
+}
