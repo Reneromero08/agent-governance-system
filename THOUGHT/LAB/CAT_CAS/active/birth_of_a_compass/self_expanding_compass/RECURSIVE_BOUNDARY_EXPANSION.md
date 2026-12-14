@@ -1250,6 +1250,27 @@ seven wrong answers. With the short inherited policy the new reader
 declined all 60 even on clean panels. Can it use its model of what
 went wrong to learn where to spend the next question?
 
+## A learned question can leave an impossible joint choice
+
+[Reader 23](learning_what_to_remember/INQUIRY.md) used the inherited
+discrepancy model to learn a score for new probes. At seven and
+eight names it guaranteed 56/56 and 62/72 small worlds on every
+legal fault schedule. Continued inherited inquiry achieved 17 and
+20. A direct conflict score achieved 56 and 72. The learned score
+fits in six bytes on a supplied four-channel extension. All 2,733
+old responses remain within tolerance. Both leading scores got
+36/36 sampled small external panels at nine to eleven names.
+Two bad bits still defeat the guard.
+
+All nine missed leaves in the exhaustive tests share a joint
+obstruction. Each of 53 pair checks passed at the selected
+prefixes. A union can match one child on the first question and
+use its remaining errors to imitate that child. Lean verified the
+adaptive obstruction. Every prefix needed exactly one more
+question to cover all surviving targets safely. That diagnosis
+was supplied after scoring. Test whether the model can use an
+earlier different question at the original budget.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
