@@ -1,6 +1,10 @@
 # Can the Compass get better at making its next discovery?
 
-**Active long-term moonshot · Starting point 36fffae5**
+**Long-term moonshot · Starting point 36fffae5**
+
+**Paused 2026-12-14 at Reader 36.** The [latest checkpoint](learning_what_to_remember/TURNS.md)
+separates the learned rule for expanding a symmetry from the code that
+recovers a missing first move.
 
 ## What must keep growing
 
@@ -1542,8 +1546,15 @@ itself and 48/48 with the initial move supplied. Conditioned on that
 move, all 48 expanding wide families reached full order through 256
 bits. All 48 broken clocks stopped at two. Simple binary recovery was
 cheaper on expanding clocks. The installed program uses the same 896
-writable weights with a supplied two-view readout. Preserve the 18
-missing seeds for regression. Learn from earlier practice traces alone.
+writable weights with a supplied two-view readout.
+
+The [starting-move repair](learning_what_to_remember/TURNS.md#recovering-the-first-move)
+in `1eaad85f5` paired matching readings and checked the full transition
+table before accepting a move. It recovered all 18 missing starts and
+preserved the 30 earlier plans. It also passed 30 additional clocks and
+refused 15 misleading controls. The repair changed code only. The frozen
+reader's independent score remains 30/48. The wide tests still supplied
+the starting move. Learning how to find it remains open.
 
 ## Experiment history
 

@@ -8,13 +8,35 @@ CORE_TARGET: Q31 and Q34, learn to expand an inherited family of invisible actio
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: paired binary registers with supplied arithmetic and an exact counterexample interface
 
-The Compass used the [existing half turn](PHASE_SIX.md) of the
-four-way sampler. Its first proposal, (65536, 1), changed the
-reading. Its second, (196608, 1), passed. Adding this pair twice
-recovers (131072, 2) modulo (262144, 4). Repeated addition gives
-all four equivalent settings. With the second proposal disabled the
-reader stops at two. This is an arithmetic replay on the known key
-and all 32 stored initializations. The graph walks were not rerun.
+**Reader 36 learned to expand a verified symmetry and stop when the
+next step would break it.** On 48 small clocks the frozen pipeline
+expanded the family on 14, correctly stopped at two settings on 16
+and found no starting move on 18. A [subsequent code change](#recovering-the-first-move)
+recovered those 18 with the same weights.
+
+## How an island walk becomes a test of the rule
+
+In the [Gen-6 island experiment](PHASE_SIX.md), Reader 35 found two
+changes that cancel. Flip bit 17 of the borrowed word and rotate the
+four sampled neighbor choices by two places. Either change alone
+altered all 32 walks. Together they preserved every ordered neighbor
+request, including on walks that failed to find a path.
+
+Reader 36 started with that half turn. In the table, the first number
+is the amount added to the word modulo 262144. The second rotates the
+sampled choices modulo four.
+
+| Move | What the checker found |
+|---|---|
+| Inherited half turn (131072, 2) | Preserves the reading |
+| First proposal (65536, 1) | Changes the reading |
+| Corrected proposal (196608, 1) | Preserves the reading and generates all four settings |
+
+Applying the corrected move twice gives the inherited half turn.
+Disabling the correction leaves just two settings. Reader 36 replayed
+the arithmetic on the 32 stored initializations. The graph walks were
+already complete. Equivalent settings replay the same search, so they
+can identify redundant retries.
 
 ## What changed in the learner
 
@@ -57,6 +79,36 @@ expansion used 73 further shift requests and the seed and proposal
 checks visited 20,687 states. Supplying the seeds led to 137 requests
 and 108,269 state visits. The second arm does more successful work.
 A group request is much stronger than one point observation.
+
+## Recovering the first move
+
+After scoring, commit `1eaad85f5` added an [engineered fallback](complete_turns.py)
+around the frozen reader. The [original results](turns36.holo) and
+[Reader 36 weights](reader36.holo) are unchanged. The two 48/48 results
+answer different questions. In the original control the evaluator gave
+the reader a half turn. In the repaired pipeline the code had to find
+and verify a starting move on the finite table.
+
+If shifting both registers by `(a, b)` is invisible, it takes `(0, −b)`
+to `(a, 0)` without changing the reading. The fallback pairs matching
+readings at these two positions, trying short cycles first. It accepts
+a shift only if every state keeps its reading and shifting before a
+clock step gives the same state as shifting after it. The learned
+instruction then expands that verified move.
+
+| Test | Result |
+|---|---|
+| Previously successful clocks | All 30 plans identical, zero extra point probes |
+| Missing starts | All 10 advancing clocks expanded and all 8 tripling clocks stopped at two |
+| Additional clocks from the same family | 30/30 returned the exact family |
+| Controls with identical readings and one changed transition | 15/15 refused an invalid start |
+
+The 18 recoveries used 114 extra point probes in total. That count
+excludes the separate certification scans, which can visit every
+state for each candidate. The [regression test](test_complete_turns.py)
+checks the generated family and future behavior. The small-clock repair
+does not establish that the learner can invent its own starting rule
+or find an initial move on a 256-bit clock.
 
 ## Scaling given the half turn
 
@@ -113,14 +165,21 @@ ignored digits and rolled back exactly. The [1,408 checks](rule36.holo)
 were identical and [1,325 historical readings](first36.holo) were
 within 6.67e-16. Pooling was an engineering change.
 
+## Reproduce the results
+
+Run these commands in this directory with the Lab Python environment.
+The first two replay the original reader and arithmetic checks. The
+third tests the separate starting-move repair.
+
 ```sh
 python -B run_turns.py check
 python -B turn_law.py check
+python -B test_complete_turns.py
 ```
 
-The next limitation is specific. Before asking an engineer for a
-starting half turn, can the reader infer a new seed from its own
-earlier successes and reject the wrong transfers?
+**Open question.** Can the Compass derive a starting rule from earlier
+successful moves, reject misleading matches and transfer the rule to
+an unfamiliar system without a hand-written fallback?
 
 carrier: catalytic_tape
 geometry: nested cyclic families of joint changes that preserve all observed labels
