@@ -52,7 +52,7 @@ __all__ = [
 ]
 
 # Directories that never contain live mechanism payloads.
-SKIP_DIR_NAMES = frozenset({"_archive", "archive", ".lake", "__pycache__"})
+SKIP_DIR_NAMES = frozenset({"_archive", "archive", "_meta", ".lake", "__pycache__", ".git"})
 
 _MECHANISM_REQUIRED = (
     "mechanism_id",

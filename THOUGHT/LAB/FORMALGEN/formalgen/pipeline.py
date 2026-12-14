@@ -43,6 +43,7 @@ if __package__:
         MechanismRecord,
         MorphismSpec,
         ObjectSpec,
+        effective_verification_tier,
         sha256_record,
     )
 else:  # executed directly as a script
@@ -69,6 +70,7 @@ else:  # executed directly as a script
         MechanismRecord,
         MorphismSpec,
         ObjectSpec,
+        effective_verification_tier,
         sha256_record,
     )
 
@@ -347,6 +349,8 @@ class FormalGenPipeline:
         mech: MechanismRecord,
         numerical_tests: Sequence[NumericalTestSpec] = (),
         parent_receipt_hash: Optional[str] = None,
+        *,
+        require_equations: bool = False,
     ) -> PipelineAcceptanceRecord:
         """Run source review, Lean certification, and numerical tests; emit a receipt."""
         if mech.mechanism_id in self._records:
@@ -364,8 +368,17 @@ class FormalGenPipeline:
         lean_code, _lock_sha = generate_mechanism_lean(mech)
         lean_result = certify_lean_source(lean_code)
         lean_info = _lean_result_dict(lean_result)
-        lean_info.update(scope="structural", evaluated_laws=[], point_status="not_run", combined_assumptions=[],
-                         opaque_laws=[], unresolved_conditions=[], observations=[])
+        lean_info.update(
+            scope="structural",
+            skeleton_status=lean_result.status,
+            evaluated_laws=[],
+            point_status="not_run",
+            equation_witness_verified=False,
+            combined_assumptions=[],
+            opaque_laws=[],
+            unresolved_conditions=[],
+            observations=[],
+        )
         if not review.passed:
             lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
         else:
@@ -381,6 +394,7 @@ class FormalGenPipeline:
                 if point.status == "lean_kernel_verified":
                     lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
                                           else "equation_witness")
+                    lean_info["equation_witness_verified"] = lean_info["scope"] == "equation_witness"
                 if not point.passed:
                     lean_info.update(
                         passed=False,
@@ -397,7 +411,18 @@ class FormalGenPipeline:
         receipt = registration_receipt(mech, review, lean_info, numerical_results, parent_hash)
         receipt_errors = tuple(self._receipt.verify_receipt(receipt))
 
-        accepted = review.passed and lean_info["passed"] and numerics_ok and not receipt_errors
+        equations_ok = (
+            not require_equations
+            or effective_verification_tier(mech) == "draft"
+            or bool(lean_info["equation_witness_verified"])
+        )
+        accepted = (
+            review.passed
+            and lean_info["passed"]
+            and numerics_ok
+            and equations_ok
+            and not receipt_errors
+        )
         record = PipelineAcceptanceRecord(
             mechanism_id=mech.mechanism_id,
             record_sha256=record_sha256,
@@ -421,6 +446,7 @@ class FormalGenPipeline:
         parent_receipt_hash: Optional[str] = None,
         *,
         initial_state: Optional[Mapping[str, str | int | float]] = None,
+        require_equations: bool = False,
     ) -> Dict[str, Any]:
         """Check a path at a supplied or declared point and receipt the proof scope."""
         ids = tuple(mechanism_ids)
@@ -542,6 +568,8 @@ class FormalGenPipeline:
             reason = " | ".join(proof.model_conflicts)
         elif proof.unresolved_conditions:
             reason = "unresolved domain conditions"
+        elif require_equations and proof.scope != "equation_witness":
+            reason = "equation witness required: chain contains opaque laws"
         certification_ok = reason is None
 
         result.update(
@@ -941,7 +969,7 @@ def _self_test() -> int:
     assert tapped.parent_mechanisms == (probe.mechanism_id,)
     assert tapped.exit_object == probe.exit_object
     assert tapped.morphism_map()["m1_spectral_map"].retained_from == probe.mechanism_id
-    assert fault_check_mutation(tapped) == [], fault_check_mutation(tapped)
+    assert fault_check_mutation(tapped, {probe.mechanism_id: probe}) == []
 
     tapped_record = pipeline.register_mechanism(
         tapped, parent_receipt_hash=probe_record.canonical_receipt["receipt_hash"]
@@ -962,7 +990,7 @@ def _self_test() -> int:
         ),
     )
     assert alternative.mutation_operator == "substitution"
-    assert fault_check_mutation(alternative) == [], fault_check_mutation(alternative)
+    assert fault_check_mutation(alternative, {probe.mechanism_id: probe}) == []
     boundary_violation = False
     try:
         mutate_substitution(
@@ -1006,7 +1034,13 @@ def _self_test() -> int:
     )
     assert crossed.mutation_operator == "crossover"
     assert crossed.parent_mechanisms == (fit.mechanism_id, tapped.mechanism_id)
-    assert fault_check_mutation(crossed) == [], fault_check_mutation(crossed)
+    assert (
+        fault_check_mutation(
+            crossed,
+            {fit.mechanism_id: fit, tapped.mechanism_id: tapped, probe.mechanism_id: probe},
+        )
+        == []
+    )
     crossed_ids = {m.morphism_id for m in crossed.morphisms}
     assert crossed_ids >= {"m2_decay_fit", "m1_entropy_tap", "x_entry", "x_exit"}
 

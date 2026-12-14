@@ -15,13 +15,20 @@ from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
 from .compositional_graph import CompositionalGraph
-from .lean_certifier import generate_mechanism_lean
-from .loader import _as_float, _reject_duplicate_json_keys, _reject_json_constant, mechanism_from_text
+from .equations import record_obligations
+from .lean_certifier import certify_lean_source, certify_point, generate_mechanism_lean
+from .loader import (
+    SKIP_DIR_NAMES,
+    _as_float,
+    _reject_duplicate_json_keys,
+    _reject_json_constant,
+    mechanism_from_text,
+)
 from .pipeline import (
     NumericalTestSpec, _load_receipt_module, evidence_receipt, registration_receipt,
     run_numerical_test, source_review,
 )
-from .schema import MechanismRecord, sha256_record
+from .schema import MechanismRecord, effective_verification_tier, sha256_record
 from .typing_and_feasibility import match_object_interfaces
 
 
@@ -45,8 +52,8 @@ def _read_local(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def _check_seal(ef, data, read):
-    """Replay the two v1 commitments without executing stored experiments."""
+def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[str, None] | None = None):
+    """Replay the two v1 commitments, optionally re-verifying Lean live."""
     cert, receipt = data["formalgen_certification"], data["receipt"]
     if not isinstance(cert, dict) or not isinstance(receipt, dict):
         raise ValueError("expected a certification and a receipt")
@@ -75,9 +82,30 @@ def _check_seal(ef, data, read):
         raise ValueError("mechanism record mismatch")
     if cert["lean_status"] != "lean_kernel_verified":
         raise ValueError("receipt does not record live kernel verification")
-    lock = generate_mechanism_lean(mech)[1]
+    lean_code, lock = generate_mechanism_lean(mech)
     if cert["lean_lock_sha256"] != lock:
         raise ValueError("mechanism lock mismatch")
+    if verify_lean:
+        rec_sha = mech.sha256()
+        if lean_cache is None or rec_sha not in lean_cache:
+            skel_res = certify_lean_source(lean_code)
+            if not skel_res.passed or skel_res.status != "lean_kernel_verified":
+                raise ValueError(f"live Lean verification failed for {mech.mechanism_id}: {skel_res.status}")
+            proof = record_obligations(mech)
+            if proof.evaluated_laws:
+                pt_res = certify_point(
+                    proof.lean(rec_sha), timeout_seconds=180 if proof.observations else 30
+                )
+                if not pt_res.passed or pt_res.status != "lean_kernel_verified":
+                    raise ValueError(
+                        f"live Lean equation witness failed for {mech.mechanism_id}: {pt_res.status}"
+                    )
+            elif effective_verification_tier(mech) != "draft":
+                raise ValueError(
+                    f"live Lean equation witness missing for verified mechanism {mech.mechanism_id}"
+                )
+            if lean_cache is not None:
+                lean_cache[rec_sha] = None
     clean = {k: v for k, v in data.items() if k not in ("receipt", "formalgen_certification")}
     payload_sha = sha256_record(clean)
     if receipt["post_sha256"] != payload_sha:
@@ -112,7 +140,7 @@ def _check_seal(ef, data, read):
     return receipt["receipt_hash"], parent, mech.mechanism_id, mech.sha256()
 
 
-def _inspect_evidence(ef, read, summary):
+def _inspect_evidence(ef, read, summary, *, verify_lean: bool = False, lean_cache: Dict[str, None] | None = None):
     """One validator for single files, Git blobs and directory audits."""
     errors = []
 
@@ -151,7 +179,9 @@ def _inspect_evidence(ef, read, summary):
                 fail("004", "unlinked_evidence", "missing top-level FormalGen seal")
             else:
                 try:
-                    return errors, _check_seal(ef, data, read)
+                    return errors, _check_seal(
+                        ef, data, read, verify_lean=verify_lean, lean_cache=lean_cache
+                    )
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
                     summary["valid_receipts"] = valid_before
                     raise
@@ -166,9 +196,9 @@ def _summary():
                 resolved_upstream=0, external_upstream=[])
 
 
-def audit_evidence_file(evidence_path: Path, *, read=_read_local) -> List[str]:
+def audit_evidence_file(evidence_path: Path, *, read=_read_local, verify_lean: bool = False) -> List[str]:
     """Check the complete envelope against its mechanism, lock and registration."""
-    return _inspect_evidence(Path(evidence_path), read, _summary())[0]
+    return _inspect_evidence(Path(evidence_path), read, _summary(), verify_lean=verify_lean)[0]
 
 
 def entropy_stage_ledger(directory: Path, *, read=_read_local) -> dict:
@@ -189,16 +219,20 @@ def entropy_stage_ledger(directory: Path, *, read=_read_local) -> dict:
 
 
 def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local,
-                         records: Dict[str, str] | None = None) -> Dict[str, Any]:
+                         records: Dict[str, str] | None = None,
+                         verify_lean: bool = False) -> Dict[str, Any]:
     """Validate the whole tree, counting seals for the requested records separately."""
     ev_summary = _summary()
     ev_summary["files_scanned"] = len(evidence_files)
     seals = {}
     other = []
     available = set()
+    lean_cache: Dict[str, None] = {}
     for ef in evidence_files:
         before = ev_summary["valid_receipts"]
-        _, link = _inspect_evidence(ef, read, ev_summary)
+        _, link = _inspect_evidence(
+            ef, read, ev_summary, verify_lean=verify_lean, lean_cache=lean_cache
+        )
         if link is not None:
             digest, parent, mid, record_hash = link
             available.add(digest)
@@ -230,6 +264,8 @@ def audit_theory_directory(
     *,
     max_chain_length: int = 4,
     max_near_misses: int = 12,
+    verify_lean: bool = False,
+    exclude_dirs: Sequence[Path] = (),
 ) -> Dict[str, Any]:
     """Audit compositional connectivity, provenance honesty, and evidence receipt chaining."""
     dir_path = Path(directory).resolve()
@@ -293,17 +329,23 @@ def audit_theory_directory(
             prov_counts[mor.provenance] = prov_counts.get(mor.provenance, 0) + 1
 
     # Evidence receipt custody audit across nested evidence_*.json files
-    _skip_parts = {"_meta", "_archive", "__pycache__", ".lake", ".git"}
+    excluded = tuple(Path(d).resolve() for d in exclude_dirs)
     evidence_files = (
         sorted(
             p
             for p in dir_path.rglob("evidence_*.json")
-            if p.is_file() and not (_skip_parts & set(p.relative_to(dir_path).parts))
+            if p.is_file()
+            and not (SKIP_DIR_NAMES & set(p.relative_to(dir_path).parts))
+            and not any(p.resolve().is_relative_to(ex) for ex in excluded)
         )
         if dir_path.is_dir()
         else []
     )
-    ev_summary = audit_evidence_paths(evidence_files, records={m.mechanism_id: m.sha256() for m in mech_list})
+    ev_summary = audit_evidence_paths(
+        evidence_files,
+        records={m.mechanism_id: m.sha256() for m in mech_list},
+        verify_lean=verify_lean,
+    )
 
     advisories: List[str] = []
     strict_failures: List[str] = []

@@ -133,6 +133,7 @@ class TypingMatchReport:
     label_only_matches: int
     typed_matches: int
     all_required_filled: bool
+    lp_solves: int = 0
 
 
 def match_object_interfaces(
@@ -170,6 +171,7 @@ def match_object_interfaces(
     bindings = [options[0] for options in choices]
     has_ambiguous = any(len(options) > 1 for options in choices)
     has_optional = any(not req for req in choice_required)
+    search_solves = 0
     if not unfilled and (has_ambiguous or has_optional):
         # Duplicated signatures require a joint choice; optional matched fields
         # prefer binding first but may fall back to unbound if binding conflicts.
@@ -180,9 +182,12 @@ def match_object_interfaces(
         ]
         for combo in islice(product(*search_space), 256):
             candidate = [pair for pair in combo if pair is not None]
-            if candidate and check_joint_feasibility(donor, recipient, candidate).feasible:
-                bindings = candidate
-                break
+            if candidate:
+                probe = check_joint_feasibility(donor, recipient, candidate)
+                search_solves += probe.lp_solves
+                if probe.feasible:
+                    bindings = candidate
+                    break
         else:
             unfilled.extend(
                 options[0][1]
@@ -203,6 +208,7 @@ def match_object_interfaces(
         label_only_matches=label_only,
         typed_matches=typed_count,
         all_required_filled=(len(unfilled) == 0 and len(bindings) > 0),
+        lp_solves=search_solves,
     )
 
 
@@ -214,6 +220,7 @@ class FeasibilityResult:
     exact_rational_verified: bool
     omitted_nonlinear_constraints: Tuple[str, ...]
     exact_witness: Optional[Dict[str, str]] = None
+    lp_solves: int = 0
 
 
 def rational(value) -> Fraction:
@@ -422,7 +429,7 @@ def check_joint_feasibility(
             for fname, coef in lc.coeffs:
                 vkey = prefix_fn(fname)
                 if vkey not in var_index:
-                    raise KeyError(f"Constraint references unknown field {fname!r} -> {vkey!r}")
+                    raise ValueError(f"Constraint references unknown field {fname!r} -> {vkey!r}")
                 cmap[vkey] = cmap.get(vkey, 0.0) + coef
                 exact_cmap[vkey] = exact_cmap.get(vkey, Fraction(0)) + rational(coef)
             joint_constraints.append((cmap, lc.sense, lc.rhs))
@@ -474,6 +481,8 @@ def check_joint_feasibility(
             ub.append(row)
             rhs_ub.append(sign * rhs)
 
+    solve_calls = 0
+
     def _accept_candidate(x_vec: Sequence[float]) -> Optional[FeasibilityResult]:
         raw = {k: rational(v) for k, v in zip(var_names, x_vec)}
         limited = {k: v.limit_denominator(10**9) for k, v in raw.items()}
@@ -492,12 +501,14 @@ def check_joint_feasibility(
                 return FeasibilityResult(
                     True, "feasible", {k: float(v) for k, v in vals.items()}, True, omitted_nl,
                     {k: str(v) for k, v in vals.items()},
+                    lp_solves=solve_calls,
                 )
         return None
 
     # Preserve deterministic LP witnesses when integral already. Re-solve
     # as a mixed integer model only if the relaxation needs it.
     for mixed in ([False, True] if discrete else [False]):
+        solve_calls += 1
         res = linprog(
             c=objective, A_ub=ub or None, b_ub=rhs_ub or None,
             A_eq=eq or None, b_eq=rhs_eq or None, bounds=lp_bounds,
@@ -505,7 +516,7 @@ def check_joint_feasibility(
         )
         if not res.success or res.x is None:
             reason = "joint_linear_infeasible" if res.status == 2 else "solver_inconclusive"
-            return FeasibilityResult(False, reason, None, False, omitted_nl)
+            return FeasibilityResult(False, reason, None, False, omitted_nl, lp_solves=solve_calls)
         verified = _accept_candidate(res.x)
         if verified is not None:
             return verified
@@ -549,6 +560,7 @@ def check_joint_feasibility(
             if not valid_bounds:
                 continue
             for mixed in ([False, True] if discrete else [False]):
+                solve_calls += 1
                 res = linprog(
                     c=np.zeros(n_vars), A_ub=base_ub or None, b_ub=base_rhs_ub or None,
                     A_eq=base_eq or None, b_eq=rhs_eq or None, bounds=tight_bounds,
@@ -558,4 +570,4 @@ def check_joint_feasibility(
                     verified = _accept_candidate(res.x)
                     if verified is not None:
                         return verified
-    return FeasibilityResult(False, "rational_witness_verification_failed", None, False, omitted_nl)
+    return FeasibilityResult(False, "rational_witness_verification_failed", None, False, omitted_nl, lp_solves=solve_calls)

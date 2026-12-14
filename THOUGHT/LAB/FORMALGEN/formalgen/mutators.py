@@ -379,6 +379,25 @@ def fault_check_mutation(
         for parent_id in mutated.parent_mechanisms:
             if parent_id not in parents:
                 issues.append(f"M3: missing accepted parent {parent_id!r}")
+        if mutated.mutation_operator == "substitution":
+            if len(mutated.parent_mechanisms) != 1:
+                issues.append("M4: substitution requires exactly one parent mechanism")
+            else:
+                sub_parent = parents.get(mutated.parent_mechanisms[0])
+                if sub_parent is not None:
+                    unchanged_count = sum(
+                        1
+                        for m in mutated.morphisms
+                        if m.retained_from in ancestors
+                        and _retained_unchanged(mutated, m, parents[m.retained_from], ancestors=ancestors)
+                    )
+                    changed_count = len(mutated.morphisms) - unchanged_count
+                    if len(mutated.morphisms) != len(sub_parent.morphisms) or changed_count != 1:
+                        issues.append(
+                            f"M4: substitution must replace exactly one morphism "
+                            f"(changed={changed_count}, parent={len(sub_parent.morphisms)}, "
+                            f"child={len(mutated.morphisms)})"
+                        )
 
     for m in mutated.morphisms:
         if m.provenance not in PROVENANCE_TAGS:

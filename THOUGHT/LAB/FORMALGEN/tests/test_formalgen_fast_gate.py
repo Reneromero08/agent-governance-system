@@ -222,6 +222,37 @@ def test_fast_real_git_index_snapshot_and_staged_tampering(tmp_path, monkeypatch
     with pytest.raises(ValueError, match="Expected regular staged file"):
         cli._index_snapshot(tmp_path)
 
+    # A symlink outside THOUGHT/LAB/ must be ignored by Lab-scoped _index_snapshot.
+    _git(tmp_path, "reset", "HEAD", sym_path.relative_to(tmp_path).as_posix())
+    sym_path.unlink()
+    outside_dir = tmp_path / "OTHER"
+    outside_dir.mkdir()
+    (outside_dir / "target.json").write_text("{}", encoding="utf-8")
+    outside_sym = outside_dir / "evidence_outside.json"
+    outside_sym.symlink_to("target.json")
+    _git(tmp_path, "add", outside_sym.relative_to(tmp_path).as_posix())
+    lab_blobs, _ = cli._index_snapshot(tmp_path)
+    assert outside_sym not in lab_blobs
+
+
+def test_fast_changed_triggers_when_only_receipt_lib_staged(tmp_path, monkeypatch):
+    for key in list(os.environ):
+        if key.startswith("GIT_"):
+            monkeypatch.delenv(key, raising=False)
+    _git(tmp_path, "init")
+    _git(tmp_path, "config", "user.name", "FormalGen Test")
+    _git(tmp_path, "config", "user.email", "formalgen-test@example.invalid")
+    receipt_dst = tmp_path / "THOUGHT" / "LAB" / "_lib" / "receipt.py"
+    receipt_dst.parent.mkdir(parents=True)
+    receipt_dst.write_text("# receipt lib\n", encoding="utf-8")
+    rel = receipt_dst.relative_to(tmp_path).as_posix()
+    _git(tmp_path, "add", rel)
+    monkeypatch.setattr(cli, "repo_root", lambda: tmp_path)
+    code, payload = cli.run_check([], changed=True, skip_corpus=True)
+    assert not payload.get("skipped")
+    assert payload["relevant_paths"] == [rel]
+    assert code == 0
+
 
 @LIVE_LEAN
 def test_fast_staged_compass_lean_tampering_caught_from_index(tmp_path, monkeypatch):

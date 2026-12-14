@@ -65,6 +65,22 @@ _FORBIDDEN_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
 )
 
 _IDENT_RE = re.compile(r"[^A-Za-z0-9_]")
+_LEAN_RESERVED_KEYWORDS = frozenset(
+    {
+        "end", "fun", "where", "match", "in", "let", "by", "do", "if", "then",
+        "else", "with", "theorem", "lemma", "def", "structure", "class",
+        "instance", "inductive", "namespace", "section", "open", "import",
+        "set_option", "private", "protected", "noncomputable", "variable",
+        "universe", "example", "have", "show", "from", "return", "for",
+        "while", "mut", "try", "catch", "finally", "throw", "macro", "syntax",
+        "elab", "notation", "infix", "prefix", "postfix", "sorry", "sorryAx",
+        "admit", "axiom", "opaque", "unsafe", "extern", "partial",
+        "native_decide", "trustCompiler", "csimp", "unsafeCast", "run_cmd",
+        "run_elab", "run_meta", "addDecl", "addAndCompile", "modifyEnv",
+        "setEnv", "skipKernelTC", "allowUnsafeReducibility", "ofReduceBool",
+        "ofReduceNat", "reduceBool", "reduceNat", "implemented_by",
+    }
+)
 _ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 _AXIOM_LINE_RE = re.compile(
     r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$"
@@ -86,7 +102,34 @@ def _lean_ident(raw: str) -> str:
     cleaned = _IDENT_RE.sub("_", raw).strip("_")
     if not cleaned or cleaned[0].isdigit():
         cleaned = f"id_{cleaned}"
+    if cleaned in _LEAN_RESERVED_KEYWORDS:
+        cleaned = f"{cleaned}_kw"
     return cleaned
+
+
+def _unique_ident_map(names: Sequence[str]) -> Dict[str, str]:
+    """Map names to Lean identifiers, adding a deterministic hash suffix only on collision."""
+    base = {name: _lean_ident(name) for name in names}
+    counts: Dict[str, int] = {}
+    for ident in base.values():
+        counts[ident] = counts.get(ident, 0) + 1
+    if all(c == 1 for c in counts.values()):
+        return base
+    used = {ident for ident, c in counts.items() if c == 1}
+    resolved: Dict[str, str] = {}
+    for name in names:
+        ident = base[name]
+        if counts[ident] == 1:
+            resolved[name] = ident
+            continue
+        suffix = hashlib.sha256(name.encode("utf-8")).hexdigest()[:6]
+        cand = f"{ident}_{suffix}"
+        while cand in used:
+            suffix = hashlib.sha256((name + cand).encode("utf-8")).hexdigest()[:6]
+            cand = f"{ident}_{suffix}"
+        used.add(cand)
+        resolved[name] = cand
+    return resolved
 
 
 def _strip_comments_and_strings(code: str) -> str:
@@ -204,16 +247,16 @@ def _comment(text: str) -> str:
     return " ".join(text.splitlines())
 
 
-def _emit_object_lean(obj: ObjectSpec) -> str:
-    oid = _lean_ident(obj.object_id)
+def _emit_object_lean(obj: ObjectSpec, oid: Optional[str] = None) -> str:
+    oid = oid or _lean_ident(obj.object_id)
+    fids = _unique_ident_map([f.name for f in obj.fields])
     lines = [f"structure Obj_{oid} where"]
     for f in obj.fields:
-        fid = _lean_ident(f.name)
-        lines.append(f"  {fid} : Float")
+        lines.append(f"  {fids[f.name]} : Float")
     lines.append("")
     preds: List[str] = []
     for f in obj.fields:
-        fid = _lean_ident(f.name)
+        fid = fids[f.name]
         if f.lower is not None:
             op = "<" if f.strict_lower else "<="
             preds.append(f"({f.lower!r} {op} s.{fid})")
@@ -226,10 +269,15 @@ def _emit_object_lean(obj: ObjectSpec) -> str:
     return "\n".join(lines)
 
 
-def _emit_morphism_lean(m: MorphismSpec) -> str:
-    mid = _lean_ident(m.morphism_id)
-    src = _lean_ident(m.src)
-    dst = _lean_ident(m.dst)
+def _emit_morphism_lean(
+    m: MorphismSpec,
+    mid: Optional[str] = None,
+    src: Optional[str] = None,
+    dst: Optional[str] = None,
+) -> str:
+    mid = mid or _lean_ident(m.morphism_id)
+    src = src or _lean_ident(m.src)
+    dst = dst or _lean_ident(m.dst)
     lines = [
         _comment(f"-- Law `{m.morphism_id}` (provenance: {m.provenance}; expr: {m.law_expr})"),
         f"structure Law_{mid} where",
@@ -248,6 +296,8 @@ def _emit_morphism_lean(m: MorphismSpec) -> str:
 def generate_mechanism_lean(mech: MechanismRecord) -> Tuple[str, str]:
     """Emit the v1 conditional skeleton. The pipeline checks equation points separately."""
     ns = _lean_ident(mech.mechanism_id)
+    oids = _unique_ident_map([obj.object_id for obj in mech.objects])
+    mids = _unique_ident_map([m.morphism_id for m in mech.morphisms])
     parts: List[str] = [
         _comment(f"-- FormalGen Lean 4 Certificate for `{mech.mechanism_id}` ({mech.title})"),
         _comment(f"-- Source: {mech.source_ref} | Record SHA-256: {mech.sha256()}"),
@@ -258,22 +308,29 @@ def generate_mechanism_lean(mech: MechanismRecord) -> Tuple[str, str]:
     ]
 
     for obj in mech.objects:
-        parts.append(_emit_object_lean(obj))
+        parts.append(_emit_object_lean(obj, oid=oids[obj.object_id]))
         parts.append("")
 
     for m in mech.morphisms:
-        parts.append(_emit_morphism_lean(m))
+        parts.append(
+            _emit_morphism_lean(
+                m,
+                mid=mids[m.morphism_id],
+                src=oids.get(m.src, _lean_ident(m.src)),
+                dst=oids.get(m.dst, _lean_ident(m.dst)),
+            )
+        )
         parts.append("")
 
     # Emit mechanical 2-step composition lemma if consecutive morphisms exist
-    mmap = mech.morphism_map()
     if len(mech.morphisms) >= 2:
         m0 = mech.morphisms[0]
         next_ms = [m for m in mech.morphisms if m.src == m0.dst]
         if next_ms:
             m1 = next_ms[0]
-            id0, id1 = _lean_ident(m0.morphism_id), _lean_ident(m1.morphism_id)
-            s0, d1 = _lean_ident(m0.src), _lean_ident(m1.dst)
+            id0, id1 = mids[m0.morphism_id], mids[m1.morphism_id]
+            s0 = oids.get(m0.src, _lean_ident(m0.src))
+            d1 = oids.get(m1.dst, _lean_ident(m1.dst))
             parts.extend(
                 [
                     f"theorem compose_{id0}_{id1}_domain_preserved",

@@ -25,8 +25,10 @@ applied to AGS/THOUGHT/LAB and chained to the Lab's
          upstream_receipt_hash=prev_receipt_hash,  # optional
      )
      ```
-  3. Audit your theory directory before committing (strict mode checks connectivity, Lean locks and evidence seals):
-     `python3 THOUGHT/LAB/FORMALGEN/cli.py audit <your_theory_dir> --strict`
+  3. Audit your theory directory before committing (strict mode checks connectivity, Lean locks and evidence seals; add `--verify-lean` to re-run Lean 4.35 live):
+     `python3 THOUGHT/LAB/FORMALGEN/cli.py audit <your_theory_dir> --strict --verify-lean`
+     Cross-directory upstream links (`FG-REC-005`) are reported as advisories in single-directory `audit` and enforced strictly by `cli.py check` / `cli.py check --changed`.
+- **Pre-commit gate:** `CAT_CAS/tools/lab_gate.py --changed` runs `FORMALGEN/cli.py check --require-equations --changed` plus the fast adversarial gate `FORMALGEN/tests/test_formalgen_fast_gate.py` whenever FormalGen or its pinned dependencies are staged.
 - **Tests:** `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest THOUGHT/LAB/FORMALGEN/tests -v`
 
 ---
@@ -71,10 +73,16 @@ relative errors are compared before rounding for display. A count already
 rounded to a float cannot be recovered.
 
 `check --require-equations` requires live verification of every law at
-each record's own input, including standalone records and alternate
-routes. `record_equations` reports the counts and any gaps. With file
+each `"verified"` record's own input, including standalone records and alternate
+routes. New `.mechanism.json` records default to `"verification_tier": "verified"`.
+Exploratory or empirical-summary records whose laws are prose-only must
+explicitly declare `"verification_tier": "draft"` (legacy sealed empirical
+summaries are hash-pinned in `formalgen/draft_pins.json`). `record_equations`
+reports verified counts, any gaps, and separately lists drafts. With file
 arguments it checks just those files. An ordinary `check` still allows
-structural registration.
+structural registration; `FormalGenPipeline.register_mechanism(..., require_equations=True)`
+and `certify_chain(..., require_equations=True)` enforce equation witnesses
+directly in Python.
 
 Use `computed_output` to consume a chain result. It is populated only after
 live verification of all selected equations. Interface checks and failed
@@ -579,7 +587,7 @@ The repair contract has three independent, fail-closed checks:
 | :--- | :--- |
 | **Lock guard** (`verify_repair_preserves_lock`) | Every proof body between `-- BEGIN_PROOF:<id>` and `-- END_PROOF:<id>` is blanked to `<PROOF_SLOT:<id>>` and the skeleton is SHA-256'd. A repair that changes **one character** of any definition, assumption or theorem statement yields `LOCK_VIOLATION`. |
 | **Axiom / unfinished-work audit** (`audit_lean_certificate`) | Rejects `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `implemented_by`, and refuses a certificate missing `set_option autoImplicit false`. |
-| **Kernel execution** (`certify_lean_source`) | If a `lean` binary is on `PATH`, the certificate is compiled and must exit 0 (`lean_kernel_verified`). Otherwise the status is honestly `audited_no_lean_binary` - static lock + axiom audit only, never called "verified". |
+| **Kernel execution** (`certify_lean_source`) | Requires a version-verified Lean 4.35.0 binary (`--version` checked against `CAT_CAS/_lib/lean/lean-toolchain`), compiles the certificate, enforces `#print axioms` allowlisting (`propext`, `Classical.choice`, `Quot.sound`), and rejects any unexpected compiler output (including `stop` / `sorry` warnings and `#eval`). If no verified Lean binary is available, verification **fails closed** (`passed=False`, `status="audited_no_lean_binary"`). |
 
 Tactic-only edits *inside* proof blocks are allowed, because the lock hash ignores
 them by construction; that is the only degree of freedom a repair agent gets.
@@ -588,11 +596,16 @@ them by construction; that is the only degree of freedom a repair agent gets.
 
 The file and directory auditors rehash the payload, reload its mechanism,
 regenerate the v1 lock, recompute numerical comparisons from stored values
-and rebuild both receipts. This detects changed evidence without rerunning
-the experiment. Auditors reject decimal tokens that lose precision when
-read and written as JSON numbers. They also reject extra fields inside
-`formalgen_certification`. Put experiment-specific fields in the payload
-so the receipt covers them.
+and rebuild both receipts. Because v1 seals are unkeyed SHA-256 commitments,
+offline auditing detects accidental edits rather than deliberate resealing;
+pass `--verify-lean` (or run `check --changed`, which re-verifies staged
+evidence against live Lean automatically) to confirm the backing mechanism
+passes the live Lean 4.35.0 kernel, and pin Compass studies in
+`formalgen/compass_pins.json`. Auditors reject decimal tokens that lose
+precision when read and written as JSON numbers, allow valid embedded root
+custody receipts (tape/holo/chat) inside the payload while verifying them
+structurally, and reject extra fields inside `formalgen_certification`. Put
+experiment-specific fields in the payload so the receipt covers them.
 
 A directory audit reports external upstream links separately. The full Lab
 check resolves them across studies. When a mechanism or its evidence changes,

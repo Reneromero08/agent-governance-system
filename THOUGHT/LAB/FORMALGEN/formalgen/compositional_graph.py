@@ -56,6 +56,7 @@ class DirectedConnection:
     witness: Optional[Dict[str, float]]
     exact_rational_verified: bool
     omitted_nonlinear_constraints: Tuple[str, ...] = ()
+    lp_solves: int = 0
 
     @property
     def is_compositional(self) -> bool:
@@ -161,8 +162,8 @@ class CompositionalGraph:
                 feasibility = check_joint_feasibility(donor_obj, recipient_obj, report.matched_bindings)
             else:
                 feasibility = FeasibilityResult(False, "not_evaluated_incomplete_typing", None, False, ())
-        except (KeyError, ValueError) as exc:
-            # Fail closed: an unreadable interface never becomes a compositional edge.
+        except ValueError as exc:
+            # Fail closed: an invalid interface never becomes a compositional edge.
             return DirectedConnection(
                 donor_mechanism=donor.mechanism_id,
                 donor_object=donor_obj.object_id,
@@ -192,6 +193,7 @@ class CompositionalGraph:
             witness=dict(feasibility.witness) if feasibility.witness is not None else None,
             exact_rational_verified=feasibility.exact_rational_verified,
             omitted_nonlinear_constraints=feasibility.omitted_nonlinear_constraints,
+            lp_solves=report.lp_solves + feasibility.lp_solves,
         )
 
     # -------------------------------------------------------------- benchmark
@@ -214,6 +216,7 @@ class CompositionalGraph:
             "typed_edge_count": typed_count,
             "compositional_edge_count": comp_count,
             "feasibility_checks": sum(c.all_required_filled for c in self.typed_edges),
+            "lp_solve_count": sum(c.lp_solves for c in self.connections),
             "boundary_edges_with_omissions": sum(
                 bool(c.omitted_nonlinear_constraints) for c in self._boundary_links.values()
             ),
@@ -278,7 +281,7 @@ class CompositionalGraph:
                     )
                     if proof.model_conflicts:
                         raise ValueError(" | ".join(proof.model_conflicts))
-                except (KeyError, ValueError, ArithmeticError) as exc:
+                except (ValueError, ArithmeticError) as exc:
                     rejected_count += 1
                     if len(rejected_samples) < _REJECTED_SAMPLE_LIMIT:
                         rejected_samples.append(
@@ -339,7 +342,7 @@ class CompositionalGraph:
                     proof = assemble_domain_chain_proof([self._by_id[k] for k in pair], aliases=self.aliases)
                     if proof.model_conflicts:
                         continue
-                except (KeyError, ValueError, ArithmeticError):
+                except (ValueError, ArithmeticError):
                     continue
                 members.update(pair)
         return {

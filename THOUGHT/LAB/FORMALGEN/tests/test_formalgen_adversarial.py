@@ -573,3 +573,211 @@ def test_lean_certifier_raw_string_bypasses_and_compiler_output_warnings():
     assert eval_res.passed is False
     assert eval_res.status == "failed"
     assert any("LEAN_KERNEL_OUTPUT" in err for err in eval_res.audit_errors)
+
+
+# --------------------------------------------------------------------------- #
+# 6. Pristine hardening: keywords/collisions, strict Python API, substitution
+#    cardinality, lp_solve_count, verify_lean audit, and nested dir exclusion.
+# --------------------------------------------------------------------------- #
+@LIVE_LEAN
+def test_lean_keyword_and_colliding_identifiers_compile_cleanly():
+    from formalgen.lean_certifier import generate_mechanism_lean
+
+    src = ObjectSpec(
+        "a-b",
+        (
+            _field("end", "end_val"),
+            _field("fun", "fun_val"),
+            _field("where", "where_val"),
+            _field("opaque", "opaque_val"),
+            _field("\u03bb", "lambda_val"),
+            _field("\u03bc", "mu_val"),
+        ),
+        witness=(("end", 0.0), ("fun", 0.0), ("where", 0.0), ("opaque", 0.0), ("\u03bb", 0.0), ("\u03bc", 0.0)),
+    )
+    dst = ObjectSpec(
+        "a_b",
+        (_field("theorem", "thm_val"),),
+        witness=(("theorem", 0.0),),
+    )
+    mech = MechanismRecord(
+        "kw_and_collide",
+        "Keyword and collision safety",
+        "TEST",
+        "synthetic:kw",
+        (src, dst),
+        (MorphismSpec("match", "a-b", "a_b", "out.theorem = 0", "derived", "p_kw"),),
+        "a-b",
+        "a_b",
+        predeclared_test_criteria=("compiles cleanly in Lean",),
+    )
+    lean_src, _ = generate_mechanism_lean(mech)
+    res = certify_lean_source(lean_src)
+    assert res.passed and res.status == "lean_kernel_verified", (res.audit_errors, res.compiler_output)
+
+
+@LIVE_LEAN
+def test_pipeline_require_equations_api_and_skeleton_vs_point_fields():
+    pipe = FormalGenPipeline()
+    prose = _model("prose_api", expr="empirical prose law")
+    rec_strict = pipe.register_mechanism(prose, require_equations=True)
+    assert not rec_strict.accepted
+    assert rec_strict.lean_certification["skeleton_status"] == "lean_kernel_verified"
+    assert rec_strict.lean_certification["point_status"] == "not_run"
+    assert rec_strict.lean_certification["equation_witness_verified"] is False
+
+    draft = replace(prose, mechanism_id="prose_draft_api", verification_tier="draft")
+    rec_draft = pipe.register_mechanism(draft, require_equations=True)
+    assert rec_draft.accepted
+
+    exact = _model("exact_api", expr="out.x = in.x")
+    rec_exact = pipe.register_mechanism(exact, require_equations=True)
+    assert rec_exact.accepted and rec_exact.lean_certification["equation_witness_verified"] is True
+
+    chain_fail = pipe.certify_chain(["prose_draft_api", "exact_api"], require_equations=True)
+    assert not chain_fail["certified"]
+    assert "opaque laws" in (chain_fail["reason"] or "")
+
+
+def test_substitution_multi_law_tampering_rejected():
+    from formalgen import mutate_substitution
+
+    o0, o1, o2 = _obj("o0", "v0"), _obj("o1", "v1"), _obj("o2", "v2")
+    parent = MechanismRecord(
+        "sub_parent",
+        "Two-step parent",
+        "TEST",
+        "synthetic:sub",
+        (o0, o1, o2),
+        (
+            MorphismSpec("m1", "o0", "o1", "out.x = in.x", "derived", "p1"),
+            MorphismSpec("m2", "o1", "o2", "out.x = in.x", "derived", "p2"),
+        ),
+        "o0",
+        "o2",
+        predeclared_test_criteria=("ok",),
+    )
+    good = mutate_substitution(
+        parent,
+        "sub_good",
+        "m1",
+        MorphismSpec("m1_new", "o0", "o1", "out.x = 0", "derived", "p1_new"),
+    )
+    assert fault_check_mutation(good, {"sub_parent": parent}) == []
+
+    # Altering BOTH laws while still claiming mutation_operator="substitution" must trigger M4.
+    both_changed = replace(
+        good,
+        morphisms=(
+            good.morphisms[0],
+            MorphismSpec("m2_also_new", "o1", "o2", "out.x = 1", "derived", "p2_new"),
+        ),
+    )
+    issues = fault_check_mutation(both_changed, {"sub_parent": parent})
+    assert any("M4:" in issue for issue in issues), issues
+
+
+def test_lp_solve_count_tracks_multi_binding_and_invalid_constraint_raises_value_error():
+    from formalgen import CompositionalGraph
+
+    donor = ObjectSpec(
+        "d",
+        (
+            _field("a", "sig", lo=0.0, hi=2.0),
+            _field("b", "sig", lo=0.0, hi=2.0),
+            _field("extra", "only_in_d", lo=0.0, hi=1.0),
+        ),
+        linear_constraints=(LinearConstraint((("a", 1.0),), "==", 0.0),),
+    )
+    recip = ObjectSpec(
+        "r",
+        (_field("x", "sig", lo=0.0, hi=2.0),),
+        linear_constraints=(LinearConstraint((("x", 1.0),), ">=", 1.0),),
+    )
+    m1 = _model("m_multi", src=_obj("s0", "other"), dst=donor)
+    m2 = _model("m_recv", src=recip, dst=_obj("t0", "other2"))
+    bench = CompositionalGraph([m1, m2]).benchmark_pruning()
+    assert bench["feasibility_checks"] == 1
+    assert bench["lp_solve_count"] > bench["feasibility_checks"]
+
+    bad_obj = ObjectSpec("bad", (_field("x", "x"),), linear_constraints=(LinearConstraint((("missing", 1.0),), "==", 0.0),))
+    with pytest.raises(ValueError, match="unknown field"):
+        check_joint_feasibility(bad_obj, _obj("ok", "x"), (("x", "x"),))
+
+
+@LIVE_LEAN
+def test_audit_verify_lean_catches_forged_prose_seal_and_tracks_external_upstream(tmp_path):
+    import cli as fg_cli
+    from formalgen import audit_theory_directory
+    from formalgen.lean_certifier import generate_mechanism_lean
+    from formalgen.pipeline import evidence_receipt, registration_receipt, source_review
+    from formalgen.schema import sha256_record
+
+    mech = _model("forged_prose", expr="unmeasured prose law")
+    mpath = tmp_path / "forged_prose.mechanism.json"
+    mpath.write_text(mechanism_to_json(mech), encoding="utf-8")
+
+    # Forge an unkeyed seal asserting lean_kernel_verified for a verified prose-only record
+    # with a dangling upstream hash.
+    review = source_review(mech)
+    _, lock = generate_mechanism_lean(mech)
+    lean = {"status": "lean_kernel_verified", "lock_sha256": lock}
+    upstream = "a" * 64
+    reg = registration_receipt(mech, review, lean, [], upstream)
+    clean = {"measured_value": 42}
+    ev_rcpt = evidence_receipt(mech, mpath, sha256_record(clean), reg["receipt_hash"], lean, [], None)
+    forged = {
+        **clean,
+        "formalgen_certification": {
+            "mechanism_id": mech.mechanism_id,
+            "mechanism_file": mpath.name,
+            "accepted": True,
+            "record_sha256": mech.sha256(),
+            "lean_status": "lean_kernel_verified",
+            "lean_lock_sha256": lock,
+            "mechanism_receipt_hash": reg["receipt_hash"],
+            "upstream_receipt_hash": upstream,
+            "numerical_results": [],
+        },
+        "receipt": ev_rcpt,
+    }
+    ev_path = tmp_path / "evidence_forged.json"
+    ev_path.write_text(json.dumps(forged), encoding="utf-8")
+
+    # Offline unkeyed check detects accidental edits, not a recomputed reseal;
+    # directory audit emits FG-REC-005 advisory for the unresolved upstream link.
+    assert audit_evidence_file(ev_path) == []
+    offline_dir = audit_theory_directory(tmp_path, [mech])
+    assert any("FG-REC-005" in adv for adv in offline_dir["advisories"])
+    assert offline_dir["evidence_custody"]["external_upstream"] == [str(ev_path)]
+
+    # Live Lean audit fails closed on the forged verified prose-only seal.
+    live_errs = audit_evidence_file(ev_path, verify_lean=True)
+    assert any("equation witness missing" in err for err in live_errs), live_errs
+    code, payload = fg_cli.run_audit(str(tmp_path), strict=True, verify_lean=True)
+    assert code == 1 and payload["verify_lean"] is True and not payload["passed"]
+
+
+@LIVE_LEAN
+def test_nested_directory_exclusion_prevents_double_audit(tmp_path):
+    from formalgen import audit_theory_directory
+
+    parent_mech = _model("parent_m", expr="out.x = in.x")
+    child_mech = _model("child_m", expr="out.x = in.x")
+    child_dir = tmp_path / "sub"
+    child_dir.mkdir()
+    pm = tmp_path / "parent_m.mechanism.json"
+    cm = child_dir / "child_m.mechanism.json"
+    pm.write_text(mechanism_to_json(parent_mech), encoding="utf-8")
+    cm.write_text(mechanism_to_json(child_mech), encoding="utf-8")
+    (tmp_path / "evidence_parent.json").write_text(
+        json.dumps(certify_mechanism_with_evidence(pm, {"ok": 1})), encoding="utf-8"
+    )
+    (child_dir / "evidence_child.json").write_text(
+        json.dumps(certify_mechanism_with_evidence(cm, {"ok": 2})), encoding="utf-8"
+    )
+    full_scan = audit_theory_directory(tmp_path, [parent_mech])
+    assert full_scan["evidence_custody"]["files_scanned"] == 2
+    dedup_scan = audit_theory_directory(tmp_path, [parent_mech], exclude_dirs=[child_dir])
+    assert dedup_scan["evidence_custody"]["files_scanned"] == 1
+    assert dedup_scan["evidence_custody"]["verified_seals"] == 1

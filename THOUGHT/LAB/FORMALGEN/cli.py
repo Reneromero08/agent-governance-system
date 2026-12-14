@@ -166,8 +166,14 @@ def is_science_path(rel_path: str) -> bool:
 
 
 def _index_snapshot(root: Path):
-    """Read the indexed blobs, including unchanged mechanisms and pinned Compass proofs."""
-    pathspecs = [":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"]
+    """Read the indexed Lab blobs, including unchanged mechanisms and pinned Compass proofs."""
+    if (root / "THOUGHT" / "LAB").is_dir():
+        pathspecs = [
+            ":(glob)THOUGHT/LAB/**/*.mechanism.json",
+            ":(glob)THOUGHT/LAB/**/evidence_*.json",
+        ]
+    else:
+        pathspecs = [":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"]
     compass_base = root / "THOUGHT" / "LAB" / "CAT_CAS" / "active" / "birth_of_a_compass"
     if compass_base.is_dir():
         pathspecs.append(":(glob)THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/**/*.lean")
@@ -243,7 +249,8 @@ def _registered_sha256(pipeline: FormalGenPipeline) -> Dict[str, str]:
     }
 
 
-_SCOPE_FIELDS = ("scope", "point_status", "point_sha256", "numerical_status",
+_SCOPE_FIELDS = ("scope", "skeleton_status", "point_status", "point_sha256",
+                 "equation_witness_verified", "numerical_status",
                  "evaluated_laws", "opaque_laws", "unresolved_conditions", "observations", "combined_assumptions")
 
 
@@ -713,12 +720,13 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
 
     evidence_rows: List[Dict[str, Any]] = []
-    for rel in sorted(affected | unresolved):
-        ev_errs = audit_evidence_file(root / rel, read=read)
-        if rel in unresolved:
-            ev_errs.append(f"FG-REC-005: {rel}: unresolved upstream receipt in Git index")
-        evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
-        failures.extend(ev_errs)
+    with use_index_reader(index_bytes_reader):
+        for rel in sorted(affected | unresolved):
+            ev_errs = audit_evidence_file(root / rel, read=read, verify_lean=(rel in affected))
+            if rel in unresolved:
+                ev_errs.append(f"FG-REC-005: {rel}: unresolved upstream receipt in Git index")
+            evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
+            failures.extend(ev_errs)
     payload["staged_evidence"] = evidence_rows
 
     if skip_corpus:
@@ -820,8 +828,11 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     if custody["external_upstream"]:
         failures.append(f"Unresolved upstream links in Lab evidence: {custody['external_upstream']}")
     dir_audits: List[Dict[str, Any]] = []
-    for dpath, dmechs in sorted(discovered_by_dir.items()):
-        audit = audit_theory_directory(dpath, dmechs)
+    all_dirs = sorted(discovered_by_dir.keys())
+    for dpath in all_dirs:
+        dmechs = discovered_by_dir[dpath]
+        child_dirs = [sub for sub in all_dirs if sub != dpath and sub.is_relative_to(dpath)]
+        audit = audit_theory_directory(dpath, dmechs, exclude_dirs=child_dirs)
         dir_audits.append(audit)
         failures.extend(f"{_relative(dpath)}: {issue}" for issue in audit["strict_failures"]
                         if issue.startswith("FG-REC-"))
@@ -1007,7 +1018,7 @@ def run_wires() -> Tuple[int, Dict[str, Any]]:
     return 0, payload
 
 
-def run_audit(directory: str, strict: bool) -> Tuple[int, Dict[str, Any]]:
+def run_audit(directory: str, strict: bool, *, verify_lean: bool = False) -> Tuple[int, Dict[str, Any]]:
     target = Path(directory)
     if not target.is_absolute():
         cand = Path.cwd() / target
@@ -1025,7 +1036,7 @@ def run_audit(directory: str, strict: bool) -> Tuple[int, Dict[str, Any]]:
         except ValueError as exc:
             load_errors.append(f"{_relative(mf)}: {exc}")
 
-    audit = audit_theory_directory(target, mechs)
+    audit = audit_theory_directory(target, mechs, verify_lean=verify_lean)
     if load_errors:
         audit["strict_failures"] = list(load_errors) + list(audit["strict_failures"])
         audit["strict_passed"] = False
@@ -1034,6 +1045,7 @@ def run_audit(directory: str, strict: bool) -> Tuple[int, Dict[str, Any]]:
     payload: Dict[str, Any] = {
         "command": "audit",
         "strict": bool(strict),
+        "verify_lean": bool(verify_lean),
         "passed": passed,
         "load_errors": load_errors,
         **audit,
@@ -1314,6 +1326,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     audit.add_argument("directory", help="theory directory containing *.mechanism.json files")
     audit.add_argument("--strict", action="store_true", help="fail closed on isolated islands or unchained receipts")
+    audit.add_argument("--verify-lean", action="store_true", help="re-verify each sealed mechanism with live Lean 4.35")
     audit.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
 
     return parser
@@ -1360,7 +1373,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 _print_wires(payload)
             return code
         if args.command == "audit":
-            code, payload = run_audit(args.directory, args.strict)
+            code, payload = run_audit(args.directory, args.strict, verify_lean=args.verify_lean)
             if args.json_output:
                 emit_json(payload)
             else:
