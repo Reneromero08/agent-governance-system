@@ -280,7 +280,38 @@ def compact(value, width):
     return clean if len(clean) <= width else clean[:width - 1] + "…"
 
 
-def headlines(messages, selected, grouped):
+def alerts(messages, name, lanes, follow):
+    """Route by envelope and ancestry only. Never scan the evidence for mentions."""
+    missing = set(follow) - messages.keys()
+    if missing:
+        raise ValueError("Unknown follow ID: " + ", ".join(sorted(missing)))
+    mention = re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.I) if name else None
+
+    def mine(msg):
+        sender = field_value(msg.body, "From").split(" (", 1)[0].strip()
+        return bool(name) and sender.casefold() == name.casefold()
+
+    for msg in messages.values():
+        if mine(msg):
+            continue
+        if mention and (mention.search(msg.recipient)
+                        or (msg.parent in messages and mine(messages[msg.parent]))
+                        or (msg.state in {"Request", "Blocked"} and not msg.lanes.isdisjoint(lanes))):
+            yield msg
+            continue
+        if not follow:
+            continue
+        parent = msg.parent
+        visited = set()
+        while parent in messages and parent not in visited:
+            if parent in follow:
+                yield msg
+                break
+            visited.add(parent)
+            parent = messages[parent].parent
+
+
+def headlines(messages, selected, grouped, lane_preview=False):
     """Report direct dispositions as observations. Never infer ownership or closure."""
     replies = {}
     for msg in messages.values():
@@ -291,6 +322,18 @@ def headlines(messages, selected, grouped):
         return 0 if msg.state in {"Request", "Blocked"} and msg.tag not in replies else 1
 
     groups = {}
+    newer = {}
+    if lane_preview:
+        # Board order is newest first. Keep the lane's own headline and expose
+        # only a count of subsequent discussion routed elsewhere.
+        matching = {msg.tag for msg in selected}
+        reached = set()
+        for msg in messages.values():
+            root = root_id(messages, msg.tag)
+            if msg.tag in matching:
+                reached.add(root)
+            elif root not in reached and msg.parent:
+                newer[root] = newer.get(root, 0) + 1
     for msg in sorted(selected, key=priority):
         # Keep separate calls for help visible even within the same thread.
         key = root_id(messages, msg.tag) if grouped and priority(msg) else msg.tag
@@ -308,6 +351,8 @@ def headlines(messages, selected, grouped):
                 state += f" ({replies[msg.tag]} reply)"
             state += " → " + compact(msg.recipient, 30)
         extra = f" +{len(group) - 1}" if len(group) > 1 else ""
+        if lane_preview and (count := newer.pop(root_id(messages, msg.tag), 0)):
+            extra += f" [{count} newer via --thread]"
         subject = msg.title.split(" | ", 1)[1][len(msg.tag):].lstrip(" ·-")
         label = " ".join(filter(None, (msg.tag, state))) + extra
         yield msg, compact(f"{label} · {subject}", 112)
@@ -344,8 +389,70 @@ def inbox(reader, rows, limit, seen):
             db.executemany("INSERT OR REPLACE INTO seen VALUES(?,?,?)", versions)
             return [f"Seen {len(page)}. {len(unread) - len(page)} remaining."]
         if not page:
-            return ["No updates."]
+            return []
         return [line for _, line in page] + [f"{len(unread)} unread · --seen {token}"]
+
+
+def wait_for_updates(seconds, check):
+    """One Linux inotify subscription. Arm before reading to avoid a missed delivery."""
+    import ctypes
+    import os
+    import select
+    import struct
+    import time
+
+    if not sys.platform.startswith("linux"):
+        raise ValueError("--wait needs Linux inotify")
+    libc = ctypes.CDLL(None, use_errno=True)
+    fd = libc.inotify_init1(os.O_CLOEXEC)
+    if fd < 0:
+        raise OSError(ctypes.get_errno(), "Cannot open inotify")
+    try:
+        close_write, moved_to = 0x0008, 0x0080
+        delete_self, move_self, ignored = 0x0400, 0x0800, 0x8000
+        onlydir, nofollow = 0x01000000, 0x02000000
+        mask = close_write | moved_to | delete_self | move_self | onlydir | nofollow
+        if libc.inotify_add_watch(fd, os.fsencode(CARDS), mask) < 0:
+            raise OSError(ctypes.get_errno(), "Cannot watch the handoff directory")
+        deadline = time.monotonic() + seconds
+        while True:
+            page = check()
+            if page:
+                return page
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
+                return []
+            events = os.read(fd, 65536)
+            offset = 0
+            while offset < len(events):
+                _, flags, _, length = struct.unpack_from("iIII", events, offset)
+                if flags & (delete_self | move_self | ignored):
+                    raise ValueError("Handoff directory changed. Restart the wait.")
+                offset += 16 + length
+    finally:
+        os.close(fd)
+
+
+def matches(msg, args):
+    return ((not args.post or msg.tag == args.post)
+            and (not args.lane or not msg.lanes.isdisjoint(args.lane))
+            and (not args.to or args.to.casefold() in msg.recipient.casefold())
+            and (not args.requests or msg.state == "Request"))
+
+
+def inbox_page(args, old):
+    text = read(strict=True)
+    errors = [*problems(text), *check_threads(text)]
+    if errors:
+        raise ValueError("\n".join(errors))
+    messages = {tag: Message(tag, title, lanes, body)
+                for tag, title, lanes, body in posts(text) if tag}
+    if args.alerts or args.follow:
+        selected = alerts(messages, args.alerts, args.lane or [], args.follow)
+    else:
+        selected = (msg for msg in messages.values() if matches(msg, args))
+    rows = headlines(messages, (msg for msg in selected if msg.body not in old), grouped=False)
+    return inbox(args.inbox, rows, args.limit, args.seen)
 
 
 def main():
@@ -358,6 +465,9 @@ def main():
     cli.add_argument("--to", help="Match text in the To field, ignoring case")
     cli.add_argument("--requests", action="store_true", help="Show requests, including answered ones")
     cli.add_argument("--inbox", metavar="READER", help="Only unseen cards for a local reader name")
+    cli.add_argument("--alerts", metavar="NAME", help="Inbox mentions, replies to NAME and lane requests/blockers")
+    cli.add_argument("--follow", action="append", default=[], metavar="ID", help="Inbox replies below this ID across lanes")
+    cli.add_argument("--wait", type=int, metavar="SECONDS", help="Wait once for matching unread handoffs (Linux)")
     cli.add_argument("--seen", metavar="CODE", help="Mark the displayed inbox page seen locally")
     detail = cli.add_mutually_exclusive_group()
     detail.add_argument("--one", action="store_true", help="Read just this ID, without replies")
@@ -368,6 +478,15 @@ def main():
     args = cli.parse_args()
     if args.limit < 1:
         cli.error("--limit must be positive")
+    if (args.alerts is not None or args.follow or args.wait is not None) and not args.inbox:
+        cli.error("--alerts, --follow and --wait require --inbox READER")
+    if args.alerts is not None and not args.alerts.strip():
+        cli.error("--alerts requires a sender name")
+    if (args.alerts or args.follow) and (args.to or args.requests or (args.lane and not args.alerts)):
+        cli.error("Use --alerts NAME with optional lanes, or --follow ID without lane filters")
+    if args.wait is not None and (args.seen or not 1 <= args.wait <= 3600
+                                  or not (args.alerts or args.follow or args.to or args.lane or args.requests)):
+        cli.error("--wait needs a scoped inbox, 1 to 3600 seconds, and no --seen")
     if args.seen is not None and (not args.inbox or not args.seen):
         cli.error("--seen requires --inbox READER and the page code")
     if args.inbox is not None and not re.fullmatch(r"[\w.-]{1,64}", args.inbox):
@@ -384,23 +503,21 @@ def main():
                 cli.error("\n".join(errors))
             print("Board routes OK (live and Git index)" if args.check else "Board routes OK (Git index)")
             return
-        text = read(strict=True) if args.inbox else read()
-        issues = list(problems(text))
-        if args.inbox:
-            issues.extend(check_threads(text))
-            if issues:
-                cli.error("\n".join(issues))
-        for warning in issues:
-            print("Board warning | " + warning, file=sys.stderr)
         old = previous(args.since) if args.since else set()
+        if args.inbox:
+            if args.wait:
+                page = wait_for_updates(args.wait, lambda: inbox_page(args, old))
+            else:
+                page = inbox_page(args, old) or ["No updates."]
+            for line in page:
+                print(line)
+            return
+        text = read()
+        for warning in problems(text):
+            print("Board warning | " + warning, file=sys.stderr)
         entries = [Message(*entry) for entry in posts(text)]
         messages = {msg.tag: msg for msg in entries if msg.tag}
-        selected = [msg for msg in entries
-                    if (not args.post or msg.tag == args.post)
-                    and (not args.lane or not msg.lanes.isdisjoint(args.lane))
-                    and (not args.to or args.to.casefold() in msg.recipient.casefold())
-                    and (not args.requests or msg.state == "Request")
-                    and msg.body not in old]
+        selected = [msg for msg in entries if matches(msg, args) and msg.body not in old]
         if args.post:
             if len(selected) != 1:
                 cli.error("Expected one matching post. Check the ID and filters.")
@@ -411,16 +528,14 @@ def main():
             if not args.one:
                 for reply in thread(text, tag):
                     print(f"\n{reply}")
-        elif args.inbox:
-            rows = headlines(messages, [m for m in selected if m.tag], grouped=False)
-            print("\n".join(inbox(args.inbox, rows, args.limit, args.seen)))
         elif not selected:
             print("No matching updates.")
         elif args.all or args.since:
             for msg in selected:
                 print(msg.title)
         else:
-            rows = list(headlines(messages, selected, grouped=not args.requests))
+            preview = bool(args.lane and not args.to and not args.requests)
+            rows = list(headlines(messages, selected, grouped=not args.requests, lane_preview=preview))
             for _, line in rows[:args.limit]:
                 print(line)
             if len(rows) > args.limit:

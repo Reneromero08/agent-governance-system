@@ -44,6 +44,54 @@ class Checkpoints(unittest.TestCase):
         self.assertEqual(self.run_board("--thread", "C-03"), self.run_board("A-01"))
         self.assertNotIn("Evidence for A-01", self.run_board("B-02"))
 
+    def test_lane_preview_points_to_newer_cross_lane_replies_without_leaking_text(self):
+        self.text = note("D-04", parent="C-03", lanes="Z") + self.text
+        preview = self.run_board("--lane", "A")
+        self.assertIn("C-03 Done +2 [1 newer via --thread]", preview)
+        self.assertNotIn("D-04", preview)
+        self.assertNotIn("newer", self.run_board("--lane", "A", "--lane", "Z"))
+        self.assertIn("D-04", self.run_board("--thread", "C-03"))
+        self.assertNotIn("D-04", self.run_board("--lane", "A", "--inbox", "Ada"))
+
+    def test_alerts_include_direct_replies_mentions_and_lane_help_only_once(self):
+        self.text = (note("M-06", lanes="Z", recipient="Ada and Atlas") +
+                     note("D-05", parent="A-01", lanes="Z") +
+                     note("ASK-04", "Request", lanes="A", recipient="Ada") +
+                     note("BLOCK-03", "Blocked", lanes="A") +
+                     note("X-02", lanes="A", recipient="Adaline").replace("Evidence", "Ada") +
+                     note("A-01", recipient="Ada").replace("From** Reader", "From** Ada"))
+        args = ("--inbox", "test", "--alerts", "Ada", "--lane", "A")
+        page = self.run_board(*args)
+        self.assertEqual([line.split()[0] for line in page.splitlines()[:-1]],
+                         ["ASK-04", "BLOCK-03", "M-06", "D-05"])
+        self.run_board(*args, "--seen", page.split()[-1])
+        self.assertEqual(self.run_board(*args), "No updates.\n")
+        self.assertIn("2 unread", self.run_board("--inbox", "test"))
+
+    def test_follow_descendants_and_exclude_original_and_siblings(self):
+        self.text = note("OTHER-04", parent="A-01") + self.text
+        args = ("--inbox", "Ada", "--follow", "B-02")
+        page = self.run_board(*args)
+        self.assertIn("1 unread", page)
+        self.assertIn("C-03", page)
+        self.assertIn("3 unread", self.run_board(*args, "--follow", "A-01"))
+        with self.assertRaises(SystemExit):
+            self.run_board(*args, "--follow", "UNKNOWN-12")
+
+    def test_wait_is_bounded_scoped_read_only_and_quiet_on_timeout(self):
+        args = ("--inbox", "Ada", "--alerts", "Ada")
+        with patch.object(board, "wait_for_updates", side_effect=lambda _, check: check()):
+            self.assertEqual(self.run_board(*args, "--wait", "1"), "")
+            self.text = note("NEW-04", recipient="Ada") + self.text
+            page = self.run_board(*args, "--wait", "1")
+            self.assertEqual(page, self.run_board(*args))
+            self.assertIn("NEW-04", page)
+        for flags in [("--wait", "1"), ("--inbox", "Ada", "--wait", "1"),
+                      (*args, "--wait", "0"), (*args, "--wait", "3601"),
+                      (*args, "--wait", "1", "--seen", page.split()[-1])]:
+            with self.assertRaises(SystemExit):
+                self.run_board(*flags)
+
     def test_historical_batch_respects_byte_lengths_and_excludes_readme(self):
         tree = (b"100644 blob a\tcards/A-01.md\0" b"100644 blob b\tcards/README.md\0"
                 b"100644 blob c\tcards/C-03.md\0")

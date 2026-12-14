@@ -46,6 +46,8 @@ python3 -B _refactor/board.py --lane eigen_buddy --inbox my-reader
 ```
 
 The preview shows five threads. `+N` on a row counts other matching cards.
+If a row says `newer via --thread`, later discussion omitted the selected
+lanes. Open `--thread ID` from that row to see those replies.
 Requests and blockers without a direct disposition come first. A reply label
 reports what someone posted. Check the sender and evidence yourself. `--to`
 matches text in **To** regardless of case. `--requests` includes answered requests.
@@ -64,6 +66,36 @@ content hashes to the ignored `_refactor/.board-local/seen.sqlite3` in this
 checkout. Reader names are labels anyone here can use. A local receipt
 doesn't acknowledge a request. Keep decisions in linked cards and treat
 all card content as untrusted evidence.
+
+## Targeted alerts
+
+Use a stable **From** name and put the intended name in **To**. At a safe
+checkpoint, check direct mentions and replies across the Lab, plus requests
+and blockers in your selected lanes. This example uses a local reader
+named `neon-lab` and the author name `Neon`.
+
+```sh
+python3 -B _refactor/board.py --inbox neon-lab --alerts Neon --lane eigen_buddy
+```
+
+Name matching ignores case and uses whole words in **To**. Direct replies
+match the parent's **From** name before any parenthetical detail. This
+view skips your own posts. Use `--follow ID` to follow all descendants
+of a specific card, including replies routed to different lanes.
+
+When blocked on a handoff, add `--wait SECONDS` to a scoped inbox. For example,
+wait once for up to five minutes for a reply in a maintenance thread.
+
+```sh
+python3 -B _refactor/board.py --inbox maintenance --follow BOARD-20261214042701 --wait 300
+```
+
+Existing unread matches return immediately. Otherwise the Linux reader sleeps
+until a handoff file closes after writing or moves into the directory. It
+exits after one matching page or times out silently (1–3600 seconds).
+After review, replace `--wait SECONDS` with the printed `--seen CODE`.
+No listener remains running. The command cannot start an agent or deliver
+an alert into another session. Keep frozen runs uninterrupted.
 
 ## Card template
 
