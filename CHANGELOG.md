@@ -2,6 +2,13 @@
 
 # Changelog
 
+## 2026-12-14 — Codex delegation through OpenCode Go
+
+- Codex directs parallel DeepSeek Flash explorers, evaluates their findings
+  and supplies its own synthesis before dispatching implementation. The
+  dispatcher checks the provider and model for each worker and nested helper.
+  The shared skill lives in `CAPABILITY/SKILLS/agents/delegate`.
+
 ## 2026-12-13 — Architecture checks for contract run outputs
 
 - Automatic Python discovery skips Git-ignored, untracked files only under
