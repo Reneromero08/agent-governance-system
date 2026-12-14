@@ -171,7 +171,8 @@ def relative(path):
 def counts(rows):
     areas = Counter("Compass" if folder.is_relative_to(COMPASS) else folder.relative_to(LAB).parts[0]
                     for folder, *_ in rows)
-    return ", ".join(f"{n} {area}" for area, n in areas.most_common(3))
+    return ", ".join(f"{n} {area} investigation{'s' if n != 1 else ''}"
+                     for area, n in areas.most_common(3))
 
 
 def target_line(row):
@@ -263,7 +264,7 @@ def overview(db, valid):
         for number, in top:
             rows = targets(db, f"Q{number}", valid)
             if rows:
-                yield f"Q{number} · {counts(rows)} investigations with declared targets"
+                yield f"Q{number} · {counts(rows)} with declared targets"
 
 
 def lead_line(lead):

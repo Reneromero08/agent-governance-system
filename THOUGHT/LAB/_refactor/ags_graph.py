@@ -95,7 +95,7 @@ def question_hits(db, number, *, related=True):
             return
         rows = research.targets(db, f"Q{number}", valid)
         if rows:
-            yield (f"{research.counts(rows)} investigations · {research.target_line(rows[0])}"
+            yield (f"{research.counts(rows)} · {research.target_line(rows[0])}"
                    f" · ags-graph research Q{number}")
         memory = research.read_registry(research.MEMORY)
         if any(number in item["questions"] for item in memory["findings"]):
@@ -404,7 +404,7 @@ def research_hits(args, db, overlay):
             if status:
                 summary = research.relative(status)
                 if rows:
-                    summary += f" · {research.counts(rows)} investigations · {research.target_line(rows[0])}"
+                    summary += f" · {research.counts(rows)} · {research.target_line(rows[0])}"
                 results.append(summary)
         if known:
             results.append(known.pop(0))
@@ -459,7 +459,8 @@ def query(args, db, stack):
                                 line=line, target=topic) for p, name, line, topic in rows]
                 yield json.dumps(dict(scope=research.relative(scope), investigations=entries), ensure_ascii=False)
             else:
-                yield f"{research.relative(scope)} | {len(rows)} investigations · tracked declarations only"
+                label = "investigation" if len(rows) == 1 else "investigations"
+                yield f"{research.relative(scope)} | {len(rows)} {label} · tracked declarations only"
                 for _, name, line, topic in rows[:args.limit]:
                     yield f"{Path(name).relative_to(scope)}:{line} · {topic}"
             return
