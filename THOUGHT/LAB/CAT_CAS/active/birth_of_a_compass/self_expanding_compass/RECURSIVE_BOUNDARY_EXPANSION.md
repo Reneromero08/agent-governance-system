@@ -732,6 +732,24 @@ summary, the raw readings and every admissible future observation.
 Distinguish a discarded relation, a missing measurement, an
 inaccessible sign and uncertainty irrelevant to the decision.
 
+## Where did the decision go?
+
+The [decision diagnostic](distinguishing_the_wall/REPORT.md) tests
+three observation maps in order. It asks what the retained summary
+can determine, what the raw readings can determine and what the full
+catalogue could determine. It returned independently checked
+certificates on 80 exact cases. Sixteen could recover the lost
+relation from memory at zero cost. Thirty-two needed one to four
+measurements. Sixteen admitted opposite answers even with all legal
+observations. Another sixteen were already answerable.
+
+This uses known linear channels. The next missing capability is to
+make the diagnosis when the reader has to learn those channels.
+Keep opposing calibrated models until a paid experiment separates
+them or the reader demonstrates that the decision is invariant.
+Demand abstention when two indistinguishable models require
+different repairs.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
