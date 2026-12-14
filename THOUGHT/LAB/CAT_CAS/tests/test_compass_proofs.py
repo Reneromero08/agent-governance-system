@@ -7,6 +7,23 @@ import pytest
 from CAT_CAS.tools import audit_compass_proofs as audit
 
 
+def test_standalone_source_delegates_to_shared_policy(monkeypatch, capsys):
+    src = "radical_readout/Radical.lean"
+    def check(path, names):
+        assert path == audit.ROOT / src
+        assert names == ["A.x", "A.y"]
+        return {"status": "checked"}
+    monkeypatch.setattr(audit, "proof", check)
+    audit.main(["--source", src, "--theorem", "A.x", "--theorem", "A.y"])
+    assert json.loads(capsys.readouterr().out) == {"status": "checked"}
+    for args in (["--theorem", "A.x"], ["--source", src],
+                 ["--source", src, "--theorem", "A.x", "--theorem", "A.x"],
+                 ["--source", src, "--theorem", "A.x", "radical_readout"],
+                 ["--source", "../other.lean", "--theorem", "A.x"]):
+        with pytest.raises(SystemExit):
+            audit.main(args)
+
+
 @pytest.mark.parametrize("name,count", [
     ("radical_readout", 6), ("selective_resolution", 25), ("intervention_calibration", 14),
     ("shared_world", 12), ("new_measurements", 13),

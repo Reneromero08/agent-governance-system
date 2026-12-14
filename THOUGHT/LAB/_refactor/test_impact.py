@@ -148,6 +148,43 @@ def shadow(env):
             line = main.splitlines().index(load) + 1
             self.assertEqual(list(impact.file_loads(tree, source, modules)), [(None, line)])
 
+    def test_loader_wrapper_keeps_unknown_calls_and_rejects_shadowed_paths(self):
+        code = """from pathlib import Path as _P
+HERE = _P(__file__).parent
+def load(name, path):
+    target = HERE / path
+    spec_from_file_location(name, target)
+load("one", path="one.py")
+"""
+        def scan(text):
+            return list(impact.file_loads(ast.parse(text), Path("new/main.py")))
+
+        fixed = [(Path("new/one.py"), 6)]
+        self.assertEqual(scan(code), fixed)
+        for tail in ["load('two', dynamic())", "load('two', '../../two.py')", "other = load"]:
+            self.assertEqual(scan(code + tail), fixed + [(None, 5)])
+        self.assertEqual(scan(code + "load = other"), [(None, 5)])
+        self.assertEqual(scan(code.replace("    target =", "    path = dynamic()\n    target =")), [(None, 6)])
+        self.assertEqual(scan("experiment.run_path(a,b,c,d)"), [])
+
+    def test_loader_script_tables_keep_partial_gaps(self):
+        code = """HERE = Path(__file__).parent
+def check():
+    for name, flag in [('one', True), (dynamic(), False)]:
+        run_path(HERE / (name + '.py'))
+"""
+        def scan(text):
+            return list(impact.file_loads(ast.parse(text), Path("new/main.py")))
+
+        self.assertEqual(scan(code), [(Path("new/one.py"), 4), (None, 4)])
+        self.assertEqual(scan(code + "        name = other"), [(None, 4)])
+        table = """HERE = Path(__file__).parent
+@pytest.mark.parametrize('name', ['one', 'two'])
+def check(name):
+    run_path(HERE / (name + '.py'))
+"""
+        self.assertEqual(scan(table), [(Path("new/one.py"), 4), (Path("new/two.py"), 4)])
+
     def test_live_imports_follow_two_hops_and_ignore_text_matches(self):
         sources = {
             "core.py": b"import test_driver",

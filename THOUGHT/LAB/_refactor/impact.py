@@ -73,7 +73,7 @@ def path_value(expr, names, depth=0):
         if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:
             path = value(expr.args[0])
             return path.parent if path and name == "os.path.dirname" else path
-        if name in ("Path", "pathlib.Path", "str", "os.path.join") and expr.args:
+        if (name in ("Path", "pathlib.Path", "str", "os.path.join") or names.get("pathlib:" + name)) and expr.args:
             parts = [value(arg) for arg in expr.args]
             if all(parts):
                 return Path(*parts)
@@ -92,8 +92,7 @@ def path_value(expr, names, depth=0):
     return None
 
 
-def _local_paths(function, globals_, line):
-    """Only resolve unconditional, single-assignment paths preceding the loader."""
+def _local_bindings(function):
     bindings = Counter()
     for node in ast.walk(function):
         if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -102,7 +101,19 @@ def _local_paths(function, globals_, line):
             bindings[node.arg] += 1
         elif isinstance(node, ast.alias):
             bindings[node.asname or node.name.split(".")[0]] += 1
-    names = {k: v for k, v in globals_.items() if k.removesuffix("()") not in bindings}
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node is not function:
+            bindings[node.name] += 1
+    return bindings
+
+
+def _local_paths(function, globals_, line, supplied=None):
+    """Only resolve unconditional, single-assignment paths preceding the loader."""
+    bindings = _local_bindings(function)
+    names = {k: v for k, v in globals_.items()
+             if k.removeprefix("pathlib:").removesuffix("()") not in bindings}
+    for key, value in (supplied or {}).items():
+        if bindings[key] == 1:
+            names[key] = value
     for stmt in function.body:
         if stmt.lineno >= line:
             break
@@ -170,6 +181,10 @@ def _module_paths(tree, source, modules=None, before=None):
     for stmt in tree.body:
         if before is not None and stmt.lineno >= before:
             break
+        if isinstance(stmt, ast.ImportFrom) and stmt.module == "pathlib" and not stmt.level:
+            for alias in stmt.names:
+                if alias.name == "Path" and alias.asname and bound[alias.asname] == 1:
+                    names["pathlib:" + alias.asname] = True
         if modules and isinstance(stmt, (ast.ImportFrom, ast.Import)):
             for alias in stmt.names:
                 key = alias.asname or alias.name.split(".")[0]
@@ -182,6 +197,83 @@ def _module_paths(tree, source, modules=None, before=None):
     return names
 
 
+def _wrapper_paths(tree, source, modules, functions, wrapper, node, arg, visible):
+    """Follow one direct call into a module-level loader. Never invoke the wrapper."""
+    if wrapper.decorator_list or not wrapper.args.args or wrapper.args.vararg or wrapper.args.kwarg:
+        return
+    params = [a.arg for a in (*wrapper.args.posonlyargs, *wrapper.args.args)]
+    calls = []
+    uses = set()
+    for item in ast.walk(tree):
+        if ((isinstance(item, ast.Name) and item.id == wrapper.name and not isinstance(item.ctx, ast.Load))
+                or (isinstance(item, ast.arg) and item.arg == wrapper.name)
+                or (isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                    and item is not wrapper and item.name == wrapper.name)
+                or (isinstance(item, ast.alias) and (item.asname or item.name.split(".")[0]) in (wrapper.name, "*"))):
+            return
+        if isinstance(item, ast.Name) and item.id == wrapper.name:
+            uses.add(item)
+        if (isinstance(item, ast.Call) and isinstance(item.func, ast.Name)
+                and item.func.id == wrapper.name and item.lineno > wrapper.end_lineno):
+            calls.append(item)
+    if uses.difference(call.func for call in calls):
+        yield None, node.lineno
+    for call in calls:
+        if any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
+            yield None, node.lineno
+            continue
+        caller = next((f for f in functions if f.lineno < call.lineno <= f.end_lineno), None)
+        context = _module_paths(tree, source, modules, before=call.lineno)
+        if caller:
+            context = _local_paths(caller, context, call.lineno)
+        values = {key: path_value(expr, context) for key, expr in zip(params, call.args)}
+        values.update((k.arg, path_value(k.value, context)) for k in call.keywords if k.arg in params)
+        yield path_value(arg, _local_paths(wrapper, visible, node.lineno, values)), call.lineno
+
+
+def _literal_scripts(scope, node, arg, names):
+    """Recognize finite lists of Python stems in loops and pytest parameter tables."""
+    expr = arg.args[0] if (isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name)
+                           and arg.func.id == "str" and len(arg.args) == 1) else arg
+    if not (isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Div)
+            and isinstance(expr.right, ast.BinOp) and isinstance(expr.right.op, ast.Add)
+            and isinstance(expr.right.left, ast.Name) and isinstance(expr.right.right, ast.Constant)
+            and expr.right.right.value == ".py"):
+        return
+    base = path_value(expr.left, names)
+    key = expr.right.left.id
+    if not base or _local_bindings(scope)[key] != 1:
+        return
+    tables = []
+    for loop in scope.body:
+        if not isinstance(loop, ast.For) or not loop.lineno < node.lineno <= loop.end_lineno:
+            continue
+        targets = loop.target.elts if isinstance(loop.target, (ast.Tuple, ast.List)) else [loop.target]
+        for i, target in enumerate(targets):
+            if isinstance(target, ast.Name) and target.id == key:
+                tables.append((loop.iter, i if loop.target != target else None))
+    for deco in scope.decorator_list:
+        if (isinstance(deco, ast.Call) and ast.unparse(deco.func) == "pytest.mark.parametrize"
+                and len(deco.args) == 2 and isinstance(deco.args[0], ast.Constant)
+                and deco.args[0].value == key and not deco.keywords):
+            tables.append((deco.args[1], None))
+    if len(tables) != 1:
+        return
+    table, column = tables[0]
+    if not isinstance(table, (ast.List, ast.Tuple)):
+        return
+    for row in table.elts:
+        if column is not None:
+            if not isinstance(row, (ast.List, ast.Tuple)) or column >= len(row.elts):
+                yield None, node.lineno
+                continue
+            row = row.elts[column]
+        if isinstance(row, ast.Constant) and isinstance(row.value, str) and row.value.isidentifier():
+            yield base / (row.value + ".py"), node.lineno
+        else:
+            yield None, node.lineno
+
+
 def file_loads(tree, source, modules=None, *, data=None):
     """Yield possible repo-relative targets. Unknown expressions stay unresolved."""
     functions = [s for s in tree.body if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))]
@@ -191,6 +283,8 @@ def file_loads(tree, source, modules=None, *, data=None):
         name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
         if name not in ("spec_from_file_location", "SourceFileLoader", "run_path"):
             continue
+        if name == "run_path" and len(node.args) > 3:
+            continue  # runpy.run_path accepts at most three positional arguments.
         if isinstance(node.func, ast.Name) and any(f.name == name for f in functions):
             # Local experiment functions such as run_path(exact, student, ...) are not runpy.
             continue
@@ -202,15 +296,25 @@ def file_loads(tree, source, modules=None, *, data=None):
         for function in functions:
             if function.lineno < node.lineno and (candidate := _guarded_path(function, visible)):
                 visible[function.name + "()"] = candidate
-        p = path_value(arg, _local_paths(scope, visible, node.lineno) if scope else visible)
-        if p and not p.is_absolute():
-            p = Path(os.path.normpath(p))
-            if ".." not in p.parts and p.suffix == ".py":
-                yield p, node.lineno
-                continue
-        if source == HOLO_SHIM and name == "spec_from_file_location":
+        local = _local_paths(scope, visible, node.lineno) if scope else visible
+        p = path_value(arg, local)
+        choices = [(p, node.lineno)]
+        if p is None and source == HOLO_SHIM and name == "spec_from_file_location":
             yield reviewed_receipt(data), node.lineno
-        else:
+            continue
+        if p is None and scope and arg:
+            choices = (list(_literal_scripts(scope, node, arg, local))
+                       or list(_wrapper_paths(tree, source, modules, functions, scope, node, arg, visible))
+                       or choices)
+        unresolved = False
+        for candidate, line in choices:
+            if candidate and not candidate.is_absolute():
+                target = Path(os.path.normpath(candidate))
+                if ".." not in target.parts and target.suffix == ".py":
+                    yield target, line
+                    continue
+            unresolved = True
+        if unresolved:
             yield None, node.lineno
 
 

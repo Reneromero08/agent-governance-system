@@ -263,8 +263,12 @@ Inspect with `journalctl --user -u ags-graph-vault.service -n 5`.
 ## Reading an answer
 
 - `impact.py` checks current Lab Python imports and a subset of dynamic file loads.
-  The loader scan handles single assignments in top-level functions and
-  literal `Path.with_name` siblings. It skips calls to locally defined
+  The loader scan handles single assignments in top-level functions,
+  aliased `pathlib.Path`, literal `Path.with_name` siblings and one direct
+  call into a local loader. For a wrapper, follow the edge to its call site.
+  Literal loops and pytest parameter lists can supply script names.
+  Mixed known and computed inputs retain a gap on the loader line.
+  It skips calls to locally defined
   `run_path` functions. The benchmark follows the correction tape writer and
   the V2 loader to [holo_receipt.py](../EIGEN_HOLO/holo/weights/lib/holo_receipt.py).
   For this exact reviewed loader, the default Lab search can infer
@@ -331,6 +335,12 @@ SHA-256 for every entry, including empty logs. A different copy cannot
 replace a missing inventory entry. Inspect `receipt_fields` for the source
 pointers and `edges` for the verified links.
 
+For repeated hashes, Family10h source packages map `source/` into the
+named screen's `generated_source/`. Small Wall phase6b6 inventories and
+negative-test streams use their recorded packet and case directories.
+A null `primary_ptr` marks these path hints. The file must match both size
+and SHA-256. A missing or changed copy leaves the ambiguity visible.
+
 ## Scope
 
 The file graph covers tracked and non-ignored untracked files. Use
@@ -342,4 +352,6 @@ entering it and keeps hashes for large and binary files. Text extraction is
 limited to selected source, report and configuration formats up to 4 MiB.
 The SQLite `gaps` table records parse failures and unresolved file loaders.
 The optional code index contributes cross-file links only when both endpoint
-hashes match. Its symbols and the file graph overlap. Do not add their counts.
+hashes match. The graph filters native-to-Python import collisions such as
+the header suffix `h` matching a Python function. Explicit file references
+remain separate. Symbols and the file graph overlap. Do not add their counts.

@@ -1,7 +1,7 @@
-"""FRAME: calibration. Replay standalone and composed Compass Lean receipts.
+"""FRAME: calibration. Check a new Compass proof or replay pinned Lean receipts.
 
-Only the pinned receipt declares which theorems must be present. Keep the
-historical numerical checks separate, including Radical's table comparison.
+For a new source, supply the predeclared theorem names. Historical replays
+always take their expectations from pinned receipts.
 """
 import argparse
 from hashlib import sha256
@@ -114,10 +114,28 @@ def check(name):
     return len(prior) - len(base["dependencies"])
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="*", metavar="CASE", help=", ".join(CASES))
-    for case in parser.parse_args().cases or CASES:
+    parser.add_argument("--source", type=Path, help="Standalone .lean file relative to the Compass directory")
+    parser.add_argument("--theorem", action="append", help="Expected fully qualified name, once per theorem")
+    args = parser.parse_args(argv)
+    if args.source is not None:
+        if args.cases or not args.theorem or len(set(args.theorem)) != len(args.theorem):
+            parser.error("Supply distinct --theorem names with --source and omit historical cases")
+        path = ROOT / args.source
+        if (args.source.is_absolute() or ".." in args.source.parts or path.suffix != ".lean"
+                or path.resolve() != path or not path.is_file()):
+            parser.error("Expected a regular Compass-relative .lean source")
+        print(json.dumps(proof(path, args.theorem), sort_keys=True))
+        return
+    if args.theorem:
+        parser.error("--theorem requires --source")
+    for case in args.cases or CASES:
         if case not in CASES:
             parser.error(f"unknown case: {case}")
         print(f"{case} OK  {check(case)} local theorems", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -47,6 +47,42 @@ class EvidenceTests(unittest.TestCase):
         return {(Path(a), Path(b)) for a, b in self.db.execute(
             "SELECT src,dst FROM edges WHERE kind=?", (kind,))}
 
+    def test_screen_and_controller_resolve_only_matching_package_members(self):
+        screen = links.PMU / "screens/family10h_relation_demo_v1"
+        target = screen / "generated_source/nested/a.c"
+        receipt = screen / "SOURCE_PACKAGE_RECEIPT.json"
+        run = screen.name + "_0"
+        controller = links.PMU / "runs" / run / "attempt_1/DISCOVERY_CONTROLLER_RESULT.json"
+        self.data[target] = self.data[self.home / "a.c"] = self.data[self.home / "b.c"] = b"x" * 128
+        item = dict(sha256=digest(self.data[target]), size_bytes=128)
+        pkg = dict(run_id=run, schema="FAMILY10H_RELATION_DEMO_SOURCE_PACKAGE_V1",
+                   files={"source/nested/a.c": item})
+        self.data[receipt] = json.dumps(pkg).encode()
+        self.data[controller] = json.dumps(dict(run_id=run, package=pkg)).encode()
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(receipt, target), (controller, target)})
+        item["size_bytes"] = 1
+        self.data[receipt] = json.dumps(pkg).encode()
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(controller, target)})
+        self.data[target] = b"y" * 128
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+        self.assertFalse(list(links.packet_members(controller, dict(run_id="wrong", package=pkg))))
+        pkg["files"] = {"source/../escape.c": item}
+        self.assertFalse(list(links.packet_members(receipt, pkg)))
+
+    def test_negative_streams_require_matching_root_and_case(self):
+        base = links.WALL / "a/target/final_01234567_root/results/negative_tests"
+        src = base / "case/result.json"
+        row = dict(stderr_path="/root/catcas_phase6b6_portable_01234567/results/negative_tests/case/stderr.txt",
+                   stderr_bytes=0)
+        self.assertEqual(list(links.packet_members(src, row)),
+                         [("/stderr_sha256", src.with_name("stderr.txt"), 0)])
+        for part in ("01234567", "case/", "results/", "stderr.txt"):
+            bad = dict(row, stderr_path=row["stderr_path"].replace(part, "wrong/"))
+            self.assertFalse(list(links.packet_members(src, bad)))
+
     def test_reviewed_citations_track_unique_literals_and_registry_deltas(self):
         book = live.graph.XERJ_LINKS
         src = links.LAB / "area/notes.md"

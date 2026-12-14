@@ -118,10 +118,7 @@ def inventory_fields(obj, layout):
         if not isinstance(row, dict):
             raise ValueError("inventory entry")
         name, size, digest = row.get(key), row.get(length), row.get("sha256")
-        if (not isinstance(name, str) or not name or name.startswith(("/", "~")) or ":" in name
-                or "\\" in name or "\x00" in name or set(name.split("/")) & {"", ".", ".."}
-                or name == "EVIDENCE_INVENTORY.json" or name in seen
-                or type(size) is not int or not 0 <= size < 2**63
+        if (not evidence_links.member(name, size) or name == "EVIDENCE_INVENTORY.json" or name in seen
                 or not isinstance(digest, str) or not SHA256.fullmatch(digest)):
             raise ValueError(f"inventory entry {index}")
         seen.add(name)
@@ -320,7 +317,9 @@ class Graph:
         try:
             receipt = src.is_relative_to(CAT) and src.name in {
                 "RELATION_SPATIAL_SOURCE_HASHES.json", "FINAL_BINDINGS.json", "EVIDENCE_INVENTORY.json"}
-            obj = json.loads(text, object_pairs_hook=evidence_links.unique if receipt else None)
+            packet = src.name in evidence_links.PACKETS and (
+                src.is_relative_to(evidence_links.PMU) or src.is_relative_to(evidence_links.WALL))
+            obj = json.loads(text, object_pairs_hook=evidence_links.unique if receipt or packet else None)
             if src.parent == REPLAY_DIR:
                 # A later audit must never count as original evidence.
                 if (not isinstance(obj, dict) or obj.get("schema") != "lab.replay.v1"
@@ -347,6 +346,11 @@ class Graph:
                         self.db.executemany("INSERT INTO receipt_fields VALUES(?,?,?,?,?)",
                                             ((str(src), ptr, str(src.parent / name), size, fields[0])
                                              for ptr in fields))
+                if packet:
+                    # NULL primary_ptr distinguishes archive-layout hints from required local inputs.
+                    self.db.executemany("INSERT INTO receipt_fields VALUES(?,?,?,?,NULL)",
+                                        ((str(src), ptr, str(dst), size)
+                                         for ptr, dst, size in evidence_links.packet_members(src, obj)))
                 for sha, pointer in recorded_hashes(obj):
                     self.pins.setdefault((src, sha), []).append(pointer)
         except (ValueError, RecursionError):
@@ -398,9 +402,12 @@ class Graph:
                 self.add(src, dst, "replay_pin", "sha256", detail=group)
             else:
                 self.gap(src, 0, "replay pin drift", dst)
-        bound = {}
+        bound, hints = {}, {}
         for src, ptr, dst, size, primary in self.db.execute("SELECT * FROM receipt_fields"):
-            bound.setdefault(Path(src), {})[ptr] = (Path(dst), size, primary)
+            if primary is None:
+                hints[Path(src), ptr] = (Path(dst), size)
+            else:
+                bound.setdefault(Path(src), {})[ptr] = (Path(dst), size, primary)
         by_hash, sizes = {}, {}
         for path, sha, size in self.db.execute("SELECT path,sha,bytes FROM files"):
             target = Path(path)
@@ -447,7 +454,13 @@ class Graph:
             resolved = {}
             unknown = None
             for pointer in pointers:
-                target = named_input(src, pointer)
+                hint = hints.get((src, pointer))
+                if hint:
+                    target, size = hint
+                    if sizes.get(target) != size:
+                        target = None
+                else:
+                    target = named_input(src, pointer)
                 if target in matches and target != src:
                     resolved.setdefault(target, pointer)
                 elif unknown is None:
@@ -683,10 +696,11 @@ class Graph:
                     external[a] = self._external_bases(Path(a), hashes[a], local_names)
                 if (line, child, parent) in external[a]:
                     continue
-            # A Rust use (e.g. std::io) cannot import a Python function
-            # named std. Preserve separate references and explicit loaders.
+            # Header suffixes and standard library names (h, vector, std)
+            # can collide with Python symbols. Keep references and loaders.
             if kind == "IMPORTS":
-                if a.endswith(".rs") and b.lower().endswith((".py", ".pyi")):
+                if (a.lower().endswith((".rs", ".c", ".h", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".inc"))
+                        and b.lower().endswith((".py", ".pyi"))):
                     continue
                 if a.endswith((".py", ".pyi")) and b.lower().endswith((".ini", ".json", ".c", ".rs")):
                     continue

@@ -143,7 +143,23 @@ source maps with `sources(hashes)`, and call `verify()` again after scoring.
 The hash checks read historical files without importing their generators.
 Keep each new implementation's own source hashes in its own records.
 
-## Verifying a new two-mechanism Compass experiment
+## Verifying new Compass proofs
+
+For one standalone Lean file, use the shared [proof checker](compass_verification.py)
+instead of copying a historical verifier. From the Lab, pass the source relative
+to `CAT_CAS/active/birth_of_a_compass` and the exact predeclared theorem set.
+
+```sh
+python3 -B -m CAT_CAS.tools.audit_compass_proofs --source radical_readout/Radical.lean \
+  --theorem Radical.rows_valid --theorem Radical.four_counts --theorem Radical.five_counts \
+  --theorem Radical.twins --theorem Radical.repair_count --theorem Radical.obstruction
+```
+
+This prints the live kernel result, version, hashes and checked axiom reports
+without writing a receipt. In Python call `CAT_CAS._lib.compass_verification.proof(path, names)`.
+For historical replay use the case name alone so the pinned receipt controls the check.
+
+### Two-mechanism experiments
 
 Use [compass_pairs](compass_pairs.py) for new Compass verification. It applies
 the pinned Lean version, theorem dependency checks and exact rational bridge

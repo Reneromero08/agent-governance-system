@@ -12,6 +12,11 @@ COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
 REGISTRY = LAB / "_refactor/research_transfers.json"
 MAX_BYTES = 16 * 1024 * 1024
 SHA = re.compile("[0-9a-f]{64}")
+PMU = LAB / "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography"
+WALL = LAB / "CAT_CAS/active/small_wall_phase6/phase6b6/evidence"
+PACKETS = {"SOURCE_PACKAGE_RECEIPT.json", "DISCOVERY_CONTROLLER_RESULT.json",
+           "FINAL_BINDINGS.json", "FINAL_EVIDENCE_INVENTORY.json", "TARGET_EVIDENCE_INVENTORY.json",
+           "superseded_root_inventory.json", "negative_test_summary.json", "result.json"}
 TRANSFER_KINDS = {"research_transfer", "transfer_evidence", "transfer_input"}
 SCHEMA = """
 CREATE TABLE holo_pins(src TEXT, dst TEXT, field TEXT, sha TEXT,
@@ -26,6 +31,101 @@ def unique(pairs):
     if len(obj) != len(pairs):
         raise ValueError("duplicate JSON field")
     return obj
+
+
+def member(name, size):
+    """Validate a canonical packet member before joining it to a reviewed root."""
+    return (isinstance(name, str) and bool(name) and not name.startswith(("/", "~"))
+            and ":" not in name and "\\" not in name and "\x00" not in name
+            and not set(name.split("/")) & {"", ".", ".."}
+            and type(size) is int and 0 <= size < 2**63)
+
+
+def pmu_members(src, obj):
+    """Screen packages store generated_source beneath source/ inside the tarball."""
+    if not isinstance(obj, dict):
+        return
+    if src.name == "DISCOVERY_CONTROLLER_RESULT.json":
+        pkg = obj.get("package")
+        if (not isinstance(pkg, dict) or obj.get("run_id") != pkg.get("run_id")
+                or src.parent.parent.parent != PMU / "runs"
+                or src.parent.parent.name != obj.get("run_id")):
+            return
+        prefix = "/package/files/"
+    elif src.name == "SOURCE_PACKAGE_RECEIPT.json":
+        pkg, prefix = obj, "/files/"
+    else:
+        return
+    run = re.fullmatch(r"(family10h_relation_[a-z0-9_]+)_\d+", str(pkg.get("run_id")))
+    if (not run or not re.fullmatch(r"FAMILY10H_RELATION_[A-Z0-9_]+_SOURCE_PACKAGE_V1", str(pkg.get("schema")))
+            or not isinstance(pkg.get("files"), dict)):
+        return
+    screen = PMU / "screens" / run[1]
+    if pkg is obj and src.parent != screen:
+        return
+    for key, item in pkg["files"].items():
+        if not isinstance(item, dict) or not key.startswith("source/") or not member(key, item.get("size_bytes")):
+            continue
+        pointer = prefix + key.replace("~", "~0").replace("/", "~1") + "/sha256"
+        yield pointer, screen / "generated_source" / key[7:], item["size_bytes"]
+
+
+def stream_members(base, row, prefix):
+    """Translate only streams from the matching portable negative-test tree."""
+    if not isinstance(row, dict) or base.name != "negative_tests" or base.parent.name != "results":
+        return
+    version = re.fullmatch(r"(?:final|superseded)_([0-9a-f]{8})_root", base.parent.parent.name)
+    if not version:
+        return
+    home = f"/root/catcas_phase6b6_portable_{version[1]}/results/negative_tests/"
+    for stream in ("stdout", "stderr"):
+        path, size = row.get(stream + "_path"), row.get(stream + "_bytes")
+        if not isinstance(path, str) or not path.startswith(home):
+            continue
+        tail = path[len(home):]
+        if member(tail, size) and re.fullmatch(r"[^/]+/" + stream + r"\.(txt|json)", tail):
+            yield prefix + "/" + stream + "_sha256", base / tail, size
+
+
+def packet_members(src, obj):
+    """Candidate paths for repeated hashes only. The graph verifies size and digest."""
+    if src.is_relative_to(PMU):
+        yield from pmu_members(src, obj)
+        return
+    if not src.is_relative_to(WALL):
+        return
+    base, prefix = src.parent, ""
+    schema = obj.get("schema_id") if isinstance(obj, dict) else None
+    if src.name == "result.json" and base.parent.name == "negative_tests":
+        for ptr, target, size in stream_members(base.parent, obj, ""):
+            if target.parent == base:
+                yield ptr, target, size
+        return
+    if src.name == "negative_test_summary.json" and schema == "CAT_CAS_PHASE6B6_TARGET_NEGATIVE_TEST_SUMMARY_V1":
+        for key in ("mutation_results", "option_results"):
+            rows = obj.get(key)
+            if isinstance(rows, list):
+                for i, row in enumerate(rows):
+                    yield from stream_members(base, row, f"/{key}/{i}")
+        yield from stream_members(base, obj.get("mandatory_mode_only_0644_to_0600"), "/mandatory_mode_only_0644_to_0600")
+        return
+    if src.name == "FINAL_EVIDENCE_INVENTORY.json" and schema == "CAT_CAS_PHASE6B6_GATE_A_FINAL_EVIDENCE_INVENTORY_V1":
+        rows, prefix = obj.get("files"), "/files"
+    elif src.name == "FINAL_BINDINGS.json" and schema in (
+            "CAT_CAS_PHASE6B6_GATE_A_TARGET_NONEXEC_ORCHESTRATION_V1",
+            "CAT_CAS_PHASE6B6_GATE_A_TARGET_NONEXEC_ORCHESTRATION_V2"):
+        rows, prefix = obj.get("target_evidence_inventory"), "/target_evidence_inventory"
+        base = base / "copy_back/target_evidence"
+    elif src.name == "TARGET_EVIDENCE_INVENTORY.json" and base.parts[-2:] == ("copy_back", "target_evidence"):
+        rows = obj
+    elif src.name == "superseded_root_inventory.json" and re.fullmatch(r"superseded_[0-9a-f]{8}_root", base.name):
+        rows = obj
+    else:
+        return
+    if isinstance(rows, list):
+        for i, row in enumerate(rows):
+            if isinstance(row, dict) and member(row.get("path"), row.get("size")):
+                yield f"{prefix}/{i}/sha256", base / row["path"], row["size"]
 
 
 def coordinates(data):

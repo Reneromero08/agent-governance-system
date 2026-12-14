@@ -267,7 +267,19 @@ class Sibling(nn.Module): pass
                 ('ags',1,5,'IMPORTS','{"local_name":"pytest"}'),('ags',1,5,'REFERENCES_FILE','{}'),
                 ('ags',1,4,'IMPORTS','{}');
         """)
+        for i, p in enumerate(("native.h", "tape.c", "shim.inc", "driver.cpp"), 11):
+            cbm.execute("INSERT INTO nodes(id,file_path) VALUES(?,?)", (i, p))
+            cbm.execute("INSERT INTO file_hashes VALUES('ags',?,?)", (p, "today"))
+            self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (p,))
+            cbm.execute("INSERT INTO edges VALUES('ags',?,2,'IMPORTS','{}')", (i,))
+        cbm.executescript("""
+            INSERT INTO edges VALUES('ags',12,11,'IMPORTS','{}'), ('ags',12,2,'REFERENCES_FILE','{}');
+        """)
         self.graph.memory(cbm)
+        native = {(src, dst, kind) for src, dst, kind, *_ in self.rows()
+                  if src.endswith((".c", ".h", ".inc", ".cpp"))}
+        self.assertEqual(native, {("tape.c", "native.h", "imports"),
+                                  ("tape.c", str(self.target), "references_file")})
         labels = {(dst, kind, basis) for _, dst, kind, basis, _, _ in self.rows()}
         self.assertIn(("book.py", "calls", "ambiguous"), labels)
         self.assertIn(("book.py", "tests", "ambiguous"), labels)
