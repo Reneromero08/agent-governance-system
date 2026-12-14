@@ -872,6 +872,28 @@ Next test whether the reader can diagnose costly paths in its own
 tree and predict how changing a question redistributes their cost.
 Keep the paid sessions out of development.
 
+## When solving every case conceals a cost
+
+The [fifth instruction](learning_to_build_questions/PRICING.md)
+inferred the cost of moving a question to the front. Its benefit
+is the exposure at old decisions made redundant, minus the price
+of asking every case one more question. Lean checked this on
+arbitrary finite binary trees. The reader chose a generator that
+unions earlier observations along the most frequent path in reverse.
+
+Six of eight larger banks were completely resolved. On their 30
+exposure profiles mean cost fell from 9.7074 to 8.4952. A simple
+silent-button proposal reached 7.9335. Shifting the histogram
+after planning reversed all 21 improvements. Frequency was supplied.
+So were the rewrite operation and the features used to price it.
+The cold reader preserved 1,325 archived and 256 earlier responses.
+
+On two interval banks, 50 rows remained unresolved. After scoring,
+changing the stopping rule alone recovered all 50 within the original
+deadlines. Test whether the learner can generate a valid stopping
+condition on fresh data. Keep the 50 out of training. Separately,
+the trustworthiness of population estimates remains open.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
