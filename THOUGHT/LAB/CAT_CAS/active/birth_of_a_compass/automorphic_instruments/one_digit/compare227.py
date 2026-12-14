@@ -43,7 +43,7 @@ def extract(folder):
     for ref in manifest["forms"]:
         index = ref["index"]
         bsv = (folder/ref["archive_file"]).read_bytes()
-        line = lines["1.0.1."+str(index)]
+        line = lines["1.0.1."+str(index)+".1"]
         need(digest(bsv)==ref["archive_sha256"] and digest(line)==ref["release_row_sha256"],
              "Changed archives")
         r = re.match(rb"R=\s*(\d+\.\d{185})",bsv)[1].decode()

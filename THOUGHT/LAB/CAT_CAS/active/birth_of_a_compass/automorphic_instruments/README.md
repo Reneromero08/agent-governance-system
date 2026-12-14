@@ -248,6 +248,14 @@ tests a prediction from the recovered weight at 2.
 [Replay instructions](one_digit/REPLAY224.md) include two
 standalone arithmetic checks.
 
+The [four-prime test](one_digit/PEEL227.md) then used seven
+[reconstructed waves](one_digit/WAVES227.md) with spectral
+parameters as inputs. Removing higher harmonics reduced the worst
+clean error at 127 about 350 times. Under two opposite 10 ppm
+biases, the gain was about 1.25 times and every individual outcome
+reversed. The [interval test](one_digit/GATE227.md) tells when
+the observer can guarantee improvement before opening the grades.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

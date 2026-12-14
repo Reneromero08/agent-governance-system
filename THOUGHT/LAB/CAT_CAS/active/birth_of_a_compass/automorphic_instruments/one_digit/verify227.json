@@ -1,0 +1,331 @@
+{
+  "algebra": {
+    "dependencies": {
+      "degree": [
+        "propext",
+        "Quot.sound"
+      ],
+      "diff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "gate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "liftDifference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "d3813d80563e700efb9bfcb0c811afd202949a4ebdd320907f2e51df38d9c6df",
+    "sha256": "e04c298e913ca1305c17f6d46f3fa9ae86e93a1926ccdc4a6828fea6aeaea2db",
+    "status": "lean_kernel_verified"
+  },
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "peel0": 20,
+      "peel100": 20,
+      "peel120": 20,
+      "peel140": 20,
+      "peel160": 20,
+      "peel180": 20,
+      "peel20": 20,
+      "peel200": 20,
+      "peel220": 20,
+      "peel240": 20,
+      "peel260": 20,
+      "peel280": 20,
+      "peel300": 20,
+      "peel320": 20,
+      "peel340": 16,
+      "peel40": 20,
+      "peel60": 20,
+      "peel80": 20
+    },
+    "exact_source": "073753eba9d9bb96d006bd7eb2a54ed8eb194d9cc5316420afa88e05c1f96944",
+    "lock": "6059af5a50551c71a7cf9d7d82982b48de3baca251e57eef316dbde432807863",
+    "sha256": "073753eba9d9bb96d006bd7eb2a54ed8eb194d9cc5316420afa88e05c1f96944",
+    "status": "lean_kernel_verified"
+  },
+  "engine": {
+    "cli.py": "ab74fb15dbd88077ea1847643e7b027ee775c8f2ef55339929b146eaf16f94b0",
+    "formalgen/__init__.py": "2575b2ddcffabda2a524ea00a0c98f9190f2cf74e41e55054487cf3d9c633ad2",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "bbe5c32638506b642e13c86aef6540cfcc02eaecfd77fbfb63e3f59479785a50",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "632144f99512f180ee10c6bd85cd786c51785f8159b3e094144c118e02476c9a",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "d86f0ded4e432427a1371b40434ebb6edd45d2ae3bc9d78d4703f85e2bf2b458",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb",
+    "formalgen/loader.py": "9937fb66a4265482c107e80e4312e954e2f0a02a83a65a9687dab48c190c216f",
+    "formalgen/mutators.py": "17329fa3cd461e254e75fe73b829488f6f51405caa4d0a79db7ee3554c0589a0",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "65e59016ebdf776586c1646f4233e31c73e6926992fb02ac888bbd728f456feb",
+    "formalgen/schema.py": "340e66a0c28a8552d118406975aea221545e076423d9bffde15ee395c98a72e3",
+    "formalgen/typing_and_feasibility.py": "666637898e60d9c9d96dbc8b730f89d91802b0f43287baffe5f7d4cefab43f12"
+  },
+  "gate": {
+    "clean": {
+      "counts": {
+        "31": 6,
+        "47": 6,
+        "127": 7
+      },
+      "fired": [
+        [
+          "wave227_0.txt",
+          31
+        ],
+        [
+          "wave227_0.txt",
+          47
+        ],
+        [
+          "wave227_0.txt",
+          127
+        ],
+        [
+          "wave227_1.txt",
+          47
+        ],
+        [
+          "wave227_1.txt",
+          127
+        ],
+        [
+          "wave227_2.txt",
+          31
+        ],
+        [
+          "wave227_2.txt",
+          127
+        ],
+        [
+          "wave227_3.txt",
+          31
+        ],
+        [
+          "wave227_3.txt",
+          47
+        ],
+        [
+          "wave227_3.txt",
+          127
+        ],
+        [
+          "wave227_4.txt",
+          31
+        ],
+        [
+          "wave227_4.txt",
+          47
+        ],
+        [
+          "wave227_4.txt",
+          127
+        ],
+        [
+          "wave227_5.txt",
+          31
+        ],
+        [
+          "wave227_5.txt",
+          47
+        ],
+        [
+          "wave227_5.txt",
+          127
+        ],
+        [
+          "wave227_6.txt",
+          31
+        ],
+        [
+          "wave227_6.txt",
+          47
+        ],
+        [
+          "wave227_6.txt",
+          127
+        ]
+      ]
+    },
+    "minus": {
+      "counts": {},
+      "fired": []
+    },
+    "plus": {
+      "counts": {},
+      "fired": []
+    },
+    "prefix": {
+      "counts": {
+        "31": 6,
+        "79": 7,
+        "83": 7,
+        "127": 4
+      },
+      "fired": [
+        [
+          "wave227_0.txt",
+          31
+        ],
+        [
+          "wave227_0.txt",
+          79
+        ],
+        [
+          "wave227_0.txt",
+          83
+        ],
+        [
+          "wave227_1.txt",
+          79
+        ],
+        [
+          "wave227_1.txt",
+          83
+        ],
+        [
+          "wave227_1.txt",
+          127
+        ],
+        [
+          "wave227_2.txt",
+          31
+        ],
+        [
+          "wave227_2.txt",
+          79
+        ],
+        [
+          "wave227_2.txt",
+          83
+        ],
+        [
+          "wave227_2.txt",
+          127
+        ],
+        [
+          "wave227_3.txt",
+          31
+        ],
+        [
+          "wave227_3.txt",
+          79
+        ],
+        [
+          "wave227_3.txt",
+          83
+        ],
+        [
+          "wave227_4.txt",
+          31
+        ],
+        [
+          "wave227_4.txt",
+          79
+        ],
+        [
+          "wave227_4.txt",
+          83
+        ],
+        [
+          "wave227_4.txt",
+          127
+        ],
+        [
+          "wave227_5.txt",
+          31
+        ],
+        [
+          "wave227_5.txt",
+          79
+        ],
+        [
+          "wave227_5.txt",
+          83
+        ],
+        [
+          "wave227_6.txt",
+          31
+        ],
+        [
+          "wave227_6.txt",
+          79
+        ],
+        [
+          "wave227_6.txt",
+          83
+        ],
+        [
+          "wave227_6.txt",
+          127
+        ]
+      ]
+    }
+  },
+  "min_ratio": "2862803357/9098548",
+  "scope": "Exact finite difference, degree, interval gate, and final scalar inequalities. No proof of the analytic argument, numerical enclosures, input tables, or existence of eigenstates. The gate was designed after grading.",
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.json": "4587e0d464955c2290828a71c0fc273350843b1cc65bfbdc471958ec8a848a8f",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PEEL_PLAN227.md": "448d49bbb169255fd153dcf4b847b28fda2548c3253cc436d7e9f9bcfc856241",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "PeelLaw.lean": "e04c298e913ca1305c17f6d46f3fa9ae86e93a1926ccdc4a6828fea6aeaea2db",
+    "audit227.json": "059b6377ec0f7e0f53c5daae325ead37f056fa29b98bafe8fab3c605bead6131",
+    "audit227.py": "175aac63a9108f62f104c3b57fce541444eacac3d14c271d9572e0192f52ad26",
+    "brackets224.json": "6195546e8f5f9f5771f6cfdf00672f57cc934c48efbc930ca6b19bc835d8406e",
+    "compare227.json": "3b624f4b9051e46a7ce021c2de7cb81de3fe32a937867df75350681f7266773d",
+    "compare227.py": "845357fee5b25e7420e1e819a1b1c172ea41eec282c4002054aa8551dcd36379",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "filter224.py": "7b91fd2ff8d34bcaa55de0f94a84b460fa4a3e8f2e138844a437c916c64ea17b",
+    "harmonic224.py": "28b329d38e4e0e6cd0d0f7113c877a2934d1a36e8f0c54c6d6ac0c712ee3803b",
+    "mellin227.json": "e465e9be4bd46ebdba505b7a9159c89abdbb5a13481db4b793175560dcf873bb",
+    "mellin227.py": "c1e61ae3631ae4c9fd27681227674218905847871c16a00c59f6556191163c0c",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "peel227.json": "34a746427918cb2b3518d540e04cad1d7f5ba6cf72d11f0178dc25df0944bf0f",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "references227.json": "0acdc634d00aa78f6a3eeb6e038691e1405f0303d6115ff765f19ca9aa2bfadd",
+    "reflect227.py": "3d5d68ca17286fa01135afeb2b7714a434cb14958705ad3a492d6f97ece9f084",
+    "shared_log.py": "d50895804a2af51694cbab558e494287b844d751cb33468237a5abedabb7a18f",
+    "spectra227.json": "96eb70bdef86015bd8b79e2a38b6655f76665915e59d35469fc2cc7d1c36106c",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify214.py": "4905694366bd801aa6f63d4a6499acc30d204a08c8119a5e9e0771eb72339a96",
+    "verify227.py": "0262e2f66e070b7418b43808dccf748d7d6ffcb468c922c74ad116e6f046fcfc",
+    "wave227.py": "955f360cae6c610447cd4fdd97a4c317968c6832cd039c8e8959296c3f7d5a01",
+    "wave227_0.txt": "e1164601accc98f3f6c3b8356c45aa6595379fdeb0b15728017ef21bef4c8682",
+    "wave227_1.txt": "c0e27e94bedcb50090ce33f589bc098101532ee5eaa680a1e892f724bfa750ae",
+    "wave227_2.txt": "f38266ec49152ab227df12dc277a5f288ee85b684a6112089baccf5f6895267e",
+    "wave227_3.txt": "0ce3f1af65caa11ceaf2755423cc7d540d13dcee25b09cffb29803cc66ef9408",
+    "wave227_4.txt": "431b9c6c5fac85902bddcc90b486cb49e89c8ba1e3fcb997d52aac7c89b331ef",
+    "wave227_5.txt": "0efd4689b1815264611f5926607158fccb2cb7ce2a5858d5f1ac63378ce9604b",
+    "wave227_6.txt": "52558f4c9c51fc8add61274b88c3d87be9d66fb7bc62cd83c479b90245642673"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "worst_case": "7961/500000"
+}
