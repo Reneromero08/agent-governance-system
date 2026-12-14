@@ -8,8 +8,9 @@ import re
 import symtable
 
 if __package__:
-    from . import repo_graph as graph
+    from . import board, repo_graph as graph
 else:
+    import board
     import repo_graph as graph
 
 LAB = graph.LAB
@@ -117,30 +118,42 @@ def topic_number(term):
     return int(match[1]) if match else None
 
 
-def targets(db, term, valid):
-    """Group tracked declarations by experiment, preferring short entry points."""
+def targets(db, term, valid, *, scope=None):
+    """Group repeated declarations by investigation, keeping nested guides distinct."""
     if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_targets'").fetchone():
         return []
     number = topic_number(term)
     tokens = words(term)
-    if not tokens:
+    if not tokens and scope is None:
         return []
-    sql = """SELECT path, line, topic, sha FROM research_targets JOIN files USING(path)
+    sql = """SELECT DISTINCT path, line, topic, sha FROM research_targets JOIN files USING(path)
              WHERE tracked=1"""
-    rows = db.execute(sql + " AND question=?", (number,)) if number else db.execute(sql)
+    if scope is not None:
+        sql += " AND instr(path,?)=1"
+        rows = list(db.execute(sql, (str(scope) + "/",)))
+    else:
+        rows = list(db.execute(sql + " AND question=?", (number,)) if number else db.execute(sql))
+    guides = ("README.md", "PROTOCOL.md", "REPORT.md", "RESULTS.md")
+    homes = {Path(name).parent for name, *_ in rows if Path(name).name in guides}
     groups = {}
     for name, line, topic, sha in rows:
         if not number and not tokens <= words(name + " " + topic):
             continue
         p = Path(name)
-        folder = graph.connections.experiment(p) if p.is_relative_to(COMPASS) else p.parent
-        rank = (p.name != "README.md", p.name != "PROTOCOL.md", len(p.parts), name)
-        groups.setdefault(folder, []).append((rank, name, line, topic, sha))
+        folder = p.parent
+        if p.is_relative_to(COMPASS):
+            lane = graph.connections.experiment(p)
+            folder = next(parent for parent in p.parents if parent == lane or parent in homes)
+        band = re.fullmatch(r"(BAND|REPLAY|TRANSFER)(\d+)\.md", p.name)
+        priority = guides.index(p.name) if p.name in guides else 4 if band else 5 if p.suffix == ".md" else 6
+        rank = (priority, -int(band[2]) if band else 0, len(p.parts), name)
+        groups.setdefault((folder, topic), []).append((rank, name, line, topic, sha))
     results = []
     # The Compass root protocol describes the program, not another experiment.
-    if any(p.parent == COMPASS for p in groups):
-        groups.pop(COMPASS, None)
-    for folder, candidates in sorted(groups.items()):
+    has_children = any(p != COMPASS and p.is_relative_to(COMPASS) for p, _ in groups)
+    for (folder, _), candidates in sorted(groups.items()):
+        if folder == COMPASS and has_children:
+            continue
         for rank, name, line, topic, sha in sorted(candidates):
             if valid(db, name, sha):
                 results.append((folder, name, line, topic))
@@ -164,6 +177,27 @@ def counts(rows):
 def target_line(row):
     _, name, line, topic = row
     return f"[target] {topic} · {relative(name)}:{line}"
+
+
+def transfers(db, term, valid, against=None):
+    """Only show conclusions from graph-backed, still-current reviewed records."""
+    evidence = graph.evidence_links
+    for card in evidence.registry(db, graph.ROOT).get("transfers", []):
+        pins = card["pins"]
+        tokens = words(" ".join([card["method"], card["topics"], *(p["path"] for p in pins.values())]))
+        number = topic_number(term)
+        if number and number not in card.get("questions", []):
+            continue
+        if (not number and not words(term) <= tokens) or (against and not words(against) <= tokens):
+            continue
+        report = pins["report"]["path"]
+        if (not db.execute("SELECT 1 FROM edges WHERE src=? AND dst=? AND kind='research_transfer' "
+                           "AND detail=?", (str(LAB / report), str(LAB / pins["study"]["path"]),
+                                            card["id"])).fetchone()
+                or not evidence.current(card, lambda p, sha: valid(db, str(p), sha))):
+            yield f"[recheck] {report} · transfer inputs changed or unindexed"
+            continue
+        yield (f"[transfer] {card['method']} · {card['finding']} · {card['limit']} · {report}")
 
 
 def paragraphs(text):
@@ -214,7 +248,7 @@ def cards(db, term, valid, memory, pairs, *, implementations=False):
 def headline(db, term, valid):
     """A board mention is a pointer, never a verdict."""
     text = current_text(db, LAB / "HORMIGUA_MESSAGE_BOARD.md", valid)
-    for tag, title, lanes, _ in graph.board.posts(text):
+    for tag, title, lanes, _ in board.posts(text):
         if tag and words(term) and words(term) <= words(title + " " + " ".join(lanes)):
             return f"[board] {title} · python3 -B _refactor/board.py {tag}"
 
@@ -229,7 +263,7 @@ def overview(db, valid):
         for number, in top:
             rows = targets(db, f"Q{number}", valid)
             if rows:
-                yield f"Q{number} · {counts(rows)} folders with declared targets"
+                yield f"Q{number} · {counts(rows)} investigations with declared targets"
 
 
 def lead_line(lead):
@@ -247,7 +281,7 @@ def proposed(db, seed, against, overlay, budget, memory, pairs, rows, *, broad=F
                for pair in pairs for name, _ in pair
                if memory["checks"].get(name, {}).get("tested_method")}
     folders = {row[0] for row in rows}
-    if broad and len(folders) > 1 and all(p.parent == COMPASS for p in folders):
+    if broad and len(folders) > 1 and all(p.is_relative_to(COMPASS) for p in folders):
         seed = COMPASS
     leads = graph.suggestions(db, str(seed), against, "transfer", min(10, budget + 3),
                               overlay, reviewed=pairs, vault_slot=automatic)

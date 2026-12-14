@@ -33,7 +33,8 @@ TOOL_GROUPS = {
     "graph": """GRAPH.md GRAPH_USAGE.md GRAPH_OPERATIONS.md GRAPH_BENCHMARKS.md
         ags-knowledge-graph ags_graph.py experiment_map.py graph_search.py live_graph.py
         install_graph.py benchmark_graph.py repo_graph.py research.py connections.py
-        research_memory.json reviewed_connections.json impact.py board.py audio_refs.py""",
+        research_memory.json reviewed_connections.json research_transfers.json evidence_links.py
+        impact.py board.py audio_refs.py""",
     "replay": """REPLAY_GUIDE.md COMPASS_REPLAYS.md replay_manifests replay_audit.py
         replay_doctor.py holo_replay.py compass_freeze.py paired_replay.py canon_handoff.py""",
     "maintenance": """CORTEX_AUDIT.md PROMPT_PHASE2_CODE_AUDIT.md ABSORPTION_LEDGER.json
@@ -90,7 +91,7 @@ def role(path):
         return "proof"
     if suffix in graph.connections.SOURCE or suffix in {".sh", ".js", ".ts"}:
         return "code"
-    if suffix in {".json", ".jsonl", ".csv", ".tsv", ".npz", ".yaml", ".yml"}:
+    if suffix in {".json", ".jsonl", ".csv", ".tsv", ".npz", ".yaml", ".yml", ".holo"}:
         return "data"
     return "docs" if suffix == ".md" else "other"
 
@@ -160,7 +161,7 @@ def references(db, documents, valid):
                 target = Path(name)
                 if not target.is_relative_to(graph.LAB) or target in documents:
                     continue
-                if reverse and target.suffix != ".md":
+                if reverse and target.suffix != ".md" and kind not in ("holo_input", "transfer_input"):
                     continue
                 key = (path, target, kind, reverse)
                 if key in seen:
@@ -229,6 +230,13 @@ def build(db, term, valid, band=None, detail=False, limit=3):
     keys = sorted(groups, key=priority)
     report = dict(scope=str(root.relative_to(graph.LAB)), groups=len(keys),
                   files=sum(map(len, groups.values())), entries=[])
+    if single and path.suffix == ".holo" and db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='holo_history'").fetchone():
+        report["history"] = [dict(path=str(Path(dst).relative_to(graph.LAB)), revision=rev, sha256=sha)
+                             for dst, rev, sha in db.execute(
+                                 "SELECT dst,revision,sha FROM holo_history WHERE src=?", (str(path),))]
+        report["gaps"] = [dict(reason=why, detail=detail) for why, detail in db.execute(
+            "SELECT reason,detail FROM gaps WHERE src=?", (str(path),))]
     if base != root:
         report["base"] = "."
     report["bands"] = [key for key in keys if key.isdecimal()]
@@ -276,6 +284,10 @@ def display(report):
     count = f"{total} file" + ("s" if total != 1 else "")
     more = f" | showing {len(report['entries'])} of {report['groups']} groups" if report["groups"] > 1 else ""
     yield heading + " | " + count + more
+    for past in report.get("history", [])[:3]:
+        yield f"Historical input | {past['path']} @ {past['revision'][:8]}"
+    for gap in report.get("gaps", [])[:3]:
+        yield f"Check | {gap['reason']} · {gap['detail']}"
     if scope == "_refactor" and report["groups"] > 1:
         yield "By purpose | ags-graph map _research · ags-graph map _tools · ags-graph replay"
     if len(report["bands"]) > 1:

@@ -8,6 +8,8 @@ Pick one query below. Start with three hits and check the source before editing.
 |---|---|
 | Reuse [rank, spectrum or bootstrap code](../_lib/README.md) | `ags-graph research "shared math" --kind reuse` |
 | Navigate experiments and results | `ags-graph map one_digit --band 222` or `ags-graph map _research` |
+| Find an investigation inside a large family | `ags-graph map self_expanding_compass --topics` |
+| See which methods transferred between projects | `ags-graph research Q57 --kind transfer` |
 | Find tools or check replay inputs | `ags-graph map _tools` or `ags-graph replay` |
 | Trace shared implementations | `ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse` |
 | Find a project, question or moved file | `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py` |

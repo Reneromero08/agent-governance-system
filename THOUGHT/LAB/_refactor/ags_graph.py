@@ -95,7 +95,7 @@ def question_hits(db, number, *, related=True):
             return
         rows = research.targets(db, f"Q{number}", valid)
         if rows:
-            yield (f"{research.counts(rows)} folders · {research.target_line(rows[0])}"
+            yield (f"{research.counts(rows)} investigations · {research.target_line(rows[0])}"
                    f" · ags-graph research Q{number}")
         memory = research.read_registry(research.MEMORY)
         if any(number in item["questions"] for item in memory["findings"]):
@@ -365,15 +365,18 @@ def vault_view(db):
 
 def research_hits(args, db, overlay):
     # Keep evidence, project routes and proposed transfers distinct.
-    if args.against and args.kind not in (None, "lead"):
-        raise ValueError("--against is for research leads")
-    mode = "lead" if args.against else args.kind
-    if mode not in (None, "target", "memory", "reuse", "lead"):
-        raise ValueError("Choose research --kind target, memory, reuse or lead")
+    if args.against and args.kind not in (None, "lead", "transfer"):
+        raise ValueError("--against is for research leads and transfers")
+    mode = args.kind or ("lead" if args.against else None)
+    if mode not in (None, "target", "memory", "reuse", "lead", "transfer"):
+        raise ValueError("Choose research --kind target, memory, reuse, transfer or lead")
     term = args.term.strip().removeprefix("THOUGHT/LAB/")
     if not research.words(term) or Path(term).is_absolute() or ".." in Path(term).parts:
         raise ValueError("Supply a question, topic or relative project path")
     number = research.topic_number(term)
+    if mode == "transfer":
+        yield from islice(research.transfers(db, term, valid, args.against), args.limit)
+        return
     rows = research.targets(db, term, valid) if mode not in ("memory", "reuse") else []
     if mode == "target":
         for row in rows[:args.limit]:
@@ -388,7 +391,7 @@ def research_hits(args, db, overlay):
     results = []
     known = []
     if mode != "lead":
-        known = list(findings)
+        known = [*research.transfers(db, term, valid), *findings]
         board = research.headline(db, term, valid)
         if board:
             known.append(board)
@@ -401,7 +404,7 @@ def research_hits(args, db, overlay):
             if status:
                 summary = research.relative(status)
                 if rows:
-                    summary += f" · {research.counts(rows)} folders · {research.target_line(rows[0])}"
+                    summary += f" · {research.counts(rows)} investigations · {research.target_line(rows[0])}"
                 results.append(summary)
         if known:
             results.append(known.pop(0))
@@ -446,6 +449,20 @@ def query(args, db, stack):
             from . import experiment_map
         else:
             import experiment_map
+        if getattr(args, "topics", False):
+            scope = experiment_map.resolve(db, term)
+            if db.execute("SELECT 1 FROM files WHERE path=?", (str(scope),)).fetchone():
+                raise ValueError("Choose a Lab folder for --topics")
+            rows = research.targets(db, "", valid, scope=scope)
+            if args.json:
+                entries = [dict(folder=research.relative(p), guide=research.relative(name),
+                                line=line, target=topic) for p, name, line, topic in rows]
+                yield json.dumps(dict(scope=research.relative(scope), investigations=entries), ensure_ascii=False)
+            else:
+                yield f"{research.relative(scope)} | {len(rows)} investigations · tracked declarations only"
+                for _, name, line, topic in rows[:args.limit]:
+                    yield f"{Path(name).relative_to(scope)}:{line} · {topic}"
+            return
         report = experiment_map.build(db, term, valid, args.band, args.json, args.limit)
         if args.json:
             yield json.dumps(report, ensure_ascii=False)
@@ -516,7 +533,9 @@ def main():
                         choices=("status", "overview", "map", "replay", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
-    parser.add_argument("--band", help="Focus a map on a numbered band or shared files")
+    focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--band", help="Focus a map on a numbered band or shared files")
+    focus.add_argument("--topics", action="store_true", help="Map tracked research topics and their guides")
     parser.add_argument("--json", action="store_true", help="Full map inventory or replay diagnostics as JSON")
     parser.add_argument("--full", action="store_true", help="Rebuild live replay coverage in memory")
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
@@ -524,14 +543,14 @@ def main():
     parser.add_argument("--include-ambiguous", action="store_true", help="Show uncertain trace and call matches")
     parser.add_argument("--to")
     parser.add_argument("--against")
-    parser.add_argument("--kind", help="For research, choose target, memory, reuse or lead")
+    parser.add_argument("--kind", help="For research, choose target, memory, reuse, transfer or lead")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--vault", action="store_true", help="Require the selected vault overlay")
     selection.add_argument("--no-vault", action="store_true", help="Limit discovery to AGS")
     parser.add_argument("--include-reviewed", action="store_true", help="Also show completed discovery pairs")
     args = parser.parse_args()
-    if args.band is not None and args.command != "map":
-        parser.error("--band applies to map only")
+    if (args.band is not None or args.topics) and args.command != "map":
+        parser.error("--band and --topics apply to map only")
     if args.full and args.command != "replay":
         parser.error("--full applies to replay only")
     if args.json and args.command not in ("map", "replay"):

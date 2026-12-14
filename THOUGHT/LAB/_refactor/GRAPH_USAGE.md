@@ -69,6 +69,8 @@ or numbered band. These read-only queries follow the current graph snapshot.
 ags-graph map
 ags-graph map _research --limit 9
 ags-graph map _tools
+ags-graph map self_expanding_compass --topics
+ags-graph map automorphic_instruments --topics --json
 ags-graph replay
 ags-graph map FORMULA/active/v2_3/q07_multiscale
 ags-graph map one_digit
@@ -101,6 +103,32 @@ single file view also includes link direction, line, kind and evidence basis.
 The default text view shows three groups and samples at most three links
 per role. Untracked paths appear as drafts.
 
+## Compass records and transfers
+
+```sh
+family=CAT_CAS/active/birth_of_a_compass/self_expanding_compass
+ags-graph map "$family/joint_capacity/first_attempt.holo"
+ags-graph trace "$family/carrying_the_cut/families.holo" --out --kind holo_input
+ags-graph trace "$family/carrying_the_cut/wiring.py" --out --kind transfer_input
+ags-graph research CAT_CAS --kind transfer --against FORMULA
+```
+
+Under Compass, the graph checks the outer object digest of CAT_CAS geometry
+1.4.0 JSON records up to 16 MiB. It follows `geometry.coordinates.sources`
+and `runtime` only when the relative path and SHA-256 both match. Other
+state hashes do not establish file dependencies. Map the file to see input
+drift and verified historical revisions. The [first attempt](../CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/REPORT.md)
+retains the writer from `46d96ca1`. Its historical reference stays separate
+from live dependencies. This checks provenance only.
+
+The [reviewed transfers](research_transfers.json) connect a report to the
+study it used (`research_transfer`), its checks (`transfer_evidence`) and
+the inputs named by those checks (`transfer_input`). Each binding names
+a receipt field, coordinate or literal Python constant and a pinned file.
+Changing a pin invalidates the transfer until reviewed. Experiments never
+run during indexing. Use `research --kind transfer` for tested results.
+`discover --kind transfer` still suggests hypotheses.
+
 ## Research map and memory
 
 Start with one question, topic or Lab path. The default is three pointers.
@@ -124,8 +152,11 @@ ags-graph research Q34 --against vault --limit 1
 ```
 
 The live scanner records explicit `CORE_TARGET:` declarations in the first
-60 lines (up to 8 KiB) of eligible Lab sources. A tracked folder contributes
-one pointer per question. Under Compass, group nested work by direct child.
+60 lines (up to 8 KiB) of eligible Lab sources. Use `map FOLDER --topics`
+to group repeated declarations by investigation and topic. A nested guide
+can start a separate investigation. Identical declarations in its helper
+files share one pointer. Use `--json` for all tracked topics and their
+guide locations, then `map FOLDER --band NUMBER` for a numbered run.
 The parent protocol does not count as another child. The first route can
 be selected in [research memory](research_memory.json) only while that folder
 still declares the target. Narrow broad queries with words from a path or

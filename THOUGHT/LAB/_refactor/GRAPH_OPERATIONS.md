@@ -69,7 +69,9 @@ are Codebase Memory 0.13.0, Semble 0.9.0 with Blink and Shimmer, XERJ
 1.0.0-rc.106 with MiniLM, Bubblewrap, system Python and uv Python 3.12.
 The installer configures existing engines and performs no downloads.
 
-Worker files are hash-pinned at service start. After reviewing changes to
+Worker files are hash-pinned at service start. The background reader loads
+the HOLO evidence parser. Interactive queries load the message board separately.
+After reviewing changes to
 the workers, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
 from the Lab to refresh the pins. After renewal, let the calls timer run or
 start it with `systemctl --user start ags-graph-index@calls.service`. The first

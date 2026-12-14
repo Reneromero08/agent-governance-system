@@ -1,6 +1,7 @@
 """Offline contracts for the bounded Lab research map and review history."""
 from contextlib import ExitStack
 from hashlib import sha256
+import json
 from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
@@ -89,6 +90,28 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(self.ask("Q31", limit=1)), 1)
         self.files[folder / "README.md"] = b"updated"
         self.assertNotIn("worlds/README", self.ask("Q31", kind="target")[0])
+
+    def test_topics_keep_nested_investigations_without_repeating_every_driver(self):
+        root = r.COMPASS / "family"
+        for name in ("one", "two"):
+            self.put(root / name / "PROTOCOL.md", "CORE_TARGET: Q31 and Q34 narrow observations")
+            self.put(root / name / "driver.py", "CORE_TARGET: Q31 and Q34 narrow observations")
+        self.put(root / "two/BAND225.md", "CORE_TARGET: Q34 test a second observation")
+        self.put(root / "two/run225.py", "CORE_TARGET: Q34 test a second observation")
+        self.put(root / "one/BRANCH.md", "CORE_TARGET: Q34 draft", tracked=False)
+        self.put(r.COMPASS / "outside/guide.md", "CORE_TARGET: Q34 elsewhere")
+        args = dict(command="map", topics=True, json=True)
+        report = json.loads(self.ask("family", **args)[0])
+        entries = report["investigations"]
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(len({e["folder"] for e in entries}), 2)
+        self.assertEqual(sum(e["guide"].endswith("BAND225.md") for e in entries), 1)
+        self.assertEqual(len(self.ask("family", command="map", topics=True, json=False, limit=1)), 2)
+        self.assertEqual(len(self.ask("narrow observations", kind="target")), 2)
+        self.files[root / "two/BAND225.md"] = b"edited"
+        self.assertIn("run225.py", self.ask("second observation", kind="target")[0])
+        with self.assertRaisesRegex(ValueError, "folder"):
+            self.ask(r.relative(root / "two/driver.py"), **args)
 
     def test_board_and_memory_remain_distinct_and_move_with_evidence(self):
         p = r.LAB / "EIGEN_HOLO/report.md"

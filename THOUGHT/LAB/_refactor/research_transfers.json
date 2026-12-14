@@ -1,0 +1,146 @@
+{
+  "transfers": [
+    {
+      "id": "compass-q57",
+      "questions": [
+        57
+      ],
+      "topics": "MERA holography Compass search minimum cuts",
+      "method": "Frozen Compass queue search on Q57 MERA wiring",
+      "finding": "5,080/5,080 interior queries matched exact flow",
+      "limit": "Supplied translation on 11 graphs. No speed claim.",
+      "pins": {
+        "report": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/REPORT.md",
+          "sha256": "b8cc6033c5b07d3974dfae44e23d6e8673aa76d19f3ef24a84f6799ffad45fb2"
+        },
+        "study": {
+          "path": "FORMULA/active/v2_3/q57_mera_holography/VERDICT.md",
+          "sha256": "78ab394aac862ebf75e728ca5b27fcc52fa726cacb1295b72bae1d34430bb2e0"
+        },
+        "record": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/families.holo",
+          "sha256": "01a5df40310b266d0e5901d0306c04d24eaf52ab1ed46e63bbcf2530c54bcac2"
+        },
+        "audit": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/audit.json",
+          "sha256": "c8251ef0390b70efd45900062123dc6be1fc30dbc44e8c63ba3008ab61eb647c"
+        },
+        "verifier": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/audit.py",
+          "sha256": "8ba2aae4b104c22064a84027b603e5e5d9a3c1209f67a11ec53da2026379ef01"
+        },
+        "wiring": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/wiring.py",
+          "sha256": "3c15ea247e51669cd2325f1daaee631a01bf86b543ce052ae5d2b6d969965d61"
+        },
+        "original": {
+          "path": "FORMULA/active/v2_3/q57_mera_holography/scripts/run_q57_mera_holography.py",
+          "sha256": "922d345d55de93c7472cf31ae975ed7f58cd067d6a52f90e83606bef23789353"
+        },
+        "graphs": {
+          "path": "FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_graph.py",
+          "sha256": "7ceac4974526e52e885ec71c81bcace3726e3113fb60bdb5cb2603eaa2bc1e77"
+        },
+        "metrics": {
+          "path": "FORMULA/active/v2_3/q57_mera_holography/results/q57_metrics.json",
+          "sha256": "a914aee54261a676d60d4f2c583a1cb6a11c8f3b6d40d606ad9ae0cf72557815"
+        },
+        "ancestor": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/recursive.holo",
+          "sha256": "c88197d7d4a411a1b18dc8cffc4c7f04fb87c28b42b96e7e97da4ccb80227e5d"
+        },
+        "receipt": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/scores.json",
+          "sha256": "59f7f10522b8b073cb3dbdef24978b9d178840669e59387dd4930e79b274acad"
+        },
+        "path_rules": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/path_rules.py",
+          "sha256": "f49fb38c6b1f97406ee0ff567c2ac5c1dbd0312da1e6560e38ccbfc77ac11c06"
+        },
+        "PROTOCOL": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/PROTOCOL.md",
+          "sha256": "7aa69bb8dd62cf4c31913156e35d3ac6d57de37186c1136de10b797fa2bf5e5c"
+        },
+        "Residual": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/Residual.lean",
+          "sha256": "3c94c8cf37da116578819ebdc721df355a88366a72e05717b7dc959fef1dcd44"
+        },
+        "carry": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/carry.py",
+          "sha256": "7b33e6fb32d38f13f07abd4f70a593ca2ebf6a2cb33de545e6d7949c729c85b6"
+        },
+        "exchange": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/exchange.py",
+          "sha256": "9ed3eed732bb10743707dc7633670e040a3285de63c84e5e4101a57f401b72c4"
+        },
+        "family": {
+          "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/family.py",
+          "sha256": "e38cdc2f3885acd7e6ada70148fdbdff050441449f120e53d04867fee1eb75ef"
+        }
+      },
+      "bindings": [
+        [
+          "record",
+          "graphs",
+          "graphs"
+        ],
+        [
+          "record",
+          "ancestor",
+          "ancestor"
+        ],
+        [
+          "record",
+          "receipt",
+          "receipt"
+        ],
+        [
+          "audit",
+          "families",
+          "record"
+        ],
+        [
+          "audit",
+          "archive",
+          "metrics"
+        ],
+        [
+          "audit",
+          "original",
+          "original"
+        ],
+        [
+          "wiring",
+          "GRAPH_PIN",
+          "graphs"
+        ],
+        [
+          "wiring",
+          "ORIGINAL_PIN",
+          "original"
+        ],
+        [
+          "wiring",
+          "ARCHIVE_PIN",
+          "metrics"
+        ]
+      ],
+      "evidence": [
+        "audit",
+        "record",
+        "verifier",
+        "wiring"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "record": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/first_attempt.holo",
+      "record_sha256": "e5658aef85cebfef3bf068b067804bab763ae6b58d90783b3444d8bf209e037f",
+      "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/depth_model.py",
+      "revision": "46d96ca1cd04f986de15a14a417a7d262c3abc5f",
+      "sha256": "7a7e40b46b32986d472b87571cb3b5cf2de38fb196e818c0cb8ec0df987b1762"
+    }
+  ]
+}

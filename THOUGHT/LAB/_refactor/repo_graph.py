@@ -13,11 +13,11 @@ import subprocess
 import warnings
 
 if __package__:
-    from . import audio_refs, board, connections, impact
+    from . import audio_refs, connections, evidence_links, impact
 else:
     import audio_refs
-    import board
     import connections
+    import evidence_links
     import impact
 
 
@@ -53,7 +53,7 @@ def recorded_hashes(data, pointer=""):
             yield from recorded_hashes(value, pointer + "/" + escaped)
 
 
-SCHEMA = """
+SCHEMA = evidence_links.SCHEMA + """
 CREATE TABLE files(path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, tracked INTEGER, cbm INTEGER DEFAULT 0);
 CREATE TABLE edges(src TEXT, dst TEXT, kind TEXT, basis TEXT, line INTEGER, detail TEXT,
                    PRIMARY KEY(src, dst, kind, basis, line, detail)) WITHOUT ROWID;
@@ -362,15 +362,23 @@ class Graph:
                 continue
             path = ROOT / src
             size = path.stat().st_size
+            holo = src.suffix == ".holo" and src.is_relative_to(connections.COMPASS)
             read = src.suffix in connections.SOURCE or src.suffix in (".md", ".json", ".sha256", ".sh", ".yaml", ".yml")
             if size > 4 * 1024 * 1024 and read:
                 self.gap(src, 0, "metadata only over 4 MiB")
                 read = False
+            if holo and size > evidence_links.MAX_BYTES:
+                self.gap(src, 0, "metadata only over 16 MiB")
+            elif holo:
+                read = True
             data = path.read_bytes() if read or src.name in ("Makefile", "pre-commit", "pre-push") else None
             sha = hashlib.sha256(data).hexdigest() if data is not None else digest(src)
             self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
                             (str(src), sha, size, src in tracked))
-            if data is None:
+            if data is None or src == evidence_links.REGISTRY:
+                continue
+            if holo:
+                evidence_links.record(self, src, data)
                 continue
             tree = self.code(src, data) if src.suffix == ".py" else None
             text = data.decode("utf-8", errors="replace")
@@ -387,6 +395,7 @@ class Graph:
                                           or (src.is_relative_to(LAB) and SHA256.search(text))):
                 self.records(src, text)
         self.link_pins()
+        evidence_links.link(self, ROOT, git)
         connections.link_functions(self.db)
         self.schedules()
         self.audio_freeze()
@@ -508,8 +517,9 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
     queue = deque([(start, ())])
     seen = {start}
     checked = {}
+    reviewed = {}
 
-    def current(name):
+    def current(name, expected=None):
         if name not in checked:
             row = db.execute("SELECT sha FROM files WHERE path=?", (name,)).fetchone()
             path = Path(name)
@@ -519,6 +529,9 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 checked[name] = regular(path) and digest(path) == row[0]
             else:
                 checked[name] = not regular(path)
+        if expected is not None:
+            return checked[name] and db.execute(
+                "SELECT 1 FROM files WHERE path=? AND sha=?", (name, expected)).fetchone()
         return checked[name]
 
     if not db.execute("SELECT 1 FROM files WHERE path=? UNION ALL SELECT 1 FROM edges WHERE src=? OR dst=?",
@@ -537,13 +550,21 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 continue
             if not current(path):
                 raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
+            if kind in evidence_links.TRANSFER_KINDS:
+                name = detail.split("/", 1)[0]
+                if name not in reviewed:
+                    cards = evidence_links.registry(db, ROOT).get("transfers", [])
+                    reviewed[name] = any(c["id"] == name and evidence_links.current(
+                        c, lambda p, sha: current(str(p), sha)) for c in cards)
+                if not reviewed[name]:
+                    raise ValueError(f"Stale transfer {name}. Recheck its evidence.")
             seen.add(path)
             label = f"{kind}/{basis}"
             if kind == "reuse" and basis == "ast":
                 label += f" {detail}"
             if line:
                 label += f" L{line}"
-            elif kind in ("cites_theorem", "hash_ref", "replay_pin"):
+            elif kind in ("cites_theorem", "hash_ref", "replay_pin", "holo_input") or kind in evidence_links.TRANSFER_KINDS:
                 label += " " + detail
             step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path
             queue.append((path, chain + (step,)))
@@ -573,6 +594,10 @@ def suggestions(db, seed, against=None, kind=None, limit=3, overlay=None, *,
 
 def impact_hints(targets):
     """Offer a worked example or one optional live lead, without blocking impact."""
+    if __package__:
+        from . import board
+    else:
+        import board
     targets = sorted(targets)
     headline = board.hint(targets)
     if headline:
