@@ -3,11 +3,11 @@
   "experiment": "CW-04",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "e9d3af642074554de310122041e64f2800ff0871fa0aaa87ff46d3b9c8cbe256",
+    "lean_lock_sha256": "5de0ad3023b7b32d717f57c422b5ea2032771df41ade1d5756786ea6060dcff3",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw04_adaptive_catalytic_separations.mechanism.json",
     "mechanism_id": "cat_cas_cw04_adaptive_catalytic_separations",
-    "mechanism_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+    "mechanism_receipt_hash": "37ebe1f647f7ab99f0e1a41465c4cc8ebd3c99b616b2595b99d80c1a704bf387",
     "numerical_results": [
       {
         "actual": 1.0,
@@ -61,28 +61,28 @@
       }
     ],
     "record_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
-    "upstream_receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8"
+    "upstream_receipt_hash": "46062a515aa005456c1e1ab1ae2de040695d54c6d8a85596a6a46c2e619f123e"
   },
   "honest_scope_ceiling": "Proves exact finite clean-bit vs dirty-bit and adaptive vs oblivious catalytic register separations via Z3 over all S_8 bijections and exhaustive replays (including 2d+1c SAT vs 3d+0c UNSAT at t=3 on AND_2, and Adaptive Clean-Bit Rigidity at t=2). Does NOT claim an asymptotic NC^2 <= CL or TreeEval in L crossing (C-Wall 3 remains OPEN).",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "e9d3af642074554de310122041e64f2800ff0871fa0aaa87ff46d3b9c8cbe256",
+      "lean_lock_sha256": "5de0ad3023b7b32d717f57c422b5ea2032771df41ade1d5756786ea6060dcff3",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw04_adaptive_catalytic_separations.mechanism.json",
       "mechanism_id": "cat_cas_cw04_adaptive_catalytic_separations",
-      "mechanism_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+      "mechanism_receipt_hash": "37ebe1f647f7ab99f0e1a41465c4cc8ebd3c99b616b2595b99d80c1a704bf387",
       "numerical_tests_passed": 5,
       "numerical_tests_run": 5,
       "producer": "formalgen_evidence",
       "record_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81"
     },
     "operation": "cw04_adaptive_catalytic_separations",
-    "parent_receipt_hash": "b6e484b8a1e447d3f6854085ce0ac1a7f70b11942d60bff3bc8867bbdbe849cc",
+    "parent_receipt_hash": "37ebe1f647f7ab99f0e1a41465c4cc8ebd3c99b616b2595b99d80c1a704bf387",
     "post_sha256": "5887eea89657a7819c6af3fe0b426936c30e8109cb541eff25ff37137793afad",
     "pre_sha256": "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
     "pure_catalytic": false,
-    "receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0",
+    "receipt_hash": "1909c5672f3279ec2d52adb3f46badd2fb6bb009d6371d45599de28dd6f3bd63",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

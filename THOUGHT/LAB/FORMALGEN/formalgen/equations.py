@@ -22,6 +22,16 @@ from .costs import PointResult, energy_ledger, memory_cost
 from .custody import attest, borrow, handback, xor_point
 from .dynamics import cascade, cft_fit, full_control, lattice_cone
 from .holtz import contour, cutoff, mellin, twist, volume, winding
+from .wall_bridge import (
+    cw01_relay,
+    cw02_dihedral,
+    cw03_quotient,
+    cw04_adaptive,
+    cw05_finite,
+    cw05_tradeoff,
+    cw06_universal,
+    cw07_adversary,
+)
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
 from .typing_and_feasibility import point_in_domain, rational
 
@@ -318,6 +328,85 @@ _FINITE_MODELS = {
         "CostPoints.lean",
         {"memory_and_asymptotic_cost_map": _FiniteLaw(
             "eh15Point", lambda src, _: memory_cost(src), declared_input_only=False,
+        )},
+    ),
+    "cat_cas_cw01_nonlinear_s5_palindrome_relay": _FiniteModel(
+        "e4de44904c15fab04f78fba3a142e6743256242a9d035dbed6f0376e971b674a",
+        "WallBridgePoints.lean",
+        {"lift_palindrome_relay_to_nonlinear_s5": _FiniteLaw(
+            "cw01Relay", cw01_relay,
+            assumptions=(
+                "The 8-gate FMGMFMGM and 18-gate nested dirty GF(2) identities are kernel-verified across all 64 states.",
+                "The 4-pass S_5 commutator max rate 4/25 is the empirical CW-01 sweep observation.",
+            ),
+        )},
+    ),
+    "cat_cas_cw02_dihedral_commutator_audit": _FiniteModel(
+        "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
+        "WallBridgePoints.lean",
+        {"dihedral_commutator_access_audit": _FiniteLaw(
+            "cw02Dihedral", cw02_dihedral, declared_input_only=False,
+            assumptions=(
+                "The commutator equivalence [T_a, tau] = 0 <=> 2a = 0 mod N and trial counts are kernel-verified across all 7 moduli.",
+            ),
+        )},
+    ),
+    "cat_cas_cw03_wall2_quotient_killcheck": _FiniteModel(
+        "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
+        "WallBridgePoints.lean",
+        {"audit_wall2_quotient_saturation": _FiniteLaw(
+            "cw03Quotient", cw03_quotient, declared_input_only=False,
+            assumptions=(
+                "Quotient saturation ratios (120/120, 39/39) and abelian collapse 1/64 come from the CW-03 core_wall2_harness sweep.",
+            ),
+        )},
+    ),
+    "cat_cas_cw04_adaptive_catalytic_separations": _FiniteModel(
+        "aa86d0831211c7e7ed09e94e3cfe05d23a308de9144b7a1c11c674180782ce81",
+        "WallBridgePoints.lean",
+        {"audit_adaptive_catalytic_separations": _FiniteLaw(
+            "cw04Adaptive", cw04_adaptive, declared_input_only=False,
+            assumptions=(
+                "The 3-bit MUX 2/3 ratio, short-circuit AND_8 expected calls 255/64, and t=3 linear construction are exact; the 3d+0c UNSAT gap is a CW-04 Z3 witness.",
+            ),
+        )},
+    ),
+    "cat_cas_cw05_1bit_ctime_element_distinctness": _FiniteModel(
+        "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
+        "WallBridgePoints.lean",
+        {
+            "verify_finite_ctime_ed_sweeps": _FiniteLaw(
+                "cw05Finite", cw05_finite, declared_input_only=False,
+                assumptions=(
+                    "The 4-op catalytic XOR toggle restoration is exact; the single-hash M=2n false-positive rate is a CW-05 sweep observation.",
+                ),
+            ),
+            "extrapolate_word_ram_ctime_tradeoff": _FiniteLaw(
+                "cw05Tradeoff", cw05_tradeoff, declared_input_only=False,
+                assumptions=(
+                    "Linear (1.51) and quadratic (1.03) time exponents are finite-sweep CW-05 empirical fits, not proved asymptotic bounds.",
+                ),
+            ),
+        },
+    ),
+    "cat_cas_cw06_universal_t3_f2_sharpness": _FiniteModel(
+        "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
+        "WallBridgePoints.lean",
+        {"verify_universal_t3_and_sharpness": _FiniteLaw(
+            "cw06Universal", cw06_universal, declared_input_only=False,
+            assumptions=(
+                "The pure-linear GF(2) t=3 construction and hybrid AND_3 average (2+5)/2 = 3.5 are kernel-verified; 0/22560 GL(4, F_2)^3 solutions is a CW-06 exhaustive search result.",
+            ),
+        )},
+    ),
+    "cat_cas_cw07_crt_vs_adversary_ctime_ed": _FiniteModel(
+        "72abe023b2b60211376df58a46c322defa4f7f82f0971fce69b959023ea77532",
+        "WallBridgePoints.lean",
+        {"prove_crt_adversary_vs_randomized_separation": _FiniteLaw(
+            "cw07Adversary", cw07_adversary, declared_input_only=False,
+            assumptions=(
+                "The Eisenstein D_2([0,0,7]) = D_2([0,3,8]) = 98 shift-invariant masking identity is kernel-verified; CRT (1.98) and randomized exponents are finite-sweep CW-07 empirical fits.",
+            ),
         )},
     ),
 }

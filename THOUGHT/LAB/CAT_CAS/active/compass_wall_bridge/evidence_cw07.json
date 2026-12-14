@@ -3,11 +3,11 @@
   "experiment": "CW-07",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "4e4a87abb5f4939418c697c29fb4fc85c6ecd82109cc64a052057dc83b8d1676",
+    "lean_lock_sha256": "7177cf2c2e2e1ded391d779cc9dee04b24661a8ebc7fa0d8132261073803d6f5",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw07_crt_vs_adversary_ctime_ed.mechanism.json",
     "mechanism_id": "cat_cas_cw07_crt_vs_adversary_ctime_ed",
-    "mechanism_receipt_hash": "cff4b3ea21da16afd3803b9c5e6f74cb3545d95e7c7e37f3bfc7a6033cfbc2f8",
+    "mechanism_receipt_hash": "d0cb5b363bfdefde168e58fca2f80ba604d231fc3b93ab98ad1928add0272d8a",
     "numerical_results": [
       {
         "actual": 1.0,
@@ -61,28 +61,28 @@
       }
     ],
     "record_sha256": "72abe023b2b60211376df58a46c322defa4f7f82f0971fce69b959023ea77532",
-    "upstream_receipt_hash": "2c8331dbb21a23b3265d6455102eace52df13e736eae3529d0f9e2870f8a476e"
+    "upstream_receipt_hash": "cc03664cb3c2f0cad32c77fc5007321929ba4568234c4f9afc605ef16b1fac3e"
   },
   "honest_scope_ceiling": "Proves unconditionally that non-adaptive deterministic hash-family F_2 testing with M < U requires R >= floor(k/2)+1 hashes and collapses to Omega(n^2) on constructive distinct input X_adv (while randomized universal hashing stays O~(n^1.5) on X_adv), and that global scalar D_2 moments fail via Eisenstein masking [0,0,7] vs [0,3,8]. Does NOT rule out adaptive or sorting-based deterministic CTIME algorithms; deterministic o(n^2) linear-S_cat ED_n remains OPEN.",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "4e4a87abb5f4939418c697c29fb4fc85c6ecd82109cc64a052057dc83b8d1676",
+      "lean_lock_sha256": "7177cf2c2e2e1ded391d779cc9dee04b24661a8ebc7fa0d8132261073803d6f5",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw07_crt_vs_adversary_ctime_ed.mechanism.json",
       "mechanism_id": "cat_cas_cw07_crt_vs_adversary_ctime_ed",
-      "mechanism_receipt_hash": "cff4b3ea21da16afd3803b9c5e6f74cb3545d95e7c7e37f3bfc7a6033cfbc2f8",
+      "mechanism_receipt_hash": "d0cb5b363bfdefde168e58fca2f80ba604d231fc3b93ab98ad1928add0272d8a",
       "numerical_tests_passed": 5,
       "numerical_tests_run": 5,
       "producer": "formalgen_evidence",
       "record_sha256": "72abe023b2b60211376df58a46c322defa4f7f82f0971fce69b959023ea77532"
     },
     "operation": "cw07_crt_vs_adversary_ctime_ed",
-    "parent_receipt_hash": "cff4b3ea21da16afd3803b9c5e6f74cb3545d95e7c7e37f3bfc7a6033cfbc2f8",
+    "parent_receipt_hash": "d0cb5b363bfdefde168e58fca2f80ba604d231fc3b93ab98ad1928add0272d8a",
     "post_sha256": "cff3feda20f941ca6c3e1f2f39463bf46e9f91fabd729c45cfffbcb65ec2d7fb",
     "pre_sha256": "72abe023b2b60211376df58a46c322defa4f7f82f0971fce69b959023ea77532",
     "pure_catalytic": false,
-    "receipt_hash": "25183a00872d7c95ae8c39811a1624cfb2d3ca27b1c212e1f674a858d6ff18cc",
+    "receipt_hash": "d17aa5db8f0993b39925174132159b2746cc149dbba6449d35e6955d20fe157f",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

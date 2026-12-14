@@ -142,7 +142,9 @@ def test_fast_lean_binary_pinning_and_no_lean_fail_closed(monkeypatch, tmp_path)
 
 
 @LIVE_LEAN
-def test_fast_verification_tier_draft_vs_verified(tmp_path):
+def test_fast_verification_tier_draft_vs_verified(tmp_path, monkeypatch):
+    import formalgen.schema as fg_schema
+
     prose_verified = _model("prose_verified_gate", "unmeasured")
     p_verified = tmp_path / "prose_verified_gate.mechanism.json"
     p_verified.write_text(mechanism_to_json(prose_verified), encoding="utf-8")
@@ -171,8 +173,15 @@ def test_fast_verification_tier_draft_vs_verified(tmp_path):
         / "cw01_nonlinear_s5_palindrome_relay.mechanism.json"
     )
     cw01 = mechanism_from_json(cw01_path)
-    assert effective_verification_tier(cw01) == "draft"
-    assert effective_verification_tier(replace(cw01, title="Mutated CW-01 Title")) == "verified"
+    assert effective_verification_tier(cw01) == "verified"
+
+    monkeypatch.setattr(
+        fg_schema,
+        "_DRAFT_PINS",
+        {prose_verified.mechanism_id: {"record_sha256": prose_verified.sha256()}},
+    )
+    assert effective_verification_tier(prose_verified) == "draft"
+    assert effective_verification_tier(replace(prose_verified, title="Mutated Title")) == "verified"
 
 
 def test_fast_real_git_index_snapshot_and_staged_tampering(tmp_path, monkeypatch):

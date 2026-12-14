@@ -3,11 +3,11 @@
   "experiment": "CW-05",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "d53452a4126b800a2049b32a29fd2e06b3d95340c8f9cd07c4618cc00ff279b9",
+    "lean_lock_sha256": "f3ca4b69980f793d9dce7b893eae3f7e121a17ae2a0e3044d72d321d423565c3",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw05_1bit_ctime_element_distinctness.mechanism.json",
     "mechanism_id": "cat_cas_cw05_1bit_ctime_element_distinctness",
-    "mechanism_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+    "mechanism_receipt_hash": "90191279d837067a84cfeb93d4295d5eb0edc91821a73f49bcf6a33c904b46d6",
     "numerical_results": [
       {
         "actual": 4.0,
@@ -61,28 +61,28 @@
       }
     ],
     "record_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
-    "upstream_receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0"
+    "upstream_receipt_hash": "1909c5672f3279ec2d52adb3f46badd2fb6bb009d6371d45599de28dd6f3bd63"
   },
   "honest_scope_ceiling": "Extends Orozco-Sheffield-Williams (arXiv:2610.24377) catalytic array framework to strictly 1-bit decision ED_n, 2-SUM (exact 4n deterministic ops, U <= M), and 3-SUM (4n^2 ops) with zero sorting or multi-pass XOR output, plus randomized O~(n^2 / sqrt(S_cat)) on U=2^60. Asymptotic lift relies on unit-cost Catalytic Word-RAM (tagged 'assumed'); deterministic o(n^2) 1-bit ED_n at linear S_cat=O(n) on U >> n^2 remains OPEN.",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "d53452a4126b800a2049b32a29fd2e06b3d95340c8f9cd07c4618cc00ff279b9",
+      "lean_lock_sha256": "f3ca4b69980f793d9dce7b893eae3f7e121a17ae2a0e3044d72d321d423565c3",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw05_1bit_ctime_element_distinctness.mechanism.json",
       "mechanism_id": "cat_cas_cw05_1bit_ctime_element_distinctness",
-      "mechanism_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+      "mechanism_receipt_hash": "90191279d837067a84cfeb93d4295d5eb0edc91821a73f49bcf6a33c904b46d6",
       "numerical_tests_passed": 5,
       "numerical_tests_run": 5,
       "producer": "formalgen_evidence",
       "record_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89"
     },
     "operation": "cw05_1bit_ctime_element_distinctness",
-    "parent_receipt_hash": "7d32e15b9556b890bb39682faa27c064c3aef6375f0964508408b6d0325607bd",
+    "parent_receipt_hash": "90191279d837067a84cfeb93d4295d5eb0edc91821a73f49bcf6a33c904b46d6",
     "post_sha256": "6aff999753680fc5906c51b228100a8ffe99f89410daedcbbc3fdd8e71f04ff0",
     "pre_sha256": "02d6e560e7afb13581a7fa37e4cc8f6e9c40672b89d03176da9ba963dd19fe89",
     "pure_catalytic": false,
-    "receipt_hash": "2c8331dbb21a23b3265d6455102eace52df13e736eae3529d0f9e2870f8a476e",
+    "receipt_hash": "cc03664cb3c2f0cad32c77fc5007321929ba4568234c4f9afc605ef16b1fac3e",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

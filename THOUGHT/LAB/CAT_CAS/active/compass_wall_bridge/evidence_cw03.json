@@ -72,11 +72,11 @@
   "experiment": "CW-03",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "7878630c55948a39fe69a051c6025d3ef2ee0c6bfd900732a9dde2d3a21e7bbd",
+    "lean_lock_sha256": "61000454875a4f2ac6cd4ab394cee009e0a9d6150da214c3614b09bce589c14a",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw03_wall2_quotient_killcheck.mechanism.json",
     "mechanism_id": "cat_cas_cw03_wall2_quotient_killcheck",
-    "mechanism_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+    "mechanism_receipt_hash": "04bcbc1fe6c598e3a0edf4f4d299b0f58c5d9b08c84dba2a3d6bd75fd724812f",
     "numerical_results": [
       {
         "actual": 0.015625,
@@ -120,28 +120,28 @@
       }
     ],
     "record_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
-    "upstream_receipt_hash": "a7752d637236838eb77eb49c1fb1a45f5b950d52cc5f8ef3e8968a7b70b69af2"
+    "upstream_receipt_hash": "89c245a4443142aeb49d0a296fcf6d5211a3a10e023daab21572ec12d9afabf1"
   },
   "honest_scope_ceiling": "Prunes naive anonymous_memory / MEM-02 future-output state quotienting across all three unrestricted core_wall2_harness.py oracles: 120/120 saturation on balanced_s5_pingpong and coupled_2tape_nonoblivious, and 39/39 (100% of reachable layer-1 random-map image, 39/64 raw) across rem_H in {4, 6, 8} on tall_skinny_treeeval with zero height compression. Not a general impossibility proof; overall Branch 1 and C-Wall 2 remain OPEN.",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "7878630c55948a39fe69a051c6025d3ef2ee0c6bfd900732a9dde2d3a21e7bbd",
+      "lean_lock_sha256": "61000454875a4f2ac6cd4ab394cee009e0a9d6150da214c3614b09bce589c14a",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw03_wall2_quotient_killcheck.mechanism.json",
       "mechanism_id": "cat_cas_cw03_wall2_quotient_killcheck",
-      "mechanism_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+      "mechanism_receipt_hash": "04bcbc1fe6c598e3a0edf4f4d299b0f58c5d9b08c84dba2a3d6bd75fd724812f",
       "numerical_tests_passed": 4,
       "numerical_tests_run": 4,
       "producer": "formalgen_evidence",
       "record_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0"
     },
     "operation": "cw03_wall2_quotient_killcheck",
-    "parent_receipt_hash": "3024404dcd47671adb4346b86fa57b4121a306ce9e36e535c04f45e30e62b36a",
+    "parent_receipt_hash": "04bcbc1fe6c598e3a0edf4f4d299b0f58c5d9b08c84dba2a3d6bd75fd724812f",
     "post_sha256": "1fe23a372337164c964a953ca6caa8bc2a912cab5f76408183d9290862a8a4d1",
     "pre_sha256": "68e97c7979466e64372376c3e9844202a1581fe817aa0d2fcd46c77862856af0",
     "pure_catalytic": false,
-    "receipt_hash": "a84eef08e9472e7bdae5fda454ec2335a8287d5b73ae2929bb4112b15e08e507",
+    "receipt_hash": "23be98acd7ce0f348f82cd8224fad3c0694f2f4219e0a5fc21a5b37969ad6173",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

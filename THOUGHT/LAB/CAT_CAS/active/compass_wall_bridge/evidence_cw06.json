@@ -3,11 +3,11 @@
   "experiment": "CW-06",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "75ee2bc78255e4ef65bcae94f8875a16864c57810fdcd14f2ebec4e8069095b7",
+    "lean_lock_sha256": "33bd0626a6c23b6a68ca957fe98f64d1b6ff253148dc9ab159d887aaaa604d15",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw06_universal_t3_f2_sharpness.mechanism.json",
     "mechanism_id": "cat_cas_cw06_universal_t3_f2_sharpness",
-    "mechanism_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+    "mechanism_receipt_hash": "50e0bfac779905994bf6522e08f6ad0db155ef7a4b9d5887dd6f86ebaba09379",
     "numerical_results": [
       {
         "actual": 1.0,
@@ -51,28 +51,28 @@
       }
     ],
     "record_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
-    "upstream_receipt_hash": "b25e9fdab27f5a24ebb115cec58ce6dacc999bd20a95143c0f80af9e684970e0"
+    "upstream_receipt_hash": "1909c5672f3279ec2d52adb3f46badd2fb6bb009d6371d45599de28dd6f3bd63"
   },
   "honest_scope_ceiling": "Proves an explicit pure-linear GF(2) t=3 universal construction on (s dirty, s-1 clean) bits for all Boolean functions on s=2..6, and proves k_clean*=s-1 is sharp for affine GL(4, F_2)^3 programs on AND_3 via exhaustive 22,560-class quotient elimination. Saving 1 clean bit per node still leaves Theta(H*b) clean space on height-H TreeEval, so C-Wall 2 O(H log b) remains OPEN.",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "75ee2bc78255e4ef65bcae94f8875a16864c57810fdcd14f2ebec4e8069095b7",
+      "lean_lock_sha256": "33bd0626a6c23b6a68ca957fe98f64d1b6ff253148dc9ab159d887aaaa604d15",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw06_universal_t3_f2_sharpness.mechanism.json",
       "mechanism_id": "cat_cas_cw06_universal_t3_f2_sharpness",
-      "mechanism_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+      "mechanism_receipt_hash": "50e0bfac779905994bf6522e08f6ad0db155ef7a4b9d5887dd6f86ebaba09379",
       "numerical_tests_passed": 4,
       "numerical_tests_run": 4,
       "producer": "formalgen_evidence",
       "record_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf"
     },
     "operation": "cw06_universal_t3_f2_sharpness",
-    "parent_receipt_hash": "f02883413673a93cb71fc4bc0f28d4465357e068ce8defde7509c8797438e7d9",
+    "parent_receipt_hash": "50e0bfac779905994bf6522e08f6ad0db155ef7a4b9d5887dd6f86ebaba09379",
     "post_sha256": "e84afddbd237ffe3dc214caabb08c910b74b4131282c1acdf7ab5f244321dd25",
     "pre_sha256": "fd167d818124ba032bbe5edfbea45e2e7bf24e1fb961a8be9e0362ead4df43bf",
     "pure_catalytic": false,
-    "receipt_hash": "58714e175a8c01753aa1e0fd739642a14ef2975e128e0ea05ac647af8a58323f",
+    "receipt_hash": "6ffc0d4d4d49a652bdb4e55b85c34cdd7cb0406744ae289d0f84906fee900712",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },

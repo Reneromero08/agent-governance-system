@@ -117,11 +117,11 @@
   "experiment": "CW-02",
   "formalgen_certification": {
     "accepted": true,
-    "lean_lock_sha256": "9d20e5d8b88ba3a22ec52fecd7e9b9375e8ebfc3b41085d2bd10c3e0b8bdea37",
+    "lean_lock_sha256": "501bc9561de17736c0ae86e22e6f3b991db1ff3bdc2d8f784e28ac4a28669a56",
     "lean_status": "lean_kernel_verified",
     "mechanism_file": "cw02_dihedral_commutator_audit.mechanism.json",
     "mechanism_id": "cat_cas_cw02_dihedral_commutator_audit",
-    "mechanism_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+    "mechanism_receipt_hash": "b2465f6151ac8bd7f4b4fe2f5b25f2f134fbe7d247fe9e7aea05b131571c4280",
     "numerical_results": [
       {
         "actual": 0.0,
@@ -165,28 +165,28 @@
       }
     ],
     "record_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
-    "upstream_receipt_hash": "d4a4d1390bbf41cc153a262c5769f0999e2ace95b20e642dc7feb3ff00b88af8"
+    "upstream_receipt_hash": "46062a515aa005456c1e1ab1ae2de040695d54c6d8a85596a6a46c2e619f123e"
   },
   "honest_scope_ceiling": "Exhaustively proves the finite commutator access criterion [T_a, tau] = 0 <=> 2a == 0 mod N and 3-read catalytic recovery + moving_reference sign-flip failure across N in {15..77}. Does NOT claim a sub-exponential quantum or classical Dihedral HSP solver (C-Wall 0 remains OPEN).",
   "receipt": {
     "layer": "formula_evidence",
     "metadata": {
-      "lean_lock_sha256": "9d20e5d8b88ba3a22ec52fecd7e9b9375e8ebfc3b41085d2bd10c3e0b8bdea37",
+      "lean_lock_sha256": "501bc9561de17736c0ae86e22e6f3b991db1ff3bdc2d8f784e28ac4a28669a56",
       "lean_status": "lean_kernel_verified",
       "mechanism_file": "cw02_dihedral_commutator_audit.mechanism.json",
       "mechanism_id": "cat_cas_cw02_dihedral_commutator_audit",
-      "mechanism_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+      "mechanism_receipt_hash": "b2465f6151ac8bd7f4b4fe2f5b25f2f134fbe7d247fe9e7aea05b131571c4280",
       "numerical_tests_passed": 4,
       "numerical_tests_run": 4,
       "producer": "formalgen_evidence",
       "record_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7"
     },
     "operation": "cw02_dihedral_commutator_audit",
-    "parent_receipt_hash": "462f78a0c4c4f9caeddf3219d64dc4f55fb962f218cae007065fb7f38381533e",
+    "parent_receipt_hash": "b2465f6151ac8bd7f4b4fe2f5b25f2f134fbe7d247fe9e7aea05b131571c4280",
     "post_sha256": "d52b6649ec3f1b31d2800693a566ec10382095b9aa715da856c11b51712c1d0b",
     "pre_sha256": "c2b321b92b3b55012d15d80ac401d3b16ef351808c258b667f594b3d697865b7",
     "pure_catalytic": false,
-    "receipt_hash": "a7752d637236838eb77eb49c1fb1a45f5b950d52cc5f8ef3e8968a7b70b69af2",
+    "receipt_hash": "89c245a4443142aeb49d0a296fcf6d5211a3a10e023daab21572ec12d9afabf1",
     "restored": false,
     "schema": "thought.catalytic_receipt.v1"
   },
