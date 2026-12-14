@@ -1325,6 +1325,20 @@ reply strings than the remaining questions permit. Those account
 for 121 of the lost answers. Can the learner construct a sound
 test for this limit, then improve how it searches in that region?
 
+## Recognizing when no policy could guarantee success
+
+[Reader 25](learning_what_to_remember/CAPACITY.md) reconstructed a
+reply capacity bound in a supplied arithmetic grammar. With the
+same two-error assumption, the bound identified 1,049 of 2,400
+device and budget pairs where a universal guarantee was impossible.
+It learned a fallback on six-name simulations. At 8 through 12
+names it preserved all 923 reader 24 guarantees and gained 146
+actual answers. The simpler fallback earned five more than the
+learned one. A post-score application of the certificate preserved
+all full-preview choices at half the scored splits. The bound is
+necessary and incomplete. A different sensor language would also
+challenge which worlds belong in the calculation.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
