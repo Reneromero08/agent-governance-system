@@ -1522,6 +1522,17 @@ translation models expose a choice of fallback and a separate limit of the
 language. Keep the scored cases out of training. The next writer also
 needs to account for how many independent responses a new view adds.
 
+## Reader 35 transfer · holding a catalytic island walk fixed
+
+[Gen-6 compensation](learning_what_to_remember/PHASE_SIX.md).
+With a supplied rotation of sampled neighbors, the frozen rule proposed
+a coupled tape and frame flip from arithmetic alone. All 32 traces
+survived the paired change. Either half alone altered all 32, exposing
+one connected 1,200-island case that returned false before the flip and
+true afterward. Word choice is consequential even with exact restoration.
+The best XOR model leaves 19 bits. The four-way arithmetic observer
+needs 18. Can a policy turn its own order-two move into a longer cycle?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
