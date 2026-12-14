@@ -1134,6 +1134,25 @@ last-step policy and test whether the learner can identify and
 reconstruct the earlier grouping decisions that leave it so little
 time. Charge addressed fields as well as answers.
 
+## A memory that keeps the next question and loses the answer
+
+[Independent suite v5](learning_what_to_remember/FIVE.md) hid the
+first observation from the receiver. The reopened five-bit B4
+ranking chose all 26 useful actions but could certify only six
+votes. Including the separate D16 mask control gave 32 of 32
+useful choices and nine votes. The constructed joint codes gave
+32 votes and refused eight impossible cases before spending.
+Both comparisons had zero false certificates. The D16 full game
+with the implemented vote needs exactly six bits given shared
+tables, with 36 incompatible histories and 49 sufficient messages.
+
+In a [concrete collision](learning_what_to_remember/shared_port.holo)
+the learner sent 12 twice. It asked the right question both times.
+The answers required opposite votes. The analytic decoder sent 399
+and 400. The next challenge is to learn what must survive a merge
+by finding these conflicts before deployment on unfamiliar games.
+Keep the control tables and evaluated cases outside fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
