@@ -955,6 +955,25 @@ Changing the meter's polarity defeated the procedure on 24 of 24
 new instruments. The next limitation is the rule for recognizing
 which signals are useful. Keep those wirings and bank 71 out of fitting.
 
+## When the names change and the distinctions survive
+
+[Reader ten](learning_to_reconsider/DECODER.md) replayed its prior
+root decision on synthetic meters. At its 29th example it found that
+an inverted signal could still guide all 16 cases to the correct
+branches. Its learned veto rejects two equal observations requiring
+different answers. Lean checked necessity, sufficiency and reuse.
+It survived cold restart with 1,325 archived and 576 earlier responses
+preserved. The 24 earlier inverted meters all worked on historical
+replay, outside fitting.
+
+With two disjoint names for each bit, applying the rule before search
+worked on 12/12 new instruments. Applying it to candidate preparations
+later worked on 2/12. A hand-coded dictionary tied early application.
+We supplied those placements. How can a learner distinguish variation
+in the code from useful variation in the signal when the code itself
+changes with the action? Demand new instrument discovery and a separate
+follow-up after restart, with the same budget for the previous strategy.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
