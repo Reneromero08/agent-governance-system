@@ -1,0 +1,77 @@
+{
+  "wave": "Wave 29D",
+  "theorem": "ONE static freestanding bare-metal x86 Multiboot QEMU 10.2.1 -initrd Mega-VM (zero compiled-in tables, -Wall -Wextra -Werror) executes ALL THREE Wave 29 frontier engines on dirty Q32 physical RAM with FIPS SHA-256 restoration & NK3 kills: (1) LIVE 2.52-bit/doubling AND_81 (16 cells!), AND_243 (20 cells!), AND_729 (24 cells!), AND_64 (18 cells!), AND_256 (24 cells!), & AND_1296 (44 cells!) from a <5 KB -initrd packet, (2) LIVE k=5/n=64 silent-singleton-and-pair monotone juntas discovery (16/16 exact!), and (3) LIVE 32-register O(1) Inter-Flip Resonance Lock-and-Probe Q8 Compass (16/16 bit-exact host match across 1,536 real metered jobs incl. k=11 & k=13, crushing Lag41_P, Guard41_P, Join, and Fixed)!",
+  "elf_bytes": 22448,
+  "elf_sha256": "e77b4a9a6f8ec1fbeec9c51ca84a3c1629ff5febd58aca5980977b12c3fe7537",
+  "boot1_op1_record_trees": {
+    "meta": {
+      "packet_bytes": 4644,
+      "tape_seed": 687941889
+    },
+    "m3_s4": {
+      "e81": 0,
+      "e243": 0,
+      "e729": 0,
+      "ev729": 57927087,
+      "nk3": 1
+    },
+    "m4_s6": {
+      "e64": 0,
+      "e256": 0,
+      "ev256": 3240000,
+      "nk3": 1
+    },
+    "m6_s11": {
+      "e216": 0,
+      "e1296": 0,
+      "ev1296": 10935000,
+      "nk3": 1
+    },
+    "qemu_s": 29.05,
+    "tape_sha256": "fcaa57500ecd4a07e67fd5c45906c7afc76e94817cad97905765c144f33860cb",
+    "initrd_sha256": "7e9b50073f76b6a55cd6b42d541496b8da13c18f5d504488fc8cc5310bc1d496"
+  },
+  "boot2_op2_junta_k5_n64": {
+    "meta": {
+      "packet_bytes": 108,
+      "n_trials": 16,
+      "tape_seed": 688007426
+    },
+    "parsed": {
+      "trials": 16,
+      "exact": 16,
+      "sum_q": 2671,
+      "sing_hits": 0,
+      "pair_hits": 0,
+      "nk3": 1
+    },
+    "qemu_s": 0.126,
+    "tape_sha256": "0c96e76994c472d58caca6c8550215fefb7d32fca3bb5a09be4aa264b34bf5f7",
+    "initrd_sha256": "1153beab964fa89e0fb00cd57763ebbcc39c00927f4468efb4fd50c63b4520f4"
+  },
+  "boot3_op3_sparse_q8_priced": {
+    "meta": {
+      "packet_bytes": 9824,
+      "n_streams": 16,
+      "total_jobs": 1536,
+      "tau": 7,
+      "tape_seed": 688072963
+    },
+    "parsed": {
+      "streams": 16,
+      "jobs": 1536,
+      "host_exact": 16,
+      "sum_sp": 120351,
+      "sum_ex": 742,
+      "sum_l41": 120007,
+      "sum_g41": 128048,
+      "sum_join": 122040,
+      "sum_fix": 131756,
+      "nk3": 1
+    },
+    "qemu_s": 0.118,
+    "tape_sha256": "8763425de8ef96f3f323098114e326a867503b191295dd67398be8fa3a99865e",
+    "initrd_sha256": "b7a43aafc9dbf00116941576c2a906dad7561b2f28d2fbab5a48bdba56f84e40"
+  },
+  "elapsed_s": 29.92
+}

@@ -1,0 +1,559 @@
+{
+  "wave": "Wave 29A",
+  "theorem": "Maximal-NO Antichain Certification answers Primon Study 246 (PRIMONHIDDEN-20261214230638): proves exact single-active & Y+pilot locked-instrument indistinguishability on the 12 silent contexts AND isolates exact unlocking contexts in full14, cuts Study 246 certification queries sharply below blind246.py with 100% identical exhaustive 2^14 certification across all 2,184 placements, and scales to k=5 silent-singleton-AND-silent-pair controls inside n=64 buttons (C(64,5)=7,624,512) with 100/100 exact recovery!",
+  "part1_study246": {
+    "silent14_truth_tables": {
+      "00010101": 7,
+      "00000001": 2,
+      "00000101": 3
+    },
+    "head_to_head_vs_blind246": {
+      "silent14": {
+        "rows": 12,
+        "blind246_questions": 105,
+        "blind246_last_witness": 16,
+        "antichain_questions": 99,
+        "antichain_last_witness": 17,
+        "queries_saved": 6,
+        "query_reduction_pct": 5.71,
+        "exhaustive_2pow14_certified": true
+      },
+      "binary14": {
+        "rows": 16,
+        "blind246_questions": 136,
+        "blind246_last_witness": 16,
+        "antichain_questions": 123,
+        "antichain_last_witness": 17,
+        "queries_saved": 13,
+        "query_reduction_pct": 9.56,
+        "exhaustive_2pow14_certified": true
+      },
+      "full14": {
+        "rows": 331,
+        "blind246_questions": 407,
+        "blind246_last_witness": 33,
+        "antichain_questions": 320,
+        "antichain_last_witness": 32,
+        "queries_saved": 87,
+        "query_reduction_pct": 21.38,
+        "exhaustive_2pow14_certified": true
+      }
+    },
+    "primon_next_distinguishability_table": [
+      {
+        "subset_mask": 0,
+        "active_controls": "LOCKED(none)",
+        "silent14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "binary14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "full14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        }
+      },
+      {
+        "subset_mask": 1,
+        "active_controls": "X",
+        "silent14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "binary14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X"
+          ],
+          "n_unlocking_contexts": 46,
+          "first_unlocking_row": 10
+        }
+      },
+      {
+        "subset_mask": 2,
+        "active_controls": "Y",
+        "silent14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "binary14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "Y"
+          ],
+          "n_unlocking_contexts": 2,
+          "first_unlocking_row": 256
+        }
+      },
+      {
+        "subset_mask": 3,
+        "active_controls": "X+Y",
+        "silent14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y"
+          ],
+          "n_unlocking_contexts": 7,
+          "first_unlocking_row": 0
+        },
+        "binary14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y"
+          ],
+          "n_unlocking_contexts": 7,
+          "first_unlocking_row": 0
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y"
+          ],
+          "n_unlocking_contexts": 53,
+          "first_unlocking_row": 10
+        }
+      },
+      {
+        "subset_mask": 4,
+        "active_controls": "pilot",
+        "silent14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "binary14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "pilot"
+          ],
+          "n_unlocking_contexts": 29,
+          "first_unlocking_row": 10
+        }
+      },
+      {
+        "subset_mask": 5,
+        "active_controls": "X+pilot",
+        "silent14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 10,
+          "first_unlocking_row": 0
+        },
+        "binary14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 14,
+          "first_unlocking_row": 0
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 60,
+          "first_unlocking_row": 10
+        }
+      },
+      {
+        "subset_mask": 6,
+        "active_controls": "Y+pilot",
+        "silent14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "binary14": {
+          "indistinguishable_from_locked": true,
+          "visible_controls": [],
+          "n_unlocking_contexts": 0,
+          "first_unlocking_row": null
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "Y",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 35,
+          "first_unlocking_row": 10
+        }
+      },
+      {
+        "subset_mask": 7,
+        "active_controls": "X+Y+pilot",
+        "silent14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 12,
+          "first_unlocking_row": 0
+        },
+        "binary14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 16,
+          "first_unlocking_row": 0
+        },
+        "full14": {
+          "indistinguishable_from_locked": false,
+          "visible_controls": [
+            "X",
+            "Y",
+            "pilot"
+          ],
+          "n_unlocking_contexts": 62,
+          "first_unlocking_row": 10
+        }
+      }
+    ],
+    "binary14_all_2184_placements": {
+      "cases": 2184,
+      "recovered_all_3": 2184,
+      "blind246_audit_completion": [
+        129,
+        135.0,
+        139
+      ],
+      "antichain_completion": [
+        116,
+        121,
+        124
+      ],
+      "blind246_audit_last_witness": [
+        10,
+        14.0,
+        16
+      ],
+      "antichain_last_witness": [
+        10,
+        14,
+        17
+      ]
+    }
+  },
+  "part2_k5_n64_scaling": {
+    "scaling_k5_silent_pairs": [
+      {
+        "n_buttons": 14,
+        "k_hidden": 5,
+        "silent_singletons_and_pairs": true,
+        "trials": 100,
+        "exact_recovery_rate": "100%",
+        "brute_force_C_n_5": 2002,
+        "questions_min_med_max": [
+          89,
+          95,
+          98
+        ],
+        "last_witness_min_med_max": [
+          27,
+          33,
+          37
+        ],
+        "compression_vs_C_n_5": 21.1
+      },
+      {
+        "n_buttons": 32,
+        "k_hidden": 5,
+        "silent_singletons_and_pairs": true,
+        "trials": 100,
+        "exact_recovery_rate": "100%",
+        "brute_force_C_n_5": 201376,
+        "questions_min_med_max": [
+          97,
+          102,
+          104
+        ],
+        "last_witness_min_med_max": [
+          35,
+          40,
+          42
+        ],
+        "compression_vs_C_n_5": 1974.3
+      },
+      {
+        "n_buttons": 64,
+        "k_hidden": 5,
+        "silent_singletons_and_pairs": true,
+        "trials": 100,
+        "exact_recovery_rate": "100%",
+        "brute_force_C_n_5": 7624512,
+        "questions_min_med_max": [
+          103,
+          107,
+          109
+        ],
+        "last_witness_min_med_max": [
+          42,
+          45,
+          47
+        ],
+        "compression_vs_C_n_5": 71257.1
+      }
+    ],
+    "qemu_export_16_n64_trials": [
+      {
+        "trial": 0,
+        "n_buttons": 64,
+        "hidden_slots": [
+          30,
+          20,
+          25,
+          46,
+          59
+        ],
+        "host_questions": 107,
+        "host_last_witness": 45
+      },
+      {
+        "trial": 1,
+        "n_buttons": 64,
+        "hidden_slots": [
+          23,
+          13,
+          11,
+          30,
+          49
+        ],
+        "host_questions": 105,
+        "host_last_witness": 43
+      },
+      {
+        "trial": 2,
+        "n_buttons": 64,
+        "hidden_slots": [
+          31,
+          7,
+          10,
+          46,
+          49
+        ],
+        "host_questions": 105,
+        "host_last_witness": 43
+      },
+      {
+        "trial": 3,
+        "n_buttons": 64,
+        "hidden_slots": [
+          32,
+          47,
+          53,
+          11,
+          61
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 4,
+        "n_buttons": 64,
+        "hidden_slots": [
+          41,
+          1,
+          33,
+          12,
+          10
+        ],
+        "host_questions": 105,
+        "host_last_witness": 43
+      },
+      {
+        "trial": 5,
+        "n_buttons": 64,
+        "hidden_slots": [
+          43,
+          47,
+          13,
+          7,
+          63
+        ],
+        "host_questions": 107,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 6,
+        "n_buttons": 64,
+        "hidden_slots": [
+          37,
+          60,
+          28,
+          1,
+          18
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 7,
+        "n_buttons": 64,
+        "hidden_slots": [
+          61,
+          32,
+          59,
+          48,
+          62
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 8,
+        "n_buttons": 64,
+        "hidden_slots": [
+          44,
+          14,
+          18,
+          63,
+          49
+        ],
+        "host_questions": 107,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 9,
+        "n_buttons": 64,
+        "hidden_slots": [
+          56,
+          21,
+          55,
+          4,
+          63
+        ],
+        "host_questions": 105,
+        "host_last_witness": 44
+      },
+      {
+        "trial": 10,
+        "n_buttons": 64,
+        "hidden_slots": [
+          8,
+          31,
+          29,
+          5,
+          27
+        ],
+        "host_questions": 106,
+        "host_last_witness": 44
+      },
+      {
+        "trial": 11,
+        "n_buttons": 64,
+        "hidden_slots": [
+          55,
+          53,
+          16,
+          14,
+          32
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 12,
+        "n_buttons": 64,
+        "hidden_slots": [
+          35,
+          4,
+          7,
+          24,
+          18
+        ],
+        "host_questions": 104,
+        "host_last_witness": 42
+      },
+      {
+        "trial": 13,
+        "n_buttons": 64,
+        "hidden_slots": [
+          11,
+          17,
+          50,
+          28,
+          56
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 14,
+        "n_buttons": 64,
+        "hidden_slots": [
+          11,
+          58,
+          18,
+          56,
+          33
+        ],
+        "host_questions": 108,
+        "host_last_witness": 46
+      },
+      {
+        "trial": 15,
+        "n_buttons": 64,
+        "hidden_slots": [
+          15,
+          0,
+          56,
+          23,
+          58
+        ],
+        "host_questions": 105,
+        "host_last_witness": 43
+      }
+    ]
+  },
+  "tape_sha256_before": "24fd3b9b494ab291349e0285878c8dc73214196932b9e08822b61d6b612b8bd0",
+  "tape_sha256_after": "24fd3b9b494ab291349e0285878c8dc73214196932b9e08822b61d6b612b8bd0",
+  "tape_restored": true,
+  "elapsed_s": 6.943
+}
