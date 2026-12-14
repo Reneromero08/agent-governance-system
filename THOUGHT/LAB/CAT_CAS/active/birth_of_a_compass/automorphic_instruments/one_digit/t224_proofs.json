@@ -1,0 +1,1492 @@
+{
+  "arithmetic": {
+    "axioms": [],
+    "counts": {
+      "admission0": 80,
+      "admission80": 39,
+      "alias0": 66,
+      "boundary0": 37,
+      "charge0": 66,
+      "choice0": 1,
+      "contained0": 80,
+      "contained160": 80,
+      "contained240": 80,
+      "contained320": 80,
+      "contained400": 80,
+      "contained480": 80,
+      "contained560": 80,
+      "contained640": 66,
+      "contained80": 80,
+      "control0": 80,
+      "control160": 80,
+      "control240": 80,
+      "control320": 80,
+      "control400": 80,
+      "control480": 80,
+      "control560": 80,
+      "control640": 80,
+      "control720": 80,
+      "control80": 80,
+      "control800": 80,
+      "control880": 80,
+      "control960": 76,
+      "corrected0": 66,
+      "dense0": 37,
+      "excluded0": 80,
+      "excluded1040": 80,
+      "excluded1120": 80,
+      "excluded1200": 80,
+      "excluded1280": 80,
+      "excluded1360": 16,
+      "excluded160": 80,
+      "excluded240": 80,
+      "excluded320": 80,
+      "excluded400": 80,
+      "excluded480": 80,
+      "excluded560": 80,
+      "excluded640": 80,
+      "excluded720": 80,
+      "excluded80": 80,
+      "excluded800": 80,
+      "excluded880": 80,
+      "excluded960": 80,
+      "fourth0": 80,
+      "fourth160": 64,
+      "fourth80": 80,
+      "gas0": 80,
+      "gas160": 80,
+      "gas240": 80,
+      "gas320": 50,
+      "gas80": 80,
+      "indeterminate0": 22,
+      "location0": 8,
+      "nearestOutside0": 4,
+      "order0": 74,
+      "prefix0": 74,
+      "premise0": 16,
+      "reciprocal0": 80,
+      "reciprocal80": 39,
+      "rest0": 66,
+      "siteRadius0": 80,
+      "siteRadius160": 80,
+      "siteRadius240": 80,
+      "siteRadius320": 80,
+      "siteRadius400": 80,
+      "siteRadius480": 38,
+      "siteRadius80": 80,
+      "strictGuide0": 80,
+      "strictGuide160": 80,
+      "strictGuide240": 80,
+      "strictGuide320": 80,
+      "strictGuide400": 80,
+      "strictGuide480": 38,
+      "strictGuide80": 80,
+      "switched0": 14,
+      "weight0": 80,
+      "weight160": 80,
+      "weight240": 80,
+      "weight320": 80,
+      "weight400": 80,
+      "weight480": 80,
+      "weight560": 80,
+      "weight640": 80,
+      "weight720": 80,
+      "weight80": 80,
+      "weight800": 80,
+      "weight880": 80,
+      "weight960": 2,
+      "window0": 4
+    },
+    "exact_source": "69026f7c188b8bd4f61e66728b2e53e5fa5833022236021cada16215db21b701",
+    "lock": "c492afc104192fd7459e3f6a8fa3062aba41ea967e68d086d07ac5c21a75cb80",
+    "sha256": "69026f7c188b8bd4f61e66728b2e53e5fa5833022236021cada16215db21b701",
+    "status": "lean_kernel_verified"
+  },
+  "counts": {
+    "admission": 119,
+    "alias": 66,
+    "boundary": 37,
+    "charge": 66,
+    "choice": 1,
+    "contained": 706,
+    "control": 1036,
+    "corrected": 66,
+    "dense": 37,
+    "excluded": 1376,
+    "fourth": 224,
+    "gas": 370,
+    "indeterminate": 22,
+    "location": 8,
+    "nearestOutside": 4,
+    "order": 74,
+    "prefix": 74,
+    "premise": 16,
+    "reciprocal": 119,
+    "rest": 66,
+    "siteRadius": 518,
+    "strictGuide": 518,
+    "switched": 14,
+    "weight": 962,
+    "window": 4
+  },
+  "engine": {
+    "cli.py": "ab74fb15dbd88077ea1847643e7b027ee775c8f2ef55339929b146eaf16f94b0",
+    "formalgen/__init__.py": "2575b2ddcffabda2a524ea00a0c98f9190f2cf74e41e55054487cf3d9c633ad2",
+    "formalgen/boundaries.py": "573d3ebb4cc244b2e39d2a9c0cf1118f21db1c63f8293234ca037746703dd5f8",
+    "formalgen/bridges.py": "e9a28b59e1df87cfb155b2c091b082fa876b56404f13a727ede85cbc5e6cea44",
+    "formalgen/cache_points.py": "b8bcc4446507b28a27bbd2562cd74d5f7a181d46035bc9d016c6219614538b71",
+    "formalgen/compass.py": "bbe5c32638506b642e13c86aef6540cfcc02eaecfd77fbfb63e3f59479785a50",
+    "formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+    "formalgen/compositional_graph.py": "632144f99512f180ee10c6bd85cd786c51785f8159b3e094144c118e02476c9a",
+    "formalgen/costs.py": "589f3097c7f61f4eec5e08801cb7628e0b933ad050abd49d886caef6f8d85693",
+    "formalgen/custody.py": "d2878249e7041ec0ef7ec69d818a11a4021b5a2e123b8a21d3704518d471d48d",
+    "formalgen/diagnostics.py": "d86f0ded4e432427a1371b40434ebb6edd45d2ae3bc9d78d4703f85e2bf2b458",
+    "formalgen/dynamics.py": "577bd652e8d675d1870eb535399fce575d56238f2b6c1bea9fdd1de7cb69da58",
+    "formalgen/equations.py": "e3ddf63a0c5e30efe86c021fe746eda2cefeb4c4324d5ee2f2f12a3ec5b3015c",
+    "formalgen/holtz.py": "2f60fe25963b96e2a6a67a9dde7fac237be31dacc051fdf6f87ba2916f0b69d5",
+    "formalgen/lean_certifier.py": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb",
+    "formalgen/loader.py": "9937fb66a4265482c107e80e4312e954e2f0a02a83a65a9687dab48c190c216f",
+    "formalgen/mutators.py": "17329fa3cd461e254e75fe73b829488f6f51405caa4d0a79db7ee3554c0589a0",
+    "formalgen/paired.py": "91f4765080f21f5e015c2fa6ab5ae1be984c01e584eb825bdc5f62590b696941",
+    "formalgen/pipeline.py": "65e59016ebdf776586c1646f4233e31c73e6926992fb02ac888bbd728f456feb",
+    "formalgen/schema.py": "340e66a0c28a8552d118406975aea221545e076423d9bffde15ee395c98a72e3",
+    "formalgen/typing_and_feasibility.py": "666637898e60d9c9d96dbc8b730f89d91802b0f43287baffe5f7d4cefab43f12"
+  },
+  "exceptions": [
+    [
+      "initial",
+      null,
+      "reciprocal"
+    ],
+    [
+      "queue",
+      null,
+      "reciprocal"
+    ],
+    [
+      "queue",
+      null,
+      "reciprocal"
+    ],
+    [
+      "midpoint",
+      null,
+      "reciprocal"
+    ],
+    [
+      "midpoint",
+      null,
+      "reciprocal"
+    ],
+    [
+      "midpoint",
+      0,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      0,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      0,
+      "rest"
+    ],
+    [
+      "midpoint",
+      0,
+      "rest"
+    ],
+    [
+      "midpoint",
+      1,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      1,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      1,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      1,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      1,
+      "rest"
+    ],
+    [
+      "midpoint",
+      1,
+      "rest"
+    ],
+    [
+      "midpoint",
+      2,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      2,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      2,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      2,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      2,
+      "rest"
+    ],
+    [
+      "midpoint",
+      2,
+      "rest"
+    ],
+    [
+      "midpoint",
+      3,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      3,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      3,
+      "rest"
+    ],
+    [
+      "midpoint",
+      3,
+      "rest"
+    ],
+    [
+      "midpoint",
+      4,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      4,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      4,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      5,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      5,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      5,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      5,
+      "rest"
+    ],
+    [
+      "midpoint",
+      5,
+      "rest"
+    ],
+    [
+      "midpoint",
+      6,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      6,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      6,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      6,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      6,
+      "rest"
+    ],
+    [
+      "midpoint",
+      6,
+      "rest"
+    ],
+    [
+      "midpoint",
+      7,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      7,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      7,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      7,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      7,
+      "rest"
+    ],
+    [
+      "midpoint",
+      7,
+      "rest"
+    ],
+    [
+      "midpoint",
+      8,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      8,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      8,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      9,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      9,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      9,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      9,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      9,
+      "rest"
+    ],
+    [
+      "midpoint",
+      9,
+      "rest"
+    ],
+    [
+      "midpoint",
+      10,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      10,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      10,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      10,
+      "rest"
+    ],
+    [
+      "midpoint",
+      10,
+      "rest"
+    ],
+    [
+      "midpoint",
+      11,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      11,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      11,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      11,
+      "rest"
+    ],
+    [
+      "midpoint",
+      11,
+      "rest"
+    ],
+    [
+      "midpoint",
+      12,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      12,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      12,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      12,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      12,
+      "rest"
+    ],
+    [
+      "midpoint",
+      12,
+      "rest"
+    ],
+    [
+      "midpoint",
+      13,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      13,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      13,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      13,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      13,
+      "rest"
+    ],
+    [
+      "midpoint",
+      13,
+      "rest"
+    ],
+    [
+      "midpoint",
+      14,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      14,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      14,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      14,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      14,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      14,
+      "rest"
+    ],
+    [
+      "midpoint",
+      14,
+      "rest"
+    ],
+    [
+      "midpoint",
+      15,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      15,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      15,
+      "strictGuide"
+    ],
+    [
+      "midpoint",
+      15,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      15,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      15,
+      "rest"
+    ],
+    [
+      "midpoint",
+      15,
+      "rest"
+    ],
+    [
+      "midpoint",
+      16,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      16,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      16,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      17,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      17,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      17,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      17,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      17,
+      "rest"
+    ],
+    [
+      "midpoint",
+      17,
+      "rest"
+    ],
+    [
+      "midpoint",
+      18,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      18,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      18,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      18,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      18,
+      "rest"
+    ],
+    [
+      "midpoint",
+      18,
+      "rest"
+    ],
+    [
+      "midpoint",
+      19,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      19,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      19,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      19,
+      "rest"
+    ],
+    [
+      "midpoint",
+      19,
+      "rest"
+    ],
+    [
+      "midpoint",
+      20,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      20,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      20,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      20,
+      "rest"
+    ],
+    [
+      "midpoint",
+      20,
+      "rest"
+    ],
+    [
+      "midpoint",
+      21,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      21,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      21,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      21,
+      "rest"
+    ],
+    [
+      "midpoint",
+      21,
+      "rest"
+    ],
+    [
+      "midpoint",
+      22,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      22,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      22,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      22,
+      "rest"
+    ],
+    [
+      "midpoint",
+      22,
+      "rest"
+    ],
+    [
+      "midpoint",
+      23,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      23,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      23,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      23,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      23,
+      "rest"
+    ],
+    [
+      "midpoint",
+      23,
+      "rest"
+    ],
+    [
+      "midpoint",
+      24,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      24,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      24,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      24,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      24,
+      "rest"
+    ],
+    [
+      "midpoint",
+      24,
+      "rest"
+    ],
+    [
+      "midpoint",
+      25,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      25,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      25,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      25,
+      "rest"
+    ],
+    [
+      "midpoint",
+      25,
+      "rest"
+    ],
+    [
+      "midpoint",
+      26,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      26,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      26,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      26,
+      "rest"
+    ],
+    [
+      "midpoint",
+      26,
+      "rest"
+    ],
+    [
+      "midpoint",
+      27,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      27,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      27,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      27,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      27,
+      "rest"
+    ],
+    [
+      "midpoint",
+      27,
+      "rest"
+    ],
+    [
+      "midpoint",
+      28,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      28,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      28,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      28,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      28,
+      "rest"
+    ],
+    [
+      "midpoint",
+      28,
+      "rest"
+    ],
+    [
+      "midpoint",
+      30,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      30,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      30,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      30,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      30,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      30,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      30,
+      "rest"
+    ],
+    [
+      "midpoint",
+      30,
+      "rest"
+    ],
+    [
+      "midpoint",
+      31,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      31,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      31,
+      "rest"
+    ],
+    [
+      "midpoint",
+      31,
+      "rest"
+    ],
+    [
+      "midpoint",
+      32,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      32,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      32,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      32,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      32,
+      "rest"
+    ],
+    [
+      "midpoint",
+      32,
+      "rest"
+    ],
+    [
+      "midpoint",
+      33,
+      "boundary"
+    ],
+    [
+      "midpoint",
+      33,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      33,
+      "siteRadius"
+    ],
+    [
+      "midpoint",
+      33,
+      "rest"
+    ],
+    [
+      "midpoint",
+      33,
+      "rest"
+    ],
+    [
+      "vertex",
+      null,
+      "reciprocal"
+    ],
+    [
+      "vertex",
+      null,
+      "reciprocal"
+    ],
+    [
+      "vertex",
+      0,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      0,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      16,
+      "boundary"
+    ],
+    [
+      "vertex",
+      16,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      16,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      17,
+      "boundary"
+    ],
+    [
+      "vertex",
+      17,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      17,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      17,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      19,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      19,
+      "siteRadius"
+    ],
+    [
+      "vertex",
+      19,
+      "siteRadius"
+    ]
+  ],
+  "laws": {
+    "EdgeGuard": {
+      "dependencies": {
+        "anyCenter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "midpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "vertex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "d79052747df0afa7907b0297df5dacb1e8c2494d47a53edee58edfdff3867139",
+      "sha256": "80f6891c02dd9c22d1a5393678d2e0bfc63f4815fe58670ee98cefcca90ab8f3",
+      "status": "lean_kernel_verified"
+    },
+    "EdgeWindow": {
+      "dependencies": {
+        "crossing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "differences": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "oneWindow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "samples": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "6c83279f95a985627c1c60a2a370bb37f89f35799a3bc733e7c5a3c45ee41e61",
+      "sha256": "6c3bf071eef1e9064b11abd55aea71b2ba841b48dfff1916c592a52cc1427e03",
+      "status": "lean_kernel_verified"
+    },
+    "FoldBudget": {
+      "dependencies": {
+        "budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "minimax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "precise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "5449481ee3f11f785f25d6d76663d1faa6aae2217a10f9d2ca6c5f56ec5a07dc",
+      "sha256": "384eeac41ea74b43f5ff6867d8f41dcdbff7ddf72c52b4f3db0d60205eb60ce4",
+      "status": "lean_kernel_verified"
+    },
+    "SafePrefix": {
+      "dependencies": {
+        "earliest": [],
+        "preserve": [],
+        "shrink": []
+      },
+      "lock_sha256": "85a1d898c8d835d0b0e63b03543f489663597bba9314eaba6698923b5a17656b",
+      "sha256": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+      "status": "lean_kernel_verified"
+    },
+    "SelectivePrefix": {
+      "dependencies": {
+        "closerFails": [],
+        "gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "preserve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "resolved": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "shortSafe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "2c8dff7854c90258f708402537242a8d92ec92be2ce731ea37149ad72ae0efc2",
+      "sha256": "1d822bf7ca4e5da89fd971ed427b7c5855c4a678dfa33f3c5239f0003bfa4bec",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "links": {
+    "initial": {
+      "eligible": 18,
+      "links": 17,
+      "maximum": 236023,
+      "nearest_excluded": 70786272,
+      "tested": 578
+    },
+    "midpoint": {
+      "eligible": 35,
+      "links": 33,
+      "maximum": 263358,
+      "nearest_excluded": 48610748,
+      "tested": 1122
+    },
+    "queue": {
+      "eligible": 31,
+      "links": 29,
+      "maximum": 263358,
+      "nearest_excluded": 48610748,
+      "tested": 986
+    },
+    "vertex": {
+      "eligible": 35,
+      "links": 33,
+      "maximum": 263358,
+      "nearest_excluded": 48610748,
+      "tested": 1122
+    }
+  },
+  "scope": "Lean checks conditional laws and supplied comparisons. Python supplies the minima, maxima, radii and operands. Match and fourth checks span all four cohorts. Product, weight and control comparisons cover midpoint and any new vertex estimates. This does not certify spectral completeness, quadrature, physical interpretation or the quadratic discrepancy premise.",
+  "sources": {
+    "../apparatus.py": "b419201c6f717ee7080466319902387b368985f826d60af43cc27ff2168ae955",
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hardening/collocation.py": "55397188967ebf2b22b15c366ddda1eae8e3f9a405c6f516666500f29cbe3e57",
+    "../hardening/instruments.py": "65ffd1c97efb8e79938541f6151cb77df87935512eda92a7f946238bbf03e09b",
+    "../hardening/strict_match.py": "543041ccf27e86e1dcacf6f92aedd94d38f38ed4e8ac0a9a5dcc90f699e95fa5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/audit41.py": "0bd532c069aae7cab1cbfa916cf1de27b395905979c5922e3cb1f322656b761d",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../hidden_41/design.py": "42a482500c6243293fc56e480b42bd87de140e8bee23ed2ea15c719e9bd7e326",
+    "../hidden_41/diagnosis.py": "f6362459a280d633cc13a134c7c990c10d47fecb17ea71b6b811d0344d2c9080",
+    "../hidden_41/fit41.py": "cfa316194cd45bf92ff537048f77f5c345503e09929a736ec1d069588fccf8fd",
+    "../hidden_41/nodes41.py": "ca70303026283faf3453de600e0f63901e1b8cd04ed40ab6da59286d78468428",
+    "../hidden_41/score.py": "c8ba6d9b9ea206d67fa5871afe3e665772352303d8a78353072e29005eccd8cb",
+    "../hidden_41/third.py": "3785302bec53254bce24debad26b59d3e45868b1d4222e31bc8133df9aed6b83",
+    "../hidden_47/base47.py": "e79031a15bfe1e9830d9a71d8f49cd3a5948df8b30a6196d26b66e06f5ca6462",
+    "../hidden_47/fit47.py": "2d1e49c92ee54eecc4a526a2be7a2d1d9efb44446808dd8a292c91a2e56ff4cc",
+    "../hidden_47/nodes47.py": "7bd337bef697d5212cb9757a4bde31b424516a698e060194004b30f7dc9527a1",
+    "../hidden_47/score.py": "aa505d5e89175384c655f94a884df16229daad2b47bd77d92af1b882135d7df5",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/check_guard.py": "14bedb9c027352f08657947c2d3bd0705d1fa6b1a5eeeb6430cb095b966938fb",
+    "../node_guard/enclose.py": "340df36de8065491b8c7a300334c168a46b0a6ba3468f141541a97a4b09c8e85",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../node_guard/profiles.py": "f8f7dbe4f56238e98a5f3fdd4afe360d84eb22653573c927f084ba077ff5c1fe",
+    "../node_guard/score_guard.py": "21558740711bb18e7f8dc489ba0cc2816114d42d95bdbb3179c11d62f1c29098",
+    "../node_guard/window.py": "e560a43e19a2e88c2be4c1b3e6824d7a3b481a67c7e628c2a29dba2e218fdbe2",
+    "../prime_observer.py": "17dbd72bbdc0fc6280ea95a389a8a3d5c276635898e8b2a4f3a0288c0f05001f",
+    "../spectral_140_150/acquire.py": "353b22f46c6b61caa8f0a198112a17f5898101851af568b0b5ec43cc441a073d",
+    "../spectral_140_150/adaptive.py": "94197029873edb32f81afbe0812236699bc00bba29c0d973418684aad1852e54",
+    "../spectral_140_150/calibrated.py": "20091487c7327a7b9baea1bfa90ee6bf635e3663eab60b450df060b9b8c84bad",
+    "../spectral_150_160/ambiguity.py": "c411deee398587d4360cf2c2021fdcdaf24b9578cbe120e08f775973c6b96a52",
+    "../spectral_150_160/transfer_policy.py": "c95c92b76d04282de94b804f27782a91c7f62c21d0fe0f6488a054faaac6d4b4",
+    "../spectral_160_170/panel160.py": "475fe8af18102f497fb2812d39ad54a47694238a8459ffe96f760f19b1859a31",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "../spectral_170_178/guess170.py": "67dd9ff20770303b5ea44766cdca2dd4a0e514e3d7e2546e7a97647ff68deb33",
+    "../spectral_170_178/observe170.py": "0b8ee9ffba6fdde0de97b34028da64e6da42fd19f59815dacd51b80546ccadcc",
+    "../spectral_60_70/accurate_wave.py": "88835003a171b938f81a99864d6701c624ba3b118357c31ef4425bfba5047232",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "EdgeGuard.lean": "80f6891c02dd9c22d1a5393678d2e0bfc63f4815fe58670ee98cefcca90ab8f3",
+    "EdgeWindow.lean": "6c3bf071eef1e9064b11abd55aea71b2ba841b48dfff1916c592a52cc1427e03",
+    "FAILURES220.md": "517a48c8cb10a9d6d8c57248d99d265cf6fb90e91fd843ce7d54afb38d92e0d6",
+    "FoldBudget.lean": "384eeac41ea74b43f5ff6867d8f41dcdbff7ddf72c52b4f3db0d60205eb60ce4",
+    "MOVING.md": "aed0462ba9af199cfc5e5302279b18d7aa82ae3411e197684e733b15d486cbc2",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "QUEUE214.md": "09c3a6a773a63cb1b5b0f031d9ce7aa8c6123b0916f4ccc772ac55fbbe5d9a82",
+    "SafePrefix.lean": "742e4402f8b00f42d352d51422f6f52229583703089052d2b5be59d7de01da8c",
+    "SelectivePrefix.lean": "1d822bf7ca4e5da89fd971ed427b7c5855c4a678dfa33f3c5239f0003bfa4bec",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "TRANSFER216.md": "5f08d78af9b9bfe608f363a67f794df5113d1775249277db208b1c61f6be649d",
+    "TRANSFER218.md": "3f5ab02a58fa2ab9ec45a41af83fe0e405f3d6c87d690bbdcea60a5e85138757",
+    "TRANSFER220.md": "1e1a05b408fd85a34cd81a5d4263bf05743e38c33df06d90d77d9f9979b23c0a",
+    "TRANSFER222.md": "ccb46b01a4932a49ff44c7e980f776b91383311f52893e9368c7221d4cf2bf70",
+    "TRANSFER224.md": "0f59395fc0ed32848a3bd7f40b4a00681ec40cf750408e33f2f5780c9a4b264a",
+    "WaveGuide.lean": "69adf5f4e801a4f323af628e4bdbaf1e5285162a23a12d8021cae47da62ec1c7",
+    "audit192.py": "d83c0e6e0443ec1d747ca486da393dc983cda8c7a485ac1678e62483eae120d7",
+    "audit_reflect212.py": "4f02398b1cb5ec786acda37f7469d5d58e1af5a6c9e7304f75684ac1c8f566d4",
+    "band192.py": "062d01b244d64b8689fb533a67fc28be6944ab04d2d42203f52ac1012505504a",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "band216.py": "09d3d7a3e8449ed72755bbe7af0b594353d19287a4392845825e057ac6ea98e8",
+    "band218.py": "2d98a8fb71df372fa9655931900dfb3745fc1fe388337a7cc670fba2ace51915",
+    "band220.py": "a224ca97a225cf997c04c85337dfe3d991aff689d2a6ef218cdb93f709d9eb1e",
+    "band222.py": "6abd30639555b4959432a03862c8e81b0b6cbce49489038503bfba86a33304ba",
+    "band224.py": "380d69412e7bd1a6d54b4b2b8a4102742886b0e313020f721b4475a122bdb473",
+    "bend216.py": "603f458953501b6f87bf8832e1b5ecee81068c15d61ba7749127af230f7ea636",
+    "budget214.py": "7404efa46c9ec74b43af74ae59a463bde73c11188bff2948807e295056295ebb",
+    "catalogue194.py": "05e1bb3df9c18ff00345bac9886537eb512c295e703b351ef1dc623439a73910",
+    "choose188.py": "05cc19908c70e27c0eba1facea6012f09992694f84b7f37b5acacb897775ee73",
+    "compare190.py": "d9f1812e1e29e61bb595bd02b12fa4fc7f1d45f01809402ab18c61fb383d462d",
+    "cost206.py": "407d9fa3d6ca960ba56066da9823eac2ae6b8c8166fcf5b42738a082db6f73ae",
+    "counts192.py": "79b0272a15edaf51368b04707b55fbc8bbcb516a344c4f7a90fa4af62bdabca6",
+    "cover210.py": "752c3581042b4c245d2bfc0a7661a24e119a61cf6947d0c8ae9fd24854cf9efa",
+    "diagnose214.py": "445460a88eab649998390faddc579dbe22f01acbcf48c6f6c6a955ac709415c1",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "direct208.py": "e26cb30359e22e41317077f0681db37dc61f324442bace522581a84ac29a12df",
+    "disc214.py": "c6fcad18340c753754304285d52f23030a01523fac58f483989bd61eb47d402e",
+    "exchange188.py": "c57848c716f3897d9ada21d94097d21b130693f2ec9591dc0361d94e0d7e76bd",
+    "failures220.py": "953692a72dee39828c7ba34eb45dd9c38d652f5dc0336a3e48c38b0be3ab5635",
+    "fold214.py": "6cce610cfa9ea59c0623d05445e031a9265c33e91e020108512a2d9a5f1d8fe4",
+    "forecast188.py": "9a045247e9f20e0701d1d4eff9d800ce220b2438ab1b1f0760344c1e733393b8",
+    "forecast190.py": "f4afff0fb4de82461e0779d77701b4077f3dc4a7053ad36f56fbc368c1145cf0",
+    "forecast194.py": "94b53ac70c254adfd40547f98359806b1554d9a91a209dea18fdff4210e8ce1b",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "gas196.py": "a16fbb09fc821d18ff7024788379f93262903a5ddf9c9dcf46c63f4f60e1d1fe",
+    "gas_boxes208.py": "94ebee7d118b30c9f5883554873e72fcc07e340741dc89b43a9f8ab6b79d14e9",
+    "gas_gap208.py": "bdaab4bb81f288a9d8695e909e951f981c5600cfe19047f8c2575b29777d8cfc",
+    "geometry200.py": "7d3a177f52d57bd52a9fd1702638249b62e7c3996cc0df4f3057c98d6e398c86",
+    "grade188.py": "5da6e22e7002b970ad9ad3375b3699b4119a9c6e51883ae62e2d492d943409a6",
+    "grade214.py": "ed1ac2918c355e807735c5de461cebb1d22bd92ade37d6b04d443f65c836eaeb",
+    "grade216.py": "05ed2f5502708d8747104f44d211fa33f41aa0ce24576928866a4000dcb1bb5f",
+    "grade218.py": "a96dde16ef9c3eb7184b85f015d89cb1a6aac64b43a444c62929a5c79c1a99bb",
+    "joint192.py": "a81f2a9da3d5089586e00ea83d97d1b3d2335a4faf1d5d18799083cb13f673e8",
+    "judge216.py": "1308cce5e0dfd4c5492915bacc77216f6413a45b8cada8349351c005a3253a1a",
+    "judge218.py": "56c5f372e283cbf035266a99fabbc23567d6bacca127035aa32e49caf2287618",
+    "jump216.py": "1107dacd98dd687795128cd89d054985dd882bad0f3bb34363c09509b8838a5a",
+    "loss188.py": "b6d46dbe983231579502d60e4969f35be7693a02a30f348c8784dbca4bed7a81",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "mesh198.py": "1304e83a105776d0ec677672b3095a5aa04d532ad6939360560eeaf48f333dab",
+    "observe214.py": "270597f778dd42af306dc46cda02128841b06caee6da099916ee0104ef7b41ef",
+    "observe216.py": "c2aa25af68214d5fe0b16578a53bd7c35761ad8e059702c1c459c86d209bd717",
+    "observe218.py": "09b883376bec4c3fa1d6e31354a65cdb7d8a21639c5df738048f3358e67079e0",
+    "order212.py": "83beda8e620f108cff24094c12c7a060fed31d647ffe227fd22b012674d3daa7",
+    "panel_audit214.py": "a644b6164ff7f811f383d3fe39bc75a4a7a700b6ba647fcfe00a69a1e6f229cf",
+    "policy216.py": "37d5d9099485a0465b2330fd9998205842257ed842ef87983692f18f80a7c50c",
+    "prove210.py": "b551f6f6c23a3edeb58fb5cdea7488960e3864e696f0a4a33d5ae13c075389cd",
+    "queue214.py": "b3ba7c8ddf76518b04a345cfc10b5def16715defcde7ba617dace07c95737f0f",
+    "queue216.py": "03be48e4c92fcc4b48ae837818969b13423732dc0d684576cf06f462c0ff26bb",
+    "reference194.py": "1d4942c19f0e6c713a6171bbcdaad55d50c00e4e0d73e2db3ad7672ab475316e",
+    "reopen.py": "cf097a2ee5af8c87614802ebc4ca7fb61f17e7aa7ae2553c56dd3182c4502d33",
+    "repeat224.py": "85c9dc6d658a4828cd716c208a45405ec5b6d0f23cb8c72cfd6497f2c0d51cf5",
+    "rules218.py": "a991b89825f006fdca010eb58317b295465c6761c061b19c892b7a1f544a036a",
+    "score194.py": "fde9d41f60131277756a9fb681c55bbd95ba35eaf95c32379ee7d5ce717f422d",
+    "score198.py": "2a14bc72918ed19fddd9feeee1eeebb20f2af99ec6650a93ac4189dd7dc66c9b",
+    "score200.py": "1612c56c255d077d7822257ce68f2b866608beb60306faaf80bb8a93ea28d02b",
+    "score212.py": "79d8918012f871d0e1e11d9d67e743b5016b3808c84e5c941010f082c51a0e4b",
+    "score220.py": "dc963050fad7655283fc9f2aa455ca14089a1ebfcb91698f86ae99cf8db1e7b3",
+    "sealed222.py": "e437d02231beedc6fe3dc25068109c38ec4444f27373099cc8c439e24b94c60e",
+    "select214.py": "b27a8b3c5143dbe985db7226e571e8d9ddd6bb4d317f962b66f6afbfd89d5dd1",
+    "shift212.py": "29ccf2ece96e1c2c18cc3f7568637aa98fc462fcc5bfebfd2a7cc1dc11c0924e",
+    "sparse214.py": "0e988aab8d5f61d1c4e83cd860515b28a26d5547c60a0c77d3345dc07c2377ba",
+    "strategy218.py": "de68959d7a885d4a219be69c0ea38493dead8c774dc2a65f25b6981d88501726",
+    "t218_rules.json": "5f912e1150548fe4654b6bc2e257ffcd098f2f17bf0498244d457bbedf9e4ea4",
+    "t224_catalogue.json": "72b78352e2d1f54b4b4c4d5a90f5ccfb2050fa85db6a37878967ca75e617746c",
+    "t224_decisions_high.json": "d3a070981960b560fea8e4a2aa62bab552097440c4b240764daa5315462d09db",
+    "t224_decisions_proposal.json": "09481a771ce15ce90bba1f37a8c3055586bce408e5fd3893070b5540a02e0e86",
+    "t224_direct.json": "454082fcad2783d3af5b43d34254f98d9b5c42889ac1abd89bcfd0315c4ed6b6",
+    "t224_edges.json": "adfee5577cf2addef6c17eec52cd74732575fbfdc262ac2ff832f43fc58fd4c7",
+    "t224_eleven.json": "4000fd50d7cb1bdc066e4f1266e5af6771529f0b66db5b3baf16752159fc80a7",
+    "t224_extension.json": "c15bffd16a12a3858138d2d288c0dac5c5ddc1496405a0f41ae2bf2c210750ec",
+    "t224_fold.json": "e8ed8deee8b6fb779f667ea3634dd244690715f0596a18f49f7dca168cfa0c46",
+    "t224_fourths.json": "060217fbaadfd4502ee60f85dc91991f9edbf33d637671714a1e816e375bd605",
+    "t224_integrals.jsonl": "55c749f85e2508c1ce5e9744d52ce0c25d4a05097bdf16b9848b2f0aa1deb7bc",
+    "t224_judgment.json": "620d676a1e68b815abae6ec04622d0e75529cb944a6f2c948b17be292455a1d4",
+    "t224_matches.json": "f6ddae31d544e52a8aab841f628621558ef35589b02912c607a7035112e39681",
+    "t224_midpoint_fourths.json": "ea07227c6dffdc7a5377c6e5f54e85db98a4b39ce2a9ecfe9bce8187d2744575",
+    "t224_midpoint_matches.json": "95c32edb6c624e8f7cc64d02a0792368129e03ecb861f8c40d2b8ee69d000758",
+    "t224_policy.json": "982abe463d871630fc9c1e3734cbc711b4beac1ec4d100dedae1a3e4f9b04d1d",
+    "t224_predictions.json": "544afd05da1afa56af07a2daf1826acd013e8f8b3ff3cd164d9dcf8908343f1b",
+    "t224_public.json": "8774399a96ae935dff88a4ebc9d41fc92405131818aa9dd9b20f0a402336466a",
+    "t224_queue.json": "367d57073498314d3cdc2ba35b5ed02e211afa79c13ed1ab70c5cbb28a931d5b",
+    "t224_queue_fourths.json": "52141f87ef2b3d752bde8d06fced2884231e1dce75dbc04b12fbf72d1a1c5742",
+    "t224_queue_matches.json": "4675d210d58733470ff5c0c051a17009d46c435c736244f4d5259987519da05a",
+    "t224_results.json": "2e7c930e7d432f68a21ab338deeca5cbd65c8c5394a034f2647c4df163fbfe33",
+    "t224_search.json": "b9fe93de96a8ec74a4cef7f15d3a414eabc8c24a268ce12a3a9918eafe515cfa",
+    "t224_selection.json": "8668feb90797589ed4640b4e9715fc5d6fcfd094cd392d45b77cc3f0634fe622",
+    "t224_shared_decisions_high.json": "de37c8a50ee47445a71160947bef3229633987d20cfdf54bdc27ebbf6879a80c",
+    "t224_shared_decisions_proposal.json": "f0de9943c58bbecb3f67c19a845288fa468ae5ff07004ab6a6721d3377b686b9",
+    "t224_sparse.json": "7441e567562bf24b628d3b154fbdf1c5848a43aee5bc20e54e59400adf97cb45",
+    "t224_strategy.json": "c2361b4d1064a4a427bbc64043a19b97e92e10cc7b10068069938b9b48b38712",
+    "t224_stress_decisions_high.json": "cdb5fd697fb6bd9e2863b0c345ae8823bd106c8d1469fe01d0319d8cb9e8bf58",
+    "t224_stress_decisions_proposal.json": "a5d1955a5deb800b5fec39ef4310b2ad46bb329eeae575b5aed7b7cb76896aaf",
+    "t224_survey.json": "bfa3de60c33ee29cbaf09ba627162074efea1a7962a6ba135ee75990a5b39b96",
+    "t224_vertex_fourths.json": "79c80f704314173f98342bef79e13a970c8c5868754ec7b43a517a9cab7e9ae3",
+    "t224_vertex_matches.json": "95c32edb6c624e8f7cc64d02a0792368129e03ecb861f8c40d2b8ee69d000758",
+    "t224_waves.json": "b56aac18ab51e0c777c19a647ee3c70ef41a415d9fd6dd79a976b36ed5961361",
+    "t224_weights.json": "f54772aefc76648185d4f645949933bb5ee123a6531177cdeef1b18e74d8fd74",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "verify214.py": "4905694366bd801aa6f63d4a6499acc30d204a08c8119a5e9e0771eb72339a96",
+    "verify216.py": "501aef0c6b74cbce1f1c29bb0024f79dd5e6f964b7da14c76eada1928041b2e0",
+    "verify218.py": "fc2806beeaca5c7201c5fd7f41d6c314a3b188df27a101384603e7ff77cea771",
+    "verify_shift212.py": "a72f997d49451c61281c65e6fad5404732b27bae43a6ebe1ff95e6ebde815a79",
+    "weights214.py": "29761e67b6266a655fc0ef025071853d14c35cdb4c7bf352e56edfd23ebe2fed"
+  },
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
