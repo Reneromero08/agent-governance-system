@@ -1,0 +1,7672 @@
+{
+  "costs": {
+    "high": {
+      "per_packet": {
+        "0": [
+          5,
+          6
+        ],
+        "10": [
+          5,
+          6
+        ],
+        "11": [
+          5,
+          6
+        ],
+        "12": [
+          5,
+          6
+        ],
+        "14": [
+          5,
+          6
+        ],
+        "15": [
+          5,
+          6
+        ],
+        "16": [
+          5,
+          6
+        ],
+        "17": [
+          5,
+          6
+        ],
+        "19": [
+          5,
+          6
+        ],
+        "21": [
+          5,
+          6
+        ],
+        "22": [
+          5,
+          6
+        ],
+        "23": [
+          5,
+          6
+        ],
+        "24": [
+          5,
+          6
+        ],
+        "25": [
+          5,
+          6
+        ],
+        "26": [
+          5,
+          6
+        ],
+        "28": [
+          5,
+          6
+        ],
+        "3": [
+          5,
+          6
+        ],
+        "30": [
+          5,
+          6
+        ],
+        "33": [
+          5,
+          6
+        ],
+        "4": [
+          5,
+          6
+        ],
+        "6": [
+          5,
+          6
+        ],
+        "8": [
+          5,
+          6
+        ],
+        "9": [
+          5,
+          6
+        ]
+      },
+      "total": 172,
+      "unique": 46
+    },
+    "proposal": {
+      "per_packet": {
+        "0": [
+          0,
+          4
+        ],
+        "10": [
+          4,
+          5
+        ],
+        "11": [
+          0,
+          4
+        ],
+        "12": [
+          0,
+          6
+        ],
+        "14": [
+          4,
+          6
+        ],
+        "15": [
+          4,
+          6
+        ],
+        "16": [
+          0,
+          6
+        ],
+        "17": [
+          1,
+          3
+        ],
+        "19": [
+          3,
+          4
+        ],
+        "21": [
+          0,
+          5
+        ],
+        "22": [
+          0,
+          3
+        ],
+        "23": [
+          4,
+          5
+        ],
+        "24": [
+          3,
+          4
+        ],
+        "25": [
+          0,
+          5
+        ],
+        "26": [
+          3,
+          6
+        ],
+        "28": [
+          4,
+          6
+        ],
+        "3": [
+          3,
+          4
+        ],
+        "30": [
+          2,
+          5
+        ],
+        "33": [
+          5,
+          6
+        ],
+        "4": [
+          4,
+          6
+        ],
+        "6": [
+          5,
+          6
+        ],
+        "8": [
+          0,
+          5
+        ],
+        "9": [
+          4,
+          5
+        ]
+      },
+      "total": 172,
+      "unique": 46
+    }
+  },
+  "groups": [
+    {
+      "endpoints": [
+        127,
+        131,
+        149,
+        151
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 0,
+      "proposal": [
+        0,
+        4
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 4,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        137,
+        139
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 3,
+      "proposal": [
+        3,
+        4
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 9,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 7
+        },
+        {
+          "entries": 2,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        131,
+        149,
+        151
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 6,
+      "proposal": [
+        5,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 3
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        131
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 8,
+      "proposal": [
+        0,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 9,
+      "proposal": [
+        4,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 10,
+      "proposal": [
+        4,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 2,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 2
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 11,
+      "proposal": [
+        0,
+        4
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 12,
+      "proposal": [
+        0,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 2,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 2
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        127,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 6,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 5,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 4
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 6,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 6,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 6,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 6,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 7,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 7,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 7,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 6,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 12,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 7
+        },
+        {
+          "entries": 6,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 2
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        137,
+        139
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 16,
+      "proposal": [
+        0,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 2,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 2
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        131,
+        137,
+        139,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ],
+      "scores": [
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 7,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 4,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 6,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 4,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 8,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 6
+        },
+        {
+          "entries": 6,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 4,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 21,
+      "proposal": [
+        0,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 22,
+      "proposal": [
+        0,
+        3
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        127,
+        139,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 8,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 6
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 3
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        127,
+        131
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 24,
+      "proposal": [
+        3,
+        4
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 0
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        157
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 25,
+      "proposal": [
+        0,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        131,
+        149,
+        151,
+        157,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 4,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 4
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 5
+        },
+        {
+          "entries": 0,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 1,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 1,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 1
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        109,
+        113,
+        127,
+        131,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 3,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 4,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 5,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 5,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 3
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        109,
+        113,
+        127,
+        131,
+        149,
+        151,
+        163
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 1,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 1,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 2
+        },
+        {
+          "entries": 5,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 6,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 4,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 4,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 5,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 3
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 4,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 3
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        137,
+        139,
+        157
+      ],
+      "high": [
+        5,
+        6
+      ],
+      "packet": 33,
+      "proposal": [
+        5,
+        6
+      ],
+      "scores": [
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            1
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            0,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            0,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            0,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            2
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            1,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            1,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            1,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            3
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 0,
+          "sites": [
+            2,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            2,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            2,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 0,
+          "sites": [
+            3,
+            4
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 2,
+          "sites": [
+            3,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            3,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 2,
+          "sites": [
+            4,
+            5
+          ],
+          "whole": 0
+        },
+        {
+          "entries": 3,
+          "sites": [
+            4,
+            6
+          ],
+          "whole": 1
+        },
+        {
+          "entries": 5,
+          "sites": [
+            5,
+            6
+          ],
+          "whole": 3
+        }
+      ]
+    }
+  ],
+  "labels": [
+    "3.5",
+    "4.5",
+    "t=1",
+    "t=5",
+    "t=20",
+    "t=50",
+    "t=100"
+  ],
+  "orders": [
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-383465414735320181816247877409223393150716382143591382639912207105563211/254401301490600620832730346149174993228810520194046711586655743978587710",
+            "-51552484351746450768221170074681434234123133563386325189723169794054737/63600325372650155208182713076722269165015218973823140165372535353705575"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 127,
+      "packet": 0,
+      "proposal": [
+        0,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "6944692131086488458925008214955645464421262079713183438943918546647419/46328335679053410446499575449751608628000032219382417864142122344183883",
+            "98183318579858067137171028233565833272563174441813297507485783420865913/57910419598816763058124344881242497400950487889126583589267843581670319"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 131,
+      "packet": 0,
+      "proposal": [
+        0,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "2933688560352605725495884030144007058172879926353530075792230953872325/6131591680001986640755056602690404797410954583107203179059172694485638",
+            "2"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 149,
+      "packet": 0,
+      "proposal": [
+        0,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6,
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "791717566191431967124411257491628677809732248890780080889978247033458/489221078932095515567707452944083893618405547744792554311606372923375",
+            "2"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 151,
+      "packet": 0,
+      "proposal": [
+        0,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-1590052451870787024601787971072612899996402237414710185200664119723945034129505435119385460900947447405984211796289071076320773808/1166525342734785637915576636656292294322371278336207538659048198188857264697621097405363125733278659638066894937117607807712932867",
+            "-8003070992070530603637426315130735340963740371650885151602934946988086471/6711403552438292181417572187421023888594963348200268601832153214190295579"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 137,
+      "packet": 3,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "1046417835291402785799964884822037200473029919109667586280654491302630857/1697320731041154701272970310518230157462005848674543922874087334815839436",
+            "30150897047295478809853576968845385373661390979157364538001151282664914446/41322601368823018227737374125232160072666532965634544900409695544343915643"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 139,
+      "packet": 3,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "9732316542421937119930266514857455527191629947837362802151744151200482111/11258660720997620891555755510303514018106798148972456798459259468905721311",
+            "65933938526161264389753017962620783010101857582297350207160586359787828784223504558020087136601573512809894255821688941603583477/51920961635378336768869291568314289809176308210268598917570214125255351410923406782573938059877208212566351858288435403378071596"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 131,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-25006117738743046873322476077018554428800007928539447788932965803369469/108048497865613095558573238597551659946868808511763764432176755591061846",
+            "2785207793559954935244273588844202143252267573786746129652345824399639811844436366498276625945009229390068823250950764846512166/2347575456469819510037386841718574461597723468566734065557847016136591140514433806372065722656064678695080576982989701260347131"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 137,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-17382053577330444552318429022013178271120073862567932326830918933186062/11879550460273009297151931707258420987595795803599136047640305650030625",
+            "-2500090417192683671074983252123180124211340753554771369567376062535309039275862549174202063830364782013123110235396289616893/64779004532573049505944584431664662973629855148474022418208577569292943770984892578232797945891299837393292378936151284103992"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "4579611567194388552153446231108801207676350066706092863136338100090567/4656574133665572301689521575741478669926659936873788588365354792959899",
+            "39895151753742510805517482977674455645722992588956477659343919611604273/26582943358954814416965924043085020553504766905059350266535103571071342"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 149,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "97577551067017473302674123059361920221615549242797724508469577665813/82562611749631255150030955421973849399483959354009946261857044849230",
+            "8768295609094660597544712783747024623813954980228800211594875526252116/4573966394868014423954547152158702176138322691083310100292306859366987"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 151,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-25010183989185599364801223818966182943530125655447639444275098043654259/32628757341414396145765824267417673306776144220912694724408975277012835",
+            "-3960923786674038575011457248393686547777458892829434966926237441596941/6112386001362458664239009835029735796578305573005877115466723431369911"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-6042094593503584509534109431136585814913356430059739875224981527999137/4872769475007993920446332531295686743291343919576798351203530648860077",
+            "-16771311375832340163164613638934630845334430703387983316720999806485431/22935994091768900813589244363580999328759435011933377473386421799896092"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 4,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "1431491629152782922179998288299804755428806714878233228743204955934938094755744238541373849307018743705954405648369563736896153635/1062537279106330279789197130685521390589102669008902327483304099296033945518978005441151488890539622662572763485043046676762724728",
+            "602558035418047354146974464260647728949534813767042642353540845713800444/318950800339800971666331711906623979111091127507704548837380893390226683"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 131,
+      "packet": 6,
+      "proposal": [
+        5,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "399286976610185303076458135271279503188664771506089521486997142020616899137251491756488156026192335816062538993570031582464913481/496215721902449421284491059819053319381933862863212040634281096899891968537943093349434873230215510251393783671786922719829967575",
+            "2222304130819089482487385135788291445757227516337196804366606424918023916/1740851990957501685223995817651813453153946188396674172820774088821542375"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 149,
+      "packet": 6,
+      "proposal": [
+        5,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "5326354416909354382097893803305937035247245336199460060434407916291945961356350930192722116353507828852785190389145881063392709/7086957277193318073371495947421617119725655468210815044245540626343704815847229526255741224934679529998748946188527802987308374",
+            "2"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 151,
+      "packet": 6,
+      "proposal": [
+        5,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "89074043750115874668011117078308074734989217812399247214861227612827338/59421869762096440265320388283220546303351683628441622407549017217211995",
+            "117780149549239695414892062580620343440399246148265862771824894721204731/59421869762096440265320138527012525666691551419887194223828778313353735"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 131,
+      "packet": 8,
+      "proposal": [
+        0,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "497321072603651051147521144261530347710150154654188621155196998195276813/251289015742491535669519592622510618364814916882907811819960435415615175",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 157,
+      "packet": 9,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "28084160494288613669033085829399506319668204852482519645503992188757211/112580568647243413364982623485490017872217142020908752856005837882821534",
+            "185016599394851397639563541921902073101619217912824314922762826516474549/225161137294486826729964612094964827573562997298248957122059422648096382"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 9,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-20630599979788336275882897423299985828731165194126550020320267131310836/41607563872221057510302606934895398095042533272715799522651952900715123"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 149,
+      "packet": 10,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6,
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "121446024245301038827998627735347558948848572704369799780656892556942918083835937957944759074209287702524929047158283689866925/338782174560936568207542884215142122327912197382495777034400198262101865590434255649929423342520493905268885102647313476467878",
+            "13451965749054242727810633035668718019942076110624006680650854901729529/28637076061573105079794532069673527526843185051975785360260906432386230"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 151,
+      "packet": 10,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-4365378799364698781898418901293901441524122594337863049576711628603511/25535442449682000101187594669492197662373615866327774201226881095644384",
+            "12423759856479893185993381655913430330372448590530357133572815894733923/37030772596705507258702276432356414998112556526847450250819568939227576"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 10,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-2040627391661519084969175676254683438559668336099204771030030051710053939804387659260516677713139339994500604810859501523919931/1739225960492097489287145009585166743199874937958738454859367550697091566342242276761631058462318617005011914574046881833814766"
+          ],
+          "sites": [
+            [],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 163,
+      "packet": 10,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6,
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-82989687841594656620070830276434908447898540595148815236270070388146567/49850757385006037239420083501071026785659023496109918617648893474525120"
+          ],
+          "sites": [
+            [],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 11,
+      "proposal": [
+        0,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-4424001940170996867309053762709010559711149357988731220619281331575825442003087905913200426468054651312025232181233274310082013/4362644955986415812513504028983613741813491348743936096454036851426846770576005309736741455169736395037956745182620001976157971"
+          ],
+          "sites": [
+            [],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 12,
+      "proposal": [
+        0,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "40309739687485557920879769897409249852579582355970767450453210679527168/72072583970446629357695756196204055519903439303109075558516356666665951"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 12,
+      "proposal": [
+        0,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "1556249446257797321857101517071541220113428898131536830778469365199731947451004369457491730160801078108762180397290387581900007/1630048342864427623272246320221780605829622892788679217649128952831847457846078298061791344410197692562726431958791803324231582",
+            "1013279452788340880617397411803864677688003497192398476178921711550551283/699150929258027694040035675075457592156604427624816331065994908946956124"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 127,
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-13389233219507446066492583886968571213788564348655995690344760150631328182071394693353878108364619158755780416042122944542281001164/6737630105790946497389526276168878316402028671099824852842761021533082853413309184972658342352560235251615982617370263914857576523"
+          ],
+          "sites": [
+            [],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 149,
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "3745287583338977530662926141377629456167375087882960538275031269216758089722540158528161435285885708141197479258096644378547757/3007055477077652326592016018445320659260723874291017491870758011487689942764900970065610899650423654357492019770188974322645446"
+          ],
+          "sites": [
+            [],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 151,
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-105425658933195033865504143641736397531598333197775400723847564291673864050793508071269730761476536664844057791393607135982713377/98352255917440861101493367931905346974086392682859500207968062115148601995127632873625884332429194822215165308962684474018085976",
+            "44135288960224057766180216373010067838175224547535984283921306539287419/28308452929318152269826943066488776000222195003415910693701670693553249"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 157,
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-63800692855622992789947224026201445634889518446119301763368426334531909323560720653999612822294794191588699275158179575455636476/61757575715498606667139107825573948910843950228159375346509817091065040538215893773725125649860152513912857703692213337780272831",
+            "620955107348842965104772103538421958222136397689434320577976981877754674/5098666360243795679444530850352628086951554256932514028595113191256501771"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 163,
+      "packet": 14,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-25936388570697365792329484041971961057004939365941568937039270923251540138/14672759365728835726340578494292460786418549787328280497823761763022397723"
+          ],
+          "sites": [
+            [],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 113,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-3202268520762894685212663859190590582409937112111929519272047063792272407/3893762648368302375173178536932527199236454603478854693771663162131599390",
+            "-223986936784372053101660598110412918979402538200729147807493976740062418/1803889737092279742839144100474033598849133214351851798923936483101800303"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 127,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "3030925621325235741649065917740769290936409405009282892657847850793249223/22690586088236997023934754559202545245664610225467183012975756005401084598",
+            "413660875761832431947825012674258186720073803566941930261305163636189329259097100674902270679511781499513988461535604880533857459/2616032211769875523911576588701747357711988646072353651882460062366683261924664516013738909594641286818373889271296402412604149611"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 131,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-348789899097255643277797766846000980071776850895095403578453809013998870/544398015369766808647379952224656655939226930314379143893964999311092739",
+            "846250985202940802231616300537370364538040303985828606351429486021943411032678332484721054657828954794005650297333129040256927/2365667219045149818015313978199456991793157231395245270999610021603446569742955920959259005950872921473821906049005578008309047"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 137,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-35225802239039163621004553823241770816388091787550326789950285455081123/183223972843279166085536791891394729674886910543664528769935655256402575",
+            "180876648484121644958506808158293964268391974082924313351109141713486567064388274195925822685974739097615867284867316386930093/1255347697532486194361646991633982818831068426906528616123078153925729726734348712293115570127717456868905301563699785821834814"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-287360597481523821074756350832354015634902019534915398527381263560741421/187689487209231807590900041814073410954758302112986752089561214627592454",
+            "-33354702105314370395064716724870785664250782964413367691376460312956358230877172887925855378744000067320687165018388806166240335/50904778476899611423755911958266704771875473920463344312425529953872438619810801625791380375837277777764473622374318639303835549"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 149,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-31005285552989189734180112983906237836764783665570983263002701266804569/29949928094050727644263835487611464637368212910661516849872419490286748",
+            "26342615462530180215980989658692665828980349542069539319202941560161177644696185792603918050657517478916840760822361222651297180/34896740078971753335903657225575708006925747128949222446084681882060673652265499548252325155481360486056402662790131283929911447"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 151,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-210530375507994161773958795073034431285695768697841911822104213130887133553991936902112100871051760577193307474805177749406552805/142671351077169700770749910114300554196782201391598451864054147818766114207187347781418157898895284188973434918089222565068521627",
+            "-28103776131614237604460593408753803556905787596507801447392522090728761/246384048615750666325485543369968318344676167198149585938298476979544507"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 157,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-3712500608559322784928564397434548741084318271519863484777449307618201453/4713971214557244896780258635735526277927004505333921384187942982790023531",
+            "1745121910840405995601040290062349583768027070949951328558702806986847971/1849053760407778114172064945796478925121653254158049430646402926299550598"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 163,
+      "packet": 15,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "18642633524620082513069101844195066378986618016241047304188168295581727833147057034467437884658571417504973592995852141482549044/21144482561757355383454193811712652074791576385866865159604043874479073289799170497647668102717025054718193662608768430356563979",
+            "249346060944950014422537584690123675939943683717833293406065044255550447/243299118075901007295780410820005067018202316758516285564869385644956335"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 137,
+      "packet": 16,
+      "proposal": [
+        0,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "3010855652909065110226960711287950191217110785586029428160740498436861297731960552008511760708576320298753843808062683717911845/14586373821302868646189632413658450149304869504054047881920548257942380123552715237916719269516362225023492045408092120698547038",
+            "55650270571065989585785613660010935321790793875776031021023819464130627/187249198248776459495768236051761664893397306449266645853306546340502000"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 16,
+      "proposal": [
+        0,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-9223170109705717846670644126400199127807506417557068260785204924978591/14155640509689361496932669746768003877541049150677591899101530883110415",
+            "-150874038861538441941653007010902382018572320761449300263973065724542428/259288888781038673424425277875998312528637239878059467629730222237351079"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 131,
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "3671091423258014709013478367154679023148617985021718908313785048587992/14369496076769428693458451314043619949645861505686280368550939707308015",
+            "41239026879638579308379528401600094079048565802563023639989099763609931/51818748427283041085530301810554457105596533485901707312632078065304975"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 137,
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-4333506194678009623516997218980674007459001044062000145236350813180607/10037206529008129886722183294870134366751353295224654751235499765588334",
+            "8490064079500069859477217111166713894150287021231623635585187682482347/48196400108568546742815548363392744607923698871075984885663547449036144"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-25866680871491505804422769707224924768002669699573032842357780087118525/26217822068691788233351908265981777999923809137164215345701491844600399"
+          ],
+          "sites": [
+            [],
+            [
+              1
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-2047462255802470477701560634479550704024205072626639863685502386961969355665812849551914576674389657899636426558764200285052430/1044945804094894902463283126054400643706661148963430253127905032942523367686222502624730160369458397653295123681453660961237127",
+            "-134895029843986101084158837407772304704228894346412220136963965433940748/347762203234528641091591661362482248523811643270051433138476403941616751"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 163,
+      "packet": 17,
+      "proposal": [
+        1,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-1200125503752372990375280993549500794164804843721335423666125444901946482/611666529395159434472023095402339061632452804719969493080726588662494979"
+          ],
+          "sites": [
+            [],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 127,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-44895871262421985931733146091397251217065113469057182703462407604734853/100225725249801190954391034411546605098330059849158129351027993548900828",
+            "-73724960288655477374614330971422730649058631043226567780867615286593508/278470765940819768762508985622229982448532230932502083443403021273809035"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 131,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3,
+            4
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-21891438445549771452233172025846437130606889251731411256250936644850489/11402402514906182050338191968737845461985625409335580171575597147391149"
+          ],
+          "sites": [
+            [],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 137,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-4780394979377091553723582990270308972176372164061475641818561182971544545/5183002407447361886589482709515724452841284120180610864832804170958193667",
+            "-5970972253840736236895321864428411887919738266341546301845278535662295111/6739708282159524251894081584936788217338615213460979208818547135599570855"
+          ],
+          "sites": [
+            [
+              2
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 139,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-30929711833854185826433033686162253479016475426930692309163853854927559/52290037633695485472221476253141073620177493959836992586158737086157606",
+            "21447904959419609746509608568633531992398652586040593762005702846654627/21039963428172318167629483105350454296051887321187879590289958285538240"
+          ],
+          "sites": [
+            [
+              2
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 149,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-26586459915003646532406778102500742248907204585839410621294708366277971/48042732389422577021725532832135017067018830947940389067512911897781590",
+            "2"
+          ],
+          "sites": [
+            [
+              2
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 151,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-545270589868761007098177149362149501694706061084169685484349102936652/621773454637053655035289635630972882393884163042989905459959844229875",
+            "-21208728114077508642245703385106652301521841283029169294044892763005047/38704383263929360840503893295568996586311837042410440864952214679877062"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 157,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-10925278088323883668280119665793592580310061524888319582291012842357975/10477362804496307660316938222171094879827712226950561877659619176965182",
+            "-52496166640333786927100976986303457535328316683391873015428481938789726/145228907473596154525923113201186720506574247128481000812096024328518715"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 163,
+      "packet": 19,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6,
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-104978785175852292666021096470594687562073125296488106456636292883376555/83384499141302195628183319530225896788404102213137766248167724571154367"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 21,
+      "proposal": [
+        0,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-66303620164294110472057697419177874039709665087718061072325342591479315/80779933248130146899167725148687494406922211301007165117378064156041948"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 22,
+      "proposal": [
+        0,
+        3
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "1731754820505518696765323879307462497905095200548031459585276438165724326/1184922109437434085503176251435639745815864687993022801486576522255726527",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 127,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            4,
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "25770913658339429805690775530232375110383844901732805601423758161640560844006357983848955495187077862204258221645058852178682501/38133487143191932852271198649690758677041986913666166345096971040038479998578408212126350906189339945221831579461586661535326454",
+            "220172972125828930628932050260105158816774382422959568346600182868243029/214066702862079822983998241808258231760404894365359896491956591031094998"
+          ],
+          "sites": [
+            [
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "989212884095870290663869757250960122072504267269306549428771113054745066/1251928407316035635978596672529602380603243832997280051354468799412589851",
+            "356104941159631113772907842973981300700991158460044563952483874065014632/219276109461077390305028770812602704566799222899245854166998680507264179"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              4
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 149,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "161064855687440846361649882512502212773672218804408748231500412175082631/107712385294287400402891673963164509325493908624745975771083062123151979",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 151,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-2676236670020437436737964181440739400993548610128759418701370848933396067/4605924496147774353823813469919893083015577119468753643241884217033692062",
+            "-13388035299886860533631677731371819334280763504674391626185902411820618034/24585100285525469919452687866589863138076002460901244464178451088073462435"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 157,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-76975174418858855389483103870870191254331010774620078028035656312332757/344214797068446373870424665039123503329799434454257823716674892264487767",
+            "515746819413818813445516052601113873032146692125620555877465332416116369/344214797068446373870424665039123503329799434454257823716674892264487767"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 163,
+      "packet": 23,
+      "proposal": [
+        4,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "10093074551000732184069395596760549186551142704474362708281262237021751247/14631342384845814707344400751974615796525499112496042286438459378314927957",
+            "36610765217668741885078400892153047314907972169480866111581288720469691163/45731552029260082585918991401945012035633473411344145427955014095431509655"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 127,
+      "packet": 24,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "12543331376672968875297470384459457651718145435102208114162595106515359719/9991702712354732422823002599812438009001750246763032787348379508157878310",
+            "1840867860194571791014514046263166303843599607723511457338185627077363704/1368016668681899676081624777211861751621771564750609599442953056266700763"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              3
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 131,
+      "packet": 24,
+      "proposal": [
+        3,
+        4
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-22718737758812084685719561736235047670224610064837530558865292728977782/110730635793800770752841377312071059273581981512257907013480929109968863"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 25,
+      "proposal": [
+        0,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "190385512748710431860161694952217478308030950132173401808624088396514889/160633470074358320981370387618944243294539872068739580763074685407205728",
+            "92296897897813372582882975644370493930620129353260758202311936533867612/61105642161974457463905307696675275632136172325786088046530971953640423"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              3
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 131,
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "1403246720689536288539421311626445403992927055181942069661670037307106256/1079092287044331247366781712521529237945597530683373621436847820752629943",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 149,
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "98107499814962753837275493238306255886940683953947549928310919445580802/185677982417596328901330846760592389795509773804734470538348537952576827",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 151,
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            3,
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-8504412437643682055313776739742792612564551898090471990256740590778956/82778733008246878545327907981073937542614707604975554033198482741393891",
+            "117374230011604890698903788570384484128098801999683417581546154765104629/82778733008246878545327907981073937542614707604975554033198482741393891"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "82925879327840568694524265716509888871160669953318100296492570160531045/296697109118797330801216524152945747587359280959423000357555460791904767",
+            "2"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            []
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 163,
+      "packet": 26,
+      "proposal": [
+        3,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-1903067598451670522335920011839293990280143764878602865797247286011943741/1613212755467381340801284644620468483710206200064679085777961792302148270",
+            "-1533004064393468639781900108955411247637212775698688257238325616228632848/1613212755467381340801287146990421122897853487545147566102010490459093991"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 109,
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-5034250686181674200538587180352729085491814716633819577308387877606145821/3332665120812914854872537922474610639920393860058704940616138795220180646",
+            "-4327631960467033463692862228727766784614144221760073489020552811182264924/6238794861438059740531958935666821338967529248887137197147954210066758135"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 113,
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-602814337183032101581929535478328185169785977142933136382900366646408231/1255568139649817993780353913179642651543811117008994199835470585527658221",
+            "96853843585596174317133964116343787911353275731552402457249423982998972/356761977189395012831026991203757278458835353187386399586897189962331777"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 127,
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "565942678309950908112303471257466337194130113066511487760432722288763982/3429701652836814269980338900822651410547623769797693087266725839829207995",
+            "157547167574162905170726790241200226959984605798782163951560005582283642467905101563964826767089126320649257003982390588230872/506133021152303363737740320333596448713363397093105160892430589169186626506184660589659030390792006321855776201832000523796343"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 131,
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-520572978990762618581339603698163268372113389699958941653049769451875903/285000976935762248069232332526247572006715113960264045139632974587802236",
+            "409386184446086297139252681079285490066000606983684414119710100694402761/285000976935762248069232332526247572006715113960264045139632974587802236"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 163,
+      "packet": 28,
+      "proposal": [
+        4,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "1870333598105451586668140234851605519757520907172232497967906967119318175/7980287003048565387605243479360234771396127708525869829090419343717303423",
+            "2942209212544912972322217763014111136616028854833532694959213710786311660/7373934585721937912204081219434070068681485642004282196406785235450263159"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 109,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-2746898712216327076955550426526791345143383672285318696244448908061811262/11158261398178795820092378812704877138149278933267928871726272323757772639",
+            "-185864939095082914559201715621495054835353934868586549497748685714932481/11881219488774698513536823487231957470775604765949962864939770398645483518"
+          ],
+          "sites": [
+            [
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 113,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-246627141227691657927524509038048505747378600443037076141669065078291632/573249404673370315040313280495109984628891307438684167565371056360774201",
+            "-826334510201918823995125422664330573952550355121544910204431875851492262/2921307893670192977890696060076393528527709532962510898810320902557823291"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              2
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 127,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "2809399681597082911905011387815050648872683141665612485447091888837037192/11483150466327355751004804503716474557181038611157626258965176618388971095",
+            "2647558858868659914913804477383257043241783817982701007303418516004233137022553245992428880935026679119702382031176977285808098/8473040419228398929281102203444868916131236409370243918468791242860720539793641505021398048394330822086125452757370078862063495"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 8,
+      "p": 131,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5,
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-125874082115009058904727496202642141746946671365300640863852848568381761/108451260887446552138686776737823636898238013469558010887614414889401500"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 149,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-2",
+            "-1817218357525607021860114580808190249242372708289333027015208107762396741/1194295147600776888766179165081922660695436711895671613896260301024753859"
+          ],
+          "sites": [
+            [],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 4,
+      "p": 151,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            5
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "68485329432741013785456375513563406265399539184100832457529830671554020571/61071777987413500389506614100525006641661135647775742786600602153127803795",
+            "107527850760866784422610160655776431942848530672020958636785503339673810208/61071777987413500389506427860844849131910782026847299353074429709040472767"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 2,
+      "p": 163,
+      "packet": 30,
+      "proposal": [
+        2,
+        5
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "reason": "single",
+          "sites": [
+            6
+          ],
+          "status": "empty"
+        },
+        "outer": {
+          "bounds": [
+            "-1993069376374153166589165087417239098918493094195835763676171278139225011/1221185305499514020776436762088863745844174297057830471433271672016770795",
+            "-129964110230900158969798087227399560601900195875339822741195715874190388322334525397185675259773836430181120055642177977608138131/106132565602201802243118388257745170864465559254443393730945654500386077194265473544284735241389950543914264095636116364535060155"
+          ],
+          "sites": [
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 16,
+      "p": 137,
+      "packet": 33,
+      "proposal": [
+        5,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-329558803731788873976650213542899642272296144553040125484868300250429887/205499051734115301331677785054812275544800337867852296602549543549812379",
+            "-2598930601379848233794790937843478957855585968419213488941389923923412164356811293502426884204660188129953644740108289829323316/12202649468870809952404357335723343465813765547447105519278282549489334340036666515374244796449416521437059938763219164826874469"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 139,
+      "packet": 33,
+      "proposal": [
+        5,
+        6
+      ]
+    },
+    {
+      "guide": {
+        "inner": {
+          "status": "open"
+        },
+        "outer": {
+          "bounds": [
+            "-96029544383212162585678627662745112859552119936989826455856173349185880/92194082736302614838033860857541629070323255446199095039054755296030103",
+            "4488645258314854715149652405797777279630468479243952504082830331374153650879494698936190370724774922376725863822052951426766763/4000454318482883799332598269946149564784210615061624601752145889083688262121203838477235953961454212424972128454721745072207771"
+          ],
+          "sites": [
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "status": "interval"
+        },
+        "status": "open"
+      },
+      "high": [
+        5,
+        6
+      ],
+      "level": 32,
+      "p": 157,
+      "packet": 33,
+      "proposal": [
+        5,
+        6
+      ]
+    }
+  ],
+  "scope": "Two sites per packet per arm at the frozen stress levels. No cross-packet borrowing.",
+  "sources": {
+    "../compass_cpu.sh": "daeaaf1e0e901f0bc5ba5906edb8ae6fa589f6bfbdb3a11bf401385541e6944d",
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "EDGE210.md": "80754749664bd3756a4cb5f96257469992ff055950d7844853c7a9ca973d993b",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "SelectivePrefix.lean": "1d822bf7ca4e5da89fd971ed427b7c5855c4a678dfa33f3c5239f0003bfa4bec",
+    "TRANSFER206.md": "bb2af17d4bea38c7cd182a63d1d943ff6b77bb19ad45eabb80dbf776266b33f9",
+    "TRANSFER208.md": "763b2b2c998a28515e152bccf2b09233422438f7b54457f1a780e964d6a2323e",
+    "TRANSFER210.md": "8e3d392e8327be8baad762301581ac9a407da715b3a533d792b441e925b93031",
+    "TRANSFER212.md": "d0b26ad307cabfd9cdc382907be16a06bfefbddf012edaa83696c83e2b4a33ea",
+    "TRANSFER214.md": "a0f9b9b70641d0d76b67456d2bf9cf437e07d8c1427a72cbaad0610dbd4b37d5",
+    "TRANSFER216.md": "5f08d78af9b9bfe608f363a67f794df5113d1775249277db208b1c61f6be649d",
+    "TRANSFER218.md": "3f5ab02a58fa2ab9ec45a41af83fe0e405f3d6c87d690bbdcea60a5e85138757",
+    "TRANSFER220.md": "1e1a05b408fd85a34cd81a5d4263bf05743e38c33df06d90d77d9f9979b23c0a",
+    "TRANSFER222.md": "ccb46b01a4932a49ff44c7e980f776b91383311f52893e9368c7221d4cf2bf70",
+    "TRANSFER224.md": "0f59395fc0ed32848a3bd7f40b4a00681ec40cf750408e33f2f5780c9a4b264a",
+    "ask220.py": "d3cbb2c93513117457bca217e0604025b472dffe787f9e689bd728cb50e23159",
+    "band194.py": "7f874065db5797fe95610aa3e1b2013d5db122fe16cb4f366ba807b0f81899c9",
+    "band196.py": "afd78fe087112d821f85fff4510c9a43b7f9bd7a9feeb814e6380db880309ee5",
+    "band198.py": "ef8cf2d11eda2b13bb43824a6f198c87d9fc8a9801d4de02f1d98a5718e31746",
+    "band200.py": "09dfb318cc498759f77b792858d5d3fe089354d4eed4048f1c108639c15674a8",
+    "band202.py": "e42651d8d88422f1a37f3cd507af6c7ed3b2756407b96a8f31f4b642517e5209",
+    "band204.py": "6c46d401ea7a743559be5cf730ab8849cdad7a5a4278fe80c70c964b7e0e71aa",
+    "band206.py": "a4491a32e61222e7fee90a5f8d03c08cb040afa02f9f86e3e5909d4fbb719b07",
+    "band208.py": "74ce25045195aa8e0ba10dec2fa5230c9bced524b22bccf72777bca70ad58560",
+    "band212.py": "9f67edef79c375a47116de7126db390f24778debb627de2ed04a00551b9622a9",
+    "band214.py": "04d4954e338d55b73f5752a959e0dee537ecbd69efd0fc899a10341951e7d3b1",
+    "band216.py": "09d3d7a3e8449ed72755bbe7af0b594353d19287a4392845825e057ac6ea98e8",
+    "band218.py": "2d98a8fb71df372fa9655931900dfb3745fc1fe388337a7cc670fba2ace51915",
+    "band220.py": "a224ca97a225cf997c04c85337dfe3d991aff689d2a6ef218cdb93f709d9eb1e",
+    "band222.py": "6abd30639555b4959432a03862c8e81b0b6cbce49489038503bfba86a33304ba",
+    "band224.py": "380d69412e7bd1a6d54b4b2b8a4102742886b0e313020f721b4475a122bdb473",
+    "choose188.py": "05cc19908c70e27c0eba1facea6012f09992694f84b7f37b5acacb897775ee73",
+    "decide220.py": "c95226e367a5fd0b660850bc2b707f5a12e750f2cd4cd548a76642fc404b044a",
+    "deliver220.py": "78bc46c706c533cab9cfe9fd24e30efc1f2d457c8c9197664d91a7cd18f4fce7",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "forecast212.py": "c2515dedd22235b9afa4e01309fada3e698095ebf9bd59438a1566c7c67f89e4",
+    "measure212.py": "c948e465f7108e8903d7ba74e627cf84d8f8031abaec753144d240b4bceb7757",
+    "policy216.py": "37d5d9099485a0465b2330fd9998205842257ed842ef87983692f18f80a7c50c",
+    "queue216.py": "03be48e4c92fcc4b48ae837818969b13423732dc0d684576cf06f462c0ff26bb",
+    "radius220.py": "acb0756a20ddad51fe9e5934ab3c9e27c8e185ee06e0e742111f6243d3c0798c",
+    "repeat224.py": "85c9dc6d658a4828cd716c208a45405ec5b6d0f23cb8c72cfd6497f2c0d51cf5",
+    "rules218.py": "a991b89825f006fdca010eb58317b295465c6761c061b19c892b7a1f544a036a",
+    "shared222.py": "4b9adc9ff9fe32a2e104298a68b0da567e8b68b7997268f159f9dfc78f05d1ef",
+    "t218_rules.json": "5f912e1150548fe4654b6bc2e257ffcd098f2f17bf0498244d457bbedf9e4ea4",
+    "t224_radius.json": "8648f53850be1ee9869c7bffeebd95761bf900ddf98df5338329cf3d235b67a2",
+    "theory218.py": "cd92ce9c91e1bb493ba649d2fb067450b3187207d9aeeabec4369d231938fd54"
+  }
+}
