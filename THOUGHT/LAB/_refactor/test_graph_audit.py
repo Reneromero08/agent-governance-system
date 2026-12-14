@@ -96,6 +96,26 @@ class ReviewTests(unittest.TestCase):
         self.data[src] = b"modified"
         self.assertFalse(targets())
 
+    def test_packet_entry_count_is_absent_or_exact_int(self):
+        sha = "a" * 64
+        ptr = "/entries/0/sha256"
+        entry = dict(path="log", size=4, sha256=sha)
+
+        def check(**overrides):
+            obj = dict(schema="ORBITSTATE_COPYBACK_MANIFEST_V2", entries=[entry])
+            obj.update(overrides)
+            return audit.packet(json.dumps(obj).encode(), ptr, sha)
+
+        expected = ("log", 4)
+        self.assertEqual(check(), expected)
+        self.assertEqual(check(entry_count=1), expected)
+        for bad in (2, True, 1.0, None):
+            with self.subTest(entry_count=bad):
+                self.assertIsNone(check(entry_count=bad))
+        for bad_rows in (entry, "log", None, ["log"]):
+            with self.subTest(entries=bad_rows):
+                self.assertIsNone(check(entries=bad_rows))
+
     def test_coverage_does_not_relocate_named_files(self):
         src = audit.LAB + "run/manifest.json"
         ptr = "/files/header.h/sha256"

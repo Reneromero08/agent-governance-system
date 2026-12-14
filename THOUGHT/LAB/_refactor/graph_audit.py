@@ -52,7 +52,10 @@ def packet(data, ptr, sha):
         return None
     group, key, length = layout
     rows = obj.get(group)
-    if not isinstance(rows, list) or obj.get("entry_count", len(rows)) != len(rows):
+    if not isinstance(rows, list):
+        return None
+    count = obj.get("entry_count", len(rows))
+    if type(count) is not int or count != len(rows):
         return None
     names = set()
     found = None
