@@ -601,6 +601,28 @@ Keep all earlier outcomes out of new training. Reuse the
 verified joining rule, retest its predecessor and retain the
 balanced policy as an equal-strength control.
 
+## A full index changes how to search
+
+In [reusing a full index](reusing_a_full_index/REPORT.md) the
+reader found a fresh refusal relieved by increasing memory at
+fixed work. From 256 cursor programs it recovered a schedule
+and a formula for repeated scans, then stored them in the
+existing neural weights. I supplied the grammar, diagnostic
+contrast and optimizer. On 144 larger independent requests
+the reader certified 119 minima against 105, losing none.
+The fixed balanced repeat rule tied it exactly. Four extra
+wins used a second batch. Ten came from the first batch of
+a plan enabled by allowing repeats. The proof and independent
+replay certify specific conditions on the frozen experiment.
+
+More storage recovered just one of the 25 remaining failures.
+When full coverage costs too much, can the Compass use its
+own small experiments to identify redundant comparisons,
+change how it searches an unfinished layer and predict when
+to use the change? Hold the proof of all earlier exclusions
+fixed. Require a shuffled control and new populations. No
+previous failure or evaluation score enters the learner.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

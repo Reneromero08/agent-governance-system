@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "index_batches",
+  "title": "Price the complete Cartesian comparison",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/reusing_a_full_index/Batches.lean",
+  "entry_object": "left_stream",
+  "exit_object": "full_layer",
+  "objects": [
+    {
+      "object_id": "left_stream",
+      "description": "All two-tap fragments of the 102-tap late control.",
+      "fields": [
+        {
+          "name": "rows",
+          "label": "rows",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "fragment_count"
+          },
+          "lower": 5151,
+          "upper": 5151
+        }
+      ],
+      "witness": {
+        "rows": 5151
+      }
+    },
+    {
+      "object_id": "full_layer",
+      "description": "Predicted visit cost for full 2 plus 2 coverage with 4096 slots. Early hits may stop sooner.",
+      "fields": [
+        {
+          "name": "bill",
+          "label": "bill",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "candidate_visits"
+          },
+          "lower": 15453,
+          "upper": 15453
+        }
+      ],
+      "witness": {
+        "bill": 15453
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "index_batches",
+      "src": "left_stream",
+      "dst": "full_layer",
+      "law_expr": "Every full left block and any final remainder pay for exactly one scan of the right stream in addition to their own load.",
+      "provenance": "derived",
+      "domain_proof_id": "Batches.charge",
+      "assumptions": [
+        "Each of the two streams has the same number of fragments",
+        "A slot can store one fragment and its key",
+        "The schedule uses the quotient and remainder of left size by 4096",
+        "Each read of a fragment costs one visit"
+      ]
+    }
+  ]
+}

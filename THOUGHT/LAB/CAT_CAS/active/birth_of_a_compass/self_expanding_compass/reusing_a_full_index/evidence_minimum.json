@@ -1,0 +1,206 @@
+{
+  "bridge": {
+    "chain_sha256": "dbdfdcff39d1049d754bf1ceb842a81b7e3709dc959f829276b06f9bb4fa213b",
+    "exact_rational": true,
+    "kernel": "lean_kernel_verified",
+    "lean_lock_sha256": "2676d74355ebfa549a3a448395cc86e20f5e63a118481f7f1e478cceba79bdcc",
+    "proof_ids": [
+      "index_batches:Batches.charge",
+      "certify_batches:Batches.minimal"
+    ],
+    "witness": [
+      {
+        "d:bill": 15453.0
+      }
+    ]
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "1e95dadca3bdd02eefb9062421eaa2915bfd54e20f6e5138a23dcbf12ee84581",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "certify_batches.mechanism.json",
+    "mechanism_id": "certify_batches",
+    "mechanism_receipt_hash": "cf224f06928c01b4ffe5e67c95519f93c3179355b776ac7042552f6180b3c716",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Exact replay of cost",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cost"
+      },
+      {
+        "actual": 144.0,
+        "description": "Exact replay of n",
+        "error": null,
+        "passed": true,
+        "predicted": 144.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "n"
+      },
+      {
+        "actual": 105.0,
+        "description": "Exact replay of parent",
+        "error": null,
+        "passed": true,
+        "predicted": 105.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "parent"
+      },
+      {
+        "actual": 119.0,
+        "description": "Exact replay of learned",
+        "error": null,
+        "passed": true,
+        "predicted": 119.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "learned"
+      },
+      {
+        "actual": 119.0,
+        "description": "Exact replay of fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 119.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 105.0,
+        "description": "Exact replay of once",
+        "error": null,
+        "passed": true,
+        "predicted": 105.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "once"
+      },
+      {
+        "actual": 62.0,
+        "description": "Exact replay of direct",
+        "error": null,
+        "passed": true,
+        "predicted": 62.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "direct"
+      },
+      {
+        "actual": 0.0,
+        "description": "Exact replay of losses",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "losses"
+      },
+      {
+        "actual": 14.0,
+        "description": "Exact replay of won",
+        "error": null,
+        "passed": true,
+        "predicted": 14.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "won"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of repeated",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repeated"
+      },
+      {
+        "actual": 181.0,
+        "description": "Exact replay of total",
+        "error": null,
+        "passed": true,
+        "predicted": 181.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "total"
+      },
+      {
+        "actual": 25.0,
+        "description": "Exact replay of extra",
+        "error": null,
+        "passed": true,
+        "predicted": 25.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "extra"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact replay of recovered",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "recovered"
+      }
+    ],
+    "record_sha256": "85b36d02b588a4f0acadc5ec038d7cab1f85f27e7c782ee989fb603e463540fa",
+    "upstream_receipt_hash": "7e34f198782ac2f11d93a167e7aea4aaabd0f55d1e2e0a153c2a29d12e8f859c"
+  },
+  "metrics": {
+    "cost": 4,
+    "direct": 62,
+    "extra": 25,
+    "fixed": 119,
+    "learned": 119,
+    "losses": 0,
+    "n": 144,
+    "once": 105,
+    "parent": 105,
+    "recovered": 1,
+    "repeated": 4,
+    "total": 181,
+    "won": 14
+  },
+  "proof_sha256": "39b3e9c77c95211adf1624019ec6f682de076563aff3fb758eb665f1e5b56b78",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "1e95dadca3bdd02eefb9062421eaa2915bfd54e20f6e5138a23dcbf12ee84581",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "certify_batches.mechanism.json",
+      "mechanism_id": "certify_batches",
+      "mechanism_receipt_hash": "cf224f06928c01b4ffe5e67c95519f93c3179355b776ac7042552f6180b3c716",
+      "numerical_tests_passed": 13,
+      "numerical_tests_run": 13,
+      "producer": "formalgen_evidence",
+      "record_sha256": "85b36d02b588a4f0acadc5ec038d7cab1f85f27e7c782ee989fb603e463540fa"
+    },
+    "operation": "evidence_certify_batches",
+    "parent_receipt_hash": "cf224f06928c01b4ffe5e67c95519f93c3179355b776ac7042552f6180b3c716",
+    "post_sha256": "19c442287291cb1e3063f51771ea12e409e0d0287dc91f71bc643870ee7b3b5e",
+    "pre_sha256": "85b36d02b588a4f0acadc5ec038d7cab1f85f27e7c782ee989fb603e463540fa",
+    "pure_catalytic": false,
+    "receipt_hash": "7660f9d7941cdb55127c95879eec294ae44268586b9629a27dd3187883fc5d71",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scores_sha256": "32f9972bf5beb60166ab90763a3856fc3ede513b22c4477bdd11671a8914fcb2",
+  "source": {
+    "adversarial.py": "143c34353bc38d3caec3f46abf3359c6e1e32612415098aeb5c0894b24ff3d24",
+    "assess.py": "d5ff89b6e915819a479a1815fe3a7f0285826b0749ff849e3e7b223166788b16",
+    "certify.py": "356311d0878b1bfca07c46e723fe0fe69bf8c5dffaf3a15e38d6c2d8be8ef374",
+    "ground_truth.py": "ad4c913b6b616fd2c3b635fcefd99143d8e9d32449b628629995b5fc7717924a",
+    "measure.py": "6ee17e0a2e98124b6689ae4791cf2c340d461e73e7a688bcc89a8ced9ab980fa"
+  },
+  "verifier_sha256": "356311d0878b1bfca07c46e723fe0fe69bf8c5dffaf3a15e38d6c2d8be8ef374"
+}

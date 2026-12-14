@@ -1,0 +1,78 @@
+{
+  "mechanism_id": "certify_batches",
+  "title": "Use complete exclusions below the returned cost",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/reusing_a_full_index/Batches.lean",
+  "entry_object": "full_layer",
+  "exit_object": "minimum",
+  "objects": [
+    {
+      "object_id": "full_layer",
+      "description": "Predicted visit cost for full 2 plus 2 coverage with 4096 slots. Early hits may stop sooner.",
+      "fields": [
+        {
+          "name": "bill",
+          "label": "bill",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "candidate_visits"
+          },
+          "lower": 15453,
+          "upper": 15453
+        }
+      ],
+      "witness": {
+        "bill": 15453
+      }
+    },
+    {
+      "object_id": "minimum",
+      "description": "Actual minimum cost on the late control, with a separate feasibility witness and lower exclusions.",
+      "fields": [
+        {
+          "name": "cost",
+          "label": "cost",
+          "math_type": "integer",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "tap_count"
+          },
+          "lower": 4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "cost": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "certify_batches",
+      "src": "full_layer",
+      "dst": "minimum",
+      "law_expr": "Given a feasible witness of cost at most k, exclusion of all smaller costs certifies minimality. The full bill bounds the final scan on the late control.",
+      "provenance": "derived",
+      "domain_proof_id": "Batches.minimal",
+      "assumptions": [
+        "The budget covers the final layer and all earlier layers",
+        "All smaller cardinalities were exhausted and excluded",
+        "Each of the final four taps covers two distinct required bits and all earlier taps cover at most one",
+        "The returned mask is feasible at cost four"
+      ]
+    }
+  ]
+}

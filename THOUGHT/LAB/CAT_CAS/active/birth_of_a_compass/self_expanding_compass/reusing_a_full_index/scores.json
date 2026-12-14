@@ -1,0 +1,2733 @@
+{
+  "audit": [
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 2,
+      "taps": 106
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 51,
+      "minimum": 40,
+      "taps": 94
+    },
+    {
+      "examined": 5567,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 3,
+      "taps": 105
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 5,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 2,
+      "taps": 99
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 18,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 46,
+      "minimum": 39,
+      "taps": 96
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 2,
+      "taps": 115
+    },
+    {
+      "examined": 5566,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 4,
+      "taps": 104
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 1,
+      "taps": 101
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 8,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 104
+    },
+    {
+      "examined": 5673,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 3,
+      "taps": 106
+    },
+    {
+      "examined": 4853,
+      "group": "bounded",
+      "initial": 31,
+      "minimum": 3,
+      "taps": 98
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 17,
+      "minimum": 2,
+      "taps": 108
+    },
+    {
+      "examined": 147537,
+      "group": "bounded",
+      "initial": 23,
+      "minimum": 6,
+      "taps": 95
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 1,
+      "taps": 97
+    },
+    {
+      "examined": 161800,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 6,
+      "taps": 98
+    },
+    {
+      "examined": 4561,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 4,
+      "taps": 94
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 7,
+      "minimum": 5,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 3,
+      "taps": 116
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 13,
+      "minimum": 3,
+      "taps": 98
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 10714,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 5,
+      "taps": 103
+    },
+    {
+      "examined": 112,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 2,
+      "taps": 110
+    },
+    {
+      "examined": 10102,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 5,
+      "taps": 100
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 2,
+      "taps": 109
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 5,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 11,
+      "minimum": 4,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 12,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 16,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 3,
+      "taps": 103
+    },
+    {
+      "examined": 9314,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 5,
+      "taps": 96
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1,
+      "taps": 94
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 48,
+      "minimum": 35,
+      "taps": 97
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 8,
+      "minimum": 1,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 2,
+      "taps": 97
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 1,
+      "minimum": 1,
+      "taps": 111
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 10,
+      "minimum": 2,
+      "taps": 117
+    },
+    {
+      "examined": 182208,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 6,
+      "taps": 102
+    },
+    {
+      "examined": 109,
+      "group": "bounded",
+      "initial": 23,
+      "minimum": 2,
+      "taps": 107
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 6,
+      "minimum": 2,
+      "taps": 98
+    },
+    {
+      "examined": 9902,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 5,
+      "taps": 99
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 7,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 98,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 2,
+      "taps": 96
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 11,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 1,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 1,
+      "taps": 105
+    },
+    {
+      "examined": 198592,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 6,
+      "taps": 105
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 107
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 11,
+      "minimum": 3,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 45,
+      "minimum": 35,
+      "taps": 99
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 14,
+      "minimum": 4,
+      "taps": 98
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 9,
+      "minimum": 2,
+      "taps": 108
+    },
+    {
+      "examined": 5254,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 4,
+      "taps": 101
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 13,
+      "minimum": 2,
+      "taps": 103
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 6,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 6,
+      "minimum": 6,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 6,
+      "minimum": 1,
+      "taps": 96
+    },
+    {
+      "examined": 12212,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 5,
+      "taps": 110
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 4,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 9,
+      "minimum": 5,
+      "taps": 117
+    },
+    {
+      "examined": 4562,
+      "group": "bounded",
+      "initial": 23,
+      "minimum": 3,
+      "taps": 95
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 55,
+      "minimum": 38,
+      "taps": 95
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 41,
+      "minimum": 33,
+      "taps": 98
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 7,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 11558,
+      "group": "bounded",
+      "initial": 29,
+      "minimum": 5,
+      "taps": 107
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 108
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 1,
+      "minimum": 1,
+      "taps": 94
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 11,
+      "minimum": 2,
+      "taps": 105
+    },
+    {
+      "examined": 221926,
+      "group": "bounded",
+      "initial": 35,
+      "minimum": 6,
+      "taps": 109
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 3,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 7,
+      "minimum": 1,
+      "taps": 95
+    },
+    {
+      "examined": 6329,
+      "group": "bounded",
+      "initial": 24,
+      "minimum": 4,
+      "taps": 111
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 111
+    },
+    {
+      "examined": 5997,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 3,
+      "taps": 109
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 114
+    },
+    {
+      "examined": 5255,
+      "group": "bounded",
+      "initial": 22,
+      "minimum": 3,
+      "taps": 102
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 3,
+      "taps": 102
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 2,
+      "taps": 112
+    },
+    {
+      "examined": 105,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 2,
+      "taps": 103
+    },
+    {
+      "examined": 0,
+      "group": "icosahedral_graph",
+      "initial": 4,
+      "minimum": 4,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 3,
+      "taps": 109
+    },
+    {
+      "examined": 102,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 2,
+      "taps": 100
+    },
+    {
+      "examined": 204264,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 6,
+      "taps": 106
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 8,
+      "minimum": 5,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1,
+      "taps": 96
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 11,
+      "minimum": 3,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 102
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 14,
+      "minimum": 3,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 19,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 4,
+      "taps": 97
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 111
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 10,
+      "minimum": 3,
+      "taps": 105
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 9,
+      "minimum": 5,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 2,
+      "taps": 100
+    },
+    {
+      "examined": 0,
+      "group": "frucht_graph",
+      "initial": 6,
+      "minimum": 6,
+      "taps": 108
+    },
+    {
+      "examined": 4852,
+      "group": "bounded",
+      "initial": 24,
+      "minimum": 4,
+      "taps": 97
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 11,
+      "minimum": 3,
+      "taps": 117
+    },
+    {
+      "examined": 0,
+      "group": "pappus_graph",
+      "initial": 6,
+      "minimum": 4,
+      "taps": 117
+    },
+    {
+      "examined": 5996,
+      "group": "bounded",
+      "initial": 27,
+      "minimum": 4,
+      "taps": 108
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 4,
+      "taps": 107
+    },
+    {
+      "examined": 101,
+      "group": "bounded",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 99
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 24,
+      "minimum": 1,
+      "taps": 104
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 2,
+      "taps": 101
+    },
+    {
+      "examined": 9181,
+      "group": "bounded",
+      "initial": 42,
+      "minimum": 4,
+      "taps": 134
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 4,
+      "taps": 119
+    },
+    {
+      "examined": 17824,
+      "group": "bounded",
+      "initial": 36,
+      "minimum": 5,
+      "taps": 133
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 4,
+      "taps": 134
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 54,
+      "minimum": 46,
+      "taps": 120
+    },
+    {
+      "examined": 15752,
+      "group": "bounded",
+      "initial": 35,
+      "minimum": 5,
+      "taps": 125
+    },
+    {
+      "examined": 16004,
+      "group": "bounded",
+      "initial": 36,
+      "minimum": 5,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 13,
+      "minimum": 5,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 7,
+      "minimum": 4,
+      "taps": 132
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 33,
+      "minimum": 1,
+      "taps": 123
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 5,
+      "minimum": 2,
+      "taps": 123
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 1,
+      "taps": 127
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 127
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 18,
+      "minimum": 4,
+      "taps": 132
+    },
+    {
+      "examined": 8258,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 3,
+      "taps": 128
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 9,
+      "minimum": 3,
+      "taps": 144
+    },
+    {
+      "examined": 7752,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 3,
+      "taps": 124
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 1,
+      "taps": 120
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 12,
+      "minimum": 3,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 4,
+      "minimum": 4,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 12,
+      "minimum": 5,
+      "taps": 116
+    },
+    {
+      "examined": 8257,
+      "group": "bounded",
+      "initial": 33,
+      "minimum": 4,
+      "taps": 127
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 53,
+      "minimum": 45,
+      "taps": 123
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 9,
+      "minimum": 3,
+      "taps": 125
+    },
+    {
+      "examined": 8647,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 4,
+      "taps": 130
+    },
+    {
+      "examined": 7751,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 4,
+      "taps": 123
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 7,
+      "minimum": 5,
+      "taps": 126
+    },
+    {
+      "examined": 302744,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 6,
+      "taps": 121
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 6,
+      "minimum": 4,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 12,
+      "minimum": 4,
+      "taps": 123
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 118
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 17,
+      "minimum": 3,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 8,
+      "minimum": 1,
+      "taps": 122
+    },
+    {
+      "examined": 9182,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 3,
+      "taps": 135
+    },
+    {
+      "examined": 419357,
+      "group": "bounded",
+      "initial": 31,
+      "minimum": 6,
+      "taps": 135
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 16,
+      "minimum": 6,
+      "taps": 113
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 19,
+      "minimum": 5,
+      "taps": 119
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 30,
+      "minimum": 1,
+      "taps": 130
+    },
+    {
+      "examined": 128,
+      "group": "bounded",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 383439,
+      "group": "bounded",
+      "initial": 31,
+      "minimum": 6,
+      "taps": 131
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 9,
+      "minimum": 2,
+      "taps": 124
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 2,
+      "minimum": 1,
+      "taps": 125
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 7,
+      "minimum": 3,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 5,
+      "minimum": 4,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 13,
+      "minimum": 5,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 6,
+      "minimum": 3,
+      "taps": 114
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 9,
+      "minimum": 5,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 14,
+      "minimum": 3,
+      "taps": 128
+    },
+    {
+      "examined": 16772,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 5,
+      "taps": 129
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 5,
+      "minimum": 2,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 8,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 127,
+      "group": "bounded",
+      "initial": 33,
+      "minimum": 2,
+      "taps": 125
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 16,
+      "minimum": 3,
+      "taps": 119
+    },
+    {
+      "examined": 325626,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 6,
+      "taps": 124
+    },
+    {
+      "examined": 135,
+      "group": "bounded",
+      "initial": 36,
+      "minimum": 2,
+      "taps": 133
+    },
+    {
+      "examined": 9592,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 4,
+      "taps": 137
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 41,
+      "minimum": 1,
+      "taps": 134
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 7,
+      "minimum": 3,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1,
+      "taps": 121
+    },
+    {
+      "examined": 124,
+      "group": "bounded",
+      "initial": 26,
+      "minimum": 2,
+      "taps": 122
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 12,
+      "minimum": 4,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 15,
+      "minimum": 3,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 65,
+      "minimum": 46,
+      "taps": 124
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 4,
+      "taps": 134
+    },
+    {
+      "examined": 7383,
+      "group": "bounded",
+      "initial": 37,
+      "minimum": 3,
+      "taps": 121
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 120
+    },
+    {
+      "examined": 15008,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 5,
+      "taps": 122
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 49,
+      "minimum": 49,
+      "taps": 121
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 53,
+      "minimum": 46,
+      "taps": 122
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 3,
+      "taps": 124
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 8,
+      "minimum": 6,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 9,
+      "minimum": 4,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 11,
+      "minimum": 3,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 8,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 8,
+      "minimum": 3,
+      "taps": 130
+    },
+    {
+      "examined": 8648,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 3,
+      "taps": 131
+    },
+    {
+      "examined": 0,
+      "group": "rank",
+      "initial": 4,
+      "minimum": 1,
+      "taps": 120
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 4,
+      "minimum": 3,
+      "taps": 131
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 5,
+      "minimum": 1,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 6,
+      "minimum": 4,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 21,
+      "minimum": 5,
+      "taps": 144
+    },
+    {
+      "examined": 2,
+      "group": "bounded",
+      "initial": 38,
+      "minimum": 1,
+      "taps": 137
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 1,
+      "minimum": 1,
+      "taps": 131
+    },
+    {
+      "examined": 7382,
+      "group": "bounded",
+      "initial": 25,
+      "minimum": 4,
+      "taps": 120
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 3,
+      "taps": 120
+    },
+    {
+      "examined": 18634,
+      "group": "bounded",
+      "initial": 31,
+      "minimum": 5,
+      "taps": 136
+    },
+    {
+      "examined": 8780,
+      "group": "bounded",
+      "initial": 32,
+      "minimum": 3,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "nullity",
+      "initial": 60,
+      "minimum": 48,
+      "taps": 125
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 8,
+      "minimum": 3,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 7,
+      "minimum": 4,
+      "taps": 115
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 8,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 6,
+      "minimum": 6,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 8,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 13,
+      "minimum": 3,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "heawood_graph",
+      "initial": 4,
+      "minimum": 2,
+      "taps": 126
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 3,
+      "minimum": 1,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "chvatal_graph",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 132
+    },
+    {
+      "examined": 392218,
+      "group": "bounded",
+      "initial": 42,
+      "minimum": 6,
+      "taps": 132
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 12,
+      "minimum": 4,
+      "taps": 110
+    },
+    {
+      "examined": 138,
+      "group": "bounded",
+      "initial": 41,
+      "minimum": 2,
+      "taps": 136
+    },
+    {
+      "examined": 357890,
+      "group": "bounded",
+      "initial": 34,
+      "minimum": 6,
+      "taps": 128
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 5,
+      "minimum": 3,
+      "taps": 144
+    },
+    {
+      "examined": 0,
+      "group": "moebius_kantor_graph",
+      "initial": 11,
+      "minimum": 5,
+      "taps": 144
+    },
+    {
+      "examined": 131,
+      "group": "bounded",
+      "initial": 28,
+      "minimum": 2,
+      "taps": 129
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 3,
+      "minimum": 3,
+      "taps": 134
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 5,
+      "minimum": 2,
+      "taps": 128
+    },
+    {
+      "examined": 0,
+      "group": "generated",
+      "initial": 2,
+      "minimum": 2,
+      "taps": 115
+    }
+  ],
+  "inputs": [
+    "3d25241e92747481ec6d6973eb321c81a53982100e967ba592252e393c870c03",
+    "6831f31c76d96b5c1fdfba54c033deaae09d6ea0aadf5c4d3e10a5163bd3d99f"
+  ],
+  "metrics": {
+    "all": {
+      "direct": {
+        "changed": 0,
+        "done": 96,
+        "paid": 2691,
+        "peak": 0,
+        "repeat": 0,
+        "solved_repeat": 0,
+        "visits": 8880273
+      },
+      "fixed": {
+        "changed": 172,
+        "done": 181,
+        "paid": 1772,
+        "peak": 4096,
+        "repeat": 43,
+        "solved_repeat": 8,
+        "visits": 3363950
+      },
+      "initial": 3708,
+      "learned": {
+        "changed": 172,
+        "done": 181,
+        "paid": 1772,
+        "peak": 4096,
+        "repeat": 43,
+        "solved_repeat": 8,
+        "visits": 3363950
+      },
+      "n": 216,
+      "once": {
+        "changed": 13,
+        "done": 160,
+        "paid": 2060,
+        "peak": 1024,
+        "repeat": 0,
+        "solved_repeat": 0,
+        "visits": 4431919
+      },
+      "optimum": 1148,
+      "parent": {
+        "changed": 0,
+        "done": 160,
+        "paid": 2060,
+        "peak": 1024,
+        "repeat": 0,
+        "solved_repeat": 0,
+        "visits": 4457285
+      },
+      "vs_direct": {
+        "different": 216,
+        "gain": 0.39351851851851855,
+        "losses": 0,
+        "wins": 85,
+        "wins_with_repeats": 8
+      },
+      "vs_fixed": {
+        "different": 0,
+        "gain": 0,
+        "losses": 0,
+        "wins": 0,
+        "wins_with_repeats": 0
+      },
+      "vs_once": {
+        "different": 159,
+        "gain": 0.09722222222222222,
+        "losses": 0,
+        "wins": 21,
+        "wins_with_repeats": 8
+      },
+      "vs_parent": {
+        "different": 172,
+        "gain": 0.09722222222222222,
+        "losses": 0,
+        "wins": 21,
+        "wins_with_repeats": 8
+      }
+    },
+    "by": {
+      "bounded": {
+        "direct": {
+          "changed": 0,
+          "done": 29,
+          "paid": 1346,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 3064820
+        },
+        "fixed": {
+          "changed": 68,
+          "done": 50,
+          "paid": 799,
+          "peak": 4096,
+          "repeat": 26,
+          "solved_repeat": 4,
+          "visits": 1736837
+        },
+        "initial": 2063,
+        "learned": {
+          "changed": 68,
+          "done": 50,
+          "paid": 799,
+          "peak": 4096,
+          "repeat": 26,
+          "solved_repeat": 4,
+          "visits": 1736837
+        },
+        "n": 72,
+        "once": {
+          "changed": 0,
+          "done": 41,
+          "paid": 1030,
+          "peak": 137,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2218423
+        },
+        "optimum": 252,
+        "parent": {
+          "changed": 0,
+          "done": 41,
+          "paid": 1030,
+          "peak": 137,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2218423
+        },
+        "vs_direct": {
+          "different": 72,
+          "gain": 0.2916666666666667,
+          "losses": 0,
+          "wins": 21,
+          "wins_with_repeats": 4
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 68,
+          "gain": 0.125,
+          "losses": 0,
+          "wins": 9,
+          "wins_with_repeats": 4
+        },
+        "vs_parent": {
+          "different": 68,
+          "gain": 0.125,
+          "losses": 0,
+          "wins": 9,
+          "wins_with_repeats": 4
+        }
+      },
+      "chvatal_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 5,
+          "paid": 76,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 549608
+        },
+        "fixed": {
+          "changed": 9,
+          "done": 12,
+          "paid": 37,
+          "peak": 4096,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 93450
+        },
+        "initial": 95,
+        "learned": {
+          "changed": 9,
+          "done": 12,
+          "paid": 37,
+          "peak": 4096,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 93450
+        },
+        "n": 12,
+        "once": {
+          "changed": 0,
+          "done": 10,
+          "paid": 56,
+          "peak": 132,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 197692
+        },
+        "optimum": 37,
+        "parent": {
+          "changed": 0,
+          "done": 10,
+          "paid": 56,
+          "peak": 132,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 197692
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.5833333333333334,
+          "losses": 0,
+          "wins": 7,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 9,
+          "gain": 0.16666666666666666,
+          "losses": 0,
+          "wins": 2,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 9,
+          "gain": 0.16666666666666666,
+          "losses": 0,
+          "wins": 2,
+          "wins_with_repeats": 0
+        }
+      },
+      "frucht_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 6,
+          "paid": 60,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 467221
+        },
+        "fixed": {
+          "changed": 11,
+          "done": 10,
+          "paid": 41,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 1,
+          "visits": 196570
+        },
+        "initial": 108,
+        "learned": {
+          "changed": 11,
+          "done": 10,
+          "paid": 41,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 1,
+          "visits": 196570
+        },
+        "n": 12,
+        "once": {
+          "changed": 1,
+          "done": 9,
+          "paid": 44,
+          "peak": 108,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 254454
+        },
+        "optimum": 39,
+        "parent": {
+          "changed": 0,
+          "done": 9,
+          "paid": 44,
+          "peak": 108,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 254238
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.3333333333333333,
+          "losses": 0,
+          "wins": 4,
+          "wins_with_repeats": 1
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 10,
+          "gain": 0.08333333333333333,
+          "losses": 0,
+          "wins": 1,
+          "wins_with_repeats": 1
+        },
+        "vs_parent": {
+          "different": 11,
+          "gain": 0.08333333333333333,
+          "losses": 0,
+          "wins": 1,
+          "wins_with_repeats": 1
+        }
+      },
+      "generated": {
+        "direct": {
+          "changed": 0,
+          "done": 21,
+          "paid": 271,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2034693
+        },
+        "fixed": {
+          "changed": 39,
+          "done": 45,
+          "paid": 174,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 0,
+          "visits": 370657
+        },
+        "initial": 353,
+        "learned": {
+          "changed": 39,
+          "done": 45,
+          "paid": 174,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 0,
+          "visits": 370657
+        },
+        "n": 48,
+        "once": {
+          "changed": 6,
+          "done": 40,
+          "paid": 191,
+          "peak": 134,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 638370
+        },
+        "optimum": 143,
+        "parent": {
+          "changed": 0,
+          "done": 40,
+          "paid": 191,
+          "peak": 134,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 664041
+        },
+        "vs_direct": {
+          "different": 48,
+          "gain": 0.5,
+          "losses": 0,
+          "wins": 24,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 33,
+          "gain": 0.10416666666666667,
+          "losses": 0,
+          "wins": 5,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 39,
+          "gain": 0.10416666666666667,
+          "losses": 0,
+          "wins": 5,
+          "wins_with_repeats": 0
+        }
+      },
+      "heawood_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 6,
+          "paid": 71,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 408691
+        },
+        "fixed": {
+          "changed": 12,
+          "done": 12,
+          "paid": 35,
+          "peak": 4096,
+          "repeat": 2,
+          "solved_repeat": 2,
+          "visits": 127579
+        },
+        "initial": 101,
+        "learned": {
+          "changed": 12,
+          "done": 12,
+          "paid": 35,
+          "peak": 4096,
+          "repeat": 2,
+          "solved_repeat": 2,
+          "visits": 127579
+        },
+        "n": 12,
+        "once": {
+          "changed": 1,
+          "done": 9,
+          "paid": 49,
+          "peak": 126,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 266167
+        },
+        "optimum": 35,
+        "parent": {
+          "changed": 0,
+          "done": 9,
+          "paid": 49,
+          "peak": 126,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 266041
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.5,
+          "losses": 0,
+          "wins": 6,
+          "wins_with_repeats": 2
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 11,
+          "gain": 0.25,
+          "losses": 0,
+          "wins": 3,
+          "wins_with_repeats": 2
+        },
+        "vs_parent": {
+          "different": 12,
+          "gain": 0.25,
+          "losses": 0,
+          "wins": 3,
+          "wins_with_repeats": 2
+        }
+      },
+      "icosahedral_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 10,
+          "paid": 46,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 251513
+        },
+        "fixed": {
+          "changed": 9,
+          "done": 12,
+          "paid": 31,
+          "peak": 114,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 13120
+        },
+        "initial": 87,
+        "learned": {
+          "changed": 9,
+          "done": 12,
+          "paid": 31,
+          "peak": 114,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 13120
+        },
+        "n": 12,
+        "once": {
+          "changed": 3,
+          "done": 12,
+          "paid": 31,
+          "peak": 114,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 12094
+        },
+        "optimum": 31,
+        "parent": {
+          "changed": 0,
+          "done": 12,
+          "paid": 31,
+          "peak": 114,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 12086
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.16666666666666666,
+          "losses": 0,
+          "wins": 2,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 6,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 9,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      },
+      "moebius_kantor_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 2,
+          "paid": 105,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 693556
+        },
+        "fixed": {
+          "changed": 12,
+          "done": 6,
+          "paid": 91,
+          "peak": 4096,
+          "repeat": 6,
+          "solved_repeat": 0,
+          "visits": 415352
+        },
+        "initial": 117,
+        "learned": {
+          "changed": 12,
+          "done": 6,
+          "paid": 91,
+          "peak": 4096,
+          "repeat": 6,
+          "solved_repeat": 0,
+          "visits": 415352
+        },
+        "n": 12,
+        "once": {
+          "changed": 1,
+          "done": 6,
+          "paid": 91,
+          "peak": 144,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 413912
+        },
+        "optimum": 51,
+        "parent": {
+          "changed": 0,
+          "done": 6,
+          "paid": 91,
+          "peak": 144,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 414056
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.3333333333333333,
+          "losses": 0,
+          "wins": 4,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 11,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 12,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      },
+      "nullity": {
+        "direct": {
+          "changed": 0,
+          "done": 0,
+          "paid": 620,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 786432
+        },
+        "fixed": {
+          "changed": 0,
+          "done": 12,
+          "paid": 500,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2016
+        },
+        "initial": 620,
+        "learned": {
+          "changed": 0,
+          "done": 12,
+          "paid": 500,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2016
+        },
+        "n": 12,
+        "once": {
+          "changed": 0,
+          "done": 12,
+          "paid": 500,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2016
+        },
+        "optimum": 500,
+        "parent": {
+          "changed": 0,
+          "done": 12,
+          "paid": 500,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2016
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 1,
+          "losses": 0,
+          "wins": 12,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      },
+      "pappus_graph": {
+        "direct": {
+          "changed": 0,
+          "done": 5,
+          "paid": 79,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 621851
+        },
+        "fixed": {
+          "changed": 11,
+          "done": 10,
+          "paid": 47,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 1,
+          "visits": 203768
+        },
+        "initial": 101,
+        "learned": {
+          "changed": 11,
+          "done": 10,
+          "paid": 47,
+          "peak": 4096,
+          "repeat": 3,
+          "solved_repeat": 1,
+          "visits": 203768
+        },
+        "n": 12,
+        "once": {
+          "changed": 0,
+          "done": 9,
+          "paid": 51,
+          "peak": 117,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 224190
+        },
+        "optimum": 43,
+        "parent": {
+          "changed": 0,
+          "done": 9,
+          "paid": 51,
+          "peak": 117,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 224190
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0.4166666666666667,
+          "losses": 0,
+          "wins": 5,
+          "wins_with_repeats": 1
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 11,
+          "gain": 0.08333333333333333,
+          "losses": 0,
+          "wins": 1,
+          "wins_with_repeats": 1
+        },
+        "vs_parent": {
+          "different": 11,
+          "gain": 0.08333333333333333,
+          "losses": 0,
+          "wins": 1,
+          "wins_with_repeats": 1
+        }
+      },
+      "rank": {
+        "direct": {
+          "changed": 0,
+          "done": 12,
+          "paid": 17,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 1888
+        },
+        "fixed": {
+          "changed": 1,
+          "done": 12,
+          "paid": 17,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 204601
+        },
+        "initial": 63,
+        "learned": {
+          "changed": 1,
+          "done": 12,
+          "paid": 17,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 204601
+        },
+        "n": 12,
+        "once": {
+          "changed": 1,
+          "done": 12,
+          "paid": 17,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 204601
+        },
+        "optimum": 17,
+        "parent": {
+          "changed": 0,
+          "done": 12,
+          "paid": 17,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 204502
+        },
+        "vs_direct": {
+          "different": 12,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_parent": {
+          "different": 1,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      }
+    },
+    "cohorts": [
+      {
+        "direct": {
+          "changed": 0,
+          "done": 37,
+          "paid": 986,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2606000
+        },
+        "fixed": {
+          "changed": 54,
+          "done": 62,
+          "paid": 634,
+          "peak": 4096,
+          "repeat": 13,
+          "solved_repeat": 3,
+          "visits": 948141
+        },
+        "initial": 1386,
+        "learned": {
+          "changed": 54,
+          "done": 62,
+          "paid": 634,
+          "peak": 4096,
+          "repeat": 13,
+          "solved_repeat": 3,
+          "visits": 948141
+        },
+        "n": 72,
+        "once": {
+          "changed": 5,
+          "done": 58,
+          "paid": 723,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 1227650
+        },
+        "optimum": 417,
+        "parent": {
+          "changed": 0,
+          "done": 58,
+          "paid": 723,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 1253720
+        },
+        "vs_direct": {
+          "different": 72,
+          "gain": 0.3472222222222222,
+          "losses": 0,
+          "wins": 25,
+          "wins_with_repeats": 3
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 49,
+          "gain": 0.05555555555555555,
+          "losses": 0,
+          "wins": 4,
+          "wins_with_repeats": 3
+        },
+        "vs_parent": {
+          "different": 54,
+          "gain": 0.05555555555555555,
+          "losses": 0,
+          "wins": 4,
+          "wins_with_repeats": 3
+        }
+      },
+      {
+        "direct": {
+          "changed": 0,
+          "done": 25,
+          "paid": 1268,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 3281833
+        },
+        "fixed": {
+          "changed": 54,
+          "done": 57,
+          "paid": 856,
+          "peak": 4096,
+          "repeat": 16,
+          "solved_repeat": 1,
+          "visits": 1365970
+        },
+        "initial": 1713,
+        "learned": {
+          "changed": 54,
+          "done": 57,
+          "paid": 856,
+          "peak": 4096,
+          "repeat": 16,
+          "solved_repeat": 1,
+          "visits": 1365970
+        },
+        "n": 72,
+        "once": {
+          "changed": 2,
+          "done": 47,
+          "paid": 1015,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 1835760
+        },
+        "optimum": 495,
+        "parent": {
+          "changed": 0,
+          "done": 47,
+          "paid": 1015,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 1835262
+        },
+        "vs_direct": {
+          "different": 72,
+          "gain": 0.4444444444444444,
+          "losses": 0,
+          "wins": 32,
+          "wins_with_repeats": 1
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 52,
+          "gain": 0.1388888888888889,
+          "losses": 0,
+          "wins": 10,
+          "wins_with_repeats": 1
+        },
+        "vs_parent": {
+          "different": 54,
+          "gain": 0.1388888888888889,
+          "losses": 0,
+          "wins": 10,
+          "wins_with_repeats": 1
+        }
+      }
+    ],
+    "curves": {
+      "2048": {
+        "initial": 3099,
+        "learned": {
+          "changed": 106,
+          "done": 117,
+          "paid": 1540,
+          "peak": 2048,
+          "repeat": 35,
+          "solved_repeat": 9,
+          "visits": 2455830
+        },
+        "n": 144,
+        "optimum": 912,
+        "parent": {
+          "changed": 0,
+          "done": 105,
+          "paid": 1738,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 3088982
+        },
+        "vs_parent": {
+          "different": 106,
+          "gain": 0.08333333333333333,
+          "losses": 0,
+          "wins": 12,
+          "wins_with_repeats": 9
+        }
+      },
+      "4096": {
+        "direct": {
+          "changed": 0,
+          "done": 62,
+          "paid": 2254,
+          "peak": 0,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 5887833
+        },
+        "fixed": {
+          "changed": 108,
+          "done": 119,
+          "paid": 1490,
+          "peak": 4096,
+          "repeat": 29,
+          "solved_repeat": 4,
+          "visits": 2314111
+        },
+        "initial": 3099,
+        "learned": {
+          "changed": 108,
+          "done": 119,
+          "paid": 1490,
+          "peak": 4096,
+          "repeat": 29,
+          "solved_repeat": 4,
+          "visits": 2314111
+        },
+        "n": 144,
+        "once": {
+          "changed": 7,
+          "done": 105,
+          "paid": 1738,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 3063410
+        },
+        "optimum": 912,
+        "parent": {
+          "changed": 0,
+          "done": 105,
+          "paid": 1738,
+          "peak": 1024,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 3088982
+        },
+        "vs_direct": {
+          "different": 144,
+          "gain": 0.3958333333333333,
+          "losses": 0,
+          "wins": 57,
+          "wins_with_repeats": 4
+        },
+        "vs_fixed": {
+          "different": 0,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        },
+        "vs_once": {
+          "different": 101,
+          "gain": 0.09722222222222222,
+          "losses": 0,
+          "wins": 14,
+          "wins_with_repeats": 4
+        },
+        "vs_parent": {
+          "different": 108,
+          "gain": 0.09722222222222222,
+          "losses": 0,
+          "wins": 14,
+          "wins_with_repeats": 4
+        }
+      },
+      "512": {
+        "initial": 3099,
+        "learned": {
+          "changed": 27,
+          "done": 105,
+          "paid": 1738,
+          "peak": 512,
+          "repeat": 7,
+          "solved_repeat": 2,
+          "visits": 2843359
+        },
+        "n": 144,
+        "optimum": 912,
+        "parent": {
+          "changed": 0,
+          "done": 105,
+          "paid": 1738,
+          "peak": 512,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2983737
+        },
+        "vs_parent": {
+          "different": 27,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      },
+      "65536": {
+        "initial": 3099,
+        "learned": {
+          "changed": 4,
+          "done": 120,
+          "paid": 1459,
+          "peak": 9453,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2355169
+        },
+        "n": 144,
+        "optimum": 912,
+        "parent": {
+          "changed": 0,
+          "done": 120,
+          "paid": 1459,
+          "peak": 9453,
+          "repeat": 0,
+          "solved_repeat": 0,
+          "visits": 2355290
+        },
+        "vs_parent": {
+          "different": 4,
+          "gain": 0,
+          "losses": 0,
+          "wins": 0,
+          "wins_with_repeats": 0
+        }
+      }
+    },
+    "expanded": {
+      "learned": 1,
+      "parent": 1
+    },
+    "intervals": {
+      "fixed": [
+        0.0,
+        0.0
+      ],
+      "once": [
+        0.04861111111111111,
+        0.14583333333333334
+      ],
+      "parent": [
+        0.04861111111111111,
+        0.14583333333333334
+      ]
+    },
+    "missing": {
+      "5": 12,
+      "6": 13
+    },
+    "useful": true
+  }
+}
