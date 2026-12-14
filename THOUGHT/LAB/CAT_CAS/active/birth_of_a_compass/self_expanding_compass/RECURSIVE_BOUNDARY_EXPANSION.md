@@ -1153,6 +1153,26 @@ and 400. The next challenge is to learn what must survive a merge
 by finding these conflicts before deployment on unfamiliar games.
 Keep the control tables and evaluated cases outside fitting.
 
+## Learning to preserve the answer to the next question
+
+[Readers 17 through 19](learning_what_to_remember/MEMORY.md)
+learned two reasons a merge can fail. The receiver might need to
+make different purchases, or it might see the same reply and need
+to give different answers. The stored program adapted twice when
+new information arrived at different times. Refinement took 14
+and 30 candidate tests against 10,857 and 24,846 from scratch.
+A fixed refinement strategy tied. The controller's experiments
+on its own procedure cost more than the two savings.
+
+At 10, 11 and 6 bits the reconstructed codes certified every
+solvable vote in public v5 and refused every impossible one.
+These match analytical widths with supplied calibration and
+shared tables. An independent Picard reconstruction recovered
+the three-symbol minimum. In twelve new banks the full alphabet
+lost zero decisions. A four-bit cap still lost 288 events.
+The learner obtained the pair test. Assignment and completeness
+of the sensor model remain separate limitations.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
