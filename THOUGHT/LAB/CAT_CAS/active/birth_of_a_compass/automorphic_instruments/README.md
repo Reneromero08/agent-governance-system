@@ -335,6 +335,12 @@ branch views. These are recombinations of known data.
 [Two individually balanced primes](one_digit/JOINT235.md) gave 89
 correct orientations on 96 fresh character triples with seven refusals.
 Rotating only the second prime between rows flipped all 89 decisions.
+[A check with independently shuffled projections](one_digit/SUPPORT236.md)
+recovered those 89 directions on replay. On two fresh sets of 96,
+requiring one common pair of prime values for both readings added
+one decision per set over a matched control. The advantage vanished
+under the stress shift. The [reading note](one_digit/CONNECTIONS236.md)
+compares this test with possibility theory and bounded-error estimation.
 
 ## The connection to the Canon
 

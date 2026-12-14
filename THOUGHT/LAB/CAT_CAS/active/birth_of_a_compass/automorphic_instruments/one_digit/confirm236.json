@@ -1,0 +1,421 @@
+{
+  "inputs": {
+    "COMMON_PLAN236.md": "639c8dfb8cc975e7506fe82f62716133e939fcb68e4b5043fc0c0ca07f51efcc",
+    "blind236.py": "87dd5453601b5612c0e59c9796ca1cefdee806c7d9fea462a82eed4dfd3ac6b9",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "confirm236.py": "7a99a709b4742efea0dbeede2ddc77af0a5dc701a0076c17f985b4cadc777af8",
+    "correlate233.json": "37956b89be479c3cec2071242cbffd845e55573f447edc04c6434e1b734a7411",
+    "grade230.py": "a15ea1ded7a600ec555b580768f63706aa8d2baa063b002c835aaad8eb10617e",
+    "grade233.py": "155c5e025e954234c808414280ab0097db735a11c3d80e7b438e7e1b2b2b0128",
+    "grade235.py": "ddbc379a3bc56e4137b3f32aab91d6ca933080fb1b898bf27d95378ed2eef5f7",
+    "grade236.json": "8701b4cec499490feeb38f0eefdafedb7ff33bb32dbd12b2313ef8af1e7039e7",
+    "grade236.py": "d643afc8994a41938e24db735cfc8b79cef035152a3aaa7eec03e526e885956c",
+    "panel234.py": "ff3e6bd40b8229b8c99b3824ba28e29a9ede349c6ae0c5b0fa6854c1c4be7bac",
+    "panel235.json": "fbdeae889d33ea4b5d0ae6a9dd4f292980d5ade405dbf449b3f6bc90347e6455",
+    "panel236.json": "95a6b3529020699b78939307ed561723b7ba1c40a669e808ebca1f63d7ee508a",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "repeat236.json": "16b76b393ceecdac371e5d2575cb766abac1c6c1e5594544ca6f44366877da8a",
+    "repeat236.py": "0c307770d81d901b5c151ffbb92dbf4b1f348dd771a41531d8f075ccdfb76eb0"
+  },
+  "stats": {
+    "balanced": {
+      "clean": {
+        "continuous_gain": [],
+        "corrected": 15,
+        "counts": [
+          0,
+          83,
+          77,
+          84,
+          84
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 327,
+        "pruned": [],
+        "withheld": [
+          2,
+          6,
+          10,
+          13,
+          14,
+          15,
+          30,
+          32,
+          45,
+          51,
+          75,
+          92
+        ]
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 15,
+        "counts": [
+          0,
+          83,
+          75,
+          84,
+          84
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 327,
+        "pruned": [],
+        "withheld": [
+          2,
+          6,
+          10,
+          13,
+          14,
+          15,
+          30,
+          32,
+          45,
+          51,
+          75,
+          92
+        ]
+      }
+    },
+    "faint": {
+      "clean": {
+        "continuous_gain": [
+          74
+        ],
+        "corrected": 0,
+        "counts": [
+          0,
+          48,
+          0,
+          48,
+          49
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 432,
+        "pruned": [
+          1,
+          9,
+          17,
+          70,
+          74
+        ],
+        "withheld": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          20,
+          21,
+          22,
+          25,
+          26,
+          29,
+          30,
+          31,
+          33,
+          34,
+          37,
+          38,
+          41,
+          42,
+          45,
+          46,
+          49,
+          50,
+          53,
+          54,
+          57,
+          58,
+          61,
+          62,
+          65,
+          66,
+          69,
+          70,
+          73,
+          77,
+          78,
+          81,
+          85,
+          86,
+          89,
+          93,
+          94
+        ]
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          0,
+          46,
+          0,
+          46,
+          46
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 438,
+        "pruned": [
+          9
+        ],
+        "withheld": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          20,
+          21,
+          22,
+          25,
+          26,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          41,
+          42,
+          45,
+          46,
+          49,
+          50,
+          53,
+          54,
+          57,
+          58,
+          61,
+          62,
+          65,
+          66,
+          69,
+          70,
+          73,
+          74,
+          76,
+          77,
+          78,
+          81,
+          82,
+          85,
+          86,
+          89,
+          90,
+          93,
+          94
+        ]
+      }
+    },
+    "normal": {
+      "clean": {
+        "continuous_gain": [
+          75
+        ],
+        "corrected": 0,
+        "counts": [
+          0,
+          83,
+          75,
+          85,
+          86
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 327,
+        "pruned": [
+          49,
+          75
+        ],
+        "withheld": [
+          21,
+          32,
+          43,
+          49,
+          55,
+          56,
+          59,
+          63,
+          67,
+          71
+        ]
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          0,
+          82,
+          75,
+          84,
+          84
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 330,
+        "pruned": [
+          75
+        ],
+        "withheld": [
+          21,
+          32,
+          43,
+          49,
+          55,
+          56,
+          59,
+          63,
+          67,
+          71,
+          75,
+          87
+        ]
+      }
+    },
+    "ordinary": {
+      "clean": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        "discrete_gain": [],
+        "n": 48,
+        "pair_cost": 144,
+        "pruned": [],
+        "withheld": []
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        "discrete_gain": [],
+        "n": 48,
+        "pair_cost": 144,
+        "pruned": [],
+        "withheld": []
+      }
+    },
+    "picard": {
+      "clean": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          220,
+          220,
+          220,
+          220,
+          220
+        ],
+        "discrete_gain": [],
+        "n": 220,
+        "pair_cost": 660,
+        "pruned": [],
+        "withheld": []
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 0,
+        "counts": [
+          220,
+          220,
+          220,
+          220,
+          220
+        ],
+        "discrete_gain": [],
+        "n": 220,
+        "pair_cost": 660,
+        "pruned": [],
+        "withheld": []
+      }
+    },
+    "replay": {
+      "clean": {
+        "continuous_gain": [
+          38
+        ],
+        "corrected": 89,
+        "counts": [
+          0,
+          88,
+          81,
+          88,
+          89
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 312,
+        "pruned": [
+          38
+        ],
+        "withheld": [
+          2,
+          6,
+          10,
+          18,
+          42,
+          47,
+          62
+        ]
+      },
+      "pressure": {
+        "continuous_gain": [],
+        "corrected": 86,
+        "counts": [
+          0,
+          86,
+          80,
+          86,
+          86
+        ],
+        "discrete_gain": [],
+        "n": 96,
+        "pair_cost": 318,
+        "pruned": [
+          38
+        ],
+        "withheld": [
+          2,
+          6,
+          10,
+          14,
+          18,
+          30,
+          38,
+          42,
+          47,
+          62
+        ]
+      }
+    }
+  }
+}
