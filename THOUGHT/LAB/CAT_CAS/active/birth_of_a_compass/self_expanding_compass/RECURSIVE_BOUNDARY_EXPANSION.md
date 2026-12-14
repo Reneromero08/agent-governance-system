@@ -440,6 +440,23 @@ Keep the new instruction frozen on an independently specified
 problem. Test whether the learned comparison and repetition
 transfer before giving credit to a change of representation.
 
+## What travels with the weights
+
+On the [public Q57 transfer](carrying_the_cut/REPORT.md) the frozen
+two-round reader attained the graph bound in 400 of 5,080 distinct
+queries with interior wiring. The recursive reader attained it in
+all 5,080. Another 1,216 were direct counts. Every residual family
+agreed with independent flow, including 2,423 where the choices
+of free vertices constrained each other. The learned comparison
+and its stopping rule transferred. The translation from edges
+to measurements came from the experimenter.
+
+Remove that translation on new inputs. Can a reader use a failed
+conservation check to change which objects it represents, without
+ever seeing an optimal answer? Require a new weight update to
+retain its search, and test the new representation against simpler
+programs under matched access.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
