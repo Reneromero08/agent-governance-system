@@ -1493,6 +1493,22 @@ retains the walks. The arithmetic reduction was supplied. Neither
 autonomous discovery of that reduction nor a storage advantage from
 borrowing has been demonstrated.
 
+## Reader 34 finds the outputs its own decoder needs
+
+The [intervention program](learning_what_to_remember/SUPPORT.md)
+found the 24 used positions in each of two views in 26 probes apiece.
+The new writer retained all 640 previously promised raw readings and
+24 more positions while omitting unused padding. It solved 688 of
+688 independent constraints where the inherited request had rank
+704 of 728. After restart the same policy recovered 18 influential
+bits on regular chains and 32 with both three and four choices. The
+doubling control needed two fewer probes on the regular case.
+At 1,100 islands a retry excluding invisible directions eliminated
+seven repeat walks and found 22 of 24 paths against 19 for a blind
+flip. A previous fixed word found 23. The observer, group test and
+writer repair logic were supplied. The ten-bit parity failure retained
+1,024 states for only two behaviors. Can a joint change close this gap?
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
