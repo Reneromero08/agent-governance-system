@@ -1,0 +1,289 @@
+{
+  "cost": 12153000000,
+  "filters": [
+    {
+      "bounds": {
+        "costs": [
+          1293566387737118,
+          1121688755193833,
+          105811029075542,
+          847291290,
+          1522998400176
+        ],
+        "norm": 129355345207324000001,
+        "pressure": 1228875779506547,
+        "radius": 2522590017697959
+      },
+      "height": 48993,
+      "row": [
+        [
+          23,
+          -39659470313851
+        ],
+        [
+          55,
+          29568544387286
+        ],
+        [
+          106,
+          53231696660425
+        ],
+        [
+          116,
+          6895633845762
+        ]
+      ]
+    },
+    {
+      "bounds": {
+        "costs": [
+          1274131158587996,
+          1010347976560832,
+          82584100519309,
+          834561135,
+          1500116062492
+        ],
+        "norm": 127411841727641000001,
+        "pressure": 1210412496449003,
+        "radius": 2368564186291764
+      },
+      "height": 48993,
+      "row": [
+        [
+          6,
+          -42366727183674
+        ],
+        [
+          11,
+          31046321445154
+        ],
+        [
+          150,
+          40881062396302
+        ],
+        [
+          155,
+          -13117730702511
+        ]
+      ]
+    }
+  ],
+  "group": 15,
+  "inputs": {
+    "blind234.json": "ee6b7851fcd9633cc9e9717cfbd7c421a475f3f53cc52038346ce1873049eccd",
+    "blind234.py": "86555db679aa108d9aea6310d9724a43ef38bb376f0a5ccb9eadf700d81d6a05",
+    "bound234.json": "0b591c63b53e6bcd42adcc520f84022c61430e65e9f1a553a2f18c3ef3034044",
+    "grade233.json": "647e8ed58e8591dfa9f97f6e487cf8ba94be8aa9dd7dbcc9be2eeab052d03741",
+    "grade234.json": "6c6f8c8c53c550bd40b79f5fe4962e56e555f6c27c52b7d90b1465ae5e61b270",
+    "grade234.py": "1c9e59207093890d05c6a24a031a36c1e3c385386a679179c6ca431e9a4d43f1",
+    "instrument233.json": "b4377827d7691a6fe29bda0b42fcb654f9f9c5dfd9c84dfff24602c4fe5d60df",
+    "instrument233.py": "202e17c05ad9bb36a227b61ac24110396090c9d6586bcce6650f3d5a76548352",
+    "lattice229.py": "bf02bfd535408d16e0fca04e395049843f5cdf55c27263a39bd0390a5277ff61",
+    "panel233.json": "916b17d501a1b6ed0a4a23222af701ed785ef326ff2c553a64e13c68d53b7cf5",
+    "panel233.py": "15cabe9ab99225ba895a4c9ba306ba8426f4e6d1cd1682ab7f116ac677b5939e",
+    "panel234.json": "3031bad35c67d816d032471dd30f65b518ab70790e1961ebce96c837ecbd7b20",
+    "panel234.py": "ff3e6bd40b8229b8c99b3824ba28e29a9ede349c6ae0c5b0fa6854c1c4be7bac",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "retry234.py": "1d73c4ad6aea98c4029b69add328badaa121f8ce273d1f14fb4793ebdc7dd020"
+  },
+  "results": {
+    "original": {
+      "arms": [
+        {
+          "collective": 1,
+          "count": 40,
+          "feasible": [
+            1
+          ],
+          "ids": [
+            14,
+            28
+          ],
+          "message": 24,
+          "oracle": 1,
+          "rank": 0,
+          "requested": 1,
+          "top": 1,
+          "unsafe": 1,
+          "unsafe_ids": [
+            14,
+            28
+          ]
+        },
+        {
+          "collective": -1,
+          "count": 40,
+          "feasible": [
+            -1
+          ],
+          "ids": [
+            14,
+            28
+          ],
+          "message": 24,
+          "oracle": -1,
+          "rank": 0,
+          "requested": -1,
+          "top": -1,
+          "unsafe": 1,
+          "unsafe_ids": [
+            14,
+            43
+          ]
+        }
+      ],
+      "lead": 98239029057,
+      "observations": "46702821a583d0ccbf35b2ab16261c8178136fb04245a30e827426d54f637b03",
+      "paired": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "price": [
+        449271545,
+        481926498
+      ],
+      "rho": [
+        379741701665,
+        379741701667
+      ],
+      "top_floor": 14522000000
+    },
+    "twins": {
+      "arms": [
+        {
+          "collective": 0,
+          "count": 0,
+          "feasible": [
+            1,
+            -1
+          ],
+          "ids": [],
+          "message": 0,
+          "oracle": 0,
+          "rank": -1,
+          "requested": 0,
+          "top": 0,
+          "unsafe": 1,
+          "unsafe_ids": [
+            32,
+            50
+          ]
+        },
+        {
+          "collective": 0,
+          "count": 0,
+          "feasible": [
+            1,
+            -1
+          ],
+          "ids": [],
+          "message": 0,
+          "oracle": 0,
+          "rank": -1,
+          "requested": 0,
+          "top": 0,
+          "unsafe": 1,
+          "unsafe_ids": [
+            32,
+            31
+          ]
+        }
+      ],
+      "lead": -1,
+      "observations": "e86f593103bf4153f347b0222ad2c4cc60f004bfbf3204e7653d39469ba4fb1c",
+      "paired": [
+        [
+          null,
+          true
+        ],
+        [
+          null,
+          false
+        ]
+      ],
+      "price": [
+        449271545,
+        481926498
+      ],
+      "rho": [
+        0,
+        1
+      ],
+      "top_floor": 14522000000
+    },
+    "unresolved": {
+      "arms": [
+        {
+          "collective": 0,
+          "count": 2,
+          "feasible": [
+            1
+          ],
+          "ids": [
+            1,
+            1
+          ],
+          "message": 0,
+          "oracle": 1,
+          "rank": 0,
+          "requested": 1,
+          "top": 1,
+          "unsafe": 1,
+          "unsafe_ids": [
+            3,
+            3
+          ]
+        },
+        {
+          "collective": 0,
+          "count": 2,
+          "feasible": [
+            -1
+          ],
+          "ids": [
+            1,
+            1
+          ],
+          "message": 0,
+          "oracle": -1,
+          "rank": 0,
+          "requested": -1,
+          "top": -1,
+          "unsafe": 1,
+          "unsafe_ids": [
+            3,
+            1
+          ]
+        }
+      ],
+      "lead": 16643033686,
+      "observations": "71253a79e895cab2107a363cc332fb29228b2611050f3e39a897872f29108085",
+      "paired": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "price": [
+        414310935,
+        259464247
+      ],
+      "rho": [
+        8321516843,
+        8321516844
+      ],
+      "top_floor": 14522000000
+    }
+  },
+  "unit": 1000000000000
+}

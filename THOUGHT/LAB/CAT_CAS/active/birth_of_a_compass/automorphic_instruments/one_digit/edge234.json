@@ -1,0 +1,39 @@
+{
+  "cycle": {
+    "cost": 8129618639590,
+    "hash": "382896142efd9381d248e2617d86096a4cfca04c1b08f92c074dbc81d599adcc",
+    "margin": 400,
+    "size": 801,
+    "step": 2,
+    "unit": 1000
+  },
+  "inputs": {
+    "blind234.json": "ee6b7851fcd9633cc9e9717cfbd7c421a475f3f53cc52038346ce1873049eccd",
+    "edge234.py": "8a327b04760a9776cb7e15056fe0f48941ee3afd5dbd16fe1b016e33fadd1c7d",
+    "grade233.json": "647e8ed58e8591dfa9f97f6e487cf8ba94be8aa9dd7dbcc9be2eeab052d03741",
+    "grade233.py": "155c5e025e954234c808414280ab0097db735a11c3d80e7b438e7e1b2b2b0128",
+    "lattice229.py": "bf02bfd535408d16e0fca04e395049843f5cdf55c27263a39bd0390a5277ff61",
+    "panel233.json": "916b17d501a1b6ed0a4a23222af701ed785ef326ff2c553a64e13c68d53b7cf5",
+    "panel233.py": "15cabe9ab99225ba895a4c9ba306ba8426f4e6d1cd1682ab7f116ac677b5939e",
+    "panel234.json": "3031bad35c67d816d032471dd30f65b518ab70790e1961ebce96c837ecbd7b20",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca"
+  },
+  "near": {
+    "all_angles": 1007484008221,
+    "change": [
+      -880733,
+      -880731
+    ],
+    "free_price": 8429623607383,
+    "free_step": -1000000000,
+    "frequency": [
+      3572,
+      32
+    ],
+    "logs_sha256": "035f512ee540c2b6ef2ba3cf5274f00fa08ba9e4677ae7476b81a9741a4f2eba",
+    "price": 389719481882,
+    "scale": 1000000000000,
+    "sites": 286
+  },
+  "unit": 1000000000000000000
+}

@@ -316,6 +316,16 @@ on three other prime pairs, 210 received correct signs and 78 were
 withheld. At height .05 the largest possible gap at $5+2i$ can
 still be confused with a tie.
 
+[Without a shared reference](one_digit/UNLABELED234.md), the readers
+found the same seventh-ranked product from independently shuffled
+lists. One bit giving the sign of the median also worked on those 48
+products. Adding every mirror twin forced refusal. A preselected
+rank message aligned 83 of 84 new catalogues. On 48 further products
+that correction gave 134 correct signs and ten refusals on three other
+prime pairs. The [one-way communication proof](one_digit/MESSAGE234.md)
+gives an exact worst-case message count in the free Gaussian model
+under a stated asymmetry margin.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

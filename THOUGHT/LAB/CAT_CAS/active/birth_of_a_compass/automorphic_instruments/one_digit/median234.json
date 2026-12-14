@@ -1,0 +1,146 @@
+{
+  "archive": [
+    {
+      "alice": 545682214910,
+      "bob": 545482446936,
+      "price": 57797036563,
+      "result": {
+        "extremes": [
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0
+        ],
+        "median": [
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "alice": 0,
+      "bob": 0,
+      "price": 57797036563,
+      "result": {
+        "extremes": [
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0
+        ],
+        "median": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "high_clean": {
+      "fresh": {
+        "extremes": 74,
+        "extremes_forced": 71,
+        "mean": 78,
+        "mean_forced": 76,
+        "median": 80,
+        "median_forced": 79
+      },
+      "mirror": {
+        "extremes": 0,
+        "mean": 0,
+        "median": 0
+      },
+      "picard": {
+        "extremes": 64,
+        "extremes_forced": 64,
+        "mean": 62,
+        "mean_forced": 60,
+        "median": 64,
+        "median_forced": 52
+      }
+    },
+    "high_stress": {
+      "fresh": {
+        "extremes": 74,
+        "extremes_forced": 71,
+        "mean": 78,
+        "mean_forced": 76,
+        "median": 80,
+        "median_forced": 79
+      },
+      "mirror": {
+        "extremes": 0,
+        "mean": 0,
+        "median": 0
+      },
+      "picard": {
+        "extremes": 64,
+        "extremes_forced": 64,
+        "mean": 62,
+        "mean_forced": 60,
+        "median": 64,
+        "median_forced": 52
+      }
+    },
+    "low_clean": {
+      "fresh": {
+        "extremes": 71,
+        "extremes_forced": 62,
+        "mean": 75,
+        "mean_forced": 69,
+        "median": 76,
+        "median_forced": 73
+      },
+      "mirror": {
+        "extremes": 0,
+        "mean": 0,
+        "median": 0
+      },
+      "picard": {
+        "extremes": 64,
+        "extremes_forced": 32,
+        "mean": 58,
+        "mean_forced": 56,
+        "median": 52,
+        "median_forced": 52
+      }
+    },
+    "low_stress": {
+      "fresh": {
+        "extremes": 71,
+        "extremes_forced": 62,
+        "mean": 75,
+        "mean_forced": 69,
+        "median": 76,
+        "median_forced": 73
+      },
+      "mirror": {
+        "extremes": 0,
+        "mean": 0,
+        "median": 0
+      },
+      "picard": {
+        "extremes": 64,
+        "extremes_forced": 32,
+        "mean": 58,
+        "mean_forced": 56,
+        "median": 52,
+        "median_forced": 52
+      }
+    }
+  },
+  "inputs": {
+    "blind234.json": "ee6b7851fcd9633cc9e9717cfbd7c421a475f3f53cc52038346ce1873049eccd",
+    "blind234.py": "86555db679aa108d9aea6310d9724a43ef38bb376f0a5ccb9eadf700d81d6a05",
+    "bound234.json": "0b591c63b53e6bcd42adcc520f84022c61430e65e9f1a553a2f18c3ef3034044",
+    "grade234.json": "6c6f8c8c53c550bd40b79f5fe4962e56e555f6c27c52b7d90b1465ae5e61b270",
+    "median234.py": "349528c67de5cf4584997fccbfc70b18ac24a410faf8efb576b203277e9f068f",
+    "panel234.json": "3031bad35c67d816d032471dd30f65b518ab70790e1961ebce96c837ecbd7b20",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca"
+  },
+  "twice_unit": 2000000000000
+}
