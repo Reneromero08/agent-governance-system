@@ -1,0 +1,293 @@
+{
+  "scope": "Conditional on all-site feasibility and supplied accuracy windows. Retrospective set cover over individual site exclusions. No blind site discovery.",
+  "sites": [
+    "3.5",
+    "4.5",
+    "1",
+    "5",
+    "20",
+    "50",
+    "100"
+  ],
+  "sources": {
+    "../five_prime_validation/cohort.py": "f83faca2cbd6bd2944934abf4bd10bfafe72ea1dbed496d831e3f5fa518990d5",
+    "../hidden_37/base37.py": "a5935b2aba96c647811d1c74d44c3fc7ad5b34d630ddfcad5b0d1dd688045a1a",
+    "../hidden_41/base41.py": "3021de9ecc6d0250f6b5fd33da61b84fd3008accdcb3e97bea05dbb921f9f76e",
+    "../inputs.py": "e8cae86fc12a649865ca2d24d6740327fa4eadb61eec66cd6294e00b6378d047",
+    "../node_guard/guardbase.py": "3c77620df2b7bd8b84b9ca4610343c675a6390ac3c704f5cdf2d6c17c3355872",
+    "../spectral_170_178/band170.py": "746471f7e80703e51a03501f4b78a83ebd34bb2ea50c06e3d32c4f6458691b62",
+    "PROTOCOL.md": "075651aedf6aa222cd3fdcf3d29df7a6f8155ffba495eead778ac9b0efcbbf77",
+    "check_heights.py": "fec8272c0df3b0bb57c8f025fcc341d45d352ec7836f816ba54e88b9ee452f61",
+    "check_heights_history.json": "253e0452d47f49472f473ae21cf24980b1b9ce4b65b755aa6aa9c6470e55dbf0",
+    "digitbase.py": "e09fdb5b31091bdaea25fdf594a2e4cc5e4bd806632313158fe2da583caef0c0",
+    "height_menu.py": "c4476923f55b089d9d58b6e8738d3e054ac547e6f2fcd327cb6aebe11c7536e2",
+    "two_heights.py": "601a145cbe84b6a50fcaec32089a159ba5e882cd96604d4e0a87e11f10a772a9",
+    "two_heights_history.json": "77b88d8e6cc231ff644b9e9b97169530214c9b59b0c9110718c666c9a8d5623d"
+  },
+  "summary": {
+    "all": {
+      "best_rejection": [
+        [
+          4,
+          6
+        ]
+      ],
+      "curve": [
+        {
+          "best": 0,
+          "sets": [
+            []
+          ],
+          "size": 0
+        },
+        {
+          "best": 34,
+          "sets": [
+            [
+              5
+            ]
+          ],
+          "size": 1
+        },
+        {
+          "best": 53,
+          "sets": [
+            [
+              5,
+              6
+            ]
+          ],
+          "size": 2
+        },
+        {
+          "best": 65,
+          "sets": [
+            [
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 3
+        },
+        {
+          "best": 72,
+          "sets": [
+            [
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 4
+        },
+        {
+          "best": 74,
+          "sets": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 5
+        },
+        {
+          "best": 74,
+          "sets": [
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 6
+        },
+        {
+          "best": 74,
+          "sets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 7
+        }
+      ],
+      "distinct": 39,
+      "five": 74,
+      "forced": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "high": 53,
+      "max_rejection": 653,
+      "no_fit": 834,
+      "selected": 32,
+      "single_count": 57,
+      "singleton": {
+        "2": 2,
+        "3": 7,
+        "4": 12,
+        "5": 24,
+        "6": 12
+      },
+      "total": 1000,
+      "wrong_only": 74
+    },
+    "eligible_and_valid": {
+      "best_rejection": [
+        [
+          4,
+          6
+        ]
+      ],
+      "curve": [
+        {
+          "best": 0,
+          "sets": [
+            []
+          ],
+          "size": 0
+        },
+        {
+          "best": 21,
+          "sets": [
+            [
+              5
+            ]
+          ],
+          "size": 1
+        },
+        {
+          "best": 37,
+          "sets": [
+            [
+              5,
+              6
+            ]
+          ],
+          "size": 2
+        },
+        {
+          "best": 46,
+          "sets": [
+            [
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 3
+        },
+        {
+          "best": 52,
+          "sets": [
+            [
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 4
+        },
+        {
+          "best": 53,
+          "sets": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 5
+        },
+        {
+          "best": 53,
+          "sets": [
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 6
+        },
+        {
+          "best": 53,
+          "sets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "size": 7
+        }
+      ],
+      "distinct": 28,
+      "five": 53,
+      "forced": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "high": 37,
+      "max_rejection": 497,
+      "no_fit": 631,
+      "selected": 25,
+      "single_count": 43,
+      "singleton": {
+        "2": 1,
+        "3": 6,
+        "4": 9,
+        "5": 16,
+        "6": 11
+      },
+      "total": 760,
+      "wrong_only": 53
+    }
+  }
+}

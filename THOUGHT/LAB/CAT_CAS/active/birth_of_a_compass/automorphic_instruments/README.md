@@ -215,6 +215,16 @@ Allowing 43 to vary gave 36, even though each state's range
 at 43 spanned the whole design box. See [shared readings](one_digit/DISCLOSURE222.md),
 [verification](one_digit/REPLAY222.md) and the [224–226 plan](one_digit/TRANSFER224.md).
 
+A [retrospective test on 100 states](one_digit/TWO_HEIGHTS.md)
+asked whether the seven gas readings can force the last weight
+of a finite product to be accurate. Among 1,000 products, 166
+allowed a fit. Of these, 74 required an inaccurate weight and
+92 allowed both kinds. [One reading](one_digit/AccuracyWitness.lean)
+can expose a conflict with an independent accuracy interval
+when a common gas fit exists. A fixed list needed five sites
+to cover all 74 cases. See [packet 27](one_digit/TWO_HEIGHTS.png)
+and the [224–226 warning study](one_digit/HEIGHT_TRANSFER224.md).
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
