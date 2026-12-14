@@ -936,6 +936,25 @@ a four-read obstruction. Next distinguish a new preparation from
 extra planning, using an explicit physical access budget and a
 separate case where the old observation quotient itself has aliases.
 
+## A reversible preparation after exhausting a menu
+
+[Reader nine](learning_to_reconsider/RELAY.md) reproduced the
+failure, confirmed the complete old menu was inadequate, and selected
+a reversible four-press pattern. It learned a continuation condition
+and a way to group these substitutions. The new instruction survived
+cold restart and rollback with 1,325 historical and 512 earlier
+written responses preserved. This reused the Lab's earlier instrument
+principle. The apparatus was supplied after trying XOR on development.
+
+At four readings it increased complete banks from 43 to 95 of 96.
+On the 52 recovered banks it saved 58 readings at a price of 52,480
+extra presses plus calibration. It separated opposite signed frames
+only with an asymmetric supplied coupling. On B4 the symmetric control
+preserved all 192 pairs and the odd coupling separated all of them.
+Changing the meter's polarity defeated the procedure on 24 of 24
+new instruments. The next limitation is the rule for recognizing
+which signals are useful. Keep those wirings and bank 71 out of fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
