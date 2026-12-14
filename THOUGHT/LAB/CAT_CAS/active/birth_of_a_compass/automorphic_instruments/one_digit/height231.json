@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "height231.py": "f61d5f30fa9d1c961b038aaf581c259c9a1871ac7d931d85d206aa12078d437d",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca"
+  },
+  "unit": 1000000000000000000,
+  "values": {
+    "envelope": 480093770138514,
+    "far": 14551916,
+    "height_lower": 25885,
+    "height_upper": 25912,
+    "log_span": 19999408928885,
+    "max_phase_price": 33599535,
+    "noise": 10000150001001,
+    "ramified_error": 6906945160291742,
+    "ramified_slope": 102782407207800070,
+    "residual": 699912300026050,
+    "scale": 1000000,
+    "split_error": 29999749909943853,
+    "split_slope": 333341112209915,
+    "swap_bound": 9999754461654,
+    "swap_gap": 60000199999999999
+  }
+}

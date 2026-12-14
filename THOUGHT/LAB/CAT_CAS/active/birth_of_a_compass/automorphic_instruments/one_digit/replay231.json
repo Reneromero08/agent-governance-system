@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "compact": {
+      "peak": 645,
+      "total": 7020
+    },
+    "four": {
+      "peak": 824,
+      "total": 7020
+    },
+    "neon": {
+      "peak": 675,
+      "total": 1980
+    },
+    "wide": {
+      "peak": 734,
+      "total": 7020
+    }
+  },
+  "inputs": {
+    "angular229.py": "d331ec8d479a7a9447efe11869f3b12a2dd4fd00376883e57f10bc89d2434a66",
+    "blind231.json": "dd5aabb9ce1948c2389a031d9b5e676dad6b0c89a1c71844faffac6e43d680fe",
+    "blind231.py": "614977b013f9cc5f2dd571ef02b220a82d96a36f1e587d606fa85a8044e27d6f",
+    "budget229.py": "4a4b570f879572a9f8376df33d89e3c99c864bfec734f98a7af5717929b08a82",
+    "drift231.json": "4bdbf661f1bc6388e75b95f2abbef9f34e22e39b1aeaac0014ab4c8c2138a6cb",
+    "drift231.py": "dd3dfba73e1333d59657102313b8bbf2abb4d5c415c41988cee63dd105a7d30e",
+    "grade229.py": "58059f7db6d0dbfb01ebac57745c04c18aeaab1c700d3aeb11790bc1951b3262",
+    "grade231.json": "77426ffab07e732bd84eb9e68b339941a8465217fa1deb277bc1632d0a5f9c39",
+    "grade231.py": "4d649fe5d4ab50d0d9ceed7ca0e6643dc053e1d0e3761444bc8c77b75ba31d37",
+    "panel231.json": "57d99981f1e6e55a89c65dc9fb6e7232243e284edbf21c1e20d6db85525faded",
+    "panel231.py": "cd0a7b19c1f5e8b80e78461b5dcc5da22de8c1edaa03566b63c0cdf9355435ee",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "replay231.py": "e415ea886bed5ecfb3395e818f4ebc9eb0149eaae84edd7a4ddf02e4ccd5b465"
+  },
+  "scale": 1000000000000000
+}

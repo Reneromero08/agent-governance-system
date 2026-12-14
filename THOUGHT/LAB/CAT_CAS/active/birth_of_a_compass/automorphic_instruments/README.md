@@ -290,6 +290,15 @@ gave the smallest bound, .015678. All five schedules passed 144/144
 on a new character panel under each of three conditions. Two readings
 suffice for the sign on a supplied branch with gap at least .096.
 
+[Clock calibration](one_digit/POSITION231.md) changes the choice of
+instrument. Under a common ±0.1% position error the long four kept
+1 of 144 new targets and Neon's seven kept 85. Four angular channels
+at height one kept all 144 on each of two designs with a shared
+unknown gain. With exact positions and unrestricted angular indices,
+[the height needed for uniform recovery](one_digit/HEIGHT231.md)
+lies between .025885 and .025912 in the free product class. The
+upper endpoint is an existence bound with no practical index limit.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
