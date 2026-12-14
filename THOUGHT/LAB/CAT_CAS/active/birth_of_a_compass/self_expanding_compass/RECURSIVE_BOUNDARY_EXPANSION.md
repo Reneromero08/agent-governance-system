@@ -1419,6 +1419,16 @@ questions. Its trajectories changed with the initial word. The same
 seed in an ordinary register matched it exactly without reversal
 costs. Keep reader 30 unchanged. No memory advantage is established.
 
+## What made the next island reachable
+
+[Gen-4 controls](learning_what_to_remember/RING_CHECK.md) on the
+same 70 graphs raised twenty-island positives from 1/15 to 15/15.
+Keeping one signature gave 9/15 and disabling anchor queues gave
+0/15. A second FIFO pass matched the change of traversal order.
+Removing the tape changed no graph answer or operation count.
+One relabeling and repacking defeated the new search. Test memory
+of failed attempts separately from a change in the search schedule.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
