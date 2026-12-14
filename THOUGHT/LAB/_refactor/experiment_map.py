@@ -68,7 +68,7 @@ def legacy_routes():
 
 
 def resolve(db, term):
-    """A short folder name is OK only if unique across the Lab."""
+    """Prefer literal Lab paths, then try a unique folder name."""
     p = Path(term or ".")
     if p.is_absolute() or ".." in p.parts:
         raise ValueError("Expected a Lab path or unique Lab folder name")

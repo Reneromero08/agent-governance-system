@@ -66,6 +66,34 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 
 - [run_benchmark.py](alignment/benchmarks/run_benchmark.py) — Benchmark driver, use a fresh output directory
 
+## Frontier benchmarks · `benchmarks/frontier_r1_r2_r5`
+
+- [README.md](benchmarks/frontier_r1_r2_r5/README.md) — R1–R6 results, limitations and commands
+- [catvm_differential_bridge.py](benchmarks/frontier_r1_r2_r5/catvm_differential_bridge.py) — CATVM differential restoration on varied initial tape states
+- [catvm_diff_results.json](benchmarks/frontier_r1_r2_r5/catvm_diff_results.json) — Recorded output of `catvm_differential_bridge.py`
+- [core_v2_engine_and_chirality.py](benchmarks/frontier_r1_r2_r5/core_v2_engine_and_chirality.py) — v2 engine parity and reflection controls
+- [core_v2_engine_and_chirality_results.json](benchmarks/frontier_r1_r2_r5/core_v2_engine_and_chirality_results.json) — Recorded output of `core_v2_engine_and_chirality.py`
+- [core_v2_multitask_and_r6_raw.py](benchmarks/frontier_r1_r2_r5/core_v2_multitask_and_r6_raw.py) — Multitask core comparison and unassisted R6 syntax
+- [core_v2_multitask_results.json](benchmarks/frontier_r1_r2_r5/core_v2_multitask_results.json) — Recorded output of `core_v2_multitask_and_r6_raw.py`
+- [r1_r2_closure.py](benchmarks/frontier_r1_r2_r5/r1_r2_closure.py) — R1 and R2 arithmetic with unseen operand and modulus checks
+- [r1_r2_closure_results.json](benchmarks/frontier_r1_r2_r5/r1_r2_closure_results.json) — Recorded output of `r1_r2_closure.py`
+- [r1_r5_arithmetic.py](benchmarks/frontier_r1_r2_r5/r1_r5_arithmetic.py) — Arithmetic without lookup and phase readout ablations
+- [r1_r5_results.json](benchmarks/frontier_r1_r2_r5/r1_r5_results.json) — Recorded output of `r1_r5_arithmetic.py`
+- [r2_unseen_moduli.py](benchmarks/frontier_r1_r2_r5/r2_unseen_moduli.py) — Generalization to unseen moduli
+- [r2_results.json](benchmarks/frontier_r1_r2_r5/r2_results.json) — Recorded output of `r2_unseen_moduli.py`
+- [r3_forward_credit.py](benchmarks/frontier_r1_r2_r5/r3_forward_credit.py) — Forward-only credit assignment on a 248K vocabulary
+- [r3_results.json](benchmarks/frontier_r1_r2_r5/r3_results.json) — Recorded output of `r3_forward_credit.py`
+- [r3_multitoken_and_r6_midbody.py](benchmarks/frontier_r1_r2_r5/r3_multitoken_and_r6_midbody.py) — Multi-token credit and mid-body scope checks
+- [r3_multitoken_and_r6_midbody_results.json](benchmarks/frontier_r1_r2_r5/r3_multitoken_and_r6_midbody_results.json) — Recorded output of `r3_multitoken_and_r6_midbody.py`
+- [r3_r6_stress.py](benchmarks/frontier_r1_r2_r5/r3_r6_stress.py) — Weight transport and larger syntax tasks
+- [r3_r6_stress_results.json](benchmarks/frontier_r1_r2_r5/r3_r6_stress_results.json) — Recorded output of `r3_r6_stress.py`
+- [r4_df_stability.py](benchmarks/frontier_r1_r2_r5/r4_df_stability.py) — Directional dimension across 100 cycles
+- [r4_results.json](benchmarks/frontier_r1_r2_r5/r4_results.json) — Recorded output of `r4_df_stability.py`
+- [r6_block_tag_and_r3_rollout.py](benchmarks/frontier_r1_r2_r5/r6_block_tag_and_r3_rollout.py) — Block headers and multi-step rollout
+- [r6_block_tag_and_r3_rollout_results.json](benchmarks/frontier_r1_r2_r5/r6_block_tag_and_r3_rollout_results.json) — Recorded output of `r6_block_tag_and_r3_rollout.py`
+- [r6_vsa_syntax.py](benchmarks/frontier_r1_r2_r5/r6_vsa_syntax.py) — Syntax generation with vector symbolic representations
+- [r6_results.json](benchmarks/frontier_r1_r2_r5/r6_results.json) — Recorded output of `r6_vsa_syntax.py`
+
 ## Benchmark vocabulary · `alignment/benchmarks/anchor_sets`
 
 - [anchors_16.txt](alignment/benchmarks/anchor_sets/anchors_16.txt) — 16 rows
@@ -135,6 +163,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 
 - [__init__.py](alignment/tests/__init__.py) — Package marker
 - [test_cli.py](alignment/tests/test_cli.py) — CLI fitting and failure cases
+- [test_core_v2.py](alignment/tests/test_core_v2.py) — Opt-in v2 regression and invariant checks
 - [test_curriculum.py](alignment/tests/test_curriculum.py) — Curriculum aliases, gradients and retrieval defaults
 - [test_phase_attention.py](alignment/tests/test_phase_attention.py) — Checkpoint shapes, causal masking, value rotation and gradients
 - [test_distill_imports.py](alignment/tests/test_distill_imports.py) — Deferred distillation and local input checks
@@ -150,11 +179,15 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [.gitignore](core/.gitignore) — Local exclusions
 - [__init__.py](core/__init__.py) — Core exports
 - [attention.py](core/attention.py) — Shared Hermitian scores, masks and head merging with core value rotation
+- [attention_v2.py](core/attention_v2.py) — Opt-in attention with corrected real value initialization
 - [catalytic.py](core/catalytic.py) — Feistel head layer
 - [catalytic_core.py](core/catalytic_core.py) — Feistel core variant
+- [catalytic_core_v2.py](core/catalytic_core_v2.py) — Opt-in catalytic core with revised query and key handling
 - [catalytic_inference.py](core/catalytic_inference.py) — Phase mapping experiment
 - [curvature.py](core/curvature.py) — Boundary modulation
 - [engine.py](core/engine.py) — NativeEigenCore
+- [engine_v2.py](core/engine_v2.py) — Opt-in NativeEigenCoreV2
+- [forward_adapter_v2.py](core/forward_adapter_v2.py) — Multi-token forward credit adapter
 - [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
 - [hybrid.py](core/hybrid.py) — Bidirectional hybrid
 - [nvme_harness.py](core/nvme_harness.py) — NVMe stencil experiment

@@ -18,6 +18,17 @@ class MemoryTests(unittest.TestCase):
             import memory_basis as b
         self.b, self.d, self.np = b, d, np
 
+    def test_packed_rows_reject_lossy_conversions(self):
+        np = self.np
+        for data in (np.array([[-1], [2**32 - 1]]), np.array([[0], [2**32]], dtype=np.uint64),
+                     [[0.5], [0.0]], [1, 2], [[], []]):
+            with self.assertRaises(ValueError):
+                self.d.classes(data)
+        count, ids = self.d.classes([[0], [2**32 - 1], [0]])
+        self.assertEqual(count, 2)
+        self.assertEqual(ids[0], ids[2])
+        self.assertNotEqual(ids[0], ids[1])
+
     def test_all_transfers(self):
         b = self.b
         self.assertIn("frequency.json", b.check_reference())

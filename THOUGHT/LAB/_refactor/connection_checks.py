@@ -12,7 +12,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from _lib.invariants import anonymous_scores, walsh
+from _lib.invariants import anonymous_scores, xor_joint_counts
 
 if __package__:
     from .connections import COMPASS
@@ -215,14 +215,11 @@ def fault():
 
 
 def joint_counts(words):
-    """For each population and XOR shift recover all four joint counts."""
-    u, v = words[:, :, 0], words[:, :, 1]
-    size = u.shape[-1]
-    products = (walsh(u) * walsh(v)).sum(axis=1)
-    both = walsh(products) // size
-    a, b = (q.sum(axis=(1, 2))[:, None] for q in (u, v))
-    bins = np.stack((u.shape[1] * size - a - b + both, a - both, b - both, both), axis=-1)
-    return bins.transpose(1, 0, 2), products[0] - products[1]
+    """Compare the two parity populations in the Joint Sampling replay."""
+    bins, products = xor_joint_counts(words)
+    if len(products) != 2:
+        raise ValueError("Expected two parity populations")
+    return bins, products[0] - products[1]
 
 
 def joint():

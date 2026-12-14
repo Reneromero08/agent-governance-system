@@ -203,6 +203,27 @@ class ResearchTests(unittest.TestCase):
             self.assertFalse(self.ask("Q31", kind="lead"))
             self.assertEqual(len(self.ask("Q31", kind="lead", include_reviewed=True)), 1)
 
+    def test_rejected_method_follows_only_a_current_endpoint_and_refills_the_page(self):
+        p = str(self.index)
+        self.memory["checks"][p] = {"rejected_method": ["joint", "shift", "xor"]}
+        pair = frozenset([(p, "abc"), ("previous", "def")])
+        point = dict(path=p, lines={"joint": 1, "shift": 2, "xor": 3})
+        other = dict(path="new partner", lines={"walsh": 1})
+        hit = dict(kind="transfer", source=point, target=other)
+        reverse = dict(hit, source=other, target=point)
+        different = dict(hit, source=dict(point, lines={"orbit": 1}))
+        note = dict(hit, source=other, target=dict(path="vault/note.md", lines={"shift": 2}))
+
+        def page(pairs, limit, automatic=False):
+            return r.suggestions(self.db, "scope", None, None, limit, None, self.memory, pairs, automatic)
+        for bad in (hit, reverse):
+            with patch.object(r.graph, "suggestions", side_effect=lambda *a, **k: [bad, different][:a[4]]):
+                self.assertEqual(page({pair}, 1), [different])
+                self.assertEqual(page(set(), 1), [bad])
+        copy = dict(hit, kind="copy")
+        with patch.object(r.graph, "suggestions", return_value=[hit, copy, note]):
+            self.assertEqual(page({pair}, 2, True), [copy, note])
+
     def test_broad_map_counts_children_once_and_uses_only_existing_routes(self):
         self.put(r.COMPASS / "PROTOCOL.md", "CORE_TARGET: Q31")
         for name in ("one", "two"):

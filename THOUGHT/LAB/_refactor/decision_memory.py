@@ -63,6 +63,12 @@ def offers(horizon):
 
 def classes(matrix):
     """Exact row comparison, including the order of the offers. No hash clustering."""
+    matrix = np.asarray(matrix)
+    if matrix.ndim != 2 or not matrix.shape[1] or matrix.dtype.kind not in "iu":
+        raise ValueError("Expected integer decision rows with at least one column")
+    if matrix.dtype != np.uint32 and matrix.size and (
+            int(matrix.min()) < 0 or int(matrix.max()) > np.iinfo(np.uint32).max):
+        raise ValueError("Decision labels must fit uint32")
     rows = np.ascontiguousarray(matrix, dtype="<u4")
     packed = rows.view(np.dtype((np.void, 4*rows.shape[1]))).ravel()
     unique, index = np.unique(packed, return_inverse=True)

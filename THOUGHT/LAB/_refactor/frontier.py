@@ -303,20 +303,30 @@ LINKS = {"imports", "loads", "invokes", "reuse", "reproduces", "depends_on", "re
          "evidence_for", "proof_source", "replay_pin", "frozen_input", "holo_input", "verifies"}
 
 
-def links(db, sources, destinations, tracked):
-    """One hop only. Check checkout, tracked paths and both live endpoint hashes."""
-    if db.execute("SELECT value FROM meta WHERE key='root'").fetchone() != (str(LAB.parents[1]),):
-        raise ValueError("Graph belongs to a different checkout")
-    prefix = "THOUGHT/LAB/"
-    matches, verified = {}, {}
+def checkout_validator(tracked):
+    """Hash each tracked Lab file at most once within a single graph read."""
+    verified = {}
 
     def current(name, sha):
         if name not in verified:
             try:
-                verified[name] = name in tracked and digest(name) == sha
+                verified[name] = digest(name) if name in tracked else None
             except (ValueError, OSError):
-                verified[name] = False
-        return verified[name]
+                verified[name] = None
+        return verified[name] is not None and verified[name] == sha
+
+    return current
+
+
+def links(db, sources, destinations, tracked, current=None):
+    """One hop only. Check checkout, tracked paths and both live endpoint hashes."""
+    if db.execute("SELECT value FROM meta WHERE key='root'").fetchone() != (str(LAB.parents[1]),):
+        raise ValueError("Graph belongs to a different checkout")
+    prefix = "THOUGHT/LAB/"
+    if not destinations:
+        return {}
+    matches = {}
+    current = current or checkout_validator(tracked)
 
     for source in sorted(sources):
         for left, right in (("src", "dst"), ("dst", "src")):
@@ -349,16 +359,13 @@ def graph_links(sources, destinations, tracked, notices=None):
         import live_graph, repo_graph, research as findings
     with closing(repo_graph.readonly(live_graph.DB)) as db:
         db.execute("BEGIN")
-        linked = links(db, sources, destinations, tracked)
+        current = checkout_validator(tracked)
+        linked = links(db, sources, destinations, tracked, current)
         if notices is not None:
-            def current(index, path, sha):
-                name = findings.relative(path)
-                try:
-                    return name in tracked and digest(name) == sha
-                except (OSError, ValueError):
-                    return False
+            def checked(index, path, sha):
+                return current(findings.relative(path), sha)
 
-            notices.extend(findings.connections_for_lanes(db, current, sources))
+            notices.extend(findings.connections_for_lanes(db, checked, sources))
         return linked
 
 

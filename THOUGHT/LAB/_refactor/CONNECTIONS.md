@@ -65,7 +65,7 @@ Neither imports an experiment or runs a model.
 
 ```sh
 python3 -B _refactor/connection_checks.py fault
-python3 -B _refactor/connection_checks.py joint  # only with the Joint Sampling draft present
+python3 -B _refactor/connection_checks.py joint
 ```
 
 ## Two controls for reusing measurements · 2026-12-14
@@ -181,12 +181,34 @@ changed the scores in every control. This tests a geometric prediction on
 synthetic calibrated symbols. It measures neither paid acquisition cost nor
 which tasks admit shared actions.
 
-**EIGEN_HOLO × Joint Sampling (draft).** Adapt the [Walsh transform](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py)
+**EIGEN_HOLO × Joint Sampling.** Adapt the [Walsh transform](../EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py)
 to integer arithmetic. Multiply the two transformed loss masks per world,
 sum by population, then transform again and divide by eight. The resulting
-joint losses and the marginals reproduce all 192 cells of the draft's
+joint losses and the marginals reproduce all 192 cells of the recorded
 `joint_sampling/geometry.json`. Only pair (1, 2) has a nonzero difference
 spectrum, `[0,0,0,0,4,4,4,4]`. Its inverse explains the observed double-loss
 difference of +2 at shift 0 and −2 at shift 4 out of 32 trials each.
 This check concerns XOR-shared seeds. It does not establish the wiring
 assumptions for a different experiment.
+
+### XOR shift controls
+
+**2026-12-14 · N33 × Q57.** The [N33 identity](../CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/verify_n33_bpspace_sketch_and_gfp_crt.py#L4669)
+uses arithmetic modulo three. The [Q57 audit](../FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism.py#L99)
+uses joint feasibility, XOR in a round function and shifts of a boundary.
+The [second audit](../FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism_v2.py#L271)
+also checks feasibility and counts XOR operations separately from its shift sweep.
+These operations do not establish a shared XOR seed law. For four seeds,
+positions 1 and 2 align at cyclic offset 1 and XOR shift 3. Even with
+the right shift, reducing the counts 0 and 3 modulo three loses their
+distinction. Require the seed mapping and integer counts before reusing
+[the Compass calculation](../_lib/invariants.py).
+
+The live CLI filters this specific method match on either audited script
+while the reviewed files and checks still match. Use `--include-reviewed`
+to inspect the original suggestion. Other methods remain eligible.
+
+Run `python3 -B -m unittest _refactor.test_connections.TransferTests`.
+The unsigned-input regression checks four simultaneous hits. Signed
+marginals return zero misses. The two recorded Compass replays produced
+byte-identical output before and after the fix.

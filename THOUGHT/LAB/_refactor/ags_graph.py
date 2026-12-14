@@ -351,8 +351,8 @@ def calls(db, name, limit, include_ambiguous=False):
                     return
 
 
-def reviewed_pairs(db):
-    return research.reviews(db, valid, research.read_registry(research.MEMORY))
+def reviewed_pairs(db, memory=None):
+    return research.reviews(db, valid, memory if memory is not None else research.read_registry(research.MEMORY))
 
 
 def vault_view(db):
@@ -523,10 +523,11 @@ def query(args, db, stack):
         if term:
             yield from overlay.search(term, args.limit)
     elif mode == "discover":
-        history = frozenset() if args.include_reviewed else reviewed_pairs(db)
-        for lead in graph.suggestions(db, query_path(db, term), query_path(db, args.against),
-                                      args.kind, args.limit, overlay,
-                                      reviewed=history, vault_slot=automatic and overlay is not None):
+        memory = research.read_registry(research.MEMORY)
+        history = frozenset() if args.include_reviewed else reviewed_pairs(db, memory)
+        for lead in research.suggestions(db, query_path(db, term), query_path(db, args.against),
+                                         args.kind, args.limit, overlay, memory, history,
+                                         automatic and overlay is not None):
             yield graph.connections.display(lead)
     else:
         key = str(graph.connections.scope(db, query_path(db, term)))

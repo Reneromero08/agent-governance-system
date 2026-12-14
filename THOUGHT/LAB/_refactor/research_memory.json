@@ -45,6 +45,20 @@
         "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/design.json": "3f51b094a1d8abe84824409c1b94d1c6963db7909eaffc4a31b5ac9cd97ee322",
         "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/lost_origin/transfer.json": "f1e2d8316cfae2dfbb08bf1e9aeec4d78bbfc4ea76f432008b750ce96f333105"
       }
+    },
+    "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism.py": {
+      "rejected_method": [
+        "joint",
+        "shift",
+        "xor"
+      ]
+    },
+    "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism_v2.py": {
+      "rejected_method": [
+        "joint",
+        "shift",
+        "xor"
+      ]
     }
   },
   "findings": [
@@ -87,7 +101,7 @@
       "kind": "replay",
       "topics": "Joint sampling Walsh XOR HOLO EIGEN_HOLO shared seeds",
       "source": "_refactor/CONNECTIONS.md",
-      "paragraph": "6253cd049b90092a2f12f4bb7aeb9f6425b1ed0ac3039df7b695749074a053c7",
+      "paragraph": "31ef29102a02f9c87941641230fc15af19c46bd888ff90090cc43a7b8dc98fdb",
       "finding": "Walsh products recovered all 192 Joint Sampling cells with XOR-shared seeds. Recheck the wiring assumption before transferring the result.",
       "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.py",
       "reuse": "_lib/invariants.py"
@@ -521,6 +535,18 @@
       "finding": "Q15 Test 3 uses inverse covariance trace. Doubling all coordinates changed the score from 4 to 1. Check normalization before reusing a ranking score as confidence.",
       "review": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/phase_confidence/wagers.py",
       "reuse": "_refactor/test_transfer_controls.py"
+    },
+    {
+      "questions": [
+        57
+      ],
+      "kind": "limit",
+      "topics": "N33 Q57 MERA Walsh XOR shift characteristic three joint counts",
+      "source": "_refactor/CONNECTIONS.md",
+      "paragraph": "1e9fddbc5b4e0d3b0dfd08d753160b091468b2bd93e8375e589b5856abcae40b",
+      "finding": "N33 checks a Hadamard identity modulo three. Q57 boundary shifts give no shared XOR seed rule. Test the shift law and exact counts before applying xor_joint_counts.",
+      "review": "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism.py",
+      "reuse": "_lib/invariants.py"
     }
   ]
 }

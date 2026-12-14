@@ -26,6 +26,17 @@ cancel. If an edge represents set membership, deduplicate its vertices first.
 Dense integers are reduced modulo the prime. A rank drop at one prime does
 not establish a rank drop over the rationals.
 
+## Joint counts for XOR-shared seeds
+
+Use [xor_joint_counts](invariants.py) on binary integer arrays with axes
+`(population, world, event, seed)`. Supply two events and a power-of-two
+number of seeds. At shift `d`, compare the first event at `i` with the
+second at `i ^ d` in the same world. The first return value contains
+signed integer counts in order `neither, first only, second only, both`.
+The second gives the Walsh spectrum of the joint hits by population.
+See the [shift and arithmetic controls](../_refactor/CONNECTIONS.md#xor-shift-controls)
+before substituting another transform.
+
 ## Spectral concentration
 
 Pass **eigenvalues** to [participation_ratio](spectral.py). Square singular

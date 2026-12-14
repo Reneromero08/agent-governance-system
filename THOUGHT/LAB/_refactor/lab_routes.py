@@ -3,12 +3,20 @@ from collections import defaultdict
 
 
 def matches(files, names):
+    """Resolve a qualified lane literally. Bare names can have several owners."""
     paths = defaultdict(set)
+    names = set(names)
+    qualified = {name for name in names if name and "/" in name}
+    if not names:
+        return paths
     for path in files:
         parts = path.split("/")[:-1]
         for i, name in enumerate(parts):
             if name in names:
                 paths[name].add("/".join(parts[:i + 1]))
+        for folder in qualified:
+            if path.startswith(folder + "/"):
+                paths[folder].add(folder)
     return paths
 
 

@@ -45,6 +45,10 @@ first and add a parent lane for shared work. Check once per checkpoint.
 python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --lane CAT_CAS
 ```
 
+When several folders share a name, give the exact Lab-relative folder
+first for graph checks, for example `--lane CAT_CAS/_lib`. Add a second
+`--lane _lib` only if you also want cards addressed to the shared name.
+
 Before starting a trial, add `--plan "the question you intend to test"`
 to that checkpoint. It searches the live board for related work across
 lanes and brings back Refuted and Mixed outcomes in the first lane, even

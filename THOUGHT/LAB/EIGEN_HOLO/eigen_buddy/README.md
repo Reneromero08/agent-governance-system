@@ -1,19 +1,29 @@
 # Eigen Buddy
 
 Start with the task below. The [evidence timeline](KNOWN_LIMITATIONS.md#evidence-timeline)
-qualifies earlier reports. The [roadmap](ROADMAP.md) lists open tests.
+qualifies earlier reports. The [May roadmap](ROADMAP.md) defines the R1–R6
+targets. For subsequent runs, start with the [December frontier benchmarks](benchmarks/frontier_r1_r2_r5/README.md).
+Check each split and ablation before comparing a recorded score with a target.
 
 | Task | Code and evidence |
 | --- | --- |
 | Change phase attention | [Complex vector core](core/__init__.py) and [original curriculum results](FINAL_REPORT.md). The [shared token model](../../_lib/native_eigen.py) returns logits. [CPU parity](../../_refactor/test_native_eigen_contract.py) covers its legacy entry point. |
 | Trace Feral reasoning | [Reasoner](feral/reasoner.py) and [Feral caller](../../AGENTS/feral_resident/cognition/vector_brain.py). Verify the checkpoint loaded before interpreting a result. |
-| Align embeddings | [ESAP](docs/ALIGNMENT_README.md), [shared math](_lib/alignment/) and [benchmark](alignment/benchmarks/results/report.md). Check anchor overlap and direction before comparing scores. |
+| Align embeddings | [ESAP](docs/ALIGNMENT_README.md), [shared math](_lib/alignment/) and [benchmark](alignment/benchmarks/results/report.md). Use random embeddings as a baseline on held-out pairs and measure retrieval separately. |
 | Investigate a cross-model claim | [Vector communication](vector_communication/README.md) and [invariant search](_lib/invariant_search.py). A spectrum match alone cannot establish message recovery. |
 | Compress a model | [Projection code](_lib/alignment/eigen_compress.py) feeds the [HOLO adapter](../holo/weights/pipeline/03_adapter/README.md). |
 | Review training experiments | [Distillation record](distill/HANDOFF.md). Separate trained, guided and held-out outputs. |
 
+In the [January 10, 2026 control](alignment/benchmarks/validation/results/held_out_resistance.json),
+random and trained embeddings both fit the anchors at about 0.96 cosine.
+On 50 disjoint words the means were −0.0045 and 0.5185. Keep this
+single-pair result separate from the earlier three-pair benchmark.
+
 ## Shared implementations
 
+- The [v2 engine](core/engine_v2.py) is opt-in. Use the [v2 regression tests](alignment/tests/test_core_v2.py)
+  for its attention, catalytic core and forward adapter. Historical replays
+  still use the original modules.
 - [Complex attention](core/attention.py) computes causal scores and merges heads.
   The core rotates values using the imaginary score. The [language model](models/language.py)
   and [tokenizer](eigen_buddy_tokenizer.py) return that score separately without

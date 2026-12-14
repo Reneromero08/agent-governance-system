@@ -351,6 +351,7 @@ class TransferTests(unittest.TestCase):
         self.assertGreater(result["rank16_unsafe"], 0)
 
     def test_walsh_prediction_against_direct_enumeration(self):
+        from _lib.invariants import walsh
         np = self.np
         for n in (1, 2, 8, 16):
             words = np.random.default_rng(n).integers(0, 2, (2, 4, 2, n))
@@ -360,9 +361,44 @@ class TransferTests(unittest.TestCase):
                     u, v = words[pop, :, 0], words[pop, :, 1]
                     hits = (u + 2 * v[:, np.arange(n) ^ shift]).ravel()
                     np.testing.assert_array_equal(bins[shift, pop], np.bincount(hits, minlength=4))
-            np.testing.assert_array_equal(self.checks.walsh(spectrum), n * (bins[:, 0, 3] - bins[:, 1, 3]))
+            np.testing.assert_array_equal(walsh(spectrum), n * (bins[:, 0, 3] - bins[:, 1, 3]))
         with self.assertRaises(ValueError):
-            self.checks.walsh([1, 2, 3])
+            walsh([1, 2, 3])
+
+    def test_joint_counts_require_xor_shifts_and_exact_counts(self):
+        np = self.np
+        words = np.zeros((2, 1, 2, 4), dtype=np.uint64)
+        words[0, 0, 0, 1] = 1
+        words[0, 0, 1, 2] = 1
+        words[1, 0, 0, :3] = 1
+        words[1, 0, 1] = 1
+        bins, _ = self.checks.joint_counts(words)
+        # A cyclic offset of one aligns the two singletons. XOR needs three.
+        u, v = words[0, 0]
+        self.assertEqual(np.roll(u, 1) @ v, 1)
+        np.testing.assert_array_equal(bins[1, 0], [2, 1, 1, 0])
+        np.testing.assert_array_equal(bins[3, 0], [3, 0, 0, 1])
+        # In characteristic three the distinct joint counts collapse.
+        np.testing.assert_array_equal(bins[1, :, 3], [0, 3])
+        np.testing.assert_array_equal(bins[1, :, 3] % 3, [0, 0])
+
+    def test_unsigned_marginals_and_population_contract(self):
+        from _lib.invariants import xor_joint_counts
+        np = self.np
+        for dtype in (np.uint64, np.uint8, np.bool_, np.int32):
+            words = np.ones((3, 1, 2, 4), dtype=dtype)
+            bins, spectra = xor_joint_counts(words)
+            self.assertEqual(bins.dtype, np.int64)
+            np.testing.assert_array_equal(bins, np.tile([0, 0, 0, 4], (4, 3, 1)))
+            np.testing.assert_array_equal(spectra, np.tile([16, 0, 0, 0], (3, 1)))
+            with self.assertRaisesRegex(ValueError, "two parity"):
+                self.checks.joint_counts(words)
+        for shape in ((2, 1, 2), (2, 1, 3, 4), (2, 0, 2, 4), (2, 1, 2, 3)):
+            with self.assertRaises(ValueError):
+                xor_joint_counts(np.zeros(shape, dtype=int))
+        for value in (1.0, -1, 2, np.uint64(2**63)):
+            with self.assertRaisesRegex(ValueError, "binary"):
+                xor_joint_counts(np.full((2, 1, 2, 4), value))
 
     def test_anonymous_partitions_recover_all_five_levels(self):
         p = self.np.arange(31)

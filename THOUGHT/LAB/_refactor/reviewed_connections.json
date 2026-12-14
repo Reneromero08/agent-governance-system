@@ -5,8 +5,8 @@
       "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/02_wormhole/2_subspace_overlap.py": "d8cae9923f968e43296441e071f93a121e922820cee192437225f47f4490ddde"
     },
     "receipt": {
-      "THOUGHT/LAB/_refactor/connection_checks.py": "45bcfce0b9bc4700e0f8c33d970eb5627dc068e13b91ae3f02e93326fd9eb825",
-      "THOUGHT/LAB/_lib/invariants.py": "58510ad0f91d5506a59a51527170f9d3217ab91c92b94bf8bd478cc8e9c979d1"
+      "THOUGHT/LAB/_refactor/connection_checks.py": "dd2a39d65d06b0214e313e655957e9f03c09ab546d6b6811a093928ca01b2a35",
+      "THOUGHT/LAB/_lib/invariants.py": "fc741e73707bd27191e5e9b06b1502fadd2798b71189114ffcf0ccde01df4c63"
     }
   },
   {
@@ -15,8 +15,8 @@
       "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py": "34ad66cec1664b819654f0aad98dae1cf0aac14f7989f904082f275f948adc76"
     },
     "receipt": {
-      "THOUGHT/LAB/_refactor/connection_checks.py": "45bcfce0b9bc4700e0f8c33d970eb5627dc068e13b91ae3f02e93326fd9eb825",
-      "THOUGHT/LAB/_lib/invariants.py": "58510ad0f91d5506a59a51527170f9d3217ab91c92b94bf8bd478cc8e9c979d1"
+      "THOUGHT/LAB/_refactor/connection_checks.py": "dd2a39d65d06b0214e313e655957e9f03c09ab546d6b6811a093928ca01b2a35",
+      "THOUGHT/LAB/_lib/invariants.py": "fc741e73707bd27191e5e9b06b1502fadd2798b71189114ffcf0ccde01df4c63"
     }
   },
   {
@@ -173,6 +173,28 @@
       "reuse": "Discovery summary for the contrast and PHASE6_AUTHORITY.json for scope",
       "next": "In a software replay, keep invalid acquisition, negative result and exploratory success as separate outcomes.",
       "test": "test_discovery_and_authority"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/verify_n33_bpspace_sketch_and_gfp_crt.py": "2c017ab86edb7476973eb0d581d124cfcdae4f5ef6ee01db84e1baeed3ba6689",
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism.py": "e6d2198882bb849757d0e99fed2aac163f3eece1ff3dc9ed20ad2d70ba29bbe5"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_connections.py": "cd31f96191fecd009b52312d0a4d11558fd1b22ace78565ee7aa5c23d1580096",
+      "THOUGHT/LAB/_lib/invariants.py": "fc741e73707bd27191e5e9b06b1502fadd2798b71189114ffcf0ccde01df4c63",
+      "THOUGHT/LAB/_refactor/connection_checks.py": "dd2a39d65d06b0214e313e655957e9f03c09ab546d6b6811a093928ca01b2a35"
+    }
+  },
+  {
+    "pair": {
+      "THOUGHT/LAB/CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/verify_n33_bpspace_sketch_and_gfp_crt.py": "2c017ab86edb7476973eb0d581d124cfcdae4f5ef6ee01db84e1baeed3ba6689",
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism_v2.py": "f77b26d049ee1491782ea2b50cbe7a7d699811005c51843bcb8fbf5b05d5ff84"
+    },
+    "receipt": {
+      "THOUGHT/LAB/_refactor/test_connections.py": "cd31f96191fecd009b52312d0a4d11558fd1b22ace78565ee7aa5c23d1580096",
+      "THOUGHT/LAB/_lib/invariants.py": "fc741e73707bd27191e5e9b06b1502fadd2798b71189114ffcf0ccde01df4c63",
+      "THOUGHT/LAB/_refactor/connection_checks.py": "dd2a39d65d06b0214e313e655957e9f03c09ab546d6b6811a093928ca01b2a35"
     }
   }
 ]

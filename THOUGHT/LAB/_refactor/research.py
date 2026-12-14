@@ -368,6 +368,35 @@ def lead_line(lead):
     return f"[hypothesis] {point(lead['source'])} ↔ {point(lead['target'])} · {lead['check']}"
 
 
+def suggestions(db, seed, against, kind, limit, overlay, memory, pairs, automatic):
+    """Skip an invalid method match even if a different partner offers it."""
+    rejected = {name: set(memory["checks"][name]["rejected_method"])
+                for pair in pairs for name, _ in pair
+                if memory["checks"].get(name, {}).get("rejected_method")}
+
+    def allowed(lead):
+        if lead.get("kind") != "transfer":
+            return True
+        return all(set(side["lines"]) != rejected.get(side["path"])
+                   for side in (lead["source"], lead["target"]))
+
+    def fetch(size):
+        return graph.suggestions(db, seed, against, kind, size, overlay,
+                                 reviewed=pairs, vault_slot=automatic)
+
+    leads = fetch(limit)
+    if not rejected or all(map(allowed, leads)):
+        return leads
+    # Discovery shows each method once. Refill only when a filtered hit
+    # occupied a slot, keeping the optional vault suggestion in budget.
+    if len(leads) >= limit:
+        leads = fetch(limit + len(rejected))
+    kept = [lead for lead in leads if allowed(lead)]
+    if automatic and 1 < limit < len(kept) and kept[-1]["target"]["path"].startswith("vault/"):
+        return kept[:limit - 1] + kept[-1:]
+    return kept[:limit]
+
+
 def proposed(db, seed, against, overlay, budget, memory, pairs, rows, *, broad=False):
     """For a question, allow leads only from folders that declare that target."""
     automatic = overlay is not None and not against
@@ -377,8 +406,8 @@ def proposed(db, seed, against, overlay, budget, memory, pairs, rows, *, broad=F
     folders = {row[0] for row in rows}
     if broad and len(folders) > 1 and all(p.is_relative_to(COMPASS) for p in folders):
         seed = COMPASS
-    leads = graph.suggestions(db, str(seed), against, "transfer", min(10, budget + 3),
-                              overlay, reviewed=pairs, vault_slot=automatic)
+    leads = suggestions(db, str(seed), against, "transfer", min(10, budget + 3),
+                        overlay, memory, pairs, automatic)
     if automatic and budget == 1:
         leads.sort(key=lambda lead: not lead["target"]["path"].startswith("vault/"))
     for lead in leads:

@@ -353,6 +353,26 @@ class Frontier(unittest.TestCase):
                 f.relative(name)
         self.assertEqual(f.folders({"a/x/item", "b/x/item"}, ["x"]), {})
 
+    def test_qualified_primary_lane_uses_only_the_requested_graph_scope(self):
+        self.files["other/study/file.py"] = "b" * 64
+        with patch.object(f, "graph_links", return_value={}) as graph:
+            for lane in ("study", "area/stud", "missing/study", "../study", "/area/study"):
+                self.check(lanes=(lane,), preview=True)
+                self.assertEqual(graph.call_args.args[0], set())
+            self.check(lanes=("area/study", "study"), preview=True)
+            self.assertEqual(graph.call_args.args[0], {"area/study"})
+
+    def test_checkout_hash_cache_compares_each_pin_and_expires_between_reads(self):
+        name = "area/study/input.py"
+        with patch.object(f, "digest", return_value="old") as digest:
+            current = f.checkout_validator(self.files)
+            self.assertTrue(current(name, "old"))
+            self.assertFalse(current(name, "other"))
+            self.assertFalse(current("unknown", "old"))
+            digest.assert_called_once_with(name)
+            digest.return_value = "new"
+            self.assertFalse(f.checkout_validator(self.files)(name, "old"))
+
 
 if __name__ == "__main__":
     unittest.main()

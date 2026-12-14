@@ -23,6 +23,11 @@ and student independent and use the experiment guide.
 
 ## Evidence
 
+The [December 13, 2026 GPT-2 check](weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation)
+saved 49.4% of persistent K/V bytes by compressing layers 6–11 at rank 9.
+Perplexity rose from 145.55 to 201.64. In the separate all-layer rank-9
+test, adding phase loss raised perplexity from 746.48 to 746.73.
+
 On 2026-12-12 the [Qwen2.5-0.5B evaluation](analysis/qwen_05b_rank128.json)
 recorded 192 correct next tokens out of 494 for the original and zero for each
 of three rank-128 variants. The [dated evidence](EVIDENCE.md#dated-evidence)

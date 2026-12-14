@@ -23,6 +23,30 @@ def walsh(values):
     return out
 
 
+def xor_joint_counts(words):
+    """Count two binary events sharing a seed, with the second seed XOR-shifted.
+
+    Input axes are population, world, event, seed. Return counts indexed by
+    shift, population, outcome (neither, first, second, both) and the Walsh
+    spectrum of the both counts for each population.
+    """
+    x = np.asarray(words)
+    if x.ndim != 4 or x.shape[2] != 2 or not all(x.shape):
+        raise ValueError("Expected nonempty populations x worlds x 2 x seeds")
+    if x.dtype.kind not in "biu" or x.min() < 0 or x.max() > 1:
+        raise ValueError("Expected binary integer events")
+    _, worlds, _, size = x.shape
+    if worlds * size**2 > np.iinfo(np.int64).max:
+        raise OverflowError("Walsh products may exceed int64")
+    # Unsigned marginal subtraction can wrap before the intersection is added.
+    first, second = x.astype(np.int64, copy=False).transpose(2, 0, 1, 3)
+    products = (walsh(first) * walsh(second)).sum(axis=1)
+    both = walsh(products) // size
+    a, b = (q.sum(axis=(1, 2))[:, None] for q in (first, second))
+    bins = np.stack((worlds * size - a - b + both, a - both, b - both, both), axis=-1)
+    return bins.transpose(1, 0, 2), products
+
+
 def anonymous_scores(letters):
     """Upper triangle of overlaps between normalized equal-symbol projectors.
 
