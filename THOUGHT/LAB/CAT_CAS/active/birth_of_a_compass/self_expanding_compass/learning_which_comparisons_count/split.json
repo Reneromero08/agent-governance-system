@@ -1,0 +1,17 @@
+{
+  "both": 94,
+  "common": 13,
+  "half": 124,
+  "one_time": 132,
+  "only_learned": 35,
+  "only_shuffle": 33,
+  "per_width": 152,
+  "solved_both_orders": {
+    "learned": 4,
+    "parent": 0,
+    "shuffle": 12
+  },
+  "union": 162,
+  "visits": 35153,
+  "widths": 34
+}

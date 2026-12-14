@@ -623,6 +623,28 @@ to use the change? Hold the proof of all earlier exclusions
 fixed. Require a shuffled control and new populations. No
 previous failure or evaluation score enters the learner.
 
+## Learning what an unfinished comparison buys
+
+In [learning which comparisons count](learning_which_comparisons_count/REPORT.md)
+the reader inferred that different fragment pairs can reach the
+same candidate. It learned a count of reachable five-input answers
+from small identity experiments, used it to optimize a conditional
+order and stored both in EIGEN_BUDDY. It certified 129 of 192 hard
+cases against 60 for its parent and 127 for a shuffle. The stronger
+comparison failed. It gained 80 and lost 11 against its parent.
+No guaranteed solution was lost. On the same 24 banks encoded
+early and late it solved both versions just four times against
+12 for the shuffle. Retain the parent, learned order and shuffle.
+
+The geometry of comparisons is informative. The distribution of
+answers relative to the order is unresolved. Can the reader itself
+notice when its source changes and test which ordering to trust
+using only feedback it can obtain at the same budget? Learn the
+diagnostic on fresh sources. Include conditions where feedback
+cannot identify the better strategy. A chooser with answer labels
+is a retrospective upper bound. No score or diagnostic cutoff
+from the previous tests enters the reader.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit

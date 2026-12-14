@@ -1,0 +1,32 @@
+{
+  "better": [
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "comparisons": 301,
+  "first": 112,
+  "lock": "fae51a18bc0be19b1098017ac228967ab3231e90238e5c4b1d4b5ec448966998",
+  "permutations": 941920,
+  "proof": {
+    "dependencies": {
+      "Placement.cap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Placement.extremal": [],
+      "Placement.limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "fae51a18bc0be19b1098017ac228967ab3231e90238e5c4b1d4b5ec448966998",
+    "sha256": "f3f8767fa094496e129c50c21e05213d70df383c017c00babbbc9e16a8d1dcf5",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  }
+}

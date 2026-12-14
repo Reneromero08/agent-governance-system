@@ -1,0 +1,3556 @@
+{
+  "audit": [
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 31,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "late",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 25,
+      "initial": 30
+    },
+    {
+      "cost": 39,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 48
+    },
+    {
+      "cost": 5,
+      "examined": 9902,
+      "group": "early",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 46,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 11774,
+      "group": "early",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 11
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 22,
+      "initial": 14
+    },
+    {
+      "cost": 5,
+      "examined": 9314,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 32,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 13,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 10304,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 59,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 26,
+      "initial": 26
+    },
+    {
+      "cost": 2,
+      "examined": 104,
+      "group": "short",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "late",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 27,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 17,
+      "initial": 8
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 13,
+      "initial": 12
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 57,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 25,
+      "initial": 14
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 39,
+      "initial": 31
+    },
+    {
+      "cost": 1,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 4
+    },
+    {
+      "cost": 5,
+      "examined": 10304,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 54,
+      "initial": 22
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "early",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 48,
+      "initial": 35
+    },
+    {
+      "cost": 5,
+      "examined": 9508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 16,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 52,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 8
+    },
+    {
+      "cost": 6,
+      "examined": 176954,
+      "group": "long",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 34
+    },
+    {
+      "cost": 2,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "late",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 10922,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 23,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 9508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 17,
+      "initial": 22
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 16,
+      "initial": 15
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 35,
+      "initial": 27
+    },
+    {
+      "cost": 6,
+      "examined": 204264,
+      "group": "long",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 35
+    },
+    {
+      "cost": 5,
+      "examined": 9314,
+      "group": "early",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 5
+    },
+    {
+      "cost": 1,
+      "examined": 2,
+      "group": "short",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 26
+    },
+    {
+      "cost": 4,
+      "examined": 4852,
+      "group": "short",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "late",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 21,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 11774,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 29,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 11774,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 61,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 43,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 21,
+      "initial": 15
+    },
+    {
+      "cost": 6,
+      "examined": 204264,
+      "group": "long",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 12212,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 35
+    },
+    {
+      "cost": 6,
+      "examined": 171802,
+      "group": "long",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 63,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 12212,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 9508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 15,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 9902,
+      "group": "late",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 55,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 17
+    },
+    {
+      "cost": 39,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 40
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "late",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 28
+    },
+    {
+      "cost": 2,
+      "examined": 103,
+      "group": "short",
+      "guaranteed": true,
+      "index": 5,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "early",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 18,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 19
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 10922,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 14,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 37,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 47,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 10304,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 22,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "early",
+      "guaranteed": true,
+      "index": 8,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 33,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 56,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 30,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 41,
+      "initial": 26
+    },
+    {
+      "cost": 3,
+      "examined": 5358,
+      "group": "short",
+      "guaranteed": true,
+      "index": 6,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 9314,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 18,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 51,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 9704,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 20
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "early",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 27,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 8
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 15,
+      "initial": 8
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "early",
+      "guaranteed": true,
+      "index": 10,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 9508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 34,
+      "initial": 25
+    },
+    {
+      "cost": 6,
+      "examined": 187565,
+      "group": "long",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 20
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 28,
+      "initial": 11
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 12
+    },
+    {
+      "cost": 3,
+      "examined": 5780,
+      "group": "short",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 19,
+      "initial": 8
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "early",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 23
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 31,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 10922,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 9902,
+      "group": "late",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 25
+    },
+    {
+      "cost": 6,
+      "examined": 182208,
+      "group": "long",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 26,
+      "initial": 16
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 23,
+      "initial": 20
+    },
+    {
+      "cost": 5,
+      "examined": 10304,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 53,
+      "initial": 26
+    },
+    {
+      "cost": 6,
+      "examined": 204264,
+      "group": "long",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "late",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 36,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 38,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 9902,
+      "group": "early",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 11344,
+      "group": "early",
+      "guaranteed": true,
+      "index": 6,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 11132,
+      "group": "late",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 40,
+      "initial": 21
+    },
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 58,
+      "initial": 26
+    },
+    {
+      "cost": 4,
+      "examined": 5566,
+      "group": "short",
+      "guaranteed": true,
+      "index": 7,
+      "initial": 33
+    },
+    {
+      "cost": 41,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 58
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 45,
+      "initial": 30
+    },
+    {
+      "cost": 1,
+      "examined": 2,
+      "group": "short",
+      "guaranteed": true,
+      "index": 4,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "late",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 8,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 62,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 50,
+      "initial": 29
+    },
+    {
+      "cost": 6,
+      "examined": 176954,
+      "group": "long",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 6
+    },
+    {
+      "cost": 5,
+      "examined": 10304,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 28,
+      "initial": 31
+    },
+    {
+      "cost": 1,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 1
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 20,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 42,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 9508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 12,
+      "initial": 21
+    },
+    {
+      "cost": 5,
+      "examined": 9902,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 44,
+      "initial": 14
+    },
+    {
+      "cost": 5,
+      "examined": 10508,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 24,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 9704,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 19,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 11992,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 49,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 11774,
+      "group": "late",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 36
+    },
+    {
+      "cost": 5,
+      "examined": 10102,
+      "group": "early",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 11,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 29,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 10714,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 11558,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 60,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 12,
+      "initial": 10
+    },
+    {
+      "cost": 5,
+      "examined": 12434,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 20,
+      "initial": 27
+    },
+    {
+      "cost": 1,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 3
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 14,
+      "initial": 16
+    },
+    {
+      "cost": 5,
+      "examined": 9314,
+      "group": "late",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 22
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 30,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 24,
+      "initial": 7
+    },
+    {
+      "cost": 37,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 55
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 10
+    },
+    {
+      "cost": 1,
+      "examined": 2,
+      "group": "short",
+      "guaranteed": true,
+      "index": 4,
+      "initial": 35
+    },
+    {
+      "cost": 5,
+      "examined": 14764,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 58,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 16258,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 15,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 14044,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 44,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 17
+    },
+    {
+      "cost": 6,
+      "examined": 295362,
+      "group": "long",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 26
+    },
+    {
+      "cost": 3,
+      "examined": 8003,
+      "group": "short",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 3
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 20,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 15752,
+      "group": "early",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 12,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 21
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 42,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 22
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 26,
+      "initial": 28
+    },
+    {
+      "cost": 4,
+      "examined": 7022,
+      "group": "short",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 35
+    },
+    {
+      "cost": 5,
+      "examined": 15752,
+      "group": "early",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 31,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 37,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 30,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "early",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 5,
+      "initial": 5
+    },
+    {
+      "cost": 6,
+      "examined": 341504,
+      "group": "long",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 54,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 26,
+      "initial": 20
+    },
+    {
+      "cost": 5,
+      "examined": 14764,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 48,
+      "initial": 31
+    },
+    {
+      "cost": 2,
+      "examined": 118,
+      "group": "short",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 19,
+      "initial": 15
+    },
+    {
+      "cost": 5,
+      "examined": 13342,
+      "group": "late",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 15008,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 63,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 15752,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 43,
+      "initial": 39
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 12,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 15752,
+      "group": "late",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 38,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 61,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 11,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 16258,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 39,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 41,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "late",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 16258,
+      "group": "early",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 32
+    },
+    {
+      "cost": 1,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 4
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 29,
+      "initial": 19
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 20,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 13342,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 19,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 27,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "late",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 31
+    },
+    {
+      "cost": 3,
+      "examined": 8130,
+      "group": "short",
+      "guaranteed": true,
+      "index": 6,
+      "initial": 38
+    },
+    {
+      "cost": 6,
+      "examined": 280960,
+      "group": "long",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 60,
+      "initial": 36
+    },
+    {
+      "cost": 5,
+      "examined": 13342,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 45,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "late",
+      "guaranteed": false,
+      "index": 10,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 53,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 14764,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 49,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 16,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "early",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 59,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 13342,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 35,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 17,
+      "initial": 31
+    },
+    {
+      "cost": 6,
+      "examined": 317875,
+      "group": "long",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 40
+    },
+    {
+      "cost": 53,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 67
+    },
+    {
+      "cost": 5,
+      "examined": 14044,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 35
+    },
+    {
+      "cost": 5,
+      "examined": 15502,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 24,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 14,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "late",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 14,
+      "initial": 17
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "late",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "early",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "early",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 13574,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 15752,
+      "group": "late",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 31,
+      "initial": 10
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 17,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 14044,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 11
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "early",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "late",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 26
+    },
+    {
+      "cost": 5,
+      "examined": 14764,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 22,
+      "initial": 32
+    },
+    {
+      "cost": 41,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 2,
+      "initial": 65
+    },
+    {
+      "cost": 5,
+      "examined": 13574,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 50,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 8
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "late",
+      "guaranteed": false,
+      "index": 3,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 15254,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 55,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 30,
+      "initial": 12
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "early",
+      "guaranteed": true,
+      "index": 10,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "early",
+      "guaranteed": true,
+      "index": 5,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 13574,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 23,
+      "initial": 30
+    },
+    {
+      "cost": 4,
+      "examined": 7751,
+      "group": "short",
+      "guaranteed": true,
+      "index": 7,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 16258,
+      "group": "late",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 33
+    },
+    {
+      "cost": 1,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 13342,
+      "group": "early",
+      "guaranteed": true,
+      "index": 9,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 12
+    },
+    {
+      "cost": 2,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 1,
+      "initial": 7
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 22,
+      "initial": 15
+    },
+    {
+      "cost": 5,
+      "examined": 13808,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 40,
+      "initial": 28
+    },
+    {
+      "cost": 5,
+      "examined": 16514,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 33,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 13,
+      "initial": 14
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 34,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 16514,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 8,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 62,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 23,
+      "initial": 18
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 25,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 16,
+      "initial": 19
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 51,
+      "initial": 24
+    },
+    {
+      "cost": 1,
+      "examined": 2,
+      "group": "short",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 2,
+      "initial": 18
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 32,
+      "initial": 34
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 9,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 13574,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 25
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 15,
+      "initial": 12
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 18,
+      "initial": 20
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 27,
+      "initial": 16
+    },
+    {
+      "cost": 5,
+      "examined": 15008,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 38
+    },
+    {
+      "cost": 43,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 0,
+      "initial": 54
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 21,
+      "initial": 34
+    },
+    {
+      "cost": 6,
+      "examined": 267034,
+      "group": "long",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 13
+    },
+    {
+      "cost": 5,
+      "examined": 15502,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 11,
+      "initial": 31
+    },
+    {
+      "cost": 5,
+      "examined": 12884,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 18,
+      "initial": 24
+    },
+    {
+      "cost": 5,
+      "examined": 16004,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 28,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "early",
+      "guaranteed": false,
+      "index": 4,
+      "initial": 30
+    },
+    {
+      "cost": 2,
+      "examined": 121,
+      "group": "short",
+      "guaranteed": true,
+      "index": 5,
+      "initial": 33
+    },
+    {
+      "cost": 2,
+      "examined": 0,
+      "group": "rank",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 7
+    },
+    {
+      "cost": 6,
+      "examined": 295362,
+      "group": "long",
+      "guaranteed": false,
+      "index": 1,
+      "initial": 31
+    },
+    {
+      "cost": 6,
+      "examined": 302744,
+      "group": "long",
+      "guaranteed": false,
+      "index": 0,
+      "initial": 38
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 24,
+      "initial": 12
+    },
+    {
+      "cost": 5,
+      "examined": 14044,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 47,
+      "initial": 39
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "late",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 36,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 13112,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 57,
+      "initial": 30
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 25,
+      "initial": 14
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 7,
+      "initial": 12
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": true,
+      "index": 21,
+      "initial": 5
+    },
+    {
+      "cost": 5,
+      "examined": 15008,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 52,
+      "initial": 28
+    },
+    {
+      "cost": 46,
+      "examined": 0,
+      "group": "nullity",
+      "guaranteed": true,
+      "index": 3,
+      "initial": 62
+    },
+    {
+      "cost": 6,
+      "examined": 333502,
+      "group": "long",
+      "guaranteed": false,
+      "index": 6,
+      "initial": 39
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 29,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 12658,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 13,
+      "initial": 29
+    },
+    {
+      "cost": 5,
+      "examined": 14522,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 5,
+      "initial": 33
+    },
+    {
+      "cost": 5,
+      "examined": 16514,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 56,
+      "initial": 32
+    },
+    {
+      "cost": 5,
+      "examined": 14282,
+      "group": "binary",
+      "guaranteed": false,
+      "index": 46,
+      "initial": 27
+    },
+    {
+      "cost": 5,
+      "examined": 0,
+      "group": "network",
+      "guaranteed": false,
+      "index": 28,
+      "initial": 9
+    }
+  ],
+  "corruptions": 18,
+  "inputs": [
+    "4c8af4a1b0c0f6dd0e3cc3e2256aa3a5fda0e77683cca2ae5889dd723eeb68c1",
+    "3ba48925c971664af77f8c79b4bbad89c77b45c83ab57f500d803ef72278a3fa"
+  ],
+  "metrics": {
+    "all": {
+      "constant": {
+        "calls": 13984955,
+        "delta": 0.08680555555555555,
+        "losses": 13,
+        "paid": 4624,
+        "peak": 4096,
+        "solved": 156,
+        "wins": 38
+      },
+      "eligible": 235,
+      "learned": {
+        "calls": 13033695,
+        "delta": 0,
+        "losses": 0,
+        "paid": 4144,
+        "peak": 4096,
+        "solved": 181,
+        "wins": 0
+      },
+      "left_only": {
+        "calls": 15176899,
+        "delta": 0.2569444444444444,
+        "losses": 14,
+        "paid": 5584,
+        "peak": 4096,
+        "solved": 107,
+        "wins": 88
+      },
+      "n": 288,
+      "optimal": 1686,
+      "parent": {
+        "calls": 14714026,
+        "delta": 0.22569444444444445,
+        "losses": 27,
+        "paid": 5317,
+        "peak": 4096,
+        "solved": 116,
+        "wins": 92
+      },
+      "reverse": {
+        "calls": 13918381,
+        "delta": 0.09375,
+        "losses": 36,
+        "paid": 4602,
+        "peak": 4096,
+        "solved": 154,
+        "wins": 63
+      },
+      "right_only": {
+        "calls": 13349003,
+        "delta": 0.06597222222222222,
+        "losses": 27,
+        "paid": 4496,
+        "peak": 4096,
+        "solved": 162,
+        "wins": 46
+      },
+      "shuffle": {
+        "calls": 13001431,
+        "delta": -0.034722222222222224,
+        "losses": 48,
+        "paid": 3903,
+        "peak": 4096,
+        "solved": 191,
+        "wins": 38
+      },
+      "starting": 7093
+    },
+    "beats_both": false,
+    "branch": {
+      "[1, 3]": {
+        "constant": {
+          "calls": 5080486,
+          "delta": 0,
+          "losses": 0,
+          "paid": 1514,
+          "peak": 4096,
+          "solved": 42,
+          "wins": 0
+        },
+        "eligible": 90,
+        "learned": {
+          "calls": 5080486,
+          "delta": 0,
+          "losses": 0,
+          "paid": 1514,
+          "peak": 4096,
+          "solved": 42,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 5611680,
+          "delta": 0.2777777777777778,
+          "losses": 7,
+          "paid": 2025,
+          "peak": 4096,
+          "solved": 17,
+          "wins": 32
+        },
+        "n": 90,
+        "optimal": 450,
+        "parent": {
+          "calls": 5692780,
+          "delta": 0.3333333333333333,
+          "losses": 4,
+          "paid": 2104,
+          "peak": 4096,
+          "solved": 12,
+          "wins": 34
+        },
+        "reverse": {
+          "calls": 5312774,
+          "delta": 0.06666666666666667,
+          "losses": 30,
+          "paid": 1580,
+          "peak": 4096,
+          "solved": 36,
+          "wins": 36
+        },
+        "right_only": {
+          "calls": 5693969,
+          "delta": 0.3111111111111111,
+          "losses": 1,
+          "paid": 2079,
+          "peak": 4096,
+          "solved": 14,
+          "wins": 29
+        },
+        "shuffle": {
+          "calls": 5170724,
+          "delta": 0.011111111111111112,
+          "losses": 20,
+          "paid": 1542,
+          "peak": 4096,
+          "solved": 41,
+          "wins": 21
+        },
+        "starting": 2357
+      },
+      "[1, 5]": {
+        "constant": {
+          "calls": 4416500,
+          "delta": 0.14606741573033707,
+          "losses": 13,
+          "paid": 980,
+          "peak": 4096,
+          "solved": 61,
+          "wins": 26
+        },
+        "eligible": 89,
+        "learned": {
+          "calls": 3796013,
+          "delta": 0,
+          "losses": 0,
+          "paid": 772,
+          "peak": 4096,
+          "solved": 74,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 5077250,
+          "delta": 0.4157303370786517,
+          "losses": 7,
+          "paid": 1429,
+          "peak": 4096,
+          "solved": 37,
+          "wins": 44
+        },
+        "n": 89,
+        "optimal": 445,
+        "parent": {
+          "calls": 5112601,
+          "delta": 0.43820224719101125,
+          "losses": 7,
+          "paid": 1464,
+          "peak": 4096,
+          "solved": 35,
+          "wins": 46
+        },
+        "reverse": {
+          "calls": 4117638,
+          "delta": 0.10112359550561797,
+          "losses": 6,
+          "paid": 892,
+          "peak": 4096,
+          "solved": 65,
+          "wins": 15
+        },
+        "right_only": {
+          "calls": 3746389,
+          "delta": -0.056179775280898875,
+          "losses": 10,
+          "paid": 668,
+          "peak": 4096,
+          "solved": 79,
+          "wins": 5
+        },
+        "shuffle": {
+          "calls": 3947273,
+          "delta": 0.011235955056179775,
+          "losses": 13,
+          "paid": 783,
+          "peak": 4096,
+          "solved": 73,
+          "wins": 14
+        },
+        "starting": 2062
+      }
+    },
+    "by_type": {
+      "binary": {
+        "constant": {
+          "calls": 6745731,
+          "delta": 0.0546875,
+          "losses": 11,
+          "paid": 1999,
+          "peak": 4096,
+          "solved": 75,
+          "wins": 18
+        },
+        "eligible": 128,
+        "learned": {
+          "calls": 6354826,
+          "delta": 0,
+          "losses": 0,
+          "paid": 1841,
+          "peak": 4096,
+          "solved": 82,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 7640812,
+          "delta": 0.3671875,
+          "losses": 10,
+          "paid": 2913,
+          "peak": 4096,
+          "solved": 35,
+          "wins": 57
+        },
+        "n": 128,
+        "optimal": 640,
+        "parent": {
+          "calls": 7711135,
+          "delta": 0.390625,
+          "losses": 9,
+          "paid": 2990,
+          "peak": 4096,
+          "solved": 32,
+          "wins": 59
+        },
+        "reverse": {
+          "calls": 6836643,
+          "delta": 0.078125,
+          "losses": 26,
+          "paid": 2025,
+          "peak": 4096,
+          "solved": 72,
+          "wins": 36
+        },
+        "right_only": {
+          "calls": 6794063,
+          "delta": 0.125,
+          "losses": 8,
+          "paid": 2248,
+          "peak": 4096,
+          "solved": 66,
+          "wins": 24
+        },
+        "shuffle": {
+          "calls": 6581662,
+          "delta": 0.0390625,
+          "losses": 24,
+          "paid": 1932,
+          "peak": 4096,
+          "solved": 77,
+          "wins": 29
+        },
+        "starting": 3714
+      },
+      "early": {
+        "constant": {
+          "calls": 1240000,
+          "delta": 0,
+          "losses": 0,
+          "paid": 501,
+          "peak": 4096,
+          "solved": 8,
+          "wins": 0
+        },
+        "eligible": 16,
+        "learned": {
+          "calls": 1240000,
+          "delta": 0,
+          "losses": 0,
+          "paid": 501,
+          "peak": 4096,
+          "solved": 8,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 1240000,
+          "delta": 0,
+          "losses": 0,
+          "paid": 501,
+          "peak": 4096,
+          "solved": 8,
+          "wins": 0
+        },
+        "n": 24,
+        "optimal": 120,
+        "parent": {
+          "calls": 660676,
+          "delta": -0.6666666666666666,
+          "losses": 16,
+          "paid": 120,
+          "peak": 4096,
+          "solved": 24,
+          "wins": 0
+        },
+        "reverse": {
+          "calls": 1240000,
+          "delta": 0,
+          "losses": 0,
+          "paid": 501,
+          "peak": 4096,
+          "solved": 8,
+          "wins": 0
+        },
+        "right_only": {
+          "calls": 660676,
+          "delta": -0.6666666666666666,
+          "losses": 16,
+          "paid": 120,
+          "peak": 4096,
+          "solved": 24,
+          "wins": 0
+        },
+        "shuffle": {
+          "calls": 983276,
+          "delta": -0.4166666666666667,
+          "losses": 10,
+          "paid": 273,
+          "peak": 4096,
+          "solved": 18,
+          "wins": 0
+        },
+        "starting": 501
+      },
+      "late": {
+        "constant": {
+          "calls": 1572864,
+          "delta": 0.5,
+          "losses": 0,
+          "paid": 699,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 12
+        },
+        "eligible": 24,
+        "learned": {
+          "calls": 1242091,
+          "delta": 0,
+          "losses": 0,
+          "paid": 427,
+          "peak": 4096,
+          "solved": 12,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 1572864,
+          "delta": 0.5,
+          "losses": 0,
+          "paid": 699,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 12
+        },
+        "n": 24,
+        "optimal": 120,
+        "parent": {
+          "calls": 1572864,
+          "delta": 0.5,
+          "losses": 0,
+          "paid": 699,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 12
+        },
+        "reverse": {
+          "calls": 1572864,
+          "delta": 0.5,
+          "losses": 0,
+          "paid": 699,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 12
+        },
+        "right_only": {
+          "calls": 1572864,
+          "delta": 0.5,
+          "losses": 0,
+          "paid": 699,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 12
+        },
+        "shuffle": {
+          "calls": 1225053,
+          "delta": -0.08333333333333333,
+          "losses": 5,
+          "paid": 375,
+          "peak": 4096,
+          "solved": 14,
+          "wins": 3
+        },
+        "starting": 699
+      },
+      "long": {
+        "constant": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "eligible": 16,
+        "learned": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "n": 16,
+        "optimal": 96,
+        "parent": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "reverse": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "right_only": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "shuffle": {
+          "calls": 1048576,
+          "delta": 0,
+          "losses": 0,
+          "paid": 475,
+          "peak": 4096,
+          "solved": 0,
+          "wins": 0
+        },
+        "starting": 475
+      },
+      "network": {
+        "constant": {
+          "calls": 3090087,
+          "delta": 0.09375,
+          "losses": 2,
+          "paid": 560,
+          "peak": 4096,
+          "solved": 41,
+          "wins": 8
+        },
+        "eligible": 51,
+        "learned": {
+          "calls": 2860505,
+          "delta": 0,
+          "losses": 0,
+          "paid": 510,
+          "peak": 4096,
+          "solved": 47,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 3386950,
+          "delta": 0.234375,
+          "losses": 4,
+          "paid": 606,
+          "peak": 4096,
+          "solved": 32,
+          "wins": 19
+        },
+        "n": 64,
+        "optimal": 320,
+        "parent": {
+          "calls": 3433078,
+          "delta": 0.296875,
+          "losses": 2,
+          "paid": 643,
+          "peak": 4096,
+          "solved": 28,
+          "wins": 21
+        },
+        "reverse": {
+          "calls": 2932601,
+          "delta": 0.078125,
+          "losses": 10,
+          "paid": 512,
+          "peak": 4096,
+          "solved": 42,
+          "wins": 15
+        },
+        "right_only": {
+          "calls": 2985127,
+          "delta": 0.109375,
+          "losses": 3,
+          "paid": 564,
+          "peak": 4096,
+          "solved": 40,
+          "wins": 10
+        },
+        "shuffle": {
+          "calls": 2875167,
+          "delta": -0.046875,
+          "losses": 9,
+          "paid": 458,
+          "peak": 4096,
+          "solved": 50,
+          "wins": 6
+        },
+        "starting": 770
+      },
+      "nullity": {
+        "constant": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "eligible": 0,
+        "learned": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "n": 8,
+        "optimal": 339,
+        "parent": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "reverse": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "right_only": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "shuffle": {
+          "calls": 960,
+          "delta": 0,
+          "losses": 0,
+          "paid": 339,
+          "peak": 0,
+          "solved": 8,
+          "wins": 0
+        },
+        "starting": 449
+      },
+      "rank": {
+        "constant": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "eligible": 0,
+        "learned": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "n": 8,
+        "optimal": 11,
+        "parent": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "reverse": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "right_only": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "shuffle": {
+          "calls": 206648,
+          "delta": 0,
+          "losses": 0,
+          "paid": 11,
+          "peak": 1024,
+          "solved": 8,
+          "wins": 0
+        },
+        "starting": 36
+      },
+      "short": {
+        "constant": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "eligible": 0,
+        "learned": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "n": 16,
+        "optimal": 40,
+        "parent": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "reverse": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "right_only": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "shuffle": {
+          "calls": 80089,
+          "delta": 0,
+          "losses": 0,
+          "paid": 40,
+          "peak": 4096,
+          "solved": 16,
+          "wins": 0
+        },
+        "starting": 449
+      }
+    },
+    "cohorts": [
+      {
+        "constant": {
+          "calls": 4563836,
+          "delta": 0.13541666666666666,
+          "losses": 13,
+          "paid": 1015,
+          "peak": 4096,
+          "solved": 68,
+          "wins": 26
+        },
+        "eligible": 89,
+        "learned": {
+          "calls": 3943349,
+          "delta": 0,
+          "losses": 0,
+          "paid": 807,
+          "peak": 4096,
+          "solved": 81,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 5224586,
+          "delta": 0.3854166666666667,
+          "losses": 7,
+          "paid": 1464,
+          "peak": 4096,
+          "solved": 44,
+          "wins": 44
+        },
+        "n": 96,
+        "optimal": 480,
+        "parent": {
+          "calls": 5259937,
+          "delta": 0.40625,
+          "losses": 7,
+          "paid": 1499,
+          "peak": 4096,
+          "solved": 42,
+          "wins": 46
+        },
+        "reverse": {
+          "calls": 4264974,
+          "delta": 0.09375,
+          "losses": 6,
+          "paid": 927,
+          "peak": 4096,
+          "solved": 72,
+          "wins": 15
+        },
+        "right_only": {
+          "calls": 3893725,
+          "delta": -0.052083333333333336,
+          "losses": 10,
+          "paid": 703,
+          "peak": 4096,
+          "solved": 86,
+          "wins": 5
+        },
+        "shuffle": {
+          "calls": 4094609,
+          "delta": 0.010416666666666666,
+          "losses": 13,
+          "paid": 818,
+          "peak": 4096,
+          "solved": 80,
+          "wins": 14
+        },
+        "starting": 2097
+      },
+      {
+        "constant": {
+          "calls": 5271982,
+          "delta": 0,
+          "losses": 0,
+          "paid": 1544,
+          "peak": 4096,
+          "solved": 48,
+          "wins": 0
+        },
+        "eligible": 90,
+        "learned": {
+          "calls": 5271982,
+          "delta": 0,
+          "losses": 0,
+          "paid": 1544,
+          "peak": 4096,
+          "solved": 48,
+          "wins": 0
+        },
+        "left_only": {
+          "calls": 5803176,
+          "delta": 0.2604166666666667,
+          "losses": 7,
+          "paid": 2055,
+          "peak": 4096,
+          "solved": 23,
+          "wins": 32
+        },
+        "n": 96,
+        "optimal": 480,
+        "parent": {
+          "calls": 5884276,
+          "delta": 0.3125,
+          "losses": 4,
+          "paid": 2134,
+          "peak": 4096,
+          "solved": 18,
+          "wins": 34
+        },
+        "reverse": {
+          "calls": 5504270,
+          "delta": 0.0625,
+          "losses": 30,
+          "paid": 1610,
+          "peak": 4096,
+          "solved": 42,
+          "wins": 36
+        },
+        "right_only": {
+          "calls": 5885465,
+          "delta": 0.2916666666666667,
+          "losses": 1,
+          "paid": 2109,
+          "peak": 4096,
+          "solved": 20,
+          "wins": 29
+        },
+        "shuffle": {
+          "calls": 5362220,
+          "delta": 0.010416666666666666,
+          "losses": 20,
+          "paid": 1572,
+          "peak": 4096,
+          "solved": 47,
+          "wins": 21
+        },
+        "starting": 2387
+      }
+    ],
+    "guaranteed_losses": 0,
+    "intervals": {
+      "constant": [
+        0.005208333333333333,
+        0.13020833333333334
+      ],
+      "parent": [
+        0.2760416666666667,
+        0.4427083333333333
+      ],
+      "reverse": [
+        -0.015625,
+        0.171875
+      ],
+      "shuffle": [
+        -0.07291666666666667,
+        0.09375
+      ]
+    },
+    "primary": {
+      "constant": {
+        "calls": 9835818,
+        "delta": 0.06770833333333333,
+        "losses": 13,
+        "paid": 2559,
+        "peak": 4096,
+        "solved": 116,
+        "wins": 26
+      },
+      "eligible": 179,
+      "learned": {
+        "calls": 9215331,
+        "delta": 0,
+        "losses": 0,
+        "paid": 2351,
+        "peak": 4096,
+        "solved": 129,
+        "wins": 0
+      },
+      "left_only": {
+        "calls": 11027762,
+        "delta": 0.3229166666666667,
+        "losses": 14,
+        "paid": 3519,
+        "peak": 4096,
+        "solved": 67,
+        "wins": 76
+      },
+      "n": 192,
+      "optimal": 960,
+      "parent": {
+        "calls": 11144213,
+        "delta": 0.359375,
+        "losses": 11,
+        "paid": 3633,
+        "peak": 4096,
+        "solved": 60,
+        "wins": 80
+      },
+      "reverse": {
+        "calls": 9769244,
+        "delta": 0.078125,
+        "losses": 36,
+        "paid": 2537,
+        "peak": 4096,
+        "solved": 114,
+        "wins": 51
+      },
+      "right_only": {
+        "calls": 9779190,
+        "delta": 0.11979166666666667,
+        "losses": 11,
+        "paid": 2812,
+        "peak": 4096,
+        "solved": 106,
+        "wins": 34
+      },
+      "shuffle": {
+        "calls": 9456829,
+        "delta": 0.010416666666666666,
+        "losses": 33,
+        "paid": 2390,
+        "peak": 4096,
+        "solved": 127,
+        "wins": 35
+      },
+      "starting": 4484
+    },
+    "useful": true
+  },
+  "minimum": [
+    5,
+    5
+  ],
+  "placement": {
+    "tiny": 301,
+    "widths": {
+      "100": {
+        "first": 4096,
+        "fixed": "252088/336105",
+        "pick_fixed": false,
+        "second": 41240,
+        "uniform": "3317041338332287318345956851347766630948479485313810278336184256/3658876873818022650637199352214619549173941250910621638072430565"
+      },
+      "101": {
+        "first": 4096,
+        "fixed": "19436974/26402915",
+        "pick_fixed": false,
+        "second": 40836,
+        "uniform": "14157589729312210012979434649502423678576307502789896238850603626627584/15890347418044559153133294228861250351491798100892983550313674325529125"
+      },
+      "102": {
+        "first": 4096,
+        "fixed": "3342184/4627315",
+        "pick_fixed": false,
+        "second": 40428,
+        "uniform": "47863310968273595446878981566970379700128504885957939527838724209408/54749410212850923369385509285770624764334056096804325861943884228775"
+      },
+      "103": {
+        "first": 4096,
+        "fixed": "1378008/1945361",
+        "pick_fixed": false,
+        "second": 40016,
+        "uniform": "40213051982851876824396465731650145735862130453943299711904/46951785621293566019317806472661188407873166378177721650125"
+      },
+      "104": {
+        "first": 4096,
+        "fixed": "3192849/4598126",
+        "pick_fixed": false,
+        "second": 39600,
+        "uniform": "4618686149734377345628153714584156630120374732026417564924224229691561984/5512828868588099286594105622871631748649359529026737190728350888301690485"
+      },
+      "105": {
+        "first": 4096,
+        "fixed": "32843975/48280323",
+        "pick_fixed": false,
+        "second": 39180,
+        "uniform": "2083445279210844834569267462017145855119978178833890345248764640/2545985743074307636670817726677316312196845471477160789130799329"
+      },
+      "106": {
+        "first": 4096,
+        "fixed": "2411152/3619317",
+        "pick_fixed": false,
+        "second": 38756,
+        "uniform": "94821603429443127014599043706069012874109117763949835618167802876219172352/118803164725972664565814410227462322844157139814322966376888943528323086355"
+      },
+      "107": {
+        "first": 4096,
+        "fixed": "654027/1002911",
+        "pick_fixed": false,
+        "second": 38328,
+        "uniform": "21662957189535646887358483889294940929430970165790653273353665704033216/27867313354014357124250947683987611850396989600813285875103725572276861"
+      },
+      "108": {
+        "first": 4096,
+        "fixed": "17782151/27867294",
+        "pick_fixed": false,
+        "second": 37896,
+        "uniform": "287849348380710719905922602066897572176865542209417277810575983872/380705248735481277106125289797715227394353339120033353841203196075"
+      },
+      "109": {
+        "first": 4096,
+        "fixed": "10413947/16689753",
+        "pick_fixed": false,
+        "second": 37460,
+        "uniform": "10680262678409523150047445370084026862965738235418364636496331072910543315968/14541884398312542868190696480734028545925699910899154688045603174081636356585"
+      },
+      "110": {
+        "first": 4096,
+        "fixed": "37321297/61195761",
+        "pick_fixed": false,
+        "second": 37020,
+        "uniform": "270083755933093019400352320692524648369817848357493957363297739773150720/379053349761681219828771580720810576511096132394585347321596935962899371"
+      },
+      "111": {
+        "first": 4096,
+        "fixed": "771347/1294593",
+        "pick_fixed": false,
+        "second": 36576,
+        "uniform": "8351444433628178358708634978150274109405228931474582008486639490048/12096334239136973283113495563967781959171159583234020912955210917655"
+      },
+      "112": {
+        "first": 4096,
+        "fixed": "4973/8547",
+        "pick_fixed": true,
+        "second": 36128,
+        "uniform": "611437809905903528344012794978420310003282896371084973929266443425152/915043052840847943244685692951920937990373705485477786807879770831257"
+      },
+      "113": {
+        "first": 4096,
+        "fixed": "517541/911458",
+        "pick_fixed": true,
+        "second": 35676,
+        "uniform": "247721405037061033416946115663270485942248357977228218166376304448/383474666463823772078260929849187947413202768176512674268550705519"
+      },
+      "114": {
+        "first": 4096,
+        "fixed": "20325677/36700818",
+        "pick_fixed": true,
+        "second": 35220,
+        "uniform": "27404265993724853090247396394682977281182616471928448671645840320/43928147156996363559520178315464601428178952048171846908675265989"
+      },
+      "115": {
+        "first": 4096,
+        "fixed": "41431589/76738074",
+        "pick_fixed": true,
+        "second": 34760,
+        "uniform": "8686353434913023752215207585446061654823133087456317072618838758156626432/14433214649726517535367127784140888593341279061721824658271800682048031915"
+      },
+      "116": {
+        "first": 4096,
+        "fixed": "3013517/5728196",
+        "pick_fixed": true,
+        "second": 34296,
+        "uniform": "662028739382532832708411362741125649142126843719328992039892442321679616/1141392807065237543703033018761885880390532856067199519201335452658752505"
+      },
+      "117": {
+        "first": 4096,
+        "fixed": "85822265/167549733",
+        "pick_fixed": true,
+        "second": 33828,
+        "uniform": "1016711762330704443676012503066559964009462749618224032613953793711022664/1820556872548784409432713631240387410972378089498732693613154950248717005"
+      },
+      "118": {
+        "first": 4096,
+        "fixed": "43603315/87481719",
+        "pick_fixed": true,
+        "second": 33356,
+        "uniform": "7083279937721488258959467047120878403931310303710451873291090063086528/13185266715317945435631146124465477273320475456041597038919654613514515"
+      },
+      "119": {
+        "first": 4096,
+        "fixed": "29510359/60879091",
+        "pick_fixed": true,
+        "second": 32880,
+        "uniform": "96604654189650300471000102414151443697760617268821015512960001085570048/187105413878042122914090188912786793562549914360204574412269879890007967"
+      },
+      "120": {
+        "first": 4096,
+        "fixed": "2494007/5293834",
+        "pick_fixed": true,
+        "second": 32400,
+        "uniform": "793244056092525864246726151857115217871864428848597387741618289109262800/1599931526672603264396770746593472062755246527614957519441597692362077159"
+      },
+      "121": {
+        "first": 4096,
+        "fixed": "90944647/198792594",
+        "pick_fixed": true,
+        "second": 31916,
+        "uniform": "4727752705550043100444615954434704716676753564151528631014937498894621184/9938388988493022201082156690738472923907456078985156381642817306050491175"
+      },
+      "122": {
+        "first": 4096,
+        "fixed": "6573503/14806286",
+        "pick_fixed": true,
+        "second": 31428,
+        "uniform": "27579681546297003923319872885406266344612311636549417022579090472324352/60473712405268646841020039703897612347111989023424896410799623587187269"
+      },
+      "123": {
+        "first": 4096,
+        "fixed": "93032185/216071394",
+        "pick_fixed": true,
+        "second": 30936,
+        "uniform": "698627028783952550559743678831177445186893144955185693633620045292424704/1599110981633601182710210865706839689932746885454494796776964169228245375"
+      },
+      "124": {
+        "first": 4096,
+        "fixed": "11740205/28143753",
+        "pick_fixed": true,
+        "second": 30440,
+        "uniform": "40101070314924242323960964630049291539265927868630670763513791408828145152/95890612975640299563858798435197565386421366845791591013205028885145693025"
+      },
+      "125": {
+        "first": 4096,
+        "fixed": "1722046/4264205",
+        "pick_fixed": true,
+        "second": 29940,
+        "uniform": "32917421811111145770856618560147868548317637844292748359439024704/82291779265695193732037242193144219749424439656171457346505592125"
+      },
+      "126": {
+        "first": 4096,
+        "fixed": "47702138/122111325",
+        "pick_fixed": true,
+        "second": 29436,
+        "uniform": "2456138841860070437432748097040803626519453171993900732864911526915009472/6424086096608933388157777989645332175208006976119929275794741984141903125"
+      },
+      "127": {
+        "first": 4096,
+        "fixed": "13709732/36318825",
+        "pick_fixed": true,
+        "second": 28928,
+        "uniform": "159657359156628496458378069949557104353120380387501013352265843673167872/437207218487737774682422179543131097332275824660920969292414288614611875"
+      },
+      "128": {
+        "first": 4096,
+        "fixed": "1147711/3149600",
+        "pick_fixed": true,
+        "second": 28416,
+        "uniform": "61581675298662951920699623798060611469864798294533516607382518776036736/176684311351131765051137924576881992482109581993343262439510696852840625"
+      },
+      "129": {
+        "first": 4096,
+        "fixed": "233717/873760",
+        "pick_fixed": true,
+        "second": 19644,
+        "uniform": "195064975273157496771972221058152213525783542032026743742829439013864096/791846913842707131341318719613099492609583831513976298740726542849539375"
+      },
+      "96": {
+        "first": 4096,
+        "fixed": "12289279/15281016",
+        "pick_fixed": false,
+        "second": 42816,
+        "uniform": "7642564383822955624143881002558659894992608717295430412950016/7989762106607770764259583478734441128150959579797280809086375"
+      },
+      "97": {
+        "first": 4096,
+        "fixed": "16989365/21482008",
+        "pick_fixed": false,
+        "second": 42428,
+        "uniform": "9156182161728232402678800459999283079570369883227050111366113280/9678604411939692387245908487277173420719603907725142365585612537"
+      },
+      "98": {
+        "first": 4096,
+        "fixed": "26397015/33955432",
+        "pick_fixed": false,
+        "second": 42036,
+        "uniform": "5115538927694209048676360878850388910563088333910702444176812812128/5476054492340390246037193302415477362651522012268060182421273787475"
+      },
+      "99": {
+        "first": 4096,
+        "fixed": "7804583/10217592",
+        "pick_fixed": false,
+        "second": 41640,
+        "uniform": "1082136079499997719505794383648407473096436621605277159134059679104/1174958944081348708994030890970571267328940464316121331211145898965"
+      }
+    }
+  },
+  "policy": "bd1a32352db4688cfec57aef16a188c8b5908f6468fd4699fccedc448b8b74d5"
+}
