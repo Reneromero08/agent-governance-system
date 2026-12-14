@@ -1,0 +1,34 @@
+{
+  "inherited": {
+    "counting.py": "487598e7188b47685cee7dc8ac32fd12e3bc2fef60ad12c583137301fe2654b6",
+    "rank_orders.py": "4ef531910b8adbb97ff4e757d23cb241efe6e9ab769fb3fc34d5df5e4a44ebf0"
+  },
+  "kernel": {
+    "dependencies": {
+      "Switch.blind": [
+        "propext"
+      ],
+      "Switch.crossing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Switch.expected": []
+    },
+    "lock_sha256": "65a6c4d4e2225095f2d244efe8ffcbdc68436f0344fceeb95b1156cea3cfb6f4",
+    "sha256": "4ba02bbb5bbf5d5d2d96547c223eb8e4e8ab982b0935d8a82da7951c25c18e53",
+    "status": "lean_kernel_verified",
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "lock": "65a6c4d4e2225095f2d244efe8ffcbdc68436f0344fceeb95b1156cea3cfb6f4",
+  "pins": {
+    "Switch.lean": "4ba02bbb5bbf5d5d2d96547c223eb8e4e8ab982b0935d8a82da7951c25c18e53",
+    "sources.holo": "80da341ddf401e5e1bdf9a81cd03945de063afe6ecd03f587e19b9363a9fb064",
+    "trees.json": "b45a6dce5ccb98c3091f5e272ba3ef88ada1422f65853f6dad1f3bcd38d96062"
+  },
+  "sources": {
+    "check_game.py": "067acb49e20ccb0c21fd9df86a232b2f69778b997b3e4212a2d229ed8431af06",
+    "run.py": "72b46d3560fe39e51ed346485c36e29fc80ccb61e3a91b8bd4a81d517500a317",
+    "silent.py": "d2140b66518f21458bd9a19cd5e09d0bd9c2d986ac3ad7971487fa3bc7fb3ff5"
+  }
+}

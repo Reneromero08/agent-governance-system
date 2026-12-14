@@ -645,6 +645,27 @@ cannot identify the better strategy. A chooser with answer labels
 is a retrospective upper bound. No score or diagnostic cutoff
 from the previous tests enters the reader.
 
+## When familiar searches cannot reveal a change
+
+The [two-draw diagnostic](detecting_a_silent_change/REPORT.md)
+used the frozen comparison model to construct pairs of sources
+on which the three familiar searches have identical hit feedback.
+Among 6,000 constructed pairs, two required giving up immediate
+reward for better total performance. On the retained witness,
+direct enumeration of 274,625 policies confirmed 196 hits across
+128 histories against 195 for the best greedy opening. A miss
+with the chosen probe rules out a whole source. The sacrifice
+only pays above 29/30 persistence on this case. The advantage
+vanishes when the second source is independent.
+
+This controller received both candidate models, a menu of
+permutations and an exact optimizer. It did not learn the source
+dynamics. Can the Compass construct and test the models from
+charged feedback, with no source labels or known persistence?
+Include independent redraws and unannounced changes. Preserve
+ambiguous sources and their predicted decisions. Keep the
+selected witness and switch points out of new training.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
