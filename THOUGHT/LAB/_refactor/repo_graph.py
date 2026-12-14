@@ -34,6 +34,8 @@ AUDIO_INPUTS = {
     for name, fields in audio_refs.INPUTS.items()
 }
 PROTECTED = Path("AGENTS.md")
+XERJ_LINKS = LAB / "_refactor/xerj_links.tsv"
+XERJ_COLUMNS = "xerj_id kind source target literal source_line source_sha256 target_sha256 note".split()
 TOKEN = re.compile(
     r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|lean|md|jsonl?|tsv|csv|sh|rs|toml|ya?ml|c|cpp|h|txt|sha256))\b"
 )
@@ -355,6 +357,69 @@ class Graph:
             self.add(receipt, retained, "verifies", "sha256", 0, str(logical))
             self.add(logical, retained, "alias", "sha256", 0, str(receipt))
 
+    def reviewed_links(self):
+        """Revalidate a small explicit list even on registry-only or endpoint-only deltas."""
+        self.db.execute("DELETE FROM edges WHERE basis='xerj_review'")
+        self.db.execute("DELETE FROM gaps WHERE src=? AND reason='unverified XERJ link'", (str(XERJ_LINKS),))
+        if XERJ_LINKS not in self.paths:
+            return
+
+        def indexed(path):
+            row = self.db.execute("SELECT sha FROM files WHERE path=?", (str(path),)).fetchone()
+            if not row:
+                raise ValueError("missing indexed endpoint")
+            return row[0]
+
+        texts = {}
+
+        def lines(path):
+            if path not in texts:
+                if not regular(path) or (ROOT / path).stat().st_size > 4 * 1024 * 1024:
+                    raise ValueError("missing or oversized text")
+                raw = (ROOT / path).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != indexed(path):
+                    raise ValueError("text changed while indexing")
+                texts[path] = raw.decode().splitlines()
+            return texts[path]
+
+        try:
+            rows = lines(XERJ_LINKS)
+            if not rows or rows[0].split("\t") != XERJ_COLUMNS:
+                raise ValueError("invalid header")
+        except (ValueError, OSError) as exc:
+            self.gap(XERJ_LINKS, 1, "unverified XERJ link", str(exc)[:120])
+            return
+        seen = set()
+        for number, row in enumerate(rows[1:], 2):
+            try:
+                key, kind, a, b, literal, line, sha, other, note = row.split("\t")
+                src, dst = LAB / a, LAB / b
+                if (not re.fullmatch("[0-9a-f]{32}", key) or key in seen or not note
+                        or src == dst or src.suffix != ".md"
+                        or any(p not in self.paths or not p.is_relative_to(LAB) or ".." in p.parts
+                               for p in (src, dst))):
+                    raise ValueError("invalid review or absent endpoint")
+                seen.add(key)
+                text = lines(src)
+                target_sha = indexed(dst)
+                if kind == "citation":
+                    # Only this reviewed source/target pair may use the shortened spelling.
+                    if "/" not in literal or not b.endswith("/" + literal):
+                        raise ValueError("citation target mismatch")
+                    hits = [n for n, s in enumerate(text, 1) if literal in s and literal in TOKEN.findall(s)]
+                    if len(hits) != 1:
+                        raise ValueError("missing or repeated citation")
+                    anchor = hits[0]
+                elif kind in ("numeric_match", "protocol_comparison"):
+                    anchor = int(line)
+                    if indexed(src) != sha or target_sha != other or not 1 <= anchor <= len(text):
+                        raise ValueError("research evidence changed")
+                else:
+                    raise ValueError("unknown review kind")
+                self.add(src, dst, kind, "xerj_review", anchor, key)
+            except (ValueError, OSError) as exc:
+                self.gap(XERJ_LINKS, number, "unverified XERJ link", str(exc)[:120])
+
     def scan(self, tracked, *, only=None):
         for src in sorted(self.paths if only is None else only):
             if not regular(src):
@@ -396,6 +461,7 @@ class Graph:
                 self.records(src, text)
         self.link_pins()
         evidence_links.link(self, ROOT, git)
+        self.reviewed_links()
         connections.link_functions(self.db)
         self.schedules()
         self.audio_freeze()
@@ -550,6 +616,8 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 continue
             if not current(path):
                 raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
+            if basis == "xerj_review" and not current(str(XERJ_LINKS)):
+                raise ValueError("Reviewed links changed since indexing. Refresh before tracing.")
             if kind in evidence_links.TRANSFER_KINDS:
                 name = detail.split("/", 1)[0]
                 if name not in reviewed:

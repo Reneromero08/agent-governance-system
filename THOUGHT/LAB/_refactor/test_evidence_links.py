@@ -47,6 +47,67 @@ class EvidenceTests(unittest.TestCase):
         return {(Path(a), Path(b)) for a, b in self.db.execute(
             "SELECT src,dst FROM edges WHERE kind=?", (kind,))}
 
+    def test_reviewed_citations_track_unique_literals_and_registry_deltas(self):
+        book = live.graph.XERJ_LINKS
+        src = links.LAB / "area/notes.md"
+        dst = links.LAB / "other/old/run.py"
+        self.data[src] = b"See old/run.py"
+        self.data[dst] = self.data[links.LAB / "decoy/old/run.py"] = b"pass"
+        header = "\t".join(live.graph.XERJ_COLUMNS) + "\n"
+        row = "a"*32 + "\tcitation\tarea/notes.md\tother/old/run.py\told/run.py\t-\t-\t-\tnote\n"
+        self.data[book] = (header + row).encode()
+        self.index()
+        self.assertEqual(self.edges("citation"), {(src, dst)})
+        self.data[src] = b"title\nSee old/run.py"
+        self.index()
+        self.assertEqual(self.db.execute("SELECT line FROM edges WHERE kind='citation'").fetchall(), [(2,)])
+        for changed in (b"See xold/run.py", b"old/run.py\nold/run.py"):
+            self.data[src] = changed
+            self.index()
+            self.assertFalse(self.edges("citation"))
+        self.data[src] = b"See old/run.py"
+        self.index()
+        self.assertEqual(self.edges("citation"), {(src, dst)})
+        self.data[book] = (header + row.replace("other/", "../other/")).encode()
+        with self.assertRaisesRegex(ValueError, "Reviewed links changed"):
+            list(live.graph.trace(self.db, str(src), True, 1, ["citation"], 1))
+        self.index()
+        self.assertFalse(self.edges("citation"))
+        self.data[book] = (header + row).encode()
+        self.index()
+        self.assertEqual(self.edges("citation"), {(src, dst)})
+        self.data.pop(book)
+        self.index()
+        self.assertFalse(self.edges("citation"))
+        self.assertFalse(self.db.execute("SELECT 1 FROM gaps WHERE src=?", (str(book),)).fetchone())
+
+    def test_comparisons_need_both_hashes_and_never_become_transfers(self):
+        book = live.graph.XERJ_LINKS
+        src = links.LAB / "area/notes.md"
+        dst = links.LAB / "other/raw.json"
+        self.data[src], self.data[dst] = b"score", b"{}"
+        header = "\t".join(live.graph.XERJ_COLUMNS) + "\n"
+        row = ("a"*32 + "\tnumeric_match\tarea/notes.md\tother/raw.json\t-\t1\t"
+               + digest(self.data[src]) + "\t" + digest(self.data[dst]) + "\tscore\n")
+        self.data[book] = (header + row + row.replace("numeric_match", "research_transfer")).encode()
+        self.index()
+        self.assertEqual(self.edges("numeric_match"), {(src, dst)})
+        self.assertFalse(self.edges("research_transfer"))
+        self.data[book] = (header + row.replace("numeric_match", "protocol_comparison")).encode()
+        self.index()
+        self.assertFalse(self.edges("numeric_match"))
+        for file in (src, dst):
+            orig = self.data[file]
+            self.data[file] += b" "
+            self.index()
+            self.assertFalse(self.edges("protocol_comparison"))
+            self.data[file] = orig
+            self.index()
+            self.assertEqual(self.edges("protocol_comparison"), {(src, dst)})
+        self.data.pop(dst)
+        self.index()
+        self.assertFalse(self.edges("protocol_comparison"))
+
     def test_sealed_paths_only_with_deltas_and_identical_bytes(self):
         sha = digest(self.data[self.driver])
         self.data[self.home / "unrelated.py"] = self.data[self.driver]
