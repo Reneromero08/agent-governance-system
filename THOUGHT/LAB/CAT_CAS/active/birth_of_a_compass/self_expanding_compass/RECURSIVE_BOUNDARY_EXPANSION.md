@@ -2,9 +2,10 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 37.** The [latest checkpoint](learning_to_compose_proofs/REPORT.md)
-uses a disagreement to revise a learned rule and builds a six-call
-circuit. A separate reward-trained scorer still trails shortest-first.
+**2026-12-14 at Reader 38.** The [latest checkpoint](learning_to_distinguish/REPORT.md)
+detects incompatible replies, constructs a new observation and recovers
+its operation on two changed interfaces. A cached direct checker remains
+slightly ahead at fixed work.
 
 ## What must keep growing
 
@@ -1594,6 +1595,30 @@ frozen weights, limiting anonymous names to the practice vocabulary
 repaired all 32 fresh graph starts. This intervention was supplied.
 On 35 of the original 96 neural panels, identical observations required
 opposite answers. Can the learner request the missing distinction?
+
+## Reader 38 · discover the missing distinction and recover its operation
+
+[Learning to distinguish](learning_to_distinguish/REPORT.md). Reader
+37's purchased transcript contained 21 equality patterns with conflicting
+labels. The new observer learned to hold one symbol out and retain a
+set of reachable sums on the others. It cleared the earlier 35 pairs,
+all 6,930 fresh rows and 72 pairs where every one-step result looked
+identical. It abstained when the operation was denied. All 38 previous
+programs survived the reversible write. Lean verified the recurrence
+for balanced rows under the stated algebraic assumptions.
+
+Changing the port broke the observation. On each of two orientations
+a second symbolic search found how to cancel an unknown shift in two
+calls. On the same 6,530 new rows, 987 and 1,023 errors fell to zero.
+Lean verified both expressions. These adapters are saved outside the
+weights. The detection rule, languages, opportunity to compose and
+verification harness were supplied.
+
+With paid measurements and shared answers, all 672 positive checks on
+a separate transfer needed zero new additions. The cached direct
+checker scored 11,710 against 11,701 for the learned route. Can the
+Compass identify when to buy a new observation and when its existing
+checker is already cheaper?
 
 ## Experiment history
 
