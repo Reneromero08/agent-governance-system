@@ -387,6 +387,7 @@ class Graph:
                                           or (src.is_relative_to(LAB) and SHA256.search(text))):
                 self.records(src, text)
         self.link_pins()
+        connections.link_functions(self.db)
         self.schedules()
         self.audio_freeze()
 
@@ -538,6 +539,8 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
             seen.add(path)
             label = f"{kind}/{basis}"
+            if kind == "reuse" and basis == "ast":
+                label += f" {detail}"
             if line:
                 label += f" L{line}"
             elif kind in ("cites_theorem", "hash_ref", "replay_pin"):

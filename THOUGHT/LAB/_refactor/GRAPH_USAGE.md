@@ -60,6 +60,39 @@ class line and imported base. A library base such as `torch.nn.Module`
 cannot establish a dependency on a repository class named `Module`.
 This check does not execute imports or resolve arbitrary runtime bindings.
 
+## Experiment navigation
+
+Start with a Lab folder or a unique folder name. Drill down by path, file
+or numbered band. These read-only queries follow the current graph snapshot.
+
+```sh
+ags-graph map
+ags-graph map _refactor --limit 9
+ags-graph map FORMULA/active/v2_3/q07_multiscale
+ags-graph map one_digit
+ags-graph map one_digit --band 222
+ags-graph map one_digit --band shared
+ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse
+```
+
+Each folder map counts files once. A band number groups filenames in the
+same folder as a BAND, REPLAY or TRANSFER document. Shared files include
+unnumbered names and names with conflicting bands. A group alone establishes
+no dependency. The detail view reads the question, status and reproduction
+command from the named guide. A registration may cite an earlier check.
+Commands are displayed only. Check the replay guide before running them.
+
+For band 222 the replay guide links two Lean proofs without a band number.
+The later 224 registration cites the 222 report. These links show up
+independently of the filename groups. A citation conveys no verdict.
+The map checks guide hashes and skips stale linked endpoints.
+
+Use `--json` only for inventory work. It returns all groups in scope and
+their indexed files, roles, tracking flags and SHA-256 values. A band or
+single file view also includes link direction, line, kind and evidence basis.
+The default text view shows three groups and samples at most three links
+per role. Untracked paths appear as drafts.
+
 ## Research map and memory
 
 Start with one question, topic or Lab path. The default is three pointers.

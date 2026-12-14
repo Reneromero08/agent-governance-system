@@ -428,6 +428,17 @@ def research_hits(args, db, overlay):
 
 def query(args, db, stack):
     mode, term = args.command, args.term
+    if mode == "map":
+        if __package__:
+            from . import experiment_map
+        else:
+            import experiment_map
+        report = experiment_map.build(db, term, valid, args.band, args.json, args.limit)
+        if args.json:
+            yield json.dumps(report, ensure_ascii=False)
+        else:
+            yield from experiment_map.display(report)
+        return
     if mode == "status":
         yield from status(db)
         return
@@ -489,9 +500,11 @@ def query(args, db, stack):
 def main():
     parser = argparse.ArgumentParser(prog="ags-graph", description=__doc__)
     parser.add_argument("command", nargs="?", default="status",
-                        choices=("status", "overview", "find", "docs", "calls", "trace", "discover", "vault", "research"))
+                        choices=("status", "overview", "map", "find", "docs", "calls", "trace", "discover", "vault", "research"))
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
+    parser.add_argument("--band", help="Focus a map on a numbered band or shared files")
+    parser.add_argument("--json", action="store_true", help="Include the full map inventory as JSON")
     parser.add_argument("--depth", type=int, choices=range(1, 6), default=1)
     parser.add_argument("--out", action="store_true")
     parser.add_argument("--include-ambiguous", action="store_true", help="Show uncertain trace and call matches")
@@ -503,6 +516,8 @@ def main():
     selection.add_argument("--no-vault", action="store_true", help="Limit discovery to AGS")
     parser.add_argument("--include-reviewed", action="store_true", help="Also show completed discovery pairs")
     args = parser.parse_args()
+    if (args.band is not None or args.json) and args.command != "map":
+        parser.error("--band and --json apply to map only")
     try:
         live.boundary()
         with ExitStack() as stack:
@@ -514,7 +529,7 @@ def main():
         if not lines:
             print("No current match. Check ags-graph status before inferring absence.")
         for line in lines:
-            print(line[:550] if len(line) <= 550 else line[:547]+"...")
+            print(line if args.json or len(line) <= 550 else line[:547]+"...")
     except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as exc:
         if isinstance(exc, subprocess.SubprocessError):
             parser.error("Local worker unavailable. Check the graph service and namespace access.")

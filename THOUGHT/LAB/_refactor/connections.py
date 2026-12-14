@@ -22,6 +22,21 @@ CREATE TABLE signals(path TEXT, name TEXT, line INTEGER,
 CREATE INDEX signal_names ON signals(name);
 """
 SOURCE = {".py", ".lean", ".c", ".cpp", ".h", ".rs", ".cu"}
+# These reports and drivers live beside the graph tools for historical reasons.
+# Opt in by exact path so maintenance, tests and generated records stay out.
+STUDIES = {
+    "CLOCK_SPECTRUM": ("clock_spectrum.py",),
+    "COMPASS_COMPRESSION": ("compass_compression.py",),
+    "DECISION_MEMORY": ("decision_memory.py", "DecisionMemory.lean", "memory_basis.py"),
+    "DECISION_PROBE": ("decision_probe.py",),
+    "FRONTIER_CONNECTIONS": ("draw_ten.py", "panel_overlap.py"),
+    "HANDOFF": ("handoff_study.py",),
+    "OBSERVABILITY": ("observability_study.py",),
+    "PACKING_TRANSFER": ("packing_transfer.py",),
+    "SPARSE_TRANSFER": ("sparse_transfer.py",),
+}
+STUDY_FILES = {LAB / "_refactor" / name for title, drivers in STUDIES.items()
+               for name in (title + ".md", *drivers)}
 # Method names and operations, including different spellings in different lanes.
 TERMS = {
     "walsh": r"walsh|hadamard_(?:transform|matrix)|scipy\.linalg_import_hadamard|fwht", "xor": r"xor|bitwise_xor",
@@ -88,6 +103,8 @@ def experiment(path):
 
 
 def eligible(path):
+    if path in STUDY_FILES:
+        return True
     if path.suffix not in SOURCE | {".md"} or path.name in {"AGENTS.md", "CHANGELOG.md"}:
         return False
     return not any(part.startswith(".") or part in {
@@ -95,24 +112,61 @@ def eligible(path):
     } for part in path.parts)
 
 
+def python_signals(tree, hits):
+    """Collect structural evidence separately from words in console output."""
+    output = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = node.func
+            if ((isinstance(name, ast.Name) and name.id == "print") or
+                    (isinstance(name, ast.Attribute) and name.attr in
+                     {"debug", "info", "warning", "error", "critical", "exception"})):
+                output.update(range(node.lineno, node.end_lineno + 1))
+            if (isinstance(name, ast.Attribute) and name.attr == "roll" and
+                    isinstance(name.value, ast.Name) and name.value.id in {"np", "numpy", "torch"}):
+                hits.setdefault("shift", node.lineno)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitXor):
+            hits["xor"] = min(node.lineno, hits.get("xor", node.lineno))
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.end_lineno - node.lineno >= 14:
+            # Keep signatures, names, docstrings and constants. Comments and spacing can vary.
+            fingerprint = hashlib.sha256(ast.dump(node).encode()).hexdigest()
+            hits.setdefault(f"function:{fingerprint}:{node.name}", node.lineno)
+    return output
+
+
+def link_functions(db):
+    """Materialize symmetric matches without treating them as runtime dependencies."""
+    # Keep CLI boilerplate and whole-file copies in explicit discovery. A single
+    # shared validation template can otherwise form hundreds of trace edges.
+    db.execute("DELETE FROM edges WHERE kind='reuse' AND basis='ast'")
+    rows = db.execute("""SELECT a.path,b.path,a.name,a.line FROM signals a
+                      JOIN signals b ON a.name=b.name AND a.path<>b.path
+                      JOIN files x ON x.path=a.path JOIN files y ON y.path=b.path
+                      WHERE a.name GLOB 'function:*:*' AND a.name NOT GLOB 'function:*:main'
+                      AND x.sha<>y.sha""")
+    projects = {}
+
+    def group(path):
+        if path not in projects:
+            projects[path] = experiment(Path(path))
+        return projects[path]
+
+    db.executemany("INSERT OR IGNORE INTO edges VALUES(?,?,'reuse','ast',?,?)",
+                   ((a, b, line, key.rsplit(":", 1)[1]) for a, b, key, line in rows
+                    if group(a) != group(b)))
+
+
 def index(db, path, text, tree=None):
     if not eligible(path):
         return
     hits = {}
+    output = python_signals(tree, hits) if tree is not None else set()
     for n, raw in enumerate(text.splitlines(), 1):
-        if raw.startswith(("FRAME:", "CARRIER:", "CORE_TARGET:", "REPRO:", "MOONSHOT_BRANCH:")):
+        if n in output or raw.startswith(("FRAME:", "CARRIER:", "CORE_TARGET:", "REPRO:", "MOONSHOT_BRANCH:")):
             continue
         line = raw.lower().replace(" ", "_").replace("-", "_")
         for match in PATTERN.finditer(line):
-            hits.setdefault(match.lastgroup, n)
-    if tree is not None:
-        for node in ast.walk(tree):
-            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitXor):
-                hits["xor"] = min(node.lineno, hits.get("xor", node.lineno))
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.end_lineno - node.lineno >= 14:
-                # Ignore formatting and comments. Keep names, signatures and constants.
-                fingerprint = hashlib.sha256(ast.dump(node).encode()).hexdigest()
-                hits.setdefault("function:" + fingerprint, node.lineno)
+            hits[match.lastgroup] = min(n, hits.get(match.lastgroup, n))
     db.executemany("INSERT INTO signals VALUES(?,?,?)",
                    ((str(path), name, n) for name, n in hits.items()))
 
@@ -337,7 +391,11 @@ def discover(db, seed, current, against=None, kind=None, limit=3, *,
 
 def display(result):
     def point(item):
-        lines = ", ".join(f"{name.split(':')[0]}@{line}" for name, line in item["lines"].items())
+        def label(key):
+            if key.startswith("function:") and key.count(":") == 2:
+                return key.rsplit(":", 1)[1]
+            return key.split(":")[0]
+        lines = ", ".join(f"{label(name)}@{line}" for name, line in item["lines"].items())
         flag = " (vault)" if item["path"].startswith("vault/") else ("" if item["tracked"] else " draft")
         prefix = point(item["via"]) + " -> " if "via" in item else ""
         return f"{prefix}{item['path']}{flag} ({lines})"

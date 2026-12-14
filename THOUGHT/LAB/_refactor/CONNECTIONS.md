@@ -112,6 +112,26 @@ Keep speculative links out of dependency traversals. The query rechecks
 reported files by hash. A snapshot can miss new consumers. Run `check` and
 inspect the paths before any consolidation. A match never authorizes removal.
 
+## Tracing implementations
+
+Run `ags-graph map _refactor --limit 9` for the research reports and their
+drivers. Discovery includes the explicit study list in [connections.py](connections.py).
+Maintenance programs, generated data and test fixtures in this folder stay out.
+
+Use `ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse`
+to see the three Q17 copies of `gen_transforms`. The same query on
+`EIGEN_HOLO/holo/weights/pipeline/03_adapter/complex_gpt2_compress.py`
+connects the compressor's `retrieve` method to the FORMULA v4 complex phase test.
+These symmetric links compare names, signatures, constants and function bodies
+across experiments. The two programs may still use different globals, weights
+or inputs. Keep the historical measurement code intact.
+
+An explicit discovery query can still find identical files and shared
+`main` entry points. Routine graph traces omit these common templates.
+Transfer suggestions remain hypotheses. The Python signal scanner skips
+words printed in console summaries and recognizes array rolls as shifts.
+Use `ags-graph research TOPIC --kind memory` for reviewed evidence.
+
 ## Two worked connections
 
 **MERA × FORMULA × Compass.** Can we identify the ambiguity pairs using only

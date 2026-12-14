@@ -6,6 +6,8 @@ Pick one query below. Start with three hits and check the source before editing.
 
 | Task | First query |
 |---|---|
+| Navigate experiments, results and replays | `ags-graph map one_digit --band 222` or `ags-graph map _refactor` |
+| Trace shared implementations | `ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse` |
 | Find a project, question or moved file | `ags-graph find EIGEN_ALIGNMENT/lib/handshake.py` |
 | Check results and limitations | `ags-graph research Q34` |
 | Look for a cross-project connection | `ags-graph discover CAT_CAS/active/birth_of_a_compass --against EIGEN_HOLO` |

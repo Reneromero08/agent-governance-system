@@ -144,6 +144,45 @@ class DiscoveryTests(unittest.TestCase):
             self.add(c.COMPASS / f"experiment_{i}/verify.py", f"# {i}\n" + body)
         self.assertEqual(len(self.find(kind="reuse")), 1)
 
+    def test_output_text_cannot_complete_a_transfer(self):
+        self.add(self.seed, 'x = np.roll(a ^ b, 1)\nprint(\n    "Joint C1&C2 pass"\n)\n')
+        self.add(self.target, "import fwht")
+        self.assertFalse(self.find(kind="transfer"))
+        terms = dict(self.db.execute("SELECT name,line FROM signals WHERE path=?", (str(self.seed),)))
+        self.assertEqual(terms, {"xor": 1, "shift": 1})
+
+    def test_studies_are_visible_but_graph_maintenance_is_excluded(self):
+        self.add(self.seed, "def joint(a, shift): return a ^ shift")
+        folder = c.LAB / "_refactor"
+        self.add(folder / "decision_memory.py", "import fwht")
+        self.add(folder / "connections.py", "import fwht")
+        self.add(folder / "test_connections.py", "import fwht")
+        lead, = self.find(against=folder)
+        self.assertEqual(lead["target"]["path"], str(folder / "decision_memory.py"))
+        self.assertTrue(c.eligible(folder / "HANDOFF.md"))
+        self.assertFalse(c.eligible(c.LAB / "archive/_refactor/HANDOFF.md"))
+        self.assertTrue(all((graph.ROOT / path).is_file() for path in c.STUDY_FILES))
+
+    def test_reuse_preserves_all_matches_and_expires_both_directions(self):
+        body = "def geometry():\n" + "".join(f"    x = {i}\n" for i in range(20))
+        self.add(self.seed, body)
+        for i in range(3):
+            self.add(self.target.with_name(f"version{i}.py"), f"# {i}\n" + body)
+        self.add(self.target.with_name("different.py"), body.replace("x = 10", "x = 77"))
+        self.add(self.seed.with_name("sibling.py"), body)
+        c.link_functions(self.db)
+        match, = self.find(kind="reuse")
+        self.assertIn("geometry@1", c.display(match))
+        rows = self.db.execute("SELECT dst,kind,basis,line,detail FROM edges WHERE src=?",
+                               (str(self.seed),)).fetchall()
+        self.assertEqual(len(rows), 3)
+        for row in rows:
+            self.assertEqual(row[1:], ("reuse", "ast", 1, "geometry"))
+        self.db.execute("DELETE FROM signals WHERE path=?", (str(self.seed),))
+        c.link_functions(self.db)
+        self.assertFalse(self.db.execute("SELECT 1 FROM edges WHERE src=? OR dst=?",
+                                        (str(self.seed),) * 2).fetchall())
+
     def test_copy_and_function_sharing_are_distinct_and_bounded(self):
         body = "def f():\n" + "".join(f"    x = {i}\n" for i in range(50))
         self.add(self.seed, body)
@@ -151,6 +190,16 @@ class DiscoveryTests(unittest.TestCase):
         self.add(Path("CAPABILITY/PRIMITIVES/helper.py"), "# other globals\n" + body)
         self.assertEqual([r["kind"] for r in self.find()], ["copy", "reuse"])
         self.assertEqual(len(self.find(limit=1)), 1)
+        self.assertFalse(self.db.execute("SELECT 1 FROM edges").fetchall())
+
+    def test_duplicated_files_and_main_stay_in_discovery_only(self):
+        body = "def main():\n" + "".join(f"    x = {i}\n" for i in range(50))
+        self.add(self.seed, body)
+        self.add(self.target, "# wrapper\n" + body)
+        self.add(self.seed.with_name("same.py"), body.replace("main", "solve"))
+        self.add(self.target.with_name("same.py"), body.replace("main", "solve"))
+        c.link_functions(self.db)
+        self.assertEqual(len(self.find(kind="reuse")), 1)
         self.assertFalse(self.db.execute("SELECT 1 FROM edges").fetchall())
 
     def test_related_is_a_hypothesis_without_a_known_rule(self):

@@ -1,0 +1,93 @@
+"""Map a changing research directory without loading any of its code."""
+from pathlib import Path
+import hashlib
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+from _refactor import experiment_map as nav
+
+
+class ExperimentMapTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript(nav.graph.SCHEMA)
+        self.folder = nav.graph.LAB / "CAT_CAS/active/example"
+        self.data = {}
+        self.add("BAND222.md", "# A measurement\nCORE_TARGET: Q34 signals\nREPRO: check.py\n")
+        self.add("REPLAY222.md", "# Reproduce\n")
+        self.add("TRANSFER224.md", "# A plan\n", tracked=False)
+        for name in ("check222.py", "t222_results.json", "t222_promises224.json",
+                     "t1222_notes.json", "Proof.lean", "other/child222.py"):
+            self.add(name)
+        for src, dst, kind, basis in [
+            ("BAND222.md", "t222_results.json", "links", "explicit"),
+            ("BAND222.md", "check222.py", "reproduces", "inferred"),
+            ("REPLAY222.md", "Proof.lean", "links", "explicit"),
+            ("TRANSFER224.md", "BAND222.md", "links", "explicit"),
+            ("BAND222.md", "t1222_notes.json", "calls", "ambiguous"),
+        ]:
+            self.db.execute("INSERT INTO edges VALUES(?,?,?,?,3,'')",
+                            (str(self.folder / src), str(self.folder / dst), kind, basis))
+        for mock in (patch.object(nav.graph, "regular", return_value=True),
+                     patch.object(Path, "read_bytes", lambda p: self.data[p.relative_to(nav.graph.ROOT)])):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def add(self, name, text="", tracked=True):
+        path = self.folder / name
+        self.data[path] = text.encode()
+        self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
+                        (str(path), hashlib.sha256(text.encode()).hexdigest(), len(text), tracked))
+
+    def report(self, **kwargs):
+        return nav.build(self.db, "example", lambda _, name: Path(name) in self.data, **kwargs)
+
+    def test_inventory_partitions_even_drafts_and_ambiguous_names(self):
+        report = self.report(detail=True)
+        members = report["inventory"]
+        self.assertEqual(len(members), len(self.data))
+        groups = {m["path"]: m["group"] for m in members}
+        self.assertEqual(len(groups), len(self.data))
+        self.assertEqual(groups["t1222_notes.json"], "shared")
+        self.assertEqual(groups["t222_promises224.json"], "shared")
+        self.assertEqual(groups["other/child222.py"], "other/")
+        first, = self.report(limit=1)["entries"]
+        self.assertEqual((first["group"], first["drafts"]), ("224", 1))
+        self.assertNotIn("inventory", self.report())
+
+    def test_report_replay_proof_and_later_work(self):
+        report = self.report(band="222")
+        entry, = report["entries"]
+        self.assertEqual(entry["files"], 4)
+        self.assertEqual(len(entry["links"]), 4)
+        lines = "\n".join(nav.display(report))
+        for label in ("Q34 signals", "check.py", "t222_results.json", "Proof.lean",
+                      "TRANSFER224.md", "check222.py"):
+            self.assertIn(label, lines)
+        self.assertNotIn("t1222_notes", lines)
+        self.data.pop(self.folder / "Proof.lean")
+        self.assertNotIn("Proof.lean", "\n".join(nav.display(self.report(band="222"))))
+        self.data[self.folder / "BAND222.md"] = b"changed"
+        with self.assertRaisesRegex(ValueError, "Changed since indexing"):
+            self.report(band="222")
+
+    def test_scope_and_ambiguity(self):
+        for bad in ("/outside", "../outside", "unknown"):
+            with self.assertRaises(ValueError):
+                nav.resolve(self.db, bad)
+        with self.assertRaises(ValueError):
+            self.report(band="22")
+        self.add("nested/example/record.json")
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            nav.resolve(self.db, "example")
+        self.assertEqual(nav.resolve(self.db, "CAT_CAS/active/example"), self.folder)
+
+    def test_ordinary_folders_keep_their_guides_first(self):
+        self.add("other/README.md", "# A study")
+        self.add("other/_archive/old.py")
+        self.add("other/_archive/previous.py")
+        report = nav.build(self.db, "other", lambda *_: True, limit=1)
+        self.assertEqual(report["entries"][0]["group"], ".")
+        self.assertIn("A study", "\n".join(nav.display(report)))

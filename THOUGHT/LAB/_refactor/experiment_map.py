@@ -1,0 +1,232 @@
+"""On-demand Lab navigation. Keep filename groups separate from linked evidence."""
+from collections import Counter, defaultdict
+import hashlib
+from pathlib import Path
+import re
+
+if __package__:
+    from . import repo_graph as graph
+else:
+    import repo_graph as graph
+
+
+BAND = re.compile(r"(BAND|REPLAY|TRANSFER)(\d+)\.md$")
+ENTRY = ("README.md", "PROTOCOL.md", "HYPOTHESIS.md", "VERDICT.md", "RESULTS.md",
+         "REPLAY.md", "HANDOFF.md", "INDEX.md", "LAB_INDEX.md", "LAB_MAP.md", "PROJECT_CARD.json")
+FIELDS = {"CORE_TARGET": "question", "REPRO": "replay", "BRANCH_STATUS": "status"}
+
+
+def resolve(db, term):
+    """A short folder name is OK only if unique across the Lab."""
+    p = Path(term or ".")
+    if p.is_absolute() or ".." in p.parts:
+        raise ValueError("Expected a Lab path or unique Lab folder name")
+    base = p if p.is_relative_to(graph.LAB) else graph.LAB / p
+    if db.execute("SELECT 1 FROM files WHERE path=? OR instr(path,?)=1 LIMIT 1",
+                  (str(base), str(base) + "/")).fetchone():
+        return base
+    if len(p.parts) == 1:
+        matches = set()
+        for name, in db.execute("SELECT path FROM files WHERE instr(path,?)=1 AND instr(path,?)>0",
+                                (str(graph.LAB) + "/", "/" + str(p) + "/")):
+            matches.update(parent for parent in Path(name).parents if parent.name == p.name
+                           and parent.is_relative_to(graph.LAB))
+        if len(matches) == 1:
+            return matches.pop()
+        if matches:
+            choices = ", ".join(str(m.relative_to(graph.LAB)) for m in sorted(matches)[:3])
+            raise ValueError(f"Ambiguous Lab folder. Use a full path such as {choices}")
+    raise ValueError(f"No indexed Lab path for {term}")
+
+
+def role(path):
+    suffix = path.suffix.lower()
+    if suffix == ".lean":
+        return "proof"
+    if suffix in graph.connections.SOURCE or suffix in {".sh", ".js", ".ts"}:
+        return "code"
+    if suffix in {".json", ".jsonl", ".csv", ".tsv", ".npz", ".yaml", ".yml"}:
+        return "data"
+    return "docs" if suffix == ".md" else "other"
+
+
+def partition(root, files):
+    """Group a folder one level at a time. Require local band documents first."""
+    groups = defaultdict(list)
+    local = [p for p in files if p.parent == root]
+    studies = {}
+    if root == graph.LAB / "_refactor":
+        for title, drivers in graph.connections.STUDIES.items():
+            for name in (title + ".md", *drivers):
+                studies[name] = title
+    bands = {m[2] for p in local if (m := BAND.fullmatch(p.name))}
+    if bands:
+        # The first run sometimes predates the BAND convention.
+        bands.update(m[1] for p in local if (m := re.fullmatch(r"t(\d+)_catalogue.json", p.name)))
+    for p in files:
+        relative = p.relative_to(root)
+        if len(relative.parts) > 1:
+            key = relative.parts[0] + "/"
+        elif p.name in studies:
+            key = studies[p.name]
+        elif bands:
+            numbers = bands.intersection(re.findall(r"\d+", p.stem))
+            key = numbers.pop() if len(numbers) == 1 else "shared"
+        else:
+            key = "."
+        groups[key].append(p)
+    return groups
+
+
+def anchors(root, key, group):
+    if key.isdecimal():
+        names = (f"BAND{key}.md", f"TRANSFER{key}.md", f"REPLAY{key}.md")
+    else:
+        names = ENTRY
+    folder = root / key if key.endswith("/") else root
+    if folder == graph.LAB / "_refactor" and key in graph.connections.STUDIES:
+        names = (key + ".md",)
+    elif folder == graph.LAB / "_refactor":
+        names = ("CONNECTIONS.md", "GRAPH.md", "REPLAY_GUIDE.md")
+    members = set(group)
+    return [folder / name for name in names if folder / name in members]
+
+
+def header(path, expected):
+    if not graph.regular(path):
+        raise ValueError(f"Missing or linked entry point {path}")
+    data = (graph.ROOT / path).read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(f"Changed since indexing: {path}. Retry after the next poll.")
+    result = {}
+    for raw in data[:8192].decode(errors="replace").splitlines()[:60]:
+        if raw.startswith("# "):
+            result.setdefault("title", raw[2:].strip()[:180])
+        name, _, value = raw.partition(":")
+        if name in FIELDS and value.strip():
+            result.setdefault(FIELDS[name], value.strip()[:240])
+    return result
+
+
+def references(db, documents, valid):
+    """Keep evidence tied to a specific document and check both endpoints."""
+    seen = set()
+    for path in documents:
+        for reverse in (False, True):
+            src, dst = ("dst", "src") if reverse else ("src", "dst")
+            sql = f"""SELECT {dst},kind,basis,line FROM edges WHERE {src}=?
+                      AND ((kind='links' AND basis='explicit') OR
+                           (kind='reproduces' AND basis='inferred') OR basis='sha256')
+                      ORDER BY line,{dst}"""
+            for name, kind, basis, line in db.execute(sql, (str(path),)):
+                target = Path(name)
+                if not target.is_relative_to(graph.LAB) or target in documents:
+                    continue
+                if reverse and target.suffix != ".md":
+                    continue
+                key = (path, target, kind, reverse)
+                if key in seen:
+                    continue
+                seen.add(key)
+                if not valid(db, name):
+                    continue
+                source, dest = (target, path) if reverse else (path, target)
+                yield dict(source=str(source.relative_to(graph.LAB)), line=line, kind=kind,
+                           basis=basis, target=str(dest.relative_to(graph.LAB)))
+
+
+def build(db, term, valid, band=None, detail=False, limit=3):
+    path = resolve(db, term)
+    single = db.execute("SELECT 1 FROM files WHERE path=?", (str(path),)).fetchone()
+    root = path.parent if single else path
+    prefix = str(root) + "/"
+    files = {Path(p): (sha, bool(tracked)) for p, sha, tracked in db.execute(
+        "SELECT path,sha,tracked FROM files WHERE path>=? AND path<? ORDER BY path",
+        (prefix, str(root) + "0")) if not single or p == str(path)}
+    groups = partition(root, files)
+    if band is not None:
+        if single or (band != "shared" and not band.isdecimal()) or band not in groups:
+            raise ValueError("Choose a numbered band or shared from the folder map")
+        groups = {band: groups[band]}
+    def priority(key):
+        if key.isdecimal():
+            return 0, -int(key), key
+        if key in graph.connections.STUDIES:
+            return 0, 0, key
+        if key == "." and root != graph.LAB:
+            return 1, 0, key
+        if key.casefold() in ("archive/", "_archive/", "fixtures/"):
+            return 3, 0, key
+        return 2, -len(groups[key]), key
+
+    keys = sorted(groups, key=priority)
+    report = dict(scope=str(root.relative_to(graph.LAB)), groups=len(keys),
+                  files=sum(map(len, groups.values())), entries=[])
+    report["bands"] = [key for key in keys if key.isdecimal()]
+    report["has_shared"] = "shared" in groups
+    if detail:
+        report["inventory"] = []
+    for key in keys if detail else keys[:limit]:
+        members = groups[key]
+        docs = [path] if single else anchors(root, key, members)
+        entry = dict(group=key, files=len(members), drafts=sum(not files[p][1] for p in members),
+                     roles=dict(Counter(role(p) for p in members)), guides={})
+        if key in graph.connections.STUDIES:
+            entry["drivers"] = [p.name for p in members if p.suffix != ".md" and valid(db, str(p))]
+        for doc in docs:
+            if doc.suffix == ".md":
+                info = header(doc, files[doc][0])
+            else:
+                if not valid(db, str(doc)):
+                    raise ValueError(f"Changed since indexing: {doc}")
+                info = {}
+            entry["guides"][str(doc.relative_to(root))] = dict(info, draft=not files[doc][1])
+        if single or band or (key == "." and root != graph.LAB):
+            entry["links"] = list(references(db, docs, valid))
+        if detail:
+            report["inventory"].extend(dict(path=str(p.relative_to(root)), group=key, role=role(p),
+                                             sha256=files[p][0], tracked=files[p][1]) for p in members)
+        report["entries"].append(entry)
+    return report
+
+
+def display(report):
+    scope = report["scope"]
+    heading = "THOUGHT/LAB" if scope == "." else scope
+    yield f"{heading} | {report['files']} files | showing {len(report['entries'])} of {report['groups']} groups"
+    if len(report["bands"]) > 1:
+        yield "Choose --band | " + " ".join(report["bands"]) + (" shared" if report["has_shared"] else "")
+    for entry in report["entries"]:
+        key = entry["group"]
+        names = [name + (" (draft)" if d["draft"] else "") for name, d in entry["guides"].items()]
+        names.extend(entry.get("drivers", []))
+        counts = ", ".join(f"{v} {k}" for k, v in entry["roles"].items())
+        label = "band " + key if key.isdecimal() else key
+        drafts = f", {entry['drafts']} drafts" if entry["drafts"] else ""
+        guides_text = " | " + " · ".join(names) if names else ""
+        yield f"{label} | {counts}{drafts}{guides_text}"
+        first = next(iter(entry["guides"].values()), {})
+        if "links" not in entry:
+            if first.get("title"):
+                yield "  " + first["title"]
+            continue
+        for field in ("title", "question", "status", "replay"):
+            for name, guide in entry["guides"].items():
+                if field in guide:
+                    yield f"  {field} ({name}) | {guide[field]}"
+                    break
+        guides = {str(Path(scope) / p) for p in entry["guides"]}
+        related = defaultdict(list)
+        for row in entry["links"]:
+            incoming = row["target"] in guides
+            other = Path(row["source"] if incoming else row["target"])
+            kind = "cited by" if incoming else role(other)
+            short = str(other.relative_to(scope)) if other.is_relative_to(scope) else str(other)
+            if short not in related[kind]:
+                related[kind].append(short)
+        for kind, paths in related.items():
+            if kind == "cited by":
+                paths.sort(key=lambda n: not Path(n).name.startswith("TRANSFER"))
+            if kind == "data":
+                paths.sort(key=lambda n: not n.endswith("_results.json"))
+            yield f"  {kind} ({len(paths)}) | " + " · ".join(paths[:3])
