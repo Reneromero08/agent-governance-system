@@ -1,0 +1,19 @@
+{
+  "benchmark": "aperture_locked_column_zero_replay_audit",
+  "script_sha256": "020254e679974b4de380739c23d5819ad439ef7f3f3478754808ec4971859302",
+  "widen_aperture_pin_intact": "6aee1c5a97d1935b90f3853beda389f966d1657eb80c67ddaa82718e75ef7e7a",
+  "locked_columns_lean_sha256": "3fc1696f50688735a54be88cb5f909b79668d917ee09bd6a23219c0a6d6ed68b",
+  "lean_kernel_verified": true,
+  "d_old": 16,
+  "d_new": 24,
+  "n_free_new_column_params": 1552,
+  "legacy_replay_examples_used": 0,
+  "n_new_digits_written": 600,
+  "exact_decoded_digits": "600/600",
+  "write_steps": 3,
+  "write_s": 0.328,
+  "new_max_residual": 1.7763568394002505e-15,
+  "unseen_2304_legacy_max_drift": 0.0,
+  "actual_schedule_prompts_max_drift": null,
+  "elapsed_s": 1.5
+}

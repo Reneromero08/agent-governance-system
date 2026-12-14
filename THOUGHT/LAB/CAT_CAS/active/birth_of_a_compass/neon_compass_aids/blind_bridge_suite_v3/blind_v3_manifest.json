@@ -1,0 +1,85 @@
+{
+  "suite": "blind_bridge_suite_v3_sequential_adaptive_separation",
+  "suite_v3_sha256": "53fb46f7851269eb9d8447617f09cfb4777b53448a3017bd2476c2c4489d4ae4",
+  "verifier_v3_sha256": "7ab78ccd1a5175c810f96582f60362a946c87775b50383af9c15e8f2e8b20e08",
+  "public_spec_sha256": "f68fb19a62c8ad027b55304ee47b8f9e48c450487dfe994b3f4a03917445a13c",
+  "n_tasks": 36,
+  "n_solvable": 30,
+  "n_impossible": 6,
+  "family_g_nonadaptive_13bit_unique_pairs_of_2016": 870,
+  "theoretical_nonadaptive_upper_bounds": {
+    "family_h_4hop_pointer_3_fixed_hops": "Pr(hit v1 and v2 and v3 blindly) <= 1/2730 per fixed path (max <= 1/15 per hop)",
+    "family_i_3hop_tree_fixed_slots": "Pr(hit s1 and s2 blindly) = 1/64 = 1.56%"
+  },
+  "baselines": {
+    "nonadaptive_best_decoder": {
+      "policy": "nonadaptive_best_decoder",
+      "solvable_exact": "3/30",
+      "solvable_pct": 10.0,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 231,
+      "total_budget_cap": 264,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "binary_group_testing_n64_d2": {
+          "solv_ok": 3,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 159
+        },
+        "sequential_pointer_chain_4hop": {
+          "solv_ok": 0,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 36
+        },
+        "adaptive_commutator_tree_3hop": {
+          "solv_ok": 0,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 36
+        }
+      }
+    },
+    "exact_adaptive_planner": {
+      "policy": "exact_adaptive_planner",
+      "solvable_exact": "30/30",
+      "solvable_pct": 100.0,
+      "impossible_abstained": "6/6",
+      "false_certificates": 0,
+      "total_spent": 217,
+      "total_budget_cap": 264,
+      "tape_restored": "36/36",
+      "tape_mutated": "36/36",
+      "by_family": {
+        "binary_group_testing_n64_d2": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 132
+        },
+        "sequential_pointer_chain_4hop": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 43
+        },
+        "adaptive_commutator_tree_3hop": {
+          "solv_ok": 10,
+          "solv_total": 10,
+          "imp_ok": 2,
+          "imp_total": 2,
+          "spent": 42
+        }
+      }
+    }
+  },
+  "elapsed_s": 0.026
+}

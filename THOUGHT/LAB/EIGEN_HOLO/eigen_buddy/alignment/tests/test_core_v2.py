@@ -1,0 +1,92 @@
+"""Regression and invariant tests for opt-in EIGEN_BUDDY core v2 modules."""
+from __future__ import annotations
+
+import hashlib
+import sys
+from pathlib import Path
+
+import torch
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+
+from EIGEN_HOLO.eigen_buddy.core.attention_v2 import MultiHeadComplexAttentionV2
+from EIGEN_HOLO.eigen_buddy.core.catalytic_core_v2 import (
+    CatalyticCoreV2,
+    CatalyticFeistelV2,
+    SiCoupledCurvatureV2,
+)
+
+PINNED_ATTN_SHA256 = "a606fbba789394ed8de24ca9a40cdbb58ae8b0575b2e2a07eb04ca1dfbd98c5f"
+
+
+def test_pinned_attention_untouched():
+    attn_path = Path(__file__).resolve().parents[2] / "core" / "attention.py"
+    assert hashlib.sha256(attn_path.read_bytes()).hexdigest() == PINNED_ATTN_SHA256
+
+
+def test_attention_v2_vr_geo_init_fixed():
+    torch.manual_seed(0)
+    attn = MultiHeadComplexAttentionV2(d=64, heads=8, geo_init=True)
+    # All six Q/K/V projections must have matched geometric scale (~0.015..0.025), never uniform ~0.15
+    stds = {
+        name: float(getattr(attn, name).weight.std().item())
+        for name in ("qr", "qi", "kr", "ki", "vr", "vi")
+    }
+    for name, s in stds.items():
+        assert 0.008 < s < 0.04, f"{name} std out of geometric init range: {s}"
+    assert abs(stds["vr"] - stds["vi"]) < 0.01
+
+
+def test_attention_v2_forward_and_single_pass_metrics():
+    torch.manual_seed(1)
+    attn = MultiHeadComplexAttentionV2(d=32, heads=4, geo_init=True)
+    z = torch.complex(torch.randn(2, 5, 32), torch.randn(2, 5, 32))
+    out, si = attn(z)
+    assert out.shape == z.shape and si.shape == (2, 4, 5, 5)
+    metrics = attn.head_metrics_from_si(si)
+    assert len(metrics["si_abs_mean"]) == 4 and len(metrics["si_signed_mean"]) == 4
+
+
+def test_catalytic_feistel_v2_breaks_parity2_and_is_invertible():
+    torch.manual_seed(2)
+    f1 = CatalyticFeistelV2(d=32, heads=4, rounds=1)
+    f3 = CatalyticFeistelV2(d=32, heads=4, rounds=3)
+    f3.load_state_dict(f1.state_dict())
+    z = torch.complex(torch.randn(2, 4, 32), torch.randn(2, 4, 32))
+    out1, _ = f1(z)
+    out3, _ = f3(z)
+    # Unlike legacy CatalyticFeistel (where rounds=1 == rounds=3 identically), v2 evolves genuinely
+    assert float((out1 - out3).abs().max().item()) > 1e-4
+    # Exact algebraic reversibility of feistel_forward / feistel_inverse in float64
+    f64 = CatalyticFeistelV2(d=16, heads=4, rounds=3).double()
+    z64 = torch.complex(torch.randn(2, 4, 16, dtype=torch.float64), torch.randn(2, 4, 16, dtype=torch.float64))
+    y64, _ = f64.feistel_forward(z64)
+    z_rec = f64.feistel_inverse(y64)
+    assert float((z_rec - z64).abs().max().item()) < 1e-13
+
+
+def test_si_coupled_curvature_v2_uses_si_and_has_grad():
+    torch.manual_seed(3)
+    mod = SiCoupledCurvatureV2(d=16)
+    z = torch.complex(torch.randn(2, 4, 16), torch.randn(2, 4, 16))
+    si_a = torch.ones(2, 4, 4, 4) * 0.5
+    si_b = -si_a
+    out_a = mod(z, si_a)
+    out_b = mod(z, si_b)
+    assert float((out_a - out_b).abs().max().item()) > 1e-3
+    loss = out_a.real.pow(2).mean()
+    loss.backward()
+    assert mod.si_gain.grad is not None and abs(float(mod.si_gain.grad.item())) > 1e-6
+
+
+def test_catalytic_core_v2_end_to_end():
+    torch.manual_seed(4)
+    core = CatalyticCoreV2(d=32, heads=4, layers=2, rounds=2)
+    z = torch.complex(torch.randn(3, 5, 32), torch.randn(3, 5, 32))
+    out, sis = core(z)
+    assert out.shape == z.shape and len(sis) == 2
+    loss = out.abs().mean()
+    loss.backward()
+    assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in core.parameters())

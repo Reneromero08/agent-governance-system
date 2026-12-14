@@ -1,0 +1,62 @@
+{
+  "benchmark": "wall3_t4_nonlinear_adaptive_catalysis_killcheck",
+  "script_sha256": "dbf974a990d549b38f5f6aae8c86219fa5bf61da6edb6acb0aa7b557742c5de7",
+  "oblivious_linear_t4_gf2": {
+    "f8_4subsets_tested": 70,
+    "f8_4subsets_sat": 0,
+    "random_m3_f2_4tuples_tested": 2000,
+    "random_m3_f2_4tuples_sat": 0
+  },
+  "adaptive_1bit_linear_in_x_t4_z3": {
+    "unconstrained_nonlinear_phi_smuggle_control": "sat",
+    "unconstrained_s": 0.157,
+    "oblivious_linear_in_x_nonlinear_readout_t4_z3": "unknown",
+    "oblivious_linear_s": 12.01,
+    "linear_in_x_1bit_adaptive_t4_z3": "sat",
+    "linear_in_x_1bit_adaptive_verified_64": "64/64",
+    "linear_in_x_1bit_adaptive_witness": {
+      "phi1": {
+        "c0": [
+          2,
+          6,
+          4
+        ],
+        "c1": [
+          2,
+          6,
+          4
+        ]
+      },
+      "phi2": {
+        "c0": [
+          4,
+          7,
+          5
+        ],
+        "c1": [
+          0,
+          0,
+          6
+        ]
+      },
+      "phi3": {
+        "c0": [
+          4,
+          7,
+          5
+        ],
+        "c1": [
+          4,
+          7,
+          5
+        ]
+      }
+    },
+    "linear_in_x_1bit_adaptive_s": 5.511,
+    "strict_reversible_1cleanbit_adaptive_t4_z3": "unknown",
+    "strict_reversible_s": 12.017,
+    "strict_reversible_verified_64": "0/64",
+    "strict_reversible_witness": null
+  },
+  "elapsed_s": 29.9
+}
