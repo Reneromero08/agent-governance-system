@@ -1,0 +1,67 @@
+{
+  "benchmark": "band235_236_zero_flint_and_fault_audit",
+  "script_sha256": "280c16896c070d525d5fd53537917be3173d2b7b1e4189c80cd0417b68640d97",
+  "elapsed_s": 8.53,
+  "part_a_band235_zero_flint": {
+    "cycle_size": 1601,
+    "odd_cycle_2_colorable": false,
+    "neighbor_overlap_ppm": 8.129619,
+    "strictly_below_10_ppm": true,
+    "exact_match_edge235_relative": true,
+    "sparse_h1_all_24_positions_verified": true,
+    "sparse_d7_exact_coverage": "7/24"
+  },
+  "part_b_band236_label_removed": {
+    "replay_96_with_89_bad_links": {
+      "n_packets": 96,
+      "naive_identity_reversed": 89,
+      "bad_links_identity_ruled_out_1probe": "89/89",
+      "bad_links_corrected_1probe": "86/89",
+      "exact_association_recovered_1probe": "83/96",
+      "direction_recovered_via_association_1probe": "86/96",
+      "direction_recovered_direct_projection_1probe": "88/96",
+      "common_state_contradictions_caught": 1,
+      "replay38_witness": {
+        "packet_index": 38,
+        "orientation_tested": -1,
+        "probe_pair": [
+          1,
+          7
+        ],
+        "survives_probe1_alone": true,
+        "survives_probe2_alone": true,
+        "survives_joint_common_state": false,
+        "x_upper_bound_at_most": -0.00391377,
+        "x_lower_bound_at_least": -0.00337106,
+        "disjoint_gap": 0.00054271
+      }
+    },
+    "balanced_96_fresh_triples": {
+      "n_packets": 96,
+      "naive_identity_reversed": 15,
+      "bad_links_identity_ruled_out_1probe": "15/15",
+      "bad_links_corrected_1probe": "15/15",
+      "exact_association_recovered_1probe": "82/96",
+      "direction_recovered_via_association_1probe": "83/96",
+      "direction_recovered_direct_projection_1probe": "83/96",
+      "common_state_contradictions_caught": 0,
+      "replay38_witness": null
+    }
+  },
+  "part_c_eigen_buddy_paired_fault": {
+    "v2_native": {
+      "clean_triples_correct": "60/60",
+      "clean_passed_mixed_link_gate": "60/60",
+      "swapped_col_naive_reversed": "60/60",
+      "swapped_col_vetoed_by_mixed_gate": "60/60",
+      "swapped_col_false_accepts": "0/60"
+    },
+    "v2_catalytic": {
+      "clean_triples_correct": "59/60",
+      "clean_passed_mixed_link_gate": "60/60",
+      "swapped_col_naive_reversed": "60/60",
+      "swapped_col_vetoed_by_mixed_gate": "60/60",
+      "swapped_col_false_accepts": "0/60"
+    }
+  }
+}

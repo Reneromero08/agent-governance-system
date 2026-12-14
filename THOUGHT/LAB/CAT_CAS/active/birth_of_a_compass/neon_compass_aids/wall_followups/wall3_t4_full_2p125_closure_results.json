@@ -1,0 +1,656 @@
+{
+  "benchmark": "wall3_t4_full_2p125_closure",
+  "script_sha256": "2b3269678afe63f41520b182fbbacece62459a9a5e3cd697d5926b7339f5ee62",
+  "elapsed_s": 377.07,
+  "exact_census": {
+    "total_affine_maps": 4096,
+    "single_map_orbits": 27,
+    "nonzero_single_orbits": 26,
+    "nonzero_d_single_orbits": 19,
+    "canonical_collinear_pair_orbits": 142
+  },
+  "subsuite_a_single_active_nonzero_d": {
+    "jobs": "95/95",
+    "all_unsat": true,
+    "max_s": 21.843
+  },
+  "subsuite_b_all_collinear_pairs": {
+    "jobs": "284/284",
+    "all_unsat": true,
+    "max_s": 5.781
+  },
+  "subsuite_c_all_shiftlock_amix_bmix": {
+    "jobs": "52/52",
+    "all_unsat": true,
+    "max_s": 20.315,
+    "details": [
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 8.115
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 6.22
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.378
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.714
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.432
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 2.026
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 2.29
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 2.165
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.767
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.466
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.657
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 5.091
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 4.876
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 3.588
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.716
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.928
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.446
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.608
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 2.03
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.531
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.24
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 1.207
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.835
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.826
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.679
+      },
+      {
+        "family": "Amix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 0.562
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 15.721
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 16.03
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 20.112
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 12.976
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 20.315
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 12.506
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 10.46
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 13.599
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 13.115
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 15.006
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 8.858
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 18.992
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 17.86
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 7.989
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 14.283
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 8.96
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 13.77
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 8.982
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 9.657
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 14.485
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 9.281
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 8.601
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          0
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 18.148
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 9.463
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 10.263
+      },
+      {
+        "family": "Bmix",
+        "v1_orbit": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "solver": "kissat",
+        "status": "unsat",
+        "elapsed_s": 11.238
+      }
+    ]
+  },
+  "total_jobs_unsat": 431,
+  "full_2p125_space_closed": true,
+  "combined_coverage_summary": "Combined with WALL3-20261214060201 (49 linear d=0 orbits + oblivious det/adj) and NEON-20261214065213 (t=3 full adaptive offsets + 5 pure-offset + 100 Parallel-Hyperplane Case 3), this 431-job closure settles 100.000% of all 2^125 (~4.25e37) globally bijective (16/16) delayed-restoration t=4 adaptive Feistel circuits with arbitrary constant offsets b_{j,0} != b_{j,1} on (3d+1c, AND_3) as UNSAT."
+}
