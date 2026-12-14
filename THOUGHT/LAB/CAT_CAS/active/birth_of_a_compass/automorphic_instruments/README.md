@@ -299,6 +299,14 @@ unknown gain. With exact positions and unrestricted angular indices,
 lies between .025885 and .025912 in the free product class. The
 upper endpoint is an existence bound with no practical index limit.
 
+[Finite angular bands](one_digit/BAND232.md) give eight exact
+intervals for the minimum peak angular index when the reading count
+is free. At height .029 the answer is 92. At .026 the minimum is
+between 896 and 1,372. Reversing angular orientation preserved every
+nearest identity on 48 new products while exchanging the two
+split-prime estimates. The [count comparison](one_digit/TRADE232.md)
+finds a working eight-reading design through 632 at height .05.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can
