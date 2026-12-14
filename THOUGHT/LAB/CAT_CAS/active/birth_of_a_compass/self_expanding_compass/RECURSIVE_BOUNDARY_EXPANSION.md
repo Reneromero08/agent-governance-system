@@ -998,6 +998,31 @@ to discover such useful distinctions from feedback without giving
 the learner the full response table, the symmetry characterization,
 the optimal rankings or the final evaluation menus.
 
+## Learning the five-bit controller from paid feedback
+
+[Two weight edits](learning_what_to_remember/REPORT.md) reused the
+earlier decision test. Reader eleven filters for actions on which
+two histories disagree and tests whether one constant signal suffices
+for the remaining preferences. It also learned how to pack histories
+and rank actions. Reader twelve reopened it, detected lost choices
+under a sensing cap and learned implications from equality patterns
+in its own paid records. Both survived cold restart and rollback.
+
+On scrambled historical B4 it paid for 71,389 of 147,456 bits and
+correctly inferred the remaining 76,067. It built 32 messages even
+without the cap and matched every attainable choice, including the
+opposite 50/50 cases. A hand-written alternative tied with 1,990
+fewer trials. On 36 new panels at half the trial budget, ten were
+perfect against zero for the previous procedure. Exact certificates
+ruled out 22 under the memory cap. Four feasible rings remained.
+
+The learned implications require the same instrument in either
+position. Two ordered controls passed a pilot while generating 167
+false deductions. Two constructed devices share an entire 36-trial
+record while requiring opposite choices. Learn to distinguish an
+empirical regularity from a verified condition for using it. Keep
+all scores, counterexamples and missed rings out of further fitting.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
