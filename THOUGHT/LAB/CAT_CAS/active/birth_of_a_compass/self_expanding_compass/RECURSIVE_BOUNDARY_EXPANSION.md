@@ -1385,6 +1385,17 @@ pointed to the value of proposing experiments from surviving supports.
 The next question is whether the observer can invert a disagreement
 between rival explanations to construct an unused question.
 
+## Making the rival experiments disagree
+
+[Reader 29](learning_what_to_remember/PREIMAGE.md) learned exclusive
+or twice from a supplied language of paired predictions. It generates
+questions by counting paths through its learned machines. Actual
+resolutions improved from 256 to 288 of 384 against reader 28, almost
+all reproduced by simple disagreement at 287. The historical two-law
+guarantees fell from 204 to 155. On 192 wide cases it lost nine
+resolutions. Retain the new ability as a proposal and reject replacing
+the previous policy everywhere. Next, infer where a change is safe.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
