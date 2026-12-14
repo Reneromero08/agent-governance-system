@@ -18,6 +18,8 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
 PINS = {
+    "select41.holo":"51e69dbfb5a55eb4979180cd8d8ae8f9f1b04fcdd5c3bf6b2648d273fc1cb77f",
+    "guard41.holo":"ee3b0dd1c1910192a650b1bd16df5497614f4179fcfdd4f67402394ab8f635c3",
     "audit40.holo":"276497e63b00720bd1ad9a426021dcdbceb8de5b6b35b055aa2fc755c0adb48a",
     "calibration40.holo":"aa82c25a7cace52bf70bd92e191e01ef6e37412e5d40080b77b6b70a29306bfe",
     "fit40.holo":"a1f647c37fbbaadbf2dff4e68afe5e81c5ad4206690d5a8da417dabba1476f91",
@@ -35,11 +37,13 @@ def first():
     from grade40 import grade,cold
     from transfer40 import transfer
     from calibrate40 import calibrate
+    from guard41 import train
     discover40.discover("check")
     data = cold()
     grade("check",data)
     transfer("check",data)
     calibrate(data,"check")
+    train("check",data)
 
 
 def second():
@@ -47,10 +51,12 @@ def second():
     from audit40 import check
     from proof40 import proof
     from test41 import test
+    from select41 import evaluate
     data = cold()
     check("check",data)
     proof("check",data)
     test("check",data)
+    evaluate("check",data)
 
 
 def run():

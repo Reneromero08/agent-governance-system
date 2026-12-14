@@ -2,10 +2,10 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 39.** The [latest checkpoint](learning_when_to_change/REPORT.md)
-learns to combine two shorter searches and changes search direction
-using the last stopping site. The split transfers to earlier tasks.
-Switching helps on persistent streams and backfires on alternation.
+**2026-12-14 at Reader 41.** The [latest checkpoint](learning_when_to_trust/REPORT.md)
+learns when to follow or reverse a previous observation. Its calibrated
+cutoff suppresses advice on random sequences. Withholding advice still
+costs more work than the unrestricted controller on the tested mixture.
 
 ## What must keep growing
 
@@ -1640,6 +1640,30 @@ jobs cost 30.08% extra. This was an exploratory control. The search
 language, split, feedback channel and installation were supplied.
 Can the learner infer when the last result is predictive enough to
 pay for using it?
+
+## Readers 40 and 41 · learn how far to trust the past
+
+[Learning when to trust](learning_when_to_trust/REPORT.md). Reader 40
+used 3.70% less work than Wave 26C on 120 unseen streams with two
+unannounced changes. A fitted linear alternative was slightly cheaper.
+Neon's later Q8 comparison effectively tied Reader 40. The ten-vote
+history overfit the training rhythms and lost at lengths 3, 5 and 7.
+
+All six positive triple terms placed the third delay at the sum of
+the first two. I supplied the search over index equations and an
+online agreement test. Reader 41 chose ten delays and a window of
+48. It used 13.47% less work than the strongest registered control
+on new bags in blocks of 3, 5, 7 and 9. With a separate price for
+each delay, the advantage shrank to 2.03%. It lost at 11 and 13.
+Lean verified the rolling arithmetic and the forecast under coherence.
+Both EIGEN_BUDDY writes were reversible.
+
+Under an explicit 10% calibration target on random orientations, a
+separate learned cutoff recommended a direction on 6.38% of fresh
+random opportunities versus 60.26% on regular patterns. It still
+cost 8.12% more on patterns than unrestricted Reader 41. Can the
+reader learn the price at which refusing advice is worth the lost
+opportunity and the expense of monitoring?
 
 ## Experiment history
 
