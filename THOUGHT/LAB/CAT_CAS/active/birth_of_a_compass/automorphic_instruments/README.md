@@ -225,6 +225,29 @@ when a common gas fit exists. A fixed list needed five sites
 to cover all 74 cases. See [packet 27](one_digit/TWO_HEIGHTS.png)
 and the [224–226 warning study](one_digit/HEIGHT_TRANSFER224.md).
 
+[The 224–226 comparison](one_digit/BAND224.md) matched all
+34 states on the first three roots and passed the withheld
+fourth. Adding the inferred weight at 37 to wave synthesis
+raised joint wave and gas success from 26 to 34 with the same
+eleven measurements. Only six passed the individual quality
+checks. The catalogue failed its panel check. The
+[local experiment](one_digit/LOCAL224.md) shows how 43
+can affect 41 while its own value remains ambiguous.
+
+Two product lengths can [agree on a wrong weight](one_digit/TAIL_RESULTS224.md).
+For a free coefficient at 37 or above, there is a
+[Lean proof](one_digit/GasDisk.lean) of a shared response
+for the entire original half-plane at 10 ppm. The
+[preflight policy](one_digit/PREFLIGHT224.md) declines all
+1,330 archived endpoints. A [different instrument](one_digit/SHARED_LOG.md)
+projects a grid of log magnitudes at real part 1.4 onto the
+frequencies of 38 primes. Its paper bound stays below .03
+under explicit assumptions. The numerical check uses simulated
+products. [The 127 correction](one_digit/HARMONIC224.png)
+tests a prediction from the recovered weight at 2.
+[Replay instructions](one_digit/REPLAY224.md) include two
+standalone arithmetic checks.
+
 ## The connection to the Canon
 
 The Compass asks whether observers with different readings can

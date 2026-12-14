@@ -234,6 +234,14 @@ inequalities, and the interpretation of the error model above
 are mathematical arguments on paper. The numerical Maass
 inputs have no certification from these lemmas.
 
+A [subsequent development](GasDisk.lean) proves the entire
+negative direction for the concrete pair at $p\ge37$ in a
+field with the specified absolute-value laws. This includes
+the common transcript and failure of an arbitrary estimator.
+See the [gate](PREFLIGHT224.md) for the hypotheses and
+the new real-part sweep. [A different design](SHARED_LOG.md)
+uses readings outside this half-plane.
+
 carrier: catalytic_tape
 geometry: minimax radius for one freely varying Euler coefficient under uniform relative error
 tape-native loop: borrow, restore, infer the coefficients and compare withheld wave readings

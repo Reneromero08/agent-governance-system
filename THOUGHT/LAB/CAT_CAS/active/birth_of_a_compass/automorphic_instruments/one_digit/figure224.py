@@ -78,8 +78,9 @@ def display():
         p = r["prime"]
         a.scatter(p,threshold(p,.03),s=60 if p in (31,37) else 22,edgecolor=PAPER,
                   color=TEAL if r["resolvable"] else BRICK,zorder=4)
-    for p,offset,align in ((31,(2,18),"left"),(37,(3,-21),"right"),(139,(3,13),"center")):
-        a.annotate(f"{threshold(p,.03):.3g} ppm",(p,threshold(p,.03)),xytext=offset,
+    for p,offset,align in ((31,(2,18),"left"),(37,(3,-21),"right"),(139,(-74,-3),"right")):
+        a.annotate(("139    " if p==139 else "")+f"{threshold(p,.03):.3g} ppm",(p,threshold(p,.03)),xytext=offset,
+                   arrowprops=dict(arrowstyle="-",lw=.9,color=BRICK,shrinkB=4) if p==139 else None,
                    textcoords="offset points",ha=align,color=TEAL if p==31 else BRICK,fontsize=10.3,weight="bold")
     a.text(187,12.8,"10 ppm",ha="right",size=10,color=INK)
     b.set(xlim=(0,1.95),ylim=(0,16),xlabel="Imaginary part of s  (real part fixed at 2.5)")
@@ -99,7 +100,7 @@ def display():
         require(abs(peak-max(error))<1e-7 and (peak<10)==(p==37),"Midpoint")
         b.plot(t,error,lw=2.5,color=col,zorder=4)
         b.scatter(t0,peak,s=48,ec=PAPER,color=col,zorder=5)
-        b.annotate(f"Prime {p}   {peak:.2f} ppm",(t0,peak),xytext=(9,5 if p==31 else -24),
+        b.annotate(f"Prime {p}   {peak:.2f} ppm",(t0,peak),xytext=(0,8 if p==31 else -31),ha="center",
                    textcoords="offset points",fontsize=10,weight="bold",color=col)
     b.text(1.94,10.8,"10 ppm",ha="right",size=10,color=INK)
     line(.166)
