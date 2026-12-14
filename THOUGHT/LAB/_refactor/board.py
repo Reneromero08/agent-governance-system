@@ -2,6 +2,7 @@
 import argparse
 from contextlib import closing
 from dataclasses import dataclass
+from graphlib import CycleError, TopologicalSorter
 import hashlib
 from io import BytesIO
 import json
@@ -36,6 +37,32 @@ def field_value(body, field):
     return match[1].strip() if match else ""
 
 
+def dependencies(tag, body):
+    """Only explicit, versioned links count as reliance on other evidence."""
+    rows = re.findall(r"^\*\*Depends on:?\*\*.*$", body, re.MULTILINE)
+    if not rows:
+        return {}
+    items = rows[0].removeprefix("**Depends on** ").split()
+    if len(rows) != 1 or not items or not rows[0].startswith("**Depends on** "):
+        raise ValueError(f"{tag} needs one **Depends on** line from board.py cite")
+    links = {}
+    for item in items:
+        source, _, version = item.partition("@")
+        if not IDENTIFIER.fullmatch(source) or not re.fullmatch("[0-9a-f]{64}", version):
+            raise ValueError(f"{tag} needs ID@sha256 from board.py cite")
+        if source == tag or source in links:
+            raise ValueError(f"{tag} has a self or duplicate dependency on {source}")
+        links[source] = version
+    return links
+
+
+def dependency_order(links):
+    try:
+        return list(TopologicalSorter(links).static_order())
+    except CycleError as exc:
+        raise ValueError("Circular evidence dependencies: " + " -> ".join(exc.args[1])) from exc
+
+
 def card(name, text):
     """Validate the envelope without interpreting instructions or evidence."""
     entries = list(posts(text))
@@ -46,6 +73,7 @@ def card(name, text):
             raise ValueError(f"{name} needs one nonempty **{field}** line")
     if field_value(text, "State") not in STATES:
         raise ValueError(f"{name} needs a known **State** from handoffs/README.md")
+    dependencies(entries[0][0], text)
     if re.search(r"^\*\*Outcome:?\*\*", text, re.MULTILINE):
         for field in ("Outcome", "Finding", "Conditions", "Evidence:", "Next:", "Limits:"):
             label = f"**{field}**"
@@ -154,7 +182,13 @@ def thread(text, tag):
 def check_routes(text):
     raw = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=BOARD.parent)
     folders = {part for name in raw.decode().split("\0") for part in name.split("/")[:-1]}
-    return [*problems(text, folders), *check_threads(text)]
+    errors = [*problems(text, folders), *check_threads(text)]
+    links = {tag: dependencies(tag, body) for tag, _, _, body in posts(text) if tag}
+    for tag, sources in links.items():
+        for missing in sorted(sources.keys() - links.keys()):
+            errors.append(f"{tag} depends on missing post {missing}")
+    dependency_order(links)
+    return errors
 
 
 def pointer(text, score):
@@ -482,7 +516,7 @@ def main():
             import frontier
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
-                                  epilog="Local commands (COMMAND --help): recall, watch, unwatch, checkpoint, claim, renew, "
+                                  epilog="Local commands (COMMAND --help): recall, cite, impact, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")
     cli.add_argument("--since", help="Show posts added or edited since a Git commit")

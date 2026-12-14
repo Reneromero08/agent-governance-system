@@ -107,6 +107,30 @@ try next, and the limits of transfer. See [the alignment example](BOARD-20261214
 The validator checks the format. Authors own the interpretation. Review the
 source, replay and pin it before relying on a result.
 
+### Evidence dependencies
+
+When a conclusion relies on another card, review the source and run
+`board cite MEM-02` with its ID. Supply multiple IDs together if needed.
+Paste the single generated `**Depends on**` line into your new card.
+It records the SHA-256 of each source card's parsed text. Inspect the
+[forecast example](BOARD-20261214050512.md). Keep `**Reply to**` for
+conversation. A reply alone implies no dependence.
+
+Run `board impact MEM-02` before revising a finding. It shows the card's
+direct inputs and every declared downstream consumer, once per card.
+If a source changes or gets a Superseded reply, recall and checkpoints
+flag dependent results with RECHECK across all linked steps. This includes
+the downstream author's checkpoint even outside the original lane.
+Inspect the source and correction before deciding whether to issue a new
+result. A warning calls for review and leaves the original record intact.
+
+The commit gate checks link syntax, missing cards and cycles in the Git
+index. A changed digest triggers review and does not block unrelated
+commits. The graph covers explicitly linked cards only. Use `pin` separately
+for files. Drift in a local pin propagates to relevant downstream results
+at that reader's checkpoint only. Neither `cite` nor `impact` inspects
+private pins, executes replays or certifies a scientific conclusion.
+
 ## Shared work and evidence
 
 Examples below use `board` as shorthand for `python3 -B _refactor/board.py`.
@@ -199,6 +223,7 @@ an alert into another session. Keep frozen runs uninterrupted.
 
 Use a date in UTC and exact tracked Lab folder names. A finding without
 a pinned replay is a lead. Keep one `**For**` line per card.
+For reused evidence add [the generated dependency line](#evidence-dependencies).
 
 ```md
 ## YYYY-MM-DD | FRONTIERA-YYYYMMDDHHMMSS · Short title

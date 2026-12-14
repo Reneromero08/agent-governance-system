@@ -20,6 +20,7 @@ else:
 LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
 COMMANDS = {"checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
+            "cite", "impact",
             "unsubscribe", "pin", "unpin", "status"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS delivered(
@@ -96,20 +97,69 @@ def research_words(msg):
     # Do not turn a recipient or a routing tag into a research match.
     return words(msg.headline + " " + " ".join(
         line for line in msg.body.splitlines()[1:]
-        if not line.startswith(("**From**", "**To**", "**For**", "**State**", "**Reply to**"))))
+        if not line.startswith(("**From**", "**To**", "**For**", "**State**", "**Reply to**", "**Depends on**"))))
 
 
-def corrections(posts):
-    result = {}
+def evidence_links(posts):
+    return {tag: board.dependencies(tag, msg.body) for tag, msg in posts.items()}
+
+
+def corrections(posts, links=None, drift=None):
+    """Propagate the underlying reason once, even across a diamond of consumers."""
+    if links is None:
+        links = evidence_links(posts)
+    replaced = {}
     for msg in posts.values():
         if msg.parent and msg.state == "Superseded":
-            result.setdefault(msg.parent, []).append(msg.tag)
+            replaced.setdefault(msg.parent, []).append(msg.tag)
+    result = {}
+    for tag in board.dependency_order(links):
+        reasons = set()
+        if tag in replaced:
+            reasons.add("Superseded reply: " + ", ".join(sorted(replaced[tag])))
+        for source, expected in links.get(tag, {}).items():
+            if drift and source in drift:
+                reasons.add(f"local pin {source}")
+            if source not in posts:
+                reasons.add(f"missing {source}")
+            elif posts[source].version != expected:
+                reasons.add(f"changed {source}@{posts[source].version[:12]}")
+            reasons.update(result.get(source, ()))
+        if reasons:
+            result[tag] = sorted(reasons)
     return result
+
+
+def cite(posts, tags):
+    changes = corrections(posts)
+    for tag in tags:
+        if tag not in posts:
+            raise ValueError(f"Unknown card {tag}")
+        if tag in changes or posts[tag].state == "Superseded":
+            raise ValueError(f"Review {tag} with impact before citing it")
+    print("**Depends on**", *(f"{tag}@{posts[tag].version}" for tag in dict.fromkeys(tags)))
+
+
+def impact(posts, tag):
+    links = evidence_links(posts)
+    changes = corrections(posts, links)
+    if tag not in posts and not any(tag in sources for sources in links.values()):
+        raise ValueError(f"Unknown card {tag}")
+    affected = {tag}
+    print(board.compact(summary(posts[tag], changes)) if tag in posts else f"MISSING {tag}")
+    for source, version in links.get(tag, {}).items():
+        print(f"  USES {source}@{version[:12]}")
+    for child in board.dependency_order(links):
+        sources = affected.intersection(links.get(child, {}))
+        if sources:
+            affected.add(child)
+            print(f"  VIA {', '.join(sorted(sources))} -> {board.compact(summary(posts[child], changes))}")
+    print(f"{len(affected) - 1} downstream")
 
 
 def summary(msg, changes):
     if msg.tag in changes:
-        return f"RECHECK {msg.tag} (Superseded reply: {', '.join(changes[msg.tag])}) {msg.headline}"
+        return f"RECHECK {msg.tag} ({' / '.join(changes[msg.tag])}) {msg.headline}"
     if msg.outcome:
         return (f"{msg.outcome.upper()} {msg.tag} {msg.headline} {board.field_value(msg.body, 'Finding')} "
                 f"[{board.field_value(msg.body, 'Conditions')}]")
@@ -293,6 +343,7 @@ class Event:
     line: str
     why: str = ""
     thread: str = ""
+    pin: str = ""
 
 
 def pin_events(db, reader, posts, tracked):
@@ -312,7 +363,7 @@ def pin_events(db, reader, posts, tracked):
         key = f"pin:{tag}:{path}"
         if reason:
             yield Event(0, key, f"{expected}:{actual}:{body}:{version}",
-                        f"RECHECK {tag} {'+'.join(reason)} {path}")
+                        f"RECHECK {tag} {'+'.join(reason)} {path}", pin=tag)
         else:
             # Restored evidence can drift to exactly the same bad bytes later.
             yield Event(0, key, "", "")
@@ -381,7 +432,8 @@ def events(db, reader, lanes, now):
         if reader != owner and (any(overlap(path, src) for src in sources) or
                                 (not sources and routes.intersection(Path(path).parts))):
             yield Event(1, f"lease:{i}", str(end), f"LEASE #{i} {owner} {path}")
-    yield from pin_events(db, reader, posts, tracked)
+    evidence = list(pin_events(db, reader, posts, tracked))
+    yield from evidence
     pins = {tag for tag, in db.execute("SELECT tag FROM pins WHERE reader=?", (reader,))}
     destinations = folders(tracked, {origin(m) for m in posts.values()} - routes)
     # Avoid routing every project-wide announcement through a single import.
@@ -397,7 +449,12 @@ def events(db, reader, lanes, now):
     stale = set(escalations(posts, now))
     roots = {board.root_id(posts, msg.tag) for msg in posts.values() if routes & msg.lanes}
     topics = [topic_words(topic) for topic in watches(db, reader)]
-    changes = corrections(posts)
+    changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
+    # Keep review receipts separate so restoration doesn't replay a whole
+    # finding, and later recurrence of the same problem still alerts its author.
+    for key, in db.execute("SELECT event FROM delivered WHERE reader=? AND event LIKE 'review:%'", (reader,)):
+        if key.partition(":")[2] not in changes:
+            yield Event(0, key, "", "")
     for msg in posts.values():
         parent = posts.get(msg.parent)
         root = board.root_id(posts, msg.tag)
@@ -408,7 +465,9 @@ def events(db, reader, lanes, now):
         terms = research_words(msg) if topics else set()
         watched = any(topic <= terms for topic in topics)
         why = ""
-        if msg.parent in pins and msg.state == "Superseded":
+        if msg.tag in changes and (mine or msg.tag in pins or local or direct or watched):
+            priority, label = 0, "RECHECK"
+        elif msg.parent in pins and msg.state == "Superseded":
             priority, label = 0, "RECHECK"
         elif msg.tag in stale and (mine or direct or local):
             priority, label = 1, "UNANSWERED" if msg.state == "Request" else "STALLED"
@@ -435,6 +494,7 @@ def events(db, reader, lanes, now):
         prefix = "escalation" if msg.tag in stale else "card"
         version = msg.version
         if msg.tag in changes:
+            prefix = "review"
             version += ":" + ",".join(changes[msg.tag])
             priority, line = 0, summary(msg, changes)
         elif msg.outcome:
@@ -449,7 +509,7 @@ def deliver(db, reader, candidates, preview, explain, show_all=False):
     """Serialize only local delivery. Never turn a notice into an acknowledgment."""
     if explain:
         for item in candidates:
-            if item.key == f"card:{explain}" and item.why:
+            if item.key in (f"card:{explain}", f"review:{explain}") and item.why:
                 print(item.why)
                 return
         raise ValueError("No current graph alert for this card and scope")
@@ -486,8 +546,12 @@ def main(argv):
     sub = cli.add_subparsers(dest="action", required=True)
     for action in sorted(COMMANDS):
         cmd = sub.add_parser(action)
-        if action not in ("leases", "recall"):
+        if action not in ("leases", "recall", "cite", "impact"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
+        if action == "cite":
+            cmd.add_argument("tags", nargs="+", metavar="ID", help="Generate a versioned Depends on line")
+        if action == "impact":
+            cmd.add_argument("tag", metavar="ID", help="Show direct sources and all downstream findings")
         if action == "recall":
             cmd.add_argument("topic", nargs="?", help="All terms in a card. Omit filters for all structured findings")
             cmd.add_argument("--lane", action="append", default=[], help="Restrict to these lanes")
@@ -521,6 +585,10 @@ def main(argv):
     try:
         if args.action == "recall":
             return recall(messages(), args)
+        if args.action == "cite":
+            return cite(messages(), args.tags)
+        if args.action == "impact":
+            return impact(messages(), args.tag)
         with closing(database(preview)) as db, db:
             now = int(time.time())
             if args.action == "checkpoint":

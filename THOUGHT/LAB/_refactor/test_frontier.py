@@ -35,6 +35,11 @@ def finding(tag="RESULT-01", **options):
     return f.board.Message(*next(f.board.posts(body)))
 
 
+def relying(msg, *sources):
+    body = msg.body + "\n**Depends on** " + " ".join(f"{s.tag}@{s.version}" for s in sources)
+    return f.board.Message(*next(f.board.posts(body)))
+
+
 class Frontier(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
@@ -141,6 +146,74 @@ class Frontier(unittest.TestCase):
         self.assertEqual(self.check(), "No updates.\n")
         with self.assertRaises(ValueError):
             self.manage("watch", topic="***")
+
+    def test_dependency_envelope_and_staged_graph_integrity(self):
+        a, b = note("A-01"), note("B-01")
+        dependent = relying(b, a)
+        f.board.card("B-01.md", dependent.body)
+        for invalid in (relying(a, a).body, relying(b, a, a).body, dependent.body[:-1],
+                        dependent.body + "\n**Depends on** A-01", dependent.body.replace(a.version, "xyz")):
+            with self.assertRaises(ValueError):
+                f.board.card("B-01.md", invalid)
+        with patch.object(f.board.subprocess, "check_output", return_value=b"area/study/file\x00"):
+            self.assertEqual(f.board.check_routes(dependent.body + "\n" + a.body), [])
+            self.assertIn("B-01 depends on missing post A-01", f.board.check_routes(dependent.body))
+            with self.assertRaisesRegex(ValueError, "Circular evidence"):
+                f.board.check_routes(dependent.body + "\n" + relying(a, b).body)
+
+    def test_cite_impact_diamond_and_ordinary_reply(self):
+        a = note("A-01")
+        b, c = relying(note("B-01"), a), relying(note("C-01"), a)
+        d = relying(finding("D-01"), b, c)
+        reply = note("E-01", reply=a.tag)
+        self.posts.update({m.tag: m for m in (d, b, reply, c, a)})
+        with patch.object(f, "database", side_effect=AssertionError), redirect_stdout(io.StringIO()) as out:
+            f.main(["cite", "A-01", "A-01"])
+            self.assertEqual(out.getvalue().strip(), "**Depends on** A-01@" + a.version)
+            f.main(["impact", "A-01"])
+        self.assertIn("3 downstream", out.getvalue())
+        self.assertEqual(out.getvalue().count("D-01"), 2)  # ID and synthetic title
+        self.assertNotIn("E-01", out.getvalue())
+        self.posts[a.tag] = note(a.tag, state="Done")
+        changes = f.corrections(self.posts)
+        self.assertEqual(set(changes), {b.tag, c.tag, d.tag})
+        self.assertEqual(len(changes[d.tag]), 1)
+        self.assertIn("changed A-01@", f.summary(d, changes))
+        with self.assertRaisesRegex(ValueError, "Review D-01"):
+            f.cite(self.posts, [d.tag])
+        self.posts.pop(a.tag)
+        self.assertIn("missing A-01", f.summary(d, f.corrections(self.posts)))
+
+    def test_transitive_supersession_reaches_author_outside_lane_and_recall(self):
+        a = note("A-01", lane="source")
+        b = relying(note("B-01", lane="shared"), a)
+        d = relying(finding("D-01", author="Ada"), b)
+        self.posts.update({m.tag: m for m in (d, b, a)})
+        self.assertEqual(self.check(lanes=()), "No updates.\n")
+        self.assertIn("REFUTED D-01", self.check("ben"))
+        self.posts["FIX-01"] = note("FIX-01", "Superseded", lane="external", reply=a.tag)
+        for reader, lanes in (("ada", ()), ("ben", ("study",))):
+            out = self.check(reader, lanes=lanes)
+            self.assertIn("RECHECK D-01 (Superseded reply: FIX-01)", out)
+            self.assertNotIn("REFUTED", out)
+            self.assertEqual(self.check(reader, lanes=lanes), "No updates.\n")
+        with redirect_stdout(io.StringIO()) as out:
+            f.main(["recall", "rotation", "--lane", "study"])
+        self.assertIn("RECHECK D-01", out.getvalue())
+
+    def test_local_pin_drift_and_restoration_are_reader_specific(self):
+        path = "area/study/input.py"
+        a = note("A-01", lane="source")
+        b = relying(finding("B-01", author="Ada"), a)
+        self.posts.update({m.tag: m for m in (a, b)})
+        self.manage("pin", path=path, tag=a.tag, sha256=None)
+        for _ in range(2):
+            self.files[path] = "b" * 64
+            self.assertIn("RECHECK B-01 (local pin A-01)", self.check())
+            self.assertNotIn("RECHECK", self.check("ben"))
+            self.assertEqual(self.check(), "No updates.\n")
+            self.files[path] = "a" * 64
+            self.assertEqual(self.check(), "No updates.\n")
 
     def test_every_lane_finding_keeps_its_conditions_even_in_one_thread(self):
         self.posts["RESULT-01"] = finding()
