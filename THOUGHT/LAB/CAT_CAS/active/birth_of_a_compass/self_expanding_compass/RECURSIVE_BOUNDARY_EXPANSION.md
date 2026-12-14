@@ -1173,6 +1173,27 @@ lost zero decisions. A four-bit cap still lost 288 events.
 The learner obtained the pair test. Assignment and completeness
 of the sensor model remain separate limitations.
 
+## Learning to ask under two different sensor laws
+
+[Reader 20](learning_what_to_remember/SENSORS.md) replayed its own
+failure, retained twelve possible supports beneath one apparently
+decisive transcript and used reader 19's comparison to select
+separating questions. It learned two response tables and a probe
+program inside a supplied recursive grammar. On the independent
+20-case stress test, five right and fifteen wrong became ten right,
+ten open and zero wrong. On the public 42-case shared-input test
+one previously solved triple was lost. All 22,000 singleton and
+pair cases through 128 names in the scaling sweep were exact at the
+same cap as an equal-scoring hand rule. The worst-case bit bound
+is tight at powers of two under the stated deterministic assumptions.
+
+The independent family check found 90 already determined answers
+among 15,500 refusals on 7 through 12 names. The new controller
+also issued 92 false certificates after a corrupted first reading
+in 510 cases. Keep both tests outside development. Try to infer
+what the observations already certify using only the inherited
+model, then address the separate problem of unreliable evidence.
+
 ## Experiment history
 
 Activated 2026-12-13. Require the reader to choose when and how to edit
