@@ -1,0 +1,768 @@
+{
+  "encoder": {
+    "degree_histogram": [
+      [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        864
+      ],
+      [
+        [
+          2,
+          2,
+          2
+        ],
+        2304
+      ]
+    ],
+    "equal": 3168,
+    "messages": 48,
+    "new_comparisons": 165595,
+    "pairs": 165600,
+    "queries": 5
+  },
+  "inputs": {
+    "PLAN243.md": "9e90abfeb3b59a6182f2bbd6f2e2b459e99f257df6934047c5990126a89017e7",
+    "band_audit242.py": "11b5b7b5155458b0983bd287b63d7cd22d44e1e3a6b46f8d48ea158ebf9f256f",
+    "binding239.py": "2a1f10c6462a35019cca90bd8737b70cf954e5ea069d5b70cfca9b865793847f",
+    "bound235.json": "febbcebc610dc74a3353847079ead5682d76e33a968908f8cc0c40f77b4bcbf9",
+    "bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "bound236.json": "0af98390c45287341e303f959b19487e916ec99492261ad9f08de121427e0b1e",
+    "colour238.py": "9ab7390ef36ae3c472830bcbc0cbdd5f4e9b03a9183b3b949e64299bd26a1552",
+    "common236.py": "3a24dc366b938182273564cdafe838db06667d75875d14178f7a47b0dd0b0852",
+    "companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "companion241.json": "5754bcb3796034b62ebfd1052bcf01f50dab901c2f7e13ba82c68530eb002d79",
+    "companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "compass_window.py": "428cf3145d3f0fe8530a1a3742e6734b6a1273a520ca9bdf3b0f950c80d663e4",
+    "extend240.json": "3a8e4472896193aefb621b15684aeeafe86147cd706cd28cea081a088693acc7",
+    "feedback241.py": "68e6ab6605ae4a7cfa2dd1854784ffbe1d6c55c7c768c02f9929f5eb2a238077",
+    "first241.json": "0c0713f432613dac82a9bfe0fe09559fdc28afa979a038e014c68025eb431a19",
+    "forecast240.py": "5c2e4f762c3ef5ab629a67721f46396550977a36b30b3993a3a9e7c0f967b8b6",
+    "forecast241.py": "cc319590477137a88530d49eac3bc2ff2a6f10ea1034ea981399f0e4d55a0d5d",
+    "forecast243.json": "5b21bf21564a2539f89eab37d229d42a5bc072dd85fe24f7e3337c9bc4951246",
+    "forecast243.py": "b21976dadfcb43affa6b41b235f0ae42b51a51e7c0ed855d01bf9a7a8a719b58",
+    "gas240.json": "841dd78db3959c55f31df2837a93922d0f402fa2c1f724087d98296c4531daaa",
+    "gas242.json": "de6a72930b7250a522c7f927e19397e180b347f40ba30d1a96fe5a50cb503082",
+    "gas243.py": "e21ebd6578ec03a8e6c83edb0f42f804ddbdf6177d9149675c8d853a124ef225",
+    "grade243.py": "87a69452ed5de6c3275d450472ba2d1144c356bffdd9ddea8f4ea42994a4ee15",
+    "high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "high_wave239.json": "6c0898aa00b0fc27bd6a2e94ad499dc05cec16bf190608ae29cce63258d43a59",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "low_wave239.json": "924cab416bc93ec7613c3e45efabb999bfc675bb766df8974342f9c35a10dec2",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "predict238.py": "e2d3ac1f404890827ecbc2ff33286bb55d774d75a2eb8fcf4e2965a294753d54",
+    "read235.py": "cad745ab130cb3306b5fee574bb07261d9e1bf9ae7a557275ccc760053ecfd25",
+    "read236.py": "6aa66ab40f8e5674a8123ba2941c84def3af2a074f572a1e779c8a7a2d96c78c",
+    "read239.py": "05eb42b4deaf95ee6cc7371a8f0a36bc2563a5d6aba67117f82c6b0ae4e252e5",
+    "reader243.py": "2ef3b08f62f24025eaffed3000d254c16fe70682acbef5ffcfb698fc9f6be09d",
+    "replay_window.py": "e084952e5f3311ba4cde219413927a6f9933632d1b9281660c1d6b23a7408963",
+    "review238.py": "cd74990ccea614353d0e825ee1c479d818d7c29c6076cf647cafe14435bf8414",
+    "sample242.json": "33d3aab83dc9d372f53222ab4e755039c32a689ae2ea2461b69471bf50f9a5ca",
+    "screen241.json": "46cfb817c8799478de265fddb2bec0ada604069b77f83f16f78510ae137cfc4a",
+    "screen241.py": "282dc625dbd5b291e28843a81ed91719ca091d10eea425c1e5a15d3f3ec1f3cb",
+    "screen242.json": "a69e4855e00a11144b4d60acb3eb348b2212e797ef1a90f317d6b6579aa14eb4",
+    "screen242.py": "fad84bc9c2a5df5fcc9a11854e4886644c949be2d96b440dcc5bfc25ba93bc1f",
+    "select240.json": "ca73af282469ac2faf726c41c395e7d2d4b68abfb42d736615259178a2c4938e",
+    "select240.py": "9348877079374e0b91b92b258e770f22feb7354e84fca6dd5de1043ac63c5527",
+    "train243.py": "9d3043ee9ee6383c8d6a25c3add4426be16d854a073c20f2623a2d8318a69c0e",
+    "trained243.json": "e90d732b494d74ce1f26a88ab809c9d8ba983a3916595c7c95c4ef602a744b61",
+    "witness236.py": "1ba2b2be769f92d1fc5e0d34e662f91339be87541a642f6117b09bf3d56bd312"
+  },
+  "nominal": {
+    "candidates": 24047,
+    "histogram": [
+      17552714,
+      269216,
+      268941,
+      1418,
+      262041,
+      1738,
+      1216,
+      0,
+      258070,
+      969,
+      975,
+      2905,
+      3699,
+      10,
+      6,
+      10,
+      312109,
+      1430,
+      4782,
+      8,
+      1776,
+      2576,
+      8,
+      12,
+      1592,
+      0,
+      8,
+      12,
+      14,
+      8,
+      0,
+      8,
+      287337,
+      4408,
+      1288,
+      10,
+      1202,
+      12,
+      2958,
+      8,
+      1059,
+      2,
+      0,
+      4,
+      8,
+      0,
+      8,
+      10,
+      1357,
+      8,
+      2,
+      0,
+      0,
+      6,
+      14,
+      10,
+      2469,
+      6,
+      4,
+      2,
+      6,
+      4,
+      4,
+      18
+    ],
+    "scores": {
+      "possible": {
+        "all": {
+          "both": 14,
+          "reflected_groups": 3724,
+          "total": 7423,
+          "triple_only": 4852,
+          "two_pairs_only": 2557,
+          "unmatched_mirrors": 0
+        },
+        "example": {
+          "gap": 54220250798692406239383000,
+          "island_ids": [
+            7,
+            19
+          ],
+          "links": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "pairs": [
+            [
+              24,
+              46
+            ],
+            [
+              88,
+              92
+            ]
+          ],
+          "quartet": [
+            24,
+            46,
+            88,
+            92
+          ],
+          "wave_scaled": [
+            26500069523737958421366000,
+            25982192134925143342766000,
+            80720320322430364660749000,
+            81209847325620281195324000
+          ]
+        },
+        "first_misses": [],
+        "four_levels": {
+          "both": 14,
+          "reflected_groups": 3626,
+          "total": 7252,
+          "triple_only": 4762,
+          "two_pairs_only": 2476,
+          "unmatched_mirrors": 0
+        },
+        "hash": "359896ac28d205a230fe472f3324024496ea16b8c05d8381960192733cf42298",
+        "local_four": 2398,
+        "local_misses": 2479,
+        "strong": {
+          "both": 0,
+          "reflected_groups": 984,
+          "total": 1968,
+          "triple_only": 0,
+          "two_pairs_only": 1968,
+          "unmatched_mirrors": 0
+        },
+        "strong_hash": "6a1f3ab69c3cc73b2a5f5d5883789649ab2c3c9ed322d4b2f9fa7fa310c21936",
+        "type_misses": 0
+      },
+      "sent": {
+        "all": {
+          "both": 8,
+          "reflected_groups": 2351,
+          "total": 4677,
+          "triple_only": 2206,
+          "two_pairs_only": 2463,
+          "unmatched_mirrors": 0
+        },
+        "example": {
+          "gap": 54220250798692406239383000,
+          "island_ids": [
+            7,
+            19
+          ],
+          "links": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "pairs": [
+            [
+              24,
+              46
+            ],
+            [
+              88,
+              92
+            ]
+          ],
+          "quartet": [
+            24,
+            46,
+            88,
+            92
+          ],
+          "wave_scaled": [
+            26500069523737958421366000,
+            25982192134925143342766000,
+            80720320322430364660749000,
+            81209847325620281195324000
+          ]
+        },
+        "first_misses": [],
+        "four_levels": {
+          "both": 8,
+          "reflected_groups": 2279,
+          "total": 4558,
+          "triple_only": 2164,
+          "two_pairs_only": 2386,
+          "unmatched_mirrors": 0
+        },
+        "hash": "70c92b1e4cbace339552e264109e84309ec03bf99fc2423e2d448120a87cc2ef",
+        "local_four": 2308,
+        "local_misses": 2385,
+        "strong": {
+          "both": 0,
+          "reflected_groups": 948,
+          "total": 1896,
+          "triple_only": 0,
+          "two_pairs_only": 1896,
+          "unmatched_mirrors": 0
+        },
+        "strong_hash": "ac9dfe672e0a06dac406c0b8039951b9a056482182cbc334cb4f045eec6c347a",
+        "type_misses": 0
+      }
+    },
+    "sensors": [
+      7404933135,
+      124414671601485172676036
+    ],
+    "support_hash": "85d5164896ee5e26fe2132cd4968fa06e38ab0160e936c6ffb7f70bf1bb76778",
+    "support_sizes": [
+      [
+        1,
+        2252
+      ],
+      [
+        2,
+        7086
+      ],
+      [
+        3,
+        1426
+      ],
+      [
+        4,
+        6425
+      ],
+      [
+        5,
+        294
+      ],
+      [
+        6,
+        1710
+      ],
+      [
+        7,
+        22
+      ],
+      [
+        8,
+        1718
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        1074
+      ],
+      [
+        11,
+        22
+      ],
+      [
+        12,
+        1142
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        26
+      ],
+      [
+        16,
+        205
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        18,
+        308
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        20,
+        136
+      ],
+      [
+        21,
+        8
+      ],
+      [
+        22,
+        8
+      ],
+      [
+        24,
+        90
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        29,
+        2
+      ],
+      [
+        32,
+        10
+      ],
+      [
+        36,
+        22
+      ],
+      [
+        40,
+        12
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        48,
+        12
+      ],
+      [
+        54,
+        2
+      ],
+      [
+        72,
+        10
+      ]
+    ]
+  },
+  "stress": {
+    "candidates": 24047,
+    "histogram": [
+      17552714,
+      269216,
+      268941,
+      1418,
+      262041,
+      1738,
+      1216,
+      0,
+      258070,
+      969,
+      975,
+      2905,
+      3699,
+      10,
+      6,
+      10,
+      312109,
+      1430,
+      4782,
+      8,
+      1776,
+      2576,
+      8,
+      12,
+      1592,
+      0,
+      8,
+      12,
+      14,
+      8,
+      0,
+      8,
+      287337,
+      4408,
+      1288,
+      10,
+      1202,
+      12,
+      2958,
+      8,
+      1059,
+      2,
+      0,
+      4,
+      8,
+      0,
+      8,
+      10,
+      1357,
+      8,
+      2,
+      0,
+      0,
+      6,
+      14,
+      10,
+      2469,
+      6,
+      4,
+      2,
+      6,
+      4,
+      4,
+      18
+    ],
+    "scores": {
+      "possible": {
+        "all": {
+          "both": 14,
+          "reflected_groups": 3792,
+          "total": 7558,
+          "triple_only": 4834,
+          "two_pairs_only": 2710,
+          "unmatched_mirrors": 0
+        },
+        "example": {
+          "gap": 54220250798692406239383000,
+          "island_ids": [
+            7,
+            19
+          ],
+          "links": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "pairs": [
+            [
+              24,
+              46
+            ],
+            [
+              88,
+              92
+            ]
+          ],
+          "quartet": [
+            24,
+            46,
+            88,
+            92
+          ],
+          "wave_scaled": [
+            26500069523737958421366000,
+            25982192134925143342766000,
+            80720320322430364660749000,
+            81209847325620281195324000
+          ]
+        },
+        "first_misses": [],
+        "four_levels": {
+          "both": 14,
+          "reflected_groups": 3693,
+          "total": 7386,
+          "triple_only": 4744,
+          "two_pairs_only": 2628,
+          "unmatched_mirrors": 0
+        },
+        "hash": "c85edb09c54104ec7be95d9c8364e05e47751ebfa5f3bb2259632883ac3ba928",
+        "local_four": 2550,
+        "local_misses": 2632,
+        "strong": {
+          "both": 0,
+          "reflected_groups": 984,
+          "total": 1968,
+          "triple_only": 0,
+          "two_pairs_only": 1968,
+          "unmatched_mirrors": 0
+        },
+        "strong_hash": "6a1f3ab69c3cc73b2a5f5d5883789649ab2c3c9ed322d4b2f9fa7fa310c21936",
+        "type_misses": 0
+      },
+      "sent": {
+        "all": {
+          "both": 8,
+          "reflected_groups": 2428,
+          "total": 4830,
+          "triple_only": 2206,
+          "two_pairs_only": 2616,
+          "unmatched_mirrors": 0
+        },
+        "example": {
+          "gap": 54220250798692406239383000,
+          "island_ids": [
+            7,
+            19
+          ],
+          "links": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "pairs": [
+            [
+              24,
+              46
+            ],
+            [
+              88,
+              92
+            ]
+          ],
+          "quartet": [
+            24,
+            46,
+            88,
+            92
+          ],
+          "wave_scaled": [
+            26500069523737958421366000,
+            25982192134925143342766000,
+            80720320322430364660749000,
+            81209847325620281195324000
+          ]
+        },
+        "first_misses": [],
+        "four_levels": {
+          "both": 8,
+          "reflected_groups": 2355,
+          "total": 4710,
+          "triple_only": 2164,
+          "two_pairs_only": 2538,
+          "unmatched_mirrors": 0
+        },
+        "hash": "a9c8217965e85dbbcf21599091dc4bcd78a13b9fb44d89cfb12126a1c5d7bcca",
+        "local_four": 2460,
+        "local_misses": 2538,
+        "strong": {
+          "both": 0,
+          "reflected_groups": 948,
+          "total": 1896,
+          "triple_only": 0,
+          "two_pairs_only": 1896,
+          "unmatched_mirrors": 0
+        },
+        "strong_hash": "ac9dfe672e0a06dac406c0b8039951b9a056482182cbc334cb4f045eec6c347a",
+        "type_misses": 0
+      }
+    },
+    "sensors": [
+      6884938501,
+      87639394418485172676036
+    ],
+    "support_hash": "a1e7876f4db326dfa0f56ee176ee79b754eb94d857e7efdfb605ef2c6468e435",
+    "support_sizes": [
+      [
+        1,
+        2112
+      ],
+      [
+        2,
+        7076
+      ],
+      [
+        3,
+        1490
+      ],
+      [
+        4,
+        6462
+      ],
+      [
+        5,
+        412
+      ],
+      [
+        6,
+        1696
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        8,
+        1670
+      ],
+      [
+        9,
+        23
+      ],
+      [
+        10,
+        1092
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        12,
+        1152
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        16,
+        186
+      ],
+      [
+        17,
+        12
+      ],
+      [
+        18,
+        312
+      ],
+      [
+        20,
+        136
+      ],
+      [
+        21,
+        8
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        24,
+        90
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        29,
+        2
+      ],
+      [
+        32,
+        10
+      ],
+      [
+        36,
+        30
+      ],
+      [
+        40,
+        4
+      ],
+      [
+        44,
+        2
+      ],
+      [
+        48,
+        10
+      ],
+      [
+        54,
+        4
+      ],
+      [
+        72,
+        10
+      ]
+    ]
+  },
+  "stress_difference": {
+    "possible": 171,
+    "sent": 153
+  }
+}

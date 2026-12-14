@@ -1,0 +1,95 @@
+{
+  "blind": {
+    "binary_bound": 5,
+    "greedy_histogram": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "worst_optimal": 6
+  },
+  "block_perms": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      0
+    ]
+  ],
+  "chain": [
+    23,
+    10,
+    7,
+    3,
+    2,
+    1
+  ],
+  "group": {
+    "length": 2,
+    "queries": [
+      [
+        0,
+        7,
+        true
+      ],
+      [
+        0,
+        15,
+        false
+      ]
+    ],
+    "smaller_counts": [
+      18
+    ]
+  },
+  "inputs": {
+    "blind_atoms242.py": "664eae396fde6ca0551e3491c193793ef0f359c87920301148a92b8fe1cdf89c",
+    "reader243.py": "2ef3b08f62f24025eaffed3000d254c16fe70682acbef5ffcfb698fc9f6be09d",
+    "symmetry243.py": "e16eb3c2281d53e34ecaa059171aaee0ee7c4507b483a06f95fc80178ca1e3f9",
+    "trained243.json": "e90d732b494d74ce1f26a88ab809c9d8ba983a3916595c7c95c4ef602a744b61"
+  },
+  "law": {
+    "length": 3,
+    "queries": [
+      [
+        0,
+        2,
+        false
+      ],
+      [
+        0,
+        7,
+        true
+      ],
+      [
+        0,
+        39,
+        false
+      ]
+    ],
+    "smaller_counts": [
+      20,
+      190
+    ]
+  },
+  "preserving": 27648,
+  "structural": 82944,
+  "within": 13824
+}
