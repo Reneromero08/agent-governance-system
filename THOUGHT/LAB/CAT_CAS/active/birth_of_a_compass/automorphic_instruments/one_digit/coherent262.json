@@ -1,0 +1,119 @@
+{
+  "coefficient": 1000000000,
+  "error_unit": 1000000000000000000000000,
+  "input": "2f9bac8db9d5883dbf8983b0a4c62e3abc5606fa86918aefae3d30c57c2b79f6",
+  "inputs": {
+    "COHERENT262.md": "efd6180fadad9f9a136c37861386fe8c1d6da59435d6879b38153acb6994a78e",
+    "centroid262.json": "a64638c591e94bf01f578a6a9e3e09d8f745bfed2bc33a2d7ec47d49dd8659bb",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "grade262.json": "3af16a16a59f6294df0ed56cb5709049cfd33d22b3389452942ca2807455a22e",
+    "grade262.py": "328922f0b75abd61b074ac5cffe292c2c099fa3478224abf4c8bfab450a915c5",
+    "offer262.json": "2e6829730f2675332a72852e8f5d8f7c6d1bf3d8ba0caafe942feabb67d8ea1f",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "price_unit": 1000000000000,
+  "prices": {
+    "dual_rows": 139,
+    "error": [
+      70779599618,
+      70779599917
+    ],
+    "loose": 425144522559,
+    "lower": 425132594340,
+    "mass": [
+      425141097399,
+      425141097401
+    ],
+    "max_linear": 999980000779,
+    "ratio_99": true,
+    "real_first_order": [
+      30091104,
+      30091105
+    ],
+    "sites": 10240,
+    "tolerance": [
+      70780515670,
+      70780515671
+    ],
+    "upper": 425141121430
+  },
+  "root_error": 100,
+  "summary": {
+    "cross_lower": 9139695467,
+    "larger": true,
+    "midpoint_lower": 60275071,
+    "moved": 139,
+    "moved_midpoint": false,
+    "near_optimal": true,
+    "primes": 139,
+    "prior_lower": 8278202931,
+    "real_lower": 60182008,
+    "weight_upper": 502005316977
+  },
+  "unit": 1000000000000,
+  "worlds": [
+    {
+      "arcs": 648,
+      "circles": 128,
+      "midpoint_upper": 81747758,
+      "outer": {
+        "attempts": 502,
+        "count": 7,
+        "depth": 7,
+        "leaves": 275,
+        "margin": 4813330019,
+        "panels": 48,
+        "reverse": -7
+      },
+      "reference": [
+        [
+          750508634599,
+          9993526153925
+        ],
+        [
+          749551545789,
+          10006477194386
+        ]
+      ],
+      "sign": 1,
+      "total": [
+        1500060180388,
+        20000003348311
+      ]
+    },
+    {
+      "arcs": 649,
+      "circles": 128,
+      "midpoint_upper": 25645804,
+      "outer": {
+        "attempts": 502,
+        "count": 7,
+        "depth": 7,
+        "leaves": 275,
+        "margin": 4393212536,
+        "panels": 48,
+        "reverse": -7
+      },
+      "reference": [
+        [
+          756445757323,
+          10000476870710
+        ],
+        [
+          743494058648,
+          9999519781284
+        ]
+      ],
+      "sign": -1,
+      "total": [
+        1499939815971,
+        19999996651994
+      ]
+    }
+  ]
+}
