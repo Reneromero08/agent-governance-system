@@ -1,0 +1,31 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "receipt": "4ccc4f305bc5c2e8210be5e65ba7005a",
+  "workers": [
+    {
+      "job": "centerlow",
+      "session": "ses_d87139697ffeb53DrdWa2iX2r5",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "c4327c0732efd2a0ba0f8f52d738673e1104aae16dbcdbfdc8447c7fe46edb94",
+      "answer_sha256": "5dabf40cf97b46e777ba389ef29594f6f2c1ad1eca26ff446bc52d1cff39ce09",
+      "review": "Verified the sign and factor of two by integrating the sum of zeros first. The common noisy response at every time supplies the decision-theoretic lower bound. Arb checks the actual residue and circle ratio."
+    },
+    {
+      "job": "centerhigh",
+      "session": "ses_d8713968affegq4LFYxQQRSfJC",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "a4a50934ec9db83572e6ee37073ca818325ffe707d7ff42a5176d3490a70fdf2",
+      "answer_sha256": "48bdec8ecf55c3e120fb38511f04d538afef47c2e21732eda39511f6107cf656",
+      "review": "Use the small target and precision condition together. Keep a polynomial with rational coefficients and estimate its centroid. The unknown complex log ratio enters the proof only."
+    },
+    {
+      "job": "bottleneck",
+      "session": "ses_d871396a1ffePGFcBDIL635vAQ",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "24e65f736112636d5b3edd58dd34a7ed88bd9b757aa32d7d645129b863a7a5ab",
+      "answer_sha256": "3ccac7839a8ff0d2416c7986e2b2a1962f4495e4dd23e041d92732afe41a1913",
+      "review": "Retain the nonconstant, zero-free polynomial factor in the minimum-modulus step. Count multiplicity. Audit the annulus as well as the inner disk."
+    }
+  ]
+}
