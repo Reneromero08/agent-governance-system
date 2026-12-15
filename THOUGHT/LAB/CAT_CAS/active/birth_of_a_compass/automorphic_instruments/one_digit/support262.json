@@ -1,0 +1,124 @@
+{
+  "all": [
+    221
+  ],
+  "expense": 1390,
+  "histogram": [
+    [
+      1,
+      262
+    ],
+    [
+      2,
+      155
+    ],
+    [
+      3,
+      65
+    ],
+    [
+      4,
+      48
+    ],
+    [
+      5,
+      31
+    ],
+    [
+      6,
+      28
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      1
+    ]
+  ],
+  "inputs": {
+    "BASIS262.md": "f799d8d0897450dd4a8c60713197e48b9d2ba226a03d987675d051cd72776792",
+    "CompassSites.lean": "8d97d0a33b794a9a8c4a80323eddd49762c78f6385336daba4669467f8ecf0e7",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "rays262.json": "6f9710db0f1fc58a722b0e6c24d46fc49298c9f9d2d6a6cd23e361c808c49ed5",
+    "sites262.json": "2bf116483b40e960a88b23d929d36511b652c0084e2419fdea57afb700d13724",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "support262.py": "7a9b589bc79c61958145129749c8bba978c9c784b78d6abd867d957321693240",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  },
+  "new_only": [
+    14,
+    15,
+    56,
+    26,
+    43,
+    56,
+    32,
+    1,
+    0,
+    19
+  ],
+  "optimal": 603,
+  "proof": {
+    "dependencies": {
+      "estimator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "feasible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "indistinguishable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "priced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "removal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "required": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "e85c46b19e02f6857d0c93f1c1a79f3f30373c5f17037fdb6055e4c36412cc35",
+    "sha256": "8d97d0a33b794a9a8c4a80323eddd49762c78f6385336daba4669467f8ecf0e7",
+    "status": "lean_kernel_verified"
+  },
+  "public_loss": "646595371695076888359/1000000000000000000000000000000000000",
+  "single": 139,
+  "union": [
+    139,
+    187,
+    252,
+    381,
+    461,
+    527,
+    573,
+    584,
+    584,
+    603
+  ]
+}
