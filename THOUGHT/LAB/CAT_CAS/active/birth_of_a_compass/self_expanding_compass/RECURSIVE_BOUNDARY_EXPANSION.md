@@ -33,6 +33,27 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 61.** In [learning what must be known](learning_what_must_be_known/REPORT.md)
+the Compass learned three local search tables in four experiments.
+The new 16 bits and the previous 32 decoded from the same eight
+weight groups. Reader 61 gained 72 verified forecasts versus 60
+overall, but late switches drove a net increase of 15
+errors. Of 97 errors on extended cases reaching the new method,
+93 were solely in phases with no observed deviation. Three of
+eleven gates passed. Retain the original controls and failed
+fallback identity. Rebuild from every final reading next time.
+
+On 128 fresh wiring cases, demanding a rival to each proposed
+forecast certified 127 without error in 55 additional purchases.
+The full posterior needed 53. Even perfect access to the offered
+menu cannot force the last answer. A supplied construction used
+the difference between rival explanations to generate new probes.
+On two selected obstructions, one and three reliable new triples
+sufficed for every possible reply, meeting both information bounds.
+Can the Compass discover the construction itself, distinguish a
+quiet phase from a hidden change, and test whether its own
+measurement language is sufficient before it spends?
+
 **2026-12-15 at Reader 60.** In [inventing a reference](inventing_a_reference/REPORT.md)
 the Compass located eight hidden weight symmetries from anonymous
 derivatives and chose an intervention to read each. All 128 test
