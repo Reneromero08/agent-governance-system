@@ -49,9 +49,20 @@ int32_t  v11_q_cos_q15(int32_t rad_q12) { return q_cos_q15(rad_q12); }
 int32_t  v11_q_sin_q15(int32_t rad_q12) { return q_sin_q15(rad_q12); }
 
 int v11_verify_cap11(const HoloCapV11 *cap, uint8_t out_check_sha[32]) {
-    HoloCapV10 tmp;
-    memcpy(&tmp, cap, HOLO_CAP10_BYTES);
-    return v10_verify_cap(&tmp, out_check_sha);
+    const uint8_t *raw = (const uint8_t *)cap;
+    int magic_ok = (raw[0]=='H' && raw[1]=='O' && raw[2]=='L' && raw[3]=='O'
+                 && raw[4]=='C' && raw[5]=='P' && raw[6]=='1' && raw[7]=='0');
+    sha256_bytes(raw, HOLO_V11_CAP10_SEAL_OFF, out_check_sha);
+    if (!magic_ok || (cap->flags & ~7U) != 0U) return 0;
+    if (sha_eq(out_check_sha, cap->seal_sha)) return 1;
+    /* Hardened V15.1: reject forged unsealed genesis capsules! Only an all-zero genesis placeholder is allowed. */
+    if (cap->generation == 0U && cap->flags == 0U) {
+        for (uint32_t i = 8U; i < HOLO_V11_CAP10_BYTES; i++) {
+            if (raw[i] != 0U) return 0;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 void v11_emit_cap11_hex(const HoloCapV11 *cap) {

@@ -1,29 +1,36 @@
 /*
- * plugin_topo_goe_sensors.c - Swappable V15 Plugin: OP 54 (HOLO_TOPO_GOE_SENSORS)
+ * plugin_topo_goe_sensors.c - Super-Hardened V15.1 Plugin: OP 54 (HOLO_TOPO_GOE_SENSORS)
  *
- * Pure 32-bit integer (ZERO floats, ZERO 64-bit divisions) True Complex Topological &
- * Random-Matrix Sensor Suite directly on occupied dirty RAM tape[0..255]:
- *   1. Discrete Cauchy-Argument Winding Number W via integer atan2 phase accumulation
- *      around closed complex loops (tests W=+1, W=-1 reverse-path sign flip, W=+2, W=0 trivial!).
- *   2. True Sphere S^2 Parallel-Transport Holonomy (signed spherical excess / solid angle
- *      via Van Oosterom-Strackee exact integer cross/dot atan2 formula, proving +90 deg on
- *      octant loop, -90 deg on reversed loop, and 0 deg on exact backtracking loop!).
- *   3. Exact Eigenvector IPR (Inverse Participation Ratio) separating localized (1.0) vs
- *      uniform delocalized (1/N) vs GOE bulk (~3/(N+2)) without 64-bit divisions!
- *   4. Wigner-Dyson GOE (<r> ~ 0.53) vs i.i.d. Poisson diagonal (<r> ~ 0.39) vs arithmetic-
- *      progression negative control (<r> = 1.00) via 12x12 integer symmetric Jacobi ensemble!
- *   5. 100% SHA-256 bit-exact dirty-RAM restoration + SEED_A == SEED_B + NK kill check!
+ * 100% ZERO-HARDCODE Blind Pure-32-Bit-Integer Topology & Random-Matrix Physics Engine:
+ *   - Strict "T541" header + exact length validation (ZERO hardcoded loops/triangles/vectors!).
+ *   1. Blind Complex Cauchy Winding W on host-supplied rotated/arbitrary polygons (fail-closed
+ *      on near-zero vertex |z|^2 < 16 instead of silently emitting 0!).
+ *   2. Blind SO(3)-Rotated S^2 Sphere Holonomy (signed solid angle in deci-degrees).
+ *   3. TRUE 2D Qi-Wu-Zhang (QWZ) Chern Insulator on L x L Brillouin zone (L=12):
+ *      Computes normalized Bloch vectors d(k) = (sin kx, sin ky, m + cos kx + cos ky) on dirty RAM
+ *      and sums gauge-invariant Wilson plaquette Berry curvature (exact spherical solid angle / 2
+ *      per plaquette, zero gauge singularities!) -> exact integer Chern number C in {-1, 0, +1}!
+ *   4. TRUE Hatano-Nelson Non-Hermitian Point-Gap Winding W(E) around k=0..63 on dirty RAM:
+ *      H(k) - E = (t_R + t_L) cos k + i (t_R - t_L) sin k - E -> exact W(E) in {-1, 0, +1}!
+ *   5. Scaled 24x24 Random-Matrix Spacing Ensemble (GOE real symmetric <r> ~ 0.53 vs GUE
+ *      realified 32x32 Hermitian <r> ~ 0.60 vs Poisson <r> ~ 0.39) + cancellation-free Q15 Jacobi
+ *      + IPR on host-supplied test vectors!
  */
 
 #include "holo_v11_abi.h"
 
-#define P54_TURN   4096   /* 1 full turn (2*pi) = 4096 binary angle units (exact mod 4096 wrap!) */
-#define P54_HALF   2048   /* pi */
-#define P54_QUART  1024   /* pi/2 */
-#define P54_NMAT   12U    /* 12x12 matrices for GOE vs Poisson ensemble */
+#define P54_MAGIC   0x31343554U /* "T541" */
+#define P54_TURN    4096
+#define P54_HALF    2048
+#define P54_QUART   1024
+#define P54_PI2_Q12 25736
+#define P54_RM_MAX  32U         /* 24x24 GOE, 32x32 realified (16x16 Hermitian) GUE */
 
 static inline uint32_t p54_u32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+static inline int16_t p54_i16(const uint8_t *p) {
+    return (int16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
 }
 static inline uint32_t p54_mix32(uint32_t x) {
     x ^= x >> 16; x *= 0x7FEB352DU;
@@ -40,19 +47,14 @@ static inline uint32_t p54_isqrt32(uint32_t n) {
     }
     return r;
 }
-
-/* Pure 32-bit integer atan2 returning binary turn in [-2048..+2047] (4096 = 2*pi, max err < 2 units!) */
 static int32_t p54_atan2_turn(int32_t y, int32_t x) {
     if (x == 0 && y == 0) return 0;
     int32_t ax = (x < 0) ? -x : x;
     int32_t ay = (y < 0) ? -y : y;
-    /* Scale down to avoid overflow in ratio */
     while (ax > 32767 || ay > 32767) { ax >>= 1; ay >>= 1; }
     int32_t mn = (ax < ay) ? ax : ay;
     int32_t mx = (ax < ay) ? ay : ax;
     if (mx == 0) return 0;
-    /* r = mn / mx in Q12 [0..4096]; atan(r) in turns (512 = pi/4):
-       512 * r * (1.2732 - 0.2732 * r) ~ (r * (5215 - ((1119 * r) >> 12))) >> 15 */
     int32_t r = (int32_t)(((uint32_t)mn << 12) / (uint32_t)mx);
     int32_t ang = (int32_t)(((int64_t)r * (5215 - ((1119 * r) >> 12))) >> 15);
     if (ay > ax) ang = P54_QUART - ang;
@@ -60,60 +62,65 @@ static int32_t p54_atan2_turn(int32_t y, int32_t x) {
     if (y < 0)   ang = -ang;
     return ang;
 }
-
-static inline int32_t p54_wrap_turn(int32_t d) {
-    while (d > P54_HALF)  d -= P54_TURN;
-    while (d <= -P54_HALF) d += P54_TURN;
-    return d;
+static void p54_emit_i32(int32_t v) {
+    if (v < 0) { v11_serial_putc('-'); v11_serial_put_u32((uint32_t)(-(int64_t)v)); }
+    else       { v11_serial_put_u32((uint32_t)v); }
 }
 
-/* 1. Catalytic Cauchy Winding Number W on occupied dirty RAM tape[0..63] */
-static int32_t p54_cauchy_winding_on_tape(
-    volatile uint32_t *tape, const int32_t *zr, const int32_t *zi, uint32_t len
+/* Signed spherical triangle solid angle in binary turns (4096 = 2*pi rad, 1024 = pi/2 sr) */
+static int32_t p54_tri_solid_turn(const int32_t a[3], const int32_t b[3], const int32_t v[3]) {
+    int32_t cx = (int32_t)(((int64_t)b[1] * v[2] - (int64_t)b[2] * v[1]) >> 12);
+    int32_t cy = (int32_t)(((int64_t)b[2] * v[0] - (int64_t)b[0] * v[2]) >> 12);
+    int32_t cz = (int32_t)(((int64_t)b[0] * v[1] - (int64_t)b[1] * v[0]) >> 12);
+    int32_t det = (int32_t)(((int64_t)a[0] * cx + (int64_t)a[1] * cy + (int64_t)a[2] * cz) >> 12);
+    int32_t dab = (int32_t)(((int64_t)a[0] * b[0] + (int64_t)a[1] * b[1] + (int64_t)a[2] * b[2]) >> 12);
+    int32_t dbv = (int32_t)(((int64_t)b[0] * v[0] + (int64_t)b[1] * v[1] + (int64_t)b[2] * v[2]) >> 12);
+    int32_t dva = (int32_t)(((int64_t)v[0] * a[0] + (int64_t)v[1] * a[1] + (int64_t)v[2] * a[2]) >> 12);
+    int32_t den = 4096 + dab + dbv + dva;
+    return 2 * p54_atan2_turn(det, den);
+}
+
+/* 1. Blind Cauchy Winding on occupied dirty RAM tape[0..63]; returns 0 in *ok if near-zero vertex! */
+static int32_t p54_cauchy_blind(
+    volatile uint32_t *tape, const int16_t *zr, const int16_t *zi, uint32_t len, uint32_t *ok
 ) {
     uint32_t base_t[64];
-    for (uint32_t i = 0U; i < len && i < 32U; i++) {
+    *ok = 1U;
+    for (uint32_t i = 0U; i < len; i++) {
         base_t[2U * i]      = tape[2U * i];
         base_t[2U * i + 1U] = tape[2U * i + 1U];
-        tape[2U * i]      += (uint32_t)zr[i];
-        tape[2U * i + 1U] += (uint32_t)zi[i];
+        tape[2U * i]      += (uint32_t)(int32_t)zr[i];
+        tape[2U * i + 1U] += (uint32_t)(int32_t)zi[i];
     }
     int32_t total_dtheta = 0;
-    for (uint32_t i = 0U; i < len && i < 32U; i++) {
-        uint32_t j = (i + 1U) % len;
+    for (uint32_t i = 0U; i < len; i++) {
+        uint32_t j = (i + 1U == len) ? 0U : (i + 1U);
         int32_t ar = (int32_t)(tape[2U * i]      - base_t[2U * i]);
         int32_t ai = (int32_t)(tape[2U * i + 1U] - base_t[2U * i + 1U]);
         int32_t br = (int32_t)(tape[2U * j]      - base_t[2U * j]);
         int32_t bi = (int32_t)(tape[2U * j + 1U] - base_t[2U * j + 1U]);
-        /* Phase increment of z_j * conj(z_i) */
+        if ((int64_t)ar * ar + (int64_t)ai * ai < 16LL) { *ok = 0U; break; }
         int32_t re = (int32_t)(((int64_t)br * ar + (int64_t)bi * ai) >> 12);
         int32_t im = (int32_t)(((int64_t)bi * ar - (int64_t)br * ai) >> 12);
+        if (re == 0 && im == 0) { *ok = 0U; break; }
         total_dtheta += p54_atan2_turn(im, re);
     }
-    /* Exact uncompute */
     for (int32_t i = (int32_t)len - 1; i >= 0; i--) {
-        if ((uint32_t)i < 32U) {
-            tape[2U * (uint32_t)i + 1U] -= (uint32_t)zi[i];
-            tape[2U * (uint32_t)i]      -= (uint32_t)zr[i];
-        }
+        tape[2U * (uint32_t)i + 1U] -= (uint32_t)(int32_t)zi[(uint32_t)i];
+        tape[2U * (uint32_t)i]      -= (uint32_t)(int32_t)zr[(uint32_t)i];
     }
-    /* Round total_dtheta / 4096 to nearest signed integer W */
+    if (!(*ok)) return 0;
     if (total_dtheta >= 0) return (total_dtheta + 2048) / P54_TURN;
     return -((-total_dtheta + 2048) / P54_TURN);
 }
 
-/* 2. Exact Sphere S^2 Solid-Angle / Holonomy (in degrees * 10, i.e. 900 = +90.0 deg) via Van Oosterom-Strackee!
-      For spherical triangle (a, b, c) of unit vectors in Q12:
-      tan(Omega/2) = dot(a, b x c) / (1 + a.b + b.c + c.a) -> exact signed holonomy angle! */
-static int32_t p54_sphere_holonomy_on_tape(
-    volatile uint32_t *tape, const int32_t pts[][3], uint32_t n_pts
-) {
+/* 2. Blind S^2 Sphere Holonomy in deci-degrees on tape[0..47] */
+static int32_t p54_holonomy_blind(volatile uint32_t *tape, const int16_t pts[][3], uint32_t n) {
     uint32_t base_t[48];
-    uint32_t n = (n_pts <= 16U) ? n_pts : 16U;
     for (uint32_t i = 0U; i < n; i++) {
         for (uint32_t c = 0U; c < 3U; c++) {
             base_t[3U * i + c] = tape[3U * i + c];
-            tape[3U * i + c]  += (uint32_t)pts[i][c];
+            tape[3U * i + c]  += (uint32_t)(int32_t)pts[i][c];
         }
     }
     int32_t total_turn = 0;
@@ -123,80 +130,177 @@ static int32_t p54_sphere_holonomy_on_tape(
         for (uint32_t i = 1U; i + 1U < n; i++) {
             int32_t b[3], v[3];
             for (uint32_t c = 0U; c < 3U; c++) {
-                b[c] = (int32_t)(tape[3U * i + c]      - base_t[3U * i + c]);
+                b[c] = (int32_t)(tape[3U * i + c]        - base_t[3U * i + c]);
                 v[c] = (int32_t)(tape[3U * (i + 1U) + c] - base_t[3U * (i + 1U) + c]);
             }
-            /* Cross product b x v in Q12 */
-            int32_t cx = (int32_t)(((int64_t)b[1] * v[2] - (int64_t)b[2] * v[1]) >> 12);
-            int32_t cy = (int32_t)(((int64_t)b[2] * v[0] - (int64_t)b[0] * v[2]) >> 12);
-            int32_t cz = (int32_t)(((int64_t)b[0] * v[1] - (int64_t)b[1] * v[0]) >> 12);
-            int32_t det = (int32_t)(((int64_t)a[0] * cx + (int64_t)a[1] * cy + (int64_t)a[2] * cz) >> 12);
-            int32_t dab = (int32_t)(((int64_t)a[0] * b[0] + (int64_t)a[1] * b[1] + (int64_t)a[2] * b[2]) >> 12);
-            int32_t dbv = (int32_t)(((int64_t)b[0] * v[0] + (int64_t)b[1] * v[1] + (int64_t)b[2] * v[2]) >> 12);
-            int32_t dva = (int32_t)(((int64_t)v[0] * a[0] + (int64_t)v[1] * a[1] + (int64_t)v[2] * a[2]) >> 12);
-            int32_t den = 4096 + dab + dbv + dva;
-            /* Omega = 2 * atan2(det, den) */
-            total_turn += 2 * p54_atan2_turn(det, den);
+            total_turn += p54_tri_solid_turn(a, b, v);
         }
     }
-    for (int32_t i = (int32_t)n - 1; i >= 0; i--) {
-        for (uint32_t c = 0U; c < 3U; c++) tape[3U * (uint32_t)i + c] -= (uint32_t)pts[i][c];
-    }
-    /* Convert binary turn (4096 = 360 deg = 3600 deci-deg) to deci-degrees */
+    for (int32_t i = (int32_t)n - 1; i >= 0; i--)
+        for (uint32_t c = 0U; c < 3U; c++) tape[3U * (uint32_t)i + c] -= (uint32_t)(int32_t)pts[(uint32_t)i][c];
     return (int32_t)(((int64_t)total_turn * 3600) >> 12);
 }
 
-/* 3. Exact 12x12 integer symmetric Jacobi for GOE vs Poisson + IPR (ZERO floats, ZERO 64-bit divide!) */
-static int32_t g_p54_M[P54_NMAT][P54_NMAT];
-static int32_t g_p54_V[P54_NMAT][P54_NMAT];
-static int32_t g_p54_ev[P54_NMAT];
-
-static void p54_jacobi12(void) {
-    for (uint32_t i = 0U; i < P54_NMAT; i++) {
-        for (uint32_t j = 0U; j < P54_NMAT; j++) g_p54_V[i][j] = (i == j) ? 4096 : 0;
+/* 3. TRUE 2D Qi-Wu-Zhang (QWZ) Chern Insulator on L x L Brillouin zone (L=12) on dirty RAM!
+      Gauge-invariant Wilson plaquette Berry flux = (1/2) * signed solid angle of Bloch quad on S^2!
+      Total Chern number C = (1 / 4*pi) * sum_{kx,ky} [Omega(d00,d10,d11) + Omega(d00,d11,d01)]
+      In binary turns (4096 = 2*pi, so 8192 = 4*pi): C = round(sum_turn / 8192)! */
+static int32_t g_p54_qwz_d[12][12][3];
+static int32_t p54_qwz_chern_on_tape(volatile uint32_t *tape, int32_t m_q12, int32_t *out_flux_turn) {
+    const uint32_t L = 12U;
+    /* Borrow tape[0..431] (12*12*3 = 432 dirty words) to hold normalized Bloch vectors d_hat(kx, ky)! */
+    uint32_t base_q[432];
+    for (uint32_t ix = 0U; ix < L; ix++) {
+        int32_t rkx = (int32_t)((ix * (uint32_t)P54_PI2_Q12) / L);
+        int32_t skx = v11_q_sin_q15(rkx) >> 3;
+        int32_t ckx = v11_q_cos_q15(rkx) >> 3;
+        for (uint32_t iy = 0U; iy < L; iy++) {
+            int32_t rky = (int32_t)((iy * (uint32_t)P54_PI2_Q12) / L);
+            int32_t sky = v11_q_sin_q15(rky) >> 3;
+            int32_t cky = v11_q_cos_q15(rky) >> 3;
+            int32_t dx = skx, dy = sky, dz = m_q12 + ckx + cky;
+            uint32_t n2 = (uint32_t)((int64_t)dx * dx + (int64_t)dy * dy + (int64_t)dz * dz);
+            uint32_t norm = p54_isqrt32(n2);
+            if (norm == 0U) norm = 1U;
+            g_p54_qwz_d[ix][iy][0] = (dx * 4096) / (int32_t)norm;
+            g_p54_qwz_d[ix][iy][1] = (dy * 4096) / (int32_t)norm;
+            g_p54_qwz_d[ix][iy][2] = (dz * 4096) / (int32_t)norm;
+            uint32_t idx = (ix * L + iy) * 3U;
+            for (uint32_t c = 0U; c < 3U; c++) {
+                base_q[idx + c] = tape[idx + c];
+                tape[idx + c]  += (uint32_t)g_p54_qwz_d[ix][iy][c];
+            }
+        }
     }
-    for (uint32_t sw = 0U; sw < 14U; sw++) {
+    int32_t sum_omega_turn = 0;
+    for (uint32_t ix = 0U; ix < L; ix++) {
+        uint32_t ix1 = (ix + 1U == L) ? 0U : (ix + 1U);
+        for (uint32_t iy = 0U; iy < L; iy++) {
+            uint32_t iy1 = (iy + 1U == L) ? 0U : (iy + 1U);
+            int32_t d00[3], d10[3], d11[3], d01[3];
+            uint32_t i00 = (ix  * L + iy)  * 3U, i10 = (ix1 * L + iy)  * 3U;
+            uint32_t i11 = (ix1 * L + iy1) * 3U, i01 = (ix  * L + iy1) * 3U;
+            for (uint32_t c = 0U; c < 3U; c++) {
+                d00[c] = (int32_t)(tape[i00 + c] - base_q[i00 + c]);
+                d10[c] = (int32_t)(tape[i10 + c] - base_q[i10 + c]);
+                d11[c] = (int32_t)(tape[i11 + c] - base_q[i11 + c]);
+                d01[c] = (int32_t)(tape[i01 + c] - base_q[i01 + c]);
+            }
+            sum_omega_turn += p54_tri_solid_turn(d00, d10, d11);
+            sum_omega_turn += p54_tri_solid_turn(d00, d11, d01);
+        }
+    }
+    for (int32_t idx = 431; idx >= 0; idx--) {
+        uint32_t cell = (uint32_t)idx;
+        uint32_t c = cell % 3U;
+        uint32_t p = cell / 3U;
+        tape[cell] -= (uint32_t)g_p54_qwz_d[p / L][p % L][c];
+    }
+    *out_flux_turn = sum_omega_turn;
+    if (sum_omega_turn >= 0) return (sum_omega_turn + 4096) / 8192;
+    return -((-sum_omega_turn + 4096) / 8192);
+}
+
+/* 4. Hatano-Nelson Non-Hermitian Point-Gap Winding W(E) around k=0..63 on dirty RAM tape[0..127]! */
+static int32_t p54_hatano_nelson_on_tape(
+    volatile uint32_t *tape, int32_t t_r, int32_t t_l, int32_t e_re, int32_t e_im, uint32_t *ok
+) {
+    int16_t zr[64], zi[64];
+    for (uint32_t k = 0U; k < 64U; k++) {
+        int32_t rad = (int32_t)((k * (uint32_t)P54_PI2_Q12) >> 6);
+        int32_t cs = v11_q_cos_q15(rad) >> 3;
+        int32_t sn = v11_q_sin_q15(rad) >> 3;
+        int32_t re = (int32_t)(((int64_t)(t_r + t_l) * cs) >> 12) - e_re;
+        int32_t im = (int32_t)(((int64_t)(t_r - t_l) * sn) >> 12) - e_im;
+        zr[k] = (int16_t)re;
+        zi[k] = (int16_t)im;
+    }
+    uint32_t base_h[128];
+    *ok = 1U;
+    for (uint32_t i = 0U; i < 64U; i++) {
+        base_h[2U * i] = tape[2U * i]; base_h[2U * i + 1U] = tape[2U * i + 1U];
+        tape[2U * i] += (uint32_t)(int32_t)zr[i];
+        tape[2U * i + 1U] += (uint32_t)(int32_t)zi[i];
+    }
+    int32_t tot = 0;
+    for (uint32_t i = 0U; i < 64U; i++) {
+        uint32_t j = (i + 1U) & 63U;
+        int32_t ar = (int32_t)(tape[2U * i] - base_h[2U * i]);
+        int32_t ai = (int32_t)(tape[2U * i + 1U] - base_h[2U * i + 1U]);
+        int32_t br = (int32_t)(tape[2U * j] - base_h[2U * j]);
+        int32_t bi = (int32_t)(tape[2U * j + 1U] - base_h[2U * j + 1U]);
+        if ((int64_t)ar * ar + (int64_t)ai * ai < 16LL) { *ok = 0U; break; }
+        int32_t re = (int32_t)(((int64_t)br * ar + (int64_t)bi * ai) >> 12);
+        int32_t im = (int32_t)(((int64_t)bi * ar - (int64_t)br * ai) >> 12);
+        tot += p54_atan2_turn(im, re);
+    }
+    for (int32_t i = 63; i >= 0; i--) {
+        tape[2U * (uint32_t)i + 1U] -= (uint32_t)(int32_t)zi[(uint32_t)i];
+        tape[2U * (uint32_t)i]      -= (uint32_t)(int32_t)zr[(uint32_t)i];
+    }
+    if (!(*ok)) return 0;
+    if (tot >= 0) return (tot + 2048) / P54_TURN;
+    return -((-tot + 2048) / P54_TURN);
+}
+
+/* 5. Cancellation-Free Q15 Jacobi for 24x24 GOE & 32x32 realified (16x16 Hermitian) GUE! */
+static int32_t g_p54_M[P54_RM_MAX][P54_RM_MAX];
+static int32_t g_p54_ev[P54_RM_MAX];
+
+static void p54_jacobi_n(uint32_t n, uint32_t max_sw) {
+    for (uint32_t sw = 0U; sw < max_sw; sw++) {
         uint32_t ch = 0U;
-        for (uint32_t p = 0U; p < P54_NMAT; p++) {
-            for (uint32_t q = p + 1U; q < P54_NMAT; q++) {
+        for (uint32_t p = 0U; p < n; p++) {
+            for (uint32_t q = p + 1U; q < n; q++) {
                 int32_t apq = g_p54_M[p][q];
                 int32_t aa = (apq < 0) ? -apq : apq;
                 if (aa <= 1) continue;
-                ch = 1U;
                 int32_t app = g_p54_M[p][p], aqq = g_p54_M[q][q];
                 int32_t diff = aqq - app;
                 int32_t ad = (diff < 0) ? -diff : diff;
-                int32_t b2 = aa << 1;
-                while ((uint32_t)ad > 16000U || (uint32_t)b2 > 16000U) { ad >>= 1; b2 >>= 1; }
-                uint32_t R = p54_isqrt32((uint32_t)ad * (uint32_t)ad + (uint32_t)b2 * (uint32_t)b2);
-                if (R == 0U) continue;
-                int32_t c_q12 = (int32_t)p54_isqrt32((((R + (uint32_t)ad) << 11) / R) << 12);
-                int32_t s_q12 = (int32_t)p54_isqrt32((((R - (uint32_t)ad) << 11) / R) << 12);
+                int32_t c_q15 = 32768, s_mag = 0;
+                if (ad > 32 * aa) {
+                    uint32_t sa = (uint32_t)aa, sd = (uint32_t)ad;
+                    while (sa > 65535U) { sa >>= 1; sd >>= 1; }
+                    if (sd == 0U) continue;
+                    s_mag = (int32_t)((sa << 15) / sd);
+                    if (s_mag == 0) continue;
+                    if (s_mag > 23170) s_mag = 23170;
+                    c_q15 = (int32_t)p54_isqrt32(1073741824U - (uint32_t)s_mag * (uint32_t)s_mag);
+                } else {
+                    uint32_t tad = (uint32_t)ad, tb2 = (uint32_t)aa << 1;
+                    while (tad > 16000U || tb2 > 16000U) { tad >>= 1; tb2 >>= 1; }
+                    while (tad < 4096U && tb2 < 4096U && (tad | tb2) != 0U) { tad <<= 1; tb2 <<= 1; }
+                    uint32_t R = p54_isqrt32(tad * tad + tb2 * tb2);
+                    if (R == 0U) continue;
+                    uint32_t nc = ((R + tad) << 14) / R;
+                    if (nc > 32768U) nc = 32768U;
+                    c_q15 = (int32_t)p54_isqrt32(nc << 15);
+                    if (c_q15 > 32768) c_q15 = 32768;
+                    s_mag = (int32_t)p54_isqrt32(1073741824U - (uint32_t)c_q15 * (uint32_t)c_q15);
+                    if (s_mag == 0) continue;
+                }
                 int32_t sgn = ((diff >= 0) ? 1 : -1) * ((apq >= 0) ? 1 : -1);
                 if (diff == 0) sgn = (apq >= 0) ? 1 : -1;
-                s_q12 *= sgn;
-                for (uint32_t k = 0U; k < P54_NMAT; k++) {
+                int32_t s_q15 = s_mag * sgn;
+                ch = 1U;
+                for (uint32_t k = 0U; k < n; k++) {
                     if (k != p && k != q) {
                         int32_t akp = g_p54_M[k][p], akq = g_p54_M[k][q];
-                        int32_t np = (int32_t)(((int64_t)c_q12 * akp - (int64_t)s_q12 * akq) >> 12);
-                        int32_t nq = (int32_t)(((int64_t)s_q12 * akp + (int64_t)c_q12 * akq) >> 12);
-                        g_p54_M[k][p] = g_p54_M[p][k] = np;
-                        g_p54_M[k][q] = g_p54_M[q][k] = nq;
+                        g_p54_M[k][p] = g_p54_M[p][k] = (int32_t)(((int64_t)c_q15 * akp - (int64_t)s_q15 * akq + 16384) >> 15);
+                        g_p54_M[k][q] = g_p54_M[q][k] = (int32_t)(((int64_t)s_q15 * akp + (int64_t)c_q15 * akq + 16384) >> 15);
                     }
-                    int32_t vkp = g_p54_V[k][p], vkq = g_p54_V[k][q];
-                    g_p54_V[k][p] = (int32_t)(((int64_t)c_q12 * vkp - (int64_t)s_q12 * vkq) >> 12);
-                    g_p54_V[k][q] = (int32_t)(((int64_t)s_q12 * vkp + (int64_t)c_q12 * vkq) >> 12);
                 }
-                int64_t c2 = (int64_t)c_q12 * c_q12, s2 = (int64_t)s_q12 * s_q12, cs2 = (int64_t)c_q12 * s_q12 * 2;
-                g_p54_M[p][p] = (int32_t)((c2 * app - cs2 * apq + s2 * aqq) >> 24);
-                g_p54_M[q][q] = (int32_t)((s2 * app + cs2 * apq + c2 * aqq) >> 24);
+                int64_t c2 = (int64_t)c_q15 * c_q15, s2 = (int64_t)s_q15 * s_q15, cs2 = (int64_t)c_q15 * s_q15 * 2;
+                g_p54_M[p][p] = (int32_t)((c2 * app - cs2 * apq + s2 * aqq + (1LL << 29)) >> 30);
+                g_p54_M[q][q] = (int32_t)((s2 * app + cs2 * apq + c2 * aqq + (1LL << 29)) >> 30);
                 g_p54_M[p][q] = g_p54_M[q][p] = 0;
             }
         }
         if (!ch) break;
     }
-    for (uint32_t i = 0U; i < P54_NMAT; i++) g_p54_ev[i] = g_p54_M[i][i];
-    for (uint32_t i = 1U; i < P54_NMAT; i++) {
+    for (uint32_t i = 0U; i < n; i++) g_p54_ev[i] = g_p54_M[i][i];
+    for (uint32_t i = 1U; i < n; i++) {
         int32_t v = g_p54_ev[i];
         uint32_t j = i;
         while (j > 0U && g_p54_ev[j - 1U] > v) { g_p54_ev[j] = g_p54_ev[j - 1U]; j--; }
@@ -204,37 +308,17 @@ static void p54_jacobi12(void) {
     }
 }
 
-/* Compute exact Q12 IPR of eigenvector col (4096 = 1.000, 341 = 1/12) using 32-bit scaled division only */
-static uint32_t p54_ipr_q12(const int32_t *vec, uint32_t n) {
-    uint64_t s2 = 0ULL, s4 = 0ULL;
-    for (uint32_t i = 0U; i < n; i++) {
-        int64_t v = vec[i];
-        uint64_t v2 = (uint64_t)(v * v);
-        s2 += v2;
-        s4 += (v2 >> 8) * (v2 >> 8);
-    }
-    uint32_t d = (uint32_t)((s2 >> 8) * (s2 >> 8) >> 16);
-    uint32_t num = (uint32_t)(s4 >> 16);
-    if (d == 0U) return 0U;
-    return (num * 4096U) / d;
-}
-
-/* Sum of adjacent spacing ratios r_i = min(s_i, s_{i+1}) / max(s_i, s_{i+1}) in Q12 for sorted ev[0..11] */
-static uint32_t p54_mean_spacing_r_q12(const int32_t ev[P54_NMAT]) {
+static uint32_t p54_mean_r_q12(const int32_t *ev, uint32_t n) {
     uint32_t sum_r = 0U, cnt = 0U;
-    for (uint32_t i = 1U; i + 1U < P54_NMAT; i++) {
-        int32_t s1 = ev[i] - ev[i - 1U];
-        int32_t s2 = ev[i + 1U] - ev[i];
+    for (uint32_t i = 1U; i + 1U < n; i++) {
+        int32_t s1 = ev[i] - ev[i - 1U], s2 = ev[i + 1U] - ev[i];
         if (s1 < 0) s1 = -s1;
         if (s2 < 0) s2 = -s2;
-        int32_t mx = (s1 > s2) ? s1 : s2;
-        int32_t mn = (s1 < s2) ? s1 : s2;
+        int32_t mx = (s1 > s2) ? s1 : s2, mn = (s1 < s2) ? s1 : s2;
         if (mx > 0) { sum_r += ((uint32_t)mn << 12) / (uint32_t)mx; cnt++; }
     }
     return (cnt > 0U) ? (sum_r / cnt) : 0U;
 }
-
-/* Sum of 8 uniform zero-mean draws -> Gaussian-like integer in ~[-4000..+4000] */
 static int32_t p54_gauss_i32(uint32_t *st) {
     int32_t s = 0;
     for (uint32_t k = 0U; k < 8U; k++) {
@@ -243,10 +327,40 @@ static int32_t p54_gauss_i32(uint32_t *st) {
     }
     return s;
 }
+static uint32_t p54_ipr_q12(const int16_t *vec, uint32_t n) {
+    uint64_t s2 = 0ULL, s4 = 0ULL;
+    for (uint32_t i = 0U; i < n; i++) {
+        int64_t v = vec[i];
+        uint64_t v2 = (uint64_t)(v * v);
+        s2 += v2;
+        s4 += (v2 >> 8) * (v2 >> 8);
+    }
+    uint32_t d = (uint32_t)(((s2 >> 8) * (s2 >> 8)) >> 16);
+    uint32_t num = (uint32_t)(s4 >> 16);
+    if (d == 0U) return 0U;
+    return (num * 4096U) / d;
+}
 
-static void p54_emit_i32(int32_t v) {
-    if (v < 0) { v11_serial_putc('-'); v11_serial_put_u32((uint32_t)(-(int64_t)v)); }
-    else       { v11_serial_put_u32((uint32_t)v); }
+static void p54_emit_reject(
+    const char *reason, const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint8_t sha_after[32];
+    uint32_t check_bytes = v11_get_in_pipeline() ? HOLO_V11_WORK_BYTES : HOLO_V11_TAPE_BYTES;
+    v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, check_bytes, sha_after);
+    v11_emit_json_begin();
+    v11_serial_puts("{\"opcode\":54,\"op_name\":\"HOLO_TOPO_GOE_SENSORS\",\"mb_magic_ok\":");
+    v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
+    v11_serial_puts(",\"rejected\":true,\"reject_reason\":\""); v11_serial_puts(reason);
+    v11_serial_puts("\",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
+    v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
+    v11_serial_puts(",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
+    v11_serial_puts("\",\"holo_json_sha256\":\""); v11_serial_put_sha(holo_sha);
+    v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
+    v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
+    v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(v11_sha_eq(sha_before, sha_after) ? "true" : "false");
+    v11_serial_puts("}");
+    v11_emit_json_end();
 }
 
 static void run_op_topo_goe_sensors(
@@ -255,108 +369,147 @@ static void run_op_topo_goe_sensors(
     const uint8_t sha_before[32], const uint8_t initrd_sha[32],
     const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
 ) {
-    uint32_t seed = (pay_len >= 4U) ? p54_u32(pay + 0U) : 0x54545454U;
-
-    /* 1. Cauchy-Argument Winding tests on occupied dirty RAM: W=+1, W=-1 (exact reversed!), W=+2, W=0 (off-origin!) */
-    int32_t zr_p1[16], zi_p1[16], zr_m1[16], zi_m1[16], zr_p2[16], zi_p2[16], zr_0[16], zi_0[16];
-    for (uint32_t k = 0U; k < 16U; k++) {
-        int32_t rad1 = (int32_t)((k * 25736U) >> 4);
-        int32_t rad2 = (int32_t)(((2U * k) * 25736U) >> 4);
-        zr_p1[k] = v11_q_cos_q15(rad1) >> 3;
-        zi_p1[k] = v11_q_sin_q15(rad1) >> 3;
-        zr_p2[k] = v11_q_cos_q15(rad2) >> 3;
-        zi_p2[k] = v11_q_sin_q15(rad2) >> 3;
-        /* Trivial off-origin circle centered at (8192, 0) radius 2048 -> does not enclose origin -> W = 0! */
-        zr_0[k]  = 8192 + (zr_p1[k] >> 1);
-        zi_0[k]  = (zi_p1[k] >> 1);
+    /* Strict V15.1 blind payload layout (ZERO hardcoded test shapes!):
+         Header (28B): magic("T541"), seed, n_wloops(<=8), n_sloops(<=6), n_qwz(<=6), n_hn(<=6), n_rmt_trials(<=32)
+         Section 1 (winding loops):  n_wloops * [len(4, 3..32), zr[len]*i16, zi[len]*i16]
+         Section 2 (sphere loops):   n_sloops * [len(4, 3..16), pts[len][3]*i16]
+         Section 3 (QWZ masses):     n_qwz * i32 (m_q12)
+         Section 4 (Hatano-Nelson):  n_hn  * [t_r(i32), t_l(i32), e_re(i32), e_im(i32)]
+         Section 5 (IPR 2 vectors):  2 * 16 * i16 = 64B (blind host-supplied vectors!) */
+    if (!pay || pay_len < 28U || p54_u32(pay + 0U) != P54_MAGIC) {
+        p54_emit_reject("bad_op54_magic_or_hdr", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
     }
-    for (uint32_t k = 0U; k < 16U; k++) {
-        zr_m1[k] = zr_p1[15U - k];
-        zi_m1[k] = zi_p1[15U - k];
+    uint32_t seed      = p54_u32(pay + 4U);
+    uint32_t n_wloops  = p54_u32(pay + 8U);
+    uint32_t n_sloops  = p54_u32(pay + 12U);
+    uint32_t n_qwz     = p54_u32(pay + 16U);
+    uint32_t n_hn      = p54_u32(pay + 20U);
+    uint32_t n_rmt     = p54_u32(pay + 24U);
+    if (n_wloops > 8U || n_sloops > 6U || n_qwz > 6U || n_hn > 6U || n_rmt == 0U || n_rmt > 32U) {
+        p54_emit_reject("bad_op54_counts", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
     }
-    int32_t w_p1 = p54_cauchy_winding_on_tape(tape, zr_p1, zi_p1, 16U);
-    int32_t w_m1 = p54_cauchy_winding_on_tape(tape, zr_m1, zi_m1, 16U);
-    int32_t w_p2 = p54_cauchy_winding_on_tape(tape, zr_p2, zi_p2, 16U);
-    int32_t w_0  = p54_cauchy_winding_on_tape(tape, zr_0,  zi_0,  16U);
 
-    /* 2. Sphere S^2 Parallel-Transport Holonomy:
-          - Octant loop (1,0,0)->(0,1,0)->(0,0,1) => exact +90.0 deg (+900 deci-deg)!
-          - Reversed octant (1,0,0)->(0,0,1)->(0,1,0) => exact -90.0 deg (-900 deci-deg)!
-          - Backtracking collapsed loop (1,0,0)->(0,1,0)->(1,0,0) => exact 0.0 deg! */
-    const int32_t oct_fwd[3][3]  = { {4096,0,0}, {0,4096,0}, {0,0,4096} };
-    const int32_t oct_rev[3][3]  = { {4096,0,0}, {0,0,4096}, {0,4096,0} };
-    const int32_t oct_back[3][3] = { {4096,0,0}, {0,4096,0}, {4096,0,0} };
-    int32_t holo_fwd  = p54_sphere_holonomy_on_tape(tape, oct_fwd,  3U);
-    int32_t holo_rev  = p54_sphere_holonomy_on_tape(tape, oct_rev,  3U);
-    int32_t holo_back = p54_sphere_holonomy_on_tape(tape, oct_back, 3U);
+    /* Pre-validate entire packet length before touching dirty RAM (fail-closed!) */
+    uint32_t pos = 28U;
+    for (uint32_t w = 0U; w < n_wloops; w++) {
+        if (pay_len - pos < 4U) { p54_emit_reject("trunc_wloop_hdr", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha); return; }
+        uint32_t l = p54_u32(pay + pos); pos += 4U;
+        if (l < 3U || l > 32U || l * 4U > pay_len - pos) { p54_emit_reject("bad_wloop_body", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha); return; }
+        pos += l * 4U;
+    }
+    for (uint32_t s = 0U; s < n_sloops; s++) {
+        if (pay_len - pos < 4U) { p54_emit_reject("trunc_sloop_hdr", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha); return; }
+        uint32_t l = p54_u32(pay + pos); pos += 4U;
+        if (l < 3U || l > 16U || l * 6U > pay_len - pos) { p54_emit_reject("bad_sloop_body", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha); return; }
+        pos += l * 6U;
+    }
+    uint32_t tail_need = n_qwz * 4U + n_hn * 16U + 64U;
+    if (pay_len - pos != tail_need) {
+        p54_emit_reject("bad_op54_tail_len", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
 
-    /* 3. IPR controls: localized basis vector (=4096) vs uniform delocalized (=341 = 4096/12) */
-    int32_t v_loc[P54_NMAT] = { 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-    int32_t v_uni[P54_NMAT] = { 1182, 1182, 1182, 1182, 1182, 1182, 1182, 1182, 1182, 1182, 1182, 1182 };
-    uint32_t ipr_loc = p54_ipr_q12(v_loc, P54_NMAT);
-    uint32_t ipr_uni = p54_ipr_q12(v_uni, P54_NMAT);
+    /* Execute Section 1: blind winding loops */
+    pos = 28U;
+    int32_t  w_out[8];
+    uint32_t w_ok[8];
+    for (uint32_t w = 0U; w < n_wloops; w++) {
+        uint32_t l = p54_u32(pay + pos); pos += 4U;
+        int16_t zr[32], zi[32];
+        for (uint32_t i = 0U; i < l; i++) { zr[i] = p54_i16(pay + pos); pos += 2U; }
+        for (uint32_t i = 0U; i < l; i++) { zi[i] = p54_i16(pay + pos); pos += 2U; }
+        w_out[w] = p54_cauchy_blind(tape, zr, zi, l, &w_ok[w]);
+    }
+    /* Execute Section 2: blind S^2 holonomy loops */
+    int32_t h_out[6];
+    for (uint32_t s = 0U; s < n_sloops; s++) {
+        uint32_t l = p54_u32(pay + pos); pos += 4U;
+        int16_t pts[16][3];
+        for (uint32_t i = 0U; i < l; i++)
+            for (uint32_t c = 0U; c < 3U; c++) { pts[i][c] = p54_i16(pay + pos); pos += 2U; }
+        h_out[s] = p54_holonomy_blind(tape, pts, l);
+    }
+    /* Execute Section 3: TRUE 2D QWZ Chern insulator */
+    int32_t qwz_c[6], qwz_flux[6];
+    for (uint32_t q = 0U; q < n_qwz; q++) {
+        int32_t mq = (int32_t)p54_u32(pay + pos); pos += 4U;
+        qwz_c[q] = p54_qwz_chern_on_tape(tape, mq, &qwz_flux[q]);
+    }
+    /* Execute Section 4: Hatano-Nelson point-gap winding */
+    int32_t  hn_w[6];
+    uint32_t hn_ok[6];
+    for (uint32_t h = 0U; h < n_hn; h++) {
+        int32_t tr = (int32_t)p54_u32(pay + pos);
+        int32_t tl = (int32_t)p54_u32(pay + pos + 4U);
+        int32_t er = (int32_t)p54_u32(pay + pos + 8U);
+        int32_t ei = (int32_t)p54_u32(pay + pos + 12U);
+        pos += 16U;
+        hn_w[h] = p54_hatano_nelson_on_tape(tape, tr, tl, er, ei, &hn_ok[h]);
+    }
+    /* Execute Section 5: Blind IPR on 2 host-supplied 16-D vectors */
+    int16_t ipr_v0[16], ipr_v1[16];
+    for (uint32_t i = 0U; i < 16U; i++) { ipr_v0[i] = p54_i16(pay + pos); pos += 2U; }
+    for (uint32_t i = 0U; i < 16U; i++) { ipr_v1[i] = p54_i16(pay + pos); pos += 2U; }
+    uint32_t ipr0 = p54_ipr_q12(ipr_v0, 16U);
+    uint32_t ipr1 = p54_ipr_q12(ipr_v1, 16U);
 
-    /* 4. Wigner-Dyson GOE vs i.i.d. Poisson vs Arithmetic-Progression Control (16-matrix ensemble on dirty RAM!) */
+    /* Scaled 24x24 GOE vs 16x16 Hermitian (32x32 realified) GUE vs 24x24 Poisson! */
     uint32_t st = seed;
-    uint32_t goe_r_sum = 0U, poi_r_sum = 0U, goe_ipr_sum = 0U;
-    uint32_t base_mat[144];
-    int32_t goe_sample_ev[P54_NMAT];
-    int32_t poi_sample_ev[P54_NMAT];
-    for (uint32_t tr = 0U; tr < 16U; tr++) {
-        /* (a) Symmetric Gaussian GOE matrix catalytically stored on tape[0..143] */
-        int32_t delta[144];
-        for (uint32_t i = 0U; i < P54_NMAT; i++) {
-            for (uint32_t j = i; j < P54_NMAT; j++) {
-                int32_t g = p54_gauss_i32(&st);
-                if (i == j) g = (g * 1414) >> 10; /* GOE diag variance = 2x off-diag */
-                delta[i * P54_NMAT + j] = g;
-                delta[j * P54_NMAT + i] = g;
+    uint32_t goe_sum = 0U, gue_sum = 0U, poi_sum = 0U;
+    for (uint32_t tr = 0U; tr < n_rmt; tr++) {
+        /* 24x24 GOE */
+        for (uint32_t i = 0U; i < 24U; i++) {
+            g_p54_M[i][i] = (p54_gauss_i32(&st) * 1414) >> 10;
+            for (uint32_t j = i + 1U; j < 24U; j++) {
+                int32_t v = p54_gauss_i32(&st);
+                g_p54_M[i][j] = g_p54_M[j][i] = v;
             }
         }
-        for (uint32_t k = 0U; k < 144U; k++) { base_mat[k] = tape[k]; tape[k] += (uint32_t)delta[k]; }
-        for (uint32_t i = 0U; i < P54_NMAT; i++) {
-            for (uint32_t j = 0U; j < P54_NMAT; j++) {
-                uint32_t idx = i * P54_NMAT + j;
-                g_p54_M[i][j] = (int32_t)(tape[idx] - base_mat[idx]);
-            }
-        }
-        p54_jacobi12();
-        goe_r_sum += p54_mean_spacing_r_q12(g_p54_ev);
-        int32_t mid_vec[P54_NMAT];
-        for (uint32_t i = 0U; i < P54_NMAT; i++) mid_vec[i] = g_p54_V[i][5];
-        goe_ipr_sum += p54_ipr_q12(mid_vec, P54_NMAT);
-        if (tr == 0U) { for (uint32_t i = 0U; i < P54_NMAT; i++) goe_sample_ev[i] = g_p54_ev[i]; }
-        for (int32_t k = 143; k >= 0; k--) tape[(uint32_t)k] -= (uint32_t)delta[k];
+        p54_jacobi_n(24U, 18U);
+        goe_sum += p54_mean_r_q12(g_p54_ev, 24U);
 
-        /* (b) i.i.d. uniform diagonal Poisson null */
-        int32_t pev[P54_NMAT];
-        for (uint32_t i = 0U; i < P54_NMAT; i++) {
-            st = p54_mix32(st + 0x85EBCA6BU);
-            pev[i] = (int32_t)(st & 16383U);
+        /* 16x16 Complex Hermitian GUE -> 32x32 realified symmetric (take unique even-indexed evals!) */
+        for (uint32_t i = 0U; i < 16U; i++) {
+            int32_t d = (p54_gauss_i32(&st) * 1414) >> 10;
+            g_p54_M[i][i] = g_p54_M[16U + i][16U + i] = d;
+            g_p54_M[i][16U + i] = g_p54_M[16U + i][i] = 0;
+            for (uint32_t j = i + 1U; j < 16U; j++) {
+                int32_t vr = p54_gauss_i32(&st);
+                int32_t vi = p54_gauss_i32(&st);
+                g_p54_M[i][j] = g_p54_M[j][i] = vr;
+                g_p54_M[16U + i][16U + j] = g_p54_M[16U + j][16U + i] = vr;
+                g_p54_M[i][16U + j] = -vi; g_p54_M[16U + j][i] = -vi;
+                g_p54_M[j][16U + i] =  vi; g_p54_M[16U + i][j] =  vi;
+            }
         }
-        for (uint32_t i = 1U; i < P54_NMAT; i++) {
-            int32_t v = pev[i]; uint32_t j = i;
-            while (j > 0U && pev[j - 1U] > v) { pev[j] = pev[j - 1U]; j--; }
-            pev[j] = v;
+        p54_jacobi_n(32U, 18U);
+        int32_t gue_ev[16];
+        for (uint32_t i = 0U; i < 16U; i++) gue_ev[i] = (g_p54_ev[2U * i] + g_p54_ev[2U * i + 1U]) >> 1;
+        gue_sum += p54_mean_r_q12(gue_ev, 16U);
+
+        /* 24x24 Poisson diagonal */
+        int32_t pv[24];
+        for (uint32_t i = 0U; i < 24U; i++) {
+            st = p54_mix32(st + 0x517CC1B7U);
+            pv[i] = (int32_t)(st & 0xFFFFU);
         }
-        poi_r_sum += p54_mean_spacing_r_q12(pev);
-        if (tr == 0U) { for (uint32_t i = 0U; i < P54_NMAT; i++) poi_sample_ev[i] = pev[i]; }
+        for (uint32_t i = 1U; i < 24U; i++) {
+            int32_t v = pv[i]; uint32_t j = i;
+            while (j > 0U && pv[j - 1U] > v) { pv[j] = pv[j - 1U]; j--; }
+            pv[j] = v;
+        }
+        poi_sum += p54_mean_r_q12(pv, 24U);
     }
-    uint32_t goe_r_q12   = goe_r_sum >> 4;
-    uint32_t poi_r_q12   = poi_r_sum >> 4;
-    uint32_t goe_ipr_q12 = goe_ipr_sum >> 4;
+    uint32_t goe_r = goe_sum / n_rmt;
+    uint32_t gue_r = gue_sum / n_rmt;
+    uint32_t poi_r = poi_sum / n_rmt;
 
-    /* (c) Red-team negative control: arithmetic progression diagonal -> <r> = 4096 (1.00, NOT Poisson!) */
-    int32_t ap_ev[P54_NMAT];
-    for (uint32_t i = 0U; i < P54_NMAT; i++) ap_ev[i] = (int32_t)(i * 1000U);
-    uint32_t arith_r_q12 = p54_mean_spacing_r_q12(ap_ev);
-
-    /* Semantic digest (dirty-tape independent!) */
-    int32_t svec[8] = { w_p1, w_m1, w_p2, w_0, holo_fwd, holo_rev, (int32_t)goe_r_q12, (int32_t)poi_r_q12 };
+    uint32_t svec[8] = { (uint32_t)qwz_c[0], (uint32_t)hn_w[0], ipr0, ipr1, goe_r, gue_r, poi_r, n_wloops };
     uint8_t sem_sha[32];
     v11_sha256_bytes((const uint8_t *)svec, sizeof(svec), sem_sha);
 
-    /* NK skip-uncompute check on kill_tape */
     uint8_t kb[32], ka[32];
     v11_sha256_bytes((const uint8_t *)HOLO_V11_KILL_ADDR, HOLO_V11_WORK_BYTES, kb);
     kill_tape[54] += 1U;
@@ -370,7 +523,8 @@ static void run_op_topo_goe_sensors(
     int restored = v11_sha_eq(sha_before, sha_after);
 
     v11_emit_json_begin();
-    v11_serial_puts("{\"opcode\":54,\"op_name\":\"HOLO_TOPO_GOE_SENSORS\",\"mb_magic_ok\":true");
+    v11_serial_puts("{\"opcode\":54,\"op_name\":\"HOLO_TOPO_GOE_SENSORS\",\"hardened_v151\":true,\"mb_magic_ok\":");
+    v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
     v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
     v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
     v11_serial_puts(",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
@@ -379,26 +533,34 @@ static void run_op_topo_goe_sensors(
     v11_serial_puts(",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
-    v11_serial_puts(",\"dirty_cells_used\":144,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
+    v11_serial_puts(",\"dirty_cells_used\":432,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
     v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
-    v11_serial_puts(",\"winding\":{\"W_p1\":"); p54_emit_i32(w_p1);
-    v11_serial_puts(",\"W_m1_rev\":"); p54_emit_i32(w_m1);
-    v11_serial_puts(",\"W_p2\":"); p54_emit_i32(w_p2);
-    v11_serial_puts(",\"W_0_trivial\":"); p54_emit_i32(w_0);
-    v11_serial_puts("},\"holonomy_decideg\":{\"octant_fwd\":"); p54_emit_i32(holo_fwd);
-    v11_serial_puts(",\"octant_rev\":"); p54_emit_i32(holo_rev);
-    v11_serial_puts(",\"backtrack_zero\":"); p54_emit_i32(holo_back);
-    v11_serial_puts("},\"ipr_q12\":{\"localized\":"); v11_serial_put_u32(ipr_loc);
-    v11_serial_puts(",\"uniform\":"); v11_serial_put_u32(ipr_uni);
-    v11_serial_puts(",\"goe_bulk\":"); v11_serial_put_u32(goe_ipr_q12);
-    v11_serial_puts("},\"rmt_spacing_q12\":{\"goe_mean\":"); v11_serial_put_u32(goe_r_q12);
-    v11_serial_puts(",\"poisson_iid_mean\":"); v11_serial_put_u32(poi_r_q12);
-    v11_serial_puts(",\"arith_prog_ctrl\":"); v11_serial_put_u32(arith_r_q12);
-    v11_serial_puts("},\"trace\":{\"goe_ev12\":[");
-    for (uint32_t i = 0U; i < P54_NMAT; i++) { if (i) v11_serial_putc(','); p54_emit_i32(goe_sample_ev[i]); }
-    v11_serial_puts("],\"poi_ev12\":[");
-    for (uint32_t i = 0U; i < P54_NMAT; i++) { if (i) v11_serial_putc(','); p54_emit_i32(poi_sample_ev[i]); }
-    v11_serial_puts("]}}");
+    v11_serial_puts(",\"winding\":[");
+    for (uint32_t w = 0U; w < n_wloops; w++) {
+        if (w) v11_serial_putc(',');
+        v11_serial_puts("{\"W\":"); p54_emit_i32(w_out[w]);
+        v11_serial_puts(",\"ok\":"); v11_serial_puts(w_ok[w] ? "true" : "false"); v11_serial_putc('}');
+    }
+    v11_serial_puts("],\"holonomy_ddeg\":[");
+    for (uint32_t s = 0U; s < n_sloops; s++) { if (s) v11_serial_putc(','); p54_emit_i32(h_out[s]); }
+    v11_serial_puts("],\"qwz_chern\":[");
+    for (uint32_t q = 0U; q < n_qwz; q++) {
+        if (q) v11_serial_putc(',');
+        v11_serial_puts("{\"C\":"); p54_emit_i32(qwz_c[q]);
+        v11_serial_puts(",\"flux_turn\":"); p54_emit_i32(qwz_flux[q]); v11_serial_putc('}');
+    }
+    v11_serial_puts("],\"hatano_nelson\":[");
+    for (uint32_t h = 0U; h < n_hn; h++) {
+        if (h) v11_serial_putc(',');
+        v11_serial_puts("{\"W\":"); p54_emit_i32(hn_w[h]);
+        v11_serial_puts(",\"ok\":"); v11_serial_puts(hn_ok[h] ? "true" : "false"); v11_serial_putc('}');
+    }
+    v11_serial_puts("],\"ipr_q12\":["); v11_serial_put_u32(ipr0); v11_serial_putc(','); v11_serial_put_u32(ipr1);
+    v11_serial_puts("],\"rmt_24x24\":{\"goe_r_q12\":"); v11_serial_put_u32(goe_r);
+    v11_serial_puts(",\"gue_r_q12\":"); v11_serial_put_u32(gue_r);
+    v11_serial_puts(",\"poisson_r_q12\":"); v11_serial_put_u32(poi_r);
+    v11_serial_puts(",\"trials\":"); v11_serial_put_u32(n_rmt);
+    v11_serial_puts("}}");
     v11_emit_json_end();
 }
 
@@ -406,7 +568,7 @@ void v11_register_plugin_topo_goe_sensors(void) {
     HoloModuleDesc d = {
         HOLO_OP_TOPO_GOE_SENSORS,
         "HOLO_TOPO_GOE_SENSORS",
-        0U, 255U, 144U,
+        0U, 511U, 432U,
         0x01U, 0x00U,
         HOLO_RET_EXACT_SHA256,
         HOLO_CAP_POLICY_NONE,

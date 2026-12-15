@@ -121,14 +121,18 @@ static int p44_preflight_validate(
             *out_fail_node = i; *out_reason = "out_of_bounds_next_false"; return 0;
         }
         /* Validate EVERY declared node's HoloCapV11 SHA-256 BEFORE Node 0 runs (even untaken branches!) */
+        if (m && m->cap_policy != HOLO_CAP_POLICY_NONE && m->cap_policy != HOLO_CAP_POLICY_CAP10) {
+            *out_fail_node = i; *out_reason = "unknown_ir_cap_policy"; return 0;
+        }
         if (m && m->cap_policy == HOLO_CAP_POLICY_CAP10) {
-            if (nd->pay_len < (uint32_t)m->cap_payload_off + HOLO_V11_CAP10_BYTES) {
+            uint32_t cap_off = (uint32_t)m->cap_payload_off;
+            if (nd->pay_len < HOLO_V11_CAP10_BYTES || cap_off > nd->pay_len - HOLO_V11_CAP10_BYTES) {
                 *out_fail_node = i; *out_reason = "short_ir_capsule_payload"; return 0;
             }
             HoloCapV11 cap;
             uint8_t chk[32];
-            p44_copy(&cap, pay + body_off + nd->pay_off + m->cap_payload_off, HOLO_V11_CAP10_BYTES);
-            if (!v11_verify_cap11(&cap, chk)) {
+            p44_copy(&cap, pay + body_off + nd->pay_off + cap_off, HOLO_V11_CAP10_BYTES);
+            if ((cap.flags & ~7U) != 0U || !v11_verify_cap11(&cap, chk)) {
                 *out_fail_node = i; *out_reason = "tampered_ir_capsule_preflight"; return 0;
             }
         }
@@ -153,7 +157,8 @@ void run_op_catalytic_ir_router_v12(
     if (!p44_preflight_validate(pay, pay_len, &hdr, nodes, &body_off, &fail_node, &fail_reason)) {
         uint8_t sha_after[32];
         v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_TAPE_BYTES, sha_after);
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"opcode\":44,\"op_name\":\"HOLO_CATALYTIC_IR_ROUTER\",\"mb_magic_ok\":true");
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"opcode\":44,\"op_name\":\"HOLO_CATALYTIC_IR_ROUTER\",\"mb_magic_ok\":");
+        v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
         v11_serial_puts(",\"abi_version\":"); v11_serial_put_u32(HOLO_V11_ABI_VERSION);
         v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
         v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
@@ -169,9 +174,15 @@ void run_op_catalytic_ir_router_v12(
         return;
     }
 
+    static uint32_t p44_shadow_work[HOLO_V11_BUS_BASE];
+    static uint32_t p44_shadow_bus[HOLO_V11_BUS_WORDS];
     uint8_t sha_work_before[32];
     v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_WORK_BYTES, sha_work_before);
-    for (uint32_t i = 0U; i < HOLO_V11_BUS_WORDS; i++) v11_set_bus_base(i, tape[HOLO_V11_BUS_BASE + i]);
+    for (uint32_t i = 0U; i < HOLO_V11_BUS_BASE; i++) p44_shadow_work[i] = tape[i];
+    for (uint32_t i = 0U; i < HOLO_V11_BUS_WORDS; i++) {
+        p44_shadow_bus[i] = tape[HOLO_V11_BUS_BASE + i];
+        v11_set_bus_base(i, p44_shadow_bus[i]);
+    }
 
     uint8_t trace_sha[32];
     p44_copy(trace_sha, sha_before, 32U);
@@ -179,6 +190,7 @@ void run_op_catalytic_ir_router_v12(
     uint32_t step_bus[P44_MAX_STEPS][8];
     uint32_t steps = 0U, restored_cnt = 0U;
     int stopped_on_dirty = 0;
+    int bus_mask_viol = 0;
     int step_cap_hit = 0;
     uint32_t cur = hdr.entry_node;
 
@@ -187,9 +199,12 @@ void run_op_catalytic_ir_router_v12(
         const P44IrNode *nd = &nodes[cur];
         exec_nodes[steps] = cur;
         exec_ops[steps]   = nd->opcode;
+        uint32_t bus_pre[8];
+        for (uint32_t b = 0U; b < 8U; b++) bus_pre[b] = v11_bus_read(tape, b);
 
+        const HoloModuleDesc *m = 0;
         if (nd->opcode != P44_NOP_BRANCH_OP) {
-            const HoloModuleDesc *m = v11_find_module(nd->opcode);
+            m = v11_find_module(nd->opcode);
             m->fn(tape, kill_tape, pay + body_off + nd->pay_off, nd->pay_len,
                   sha_work_before, initrd_sha, holo_sha, initrd_len, abc_sha);
         }
@@ -197,7 +212,21 @@ void run_op_catalytic_ir_router_v12(
         uint8_t sha_work_mid[32];
         v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_WORK_BYTES, sha_work_mid);
         int clean = v11_sha_eq(sha_work_before, sha_work_mid);
-        if (clean) restored_cnt++;
+        if (m) {
+            uint8_t bus_chg = 0U;
+            for (uint32_t b = 0U; b < 8U; b++) {
+                if (v11_bus_read(tape, b) != bus_pre[b]) bus_chg |= (uint8_t)(1U << b);
+            }
+            if ((bus_chg & (uint8_t)(~m->bus_write_mask)) != 0U) {
+                bus_mask_viol = 1;
+                clean = 0;
+            }
+        }
+        if (clean) {
+            restored_cnt++;
+        } else {
+            for (uint32_t i = 0U; i < HOLO_V11_BUS_BASE; i++) tape[i] = p44_shadow_work[i];
+        }
 
         uint32_t bval = v11_bus_read(tape, nd->pred_slot);
         int taken = p44_eval_pred(nd, bval);
@@ -230,8 +259,7 @@ void run_op_catalytic_ir_router_v12(
     uint32_t final_bus[8];
     for (uint32_t i = 0U; i < 8U; i++) {
         final_bus[i] = v11_bus_read(tape, i);
-        uint32_t delta = tape[HOLO_V11_BUS_BASE + i] ^ v11_get_bus_base(i);
-        tape[HOLO_V11_BUS_BASE + i] ^= delta;
+        tape[HOLO_V11_BUS_BASE + i] = p44_shadow_bus[i];
     }
     v11_set_in_pipeline(0);
 
@@ -239,7 +267,8 @@ void run_op_catalytic_ir_router_v12(
     v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_TAPE_BYTES, sha_after);
     int restored_exact = v11_sha_eq(sha_before, sha_after);
 
-    v11_serial_puts("QEMU_JSON_BEGIN\n{\"opcode\":44,\"op_name\":\"HOLO_CATALYTIC_IR_ROUTER\",\"mb_magic_ok\":true");
+    v11_serial_puts("QEMU_JSON_BEGIN\n{\"opcode\":44,\"op_name\":\"HOLO_CATALYTIC_IR_ROUTER\",\"mb_magic_ok\":");
+    v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
     v11_serial_puts(",\"abi_version\":"); v11_serial_put_u32(HOLO_V11_ABI_VERSION);
     v11_serial_puts(",\"preflight_ok\":true");
     v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
@@ -254,6 +283,7 @@ void run_op_catalytic_ir_router_v12(
     v11_serial_puts(",\"nodes_executed\":"); v11_serial_put_u32(steps);
     v11_serial_puts(",\"nodes_restored\":"); v11_serial_put_u32(restored_cnt);
     v11_serial_puts(",\"stopped_on_dirty_node\":"); v11_serial_puts(stopped_on_dirty ? "true" : "false");
+    v11_serial_puts(",\"bus_mask_violation\":"); v11_serial_puts(bus_mask_viol ? "true" : "false");
     v11_serial_puts(",\"step_cap_hit\":"); v11_serial_puts(step_cap_hit ? "true" : "false");
     v11_serial_puts(",\"executed_nodes\":[");
     for (uint32_t s = 0U; s < steps; s++) { if (s) v11_serial_putc(','); v11_serial_put_u32(exec_nodes[s]); }

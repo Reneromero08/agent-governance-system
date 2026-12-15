@@ -42,6 +42,7 @@
 #define HOLO_OP_WALL4_GF2_SAT     56U
 #define HOLO_OP_FACTORED_PATCH    57U
 #define HOLO_OP_TASKHOLO_CS       58U
+#define HOLO_OP_FRONTIER_UNIFY    59U
 #define HOLO_OP_NEO_UART_RESERVED 0x4E454F0BU
 
 /* Return & admission policies (fail-closed before Stage 0!) */
@@ -151,6 +152,8 @@ void v11_register_plugin_flinch_boundary_guard(void);
 void v11_register_plugin_wall4_gf2_probsat(void);
 void v11_register_plugin_factored_neural_patch(void);
 void v11_register_plugin_taskholo_commonsense(void);
+void v11_register_plugin_frontier_unify(void);
+int  v11_mb_magic_is_ok(void);
 void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,

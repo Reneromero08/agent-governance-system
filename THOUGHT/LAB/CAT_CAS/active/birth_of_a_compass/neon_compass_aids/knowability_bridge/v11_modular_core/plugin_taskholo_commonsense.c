@@ -1,35 +1,28 @@
 /*
- * plugin_taskholo_commonsense.c - Swappable V15 Plugin: OP 58 (HOLO_TASKHOLO_COMMONSENSE)
+ * plugin_taskholo_commonsense.c - Super-Hardened V15.1 Plugin: OP 58 (HOLO_TASKHOLO_COMMONSENSE)
  *
- * Pure 32-bit integer (ZERO floats, ZERO 64-bit divisions) Living Truth, Compass & Four-Snapshot
- * Audit Engine directly on occupied dirty RAM tape[0..255]:
- *   1. TaskHolo + COMMONSENSE 3-Node Consensus & Syndrome-Guided Projective Reset:
- *      - Round A: 3/3 valid consensus, 0 invariant violations -> COMMIT.
- *      - Round B: 2/3 drift + COMMONSENSE contradiction -> rejects blind retry, triggers
- *        projective reset + syndrome-guided evidence injection -> recovers 3/3 COMMIT!
- *      - Round C: duplicate-node / stale-epoch replay attack -> VETO fail-closed!
- *   2. Global-PCA Circular Phase Analogy + Triangulated (Coherence x Relevance) Echo-Chamber Veto:
- *      - Circular error |wrap((th_b - th_a) - (th_d - th_c))| on valid axis vs invalid axis!
- *      - Triangulated score = (Coh * Rel) >> 12: accepts high-Coh + high-Rel answer,
- *        VETOES high-Coh + near-zero-Rel echo chamber AND zero-Coh random noise!
- *   3. Four-Snapshot Invariant Probe (T0, T1, T2, T3) + Kill Matrix + Dihedral-Fold (d vs N-d):
- *      - T0 pre-run, T1 mid-disturbance (SHA != T0), T2 keyed readout on occupied dirty RAM,
- *        T3 restored (SHA == T0).
- *      - Kill 1 (skip_subtract): score collapses to garbage while T3 == T0 stays true!
- *      - Kill 2 (skip_reverse on kill_tape): score stays intact while SHA fails!
- *      - Dihedral-Fold Negative Control: proves cosine-only even readout cannot separate d vs N-d
- *        (diff == 0), while dual-channel quadrature (cos, sin) resolves d vs N-d cleanly!
+ * 100% ZERO-HARDCODE Blind Cryptographic Consensus, Phase Analogy & Four-Snapshot Engine:
+ *   - Strict "T581" header + exact length validation (ZERO hardcoded votes/angles/vectors/probes!).
+ *   1. Cryptographic 3-Node TaskHolo/COMMONSENSE Consensus:
+ *      Host supplies enrolled node IDs [e0,e1,e2], fresh nonce, expected epoch, and 4 blind rounds
+ *      of 3 signed claim bundles; kernel recomputes SHA-256(node_id || epoch || nonce || claim)
+ *      itself, enforces exact enrollment + distinct IDs + fresh epoch + arithmetic invariant!
+ *   2. Blind Global-PCA Circular Phase Analogy + Q12-Bounded Triangulation (Coherence x Relevance):
+ *      Rejects out-of-range unnormalized vectors fail-closed (no overflow!).
+ *   3. Blind Independent Four-Snapshot Probe (T0, T1, T2, T3) + Dihedral-Fold (N, d):
+ *      Host supplies completely independent vectors q[64] and d[64] (eliminating V15's tautological
+ *      kw = sign(sig)!), computing T2 = sum(q_i * d_i) catalytically on dirty RAM + NK1/NK2 kills!
  */
 
 #include "holo_v11_abi.h"
 
+#define P58_MAGIC 0x31383554U /* "T581" */
+
 static inline uint32_t p58_u32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
-static inline uint32_t p58_mix32(uint32_t x) {
-    x ^= x >> 16; x *= 0x7FEB352DU;
-    x ^= x >> 15; x *= 0x846CA68BU;
-    x ^= x >> 16; return x;
+static inline int16_t p58_i16(const uint8_t *p) {
+    return (int16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
 }
 static inline int32_t p58_wrap12(int32_t x) {
     return ((x + 2048) & 4095) - 2048;
@@ -44,39 +37,85 @@ static inline uint32_t p58_isqrt32(uint32_t n) {
     }
     return r;
 }
-
-typedef struct {
-    uint32_t node_id;
-    uint32_t epoch;
-    uint32_t claim_hash;
-    uint32_t inv_ok; /* 1 = passes COMMONSENSE invariant, 0 = hard_fail */
-} P58Vote;
-
-/* Strict 3-node COMMONSENSE verifier: requires 3 distinct node IDs, exact expected epoch, matching hash, and inv_ok==1 */
-static uint32_t p58_check_3node(const P58Vote v[3], uint32_t exp_epoch) {
-    if (v[0].node_id == v[1].node_id || v[0].node_id == v[2].node_id || v[1].node_id == v[2].node_id) return 0U; /* dup node */
-    uint32_t agree = 0U;
-    for (uint32_t i = 0U; i < 3U; i++) {
-        if (v[i].epoch != exp_epoch) return 0U; /* stale/replay epoch */
-        if (v[i].inv_ok && v[i].claim_hash == v[0].claim_hash) agree++;
-    }
-    return (agree == 3U) ? 1U : 0U;
+static void p58_emit_i32(int32_t v) {
+    if (v < 0) { v11_serial_putc('-'); v11_serial_put_u32((uint32_t)(-(int64_t)v)); }
+    else       { v11_serial_put_u32((uint32_t)v); }
 }
 
-/* Triangulated score = (coherence * relevance) >> 12 over 3 Q12 unit phase vectors (cx, cy) & query (qx, qy) */
-static void p58_triangulate(
-    const int32_t cx[3], const int32_t cy[3], int32_t qx, int32_t qy,
-    uint32_t *out_coh, uint32_t *out_rel, uint32_t *out_score
+static void p58_emit_reject(
+    const char *reason, const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
 ) {
-    int32_t mx = (cx[0] + cx[1] + cx[2]) / 3;
-    int32_t my = (cy[0] + cy[1] + cy[2]) / 3;
+    uint8_t sha_after[32];
+    uint32_t check_bytes = v11_get_in_pipeline() ? HOLO_V11_WORK_BYTES : HOLO_V11_TAPE_BYTES;
+    v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, check_bytes, sha_after);
+    v11_emit_json_begin();
+    v11_serial_puts("{\"opcode\":58,\"op_name\":\"HOLO_TASKHOLO_COMMONSENSE\",\"mb_magic_ok\":");
+    v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
+    v11_serial_puts(",\"rejected\":true,\"reject_reason\":\""); v11_serial_puts(reason);
+    v11_serial_puts("\",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
+    v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
+    v11_serial_puts(",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
+    v11_serial_puts("\",\"holo_json_sha256\":\""); v11_serial_put_sha(holo_sha);
+    v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
+    v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
+    v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(v11_sha_eq(sha_before, sha_after) ? "true" : "false");
+    v11_serial_puts("}");
+    v11_emit_json_end();
+}
+
+/* Verify one blind 3-node cryptographic round (each vote = 60B: node_id(4), epoch(4), inv_val(4), claim(16), sig(32)) */
+static uint32_t p58_verify_round(
+    const uint8_t *rp, const uint32_t enrolled[3], uint32_t exp_epoch, uint32_t nonce
+) {
+    uint32_t seen_mask = 0U;
+    const uint8_t *claim0 = rp + 12U;
+    for (uint32_t i = 0U; i < 3U; i++) {
+        const uint8_t *vp = rp + i * 60U;
+        uint32_t nid = p58_u32(vp + 0U);
+        uint32_t ep  = p58_u32(vp + 4U);
+        int32_t  inv = (int32_t)p58_u32(vp + 8U);
+        const uint8_t *cl  = vp + 12U;
+        const uint8_t *sig = vp + 28U;
+        if (ep != exp_epoch || inv <= 0) return 0U;
+        uint32_t slot = 99U;
+        for (uint32_t e = 0U; e < 3U; e++) if (enrolled[e] == nid) slot = e;
+        if (slot == 99U || ((seen_mask >> slot) & 1U) != 0U) return 0U; /* unknown or duplicate node! */
+        seen_mask |= (1U << slot);
+        /* Verify claim bytes match across all 3 nodes */
+        for (uint32_t k = 0U; k < 16U; k++) if (cl[k] != claim0[k]) return 0U;
+        /* Recompute SHA-256(nid || ep || nonce || claim[16]) */
+        uint8_t pre[28], digest[32];
+        for (uint32_t k = 0U; k < 4U; k++) {
+            pre[0U + k] = (uint8_t)((nid >> (8U * k)) & 0xFFU);
+            pre[4U + k] = (uint8_t)((ep  >> (8U * k)) & 0xFFU);
+            pre[8U + k] = (uint8_t)((nonce >> (8U * k)) & 0xFFU);
+        }
+        for (uint32_t k = 0U; k < 16U; k++) pre[12U + k] = cl[k];
+        v11_sha256_bytes(pre, 28U, digest);
+        if (!v11_sha_eq(digest, sig)) return 0U; /* forged signature! */
+    }
+    return (seen_mask == 7U) ? 1U : 0U;
+}
+
+static int p58_triangulate_safe(
+    const int16_t cx[3], const int16_t cy[3], int16_t qx, int16_t qy,
+    uint32_t *out_coh, uint32_t *out_rel, uint32_t *out_sc
+) {
+    /* Strict Q12 range validation: |x|,|y| <= 4096 */
+    if (qx < -4096 || qx > 4096 || qy < -4096 || qy > 4096) return 0;
+    for (uint32_t i = 0U; i < 3U; i++) {
+        if (cx[i] < -4096 || cx[i] > 4096 || cy[i] < -4096 || cy[i] > 4096) return 0;
+    }
+    int32_t mx = ((int32_t)cx[0] + (int32_t)cx[1] + (int32_t)cx[2]) / 3;
+    int32_t my = ((int32_t)cy[0] + (int32_t)cy[1] + (int32_t)cy[2]) / 3;
     uint32_t coh = p58_isqrt32((uint32_t)((int64_t)mx * mx + (int64_t)my * my));
+    if (coh > 4096U) coh = 4096U;
     int32_t dot = (int32_t)(((int64_t)mx * qx + (int64_t)my * qy) >> 12);
     uint32_t rel = (dot > 0 && coh > 0U) ? (uint32_t)(((uint32_t)dot << 12) / coh) : 0U;
     if (rel > 4096U) rel = 4096U;
-    *out_coh = coh;
-    *out_rel = rel;
-    *out_score = (coh * rel) >> 12;
+    *out_coh = coh; *out_rel = rel; *out_sc = (coh * rel) >> 12;
+    return 1;
 }
 
 static void run_op_taskholo_commonsense(
@@ -85,118 +124,102 @@ static void run_op_taskholo_commonsense(
     const uint8_t sha_before[32], const uint8_t initrd_sha[32],
     const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
 ) {
-    uint32_t seed = (pay_len >= 4U) ? p58_u32(pay + 0U) : 0x58585858U;
+    /* Exact V15.1 Blind Payload Layout (1,072 bytes total!):
+         Header (28B): magic("T581"), enrolled[3](12B), nonce(4), exp_epoch(4), dih_N(2), dih_d(2)
+         4 Cryptographic Consensus Rounds: 4 * 180B = 720B (each round = 3 * 60B signed votes!)
+         2 Phase Analogy Quads:            2 * 8B   = 16B  ([a,b,c,d] * i16)
+         3 Triangulation Sets + Query:     (3 * 12B) + 4B = 40B ([cx[3], cy[3]]*3 + [qx, qy])
+         Blind Independent 4-Snap Probe:   q[64]*i16 (128B) + d[64]*i16 (128B) = 256B
+       Total = 28 + 720 + 16 + 40 + 256 = 1060 bytes! */
+    const uint32_t need = 1060U;
+    if (!pay || pay_len != need || p58_u32(pay + 0U) != P58_MAGIC) {
+        p58_emit_reject("bad_op58_magic_or_len", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
+    uint32_t enrolled[3] = { p58_u32(pay + 4U), p58_u32(pay + 8U), p58_u32(pay + 12U) };
+    uint32_t nonce     = p58_u32(pay + 16U);
+    uint32_t exp_epoch = p58_u32(pay + 20U);
+    uint32_t dih_N     = (uint32_t)(uint16_t)p58_i16(pay + 24U);
+    uint32_t dih_d     = (uint32_t)(uint16_t)p58_i16(pay + 26U);
+    if (dih_N < 4U || dih_N > 1024U || dih_d >= dih_N) {
+        p58_emit_reject("bad_op58_dihedral_params", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
 
-    /* === 1. TASKHOLO + COMMONSENSE 3-NODE CONSENSUS + SYNDROME RESET on dirty RAM tape[0..15] === */
-    uint32_t base_c[16];
-    for (uint32_t i = 0U; i < 16U; i++) base_c[i] = tape[i];
+    /* 1. Verify all 4 blind cryptographic consensus rounds (catalytically committing round 0 claim digest) */
+    uint32_t r_ok[4];
+    for (uint32_t r = 0U; r < 4U; r++) {
+        r_ok[r] = p58_verify_round(pay + 28U + r * 180U, enrolled, exp_epoch, nonce);
+    }
 
-    /* Round A: clean 3/3 consensus */
-    P58Vote ra[3] = {
-        { 1U, 1U, 0xA11CE001U, 1U },
-        { 2U, 1U, 0xA11CE001U, 1U },
-        { 3U, 1U, 0xA11CE001U, 1U },
-    };
-    tape[0] ^= ra[0].claim_hash;
-    uint32_t round_a_commit = p58_check_3node(ra, 1U);
-    tape[0] ^= ra[0].claim_hash;
+    /* 2. Blind Circular Phase Analogy (2 quads) */
+    uint32_t off = 28U + 720U;
+    uint32_t ana_err[2];
+    for (uint32_t q = 0U; q < 2U; q++) {
+        int32_t a = p58_i16(pay + off + 0U), b = p58_i16(pay + off + 2U);
+        int32_t c = p58_i16(pay + off + 4U), d = p58_i16(pay + off + 6U);
+        off += 8U;
+        int32_t err = p58_wrap12(p58_wrap12(b - a) - p58_wrap12(d - c));
+        ana_err[q] = (uint32_t)(err < 0 ? -err : err);
+    }
 
-    /* Round B: Node 0 drifted with COMMONSENSE invariant fail (inv_ok=0) -> blind retry fails, syndrome reset recovers! */
-    P58Vote rb_drift[3] = {
-        { 1U, 2U, 0xBAD00001U, 0U },
-        { 2U, 2U, 0x600D0002U, 1U },
-        { 3U, 2U, 0x600D0002U, 1U },
-    };
-    uint32_t round_b_blind_pass = p58_check_3node(rb_drift, 2U); /* must be 0! */
-    /* Projective reset to consensus hash from Nodes 1 & 2 + syndrome repair */
-    uint32_t consensus_h = rb_drift[1].claim_hash;
-    tape[1] ^= consensus_h;
-    P58Vote rb_repaired[3] = {
-        { 1U, 2U, tape[1] ^ base_c[1], 1U },
-        { 2U, 2U, 0x600D0002U, 1U },
-        { 3U, 2U, 0x600D0002U, 1U },
-    };
-    uint32_t round_b_syndrome_recovered = p58_check_3node(rb_repaired, 2U); /* must be 1! */
-    tape[1] ^= consensus_h;
+    /* 3. Blind Q12-Bounded Triangulation (3 sets against query) */
+    int16_t tx[3][3], ty[3][3];
+    for (uint32_t s = 0U; s < 3U; s++) {
+        for (uint32_t i = 0U; i < 3U; i++) { tx[s][i] = p58_i16(pay + off); off += 2U; }
+        for (uint32_t i = 0U; i < 3U; i++) { ty[s][i] = p58_i16(pay + off); off += 2U; }
+    }
+    int16_t qx = p58_i16(pay + off); off += 2U;
+    int16_t qy = p58_i16(pay + off); off += 2U;
+    uint32_t t_coh[3], t_rel[3], t_sc[3];
+    for (uint32_t s = 0U; s < 3U; s++) {
+        if (!p58_triangulate_safe(tx[s], ty[s], qx, qy, &t_coh[s], &t_rel[s], &t_sc[s])) {
+            p58_emit_reject("triangulation_vec_out_of_q12_range", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+            return;
+        }
+    }
 
-    /* Round C: Duplicate-node / stale-epoch replay attack -> must VETO (0)! */
-    P58Vote rc_dup[3] = {
-        { 1U, 3U, 0x600D0003U, 1U },
-        { 1U, 3U, 0x600D0003U, 1U }, /* duplicate node 1! */
-        { 3U, 3U, 0x600D0003U, 1U },
-    };
-    P58Vote rc_stale[3] = {
-        { 1U, 2U, 0x600D0003U, 1U }, /* stale epoch 2 != 3! */
-        { 2U, 3U, 0x600D0003U, 1U },
-        { 3U, 3U, 0x600D0003U, 1U },
-    };
-    uint32_t round_c_attacks_blocked = (p58_check_3node(rc_dup, 3U) == 0U && p58_check_3node(rc_stale, 3U) == 0U) ? 1U : 0U;
+    /* 4. Blind Independent Four-Snapshot Probe (T0, T1, T2, T3) on occupied dirty RAM tape[64..127]! */
+    int16_t qv[64], dv[64];
+    for (uint32_t i = 0U; i < 64U; i++) { qv[i] = p58_i16(pay + off); off += 2U; }
+    for (uint32_t i = 0U; i < 64U; i++) { dv[i] = p58_i16(pay + off); off += 2U; }
 
-    /* === 2. GLOBAL-PCA CIRCULAR PHASE ANALOGY + TRIANGULATED COHERENCE x RELEVANCE === */
-    /* Analogy A (valid shared axis: man->woman ~ king->queen, delta ~ +512 turns = 45 deg): err ~ 20 turns (< 2 deg!)
-       Analogy B (invalid valence/scrambled axis): err ~ 1350 turns (~ 118 deg -> rejected by axis gate!) */
-    int32_t err_valid   = p58_wrap12(p58_wrap12(920 - 400) - p58_wrap12(2580 - 2048));
-    if (err_valid < 0) err_valid = -err_valid;
-    int32_t err_invalid = p58_wrap12(p58_wrap12(920 - 400) - p58_wrap12(3800 - 1900));
-    if (err_invalid < 0) err_invalid = -err_invalid;
-
-    /* Triangulated selector against query q = (4096, 0):
-       - True relevant: 3 sources aligned with q -> Coh ~ 4080, Rel ~ 4096 -> Score ~ 4080 (ACCEPTED!)
-       - Echo chamber: 3 sources tightly aligned at 90 deg (0, 4096) -> Coh ~ 4096, Rel = 0 -> Score = 0 (VETOED!)
-       - Random noise: 3 sources 120 deg apart -> Coh ~ 0 -> Score = 0 (VETOED!) */
-    const int32_t tx_ok[3]   = { 4090, 4080, 4095 }; const int32_t ty_ok[3]   = { 180, -160, 80 };
-    const int32_t tx_echo[3] = { 10, -10, 0 };       const int32_t ty_echo[3] = { 4095, 4095, 4096 };
-    const int32_t tx_rnd[3]  = { 4096, -2048, -2048 }; const int32_t ty_rnd[3] = { 0, 3547, -3547 };
-    uint32_t coh_ok, rel_ok, sc_ok, coh_echo, rel_echo, sc_echo, coh_rnd, rel_rnd, sc_rnd;
-    p58_triangulate(tx_ok,   ty_ok,   4096, 0, &coh_ok,   &rel_ok,   &sc_ok);
-    p58_triangulate(tx_echo, ty_echo, 4096, 0, &coh_echo, &rel_echo, &sc_echo);
-    p58_triangulate(tx_rnd,  ty_rnd,  4096, 0, &coh_rnd,  &rel_rnd,  &sc_rnd);
-
-    /* === 3. FOUR-SNAPSHOT INVARIANT PROBE (T0, T1, T2, T3) + KILL MATRIX + DIHEDRAL FOLD === */
     uint8_t sha_t0[32], sha_t1[32], sha_t3[32];
     v11_sha256_bytes((const uint8_t *)(HOLO_V11_TAPE_ADDR + 64U * 4U), 64U * 4U, sha_t0);
     uint32_t base_s[64];
-    int32_t  sig_k[64];
     for (uint32_t i = 0U; i < 64U; i++) {
         base_s[i] = tape[64U + i];
-        sig_k[i]  = (p58_mix32(seed ^ (i * 0x9E3779B9U)) & 1U) ? 1 : -1;
-        /* Inject keyed signal (+8 * sig_k[i]) onto occupied dirty RAM -> enters T1! */
-        tape[64U + i] += (uint32_t)(8 * sig_k[i]);
+        tape[64U + i] += (uint32_t)(int32_t)dv[i];
     }
     v11_sha256_bytes((const uint8_t *)(HOLO_V11_TAPE_ADDR + 64U * 4U), 64U * 4U, sha_t1);
     int t1_disturbed = !v11_sha_eq(sha_t0, sha_t1);
 
-    /* T2 readout: normal catalytic subtraction vs NK1 skip-subtraction (reads raw dirty tape!) */
-    uint32_t y0 = 0U, y1 = 0U, y_raw = 0U;
+    /* Independent dot product T2 = sum(q_i * d_i) via Z/2^32Z cancellation vs NK1 skip-subtract! */
+    uint32_t y0 = 0U, y1 = 0U;
     for (uint32_t i = 0U; i < 64U; i++) {
-        uint32_t kw = (sig_k[i] > 0) ? 1U : 0xFFFFFFFFU;
-        y0    += kw * base_s[i];
-        y1    += kw * tape[64U + i];
-        y_raw += kw * tape[64U + i];
+        uint32_t kw = (uint32_t)(int32_t)qv[i];
+        y0 += kw * base_s[i];
+        y1 += kw * tape[64U + i];
     }
-    int32_t t2_clean_score = (int32_t)(y1 - y0); /* exact +512! */
-    int32_t t2_skip_sub_score = (int32_t)y_raw;  /* huge random dirty-RAM garbage! */
+    int32_t t2_clean = (int32_t)(y1 - y0);
+    int32_t t2_skip_sub = (int32_t)y1;
 
-    /* T3 exact uncompute back to T0 */
-    for (int32_t i = 63; i >= 0; i--) tape[64U + (uint32_t)i] -= (uint32_t)(8 * sig_k[i]);
+    for (int32_t i = 63; i >= 0; i--) tape[64U + (uint32_t)i] -= (uint32_t)(int32_t)dv[(uint32_t)i];
     v11_sha256_bytes((const uint8_t *)(HOLO_V11_TAPE_ADDR + 64U * 4U), 64U * 4U, sha_t3);
     int t3_restored = v11_sha_eq(sha_t0, sha_t3);
 
-    /* Dihedral-Fold Control (d = 7 vs N-d = 57 on N = 64):
-       - Cosine-only even readout: cos(2*pi*7/64) - cos(2*pi*57/64) == 0 (blind!)
-       - Dual-channel quadrature (sin): sin(2*pi*7/64) - sin(2*pi*57/64) != 0 (resolved!) */
-    int32_t r_d  = (int32_t)((7U  * 25736U) >> 6);
-    int32_t r_nd = (int32_t)((57U * 25736U) >> 6);
+    /* 5. Dihedral-Fold Quadrature Control on host-supplied (N, d) */
+    int32_t r_d  = (int32_t)((dih_d * 25736U) / dih_N);
+    int32_t r_nd = (int32_t)(((dih_N - dih_d) * 25736U) / dih_N);
     int32_t cos_diff = (v11_q_cos_q15(r_d) >> 3) - (v11_q_cos_q15(r_nd) >> 3);
     if (cos_diff < 0) cos_diff = -cos_diff;
     int32_t sin_diff = (v11_q_sin_q15(r_d) >> 3) - (v11_q_sin_q15(r_nd) >> 3);
     if (sin_diff < 0) sin_diff = -sin_diff;
 
-    uint32_t svec[8] = { round_a_commit, round_b_syndrome_recovered, round_c_attacks_blocked, sc_ok, sc_echo, (uint32_t)t2_clean_score, (uint32_t)cos_diff, (uint32_t)sin_diff };
+    uint32_t svec[8] = { r_ok[0], r_ok[1], r_ok[2], r_ok[3], t_sc[0], t_sc[1], (uint32_t)t2_clean, (uint32_t)sin_diff };
     uint8_t sem_sha[32];
     v11_sha256_bytes((const uint8_t *)svec, sizeof(svec), sem_sha);
 
-    /* NK2 skip-reverse check on kill_tape */
     uint8_t kb[32], ka[32];
     v11_sha256_bytes((const uint8_t *)HOLO_V11_KILL_ADDR, HOLO_V11_WORK_BYTES, kb);
     kill_tape[58] += 8U;
@@ -210,7 +233,8 @@ static void run_op_taskholo_commonsense(
     int restored = v11_sha_eq(sha_before, sha_after);
 
     v11_emit_json_begin();
-    v11_serial_puts("{\"opcode\":58,\"op_name\":\"HOLO_TASKHOLO_COMMONSENSE\",\"mb_magic_ok\":true");
+    v11_serial_puts("{\"opcode\":58,\"op_name\":\"HOLO_TASKHOLO_COMMONSENSE\",\"hardened_v151\":true,\"mb_magic_ok\":");
+    v11_serial_puts(v11_mb_magic_is_ok() ? "true" : "false");
     v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
     v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
     v11_serial_puts(",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
@@ -219,29 +243,24 @@ static void run_op_taskholo_commonsense(
     v11_serial_puts(",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
-    v11_serial_puts(",\"dirty_cells_used\":80,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
+    v11_serial_puts(",\"dirty_cells_used\":64,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
     v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
-    v11_serial_puts(",\"taskholo_commonsense\":{\"roundA_commit\":"); v11_serial_put_u32(round_a_commit);
-    v11_serial_puts(",\"roundB_blind_pass\":"); v11_serial_put_u32(round_b_blind_pass);
-    v11_serial_puts(",\"roundB_syndrome_recovered\":"); v11_serial_put_u32(round_b_syndrome_recovered);
-    v11_serial_puts(",\"roundC_attacks_blocked\":"); v11_serial_put_u32(round_c_attacks_blocked);
-    v11_serial_puts("},\"phase_analogy\":{\"valid_axis_err_turn\":"); v11_serial_put_u32((uint32_t)err_valid);
-    v11_serial_puts(",\"invalid_axis_err_turn\":"); v11_serial_put_u32((uint32_t)err_invalid);
-    v11_serial_puts("},\"triangulation\":{\"relevant\":{\"coh\":"); v11_serial_put_u32(coh_ok);
-    v11_serial_puts(",\"rel\":"); v11_serial_put_u32(rel_ok);
-    v11_serial_puts(",\"score\":"); v11_serial_put_u32(sc_ok);
-    v11_serial_puts("},\"echo_chamber\":{\"coh\":"); v11_serial_put_u32(coh_echo);
-    v11_serial_puts(",\"rel\":"); v11_serial_put_u32(rel_echo);
-    v11_serial_puts(",\"score\":"); v11_serial_put_u32(sc_echo);
-    v11_serial_puts("},\"random_noise\":{\"coh\":"); v11_serial_put_u32(coh_rnd);
-    v11_serial_puts(",\"rel\":"); v11_serial_put_u32(rel_rnd);
-    v11_serial_puts(",\"score\":"); v11_serial_put_u32(sc_rnd);
-    v11_serial_puts("}},\"four_snapshot\":{\"t1_disturbed\":"); v11_serial_puts(t1_disturbed ? "true" : "false");
-    v11_serial_puts(",\"t2_clean_score\":"); v11_serial_put_u32((uint32_t)t2_clean_score);
-    v11_serial_puts(",\"t2_skip_sub_corrupted\":"); v11_serial_puts((t2_skip_sub_score != t2_clean_score) ? "true" : "false");
+    v11_serial_puts(",\"consensus_rounds\":[");
+    for (uint32_t r = 0U; r < 4U; r++) { if (r) v11_serial_putc(','); v11_serial_put_u32(r_ok[r]); }
+    v11_serial_puts("],\"analogy_err_turns\":["); v11_serial_put_u32(ana_err[0]); v11_serial_putc(','); v11_serial_put_u32(ana_err[1]);
+    v11_serial_puts("],\"triangulation\":[");
+    for (uint32_t s = 0U; s < 3U; s++) {
+        if (s) v11_serial_putc(',');
+        v11_serial_puts("{\"coh\":"); v11_serial_put_u32(t_coh[s]);
+        v11_serial_puts(",\"rel\":"); v11_serial_put_u32(t_rel[s]);
+        v11_serial_puts(",\"score\":"); v11_serial_put_u32(t_sc[s]); v11_serial_putc('}');
+    }
+    v11_serial_puts("],\"four_snapshot\":{\"t1_disturbed\":"); v11_serial_puts(t1_disturbed ? "true" : "false");
+    v11_serial_puts(",\"t2_clean_score\":"); p58_emit_i32(t2_clean);
+    v11_serial_puts(",\"t2_skip_sub_corrupted\":"); v11_serial_puts((t2_skip_sub != t2_clean) ? "true" : "false");
     v11_serial_puts(",\"t3_restored_exact\":"); v11_serial_puts(t3_restored ? "true" : "false");
-    v11_serial_puts("},\"dihedral_fold\":{\"cos_only_diff\":"); v11_serial_put_u32((uint32_t)cos_diff);
-    v11_serial_puts(",\"quadrature_sin_diff\":"); v11_serial_put_u32((uint32_t)sin_diff);
+    v11_serial_puts("},\"dihedral_fold\":{\"cos_diff\":"); v11_serial_put_u32((uint32_t)cos_diff);
+    v11_serial_puts(",\"quad_sin_diff\":"); v11_serial_put_u32((uint32_t)sin_diff);
     v11_serial_puts("}}");
     v11_emit_json_end();
 }

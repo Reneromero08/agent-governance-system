@@ -1,0 +1,1279 @@
+{
+  "branch_status": "OPEN",
+  "build": {
+    "banned_instructions": [],
+    "elf_bytes": 547512,
+    "elf_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/grand_unification_v15_1/holo_vm_v15_1_modular.elf",
+    "elf_sha256": "ca0ec5348b7cdda8b0e20374a8734d1423cccedcb948c03198761907a4433d1f",
+    "full_build_s": 10.94,
+    "incremental_plugin_rebuild_s": 0.38,
+    "source_sha256": {
+      "holo_v11_abi.h": "13d4846bc419f63c",
+      "plugin_ai_steer_bridge.c": "f8f1756ac964d025",
+      "plugin_catalytic_ir_router.c": "e932692439f3b664",
+      "plugin_codebook_head2head.c": "65a9caa6e919d32c",
+      "plugin_factored_neural_patch.c": "8658b0e69df326a9",
+      "plugin_flinch_boundary_guard.c": "15d3271256b62def",
+      "plugin_frontier_unify.c": "623c6403bfb79581",
+      "plugin_hdc_16k_sequence.c": "a9a850c64e6c0dd4",
+      "plugin_hdc_tape_memory.c": "fed584bca3e69c3f",
+      "plugin_kuramoto_substrate_lab.c": "6a93b7c3d86e1fa0",
+      "plugin_music_superres.c": "3498b8f00456b3ba",
+      "plugin_resonator_cleanup.c": "efa8442f507027e8",
+      "plugin_taskholo_commonsense.c": "29c47f9841295ad5",
+      "plugin_topo_goe_sensors.c": "7e593f4ac9fcc111",
+      "plugin_torus_fft_cavity_sieve.c": "1cc881ad6e5b85f3",
+      "plugin_wall1_4reg_expander.c": "25a893719e16a82c",
+      "plugin_wall1_turbo_512x.c": "77c23e48e4db5607",
+      "plugin_wall4_gf2_probsat.c": "8c3fd8b6e51ff664",
+      "plugin_wall4_p140_strike.c": "a7faf66ffaa561c9",
+      "v11_core_registry.c": "018808df6de75312",
+      "v11_legacy_ops.c": "f04beaedb53d898f"
+    },
+    "untouched_v10_c_sha256": "b6717206614077cb",
+    "v11_4tu_backcompat_linked": true
+  },
+  "pillar1_12core_chaos_torture": {
+    "all_tapes_restored_exact": true,
+    "cores_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "false_accepts": 0,
+    "families": [
+      "hdr_framing",
+      "op18_wrap",
+      "op44_ir",
+      "op52_fuzz",
+      "op53_fuzz",
+      "op54_fuzz",
+      "op55_fuzz",
+      "op56_fuzz",
+      "op57_fuzz",
+      "op58_fuzz",
+      "op59_fuzz",
+      "semantic_attack"
+    ],
+    "n_hostile_packets": 72,
+    "n_rejected_fail_closed": 72,
+    "parallel_speedup_x": 11.48,
+    "sample_rejections": [
+      {
+        "core": 0,
+        "family": "hdr_framing",
+        "idx": 0,
+        "name": "hdr_short_32B",
+        "reason": "short_holo_packet",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.383
+      },
+      {
+        "core": 1,
+        "family": "hdr_framing",
+        "idx": 1,
+        "name": "hdr_bad_magic",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.504
+      },
+      {
+        "core": 2,
+        "family": "hdr_framing",
+        "idx": 2,
+        "name": "hdr_bad_ver",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.484
+      },
+      {
+        "core": 3,
+        "family": "hdr_framing",
+        "idx": 3,
+        "name": "hdr_wrap_u32_max",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.434
+      },
+      {
+        "core": 4,
+        "family": "hdr_framing",
+        "idx": 4,
+        "name": "hdr_wrap_ffff_ffc0",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.459
+      },
+      {
+        "core": 5,
+        "family": "hdr_framing",
+        "idx": 5,
+        "name": "hdr_trailing_4B",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.459
+      },
+      {
+        "core": 6,
+        "family": "hdr_framing",
+        "idx": 6,
+        "name": "hdr_unknown_op99",
+        "reason": "unknown_holo_opcode",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.458
+      },
+      {
+        "core": 7,
+        "family": "hdr_framing",
+        "idx": 7,
+        "name": "hdr_reserved_neo",
+        "reason": "unknown_holo_opcode",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.481
+      },
+      {
+        "core": 8,
+        "family": "hdr_framing",
+        "idx": 8,
+        "name": "hdr_bitflip_0",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.457
+      },
+      {
+        "core": 9,
+        "family": "hdr_framing",
+        "idx": 9,
+        "name": "hdr_bitflip_1",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.359
+      },
+      {
+        "core": 10,
+        "family": "hdr_framing",
+        "idx": 10,
+        "name": "hdr_bitflip_2",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.482
+      },
+      {
+        "core": 11,
+        "family": "hdr_framing",
+        "idx": 11,
+        "name": "hdr_bitflip_3",
+        "reason": "bad_holo_header",
+        "rejected": true,
+        "tape_ok": true,
+        "vm_s": 0.502
+      }
+    ],
+    "sum_vm_s": 34.105,
+    "wall_s": 2.97
+  },
+  "pillar2_blind_wall4_n255": {
+    "kvm_sat": {
+      "blind_zero_hints": true,
+      "dirty_cells_used": 1692,
+      "holo_json_sha256": "7d9d5df0fab63e638d37aa1212a4498b34d0fe01870908bb99050a9bfd6d1e9a",
+      "hybrid_gf2_probsat": {
+        "contra_row": 0,
+        "flips": 30,
+        "full_cnf_unsat": 0,
+        "parity_unsat": false,
+        "rank": 188,
+        "sol_w0": 3174850874
+      },
+      "initrd_bytes": 4116,
+      "initrd_sha256": "ebb3029ef05fb60f3e1cd4322661f8eaaeedcd402d2b9e7de17c67bf42ce8073",
+      "mb_magic_ok": true,
+      "n_clauses": 1008,
+      "n_vars": 200,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_WALL4_GF2_PROBSAT",
+      "opcode": 56,
+      "pure_probsat": {
+        "best_unsat": 23,
+        "flips": 1500
+      },
+      "residual_clauses": 256,
+      "semantic_sha256": "527b2c21e5d4977f132effe56c6c759af070a5f4a1ab5b9adece4237680f65e6",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "d4939791a91382343cbb3497ca2e21dff5ec196fb72ad1650bb508ec83f2c576",
+      "sha_tape_before": "d4939791a91382343cbb3497ca2e21dff5ec196fb72ad1650bb508ec83f2c576",
+      "tape_bytes": 16384,
+      "tape_restored_exact": true,
+      "xor_auto_extracted": 188
+    },
+    "kvm_sat_s": 0.437,
+    "kvm_unsat": {
+      "blind_zero_hints": true,
+      "dirty_cells_used": 1530,
+      "holo_json_sha256": "38adb27d75395ce7c57c5db09a99866689625dd1735c306d7cf1e163ccfd1a99",
+      "hybrid_gf2_probsat": {
+        "contra_row": 169,
+        "flips": 0,
+        "full_cnf_unsat": 1190,
+        "parity_unsat": true,
+        "rank": 169,
+        "sol_w0": 0
+      },
+      "initrd_bytes": 4844,
+      "initrd_sha256": "8a7e4b377ddfd4a203acae2a4d9b97a745d77edcec02337ac709028a3165d49c",
+      "mb_magic_ok": true,
+      "n_clauses": 1190,
+      "n_vars": 255,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_WALL4_GF2_PROBSAT",
+      "opcode": 56,
+      "pure_probsat": {
+        "best_unsat": 29,
+        "flips": 1500
+      },
+      "residual_clauses": 510,
+      "semantic_sha256": "d5093964632c2fc77da91c8444e5fcb2598fc4e3e425069888b4435d060b236d",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "83c51bd1058b0cf5ce3a11619d15ece3eec7bd16e25fb0eefbbb449c2e4ea752",
+      "sha_tape_before": "83c51bd1058b0cf5ce3a11619d15ece3eec7bd16e25fb0eefbbb449c2e4ea752",
+      "tape_bytes": 16384,
+      "tape_restored_exact": true,
+      "xor_auto_extracted": 170
+    },
+    "kvm_unsat_s": 0.799,
+    "z3_sat": {
+      "timeout_ms": 5000,
+      "z3_ms": 2.09,
+      "z3_status": "sat"
+    },
+    "z3_unsat": {
+      "timeout_ms": 5000,
+      "z3_ms": 5000.57,
+      "z3_status": "unknown"
+    }
+  },
+  "pillar3_self_healing_compass": {
+    "compass_ordinary_24": {
+      "accept_worse_incumbent_solved": 24,
+      "accept_worse_steps": 240,
+      "ban_return_solved": 0,
+      "ban_return_steps": 0,
+      "greedy_2cycles": 24,
+      "greedy_solved": 0,
+      "incumbent_preserved_count": 0,
+      "n_games": 24
+    },
+    "compass_swapped_24": {
+      "accept_worse_incumbent_solved": 24,
+      "accept_worse_steps": 240,
+      "ban_return_solved": 0,
+      "ban_return_steps": 0,
+      "greedy_2cycles": 24,
+      "greedy_solved": 0,
+      "incumbent_preserved_count": 0,
+      "n_games": 24
+    },
+    "op44_self_heal_flinch": {
+      "abi_version": 11,
+      "branch_decisions": [
+        1,
+        1
+      ],
+      "bus_mask_violation": false,
+      "executed_nodes": [
+        0,
+        2
+      ],
+      "executed_opcodes": [
+        55,
+        42
+      ],
+      "final_bus": [
+        1398031698,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4045144065,
+        11
+      ],
+      "holo_json_sha256": "2b7bba23a1f5c20470e9d7e17aaa9f917a0041120d6790d5a4b886103bed9c94",
+      "in_guest_ir_trace_sha256": "af17173451dc39125d25c5dc8d7f1d893b1f0f97951f78198fe8b06bfaf86515",
+      "initrd_bytes": 784,
+      "initrd_sha256": "d00fe8cb34ae2f7b7d01d4509e63e50ef2cbf49e036d61f0a30986e54e1af854",
+      "mb_magic_ok": true,
+      "n_declared_nodes": 3,
+      "nodes_executed": 2,
+      "nodes_restored": 2,
+      "op_name": "HOLO_CATALYTIC_IR_ROUTER",
+      "opcode": 44,
+      "preflight_ok": true,
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "6b3e9202bc8c916c38bf2eef6f0556d20c2857cce78771829ab2245d3892a8dc",
+      "sha_tape_before": "6b3e9202bc8c916c38bf2eef6f0556d20c2857cce78771829ab2245d3892a8dc",
+      "step_bus_snapshots": [
+        [
+          1398031698,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4045144065,
+          11
+        ],
+        [
+          1398031698,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4045144065,
+          11
+        ]
+      ],
+      "step_cap_hit": false,
+      "stopped_on_dirty_node": false,
+      "tape_bytes": 16384,
+      "tape_restored_exact": true
+    },
+    "op55_inner_flinch": {
+      "anti_crystallization": {
+        "fired": true,
+        "max_norm_drift": 0,
+        "r_after_q12": 1761,
+        "r_before_q12": 3970
+      },
+      "boundary_detector": {
+        "indices": [
+          17,
+          45
+        ],
+        "n_detected": 2,
+        "smooth_ctrl_fp": 0
+      },
+      "cybernetic_flinch": {
+        "bus_alert_emitted": true,
+        "flinch_tick": 11,
+        "rollback_sha_exact": true,
+        "triggered": true
+      },
+      "dirty_cells_used": 160,
+      "hardened_v151": true,
+      "holo_json_sha256": "2b7bba23a1f5c20470e9d7e17aaa9f917a0041120d6790d5a4b886103bed9c94",
+      "initrd_bytes": 784,
+      "initrd_sha256": "d00fe8cb34ae2f7b7d01d4509e63e50ef2cbf49e036d61f0a30986e54e1af854",
+      "mb_magic_ok": true,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FLINCH_BOUNDARY_GUARD",
+      "opcode": 55,
+      "semantic_sha256": "374c739cbcea2ed106678f75a9950f711f4c54291a139a8ba29ab5f3fd306ca3",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "e2649763b7a7d0903e40570cc6893ab32db872af1673dbc61ca76954729857e4",
+      "sha_tape_before": "e2649763b7a7d0903e40570cc6893ab32db872af1673dbc61ca76954729857e4",
+      "tape_bytes": 16000,
+      "tape_restored_exact": true
+    }
+  },
+  "pillar4_neo_primon_wave36": {
+    "op52_blind_arms": {
+      "kanerva_random_bipolar": {
+        "acc_0pct": 15,
+        "acc_25pct": 15,
+        "gram_max_q12": 1280
+      },
+      "qr_orthonormal_svh": {
+        "acc_0pct": 16,
+        "acc_25pct": 16,
+        "gram_max_q12": 1
+      },
+      "real_svd_svh_raw": {
+        "acc_0pct": 16,
+        "acc_25pct": 16,
+        "gram_max_q12": 1
+      },
+      "unrelated_negative_ctrl": {
+        "acc_0pct": 6,
+        "acc_25pct": 8,
+        "gram_max_q12": 1536
+      }
+    },
+    "op52_blind_jspace_acc": 32,
+    "op52_fixed_linear_acc": 24,
+    "op57_clean": {
+      "dirty_cells_used": 44,
+      "dpr_kernel_recomputed": {
+        "full_rank_dpr_q8": 8192,
+        "full_rejected": true,
+        "low_accepted": true,
+        "low_rank_dpr_q8": 423
+      },
+      "factored_causal": {
+        "max_dense_err_q12": 2,
+        "single_limb_kill_steps_changed": 4,
+        "steps_same_tape": 4
+      },
+      "hardened_v151": true,
+      "hayden_preskill_patch": {
+        "base_weights_unchanged": true,
+        "l1_after": 28,
+        "l1_before": 10311,
+        "rank_k": 4
+      },
+      "holo_json_sha256": "97265f43715da4120eb0ab527a9b246ab37be8cd8f06004327c0de2aa3060f2f",
+      "initrd_bytes": 6048,
+      "initrd_sha256": "36e07fcf17a27564fa8d2df5fc12acda4f3df02aca04b48db0d564ece862e0c4",
+      "mb_magic_ok": true,
+      "mtp_partial_rollback": {
+        "accepted_prefix": 2,
+        "prefix_sha_exact": true
+      },
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FACTORED_NEURAL_PATCH",
+      "opcode": 57,
+      "plv_sentinel": {
+        "clean_kept_compressed": true,
+        "corrupt_triggered_fallback": true,
+        "disp_clean_q12": 3,
+        "disp_corrupt_q12": 3512
+      },
+      "primon_receiver_solve": {
+        "fallback_rows": 0,
+        "p0": 24824,
+        "solved": true,
+        "verified_rows": 8
+      },
+      "semantic_sha256": "28d2833c052a9632cccbeeb5b4a3218cfc2952ffc95d22e541fdbd72c3263d4e",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "af86646bc939515ea7b411e99bd46e6e2690b117102b01f3b475b6e67703b62d",
+      "sha_tape_before": "af86646bc939515ea7b411e99bd46e6e2690b117102b01f3b475b6e67703b62d",
+      "tape_bytes": 16384,
+      "tape_restored_exact": true
+    },
+    "op57_poison": {
+      "dirty_cells_used": 44,
+      "dpr_kernel_recomputed": {
+        "full_rank_dpr_q8": 8192,
+        "full_rejected": true,
+        "low_accepted": true,
+        "low_rank_dpr_q8": 423
+      },
+      "factored_causal": {
+        "max_dense_err_q12": 2,
+        "single_limb_kill_steps_changed": 4,
+        "steps_same_tape": 4
+      },
+      "hardened_v151": true,
+      "hayden_preskill_patch": {
+        "base_weights_unchanged": true,
+        "l1_after": 28,
+        "l1_before": 10311,
+        "rank_k": 4
+      },
+      "holo_json_sha256": "cbe0072930d3afbe08a3c99f490a2e98a6d5517c77cfff47bda564de76bf45dc",
+      "initrd_bytes": 6048,
+      "initrd_sha256": "e71dd025890dd3a6757c844b8b6092a037ceb58dcb4e149f48ac123a081cb70f",
+      "mb_magic_ok": true,
+      "mtp_partial_rollback": {
+        "accepted_prefix": 2,
+        "prefix_sha_exact": true
+      },
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FACTORED_NEURAL_PATCH",
+      "opcode": 57,
+      "plv_sentinel": {
+        "clean_kept_compressed": true,
+        "corrupt_triggered_fallback": true,
+        "disp_clean_q12": 3,
+        "disp_corrupt_q12": 3512
+      },
+      "primon_receiver_solve": {
+        "fallback_rows": 8,
+        "p0": 24824,
+        "solved": true,
+        "verified_rows": 0
+      },
+      "semantic_sha256": "ba43e19946000668abece3ca58cd9fc12f6b6345925c02f81e64cd6448b89767",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "e33a760be3be5be89ae3a6206457bfbc79a64f3721009c1c94f4fc7d308c6b1d",
+      "sha_tape_before": "e33a760be3be5be89ae3a6206457bfbc79a64f3721009c1c94f4fc7d308c6b1d",
+      "tape_bytes": 16384,
+      "tape_restored_exact": true
+    },
+    "op58_blind": {
+      "analogy_err_turns": [
+        5,
+        1255
+      ],
+      "consensus_rounds": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "dihedral_fold": {
+        "cos_diff": 2,
+        "quad_sin_diff": 7224
+      },
+      "dirty_cells_used": 64,
+      "four_snapshot": {
+        "t1_disturbed": true,
+        "t2_clean_score": -409,
+        "t2_skip_sub_corrupted": true,
+        "t3_restored_exact": true
+      },
+      "hardened_v151": true,
+      "holo_json_sha256": "2cd431e04b0d8bb1afa7cfcabb32cc6dce62a90a6825069db71c7f91a0fcd33f",
+      "initrd_bytes": 1124,
+      "initrd_sha256": "7412c33e71ff41657bc6077f359ce514cb431b445be2d678ea4a4b3a3b165f3e",
+      "mb_magic_ok": true,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_TASKHOLO_COMMONSENSE",
+      "opcode": 58,
+      "semantic_sha256": "ebe24773dd1cc37199c01ce4eec0d984de0a55a1275845f00b65cbfb0b45baae",
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "1593c8db535b118a28c09a950f502d266ec7c5bb30b6ccced506fdb45a0224c6",
+      "sha_tape_before": "1593c8db535b118a28c09a950f502d266ec7c5bb30b6ccced506fdb45a0224c6",
+      "tape_bytes": 16384,
+      "tape_restored_exact": true,
+      "triangulation": [
+        {
+          "coh": 4082,
+          "rel": 4096,
+          "score": 4082
+        },
+        {
+          "coh": 4095,
+          "rel": 0,
+          "score": 0
+        },
+        {
+          "coh": 0,
+          "rel": 0,
+          "score": 0
+        }
+      ]
+    },
+    "op59_primon266_92site": {
+      "cheb_mid_ok": 4,
+      "holo_json_sha256": "9f2264721123abe364bbf9b36fc7679ca68cb80e1064b71e02295219eec1d844",
+      "initrd_bytes": 5976,
+      "initrd_sha256": "f90ab6f9aab37240c60e9c1c34d75985b20b7c33e4d677d2474e241dbe636d69",
+      "jung_radius_tight_certified": true,
+      "mb_magic_ok": true,
+      "n_rows": 4,
+      "n_sites": 92,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FRONTIER_UNIFY",
+      "opcode": 59,
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "8376fd4727406e4de131d8627b4a366a4a60d22c31c23f7b44228433d7ca4f93",
+      "sha_tape_before": "8376fd4727406e4de131d8627b4a366a4a60d22c31c23f7b44228433d7ca4f93",
+      "submode": "primon266_chebyshev_jung",
+      "tape_restored_exact": true,
+      "trans_inv_ok": 4,
+      "zero_mass_ok": 4
+    },
+    "op59_wave36_b16": {
+      "anchor_k0_cases": 6,
+      "anchor_k0_healed": 6,
+      "holo_json_sha256": "b59e7ed67e663a22cd1d88539f81c221298d84609e49f3fab861bc177fb3acf7",
+      "initrd_bytes": 652,
+      "initrd_sha256": "d46b89b706fabb88e3274690658eb3812f6b5b6431d5e184f09a14b637c8d14c",
+      "mb_magic_ok": true,
+      "n_cases": 16,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FRONTIER_UNIFY",
+      "opcode": 59,
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "52e7a1b94ecc59c10f29a4c975a2d41d10f611861545fc0ca55e4550158037a2",
+      "sha_tape_before": "52e7a1b94ecc59c10f29a4c975a2d41d10f611861545fc0ca55e4550158037a2",
+      "sign_graphs_exact": 16,
+      "submode": "wave36_b16_1fault_compass",
+      "tape_restored_exact": true,
+      "total_contacts": 613
+    },
+    "op59_wave36_w411": {
+      "holo_json_sha256": "2b8fdcbfe4fde682ef047d2aa3dab776183f4c184a6cc4aa49745b5cb67c48b8",
+      "initrd_bytes": 1384,
+      "initrd_sha256": "4b6f52c44c7c2b34da2eb142e56625571cbf97921949259235f675a5aa276f69",
+      "mb_magic_ok": true,
+      "nk1_omit_f0_errs": 15104,
+      "nk_skip_uncompute_detected": true,
+      "op_name": "HOLO_FRONTIER_UNIFY",
+      "opcode": 59,
+      "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "sha_tape_after": "00777ca85168a77997e2c4a3e19fc24d4a6c2805247e58b85a34da25532be67e",
+      "sha_tape_before": "00777ca85168a77997e2c4a3e19fc24d4a6c2805247e58b85a34da25532be67e",
+      "states_exact": 32768,
+      "states_restored": 32768,
+      "states_total": 32768,
+      "submode": "wave36_cwall3_w411",
+      "tape_restored_exact": true
+    }
+  },
+  "pillar5_blind_physics": {
+    "op53_auto_order_24sig_ok": 24,
+    "op53_dft_blurred_rayleigh": 12,
+    "op53_rmse_bins": 0.0801,
+    "op53_white_noise_fp": 0,
+    "op54_hatano_nelson": [
+      1,
+      -1,
+      0
+    ],
+    "op54_holonomy_ddeg": [
+      901,
+      -902,
+      0
+    ],
+    "op54_qwz_chern": [
+      1,
+      -1,
+      0,
+      0
+    ],
+    "op54_rmt_r": {
+      "goe": 0.534,
+      "gue": 0.611,
+      "poisson": 0.377
+    },
+    "op54_winding": [
+      [
+        1,
+        true
+      ],
+      [
+        -1,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        0,
+        true
+      ],
+      [
+        0,
+        false
+      ]
+    ]
+  },
+  "registry_op42": {
+    "abi_version": 11,
+    "bus_base": 4000,
+    "hardening_version": 151,
+    "holo_json_sha256": "8b2de1d109812f08fa671220ce53ab2fa1fda508a89894f57b4f079ea7a61fbc",
+    "initrd_bytes": 64,
+    "initrd_sha256": "811a2d562d9d38ef645e66bdf682e07e13ece87a085c3ffdc99ebaa73ae3d8c2",
+    "mb_magic_ok": true,
+    "modules": [
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_H5_H6",
+        "op": 1,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_H3_TREE",
+        "op": 2,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_COMPASS_Z2",
+        "op": 3,
+        "sc": 600
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_BETHE_RBP",
+        "op": 4,
+        "sc": 600
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_OH5_AND153",
+        "op": 5,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "COMPASS_SCORE27",
+        "op": 6,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 399,
+        "lo": 0,
+        "name": "EIGEN_BUDDY_WALL1",
+        "op": 7,
+        "sc": 400
+      },
+      {
+        "br": 31,
+        "bw": 32,
+        "cp": 0,
+        "hi": 399,
+        "lo": 0,
+        "name": "EB_COMPASS_WALL1",
+        "op": 8,
+        "sc": 400
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "READER41_LAG_Q8",
+        "op": 9,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_AND4096",
+        "op": 10,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_STANDALONE",
+        "op": 11,
+        "sc": 600
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_AND10000",
+        "op": 12,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "COMPASS_Q8_10LAG",
+        "op": 13,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_DEFLATED_K2",
+        "op": 14,
+        "sc": 600
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_AND59049",
+        "op": 15,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "COMPASS_ZQ_BENCH42",
+        "op": 16,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "PRIMON247_INH64",
+        "op": 17,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 64,
+        "cp": 0,
+        "hi": 63,
+        "lo": 0,
+        "name": "WALL3_A5_W8_CONST",
+        "op": 19,
+        "sc": 64
+      },
+      {
+        "br": 0,
+        "bw": 15,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "COMPASS_VOI_RING",
+        "op": 20,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 16,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "PRIMON247_REWIRE128",
+        "op": 21,
+        "sc": 512
+      },
+      {
+        "br": 127,
+        "bw": 160,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_THICK_LANCZOS",
+        "op": 22,
+        "sc": 600
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 399,
+        "lo": 0,
+        "name": "EB_COMPASS_BIRTHDAY",
+        "op": 23,
+        "sc": 400
+      },
+      {
+        "br": 9,
+        "bw": 160,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_SOFTSIGN_YLAN",
+        "op": 24,
+        "sc": 600
+      },
+      {
+        "br": 1,
+        "bw": 16,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "PRIMON249_6CHECK",
+        "op": 25,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 1023,
+        "lo": 0,
+        "name": "COMPASS_MDL_EM_GUARD",
+        "op": 26,
+        "sc": 1024
+      },
+      {
+        "br": 1,
+        "bw": 16,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "PRIMON248_BITPLANE5",
+        "op": 27,
+        "sc": 512
+      },
+      {
+        "br": 0,
+        "bw": 15,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "COMPASS_VOI_JITTER",
+        "op": 28,
+        "sc": 512
+      },
+      {
+        "br": 9,
+        "bw": 160,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "WALL4_SKY_SOFTSIGN",
+        "op": 29,
+        "sc": 600
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 399,
+        "lo": 0,
+        "name": "EB_COMPASS_PACKED4096",
+        "op": 30,
+        "sc": 400
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 2399,
+        "lo": 2048,
+        "name": "WALL2_TWOTAPE_BOUNCE",
+        "op": 31,
+        "sc": 352
+      },
+      {
+        "br": 0,
+        "bw": 15,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WAVE34A_COLD48_BUS",
+        "op": 32,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 16,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WAVE34B_GF2053",
+        "op": 33,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 16,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WAVE33B_CA3_128",
+        "op": 34,
+        "sc": 512
+      },
+      {
+        "br": 9,
+        "bw": 96,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "WALL3_SLM2_SUB120",
+        "op": 35,
+        "sc": 512
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 3599,
+        "lo": 512,
+        "name": "WALL2_KTAPE_STORM",
+        "op": 36,
+        "sc": 3088
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 447,
+        "lo": 0,
+        "name": "EB_COMPASS_MTAPE_8192",
+        "op": 37,
+        "sc": 448
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 0,
+        "hi": 506,
+        "lo": 0,
+        "name": "HOLO_CLOSED_LOOP_CORE",
+        "op": 38,
+        "sc": 507
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 1,
+        "hi": 522,
+        "lo": 0,
+        "name": "HOLO_PHASE_ENTANGLED_4T",
+        "op": 39,
+        "sc": 523
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 1,
+        "hi": 599,
+        "lo": 0,
+        "name": "HOLO_CROSS_WALL_SAT",
+        "op": 40,
+        "sc": 600
+      },
+      {
+        "br": 9,
+        "bw": 32,
+        "cp": 1,
+        "hi": 526,
+        "lo": 0,
+        "name": "HOLO_TURBO_512X",
+        "op": 41,
+        "sc": 527
+      },
+      {
+        "br": 1,
+        "bw": 207,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_HDC_TAPE_MEMORY",
+        "op": 43,
+        "sc": 512
+      },
+      {
+        "br": 33,
+        "bw": 32,
+        "cp": 0,
+        "hi": 2047,
+        "lo": 0,
+        "name": "HOLO_KURAMOTO_SUBSTRATE_LAB",
+        "op": 45,
+        "sc": 2048
+      },
+      {
+        "br": 1,
+        "bw": 207,
+        "cp": 0,
+        "hi": 63,
+        "lo": 0,
+        "name": "HOLO_AI_STEER_BRIDGE",
+        "op": 46,
+        "sc": 64
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_WALL1_4REG_EXPANDER_HOP",
+        "op": 47,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 599,
+        "lo": 0,
+        "name": "HOLO_WALL4_P140_STRIKE",
+        "op": 48,
+        "sc": 600
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_RESONATOR_CLEANUP",
+        "op": 49,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_TORUS_FFT_CAVITY_SIEVE",
+        "op": 50,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_HDC_16K_SEQUENCE",
+        "op": 51,
+        "sc": 512
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 63,
+        "lo": 0,
+        "name": "HOLO_CODEBOOK_HEAD2HEAD",
+        "op": 52,
+        "sc": 64
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 127,
+        "lo": 0,
+        "name": "HOLO_MUSIC_SUPERRES",
+        "op": 53,
+        "sc": 128
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 511,
+        "lo": 0,
+        "name": "HOLO_TOPO_GOE_SENSORS",
+        "op": 54,
+        "sc": 432
+      },
+      {
+        "br": 1,
+        "bw": 193,
+        "cp": 0,
+        "hi": 255,
+        "lo": 0,
+        "name": "HOLO_FLINCH_BOUNDARY_GUARD",
+        "op": 55,
+        "sc": 160
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 2047,
+        "lo": 0,
+        "name": "HOLO_WALL4_GF2_PROBSAT",
+        "op": 56,
+        "sc": 1980
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 255,
+        "lo": 0,
+        "name": "HOLO_FACTORED_NEURAL_PATCH",
+        "op": 57,
+        "sc": 96
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 255,
+        "lo": 0,
+        "name": "HOLO_TASKHOLO_COMMONSENSE",
+        "op": 58,
+        "sc": 80
+      },
+      {
+        "br": 1,
+        "bw": 0,
+        "cp": 0,
+        "hi": 255,
+        "lo": 0,
+        "name": "HOLO_FRONTIER_UNIFY",
+        "op": 59,
+        "sc": 64
+      },
+      {
+        "br": 0,
+        "bw": 0,
+        "cp": 0,
+        "hi": 0,
+        "lo": 0,
+        "name": "HOLO_REGISTRY_INTROSPECT",
+        "op": 42,
+        "sc": 0
+      }
+    ],
+    "n_registered_modules": 57,
+    "op_name": "HOLO_REGISTRY_INTROSPECT",
+    "opcode": 42,
+    "sha_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "sha_tape_after": "b4ae698a71977e6b95617f6bd0b9288925c949612a4c3edd8a8c0a97177576c1",
+    "sha_tape_before": "b4ae698a71977e6b95617f6bd0b9288925c949612a4c3edd8a8c0a97177576c1",
+    "tape_addr": 67108864,
+    "tape_bytes": 16384,
+    "tape_restored_exact": true
+  },
+  "schema_version": "1.4.0",
+  "title": "Grand Unification V15.1: Super-Hardened Frontier Core (59 Opcodes, 21-TU Modular KVM Kernel)",
+  "total_wall_s": 41.1
+}
