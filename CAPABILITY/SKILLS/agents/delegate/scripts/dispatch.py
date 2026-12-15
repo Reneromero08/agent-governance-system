@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Codex invokes OpenCode Go workers twice, separated by Codex's own synthesis."""
+"""Directed Flash workers or one resumable, supervised OpenCode Go lead."""
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -53,15 +54,15 @@ def pinned(model):
     return isinstance(model, dict) and all(model.get(k) == v for k, v in ROUTE.items())
 
 
-def command(env, *args, prompt=None):
-    result = subprocess.run([str(lab.REAL_OPENCODE), *args, "--standalone"],
+def command(env, *args, prompt=None, prefix=()):
+    result = subprocess.run([*prefix, str(lab.REAL_OPENCODE), *args, "--standalone"],
                             env=env, capture_output=True, text=True, input=prompt)
     require(result.returncode == 0, f"OpenCode {args[0]} exited {result.returncode}. "
             "Check the installed CLI and OpenCode Go access. No fallback.")
     return result.stdout
 
 
-def environment(scratch, work):
+def environment(scratch, work, grants=()):
     """The interactive ags-lab wrapper puts cwd before the subcommand. Use its
     runtime and checks but pass 'run' first for noninteractive workers."""
     cwd = Path.cwd().resolve()
@@ -78,6 +79,7 @@ def environment(scratch, work):
               for k in ("build", "general", "explore", "title", "summary", "compaction")}
     if work:
         agents["build"]["permissions"].append(HELP)
+    agents["build"]["permissions"].extend(grants)
     policy.update(model=MODEL, small_model=MODEL, snapshot=False, share="disabled",
                   autoupdate=False, agents=agents)
     env["OPENCODE_CONFIG_CONTENT"] = json.dumps(policy)
@@ -92,18 +94,26 @@ def environment(scratch, work):
     return env, (lab.LAB_ROOT/"LAB_CONTRACT.md").read_text() if in_lab else ""
 
 
-def preflight(env, work):
+def preflight(env, work, extra=()):
     require(MODEL in command(env, "models").splitlines(), f"Unavailable model {MODEL}")
     agents = {item["id"]: item for item in json.loads(command(env, "debug", "agents"))}
     for key in ("build", "general"):
         agent = agents.get(key, {})
         require(pinned(agent.get("model")), f"Unverified {key} model")
         rules = agent.get("permissions", [])
-        require(DENY in rules, f"Missing text-only policy for {key}")
+        require(DENY in rules, f"Missing default deny policy for {key}")
         tail = rules[len(rules)-1-rules[::-1].index(DENY):]
         grants = [r for r in tail if r["effect"] != "deny"]
         expected = [HELP] if work and key == "build" else []
+        if key == "build":
+            expected.extend(extra)
         require(grants == expected, f"Unexpected effective {key} permissions")
+
+
+def database(env):
+    data = Path(env.get("XDG_DATA_HOME") or Path.home()/".local/share")
+    path = (data/"opencode/opencode.db").resolve()
+    return closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True))
 
 
 def verify(db, session, work):
@@ -117,7 +127,7 @@ def verify(db, session, work):
     """, (session,)))
     require(sessions, "Missing OpenCode session receipt")
     for sid, parent, agent, outcome in sessions:
-        expected = (agent == "build" if sid == session else
+        expected = (agent == "build" and parent is None if sid == session else
                     work and parent == session and agent == "general")
         require(expected and outcome == "succeeded", f"Unverified agent or completion in {sid}")
         messages = [json.loads(row[0]) for row in db.execute(
@@ -129,29 +139,78 @@ def verify(db, session, work):
     return sorted(s[0] for s in sessions if s[0] != session)
 
 
-def dispatch(env, contract, job, brief, work):
-    phase = "work" if work else "explore"
-    prompt = "\n\n".join((RULES, contract, WORK if work else EXPLORE,
-                           json.dumps(dict(brief, assignment=job), ensure_ascii=False)))
+def session_input(db, sid, phase):
+    row = db.execute("SELECT directory, title FROM session_v2 WHERE id=?", (sid,)).fetchone()
+    require(row == (str(Path.cwd()), "AGS delegate / "+phase), "Wrong session directory or phase")
+    entry = db.execute("SELECT data FROM session_message WHERE session_id=? AND type='user' "
+                       "ORDER BY seq DESC LIMIT 1", (sid,)).fetchone()
+    require(entry, "Missing session input")
+    return json.loads(entry[0])["text"].strip()
+
+
+def run_session(env, phase, prompt, *, resume=None, prefix=()):
+    args = ("--session", resume) if resume else ("--title", "AGS delegate / "+phase)
     stream = command(env, "run", "--format", "json", "--agent", "build", "-m", MODEL,
-                     "--title", "AGS delegate / "+phase, prompt=prompt)
+                     *args, prompt=prompt, prefix=prefix)
     events = [json.loads(line) for line in stream.splitlines() if line.strip()]
     require(events and all(e["type"] != "error" for e in events),
             f"Failed Flash {phase} request. Check OpenCode Go access.")
     sid = events[0].get("sessionID")
-    require(sid and events[-1]["type"] == "step_finish" and
+    require(sid and (not resume or resume == sid) and events[-1].get("sessionID") == sid and
+            events[-1]["type"] == "step_finish" and
             events[-1]["part"]["reason"] == "stop", "Incomplete OpenCode run")
-    answer = "\n".join(e["part"]["text"] for e in events
+    # OpenCode also emits progress text before helpers return.
+    final = max((i for i, e in enumerate(events)
+                 if e["type"] == "step_start" and e.get("sessionID") == sid), default=0)
+    answer = "\n".join(e["part"]["text"] for e in events[final:]
                        if e["type"] == "text" and e.get("sessionID") == sid)
     require(nonempty(answer), "Empty Flash response")
-    data = Path(env.get("XDG_DATA_HOME") or Path.home()/".local/share")
-    path = (data/"opencode/opencode.db").resolve()
-    db = sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)
-    try:
-        children = verify(db, sid, work)
-    finally:
-        db.close()
-    return dict(session=sid, children=children, model=MODEL, job=job, answer=answer)
+    with database(env) as db:
+        children = verify(db, sid, phase != "explore")
+        require(session_input(db, sid, phase) == prompt.strip(), "Session input mismatch")
+    tokens = events[-1]["part"].get("tokens", {})
+    context = tokens.get("input", 0) + tokens.get("cache", {}).get("read", 0)
+    return dict(session=sid, children=children, model=MODEL, answer=answer,
+                last_step_input=context)
+
+
+def dispatch(env, contract, job, brief, work):
+    phase = "work" if work else "explore"
+    prompt = "\n\n".join((RULES, contract, WORK if work else EXPLORE,
+                           json.dumps(dict(brief, assignment=job), ensure_ascii=False)))
+    report = run_session(env, phase, prompt)
+    return dict(report, job=job)
+
+
+def load_receipt(scratch, key):
+    require(isinstance(key, str) and re.fullmatch("[0-9a-f]{32}", key),
+            "Use the receipt from the previous phase")
+    path = scratch/f"delegate-{key}.json"
+    require(path.is_file() and not path.is_symlink(), "Missing receipt in this Scratch")
+    receipt = json.loads(path.read_text())
+    require(receipt["cwd"] == str(Path.cwd()) and receipt["model"] == MODEL,
+            "Wrong workspace or model")
+    return receipt
+
+
+def save_receipt(scratch, key, **fields):
+    with (scratch/f"delegate-{key}.json").open("x") as out:
+        json.dump(dict(model=MODEL, cwd=str(Path.cwd()), **fields), out)
+
+
+def verify_exploration(db, receipt):
+    sessions = receipt["sessions"]
+    require(isinstance(sessions, list) and all(map(nonempty, sessions))
+            and len(sessions) == len(set(sessions)) >= 2, "Invalid exploration sessions")
+    assignments = set()
+    for sid in sessions:
+        verify(db, sid, False)
+        text = session_input(db, sid, "explore")
+        brief = json.loads(text.rsplit("\n\n", 1)[-1])
+        require(text.startswith(RULES) and brief["goal"] == receipt["goal"] and
+                nonempty(brief["assignment"]), "Exploration goal or input mismatch")
+        assignments.add(brief["assignment"])
+    require(len(assignments) == len(sessions), "Repeated assignment")
 
 
 def prepare(request, work, scratch):
@@ -165,26 +224,27 @@ def prepare(request, work, scratch):
     if not work:
         require(nonempty(request.get("goal")), "Exploration needs a goal")
         return jobs, dict(goal=request["goal"], context=context)
-    key = request.get("receipt")
-    require(isinstance(key, str) and re.fullmatch("[0-9a-f]{32}", key),
-            "Use the receipt from a completed exploration")
     require(nonempty(request.get("synthesis")), "Coordinator synthesis is required")
-    path = scratch/f"delegate-{key}.json"
-    require(path.is_file() and not path.is_symlink(), "Missing exploration receipt in this Scratch")
-    receipt = json.loads(path.read_text())
-    require(receipt["cwd"] == str(Path.cwd()) and receipt["model"] == MODEL and
-            len(set(receipt["sessions"])) >= 2, "Wrong workspace, model or exploration")
+    receipt = load_receipt(scratch, request.get("receipt"))
+    with database(os.environ) as db:
+        verify_exploration(db, receipt)
     return jobs, dict(goal=receipt["goal"], context=context, synthesis=request["synthesis"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("explore", "work"))
+    parser.add_argument("phase", choices=("explore", "work", "managed", "commit"))
     parser.add_argument("--scratch", type=Path, default=os.environ.get("AGS_LAB_SCRATCH"))
     args = parser.parse_args()
     work = args.phase == "work"
     scratch = lab.resolve_scratch(args.scratch)
-    jobs, brief = prepare(json.load(sys.stdin), work, scratch)
+    request = json.load(sys.stdin)
+    if args.phase in ("managed", "commit"):
+        import managed
+        result = managed.execute(sys.modules[__name__], scratch, request, args.phase)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    jobs, brief = prepare(request, work, scratch)
     env, contract = environment(scratch, work)
     preflight(env, work)
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
@@ -195,9 +255,7 @@ def main():
         key = secrets.token_hex(16)
         sessions = [r["session"] for r in reports]
         require(len(set(sessions)) == len(jobs), "Repeated exploration session")
-        with (scratch/f"delegate-{key}.json").open("x") as out:
-            json.dump(dict(model=MODEL, cwd=str(Path.cwd()), goal=brief["goal"],
-                           sessions=sessions), out)
+        save_receipt(scratch, key, goal=brief["goal"], sessions=sessions)
         result["receipt"] = key
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
@@ -205,6 +263,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, RuntimeError, KeyError, sqlite3.Error,
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, sqlite3.Error,
             subprocess.CalledProcessError) as exc:
         sys.exit(f"delegate stopped: {exc}")

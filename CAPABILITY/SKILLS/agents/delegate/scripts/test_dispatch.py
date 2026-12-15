@@ -1,0 +1,187 @@
+"""Offline tests. No network, provider, checkout changes or actual Git writes."""
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dispatch as api
+import managed
+
+TEST = "python3 -B -m unittest example"
+KEY = "1" * 32
+
+
+class SessionTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript("""
+            CREATE TABLE session_v2(id,parent_id,agent,idle_outcome,directory,title);
+            CREATE TABLE session_message(id,session_id,type,seq,data);
+            CREATE TABLE session_part(session_id,message_id,type,ordinal,data);
+        """)
+
+    def session(self, sid, phase="managed", parent=None, model=api.ROUTE):
+        self.db.execute("INSERT INTO session_v2 VALUES(?,?,?,?,?,?)",
+                        (sid, parent, "general" if parent else "build", "succeeded",
+                         str(Path.cwd()), "AGS delegate / "+phase))
+        body = dict(goal="fix", assignment=sid, turn=KEY, commands=[TEST])
+        text = (managed.RULES if phase == "managed" else api.RULES)+"\n\n"+json.dumps(body)
+        self.db.execute("INSERT INTO session_message VALUES(?,?,?,?,?)",
+                        (sid+"0", sid, "user", 1, json.dumps(dict(text=text))))
+        self.db.execute("INSERT INTO session_message VALUES(?,?,?,?,?)",
+                        (sid+"1", sid, "assistant", 2, json.dumps(dict(model=model, finish="stop"))))
+        return text
+
+    def test_directed_fixture(self):
+        fixture = Path(api.__file__).parents[1]/"fixtures/square.json"
+        request = json.loads(fixture.read_text())["explore"]
+        self.assertEqual(len(api.prepare(request, False, None)[0]), 2)
+        with self.assertRaises(ValueError):
+            api.prepare(dict(request, jobs=["one"]), False, None)
+
+    def test_directed_rechecks_live_sessions_and_goal(self):
+        for sid in ("a", "b"):
+            self.session(sid, "explore")
+        receipt = dict(goal="fix", sessions=["a", "b"])
+        api.verify_exploration(self.db, receipt)
+        for change in (dict(goal="other"), dict(sessions=["a", "fake"]), dict(sessions=["a", "a"])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.verify_exploration(self.db, dict(receipt, **change))
+
+    def test_one_level_only(self):
+        self.session("lead")
+        self.session("helper", parent="lead")
+        self.assertEqual(api.verify(self.db, "lead", True), ["helper"])
+        with self.assertRaises(ValueError):
+            api.verify(self.db, "lead", False)
+        self.session("nested", parent="helper")
+        with self.assertRaises(ValueError):
+            api.verify(self.db, "lead", True)
+
+    def test_wrong_provider_in_child_fails(self):
+        self.session("lead")
+        self.session("child", parent="lead", model=dict(api.ROUTE, providerID="other"))
+        with self.assertRaises(ValueError):
+            api.verify(self.db, "lead", True)
+
+    def test_managed_resume_checks_scope_and_rejects_old_turn(self):
+        text = self.session("lead")
+        receipt = dict(session="lead", goal="fix", hashes={},
+                       prompt_sha256=hashlib.sha256(text.encode()).hexdigest())
+        with patch.object(api, "load_receipt", return_value=receipt), \
+                patch.object(api, "database", return_value=self.db):
+            self.assertFalse(managed.resume(api, {}, None, KEY)["passed"])
+            with self.assertRaises(ValueError):
+                managed.resume(api, {}, None, "2"*32)
+            receipt["hashes"]["extra.py"] = "abc"
+            with self.assertRaises(ValueError):
+                managed.resume(api, {}, None, KEY)
+
+    def test_resume_cli_uses_exact_session_and_returns_only_final_text(self):
+        text = self.session("lead")
+        def event(kind, **part):
+            return json.dumps(dict(type=kind, sessionID="lead", part=part))
+        stream = "\n".join([event("text", text="waiting"), event("step_start"),
+                            event("text", text="done"), event("step_finish", reason="stop")])
+        with patch.object(api, "command", return_value=stream) as call, \
+                patch.object(api, "database", return_value=self.db):
+            result = api.run_session({}, "managed", text, resume="lead")
+            self.assertEqual(result["answer"], "done")
+            args = call.call_args.args
+            self.assertEqual(args[args.index("--session")+1], "lead")
+            with self.assertRaises(ValueError):
+                api.run_session({}, "managed", text, resume="other")
+
+    def test_only_latest_tests_after_last_edit_count(self):
+        self.session("lead")
+        def tool(i, name, code=0):
+            state = dict(input=dict(command=TEST), status="completed", metadata=dict(exit=code))
+            self.db.execute("INSERT INTO session_part VALUES(?,?,?,?,?)",
+                            ("lead", "lead1", "tool", i, json.dumps(dict(name=name, state=state))))
+            return managed.evidence(self.db, "lead", [TEST])[2]
+        self.assertTrue(tool(1, "shell"))
+        self.assertFalse(tool(2, "edit"))
+        self.assertFalse(tool(3, "shell", None))
+        self.assertTrue(tool(4, "shell"))
+        self.assertFalse(tool(5, "shell", 1))
+        self.assertTrue(tool(6, "shell"))
+        self.db.execute("INSERT INTO session_message VALUES('u','lead','user',3,'{}')")
+        self.assertFalse(managed.evidence(self.db, "lead", [TEST])[2])
+
+
+class PermissionTests(unittest.TestCase):
+    def test_grants_are_per_turn_and_commands_are_literal(self):
+        previous = dict(hashes={})
+        self.assertFalse(managed.grants({}, previous))
+        for cmd in (TEST, "python3 -B -m pytest -p no:cacheprovider tests/a.py::test_x",
+                    "ags-graph trace _lib/env_paths.py --limit 3"):
+            self.assertEqual(managed.grants(dict(commands=[cmd]), previous)[0]["resource"], cmd)
+        for cmd in ("git push", "sh", "ags-graph overview | head", TEST+" && echo bad",
+                    TEST+" --other", TEST+" /absolute", "ags-graph brief ../AGENTS.md"):
+            with self.subTest(cmd=cmd), self.assertRaises(ValueError):
+                managed.grants(dict(commands=[cmd]), previous)
+
+    def test_refuse_discovery_edits_dirty_files_and_hash_drift(self):
+        with self.assertRaises(ValueError):
+            managed.grants(dict(files={"a.py": "abc"}), {})
+        with patch.object(managed, "hashes", side_effect=lambda names: {p:"now" for p in names}), \
+                patch.object(managed, "git", return_value=" M a.py"):
+            for value in ("old", "now"):
+                with self.assertRaises(ValueError):
+                    managed.grants(dict(files={"a.py": value}), dict(hashes={}))
+
+    def test_forbidden_paths(self):
+        for p in ("../outside", "/etc/passwd", ".git/config", "a/../b", ".aws/key"):
+            with self.subTest(p=p), self.assertRaises(ValueError):
+                managed.target(p)
+
+    def test_commit_requires_approval_passed_tests_clean_index_and_exact_staged_bytes(self):
+        content = b"reviewed"
+        files = {"one.py": hashlib.sha256(content).hexdigest()}
+        receipt = dict(session="lead", hashes=files, passed=True)
+        request = dict(message="test commit", approved=files)
+        path = managed.scope.LAB_ROOT/"one.py"
+        rel = str(path.relative_to(managed.scope.REPO_ROOT))
+        with patch.object(managed, "git") as git, patch.object(managed, "hashes", return_value=files), \
+                patch.object(managed, "target", return_value=path), patch.object(managed.subprocess, "run"), \
+                patch.object(managed.scope, "commit_paths", return_value=[rel]):
+            for prev, req in [(receipt, dict(request, approved={})), (dict(receipt, passed=False), request)]:
+                with self.assertRaises(ValueError):
+                    managed.commit(api, prev, req)
+            git.assert_not_called()
+            git.return_value = "other.py"
+            with self.assertRaises(ValueError):
+                managed.commit(api, receipt, request)
+            self.assertEqual(git.call_count, 1)
+            staged = ["", "one.py\0", "", "", rel+"\0"]
+            git.side_effect = [*staged, b"unexpected"]
+            with self.assertRaises(ValueError):
+                managed.commit(api, receipt, request)
+            self.assertNotIn("commit", [c.args[0] for c in git.call_args_list])
+            git.side_effect = ["", "one.py\0two.py\0"]
+            with self.assertRaisesRegex(ValueError, "changed paths"):
+                managed.commit(api, receipt, request)
+            git.side_effect = [*staged, content, "", "revision", content]
+            self.assertEqual(managed.commit(api, receipt, request)["commit"], "revision")
+            git.assert_any_call("commit", "--only", "-m", "test commit", "--", "one.py")
+
+    def test_untouched_grant_does_not_require_staging(self):
+        known = {"one.py": "reviewed", "two.py": "unchanged"}
+        receipt = dict(session="lead", hashes=known, passed=True)
+        req = dict(message="test", approved={"one.py": "reviewed"})
+        with patch.object(managed, "hashes", return_value=known), \
+                patch.object(managed, "git", side_effect=["", "one.py\0", "", "", "other\0"]) as git, \
+                patch.object(managed, "target", return_value=managed.scope.LAB_ROOT/"one.py"):
+            with self.assertRaisesRegex(ValueError, "Staged set changed"):
+                managed.commit(api, receipt, req)
+            git.assert_any_call("add", "--", "one.py")
+            self.assertNotIn("commit", [call.args[0] for call in git.call_args_list])
+
+
+if __name__ == "__main__":
+    unittest.main()

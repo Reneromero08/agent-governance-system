@@ -1,4 +1,4 @@
 interface:
   display_name: "/delegate"
-  short_description: "Codex directs DeepSeek Flash workers on OpenCode Go"
-  default_prompt: "Use $delegate for this task. Keep all reasoning and decisions in this Codex chat. Dispatch OpenCode Go DeepSeek Flash explorers, synthesize their evidence yourself, send the work to Flash, then verify it."
+  short_description: "Direct Flash workers or supervise one OpenCode Go lead"
+  default_prompt: "Use $delegate for this task. Choose directed or managed mode from my instructions, supervise DeepSeek Flash and verify the result."

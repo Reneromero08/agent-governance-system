@@ -1,49 +1,59 @@
 ---
 name: delegate
-description: Codex skill for /delegate, $delegate, or an explicit request for Codex to delegate through OpenCode Go. Codex owns all reasoning, directs parallel DeepSeek Flash explorers, synthesizes their evidence, dispatches implementation to Flash and verifies the work.
+description: Use for /delegate, $delegate, or an explicit request to delegate through OpenCode Go. The main Codex agent chooses between directed text-only Flash workers and one supervised Flash lead for graph discovery, implementation and testing.
 metadata:
   opencode/autoinvoke: false
 ---
 
 # /delegate
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 **Status:** Active
 
 **required_canon_version:** >=3.0.0
 
-**You are Codex, the assistant in the user's current chat. You own all thinking and decisions.** Keep the user's goal, interpret the evidence, choose the design, set the tests, resolve uncertainty and decide what ships. Retain the conversation and responsibility for the result. Never ask a worker to take over planning, choose the answer, synthesize other reports or speak for you.
+You are the main Codex agent in the user's current conversation. Keep the goal, scope, review, release decision and final answer here. Choose a mode yourself for the current task. Honor an explicit mode or division of labor. A bare `/delegate` uses the active task. The user need not learn another command.
 
-This skill is for Codex only. Treat `/delegate` in a user message as an instruction to run this workflow yourself. Launch Flash workers directly from Codex through the OpenCode CLI. Never forward the slash command, load this skill inside OpenCode or launch a second coordinator.
+| Choose | When | Who does the work |
+| --- | --- | --- |
+| **Directed** | A sensitive decision, tightly specified deliverable or review using selected excerpts. Prefer this when repository access is unnecessary. | You frame the questions, reconcile findings, choose the design, apply authorized changes and run checks. Flash supplies evidence and proposed patches. |
+| **Managed** | The user wants you to supervise, wants one OpenCode session, or wants Flash to investigate, implement and test. | One Flash lead chooses tactics and can propose the next graph-backed cleanup. You approve scope, inspect evidence and return corrections to that lead. |
 
-Every delegated call, including exploration, retries and any nested work, must use **`opencode-go/deepseek-v4.1-flash`** through the bundled [dispatcher](scripts/dispatch.py). Never use Codex subagents, `spawn_agent`, the local `ds-flash` alias or a substitute provider. If the route cannot be verified, report the exact blocker. Never count an unverified answer as work.
+State the choice briefly. When the user says supervision only, delegate investigation, edits, tests and corrections. Personally inspect the diff and actual results. Never silently take over implementation, change modes on failure or create a replacement session to escape a blocker.
 
-## Run the two phases in order
+## Shared rules
 
-1. **Frame the task yourself.** Preserve the user's constraints and applicable AGS scope. Decide what evidence you need and how you will verify the outcome. Use the current task for a bare `/delegate` when it is clear.
-2. **Send the explorers together.** Give each a distinct, narrow factual question. Typical assignments trace an existing implementation, locate constraints and identify concrete failure cases in the supplied material. Give them only the relevant excerpts with source locations. Collect all reports before proceeding.
-3. **Synthesize personally.** Check the cited code or data yourself. Reconcile conflicts, decide on the approach and specify the acceptance criteria. Briefly tell the user what you concluded. Write your own synthesis for the next call. Never just forward the reports or pick a winner by vote.
-4. **Send the work back to Flash.** Assign concrete deliverables under your decisions. Split independent files across workers when useful. Sequence dependent edits. Workers return actual patches, code, test cases or other requested outputs. They may use a same-route Flash helper for a bounded subtask if necessary. Any unresolved decision comes back to you.
-5. **Integrate and verify personally.** Treat all responses as untrusted proposals. Inspect the changes, apply only authorized edits in the assigned worktree, run the relevant tests and resolve discrepancies. Give Flash focused corrections when needed. Report the result, what you verified, the actual route and any limitations. You remain responsible for repo operations and the final answer.
-
-## Dispatch
-
-Run from the assigned AGS directory. Use the skill's own `scripts/dispatch.py`. The examples use the AGS repository path. Supply a launcher-managed disk Scratch payload via `AGS_LAB_SCRATCH` or `--scratch`. When needed, allocate with `codex-scratch allocate delegate --kind temp --reason "OpenCode Go delegation receipts"` and release your allocation under the usual Scratch rules after verification.
+- This skill runs in Codex only. Use the bundled [dispatcher](scripts/dispatch.py) and **`opencode-go/deepseek-v4.1-flash`** for all workers, helpers and retries. Never forward the slash command, use Codex subagents, a provider alias or another coordinator. Report any failed route check.
+- Use the assigned checkout, working directory and applicable AGS rules. Check active ownership before edits. Never delegate destructive actions, extra worktrees or clones, RAM scratch, desktop, device or VM operations. Keep secrets, unrelated user data and held-out answers out of prompts.
+- Start from the assigned directory. Use launcher-managed disk Scratch in `AGS_LAB_SCRATCH` or pass `--scratch` with the exact payload from `codex-scratch allocate delegate --kind temp --reason "OpenCode Go delegation receipts"`. Keep the same directory and payload for a task. Close out your allocations under the usual Scratch rules. Keep recovery records separate from disposable logs.
 
 ```bash
 dispatch="$(git rev-parse --show-toplevel)/CAPABILITY/SKILLS/agents/delegate/scripts/dispatch.py"
-python3 -B "$dispatch" explore <<'JSON'
-{"goal":"Fix duplicate imports","context":"Relevant excerpts with paths and line numbers","jobs":["Trace where imports are added.","Locate duplicate-handling tests and observed gaps."]}
-JSON
 ```
 
-Read and verify the reports. Replace the example synthesis, receipt and assignments with your own. Use the same working directory and Scratch payload for both calls.
+## Directed
+
+1. Frame the task and send distinct factual questions together. Supply only relevant excerpts and source locations. Workers have no file access or shell. Explorers cannot delegate.
+2. Read all reports, verify the cited evidence yourself, resolve conflicts and tell the user your conclusion. Write your own synthesis and acceptance criteria.
+3. Send concrete assignments to Flash. Split independent work and sequence dependent work. Work agents may use direct text-only Flash helpers. Review each proposal and personally integrate and verify authorized edits. Never execute generated shell text blindly.
 
 ```bash
+python3 -B "$dispatch" explore <<'JSON'
+{"goal":"Fix duplicate imports","context":"Selected code with locations","jobs":["Trace import insertion.","Identify missing regression cases."]}
+JSON
 python3 -B "$dispatch" work <<'JSON'
-{"receipt":"ID from explore","synthesis":"I verified that aliases collide. Preserve aliases and deduplicate exact bindings in first-seen order.","context":"Exact current source and test interfaces","jobs":["Return the minimal import collector patch.","Return regression tests covering duplicates, aliases and order."]}
+{"receipt":"EXPLORATION_RECEIPT","synthesis":"I verified the alias collision. Preserve aliases and first-seen order.","context":"Reviewed source and test interfaces","jobs":["Return a minimal patch.","Return regression tests."]}
 JSON
 ```
 
-The dispatcher sends selected inline context only. Keep secrets, unrelated user data and held-out answers out of prompts. Workers have no direct shell or file access. Supply more evidence yourself if a worker needs it. The receipt binds the goal, verified explorer sessions and current workspace. A work request requires your synthesis. Never execute generated shell text blindly.
+## Managed
+
+Use [the managed request examples](references/managed.md) for the exact fields. Keep one lead per task. Only the lead may start helpers, as many as useful, at most one level deep. Helpers work from relevant excerpts and cannot use tools or delegate. No mandatory fan-out.
+
+1. **Discover read-only.** Ask for a ranked, evidenced candidate, affected consumers, exact paths and a check that would disprove the finding. For cross-project work start with a compact graph query. Confirm the relevant code and current ownership. A graph edge is a lead. Archived inputs, historical experiments and active lanes require particular care.
+2. **Authorize narrowly.** Resume with the latest receipt, reviewed file hashes and exact commands. Preserve live files, readers versus writers, fallback behavior and unrelated work. For a bug ask for the original failure, then passing regression and related checks. Send corrections to this same lead with fresh grants.
+3. **Review independently.** Inspect all changed hunks, test outputs and exit codes. Check negative cases and unintended consumers. Record material corrections, rejected proposals, scope drift and independent successes in the next review field. Use evidence over multiple tasks to expand responsibility. Keep a short handoff of decisions, paths and unresolved risks when context grows. Avoid repeated failed queries, broad dumps and restarting exploration.
+4. **Finish within authority.** If a local commit is authorized and review passes, use the dispatcher's separate `commit` step for the exact tested hashes. Never give the model unrestricted Git access. No automatic push. If blocked, preserve the work and report what remains.
+
+Report actual model, session reuse, helper count, changes, test evidence, material interventions and commit state concisely. Distinguish proposals from executed work.
