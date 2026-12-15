@@ -11,6 +11,7 @@ OFF-FRAME: resolves individual weights relative to the norm-five pair
 """
 
 from fractions import Fraction as F
+import json
 import subprocess
 
 from bound235 import pins
@@ -74,7 +75,7 @@ def replay():
     for v in (base,fix):
         need([r["reference"] for r in v["rows"]]==refs,"Reference switch")
         # JSON object keys in fixed-depth tables are strings.
-        need(encoded(summarize(v["rows"]))==encoded(v["summary"]),"Summary replay")
+        need(json.loads(encoded(summarize(v["rows"])))==v["summary"],"Summary replay")
     for a,b in zip(base["rows"],fix["rows"],strict=True):
         for j in a["pilots"]:
             for k in ("primary","raw","transport"):

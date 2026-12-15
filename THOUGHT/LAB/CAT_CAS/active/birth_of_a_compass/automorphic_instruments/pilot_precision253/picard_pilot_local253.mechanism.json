@@ -1,0 +1,148 @@
+{
+  "mechanism_id": "picard_pilot_local253",
+  "title": "Compute signed variation at a noisy pilot",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/PilotBounds.lean",
+  "entry_object": "perturbations",
+  "exit_object": "pilot_changes",
+  "objects": [
+    {
+      "object_id": "perturbations",
+      "description": "Pilot sum S, center minus pilot offset a, and fresh perturbations of S and Q.",
+      "fields": [
+        {
+          "name": "pilot_sum",
+          "label": "picard_pilot_pilot_sum",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "center_offset",
+          "label": "picard_pilot_center_offset",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "delta_sum",
+          "label": "picard_pilot_delta_sum",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "delta_square",
+          "label": "picard_pilot_delta_square",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "pilot_sum": "1/2",
+        "center_offset": "1/4",
+        "delta_sum": "1/8",
+        "delta_square": "-1/4"
+      }
+    },
+    {
+      "object_id": "pilot_changes",
+      "description": "Signed radicand increment about pilot and required bilinear correction.",
+      "fields": [
+        {
+          "name": "local_change",
+          "label": "picard_pilot_local_change",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "cross_term",
+          "label": "picard_pilot_cross_term",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "local_change": "-41/64",
+        "cross_term": "1/16"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_pilot_local253",
+      "src": "perturbations",
+      "dst": "pilot_changes",
+      "law_expr": "local_change = 2*(delta_square - pilot_sum*delta_sum) - delta_sum*delta_sum; cross_term = 2*center_offset*delta_sum",
+      "provenance": "derived",
+      "domain_proof_id": "PilotBounds.pilot",
+      "assumptions": [
+        "Real or rational input. The signed change in twice the second moment minus squared sum precedes the square root. No measurement bias or positive root is certified here."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

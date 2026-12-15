@@ -1,0 +1,130 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "f35cd59ed60350d5c1b21973a2fed2ad37a2d7ee9008ed2e34f1210e1c4c74a5",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "picard_pilot_offset253.mechanism.json",
+    "mechanism_id": "picard_pilot_offset253",
+    "mechanism_receipt_hash": "8bf4324e769e6378546cb8fe97d610cfcfceb8dd1e4d5011675d2776ac84293f",
+    "numerical_results": [
+      {
+        "actual": 3.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 11.0,
+        "description": "Replay minimum",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "minimum"
+      },
+      {
+        "actual": 75.0,
+        "description": "Replay repaired_primary",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repaired_primary"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay repaired_transport",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repaired_transport"
+      }
+    ],
+    "record_sha256": "bdbfedd70d6158909d8071a547fa503b67d1ab412880479716f44ec08f18826d",
+    "upstream_receipt_hash": "9ff98c947614c9af80dc3fc3e2db8440f34d9d69356fad5c6165f989d88d7237"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "f35cd59ed60350d5c1b21973a2fed2ad37a2d7ee9008ed2e34f1210e1c4c74a5",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "picard_pilot_offset253.mechanism.json",
+      "mechanism_id": "picard_pilot_offset253",
+      "mechanism_receipt_hash": "8bf4324e769e6378546cb8fe97d610cfcfceb8dd1e4d5011675d2776ac84293f",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "bdbfedd70d6158909d8071a547fa503b67d1ab412880479716f44ec08f18826d"
+    },
+    "operation": "evidence_picard_pilot_offset253",
+    "parent_receipt_hash": "8bf4324e769e6378546cb8fe97d610cfcfceb8dd1e4d5011675d2776ac84293f",
+    "post_sha256": "1ecf1f998dd3b78780a6e19e2973b42c245498cb0f19e246e278cad618f46daa",
+    "pre_sha256": "bdbfedd70d6158909d8071a547fa503b67d1ab412880479716f44ec08f18826d",
+    "pure_catalytic": false,
+    "receipt_hash": "f476e3eb8dafa835933e06e366e37da13cd04842bc7bb78e9738dc09179c057a",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Retrospective sum filter, original purchases. Lean checks conditional identities only.",
+  "transfers": [
+    {
+      "inputs": {
+        "center_offset": "1/4",
+        "delta_square": "-1/4",
+        "delta_sum": "1/8",
+        "pilot_sum": "1/2"
+      },
+      "lock": "67d080b71ead609364061bd4345c32e942c8489e6b6e43b2698c8ed4186698f7",
+      "mid": {
+        "cross_term": "1/16",
+        "local_change": "-41/64"
+      },
+      "output": {
+        "fresh_change": "-45/64"
+      },
+      "point": "e170f07420de2722bd8e4e03d68e09e216ff4ded73ec5cdec06fbd6561d0c2d5"
+    },
+    {
+      "inputs": {
+        "center_offset": "-1/9",
+        "delta_square": "1/11",
+        "delta_sum": "-2/13",
+        "pilot_sum": "-4/7"
+      },
+      "lock": "cafbf66bf69972ad771d019c8296df7ae127e05435cb9cd29e88779e5412e25f",
+      "mid": {
+        "cross_term": "4/117",
+        "local_change": "-230/13013"
+      },
+      "output": {
+        "fresh_change": "-6074/117117"
+      },
+      "point": "6f142a8d33a3fbecc3aa2125b425ae04caabb6e07e1fa29599f31ae48e88bbb8"
+    },
+    {
+      "inputs": {
+        "center_offset": "1/7",
+        "delta_square": "-3/8",
+        "delta_sum": "-2/9",
+        "pilot_sum": "3/2"
+      },
+      "lock": "1f9d166a60de2b15c5ce3e55b32c74012ad1a0ef546797b59d9dd0ed1e4ec1fb",
+      "mid": {
+        "cross_term": "-4/63",
+        "local_change": "-43/324"
+      },
+      "output": {
+        "fresh_change": "-157/2268"
+      },
+      "point": "e0094837e7f7454c414ded3fab8fdab4fff2aa30ca548b3447f21ce39d90270c"
+    }
+  ]
+}

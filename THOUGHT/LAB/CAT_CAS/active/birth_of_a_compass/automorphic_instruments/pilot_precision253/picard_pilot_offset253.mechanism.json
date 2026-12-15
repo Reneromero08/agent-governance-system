@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "picard_pilot_offset253",
+  "title": "Transport the projected variation to an offset center",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/PilotBounds.lean",
+  "entry_object": "pilot_changes",
+  "exit_object": "fresh_change",
+  "objects": [
+    {
+      "object_id": "pilot_changes",
+      "description": "Signed radicand increment about pilot and required bilinear correction.",
+      "fields": [
+        {
+          "name": "local_change",
+          "label": "picard_pilot_local_change",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "cross_term",
+          "label": "picard_pilot_cross_term",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "local_change": "-41/64",
+        "cross_term": "1/16"
+      }
+    },
+    {
+      "object_id": "fresh_change",
+      "description": "Exact signed radicand increment about the unknown center.",
+      "fields": [
+        {
+          "name": "fresh_change",
+          "label": "picard_pilot_fresh_change",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "fresh_change": "-45/64"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_pilot_offset253",
+      "src": "pilot_changes",
+      "dst": "fresh_change",
+      "law_expr": "fresh_change = local_change - cross_term",
+      "provenance": "derived",
+      "domain_proof_id": "PilotBounds.transport",
+      "assumptions": [
+        "Real or rational input. The signed change in twice the second moment minus squared sum precedes the square root. No measurement bias or positive root is certified here."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
