@@ -1,0 +1,148 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a47ed37aab3af3e6f65e508023e05d44327cd251bd5419507ec5dccd56a794de",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_reply264.mechanism.json",
+    "mechanism_id": "primon_reply264",
+    "mechanism_receipt_hash": "a0f770df20d70f8f960dce3d3a982093ea577c4f3f14c9e836201b7859e4c413",
+    "numerical_results": [
+      {
+        "actual": 31392.0,
+        "description": "Replay first",
+        "error": null,
+        "passed": true,
+        "predicted": 31392.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first"
+      },
+      {
+        "actual": 6584.0,
+        "description": "Replay next_call",
+        "error": null,
+        "passed": true,
+        "predicted": 6584.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "next_call"
+      },
+      {
+        "actual": 81.0,
+        "description": "Replay bits",
+        "error": null,
+        "passed": true,
+        "predicted": 81.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bits"
+      },
+      {
+        "actual": 3.0,
+        "description": "Replay answers",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "answers"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay gain",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 62025141.0,
+        "description": "Replay diameter",
+        "error": null,
+        "passed": true,
+        "predicted": 62025141.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "diameter"
+      },
+      {
+        "actual": 14485472.0,
+        "description": "Replay worst",
+        "error": null,
+        "passed": true,
+        "predicted": 14485472.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worst"
+      }
+    ],
+    "record_sha256": "5f0dab7bfd282b7da75ab00f0621efbd24997ac514328ae89041ae8aadee9a20",
+    "upstream_receipt_hash": "c4834808064cb69db9d57a1264a631f0f5a32c03fd3332e085f66e929900d875"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a47ed37aab3af3e6f65e508023e05d44327cd251bd5419507ec5dccd56a794de",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_reply264.mechanism.json",
+      "mechanism_id": "primon_reply264",
+      "mechanism_receipt_hash": "a0f770df20d70f8f960dce3d3a982093ea577c4f3f14c9e836201b7859e4c413",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "5f0dab7bfd282b7da75ab00f0621efbd24997ac514328ae89041ae8aadee9a20"
+    },
+    "operation": "evidence_primon_reply264",
+    "parent_receipt_hash": "a0f770df20d70f8f960dce3d3a982093ea577c4f3f14c9e836201b7859e4c413",
+    "post_sha256": "f7761b6203f42ac73523064b3baa18c9a1be7c8e0a12b15dfde53cb839cb8f4f",
+    "pre_sha256": "5f0dab7bfd282b7da75ab00f0621efbd24997ac514328ae89041ae8aadee9a20",
+    "pure_catalytic": false,
+    "receipt_hash": "73136a3e72db41be58e2a07d7d45adef09304b0c58a3856c55f1d9b60608d94f",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "The chain prices the unpadded exchange with shared design. The numerical checks also verify the aligned protocol and analytic control.",
+  "transfers": [
+    {
+      "final": {
+        "exchange": 396
+      },
+      "initial": {
+        "sites": 5
+      },
+      "lock": "90e5085358809500a133da51ceb91e71f4ed71afff7379c6479471c8e975d4d7",
+      "mid": {
+        "sensor": 315
+      },
+      "point": "80bd2b74fe67521df462849623ea64d91761783cfa4c5c92092d5cb23401830c"
+    },
+    {
+      "final": {
+        "exchange": 6570
+      },
+      "initial": {
+        "sites": 103
+      },
+      "lock": "e2c8e933f0b6ba7f03d89a23d7b400864127e1de9fec18ca5b0939a43eb2f927",
+      "mid": {
+        "sensor": 6489
+      },
+      "point": "443b2f4dcc928a7073cd475ad97543be14dbf24670ec27fff2daa5a286924727"
+    },
+    {
+      "final": {
+        "exchange": 19485
+      },
+      "initial": {
+        "sites": 308
+      },
+      "lock": "55daf6c7a2ed8b0fc2653263fdb513f3ab6f0996effad7fbcc562a6846f2c456",
+      "mid": {
+        "sensor": 19404
+      },
+      "point": "0b16a704667a204d3cece843a8a36c116cb71cef250487ef1f2d9ba240937dcd"
+    }
+  ]
+}
