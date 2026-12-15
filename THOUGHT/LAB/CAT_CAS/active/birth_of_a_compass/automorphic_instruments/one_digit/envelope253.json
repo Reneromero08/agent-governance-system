@@ -1,0 +1,1381 @@
+{
+  "inputs": {
+    "budgets253.json": "3d9bb86f05ee0a47f99b78e48287c600ccf8197da0dc1226306a43afa28cdc89",
+    "cube253.py": "3c2eb4ae7e64059674772f007290af68751c5290122c3340bfe2df3e17c63b57",
+    "dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "envelope253.py": "ffaac7bb6436cf27e2f484a75a6b528bf7da45e453b25191001918bcbc74377d",
+    "grades253.json": "e3b4e0be2181af1cf64f0e195fb6ffd0822e2825c954f7a1e10601ea56acd71d",
+    "precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "predict253.py": "d03ee6c4c5e9bb926d087d8156cfc7e496ef5b8fb4c1f0a1c9876344c2ccc393"
+  },
+  "rows": [
+    {
+      "gap": [
+        3411471381495,
+        3418695302299
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1953907603993,
+        1966496903873
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        412965539021,
+        468980200399
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 2
+    },
+    {
+      "gap": [
+        2373325566341,
+        2383701459163
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2269234614594,
+        2280084425287
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1226989530170,
+        1246972690109
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2526279874290,
+        2536035324729
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        3155256253221,
+        3163068976166
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1024031037346,
+        1047865006419
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 2
+    },
+    {
+      "gap": [
+        2836968784964,
+        2845657175416
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2339044707117,
+        2349587735024
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1755283586117,
+        1769371129905
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        951954445020,
+        977527244534
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 2
+    },
+    {
+      "gap": [
+        2337274668015,
+        2347833649804
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1991423949330,
+        2003815439265
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2463461561598,
+        2473466321188
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2011144880490,
+        2023387421282
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1095131639804,
+        1117443012872
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1911345455932,
+        1924289945290
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1955156589234,
+        1967840747578
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        3631031126648,
+        3637819719637
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1628723364972,
+        1643840137251
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2232893151796,
+        2243915979337
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        932858702847,
+        959100351209
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2121889841286,
+        2133500466148
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1442522429943,
+        1459674536552
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        490728222148,
+        538982578025
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2029504292442,
+        2041644235865
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1683389879201,
+        1698016018842
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1598598239148,
+        1614075936506
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1079276870961,
+        1101925645590
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2470188449508,
+        2480181100720
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        996628431066,
+        1021081931587
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2733472416193,
+        2742488043701
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1011786833691,
+        1035964153351
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1211629023748,
+        1231859341770
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        3198296481478,
+        3206000812848
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        3020113200319,
+        3028274784172
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2087148495441,
+        2099009624189
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1500897342269,
+        1517245181081
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1368011314133,
+        1385938253552
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1947541499823,
+        1960265108548
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1448350961741,
+        1465345395498
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        543248260100,
+        587310687101
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        1,
+        1
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 2
+    },
+    {
+      "gap": [
+        2934966700643,
+        2943363285370
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1752000146498,
+        1766032894814
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2952760816519,
+        2961105269819
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1273451562496,
+        1292892168644
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        219917286964,
+        312789748421
+      ],
+      "primary": [
+        4,
+        4
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        3,
+        4
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 5
+    },
+    {
+      "gap": [
+        2439028828478,
+        2449141421588
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2446674172857,
+        2456737091608
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2191334198777,
+        2202563653464
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1109417318309,
+        1131454284052
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2012618432406,
+        2024894726640
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1857893018727,
+        1871258412853
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "pass",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        885692991755,
+        913299658522
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 2
+    },
+    {
+      "gap": [
+        2739277731590,
+        2748291634895
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        198280154874,
+        298071446694
+      ],
+      "primary": [
+        4,
+        5
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        3,
+        4
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 6
+    },
+    {
+      "gap": [
+        2771606964415,
+        2780510072916
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1779225920192,
+        1793038493125
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "pass",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1456743531264,
+        1473606031132
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1665889802790,
+        1680640698833
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2504475018259,
+        2514315177004
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1687038230036,
+        1701703470448
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1152318717944,
+        1173573460872
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1981773497764,
+        1994248433256
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1081275367541,
+        1104007957736
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        2856142754639,
+        2864775802431
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        389419735995,
+        448344490668
+      ],
+      "primary": [
+        2,
+        3
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        2,
+        2
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 3
+    },
+    {
+      "gap": [
+        3230311496594,
+        3237949397803
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1630912143659,
+        1646048522330
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        841987762142,
+        870859646483
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1600773349318,
+        1616111225167
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "pass",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1321077575220,
+        1339699286591
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1886998844439,
+        1900105497111
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    },
+    {
+      "gap": [
+        1873091536095,
+        1886242671721
+      ],
+      "primary": [
+        1,
+        1
+      ],
+      "primary_guarantee": "miss",
+      "raw": [
+        0,
+        0
+      ],
+      "raw_guarantee": "miss",
+      "transport_guarantee": "open",
+      "transport_max": 1
+    }
+  ]
+}
