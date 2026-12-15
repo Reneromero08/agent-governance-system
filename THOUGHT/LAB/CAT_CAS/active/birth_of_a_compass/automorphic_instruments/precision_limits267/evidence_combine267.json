@@ -1,0 +1,170 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "d5f19fadf4cdf461f9278c5209238acae084e5984cd63f52aff1ba4555e574a4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_combine267.mechanism.json",
+    "mechanism_id": "primon_combine267",
+    "mechanism_receipt_hash": "232493d1b55cb3a47a4ac034d0e479a06c57581109f522221adca6b52005bce3",
+    "numerical_results": [
+      {
+        "actual": 11.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 31620845.0,
+        "description": "Replay linear",
+        "error": null,
+        "passed": true,
+        "predicted": 31620845.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "linear"
+      },
+      {
+        "actual": 31670574.0,
+        "description": "Replay mixed",
+        "error": null,
+        "passed": true,
+        "predicted": 31670574.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mixed"
+      },
+      {
+        "actual": 33385609.0,
+        "description": "Replay plain",
+        "error": null,
+        "passed": true,
+        "predicted": 33385609.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "plain"
+      },
+      {
+        "actual": 31967171.0,
+        "description": "Replay total",
+        "error": null,
+        "passed": true,
+        "predicted": 31967171.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "total"
+      }
+    ],
+    "record_sha256": "92c8b4334be839d95e98ac74f9bf3848331c18c4b06ed08c562ef94fe646a736",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "disk": {
+      "dependencies": {
+        "center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "combine": [
+          "propext",
+          "Quot.sound"
+        ],
+        "deliver": [
+          "propext",
+          "Quot.sound"
+        ],
+        "enclose": [
+          "propext",
+          "Quot.sound"
+        ],
+        "residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "286307a10c05a2a2c08c2ad9244affbf9fce259e59f645923dc603ab14b97dd5",
+      "sha256": "cf08a6a5db54c8f80440561129e3e8be3fa16f7323750aecda876891e5649e0c",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "d5f19fadf4cdf461f9278c5209238acae084e5984cd63f52aff1ba4555e574a4",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_combine267.mechanism.json",
+      "mechanism_id": "primon_combine267",
+      "mechanism_receipt_hash": "232493d1b55cb3a47a4ac034d0e479a06c57581109f522221adca6b52005bce3",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "92c8b4334be839d95e98ac74f9bf3848331c18c4b06ed08c562ef94fe646a736"
+    },
+    "operation": "evidence_primon_combine267",
+    "parent_receipt_hash": "232493d1b55cb3a47a4ac034d0e479a06c57581109f522221adca6b52005bce3",
+    "post_sha256": "f6d464d8826246fe5138f422f84fbd75b9abff06b964eb868fa6a39d759cbcd3",
+    "pre_sha256": "92c8b4334be839d95e98ac74f9bf3848331c18c4b06ed08c562ef94fe646a736",
+    "pure_catalytic": false,
+    "receipt_hash": "cddb2f7a8321ce76a199b72ec436dbf1e72bfdb2c3bcab376e4872a011bd3d07",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Disk identities and budget rules in Lean. Rational polygons and analytic bounds checked separately.",
+  "sources": {
+    "../one_digit/CompassCenter267.lean": "cf08a6a5db54c8f80440561129e3e8be3fa16f7323750aecda876891e5649e0c",
+    "../one_digit/PLAN267.md": "35c047768fb0d4eeffa5bf65006d51541a723decb3fca96d1631b8064f3bb95d",
+    "../one_digit/TEST267.md": "48ee6e77089628705cea848ab2af47e4753b2e37b32864413cc0725810094f73",
+    "../one_digit/aim267.json": "3a4b4617283952eb1521e9edfd10f13904ae42999979aeba42a863fc917f8b03",
+    "../one_digit/aim267.py": "630171eff7c6a0c8f6d60cdf43ab86d7115fc4ec9850b0560ee87f114b54f55d",
+    "../one_digit/angle264.py": "7452d77333ad6bc312de9b66241ad0bc03b21b4278438cd4f2276d5b123bde4a",
+    "../one_digit/attacks264.py": "b55e412ec715b0df6abd1d5d8d617e303228bfed77abc84edb2cc1023fa9ff86",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/codec265.py": "a2215a1a917eb4801e4bdec1e09965589c28c6ef1cc5002a867f21bda350ad2e",
+    "../one_digit/coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "../one_digit/delegate267.json": "77cf3cecf4748e49fe22239a835e5c1ffa3bd9cd30d1d0a484f30e8e4b3b6e6b",
+    "../one_digit/device267.json": "564cd01ff658d2debddb822c2ba323f2b52983b192b45409126072198cf53c66",
+    "../one_digit/direct265.py": "a4e2f99ee4cffe440a75c5736b58ab0f6d8f82ed7a635e3844747626bcacbe18",
+    "../one_digit/direct266.py": "2fd40c6bd964ac5e37dc5657164e151426fd398e7979e60f3148a6db14821d67",
+    "../one_digit/double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "../one_digit/fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "../one_digit/geom267.py": "10e0e7147e06776ca6023b90cdd025bf4e319a8932c583f8036df20aa86e2f2b",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "../one_digit/jet263.py": "1d33d4faeedcb9462c305c2ec7b27dc44910db2c5a809c37b242ec39dfc2d15f",
+    "../one_digit/joint266.py": "2e44628d73ef7aef65cd61d6000a6aa770c1550824ff0528a769b5fe7854edd2",
+    "../one_digit/judge267.json": "7be6e1d927b563b7a770b6d3056585846100dec67844bc7962298898ce9760b4",
+    "../one_digit/judge267.py": "9291fb365388df02fe5631e5e0960855e6f292ed0c91ebc57ef4daf7fd067e68",
+    "../one_digit/off265.py": "30427ff3ea8f4784113445ca62a522d910fa9d7e11ecfe33f7167c2a6e878ca8",
+    "../one_digit/off266.json": "243e8bffa7dc4b1689be0dde272549d621d6a3994fc794eaf077362570d67f91",
+    "../one_digit/off266.py": "ef514d7d7e86d4d8eb6698a1a15a419562d3d00cfe23cd59c7ff84a87b400859",
+    "../one_digit/off267.json": "5635e9053af00492070734bb81089ea603f89c31398d6053a781c852a933290e",
+    "../one_digit/off267.py": "a85d245cd09851806ecd63df41751865557ab5e102a5ce18eb1c438250436718",
+    "../one_digit/offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "../one_digit/pick264.py": "ea0d712b47b8358a5e76bfb6ce107d9f7609316b09e7442ea94623a2e4799355",
+    "../one_digit/pick267.json": "64a3ca646db17dff100d76b666b17513004a54050785f97e50de855066c29f7c",
+    "../one_digit/pick267.py": "adbc76f935a7e7366098874f30c0697d005ff6e3c194d2fcc2f5fc7a1a93d1ef",
+    "../one_digit/pin266.json": "b46c8c1dba03bd928c3b741690e4b6bea82796ae71a7948a213976a3f952bfa1",
+    "../one_digit/prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "../one_digit/same266.json": "742d218963d8d59ff7ff9cc6ef8ca2c723af32bddf901f91f2bf5551455e8874",
+    "../one_digit/shape267.json": "bd6c0ebde3003449aa57143f093c32f92593c01955ad572142551222f3987483",
+    "../one_digit/shape267.py": "a54f66652670686f0568f6d729a447c1c21cb279c71edab91a32f8abcea07d29",
+    "../one_digit/shared266.json": "df8a18360123c02e2b5f2cd31240412cef527298ae96ed47f022c38ddeda0ba7",
+    "../one_digit/sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify267.py": "d76acf77996df8e223d26616fecc0d4bef1a06f367ff4c39d972e71966cd17c0",
+    "../one_digit/worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  }
+}

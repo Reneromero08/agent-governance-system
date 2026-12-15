@@ -1,0 +1,273 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b796ee7cf15486e7f3b2416eba90f21d1777abb96c585c9c58bc7640f27ffd1b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_deliver267.mechanism.json",
+    "mechanism_id": "primon_deliver267",
+    "mechanism_receipt_hash": "6c5a09a90ebc0d898b458e4c39c78b7b1f1d32501f4f0219f2ec1e83ff40810a",
+    "numerical_results": [
+      {
+        "actual": 920.0,
+        "description": "Replay visits",
+        "error": null,
+        "passed": true,
+        "predicted": 920.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "visits"
+      },
+      {
+        "actual": 61624.0,
+        "description": "Replay bits",
+        "error": null,
+        "passed": true,
+        "predicted": 61624.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bits"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay gain",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 10.0,
+        "description": "Replay sends",
+        "error": null,
+        "passed": true,
+        "predicted": 10.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sends"
+      },
+      {
+        "actual": 14.0,
+        "description": "Replay correct",
+        "error": null,
+        "passed": true,
+        "predicted": 14.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "correct"
+      },
+      {
+        "actual": 14.0,
+        "description": "Replay disks",
+        "error": null,
+        "passed": true,
+        "predicted": 14.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disks"
+      },
+      {
+        "actual": 30994168.0,
+        "description": "Replay worst",
+        "error": null,
+        "passed": true,
+        "predicted": 30994168.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worst"
+      },
+      {
+        "actual": 2.0,
+        "description": "Replay contacts",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "contacts"
+      }
+    ],
+    "record_sha256": "c6fef2a486606a60b3f7051f890c05de9099aad3cbf4ba9ee7d5f117092e2374",
+    "upstream_receipt_hash": "cddb2f7a8321ce76a199b72ec436dbf1e72bfdb2c3bcab376e4872a011bd3d07"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b796ee7cf15486e7f3b2416eba90f21d1777abb96c585c9c58bc7640f27ffd1b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_deliver267.mechanism.json",
+      "mechanism_id": "primon_deliver267",
+      "mechanism_receipt_hash": "6c5a09a90ebc0d898b458e4c39c78b7b1f1d32501f4f0219f2ec1e83ff40810a",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "c6fef2a486606a60b3f7051f890c05de9099aad3cbf4ba9ee7d5f117092e2374"
+    },
+    "operation": "evidence_primon_deliver267",
+    "parent_receipt_hash": "6c5a09a90ebc0d898b458e4c39c78b7b1f1d32501f4f0219f2ec1e83ff40810a",
+    "post_sha256": "820f8d7dd4a408d9ad3cb30d4ef9b895f66bca273227b2ddd2c36bcc1def3db8",
+    "pre_sha256": "c6fef2a486606a60b3f7051f890c05de9099aad3cbf4ba9ee7d5f117092e2374",
+    "pure_catalytic": false,
+    "receipt_hash": "9a301c11d9da7b57967828fe073426fa15a00b61968146c9430a2f4d4dc66dc1",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Upper bounds before and after rounding. The replay grades every compatible history offered in the test.",
+  "transfers": [
+    {
+      "final": {
+        "point": 31967171
+      },
+      "initial": {
+        "primary": 31620845,
+        "rest": 346324
+      },
+      "lock": "b4d03e6228404bb1211017db611433f9580b0861760cd95a2b43b263918ccd8e",
+      "mid": {
+        "radius": 31967169
+      },
+      "point": "bc16e95556dcc43465164ea0fd41d542092455029404e53d0ab57dff37b6b524"
+    },
+    {
+      "final": {
+        "point": 26806102
+      },
+      "initial": {
+        "primary": 26459776,
+        "rest": 346324
+      },
+      "lock": "744d512a70856953eeab9984fdccfef6661d56b4581142e0be51caa5a3ebf671",
+      "mid": {
+        "radius": 26806100
+      },
+      "point": "b664cfe183d995eccd87f85727b3655b8fa80b4ce435e15d2664b50da9020467"
+    },
+    {
+      "final": {
+        "point": 26806102
+      },
+      "initial": {
+        "primary": 26459776,
+        "rest": 346324
+      },
+      "lock": "744d512a70856953eeab9984fdccfef6661d56b4581142e0be51caa5a3ebf671",
+      "mid": {
+        "radius": 26806100
+      },
+      "point": "b664cfe183d995eccd87f85727b3655b8fa80b4ce435e15d2664b50da9020467"
+    },
+    {
+      "final": {
+        "point": 29529249
+      },
+      "initial": {
+        "primary": 29182923,
+        "rest": 346324
+      },
+      "lock": "783b41425d28381db223dabb047ffdc456bee0c4a1009a3d9cc172aadf83125d",
+      "mid": {
+        "radius": 29529247
+      },
+      "point": "4a6c4ba95dd821b472e4e5f5747f87184e68e628080372f5a5e3ddf03726179f"
+    },
+    {
+      "final": {
+        "point": 31308034
+      },
+      "initial": {
+        "primary": 30961708,
+        "rest": 346324
+      },
+      "lock": "937943c9d71531ee52268aa0e125ecdf6d21f617c14abab2b811679f85aaf8b3",
+      "mid": {
+        "radius": 31308032
+      },
+      "point": "5e03d3cfda1b16500f71c4b2a559a446dceff6477de8828fc0aeea12b2468c17"
+    },
+    {
+      "final": {
+        "point": 28146739
+      },
+      "initial": {
+        "primary": 27800413,
+        "rest": 346324
+      },
+      "lock": "9cf9161868b11f69dfa8367de4c4116004d8af6626322c3959803fe87f0c8885",
+      "mid": {
+        "radius": 28146737
+      },
+      "point": "dd64c10b0c2ab61987c1c2c24274208b3285765c1c060b6efc771b1d9e78cf6f"
+    },
+    {
+      "final": {
+        "point": 28146739
+      },
+      "initial": {
+        "primary": 27800413,
+        "rest": 346324
+      },
+      "lock": "9cf9161868b11f69dfa8367de4c4116004d8af6626322c3959803fe87f0c8885",
+      "mid": {
+        "radius": 28146737
+      },
+      "point": "dd64c10b0c2ab61987c1c2c24274208b3285765c1c060b6efc771b1d9e78cf6f"
+    },
+    {
+      "final": {
+        "point": 29039457
+      },
+      "initial": {
+        "primary": 28693131,
+        "rest": 346324
+      },
+      "lock": "b1d908c09fbf998e8d6ec6fd607fa4aebb58ef8865586fadfc9d5d95866c072c",
+      "mid": {
+        "radius": 29039455
+      },
+      "point": "fd3fedbeddbb54204714061a2b5b39c07cb792ca3adc91512c9a0b7983d91308"
+    },
+    {
+      "final": {
+        "point": 31307925
+      },
+      "initial": {
+        "primary": 30961599,
+        "rest": 346324
+      },
+      "lock": "cbdbb4d45dbdac9d036029790085d7893c8c8afc18a60e1b47288e6e662d39d7",
+      "mid": {
+        "radius": 31307923
+      },
+      "point": "43abdea8f3b5cb17be73c73473c0cea23c65eb1b81264bbd259dd17923203f33"
+    },
+    {
+      "final": {
+        "point": 31307925
+      },
+      "initial": {
+        "primary": 30961599,
+        "rest": 346324
+      },
+      "lock": "cbdbb4d45dbdac9d036029790085d7893c8c8afc18a60e1b47288e6e662d39d7",
+      "mid": {
+        "radius": 31307923
+      },
+      "point": "43abdea8f3b5cb17be73c73473c0cea23c65eb1b81264bbd259dd17923203f33"
+    },
+    {
+      "final": {
+        "point": 31307925
+      },
+      "initial": {
+        "primary": 30961599,
+        "rest": 346324
+      },
+      "lock": "cbdbb4d45dbdac9d036029790085d7893c8c8afc18a60e1b47288e6e662d39d7",
+      "mid": {
+        "radius": 31307923
+      },
+      "point": "43abdea8f3b5cb17be73c73473c0cea23c65eb1b81264bbd259dd17923203f33"
+    }
+  ]
+}
