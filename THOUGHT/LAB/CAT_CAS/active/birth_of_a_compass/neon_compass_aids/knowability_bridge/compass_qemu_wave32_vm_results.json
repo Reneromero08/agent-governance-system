@@ -1,0 +1,107 @@
+{
+  "wave": "32C",
+  "elf_bytes": 32520,
+  "elf_sha256": "5d7f25b8ba436a8b6b54917206ab08038f3b219456fdcb6c6062abb8d898fde7",
+  "boot1_op1_bitplane": {
+    "meta": {
+      "packet_bytes": 316,
+      "n_cat": 16,
+      "n_ord": 16,
+      "tape_seed": 838939137
+    },
+    "boot": {
+      "elapsed_s": 0.227,
+      "initrd_bytes": 316,
+      "initrd_sha256": "fce93cd3c954f3d84ab7e8dc539f31ac7f350d79e2eaf7755380398ea62916eb",
+      "tape_sha256": "fa6aee9c700dc284f580923ee8f9d5b3942337d8c97ce5f437c8689d797c2ac3",
+      "tape_restored": true,
+      "op_lines": [
+        "OP1_CAT14 layouts=16 cat_exact=16 clean_fp=0",
+        "OP1_BITPLANE128 cases=16 exact=16 q_match=16 sat_hits=0 sum_raw=494 sum_id=407 sum_tot=901 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP1_CAT14": {
+        "layouts": 16,
+        "cat_exact": 16,
+        "clean_fp": 0
+      },
+      "OP1_BITPLANE128": {
+        "cases": 16,
+        "exact": 16,
+        "q_match": 16,
+        "sat_hits": 0,
+        "sum_raw": 494,
+        "sum_id": 407,
+        "sum_tot": 901,
+        "nk3": 1
+      }
+    }
+  },
+  "boot2_op2_mdl_em": {
+    "meta": {
+      "packet_bytes": 32788,
+      "n_streams": 12,
+      "tape_seed": 839004674
+    },
+    "boot": {
+      "elapsed_s": 0.157,
+      "initrd_bytes": 32788,
+      "initrd_sha256": "49dd17686669c3994c8b44e8e5c6160639eb214017796a82dd96def26e232655",
+      "tape_sha256": "656fb2ce5b15cc3779d958962c66b733cfbe4cd6161d34a03dc778532e101ff1",
+      "tape_restored": true,
+      "op_lines": [
+        "OP2_MDL_EM streams=12 host_exact=12 fut_exact=12 fut_bits_ok=1536 fut_bits_tot=1536 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP2_MDL_EM": {
+        "streams": 12,
+        "host_exact": 12,
+        "fut_exact": 12,
+        "fut_bits_ok": 1536,
+        "fut_bits_tot": 1536,
+        "nk3": 1
+      }
+    }
+  },
+  "boot3_op3_jg_ring": {
+    "meta": {
+      "packet_bytes": 93004,
+      "n_streams": 20,
+      "total_jobs": 15360,
+      "tau_alt": 14,
+      "tau_lock": 14,
+      "tau_join": 2,
+      "jg_cd": 24,
+      "tape_seed": 839070211
+    },
+    "boot": {
+      "elapsed_s": 0.115,
+      "initrd_bytes": 93004,
+      "initrd_sha256": "82e006e00664bd33df54755d73005c9d826e84f7b7bcf9d55e495737b92799f1",
+      "tape_sha256": "31b365a360139c6e131a5874dbce037835105fbd905bd49d6d0b67361f4dd7b5",
+      "tape_restored": true,
+      "op_lines": [
+        "OP3_JG32 streams=20 jobs=15360 host_exact=20 skipped=0 shifts=0 sum_v32=1200205 sum_strict=1201223 sum_v31s=1202653 sum_join=1254641 jg_armed=4 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP3_JG32": {
+        "streams": 20,
+        "jobs": 15360,
+        "host_exact": 20,
+        "skipped": 0,
+        "shifts": 0,
+        "sum_v32": 1200205,
+        "sum_strict": 1201223,
+        "sum_v31s": 1202653,
+        "sum_join": 1254641,
+        "jg_armed": 4,
+        "nk3": 1
+      }
+    }
+  },
+  "all_boots_tape_restored": true,
+  "elapsed_s": 1.145
+}
