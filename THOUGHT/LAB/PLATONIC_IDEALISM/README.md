@@ -1,5 +1,7 @@
 # Platonic Idealism
 
+[**NEO Relay technical report**](NEO_RELAY.md) · Evidence audit, the position-only shortcut and the isolated-query protocol. Run the commands from Neo3000.
+
 [**NEO · HOLO weights and model communication**](HOLO.md) · Archive locations, measured failures and CatCAS tests.
 
 **Can two models recover the same meaning from different coordinates?** Start with the [Universal Semantic Anchor Hypothesis](semantic_anchors/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md), then pick the measurement that could falsify it.
