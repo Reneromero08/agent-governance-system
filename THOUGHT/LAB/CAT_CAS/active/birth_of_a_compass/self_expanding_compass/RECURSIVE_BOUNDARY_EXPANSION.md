@@ -33,6 +33,19 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 70.** In [learning to break a symmetry](learning_to_break_a_symmetry/REPORT.md)
+the reader diagnosed every archived collision from public alternatives,
+kept 86 working designs and repaired 10 more, including four panels
+Reader 69 never reached. The earlier 42/48 result stands. On 128
+fresh rigs, one shared product of signs solved 85. The reader gave
+a valid impossibility witness on each remaining rig. Within this family
+even the best fixed setting per width can cover at most five. Outside
+it the fixed 112 device solved all 128. A separate diagnostic found
+that simply doubling the old phase before drift also solved all 128.
+The reader derived the settings. We supplied the family and compiler.
+Can it discover the simpler family by changing the response law itself,
+then recognize when even that law stops working?
+
 **2026-12-15 at Reader 69.** In [learning from its own discoveries](learning_from_its_own_discoveries/REPORT.md)
 the reader completed 42 of 48 uninterrupted chains against a target
 of 43. It identified the next response law with 243 calibration
