@@ -121,6 +121,27 @@ class Operations(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify.receipt(replace(msg, tag="BOARD-20261214050510"), {})
 
+    def test_unstaged_artifact_edits_are_lab_relative_and_index_stays_independent(self):
+        path, blob = "foo/shared result.py", "a" * 40
+        msg = append(self.ask, f"**Artifact** {blob} {path}")
+        consumer = relying(note("NEXT-02"), msg)
+        posts = {m.tag: m for m in (msg, consumer)}
+
+        def git(argv, cwd):
+            self.assertEqual(cwd, verify.LAB)
+            self.assertEqual(argv[-2:], ["--", path])
+            if "diff-files" in argv:
+                prefix = "" if "--relative" in argv else "THOUGHT/LAB/"
+                return (prefix + path + "\0").encode()
+            self.assertIn("ls-files", argv)
+            return f"100644 {blob} 0\t{path}\0".encode()
+
+        with patch.object(verify.subprocess, "check_output", side_effect=git):
+            self.assertEqual(set(f.corrections(posts)), set(posts))
+            with self.assertRaisesRegex(ValueError, "dirty"):
+                verify.artifact_lines([path])
+            self.assertEqual(f.corrections(posts, staged=True), {})
+
     def test_baselines_required_and_latency(self):
         msg = append(relying(finding(), self.ask), "**Effect** Transferred\n**Saved seconds** 10")
         with self.assertRaises(ValueError):

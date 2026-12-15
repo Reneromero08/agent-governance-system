@@ -34,7 +34,9 @@ def inventory(names, staged=False):
     def git(*args):
         return subprocess.check_output(["git", "--literal-pathspecs", *args, "-z", "--", *sorted(names)],
                                        cwd=LAB).decode().split("\0")
-    dirty = set() if staged else set(git("diff-files", "--name-only", "--no-ext-diff"))
+    # diff-files defaults to repository paths. ls-files returns paths relative
+    # to this Lab, so both must use the same base before checking for edits.
+    dirty = set() if staged else set(git("diff-files", "--relative", "--name-only", "--no-ext-diff"))
     current = {}
     for row in git("ls-files", "--stage"):
         if row:
