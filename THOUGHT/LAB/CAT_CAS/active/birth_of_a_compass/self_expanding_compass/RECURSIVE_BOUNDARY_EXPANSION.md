@@ -33,6 +33,16 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 46.** In [learning when to forget](generating_counterexamples/REPORT.md),
+four incomplete memories generated 1,632 simulated histories. Training
+on them selected a new ranking of clocks. It improved verified forecasts
+after a regime change from 27 to 38 of 48. On ordinary tasks both wide
+buyers verified 144 of 144 on at most 578 purchases, against 143 at
+10,240. All eleven wrong lookalike predictions admit a rival clock
+of twice the chosen width. So do some right answers. Can the Compass
+turn these rivals into experiments without rejecting good predictions
+or trusting a discarded regime? Continue beyond the 16-fold milestone.
+
 **2026-12-14 at Reader 45, generated actions.** In the
 [measurement study](generating_memory/ACTIONS.md) the Compass inferred
 which answers each arm could expose, then compiled a two-term rule
