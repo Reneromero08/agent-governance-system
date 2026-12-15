@@ -685,7 +685,8 @@ def main():
             import frontier
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
-                                  epilog="Local commands (COMMAND --help): identity, discover, recall, related, close, cite, impact, require, tasks, reviews, "
+                                  epilog="Local commands (COMMAND --help): identity, name, names, route, "
+                                         "discover, recall, related, close, cite, impact, require, tasks, reviews, "
                                          "trail, metrics, audit, verify, artifact, take, extend, drop, decisions, "
                                          "preflight, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")

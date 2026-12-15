@@ -174,7 +174,7 @@ def overlaps(db, now, paths, reader, overlap):
                     yield f"LEASE #{i} {owner} on {path} overlaps {changed}"
 
 
-def preflight(db, now, reader, overlap, corrections):
+def preflight(db, now, reader, overlap, corrections, route_advice=None):
     paths = staged_paths()
     warnings = list(overlaps(db, now, paths, reader, overlap))
     if any(p.startswith("_refactor/handoffs/") or p == board.BOARD.name for p in paths):
@@ -182,6 +182,8 @@ def preflight(db, now, reader, overlap, corrections):
                  for tag, title, lanes, body in board.posts(board.staged_board()) if tag}
         changed = {Path(name).stem for name in paths if name.startswith("_refactor/handoffs/")}
         warnings.extend(guidance(posts, changed & posts.keys(), corrections(posts, staged=True)))
+        if route_advice:
+            warnings.extend(route_advice(db, posts, changed & posts.keys()))
     for line in warnings:
         print(board.compact("Board advisory | " + line))
 

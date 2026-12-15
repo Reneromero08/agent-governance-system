@@ -26,6 +26,15 @@ def require_reader(reader):
                          "to inspect without enrollment or delivery.")
 
 
+def require_canonical(db, reader, *, attached=False):
+    """Never create a second inbox or transfer access through someone else's delivery address."""
+    schema = "frontier" if attached else "main"
+    if (db.execute(f"SELECT 1 FROM {schema}.sqlite_master WHERE type='table' AND name='reader_names'").fetchone()
+            and db.execute(f"SELECT 1 FROM {schema}.reader_names WHERE name=? AND reader<>?",
+                           (reader, reader)).fetchone()):
+        raise ValueError("Delivery name only. Use your original From name for reader commands.")
+
+
 def shared_deliveries(db, reader):
     """Compare exact historical versions with the author's parsed label, without transferring ownership."""
     base = reader.split(" (", 1)[0].strip()
@@ -101,6 +110,7 @@ def reader_profile(db, reader):
 def bind_launcher(db, reader, agent):
     """Serialize an already verified launcher's first binding with its first delivery."""
     require_reader(reader)
+    require_canonical(db, reader)
     if paused(db, reader):
         return
     mapping = bindings(db)
@@ -133,6 +143,7 @@ def enroll(frontier, reader):
             return
         with enrollment_connection(frontier) as db:
             db.execute("BEGIN IMMEDIATE")
+            require_canonical(db, reader, attached=True)
             # Another checkpoint or explicit unbind may have won during delivery.
             if db.execute("SELECT 1 FROM frontier.enrollment_paused WHERE reader=? UNION ALL "
                           "SELECT 1 FROM frontier.reader_bindings WHERE reader=?", (reader, reader)).fetchone():
@@ -188,6 +199,8 @@ def configure(db, reader, profile, bind=None, unbind=None):
     if bind is not None and reader.split(" (", 1)[0].strip() != reader and not paused(db, reader):
         raise ValueError("Use a stable From name without parenthetical details")
     db.execute("BEGIN IMMEDIATE")
+    if bind is not None:
+        require_canonical(db, reader)
     mapping = bindings(db)
     if unbind is not None:
         if mapping.get(agent) != reader:

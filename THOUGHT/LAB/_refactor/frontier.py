@@ -15,7 +15,7 @@ import time
 
 if __package__:
     from . import board, board_research as research, board_ops as ops, board_verify, board_identity as identity
-    from . import board_checkpoint
+    from . import board_checkpoint, board_names
     from .board_trails import Trails, cited_sources
     from .lab_routes import folders
 else:
@@ -25,17 +25,19 @@ else:
     import board_verify
     import board_identity as identity
     import board_checkpoint
+    import board_names
     from board_trails import Trails, cited_sources
     from lab_routes import folders
 
 
 LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
-COMMANDS = {"identity", "checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
+COMMANDS = {"identity", "name", "names", "route", "checkpoint", "claim", "renew", "release", "leases",
+            "subscribe", "recall", "watch", "unwatch",
             "take", "extend", "drop", "decisions", "audit", "verify", "artifact", "preflight",
             "cite", "impact", "related", "trail", "close", "discover", "require", "tasks", "reviews", "metrics",
             "unsubscribe", "pin", "unpin", "status"}
-SCHEMA = ops.SCHEMA + identity.SCHEMA + board_checkpoint.SCHEMA + """
+SCHEMA = ops.SCHEMA + identity.SCHEMA + board_checkpoint.SCHEMA + board_names.SCHEMA + """
 CREATE TABLE IF NOT EXISTS checkpoint_totals(
     id INTEGER PRIMARY KEY CHECK(id=1), runs INTEGER, empty INTEGER, alerts INTEGER, output_bytes INTEGER);
 CREATE TABLE IF NOT EXISTS delivered(
@@ -396,6 +398,7 @@ def manage(db, args, now):
             if not (LAB / path).exists():
                 raise ValueError("Choose an existing experiment folder or file")
         db.execute("BEGIN IMMEDIATE")
+        identity.require_canonical(db, reader)
         if action == "claim":
             for i, owner, other, end in db.execute("SELECT * FROM leases WHERE expires>?", (now,)):
                 if overlap(path, other):
@@ -627,9 +630,24 @@ def completion_events(db, reader, posts, pending, changes):
         yield Event(2, key, "", "")
 
 
-def events(db, reader, lanes, now, *, posts=None):
+def events(db, reader, lanes, now, *, posts=None, recovery=None):
     if posts is None:
         posts = messages()
+    if recovery is None:
+        direct_names, earlier = board_names.routes(db, reader, posts)
+        groups = board_names.directory(db)
+        if reader not in groups and identity.bound_id(db, reader) and (groups or any(
+                board.field_value(m.body, "From").casefold() == reader and
+                (board.CARDS / (m.tag + ".md")).is_file() for m in posts.values())):
+            yield Event(2, "name:choose", "1", board_names.invitation(reader))
+        if earlier:
+            known = dict(db.execute("SELECT event,version FROM delivered WHERE reader=?", (reader,)))
+            unseen = sum(known.get("card:" + tag) != posts[tag].version for tag in earlier)
+            if unseen:
+                yield Event(3, "name:history", json.dumps(groups[reader]),
+                            f"RECOVER {unseen} earlier matches · add --recover --compact to your checkpoint")
+    else:
+        direct_names = recovery
     comparison = identity.shared_deliveries(db, reader)
     if comparison and any(board.field_value(m.body, "From").casefold() == reader for m in posts.values()):
         yield Event(3, "reader:qualifier", "1", f"FROM {comparison} See board.py identity --help")
@@ -705,7 +723,8 @@ def events(db, reader, lanes, now, *, posts=None):
         parent = posts.get(msg.parent)
         root = board.root_id(posts, msg.tag)
         mine = sender(msg) == reader
-        direct = addressed(reader, msg) or (parent and sender(parent) == reader)
+        # A chosen name routes mail only. Ownership and task eligibility use the stable author.
+        direct = msg.tag in direct_names or addressed(reader, msg) or (parent and sender(parent) == reader)
         local = routes & msg.lanes
         peer = origin(msg)
         terms = research_words(msg) if topics else set()
@@ -780,6 +799,18 @@ def events(db, reader, lanes, now, *, posts=None):
                     brief=brief)
 
 
+def recovery_items(db, args, now):
+    """Select only the original named versions, respecting current reviews and prerequisites."""
+    posts = messages()
+    _, earlier = board_names.routes(db, args.reader, posts)
+    if args.after:
+        earlier = {tag for tag in earlier if re.fullmatch(r"\d{14}", tag.split("-")[-1])
+                   and tag.split("-")[-1] > args.after}
+    items = events(db, args.reader, args.lane, now, posts=posts, recovery=earlier)
+    return [e for e in items if e.version and e.key.partition(":")[0] in {"card", "review", "task", "escalation"}
+            and e.key.partition(":")[2] in earlier]
+
+
 def delivery_page(db, reader, candidates, show_all):
     """Select the same unseen versions and restored warnings for CLI and MCP."""
     known = dict(db.execute("SELECT event,version FROM delivered WHERE reader=?", (reader,)))
@@ -799,6 +830,7 @@ def delivery_page(db, reader, candidates, show_all):
 
 def record_delivery(db, reader, page, cleared, size):
     """Caller holds the delivery lock and has confirmed output of this exact page."""
+    identity.require_canonical(db, reader)
     if page or cleared:
         db.execute("INSERT OR REPLACE INTO delivery_generation VALUES(?,hex(randomblob(16)))", (reader,))
     db.executemany("DELETE FROM delivered WHERE reader=? AND event=? AND version=?",
@@ -883,6 +915,9 @@ def identity_command(db, args, now):
     elif not canonical and identity.bound_id(db, args.reader):
         state = "saved binding unavailable to this launcher"
     print(f"Cortex {profile['identity_status']} · From {canonical or args.reader} · {state}")
+    labels = board_names.directory(db).get(canonical or args.reader)
+    if labels:
+        print("Delivery names · " + ", ".join(labels))
     if args.bind is not None or args.unbind is not None:
         return
     for reader in dict.fromkeys((args.reader, canonical)):
@@ -916,6 +951,7 @@ def reserve_task(db, args, *, agent=None, warn=board.warning):
     waiting = research.gates(posts, changes, addressed)
     pending = set(outstanding(posts, waiting, changes))
     db.execute("BEGIN IMMEDIATE")
+    identity.require_canonical(db, args.reader)
     if agent and identity.bound_id(db, args.reader) != agent:
         raise ValueError("Reader binding changed before reservation")
     if posts and ops.footprint(posts) != ops.footprint(messages()):
@@ -930,6 +966,19 @@ def main(argv):
     sub = cli.add_subparsers(dest="action", required=True)
     for action in sorted(COMMANDS):
         cmd = sub.add_parser(action)
+        if action == "name":
+            cmd.formatter_class = argparse.RawDescriptionHelpFormatter
+            cmd.description = ("Choose your own public delivery name and any nicknames others use for you. "
+                               "Keep using your original From name. Supplying a new list replaces your old addresses.")
+            cmd.add_argument("reader", help="Your exact existing From name")
+            cmd.add_argument("label", help="Choose your preferred delivery name")
+            cmd.add_argument("--also", action="append", default=[], help="Another name you accept. Repeat as needed")
+            cmd.epilog = ('Use your own registered Cortex launcher. If unconfigured, set reader to your existing\n'
+                          'From name and handle to your own choice. Append --also for each nickname you accept.\n'
+                          'id=$(python3 -B _refactor/board.py identity "$reader" --agent-id) &&\n'
+                          'AGS_AGENT_ID="$id" python3 -B _refactor/board.py name "$reader" "$handle"')
+        if action == "route":
+            cmd.add_argument("recipients", help="Check the exact text of a proposed To field")
         if action in ("identity", "close", "checkpoint", "claim", "release", "renew", "watch", "unwatch", "subscribe",
                       "unsubscribe", "pin", "unpin", "status", "take", "extend", "drop"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
@@ -1001,7 +1050,7 @@ def main(argv):
             cli.error("Use a stable, printable reader name (1-80 characters)")
     if not 1 <= getattr(args, "minutes", 1) <= 1440:
         cli.error("Lease duration must be 1 to 1440 minutes")
-    preview = (args.action in ("status", "leases", "metrics", "close") or
+    preview = (args.action in ("status", "leases", "metrics", "close", "names", "route") or
                (args.action == "identity" and args.bind is None and args.unbind is None) or
                (args.action == "checkpoint" and (args.preview or args.explain or (args.compact and not args.ack))))
     try:
@@ -1013,7 +1062,7 @@ def main(argv):
             with closing(database(True)) as db:
                 reader = os.environ.get("FRONTIER_READER", "").strip().casefold()
                 reader = identity.resolve(db, reader, identity.resident())
-                return ops.preflight(db, int(time.time()), reader, overlap, corrections)
+                return ops.preflight(db, int(time.time()), reader, overlap, corrections, board_names.advice)
         if args.action == "artifact":
             return board_verify.artifact_lines(args.paths)
         if args.action in ("verify", "decisions", "audit"):
@@ -1082,12 +1131,23 @@ def main(argv):
             return impact(messages(), args.tag)
         with closing(database(preview)) as db, db:
             now = int(time.time())
+            if args.action == "names":
+                return board_names.print_directory(db)
+            if args.action == "name":
+                return board_names.choose(db, args.reader, [args.label, *args.also], messages())
+            if args.action == "route":
+                found, missing = board_names.diagnostics(db, args.recipients)
+                print("Registered delivery · " + (", ".join(found) or "none"))
+                if missing:
+                    print("No registered direct match · " + board.compact(", ".join(missing)) + " · board.py names")
+                return
             if args.action == "identity":
                 return identity_command(db, args, now)
             if hasattr(args, "reader"):
                 enrolling = args.action == "checkpoint" and not preview and not args.no_enroll
                 profile = identity.resident()
                 args.reader = identity.resolve(db, args.reader, profile, enrolling=enrolling)
+                identity.require_canonical(db, args.reader)
                 if not preview:
                     identity.require_reader(args.reader)
             if args.action == "close":
@@ -1113,7 +1173,8 @@ def main(argv):
                             print(board.compact("PRIOR " + summary(msg, changes)))
                             shown.add(msg.tag)
                     trail_hints(posts, changes, shown, count=not preview)
-                items = list(events(db, args.reader, args.lane, int(time.time())))
+                items = (recovery_items(db, args, now) if args.recover else
+                         list(events(db, args.reader, args.lane, int(time.time()))))
                 if not args.explain and not args.ack:
                     identity.first_use(db, args.reader, items)
                 if args.compact:
