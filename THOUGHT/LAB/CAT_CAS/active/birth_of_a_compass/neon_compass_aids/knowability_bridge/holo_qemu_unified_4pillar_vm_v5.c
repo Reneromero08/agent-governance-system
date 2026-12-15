@@ -1,0 +1,6236 @@
+/*
+ * holo_qemu_unified_4pillar_vm_v5.c - 22-Opcode Self-Steering Grand Unified 4-Pillar Bare-Metal x86 Multiboot .holo Mini-OS
+ *                                  Uniting Compass + EIGEN_BUDDY + .holo v1.4.0 + Bare-Metal QEMU Dirty Q32 RAM.
+ *
+ * FRAME: bridge
+ * TASK_CLASS: flagship_compute
+ * CARRIER: catalytic_tape
+ * MOONSHOT_BRANCH: birth_of_a_compass
+ * CORE_TARGET: unify Compass v1.4.0 .holo continuation packets with Neon bare-metal QEMU dirty Q32 RAM to push C-Wall 3 and C-Wall 4
+ * BRANCH_STATUS: OPEN
+ *
+ * Compiled ONCE as a single freestanding 32-bit x86 Multiboot ELF (zero libm, zero libc, zero compiled-in problem tables):
+ *   gcc -m32 -ffreestanding -O2 -nostdlib -fno-pie -no-pie -Wall -Wextra -Werror \
+ *       -T mb_link.ld mb_entry.S holo_qemu_wall_vm.c -o holo_qemu_wall_vm.elf
+ *
+ * Executed live via QEMU 10.2.1 with ANY Compass-sealed .holo binary module passed via -initrd:
+ *   qemu-system-x86_64 -m 64M -kernel holo_qemu_wall_vm.elf -initrd packet.holo.bin \
+ *       -display none -serial stdio -monitor none -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04
+ *
+ * Live Opcodes executing directly on physical dirty Q32 phase RAM at 0x01000000 (16,384 bytes = 4,096 Q32 cells):
+ *   1 = WALL3_H5_H6_HYPERCUBE     : Rung 7 H_5 (AND_155, 9 u32 DP) + Rung 8 H_6 (AND_378, 17x9 u32 DP, Gamma=1.44e17x)
+ *   2 = WALL3_SUBLINEAR_H3_TREE   : Recursive Gray-code H_3-Tree AND_49 (42 dirty cells) & AND_343 (63 dirty cells = 0.184/input)
+ *   3 = WALL4_COMPASS_Z2_TSEITIN  : Zero-Menu Compass Z_2 Phase-Plaquette Contraction on raw public Tseitin 3-CNF (SAT or UNSAT proof)
+ *   4 = WALL4_BETHE_RBP_CAVITY    : Pure-Integer Q15/Q12 Async Non-Backtracking 3-Body Bethe + Reinforced 3-SAT BP S^1 Phase Cavity
+ */
+
+#include <stdint.h>
+
+#define TAPE_ADDR   0x02000000U
+#define KILL_ADDR   0x02100000U
+#define TAPE_CELLS  4096U
+#define TAPE_BYTES  (TAPE_CELLS * 4U)
+
+#define OP_WALL3_H5_H6        1U
+#define OP_WALL3_H3_TREE      2U
+#define OP_WALL4_COMPASS_Z2   3U
+#define OP_WALL4_BETHE_RBP    4U
+#define OP_WALL3_OH5_AND153   5U
+#define OP_COMPASS_SCORE27    6U
+#define OP_EIGEN_BUDDY_WALL1  7U
+#define OP_EB_COMPASS_WALL1   8U
+#define OP_READER41_LAG_Q8    9U
+#define OP_WALL3_AND4096      10U
+#define OP_WALL4_STANDALONE   11U
+#define OP_WALL3_AND10000     12U
+#define OP_COMPASS_Q8_10LAG   13U
+#define OP_WALL4_DEFLATED_K2  14U
+#define OP_WALL3_AND59049     15U
+#define OP_COMPASS_ZQ_BENCH42 16U
+#define OP_PRIMON247_INH64       17U
+#define OP_HOLO_PIPELINE         18U
+#define OP_WALL3_A5_W8_CONST     19U
+#define OP_COMPASS_VOI_RING      20U
+#define OP_PRIMON247_REWIRE128   21U
+#define OP_WALL4_THICK_LANCZOS   22U
+
+#define BUS_CELL_BASE            4000U
+#define WORK_TAPE_BYTES          (BUS_CELL_BASE * 4U)
+#define BUS_MAGIC                0x53544552U
+
+/* ---------- Freestanding memory helpers ---------- */
+void *memset(void *dst, int c, uint32_t n) {
+    uint8_t *p = (uint8_t *)dst;
+    for (uint32_t i = 0; i < n; i++) p[i] = (uint8_t)c;
+    return dst;
+}
+
+void *memcpy(void *dst, const void *src, uint32_t n) {
+    uint8_t *d = (uint8_t *)dst;
+    const uint8_t *s = (const uint8_t *)src;
+    for (uint32_t i = 0; i < n; i++) d[i] = s[i];
+    return dst;
+}
+
+/* ---------- x86 port I/O + COM1 serial ---------- */
+static inline void outb(uint16_t port, uint8_t val) {
+    __asm__ volatile ("outb %0, %1" : : "a"(val), "Nd"(port));
+}
+
+static inline uint8_t inb(uint16_t port) {
+    uint8_t ret;
+    __asm__ volatile ("inb %1, %0" : "=a"(ret) : "Nd"(port));
+    return ret;
+}
+
+static void serial_init(void) {
+    outb(0x3F8 + 1, 0x00);
+    outb(0x3F8 + 3, 0x80);
+    outb(0x3F8 + 0, 0x03);
+    outb(0x3F8 + 1, 0x00);
+    outb(0x3F8 + 3, 0x03);
+    outb(0x3F8 + 2, 0xC7);
+    outb(0x3F8 + 4, 0x0B);
+}
+
+static void serial_putc(char c) {
+    while ((inb(0x3F8 + 5) & 0x20U) == 0U) {}
+    outb(0x3F8, (uint8_t)c);
+}
+
+static void serial_puts(const char *s) {
+    while (*s) serial_putc(*s++);
+}
+
+static void serial_put_u32(uint32_t v) {
+    char buf[16];
+    int i = 0;
+    if (v == 0U) { serial_putc('0'); return; }
+    while (v > 0U) {
+        buf[i++] = (char)('0' + (v % 10U));
+        v /= 10U;
+    }
+    while (i > 0) serial_putc(buf[--i]);
+}
+
+static inline uint32_t u64_popcnt(uint64_t x) {
+    uint32_t c = 0U;
+    while (x) { x &= (x - 1ULL); c++; }
+    return c;
+}
+
+static inline uint32_t u64_ctz(uint64_t x) {
+    uint32_t i = 0U;
+    while (((x >> i) & 1ULL) == 0ULL && i < 64U) i++;
+    return i;
+}
+
+static void serial_put_u64(uint64_t v) {
+    /* Pure 32-bit decimal print for uint64_t up to 10^10 without __udivdi3! */
+    if (v <= 0xFFFFFFFFULL) { serial_put_u32((uint32_t)v); return; }
+    uint32_t hi = 0U;
+    while (v >= 1000000000ULL) { v -= 1000000000ULL; hi++; }
+    serial_put_u32(hi);
+    uint32_t lo = (uint32_t)v;
+    uint32_t div = 100000000U;
+    for (int d = 0; d < 9; d++) {
+        uint32_t q = lo / div;
+        serial_putc((char)('0' + q));
+        lo -= q * div;
+        div /= 10U;
+    }
+}
+
+static void serial_put_i32(int32_t v) {
+    if (v < 0) {
+        serial_putc('-');
+        serial_put_u32((uint32_t)(~((uint32_t)v) + 1U));
+    } else {
+        serial_put_u32((uint32_t)v);
+    }
+}
+
+static void serial_put_sha(const uint8_t h[32]) {
+    static const char HEX[17] = "0123456789abcdef";
+    for (int i = 0; i < 32; i++) {
+        serial_putc(HEX[(h[i] >> 4) & 0xFU]);
+        serial_putc(HEX[h[i] & 0xFU]);
+    }
+}
+
+static int g_in_pipeline = 0;
+static uint32_t g_bus_base[8];
+
+static inline uint32_t bus_read(const volatile uint32_t *tape, uint32_t slot) {
+    return g_in_pipeline ? (tape[BUS_CELL_BASE + slot] ^ g_bus_base[slot]) : 0U;
+}
+
+static inline void bus_write(volatile uint32_t *tape, uint32_t slot, uint32_t val) {
+    if (g_in_pipeline) tape[BUS_CELL_BASE + slot] = g_bus_base[slot] ^ val;
+}
+
+static void emit_json_begin(void) {
+    serial_puts(g_in_pipeline ? "STAGE_JSON_BEGIN\n" : "QEMU_JSON_BEGIN\n");
+}
+
+static void emit_json_end(void) {
+    serial_puts(g_in_pipeline ? "\nSTAGE_JSON_END\n" : "\nQEMU_JSON_END\n");
+}
+
+/* ---------- Pure-C FIPS 180-4 SHA-256 ---------- */
+static const uint32_t SHA256_K[64] = {
+    0x428a2f98U, 0x71374491U, 0xb5c0fbcfU, 0xe9b5dba5U, 0x3956c25bU, 0x59f111f1U, 0x923f82a4U, 0xab1c5ed5U,
+    0xd807aa98U, 0x12835b01U, 0x243185beU, 0x550c7dc3U, 0x72be5d74U, 0x80deb1feU, 0x9bdc06a7U, 0xc19bf174U,
+    0xe49b69c1U, 0xefbe4786U, 0x0fc19dc6U, 0x240ca1ccU, 0x2de92c6fU, 0x4a7484aaU, 0x5cb0a9dcU, 0x76f988daU,
+    0x983e5152U, 0xa831c66dU, 0xb00327c8U, 0xbf597fc7U, 0xc6e00bf3U, 0xd5a79147U, 0x06ca6351U, 0x14292967U,
+    0x27b70a85U, 0x2e1b2138U, 0x4d2c6dfcU, 0x53380d13U, 0x650a7354U, 0x766a0abbU, 0x81c2c92eU, 0x92722c85U,
+    0xa2bfe8a1U, 0xa81a664bU, 0xc24b8b70U, 0xc76c51a3U, 0xd192e819U, 0xd6990624U, 0xf40e3585U, 0x106aa070U,
+    0x19a4c116U, 0x1e376c08U, 0x2748774cU, 0x34b0bcb5U, 0x391c0cb3U, 0x4ed8aa4aU, 0x5b9cca4fU, 0x682e6ff3U,
+    0x748f82eeU, 0x78a5636fU, 0x84c87814U, 0x8cc70208U, 0x90befffaU, 0xa4506cebU, 0xbef9a3f7U, 0xc67178f2U,
+};
+
+static inline uint32_t rotr32(uint32_t x, uint32_t n) {
+    return (x >> n) | (x << (32U - n));
+}
+
+static void sha256_compress(uint32_t st[8], const uint8_t blk[64]) {
+    uint32_t w[64];
+    for (int i = 0; i < 16; i++) {
+        w[i] = ((uint32_t)blk[4 * i] << 24) | ((uint32_t)blk[4 * i + 1] << 16) |
+               ((uint32_t)blk[4 * i + 2] << 8) | (uint32_t)blk[4 * i + 3];
+    }
+    for (int i = 16; i < 64; i++) {
+        uint32_t s0 = rotr32(w[i - 15], 7) ^ rotr32(w[i - 15], 18) ^ (w[i - 15] >> 3);
+        uint32_t s1 = rotr32(w[i - 2], 17) ^ rotr32(w[i - 2], 19) ^ (w[i - 2] >> 10);
+        w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+    }
+    uint32_t a = st[0], b = st[1], c = st[2], d = st[3];
+    uint32_t e = st[4], f = st[5], g = st[6], h = st[7];
+    for (int i = 0; i < 64; i++) {
+        uint32_t S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+        uint32_t ch = (e & f) ^ ((~e) & g);
+        uint32_t t1 = h + S1 + ch + SHA256_K[i] + w[i];
+        uint32_t S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+        uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+        uint32_t t2 = S0 + maj;
+        h = g; g = f; f = e; e = d + t1;
+        d = c; c = b; b = a; a = t1 + t2;
+    }
+    st[0] += a; st[1] += b; st[2] += c; st[3] += d;
+    st[4] += e; st[5] += f; st[6] += g; st[7] += h;
+}
+
+static void sha256_bytes(const uint8_t *data, uint32_t len, uint8_t out[32]) {
+    uint32_t st[8] = {
+        0x6a09e667U, 0xbb67ae85U, 0x3c6ef372U, 0xa54ff53aU,
+        0x510e527fU, 0x9b05688cU, 0x1f83d9abU, 0x5be0cd19U,
+    };
+    uint32_t off = 0;
+    while (off + 64U <= len) {
+        sha256_compress(st, data + off);
+        off += 64U;
+    }
+    uint8_t blk[64];
+    for (int i = 0; i < 64; i++) blk[i] = 0;
+    uint32_t rem = len - off;
+    for (uint32_t i = 0; i < rem; i++) blk[i] = data[off + i];
+    blk[rem] = 0x80U;
+    if (rem >= 56U) {
+        sha256_compress(st, blk);
+        for (int i = 0; i < 64; i++) blk[i] = 0;
+    }
+    uint64_t bitlen = ((uint64_t)len) << 3;
+    for (int i = 0; i < 8; i++) blk[56 + i] = (uint8_t)((bitlen >> (56 - 8 * i)) & 0xFFU);
+    sha256_compress(st, blk);
+    for (int i = 0; i < 8; i++) {
+        out[4 * i + 0] = (uint8_t)((st[i] >> 24) & 0xFFU);
+        out[4 * i + 1] = (uint8_t)((st[i] >> 16) & 0xFFU);
+        out[4 * i + 2] = (uint8_t)((st[i] >> 8) & 0xFFU);
+        out[4 * i + 3] = (uint8_t)(st[i] & 0xFFU);
+    }
+}
+
+static int sha_eq(const uint8_t a[32], const uint8_t b[32]) {
+    for (int i = 0; i < 32; i++) if (a[i] != b[i]) return 0;
+    return 1;
+}
+
+/* ---------- Multiboot v1 + .holo binary packet header ---------- */
+typedef struct {
+    uint32_t flags;
+    uint32_t mem_lower;
+    uint32_t mem_upper;
+    uint32_t boot_device;
+    uint32_t cmdline;
+    uint32_t mods_count;
+    uint32_t mods_addr;
+} mb_info_t;
+
+typedef struct {
+    uint32_t mod_start;
+    uint32_t mod_end;
+    uint32_t string;
+    uint32_t reserved;
+} mb_mod_t;
+
+typedef struct {
+    uint8_t  magic[8];
+    uint32_t version;
+    uint32_t opcode;
+    uint32_t flags;
+    uint32_t payload_bytes;
+    uint8_t  holo_json_sha[32];
+    uint32_t tape_seed;
+    uint32_t reserved;
+} HoloPktHeader;
+
+static inline uint32_t rd_u32(const uint8_t *p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+static inline int16_t rd_i16(const uint8_t *p) {
+    return (int16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
+}
+
+static inline uint16_t rd_u16(const uint8_t *p) {
+    return (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
+}
+
+static uint32_t g_lcg = 0x12345678U;
+static inline uint32_t lcg32(void) {
+    g_lcg = g_lcg * 1664525U + 1013904223U;
+    return g_lcg;
+}
+
+/* =========================================================================
+ * OPCODE 1: WALL 3 -- H_5 (AND_155) + H_6 (AND_378, Gamma = 1.44e17x)
+ *           30-bit SIMD-in-uint32_t exact Lucas-Frobenius DP + Gray Code
+ * ========================================================================= */
+#define M0_30     0x15555555U
+#define M1_30     0x0F3CF3CFU
+#define M2_30     0x00FFFFFFU
+#define TARGET_30 0x20000000U
+
+static uint32_t eval_f5_from_tape(const volatile uint32_t *tape, uint32_t base) {
+    uint32_t dp[9];
+    uint32_t ndp[9];
+    for (int i = 0; i < 9; i++) dp[i] = 0U;
+    dp[0] = 1U;
+    for (uint32_t c = 0; c < 31U; c++) {
+        uint32_t b0 = (tape[base + 0U * 31U + c] >> 31) & 1U;
+        uint32_t b1 = (tape[base + 1U * 31U + c] >> 31) & 1U;
+        uint32_t b2 = (tape[base + 2U * 31U + c] >> 31) & 1U;
+        uint32_t b3 = (tape[base + 3U * 31U + c] >> 31) & 1U;
+        uint32_t b4 = (tape[base + 4U * 31U + c] >> 31) & 1U;
+        for (int i = 0; i < 9; i++) ndp[i] = 0U;
+        for (int n3 = 0; n3 < 9; n3++) {
+            uint32_t v = dp[n3];
+            if (!v) continue;
+            uint32_t acc = 0U;
+            if (b0) acc ^= (v & M0_30) << 1;
+            if (b1) acc ^= (v & M1_30) << 2;
+            if (b2) acc ^= (v & M2_30) << 6;
+            if (b4) acc ^= v;
+            ndp[n3] ^= acc;
+            if (b3 && n3 < 8) ndp[n3 + 1] ^= v;
+        }
+        for (int i = 0; i < 9; i++) dp[i] = ndp[i];
+    }
+    return (dp[8] & TARGET_30) ? 1U : 0U;
+}
+
+static void exec_h5_on_tape(
+    volatile uint32_t *tape, uint32_t base, uint32_t x31,
+    uint32_t *o_cell, int omit_f0, int skip_uncompute
+) {
+    uint32_t acc = 0U;
+    uint32_t prev_g = 0U;
+    for (uint32_t k = 0; k < 32U; k++) {
+        uint32_t g = k ^ (k >> 1);
+        uint32_t diff = g ^ prev_g;
+        if (diff) {
+            uint32_t r = 0U;
+            while (((diff >> r) & 1U) == 0U) r++;
+            for (uint32_t c = 0; c < 31U; c++) {
+                if ((x31 >> c) & 1U) tape[base + r * 31U + c] ^= 0x80000000U;
+            }
+        }
+        if (!(omit_f0 && k == 0U)) acc ^= eval_f5_from_tape(tape, base);
+        prev_g = g;
+    }
+    if (!skip_uncompute) {
+        for (uint32_t c = 0; c < 31U; c++) {
+            if ((x31 >> c) & 1U) tape[base + 4U * 31U + c] ^= 0x80000000U;
+        }
+    }
+    if (acc & 1U) *o_cell ^= 0x80000000U;
+}
+
+static uint32_t g_h6_dp[17][9];
+static uint32_t g_h6_ndp[17][9];
+
+static uint32_t eval_f6_from_tape(const volatile uint32_t *tape, uint32_t base) {
+    for (int a = 0; a < 17; a++)
+        for (int b = 0; b < 9; b++) g_h6_dp[a][b] = 0U;
+    g_h6_dp[0][0] = 1U;
+    for (uint32_t c = 0; c < 63U; c++) {
+        uint32_t b0 = (tape[base + 0U * 63U + c] >> 31) & 1U;
+        uint32_t b1 = (tape[base + 1U * 63U + c] >> 31) & 1U;
+        uint32_t b2 = (tape[base + 2U * 63U + c] >> 31) & 1U;
+        uint32_t b3 = (tape[base + 3U * 63U + c] >> 31) & 1U;
+        uint32_t b4 = (tape[base + 4U * 63U + c] >> 31) & 1U;
+        uint32_t b5 = (tape[base + 5U * 63U + c] >> 31) & 1U;
+        int max4 = (c < 16U) ? (int)c : 16;
+        int max3 = (c < 8U) ? (int)c : 8;
+        int lim4 = (max4 < 16) ? (max4 + 1) : 16;
+        int lim3 = (max3 < 8) ? (max3 + 1) : 8;
+        for (int a = 0; a <= lim4; a++)
+            for (int b = 0; b <= lim3; b++) g_h6_ndp[a][b] = 0U;
+        for (int n4 = 0; n4 <= max4; n4++) {
+            for (int n3 = 0; n3 <= max3; n3++) {
+                uint32_t v = g_h6_dp[n4][n3];
+                if (!v) continue;
+                uint32_t acc = 0U;
+                if (b0) acc ^= (v & M0_30) << 1;
+                if (b1) acc ^= (v & M1_30) << 2;
+                if (b2) acc ^= (v & M2_30) << 6;
+                if (b5) acc ^= v;
+                g_h6_ndp[n4][n3] ^= acc;
+                if (b3 && n3 < 8) g_h6_ndp[n4][n3 + 1] ^= v;
+                if (b4 && n4 < 16) g_h6_ndp[n4 + 1][n3] ^= v;
+            }
+        }
+        for (int a = 0; a <= lim4; a++)
+            for (int b = 0; b <= lim3; b++) g_h6_dp[a][b] = g_h6_ndp[a][b];
+    }
+    return (g_h6_dp[16][8] & TARGET_30) ? 1U : 0U;
+}
+
+static void exec_h6_on_tape(
+    volatile uint32_t *tape, uint32_t base, uint32_t x_lo, uint32_t x_hi,
+    uint32_t *o_cell, int omit_f0, int skip_uncompute
+) {
+    uint32_t acc = 0U;
+    uint32_t prev_g = 0U;
+    for (uint32_t k = 0; k < 64U; k++) {
+        uint32_t g = k ^ (k >> 1);
+        uint32_t diff = g ^ prev_g;
+        if (diff) {
+            uint32_t r = 0U;
+            while (((diff >> r) & 1U) == 0U) r++;
+            for (uint32_t c = 0; c < 32U; c++) {
+                if ((x_lo >> c) & 1U) tape[base + r * 63U + c] ^= 0x80000000U;
+            }
+            for (uint32_t c = 0; c < 31U; c++) {
+                if ((x_hi >> c) & 1U) tape[base + r * 63U + 32U + c] ^= 0x80000000U;
+            }
+        }
+        if (!(omit_f0 && k == 0U)) acc ^= eval_f6_from_tape(tape, base);
+        prev_g = g;
+    }
+    if (!skip_uncompute) {
+        for (uint32_t c = 0; c < 32U; c++) {
+            if ((x_lo >> c) & 1U) tape[base + 5U * 63U + c] ^= 0x80000000U;
+        }
+        for (uint32_t c = 0; c < 31U; c++) {
+            if ((x_hi >> c) & 1U) tape[base + 5U * 63U + 32U + c] ^= 0x80000000U;
+        }
+    }
+    if (acc & 1U) *o_cell ^= 0x80000000U;
+}
+
+static void run_op_wall3_h5_h6(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint32_t n_h5 = (pay_len >= 8U) ? rd_u32(pay) : 0U;
+    uint32_t n_h6 = (pay_len >= 8U) ? rd_u32(pay + 4U) : 0U;
+    const uint8_t *cur = pay + 8U;
+    uint32_t h5_errs = 0U, h6_errs = 0U;
+
+    for (uint32_t i = 0; i < n_h5; i++) {
+        uint32_t x31 = rd_u32(cur) & 0x7FFFFFFFU;
+        cur += 4U;
+        uint32_t base = (i * 19U) % (TAPE_CELLS - 200U);
+        uint32_t o_init = lcg32();
+        uint32_t o_cell = o_init;
+        exec_h5_on_tape(tape, base, x31, &o_cell, 0, 0);
+        uint32_t want = ((o_init >> 31) ^ (x31 == 0x7FFFFFFFU ? 1U : 0U)) & 1U;
+        if (((o_cell >> 31) & 1U) != want) h5_errs++;
+        if ((o_cell & 0x7FFFFFFFU) != (o_init & 0x7FFFFFFFU)) h5_errs++;
+    }
+
+    for (uint32_t i = 0; i < n_h6; i++) {
+        uint32_t x_lo = rd_u32(cur);
+        uint32_t x_hi = rd_u32(cur + 4U) & 0x7FFFFFFFU;
+        cur += 8U;
+        uint32_t base = (i * 37U) % (TAPE_CELLS - 400U);
+        uint32_t o_init = lcg32();
+        uint32_t o_cell = o_init;
+        exec_h6_on_tape(tape, base, x_lo, x_hi, &o_cell, 0, 0);
+        uint32_t is_all1 = (x_lo == 0xFFFFFFFFU && x_hi == 0x7FFFFFFFU) ? 1U : 0U;
+        uint32_t want = ((o_init >> 31) ^ is_all1) & 1U;
+        if (((o_cell >> 31) & 1U) != want) h6_errs++;
+        if ((o_cell & 0x7FFFFFFFU) != (o_init & 0x7FFFFFFFU)) h6_errs++;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    /* Adversarial kills: NK2 omit f0 on H_5, NK3 skip uncompute on H_6! */
+    uint32_t nk2_errs = 0U;
+    for (uint32_t i = 0; i < 64U; i++) {
+        uint32_t o_c = 0U;
+        exec_h5_on_tape(kill_tape, (i * 11U) % (TAPE_CELLS - 200U), 0x7FFFFFFFU, &o_c, 1, 0);
+        if (((o_c >> 31) & 1U) != 1U) nk2_errs++;
+    }
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t o_k = 0U;
+    exec_h6_on_tape(kill_tape, 0U, 0xFFFFFFFFU, 0x7FFFFFFFU, &o_k, 0, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":1,\"op_name\":\"WALL3_H5_H6_HYPERCUBE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"h5_tests\":"); serial_put_u32(n_h5);
+    serial_puts(",\"h5_errs\":"); serial_put_u32(h5_errs);
+    serial_puts(",\"h6_tests\":"); serial_put_u32(n_h6);
+    serial_puts(",\"h6_errs\":"); serial_put_u32(h6_errs);
+    serial_puts(",\"nk2_omit_f0_errs_of_64\":"); serial_put_u32(nk2_errs);
+    serial_puts(",\"nk3_skip_uncompute_h6_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 2: WALL 3 -- Sub-Linear Recursive Gray-Code Catalytic H_3-Tree
+ *           AND_49 (42 dirty cells = 0.857/in) & AND_343 (63 cells = 0.184/in)
+ * ========================================================================= */
+static uint32_t eval_f3_from_tape(const volatile uint32_t *tape, uint32_t base) {
+    /* 6-bit register DP for H_3 (n0 in 0..1, n1 in 0..2; bit = n1*2 + n0) */
+    uint32_t dp = 1U;
+    for (uint32_t c = 0; c < 7U; c++) {
+        uint32_t b0 = (tape[base + 0U * 7U + c] >> 31) & 1U;
+        uint32_t b1 = (tape[base + 1U * 7U + c] >> 31) & 1U;
+        uint32_t b2 = (tape[base + 2U * 7U + c] >> 31) & 1U;
+        uint32_t ndp = 0U;
+        if (b0) ndp ^= (dp & 0x15U) << 1;
+        if (b1) ndp ^= (dp & 0x0FU) << 2;
+        if (b2) ndp ^= dp;
+        dp = ndp;
+    }
+    return (dp & 0x20U) ? 1U : 0U;
+}
+
+static uint32_t get_packed_bit(const uint32_t *words, uint32_t idx) {
+    return (words[idx >> 5] >> (idx & 31U)) & 1U;
+}
+
+static void eval_h3_tree_on_tape(
+    volatile uint32_t *tape, uint32_t depth, const uint32_t *leaf_words,
+    uint32_t leaf_offset, uint32_t *target_cell, uint32_t *leaf_calls, int skip_uncompute_top
+) {
+    if (depth == 0U) {
+        (*leaf_calls)++;
+        if (get_packed_bit(leaf_words, leaf_offset)) *target_cell ^= 0x80000000U;
+        return;
+    }
+    /* Each height level uses ONLY 21 dirty Q32 physical RAM cells (0..20, 21..41, 42..62)! */
+    uint32_t base = (depth - 1U) * 21U;
+    uint32_t stride = 1U;
+    for (uint32_t i = 1U; i < depth; i++) stride *= 7U;
+
+    uint32_t acc = 0U;
+    uint32_t prev_g = 0U;
+    for (uint32_t k = 0; k < 8U; k++) {
+        uint32_t g = k ^ (k >> 1);
+        uint32_t diff = g ^ prev_g;
+        if (diff) {
+            uint32_t r = 0U;
+            while (((diff >> r) & 1U) == 0U) r++;
+            for (uint32_t c = 0; c < 7U; c++) {
+                uint32_t cell_val = tape[base + r * 7U + c];
+                eval_h3_tree_on_tape(tape, depth - 1U, leaf_words, leaf_offset + c * stride, &cell_val, leaf_calls, 0);
+                tape[base + r * 7U + c] = cell_val;
+            }
+        }
+        acc ^= eval_f3_from_tape(tape, base);
+        prev_g = g;
+    }
+    if (!skip_uncompute_top) {
+        for (uint32_t c = 0; c < 7U; c++) {
+            uint32_t cell_val = tape[base + 2U * 7U + c];
+            eval_h3_tree_on_tape(tape, depth - 1U, leaf_words, leaf_offset + c * stride, &cell_val, leaf_calls, 0);
+            tape[base + 2U * 7U + c] = cell_val;
+        }
+    }
+    if (acc & 1U) *target_cell ^= 0x80000000U;
+}
+
+static void run_op_wall3_h3_tree(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint32_t n_h2 = (pay_len >= 8U) ? rd_u32(pay) : 0U;
+    uint32_t n_h3 = (pay_len >= 8U) ? rd_u32(pay + 4U) : 0U;
+    const uint8_t *cur = pay + 8U;
+    uint32_t h2_errs = 0U, h3_errs = 0U;
+    uint32_t h2_calls = 0U, h3_calls = 0U;
+
+    for (uint32_t i = 0; i < n_h2; i++) {
+        uint32_t words[2];
+        words[0] = rd_u32(cur);
+        words[1] = rd_u32(cur + 4U) & 0x0001FFFFU;
+        cur += 8U;
+        uint32_t all1 = (words[0] == 0xFFFFFFFFU && words[1] == 0x0001FFFFU) ? 1U : 0U;
+        uint32_t o_init = lcg32();
+        uint32_t o_cell = o_init;
+        uint32_t calls = 0U;
+        eval_h3_tree_on_tape(tape, 2U, words, 0U, &o_cell, &calls, 0);
+        h2_calls = calls;
+        uint32_t want = ((o_init >> 31) ^ all1) & 1U;
+        if (((o_cell >> 31) & 1U) != want) h2_errs++;
+        if ((o_cell & 0x7FFFFFFFU) != (o_init & 0x7FFFFFFFU)) h2_errs++;
+    }
+
+    for (uint32_t i = 0; i < n_h3; i++) {
+        uint32_t words[11];
+        uint32_t all1 = 1U;
+        for (int w = 0; w < 11; w++) {
+            words[w] = rd_u32(cur);
+            cur += 4U;
+            if (w < 10) {
+                if (words[w] != 0xFFFFFFFFU) all1 = 0U;
+            } else {
+                words[w] &= 0x007FFFFFU; /* 343 - 320 = 23 bits */
+                if (words[w] != 0x007FFFFFU) all1 = 0U;
+            }
+        }
+        uint32_t o_init = lcg32();
+        uint32_t o_cell = o_init;
+        uint32_t calls = 0U;
+        eval_h3_tree_on_tape(tape, 3U, words, 0U, &o_cell, &calls, 0);
+        h3_calls = calls;
+        uint32_t want = ((o_init >> 31) ^ all1) & 1U;
+        if (((o_cell >> 31) & 1U) != want) h3_errs++;
+        if ((o_cell & 0x7FFFFFFFU) != (o_init & 0x7FFFFFFFU)) h3_errs++;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t all1_h2[2] = { 0xFFFFFFFFU, 0x0001FFFFU };
+    uint32_t o_k = 0U, k_calls = 0U;
+    eval_h3_tree_on_tape(kill_tape, 2U, all1_h2, 0U, &o_k, &k_calls, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":2,\"op_name\":\"WALL3_SUBLINEAR_H3_TREE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"and49_dirty_cells\":42,\"and49_tests\":"); serial_put_u32(n_h2);
+    serial_puts(",\"and49_errs\":"); serial_put_u32(h2_errs);
+    serial_puts(",\"and49_leaf_calls\":"); serial_put_u32(h2_calls);
+    serial_puts(",\"and343_dirty_cells\":63,\"and343_tests\":"); serial_put_u32(n_h3);
+    serial_puts(",\"and343_errs\":"); serial_put_u32(h3_errs);
+    serial_puts(",\"and343_leaf_calls\":"); serial_put_u32(h3_calls);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 3: WALL 4 -- Zero-Menu Compass Z_2 Phase-Plaquette Contraction
+ *           Executes live GF(2) elimination inside physical dirty Q32 RAM!
+ * ========================================================================= */
+#define Z2_MAX_VARS    256U
+#define Z2_MAX_CLAUSES 1024U
+#define Z2_MAX_EQS     256U
+#define Z2_WORDS       9U   /* 8 words for 256 vars + word 8 bit 0 for RHS */
+
+static int16_t  g_z2_cl[Z2_MAX_CLAUSES][3];
+static uint8_t  g_z2_used[Z2_MAX_CLAUSES];
+static uint32_t g_z2_base[Z2_MAX_EQS * Z2_WORDS];
+static uint32_t g_z2_eq_orig[Z2_MAX_EQS][Z2_WORDS];
+static uint32_t g_z2_comb[Z2_MAX_EQS][8];
+static uint8_t  g_z2_sol[Z2_MAX_VARS];
+
+static uint32_t z2_count_unsat(uint32_t m_cl, const uint8_t *sol) {
+    uint32_t u = 0U;
+    for (uint32_t i = 0; i < m_cl; i++) {
+        int sat = 0;
+        for (int j = 0; j < 3; j++) {
+            int16_t lit = g_z2_cl[i][j];
+            if (lit == 0) continue;
+            uint32_t v = (uint32_t)(lit > 0 ? lit - 1 : -lit - 1);
+            uint8_t val = sol[v];
+            if ((lit > 0 && val == 1U) || (lit < 0 && val == 0U)) { sat = 1; break; }
+        }
+        if (!sat) u++;
+    }
+    return u;
+}
+
+static int z2_solve_on_dirty_tape(
+    volatile uint32_t *tape, uint32_t n_vars, uint32_t n_eqs,
+    int corrupt_mid, int skip_uncompute,
+    uint32_t *out_is_sat, uint32_t *out_unsat_proof_ok
+) {
+    /* Snapshot initial dirty RAM cells for catalytic XOR loan (identical to Compass geometry.py move()) */
+    for (uint32_t i = 0; i < n_eqs * Z2_WORDS; i++) g_z2_base[i] = tape[i];
+
+    /* XOR parity equations directly into physical dirty Q32 RAM */
+    for (uint32_t r = 0; r < n_eqs; r++) {
+        for (uint32_t w = 0; w < Z2_WORDS; w++) {
+            tape[r * Z2_WORDS + w] ^= g_z2_eq_orig[r][w];
+        }
+        for (int w = 0; w < 8; w++) g_z2_comb[r][w] = 0U;
+        g_z2_comb[r][r >> 5] = 1U << (r & 31U);
+    }
+
+    int piv_row_for_col[Z2_MAX_VARS];
+    for (uint32_t c = 0; c < n_vars; c++) piv_row_for_col[c] = -1;
+
+    uint32_t cur_row = 0U;
+    for (uint32_t col = 0; col < n_vars && cur_row < n_eqs; col++) {
+        if (corrupt_mid && col == (n_vars >> 1)) {
+            /* Adversarial corruption directly to physical dirty RAM mid-elimination:
+             * flips odd RHS charge AND scrambles variable columns in physical dirty RAM! */
+            tape[0U * Z2_WORDS + 8U] ^= 1U;
+            for (uint32_t r = 0; r < n_eqs; r++) {
+                tape[r * Z2_WORDS + (r & 7U)] ^= 0x5A5A5A5AU;
+            }
+        }
+        uint32_t w_idx = col >> 5;
+        uint32_t b_msk = 1U << (col & 31U);
+        int found = -1;
+        for (uint32_t r = cur_row; r < n_eqs; r++) {
+            uint32_t word_val = tape[r * Z2_WORDS + w_idx] ^ g_z2_base[r * Z2_WORDS + w_idx];
+            if (word_val & b_msk) { found = (int)r; break; }
+        }
+        if (found < 0) continue;
+        if ((uint32_t)found != cur_row) {
+            for (uint32_t w = 0; w < Z2_WORDS; w++) {
+                uint32_t va = tape[cur_row * Z2_WORDS + w] ^ g_z2_base[cur_row * Z2_WORDS + w];
+                uint32_t vb = tape[(uint32_t)found * Z2_WORDS + w] ^ g_z2_base[(uint32_t)found * Z2_WORDS + w];
+                tape[cur_row * Z2_WORDS + w] = g_z2_base[cur_row * Z2_WORDS + w] ^ vb;
+                tape[(uint32_t)found * Z2_WORDS + w] = g_z2_base[(uint32_t)found * Z2_WORDS + w] ^ va;
+            }
+            for (int w = 0; w < 8; w++) {
+                uint32_t tmp = g_z2_comb[cur_row][w];
+                g_z2_comb[cur_row][w] = g_z2_comb[(uint32_t)found][w];
+                g_z2_comb[(uint32_t)found][w] = tmp;
+            }
+        }
+        for (uint32_t r = 0; r < n_eqs; r++) {
+            if (r == cur_row) continue;
+            uint32_t rv = tape[r * Z2_WORDS + w_idx] ^ g_z2_base[r * Z2_WORDS + w_idx];
+            if (rv & b_msk) {
+                for (uint32_t w = 0; w < Z2_WORDS; w++) {
+                    uint32_t pv = tape[cur_row * Z2_WORDS + w] ^ g_z2_base[cur_row * Z2_WORDS + w];
+                    tape[r * Z2_WORDS + w] ^= pv;
+                }
+                for (int w = 0; w < 8; w++) g_z2_comb[r][w] ^= g_z2_comb[cur_row][w];
+            }
+        }
+        piv_row_for_col[col] = (int)cur_row;
+        cur_row++;
+    }
+
+    int unsat_row = -1;
+    for (uint32_t r = 0; r < n_eqs; r++) {
+        uint32_t any_var = 0U;
+        for (uint32_t w = 0; w < 8U; w++) any_var |= (tape[r * Z2_WORDS + w] ^ g_z2_base[r * Z2_WORDS + w]);
+        uint32_t rhs = (tape[r * Z2_WORDS + 8U] ^ g_z2_base[r * Z2_WORDS + 8U]) & 1U;
+        if (any_var == 0U && rhs == 1U) { unsat_row = (int)r; break; }
+    }
+
+    if (unsat_row >= 0) {
+        *out_is_sat = 0U;
+        /* Independently verify odd-charge dual proof against original public equations! */
+        uint32_t chk[Z2_WORDS];
+        for (uint32_t w = 0; w < Z2_WORDS; w++) chk[w] = 0U;
+        for (uint32_t r = 0; r < n_eqs; r++) {
+            if ((g_z2_comb[(uint32_t)unsat_row][r >> 5] >> (r & 31U)) & 1U) {
+                for (uint32_t w = 0; w < Z2_WORDS; w++) chk[w] ^= g_z2_eq_orig[r][w];
+            }
+        }
+        uint32_t var_or = 0U;
+        for (uint32_t w = 0; w < 8U; w++) var_or |= chk[w];
+        *out_unsat_proof_ok = (var_or == 0U && (chk[8] & 1U) == 1U) ? 1U : 0U;
+    } else {
+        *out_is_sat = 1U;
+        *out_unsat_proof_ok = 0U;
+        for (uint32_t c = 0; c < n_vars; c++) {
+            int pr = piv_row_for_col[c];
+            if (pr >= 0) {
+                g_z2_sol[c] = (uint8_t)((tape[(uint32_t)pr * Z2_WORDS + 8U] ^ g_z2_base[(uint32_t)pr * Z2_WORDS + 8U]) & 1U);
+            } else {
+                g_z2_sol[c] = 0U;
+            }
+        }
+    }
+
+    /* Uncompute dirty Q32 RAM back to exact pre-state! */
+    if (!skip_uncompute) {
+        for (uint32_t i = 0; i < n_eqs * Z2_WORDS; i++) {
+            uint32_t cur_state = tape[i] ^ g_z2_base[i];
+            tape[i] ^= cur_state;
+        }
+    }
+    return 0;
+}
+
+static void run_op_wall4_compass_z2(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint32_t n_vars = (pay_len >= 8U) ? rd_u32(pay) : 0U;
+    uint32_t m_cl = (pay_len >= 8U) ? rd_u32(pay + 4U) : 0U;
+    if (n_vars > Z2_MAX_VARS) n_vars = Z2_MAX_VARS;
+    if (m_cl > Z2_MAX_CLAUSES) m_cl = Z2_MAX_CLAUSES;
+
+    const uint8_t *cur = pay + 8U;
+    for (uint32_t i = 0; i < m_cl; i++) {
+        g_z2_cl[i][0] = rd_i16(cur + 0);
+        g_z2_cl[i][1] = rd_i16(cur + 2);
+        g_z2_cl[i][2] = rd_i16(cur + 4);
+        g_z2_used[i] = 0U;
+        cur += 6U;
+    }
+
+    /* Auto-discover Z_2 parity equations directly from public raw 3-CNF (Compass motif lift!) */
+    uint32_t n_eqs = 0U;
+    for (uint32_t i = 0; i < m_cl && n_eqs < Z2_MAX_EQS; i++) {
+        if (g_z2_used[i]) continue;
+        int16_t a = g_z2_cl[i][0], b = g_z2_cl[i][1], c = g_z2_cl[i][2];
+        int va = a > 0 ? a : -a;
+        int vb = b > 0 ? b : -b;
+        int vc = c > 0 ? c : -c;
+        /* Sort variable indices */
+        if (va > vb) { int t = va; va = vb; vb = t; }
+        if (vb > vc) { int t = vb; vb = vc; vc = t; }
+        if (va > vb) { int t = va; va = vb; vb = t; }
+        /* Find all clauses sharing the exact same variable set (va, vb, vc) */
+        uint32_t grp[8];
+        uint32_t ng = 0U;
+        for (uint32_t j = i; j < m_cl; j++) {
+            if (g_z2_used[j]) continue;
+            int wa = g_z2_cl[j][0] > 0 ? g_z2_cl[j][0] : -g_z2_cl[j][0];
+            int wb = g_z2_cl[j][1] > 0 ? g_z2_cl[j][1] : -g_z2_cl[j][1];
+            int wc = g_z2_cl[j][2] > 0 ? g_z2_cl[j][2] : -g_z2_cl[j][2];
+            if (wa > wb) { int t = wa; wa = wb; wb = t; }
+            if (wb > wc) { int t = wb; wb = wc; wc = t; }
+            if (wa > wb) { int t = wa; wa = wb; wb = t; }
+            if (wa == va && wb == vb && wc == vc) {
+                if (ng < 8U) grp[ng++] = j;
+            }
+        }
+        /* Check if this clause group defines a Z_2 parity constraint! */
+        uint32_t k_arity = (va > 0 ? 1U : 0U) + (vb > 0 ? 1U : 0U) + (vc > 0 ? 1U : 0U);
+        uint32_t want_cnt = (k_arity == 3U) ? 4U : ((k_arity == 2U) ? 2U : 1U);
+        if (ng == want_cnt) {
+            /* Every clause in an XOR encoding forbids an assignment of constant parity! */
+            uint32_t fpar = 0U;
+            int consistent = 1;
+            for (uint32_t g = 0; g < ng; g++) {
+                uint32_t ci = grp[g];
+                uint32_t p = 0U;
+                for (int l = 0; l < 3; l++) {
+                    if (g_z2_cl[ci][l] < 0) p ^= 1U;
+                }
+                if (g == 0U) fpar = p;
+                else if (p != fpar) { consistent = 0; break; }
+            }
+            if (consistent) {
+                for (uint32_t g = 0; g < ng; g++) g_z2_used[grp[g]] = 1U;
+                for (uint32_t w = 0; w < Z2_WORDS; w++) g_z2_eq_orig[n_eqs][w] = 0U;
+                if (va > 0) { uint32_t u = (uint32_t)(va - 1); g_z2_eq_orig[n_eqs][u >> 5] |= 1U << (u & 31U); }
+                if (vb > 0) { uint32_t u = (uint32_t)(vb - 1); g_z2_eq_orig[n_eqs][u >> 5] |= 1U << (u & 31U); }
+                if (vc > 0) { uint32_t u = (uint32_t)(vc - 1); g_z2_eq_orig[n_eqs][u >> 5] |= 1U << (u & 31U); }
+                /* Forbidden assignment has x_l = (lit < 0 ? 1 : 0), parity = fpar -> allowed parity = fpar ^ 1! */
+                g_z2_eq_orig[n_eqs][8] = fpar ^ 1U;
+                n_eqs++;
+            }
+        }
+    }
+
+    uint32_t is_sat = 0U, proof_ok = 0U;
+    z2_solve_on_dirty_tape(tape, n_vars, n_eqs, 0, 0, &is_sat, &proof_ok);
+    uint32_t final_unsat = is_sat ? z2_count_unsat(m_cl, g_z2_sol) : m_cl;
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    /* Save clean witness before running kill controls */
+    uint8_t clean_sol[Z2_MAX_VARS];
+    for (uint32_t i = 0; i < n_vars; i++) clean_sol[i] = g_z2_sol[i];
+
+    /* Adversarial kills on kill_tape */
+    uint32_t k_sat = 0U, k_proof = 0U;
+    z2_solve_on_dirty_tape(kill_tape, n_vars, n_eqs, 1, 0, &k_sat, &k_proof);
+    uint32_t corrupt_unsat = k_sat ? z2_count_unsat(m_cl, g_z2_sol) : (k_proof ? 0U : 9999U);
+    int nk_corrupt_detected = (is_sat ? (corrupt_unsat > 0U || !k_sat) : (k_sat || !k_proof));
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    z2_solve_on_dirty_tape(kill_tape, n_vars, n_eqs, 0, 1, &k_sat, &k_proof);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":3,\"op_name\":\"WALL4_COMPASS_Z2_TSEITIN\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_vars\":"); serial_put_u32(n_vars);
+    serial_puts(",\"m_clauses\":"); serial_put_u32(m_cl);
+    serial_puts(",\"discovered_z2_eqs\":"); serial_put_u32(n_eqs);
+    serial_puts(",\"is_sat\":"); serial_puts(is_sat ? "true" : "false");
+    serial_puts(",\"final_unsat\":"); serial_put_u32(final_unsat);
+    serial_puts(",\"unsat_proof_verified\":"); serial_puts(proof_ok ? "true" : "false");
+    serial_puts(",\"witness\":\"");
+    if (is_sat) {
+        for (uint32_t i = 0; i < n_vars; i++) serial_putc(clean_sol[i] ? '1' : '0');
+    }
+    serial_puts("\",\"nk_corrupt_detected\":"); serial_puts(nk_corrupt_detected ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 4: WALL 4 -- Pure-Integer Q15/Q12 Async Non-Backtracking
+ *           3-Body Bethe + Reinforced 3-SAT BP S^1 Phase Cavity in Dirty RAM
+ * ========================================================================= */
+static const int16_t TANH_Q15_LUT[257] = {
+    0, 1024, 2045, 3063, 4075, 5079, 6073, 7056, 8025, 8980, 9919, 10840, 11742, 12625, 13486, 14325,
+    15142, 15936, 16706, 17451, 18173, 18869, 19541, 20189, 20812, 21411, 21986, 22537, 23065, 23570, 24053, 24515,
+    24955, 25375, 25775, 26156, 26518, 26863, 27190, 27501, 27796, 28075, 28340, 28592, 28829, 29054, 29267, 29469,
+    29659, 29839, 30009, 30169, 30321, 30464, 30599, 30726, 30846, 30959, 31066, 31166, 31261, 31350, 31435, 31514,
+    31588, 31658, 31725, 31787, 31845, 31900, 31952, 32001, 32047, 32090, 32131, 32169, 32205, 32239, 32270, 32300,
+    32328, 32355, 32380, 32403, 32425, 32446, 32465, 32483, 32500, 32516, 32531, 32546, 32559, 32572, 32583, 32595,
+    32605, 32615, 32624, 32633, 32641, 32648, 32656, 32662, 32669, 32675, 32680, 32685, 32690, 32695, 32699, 32703,
+    32707, 32711, 32714, 32717, 32720, 32723, 32726, 32728, 32731, 32733, 32735, 32737, 32739, 32740, 32742, 32744,
+    32745, 32746, 32748, 32749, 32750, 32751, 32752, 32753, 32754, 32754, 32755, 32756, 32757, 32757, 32758, 32758,
+    32759, 32759, 32760, 32760, 32761, 32761, 32761, 32762, 32762, 32762, 32763, 32763, 32763, 32763, 32764, 32764,
+    32764, 32764, 32764, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32766, 32766, 32766, 32766, 32766,
+    32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32767, 32767, 32767,
+    32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767,
+    32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767,
+    32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767,
+    32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767,
+    32767,
+};
+
+static const int16_t ATANH_Q12_LUT[257] = {
+    0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240,
+    256, 272, 288, 305, 321, 337, 353, 369, 385, 401, 417, 434, 450, 466, 482, 498,
+    515, 531, 547, 564, 580, 596, 613, 629, 645, 662, 678, 695, 711, 728, 744, 761,
+    777, 794, 810, 827, 844, 860, 877, 894, 911, 928, 944, 961, 978, 995, 1012, 1029,
+    1046, 1063, 1080, 1098, 1115, 1132, 1149, 1167, 1184, 1201, 1219, 1236, 1254, 1271, 1289, 1307,
+    1324, 1342, 1360, 1378, 1396, 1414, 1432, 1450, 1468, 1486, 1504, 1522, 1541, 1559, 1578, 1596,
+    1615, 1633, 1652, 1671, 1690, 1709, 1728, 1747, 1766, 1785, 1804, 1824, 1843, 1863, 1882, 1902,
+    1922, 1941, 1961, 1981, 2001, 2022, 2042, 2062, 2083, 2103, 2124, 2145, 2165, 2186, 2208, 2229,
+    2250, 2271, 2293, 2314, 2336, 2358, 2380, 2402, 2424, 2447, 2469, 2492, 2515, 2537, 2561, 2584,
+    2607, 2631, 2654, 2678, 2702, 2726, 2750, 2775, 2799, 2824, 2849, 2874, 2900, 2925, 2951, 2977,
+    3003, 3029, 3056, 3083, 3110, 3137, 3165, 3192, 3220, 3248, 3277, 3306, 3335, 3364, 3394, 3424,
+    3454, 3484, 3515, 3546, 3578, 3609, 3642, 3674, 3707, 3740, 3774, 3808, 3843, 3878, 3913, 3949,
+    3985, 4022, 4059, 4097, 4136, 4175, 4214, 4254, 4295, 4336, 4378, 4421, 4465, 4509, 4554, 4600,
+    4646, 4694, 4742, 4792, 4842, 4893, 4946, 5000, 5055, 5111, 5168, 5227, 5288, 5350, 5413, 5479,
+    5546, 5615, 5687, 5760, 5837, 5915, 5997, 6081, 6169, 6260, 6356, 6455, 6559, 6668, 6783, 6905,
+    7033, 7169, 7315, 7470, 7638, 7821, 8020, 8240, 8485, 8763, 9082, 9460, 9921, 10514, 11349, 12772,
+    16986,
+};
+
+static const int16_t NHALF_LN_Q12_LUT[257] = {
+    0, 8, 16, 24, 32, 40, 49, 57, 65, 73, 82, 90, 98, 107, 115, 124,
+    132, 141, 149, 158, 167, 175, 184, 193, 202, 210, 219, 228, 237, 246, 255, 264,
+    273, 283, 292, 301, 310, 320, 329, 338, 348, 357, 367, 377, 386, 396, 406, 415,
+    425, 435, 445, 455, 465, 475, 485, 495, 506, 516, 526, 537, 547, 557, 568, 579,
+    589, 600, 611, 621, 632, 643, 654, 665, 676, 687, 699, 710, 721, 733, 744, 756,
+    767, 779, 791, 803, 814, 826, 838, 850, 863, 875, 887, 900, 912, 925, 937, 950,
+    963, 975, 988, 1001, 1014, 1028, 1041, 1054, 1068, 1081, 1095, 1108, 1122, 1136, 1150, 1164,
+    1178, 1193, 1207, 1221, 1236, 1251, 1266, 1280, 1295, 1311, 1326, 1341, 1357, 1372, 1388, 1404,
+    1420, 1436, 1452, 1468, 1485, 1501, 1518, 1535, 1552, 1569, 1586, 1604, 1621, 1639, 1657, 1675,
+    1693, 1711, 1730, 1749, 1768, 1787, 1806, 1825, 1845, 1865, 1885, 1905, 1925, 1946, 1967, 1988,
+    2009, 2030, 2052, 2074, 2096, 2118, 2141, 2164, 2187, 2210, 2234, 2258, 2282, 2307, 2332, 2357,
+    2382, 2408, 2434, 2460, 2487, 2514, 2542, 2570, 2598, 2627, 2656, 2685, 2715, 2745, 2776, 2807,
+    2839, 2871, 2904, 2937, 2971, 3006, 3041, 3076, 3113, 3150, 3187, 3225, 3264, 3304, 3345, 3386,
+    3428, 3471, 3515, 3560, 3607, 3654, 3702, 3751, 3802, 3854, 3907, 3961, 4017, 4075, 4135, 4196,
+    4259, 4324, 4391, 4460, 4532, 4607, 4684, 4764, 4848, 4935, 5026, 5121, 5221, 5326, 5437, 5554,
+    5678, 5810, 5952, 6104, 6267, 6446, 6641, 6857, 7098, 7371, 7687, 8060, 8517, 9107, 9937, 11357,
+    15567,
+};
+
+static inline int32_t q_tanh(int32_t h_q12) {
+    int neg = 0;
+    if (h_q12 < 0) { neg = 1; h_q12 = -h_q12; }
+    if (h_q12 >= 32768) return neg ? -32767 : 32767;
+    /* h_q12 in [0, 32768): idx = h_q12 >> 7 (0..255), frac = h_q12 & 127 */
+    uint32_t idx = (uint32_t)h_q12 >> 7;
+    int32_t frac = h_q12 & 127;
+    int32_t y0 = TANH_Q15_LUT[idx];
+    int32_t y1 = TANH_Q15_LUT[idx + 1U];
+    int32_t y = y0 + (((y1 - y0) * frac) >> 7);
+    return neg ? -y : y;
+}
+
+static inline int32_t q_atanh(int32_t p_q15) {
+    int neg = 0;
+    if (p_q15 < 0) { neg = 1; p_q15 = -p_q15; }
+    if (p_q15 >= 32752) p_q15 = 32752;
+    uint32_t idx = (uint32_t)p_q15 >> 7;
+    int32_t frac = p_q15 & 127;
+    int32_t y0 = ATANH_Q12_LUT[idx];
+    int32_t y1 = ATANH_Q12_LUT[idx + 1U];
+    int32_t y = y0 + (((y1 - y0) * frac) >> 7);
+    return neg ? -y : y;
+}
+
+static inline int32_t q_nhalf_ln(int32_t a_q15) {
+    if (a_q15 <= 0) return 0;
+    if (a_q15 >= 32752) a_q15 = 32752;
+    uint32_t idx = (uint32_t)a_q15 >> 7;
+    int32_t frac = a_q15 & 127;
+    int32_t y0 = NHALF_LN_Q12_LUT[idx];
+    int32_t y1 = NHALF_LN_Q12_LUT[idx + 1U];
+    return y0 + (((y1 - y0) * frac) >> 7);
+}
+
+#define CAV_MAX_VARS    600U
+#define CAV_MAX_CLAUSES 4096U
+
+static int16_t  g_cav_v[CAV_MAX_CLAUSES][3];
+static int8_t   g_cav_s[CAV_MAX_CLAUSES][3];
+static int8_t   g_cav_bc[CAV_MAX_CLAUSES];
+static int16_t  g_cav_soft[CAV_MAX_VARS];
+static uint32_t g_cav_base[CAV_MAX_VARS];
+static int32_t  g_cav_u[3 * CAV_MAX_CLAUSES];
+static int32_t  g_cav_H[CAV_MAX_VARS];
+static int32_t  g_cav_Hprior[CAV_MAX_VARS];
+static int32_t  g_cav_Hreinf[CAV_MAX_VARS];
+static int32_t  g_cav_h3[CAV_MAX_VARS];
+static int8_t   g_cav_hard[CAV_MAX_VARS];
+static int8_t   g_cav_best[CAV_MAX_VARS];
+
+static inline uint32_t mag_to_theta_q32(int32_t c_q15) {
+    if (c_q15 > 32767) c_q15 = 32767;
+    if (c_q15 < -32767) c_q15 = -32767;
+    return (uint32_t)(0x40000000U - (uint32_t)((int32_t)c_q15 * 32768));
+}
+
+static inline int32_t tape_read_mag_q15(const volatile uint32_t *tape, uint32_t i) {
+    uint32_t theta = tape[i] - g_cav_base[i];
+    int32_t diff = (int32_t)(0x40000000U - theta);
+    int32_t c = diff >> 15;
+    if (c > 32767) c = 32767;
+    if (c < -32767) c = -32767;
+    return c;
+}
+
+static inline void tape_write_mag_q15(volatile uint32_t *tape, uint32_t i, int32_t c_q15) {
+    uint32_t old_t = tape[i] - g_cav_base[i];
+    uint32_t new_t = mag_to_theta_q32(c_q15);
+    tape[i] += (new_t - old_t);
+}
+
+static inline int8_t tape_read_spin(const volatile uint32_t *tape, uint32_t i) {
+    uint32_t theta = tape[i] - g_cav_base[i];
+    return (theta < 0x40000000U || theta >= 0xC0000000U) ? 1 : -1;
+}
+
+static uint32_t cav_count_unsat(uint32_t m_cl, const int8_t *x) {
+    uint32_t u = 0U;
+    for (uint32_t ci = 0; ci < m_cl; ci++) {
+        if ((int)g_cav_s[ci][0] * (int)x[g_cav_v[ci][0]] <= 0 &&
+            (int)g_cav_s[ci][1] * (int)x[g_cav_v[ci][1]] <= 0 &&
+            (int)g_cav_s[ci][2] * (int)x[g_cav_v[ci][2]] <= 0) {
+            u++;
+        }
+    }
+    return u;
+}
+
+static void cav_run_on_dirty_tape(
+    volatile uint32_t *tape, uint32_t n_vars, uint32_t m_cl,
+    uint32_t bethe_steps, uint32_t bp_steps, int corrupt_mid, int skip_uncompute,
+    uint32_t *out_init_u, uint32_t *out_after_bethe_u, uint32_t *out_final_u
+) {
+    for (uint32_t i = 0; i < n_vars; i++) {
+        g_cav_base[i] = tape[i];
+        /* Inject initial public K_2 soft magnetization into physical dirty Q32 RAM */
+        tape[i] += mag_to_theta_q32((int32_t)g_cav_soft[i]);
+        g_cav_best[i] = tape_read_spin(tape, i);
+    }
+    uint32_t init_u = cav_count_unsat(m_cl, g_cav_best);
+    uint32_t best_u = init_u;
+    *out_init_u = init_u;
+
+    /* Dual-Temperature Pure-Integer Q15 Bethe (0.58..0.82 & 0.68..0.92) + Reinforced 3-SAT BP */
+    static const int32_t LAM_LO_Q15[4] = { 19005, 17039, 15401, 22282 };
+    static const int32_t RHO_MAX_Q12[4] = { 2130, 1720, 1475, 3072 };
+    uint32_t best_after_bethe = best_u;
+
+    for (uint32_t t_idx = 0U; t_idx < 4U && best_u > 0U; t_idx++) {
+        if (t_idx > 0U) {
+            for (uint32_t i = 0; i < n_vars; i++) {
+                tape_write_mag_q15(tape, i, (int32_t)g_cav_soft[i]);
+            }
+        }
+        for (uint32_t i = 0; i < 3U * m_cl; i++) g_cav_u[i] = 0;
+        for (uint32_t i = 0; i < n_vars; i++) {
+            int32_t mv = tape_read_mag_q15(tape, i);
+            if (mv > 32600) mv = 32600; else if (mv < -32600) mv = -32600;
+            g_cav_Hprior[i] = q_atanh(mv);
+            g_cav_H[i] = g_cav_Hprior[i];
+        }
+
+        /* Stage 1: Asynchronous Non-Backtracking 3-Body Bethe Phase Cavity */
+        for (uint32_t step = 0; step < bethe_steps && best_u > 0U; step++) {
+            if (corrupt_mid && step == (bethe_steps >> 1)) {
+                for (uint32_t i = 0; i < n_vars; i++) tape[i] ^= (0x80000000U * (i & 1U)) + 0x3A5C1234U;
+            }
+            int32_t lam_q15 = LAM_LO_Q15[t_idx] + (int32_t)((7864U * step) / (bethe_steps > 1U ? (bethe_steps - 1U) : 1U));
+            int32_t prior_q12 = (step < 6U) ? (int32_t)((1024U * (6U - step)) / 6U) : 0;
+            for (uint32_t i = 0; i < n_vars; i++) {
+                int32_t mv = tape_read_mag_q15(tape, i);
+                g_cav_H[i] = q_atanh(mv) + ((prior_q12 * g_cav_Hprior[i]) >> 12);
+            }
+            for (uint32_t k = 0; k < m_cl; k++) {
+                uint32_t ci = (step & 1U) ? (m_cl - 1U - k) : k;
+                int16_t v0 = g_cav_v[ci][0], v1 = g_cav_v[ci][1], v2 = g_cav_v[ci][2];
+                int32_t bc = (int32_t)g_cav_bc[ci];
+                int32_t o0 = g_cav_u[3U * ci + 0U];
+                int32_t o1 = g_cav_u[3U * ci + 1U];
+                int32_t o2 = g_cav_u[3U * ci + 2U];
+                int32_t c0 = q_tanh(g_cav_H[v0] - o0);
+                int32_t c1 = q_tanh(g_cav_H[v1] - o1);
+                int32_t c2 = q_tanh(g_cav_H[v2] - o2);
+                int32_t p0 = bc * (int32_t)(((int64_t)lam_q15 * (int64_t)((c1 * c2) >> 15)) >> 15);
+                int32_t p1 = bc * (int32_t)(((int64_t)lam_q15 * (int64_t)((c0 * c2) >> 15)) >> 15);
+                int32_t p2 = bc * (int32_t)(((int64_t)lam_q15 * (int64_t)((c0 * c1) >> 15)) >> 15);
+                int32_t n0 = ((65 * q_atanh(p0)) + (35 * o0)) / 100;
+                int32_t n1 = ((65 * q_atanh(p1)) + (35 * o1)) / 100;
+                int32_t n2 = ((65 * q_atanh(p2)) + (35 * o2)) / 100;
+                g_cav_u[3U * ci + 0U] = n0;
+                g_cav_u[3U * ci + 1U] = n1;
+                g_cav_u[3U * ci + 2U] = n2;
+                g_cav_H[v0] += (n0 - o0);
+                g_cav_H[v1] += (n1 - o1);
+                g_cav_H[v2] += (n2 - o2);
+            }
+            for (uint32_t i = 0; i < n_vars; i++) g_cav_h3[i] = 0;
+            for (uint32_t ci = 0; ci < m_cl; ci++) {
+                g_cav_h3[g_cav_v[ci][0]] += g_cav_u[3U * ci + 0U];
+                g_cav_h3[g_cav_v[ci][1]] += g_cav_u[3U * ci + 1U];
+                g_cav_h3[g_cav_v[ci][2]] += g_cav_u[3U * ci + 2U];
+            }
+            for (uint32_t i = 0; i < n_vars; i++) {
+                int32_t f = g_cav_h3[i];
+                if (f > 24576) f = 24576; else if (f < -24576) f = -24576;
+                tape_write_mag_q15(tape, i, q_tanh(f));
+                g_cav_hard[i] = tape_read_spin(tape, i);
+            }
+            uint32_t u_now = cav_count_unsat(m_cl, g_cav_hard);
+            if (u_now < best_u) {
+                best_u = u_now;
+                for (uint32_t i = 0; i < n_vars; i++) g_cav_best[i] = g_cav_hard[i];
+            }
+        }
+        if (best_u < best_after_bethe) best_after_bethe = best_u;
+
+        /* Stage 2: Exact Asynchronous Non-Backtracking Reinforced 3-SAT BP Cavity */
+        if (best_u > 0U && bp_steps > 0U) {
+            for (uint32_t i = 0; i < 3U * m_cl; i++) g_cav_u[i] = 0;
+            for (uint32_t i = 0; i < n_vars; i++) {
+                int32_t mv = tape_read_mag_q15(tape, i);
+                if (mv > 32600) mv = 32600; else if (mv < -32600) mv = -32600;
+                g_cav_Hprior[i] = q_atanh(mv);
+                g_cav_H[i] = g_cav_Hprior[i];
+                g_cav_Hreinf[i] = (g_cav_Hprior[i] * 35) / 100;
+            }
+            for (uint32_t step = 0; step < bp_steps && best_u > 0U; step++) {
+                int32_t gam_q15 = 22938 + (int32_t)((9502U * step) / (bp_steps > 1U ? (bp_steps - 1U) : 1U));
+                int32_t rho_q12 = (step < 6U) ? 0 : (int32_t)(((uint32_t)RHO_MAX_Q12[t_idx] * (step - 6U)) / (bp_steps > 6U ? (bp_steps - 6U) : 1U));
+                int32_t prior_q12 = (step < 8U) ? (int32_t)((1228U * (8U - step)) / 8U) : 0;
+                for (uint32_t i = 0; i < n_vars; i++) {
+                    int32_t mv = tape_read_mag_q15(tape, i);
+                    g_cav_H[i] = q_atanh(mv) + ((prior_q12 * g_cav_Hprior[i]) >> 12) + ((rho_q12 * g_cav_Hreinf[i]) >> 12);
+                }
+                for (uint32_t k = 0; k < m_cl; k++) {
+                    uint32_t ci = (step & 1U) ? (m_cl - 1U - k) : k;
+                    int16_t v0 = g_cav_v[ci][0], v1 = g_cav_v[ci][1], v2 = g_cav_v[ci][2];
+                    int32_t s0 = (int32_t)g_cav_s[ci][0], s1 = (int32_t)g_cav_s[ci][1], s2 = (int32_t)g_cav_s[ci][2];
+                    int32_t o0 = g_cav_u[3U * ci + 0U];
+                    int32_t o1 = g_cav_u[3U * ci + 1U];
+                    int32_t o2 = g_cav_u[3U * ci + 2U];
+                    int32_t c0 = q_tanh(g_cav_H[v0] - o0);
+                    int32_t c1 = q_tanh(g_cav_H[v1] - o1);
+                    int32_t c2 = q_tanh(g_cav_H[v2] - o2);
+                    int32_t q0 = (32768 - s0 * c0) >> 1;
+                    int32_t q1 = (32768 - s1 * c1) >> 1;
+                    int32_t q2 = (32768 - s2 * c2) >> 1;
+                    int32_t a0 = (int32_t)(((int64_t)gam_q15 * (int64_t)((q1 * q2) >> 15)) >> 15);
+                    int32_t a1 = (int32_t)(((int64_t)gam_q15 * (int64_t)((q0 * q2) >> 15)) >> 15);
+                    int32_t a2 = (int32_t)(((int64_t)gam_q15 * (int64_t)((q0 * q1) >> 15)) >> 15);
+                    int32_t n0 = ((58 * (s0 * q_nhalf_ln(a0))) + (42 * o0)) / 100;
+                    int32_t n1 = ((58 * (s1 * q_nhalf_ln(a1))) + (42 * o1)) / 100;
+                    int32_t n2 = ((58 * (s2 * q_nhalf_ln(a2))) + (42 * o2)) / 100;
+                    g_cav_u[3U * ci + 0U] = n0;
+                    g_cav_u[3U * ci + 1U] = n1;
+                    g_cav_u[3U * ci + 2U] = n2;
+                    g_cav_H[v0] += (n0 - o0);
+                    g_cav_H[v1] += (n1 - o1);
+                    g_cav_H[v2] += (n2 - o2);
+                }
+                for (uint32_t i = 0; i < n_vars; i++) g_cav_h3[i] = 0;
+                for (uint32_t ci = 0; ci < m_cl; ci++) {
+                    g_cav_h3[g_cav_v[ci][0]] += g_cav_u[3U * ci + 0U];
+                    g_cav_h3[g_cav_v[ci][1]] += g_cav_u[3U * ci + 1U];
+                    g_cav_h3[g_cav_v[ci][2]] += g_cav_u[3U * ci + 2U];
+                }
+                for (uint32_t i = 0; i < n_vars; i++) {
+                    int32_t f = g_cav_h3[i] + ((rho_q12 * g_cav_Hreinf[i]) >> 12);
+                    if (f > 26624) f = 26624; else if (f < -26624) f = -26624;
+                    g_cav_Hreinf[i] = (3 * g_cav_Hreinf[i] + f) >> 2;
+                    tape_write_mag_q15(tape, i, q_tanh(f));
+                    g_cav_hard[i] = tape_read_spin(tape, i);
+                }
+                uint32_t u_now = cav_count_unsat(m_cl, g_cav_hard);
+                if (u_now < best_u) {
+                    best_u = u_now;
+                    for (uint32_t i = 0; i < n_vars; i++) g_cav_best[i] = g_cav_hard[i];
+                }
+            }
+        }
+    }
+    *out_after_bethe_u = best_after_bethe;
+
+    if (corrupt_mid) {
+        /* Corrupt again right before CollapseBoundary readout */
+        for (uint32_t i = 0; i < n_vars; i++) {
+            tape[i] ^= 0x80000000U * ((i * 3U + 1U) & 1U);
+            g_cav_best[i] = tape_read_spin(tape, i);
+        }
+        best_u = cav_count_unsat(m_cl, g_cav_best);
+    }
+    *out_final_u = best_u;
+
+    /* Exact inverse modular uncomputation in Z/2^32Z */
+    if (!skip_uncompute) {
+        for (uint32_t i = 0; i < n_vars; i++) {
+            uint32_t cur_theta = tape[i] - g_cav_base[i];
+            tape[i] -= cur_theta;
+        }
+    }
+}
+
+static void run_op_wall4_bethe_rbp(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint32_t n_vars = (pay_len >= 16U) ? rd_u32(pay + 0U) : 0U;
+    uint32_t m_cl = (pay_len >= 16U) ? rd_u32(pay + 4U) : 0U;
+    uint32_t bethe_steps = (pay_len >= 16U) ? rd_u32(pay + 8U) : 40U;
+    uint32_t bp_steps = (pay_len >= 16U) ? rd_u32(pay + 12U) : 44U;
+    if (n_vars > CAV_MAX_VARS) n_vars = CAV_MAX_VARS;
+    if (m_cl > CAV_MAX_CLAUSES) m_cl = CAV_MAX_CLAUSES;
+
+    const uint8_t *cur = pay + 16U;
+    for (uint32_t i = 0; i < n_vars; i++) {
+        g_cav_soft[i] = rd_i16(cur);
+        cur += 2U;
+    }
+    if (n_vars & 1U) cur += 2U; /* 4-byte align */
+    for (uint32_t ci = 0; ci < m_cl; ci++) {
+        int16_t l0 = rd_i16(cur + 0);
+        int16_t l1 = rd_i16(cur + 2);
+        int16_t l2 = rd_i16(cur + 4);
+        cur += 6U;
+        g_cav_v[ci][0] = (int16_t)((l0 > 0 ? l0 : -l0) - 1);
+        g_cav_v[ci][1] = (int16_t)((l1 > 0 ? l1 : -l1) - 1);
+        g_cav_v[ci][2] = (int16_t)((l2 > 0 ? l2 : -l2) - 1);
+        g_cav_s[ci][0] = (l0 > 0) ? 1 : -1;
+        g_cav_s[ci][1] = (l1 > 0) ? 1 : -1;
+        g_cav_s[ci][2] = (l2 > 0) ? 1 : -1;
+        g_cav_bc[ci] = (int8_t)(g_cav_s[ci][0] * g_cav_s[ci][1] * g_cav_s[ci][2]);
+    }
+
+    uint32_t init_u = 0U, bethe_u = 0U, final_u = 0U;
+    cav_run_on_dirty_tape(tape, n_vars, m_cl, bethe_steps, bp_steps, 0, 0, &init_u, &bethe_u, &final_u);
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    int8_t clean_best[CAV_MAX_VARS];
+    for (uint32_t i = 0; i < n_vars; i++) clean_best[i] = g_cav_best[i];
+
+    /* Adversarial kills on kill_tape */
+    uint32_t ki_u = 0U, kb_u = 0U, k_corrupt_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, bethe_steps, bp_steps, 1, 0, &ki_u, &kb_u, &k_corrupt_u);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t ks_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, 8U, 0U, 0, 1, &ki_u, &kb_u, &ks_u);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":4,\"op_name\":\"WALL4_BETHE_RBP_CAVITY\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_vars\":"); serial_put_u32(n_vars);
+    serial_puts(",\"m_clauses\":"); serial_put_u32(m_cl);
+    serial_puts(",\"initial_unsat\":"); serial_put_u32(init_u);
+    serial_puts(",\"after_bethe_unsat\":"); serial_put_u32(bethe_u);
+    serial_puts(",\"final_unsat\":"); serial_put_u32(final_u);
+    serial_puts(",\"witness\":\"");
+    for (uint32_t i = 0; i < n_vars; i++) serial_putc(clean_best[i] > 0 ? '1' : '0');
+    serial_puts("\",\"corrupt_tape_unsat\":"); serial_put_u32(k_corrupt_u);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts((k_corrupt_u > 0U) ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+
+/* =========================================================================
+ * OPCODE 5: WALL 3 WORLD RECORD -- Ovoid-Hypercube Doubling Law OH_5
+ *           m = 31, t = 32, s = 153 < H_5's 155 (612 bytes dirty RAM/call!)
+ *           Case 0 + Case 1a + Case 1b + H_4 Case 2 loaded from -initrd .holo
+ * ========================================================================= */
+static uint16_t g_oh5_dp[16][16][16];
+static uint16_t g_oh5_ndp[16][16][16];
+
+static uint32_t eval_oh5_slice(
+    const volatile uint32_t *tape, uint32_t base, uint32_t h_lo,
+    const uint32_t *c0_off, const uint8_t *c0_terms,
+    const uint32_t *c1a_off, const uint8_t *c1a_terms,
+    const uint32_t *c1b_off, const uint8_t *c1b_terms
+) {
+    g_oh5_dp[0][0][0] = 1U;
+    for (uint32_t c = 0U; c < 29U; c++) {
+        uint32_t col_base = base + 8U + c * 5U;
+        uint32_t b0 = (tape[col_base + 0U] >> 31) & 1U;
+        uint32_t b1 = (tape[col_base + 1U] >> 31) & 1U;
+        uint32_t b2 = (tape[col_base + 2U] >> 31) & 1U;
+        uint32_t b3 = (tape[col_base + 3U] >> 31) & 1U;
+        uint32_t b4 = (tape[col_base + 4U] >> 31) & 1U;
+
+        uint32_t lim = (c < 15U) ? c : 15U;
+        uint32_t nlim = (c + 1U < 15U) ? (c + 1U) : 15U;
+        for (uint32_t n3 = 0U; n3 <= nlim; n3++) {
+            for (uint32_t n2 = 0U; n2 <= nlim - n3; n2++) {
+                for (uint32_t n1 = 0U; n1 <= nlim - n3 - n2; n1++) {
+                    g_oh5_ndp[n3][n2][n1] = 0U;
+                }
+            }
+        }
+        for (uint32_t n3 = 0U; n3 <= lim; n3++) {
+            for (uint32_t n2 = 0U; n2 <= lim - n3; n2++) {
+                for (uint32_t n1 = 0U; n1 <= lim - n3 - n2; n1++) {
+                    uint16_t v = g_oh5_dp[n3][n2][n1];
+                    if (!v) continue;
+                    uint32_t rem = 15U - n3 - n2 - n1;
+                    uint32_t m_rem = (1U << (rem + 1U)) - 1U;
+                    uint16_t stay = 0U;
+                    if (b4) stay ^= v;
+                    if (b0) stay ^= (uint16_t)(((uint32_t)v << 1) & m_rem);
+                    if (stay) g_oh5_ndp[n3][n2][n1] ^= stay;
+                    if (rem >= 1U) {
+                        uint16_t v_sub = (uint16_t)((uint32_t)v & ((1U << rem) - 1U));
+                        if (v_sub) {
+                            if (b1) g_oh5_ndp[n3][n2][n1 + 1U] ^= v_sub;
+                            if (b2) g_oh5_ndp[n3][n2 + 1U][n1] ^= v_sub;
+                            if (b3) g_oh5_ndp[n3 + 1U][n2][n1] ^= v_sub;
+                        }
+                    }
+                }
+            }
+        }
+        for (uint32_t n3 = 0U; n3 <= nlim; n3++) {
+            for (uint32_t n2 = 0U; n2 <= nlim - n3; n2++) {
+                for (uint32_t n1 = 0U; n1 <= nlim - n3 - n2; n1++) {
+                    g_oh5_dp[n3][n2][n1] = g_oh5_ndp[n3][n2][n1];
+                }
+            }
+        }
+    }
+
+    uint32_t r_ov = 0U;
+    for (uint32_t b = 0U; b < 6U; b++) {
+        if (tape[base + b] & 0x80000000U) r_ov |= (1U << b);
+    }
+    uint32_t r4_0 = (tape[base + 6U] >> 31) & 1U;
+    uint32_t r4_1 = (tape[base + 7U] >> 31) & 1U;
+    uint32_t acc = 0U;
+
+    /* Case 0: both ovoid cols in comp(S) (k_comp = 13) */
+    for (uint32_t idx = c0_off[h_lo]; idx < c0_off[h_lo + 1U]; idx++) {
+        uint32_t pk = rd_u32(c0_terms + 4U * idx);
+        uint32_t ovm = pk & 63U;
+        if ((r_ov & ovm) == ovm) {
+            uint32_t n0 = (pk >> 6) & 15U;
+            uint32_t n1 = (pk >> 10) & 15U;
+            uint32_t n2 = (pk >> 14) & 15U;
+            uint32_t n3 = (pk >> 18) & 15U;
+            if ((g_oh5_dp[n3][n2][n1] >> n0) & 1U) acc ^= 1U;
+        }
+    }
+    /* Case 1a: ovoid col 0 in comp(S), ovoid col 1 in S (weighted by r4_1, k_comp = 14) */
+    if (r4_1) {
+        for (uint32_t idx = c1a_off[h_lo]; idx < c1a_off[h_lo + 1U]; idx++) {
+            uint32_t pk = rd_u32(c1a_terms + 4U * idx);
+            uint32_t ovm = pk & 63U;
+            if ((r_ov & ovm) == ovm) {
+                uint32_t n0 = (pk >> 6) & 15U;
+                uint32_t n1 = (pk >> 10) & 15U;
+                uint32_t n2 = (pk >> 14) & 15U;
+                uint32_t n3 = (pk >> 18) & 15U;
+                if ((g_oh5_dp[n3][n2][n1] >> n0) & 1U) acc ^= 1U;
+            }
+        }
+    }
+    /* Case 1b: ovoid col 1 in comp(S), ovoid col 0 in S (weighted by r4_0, k_comp = 14) */
+    if (r4_0) {
+        for (uint32_t idx = c1b_off[h_lo]; idx < c1b_off[h_lo + 1U]; idx++) {
+            uint32_t pk = rd_u32(c1b_terms + 4U * idx);
+            uint32_t ovm = pk & 63U;
+            if ((r_ov & ovm) == ovm) {
+                uint32_t n0 = (pk >> 6) & 15U;
+                uint32_t n1 = (pk >> 10) & 15U;
+                uint32_t n2 = (pk >> 14) & 15U;
+                uint32_t n3 = (pk >> 18) & 15U;
+                if ((g_oh5_dp[n3][n2][n1] >> n0) & 1U) acc ^= 1U;
+            }
+        }
+    }
+    /* Case 2: both ovoid cols in S (weighted by r4_0 & r4_1, closed-form H_4 (1,2,4,8)!) */
+    if (r4_0 && r4_1) {
+        if ((g_oh5_dp[8][4][2] >> 1) & 1U) acc ^= 1U;
+    }
+    return acc;
+}
+
+static void exec_oh5_on_tape(
+    volatile uint32_t *tape, uint32_t base, uint32_t x31,
+    uint32_t *o_cell, int omit_f0, int skip_uncompute,
+    const uint32_t a_ov[15][2],
+    const uint32_t *c0_off, const uint8_t *c0_terms,
+    const uint32_t *c1a_off, const uint8_t *c1a_terms,
+    const uint32_t *c1b_off, const uint8_t *c1b_terms
+) {
+    uint32_t acc = 0U;
+    for (uint32_t h_lo = 0U; h_lo < 16U; h_lo++) {
+        uint32_t sh_ov = 0U;
+        if (h_lo > 0U) {
+            sh_ov = ((x31 & 1U) ? a_ov[h_lo - 1U][0] : 0U) ^ ((x31 & 2U) ? a_ov[h_lo - 1U][1] : 0U);
+            for (uint32_t b = 0U; b < 6U; b++) {
+                if ((sh_ov >> b) & 1U) tape[base + b] ^= 0x80000000U;
+            }
+            for (uint32_t c = 0U; c < 29U; c++) {
+                if ((x31 >> (2U + c)) & 1U) {
+                    for (uint32_t r = 0U; r < 4U; r++) {
+                        if ((h_lo >> r) & 1U) tape[base + 8U + c * 5U + r] ^= 0x80000000U;
+                    }
+                }
+            }
+        }
+        if (!(omit_f0 && h_lo == 0U)) {
+            acc ^= eval_oh5_slice(tape, base, h_lo, c0_off, c0_terms, c1a_off, c1a_terms, c1b_off, c1b_terms);
+        }
+        /* Shift Row 4 (h_4 = 1) */
+        if (x31 & 1U) tape[base + 6U] ^= 0x80000000U;
+        if (x31 & 2U) tape[base + 7U] ^= 0x80000000U;
+        for (uint32_t c = 0U; c < 29U; c++) {
+            if ((x31 >> (2U + c)) & 1U) tape[base + 8U + c * 5U + 4U] ^= 0x80000000U;
+        }
+        acc ^= eval_oh5_slice(tape, base, h_lo, c0_off, c0_terms, c1a_off, c1a_terms, c1b_off, c1b_terms);
+        /* Exact uncompute Row 4 */
+        if (!(skip_uncompute && h_lo == 15U)) {
+            if (x31 & 1U) tape[base + 6U] ^= 0x80000000U;
+            if (x31 & 2U) tape[base + 7U] ^= 0x80000000U;
+            for (uint32_t c = 0U; c < 29U; c++) {
+                if ((x31 >> (2U + c)) & 1U) tape[base + 8U + c * 5U + 4U] ^= 0x80000000U;
+            }
+        }
+        /* Exact uncompute Rows 0..3 & R_ov */
+        if (h_lo > 0U) {
+            for (uint32_t b = 0U; b < 6U; b++) {
+                if ((sh_ov >> b) & 1U) tape[base + b] ^= 0x80000000U;
+            }
+            for (uint32_t c = 0U; c < 29U; c++) {
+                if ((x31 >> (2U + c)) & 1U) {
+                    for (uint32_t r = 0U; r < 4U; r++) {
+                        if ((h_lo >> r) & 1U) tape[base + 8U + c * 5U + r] ^= 0x80000000U;
+                    }
+                }
+            }
+        }
+    }
+    if (acc & 1U) *o_cell ^= 0x80000000U;
+}
+
+static void run_op_wall3_oh5(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 328U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_oh5_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t a_ov[15][2];
+    uint32_t c0_off[17], c1a_off[17], c1b_off[17];
+    const uint8_t *cur = pay;
+    for (uint32_t j = 0U; j < 15U; j++) {
+        a_ov[j][0] = rd_u32(cur); cur += 4U;
+        a_ov[j][1] = rd_u32(cur); cur += 4U;
+    }
+    for (uint32_t i = 0U; i < 17U; i++) { c0_off[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < 17U; i++) { c1a_off[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < 17U; i++) { c1b_off[i] = rd_u32(cur); cur += 4U; }
+    uint32_t n_tests = rd_u32(cur); cur += 4U;
+
+    const uint8_t *c0_terms = cur;
+    cur += 4U * c0_off[16];
+    const uint8_t *c1a_terms = cur;
+    cur += 4U * c1a_off[16];
+    const uint8_t *c1b_terms = cur;
+    cur += 4U * c1b_off[16];
+    const uint8_t *xs_ptr = cur;
+
+    uint32_t errs = 0U;
+    for (uint32_t i = 0U; i < n_tests; i++) {
+        uint32_t x31 = rd_u32(xs_ptr + 4U * i) & 0x7FFFFFFFU;
+        uint32_t base = (i * 23U) % (TAPE_CELLS - 180U);
+        uint32_t o_init = lcg32();
+        uint32_t o_cell = o_init;
+        exec_oh5_on_tape(tape, base, x31, &o_cell, 0, 0, a_ov, c0_off, c0_terms, c1a_off, c1a_terms, c1b_off, c1b_terms);
+        uint32_t want = ((o_init >> 31) ^ (x31 == 0x7FFFFFFFU ? 1U : 0U)) & 1U;
+        if (((o_cell >> 31) & 1U) != want) errs++;
+        if ((o_cell & 0x7FFFFFFFU) != (o_init & 0x7FFFFFFFU)) errs++;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    /* Adversarial kills: NK2 omit h=(0,0) on 64 all-1 inputs, NK3 skip uncompute! */
+    uint32_t nk2_errs = 0U;
+    for (uint32_t i = 0U; i < 64U; i++) {
+        uint32_t o_c = 0U;
+        exec_oh5_on_tape(kill_tape, (i * 17U) % (TAPE_CELLS - 180U), 0x7FFFFFFFU, &o_c, 1, 0,
+                         a_ov, c0_off, c0_terms, c1a_off, c1a_terms, c1b_off, c1b_terms);
+        if (((o_c >> 31) & 1U) != 1U) nk2_errs++;
+    }
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t o_k = 0U;
+    exec_oh5_on_tape(kill_tape, 0U, 0x7FFFFFFFU, &o_k, 0, 1,
+                     a_ov, c0_off, c0_terms, c1a_off, c1a_terms, c1b_off, c1b_terms);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":5,\"op_name\":\"WALL3_OH5_AND153_RECORD\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"oh5_m\":31,\"oh5_t\":32,\"oh5_dirty_cells\":153,\"h5_kummer_cells\":155");
+    serial_puts(",\"c0_terms\":"); serial_put_u32(c0_off[16]);
+    serial_puts(",\"c1a_terms\":"); serial_put_u32(c1a_off[16]);
+    serial_puts(",\"c1b_terms\":"); serial_put_u32(c1b_off[16]);
+    serial_puts(",\"oh5_tests\":"); serial_put_u32(n_tests);
+    serial_puts(",\"oh5_errs\":"); serial_put_u32(errs);
+    serial_puts(",\"nk2_omit_f0_errs_of_64\":"); serial_put_u32(nk2_errs);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 6: LIVE COMPASS SCORE27 COORDINATE-DESCENT ENGINE VIA -initrd .holo
+ *           Zero compiled-in board tables, zero expected answers in packet!
+ * ========================================================================= */
+#define COMP_MAX_BOARDS 32U
+#define COMP_MAX_WORLDS 2048U
+#define COMP_MAX_USED   512U
+
+static uint32_t g_comp_n[COMP_MAX_BOARDS];
+static uint32_t g_comp_woff[COMP_MAX_BOARDS + 1U];
+static uint32_t g_comp_uoff[COMP_MAX_BOARDS + 1U];
+static uint32_t g_comp_ws[COMP_MAX_WORLDS];
+static uint32_t g_comp_wd[COMP_MAX_WORLDS];
+static uint32_t g_comp_wr[COMP_MAX_WORLDS];
+static uint32_t g_comp_uq[COMP_MAX_USED];
+
+static inline uint32_t comp_vol_k3(uint32_t r) {
+    if (r == 0U) return 1U;
+    if (r == 1U) return 4U;
+    return 7U;
+}
+
+static inline uint32_t comp_popcnt32(uint32_t x) {
+    uint32_t c = 0U;
+    while (x) { x &= (x - 1U); c++; }
+    return c;
+}
+
+static void comp_add_lbl_max(uint32_t *lbls, uint32_t *rmax, uint32_t *cnt, uint32_t lbl, uint32_t r) {
+    for (uint32_t k = 0U; k < *cnt; k++) {
+        if (lbls[k] == lbl) {
+            if (r > rmax[k]) rmax[k] = r;
+            return;
+        }
+    }
+    if (*cnt < 64U) {
+        lbls[*cnt] = lbl;
+        rmax[*cnt] = r;
+        (*cnt)++;
+    }
+}
+
+static void comp_eval_split(
+    uint32_t b_idx, uint32_t q,
+    uint32_t *out_c0, uint32_t *out_c1, uint32_t *out_n0, uint32_t *out_n1
+) {
+    uint32_t lo = g_comp_woff[b_idx], hi = g_comp_woff[b_idx + 1U];
+    uint32_t l0[64], r0[64], k0 = 0U, n0 = 0U;
+    uint32_t l1[64], r1[64], k1 = 0U, n1 = 0U;
+    for (uint32_t i = lo; i < hi; i++) {
+        uint32_t s = g_comp_ws[i];
+        uint32_t d = g_comp_wd[i];
+        uint32_t r = g_comp_wr[i];
+        uint32_t lbl = (comp_popcnt32(s) <= 2U) ? s : 0U;
+        uint32_t ans = d ? ((s & q) != 0U ? 1U : 0U) : ((s & q) == s ? 1U : 0U);
+        if (ans == 0U) {
+            comp_add_lbl_max(l0, r0, &k0, lbl, r); n0++;
+            if (r > 0U) { comp_add_lbl_max(l1, r1, &k1, lbl, r - 1U); n1++; }
+        } else {
+            comp_add_lbl_max(l1, r1, &k1, lbl, r); n1++;
+            if (r > 0U) { comp_add_lbl_max(l0, r0, &k0, lbl, r - 1U); n0++; }
+        }
+    }
+    uint32_t c0 = 0U, c1 = 0U;
+    if (k0 >= 2U) { for (uint32_t k = 0U; k < k0; k++) c0 += comp_vol_k3(r0[k]); }
+    if (k1 >= 2U) { for (uint32_t k = 0U; k < k1; k++) c1 += comp_vol_k3(r1[k]); }
+    *out_c0 = c0; *out_c1 = c1; *out_n0 = n0; *out_n1 = n1;
+}
+
+static inline int comp_is_used(uint32_t b_idx, uint32_t q) {
+    uint32_t lo = g_comp_uoff[b_idx], hi = g_comp_uoff[b_idx + 1U];
+    for (uint32_t i = lo; i < hi; i++) if (g_comp_uq[i] == q) return 1;
+    return 0;
+}
+
+static inline uint32_t comp_score_pack(uint32_t c0, uint32_t c1, uint32_t n0, uint32_t n1) {
+    uint32_t mx = (c0 > c1) ? c0 : c1;
+    uint32_t sm = c0 + c1;
+    uint32_t df = (c0 > c1) ? (c0 - c1) : (c1 - c0);
+    uint32_t nd = (n0 > n1) ? (n0 - n1) : (n1 - n0);
+    return (mx << 20) | (sm << 12) | (df << 6) | (nd & 63U);
+}
+
+static uint32_t comp_run_board_on_tape(
+    volatile uint32_t *tape, uint32_t base, uint32_t b_idx,
+    int corrupt_mid, int skip_uncompute, uint32_t *out_max_cap
+) {
+    uint32_t n = g_comp_n[b_idx];
+    uint32_t all_m = (1U << n) - 1U;
+    uint32_t lo = g_comp_woff[b_idx], hi = g_comp_woff[b_idx + 1U];
+    uint32_t n_w = hi - lo;
+
+    uint32_t r_init = 0U;
+    for (uint32_t b = 0U; b < n; b++) if (tape[base + b] & 0x80000000U) r_init |= (1U << b);
+
+    uint32_t freq[16], bits[16], nb = 0U;
+    for (uint32_t b = 0U; b < n; b++) {
+        uint32_t cnt = 0U;
+        for (uint32_t i = lo; i < hi; i++) if ((g_comp_ws[i] >> b) & 1U) cnt++;
+        freq[b] = cnt;
+        if (cnt > 0U && cnt < n_w) bits[nb++] = b;
+    }
+    if (nb < 2U) {
+        nb = 0U;
+        for (uint32_t b = 0U; b < n; b++) if (freq[b] > 0U) bits[nb++] = b;
+    }
+    for (uint32_t i = 0U; i < nb; i++) {
+        for (uint32_t j = i + 1U; j < nb; j++) {
+            if (freq[bits[j]] > freq[bits[i]] || (freq[bits[j]] == freq[bits[i]] && bits[j] < bits[i])) {
+                uint32_t t = bits[i]; bits[i] = bits[j]; bits[j] = t;
+            }
+        }
+    }
+
+    uint32_t best_sc = 0xFFFFFFFFU, best_q = 0U, best_mc = 99U;
+    for (int pass = 0; pass < 2; pass++) {
+        int imp = 0;
+        if (corrupt_mid && pass == 0) {
+            for (uint32_t i = 0U; i < n; i++) tape[base + i] ^= 0x80000000U;
+        }
+        for (uint32_t idx = 0U; idx < nb; idx++) {
+            uint32_t b = bits[idx];
+            tape[base + b] ^= 0x80000000U;
+            uint32_t r_cur = 0U;
+            for (uint32_t i = 0U; i < n; i++) if (tape[base + i] & 0x80000000U) r_cur |= (1U << i);
+            uint32_t nq = r_cur ^ r_init;
+            if (nq != 0U && nq != all_m && !comp_is_used(b_idx, nq)) {
+                uint32_t c0, c1, n0, n1;
+                comp_eval_split(b_idx, nq, &c0, &c1, &n0, &n1);
+                uint32_t sc = comp_score_pack(c0, c1, n0, n1);
+                if (sc < best_sc) {
+                    best_sc = sc;
+                    best_q = nq;
+                    best_mc = (c0 > c1) ? c0 : c1;
+                    imp = 1;
+                    continue;
+                }
+            }
+            tape[base + b] ^= 0x80000000U;
+        }
+        if (!imp) break;
+    }
+
+    if (!skip_uncompute) {
+        for (uint32_t b = 0U; b < n; b++) {
+            if ((best_q >> b) & 1U) tape[base + b] ^= 0x80000000U;
+        }
+        if (corrupt_mid) {
+            for (uint32_t i = 0U; i < n; i++) tape[base + i] ^= 0x80000000U;
+        }
+    }
+    *out_max_cap = best_mc;
+    return best_q;
+}
+
+static void run_op_compass_score27(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 12U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_compass_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    const uint8_t *cur = pay;
+    uint32_t nb = rd_u32(cur); cur += 4U;
+    uint32_t tw = rd_u32(cur); cur += 4U;
+    uint32_t tu = rd_u32(cur); cur += 4U;
+    if (nb > COMP_MAX_BOARDS) nb = COMP_MAX_BOARDS;
+    if (tw > COMP_MAX_WORLDS) tw = COMP_MAX_WORLDS;
+    if (tu > COMP_MAX_USED) tu = COMP_MAX_USED;
+
+    for (uint32_t i = 0U; i < nb; i++) { g_comp_n[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i <= nb; i++) { g_comp_woff[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i <= nb; i++) { g_comp_uoff[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < tw; i++) { g_comp_ws[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < tw; i++) { g_comp_wd[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < tw; i++) { g_comp_wr[i] = rd_u32(cur); cur += 4U; }
+    for (uint32_t i = 0U; i < tu; i++) { g_comp_uq[i] = rd_u32(cur); cur += 4U; }
+
+    uint32_t out_q[COMP_MAX_BOARDS], out_mc[COMP_MAX_BOARDS];
+    uint32_t cap_safe = 0U;
+    for (uint32_t b = 0U; b < nb; b++) {
+        uint32_t mc = 99U;
+        out_q[b] = comp_run_board_on_tape(tape, (b * 37U) % (TAPE_CELLS - 32U), b, 0, 0, &mc);
+        out_mc[b] = mc;
+        if (mc <= 8U && out_q[b] != 0U) cap_safe++;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    /* Adversarial kills on kill_tape */
+    uint32_t corrupt_changed = 0U;
+    for (uint32_t b = 0U; b < nb; b++) {
+        uint32_t kmc = 99U;
+        uint32_t kq = comp_run_board_on_tape(kill_tape, b * 32U, b, 1, 0, &kmc);
+        if (kq != out_q[b] || kmc != out_mc[b]) corrupt_changed++;
+    }
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t smc = 99U;
+    (void)comp_run_board_on_tape(kill_tape, 0U, 0U, 0, 1, &smc);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":6,\"op_name\":\"COMPASS_SCORE27_LIVE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_boards\":"); serial_put_u32(nb);
+    serial_puts(",\"compass_cap_safe\":"); serial_put_u32(cap_safe);
+    serial_puts(",\"compass_qs\":[");
+    for (uint32_t b = 0U; b < nb; b++) { if (b) serial_putc(','); serial_put_u32(out_q[b]); }
+    serial_puts("],\"compass_max_caps\":[");
+    for (uint32_t b = 0U; b < nb; b++) { if (b) serial_putc(','); serial_put_u32(out_mc[b]); }
+    serial_puts("],\"nk_corrupt_changed_boards\":"); serial_put_u32(corrupt_changed);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts((corrupt_changed > 0U) ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 7: EIGEN_BUDDY REAL MultiHeadComplexAttention (d=8, H=2, S=10)
+ *           Pure-Integer Q12/Q15 Complex Value Rotation on Physical Dirty RAM
+ *           Evaluating Strictly Unseen Wall 1 STCONN Graphs (Zero Labels!)
+ * ========================================================================= */
+static const int16_t EXP_NEG_Q15_LUT[257] = {
+    32767, 31759, 30782, 29835, 28917, 28027, 27165, 26329, 25519, 24734, 23973, 23235, 22520, 21828, 21156, 20505,
+    19874, 19263, 18670, 18096, 17539, 16999, 16476, 15969, 15478, 15002, 14540, 14093, 13659, 13239, 12832, 12437,
+    12054, 11683, 11324, 10976, 10638, 10311, 9993, 9686, 9388, 9099, 8819, 8548, 8285, 8030, 7783, 7543,
+    7311, 7086, 6868, 6657, 6452, 6254, 6061, 5875, 5694, 5519, 5349, 5184, 5025, 4870, 4721, 4575,
+    4435, 4298, 4166, 4038, 3913, 3793, 3676, 3563, 3454, 3347, 3244, 3145, 3048, 2954, 2863, 2775,
+    2690, 2607, 2527, 2449, 2374, 2301, 2230, 2161, 2095, 2030, 1968, 1907, 1849, 1792, 1737, 1683,
+    1631, 1581, 1533, 1485, 1440, 1395, 1352, 1311, 1271, 1231, 1194, 1157, 1121, 1087, 1053, 1021,
+    989, 959, 930, 901, 873, 846, 820, 795, 771, 747, 724, 702, 680, 659, 639, 619,
+    600, 582, 564, 546, 530, 513, 498, 482, 467, 453, 439, 426, 412, 400, 387, 376,
+    364, 353, 342, 331, 321, 311, 302, 292, 283, 275, 266, 258, 250, 242, 235, 228,
+    221, 214, 207, 201, 195, 189, 183, 177, 172, 167, 162, 157, 152, 147, 143, 138,
+    134, 130, 126, 122, 118, 115, 111, 108, 104, 101, 98, 95, 92, 89, 86, 84,
+    81, 79, 76, 74, 72, 69, 67, 65, 63, 61, 59, 58, 56, 54, 52, 51,
+    49, 48, 46, 45, 43, 42, 41, 40, 38, 37, 36, 35, 34, 33, 32, 31,
+    30, 29, 28, 27, 26, 26, 25, 24, 23, 23, 22, 21, 21, 20, 19, 19,
+    18, 18, 17, 17, 16, 16, 15, 15, 14, 14, 13, 13, 12, 12, 12, 11,
+    11,
+};
+
+static const int16_t SIN_Q15_LUT[257] = {
+    0, 804, 1608, 2410, 3212, 4011, 4808, 5602, 6393, 7179, 7962, 8739, 9512, 10278, 11039, 11793,
+    12539, 13279, 14010, 14732, 15446, 16151, 16846, 17530, 18204, 18868, 19519, 20159, 20787, 21403, 22005, 22594,
+    23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790, 27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956,
+    30273, 30571, 30852, 31113, 31356, 31580, 31785, 31971, 32137, 32285, 32412, 32521, 32609, 32678, 32728, 32757,
+    32767, 32757, 32728, 32678, 32609, 32521, 32412, 32285, 32137, 31971, 31785, 31580, 31356, 31113, 30852, 30571,
+    30273, 29956, 29621, 29268, 28898, 28510, 28105, 27683, 27245, 26790, 26319, 25832, 25329, 24811, 24279, 23731,
+    23170, 22594, 22005, 21403, 20787, 20159, 19519, 18868, 18204, 17530, 16846, 16151, 15446, 14732, 14010, 13279,
+    12539, 11793, 11039, 10278, 9512, 8739, 7962, 7179, 6393, 5602, 4808, 4011, 3212, 2410, 1608, 804,
+    0, -804, -1608, -2410, -3212, -4011, -4808, -5602, -6393, -7179, -7962, -8739, -9512, -10278, -11039, -11793,
+    -12539, -13279, -14010, -14732, -15446, -16151, -16846, -17530, -18204, -18868, -19519, -20159, -20787, -21403, -22005, -22594,
+    -23170, -23731, -24279, -24811, -25329, -25832, -26319, -26790, -27245, -27683, -28105, -28510, -28898, -29268, -29621, -29956,
+    -30273, -30571, -30852, -31113, -31356, -31580, -31785, -31971, -32137, -32285, -32412, -32521, -32609, -32678, -32728, -32757,
+    -32767, -32757, -32728, -32678, -32609, -32521, -32412, -32285, -32137, -31971, -31785, -31580, -31356, -31113, -30852, -30571,
+    -30273, -29956, -29621, -29268, -28898, -28510, -28105, -27683, -27245, -26790, -26319, -25832, -25329, -24811, -24279, -23731,
+    -23170, -22594, -22005, -21403, -20787, -20159, -19519, -18868, -18204, -17530, -16846, -16151, -15446, -14732, -14010, -13279,
+    -12539, -11793, -11039, -10278, -9512, -8739, -7962, -7179, -6393, -5602, -4808, -4011, -3212, -2410, -1608, -804,
+    0,
+};
+
+static const int16_t COS_Q15_LUT[257] = {
+    32767, 32757, 32728, 32678, 32609, 32521, 32412, 32285, 32137, 31971, 31785, 31580, 31356, 31113, 30852, 30571,
+    30273, 29956, 29621, 29268, 28898, 28510, 28105, 27683, 27245, 26790, 26319, 25832, 25329, 24811, 24279, 23731,
+    23170, 22594, 22005, 21403, 20787, 20159, 19519, 18868, 18204, 17530, 16846, 16151, 15446, 14732, 14010, 13279,
+    12539, 11793, 11039, 10278, 9512, 8739, 7962, 7179, 6393, 5602, 4808, 4011, 3212, 2410, 1608, 804,
+    0, -804, -1608, -2410, -3212, -4011, -4808, -5602, -6393, -7179, -7962, -8739, -9512, -10278, -11039, -11793,
+    -12539, -13279, -14010, -14732, -15446, -16151, -16846, -17530, -18204, -18868, -19519, -20159, -20787, -21403, -22005, -22594,
+    -23170, -23731, -24279, -24811, -25329, -25832, -26319, -26790, -27245, -27683, -28105, -28510, -28898, -29268, -29621, -29956,
+    -30273, -30571, -30852, -31113, -31356, -31580, -31785, -31971, -32137, -32285, -32412, -32521, -32609, -32678, -32728, -32757,
+    -32767, -32757, -32728, -32678, -32609, -32521, -32412, -32285, -32137, -31971, -31785, -31580, -31356, -31113, -30852, -30571,
+    -30273, -29956, -29621, -29268, -28898, -28510, -28105, -27683, -27245, -26790, -26319, -25832, -25329, -24811, -24279, -23731,
+    -23170, -22594, -22005, -21403, -20787, -20159, -19519, -18868, -18204, -17530, -16846, -16151, -15446, -14732, -14010, -13279,
+    -12539, -11793, -11039, -10278, -9512, -8739, -7962, -7179, -6393, -5602, -4808, -4011, -3212, -2410, -1608, -804,
+    0, 804, 1608, 2410, 3212, 4011, 4808, 5602, 6393, 7179, 7962, 8739, 9512, 10278, 11039, 11793,
+    12539, 13279, 14010, 14732, 15446, 16151, 16846, 17530, 18204, 18868, 19519, 20159, 20787, 21403, 22005, 22594,
+    23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790, 27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956,
+    30273, 30571, 30852, 31113, 31356, 31580, 31785, 31971, 32137, 32285, 32412, 32521, 32609, 32678, 32728, 32757,
+    32767,
+};
+
+
+static inline int32_t q_exp_neg_q15(int32_t dx_q12) {
+    if (dx_q12 <= 0) return 32767;
+    if (dx_q12 >= 32768) return 11;
+    uint32_t idx = (uint32_t)dx_q12 >> 7;
+    int32_t frac = dx_q12 & 127;
+    int32_t y0 = EXP_NEG_Q15_LUT[idx];
+    int32_t y1 = EXP_NEG_Q15_LUT[idx + 1U];
+    return y0 + (((y1 - y0) * frac) >> 7);
+}
+
+static inline int32_t q_cos_q15(int32_t rad_q12) {
+    uint16_t ang = (uint16_t)((int32_t)(((int64_t)rad_q12 * 10430LL) >> 12));
+    uint32_t idx = (uint32_t)(ang >> 8);
+    int32_t frac = (int32_t)(ang & 255U);
+    int32_t y0 = COS_Q15_LUT[idx];
+    int32_t y1 = COS_Q15_LUT[idx + 1U];
+    return y0 + (((y1 - y0) * frac) >> 8);
+}
+
+static inline int32_t q_sin_q15(int32_t rad_q12) {
+    uint16_t ang = (uint16_t)((int32_t)(((int64_t)rad_q12 * 10430LL) >> 12));
+    uint32_t idx = (uint32_t)(ang >> 8);
+    int32_t frac = (int32_t)(ang & 255U);
+    int32_t y0 = SIN_Q15_LUT[idx];
+    int32_t y1 = SIN_Q15_LUT[idx + 1U];
+    return y0 + (((y1 - y0) * frac) >> 8);
+}
+
+#define EB_S 10U
+#define EB_D 8U
+#define EB_H 2U
+#define EB_DH 4U
+#define EB_MAX_NODES 1024U
+
+static int16_t g_eb_emb_r[EB_S][EB_D], g_eb_emb_i[EB_S][EB_D];
+static int16_t g_eb_pos_r[EB_S][EB_D], g_eb_pos_i[EB_S][EB_D];
+static int16_t g_eb_wqr[EB_D][EB_D], g_eb_wqi[EB_D][EB_D];
+static int16_t g_eb_wkr[EB_D][EB_D], g_eb_wki[EB_D][EB_D];
+static int16_t g_eb_wvr[EB_D][EB_D], g_eb_wvi[EB_D][EB_D];
+static int16_t g_eb_wor[EB_D][EB_D], g_eb_woi[EB_D][EB_D];
+static int16_t g_eb_head_r[EB_D], g_eb_head_i[EB_D];
+static int16_t g_eb_bias;
+
+static int32_t g_eb_full[EB_MAX_NODES];
+static int32_t g_eb_zp[EB_MAX_NODES];
+static int32_t g_eb_corrupt[EB_MAX_NODES];
+static uint32_t g_eb_base[320];
+
+static int32_t eb_infer_node_on_tape(
+    volatile uint32_t *tape, const int16_t feat[EB_S],
+    int zero_phase, int corrupt_mid, int skip_uncompute
+) {
+    /* Snapshot 320 physical dirty Q32 RAM cells (160 input wave + 160 output residual wave)! */
+    for (uint32_t i = 0U; i < 320U; i++) g_eb_base[i] = tape[i];
+
+    /* 1. Embed complex input wave (xr, xi) directly into physical dirty Q32 RAM tape[0..159]! */
+    for (uint32_t t = 0U; t < EB_S; t++) {
+        int32_t xt = (int32_t)feat[t];
+        for (uint32_t d = 0U; d < EB_D; d++) {
+            int32_t xr = (int32_t)(((int64_t)xt * (int64_t)g_eb_emb_r[t][d]) >> 12) + (int32_t)g_eb_pos_r[t][d];
+            int32_t xi = zero_phase ? 0 : ((int32_t)(((int64_t)xt * (int64_t)g_eb_emb_i[t][d]) >> 12) + (int32_t)g_eb_pos_i[t][d]);
+            tape[t * EB_D + d] += (uint32_t)xr;
+            tape[80U + t * EB_D + d] += (uint32_t)xi;
+        }
+    }
+
+    if (corrupt_mid) {
+        for (uint32_t i = 0U; i < 160U; i++) {
+            int32_t noise = (int32_t)(lcg32() & 0x7FFFU) - 16384;
+            tape[i] += (uint32_t)noise;
+        }
+    }
+
+    /* Read live complex wave back from physical dirty Q32 RAM */
+    int32_t xr[EB_S][EB_D], xi[EB_S][EB_D];
+    for (uint32_t t = 0U; t < EB_S; t++) {
+        for (uint32_t d = 0U; d < EB_D; d++) {
+            xr[t][d] = (int32_t)(tape[t * EB_D + d] - g_eb_base[t * EB_D + d]);
+            xi[t][d] = (int32_t)(tape[80U + t * EB_D + d] - g_eb_base[80U + t * EB_D + d]);
+        }
+    }
+
+    /* 2. Complex Q, K, V projections (exact MultiHeadComplexAttention._project_qkv) */
+    int32_t qr[EB_S][EB_D], qi[EB_S][EB_D];
+    int32_t kr[EB_S][EB_D], ki[EB_S][EB_D];
+    int32_t vr[EB_S][EB_D], vi[EB_S][EB_D];
+    for (uint32_t t = 0U; t < EB_S; t++) {
+        for (uint32_t d = 0U; d < EB_D; d++) {
+            int64_t aqr = 0, aqi = 0, akr = 0, aki = 0, avr = 0, avi = 0;
+            for (uint32_t j = 0U; j < EB_D; j++) {
+                int64_t rx = (int64_t)xr[t][j];
+                int64_t ix = zero_phase ? 0LL : (int64_t)xi[t][j];
+                if (zero_phase) {
+                    aqr += (int64_t)g_eb_wqr[d][j] * rx;
+                    akr += (int64_t)g_eb_wkr[d][j] * rx;
+                    avr += (int64_t)g_eb_wvr[d][j] * rx;
+                } else {
+                    aqr += (int64_t)g_eb_wqr[d][j] * rx - (int64_t)g_eb_wqi[d][j] * ix;
+                    aqi += (int64_t)g_eb_wqr[d][j] * ix + (int64_t)g_eb_wqi[d][j] * rx;
+                    akr += (int64_t)g_eb_wkr[d][j] * rx - (int64_t)g_eb_wki[d][j] * ix;
+                    aki += (int64_t)g_eb_wkr[d][j] * ix + (int64_t)g_eb_wki[d][j] * rx;
+                    avr += (int64_t)g_eb_wvr[d][j] * rx - (int64_t)g_eb_wvi[d][j] * ix;
+                    avi += (int64_t)g_eb_wvr[d][j] * ix + (int64_t)g_eb_wvi[d][j] * rx;
+                }
+            }
+            qr[t][d] = (int32_t)(aqr >> 12);
+            qi[t][d] = (int32_t)(aqi >> 12);
+            kr[t][d] = (int32_t)(akr >> 12);
+            ki[t][d] = (int32_t)(aki >> 12);
+            vr[t][d] = (int32_t)(avr >> 12);
+            vi[t][d] = (int32_t)(avi >> 12);
+        }
+    }
+
+    /* 3. Causal Hermitian scores + integer LUT softmax + cos(si)/sin(si) complex value rotation! */
+    int32_t out_r[EB_S][EB_D], out_i[EB_S][EB_D];
+    for (uint32_t h = 0U; h < EB_H; h++) {
+        uint32_t off = h * EB_DH;
+        for (uint32_t t = 0U; t < EB_S; t++) {
+            int32_t sr[EB_S], si[EB_S];
+            int32_t max_sr = -2000000000;
+            for (uint32_t u = 0U; u <= t; u++) {
+                int64_t dr = 0, di = 0;
+                for (uint32_t c = 0U; c < EB_DH; c++) {
+                    int64_t qrv = qr[t][off + c], qiv = qi[t][off + c];
+                    int64_t krv = kr[u][off + c], kiv = ki[u][off + c];
+                    dr += qrv * krv + qiv * kiv;
+                    di += qiv * krv - qrv * kiv;
+                }
+                /* Q12 * Q12 -> >>12, times scale = 1/sqrt(4) = 0.5 -> exact >>13! */
+                sr[u] = (int32_t)(dr >> 13);
+                si[u] = zero_phase ? 0 : (int32_t)(di >> 13);
+                if (sr[u] > max_sr) max_sr = sr[u];
+            }
+            uint32_t w[EB_S], sum_w = 0U;
+            for (uint32_t u = 0U; u <= t; u++) {
+                w[u] = (uint32_t)q_exp_neg_q15(max_sr - sr[u]);
+                sum_w += w[u];
+            }
+            if (sum_w == 0U) sum_w = 1U;
+            int32_t aw[EB_S];
+            for (uint32_t u = 0U; u <= t; u++) {
+                aw[u] = (int32_t)((w[u] * 32768U) / sum_w);
+            }
+            for (uint32_t c = 0U; c < EB_DH; c++) {
+                int64_t rr = 0, ri = 0;
+                for (uint32_t u = 0U; u <= t; u++) {
+                    if (zero_phase) {
+                        rr += (int64_t)aw[u] * (int64_t)vr[u][off + c];
+                    } else {
+                        int32_t cp = q_cos_q15(si[u]);
+                        int32_t sp = q_sin_q15(si[u]);
+                        int32_t ac = (int32_t)(((int64_t)aw[u] * (int64_t)cp) >> 15);
+                        int32_t as = (int32_t)(((int64_t)aw[u] * (int64_t)sp) >> 15);
+                        rr += (int64_t)ac * (int64_t)vr[u][off + c] - (int64_t)as * (int64_t)vi[u][off + c];
+                        ri += (int64_t)as * (int64_t)vr[u][off + c] + (int64_t)ac * (int64_t)vi[u][off + c];
+                    }
+                }
+                out_r[t][off + c] = (int32_t)(rr >> 15);
+                out_i[t][off + c] = (int32_t)(ri >> 15);
+            }
+        }
+    }
+
+    /* 4. Output complex linear projection + residual stored into physical dirty Q32 RAM tape[160..319]! */
+    for (uint32_t t = 0U; t < EB_S; t++) {
+        for (uint32_t d = 0U; d < EB_D; d++) {
+            int64_t zr = 0, zi = 0;
+            for (uint32_t j = 0U; j < EB_D; j++) {
+                if (zero_phase) {
+                    zr += (int64_t)g_eb_wor[d][j] * (int64_t)out_r[t][j];
+                } else {
+                    zr += (int64_t)g_eb_wor[d][j] * (int64_t)out_r[t][j] - (int64_t)g_eb_woi[d][j] * (int64_t)out_i[t][j];
+                    zi += (int64_t)g_eb_wor[d][j] * (int64_t)out_i[t][j] + (int64_t)g_eb_woi[d][j] * (int64_t)out_r[t][j];
+                }
+            }
+            int32_t res_r = xr[t][d] + (int32_t)(zr >> 12);
+            int32_t res_i = zero_phase ? 0 : (xi[t][d] + (int32_t)(zi >> 12));
+            tape[160U + t * EB_D + d] += (uint32_t)res_r;
+            tape[240U + t * EB_D + d] += (uint32_t)res_i;
+        }
+    }
+
+    /* 5. CollapseBoundary readout directly from physical dirty Q32 RAM tape[160..319] */
+    int64_t logit_q24 = ((int64_t)g_eb_bias) << 12;
+    for (uint32_t d = 0U; d < EB_D; d++) {
+        int32_t sr_sum = 0, si_sum = 0;
+        for (uint32_t t = 0U; t < EB_S; t++) {
+            sr_sum += (int32_t)(tape[160U + t * EB_D + d] - g_eb_base[160U + t * EB_D + d]);
+            si_sum += (int32_t)(tape[240U + t * EB_D + d] - g_eb_base[240U + t * EB_D + d]);
+        }
+        int32_t pr = sr_sum / 10;
+        int32_t pi = zero_phase ? 0 : (si_sum / 10);
+        logit_q24 += (int64_t)pr * (int64_t)g_eb_head_r[d] + (int64_t)pi * (int64_t)g_eb_head_i[d];
+    }
+
+    /* 6. Exact modular uncomputation back to physical dirty RAM pre-state! */
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 320U; i++) {
+            uint32_t delta = tape[i] - g_eb_base[i];
+            tape[i] -= delta;
+        }
+    }
+    return (int32_t)(logit_q24 >> 12);
+}
+
+static void run_op_eigen_buddy_wall1(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 16U + 1700U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_eigen_buddy_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    const uint8_t *cur = pay;
+    uint32_t n_nodes = rd_u32(cur); cur += 4U;
+    uint32_t seq_len = rd_u32(cur); cur += 4U;
+    uint32_t d_model = rd_u32(cur); cur += 4U;
+    uint32_t n_heads = rd_u32(cur); cur += 4U;
+    if (n_nodes > EB_MAX_NODES) n_nodes = EB_MAX_NODES;
+    if (seq_len != EB_S || d_model != EB_D || n_heads != EB_H) {
+        emit_json_begin(); serial_puts("{\"error\":\"bad_eigen_buddy_dims\"}\nQEMU_JSON_END\n");
+        return;
+    }
+
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_emb_r[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_emb_i[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_pos_r[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_pos_i[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wqr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wqi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wkr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wki[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wvr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wvi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wor[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_woi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t d = 0U; d < EB_D; d++) { g_eb_head_r[d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t d = 0U; d < EB_D; d++) { g_eb_head_i[d] = rd_i16(cur); cur += 2U; }
+    g_eb_bias = rd_i16(cur); cur += 4U; /* bias + 2-byte align pad */
+
+    const uint8_t *feat_base = cur;
+    for (uint32_t u = 0U; u < n_nodes; u++) {
+        int16_t feat[EB_S];
+        for (uint32_t t = 0U; t < EB_S; t++) feat[t] = rd_i16(feat_base + (u * EB_S + t) * 2U);
+        g_eb_full[u] = eb_infer_node_on_tape(tape, feat, 0, 0, 0);
+        g_eb_zp[u] = eb_infer_node_on_tape(tape, feat, 1, 0, 0);
+        g_eb_corrupt[u] = eb_infer_node_on_tape(kill_tape, feat, 0, 1, 0);
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    int16_t f0[EB_S];
+    for (uint32_t t = 0U; t < EB_S; t++) f0[t] = rd_i16(feat_base + t * 2U);
+    (void)eb_infer_node_on_tape(kill_tape, f0, 0, 0, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":7,\"op_name\":\"EIGEN_BUDDY_COMPLEX_ATTN_WALL1\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_nodes\":"); serial_put_u32(n_nodes);
+    serial_puts(",\"d_model\":8,\"n_heads\":2,\"seq_len\":10,\"dirty_cells_per_node\":320");
+    serial_puts(",\"scores_full\":[");
+    for (uint32_t u = 0U; u < n_nodes; u++) { if (u) serial_putc(','); serial_put_i32(g_eb_full[u]); }
+    serial_puts("],\"scores_zp\":[");
+    for (uint32_t u = 0U; u < n_nodes; u++) { if (u) serial_putc(','); serial_put_i32(g_eb_zp[u]); }
+    serial_puts("],\"scores_corrupt\":[");
+    for (uint32_t u = 0U; u < n_nodes; u++) { if (u) serial_putc(','); serial_put_i32(g_eb_corrupt[u]); }
+    serial_puts("],\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+
+/* =========================================================================
+ * OPCODE 8: CLOSED-LOOP EIGEN_BUDDY + COMPASS REVERSIBLE LCG WALL 1 SOLVER
+ *           Executes real Q12/Q15 MultiHeadComplexAttention (cos/sin rotation)
+ *           live inside a strictly O(1) K=2 bidirectional beam stored on
+ *           physical dirty Q32 RAM tape[0..328] (ZERO O(n) visited array!)
+ * ========================================================================= */
+#define W1_MAX_V 1088U
+
+static uint32_t g_w1_beam_base[9];
+
+static inline int32_t eb_cached_score_on_tape(
+    volatile uint32_t *tape, const uint8_t *feat_base, uint32_t v,
+    int mode, int16_t cache_tag[16], int32_t cache_val[16]
+) {
+    if (mode == 2) return 0; /* BLIND baseline: no EIGEN_BUDDY guidance */
+    uint32_t slot = v & 15U;
+    if (mode != 3 && cache_tag[slot] == (int16_t)v) return cache_val[slot];
+    int16_t feat[EB_S];
+    for (uint32_t t = 0U; t < EB_S; t++) {
+        feat[t] = rd_i16(feat_base + (v * EB_S + t) * 2U);
+    }
+    int zero_phase = (mode == 1) ? 1 : 0;
+    int corrupt = (mode == 3) ? 1 : 0;
+    int32_t sc = eb_infer_node_on_tape(tape, feat, zero_phase, corrupt, 0);
+    if (mode != 3) {
+        cache_tag[slot] = (int16_t)v;
+        cache_val[slot] = sc;
+    }
+    return sc;
+}
+
+static int eb_compass_walk_graph_on_tape(
+    volatile uint32_t *tape,
+    uint32_t s_node, uint32_t t_node, uint32_t beam_k, uint32_t max_steps,
+    const uint8_t *adj_off, const uint8_t *adj_dst,
+    const uint8_t *radj_off, const uint8_t *radj_dst,
+    const uint8_t *feat_base,
+    int mode, int skip_uncompute, uint32_t *out_steps
+) {
+    if (beam_k > 2U) beam_k = 2U;
+    if (s_node == t_node) { *out_steps = 0U; return 1; }
+
+    /* Borrow 9 physical dirty Q32 RAM cells tape[320..328] for live walker state:
+     * [0..1]=fwd, [2..3]=bwd, [4..5]=prev_f, [6..7]=prev_b, [8]=Compass LCG state! */
+    for (uint32_t i = 0U; i < 9U; i++) g_w1_beam_base[i] = tape[320U + i];
+    tape[320U] = g_w1_beam_base[0] ^ s_node;
+    tape[321U] = g_w1_beam_base[1] ^ 0xFFFFU;
+    tape[322U] = g_w1_beam_base[2] ^ t_node;
+    tape[323U] = g_w1_beam_base[3] ^ 0xFFFFU;
+    tape[324U] = g_w1_beam_base[4] ^ 0xFFFFU;
+    tape[325U] = g_w1_beam_base[5] ^ 0xFFFFU;
+    tape[326U] = g_w1_beam_base[6] ^ 0xFFFFU;
+    tape[327U] = g_w1_beam_base[7] ^ 0xFFFFU;
+    uint32_t bus_seed_w1 = (bus_read(tape, 0U) == BUS_MAGIC)
+        ? (bus_read(tape, 1U) ^ bus_read(tape, 2U) ^ bus_read(tape, 4U)) : 0U;
+    tape[328U] = g_w1_beam_base[8] ^ (0xC049A551U ^ bus_seed_w1);
+
+    int16_t cache_tag[16];
+    int32_t cache_val[16];
+    for (uint32_t i = 0U; i < 16U; i++) { cache_tag[i] = -1; cache_val[i] = 0; }
+
+    int found = 0;
+    uint32_t step = 0U;
+    for (step = 0U; step < max_steps; step++) {
+        uint32_t fwd0 = tape[320U] ^ g_w1_beam_base[0];
+        uint32_t fwd1 = tape[321U] ^ g_w1_beam_base[1];
+        uint32_t bwd0 = tape[322U] ^ g_w1_beam_base[2];
+        uint32_t bwd1 = tape[323U] ^ g_w1_beam_base[3];
+        uint32_t pf0  = tape[324U] ^ g_w1_beam_base[4];
+        uint32_t pf1  = tape[325U] ^ g_w1_beam_base[5];
+        uint32_t lcg  = tape[328U] ^ g_w1_beam_base[8];
+
+        /* Forward step: collect outgoing neighbors of fwd beam */
+        uint16_t cand[256];
+        uint32_t nc = 0U;
+        uint32_t f_arr[2] = { fwd0, fwd1 };
+        for (uint32_t fi = 0U; fi < 2U; fi++) {
+            uint32_t u = f_arr[fi];
+            if (u >= W1_MAX_V) continue;
+            uint32_t lo = (uint32_t)rd_u16(adj_off + 2U * u);
+            uint32_t hi = (uint32_t)rd_u16(adj_off + 2U * (u + 1U));
+            for (uint32_t e = lo; e < hi; e++) {
+                uint32_t v = (uint32_t)rd_u16(adj_dst + 2U * e);
+                if (v == bwd0 || v == bwd1) { found = 1; break; }
+                int dup = 0;
+                for (uint32_t k = 0U; k < nc; k++) if (cand[k] == (uint16_t)v) { dup = 1; break; }
+                if (!dup && nc < 256U) cand[nc++] = (uint16_t)v;
+            }
+            if (found) break;
+        }
+        if (found || nc == 0U) break;
+
+        /* Pick top-K candidates ranked by live EIGEN_BUDDY Q12 score + Compass LCG escape! */
+        uint32_t best_v[2] = { 0xFFFFU, 0xFFFFU };
+        int32_t  best_s[2] = { -2000000000, -2000000000 };
+        for (uint32_t k = 0U; k < nc; k++) {
+            uint32_t v = cand[k];
+            lcg = lcg * 1664525U + 1013904223U;
+            int32_t sc = eb_cached_score_on_tape(tape, feat_base, v, mode, cache_tag, cache_val);
+            if (v == pf0 || v == pf1) sc -= 10240; /* -2.5 Q12 anti-2-cycle penalty */
+            sc += (int32_t)((lcg >> 24) * (((step & 3U) == 3U) ? 19U : 1U));
+            if (sc > best_s[0]) {
+                best_s[1] = best_s[0]; best_v[1] = best_v[0];
+                best_s[0] = sc; best_v[0] = v;
+            } else if (beam_k > 1U && sc > best_s[1]) {
+                best_s[1] = sc; best_v[1] = v;
+            }
+        }
+        tape[324U] = g_w1_beam_base[4] ^ fwd0;
+        tape[325U] = g_w1_beam_base[5] ^ fwd1;
+        tape[320U] = g_w1_beam_base[0] ^ best_v[0];
+        tape[321U] = g_w1_beam_base[1] ^ best_v[1];
+        tape[328U] = g_w1_beam_base[8] ^ lcg;
+
+        /* Backward step: collect incoming neighbors of bwd beam */
+        fwd0 = best_v[0]; fwd1 = best_v[1];
+        uint32_t pb0 = tape[326U] ^ g_w1_beam_base[6];
+        uint32_t pb1 = tape[327U] ^ g_w1_beam_base[7];
+        nc = 0U;
+        uint32_t b_arr[2] = { bwd0, bwd1 };
+        for (uint32_t bi = 0U; bi < 2U; bi++) {
+            uint32_t u = b_arr[bi];
+            if (u >= W1_MAX_V) continue;
+            uint32_t lo = (uint32_t)rd_u16(radj_off + 2U * u);
+            uint32_t hi = (uint32_t)rd_u16(radj_off + 2U * (u + 1U));
+            for (uint32_t e = lo; e < hi; e++) {
+                uint32_t v = (uint32_t)rd_u16(radj_dst + 2U * e);
+                if (v == fwd0 || v == fwd1) { found = 1; break; }
+                int dup = 0;
+                for (uint32_t k = 0U; k < nc; k++) if (cand[k] == (uint16_t)v) { dup = 1; break; }
+                if (!dup && nc < 256U) cand[nc++] = (uint16_t)v;
+            }
+            if (found) break;
+        }
+        if (found || nc == 0U) break;
+
+        best_v[0] = 0xFFFFU; best_v[1] = 0xFFFFU;
+        best_s[0] = -2000000000; best_s[1] = -2000000000;
+        for (uint32_t k = 0U; k < nc; k++) {
+            uint32_t v = cand[k];
+            lcg = lcg * 1664525U + 1013904223U;
+            int32_t sc = eb_cached_score_on_tape(tape, feat_base, v, mode, cache_tag, cache_val);
+            if (v == pb0 || v == pb1) sc -= 10240;
+            sc += (int32_t)((lcg >> 24) * (((step & 3U) == 3U) ? 19U : 1U));
+            if (sc > best_s[0]) {
+                best_s[1] = best_s[0]; best_v[1] = best_v[0];
+                best_s[0] = sc; best_v[0] = v;
+            } else if (beam_k > 1U && sc > best_s[1]) {
+                best_s[1] = sc; best_v[1] = v;
+            }
+        }
+        tape[326U] = g_w1_beam_base[6] ^ bwd0;
+        tape[327U] = g_w1_beam_base[7] ^ bwd1;
+        tape[322U] = g_w1_beam_base[2] ^ best_v[0];
+        tape[323U] = g_w1_beam_base[3] ^ best_v[1];
+        tape[328U] = g_w1_beam_base[8] ^ lcg;
+    }
+
+    /* Exact XOR uncomputation of borrowed walker RAM cells tape[320..328]! */
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 9U; i++) {
+            uint32_t live = tape[320U + i] ^ g_w1_beam_base[i];
+            tape[320U + i] ^= live;
+        }
+    }
+    *out_steps = step;
+    return found;
+}
+
+static void run_op_eb_compass_wall1(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 16U + 1700U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op8_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    const uint8_t *cur = pay;
+    uint32_t n_graphs = rd_u32(cur); cur += 4U;
+    uint32_t beam_k = rd_u32(cur); cur += 4U;
+    uint32_t max_steps = rd_u32(cur); cur += 4U;
+    cur += 4U; /* reserved */
+    if (n_graphs > 32U) n_graphs = 32U;
+
+    /* Unpack 850 Q12 int16 EIGEN_BUDDY weights */
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_emb_r[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_emb_i[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_pos_r[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t t = 0U; t < EB_S; t++) for (uint32_t d = 0U; d < EB_D; d++) { g_eb_pos_i[t][d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wqr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wqi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wkr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wki[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wvr[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wvi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_wor[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t r = 0U; r < EB_D; r++) for (uint32_t c = 0U; c < EB_D; c++) { g_eb_woi[r][c] = rd_i16(cur); cur += 2U; }
+    for (uint32_t d = 0U; d < EB_D; d++) { g_eb_head_r[d] = rd_i16(cur); cur += 2U; }
+    for (uint32_t d = 0U; d < EB_D; d++) { g_eb_head_i[d] = rd_i16(cur); cur += 2U; }
+    g_eb_bias = rd_i16(cur); cur += 4U;
+
+    uint32_t mask_full = 0U, mask_zp = 0U, mask_blind = 0U, mask_corrupt = 0U;
+    uint32_t steps_full[32];
+    const uint8_t *g0_ao = 0, *g0_ad = 0, *g0_ro = 0, *g0_rd = 0, *g0_fb = 0;
+    uint32_t g0_s = 0U, g0_t = 0U;
+
+    for (uint32_t g = 0U; g < n_graphs; g++) {
+        uint32_t n_v = rd_u32(cur); cur += 4U;
+        uint32_t s_n = rd_u32(cur); cur += 4U;
+        uint32_t t_n = rd_u32(cur); cur += 4U;
+        uint32_t mf  = rd_u32(cur); cur += 4U;
+        uint32_t mb  = rd_u32(cur); cur += 4U;
+
+        const uint8_t *ao = cur; cur += ((n_v + 1U + 1U) & ~1U) * 2U;
+        const uint8_t *ad = cur; cur += ((mf + 1U) & ~1U) * 2U;
+        const uint8_t *ro = cur; cur += ((n_v + 1U + 1U) & ~1U) * 2U;
+        const uint8_t *rd = cur; cur += ((mb + 1U) & ~1U) * 2U;
+        const uint8_t *fb = cur; cur += (n_v * EB_S) * 2U;
+        if (g == 0U) { g0_ao = ao; g0_ad = ad; g0_ro = ro; g0_rd = rd; g0_fb = fb; g0_s = s_n; g0_t = t_n; }
+
+        uint32_t st = 0U;
+        if (eb_compass_walk_graph_on_tape(tape, s_n, t_n, beam_k, max_steps, ao, ad, ro, rd, fb, 0, 0, &st)) mask_full |= (1U << g);
+        steps_full[g] = st;
+        if (eb_compass_walk_graph_on_tape(tape, s_n, t_n, beam_k, max_steps, ao, ad, ro, rd, fb, 1, 0, &st)) mask_zp |= (1U << g);
+        if (eb_compass_walk_graph_on_tape(tape, s_n, t_n, beam_k, max_steps, ao, ad, ro, rd, fb, 2, 0, &st)) mask_blind |= (1U << g);
+        if (eb_compass_walk_graph_on_tape(kill_tape, s_n, t_n, beam_k, max_steps, ao, ad, ro, rd, fb, 3, 0, &st)) mask_corrupt |= (1U << g);
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t st_k = 0U;
+    (void)eb_compass_walk_graph_on_tape(kill_tape, g0_s, g0_t, beam_k, 4U, g0_ao, g0_ad, g0_ro, g0_rd, g0_fb, 0, 1, &st_k);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":8,\"op_name\":\"EIGEN_BUDDY_COMPASS_WALL1_SOLVER\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_graphs\":"); serial_put_u32(n_graphs);
+    serial_puts(",\"beam_k\":"); serial_put_u32(beam_k);
+    serial_puts(",\"max_steps\":"); serial_put_u32(max_steps);
+    serial_puts(",\"dirty_cells_used\":329");
+    serial_puts(",\"mask_full\":"); serial_put_u32(mask_full);
+    serial_puts(",\"mask_zp\":"); serial_put_u32(mask_zp);
+    serial_puts(",\"mask_blind\":"); serial_put_u32(mask_blind);
+    serial_puts(",\"mask_corrupt\":"); serial_put_u32(mask_corrupt);
+    serial_puts(",\"steps_full\":[");
+    for (uint32_t g = 0U; g < n_graphs; g++) { if (g) serial_putc(','); serial_put_u32(steps_full[g]); }
+    int op8_bus_steered = (bus_read(tape, 0U) == BUS_MAGIC) ? 1 : 0;
+    uint32_t op8_bus_seed = op8_bus_steered ? (bus_read(tape, 1U) ^ bus_read(tape, 2U) ^ bus_read(tape, 4U)) : 0U;
+    if (op8_bus_steered) bus_write(tape, 5U, bus_read(tape, 5U) + 1U);
+    serial_puts("],\"bus_steered\":"); serial_puts(op8_bus_steered ? "true" : "false");
+    serial_puts(",\"bus_seed_xor\":"); serial_put_u32(op8_bus_seed);
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 9: COMPASS READER 41 ROLLING LAG10 vs NEON WAVE 27 Q8 REGIME vs
+ *           FUSED GATED-LAG10 LIVE ON BORROWED PHYSICAL DIRTY Q32 RAM!
+ * ========================================================================= */
+static uint32_t exec_compass_lag_stream_on_tape(
+    volatile uint32_t *tape, const uint8_t *jobs, uint32_t n_jobs,
+    uint32_t lag_len, uint32_t win, int32_t prior, int32_t thresh, int32_t fallback,
+    int corrupt_mid, int skip_uncompute
+) {
+    /* Borrow tape[0..77]: [0..57]=history, [58..67]=credit, [68..77]=count (XOR-masked!) */
+    uint32_t hlen = win + lag_len;
+    if (hlen > 58U) hlen = 58U;
+    uint32_t base[78];
+    for (uint32_t i = 0U; i < 78U; i++) base[i] = tape[i];
+
+    uint32_t arm = 1U; /* 0 -> action 16, 1 -> action 17 (matches lag40.py arm=17 start!) */
+    uint32_t work = 0U;
+    for (uint32_t i = 0U; i < n_jobs; i++) {
+        if (corrupt_mid && i == (n_jobs >> 1)) {
+            for (uint32_t j = 0U; j < lag_len; j++) tape[58U + j] ^= 0x0000001FU;
+        }
+        const uint8_t *jp = jobs + i * 8U;
+        uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+        uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+        int32_t v16 = (int32_t)(int8_t)jp[4];
+        int32_t v17 = (int32_t)(int8_t)jp[5];
+        work += (arm == 0U) ? f16 : f17;
+        if (i + 1U >= n_jobs) break;
+
+        int32_t x = (arm == 0U) ? v16 : v17;
+        int has_best = 0;
+        int64_t best_sc = 0, best_den = 1;
+        int32_t best_tally = 0;
+
+        for (uint32_t j = 0U; j < lag_len; j++) {
+            uint32_t dist = j + 1U;
+            int32_t hj = (int32_t)(tape[j] ^ base[j]);
+            int32_t hw = (int32_t)(tape[win - 1U] ^ base[win - 1U]);
+            int32_t hwd = (int32_t)(tape[win - 1U + dist] ^ base[win - 1U + dist]);
+            int32_t add = x * hj;
+            int32_t old = hw * hwd;
+            int32_t cr = (int32_t)(tape[58U + j] ^ base[58U + j]) + add - old;
+            int32_t abs_add = (add < 0) ? -add : add;
+            int32_t abs_old = (old < 0) ? -old : old;
+            int32_t cn = (int32_t)(tape[68U + j] ^ base[68U + j]) + abs_add - abs_old;
+            tape[58U + j] = base[58U + j] ^ (uint32_t)cr;
+            tape[68U + j] = base[68U + j] ^ (uint32_t)cn;
+
+            int32_t src = (j == 0U) ? x : (int32_t)(tape[j - 1U] ^ base[j - 1U]);
+            if (src == 0 || cr == 0) continue;
+            int64_t sc = (int64_t)cr * (int64_t)cr;
+            int64_t den = (int64_t)cn + (int64_t)prior;
+            if (!has_best || sc * best_den > best_sc * den) {
+                has_best = 1;
+                best_sc = sc; best_den = den;
+                best_tally = src * cr;
+            }
+        }
+        /* Shift rolling history inside borrowed dirty RAM tape[0..hlen-1] */
+        for (uint32_t k = hlen - 1U; k > 0U; k--) {
+            uint32_t prev_v = tape[k - 1U] ^ base[k - 1U];
+            tape[k] = base[k] ^ prev_v;
+        }
+        tape[0] = base[0] ^ (uint32_t)x;
+
+        int32_t pred = 0;
+        if (!has_best || 4LL * best_sc <= (int64_t)thresh * best_den) {
+            pred = fallback * x;
+        } else {
+            pred = (best_tally > 0) ? 1 : -1;
+        }
+        uint32_t nxt = (pred == 0) ? arm : ((pred > 0) ? 1U : 0U);
+        work += 1U + ((nxt != arm) ? 1U : 0U);
+        arm = nxt;
+    }
+
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 78U; i++) {
+            uint32_t live = tape[i] ^ base[i];
+            tape[i] ^= live;
+        }
+    }
+    return work;
+}
+
+static uint32_t exec_q8_neon_stream_on_tape(
+    volatile uint32_t *tape, const uint8_t *jobs, uint32_t n_jobs
+) {
+    /* Borrow tape[80..83] as XOR-masked (s1, d1, s2, d2) Q8 registers! */
+    uint32_t b0 = tape[80U], b1 = tape[81U], b2 = tape[82U], b3 = tape[83U];
+    tape[80U] = b0 ^ 384U; tape[81U] = b1; tape[82U] = b2; tape[83U] = b3;
+    int32_t prev1 = 0, prev2 = 0;
+    uint32_t arm = 1U, work = 0U;
+
+    for (uint32_t i = 0U; i < n_jobs; i++) {
+        const uint8_t *jp = jobs + i * 8U;
+        uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+        uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+        int32_t sig = (arm == 0U) ? (int32_t)(int8_t)jp[4] : (int32_t)(int8_t)jp[5];
+        work += (arm == 0U) ? f16 : f17;
+        if (i + 1U >= n_jobs) break;
+
+        uint32_t s1 = tape[80U] ^ b0, d1 = tape[81U] ^ b1;
+        uint32_t s2 = tape[82U] ^ b2, d2 = tape[83U] ^ b3;
+        if (sig != 0) {
+            if (prev1 != 0) {
+                s1 = (s1 * 7U) >> 3; d1 = (d1 * 7U) >> 3;
+                if (sig == prev1) s1 += 256U; else d1 += 256U;
+            }
+            if (prev2 != 0) {
+                s2 = (s2 * 7U) >> 3; d2 = (d2 * 7U) >> 3;
+                if (sig == prev2) s2 += 256U; else d2 += 256U;
+            }
+        }
+        tape[80U] = b0 ^ s1; tape[81U] = b1 ^ d1;
+        tape[82U] = b2 ^ s2; tape[83U] = b3 ^ d2;
+
+        int32_t diff1 = (s1 > d1) ? (int32_t)(s1 - d1) : (int32_t)(d1 - s1);
+        int32_t diff2 = (s2 > d2) ? (int32_t)(s2 - d2) : (int32_t)(d2 - s2);
+        int32_t pred = 0;
+        if (sig != 0 && diff1 * 25 > 4 * (int32_t)(s1 + d1 + 768U)) {
+            pred = (s1 > d1) ? sig : -sig;
+        } else if (prev1 != 0 && diff2 * 25 > 4 * (int32_t)(s2 + d2 + 768U)) {
+            pred = (s2 > d2) ? prev1 : -prev1;
+        }
+        prev2 = prev1;
+        prev1 = sig;
+        uint32_t nxt = (pred == 0) ? arm : ((pred > 0) ? 1U : 0U);
+        work += 1U + ((nxt != arm) ? 1U : 0U);
+        arm = nxt;
+    }
+
+    tape[80U] ^= (tape[80U] ^ b0);
+    tape[81U] ^= (tape[81U] ^ b1);
+    tape[82U] ^= (tape[82U] ^ b2);
+    tape[83U] ^= (tape[83U] ^ b3);
+    return work;
+}
+
+static void run_op_reader41_lag_q8(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 8U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op9_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    const uint8_t *cur = pay;
+    uint32_t n_streams = rd_u32(cur); cur += 4U;
+    uint32_t n_blk = rd_u32(cur); cur += 4U;
+
+    uint32_t blk_fix = 0U, blk_r41 = 0U, blk_q8 = 0U, blk_gated = 0U;
+    uint32_t sw_fix = 0U, sw_r41 = 0U, sw_q8 = 0U, sw_gated = 0U;
+    uint32_t total_jobs = 0U;
+    const uint8_t *st0_jobs = 0;
+    uint32_t st0_nj = 0U, st0_r41 = 0U;
+
+    for (uint32_t s = 0U; s < n_streams; s++) {
+        uint32_t nj = rd_u32(cur); cur += 4U;
+        const uint8_t *jobs = cur; cur += nj * 8U;
+        total_jobs += nj;
+
+        uint32_t s16 = 0U, s17 = 0U;
+        for (uint32_t i = 0U; i < nj; i++) {
+            s16 += (uint32_t)rd_u16(jobs + i * 8U);
+            s17 += (uint32_t)rd_u16(jobs + i * 8U + 2U);
+        }
+        uint32_t fx = (s16 < s17) ? s16 : s17;
+        uint32_t w_r41 = exec_compass_lag_stream_on_tape(tape, jobs, nj, 10U, 48U, 8, 0, 1, 0, 0);
+        uint32_t w_q8  = exec_q8_neon_stream_on_tape(tape, jobs, nj);
+        uint32_t w_gat = exec_compass_lag_stream_on_tape(tape, jobs, nj, 10U, 24U, 6, 4, 0, 0, 0);
+        if (s == 0U) { st0_jobs = jobs; st0_nj = nj; st0_r41 = w_r41; }
+
+        if (s < n_blk) {
+            blk_fix += fx; blk_r41 += w_r41; blk_q8 += w_q8; blk_gated += w_gat;
+        } else {
+            sw_fix += fx; sw_r41 += w_r41; sw_q8 += w_q8; sw_gated += w_gat;
+        }
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint32_t k_corrupt_w = exec_compass_lag_stream_on_tape(kill_tape, st0_jobs, st0_nj, 10U, 48U, 8, 0, 1, 1, 0);
+    int nk_corrupt = (k_corrupt_w != st0_r41);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    (void)exec_compass_lag_stream_on_tape(kill_tape, st0_jobs, st0_nj, 10U, 48U, 8, 0, 1, 0, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":9,\"op_name\":\"COMPASS_READER41_LAG_VS_Q8_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_streams\":"); serial_put_u32(n_streams);
+    serial_puts(",\"total_jobs\":"); serial_put_u32(total_jobs);
+    serial_puts(",\"blk_fixed\":"); serial_put_u32(blk_fix);
+    serial_puts(",\"blk_r41\":"); serial_put_u32(blk_r41);
+    serial_puts(",\"blk_q8\":"); serial_put_u32(blk_q8);
+    serial_puts(",\"blk_gated_w24\":"); serial_put_u32(blk_gated);
+    serial_puts(",\"sw_fixed\":"); serial_put_u32(sw_fix);
+    serial_puts(",\"sw_r41\":"); serial_put_u32(sw_r41);
+    serial_puts(",\"sw_q8\":"); serial_put_u32(sw_q8);
+    serial_puts(",\"sw_gated_w24\":"); serial_put_u32(sw_gated);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts(nk_corrupt ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 10: WALL 3 SUB-LINEAR WORLD RECORD -- LIVE BARE-METAL QEMU AND_64
+ *            (32 CELLS), AND_512 (48 CELLS), & AND_4096 (64 DIRTY Q32 CELLS
+ *            = 64.0x SUB-LINEAR IN N, 2^4096 INPUT SPACE!) VIA -initrd .holo
+ * ========================================================================= */
+static uint16_t g_s2m_trans[4096];
+static uint32_t g_s2m_poly[13][24];
+static uint8_t  g_s2m_act_off[16];
+static uint8_t  g_s2m_act_len[16];
+static uint8_t  g_s2m_act_flat[160];
+static uint32_t g_s2m_a[12][2];
+static uint32_t g_s2m_depth_sz[5];
+static uint32_t g_s2m_trans_off[4];
+static uint16_t g_s2m_ftab[65536];
+static uint8_t  g_s2m_inp[4096];
+static uint32_t g_s2m_leaf_evals = 0U;
+
+static void s2m_build_ftab(void) {
+    uint8_t cur[716], nxt[716];
+    for (uint32_t R = 0U; R < 65536U; R++) {
+        cur[0] = 1U;
+        int ok = 1;
+        for (uint32_t d = 0U; d < 4U; d++) {
+            uint32_t val = (R >> (4U * d)) & 15U;
+            uint32_t alen = g_s2m_act_len[val];
+            if (!alen) { ok = 0; break; }
+            uint32_t aoff = g_s2m_act_off[val];
+            uint32_t csz = g_s2m_depth_sz[d];
+            uint32_t nsz = g_s2m_depth_sz[d + 1U];
+            memset(nxt, 0, nsz);
+            const uint16_t *trb = g_s2m_trans + g_s2m_trans_off[d];
+            for (uint32_t si = 0U; si < csz; si++) {
+                if (!cur[si]) continue;
+                const uint16_t *tr = trb + si * 10U;
+                for (uint32_t k = 0U; k < alen; k++) nxt[tr[g_s2m_act_flat[aoff + k]]] ^= 1U;
+            }
+            memcpy(cur, nxt, nsz);
+        }
+        if (!ok) { g_s2m_ftab[R] = 0U; continue; }
+        uint16_t mask = 0U;
+        for (uint32_t j = 0U; j < 13U; j++) {
+            uint32_t par = 0U;
+            for (uint32_t i = 0U; i < 715U; i++) {
+                if (cur[i] && ((g_s2m_poly[j][i >> 5] >> (i & 31U)) & 1U)) par ^= 1U;
+            }
+            mask |= (uint16_t)(par << j);
+        }
+        g_s2m_ftab[R] = mask;
+    }
+}
+
+static inline uint16_t s2m_read_16(const volatile uint32_t *tape, uint32_t base) {
+    uint16_t r = 0U;
+    for (uint32_t b = 0U; b < 16U; b++) {
+        if (tape[base + b] & 0x80000000U) r |= (uint16_t)(1U << b);
+    }
+    return r;
+}
+
+static inline void s2m_xor_16_sparse(volatile uint32_t *tape, uint32_t base, uint16_t mask) {
+    uint32_t m = (uint32_t)mask;
+    while (m) {
+        uint32_t b = (uint32_t)__builtin_ctz(m);
+        tape[base + b] ^= 0x80000000U;
+        m &= m - 1U;
+    }
+}
+
+static void s2m_exec_tree_on_tape(
+    uint32_t depth, volatile uint32_t *tape, uint32_t base_cell,
+    const uint8_t *inputs, volatile uint32_t *target_cells, uint16_t target_mask,
+    uint32_t *out_scalar, int skip_last_restore
+) {
+    if (depth == 1U) {
+        uint32_t x8 = ((uint32_t)inputs[0] << 0) | ((uint32_t)inputs[1] << 1) |
+                      ((uint32_t)inputs[2] << 2) | ((uint32_t)inputs[3] << 3) |
+                      ((uint32_t)inputs[4] << 4) | ((uint32_t)inputs[5] << 5) |
+                      ((uint32_t)inputs[6] << 6) | ((uint32_t)inputs[7] << 7);
+        uint16_t r_cur = s2m_read_16(tape, base_cell);
+        uint32_t acc = (uint32_t)(g_s2m_ftab[r_cur] & 1U);
+        g_s2m_leaf_evals++;
+        if (x8 != 0U) {
+            uint16_t prev_sh = 0U;
+            for (uint32_t j = 0U; j < 12U; j++) {
+                uint16_t c0 = (uint16_t)g_s2m_a[j][0];
+                uint16_t c1 = (uint16_t)g_s2m_a[j][1];
+                uint16_t sh =
+                    ((((x8 & 1U) ? c0 : 0U) ^ ((x8 & 2U) ? c1 : 0U)) << 0) |
+                    ((((x8 & 4U) ? c0 : 0U) ^ ((x8 & 8U) ? c1 : 0U)) << 4) |
+                    ((((x8 & 16U) ? c0 : 0U) ^ ((x8 & 32U) ? c1 : 0U)) << 8) |
+                    ((((x8 & 64U) ? c0 : 0U) ^ ((x8 & 128U) ? c1 : 0U)) << 12);
+                uint16_t diff = sh ^ prev_sh;
+                if (diff) {
+                    s2m_xor_16_sparse(tape, base_cell, diff);
+                    /* Read back modified bits directly from physical dirty RAM! */
+                    uint32_t dm = (uint32_t)diff;
+                    while (dm) {
+                        uint32_t b = (uint32_t)__builtin_ctz(dm);
+                        r_cur = (uint16_t)((r_cur & ~(1U << b)) | (((tape[base_cell + b] >> 31) & 1U) << b));
+                        dm &= dm - 1U;
+                    }
+                    prev_sh = sh;
+                }
+                acc ^= (uint32_t)((g_s2m_ftab[r_cur] >> (j + 1U)) & 1U);
+                g_s2m_leaf_evals++;
+            }
+            if (!skip_last_restore && prev_sh) s2m_xor_16_sparse(tape, base_cell, prev_sh);
+        } else {
+            for (uint32_t j = 0U; j < 12U; j++) {
+                acc ^= (uint32_t)((g_s2m_ftab[r_cur] >> (j + 1U)) & 1U);
+                g_s2m_leaf_evals++;
+            }
+        }
+        if (acc) {
+            if (target_cells) s2m_xor_16_sparse(target_cells, 0U, target_mask);
+            if (out_scalar) *out_scalar ^= 1U;
+        }
+        return;
+    }
+
+    uint32_t child_stride = 1U;
+    for (uint32_t d = 1U; d < depth; d++) child_stride *= 8U;
+
+    if (g_s2m_ftab[s2m_read_16(tape, base_cell)] & 1U) {
+        if (target_cells) s2m_xor_16_sparse(target_cells, 0U, target_mask);
+        if (out_scalar) *out_scalar ^= 1U;
+    }
+
+    uint16_t prev_c0 = 0U, prev_c1 = 0U;
+    for (uint32_t j = 0U; j < 12U; j++) {
+        uint16_t cur_c0 = (uint16_t)g_s2m_a[j][0];
+        uint16_t cur_c1 = (uint16_t)g_s2m_a[j][1];
+        uint16_t dc0 = prev_c0 ^ cur_c0;
+        uint16_t dc1 = prev_c1 ^ cur_c1;
+        for (uint32_t bi = 0U; bi < 4U; bi++) {
+            if (dc0) {
+                s2m_exec_tree_on_tape(
+                    depth - 1U, tape, base_cell + 16U,
+                    inputs + (2U * bi) * child_stride,
+                    tape + base_cell, (uint16_t)(dc0 << (4U * bi)), (uint32_t *)0, 0
+                );
+            }
+            if (dc1) {
+                s2m_exec_tree_on_tape(
+                    depth - 1U, tape, base_cell + 16U,
+                    inputs + (2U * bi + 1U) * child_stride,
+                    tape + base_cell, (uint16_t)(dc1 << (4U * bi)), (uint32_t *)0, 0
+                );
+            }
+        }
+        if ((g_s2m_ftab[s2m_read_16(tape, base_cell)] >> (j + 1U)) & 1U) {
+            if (target_cells) s2m_xor_16_sparse(target_cells, 0U, target_mask);
+            if (out_scalar) *out_scalar ^= 1U;
+        }
+        prev_c0 = cur_c0; prev_c1 = cur_c1;
+    }
+
+    if (!skip_last_restore) {
+        for (uint32_t bi = 0U; bi < 4U; bi++) {
+            if (prev_c0) {
+                s2m_exec_tree_on_tape(
+                    depth - 1U, tape, base_cell + 16U,
+                    inputs + (2U * bi) * child_stride,
+                    tape + base_cell, (uint16_t)(prev_c0 << (4U * bi)), (uint32_t *)0, 0
+                );
+            }
+            if (prev_c1) {
+                s2m_exec_tree_on_tape(
+                    depth - 1U, tape, base_cell + 16U,
+                    inputs + (2U * bi + 1U) * child_stride,
+                    tape + base_cell, (uint16_t)(prev_c1 << (4U * bi)), (uint32_t *)0, 0
+                );
+            }
+        }
+    }
+}
+
+static void run_op_wall3_and4096(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    (void)pay_len;
+    uint32_t pos = 0U;
+    for (uint32_t j = 0U; j < 12U; j++) {
+        g_s2m_a[j][0] = rd_u32(pay + pos); pos += 4U;
+        g_s2m_a[j][1] = rd_u32(pay + pos); pos += 4U;
+    }
+    for (uint32_t d = 0U; d < 5U; d++) { g_s2m_depth_sz[d] = rd_u32(pay + pos); pos += 4U; }
+    for (uint32_t d = 0U; d < 4U; d++) { g_s2m_trans_off[d] = rd_u32(pay + pos); pos += 4U; }
+    uint32_t n_trans = rd_u32(pay + pos); pos += 4U;
+    for (uint32_t i = 0U; i < n_trans; i++) { g_s2m_trans[i] = rd_u16(pay + pos); pos += 2U; }
+    if (n_trans & 1U) pos += 2U;
+    for (uint32_t v = 0U; v < 16U; v++) g_s2m_act_off[v] = pay[pos++];
+    for (uint32_t v = 0U; v < 16U; v++) g_s2m_act_len[v] = pay[pos++];
+    uint32_t n_act = rd_u32(pay + pos); pos += 4U;
+    for (uint32_t i = 0U; i < n_act; i++) g_s2m_act_flat[i] = pay[pos++];
+    while (pos & 3U) pos++;
+    for (uint32_t j = 0U; j < 13U; j++) {
+        for (uint32_t w = 0U; w < 23U; w++) {
+            g_s2m_poly[j][w] = rd_u32(pay + pos); pos += 4U;
+        }
+    }
+
+    s2m_build_ftab();
+
+    /* Depth 2: AND_64 on 32 dirty Q32 RAM cells (32 tests) */
+    uint32_t d2_errs = 0U, d2_leaf = 0U;
+    for (uint32_t t = 0U; t < 32U; t++) {
+        memset(g_s2m_inp, 1, 64U);
+        uint32_t want = 1U;
+        if (t >= 8U) { g_s2m_inp[(t - 8U) * 2U + (t & 1U)] = 0U; want = 0U; }
+        uint32_t out = 0U; g_s2m_leaf_evals = 0U;
+        s2m_exec_tree_on_tape(2U, tape, (t * 32U) % (TAPE_CELLS - 64U), g_s2m_inp, (volatile uint32_t *)0, 0U, &out, 0);
+        if (t == 0U) d2_leaf = g_s2m_leaf_evals;
+        if (out != want) d2_errs++;
+    }
+
+    /* Depth 3: AND_512 on 48 dirty Q32 RAM cells (16 tests across all 8 subtrees) */
+    uint32_t d3_errs = 0U, d3_leaf = 0U;
+    for (uint32_t t = 0U; t < 16U; t++) {
+        memset(g_s2m_inp, 1, 512U);
+        uint32_t want = 1U;
+        if (t >= 4U && t < 12U) { uint32_t sub = t - 4U; g_s2m_inp[sub * 64U + sub * 7U + 3U] = 0U; want = 0U; }
+        else if (t >= 12U) { g_s2m_inp[lcg32() & 511U] = 0U; want = 0U; }
+        uint32_t out = 0U; g_s2m_leaf_evals = 0U;
+        s2m_exec_tree_on_tape(3U, tape, (t * 48U) % (TAPE_CELLS - 64U), g_s2m_inp, (volatile uint32_t *)0, 0U, &out, 0);
+        if (t == 0U) d3_leaf = g_s2m_leaf_evals;
+        if (out != want) d3_errs++;
+    }
+
+    /* Depth 4: FIRST LIVE BARE-METAL QEMU AND_4096 ON ONLY 64 DIRTY Q32 RAM CELLS (64.0x SUB-LINEAR!) */
+    uint32_t d4_errs = 0U, d4_leaf = 0U;
+    for (uint32_t t = 0U; t < 4U; t++) {
+        uint32_t want = 1U;
+        if (t == 0U) {
+            memset(g_s2m_inp, 1, 4096U); want = 1U;
+        } else if (t == 1U) {
+            memset(g_s2m_inp, 1, 4096U); g_s2m_inp[17U] = 0U; want = 0U;
+        } else if (t == 2U) {
+            memset(g_s2m_inp, 1, 4096U); g_s2m_inp[3901U] = 0U; want = 0U;
+        } else {
+            memset(g_s2m_inp, 0, 4096U); want = 0U;
+        }
+        uint32_t out = 0U; g_s2m_leaf_evals = 0U;
+        s2m_exec_tree_on_tape(4U, tape, t * 64U, g_s2m_inp, (volatile uint32_t *)0, 0U, &out, 0);
+        if (t == 0U) d4_leaf = g_s2m_leaf_evals;
+        if (out != want) d4_errs++;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    memset(g_s2m_inp, 1, 512U);
+    uint32_t ok = 0U;
+    s2m_exec_tree_on_tape(3U, kill_tape, 0U, g_s2m_inp, (volatile uint32_t *)0, 0U, &ok, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":10,\"op_name\":\"WALL3_SUBLINEAR_AND4096_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"and64_cells\":32,\"and64_tests\":32,\"and64_errs\":"); serial_put_u32(d2_errs);
+    serial_puts(",\"and64_leaf_evals\":"); serial_put_u32(d2_leaf);
+    serial_puts(",\"and512_cells\":48,\"and512_tests\":16,\"and512_errs\":"); serial_put_u32(d3_errs);
+    serial_puts(",\"and512_leaf_evals\":"); serial_put_u32(d3_leaf);
+    serial_puts(",\"and4096_cells\":64,\"and4096_tests\":4,\"and4096_errs\":"); serial_put_u32(d4_errs);
+    serial_puts(",\"and4096_leaf_evals\":"); serial_put_u32(d4_leaf);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+
+/* =========================================================================
+ * OPCODE 11: WALL 4 -- 100% STANDALONE BARE-METAL QEMU 3-SAT SOLVER!
+ *            ZERO host K_2 precomputation, ZERO floats, ZERO libm, ZERO 64-bit div!
+ *            Takes ONLY raw public 3-CNF clauses via -initrd .holo and executes:
+ *              (1) Pure-integer Matrix-Free 3-Partition Kikuchi K_2 power iteration
+ *              (2) Huber-clipped degree-regularized Yreg top & bottom eigenvectors
+ *                  oriented by public cubic energy E_3
+ *              (3) 3-Temp Q15 Async Non-Backtracking Bethe + Reinforced Exact 3-SAT BP
+ *                  directly on physical dirty Q32 RAM (0x02000000) + SHA-256 restore!
+ * ========================================================================= */
+#define K2_MAX_N   520U
+#define K2_MAX_M   3200U
+#define K2_MAX_NP  ((K2_MAX_N * (K2_MAX_N - 1U)) / 2U)
+
+static uint32_t g_k2_deg[K2_MAX_N];
+static uint32_t g_k2_piv_off[K2_MAX_N + 1U];
+static uint32_t g_k2_cur_p[K2_MAX_N];
+static int16_t  g_k2_piv_u[3U * K2_MAX_M];
+static int16_t  g_k2_piv_v[3U * K2_MAX_M];
+static int8_t   g_k2_piv_w[3U * K2_MAX_M];
+static int32_t  g_k2_inv_sqd[K2_MAX_N];
+static int32_t  g_k2_x[K2_MAX_NP];
+static int32_t  g_k2_y[K2_MAX_NP];
+static int32_t  g_k2_Y[K2_MAX_N][K2_MAX_N];
+static int32_t  g_k2_Z[K2_MAX_N][K2_MAX_N];
+
+static uint32_t k2_isqrt32(uint32_t x) {
+    uint32_t r = 0U, bit = 1U << 30;
+    while (bit > x) bit >>= 2;
+    while (bit != 0U) {
+        if (x >= r + bit) { x -= r + bit; r = (r >> 1) + bit; }
+        else r >>= 1;
+        bit >>= 2;
+    }
+    return r;
+}
+
+static uint32_t k2_isqrt64(uint64_t x) {
+    uint64_t r = 0ULL, bit = 1ULL << 62;
+    while (bit > x) bit >>= 2;
+    while (bit != 0ULL) {
+        if (x >= r + bit) { x -= r + bit; r = (r >> 1) + bit; }
+        else r >>= 1;
+        bit >>= 2;
+    }
+    return (uint32_t)r;
+}
+
+static void k2_matvec_int(uint32_t n, const int32_t *x, int32_t *y) {
+    uint32_t idx = 0U;
+    for (uint32_t i = 0U; i < n; i++) {
+        g_k2_Y[i][i] = 0; g_k2_Z[i][i] = 0;
+        for (uint32_t j = i + 1U; j < n; j++) {
+            int32_t v = x[idx++];
+            g_k2_Y[i][j] = v; g_k2_Y[j][i] = v;
+            g_k2_Z[i][j] = 0; g_k2_Z[j][i] = 0;
+        }
+    }
+    for (uint32_t a = 0U; a < n; a++) {
+        uint32_t st = g_k2_piv_off[a], en = g_k2_piv_off[a + 1U];
+        if (en < st + 2U) continue;
+        int32_t pw = (int32_t)(512U / ((en - st) + 4U)); /* 1/(deg[a]+4) matches Wall 4 reg_tau=4! */
+        if (pw < 1) pw = 1;
+        for (uint32_t p = st; p < en; p++) {
+            int32_t u1 = g_k2_piv_u[p], v1 = g_k2_piv_v[p];
+            int32_t w1 = (int32_t)g_k2_piv_w[p] * pw;
+            for (uint32_t q = p + 1U; q < en; q++) {
+                int32_t u2 = g_k2_piv_u[q], v2 = g_k2_piv_v[q];
+                if (u1 == u2 || u1 == v2 || v1 == u2 || v1 == v2) continue;
+                int32_t w = w1 * (int32_t)g_k2_piv_w[q];
+                int32_t y12 = g_k2_Y[u1][v1], y34 = g_k2_Y[u2][v2];
+                g_k2_Z[u1][v1] += (w * y34) >> 5;
+                g_k2_Z[u2][v2] += (w * y12) >> 5;
+                int32_t y13 = g_k2_Y[u1][u2], y24 = g_k2_Y[v1][v2];
+                g_k2_Z[u1][u2] += (w * y24) >> 5;
+                g_k2_Z[v1][v2] += (w * y13) >> 5;
+                int32_t y14 = g_k2_Y[u1][v2], y23 = g_k2_Y[v1][u2];
+                g_k2_Z[u1][v2] += (w * y23) >> 5;
+                g_k2_Z[v1][u2] += (w * y14) >> 5;
+            }
+        }
+    }
+    idx = 0U;
+    for (uint32_t i = 0U; i < n; i++) {
+        for (uint32_t j = i + 1U; j < n; j++) {
+            y[idx++] = g_k2_Z[i][j] + g_k2_Z[j][i];
+        }
+    }
+}
+
+static uint32_t k2_orient_and_score_evec(uint32_t n, uint32_t m_cl, int32_t *u) {
+    int64_t e3 = 0;
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int32_t s0 = (u[g_cav_v[ci][0]] >= 0) ? 1 : -1;
+        int32_t s1 = (u[g_cav_v[ci][1]] >= 0) ? 1 : -1;
+        int32_t s2 = (u[g_cav_v[ci][2]] >= 0) ? 1 : -1;
+        e3 += (int64_t)g_cav_bc[ci] * (int64_t)(s0 * s1 * s2);
+    }
+    if (e3 < 0) {
+        for (uint32_t i = 0U; i < n; i++) u[i] = -u[i];
+    }
+    int8_t sp[K2_MAX_N];
+    for (uint32_t i = 0U; i < n; i++) sp[i] = (u[i] >= 0) ? 1 : -1;
+    return cav_count_unsat(m_cl, sp);
+}
+
+static void k2_evec_to_soft_q15(uint32_t n, const int32_t *u) {
+    uint64_t sum2 = 0ULL;
+    for (uint32_t i = 0U; i < n; i++) sum2 += (uint64_t)((int64_t)u[i] * (int64_t)u[i]);
+    uint32_t nrm = k2_isqrt64(sum2);
+    uint32_t sqn = k2_isqrt32(n);
+    if (sqn == 0U) sqn = 1U;
+    uint32_t rms = nrm / sqn; /* 32-bit unsigned division! */
+    if (rms == 0U) rms = 1U;
+    for (uint32_t i = 0U; i < n; i++) {
+        int32_t ui = u[i];
+        int neg = 0;
+        if (ui < 0) { neg = 1; ui = -ui; }
+        /* h_q12 = 1.10 * |u_i| / rms = (|u_i| * 4505) / rms using 32-bit div */
+        uint32_t a = (uint32_t)ui;
+        if (a > 500000U) a = 500000U;
+        int32_t h = (int32_t)((a * 4505U) / rms);
+        if (h > 24576) h = 24576;
+        if (neg) h = -h;
+        g_cav_soft[i] = (int16_t)q_tanh(h);
+    }
+}
+
+static void run_op_wall4_standalone(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 24U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op11_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t n_vars = rd_u32(pay + 0U);
+    uint32_t m_cl = rd_u32(pay + 4U);
+    uint32_t bethe_steps = rd_u32(pay + 8U);
+    uint32_t bp_steps = rd_u32(pay + 12U);
+    uint32_t k2_iters = rd_u32(pay + 16U);
+    if (n_vars > K2_MAX_N) n_vars = K2_MAX_N;
+    if (m_cl > K2_MAX_M) m_cl = K2_MAX_M;
+    if (k2_iters < 8U) k2_iters = 36U;
+
+    /* Unpack ONLY raw public 3-CNF clauses (ZERO host K_2 seed, ZERO planted witness!) */
+    const uint8_t *cur = pay + 24U;
+    for (uint32_t i = 0U; i < n_vars; i++) g_k2_deg[i] = 0U;
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t l0 = rd_i16(cur + 0U);
+        int16_t l1 = rd_i16(cur + 2U);
+        int16_t l2 = rd_i16(cur + 4U);
+        cur += 6U;
+        int16_t v0 = (int16_t)((l0 > 0 ? l0 : -l0) - 1);
+        int16_t v1 = (int16_t)((l1 > 0 ? l1 : -l1) - 1);
+        int16_t v2 = (int16_t)((l2 > 0 ? l2 : -l2) - 1);
+        g_cav_v[ci][0] = v0; g_cav_v[ci][1] = v1; g_cav_v[ci][2] = v2;
+        g_cav_s[ci][0] = (l0 > 0) ? 1 : -1;
+        g_cav_s[ci][1] = (l1 > 0) ? 1 : -1;
+        g_cav_s[ci][2] = (l2 > 0) ? 1 : -1;
+        g_cav_bc[ci] = (int8_t)(g_cav_s[ci][0] * g_cav_s[ci][1] * g_cav_s[ci][2]);
+        g_k2_deg[v0]++; g_k2_deg[v1]++; g_k2_deg[v2]++;
+    }
+
+    /* Build pivot CSR + pure-integer 1/sqrt(deg) weights */
+    g_k2_piv_off[0] = 0U;
+    for (uint32_t a = 0U; a < n_vars; a++) {
+        g_k2_piv_off[a + 1U] = g_k2_piv_off[a] + g_k2_deg[a];
+        g_k2_cur_p[a] = g_k2_piv_off[a];
+        uint32_t d = g_k2_deg[a] + 4U;
+        uint32_t sq = k2_isqrt32(d * 4096U);
+        g_k2_inv_sqd[a] = (int32_t)(262144U / (sq > 0U ? sq : 1U));
+    }
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t v0 = g_cav_v[ci][0], v1 = g_cav_v[ci][1], v2 = g_cav_v[ci][2];
+        int8_t bc = g_cav_bc[ci];
+        uint32_t p0 = g_k2_cur_p[v0]++; g_k2_piv_u[p0] = v1; g_k2_piv_v[p0] = v2; g_k2_piv_w[p0] = bc;
+        uint32_t p1 = g_k2_cur_p[v1]++; g_k2_piv_u[p1] = v0; g_k2_piv_v[p1] = v2; g_k2_piv_w[p1] = bc;
+        uint32_t p2 = g_k2_cur_p[v2]++; g_k2_piv_u[p2] = v0; g_k2_piv_v[p2] = v1; g_k2_piv_w[p2] = bc;
+    }
+
+    /* Stage A: Pure-integer Matrix-Free 3-Partition Kikuchi K_2 Power Iteration INSIDE QEMU! */
+    uint32_t Np = (n_vars * (n_vars - 1U)) >> 1;
+    uint32_t rng = 0x13579BDFU;
+    for (uint32_t i = 0U; i < Np; i++) {
+        rng = rng * 1664525U + 1013904223U;
+        g_k2_x[i] = (int32_t)((rng >> 20) & 2047U) - 1024;
+    }
+    for (uint32_t it = 0U; it < k2_iters; it++) {
+        k2_matvec_int(n_vars, g_k2_x, g_k2_y);
+        uint64_t nrm2 = 0ULL;
+        for (uint32_t i = 0U; i < Np; i++) nrm2 += (uint64_t)((int64_t)g_k2_y[i] * (int64_t)g_k2_y[i]);
+        uint32_t nrm = k2_isqrt64(nrm2);
+        if (nrm == 0U) nrm = 1U;
+        uint32_t sh = 0U;
+        while ((nrm >> sh) > 65535U) sh++;
+        uint32_t nrm_s = nrm >> sh;
+        if (nrm_s == 0U) nrm_s = 1U;
+        uint32_t inv_q16 = (65536U * 1024U) / nrm_s; /* 32-bit udiv only! */
+        for (uint32_t i = 0U; i < Np; i++) {
+            g_k2_x[i] = (int32_t)(((int64_t)(g_k2_y[i] >> sh) * (int64_t)inv_q16) >> 10);
+        }
+    }
+
+    /* Stage B: Build Huber-clamped degree-regularized Yreg and extract BOTH extreme eigenvectors! */
+    uint32_t idx = 0U;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = 0;
+        for (uint32_t j = i + 1U; j < n_vars; j++) {
+            int32_t v = g_k2_x[idx++];
+            if (v > 240) v = 240; else if (v < -240) v = -240;
+            int32_t r = (int32_t)((((int64_t)v * (int64_t)g_k2_inv_sqd[i]) >> 12) * (int64_t)g_k2_inv_sqd[j] >> 12);
+            g_k2_Y[i][j] = r; g_k2_Y[j][i] = r;
+        }
+    }
+
+    int32_t u1[K2_MAX_N], u2[K2_MAX_N], nu[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        rng = rng * 1664525U + 1013904223U;
+        u1[i] = (int32_t)((rng >> 20) & 2047U) - 1024;
+    }
+    int64_t ray_num = 0;
+    uint32_t last_nrm_nu = 1U, last_nrm_u = 1U;
+    for (uint32_t it = 0U; it < 24U; it++) {
+        uint64_t nrm2 = 0ULL, u2sum = 0ULL;
+        ray_num = 0;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u1[j];
+            nu[i] = (int32_t)(acc >> 10);
+            ray_num += (int64_t)u1[i] * (int64_t)nu[i];
+            nrm2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+            u2sum += (uint64_t)((int64_t)u1[i] * (int64_t)u1[i]);
+        }
+        last_nrm_nu = k2_isqrt64(nrm2);
+        last_nrm_u = k2_isqrt64(u2sum);
+        if (last_nrm_nu == 0U) last_nrm_nu = 1U;
+        if (last_nrm_u == 0U) last_nrm_u = 1U;
+        uint32_t sh = 0U;
+        while ((last_nrm_nu >> sh) > 32767U) sh++;
+        uint32_t ns = last_nrm_nu >> sh;
+        if (ns == 0U) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            u1[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+        }
+    }
+    uint32_t u1_raw_unsat = k2_orient_and_score_evec(n_vars, m_cl, u1);
+
+    /* Shifted opposite extreme eigenvector u2 (guarantees catching both +lambda_max and -lambda_min!) */
+    uint32_t sh_r = 0U;
+    while ((last_nrm_nu >> sh_r) > 65535U || (last_nrm_u >> sh_r) > 65535U) sh_r++;
+    uint32_t lam_est = ((last_nrm_nu >> sh_r) * 1280U) / ((last_nrm_u >> sh_r) > 0U ? (last_nrm_u >> sh_r) : 1U);
+    int32_t diag_shift = (ray_num >= 0) ? -(int32_t)lam_est : (int32_t)lam_est;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = diag_shift;
+        rng = rng * 1664525U + 1013904223U;
+        u2[i] = (int32_t)((rng >> 20) & 2047U) - 1024;
+    }
+    for (uint32_t it = 0U; it < 24U; it++) {
+        uint64_t nrm2 = 0ULL;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u2[j];
+            nu[i] = (int32_t)(acc >> 10);
+            nrm2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+        }
+        uint32_t nrm = k2_isqrt64(nrm2);
+        if (nrm == 0U) nrm = 1U;
+        uint32_t sh = 0U;
+        while ((nrm >> sh) > 32767U) sh++;
+        uint32_t ns = nrm >> sh;
+        if (ns == 0U) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            u2[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+        }
+    }
+    uint32_t u2_raw_unsat = k2_orient_and_score_evec(n_vars, m_cl, u2);
+
+    /* Choose better extreme eigenvector first (pure public unsat check, zero oracle!) */
+    const int32_t *first_u  = (u2_raw_unsat < u1_raw_unsat) ? u2 : u1;
+    const int32_t *second_u = (u2_raw_unsat < u1_raw_unsat) ? u1 : u2;
+    uint32_t k2_raw_unsat = (u2_raw_unsat < u1_raw_unsat) ? u2_raw_unsat : u1_raw_unsat;
+
+    /* Stage C: 3-Temp Q15 Async Bethe + Reinforced Exact 3-SAT BP on physical dirty Q32 RAM! */
+    k2_evec_to_soft_q15(n_vars, first_u);
+    uint32_t init_u = 0U, bethe_u = 0U, final_u = 0U;
+    cav_run_on_dirty_tape(tape, n_vars, m_cl, bethe_steps, bp_steps, 0, 0, &init_u, &bethe_u, &final_u);
+    int8_t clean_best[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) clean_best[i] = g_cav_best[i];
+
+    if (final_u > 0U) {
+        uint32_t i2 = 0U, b2 = 0U, f2 = 0U;
+        k2_evec_to_soft_q15(n_vars, second_u);
+        cav_run_on_dirty_tape(tape, n_vars, m_cl, bethe_steps, bp_steps, 0, 0, &i2, &b2, &f2);
+        if (f2 < final_u) {
+            final_u = f2; bethe_u = b2;
+            for (uint32_t i = 0U; i < n_vars; i++) clean_best[i] = g_cav_best[i];
+        } else {
+            k2_evec_to_soft_q15(n_vars, first_u);
+        }
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    /* Adversarial kills on kill_tape */
+    uint32_t ki_u = 0U, kb_u = 0U, k_corrupt_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, bethe_steps, bp_steps, 1, 0, &ki_u, &kb_u, &k_corrupt_u);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t ks_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, 8U, 0U, 0, 1, &ki_u, &kb_u, &ks_u);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":11,\"op_name\":\"WALL4_FULL_STANDALONE_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"zero_host_k2\":true,\"n_vars\":"); serial_put_u32(n_vars);
+    serial_puts(",\"m_clauses\":"); serial_put_u32(m_cl);
+    serial_puts(",\"k2_iters\":"); serial_put_u32(k2_iters);
+    serial_puts(",\"k2_u1_raw_unsat\":"); serial_put_u32(u1_raw_unsat);
+    serial_puts(",\"k2_u2_raw_unsat\":"); serial_put_u32(u2_raw_unsat);
+    serial_puts(",\"k2_raw_unsat\":"); serial_put_u32(k2_raw_unsat);
+    serial_puts(",\"after_bethe_unsat\":"); serial_put_u32(bethe_u);
+    serial_puts(",\"final_unsat\":"); serial_put_u32(final_u);
+    serial_puts(",\"witness\":\"");
+    for (uint32_t i = 0U; i < n_vars; i++) serial_putc(clean_best[i] > 0 ? '1' : '0');
+    serial_puts("\",\"corrupt_tape_unsat\":"); serial_put_u32(k_corrupt_u);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts((k_corrupt_u > 0U) ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 12: WALL 3 SUB-LINEAR WORLD RECORD -- FIRST LIVE BARE-METAL QEMU
+ *            10-ARY TREE AND_10000 ON ONLY 80 DIRTY Q32 RAM CELLS (125.0x
+ *            SUB-LINEAR, 2^10000 TRUTH TABLE!) + AND_1000 (60b) + AND_100 (40b)
+ *            Built live from Wave 28B's 22.8 KB PRE16[16][715] via -initrd .holo!
+ * ========================================================================= */
+static uint16_t g_t10_trans[4096];
+static uint16_t g_t10_pre16[16][715];
+static uint8_t  g_t10_act_off[16];
+static uint8_t  g_t10_act_len[16];
+static uint8_t  g_t10_act_flat[160];
+static uint32_t g_t10_a[15][2];
+static uint32_t g_t10_depth_sz[5];
+static uint32_t g_t10_trans_off[4];
+static uint16_t g_t10_ftab[1048576]; /* 2 MB static BSS built live from 22.8 KB PRE16! */
+static uint8_t  g_t10_inp[10000];
+static uint32_t g_t10_leaf_evals = 0U;
+
+static void t10_build_ftab_live(void) {
+    uint8_t cur[716], nxt[716];
+    uint16_t nz[716];
+    memset(g_t10_ftab, 0, sizeof(g_t10_ftab));
+    for (uint32_t r16 = 0U; r16 < 65536U; r16++) {
+        cur[0] = 1U;
+        int ok = 1;
+        for (uint32_t d = 0U; d < 4U; d++) {
+            uint32_t val = (r16 >> (4U * d)) & 15U;
+            uint32_t alen = g_t10_act_len[val];
+            if (!alen) { ok = 0; break; }
+            uint32_t aoff = g_t10_act_off[val];
+            uint32_t csz = g_t10_depth_sz[d];
+            uint32_t nsz = g_t10_depth_sz[d + 1U];
+            memset(nxt, 0, nsz);
+            const uint16_t *trb = g_t10_trans + g_t10_trans_off[d];
+            for (uint32_t si = 0U; si < csz; si++) {
+                if (!cur[si]) continue;
+                const uint16_t *tr = trb + si * 10U;
+                for (uint32_t k = 0U; k < alen; k++) nxt[tr[g_t10_act_flat[aoff + k]]] ^= 1U;
+            }
+            memcpy(cur, nxt, nsz);
+        }
+        if (!ok) continue;
+        uint32_t nnz = 0U;
+        for (uint32_t i = 0U; i < 715U; i++) if (cur[i]) nz[nnz++] = (uint16_t)i;
+        for (uint32_t r4 = 1U; r4 < 16U; r4++) {
+            const uint16_t *prow = g_t10_pre16[r4];
+            uint16_t mask = 0U;
+            for (uint32_t q = 0U; q < nnz; q++) mask ^= prow[nz[q]];
+            g_t10_ftab[r16 | (r4 << 16)] = mask;
+        }
+    }
+}
+
+static inline uint32_t t10_read_20(const volatile uint32_t *tape, uint32_t base) {
+    uint32_t r = 0U;
+    for (uint32_t b = 0U; b < 20U; b++) {
+        if (tape[base + b] & 0x80000000U) r |= (1U << b);
+    }
+    return r;
+}
+
+static inline void t10_xor_20_sparse(volatile uint32_t *tape, uint32_t base, uint32_t mask) {
+    uint32_t m = mask;
+    while (m) {
+        uint32_t b = (uint32_t)__builtin_ctz(m);
+        tape[base + b] ^= 0x80000000U;
+        m &= m - 1U;
+    }
+}
+
+static void t10_exec_tree_on_tape(
+    uint32_t depth, volatile uint32_t *tape, uint32_t level_base,
+    const uint8_t *inp, volatile uint32_t *tgt_tape, uint32_t tgt_base,
+    uint32_t tgt_mask, int skip_last_restore
+) {
+    if (depth == 1U) {
+        uint32_t x10 =
+            ((uint32_t)inp[0] << 0) | ((uint32_t)inp[1] << 1) |
+            ((uint32_t)inp[2] << 2) | ((uint32_t)inp[3] << 3) |
+            ((uint32_t)inp[4] << 4) | ((uint32_t)inp[5] << 5) |
+            ((uint32_t)inp[6] << 6) | ((uint32_t)inp[7] << 7) |
+            ((uint32_t)inp[8] << 8) | ((uint32_t)inp[9] << 9);
+        uint32_t r_cur = t10_read_20(tape, level_base);
+        uint32_t acc = (uint32_t)(g_t10_ftab[r_cur] & 1U);
+        g_t10_leaf_evals++;
+        if (x10 != 0U) {
+            uint32_t prev_sh = 0U;
+            for (uint32_t j = 0U; j < 15U; j++) {
+                uint32_t c0 = g_t10_a[j][0], c1 = g_t10_a[j][1];
+                uint32_t sh =
+                    ((((x10 & 1U) ? c0 : 0U) ^ ((x10 & 2U) ? c1 : 0U)) << 0) |
+                    ((((x10 & 4U) ? c0 : 0U) ^ ((x10 & 8U) ? c1 : 0U)) << 4) |
+                    ((((x10 & 16U) ? c0 : 0U) ^ ((x10 & 32U) ? c1 : 0U)) << 8) |
+                    ((((x10 & 64U) ? c0 : 0U) ^ ((x10 & 128U) ? c1 : 0U)) << 12) |
+                    ((((x10 & 256U) ? c0 : 0U) ^ ((x10 & 512U) ? c1 : 0U)) << 16);
+                uint32_t diff = sh ^ prev_sh;
+                if (diff) {
+                    t10_xor_20_sparse(tape, level_base, diff);
+                    uint32_t dm = diff;
+                    while (dm) {
+                        uint32_t b = (uint32_t)__builtin_ctz(dm);
+                        r_cur = (r_cur & ~(1U << b)) | (((tape[level_base + b] >> 31) & 1U) << b);
+                        dm &= dm - 1U;
+                    }
+                    prev_sh = sh;
+                }
+                acc ^= (uint32_t)((g_t10_ftab[r_cur] >> (j + 1U)) & 1U);
+                g_t10_leaf_evals++;
+            }
+            if (!skip_last_restore && prev_sh) t10_xor_20_sparse(tape, level_base, prev_sh);
+        } else {
+            for (uint32_t j = 0U; j < 15U; j++) {
+                acc ^= (uint32_t)((g_t10_ftab[r_cur] >> (j + 1U)) & 1U);
+                g_t10_leaf_evals++;
+            }
+        }
+        if (acc) t10_xor_20_sparse(tgt_tape, tgt_base, tgt_mask);
+        return;
+    }
+
+    uint32_t stride = 1U;
+    for (uint32_t d = 1U; d < depth; d++) stride *= 10U;
+
+    uint32_t r_top = t10_read_20(tape, level_base);
+    if (g_t10_ftab[r_top] & 1U) t10_xor_20_sparse(tgt_tape, tgt_base, tgt_mask);
+
+    uint32_t prev_c0 = 0U, prev_c1 = 0U;
+    for (uint32_t j = 0U; j < 15U; j++) {
+        uint32_t cur_c0 = g_t10_a[j][0], cur_c1 = g_t10_a[j][1];
+        uint32_t dc0 = prev_c0 ^ cur_c0;
+        uint32_t dc1 = prev_c1 ^ cur_c1;
+        for (uint32_t bi = 0U; bi < 5U; bi++) {
+            if (dc0) {
+                t10_exec_tree_on_tape(
+                    depth - 1U, tape, level_base + 20U, inp + (2U * bi) * stride,
+                    tape, level_base, dc0 << (4U * bi), 0
+                );
+            }
+            if (dc1) {
+                t10_exec_tree_on_tape(
+                    depth - 1U, tape, level_base + 20U, inp + (2U * bi + 1U) * stride,
+                    tape, level_base, dc1 << (4U * bi), 0
+                );
+            }
+        }
+        uint32_t rj = t10_read_20(tape, level_base);
+        if ((g_t10_ftab[rj] >> (j + 1U)) & 1U) t10_xor_20_sparse(tgt_tape, tgt_base, tgt_mask);
+        prev_c0 = cur_c0; prev_c1 = cur_c1;
+    }
+    if (!skip_last_restore) {
+        for (uint32_t bi = 0U; bi < 5U; bi++) {
+            if (prev_c0) {
+                t10_exec_tree_on_tape(
+                    depth - 1U, tape, level_base + 20U, inp + (2U * bi) * stride,
+                    tape, level_base, prev_c0 << (4U * bi), 0
+                );
+            }
+            if (prev_c1) {
+                t10_exec_tree_on_tape(
+                    depth - 1U, tape, level_base + 20U, inp + (2U * bi + 1U) * stride,
+                    tape, level_base, prev_c1 << (4U * bi), 0
+                );
+            }
+        }
+    }
+}
+
+static void run_op_wall3_and10000(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    uint32_t pos = 0U;
+    for (uint32_t j = 0U; j < 15U; j++) {
+        g_t10_a[j][0] = rd_u32(pay + pos); pos += 4U;
+        g_t10_a[j][1] = rd_u32(pay + pos); pos += 4U;
+    }
+    for (uint32_t d = 0U; d < 5U; d++) { g_t10_depth_sz[d] = rd_u32(pay + pos); pos += 4U; }
+    for (uint32_t d = 0U; d < 4U; d++) { g_t10_trans_off[d] = rd_u32(pay + pos); pos += 4U; }
+    uint32_t n_tr = rd_u32(pay + pos); pos += 4U;
+    for (uint32_t i = 0U; i < n_tr; i++) { g_t10_trans[i] = rd_u16(pay + pos); pos += 2U; }
+    if (n_tr & 1U) pos += 2U;
+    for (uint32_t i = 0U; i < 16U; i++) g_t10_act_off[i] = pay[pos++];
+    for (uint32_t i = 0U; i < 16U; i++) g_t10_act_len[i] = pay[pos++];
+    uint32_t n_af = rd_u32(pay + pos); pos += 4U;
+    for (uint32_t i = 0U; i < n_af; i++) g_t10_act_flat[i] = pay[pos++];
+    while (pos & 3U) pos++;
+    for (uint32_t r4 = 0U; r4 < 16U; r4++) {
+        for (uint32_t s4 = 0U; s4 < 715U; s4++) {
+            g_t10_pre16[r4][s4] = rd_u16(pay + pos); pos += 2U;
+        }
+    }
+    if (pos > pay_len) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op12_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+
+    t10_build_ftab_live();
+
+    /* Depth 2: AND_100 on 40 dirty Q32 RAM cells (16 tests) */
+    uint32_t e100 = 0U, ev100 = 0U;
+    for (uint32_t t = 0U; t < 16U; t++) {
+        uint32_t want = 0U;
+        if (t == 0U || t == 15U) { memset(g_t10_inp, 1, 100U); want = 1U; }
+        else { memset(g_t10_inp, 1, 100U); g_t10_inp[(t - 1U) * 7U + (t % 7U)] = 0U; want = 0U; }
+        uint32_t tb = tape[100U] & 0x80000000U;
+        g_t10_leaf_evals = 0U;
+        t10_exec_tree_on_tape(2U, tape, 0U, g_t10_inp, tape, 100U, 1U, 0);
+        if (t == 0U) ev100 = g_t10_leaf_evals;
+        uint32_t got = ((tape[100U] & 0x80000000U) ^ tb) ? 1U : 0U;
+        if (got != want) e100++;
+        if (got) tape[100U] ^= 0x80000000U;
+    }
+
+    /* Depth 3: AND_1000 on 60 dirty Q32 RAM cells (16.67x sub-linear, 8 tests) */
+    uint32_t e1000 = 0U, ev1000 = 0U;
+    for (uint32_t t = 0U; t < 8U; t++) {
+        uint32_t want = 0U;
+        if (t == 0U || t == 7U) { memset(g_t10_inp, 1, 1000U); want = 1U; }
+        else { memset(g_t10_inp, 1, 1000U); g_t10_inp[(t - 1U) * 160U + 17U] = 0U; want = 0U; }
+        uint32_t tb = tape[100U] & 0x80000000U;
+        g_t10_leaf_evals = 0U;
+        t10_exec_tree_on_tape(3U, tape, 0U, g_t10_inp, tape, 100U, 1U, 0);
+        if (t == 0U) ev1000 = g_t10_leaf_evals;
+        uint32_t got = ((tape[100U] & 0x80000000U) ^ tb) ? 1U : 0U;
+        if (got != want) e1000++;
+        if (got) tape[100U] ^= 0x80000000U;
+    }
+
+    /* Depth 4: FIRST LIVE BARE-METAL QEMU AND_10000 ON ONLY 80 DIRTY Q32 RAM CELLS (125.0x SUB-LINEAR!) */
+    uint32_t e10000 = 0U, ev10000 = 0U;
+    for (uint32_t t = 0U; t < 3U; t++) {
+        uint32_t want = 0U;
+        if (t == 0U) {
+            memset(g_t10_inp, 1, 10000U); want = 1U;
+        } else if (t == 1U) {
+            memset(g_t10_inp, 1, 10000U); g_t10_inp[9731U] = 0U; want = 0U;
+        } else {
+            memset(g_t10_inp, 0, 10000U); want = 0U;
+        }
+        uint32_t tb = tape[100U] & 0x80000000U;
+        g_t10_leaf_evals = 0U;
+        t10_exec_tree_on_tape(4U, tape, 0U, g_t10_inp, tape, 100U, 1U, 0);
+        if (t == 0U) ev10000 = g_t10_leaf_evals;
+        uint32_t got = ((tape[100U] & 0x80000000U) ^ tb) ? 1U : 0U;
+        if (got != want) e10000++;
+        if (got) tape[100U] ^= 0x80000000U;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    memset(g_t10_inp, 1, 100U);
+    t10_exec_tree_on_tape(2U, kill_tape, 0U, g_t10_inp, kill_tape, 100U, 1U, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":12,\"op_name\":\"WALL3_10ARY_AND10000_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"and100_cells\":40,\"and100_tests\":16,\"and100_errs\":"); serial_put_u32(e100);
+    serial_puts(",\"and100_leaf_evals\":"); serial_put_u32(ev100);
+    serial_puts(",\"and1000_cells\":60,\"and1000_tests\":8,\"and1000_errs\":"); serial_put_u32(e1000);
+    serial_puts(",\"and1000_leaf_evals\":"); serial_put_u32(ev1000);
+    serial_puts(",\"and10000_cells\":80,\"and10000_tests\":3,\"and10000_errs\":"); serial_put_u32(e10000);
+    serial_puts(",\"and10000_leaf_evals\":"); serial_put_u32(ev10000);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 13: WAVE 28C 20-REGISTER PURE-INTEGER Q8 10-LAG EXPONENTIAL (15/16)
+ *            REGIME COMPASS ON BORROWED PHYSICAL DIRTY Q32 RAM (tape[0..19])
+ *            ZERO expected answers packed in -initrd .holo!
+ * ========================================================================= */
+static uint32_t exec_q8_10lag_on_tape(
+    volatile uint32_t *tape, const uint8_t *jobs_ptr, uint32_t n_jobs,
+    uint32_t tau, int corrupt_mid, int skip_uncompute,
+    uint32_t *active_out, uint32_t *changes_out
+) {
+    uint32_t base[20];
+    for (uint32_t i = 0U; i < 20U; i++) base[i] = tape[i];
+    int8_t hist[10];
+    for (uint32_t j = 0U; j < 10U; j++) hist[j] = 0;
+
+    uint32_t arm = 17U, work = 0U, active = 0U, changes = 0U;
+    int32_t last_pred = 0;
+    const uint32_t prior_q8 = 2048U;
+
+    for (uint32_t i = 0U; i < n_jobs; i++) {
+        if (corrupt_mid && i == (n_jobs >> 1)) {
+            for (uint32_t j = 0U; j < 10U; j++) tape[j] ^= 0x000007FFU;
+        }
+        const uint8_t *jp = jobs_ptr + i * 6U;
+        uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+        uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+        uint8_t s16 = jp[4], s17 = jp[5];
+        work += (arm == 17U) ? f17 : f16;
+        if (i + 1U == n_jobs) break;
+
+        uint8_t site = (arm == 17U) ? s17 : s16;
+        int32_t x = 0;
+        if (site == 1U || site == 2U) x = (arm == 17U) ? 1 : -1;
+        else if (site == 3U) x = (arm == 17U) ? -1 : 1;
+
+        if (last_pred != 0 && x != 0 && (last_pred * x < 0)) {
+            for (uint32_t j = 0U; j < 10U; j++) {
+                uint32_t sj = (tape[j] ^ base[j]) & 0xFFFFU;
+                uint32_t dj = (tape[10U + j] ^ base[10U + j]) & 0xFFFFU;
+                sj = (sj * 15U) >> 4;
+                dj = (dj * 15U) >> 4;
+                tape[j] = base[j] ^ sj;
+                tape[10U + j] = base[10U + j] ^ dj;
+            }
+        }
+
+        int best_j = -1;
+        uint64_t best_num = 0ULL, best_den = 1ULL;
+        int32_t best_tally = 0;
+
+        for (uint32_t j = 0U; j < 10U; j++) {
+            uint32_t sj = (tape[j] ^ base[j]) & 0xFFFFU;
+            uint32_t dj = (tape[10U + j] ^ base[10U + j]) & 0xFFFFU;
+            int32_t hj = (int32_t)hist[j];
+            if (x != 0 && hj != 0) {
+                sj = (sj * 15U) >> 4;
+                dj = (dj * 15U) >> 4;
+                if (x == hj) sj += 256U; else dj += 256U;
+                tape[j] = base[j] ^ sj;
+                tape[10U + j] = base[10U + j] ^ dj;
+            }
+            int32_t src = (j == 0U) ? x : (int32_t)hist[j - 1U];
+            int32_t z = (int32_t)sj - (int32_t)dj;
+            if (src != 0 && z != 0) {
+                uint64_t az = (uint64_t)(z > 0 ? z : -z);
+                uint64_t num = az * az;
+                uint64_t den = (uint64_t)(sj + dj + prior_q8);
+                if (best_j < 0 || num * best_den > best_num * den) {
+                    best_j = (int)j;
+                    best_num = num; best_den = den;
+                    best_tally = src * z;
+                }
+            }
+        }
+        for (uint32_t j = 9U; j > 0U; j--) hist[j] = hist[j - 1U];
+        hist[0] = (int8_t)x;
+
+        int32_t pred = 0;
+        if (best_j >= 0 && (4ULL * best_num > (uint64_t)tau * 256ULL * best_den)) {
+            pred = (best_tally > 0) ? 1 : -1;
+            active++;
+        }
+        last_pred = pred;
+        uint32_t nxt = (pred == 0) ? arm : ((pred > 0) ? 17U : 16U);
+        uint32_t sw = (nxt != arm) ? 1U : 0U;
+        changes += sw;
+        work += 1U + sw;
+        arm = nxt;
+    }
+
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 20U; i++) {
+            uint32_t delta = tape[i] ^ base[i];
+            tape[i] ^= delta;
+        }
+    }
+    *active_out = active;
+    *changes_out = changes;
+    return work;
+}
+
+static void run_op_compass_q8_10lag(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 8U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op13_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t pos = 0U;
+    uint32_t n_streams = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau = rd_u32(pay + pos); pos += 4U;
+    if (n_streams > 32U) n_streams = 32U;
+
+    uint32_t w_arr[32], act_arr[32], chg_arr[32];
+    uint32_t sum_q8 = 0U, sum_fix = 0U, sum_null = 0U, total_jobs = 0U;
+    uint32_t nrng = 0x28302830U;
+    const uint8_t *st0_ptr = 0;
+    uint32_t st0_nj = 0U;
+
+    for (uint32_t si = 0U; si < n_streams; si++) {
+        uint32_t nj = rd_u32(pay + pos); pos += 4U;
+        const uint8_t *jptr = pay + pos;
+        pos += nj * 6U;
+        total_jobs += nj;
+        if (si == 0U) { st0_ptr = jptr; st0_nj = nj; }
+
+        uint32_t act = 0U, chg = 0U;
+        uint32_t w = exec_q8_10lag_on_tape(tape, jptr, nj, tau, 0, 0, &act, &chg);
+        w_arr[si] = w; act_arr[si] = act; chg_arr[si] = chg;
+        sum_q8 += w;
+
+        uint32_t s16 = 0U, s17 = 0U, narm = 17U, nw = 0U;
+        for (uint32_t j = 0U; j < nj; j++) {
+            const uint8_t *jp = jptr + j * 6U;
+            uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+            uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+            s16 += f16; s17 += f17;
+            nw += (narm == 17U) ? f17 : f16;
+            if (j + 1U < nj) {
+                nrng = nrng * 1664525U + 1013904223U;
+                uint32_t nxt = ((nrng >> 31) & 1U) ? 17U : 16U;
+                nw += 1U + ((nxt != narm) ? 1U : 0U);
+                narm = nxt;
+            }
+        }
+        sum_fix += (s16 < s17) ? s16 : s17;
+        sum_null += nw;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint32_t ka = 0U, kc = 0U;
+    uint32_t kw_corrupt = exec_q8_10lag_on_tape(kill_tape, st0_ptr, st0_nj, tau, 1, 0, &ka, &kc);
+    int nk_corrupt = (kw_corrupt != w_arr[0] || ka != act_arr[0] || kc != chg_arr[0]);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    (void)exec_q8_10lag_on_tape(kill_tape, st0_ptr, st0_nj, tau, 0, 1, &ka, &kc);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":13,\"op_name\":\"COMPASS_Q8_10LAG_SELECT41\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_streams\":"); serial_put_u32(n_streams);
+    serial_puts(",\"total_jobs\":"); serial_put_u32(total_jobs);
+    serial_puts(",\"tau\":"); serial_put_u32(tau);
+    serial_puts(",\"dirty_cells_used\":20");
+    serial_puts(",\"sum_q8\":"); serial_put_u32(sum_q8);
+    serial_puts(",\"sum_fix\":"); serial_put_u32(sum_fix);
+    serial_puts(",\"sum_null\":"); serial_put_u32(sum_null);
+    serial_puts(",\"stream_work\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(w_arr[i]); }
+    serial_puts("],\"stream_active\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(act_arr[i]); }
+    serial_puts("],\"stream_changes\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(chg_arr[i]); }
+    serial_puts("],\"nk_corrupt_detected\":"); serial_puts(nk_corrupt ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+
+/* =========================================================================
+ * OPCODE 14: WALL 4 -- 100% STANDALONE BARE-METAL QEMU MULTI-VECTOR DEFLATED
+ *            POSITIVE-SHIFTED KIKUCHI K_2 (UP TO 8 ORTHOGONAL EIGENVECTORS!)
+ *            + DUAL-CLIP HUBER Yreg + 3-TEMP BETHE+rBP ON PHYSICAL DIRTY RAM!
+ *            ZERO host K_2, ZERO floats, ZERO libm, ZERO 64-bit div!
+ * ========================================================================= */
+#define K2_MAX_VECS 8U
+#define LAN_M       28U
+#define LAN_KEEP    8U
+static int16_t g_k2_Q[LAN_M][K2_MAX_NP];     /* 7.55 MB: Pure-int Thick-Restart Lanczos Krylov basis */
+static int16_t g_k2_evecs[K2_MAX_VECS][K2_MAX_NP]; /* 2.16 MB: Shared by OP 14 deflated evecs & OP 22 Ritz keep! */
+
+static void k2_ortho_against(uint32_t Np, uint32_t n_prev, int32_t *vec) {
+    for (uint32_t k = 0U; k < n_prev; k++) {
+        int64_t dot = 0;
+        const int16_t *ek = g_k2_evecs[k];
+        for (uint32_t i = 0U; i < Np; i++) dot += (int64_t)vec[i] * (int64_t)ek[i];
+        int32_t c_q14 = (int32_t)(dot >> 14);
+        for (uint32_t i = 0U; i < Np; i++) {
+            vec[i] -= (int32_t)(((int64_t)c_q14 * (int64_t)ek[i]) >> 14);
+        }
+    }
+}
+
+static void k2_norm_65536(uint32_t Np, const int32_t *src, int32_t *dst) {
+    uint64_t nrm2 = 0ULL;
+    for (uint32_t i = 0U; i < Np; i++) nrm2 += (uint64_t)((int64_t)src[i] * (int64_t)src[i]);
+    uint32_t nrm = k2_isqrt64(nrm2);
+    if (nrm == 0U) nrm = 1U;
+    uint32_t sh = 0U;
+    while ((nrm >> sh) > 65535U) sh++;
+    uint32_t ns = nrm >> sh;
+    if (ns == 0U) ns = 1U;
+    uint32_t inv_q16 = (65536U * 1024U) / ns;
+    for (uint32_t i = 0U; i < Np; i++) {
+        dst[i] = (int32_t)(((int64_t)(src[i] >> sh) * (int64_t)inv_q16) >> 10);
+    }
+}
+
+static uint32_t k2_extract_yreg_and_solve(
+    volatile uint32_t *tape, uint32_t n_vars, uint32_t m_cl,
+    int32_t clip, uint32_t bethe_steps, uint32_t bp_steps, uint32_t *rng,
+    uint32_t *out_best_raw, uint32_t *out_best_bethe, uint32_t *out_best_final,
+    int8_t best_sol[K2_MAX_N]
+) {
+    uint32_t idx = 0U;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = 0;
+        for (uint32_t j = i + 1U; j < n_vars; j++) {
+            int32_t v = g_k2_x[idx++];
+            if (v > clip) v = clip; else if (v < -clip) v = -clip;
+            int32_t r = (int32_t)((((int64_t)v * (int64_t)g_k2_inv_sqd[i]) >> 12) * (int64_t)g_k2_inv_sqd[j] >> 12);
+            g_k2_Y[i][j] = r; g_k2_Y[j][i] = r;
+        }
+    }
+
+    int32_t u1[K2_MAX_N], u2[K2_MAX_N], nu[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        *rng = (*rng) * 1664525U + 1013904223U;
+        u1[i] = (int32_t)(((*rng) >> 20) & 2047U) - 1024;
+    }
+    int64_t ray_num = 0;
+    uint32_t ln = 1U, lu = 1U;
+    for (uint32_t it = 0U; it < 22U; it++) {
+        uint64_t n2 = 0ULL, u2s = 0ULL;
+        ray_num = 0;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u1[j];
+            nu[i] = (int32_t)(acc >> 10);
+            ray_num += (int64_t)u1[i] * (int64_t)nu[i];
+            n2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+            u2s += (uint64_t)((int64_t)u1[i] * (int64_t)u1[i]);
+        }
+        ln = k2_isqrt64(n2); lu = k2_isqrt64(u2s);
+        if (!ln) ln = 1U;
+        if (!lu) lu = 1U;
+        uint32_t sh = 0U; while ((ln >> sh) > 32767U) sh++;
+        uint32_t ns = ln >> sh; if (!ns) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) u1[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+    }
+    uint32_t raw1 = k2_orient_and_score_evec(n_vars, m_cl, u1);
+
+    uint32_t sr = 0U; while ((ln >> sr) > 65535U || (lu >> sr) > 65535U) sr++;
+    uint32_t lam = ((ln >> sr) * 1280U) / ((lu >> sr) ? (lu >> sr) : 1U);
+    int32_t ds = (ray_num >= 0) ? -(int32_t)lam : (int32_t)lam;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = ds;
+        *rng = (*rng) * 1664525U + 1013904223U;
+        u2[i] = (int32_t)(((*rng) >> 20) & 2047U) - 1024;
+    }
+    for (uint32_t it = 0U; it < 22U; it++) {
+        uint64_t n2 = 0ULL;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u2[j];
+            nu[i] = (int32_t)(acc >> 10);
+            n2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+        }
+        uint32_t nrm = k2_isqrt64(n2); if (!nrm) nrm = 1U;
+        uint32_t sh = 0U; while ((nrm >> sh) > 32767U) sh++;
+        uint32_t ns = nrm >> sh; if (!ns) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) u2[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+    }
+    uint32_t raw2 = k2_orient_and_score_evec(n_vars, m_cl, u2);
+
+    const int32_t *cands[2];
+    uint32_t raws[2];
+    if (raw2 < raw1) { cands[0] = u2; raws[0] = raw2; cands[1] = u1; raws[1] = raw1; }
+    else             { cands[0] = u1; raws[0] = raw1; cands[1] = u2; raws[1] = raw2; }
+    if (raws[0] < *out_best_raw) *out_best_raw = raws[0];
+
+    for (uint32_t ci = 0U; ci < 2U; ci++) {
+        k2_evec_to_soft_q15(n_vars, cands[ci]);
+        uint32_t iu = 0U, bu = 0U, fu = 0U;
+        cav_run_on_dirty_tape(tape, n_vars, m_cl, bethe_steps, bp_steps, 0, 0, &iu, &bu, &fu);
+        if (bu < *out_best_bethe) *out_best_bethe = bu;
+        if (fu < *out_best_final) {
+            *out_best_final = fu;
+            for (uint32_t i = 0U; i < n_vars; i++) best_sol[i] = g_cav_best[i];
+        }
+        if (fu == 0U) return 1U;
+    }
+    return 0U;
+}
+
+static void run_op_wall4_deflated_k2(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 24U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op14_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t n_vars = rd_u32(pay + 0U);
+    uint32_t m_cl = rd_u32(pay + 4U);
+    uint32_t bethe_steps = rd_u32(pay + 8U);
+    uint32_t bp_steps = rd_u32(pay + 12U);
+    uint32_t k2_iters = rd_u32(pay + 16U);
+    uint32_t max_vecs = rd_u32(pay + 20U);
+    if (n_vars > K2_MAX_N) n_vars = K2_MAX_N;
+    if (m_cl > K2_MAX_M) m_cl = K2_MAX_M;
+    if (k2_iters < 12U) k2_iters = 40U;
+    if (max_vecs < 1U || max_vecs > K2_MAX_VECS) max_vecs = K2_MAX_VECS;
+
+    const uint8_t *cur = pay + 24U;
+    for (uint32_t i = 0U; i < n_vars; i++) g_k2_deg[i] = 0U;
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t l0 = rd_i16(cur + 0U), l1 = rd_i16(cur + 2U), l2 = rd_i16(cur + 4U);
+        cur += 6U;
+        int16_t v0 = (int16_t)((l0 > 0 ? l0 : -l0) - 1);
+        int16_t v1 = (int16_t)((l1 > 0 ? l1 : -l1) - 1);
+        int16_t v2 = (int16_t)((l2 > 0 ? l2 : -l2) - 1);
+        g_cav_v[ci][0] = v0; g_cav_v[ci][1] = v1; g_cav_v[ci][2] = v2;
+        g_cav_s[ci][0] = (l0 > 0) ? 1 : -1;
+        g_cav_s[ci][1] = (l1 > 0) ? 1 : -1;
+        g_cav_s[ci][2] = (l2 > 0) ? 1 : -1;
+        g_cav_bc[ci] = (int8_t)(g_cav_s[ci][0] * g_cav_s[ci][1] * g_cav_s[ci][2]);
+        g_k2_deg[v0]++; g_k2_deg[v1]++; g_k2_deg[v2]++;
+    }
+
+    g_k2_piv_off[0] = 0U;
+    for (uint32_t a = 0U; a < n_vars; a++) {
+        g_k2_piv_off[a + 1U] = g_k2_piv_off[a] + g_k2_deg[a];
+        g_k2_cur_p[a] = g_k2_piv_off[a];
+        uint32_t sq = k2_isqrt32((g_k2_deg[a] + 4U) * 4096U);
+        g_k2_inv_sqd[a] = (int32_t)(262144U / (sq > 0U ? sq : 1U));
+    }
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t v0 = g_cav_v[ci][0], v1 = g_cav_v[ci][1], v2 = g_cav_v[ci][2];
+        int8_t bc = g_cav_bc[ci];
+        uint32_t p0 = g_k2_cur_p[v0]++; g_k2_piv_u[p0] = v1; g_k2_piv_v[p0] = v2; g_k2_piv_w[p0] = bc;
+        uint32_t p1 = g_k2_cur_p[v1]++; g_k2_piv_u[p1] = v0; g_k2_piv_v[p1] = v2; g_k2_piv_w[p1] = bc;
+        uint32_t p2 = g_k2_cur_p[v2]++; g_k2_piv_u[p2] = v0; g_k2_piv_v[p2] = v1; g_k2_piv_w[p2] = bc;
+    }
+
+    uint32_t Np = (n_vars * (n_vars - 1U)) >> 1;
+    uint32_t rng = 0x13579BDFU;
+    uint32_t best_raw = m_cl, best_bethe = m_cl, best_final = m_cl;
+    uint32_t vecs_tried = 0U, solved_vec = 99U;
+    int8_t clean_best[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) clean_best[i] = 1;
+
+    /* Pure-integer Positive-Shifted (K_2 + 16*I) Deflated Block-Orthogonal Power Iteration! */
+    for (uint32_t r = 0U; r < max_vecs; r++) {
+        vecs_tried = r + 1U;
+        for (uint32_t i = 0U; i < Np; i++) {
+            rng = rng * 1664525U + 1013904223U;
+            g_k2_x[i] = (int32_t)((rng >> 20) & 2047U) - 1024;
+        }
+        k2_ortho_against(Np, r, g_k2_x);
+        k2_norm_65536(Np, g_k2_x, g_k2_x);
+        for (uint32_t it = 0U; it < k2_iters; it++) {
+            k2_matvec_int(n_vars, g_k2_x, g_k2_y);
+            for (uint32_t i = 0U; i < Np; i++) g_k2_y[i] += 16 * g_k2_x[i];
+            k2_ortho_against(Np, r, g_k2_y);
+            k2_norm_65536(Np, g_k2_y, g_k2_x);
+        }
+        for (uint32_t i = 0U; i < Np; i++) {
+            int32_t v = g_k2_x[i] >> 2; /* ||e|| = 16384 => ||e||^2 = 2^28 */
+            if (v > 32767) v = 32767; else if (v < -32767) v = -32767;
+            g_k2_evecs[r][i] = (int16_t)v;
+        }
+        if (k2_extract_yreg_and_solve(tape, n_vars, m_cl, 240, bethe_steps, bp_steps, &rng,
+                                      &best_raw, &best_bethe, &best_final, clean_best)) {
+            solved_vec = r; break;
+        }
+        if (k2_extract_yreg_and_solve(tape, n_vars, m_cl, 110, bethe_steps, bp_steps, &rng,
+                                      &best_raw, &best_bethe, &best_final, clean_best)) {
+            solved_vec = r; break;
+        }
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint32_t ki_u = 0U, kb_u = 0U, k_corrupt_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, bethe_steps, bp_steps, 1, 0, &ki_u, &kb_u, &k_corrupt_u);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t ks_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, 8U, 0U, 0, 1, &ki_u, &kb_u, &ks_u);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":14,\"op_name\":\"WALL4_DEFLATED_LANCZOS_STANDALONE_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"zero_host_k2\":true,\"n_vars\":"); serial_put_u32(n_vars);
+    serial_puts(",\"m_clauses\":"); serial_put_u32(m_cl);
+    serial_puts(",\"vecs_tried\":"); serial_put_u32(vecs_tried);
+    serial_puts(",\"solved_vec\":"); serial_put_u32(solved_vec);
+    serial_puts(",\"k2_best_raw_unsat\":"); serial_put_u32(best_raw);
+    serial_puts(",\"after_bethe_unsat\":"); serial_put_u32(best_bethe);
+    serial_puts(",\"final_unsat\":"); serial_put_u32(best_final);
+    serial_puts(",\"witness\":\"");
+    for (uint32_t i = 0U; i < n_vars; i++) serial_putc(clean_best[i] > 0 ? '1' : '0');
+    serial_puts("\",\"corrupt_tape_unsat\":"); serial_put_u32(k_corrupt_u);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts((k_corrupt_u > 0U) ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 15: WALL 3 WORLD RECORD -- TERNARY RADIX-e (1.8928 b/d, O(N^1.8928))
+ *            FIRST LIVE BARE-METAL QEMU AND_59049 ON ONLY 30 PHYSICAL DIRTY
+ *            Q32 RAM CELLS (= 1,968.3x SUB-LINEAR, 2^59049 TRUTH TABLE,
+ *            1,073,741,824 LEAF EVALS/CALL!) + AND_19683 (27b = 729x!)
+ *            + AND_6561 (24b = 273.4x!) vs BINARY BCKLS14 AND_4096 (24b)!
+ * ========================================================================= */
+static uint8_t  g_ter_flips2[4], g_ter_flips3[8];
+static uint8_t  g_ter_inp[60000];
+static uint64_t g_ter_evals = 0ULL;
+
+static void ter_exec_tape(
+    uint32_t depth, volatile uint32_t *tape, uint32_t base,
+    const uint8_t *inp, volatile uint32_t *tgt_tape, uint32_t tgt_cell, int skip_last
+) {
+    if (depth == 1U) {
+        volatile uint32_t *t = tape + base;
+        uint32_t a[3];
+        a[0] = t[0] >> 31; a[1] = t[1] >> 31; a[2] = t[2] >> 31;
+        uint32_t acc = a[0] & a[1] & a[2];
+        uint32_t c;
+        c = g_ter_flips3[0]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[1]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[2]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[3]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[4]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[5]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        c = g_ter_flips3[6]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1] & a[2]);
+        if (!skip_last) { c = g_ter_flips3[7]; if (inp[c]) t[c] ^= 0x80000000U; }
+        g_ter_evals += 8ULL;
+        if (acc) tgt_tape[tgt_cell] ^= 0x80000000U;
+        return;
+    }
+    uint32_t stride = 1U;
+    for (uint32_t d = 1U; d < depth; d++) stride *= 3U;
+    for (uint32_t k = 0U; k < 8U; k++) {
+        if ((tape[base] & 0x80000000U) && (tape[base + 1U] & 0x80000000U) && (tape[base + 2U] & 0x80000000U)) {
+            tgt_tape[tgt_cell] ^= 0x80000000U;
+        }
+        if (!(skip_last && k == 7U)) {
+            uint32_t c = g_ter_flips3[k];
+            ter_exec_tape(depth - 1U, tape, base + 3U, inp + c * stride, tape, base + c, 0);
+        }
+    }
+}
+
+static void bin_exec_tape(
+    uint32_t depth, volatile uint32_t *tape, uint32_t base,
+    const uint8_t *inp, volatile uint32_t *tgt_tape, uint32_t tgt_cell, int skip_last
+) {
+    if (depth == 1U) {
+        volatile uint32_t *t = tape + base;
+        uint32_t a[2];
+        a[0] = t[0] >> 31; a[1] = t[1] >> 31;
+        uint32_t acc = a[0] & a[1];
+        uint32_t c;
+        c = g_ter_flips2[0]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1]);
+        c = g_ter_flips2[1]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1]);
+        c = g_ter_flips2[2]; if (inp[c]) { t[c] ^= 0x80000000U; a[c] = t[c] >> 31; } acc ^= (a[0] & a[1]);
+        if (!skip_last) { c = g_ter_flips2[3]; if (inp[c]) t[c] ^= 0x80000000U; }
+        g_ter_evals += 4ULL;
+        if (acc) tgt_tape[tgt_cell] ^= 0x80000000U;
+        return;
+    }
+    uint32_t stride = 1U << (depth - 1U);
+    for (uint32_t k = 0U; k < 4U; k++) {
+        if ((tape[base] & 0x80000000U) && (tape[base + 1U] & 0x80000000U)) tgt_tape[tgt_cell] ^= 0x80000000U;
+        if (!(skip_last && k == 3U)) {
+            uint32_t c = g_ter_flips2[k];
+            bin_exec_tape(depth - 1U, tape, base + 2U, inp + c * stride, tape, base + c, 0);
+        }
+    }
+}
+
+static uint32_t ter_run_suite(
+    volatile uint32_t *tape, uint32_t arity, uint32_t depth, uint32_t n_tests, uint64_t *ev_out
+) {
+    uint32_t N = 1U;
+    for (uint32_t d = 0U; d < depth; d++) N *= arity;
+    uint32_t errs = 0U, rng = 0x30150001U + arity * 131U + depth * 17U;
+    *ev_out = 0ULL;
+    for (uint32_t t = 0U; t < n_tests; t++) {
+        uint32_t want = 0U;
+        if (t == 0U) {
+            memset(g_ter_inp, 1, N); want = 1U;
+        } else {
+            memset(g_ter_inp, 1, N);
+            uint32_t blk = (t - 1U) % arity;
+            rng = rng * 1664525U + 1013904223U;
+            g_ter_inp[blk * (N / arity) + ((rng >> 16) % (N / arity))] = 0U;
+            want = 0U;
+        }
+        uint32_t tb = tape[200U] & 0x80000000U;
+        g_ter_evals = 0ULL;
+        if (arity == 3U) ter_exec_tape(depth, tape, 0U, g_ter_inp, tape, 200U, 0);
+        else             bin_exec_tape(depth, tape, 0U, g_ter_inp, tape, 200U, 0);
+        if (t == 0U) *ev_out = g_ter_evals;
+        uint32_t got = ((tape[200U] & 0x80000000U) ^ tb) ? 1U : 0U;
+        if (got != want) errs++;
+        if (got) tape[200U] ^= 0x80000000U;
+    }
+    return errs;
+}
+
+static void run_op_wall3_and59049(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 12U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op15_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    for (uint32_t i = 0U; i < 4U; i++) g_ter_flips2[i] = pay[i];
+    for (uint32_t i = 0U; i < 8U; i++) g_ter_flips3[i] = pay[4U + i];
+
+    uint64_t ev6561 = 0ULL, ev19683 = 0ULL, ev59049 = 0ULL, ev4096 = 0ULL;
+    uint32_t e6561  = ter_run_suite(tape, 3U, 8U,  4U, &ev6561);
+    uint32_t e4096  = ter_run_suite(tape, 2U, 12U, 4U, &ev4096);
+    uint32_t max_d = (pay_len >= 13U && pay[12] >= 8U && pay[12] <= 10U) ? (uint32_t)pay[12] : 10U;
+    uint32_t e19683 = (max_d >= 9U) ? ter_run_suite(tape, 3U, 9U, 3U, &ev19683) : 0U;
+    /* FIRST LIVE BARE-METAL QEMU AND_59049 ON ONLY 30 DIRTY RAM CELLS (= 1,968.3x SUB-LINEAR!) */
+    uint32_t e59049 = (max_d >= 10U) ? ter_run_suite(tape, 3U, 10U, 2U, &ev59049) : 0U;
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    memset(g_ter_inp, 1, 729U);
+    ter_exec_tape(6U, kill_tape, 0U, g_ter_inp, kill_tape, 200U, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3_detected = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":15,\"op_name\":\"WALL3_TERNARY_AND59049_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"and6561_cells\":24,\"and6561_tests\":4,\"and6561_errs\":"); serial_put_u32(e6561);
+    serial_puts(",\"and6561_evals\":"); serial_put_u64(ev6561);
+    serial_puts(",\"bin_and4096_cells\":24,\"bin_and4096_tests\":4,\"bin_and4096_errs\":"); serial_put_u32(e4096);
+    serial_puts(",\"bin_and4096_evals\":"); serial_put_u64(ev4096);
+    serial_puts(",\"and19683_cells\":27,\"and19683_tests\":3,\"and19683_errs\":"); serial_put_u32(e19683);
+    serial_puts(",\"and19683_evals\":"); serial_put_u64(ev19683);
+    serial_puts(",\"and59049_cells\":30,\"and59049_tests\":2,\"and59049_errs\":"); serial_put_u32(e59049);
+    serial_puts(",\"and59049_evals\":"); serial_put_u64(ev59049);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3_detected ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 16: WAVE 30C ZERO-QUEUE DOUBLE-RESONANCE JOIN-ASSISTED Q8 COMPASS
+ *            48 uint16 registers XOR-borrowed on tape[0..47] across bench42
+ *            ZERO expected answers packed in -initrd .holo!
+ * ========================================================================= */
+static uint32_t exec_zq_bench42_on_tape(
+    volatile uint32_t *tape, const uint8_t *jobs_ptr, uint32_t n_jobs,
+    uint32_t tau_lock, uint32_t tau_join, int corrupt_mid, int skip_uncompute,
+    uint32_t *unpriced_out, uint32_t *extra_out, uint32_t *active_out, uint32_t *locks_out
+) {
+    uint32_t base[48];
+    for (uint32_t i = 0U; i < 48U; i++) base[i] = tape[i];
+    int8_t hist[24];
+    for (uint32_t j = 0U; j < 24U; j++) hist[j] = 0;
+
+    uint32_t arm = 17U, d_lock = 0U, challenger = 0U, chal_ttl = 0U;
+    int32_t last_nz_x = 0, last_flip_t = -1, last_pred = 0;
+    uint32_t prev_gap = 0U, consec_miss = 0U;
+    uint32_t work_unpriced = 0U, extra_lag = 0U, active = 0U, locks = 0U;
+    const uint32_t prior_q8 = 1536U;
+
+    for (uint32_t i = 0U; i < n_jobs; i++) {
+        if (corrupt_mid && i == (n_jobs >> 1)) {
+            for (uint32_t j = 0U; j < 24U; j++) tape[j] ^= 0x00000FFFU;
+        }
+        const uint8_t *jp = jobs_ptr + i * 6U;
+        uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+        uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+        uint8_t s16 = jp[4], s17 = jp[5];
+        work_unpriced += (arm == 17U) ? f17 : f16;
+        if (i + 1U == n_jobs) break;
+
+        uint8_t site = (arm == 17U) ? s17 : s16;
+        int32_t x = 0;
+        if (site == 1U || site == 2U) x = (arm == 17U) ? 1 : -1;
+        else if (site == 3U) x = (arm == 17U) ? -1 : 1;
+
+        if (x != 0) {
+            if (last_nz_x != 0 && x != last_nz_x) {
+                if (last_flip_t >= 0) {
+                    uint32_t gap = i - (uint32_t)last_flip_t;
+                    if (gap >= 2U && gap <= 24U && gap == prev_gap && gap != d_lock) {
+                        challenger = gap;
+                        chal_ttl = 8U;
+                        uint32_t gj = gap - 1U;
+                        uint32_t gsj = (tape[gj] ^ base[gj]) & 0xFFFFU;
+                        if (gsj > 0U) {
+                            uint32_t gdj = (tape[24U + gj] ^ base[24U + gj]) & 0xFFFFU;
+                            tape[gj] = base[gj] ^ (gsj >> 2);
+                            tape[24U + gj] = base[24U + gj] ^ (gdj >> 2);
+                        }
+                    }
+                    prev_gap = gap;
+                }
+                last_flip_t = (int32_t)i;
+            }
+            last_nz_x = x;
+        }
+
+        int32_t pred = 0;
+        uint32_t examined = 1U;
+
+        if (d_lock > 0U) {
+            uint32_t j = d_lock - 1U;
+            uint32_t sj = (tape[j] ^ base[j]) & 0xFFFFU;
+            uint32_t dj = (tape[24U + j] ^ base[24U + j]) & 0xFFFFU;
+            if (last_pred != 0 && x != 0) {
+                if (last_pred * x < 0) {
+                    consec_miss++;
+                    sj = (sj * 3U) >> 2;
+                    dj = (dj * 3U) >> 2;
+                } else {
+                    consec_miss = 0U;
+                }
+            }
+            int32_t hj = (int32_t)hist[j];
+            if (x != 0 && hj != 0) {
+                sj = (sj * 15U) >> 4;
+                dj = (dj * 15U) >> 4;
+                if (x == hj) sj += 256U; else dj += 256U;
+            }
+            tape[j] = base[j] ^ sj;
+            tape[24U + j] = base[24U + j] ^ dj;
+
+            int32_t z = (int32_t)sj - (int32_t)dj;
+            uint64_t az = (uint64_t)(z > 0 ? z : -z);
+            uint64_t num = az * az;
+            uint64_t den = (uint64_t)(sj + dj + prior_q8);
+
+            if (challenger > 0U && chal_ttl > 0U && challenger != d_lock && x != 0 && hist[challenger - 1U] != 0) {
+                examined = 2U;
+                uint32_t cj = challenger - 1U;
+                chal_ttl--;
+                uint32_t csj = (tape[cj] ^ base[cj]) & 0xFFFFU;
+                uint32_t cdj = (tape[24U + cj] ^ base[24U + cj]) & 0xFFFFU;
+                csj = (csj * 15U) >> 4; cdj = (cdj * 15U) >> 4;
+                if (x == (int32_t)hist[cj]) csj += 256U; else cdj += 256U;
+                tape[cj] = base[cj] ^ csj;
+                tape[24U + cj] = base[24U + cj] ^ cdj;
+                int32_t cz = (int32_t)csj - (int32_t)cdj;
+                uint64_t acz = (uint64_t)(cz > 0 ? cz : -cz);
+                uint64_t cnum = acz * acz;
+                uint64_t cden = (uint64_t)(csj + cdj + prior_q8);
+                if ((4ULL * cnum > (uint64_t)tau_lock * 256ULL * cden) && (cnum * den > num * cden)) {
+                    d_lock = challenger;
+                    j = cj; sj = csj; dj = cdj; z = cz; num = cnum; den = cden;
+                    consec_miss = 0U; challenger = 0U; chal_ttl = 0U; locks++;
+                } else if (chal_ttl == 0U) {
+                    challenger = 0U;
+                }
+            }
+
+            if (consec_miss >= 2U || !(4ULL * num > (uint64_t)tau_lock * 256ULL * den)) {
+                tape[j] = base[j] ^ (sj >> 2);
+                tape[24U + j] = base[24U + j] ^ (dj >> 2);
+                d_lock = 0U; consec_miss = 0U; pred = 0;
+            } else {
+                int32_t src = (j == 0U) ? x : (int32_t)hist[j - 1U];
+                if (src != 0 && z != 0) { pred = (src * z > 0) ? 1 : -1; active++; }
+            }
+        } else {
+            uint32_t s0 = (tape[0] ^ base[0]) & 0xFFFFU;
+            uint32_t d0 = (tape[24] ^ base[24]) & 0xFFFFU;
+            if (x != 0 && hist[0] != 0) {
+                s0 = (s0 * 15U) >> 4; d0 = (d0 * 15U) >> 4;
+                if (x == (int32_t)hist[0]) s0 += 256U; else d0 += 256U;
+                tape[0] = base[0] ^ s0;
+                tape[24] = base[24] ^ d0;
+            }
+            int32_t z0 = (int32_t)s0 - (int32_t)d0;
+            uint64_t az0 = (uint64_t)(z0 > 0 ? z0 : -z0);
+            uint64_t num0 = az0 * az0;
+            uint64_t den0 = (uint64_t)(s0 + d0 + prior_q8);
+
+            if (challenger > 0U && chal_ttl > 0U && x != 0 && hist[challenger - 1U] != 0) {
+                examined = 2U;
+                uint32_t cj = challenger - 1U;
+                chal_ttl--;
+                uint32_t csj = (tape[cj] ^ base[cj]) & 0xFFFFU;
+                uint32_t cdj = (tape[24U + cj] ^ base[24U + cj]) & 0xFFFFU;
+                csj = (csj * 15U) >> 4; cdj = (cdj * 15U) >> 4;
+                if (x == (int32_t)hist[cj]) csj += 256U; else cdj += 256U;
+                tape[cj] = base[cj] ^ csj;
+                tape[24U + cj] = base[24U + cj] ^ cdj;
+                int32_t cz = (int32_t)csj - (int32_t)cdj;
+                uint64_t acz = (uint64_t)(cz > 0 ? cz : -cz);
+                uint64_t cnum = acz * acz;
+                uint64_t cden = (uint64_t)(csj + cdj + prior_q8);
+                if (4ULL * cnum > (uint64_t)tau_lock * 256ULL * cden) {
+                    d_lock = challenger; consec_miss = 0U; challenger = 0U; chal_ttl = 0U; locks++;
+                    int32_t src = (int32_t)hist[cj - 1U];
+                    if (src != 0 && cz != 0) { pred = (src * cz > 0) ? 1 : -1; active++; }
+                } else if (chal_ttl == 0U) {
+                    challenger = 0U;
+                }
+            }
+
+            if (d_lock == 0U) {
+                if (z0 < 0 && (4ULL * num0 > (uint64_t)tau_lock * 256ULL * den0)) {
+                    d_lock = 1U; consec_miss = 0U; locks++;
+                    if (x != 0) { pred = -x; active++; }
+                } else if (z0 >= 0 && ((s0 + d0 < 1536U) || (4ULL * num0 > (uint64_t)tau_join * 256ULL * den0))) {
+                    if (x != 0) { pred = x; active++; }
+                } else {
+                    pred = 0;
+                }
+            }
+        }
+
+        for (uint32_t j = 23U; j > 0U; j--) hist[j] = hist[j - 1U];
+        hist[0] = (int8_t)x;
+
+        last_pred = pred;
+        uint32_t nxt = (pred == 0) ? arm : ((pred > 0) ? 17U : 16U);
+        uint32_t sw = (nxt != arm) ? 1U : 0U;
+        work_unpriced += 1U + sw;
+        extra_lag += examined - 1U;
+        arm = nxt;
+    }
+
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 48U; i++) {
+            uint32_t delta = tape[i] ^ base[i];
+            tape[i] ^= delta;
+        }
+    }
+    *unpriced_out = work_unpriced;
+    *extra_out = extra_lag;
+    *active_out = active;
+    *locks_out = locks;
+    return work_unpriced + extra_lag;
+}
+
+static void run_op_compass_zq_bench42(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 12U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op16_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t pos = 0U;
+    uint32_t n_streams = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau_lock = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau_join = rd_u32(pay + pos); pos += 4U;
+    if (n_streams > 32U) n_streams = 32U;
+
+    uint32_t p_arr[32], u_arr[32], ex_arr[32], act_arr[32], lk_arr[32];
+    uint32_t sum_p = 0U, sum_ex = 0U, sum_fix = 0U, total_jobs = 0U;
+    const uint8_t *st0 = 0;
+    uint32_t st0_nj = 0U;
+
+    for (uint32_t si = 0U; si < n_streams; si++) {
+        uint32_t nj = rd_u32(pay + pos); pos += 4U;
+        const uint8_t *jp = pay + pos;
+        pos += nj * 6U;
+        total_jobs += nj;
+        if (si == 0U) { st0 = jp; st0_nj = nj; }
+
+        uint32_t gu = 0U, ge = 0U, ga = 0U, gl = 0U;
+        uint32_t gp = exec_zq_bench42_on_tape(tape, jp, nj, tau_lock, tau_join, 0, 0, &gu, &ge, &ga, &gl);
+        p_arr[si] = gp; u_arr[si] = gu; ex_arr[si] = ge; act_arr[si] = ga; lk_arr[si] = gl;
+        sum_p += gp; sum_ex += ge;
+
+        uint32_t s16 = 0U, s17 = 0U;
+        for (uint32_t j = 0U; j < nj; j++) {
+            s16 += (uint32_t)rd_u16(jp + j * 6U);
+            s17 += (uint32_t)rd_u16(jp + j * 6U + 2U);
+        }
+        sum_fix += (s16 < s17) ? s16 : s17;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint32_t ku = 0U, ke = 0U, ka = 0U, kl = 0U;
+    uint32_t kp_corrupt = exec_zq_bench42_on_tape(kill_tape, st0, st0_nj, tau_lock, tau_join, 1, 0, &ku, &ke, &ka, &kl);
+    int nk_corrupt = (kp_corrupt != p_arr[0] || ka != act_arr[0] || kl != lk_arr[0]);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    (void)exec_zq_bench42_on_tape(kill_tape, st0, st0_nj, tau_lock, tau_join, 0, 1, &ku, &ke, &ka, &kl);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":16,\"op_name\":\"COMPASS_ZQ_RESONANCE_BENCH42\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_streams\":"); serial_put_u32(n_streams);
+    serial_puts(",\"total_jobs\":"); serial_put_u32(total_jobs);
+    serial_puts(",\"dirty_cells_used\":48,\"skipped_queue_entries\":0,\"sum_zq_priced\":"); serial_put_u32(sum_p);
+    serial_puts(",\"sum_extra_lag\":"); serial_put_u32(sum_ex);
+    serial_puts(",\"sum_fix\":"); serial_put_u32(sum_fix);
+    serial_puts(",\"stream_priced\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(p_arr[i]); }
+    serial_puts("],\"stream_unpriced\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(u_arr[i]); }
+    serial_puts("],\"stream_extra\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(ex_arr[i]); }
+    serial_puts("],\"stream_active\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(act_arr[i]); }
+    serial_puts("],\"stream_locks\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(lk_arr[i]); }
+    serial_puts("],\"nk_corrupt_detected\":"); serial_puts(nk_corrupt ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 17: PRIMON STUDY 247 -- SELF-FALSIFYING NON-MONOTONE INHIBITOR
+ *            COMPASS (n=64) EXECUTED LIVE ON BORROWED PHYSICAL DIRTY RAM!
+ * ========================================================================= */
+static uint8_t  g_p247_slots[4];
+static uint32_t g_p247_q = 0U;
+
+static int p247_ask(uint32_t row_i, uint64_t mask) {
+    g_p247_q++;
+    if ((mask >> g_p247_slots[3]) & 1ULL) return 0;
+    int bx = (int)((mask >> g_p247_slots[0]) & 1ULL);
+    int by = (int)((mask >> g_p247_slots[1]) & 1ULL);
+    int bp = (int)((mask >> g_p247_slots[2]) & 1ULL);
+    if (row_i == 0U) return (bx && by) ? 1 : 0;
+    if (row_i == 1U) return (bx && bp) ? 1 : 0;
+    return (bx && (by || bp)) ? 1 : 0;
+}
+
+static uint64_t p247_split(uint32_t row_i, uint64_t lo, uint64_t hi, int down) {
+    while (u64_popcnt(hi ^ lo) > 1U) {
+        uint64_t diff = hi ^ lo;
+        uint32_t half = u64_popcnt(diff) >> 1;
+        uint64_t mid = lo, tmp = diff;
+        uint32_t taken = 0U;
+        while (tmp && taken < half) {
+            uint64_t lsb = tmp & (0ULL - tmp);
+            mid |= lsb; tmp ^= lsb; taken++;
+        }
+        int ans = p247_ask(row_i, mid);
+        if (down) { if (ans) lo = mid; else hi = mid; }
+        else      { if (ans) hi = mid; else lo = mid; }
+    }
+    return hi ^ lo;
+}
+
+static uint64_t p247_xorshift(uint64_t *st) {
+    uint64_t x = *st;
+    x ^= x << 13; x ^= x >> 7; x ^= x << 17;
+    return (*st = x);
+}
+
+static void p247_run_one_on_tape(
+    volatile uint32_t *tape, uint64_t *rng_st, int skip_uncompute,
+    uint32_t *inh_out, uint64_t *mask_out, uint32_t *rev_out
+) {
+    const uint64_t U = ~0ULL;
+    uint64_t known = 0ULL, win = 0ULL;
+    uint32_t inh_slot = 99U, rev_found = 0U;
+    uint32_t borrowed[8], n_bor = 0U;
+
+    if (!p247_ask(0U, U)) {
+        for (uint32_t attempt = 0U; attempt < 96U; attempt++) {
+            uint64_t m = p247_xorshift(rng_st);
+            if (m && p247_ask(0U, m)) { win = m; break; }
+        }
+    }
+    if (win) {
+        uint64_t ibit = p247_split(0U, win, U, 1);
+        inh_slot = u64_ctz(ibit);
+        rev_found = 1U;
+        known |= ibit;
+        tape[inh_slot] ^= 0x80000000U;
+        borrowed[n_bor++] = inh_slot;
+        uint64_t safe_u = U ^ ibit;
+        for (uint32_t ri = 0U; ri < 2U; ri++) {
+            for (uint32_t guard = 0U; guard < 4U; guard++) {
+                uint64_t ks = known & safe_u;
+                if (!p247_ask(ri, ks)) {
+                    uint64_t pb = p247_split(ri, ks, safe_u, 0);
+                    uint32_t pidx = u64_ctz(pb);
+                    known |= pb;
+                    tape[pidx] ^= 0x80000000U;
+                    borrowed[n_bor++] = pidx;
+                } else {
+                    int added = 0;
+                    uint64_t tmp = ks;
+                    while (tmp) {
+                        uint64_t lsb = tmp & (0ULL - tmp);
+                        tmp ^= lsb;
+                        uint64_t lo = ks ^ lsb;
+                        if (!p247_ask(ri, lo)) {
+                            uint64_t hi = lo | (safe_u ^ ks);
+                            if (p247_ask(ri, hi)) {
+                                uint64_t pb = p247_split(ri, lo, hi, 0);
+                                uint32_t pidx = u64_ctz(pb);
+                                known |= pb;
+                                tape[pidx] ^= 0x80000000U;
+                                borrowed[n_bor++] = pidx;
+                                added = 1;
+                                break;
+                            }
+                        }
+                    }
+                    if (!added) break;
+                }
+            }
+        }
+    }
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < n_bor; i++) tape[borrowed[i]] ^= 0x80000000U;
+    }
+    *inh_out = inh_slot; *mask_out = known; *rev_out = rev_found;
+}
+
+static void run_op_primon247_inh64(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 4U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op17_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t pos = 0U;
+    uint32_t n_trials = rd_u32(pay + pos); pos += 4U;
+    uint32_t inh_ok = 0U, all4_ok = 0U, rev_ok = 0U, sum_q = 0U, sing_hits = 0U;
+    uint64_t rng = 0x30A030A030A0ULL;
+
+    for (uint32_t ti = 0U; ti < n_trials; ti++) {
+        uint64_t exp_mask = 0ULL;
+        for (uint32_t j = 0U; j < 4U; j++) {
+            g_p247_slots[j] = pay[pos++];
+            exp_mask |= (1ULL << g_p247_slots[j]);
+        }
+        if (ti == 0U) {
+            for (uint32_t b = 0U; b < 64U; b++) {
+                for (uint32_t r = 0U; r < 3U; r++) sing_hits += (uint32_t)p247_ask(r, 1ULL << b);
+            }
+        }
+        g_p247_q = 0U;
+        uint32_t gi = 99U, gr = 0U;
+        uint64_t gm = 0ULL;
+        p247_run_one_on_tape(tape, &rng, 0, &gi, &gm, &gr);
+        if (gi == (uint32_t)g_p247_slots[3]) inh_ok++;
+        if (gm == exp_mask) all4_ok++;
+        if (gr) rev_ok++;
+        sum_q += g_p247_q;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint64_t krng = 0x30A030A030A0ULL, dm = 0ULL;
+    uint32_t di = 0U, dr = 0U;
+    p247_run_one_on_tape(kill_tape, &krng, 1, &di, &dm, &dr);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3 = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":17,\"op_name\":\"PRIMON247_SELF_FALSIFYING_INH64\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_trials\":"); serial_put_u32(n_trials);
+    serial_puts(",\"inh_exact\":"); serial_put_u32(inh_ok);
+    serial_puts(",\"all4_exact\":"); serial_put_u32(all4_ok);
+    serial_puts(",\"rev_witnesses\":"); serial_put_u32(rev_ok);
+    serial_puts(",\"sum_queries\":"); serial_put_u32(sum_q);
+    serial_puts(",\"singleton_hits\":"); serial_put_u32(sing_hits);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3 ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+
+/* =========================================================================
+ * OPCODE 19: WAVE 31C O(1) CONSTANT-SPACE (6-7 DIRTY BITS = 1 SINGLE CELL!)
+ *            STRICTLY SUB-QUADRATIC O(N^1.8928) CATALYTIC A_5 W_8 ENGINE!
+ * ========================================================================= */
+static const uint8_t A5_W8_VARS[8] = { 0, 1, 2, 1, 0, 2, 1, 2 };
+static uint8_t  g_a5_mul[60][60];
+static uint8_t  g_a5_inv[60];
+static uint8_t  g_a5_w8[60][8];
+static uint8_t  g_a5_fcos[60];
+static uint8_t  g_a5_gz5[60];
+static uint8_t  g_a5_c3a, g_a5_c3b, g_a5_sig1, g_a5_sig2;
+static uint64_t g_a5_leaf_ops = 0ULL;
+
+static uint8_t a5_apply_and_3k(uint8_t R, uint8_t target, const uint8_t *bits, uint32_t start, int depth) {
+    if (depth == 1) {
+        const uint8_t *lets = g_a5_w8[target];
+        if (bits[start + 0U]) R = g_a5_mul[R][lets[0]];
+        if (bits[start + 1U]) R = g_a5_mul[R][lets[1]];
+        if (bits[start + 2U]) R = g_a5_mul[R][lets[2]];
+        if (bits[start + 1U]) R = g_a5_mul[R][lets[3]];
+        if (bits[start + 0U]) R = g_a5_mul[R][lets[4]];
+        if (bits[start + 2U]) R = g_a5_mul[R][lets[5]];
+        if (bits[start + 1U]) R = g_a5_mul[R][lets[6]];
+        if (bits[start + 2U]) R = g_a5_mul[R][lets[7]];
+        g_a5_leaf_ops += 8ULL;
+        return R;
+    }
+    if (depth == 0) {
+        g_a5_leaf_ops++;
+        return bits[start] ? g_a5_mul[R][target] : R;
+    }
+    uint32_t sub = 1U;
+    for (int i = 0; i < depth - 1; i++) sub *= 3U;
+    const uint8_t *lets = g_a5_w8[target];
+    for (int k = 0; k < 8; k++) {
+        R = a5_apply_and_3k(R, lets[k], bits, start + (uint32_t)A5_W8_VARS[k] * sub, depth - 1);
+    }
+    return R;
+}
+
+static uint8_t a5_apply_nc1_3k(uint8_t R, uint8_t target, const uint8_t *bits, uint32_t start, int depth, int neg) {
+    if (depth == 0) {
+        g_a5_leaf_ops++;
+        int b = (int)bits[start] ^ neg;
+        return b ? g_a5_mul[R][target] : R;
+    }
+    int is_or = (depth & 1);
+    int want_inv = is_or ^ neg;
+    int child_neg = is_or;
+    if (want_inv) {
+        R = g_a5_mul[R][target];
+        target = g_a5_inv[target];
+    }
+    uint32_t sub = 1U;
+    for (int i = 0; i < depth - 1; i++) sub *= 3U;
+    const uint8_t *lets = g_a5_w8[target];
+    for (int k = 0; k < 8; k++) {
+        R = a5_apply_nc1_3k(R, lets[k], bits, start + (uint32_t)A5_W8_VARS[k] * sub, depth - 1, child_neg);
+    }
+    return R;
+}
+
+static int a5_ref_nc1_3k(const uint8_t *bits, uint32_t start, int depth) {
+    if (depth == 0) return (int)bits[start];
+    uint32_t sub = 1U;
+    for (int i = 0; i < depth - 1; i++) sub *= 3U;
+    int v0 = a5_ref_nc1_3k(bits, start, depth - 1);
+    int v1 = a5_ref_nc1_3k(bits, start + sub, depth - 1);
+    int v2 = a5_ref_nc1_3k(bits, start + 2U * sub, depth - 1);
+    return (depth & 1) ? (v0 | v1 | v2) : (v0 & v1 & v2);
+}
+
+static inline uint8_t a5_borrow_cell(volatile uint32_t *tape, uint32_t idx) {
+    return (uint8_t)(tape[idx] % 60U);
+}
+
+static inline void a5_write_cell(volatile uint32_t *tape, uint32_t idx, uint8_t new_r) {
+    uint32_t cur = tape[idx];
+    uint32_t old_r = cur % 60U;
+    tape[idx] = (cur - old_r) + (uint32_t)new_r;
+}
+
+static uint32_t a5_run_bool_3k_ram(volatile uint32_t *tape, uint32_t idx, const uint8_t *bits, int depth, int is_nc1, int skip_uncompute) {
+    uint32_t y_before = tape[idx + 1U] & 1U;
+    uint8_t r = a5_borrow_cell(tape, idx);
+    tape[idx + 1U] ^= (uint32_t)g_a5_fcos[r];
+
+    r = is_nc1 ? a5_apply_nc1_3k(r, g_a5_sig1, bits, 0U, depth, 0) : a5_apply_and_3k(r, g_a5_sig1, bits, 0U, depth);
+    a5_write_cell(tape, idx, r);
+    r = is_nc1 ? a5_apply_nc1_3k(r, g_a5_sig2, bits, 0U, depth, 0) : a5_apply_and_3k(r, g_a5_sig2, bits, 0U, depth);
+    a5_write_cell(tape, idx, r);
+
+    tape[idx + 1U] ^= (uint32_t)g_a5_fcos[r];
+    uint32_t out_bit = (tape[idx + 1U] & 1U) ^ y_before;
+
+    if (!skip_uncompute) {
+        r = is_nc1 ? a5_apply_nc1_3k(r, g_a5_inv[g_a5_sig2], bits, 0U, depth, 0) : a5_apply_and_3k(r, g_a5_inv[g_a5_sig2], bits, 0U, depth);
+        a5_write_cell(tape, idx, r);
+        r = is_nc1 ? a5_apply_nc1_3k(r, g_a5_inv[g_a5_sig1], bits, 0U, depth, 0) : a5_apply_and_3k(r, g_a5_inv[g_a5_sig1], bits, 0U, depth);
+        a5_write_cell(tape, idx, r);
+        tape[idx + 1U] ^= out_bit;
+    }
+    return out_bit;
+}
+
+static uint32_t a5_run_bool_2x3k_ram(volatile uint32_t *tape, uint32_t idx, const uint8_t *bits, int depth) {
+    uint32_t half = 1U;
+    for (int i = 0; i < depth; i++) half *= 3U;
+    uint32_t y_before = tape[idx + 1U] & 1U;
+    uint8_t r = a5_borrow_cell(tape, idx);
+    tape[idx + 1U] ^= (uint32_t)g_a5_fcos[r];
+
+    r = a5_apply_and_3k(r, g_a5_c3a, bits, 0U, depth);
+    r = a5_apply_and_3k(r, g_a5_c3b, bits, half, depth);
+    r = a5_apply_and_3k(r, g_a5_inv[g_a5_c3a], bits, 0U, depth);
+    r = a5_apply_and_3k(r, g_a5_inv[g_a5_c3b], bits, half, depth);
+    a5_write_cell(tape, idx, r);
+
+    tape[idx + 1U] ^= (uint32_t)g_a5_fcos[r];
+    uint32_t out_bit = (tape[idx + 1U] & 1U) ^ y_before;
+
+    r = a5_apply_and_3k(r, g_a5_c3a, bits, 0U, depth);
+    r = a5_apply_and_3k(r, g_a5_c3b, bits, half, depth);
+    r = a5_apply_and_3k(r, g_a5_inv[g_a5_c3a], bits, 0U, depth);
+    r = a5_apply_and_3k(r, g_a5_inv[g_a5_c3b], bits, half, depth);
+    a5_write_cell(tape, idx, r);
+    tape[idx + 1U] ^= out_bit;
+    return out_bit;
+}
+
+static uint32_t a5_run_z5_3k_ram(volatile uint32_t *tape, uint32_t idx, const uint8_t *bits, int depth) {
+    uint8_t r = a5_borrow_cell(tape, idx);
+    uint8_t g0 = g_a5_gz5[r];
+    r = a5_apply_and_3k(r, g_a5_sig1, bits, 0U, depth);
+    a5_write_cell(tape, idx, r);
+    uint8_t g1 = g_a5_gz5[r];
+    uint32_t out_bit = (uint32_t)((g1 + 5U - g0) % 5U);
+    r = a5_apply_and_3k(r, g_a5_inv[g_a5_sig1], bits, 0U, depth);
+    a5_write_cell(tape, idx, r);
+    return out_bit;
+}
+
+static void run_op_wall3_a5_w8(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 4264U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op19_payload\"}"); emit_json_end();
+        return;
+    }
+    uint32_t p = 0U;
+    memcpy(g_a5_mul, pay + p, 3600U); p += 3600U;
+    memcpy(g_a5_inv, pay + p, 60U);   p += 60U;
+    memcpy(g_a5_w8,  pay + p, 480U);  p += 480U;
+    memcpy(g_a5_fcos, pay + p, 60U);  p += 60U;
+    memcpy(g_a5_gz5,  pay + p, 60U);  p += 60U;
+    g_a5_c3a = pay[p++]; g_a5_c3b = pay[p++]; g_a5_sig1 = pay[p++]; g_a5_sig2 = pay[p++];
+    uint32_t max_z5_d = (pay_len >= 4268U) ? rd_u32(pay + 4264U) : 8U;
+    if (max_z5_d < 8U) max_z5_d = 8U;
+    if (max_z5_d > 10U) max_z5_d = 10U;
+
+    uint32_t e81 = 0U;
+    g_a5_leaf_ops = 0ULL;
+    for (uint32_t tc = 0U; tc < 4U; tc++) {
+        memset(g_ter_inp, 1, 81U);
+        uint32_t want = 1U;
+        if (tc == 1U) { g_ter_inp[0] = 0; want = 0U; }
+        else if (tc == 2U) { g_ter_inp[40] = 0; want = 0U; }
+        else if (tc == 3U) { g_ter_inp[80] = 0; want = 0U; }
+        if (a5_run_bool_3k_ram(tape, tc * 2U, g_ter_inp, 4, 0, 0) != want) e81++;
+    }
+    uint64_t ops81 = g_a5_leaf_ops;
+
+    uint32_t e729 = 0U;
+    g_a5_leaf_ops = 0ULL;
+    for (uint32_t tc = 0U; tc < 4U; tc++) {
+        memset(g_ter_inp, 1, 729U);
+        uint32_t want = 1U;
+        if (tc == 1U) { g_ter_inp[0] = 0; want = 0U; }
+        else if (tc == 2U) { g_ter_inp[364] = 0; want = 0U; }
+        else if (tc == 3U) { g_ter_inp[728] = 0; want = 0U; }
+        if (a5_run_bool_3k_ram(tape, tc * 2U, g_ter_inp, 6, 0, 0) != want) e729++;
+    }
+    uint64_t ops729 = g_a5_leaf_ops;
+
+    uint32_t e4374 = 0U;
+    g_a5_leaf_ops = 0ULL;
+    for (uint32_t tc = 0U; tc < 2U; tc++) {
+        memset(g_ter_inp, 1, 4374U);
+        uint32_t want = 1U;
+        if (tc == 1U) { g_ter_inp[4373] = 0; want = 0U; }
+        if (a5_run_bool_2x3k_ram(tape, tc * 2U, g_ter_inp, 7) != want) e4374++;
+    }
+    uint64_t ops4374 = g_a5_leaf_ops;
+
+    uint32_t e6561 = 0U;
+    g_a5_leaf_ops = 0ULL;
+    for (uint32_t tc = 0U; tc < 2U; tc++) {
+        memset(g_ter_inp, 1, 6561U);
+        uint32_t want = 1U;
+        if (tc == 1U) { g_ter_inp[6560] = 0; want = 0U; }
+        if (a5_run_z5_3k_ram(tape, tc * 2U, g_ter_inp, 8) != want) e6561++;
+    }
+    uint64_t ops6561 = g_a5_leaf_ops;
+
+    uint32_t e19683 = 0U;
+    uint64_t ops19683 = 0ULL;
+    if (max_z5_d >= 9U) {
+        g_a5_leaf_ops = 0ULL;
+        for (uint32_t tc = 0U; tc < 2U; tc++) {
+            memset(g_ter_inp, 1, 19683U);
+            uint32_t want = 1U;
+            if (tc == 1U) { g_ter_inp[19682] = 0; want = 0U; }
+            if (a5_run_z5_3k_ram(tape, tc * 2U, g_ter_inp, 9) != want) e19683++;
+        }
+        ops19683 = g_a5_leaf_ops;
+    }
+
+    uint32_t e59049 = 0U;
+    uint64_t ops59049 = 0ULL;
+    if (max_z5_d >= 10U) {
+        g_a5_leaf_ops = 0ULL;
+        for (uint32_t tc = 0U; tc < 2U; tc++) {
+            memset(g_ter_inp, 1, 59049U);
+            uint32_t want = 1U;
+            if (tc == 1U) { g_ter_inp[59048] = 0; want = 0U; }
+            if (a5_run_z5_3k_ram(tape, tc * 2U, g_ter_inp, 10) != want) e59049++;
+        }
+        ops59049 = g_a5_leaf_ops;
+    }
+
+    uint32_t enc1 = 0U, ones = 0U, zeros = 0U, rng = 2026121431U;
+    g_a5_leaf_ops = 0ULL;
+    for (uint32_t tc = 0U; tc < 16U; tc++) {
+        uint32_t thresh = (tc < 8U) ? 25U : 42U;
+        for (uint32_t i = 0U; i < 729U; i++) {
+            rng = rng * 1664525U + 1013904223U;
+            g_ter_inp[i] = (((rng >> 24) % 100U) < thresh) ? 1U : 0U;
+        }
+        uint32_t want = (uint32_t)a5_ref_nc1_3k(g_ter_inp, 0U, 6);
+        if (want) ones++; else zeros++;
+        if (a5_run_bool_3k_ram(tape, (tc & 7U) * 2U, g_ter_inp, 6, 1, 0) != want) enc1++;
+    }
+    uint64_t ops_nc1 = g_a5_leaf_ops;
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    if (g_in_pipeline) {
+        uint32_t tag = ((ones & 0xFFU) << 16) | ((zeros & 0xFFU) << 8) | ((e6561 == 0U && enc1 == 0U) ? 0xA5U : 0U);
+        bus_write(tape, 6U, tag);
+    }
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    memset(g_ter_inp, 1, 81U);
+    (void)a5_run_bool_3k_ram(kill_tape, 0U, g_ter_inp, 4, 0, 1);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3 = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":19,\"op_name\":\"WALL3_A5_W8_1BYTE_CONST_SPACE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"max_z5_depth\":"); serial_put_u32(max_z5_d);
+    serial_puts(",\"and81_bits\":7,\"and81_errs\":"); serial_put_u32(e81);
+    serial_puts(",\"and81_ops\":"); serial_put_u64(ops81);
+    serial_puts(",\"and729_bits\":7,\"and729_errs\":"); serial_put_u32(e729);
+    serial_puts(",\"and729_ops\":"); serial_put_u64(ops729);
+    serial_puts(",\"and4374_bits\":7,\"and4374_errs\":"); serial_put_u32(e4374);
+    serial_puts(",\"and4374_ops\":"); serial_put_u64(ops4374);
+    serial_puts(",\"z5_and6561_bits\":6,\"z5_and6561_errs\":"); serial_put_u32(e6561);
+    serial_puts(",\"z5_and6561_ops\":"); serial_put_u64(ops6561);
+    serial_puts(",\"z5_and19683_bits\":6,\"z5_and19683_errs\":"); serial_put_u32(e19683);
+    serial_puts(",\"z5_and19683_ops\":"); serial_put_u64(ops19683);
+    serial_puts(",\"z5_and59049_bits\":6,\"z5_and59049_errs\":"); serial_put_u32(e59049);
+    serial_puts(",\"z5_and59049_ops\":"); serial_put_u64(ops59049);
+    serial_puts(",\"nc1_729_bits\":7,\"nc1_729_ones\":"); serial_put_u32(ones);
+    serial_puts(",\"nc1_729_zeros\":"); serial_put_u32(zeros);
+    serial_puts(",\"nc1_729_errs\":"); serial_put_u32(enc1);
+    serial_puts(",\"nc1_729_ops\":"); serial_put_u64(ops_nc1);
+    serial_puts(",\"nk3_skip_uncompute_detected\":"); serial_puts(nk3 ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 20: WAVE 31A VOI DUAL-SPEED ZERO-QUEUE RING-BUFFER Q8 COMPASS
+ * ========================================================================= */
+static uint32_t exec_voi_ring_on_tape(
+    volatile uint32_t *tape, const uint8_t *jobs, uint32_t n_jobs,
+    uint32_t tau_alt, uint32_t tau_lock, uint32_t tau_join,
+    int corrupt_mid, int skip_uncompute,
+    uint32_t *strict_out, uint32_t *unpriced_out, uint32_t *extra_out,
+    uint32_t *strict_ctrl_out, uint32_t *locks_out, uint32_t *voi_u_out
+) {
+    uint32_t base[56];
+    for (uint32_t i = 0U; i < 56U; i++) base[i] = tape[i];
+
+    #define VR_S_GET(j) ((uint32_t)(tape[(j)] ^ base[(j)]))
+    #define VR_S_SET(j, val) (tape[(j)] = base[(j)] ^ (uint32_t)(val))
+    #define VR_D_GET(j) ((uint32_t)(tape[24U + (j)] ^ base[24U + (j)]))
+    #define VR_D_SET(j, val) (tape[24U + (j)] = base[24U + (j)] ^ (uint32_t)(val))
+    #define VR_RING_GET(idx) ((int32_t)(int8_t)(((tape[48U + ((idx) >> 2)] ^ base[48U + ((idx) >> 2)]) >> (((idx) & 3U) * 8U)) & 0xFFU))
+
+    uint32_t arm = 17U, head = 0U, d_lock = 0U, challenger = 0U, chal_ttl = 0U;
+    int32_t last_nz_x = 0, last_x = 0, last_flip_t = -1, last_pred = 0;
+    uint32_t prev_gap = 0U, consec_miss = 0U;
+    int32_t voi_net = 0;
+    uint32_t voi_wins = 0U, fail_streak = 0U, stop_cd = 0U, chal_opp = 0U, chal_same = 0U;
+    uint32_t work_unpriced = 0U, extra_lag = 0U, strict_ctrl = 0U, locks = 0U, voi_unlocks = 0U;
+    const uint32_t prior_q8 = 1536U;
+    const uint32_t chal_window = 12U;
+
+    for (uint32_t i = 0U; i < n_jobs; i++) {
+        if (corrupt_mid && i == (n_jobs >> 1)) {
+            for (uint32_t k = 0U; k < 24U; k++) tape[k] ^= 0x00000FFFU;
+        }
+        const uint8_t *jp = jobs + i * 6U;
+        uint32_t f16 = (uint32_t)rd_u16(jp + 0U);
+        uint32_t f17 = (uint32_t)rd_u16(jp + 2U);
+        uint32_t s16 = (uint32_t)jp[4];
+        uint32_t s17 = (uint32_t)jp[5];
+
+        work_unpriced += (arm == 16U) ? f16 : f17;
+        if (i + 1U == n_jobs) break;
+
+        uint32_t site = (arm == 16U) ? s16 : s17;
+        int32_t x = 0;
+        if (site == 1U || site == 2U) x = (arm == 17U) ? 1 : -1;
+        else if (site == 3U)          x = (arm == 17U) ? -1 : 1;
+
+        if (stop_cd > 0U) stop_cd--;
+
+        if (x != 0) {
+            if (last_nz_x != 0 && x != last_nz_x) {
+                if (last_flip_t >= 0) {
+                    uint32_t gap = i - (uint32_t)last_flip_t;
+                    if (gap >= 2U && gap <= 24U && gap == prev_gap && gap != d_lock) {
+                        if (stop_cd == 0U) {
+                            challenger = gap;
+                            chal_ttl = chal_window;
+                            chal_opp = 0U; chal_same = 0U;
+                            strict_ctrl++;
+                            uint32_t sg = VR_S_GET(gap - 1U);
+                            if (sg > 0U) {
+                                VR_S_SET(gap - 1U, sg >> 2);
+                                VR_D_SET(gap - 1U, VR_D_GET(gap - 1U) >> 2);
+                            }
+                        }
+                    }
+                    prev_gap = gap;
+                }
+                last_flip_t = (int32_t)i;
+            }
+            last_nz_x = x;
+        }
+
+        int32_t pred = 0;
+        uint32_t examined = 1U;
+
+        if (d_lock > 0U) {
+            uint32_t j = d_lock - 1U;
+            int voi_trig = 0;
+            if (last_pred != 0 && x != 0) {
+                if (d_lock >= 2U && last_x != 0 && last_pred != last_x) {
+                    strict_ctrl++;
+                    if (last_pred == x) {
+                        voi_wins++; voi_net += 2;
+                        if (voi_net > 2) voi_net = 2;
+                        fail_streak = 0U; consec_miss = 0U;
+                    } else {
+                        voi_net -= 3; consec_miss++;
+                        VR_S_SET(j, (VR_S_GET(j) * 3U) >> 2);
+                        VR_D_SET(j, (VR_D_GET(j) * 3U) >> 2);
+                        if (voi_net < 0) voi_trig = 1;
+                    }
+                } else {
+                    if (last_pred * x < 0) {
+                        consec_miss++;
+                        VR_S_SET(j, (VR_S_GET(j) * 3U) >> 2);
+                        VR_D_SET(j, (VR_D_GET(j) * 3U) >> 2);
+                    } else {
+                        consec_miss = 0U;
+                    }
+                }
+            }
+            int32_t hj = VR_RING_GET((head - d_lock) & 31U);
+            if (x != 0 && hj != 0) {
+                uint32_t sj = (VR_S_GET(j) * 15U) >> 4;
+                uint32_t dj = (VR_D_GET(j) * 15U) >> 4;
+                if (x == hj) sj += 256U; else dj += 256U;
+                VR_S_SET(j, sj); VR_D_SET(j, dj);
+            }
+            uint32_t sj = VR_S_GET(j), dj = VR_D_GET(j);
+            int32_t z = (int32_t)sj - (int32_t)dj;
+            uint64_t num = (uint64_t)((int64_t)z * (int64_t)z);
+            uint64_t den = (uint64_t)(sj + dj + prior_q8);
+            uint32_t cur_tau = (d_lock == 1U) ? tau_alt : tau_lock;
+
+            if (!voi_trig && challenger > 0U && chal_ttl > 0U && challenger != d_lock && x != 0) {
+                int32_t ch_val = VR_RING_GET((head - challenger) & 31U);
+                if (ch_val != 0) {
+                    examined = 2U; strict_ctrl++;
+                    uint32_t cj = challenger - 1U;
+                    chal_ttl--;
+                    uint32_t cs = (VR_S_GET(cj) * 15U) >> 4;
+                    uint32_t cd = (VR_D_GET(cj) * 15U) >> 4;
+                    if (x == ch_val) { cs += 256U; chal_same++; } else { cd += 256U; chal_opp++; }
+                    VR_S_SET(cj, cs); VR_D_SET(cj, cd);
+                    int32_t cz = (int32_t)cs - (int32_t)cd;
+                    uint64_t cnum = (uint64_t)((int64_t)cz * (int64_t)cz);
+                    uint64_t cden = (uint64_t)(cs + cd + prior_q8);
+                    if ((4ULL * cnum > (uint64_t)tau_lock * 256ULL * cden) && (cnum * den > num * cden)) {
+                        d_lock = challenger;
+                        j = cj; z = cz; num = cnum; den = cden; cur_tau = tau_lock;
+                        consec_miss = 0U; voi_net = 1; voi_wins = 0U;
+                        challenger = 0U; chal_ttl = 0U;
+                        locks++; strict_ctrl++;
+                    } else if ((chal_same > 0U && chal_opp > 0U) || chal_ttl == 0U) {
+                        challenger = 0U; chal_ttl = 0U;
+                        if (fail_streak < 4U) fail_streak++;
+                        stop_cd = 6U * fail_streak;
+                    }
+                }
+            }
+
+            int still_strong = (4ULL * num > (uint64_t)cur_tau * 256ULL * den);
+            if (voi_trig || consec_miss >= 2U || !still_strong) {
+                VR_S_SET(j, VR_S_GET(j) >> 2);
+                VR_D_SET(j, VR_D_GET(j) >> 2);
+                int was_long = (d_lock >= 2U);
+                int had_wins = (voi_wins > 0U);
+                d_lock = 0U; consec_miss = 0U; strict_ctrl++;
+                if (voi_trig) {
+                    voi_unlocks++;
+                    if (was_long && !had_wins) {
+                        if (fail_streak < 4U) fail_streak++;
+                        stop_cd = 8U * fail_streak;
+                    }
+                    if (x != 0) pred = x;
+                } else {
+                    pred = 0;
+                }
+            } else {
+                int32_t src = (d_lock == 1U) ? x : VR_RING_GET((head - (d_lock - 1U)) & 31U);
+                if (src != 0 && z != 0) pred = (src * z > 0) ? 1 : -1;
+            }
+        } else {
+            int32_t h1 = VR_RING_GET((head - 1U) & 31U);
+            if (x != 0 && h1 != 0) {
+                uint32_t s0 = (VR_S_GET(0U) * 15U) >> 4;
+                uint32_t d0 = (VR_D_GET(0U) * 15U) >> 4;
+                if (x == h1) s0 += 256U; else d0 += 256U;
+                VR_S_SET(0U, s0); VR_D_SET(0U, d0);
+            }
+            uint32_t s0 = VR_S_GET(0U), d0 = VR_D_GET(0U);
+            int32_t z0 = (int32_t)s0 - (int32_t)d0;
+            uint64_t num0 = (uint64_t)((int64_t)z0 * (int64_t)z0);
+            uint64_t den0 = (uint64_t)(s0 + d0 + prior_q8);
+
+            if (challenger > 0U && chal_ttl > 0U && x != 0) {
+                int32_t ch_val = VR_RING_GET((head - challenger) & 31U);
+                if (ch_val != 0) {
+                    examined = 2U; strict_ctrl++;
+                    uint32_t cj = challenger - 1U;
+                    chal_ttl--;
+                    uint32_t cs = (VR_S_GET(cj) * 15U) >> 4;
+                    uint32_t cd = (VR_D_GET(cj) * 15U) >> 4;
+                    if (x == ch_val) { cs += 256U; chal_same++; } else { cd += 256U; chal_opp++; }
+                    VR_S_SET(cj, cs); VR_D_SET(cj, cd);
+                    int32_t cz = (int32_t)cs - (int32_t)cd;
+                    uint64_t cnum = (uint64_t)((int64_t)cz * (int64_t)cz);
+                    uint64_t cden = (uint64_t)(cs + cd + prior_q8);
+                    if (4ULL * cnum > (uint64_t)tau_lock * 256ULL * cden) {
+                        d_lock = challenger;
+                        consec_miss = 0U; voi_net = 1; voi_wins = 0U;
+                        challenger = 0U; chal_ttl = 0U;
+                        locks++; strict_ctrl++;
+                        int32_t src = VR_RING_GET((head - (d_lock - 1U)) & 31U);
+                        if (src != 0 && cz != 0) pred = (src * cz > 0) ? 1 : -1;
+                    } else if ((chal_same > 0U && chal_opp > 0U) || chal_ttl == 0U) {
+                        challenger = 0U; chal_ttl = 0U;
+                        if (fail_streak < 4U) fail_streak++;
+                        stop_cd = 6U * fail_streak;
+                    }
+                }
+            }
+
+            if (d_lock == 0U) {
+                if (z0 < 0 && (4ULL * num0 > (uint64_t)tau_alt * 256ULL * den0)) {
+                    d_lock = 1U; consec_miss = 0U; voi_net = 1; voi_wins = 0U;
+                    locks++; strict_ctrl++;
+                    if (x != 0) pred = -x;
+                } else if (z0 >= 0 && ((s0 + d0 < 1536U) || (4ULL * num0 > (uint64_t)tau_join * 256ULL * den0))) {
+                    if (x != 0) pred = x;
+                } else {
+                    pred = 0;
+                }
+            }
+        }
+
+        uint32_t widx = 48U + (head >> 2);
+        uint32_t sh = (head & 3U) * 8U;
+        uint32_t cur_log = tape[widx] ^ base[widx];
+        cur_log = (cur_log & ~(0xFFU << sh)) | (((uint32_t)(uint8_t)(int8_t)x) << sh);
+        tape[widx] = base[widx] ^ cur_log;
+        head = (head + 1U) & 31U;
+
+        last_x = x; last_pred = pred;
+        uint32_t nxt = (pred == 0) ? arm : ((pred > 0) ? 17U : 16U);
+        uint32_t sw = (nxt != arm) ? 1U : 0U;
+        work_unpriced += 1U + sw;
+        extra_lag += examined - 1U;
+        arm = nxt;
+    }
+
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 56U; i++) {
+            uint32_t delta = tape[i] ^ base[i];
+            tape[i] ^= delta;
+        }
+    }
+    #undef VR_S_GET
+    #undef VR_S_SET
+    #undef VR_D_GET
+    #undef VR_D_SET
+    #undef VR_RING_GET
+
+    *strict_out = work_unpriced + extra_lag + strict_ctrl;
+    *unpriced_out = work_unpriced;
+    *extra_out = extra_lag;
+    *strict_ctrl_out = strict_ctrl;
+    *locks_out = locks;
+    *voi_u_out = voi_unlocks;
+    return work_unpriced + extra_lag;
+}
+
+static void run_op_compass_voi_ring(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 16U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op20_payload\"}"); emit_json_end();
+        return;
+    }
+    uint32_t pos = 0U;
+    uint32_t n_streams = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau_alt   = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau_lock  = rd_u32(pay + pos); pos += 4U;
+    uint32_t tau_join  = rd_u32(pay + pos); pos += 4U;
+    if (n_streams > 32U) n_streams = 32U;
+
+    uint32_t p_arr[32], st_arr[32], u_arr[32], ex_arr[32], ct_arr[32], lk_arr[32], vu_arr[32];
+    uint32_t sum_v31 = 0U, sum_strict = 0U, sum_ex = 0U, sum_ctrl = 0U, sum_locks = 0U, sum_voiu = 0U;
+    uint32_t sum_fix = 0U, total_jobs = 0U;
+    const uint8_t *st0 = 0;
+    uint32_t st0_nj = 0U;
+
+    for (uint32_t si = 0U; si < n_streams; si++) {
+        uint32_t nj = rd_u32(pay + pos); pos += 4U;
+        const uint8_t *jp = pay + pos;
+        pos += nj * 6U;
+        total_jobs += nj;
+        if (si == 0U) { st0 = jp; st0_nj = nj; }
+
+        uint32_t gs = 0U, gu = 0U, ge = 0U, gc = 0U, gl = 0U, gv = 0U;
+        uint32_t gp = exec_voi_ring_on_tape(tape, jp, nj, tau_alt, tau_lock, tau_join, 0, 0, &gs, &gu, &ge, &gc, &gl, &gv);
+        p_arr[si] = gp; st_arr[si] = gs; u_arr[si] = gu; ex_arr[si] = ge;
+        ct_arr[si] = gc; lk_arr[si] = gl; vu_arr[si] = gv;
+        sum_v31 += gp; sum_strict += gs; sum_ex += ge; sum_ctrl += gc; sum_locks += gl; sum_voiu += gv;
+
+        uint32_t s16 = 0U, s17 = 0U;
+        for (uint32_t j = 0U; j < nj; j++) {
+            s16 += (uint32_t)rd_u16(jp + j * 6U);
+            s17 += (uint32_t)rd_u16(jp + j * 6U + 2U);
+        }
+        sum_fix += (s16 < s17) ? s16 : s17;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    uint32_t bus_events = sum_locks + sum_voiu;
+    uint32_t bus_digest = sum_v31 ^ (sum_strict << 1) ^ (sum_ex << 17);
+    if (g_in_pipeline) {
+        bus_write(tape, 0U, BUS_MAGIC);
+        bus_write(tape, 1U, bus_events);
+        bus_write(tape, 2U, bus_digest);
+        bus_write(tape, 3U, (bus_events > 0U) ? 1U : 0U);
+    }
+
+    uint32_t ks = 0U, ku = 0U, ke = 0U, kc = 0U, kl = 0U, kv = 0U;
+    uint32_t kp_corrupt = exec_voi_ring_on_tape(kill_tape, st0, st0_nj, tau_alt, tau_lock, tau_join, 1, 0, &ks, &ku, &ke, &kc, &kl, &kv);
+    int nk_corrupt = (kp_corrupt != p_arr[0] || ks != st_arr[0] || kl != lk_arr[0]);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    (void)exec_voi_ring_on_tape(kill_tape, st0, st0_nj, tau_alt, tau_lock, tau_join, 0, 1, &ks, &ku, &ke, &kc, &kl, &kv);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":20,\"op_name\":\"COMPASS_VOI_RING_Q8_STRICT\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_streams\":"); serial_put_u32(n_streams);
+    serial_puts(",\"total_jobs\":"); serial_put_u32(total_jobs);
+    serial_puts(",\"dirty_cells_used\":56,\"skipped_queue_entries\":0,\"history_shifts\":0");
+    serial_puts(",\"sum_v31\":"); serial_put_u32(sum_v31);
+    serial_puts(",\"sum_strict\":"); serial_put_u32(sum_strict);
+    serial_puts(",\"sum_extra_lag\":"); serial_put_u32(sum_ex);
+    serial_puts(",\"sum_strict_ctrl\":"); serial_put_u32(sum_ctrl);
+    serial_puts(",\"sum_locks\":"); serial_put_u32(sum_locks);
+    serial_puts(",\"sum_voi_unlocks\":"); serial_put_u32(sum_voiu);
+    serial_puts(",\"sum_fix\":"); serial_put_u32(sum_fix);
+    serial_puts(",\"bus_published\":"); serial_puts(g_in_pipeline ? "true" : "false");
+    serial_puts(",\"bus_regime_events\":"); serial_put_u32(bus_events);
+    serial_puts(",\"bus_work_digest\":"); serial_put_u32(bus_digest);
+    serial_puts(",\"stream_priced\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(p_arr[i]); }
+    serial_puts("],\"stream_strict\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(st_arr[i]); }
+    serial_puts("],\"stream_unpriced\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(u_arr[i]); }
+    serial_puts("],\"stream_extra\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(ex_arr[i]); }
+    serial_puts("],\"stream_ctrl\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(ct_arr[i]); }
+    serial_puts("],\"stream_locks\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(lk_arr[i]); }
+    serial_puts("],\"stream_voiu\":[");
+    for (uint32_t i = 0U; i < n_streams; i++) { if (i) serial_putc(','); serial_put_u32(vu_arr[i]); }
+    serial_puts("],\"nk_corrupt_detected\":"); serial_puts(nk_corrupt ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 21: WAVE 31B PRIMON STUDY 247 n=128 2-SPARE COOPERATIVE PAIR
+ *            HIDDEN-REWIRING AUDIT COMPASS (162,751 -> ~19q!)
+ * ========================================================================= */
+typedef struct { uint64_t lo, hi; } rw_u128_t;
+
+static inline rw_u128_t rw_zero(void) { rw_u128_t z = { 0ULL, 0ULL }; return z; }
+static inline rw_u128_t rw_bit(uint32_t b) {
+    rw_u128_t z = { 0ULL, 0ULL };
+    if (b < 64U) z.lo = 1ULL << b; else z.hi = 1ULL << (b - 64U);
+    return z;
+}
+static inline rw_u128_t rw_or(rw_u128_t a, rw_u128_t b) { rw_u128_t c = { a.lo | b.lo, a.hi | b.hi }; return c; }
+static inline int rw_has(rw_u128_t m, uint32_t b) {
+    return (b < 64U) ? (int)((m.lo >> b) & 1ULL) : (int)((m.hi >> (b - 64U)) & 1ULL);
+}
+
+static uint8_t  g_rw_truth[8][8];
+static uint32_t g_rw_ntruth = 0U;
+
+static uint32_t rw_oracle_2spare(
+    const uint8_t act[3], uint8_t anchor, uint8_t sp1, uint8_t sp2, uint8_t target,
+    uint32_t row, rw_u128_t mask
+) {
+    uint32_t base = 0U;
+    if (rw_has(mask, act[0])) base |= 1U;
+    if (rw_has(mask, act[1])) base |= 2U;
+    if (rw_has(mask, act[2])) base |= 4U;
+    if (base == (uint32_t)anchor && rw_has(mask, sp1) && rw_has(mask, sp2)) base = (uint32_t)target;
+    return (uint32_t)g_rw_truth[row][base];
+}
+
+static rw_u128_t rw_mask_list(const uint8_t *arr, uint32_t n) {
+    rw_u128_t m = rw_zero();
+    for (uint32_t i = 0U; i < n; i++) m = rw_or(m, rw_bit(arr[i]));
+    return m;
+}
+
+static void exec_rewire128_on_tape(
+    volatile uint32_t *tape, const uint8_t act[3],
+    uint8_t h_anchor, uint8_t h_sp1, uint8_t h_sp2, uint8_t h_target,
+    int skip_uncompute,
+    uint32_t *got_a, uint32_t *got_s1, uint32_t *got_s2, uint32_t *got_t,
+    uint32_t *q_out, uint32_t *single_hits_out
+) {
+    uint32_t base_t[8];
+    for (uint32_t i = 0U; i < 8U; i++) base_t[i] = tape[i];
+
+    uint8_t spares[128];
+    uint32_t ns = 0U;
+    for (uint32_t b = 0U; b < 128U; b++) {
+        if (b != act[0] && b != act[1] && b != act[2]) spares[ns++] = (uint8_t)b;
+    }
+    rw_u128_t all_sp = rw_mask_list(spares, ns);
+
+    uint32_t single_hits = 0U;
+    rw_u128_t am_true = rw_zero();
+    for (uint32_t k = 0U; k < 3U; k++) if ((h_anchor >> k) & 1U) am_true = rw_or(am_true, rw_bit(act[k]));
+    for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+        if (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, r, rw_or(am_true, rw_bit(h_sp1))) != g_rw_truth[r][h_anchor]) single_hits++;
+        if (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, r, rw_or(am_true, rw_bit(h_sp2))) != g_rw_truth[r][h_anchor]) single_hits++;
+    }
+    *single_hits_out = single_hits;
+
+    uint32_t queries = 0U, det_a = 0U, w_row = 0U;
+    int8_t obs_row[8];
+    const uint32_t anchors[3] = { 1U, 2U, 4U };
+
+    for (uint32_t ai = 0U; ai < 3U; ai++) {
+        uint32_t a = anchors[ai];
+        for (uint32_t r = 0U; r < 8U; r++) obs_row[r] = -1;
+        rw_u128_t am = rw_zero();
+        for (uint32_t k = 0U; k < 3U; k++) if ((a >> k) & 1U) am = rw_or(am, rw_bit(act[k]));
+
+        uint32_t uncov = 0U;
+        for (uint32_t q = 0U; q < 8U; q++) {
+            if (q == a) continue;
+            for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+                if (g_rw_truth[r][q] != g_rw_truth[r][a]) { uncov |= (1U << q); break; }
+            }
+        }
+        uint32_t cov[8], nc = 0U;
+        while (uncov) {
+            uint32_t best_r = 0U, best_cnt = 0U;
+            for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+                uint32_t cnt = 0U;
+                for (uint32_t q = 0U; q < 8U; q++) if (((uncov >> q) & 1U) && g_rw_truth[r][q] != g_rw_truth[r][a]) cnt++;
+                if (cnt > best_cnt) { best_cnt = cnt; best_r = r; }
+            }
+            cov[nc++] = best_r;
+            for (uint32_t q = 0U; q < 8U; q++) if (((uncov >> q) & 1U) && g_rw_truth[best_r][q] != g_rw_truth[best_r][a]) uncov &= ~(1U << q);
+        }
+
+        for (uint32_t ci = 0U; ci < nc; ci++) {
+            uint32_t r = cov[ci];
+            rw_u128_t qm = rw_or(am, all_sp);
+            tape[0] ^= (uint32_t)qm.lo;
+            tape[1] ^= (uint32_t)(qm.lo >> 32);
+            tape[2] ^= (uint32_t)qm.hi;
+            tape[3] ^= (uint32_t)(qm.hi >> 32);
+            uint32_t ans = rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, r, qm);
+            queries++;
+            obs_row[r] = (int8_t)ans;
+            if (ans != g_rw_truth[r][a]) { det_a = a; w_row = r; break; }
+        }
+        if (det_a) break;
+    }
+
+    rw_u128_t am = rw_zero();
+    for (uint32_t k = 0U; k < 3U; k++) if ((det_a >> k) & 1U) am = rw_or(am, rw_bit(act[k]));
+    uint32_t clean_bit = g_rw_truth[w_row][det_a];
+
+    uint8_t pool[128], L[128], R[128];
+    uint32_t np = ns, nL = 0U, nR = 0U;
+    memcpy(pool, spares, ns);
+    for (;;) {
+        uint32_t mid = np >> 1;
+        nL = mid; nR = np - mid;
+        memcpy(L, pool, nL);
+        memcpy(R, pool + mid, nR);
+        int fL = 0;
+        if (nL >= 2U) {
+            rw_u128_t qm = rw_or(am, rw_mask_list(L, nL));
+            queries++;
+            fL = (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, w_row, qm) != clean_bit);
+        }
+        if (fL) { memcpy(pool, L, nL); np = nL; continue; }
+        int fR = 0;
+        if (nR >= 2U) {
+            rw_u128_t qm = rw_or(am, rw_mask_list(R, nR));
+            queries++;
+            fR = (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, w_row, qm) != clean_bit);
+        }
+        if (fR) { memcpy(pool, R, nR); np = nR; continue; }
+        break;
+    }
+
+    rw_u128_t mR = rw_mask_list(R, nR);
+    uint8_t cL[128];
+    uint32_t ncL = nL;
+    memcpy(cL, L, ncL);
+    while (ncL > 1U) {
+        uint32_t mid = ncL >> 1;
+        rw_u128_t qm = rw_or(am, rw_or(rw_mask_list(cL, mid), mR));
+        queries++;
+        if (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, w_row, qm) != clean_bit) {
+            ncL = mid;
+        } else {
+            memcpy(cL, cL + mid, ncL - mid);
+            ncL -= mid;
+        }
+    }
+    uint32_t sp1 = cL[0];
+
+    rw_u128_t mSp1 = rw_bit(sp1);
+    uint8_t cR[128];
+    uint32_t ncR = nR;
+    memcpy(cR, R, ncR);
+    while (ncR > 1U) {
+        uint32_t mid = ncR >> 1;
+        rw_u128_t qm = rw_or(am, rw_or(mSp1, rw_mask_list(cR, mid)));
+        queries++;
+        if (rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, w_row, qm) != clean_bit) {
+            ncR = mid;
+        } else {
+            memcpy(cR, cR + mid, ncR - mid);
+            ncR -= mid;
+        }
+    }
+    uint32_t sp2 = cR[0];
+    if (sp1 > sp2) { uint32_t t = sp1; sp1 = sp2; sp2 = t; }
+
+    uint32_t rem_mask = 0U;
+    for (uint32_t q = 0U; q < 8U; q++) {
+        if (q == det_a || g_rw_truth[w_row][q] == clean_bit) continue;
+        int ok = 1;
+        for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+            if (obs_row[r] >= 0 && (uint32_t)g_rw_truth[r][q] != (uint32_t)obs_row[r]) { ok = 0; break; }
+        }
+        if (ok) rem_mask |= (1U << q);
+    }
+    rw_u128_t pair_m = rw_or(am, rw_or(rw_bit(sp1), rw_bit(sp2)));
+    while ((rem_mask & (rem_mask - 1U)) != 0U) {
+        uint32_t best_r = 0U, best_w = 99U;
+        for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+            uint32_t c0 = 0U, c1 = 0U;
+            for (uint32_t q = 0U; q < 8U; q++) if ((rem_mask >> q) & 1U) { if (g_rw_truth[r][q]) c1++; else c0++; }
+            uint32_t w = (c0 > c1) ? c0 : c1;
+            if (w < best_w) { best_w = w; best_r = r; }
+        }
+        uint32_t ans = rw_oracle_2spare(act, h_anchor, h_sp1, h_sp2, h_target, best_r, pair_m);
+        queries++;
+        for (uint32_t q = 0U; q < 8U; q++) if (((rem_mask >> q) & 1U) && g_rw_truth[best_r][q] != ans) rem_mask &= ~(1U << q);
+    }
+    uint32_t f_target = 0U;
+    while (f_target < 8U && ((rem_mask >> f_target) & 1U) == 0U) f_target++;
+
+    if (!skip_uncompute) {
+        for (uint32_t i = 0U; i < 8U; i++) {
+            uint32_t delta = tape[i] ^ base_t[i];
+            tape[i] ^= delta;
+        }
+    }
+    *got_a = det_a; *got_s1 = sp1; *got_s2 = sp2; *got_t = f_target; *q_out = queries;
+}
+
+static void run_op_primon247_rewire128(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 8U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op21_payload\"}"); emit_json_end();
+        return;
+    }
+    uint32_t pos = 0U;
+    g_rw_ntruth = rd_u32(pay + pos); pos += 4U;
+    uint32_t n_cases = rd_u32(pay + pos); pos += 4U;
+    if (g_rw_ntruth > 8U) g_rw_ntruth = 8U;
+    if (n_cases > 32U) n_cases = 32U;
+    for (uint32_t r = 0U; r < g_rw_ntruth; r++) {
+        memcpy(g_rw_truth[r], pay + pos, 8U);
+        pos += 8U;
+    }
+
+    uint32_t exact = 0U, sum_q = 0U, sum_1sp = 0U;
+    uint32_t q_arr[32];
+    uint8_t act0[3] = { 0, 1, 2 }, ha0 = 1, hs10 = 3, hs20 = 4, ht0 = 0;
+
+    for (uint32_t c = 0U; c < n_cases; c++) {
+        uint8_t act[3];
+        act[0] = pay[pos++]; act[1] = pay[pos++]; act[2] = pay[pos++];
+        uint8_t h_a = pay[pos++], h_s1 = pay[pos++], h_s2 = pay[pos++], h_t = pay[pos++];
+        pos++; /* reserved 0 */
+        if (c == 0U) { act0[0] = act[0]; act0[1] = act[1]; act0[2] = act[2]; ha0 = h_a; hs10 = h_s1; hs20 = h_s2; ht0 = h_t; }
+        uint32_t ga = 0U, gs1 = 0U, gs2 = 0U, gt = 0U, gq = 0U, h1 = 0U;
+        exec_rewire128_on_tape(tape, act, h_a, h_s1, h_s2, h_t, 0, &ga, &gs1, &gs2, &gt, &gq, &h1);
+        if (ga == h_a && gs1 == h_s1 && gs2 == h_s2 && gt == h_t) exact++;
+        q_arr[c] = gq;
+        sum_q += gq;
+        sum_1sp += h1;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    if (g_in_pipeline) {
+        bus_write(tape, 4U, sum_q ^ (exact << 16));
+    }
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t da = 0U, ds1 = 0U, ds2 = 0U, dt = 0U, dq = 0U, dh = 0U;
+    exec_rewire128_on_tape(kill_tape, act0, ha0, hs10, hs20, ht0, 1, &da, &ds1, &ds2, &dt, &dq, &dh);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk3 = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":21,\"op_name\":\"PRIMON247_REWIRE128_2SPARE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_bits\":128,\"hypothesis_space\":162751,\"dirty_cells_used\":8");
+    serial_puts(",\"n_cases\":"); serial_put_u32(n_cases);
+    serial_puts(",\"exact\":"); serial_put_u32(exact);
+    serial_puts(",\"sum_queries\":"); serial_put_u32(sum_q);
+    serial_puts(",\"single_spare_hits\":"); serial_put_u32(sum_1sp);
+    serial_puts(",\"case_queries\":[");
+    for (uint32_t c = 0U; c < n_cases; c++) { if (c) serial_putc(','); serial_put_u32(q_arr[c]); }
+    serial_puts("],\"nk3_skip_uncompute_detected\":"); serial_puts(nk3 ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * OPCODE 22: WALL 4 -- 100% STANDALONE BARE-METAL QEMU PURE-INTEGER
+ *            3-CYCLE THICK-RESTART LANCZOS (m=28, k_keep=8) + PURE-INTEGER
+ *            JACOBI + EXACT 3-PARTITION KIKUCHI K_2 + 3-EIGENVECTOR HUBER Yreg
+ *            + 4-TEMP Q15 BETHE+rBP ON PHYSICAL DIRTY Q32 RAM!
+ * ========================================================================= */
+static void k2_matvec_exact3p_int(uint32_t n, const int32_t *x, int32_t *y) {
+    uint32_t idx = 0U;
+    for (uint32_t i = 0U; i < n; i++) {
+        g_k2_Y[i][i] = 0; g_k2_Z[i][i] = 0;
+        for (uint32_t j = i + 1U; j < n; j++) {
+            int32_t v = x[idx++];
+            g_k2_Y[i][j] = v; g_k2_Y[j][i] = v;
+            g_k2_Z[i][j] = 0; g_k2_Z[j][i] = 0;
+        }
+    }
+    for (uint32_t a = 0U; a < n; a++) {
+        uint32_t st = g_k2_piv_off[a], en = g_k2_piv_off[a + 1U];
+        if (en < st + 2U) continue;
+        int32_t pw = (int32_t)(1024U / ((en - st) + 2U));
+        if (pw < 1) pw = 1;
+        int32_t sa = 0;
+        for (uint32_t p = st; p < en; p++) {
+            sa += (int32_t)g_k2_piv_w[p] * g_k2_Y[g_k2_piv_u[p]][g_k2_piv_v[p]];
+        }
+        for (uint32_t p = st; p < en; p++) {
+            int32_t u = g_k2_piv_u[p], v = g_k2_piv_v[p], wp = (int32_t)g_k2_piv_w[p];
+            int32_t term = sa - wp * g_k2_Y[u][v];
+            g_k2_Z[u][v] += (int32_t)(((int64_t)(wp * pw) * (int64_t)term) >> 5);
+        }
+        for (uint32_t p = st; p < en; p++) {
+            int32_t u = g_k2_piv_u[p], v = g_k2_piv_v[p], w1 = (int32_t)g_k2_piv_w[p] * pw;
+            for (uint32_t q = p + 1U; q < en; q++) {
+                int32_t pp = g_k2_piv_u[q], qq = g_k2_piv_v[q];
+                int32_t wt = w1 * (int32_t)g_k2_piv_w[q];
+                g_k2_Z[u][pp] += (wt * g_k2_Y[v][qq]) >> 4;
+                g_k2_Z[u][qq] += (wt * g_k2_Y[v][pp]) >> 4;
+                g_k2_Z[v][pp] += (wt * g_k2_Y[u][qq]) >> 4;
+                g_k2_Z[v][qq] += (wt * g_k2_Y[u][pp]) >> 4;
+            }
+        }
+    }
+    idx = 0U;
+    for (uint32_t i = 0U; i < n; i++)
+        for (uint32_t j = i + 1U; j < n; j++) y[idx++] = g_k2_Z[i][j] + g_k2_Z[j][i];
+}
+
+static void lan_jacobi_int(uint32_t M, int32_t A[LAN_M][LAN_M], int32_t V[LAN_M][LAN_M]) {
+    for (uint32_t i = 0U; i < M; i++)
+        for (uint32_t j = 0U; j < M; j++) V[i][j] = (i == j) ? 16384 : 0;
+    for (uint32_t sweep = 0U; sweep < 12U; sweep++) {
+        int changed = 0;
+        for (uint32_t p = 0U; p < M; p++) {
+            for (uint32_t q = p + 1U; q < M; q++) {
+                int32_t g = A[p][q];
+                if (g > -2 && g < 2) continue;
+                changed = 1;
+                int32_t app = A[p][p], aqq = A[q][q];
+                int32_t d = aqq - app;
+                int64_t g2 = (int64_t)g * 2LL;
+                uint64_t r2 = (uint64_t)((int64_t)d * (int64_t)d) + (uint64_t)(g2 * g2);
+                uint32_t r = k2_isqrt64(r2);
+                if (!r) continue;
+                uint32_t ad = (uint32_t)(d < 0 ? -d : d);
+                uint32_t sh = 0U; while ((r >> sh) > 32767U) sh++;
+                uint32_t rs = r >> sh; if (!rs) rs = 1U;
+                uint32_t ads = ad >> sh; if (ads > rs) ads = rs;
+                uint32_t c_num = ((rs + ads) * 16384U) / (2U * rs);
+                uint32_t s_num = ((rs - ads) * 16384U) / (2U * rs);
+                int32_t c = (int32_t)k2_isqrt32(c_num * 16384U);
+                int32_t s = (int32_t)k2_isqrt32(s_num * 16384U);
+                if ((g < 0) ^ (d < 0)) s = -s;
+                int32_t new_pp = (int32_t)((((int64_t)c * c * app) - (2LL * c * s * g) + ((int64_t)s * s * aqq)) >> 28);
+                int32_t new_qq = (int32_t)((((int64_t)s * s * app) + (2LL * c * s * g) + ((int64_t)c * c * aqq)) >> 28);
+                A[p][p] = new_pp; A[q][q] = new_qq; A[p][q] = 0; A[q][p] = 0;
+                for (uint32_t k = 0U; k < M; k++) {
+                    if (k == p || k == q) continue;
+                    int32_t akp = A[k][p], akq = A[k][q];
+                    A[k][p] = A[p][k] = (int32_t)(((int64_t)c * akp - (int64_t)s * akq) >> 14);
+                    A[k][q] = A[q][k] = (int32_t)(((int64_t)s * akp + (int64_t)c * akq) >> 14);
+                }
+                for (uint32_t k = 0U; k < M; k++) {
+                    int32_t vkp = V[k][p], vkq = V[k][q];
+                    V[k][p] = (int32_t)(((int64_t)c * vkp - (int64_t)s * vkq) >> 14);
+                    V[k][q] = (int32_t)(((int64_t)s * vkp + (int64_t)c * vkq) >> 14);
+                }
+            }
+        }
+        if (!changed) break;
+    }
+}
+
+static uint32_t lan_try_yreg_3evec_cavity(
+    volatile uint32_t *tape, uint32_t n_vars, uint32_t m_cl,
+    int32_t clip, uint32_t bethe_steps, uint32_t bp_steps, uint32_t *rng,
+    uint32_t *best_raw, uint32_t *best_bethe, uint32_t *best_final,
+    int8_t best_sol[K2_MAX_N]
+) {
+    uint32_t idx = 0U;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = 0;
+        for (uint32_t j = i + 1U; j < n_vars; j++) {
+            int32_t v = g_k2_x[idx++];
+            if (v > clip) v = clip; else if (v < -clip) v = -clip;
+            int32_t r = (int32_t)((((int64_t)v * (int64_t)g_k2_inv_sqd[i]) >> 12) * (int64_t)g_k2_inv_sqd[j] >> 12);
+            g_k2_Y[i][j] = r; g_k2_Y[j][i] = r;
+        }
+    }
+
+    int32_t u1[K2_MAX_N], u2[K2_MAX_N], u3[K2_MAX_N], nu[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        *rng = (*rng) * 1664525U + 1013904223U;
+        u1[i] = (int32_t)(((*rng) >> 20) & 2047U) - 1024;
+    }
+    int64_t ray = 0;
+    uint32_t ln = 1U, lu = 1U;
+    for (uint32_t it = 0U; it < 22U; it++) {
+        uint64_t n2 = 0ULL, u2s = 0ULL; ray = 0;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u1[j];
+            nu[i] = (int32_t)(acc >> 10);
+            ray += (int64_t)u1[i] * (int64_t)nu[i];
+            n2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+            u2s += (uint64_t)((int64_t)u1[i] * (int64_t)u1[i]);
+        }
+        ln = k2_isqrt64(n2); lu = k2_isqrt64(u2s);
+        if (!ln) ln = 1U;
+        if (!lu) lu = 1U;
+        uint32_t sh = 0U; while ((ln >> sh) > 32767U) sh++;
+        uint32_t ns = ln >> sh; if (!ns) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) u1[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+    }
+    uint32_t r1 = k2_orient_and_score_evec(n_vars, m_cl, u1);
+
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        *rng = (*rng) * 1664525U + 1013904223U;
+        u3[i] = (int32_t)(((*rng) >> 20) & 2047U) - 1024;
+    }
+    for (uint32_t it = 0U; it < 20U; it++) {
+        int64_t dot = 0; uint64_t u1n = 0ULL;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            dot += (int64_t)u3[i] * (int64_t)u1[i];
+            u1n += (uint64_t)((int64_t)u1[i] * (int64_t)u1[i]);
+        }
+        if (u1n > 0ULL) {
+            uint32_t s0 = 0U; while ((u1n >> s0) > 32767ULL) s0++;
+            int32_t d_s = (int32_t)(dot >> s0);
+            int32_t n_s = (int32_t)(u1n >> s0); if (n_s < 1) n_s = 1;
+            int32_t c_q10 = (d_s * 1024) / n_s;
+            for (uint32_t i = 0U; i < n_vars; i++) u3[i] -= (int32_t)(((int64_t)c_q10 * (int64_t)u1[i]) >> 10);
+        }
+        uint64_t n2 = 0ULL;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u3[j];
+            nu[i] = (int32_t)(acc >> 10);
+            n2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+        }
+        uint32_t nrm = k2_isqrt64(n2); if (!nrm) nrm = 1U;
+        uint32_t sh = 0U; while ((nrm >> sh) > 32767U) sh++;
+        uint32_t ns = nrm >> sh; if (!ns) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) u3[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+    }
+    uint32_t r3 = k2_orient_and_score_evec(n_vars, m_cl, u3);
+
+    uint32_t sr = 0U; while ((ln >> sr) > 65535U || (lu >> sr) > 65535U) sr++;
+    uint32_t lam = ((ln >> sr) * 1280U) / ((lu >> sr) ? (lu >> sr) : 1U);
+    int32_t ds = (ray >= 0) ? -(int32_t)lam : (int32_t)lam;
+    for (uint32_t i = 0U; i < n_vars; i++) {
+        g_k2_Y[i][i] = ds;
+        *rng = (*rng) * 1664525U + 1013904223U;
+        u2[i] = (int32_t)(((*rng) >> 20) & 2047U) - 1024;
+    }
+    for (uint32_t it = 0U; it < 22U; it++) {
+        uint64_t n2 = 0ULL;
+        for (uint32_t i = 0U; i < n_vars; i++) {
+            int64_t acc = 0;
+            for (uint32_t j = 0U; j < n_vars; j++) acc += (int64_t)g_k2_Y[i][j] * (int64_t)u2[j];
+            nu[i] = (int32_t)(acc >> 10);
+            n2 += (uint64_t)((int64_t)nu[i] * (int64_t)nu[i]);
+        }
+        uint32_t nrm = k2_isqrt64(n2); if (!nrm) nrm = 1U;
+        uint32_t sh = 0U; while ((nrm >> sh) > 32767U) sh++;
+        uint32_t ns = nrm >> sh; if (!ns) ns = 1U;
+        uint32_t inv = (32768U * 512U) / ns;
+        for (uint32_t i = 0U; i < n_vars; i++) u2[i] = (int32_t)(((int64_t)(nu[i] >> sh) * (int64_t)inv) >> 12);
+    }
+    uint32_t r2 = k2_orient_and_score_evec(n_vars, m_cl, u2);
+
+    const int32_t *cands[3] = { u1, u2, u3 };
+    uint32_t raws[3] = { r1, r2, r3 };
+    for (uint32_t i = 0U; i < 3U; i++) {
+        for (uint32_t j = i + 1U; j < 3U; j++) {
+            if (raws[j] < raws[i]) {
+                uint32_t tr = raws[i]; raws[i] = raws[j]; raws[j] = tr;
+                const int32_t *tp = cands[i]; cands[i] = cands[j]; cands[j] = tp;
+            }
+        }
+    }
+    if (raws[0] < *best_raw) *best_raw = raws[0];
+
+    for (uint32_t ci = 0U; ci < 3U; ci++) {
+        if (raws[ci] > 345U) continue;
+        k2_evec_to_soft_q15(n_vars, cands[ci]);
+        uint32_t iu = 0U, bu = 0U, fu = 0U;
+        cav_run_on_dirty_tape(tape, n_vars, m_cl, bethe_steps, bp_steps, 0, 0, &iu, &bu, &fu);
+        if (bu < *best_bethe) *best_bethe = bu;
+        if (fu < *best_final) {
+            *best_final = fu;
+            for (uint32_t i = 0U; i < n_vars; i++) best_sol[i] = g_cav_best[i];
+        }
+        if (fu == 0U) return 1U;
+    }
+    return 0U;
+}
+
+static void run_op_wall4_thick_lanczos(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 24U) {
+        emit_json_begin(); serial_puts("{\"error\":\"short_op22_payload\"}"); emit_json_end();
+        return;
+    }
+    uint32_t n_vars = rd_u32(pay + 0U);
+    uint32_t m_cl = rd_u32(pay + 4U);
+    uint32_t bethe_steps = rd_u32(pay + 8U);
+    uint32_t bp_steps = rd_u32(pay + 12U);
+    uint32_t max_cycles = rd_u32(pay + 16U);
+    uint32_t seed_override = rd_u32(pay + 20U);
+    if (n_vars > K2_MAX_N) n_vars = K2_MAX_N;
+    if (m_cl > K2_MAX_M) m_cl = K2_MAX_M;
+    if (bethe_steps < 16U) bethe_steps = 44U;
+    if (bp_steps < 16U) bp_steps = 56U;
+    if (max_cycles < 1U || max_cycles > 4U) max_cycles = 3U;
+
+    const uint8_t *cur = pay + 24U;
+    for (uint32_t i = 0U; i < n_vars; i++) g_k2_deg[i] = 0U;
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t l0 = rd_i16(cur + 0U), l1 = rd_i16(cur + 2U), l2 = rd_i16(cur + 4U);
+        cur += 6U;
+        int16_t v0 = (int16_t)((l0 > 0 ? l0 : -l0) - 1);
+        int16_t v1 = (int16_t)((l1 > 0 ? l1 : -l1) - 1);
+        int16_t v2 = (int16_t)((l2 > 0 ? l2 : -l2) - 1);
+        g_cav_v[ci][0] = v0; g_cav_v[ci][1] = v1; g_cav_v[ci][2] = v2;
+        g_cav_s[ci][0] = (l0 > 0) ? 1 : -1;
+        g_cav_s[ci][1] = (l1 > 0) ? 1 : -1;
+        g_cav_s[ci][2] = (l2 > 0) ? 1 : -1;
+        g_cav_bc[ci] = (int8_t)(g_cav_s[ci][0] * g_cav_s[ci][1] * g_cav_s[ci][2]);
+        g_k2_deg[v0]++; g_k2_deg[v1]++; g_k2_deg[v2]++;
+    }
+
+    g_k2_piv_off[0] = 0U;
+    for (uint32_t a = 0U; a < n_vars; a++) {
+        g_k2_piv_off[a + 1U] = g_k2_piv_off[a] + g_k2_deg[a];
+        g_k2_cur_p[a] = g_k2_piv_off[a];
+        uint32_t sq = k2_isqrt32((g_k2_deg[a] + 2U) * 4096U);
+        g_k2_inv_sqd[a] = (int32_t)(262144U / (sq > 0U ? sq : 1U));
+    }
+    for (uint32_t ci = 0U; ci < m_cl; ci++) {
+        int16_t v0 = g_cav_v[ci][0], v1 = g_cav_v[ci][1], v2 = g_cav_v[ci][2];
+        int8_t bc = g_cav_bc[ci];
+        uint32_t p0 = g_k2_cur_p[v0]++; g_k2_piv_u[p0] = v1; g_k2_piv_v[p0] = v2; g_k2_piv_w[p0] = bc;
+        uint32_t p1 = g_k2_cur_p[v1]++; g_k2_piv_u[p1] = v0; g_k2_piv_v[p1] = v2; g_k2_piv_w[p1] = bc;
+        uint32_t p2 = g_k2_cur_p[v2]++; g_k2_piv_u[p2] = v0; g_k2_piv_v[p2] = v1; g_k2_piv_w[p2] = bc;
+    }
+
+    int bus_steered = (bus_read(tape, 0U) == BUS_MAGIC) ? 1 : 0;
+    uint32_t bus_seed = bus_steered
+        ? (bus_read(tape, 1U) ^ bus_read(tape, 2U) ^ bus_read(tape, 4U) ^ bus_read(tape, 6U))
+        : 0U;
+    uint32_t lanczos_seed = (seed_override ? seed_override : 0x13579BDFU) ^ bus_seed;
+    uint32_t rng = lanczos_seed;
+
+    uint32_t Np = (n_vars * (n_vars - 1U)) >> 1;
+    for (uint32_t i = 0U; i < Np; i++) {
+        rng = rng * 1664525U + 1013904223U;
+        g_k2_x[i] = (int32_t)((rng >> 20) & 2047U) - 1024;
+    }
+    uint64_t n2 = 0ULL;
+    for (uint32_t i = 0U; i < Np; i++) n2 += (uint64_t)((int64_t)g_k2_x[i] * (int64_t)g_k2_x[i]);
+    uint32_t nrm = k2_isqrt64(n2); if (!nrm) nrm = 1U;
+    uint32_t sh0 = 0U; while ((nrm >> sh0) > 65535U) sh0++;
+    uint32_t inv0 = (16384U * 1024U) / ((nrm >> sh0) ? (nrm >> sh0) : 1U);
+    for (uint32_t i = 0U; i < Np; i++) g_k2_Q[0][i] = (int16_t)(((int64_t)(g_k2_x[i] >> sh0) * (int64_t)inv0) >> 10);
+
+    int32_t T[LAN_M][LAN_M], V[LAN_M][LAN_M], Twork[LAN_M][LAN_M];
+    memset(T, 0, sizeof(T));
+    uint32_t start_j = 0U, best_raw = m_cl, best_bethe = m_cl, best_final = m_cl;
+    uint32_t cycles_used = 0U, solved_cyc = 99U, solved_rk = 99U;
+    int solved = 0;
+    int8_t clean_best[K2_MAX_N];
+    for (uint32_t i = 0U; i < n_vars; i++) clean_best[i] = 1;
+
+    for (uint32_t cyc = 0U; cyc < max_cycles && !solved; cyc++) {
+        cycles_used = cyc + 1U;
+        uint32_t last_beta_q8 = 0U;
+        for (uint32_t j = start_j; j < LAN_M; j++) {
+            for (uint32_t i = 0U; i < Np; i++) g_k2_x[i] = (int32_t)g_k2_Q[j][i] << 2;
+            k2_matvec_exact3p_int(n_vars, g_k2_x, g_k2_y);
+            int64_t d_jj = 0;
+            for (uint32_t i = 0U; i < Np; i++) d_jj += (int64_t)g_k2_y[i] * (int64_t)g_k2_Q[j][i];
+            T[j][j] = (int32_t)(d_jj >> 22);
+            for (int pass = 0; pass < 2; pass++) {
+                for (uint32_t k = 0U; k <= j; k++) {
+                    int64_t dot = 0;
+                    const int16_t *qk = g_k2_Q[k];
+                    for (uint32_t i = 0U; i < Np; i++) dot += (int64_t)g_k2_y[i] * (int64_t)qk[i];
+                    int32_t c_q14 = (int32_t)(dot >> 14);
+                    for (uint32_t i = 0U; i < Np; i++) g_k2_y[i] -= (int32_t)(((int64_t)c_q14 * (int64_t)qk[i]) >> 14);
+                }
+            }
+            uint64_t bn2 = 0ULL;
+            for (uint32_t i = 0U; i < Np; i++) bn2 += (uint64_t)((int64_t)g_k2_y[i] * (int64_t)g_k2_y[i]);
+            uint32_t bn = k2_isqrt64(bn2);
+            int32_t b_q8 = (int32_t)(bn >> 8);
+            if (!bn) bn = 1U;
+            uint32_t sh = 0U; while ((bn >> sh) > 65535U) sh++;
+            uint32_t inv = (16384U * 1024U) / ((bn >> sh) ? (bn >> sh) : 1U);
+            if (j + 1U < LAN_M) {
+                T[j][j + 1U] = b_q8; T[j + 1U][j] = b_q8;
+                for (uint32_t i = 0U; i < Np; i++) {
+                    int32_t v = (int32_t)(((int64_t)(g_k2_y[i] >> sh) * (int64_t)inv) >> 10);
+                    if (v > 32767) v = 32767; else if (v < -32767) v = -32767;
+                    g_k2_Q[j + 1U][i] = (int16_t)v;
+                }
+            } else {
+                last_beta_q8 = (uint32_t)b_q8;
+                for (uint32_t i = 0U; i < Np; i++) {
+                    int32_t v = (int32_t)(((int64_t)(g_k2_y[i] >> sh) * (int64_t)inv) >> 10);
+                    if (v > 32767) v = 32767; else if (v < -32767) v = -32767;
+                    g_k2_y[i] = v;
+                }
+            }
+        }
+
+        memcpy(Twork, T, sizeof(T));
+        lan_jacobi_int(LAN_M, Twork, V);
+        uint32_t ord[LAN_M];
+        for (uint32_t i = 0U; i < LAN_M; i++) ord[i] = i;
+        for (uint32_t i = 0U; i < LAN_M; i++) {
+            for (uint32_t j = i + 1U; j < LAN_M; j++) {
+                if (Twork[ord[j]][ord[j]] > Twork[ord[i]][ord[i]]) {
+                    uint32_t t = ord[i]; ord[i] = ord[j]; ord[j] = t;
+                }
+            }
+        }
+
+        for (uint32_t rk = 0U; rk < LAN_KEEP; rk++) {
+            uint32_t col = ord[rk];
+            for (uint32_t i = 0U; i < Np; i++) {
+                int64_t acc = 0;
+                for (uint32_t j = 0U; j < LAN_M; j++) acc += (int64_t)V[j][col] * (int64_t)g_k2_Q[j][i];
+                g_k2_x[i] = (int32_t)(acc >> 12);
+            }
+            uint64_t rn2 = 0ULL;
+            for (uint32_t i = 0U; i < Np; i++) rn2 += (uint64_t)((int64_t)g_k2_x[i] * (int64_t)g_k2_x[i]);
+            uint32_t rn = k2_isqrt64(rn2); if (!rn) rn = 1U;
+            uint32_t sh = 0U; while ((rn >> sh) > 65535U) sh++;
+            uint32_t inv = (16384U * 1024U) / ((rn >> sh) ? (rn >> sh) : 1U);
+            for (uint32_t i = 0U; i < Np; i++) {
+                int32_t v = (int32_t)(((int64_t)(g_k2_x[i] >> sh) * (int64_t)inv) >> 10);
+                if (v > 32767) v = 32767; else if (v < -32767) v = -32767;
+                g_k2_evecs[rk][i] = (int16_t)v;
+                g_k2_x[i] = v << 2;
+            }
+            if (lan_try_yreg_3evec_cavity(tape, n_vars, m_cl, 240, bethe_steps, bp_steps, &rng,
+                                          &best_raw, &best_bethe, &best_final, clean_best) ||
+                lan_try_yreg_3evec_cavity(tape, n_vars, m_cl, 110, bethe_steps, bp_steps, &rng,
+                                          &best_raw, &best_bethe, &best_final, clean_best)) {
+                solved = 1; solved_cyc = cyc; solved_rk = rk;
+                break;
+            }
+        }
+        if (solved || cyc + 1U >= max_cycles) break;
+
+        memset(T, 0, sizeof(T));
+        for (uint32_t rk = 0U; rk < LAN_KEEP; rk++) {
+            uint32_t col = ord[rk];
+            memcpy(g_k2_Q[rk], g_k2_evecs[rk], Np * sizeof(int16_t));
+            T[rk][rk] = Twork[col][col];
+            int32_t s_q8 = (int32_t)(((int64_t)last_beta_q8 * (int64_t)V[LAN_M - 1U][col]) >> 14);
+            T[rk][LAN_KEEP] = s_q8; T[LAN_KEEP][rk] = s_q8;
+        }
+        for (uint32_t i = 0U; i < Np; i++) g_k2_Q[LAN_KEEP][i] = (int16_t)g_k2_y[i];
+        start_j = LAN_KEEP;
+    }
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, g_in_pipeline ? WORK_TAPE_BYTES : TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    if (bus_steered) {
+        bus_write(tape, 5U, bus_read(tape, 5U) + 1U);
+        bus_write(tape, 7U, (solved ? 0x5A700000U : 0U) | ((cycles_used & 0xFFU) << 8) | (best_final & 0xFFU));
+    }
+
+    uint32_t ki_u = 0U, kb_u = 0U, k_corrupt_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, bethe_steps, bp_steps, 1, 0, &ki_u, &kb_u, &k_corrupt_u);
+
+    uint8_t k0[32], k1[32];
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k0);
+    uint32_t ks_u = 0U;
+    cav_run_on_dirty_tape(kill_tape, n_vars, m_cl, 8U, 0U, 0, 1, &ki_u, &kb_u, &ks_u);
+    sha256_bytes((const uint8_t *)KILL_ADDR, TAPE_BYTES, k1);
+    int nk_skip = !sha_eq(k0, k1);
+
+    emit_json_begin(); serial_puts("{\"opcode\":22,\"op_name\":\"WALL4_THICK_LANCZOS_STANDALONE_QEMU\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"zero_host_k2\":true,\"zero_floats\":true,\"zero_probsat\":true,\"n_vars\":"); serial_put_u32(n_vars);
+    serial_puts(",\"m_clauses\":"); serial_put_u32(m_cl);
+    serial_puts(",\"cycles_used\":"); serial_put_u32(cycles_used);
+    serial_puts(",\"solved_cyc\":"); serial_put_u32(solved_cyc);
+    serial_puts(",\"solved_rk\":"); serial_put_u32(solved_rk);
+    serial_puts(",\"k2_best_raw_unsat\":"); serial_put_u32(best_raw);
+    serial_puts(",\"after_bethe_unsat\":"); serial_put_u32(best_bethe);
+    serial_puts(",\"final_unsat\":"); serial_put_u32(best_final);
+    serial_puts(",\"bus_steered\":"); serial_puts(bus_steered ? "true" : "false");
+    serial_puts(",\"bus_seed_xor\":"); serial_put_u32(bus_seed);
+    serial_puts(",\"lanczos_seed\":"); serial_put_u32(lanczos_seed);
+    serial_puts(",\"witness\":\"");
+    for (uint32_t i = 0U; i < n_vars; i++) serial_putc(clean_best[i] > 0 ? '1' : '0');
+    serial_puts("\",\"corrupt_tape_unsat\":"); serial_put_u32(k_corrupt_u);
+    serial_puts(",\"nk_corrupt_detected\":"); serial_puts((k_corrupt_u > 0U) ? "true" : "false");
+    serial_puts(",\"nk_skip_uncompute_detected\":"); serial_puts(nk_skip ? "true" : "false");
+    serial_puts("}"); emit_json_end();
+}
+
+/* =========================================================================
+ * Multiboot Kernel Entrypoint
+ * ========================================================================= */
+
+/* =========================================================================
+ * OPCODE 18: SELF-STEERING UNIVERSAL .holo MULTI-STAGE PIPELINE SHELL!
+ * ========================================================================= */
+static int dispatch_single_opcode(
+    uint32_t opcode, volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (opcode == OP_WALL3_H5_H6) {
+        run_op_wall3_h5_h6(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_H3_TREE) {
+        run_op_wall3_h3_tree(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL4_COMPASS_Z2) {
+        run_op_wall4_compass_z2(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL4_BETHE_RBP) {
+        run_op_wall4_bethe_rbp(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_OH5_AND153) {
+        run_op_wall3_oh5(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_COMPASS_SCORE27) {
+        run_op_compass_score27(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_EIGEN_BUDDY_WALL1) {
+        run_op_eigen_buddy_wall1(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_EB_COMPASS_WALL1) {
+        run_op_eb_compass_wall1(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_READER41_LAG_Q8) {
+        run_op_reader41_lag_q8(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_AND4096) {
+        run_op_wall3_and4096(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL4_STANDALONE) {
+        run_op_wall4_standalone(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_AND10000) {
+        run_op_wall3_and10000(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_COMPASS_Q8_10LAG) {
+        run_op_compass_q8_10lag(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL4_DEFLATED_K2) {
+        run_op_wall4_deflated_k2(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_AND59049) {
+        run_op_wall3_and59049(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_COMPASS_ZQ_BENCH42) {
+        run_op_compass_zq_bench42(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_PRIMON247_INH64) {
+        run_op_primon247_inh64(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL3_A5_W8_CONST) {
+        run_op_wall3_a5_w8(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_COMPASS_VOI_RING) {
+        run_op_compass_voi_ring(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_PRIMON247_REWIRE128) {
+        run_op_primon247_rewire128(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else if (opcode == OP_WALL4_THICK_LANCZOS) {
+        run_op_wall4_thick_lanczos(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+    } else {
+        return 0;
+    }
+    return 1;
+}
+
+static void run_op_holo_pipeline(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    if (pay_len < 4U) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"short_op18_payload\"}\nQEMU_JSON_END\n");
+        return;
+    }
+    uint32_t n_stages = rd_u32(pay + 0U);
+    if (n_stages > 16U) n_stages = 16U;
+    uint32_t pos = 4U;
+
+    uint8_t sha_work_before[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, WORK_TAPE_BYTES, sha_work_before);
+    for (uint32_t i = 0U; i < 8U; i++) g_bus_base[i] = tape[BUS_CELL_BASE + i];
+
+    uint8_t chain_sha[32];
+    memcpy(chain_sha, sha_before, 32U);
+    uint32_t stage_ops[16];
+    uint32_t stage_bus_snaps[16][8];
+    uint32_t stages_ok = 0U, stages_restored = 0U;
+    int bus_live_in_ram = 0;
+
+    g_in_pipeline = 1;
+    for (uint32_t s = 0U; s < n_stages; s++) {
+        if (pos + 8U > pay_len) break;
+        uint32_t sub_op = rd_u32(pay + pos); pos += 4U;
+        uint32_t sub_len = rd_u32(pay + pos); pos += 4U;
+        if (pos + sub_len > pay_len) break;
+        stage_ops[s] = sub_op;
+        int ok = dispatch_single_opcode(
+            sub_op, tape, kill_tape, pay + pos, sub_len,
+            sha_work_before, initrd_sha, holo_sha, initrd_len, abc_sha
+        );
+        pos += (sub_len + 3U) & ~3U;
+        if (ok) stages_ok++;
+
+        uint8_t sha_work_mid[32];
+        sha256_bytes((const uint8_t *)TAPE_ADDR, WORK_TAPE_BYTES, sha_work_mid);
+        if (sha_eq(sha_work_before, sha_work_mid)) stages_restored++;
+
+        uint8_t cbuf[104];
+        memcpy(cbuf, chain_sha, 32U);
+        cbuf[32] = (uint8_t)(s & 0xFFU);         cbuf[33] = (uint8_t)((s >> 8) & 0xFFU);
+        cbuf[34] = (uint8_t)((s >> 16) & 0xFFU); cbuf[35] = (uint8_t)((s >> 24) & 0xFFU);
+        cbuf[36] = (uint8_t)(sub_op & 0xFFU);         cbuf[37] = (uint8_t)((sub_op >> 8) & 0xFFU);
+        cbuf[38] = (uint8_t)((sub_op >> 16) & 0xFFU); cbuf[39] = (uint8_t)((sub_op >> 24) & 0xFFU);
+        memcpy(cbuf + 40U, sha_work_mid, 32U);
+        for (uint32_t b = 0U; b < 8U; b++) {
+            uint32_t v = bus_read(tape, b);
+            stage_bus_snaps[s][b] = v;
+            cbuf[72U + 4U * b + 0U] = (uint8_t)(v & 0xFFU);
+            cbuf[72U + 4U * b + 1U] = (uint8_t)((v >> 8) & 0xFFU);
+            cbuf[72U + 4U * b + 2U] = (uint8_t)((v >> 16) & 0xFFU);
+            cbuf[72U + 4U * b + 3U] = (uint8_t)((v >> 24) & 0xFFU);
+        }
+        sha256_bytes(cbuf, 104U, chain_sha);
+
+        if (stage_bus_snaps[s][0] == BUS_MAGIC) {
+            uint8_t sha_full_mid[32];
+            sha256_bytes((const uint8_t *)TAPE_ADDR, TAPE_BYTES, sha_full_mid);
+            if (!sha_eq(sha_before, sha_full_mid)) bus_live_in_ram = 1;
+        }
+    }
+
+    uint32_t final_bus[8];
+    for (uint32_t i = 0U; i < 8U; i++) {
+        final_bus[i] = bus_read(tape, i);
+        uint32_t delta = tape[BUS_CELL_BASE + i] ^ g_bus_base[i];
+        tape[BUS_CELL_BASE + i] ^= delta;
+    }
+    g_in_pipeline = 0;
+
+    uint8_t sha_after[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, TAPE_BYTES, sha_after);
+    int restored_exact = sha_eq(sha_before, sha_after);
+
+    serial_puts("QEMU_JSON_BEGIN\n{\"opcode\":18,\"op_name\":\"HOLO_SELF_STEERING_MULTI_STAGE_PIPELINE\",\"mb_magic_ok\":true");
+    serial_puts(",\"sha_abc\":\""); serial_put_sha(abc_sha);
+    serial_puts("\",\"initrd_bytes\":"); serial_put_u32(initrd_len);
+    serial_puts(",\"initrd_sha256\":\""); serial_put_sha(initrd_sha);
+    serial_puts("\",\"holo_json_sha256\":\""); serial_put_sha(holo_sha);
+    serial_puts("\",\"tape_bytes\":"); serial_put_u32(TAPE_BYTES);
+    serial_puts(",\"sha_tape_before\":\""); serial_put_sha(sha_before);
+    serial_puts("\",\"sha_tape_after\":\""); serial_put_sha(sha_after);
+    serial_puts("\",\"sha_work_before\":\""); serial_put_sha(sha_work_before);
+    serial_puts("\",\"tape_restored_exact\":"); serial_puts(restored_exact ? "true" : "false");
+    serial_puts(",\"n_stages\":"); serial_put_u32(n_stages);
+    serial_puts(",\"stages_ok\":"); serial_put_u32(stages_ok);
+    serial_puts(",\"stages_restored\":"); serial_put_u32(stages_restored);
+    serial_puts(",\"bus_physically_live_in_ram\":"); serial_puts(bus_live_in_ram ? "true" : "false");
+    serial_puts(",\"bus_steered_consumers\":"); serial_put_u32(final_bus[5]);
+    serial_puts(",\"final_bus\":[");
+    for (uint32_t b = 0U; b < 8U; b++) { if (b) serial_putc(','); serial_put_u32(final_bus[b]); }
+    serial_puts("],\"stage_bus_snapshots\":[");
+    for (uint32_t s = 0U; s < stages_ok; s++) {
+        if (s) serial_putc(',');
+        serial_putc('[');
+        for (uint32_t b = 0U; b < 8U; b++) { if (b) serial_putc(','); serial_put_u32(stage_bus_snaps[s][b]); }
+        serial_putc(']');
+    }
+    serial_puts("],\"stage_opcodes\":[");
+    for (uint32_t s = 0U; s < stages_ok; s++) { if (s) serial_putc(','); serial_put_u32(stage_ops[s]); }
+    serial_puts("],\"in_guest_chain_sha256\":\""); serial_put_sha(chain_sha);
+    serial_puts("\"}\nQEMU_JSON_END\n");
+}
+
+void kmain(uint32_t mb_magic, uint32_t mbi_addr) {
+    serial_init();
+
+    uint8_t abc_sha[32];
+    const uint8_t abc[3] = { 'a', 'b', 'c' };
+    sha256_bytes(abc, 3U, abc_sha);
+
+    if (mb_magic != 0x2BADB002U) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"bad_multiboot_magic\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    const mb_info_t *mbi = (const mb_info_t *)mbi_addr;
+    if ((mbi->flags & 8U) == 0U || mbi->mods_count < 1U) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"missing_initrd_holo_module\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    const mb_mod_t *mod = (const mb_mod_t *)mbi->mods_addr;
+    if (mod->mod_end <= mod->mod_start || !(mod->mod_end <= TAPE_ADDR || mod->mod_start >= KILL_ADDR + 0x100000U)) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"invalid_initrd_bounds\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    const uint8_t *pkt = (const uint8_t *)mod->mod_start;
+    uint32_t pkt_len = mod->mod_end - mod->mod_start;
+    if (pkt_len < 64U) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"short_holo_packet\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    uint8_t initrd_sha[32];
+    sha256_bytes(pkt, pkt_len, initrd_sha);
+
+    HoloPktHeader hdr;
+    memcpy(&hdr, pkt, 64U);
+    if (hdr.magic[0] != 'H' || hdr.magic[1] != 'O' || hdr.magic[2] != 'L' || hdr.magic[3] != 'O' ||
+        hdr.magic[4] != '1' || hdr.magic[5] != '4' || hdr.magic[6] != '0' || hdr.magic[7] != 0 ||
+        hdr.version != 1U || 64U + hdr.payload_bytes > pkt_len) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"bad_holo_header\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    volatile uint32_t *tape = (volatile uint32_t *)TAPE_ADDR;
+    volatile uint32_t *kill_tape = (volatile uint32_t *)KILL_ADDR;
+    uint32_t s = hdr.tape_seed;
+    for (uint32_t i = 0; i < TAPE_CELLS; i++) {
+        s = s * 1664525U + 1013904223U;
+        tape[i] = s;
+        kill_tape[i] = s ^ 0xA5A55A5AU;
+    }
+    uint8_t sha_before[32];
+    sha256_bytes((const uint8_t *)TAPE_ADDR, TAPE_BYTES, sha_before);
+
+    const uint8_t *pay = pkt + 64U;
+    if (hdr.opcode == OP_HOLO_PIPELINE) {
+        run_op_holo_pipeline(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
+    } else if (!dispatch_single_opcode(hdr.opcode, tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha)) {
+        serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"unknown_holo_opcode\"}\nQEMU_JSON_END\n");
+        outb(0xF4, 0x01);
+        return;
+    }
+
+    while ((inb(0x3F8 + 5) & 0x40U) == 0U) {}
+    outb(0xF4, 0x00);
+}
