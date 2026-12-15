@@ -1,0 +1,96 @@
+"""Offline placement checks. Never import or execute the historical experiments."""
+import ast
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent
+LAB = HERE.parent
+ROOT = LAB.parents[1]
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+
+from _lib.env_paths import resolve_path
+
+
+def test_inventory():
+    with (HERE / "INVENTORY.tsv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    assert len(rows) == len({r["id"] for r in rows}) == len({r["location"] for r in rows}) == 221
+    assert {str(i) for i in range(1, 181)} <= {r["id"] for r in rows}
+    assert sum(r["vector_elo_origin"] != "-" for r in rows) == 177
+    moved = set()
+    for row in rows:
+        if row["action"] == "archive":
+            assert ".zip!" in row["location"] and len(row["source_sha256"]) == 64
+            continue
+        path = ROOT / row["location"]
+        assert path.is_file() and path.resolve().is_relative_to(ROOT), path
+        if row["action"] == "reference":
+            assert not path.is_relative_to(HERE), path
+            continue
+        assert path.is_relative_to(HERE), path
+        moved.add(path)
+        old = row["previous_location"]
+        assert not (ROOT / old).exists(), old
+        assert resolve_path(old, must_exist=True) == path, old
+        if row["action"] == "moved":
+            assert row["source_sha256"] == row["placement_sha256"], path
+        if path.suffix in (".json", ".txt"):
+            assert sha256(path.read_bytes()).hexdigest() == row["source_sha256"], path
+    assert len(moved) == 61
+    assert sum(r["action"] == "archive" for r in rows) == 2
+
+
+def test_navigation():
+    card = json.loads((HERE / "PROJECT_CARD.json").read_text())
+    index = json.loads((LAB / "SIBLING_PROJECTS_INDEX.json").read_text())
+    sibling, = (p for p in index["projects"] if p["name"] == HERE.name)
+    assert sibling["one_line_purpose"] == card["one_line_purpose"]
+    assert LAB / sibling["front_door"] == HERE / card["front_door"] == HERE / "README.md"
+    for doc in HERE.rglob("*.md"):
+        for url in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+            if re.match(r"[a-z]+:", url, re.I):
+                continue
+            name = unquote(url.partition("#")[0])
+            if name:
+                target = (doc.parent / name).resolve()
+                assert target.is_relative_to(ROOT) and target.exists(), (doc, url)
+                if target.is_dir():
+                    assert any(target.iterdir()), (doc, url)
+
+
+def test_experiment_routes():
+    """Check script-relative roots and local imports without loading model packages."""
+    vector = HERE / "experiments/vector_communication"
+    for path in (HERE / "experiments").rglob("*.py"):
+        for node in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
+            if isinstance(node, ast.Assign):
+                for name in node.targets:
+                    if isinstance(name, ast.Name) and name.id in {"PROJECT_ROOT", "_LAB_ROOT"}:
+                        match = re.fullmatch(r"Path\(__file__\)\.resolve\(\)\.parents\[(\d+)\]",
+                                             ast.unparse(node.value))
+                        root = ROOT if name.id == "PROJECT_ROOT" else LAB
+                        assert match and path.parents[int(match[1])] == root, path
+            if not isinstance(node, ast.ImportFrom):
+                continue
+            module = node.module or ""
+            assert not module.startswith("lib."), path
+            if module == "large_anchor_generator":
+                # This run has distinct recorded vocabulary modes. Keep its fallback.
+                assert path == vector / "experiments/maximize_fast.py"
+            if module.startswith(("EIGEN_HOLO.", "CAPABILITY.")):
+                base = ROOT if module.startswith("CAPABILITY.") else LAB
+                src = base.joinpath(*module.split("."))
+                assert src.with_suffix(".py").is_file() or src.is_dir(), (path, src)
+
+
+if __name__ == "__main__":
+    test_inventory()
+    test_navigation()
+    test_experiment_routes()
+    print("Verified the 221-record inventory, navigation and experiment paths.")

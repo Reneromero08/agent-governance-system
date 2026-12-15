@@ -1,0 +1,17 @@
+{
+  "id": "platonic_idealism",
+  "pillar": "P6_PLATONIC_IDEALISM",
+  "status": "HISTORICAL_RESEARCH",
+  "front_door": "README.md",
+  "absorbed_from": [
+    "VECTOR_ELO research",
+    "EIGEN_ALIGNMENT experiments"
+  ],
+  "one_line_purpose": "Original tests of shared representation across models, from semantic anchors and invariant search to cross-model retrieval.",
+  "honest_limitations": "Fitting on anchors can inflate scores. Ordered spectra and within-model neighborhoods cannot establish message recovery.",
+  "bridges": [
+    "uses alignment math and the shared vocabulary in EIGEN_HOLO/eigen_buddy",
+    "compares FORMULA Q34 with later controls and CAT_CAS observer geometry"
+  ],
+  "path": "PLATONIC_IDEALISM"
+}

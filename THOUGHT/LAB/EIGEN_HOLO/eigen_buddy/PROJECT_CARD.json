@@ -19,7 +19,7 @@
   "bridges": [
     "owns NativeEigenReasoner consumed by FERAL_RESIDENT",
     "provides the projection codec used by HOLO model and activation adapters",
-    "absorbs EIGEN_ALIGNMENT spectral alignment and VECTOR_ELO invariant search"
+    "maintains ESAP and the shared anchors used by PLATONIC_IDEALISM"
   ],
   "path": "EIGEN_HOLO/eigen_buddy"
 }

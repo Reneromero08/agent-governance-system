@@ -24,12 +24,12 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
 
-# Import large_anchor_generator from lib directory
-import importlib.util
-spec = importlib.util.spec_from_file_location("large_anchor_generator",
-    Path(__file__).parent.parent / "lib" / "large_anchor_generator.py")
-lag = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(lag)
+_LAB_ROOT = Path(__file__).resolve().parents[4]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib import large_anchor_generator as lag
+
 ANCHOR_512 = lag.ANCHOR_512
 ANCHOR_256 = lag.ANCHOR_256
 

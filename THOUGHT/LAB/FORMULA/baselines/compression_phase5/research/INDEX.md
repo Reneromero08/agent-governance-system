@@ -1,6 +1,6 @@
 # Vector Research Index
 
-**Location:** `THOUGHT/LAB/COMPRESSION/research/`
+**Location** · `THOUGHT/LAB/FORMULA/baselines/compression_phase5/research/`
 **Created:** 2026-01-07
 **Purpose:** Consolidated vector database, embedding, and semantic memory research
 
@@ -33,6 +33,8 @@ Core specifications for the Vector ELO system.
 ---
 
 ## vector-substrate/
+
+The [original anchor studies](../../../../PLATONIC_IDEALISM/README.md) moved together. The [model registry discovery](vector-substrate/01-08-2026_SEMANTIC_ALIGNMENT_PROTOCOL_DISCOVERY.md) and [ESAP proposal](vector-substrate/OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md) remain with Phase 5.
 
 Core specifications for vector data structures and transfer formats.
 

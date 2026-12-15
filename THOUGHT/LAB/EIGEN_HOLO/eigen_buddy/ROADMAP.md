@@ -44,8 +44,8 @@ backpropagation. Restoration of any borrowed state needs an independent check.
 
 ## 3. Absorbed peers
 
-- EIGEN_ALIGNMENT became the [ESAP library](_lib/alignment/), [experiments](alignment/) and [vector communication](vector_communication/). The [QGT library](../../_lib/qgt_lib/) is shared across the Lab.
-- VECTOR_ELO contributed [invariant search](_lib/invariant_search.py) and [its documentation](docs/vector_elo/).
+- EIGEN_ALIGNMENT contributed the [ESAP library](_lib/alignment/), [benchmark](alignment/benchmarks/) and [vector communication](../../PLATONIC_IDEALISM/experiments/vector_communication/). The [QGT library](../../_lib/qgt_lib/) is shared across the Lab.
+- VECTOR_ELO contributed [invariant search](../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py) and [its documentation](docs/vector_elo/).
 - HOLO_WEIGHTS became [HOLO weights](../holo/weights/README.md). See [distillation](HANDOFF.md#3-distillation) for inputs and generated artifacts.
 
 ## 4. Phase and track status in May 2026

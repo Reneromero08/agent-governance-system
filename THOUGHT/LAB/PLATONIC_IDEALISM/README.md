@@ -1,0 +1,30 @@
+# Platonic Idealism
+
+**Can two models recover the same meaning from different coordinates?** Start with the [Universal Semantic Anchor Hypothesis](semantic_anchors/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md), then pick the measurement that could falsify it.
+
+[Where the rest lives](WHERE_TO_FIND.md) · [File inventory](INVENTORY.tsv) · [Evidence and replay](#reading-the-evidence)
+
+## Pick a study
+
+| Question | Experiment | Original evidence |
+|---|---|---|
+| Which geometric quantities survive a model change? | [Invariant search](experiments/invariant_search/invariant_search.py) | [Rankings and comparisons](experiments/invariant_search/invariant_search_results.json) |
+| Can we align two coordinate frames? | [MDS and Procrustes](experiments/eigen_alignment/eigen_alignment_proof.py) | [Measurements](experiments/eigen_alignment/eigen_alignment_results.json) · [January 8 report](semantic_anchors/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md) |
+| How stable are the anchor distances? | [Semantic anchor test](experiments/semantic_anchors/semantic_anchor_test.py) | [Model comparisons](experiments/semantic_anchors/semantic_anchor_results.json) · [Literature review](semantic_anchors/Overview%20of%20the%20Universal%20Semantic%20Anchor%20Hypothesis.md) |
+| Do aligned symbols preserve meaning? | [Cross-model symbol resolution](experiments/symbol_resolution/test_cross_model_symbols.py) | [Six-symbol run](experiments/symbol_resolution/results/cross_model_symbols.json) |
+| Can a receiver identify the message? | [Vector communication](experiments/vector_communication/README.md) | [Experiments](experiments/vector_communication/experiments/) · [Tests](experiments/vector_communication/tests/) · [Reports](experiments/vector_communication/reports/) · [Results](experiments/vector_communication/results/) · [Transcripts](experiments/vector_communication/transcripts/) |
+
+## Reading the evidence
+
+- **January 8, 2026.** The MiniLM → E5 demonstration raised mean cosine similarity from −0.0053 to 0.8377 on eight test words. The [later ESAP guide](../EIGEN_HOLO/eigen_buddy/docs/ALIGNMENT_README.md) separates cosine gain from neighborhood recovery and explains the overlap between anchor and evaluation data in the larger benchmark.
+- **January 10.** The symbol run fitted and scored the same six symbols. The reported 0.9936 measures fit on those examples. The 51.6% figure uses a reduction in normalized distance variance as an entropy proxy. Transfer to unseen symbols and communication savings remain open questions.
+- **January 16–17.** The [masking sweep](experiments/vector_communication/reports/CROSS_MODEL_BREAKTHROUGH.md) and [scaled study](experiments/vector_communication/reports/DARK_FOREST_HOLOGRAPHIC_REPORT.md) use different receivers and candidate sets. A highly correlated spectrum can coexist with failed retrieval.
+- **December 14.** [Rotation control](../_refactor/handoffs/BOARD-20261214050510.md) shows why within-set neighborhood overlap can stay perfect even with shuffled pairings. For a new test, hold out disjoint pairs and compare raw, fitted and shuffled cross-frame retrieval in both directions.
+
+## Offline checks
+
+From the Lab root, run `python3 -B PLATONIC_IDEALISM/test_inventory.py`. This checks placement, links, aliases and the saved evidence without importing the experiments. The [shared vocabulary test](../_lib/tests/test_formula_anchors.py) checks the 27 FORMULA readers separately.
+
+Historical scripts can load models, contact configured services or overwrite results. The symbol script writes beside itself. The invariant and alignment demos write relative to the current directory. Preserve the recorded JSON. Use an explicit fresh output when available and isolate writers before replay. Automatic pytest discovery skips the historical experiment tree.
+
+The [fast sweep](experiments/vector_communication/experiments/maximize_fast.py) uses the generator when it is on the import path and otherwise builds different 128- and 256-word lists. Its saved scores identify sizes, not the exact vocabulary. Record the ordered words and their digest before comparing new runs.

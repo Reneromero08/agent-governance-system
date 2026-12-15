@@ -10,7 +10,7 @@ Check each split and ablation before comparing a recorded score with a target.
 | Change phase attention | [Complex vector core](core/__init__.py) and [original curriculum results](FINAL_REPORT.md). The [shared token model](../../_lib/native_eigen.py) returns logits. [CPU parity](../../_refactor/test_native_eigen_contract.py) covers its legacy entry point. |
 | Trace Feral reasoning | [Reasoner](feral/reasoner.py) and [Feral caller](../../AGENTS/feral_resident/cognition/vector_brain.py). Verify the checkpoint loaded before interpreting a result. |
 | Align embeddings | [ESAP](docs/ALIGNMENT_README.md), [shared math](_lib/alignment/) and [benchmark](alignment/benchmarks/results/report.md). Use random embeddings as a baseline on held-out pairs and measure retrieval separately. |
-| Investigate a cross-model claim | [Vector communication](vector_communication/README.md) and [invariant search](_lib/invariant_search.py). A spectrum match alone cannot establish message recovery. |
+| Investigate a cross-model claim | [Vector communication](../../PLATONIC_IDEALISM/experiments/vector_communication/README.md) and [invariant search](../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py). A spectrum match alone cannot establish message recovery. |
 | Compress a model | [Projection code](_lib/alignment/eigen_compress.py) feeds the [HOLO adapter](../holo/weights/pipeline/03_adapter/README.md). |
 | Review training experiments | [Distillation record](distill/HANDOFF.md). Separate trained, guided and held-out outputs. |
 

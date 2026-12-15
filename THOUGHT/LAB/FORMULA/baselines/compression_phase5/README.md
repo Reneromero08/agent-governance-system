@@ -33,5 +33,6 @@ Semiotic Compression Layer (SCL) and Semantic Pointer Compression (SPC) for gove
 
 ## Sibling Labs
 
-- `THOUGHT/LAB/VECTOR_ELO/` — ELO scoring and memory pruning
-- `THOUGHT/LAB/EIGEN_ALIGNMENT/` — Cross-model eigenvalue alignment protocol
+- [Vector ELO history](../../../EIGEN_HOLO/eigen_buddy/docs/vector_elo/README.md) covers scoring and memory pruning.
+- [Eigen Buddy](../../../EIGEN_HOLO/eigen_buddy/docs/ALIGNMENT_README.md) maintains the cross-model alignment protocol.
+- [Platonic Idealism](../../../PLATONIC_IDEALISM/README.md) holds the original anchor hypothesis, proof and experiments.

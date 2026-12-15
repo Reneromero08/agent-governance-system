@@ -33,8 +33,9 @@ lead directly to the relevant sections.
 
 ## What to keep together
 
-- Former `EIGEN_ALIGNMENT` work lives in Eigen Buddy’s [tools](eigen_buddy/alignment/),
-  [math](eigen_buddy/_lib/alignment/) and [vector experiments](eigen_buddy/vector_communication/).
+- Eigen Buddy maintains the [alignment tools](eigen_buddy/alignment/),
+  [math](eigen_buddy/_lib/alignment/) and [anchor generator](eigen_buddy/vector_communication/lib/large_anchor_generator.py).
+  [Platonic Idealism](../PLATONIC_IDEALISM/README.md) holds the original EIGEN_ALIGNMENT studies and vector experiments.
   The [QGT library](../_lib/qgt_lib/) is shared across the Lab.
 - Former `TINY_COMPRESS` work spans [compression](holo/compression/) and
   [weight adapters](holo/weights/pipeline/03_adapter/). The

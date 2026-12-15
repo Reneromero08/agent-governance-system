@@ -12,12 +12,19 @@ only the orientation differs. Procrustes rotation aligns the orientations.
 Result: 100% accurate bidirectional communication with 12x compression.
 """
 
+import sys
+from pathlib import Path
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from scipy.stats import spearmanr
 
-from lib.mds import squared_distance_matrix, classical_mds
-from lib.procrustes import procrustes_align, out_of_sample_mds, cosine_similarity
+_LAB_ROOT = Path(__file__).resolve().parents[4]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+
+from EIGEN_HOLO.eigen_buddy._lib.alignment.mds import squared_distance_matrix, classical_mds
+from EIGEN_HOLO.eigen_buddy._lib.alignment.procrustes import procrustes_align, out_of_sample_mds, cosine_similarity
 
 
 class VectorChannel:

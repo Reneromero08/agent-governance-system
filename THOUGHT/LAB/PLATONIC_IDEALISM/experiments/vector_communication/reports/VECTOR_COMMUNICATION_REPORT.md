@@ -53,7 +53,7 @@ eigenvalues = eig(B)
 ```
 
 The protocol compares descending eigenvalue lists. With no ties their
-Spearman correlation is always 1.0. The [January 10 controls](../../docs/ALIGNMENT_README.md)
+Spearman correlation is always 1.0. The [January 10 controls](../../../../EIGEN_HOLO/eigen_buddy/docs/ALIGNMENT_README.md)
 also observed this with random embeddings. A rotation can address
 orientation differences. Its usefulness depends on matching unseen items.
 
@@ -161,12 +161,12 @@ sentence-transformers  # Embedding models
 
 ### 3.3 Core Functions
 
-From [MDS](../../_lib/alignment/mds.py)
+From [MDS](../../../../EIGEN_HOLO/eigen_buddy/_lib/alignment/mds.py)
 - `squared_distance_matrix()` - Compute D² from embeddings
 - `classical_mds()` - MDS via eigendecomposition
 - `effective_rank()` - Participation ratio of eigenvalues
 
-From [Procrustes](../../_lib/alignment/procrustes.py)
+From [Procrustes](../../../../EIGEN_HOLO/eigen_buddy/_lib/alignment/procrustes.py)
 - `procrustes_align()` - Find optimal rotation R
 - `out_of_sample_mds()` - Gower's projection formula
 - `cosine_similarity()` - Similarity in MDS space

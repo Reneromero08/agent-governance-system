@@ -25,7 +25,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from CAPABILITY.PRIMITIVES.alignment_key import AlignmentKey
-from large_anchor_generator import ANCHOR_256, ANCHOR_512, ANCHOR_777
+_LAB_ROOT = Path(__file__).resolve().parents[4]
+if str(_LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(_LAB_ROOT))
+
+from EIGEN_HOLO.eigen_buddy.vector_communication.lib.large_anchor_generator import ANCHOR_256, ANCHOR_512, ANCHOR_777
 
 
 # Setup

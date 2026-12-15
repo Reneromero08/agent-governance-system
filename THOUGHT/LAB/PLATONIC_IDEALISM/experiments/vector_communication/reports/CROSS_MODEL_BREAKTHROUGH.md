@@ -60,7 +60,7 @@ is withdrawn. See [other model pairs](../README.md) for failures.
 
 | File | Purpose |
 |------|---------|
-| [large_anchor_generator.py](../lib/large_anchor_generator.py) | Generate 128-777 word anchor sets |
+| [large_anchor_generator.py](../../../../EIGEN_HOLO/eigen_buddy/vector_communication/lib/large_anchor_generator.py) | Generate 128-777 word anchor sets |
 | [maximize_fast.py](../experiments/maximize_fast.py) | Quick test of anchor/k combinations |
 | [maximize_push.py](../experiments/maximize_push.py) | Large-scale test for maximum accuracy |
 | [maximize_push_results.json](../results/maximize_push_results.json) | Full experimental results |

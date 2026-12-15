@@ -14,7 +14,7 @@
     "version claims its own validator does not pass"
   ],
   "bridges": [
-    "absorbs COMPRESSION SPC and eigenvalue-alignment proofs",
+    "maintains Phase 5 compression and links to the original alignment studies in PLATONIC_IDEALISM",
     "imports _lib/qgt_lib shared with EIGEN_HOLO",
     "feeds COMMONSENSE CODEBOOK symbols",
     "E-score and Born-rule primitives shared with CAT_CHAT"

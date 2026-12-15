@@ -683,7 +683,7 @@ Agent A                              Agent B
 
 **Key Insight:** After Procrustes alignment, governance symbols from different embedding models resolve to the same semantic region with >0.99 cosine similarity. The 51.6% H(X|S) reduction proves that alignment reduces communication entropy.
 
-**Test:** `qgt_lib/python/test_cross_model_symbols.py`
+**Test** · [Cross-model symbol resolution](../../../PLATONIC_IDEALISM/experiments/symbol_resolution/test_cross_model_symbols.py) · [Measurement limits](../../../PLATONIC_IDEALISM/README.md#reading-the-evidence)
 
 ### E.X.4.3: LLM Activation Compression ✅ COMPLETE (2026-01-10)
 
@@ -764,11 +764,11 @@ qgt_error_t geometric_compute_full_qgt(
 
 ### Research and experiments
 
-The [original hypothesis](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md),
-[proof report](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
-and [protocol proposal](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md)
-are in the Phase 5 baseline. See [anchor comparisons](../alignment/experiments/semantic_anchor_test.py),
-[invariant search](../_lib/invariant_search.py) and the [MDS example](../alignment/experiments/eigen_alignment_proof.py).
+The [original hypothesis](../../../PLATONIC_IDEALISM/semantic_anchors/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md),
+[proof report](../../../PLATONIC_IDEALISM/semantic_anchors/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
+and [Phase 5 protocol proposal](../../../FORMULA/baselines/compression_phase5/research/vector-substrate/OPUS_EIGEN_SPECTRUM_ALIGNMENT_PROTOCOL_PACK.md)
+span Platonic Idealism and the Phase 5 baseline. See [anchor comparisons](../../../PLATONIC_IDEALISM/experiments/semantic_anchors/semantic_anchor_test.py),
+[invariant search](../../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py) and the [MDS example](../../../PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_proof.py).
 
 ---
 

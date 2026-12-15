@@ -213,9 +213,9 @@ The [cassette adapter](../../alignment/cassette-integration/README.md)
 returned to the Lab on January 25. [Section 3.5 of the AGS roadmap](../../../../../../AGS_ROADMAP_V4.md)
 lists integration work.
 
-- [Cross-model distances](../../alignment/experiments/semantic_anchor_test.py)
-- [MDS and Procrustes example](../../alignment/experiments/eigen_alignment_proof.py)
-- [Original evidence](../../../../FORMULA/baselines/compression_phase5/research/vector-substrate/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
+- [Cross-model distances](../../../../PLATONIC_IDEALISM/experiments/semantic_anchors/semantic_anchor_test.py)
+- [MDS and Procrustes example](../../../../PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_proof.py)
+- [Original evidence](../../../../PLATONIC_IDEALISM/semantic_anchors/01-08-2026_EIGENVALUE_ALIGNMENT_PROOF.md)
 - [Protocol draft](../PROTOCOL_SPEC.md)
 
 ---

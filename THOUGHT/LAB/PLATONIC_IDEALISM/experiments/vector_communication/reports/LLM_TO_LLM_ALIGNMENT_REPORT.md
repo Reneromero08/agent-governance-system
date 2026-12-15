@@ -283,7 +283,7 @@ LLMs were **trained for next-token prediction**. Their internal representations 
 Spectrum Correlation: 1.0000
 ```
 
-Spearman correlation compares the order of eigenvalues. Sorting both lists makes this score automatic in the absence of ties. See the [ESAP controls](../../docs/ALIGNMENT_README.md).
+Spearman correlation compares the order of eigenvalues. Sorting both lists makes this score automatic in the absence of ties. See the [ESAP controls](../../../../EIGEN_HOLO/eigen_buddy/docs/ALIGNMENT_README.md).
 
 ### 2. Metric Differs
 
@@ -521,4 +521,4 @@ Earlier layers might be more universally aligned.
 | [test_topology_verification.py](../tests/test_topology_verification.py) | Q8 alpha/c_1 verification |
 | [test_middle_mean.py](../tests/test_middle_mean.py) | Middle-mean extraction tests |
 | [alignment_key.py](../../../../../../CAPABILITY/PRIMITIVES/alignment_key.py) | Core AlignmentKey implementation |
-| [large_anchor_generator.py](../lib/large_anchor_generator.py) | Anchor lists and generator for 777 words |
+| [large_anchor_generator.py](../../../../EIGEN_HOLO/eigen_buddy/vector_communication/lib/large_anchor_generator.py) | Anchor lists and generator for 777 words |

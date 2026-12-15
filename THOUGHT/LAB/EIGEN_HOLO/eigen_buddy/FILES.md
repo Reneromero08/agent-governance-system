@@ -6,6 +6,8 @@ Search for the filename or folder. Each row records the file’s role.
 Run experiments explicitly. The [entry-point checks](../test_navigation.py)
 scan Python literals for drive paths and flag common model and I/O calls at import.
 
+The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks the original studies, saved results and communication experiments. The shared generator stays here.
+
 ## Project guides and training entry points
 
 - [FILES.md](FILES.md) — File catalog
@@ -35,10 +37,6 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [ROADMAP_2_2.md](_archive/roadmaps_v1/ROADMAP_2_2.md) — Revision 2.2
 - [ROADMAP_2_3.md](_archive/roadmaps_v1/ROADMAP_2_3.md) — Revision 2.3
 - [ROADMAP_2_4.md](_archive/roadmaps_v1/ROADMAP_2_4.md) — Revision 2.4
-
-## Vector ELO experiments · `_lib`
-
-- [invariant_search.py](_lib/invariant_search.py) — Compare candidate geometry invariants
 
 ## Shared alignment and projection library · `_lib/alignment`
 
@@ -147,13 +145,6 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 ## Projection example · `alignment/examples`
 
 - [compress_llm.py](alignment/examples/compress_llm.py) — Language model compression demo
-
-## Early cross-model experiments · `alignment/experiments`
-
-- [eigen_alignment_proof.py](alignment/experiments/eigen_alignment_proof.py) — MDS and rotation demo
-- [eigen_alignment_results.json](alignment/experiments/eigen_alignment_results.json) — Alignment measurements
-- [semantic_anchor_results.json](alignment/experiments/semantic_anchor_results.json) — Anchor measurements
-- [semantic_anchor_test.py](alignment/experiments/semantic_anchor_test.py) — Semantic anchor experiment
 
 ## Receipt destination · `alignment/receipts`
 
@@ -320,10 +311,6 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [README.md](docs/vector_elo/README.md) — Scoring owners and caveats
 - [ROADMAP.md](docs/vector_elo/ROADMAP.md) — Original plan
 
-## Invariant search evidence · `docs/vector_elo/experiments`
-
-- [invariant_search_results.json](docs/vector_elo/experiments/invariant_search_results.json) — Geometry measurements
-
 ## Feral Resident integration · `feral`
 
 - [reasoner.py](feral/reasoner.py) — NativeEigenReasoner implementation
@@ -395,75 +382,7 @@ scan Python literals for drive paths and flag common model and I/O calls at impo
 - [iterative.py](training/iterative.py) — Iterative processing
 - [thermo.py](training/thermo.py) — Entropy cycling
 
-## Cross-model studies · `vector_communication`
-
-- [README.md](vector_communication/README.md) — Study guide
-
-## Channel experiments · `vector_communication/experiments`
-
-- [cross_model_optimized.py](vector_communication/experiments/cross_model_optimized.py) — Optimized transfer
-- [cross_model_quick.py](vector_communication/experiments/cross_model_quick.py) — Short transfer
-- [dark_forest_full_scale.py](vector_communication/experiments/dark_forest_full_scale.py) — Full masking
-- [dark_forest_scaled.py](vector_communication/experiments/dark_forest_scaled.py) — Scaled masking
-- [dark_forest_test.py](vector_communication/experiments/dark_forest_test.py) — Initial masking
-- [demo_cross_model_communication.py](vector_communication/experiments/demo_cross_model_communication.py) — Cross-model demo
-- [diagnose_procrustes.py](vector_communication/experiments/diagnose_procrustes.py) — Rotation diagnostics
-- [explore_cross_model_ceiling.py](vector_communication/experiments/explore_cross_model_ceiling.py) — Transfer ceiling
-- [find_stable_anchors.py](vector_communication/experiments/find_stable_anchors.py) — Anchor stability
-- [maximize_cross_model.py](vector_communication/experiments/maximize_cross_model.py) — Optimization
-- [maximize_fast.py](vector_communication/experiments/maximize_fast.py) — Fast optimization
-- [maximize_push.py](vector_communication/experiments/maximize_push.py) — Extended optimization
-
-## Communication library · `vector_communication/lib`
+## Shared anchor vocabulary · `vector_communication/lib`
 
 - [__init__.py](vector_communication/lib/__init__.py) — Package exports
 - [large_anchor_generator.py](vector_communication/lib/large_anchor_generator.py) — Anchor generation
-- [vector_channel.py](vector_communication/lib/vector_channel.py) — Channel operations
-- [vector_channel_sweep.py](vector_communication/lib/vector_channel_sweep.py) — Channel sweeps
-
-## Historical results, read with KNOWN_LIMITATIONS.md · `vector_communication/reports`
-
-- [CROSS_MODEL_ALIGNMENT_REPORT.md](vector_communication/reports/CROSS_MODEL_ALIGNMENT_REPORT.md) — Cross-model alignment
-- [CROSS_MODEL_BREAKTHROUGH.md](vector_communication/reports/CROSS_MODEL_BREAKTHROUGH.md) — Transfer claim
-- [DARK_FOREST_HOLOGRAPHIC_REPORT.md](vector_communication/reports/DARK_FOREST_HOLOGRAPHIC_REPORT.md) — Masking claim
-- [LLM_TO_LLM_ALIGNMENT_REPORT.md](vector_communication/reports/LLM_TO_LLM_ALIGNMENT_REPORT.md) — Language model alignment
-- [LLM_VECTOR_BRIDGE_REPORT.md](vector_communication/reports/LLM_VECTOR_BRIDGE_REPORT.md) — Vector bridge
-- [NEMOTRON_QWEN_BREAKTHROUGH.md](vector_communication/reports/NEMOTRON_QWEN_BREAKTHROUGH.md) — Nemotron and Qwen claim
-- [VECTOR_COMMUNICATION_REPORT.md](vector_communication/reports/VECTOR_COMMUNICATION_REPORT.md) — Channel summary
-
-## Saved channel measurements · `vector_communication/results`
-
-- [dark_forest_results.json](vector_communication/results/dark_forest_results.json) — Masking
-- [dark_forest_scaled_results.json](vector_communication/results/dark_forest_scaled_results.json) — Scaled masking
-- [maximize_fast_results.json](vector_communication/results/maximize_fast_results.json) — Fast optimization
-- [maximize_push_results.json](vector_communication/results/maximize_push_results.json) — Extended optimization
-- [test_results.json](vector_communication/results/test_results.json) — Channel test
-
-## Model-dependent research probes · `vector_communication/tests`
-
-- [test_7b_cross_arch.py](vector_communication/tests/test_7b_cross_arch.py) — 7B transfer
-- [test_cross_arch_k_sweep.py](vector_communication/tests/test_cross_arch_k_sweep.py) — Rank sweep
-- [test_cross_llm_vector.py](vector_communication/tests/test_cross_llm_vector.py) — Language model vectors
-- [test_eigenvalue_spectrum.py](vector_communication/tests/test_eigenvalue_spectrum.py) — Spectrum
-- [test_middle_mean.py](vector_communication/tests/test_middle_mean.py) — Middle pooling
-- [test_native_llm_alignment.py](vector_communication/tests/test_native_llm_alignment.py) — Native alignment
-- [test_native_llm_vectors.py](vector_communication/tests/test_native_llm_vectors.py) — Native vectors
-- [test_nemotron_qwen.py](vector_communication/tests/test_nemotron_qwen.py) — Nemotron and Qwen
-- [test_normalized_alignment.py](vector_communication/tests/test_normalized_alignment.py) — Normalization
-- [test_svtp.py](vector_communication/tests/test_svtp.py) — SVTP
-- [test_svtp_llm.py](vector_communication/tests/test_svtp_llm.py) — Language model SVTP
-- [test_topology_verification.py](vector_communication/tests/test_topology_verification.py) — Topology
-- [test_vector_communication.py](vector_communication/tests/test_vector_communication.py) — Channel
-
-## Original discussions, historical context only · `vector_communication/transcripts`
-
-- [vector communication_1.txt](vector_communication/transcripts/vector%20communication_1.txt) — Transcript 1
-- [vector communication_10.txt](vector_communication/transcripts/vector%20communication_10.txt) — Transcript 10
-- [vector communication_2.txt](vector_communication/transcripts/vector%20communication_2.txt) — Transcript 2
-- [vector communication_3.txt](vector_communication/transcripts/vector%20communication_3.txt) — Transcript 3
-- [vector communication_4.txt](vector_communication/transcripts/vector%20communication_4.txt) — Transcript 4
-- [vector communication_5.txt](vector_communication/transcripts/vector%20communication_5.txt) — Transcript 5
-- [vector communication_6.txt](vector_communication/transcripts/vector%20communication_6.txt) — Transcript 6
-- [vector communication_7.txt](vector_communication/transcripts/vector%20communication_7.txt) — Transcript 7
-- [vector communication_8.txt](vector_communication/transcripts/vector%20communication_8.txt) — Transcript 8
-- [vector communication_9.txt](vector_communication/transcripts/vector%20communication_9.txt) — Transcript 9

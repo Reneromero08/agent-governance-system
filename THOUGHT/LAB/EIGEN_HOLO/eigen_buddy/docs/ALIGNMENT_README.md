@@ -10,7 +10,7 @@ distances to the same anchors.
 
 | Date | Test | Result and scope |
 | --- | --- | --- |
-| January 8 | [MiniLM → E5](../alignment/experiments/eigen_alignment_proof.py), eight anchors and eight test words | [Mean cosine](../alignment/experiments/eigen_alignment_results.json) rose from −0.0053 to 0.8377. |
+| January 8 | [MiniLM → E5](../../../PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_proof.py), eight anchors and eight test words | [Mean cosine](../../../PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_results.json) rose from −0.0053 to 0.8377. |
 | January 10 | [E5, BGE and GTE → MiniLM](../alignment/benchmarks/results/report.md), 64 anchor rows and 218 evaluation rows | [Mean cosine improvement](../alignment/benchmarks/results/metrics.json) was +0.4280. Top-10 neighborhood overlap ranged from 23.5% to 27.5%. |
 | January 10 | [Null baseline](../alignment/benchmarks/validation/results/null_hypothesis.json) and [held-out control](../alignment/benchmarks/validation/results/held_out_resistance.json) | The [control script](../alignment/benchmarks/validation/held_out_resistance.py) uses 65 anchors and 50 separate words. On anchors the random and trained cosines were 0.9587 and 0.9660. On unseen words they were −0.0045 and 0.5185. |
 | January 10 → 25 | [Handshake history](ALIGNMENT_CHANGELOG.md) and [cassette adapter](../alignment/cassette-integration/README.md) | The shared handshake exists. The adapter returned to the Lab for further integration work. |
@@ -98,8 +98,8 @@ illustrates the sequence.
 | Check the protocol draft and message definitions | [Draft](PROTOCOL_SPEC.md), [messages](../_lib/alignment/protocol.py) and [schemas](../_lib/alignment/schemas/) |
 | Inspect spectral compatibility | [Handshake](../_lib/alignment/handshake.py) checks the cumulative variance curves and effective rank ratio. See the [tests](../alignment/tests/test_handshake.py). |
 | Examine transfer controls | [Null test](../alignment/benchmarks/validation/null_hypothesis.py), [held-out test](../alignment/benchmarks/validation/held_out_resistance.py) and [QGT tests](../../../_lib/qgt_lib/python/) |
-| Trace the original anchor results | [Experiment](../alignment/experiments/semantic_anchor_test.py), [saved data](../alignment/experiments/semantic_anchor_results.json) and [invariant search](../_lib/invariant_search.py) |
-| Compare use cases | [Vector retrieval](../vector_communication/README.md), [Vector ELO](vector_elo/README.md) and [Phase 5 compression](../../../FORMULA/baselines/compression_phase5/README.md) |
+| Trace the original anchor results | [Experiment](../../../PLATONIC_IDEALISM/experiments/semantic_anchors/semantic_anchor_test.py), [saved data](../../../PLATONIC_IDEALISM/experiments/semantic_anchors/semantic_anchor_results.json) and [invariant search](../../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py) |
+| Compare use cases | [Vector retrieval](../../../PLATONIC_IDEALISM/experiments/vector_communication/README.md), [Vector ELO](vector_elo/README.md) and [Phase 5 compression](../../../FORMULA/baselines/compression_phase5/README.md) |
 | Assess projection cost | [Codec](../_lib/alignment/eigen_compress.py), [cost tests](../alignment/tests/test_eigen_compress.py) and [model adapter](../../holo/weights/pipeline/03_adapter/README.md) |
 
 The 2026-01-10 [85× claim](ALIGNMENT_CHANGELOG.md) compares 768 features

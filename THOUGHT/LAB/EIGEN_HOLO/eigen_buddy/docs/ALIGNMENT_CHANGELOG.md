@@ -49,7 +49,7 @@ Retaining 95.3% of sample variance leaves downstream token accuracy unmeasured.
 
 ### E.X.4.2 COMPLETE — Cross-Model Symbol Resolution
 
-**Added:** [Symbol tests](../../../_lib/qgt_lib/python/test_cross_model_symbols.py) — Symbol resolution test
+**Added:** [Symbol tests](../../../PLATONIC_IDEALISM/experiments/symbol_resolution/test_cross_model_symbols.py) — Symbol resolution test
 - Tests 6 governance symbols (法, 真, 契, 恆, 驗, 道)
 - Cross-dimension alignment (MiniLM 384d <-> MPNET 768d)
 - H(X|S) entropy reduction measurement
@@ -126,9 +126,9 @@ The sampled models showed similar spectra. The January 10 [null controls](PHASE_
 - Improvement: **+0.8430**
 
 **Files Created:**
-- [Anchor test](../alignment/experiments/semantic_anchor_test.py) — Cross-model distance testing
-- [Invariant search](../_lib/invariant_search.py) — Invariant discovery
-- [MDS comparison](../alignment/experiments/eigen_alignment_proof.py) — MDS + Procrustes proof
+- [Anchor test](../../../PLATONIC_IDEALISM/experiments/semantic_anchors/semantic_anchor_test.py) — Cross-model distance testing
+- [Invariant search](../../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py) — Invariant discovery
+- [MDS comparison](../../../PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_proof.py) — MDS + Procrustes proof
 
 **Related Papers:**
 - arXiv:2405.07987 — Platonic Representation Hypothesis

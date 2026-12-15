@@ -11,7 +11,7 @@ metadata while similarity determined result order.
 | --- | --- |
 | Inspect scoring, decay and tiers | [ELO engine](../../../../../../CAPABILITY/PRIMITIVES/elo_engine.py) and [database](../../../../../../CAPABILITY/PRIMITIVES/elo_db.py) |
 | Trace search logging and display | [Logger](../../../../../../CAPABILITY/PRIMITIVES/search_logger.py) and [dashboard](../../../../../../CAPABILITY/TOOLS/elo_dashboard.py) |
-| Review the local geometric comparison | [Invariant search](../../_lib/invariant_search.py) and [saved results](experiments/invariant_search_results.json) |
+| Review the original geometric comparison | [Invariant search](../../../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search.py) and [saved results](../../../../PLATONIC_IDEALISM/experiments/invariant_search/invariant_search_results.json) |
 | Follow related experiments | [ESAP](../ALIGNMENT_README.md) and [Phase 5 compression](../../../../FORMULA/baselines/compression_phase5/README.md) |
 
 The engine uses update factors 16 and 8. Its decay formula uses a 30-day

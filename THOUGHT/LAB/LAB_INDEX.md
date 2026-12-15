@@ -27,6 +27,7 @@ Use `ags-graph find Q34`, `ags-graph find cat_chat` or `ags-graph find EIGEN_ALI
 | [AGENTS/market_bot](AGENTS/market_bot/docs/README.md) | `APPLIED_EXPERIMENT` | MARKET_BOT, CAT_CHAT/compass_agi | Applied catalytic market experiment: Compass AGI regime detection plus cat_chat context reasoning over paper trading. |
 | [AGENTS/model_tests](AGENTS/model_tests/README.md) | `APPLIED_EXPERIMENT` | MODEL_TESTS | Tool-augmented LLM evaluation harness: reasoning-limit suites, tool executors and an AI-to-AI oracle bridge. |
 | [AGENTS/turbo_swarm](AGENTS/turbo_swarm/PHASE_9_SWARM_ROADMAP.md) | `ACTIVE_FRONTIER` | TURBO_SWARM | Parallel worker and governor orchestration: swarm manifests, event logging, failure dispatch, provenance ledger and a TUI dashboard. |
+| [PLATONIC_IDEALISM](PLATONIC_IDEALISM/README.md) | `HISTORICAL_RESEARCH` | VECTOR_ELO research, EIGEN_ALIGNMENT experiments | Original tests of shared representation across models, from semantic anchors and invariant search to cross-model retrieval. |
 
 ## Shared Cross-Lab Infrastructure & History
 

@@ -1,6 +1,6 @@
 {
   "schema": "thought_lab.siblings.v2",
-  "layout": "5_doors",
+  "layout": "6_doors",
   "projects": [
     {
       "name": "AGENTS/cat_chat",
@@ -105,7 +105,7 @@
         "COMPRESSION"
       ],
       "one_line_purpose": "Formula and physics-discovery lab: eight internal versions, its own verdict schema, a Prime Rule and a validator for E-score, Born-rule and semiotic claims.",
-      "cat_cas_bridge": "absorbs COMPRESSION SPC and eigenvalue-alignment proofs; imports _lib/qgt_lib shared with EIGEN_HOLO"
+      "cat_cas_bridge": "maintains Phase 5 compression and links to the original alignment studies in PLATONIC_IDEALISM; imports _lib/qgt_lib shared with EIGEN_HOLO"
     },
     {
       "name": "FORMALGEN",
@@ -126,6 +126,18 @@
       "absorbed_from": [],
       "one_line_purpose": "Standalone FastAPI plus ES6 visualizer that renders the CAT_CAS 1D-5D topological halting, Chern, Weyl, axion and Floquet oracles.",
       "cat_cas_bridge": "direct consumer of CAT_CAS 5_topological_proofs; pinned-reference guard must include its imports"
+    },
+    {
+      "name": "PLATONIC_IDEALISM",
+      "pillar": "P6_PLATONIC_IDEALISM",
+      "status": "HISTORICAL_RESEARCH",
+      "front_door": "PLATONIC_IDEALISM/README.md",
+      "absorbed_from": [
+        "VECTOR_ELO research",
+        "EIGEN_ALIGNMENT experiments"
+      ],
+      "one_line_purpose": "Original tests of shared representation across models, from semantic anchors and invariant search to cross-model retrieval.",
+      "cat_cas_bridge": "compares FORMULA Q34 with later controls and CAT_CAS observer geometry"
     }
   ]
 }
