@@ -1,0 +1,88 @@
+{
+  "inputs": {
+    "TILT263.md": "55fd02b6b0027fb067e0d03fe79d9fea38b2bed3ef4677a014100007a3fc4c37",
+    "challenge263.json": "7c0ae6a84f1b62c6d88b772416eaf2d3864b4bbf224b0785a021cfc8ef13c0f7",
+    "check263.py": "fe5c1e240ea2ec4a479d8ecfd761aaf10c23f1d724ace283e12520e82eda4370",
+    "fine263.json": "dd732674d0c12e15087d82b7c9abe899f6f4d4e3296b60474869d11ff99264a6",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade261.json": "5004a0aaac9bb7085c909a219d806cc8b3b865f59c9b8703e562f4cf5ed10877",
+    "grade262.py": "328922f0b75abd61b074ac5cffe292c2c099fa3478224abf4c8bfab450a915c5",
+    "grade263.json": "62b30f0af325cf756db957ab96cba0b4483c27ced5217a48019e734ce5d502b3",
+    "grade263.py": "87cb040f58cffdbd09dc09dfcb9b6e4894d0fbb5a2e00d5690ae28a5c8c0db3d",
+    "opt263.json": "0079bf6f7d645ed765dccd11d267abff68151f4a6a69bfc7af4e960b62a18cad",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "signed263.py": "ec8a11e196d2a37cae1b32352002fc9d505deeb556173769a8150b34776f79df",
+    "tilt263.json": "8cb7c31b885a5d77dd0b55df86bd02b3e3ea90757300b776bae5bc32082829f2",
+    "tilt263.py": "a5666c26e46a5073e7387448a2a6a48faf9051c7d47df5fdcd1046a8e4179800"
+  },
+  "root_unit": 1000000,
+  "rows": [
+    {
+      "actual": 77596852,
+      "checks": {
+        "tilted": {
+          "checks": 256,
+          "distinct": 1,
+          "negative": 0,
+          "worst": 346476726
+        },
+        "unshifted": {
+          "checks": 256,
+          "distinct": 1,
+          "negative": 0,
+          "worst": 387630700
+        }
+      },
+      "chosen": 158,
+      "level": 28,
+      "old": 1155,
+      "root": 5,
+      "slot": 5,
+      "start": 1155,
+      "tilted": 158,
+      "unshifted": 177
+    },
+    {
+      "actual": 128973928,
+      "checks": {
+        "tilted": {
+          "checks": 256,
+          "distinct": 1,
+          "negative": 0,
+          "worst": 348714138
+        },
+        "unshifted": {
+          "checks": 256,
+          "distinct": 1,
+          "negative": 0,
+          "worst": 397820951
+        }
+      },
+      "chosen": 277,
+      "level": 39,
+      "old": 1771,
+      "root": 5,
+      "slot": 47,
+      "start": 1769,
+      "tilted": 277,
+      "unshifted": 316
+    }
+  ],
+  "summary": {
+    "after": 417,
+    "before": 415,
+    "bits": 48414796,
+    "control": 417,
+    "depth": 20920320,
+    "extra_bits": 0,
+    "new_readings": 0,
+    "ray_checks": 1024,
+    "smaller": 2
+  },
+  "unit": 1000000000000,
+  "vector_counterexample": [
+    "2",
+    "1",
+    "4/3"
+  ]
+}
