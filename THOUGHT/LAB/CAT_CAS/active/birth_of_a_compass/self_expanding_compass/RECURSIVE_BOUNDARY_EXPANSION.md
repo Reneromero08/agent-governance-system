@@ -33,6 +33,21 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 57.** In [generating its own tests](generating_its_own_tests/REPORT.md)
+the learner made 24 exams against its inherited buyer and 19
+against the first replacement from 16 old histories. It selected
+a stricter buyer. On 320 hard cases that raised verified answers
+from 127 to 176 and cut mistakes from 117 to seven. A fixed
+alternative reached 197 with seven. The Compass lost one answer
+overall and spent more. In 44 of 46 mistakes after widening,
+even the most supported surviving period had fewer than 13
+repeated readings. On the same purchases a retrospective search
+outside the chosen base recovered 207 correct answers and lost
+21, before costs. A reversible weight probe preserved 952 old
+readings and supplied 28 fresh ones. Can the Compass generate
+an experiment to test its own choice of coordinates before
+buying the evidence needed to fill them?
+
 **2026-12-14 at Reader 56.** In [combining contradictions](combining_contradictions/REPORT.md)
 the Compass learned that two changes could coexist. On 64
 triples with two edits it verified 50 with no mistakes, up from
