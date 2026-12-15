@@ -33,6 +33,21 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 67.** In [learning from equivalent worlds](learning_from_equivalent_worlds/REPORT.md)
+the Compass generated 26 known-solvable failures and chose a
+reciprocal ranking from blind trials. It recovered 15 of 18 fresh
+failures generated the same way. On 480 ordinary games it kept 200
+successes and recovered 46. Ordinary training recovered 51 and
+continuing the original ranking recovered 55 at lower inspection cost.
+Keep the generator. The learned ranking lost the transfer test.
+
+Of 211 walks that could change references, 187 settled into pairs
+that reproduced the very same policy in different coordinates.
+Every one of the 150 moves to a different edge improved the same
+symmetric score. Lean verified a sufficient condition for returning.
+Can the Compass learn when to leave that pair, preserve its solution
+and turn the excursion into a better search on unfamiliar worlds?
+
 **2026-12-15 at Reader 66.** In [learning which change to make](learning_which_change_to_make/REPORT.md)
 the reader inferred a separation rule from tiny games. Reordering
 existing inputs recovered 43 menus at the minimum number of edits.
