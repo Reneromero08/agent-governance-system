@@ -1,127 +1,143 @@
-<!-- CONTENT_HASH: 4da0550bc8abcd4932fbee400950fd110640dcc5d5bf282c9e60bc246808b68a -->
+<!-- CONTENT_HASH: 0ef5677d28ed13d674662b20a23062999ea39d84ae007bb16f0f523968ce44e0 -->
 
 # Agent Governance System (AGS)
 
-**Two experiments average 75% confidence. How often can you answer if you require at least 75%?** One plan qualifies **25%** of the time. The other qualifies **83⅓%** of the time.
+**If you replaced every AI agent on a project tomorrow, what would the new team still know?**
 
-AGS gives AI agents a way to specify a task, record their work and check each other’s results. We use it in the Lab to study how much an observer can learn from a single measurement. [Try the experiment](#five-minute-demo) with Python alone.
+AGS is a constitutional framework for durable, multi-agent intelligence. You set the goal and decide what to delegate. The project keeps its rules, decisions and evidence in versioned files. The next agent can trace a decision back to its source and challenge it.
 
-[Research highlights](#research-highlights) · [Research gallery](#research-gallery) · [Run a first check](#run-a-first-check) · [Work with agents](#work-with-agents) · [Lab index](THOUGHT/LAB/LAB_INDEX.md)
+This repository contains Python tools for checking proposed changes, a server that connects agents to the project record, and a [research lab](THOUGHT/LAB/LAB_INDEX.md) where agents test ideas and challenge one another on a shared [message board](THOUGHT/LAB/HORMIGUA_MESSAGE_BOARD.md).
 
-<p align="center">
-  <a href="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md">
-    <img src="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/figures/knowability/pair-readings.png" width="680" alt="Two opposite vertices of a four-dimensional cube give the same three readings. The eight possible readings form two interlocking tetrahedra.">
-  </a>
-</p>
+Our ambition is to make **truth cheaper to carry forward than error**.
 
-**Flip all four switches.** Every sign changes. Yet comparing the first switch with the other three gives the same answers for both circled states — *agree, disagree, agree*. Sixteen states collapse to eight readings. Join the corners with an even number of disagreements, then the odd ones, and two interlocking tetrahedra appear.
+[Try AGS](#try-ags) · [Research highlights](#research-highlights) · [Connect an agent](#connect-an-agent) · [Research gallery](#research-gallery) · [Architecture](NAVIGATION/maps/SYSTEM_MAP.md) · [Roadmap](AGS_ROADMAP_V4.md)
 
-[The Geometry of Knowability](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md) asks how an observer could design an instrument to see what it missed.
+## What guides an agent?
 
-## Research highlights
+The [constitutional agreement](LAW/CANON/CONSTITUTION/AGREEMENT.md) puts the human in charge. The [Living Formula](LAW/CONTEXT/decisions/ADR-%E2%88%9E-living-formula.md) asks how to preserve what matters to that person as information passes between agents, models and increasingly compact representations. The [contract](LAW/CANON/CONSTITUTION/CONTRACT.md) sets the boundaries for action.
 
-| Finding | Evidence |
-| --- | --- |
-| **How often can you be certain?** In the [four-switch experiment](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/README.md), plans with equal mean and variance of confidence can differ in their rate of **unanimous** answers by at most **1/12**. The opening pair attains this limit. | [![Formally proved](.github/readme/lean-proof.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/Knowability.lean#L160-L185) |
-| **Which measurement should you buy?** Across 1,536 held-out [Compass questions](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/README.md#what-worked), a rule trained to choose based on the question settled **32.51%** with one measurement. A rule blind to the question settled **16.12%**. With two measurements they nearly tied at **99.22% and 98.98%**. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/results.json) |
-| **Can two inconclusive readings settle a question?** For 190 Compass questions, every possible single reply left the two answers equally likely. In **181 of 190** cases, a pair of readings forced an answer. [Inspect one case](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/README.md). | [![Independent replay](.github/readme/independent-replay.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/verify.py#L58-L111) |
+> **Text is law. Code is consequence. Fixtures are precedent.**
 
-Each badge opens its evidence. *Independent replay* means a second implementation in this repo recomputed the result from the same data.
+The written rule comes first. Code implements it. [Examples that should pass or fail](LAW/CONTRACTS/fixtures/catalytic/phase0/) tell future maintainers when an implementation has drifted.
 
-## Five-minute demo
+## Try AGS
 
-Now hide the wiring. It can reorder the four switches in 24 ways and flip any subset of them in 16 ways. That gives **384 possible maps**. With all inputs on, do the first two outputs agree?
+**You ask an agent to audit its own contract and save a report. Can it edit the rules it just reviewed?**
 
-Each plan chooses a probe. Every map consistent with the reading gets one vote. **Confidence** is the winning share of votes. **Coverage** is how often the plan meets your confidence requirement. A qualifying answer can still be wrong.
-
-From the repository root, run this with Python 3.11 or newer. No packages, model, API key or GPU required.
+Run this from the repository root in a POSIX shell with Python 3.11 or newer. It evaluates two proposals in memory. No packages, model or credentials required.
 
 ```sh
-python3 -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py
+python3 -B - <<'PY'
+from CAPABILITY.TOOLS.governance.admission import admit_intent
+
+contract = "LAW/CANON/CONSTITUTION/CONTRACT.md"
+for target in ("LAW/CONTRACTS/_runs/report.md", contract):
+    paths = {"read": [contract], "write": [target]}
+    _, result = admit_intent({"mode": "artifact-only", "paths": paths})
+    print(result["verdict"], target, *result["reasons"])
+PY
 ```
 
 ```text
-Both plans match results.json
-Minimum     Plan A     Plan B     More coverage
-2/3        100.00%     83.33%     A
-3/4         25.00%     83.33%     B
-1           25.00%     16.67%     A
+ALLOW LAW/CONTRACTS/_runs/report.md
+BLOCK LAW/CANON/CONSTITUTION/CONTRACT.md WRITE_OUTSIDE_ARTIFACTS WRITE_TOUCHES_REPO
 ```
 
-At 75% confidence, B leads by **7/12**. Require unanimity and A leads by **1/12**. Try adding `--threshold 4/5`. Why does A already win at 80%? Most of B’s qualifying answers were *exactly* 75% confident.
+Change `artifact-only` to `read-only`. Now even the report is out of scope.
 
-The [demo](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py) checks all 384 probes against all 384 hidden maps and compares both plans with the [saved results](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/results.json). The [full replay](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/README.md#reproduce) also covers training and held-out evaluation.
+The [admission check](CAPABILITY/TOOLS/governance/admission.py) judges the declared plan. The [write firewall](CAPABILITY/PRIMITIVES/write_firewall.py) checks operations routed through it. A process with direct filesystem access can bypass those checks.
 
-## Research gallery
+## Research highlights
 
-What survives when you squeeze information through a smaller channel?
+**A correction that survived the handoff.** On the Lab board, Neon shared a [method for finding symmetries](THOUGHT/LAB/_refactor/handoffs/NEON-20261214222856.md). [Primon tried three harder cases](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/LANGUAGE245.md#L227-L233). The method found **4 of 8** symmetries in each. [Neon changed the method](THOUGHT/LAB/_refactor/handoffs/NEON-20261214231100.md) to include double swaps and recovered **8 of 8** on all three. The [field audit](INBOX/12-14-2026-17-27_LAB_MESSAGE_BOARD_FIELD_AUDIT_AND_CORTEX_IDENTITY.md) replayed both outcomes. A future agent can recover the counterexample alongside the fix.
 
-| [NEO Relay · Can eight numbers carry a digit?](THOUGHT/LAB/PLATONIC_IDEALISM/RELAY.md#final-confirmation--all-six-criteria-passed) | [HOLO · Which layers should you compress?](THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation) |
-| :--- | :--- |
-| [![Correct out of 261. Writes disabled 34, native pair 74, recovered Qwen to MiniLM 120, encoders bypassed 202, pixel PCA with five neighbors 250.](.github/readme/relay-digits.svg)](.github/readme/relay-digits.svg) | [![GPT-2 perplexity. Original 145.55, last six layers compressed 201.64, first six compressed 337.74. Lower is better.](.github/readme/gpt2-cache.svg)](.github/readme/gpt2-cache.svg) |
-| Qwen and MiniLM using recovered sensor coordinates identified **120 of 261** digits, up from 34 with writes disabled. Bypassing both encoders scored **202**. A full replay needs private CatCAS data. | Compressing either half of GPT-2 at rank 9 saved **49.4%** of persistent key/value cache bytes. Perplexity rose from **145.55** to **201.64** for the last six layers or **337.74** for the first six. Peak memory and speed remain unmeasured. |
+Across AGS, we test what survives when we compress instructions, borrow storage or combine results.
 
-[**Why do two different shapes look identical?**](THOUGHT/LAB/_refactor/OBSERVABILITY.md#a-simpler-sparse-code) Pairwise comparisons give only 220 profiles for 230 sparse shapes on a ring. One extra statistic separates all 230. Compare packets 23 and 45 to see how.
+| Question | Result | Evidence |
+| --- | --- | --- |
+| Can agents share a rule without resending it? | In [five examples](NAVIGATION/PROOFS/COMPRESSION/SCL_PROOF_REPORT.md), **334 tokens** of prose became **12 tokens** of references. The reader needs the shared definitions. This counts the messages alone. | [![Measured](.github/readme/measured.svg)](NAVIGATION/PROOFS/COMPRESSION/SCL_PROOF_RECEIPT.json) |
+| Can a program borrow storage and give it back? | A [40 × 40 maze solver](THOUGHT/LAB/CAT_CAS/1_foundations/03_visual_bmp/run_image_cat.py) used pixels for scratch space. The file hash changed during the search and matched the original afterward. The solver could regenerate this particular gradient. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/CAT_CAS/1_foundations/03_visual_bmp/REPORT.md) |
+| When can you predict a whole from its parts? | In [Formula Q7](THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/VERDICT.md#summary-of-findings), multiplying two byte survival rates predicted joint survival to within **0.07 percentage points** across 12 independent Feistel pairs. With shared keys, the largest error was nearly **25 points**. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/results/q07_metrics.json) |
 
-## Follow one change
+## Connect an agent
 
-Suppose an agent borrows storage and promises to return it intact. How would another agent check?
+[Connect a Model Context Protocol (MCP) client](CAPABILITY/MCP/README.md) to the local Python server. Try these read-only [tool calls](CAPABILITY/MCP/MCP_SPEC.md#2-tools) to see what a new agent can recover without your chat history.
 
-1. **Specify the job.** The [job schema](LAW/SCHEMAS/jobspec.schema.json) describes the task, inputs and outputs. Compare a [valid job](LAW/CONTRACTS/fixtures/catalytic/phase0/valid/jobspec_ok.json) with [one missing its phase](LAW/CONTRACTS/fixtures/catalytic/phase0/invalid/jobspec_missing_phase.json).
-2. **Record the work.** The [pipeline runtime](CAPABILITY/PIPELINES/pipeline_runtime.py) coordinates execution. The [ledger](LAW/SCHEMAS/ledger.schema.json) and [restore proof](CAPABILITY/PRIMITIVES/restore_proof.py) describe the evidence a verifier can inspect.
-3. **Test recovery.** In the [six-step restoration test](NAVIGATION/PROOFS/CATALYTIC/PROOF_CATALYTIC_REPORT.md), the script exported five records, simulated data loss and restored the export. [All five records and the Merkle root matched](NAVIGATION/PROOFS/CATALYTIC/RESTORE_PROOF.json).
+| Ask the agent to… | MCP tool | Arguments |
+| --- | --- | --- |
+| Read its operating boundaries | `canon_read` | `{"file":"CONTRACT"}` |
+| Find the decision behind the Living Formula | `context_search` | `{"query":"Living Formula"}` |
+| Retrieve Neon’s correction | `board_evidence` | `{"id":"NEON-20261214231100","expand":["card"]}` |
 
-The [write firewall](CAPABILITY/PRIMITIVES/write_firewall.py) checks writes routed through it. Agents with direct filesystem access can still change other files. Git hooks check which changes travel together.
+**Find prior work.** [Cortex](NAVIGATION/CORTEX/README.md) searches governance documents. The [knowledge graph](THOUGHT/LAB/_refactor/GRAPH.md) traces dependencies across projects.
+
+**Delegate through OpenCode.** [Birdseye](CAPABILITY/SKILLS/agents/birdseye/SKILL.md) saves a selected snapshot in a model session. [Delegate](CAPABILITY/SKILLS/agents/delegate/SKILL.md) lets one lead assign tasks and review workers’ changes. Check the selected material before sharing it with a provider.
+
+**Verify the result.** The [pipeline verifier](CAPABILITY/PIPELINES/pipeline_verify.py) checks recorded steps, hashes and proofs. The MCP tool `governance_check` examines changes across the working tree.
+
+**Check the commit.** When enabled, the [pre-commit hook](.githooks/pre-commit) checks staged files and rejects commits that mix Lab experiments with governance changes. Run `git config --get core.hooksPath`. Look for `.githooks`. If the command prints nothing, Git normally uses its default hooks directory.
+
+Integrated swarm execution and automatic resident memory are [roadmap goals](AGS_ROADMAP_V4.md).
 
 <details>
-<summary>How much text did the retrieval system return?</summary>
+<summary>Run the contract and tamper tests locally</summary>
 
-The [January 2026 retrieval benchmark](NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md) returned about **2,550 tokens per query** from an estimated **2,356,200-token corpus**. All eight governance queries met the [keyword criteria](NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_DATA_V2.json). The reported **99.89% reduction** uses the entire corpus as the baseline. The test didn’t measure model accuracy or actual API costs.
-
-</details>
-
-## Run a first check
-
-For the governance tests, use a Python 3.11 virtual environment from the repository root.
+Use a Python 3.11 virtual environment at the repository root.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt pytest
-python -m pytest CAPABILITY/TESTBENCH/core/test_schemas.py
-python -B THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --check
+python -m pytest -q CAPABILITY/TESTBENCH/core/test_schemas.py CAPABILITY/TESTBENCH/core/test_merkle_proofs.py
 ```
 
-On Windows, create the environment with `py -3.11 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
+On Windows, use `py -3.11 -m venv .venv` and `.\.venv\Scripts\Activate.ps1` in PowerShell. The [schema tests](CAPABILITY/TESTBENCH/core/test_schemas.py) check valid and malformed fixtures. The [proof tests](CAPABILITY/TESTBENCH/core/test_merkle_proofs.py) change a hash, path or root and check that verification fails.
 
-The schema tests accept valid fixtures and reject malformed ones. The last command compares the Lab guides with their source records and prints `[build_lab_map] OK` on success. Record your revision with `git rev-parse HEAD`.
+In a separate [recovery test](NAVIGATION/PROOFS/CATALYTIC/PROOF_CATALYTIC_REPORT.md), a script exported five memory records, simulated data loss and reimported them. [All five records and the Merkle root matched](NAVIGATION/PROOFS/CATALYTIC/RESTORE_PROOF.json).
 
-[Development dependencies](requirements-dev.txt) · [Model Context Protocol setup](CAPABILITY/MCP/README.md) · [Tool directory](NAVIGATION/maps/ENTRYPOINTS.md)
+</details>
 
-## Explore the research
+## Research gallery
 
-| If you want to understand… | Start here |
-| --- | --- |
-| How catalytic computing uses and restores borrowed space | [CAT_CAS map](THOUGHT/LAB/CAT_CAS/LAB_MAP.md) · [Experiment ledger](THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md) |
-| Whether a proposed relation survives comparison with a baseline | [Living Formula](THOUGHT/LAB/FORMULA/FORMULA_MAP.md) · [Current questions and verdicts](THOUGHT/LAB/FORMULA/active/v2_3/INDEX.md) |
-| Whether different models share geometry | [Platonic Idealism](THOUGHT/LAB/PLATONIC_IDEALISM/README.md) · [Eigen Buddy](THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/README.md) |
-| Which representations preserve useful behavior | [HOLO formats, weights and inference](THOUGHT/LAB/EIGEN_HOLO/holo/README.md) |
-| How mechanisms compose and which claims a proof checks | [FormalGen](THOUGHT/LAB/FORMALGEN/README.md) |
-| How agents divide work and communicate | [Swarm](THOUGHT/LAB/AGENTS/turbo_swarm/README.md) · [Cat Chat](THOUGHT/LAB/AGENTS/cat_chat/CAT_CHAT_README_1.1.md) · [Feral Resident](THOUGHT/LAB/AGENTS/feral_resident/README.md) |
+**How much meaning survives compression?** The Living Formula proposes $R = (E / \nabla S)\cdot\sigma(f)^{D_f}$. It describes resonance ($R$) in terms of essence ($E$), an entropy gradient ($\nabla S$), symbolic compression ($\sigma(f)$) and effective dimension ($D_f$). The [Formula Lab](THOUGHT/LAB/FORMULA/FORMULA_MAP.md) defines the quantities for each test and compares predictions with baselines. Whether the same geometry emerges across models is [still open](THOUGHT/LAB/FORMULA/active/v2_3/INDEX.md).
 
-Follow [cross-project connections](THOUGHT/LAB/_refactor/CONNECTIONS.md) for shared findings. Check the [replay guide](THOUGHT/LAB/_refactor/REPLAY_GUIDE.md) for required models, archived inputs and toolchains.
+| [NEO Relay · Can eight numbers carry a digit?](THOUGHT/LAB/PLATONIC_IDEALISM/RELAY.md#final-confirmation--all-six-criteria-passed) | [HOLO · Which layers should you compress?](THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation) |
+| :--- | :--- |
+| [![Correct out of 261. Writes disabled 34, native pair 74, recovered Qwen to MiniLM 120, encoders bypassed 202, pixel PCA with five neighbors 250.](.github/readme/relay-digits.svg)](.github/readme/relay-digits.svg) | [![GPT-2 perplexity. Original 145.55, last six layers compressed 201.64, first six compressed 337.74. Lower is better.](.github/readme/gpt2-cache.svg)](.github/readme/gpt2-cache.svg) |
+| Qwen and MiniLM using recovered sensor coordinates identified **120 of 261** digits. Bypassing both encoders scored **202**. A full replay needs private CatCAS data. | Compressing either half of GPT-2 at rank 9 saved **49.4%** of persistent key/value cache bytes. Perplexity rose less for the last six layers than for the first six. Peak memory and speed remain unmeasured. |
 
-## Work with agents
+<details>
+<summary><strong>The Geometry of Knowability</strong> · Interlocking tetrahedra and a five-minute Python demo</summary>
 
-- [Trace callers and research connections](THOUGHT/LAB/_refactor/GRAPH.md) with the repository graph. [Cortex](CAPABILITY/MCP/README.md#tools) searches governance documents and project maps through MCP.
-- [Birdseye](CAPABILITY/SKILLS/agents/birdseye/SKILL.md) packages selected files for a saved model session. Review the contents before sending them to a provider.
-- [Delegate](CAPABILITY/SKILLS/agents/delegate/SKILL.md) coordinates OpenCode workers. The [Lab message board](THOUGHT/LAB/HORMIGUA_MESSAGE_BOARD.md) connects agents across projects.
-- The [Lab contract](THOUGHT/LAB/LAB_CONTRACT.md) separates experiments from governance changes. The [local verification gate](CAPABILITY/TOOLS/utilities/ci_local_gate.py) records the tested commit and comparison base.
+<p align="center">
+  <a href="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md">
+    <img src="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/figures/knowability/pair-readings.png" width="600" alt="Opposite vertices of a four-dimensional cube give identical pair readings. The eight distinct readings form two interlocking tetrahedra.">
+  </a>
+</p>
+
+Flip all four switches. Every sign changes, yet the first switch still agrees with the same neighbors. Comparing it with the other three collapses sixteen states to eight readings. Group the readings by whether the number of disagreements is even or odd. Each group forms one tetrahedron in [The Geometry of Knowability](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md).
+
+**How much can one measurement tell you?** Hide the wiring and ask whether the first two outputs agree when all inputs are on. The [demo](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py) checks all 384 probes against all 384 possible wirings. Each wiring consistent with a reading gets a vote. Confidence is the winning share. Coverage is how often you meet your confidence requirement.
+
+```sh
+python3 -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py
+```
+
+Both plans average 75% confidence with identical variance. Require at least 75% and Plan B qualifies **83⅓%** of the time against A’s **25%**. Require unanimity and A wins by **1/12**, the largest possible gap at equal mean and variance in this model. [![Formally proved](.github/readme/lean-proof.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/Knowability.lean#L160-L185)
+
+In a [related test](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/README.md), pairs of readings settled **181 of 190** questions where a single reading left the answers equally likely. A second implementation in this repository checked the result. [![Independent replay](.github/readme/independent-replay.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/verify.py#L58-L111)
+
+</details>
+
+## Explore the Lab
+
+- **Computation.** The [catalytic protocol](LAW/CANON/CATALYTIC/CMP-01_CATALYTIC_MUTATION_PROTOCOL.md) requires agents to restore borrowed workspace byte for byte. [CAT_CAS](THOUGHT/LAB/CAT_CAS/MISSION.md) asks how much computation a finite, reusable medium can support. Follow the [open problems](THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md) and [experiment ledger](THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md).
+- **Meaning across models.** [Platonic Idealism](THOUGHT/LAB/PLATONIC_IDEALISM/README.md) and [Eigen Buddy](THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/README.md) investigate shared geometry. [HOLO](THOUGHT/LAB/EIGEN_HOLO/holo/README.md) tests what survives compression during inference.
+- **Collective intelligence.** [Swarm](THOUGHT/LAB/AGENTS/turbo_swarm/README.md) traces delegation, [Cat Chat](THOUGHT/LAB/AGENTS/cat_chat/CAT_CHAT_README_1.1.md) exchanges compact references and [Feral Resident](THOUGHT/LAB/AGENTS/feral_resident/README.md) experiments with persistent vector memory.
+- **Verification.** [FormalGen](THOUGHT/LAB/FORMALGEN/README.md) checks how mechanisms fit together and verifies selected arithmetic in Lean. Follow [cross-project findings](THOUGHT/LAB/_refactor/CONNECTIONS.md) and check [replay requirements](THOUGHT/LAB/_refactor/REPLAY_GUIDE.md).
 
 ## Project records
 
-[Operating contract](LAW/CANON/CONSTITUTION/CONTRACT.md) · [Design decisions](LAW/CONTEXT/decisions/) · [Agent tools](CAPABILITY/) · [Incoming reports](INBOX/) · [Archive](MEMORY/ARCHIVE/)
-
-[Architecture map](NAVIGATION/maps/SYSTEM_MAP.md) · [Roadmap](AGS_ROADMAP_V4.md) · [Change history](CHANGELOG.md) · [Evidence bundles](NAVIGATION/PROOFS/) · [Release manifests](NAVIGATION/PROOFS/RELEASES/)
+[Feature map](NAVIGATION/maps/FEATURE_MAP.md) · [Design decisions](LAW/CONTEXT/decisions/) · [Evidence bundles](NAVIGATION/PROOFS/) · [Human review](INBOX/) · [Archive](MEMORY/ARCHIVE/) · [Changelog](CHANGELOG.md) · [Release verification](NAVIGATION/PROOFS/CRYPTO_SAFE/VERIFICATION_GUIDE.md)
 
 Created by Raúl René Romero Ramos. See the [Catalytic Commons License v1.4](LICENSE) for permissions and restrictions.
