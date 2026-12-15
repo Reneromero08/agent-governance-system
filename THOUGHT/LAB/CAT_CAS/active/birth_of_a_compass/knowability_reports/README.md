@@ -1,0 +1,40 @@
+# The Geometry of Knowability · Lab reports
+
+**Where did the distinction go?** Two instruments can give the same wrong answer for very different reasons. Start with the failure you see, then follow the report to its measurements, controls and proof assumptions.
+
+| If you see this | Open | First comparison |
+|---|---|---|
+| Two possible worlds produce the same readings | [Observers and calibration](observers.md) | Unsigned versus signed moves, shared versus isolated reversals |
+| The closest match fails, or the instrument misses a zero | [State identification and zero counts](identification.md) | Label assignment, an independent fourth zero and the underlying coefficients |
+| A better fit gives a worse answer | [Prime weights and disclosure costs](weights.md) | A missing mode, an exhausted search interval and a compensation error |
+| More samples fail to separate two signals | [Frequencies and orientation](frequencies.md) | Sample spacing, neighboring harmonics and a missing direction convention |
+| Correct readings cease to identify the same object | [Binding and memory](binding.md) | Linked rows versus anonymous lists, actual replies versus all permitted replies |
+
+## Which experiment would change the answer?
+
+The previous account brought together three failures that call for different repairs.
+
+1. **The sensor erased a sign.** Starting from 6 or 35, apply the same prime toggles. Every unsigned log-energy difference agrees. One signed edge separates those worlds. [Divisor experiment](../divisor_tesseract/README.md)
+2. **The decision rule erased a distance.** The first three zero gaps for Maass candidates 1555 and 1590 were .017001, .016653 and .029802. A .03 tolerance admitted both even with exact readings. Keeping the distances and requiring reciprocal nearest neighbors repaired the known panel. The [original score](../automorphic_instruments/spectral_150_160/README.md) and [fresh transfer](../automorphic_instruments/spectral_160_170/README.md) answer different questions.
+3. **The record erased a relationship.** Two recorders retained accurate lists but lost the pairing. In the mixed Picard test, probe 6 left two actual ties. A replay using the position of the lowest x reading settled those ties, assuming the recorder had kept it. Charge the cost of keeping that position before comparing policies. [Study 241](../automorphic_instruments/one_digit/BUY241.md)
+
+A fourth possibility is that the **check itself cannot see the error**. The original numerical reference stopped at term 45. Varying the explicitly added weight at 47 shifted the tested zeros by at most about 4 × 10⁻³¹. A successful zero prediction there supplies very little evidence for the weight. [Sensitivity calculation](../automorphic_instruments/node_guard/visibility.json) · [Bound and scope](../automorphic_instruments/node_guard/THEORY.md)
+
+## Questions carried forward
+
+| Earlier question | What the follow-up established |
+|---|---|
+| Can the observer discover the calibration groups? | [Hidden groups](../hidden_groups/README.md) adds a paid common fluctuation. Under this law a difference can exclude a shared channel. Matching finite records can be accidental. |
+| Will the instrument know when to ask again? | [Study 240](../automorphic_instruments/one_digit/HORIZON240.md) supplied a retrospective rule. [241](../automorphic_instruments/one_digit/BUY241.md) predicted all four additional requests. The forecast that all ambiguity would disappear failed. |
+| Can a cue safely eliminate work? | [Spatial samples](../automorphic_instruments/one_digit/SPATIAL242.md) helped order checks. The [window argument](../automorphic_instruments/one_digit/WINDOW242.md) justified skipping comparisons among measured waves. Neither result licenses discarding an unmeasured spectral region. |
+| Does the prime-gas bound survive modular constraints? | The [lower witness](../automorphic_instruments/one_digit/BRACKETS224.md) permits independently varied Euler factors. A corresponding pair of admissible Maass states would need a separate construction. |
+
+## Using the record
+
+These are routes into existing studies. The underlying reports own the numbers, including misses and revised interpretations. Use their protocols for replay. A proof about an interval model, a numerical test on a fixed panel and a physical claim about a singularity have different scopes. The [automorphic overview](../automorphic_instruments/README.md) explains the supplied model.
+
+Draft lines refer to **The Geometry of Knowability** in Shizzle, `AGI/AGS/CAT_CAS/Core/Canon/The Geometry of Knowability.md`, vault commit `f5dfaf9b332f612a3c8fd571c5f0205cf27e03f7`. The five guides cover the full body, lines 13–659, grouped by question. The six rows of the opening results table share the citations on line 38. The last comparison returns to the observer guide.
+
+At the December 15, 2026 review, 304 local citations resolved to 301 distinct tracked files at AGS commit `bba433205040c771086271ccf19602fa73bd530b`. They comprise 144 Markdown documents, 84 JSON records, 42 figures, 26 Lean files and five Python files. The guides retain the external references and add links for passages that relied on surrounding text. The review checked files and attribution without rerunning experiments.
+
+**For future results**, write the detailed report beside the experiment. Link it here when it changes the answer to one of these questions. Keep the vault Canon conceptual.

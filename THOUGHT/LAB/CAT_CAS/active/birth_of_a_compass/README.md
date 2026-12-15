@@ -10,6 +10,10 @@ The strongest result is choosing according to the question. Two purchases
 made this task easy for several methods. The original resonance formula
 under the definitions tested here did not outperform cosine. Q31 stays open.
 
+The [Knowability guide](knowability_reports/README.md) traces the observer,
+prime-gas and wave studies. Record new results beside their experiments.
+The vault Canon explains the concept.
+
 [Related work on the Geometry of Knowability](RELATED_WORK.md) connects
 six studies to the Compass experiments on hidden structure, choosing a
 new measurement and teaching another observer how to use it.
