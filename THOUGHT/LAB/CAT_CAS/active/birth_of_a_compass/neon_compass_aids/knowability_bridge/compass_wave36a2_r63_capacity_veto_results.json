@@ -1,0 +1,99 @@
+{
+  "wave": "36A2",
+  "delegate_receipt": "a36c7785ea973c23c47cf02956974e4a",
+  "wall_seconds": 2.735,
+  "law_code": 18,
+  "learned_capacity_certificate": {
+    "practice_games_inspected": 192,
+    "thinned_exercises_added": 115,
+    "observed_stage_alphabet_sizes": {
+      "sign_stage": 2,
+      "phase_rel_stage": 4
+    },
+    "learned_capacities": {
+      "sign_5": 32,
+      "plain_4": 36,
+      "phase_4": 64
+    }
+  },
+  "fresh_96_results": {
+    "total": 96,
+    "over_capacity_gt64": 19,
+    "finite_optimum": 77,
+    "r63_initial_selector_ref": {
+      "solved": 73,
+      "upgrades": 58
+    },
+    "r63_retrained_selector_ref": {
+      "solved": 72,
+      "upgrades": 94,
+      "feature_entries": 1034424
+    },
+    "wave36_veto_plus_r63_planner_solved": 73,
+    "wave36_veto_plus_canonical_planner_solved": 77,
+    "wave36_upgrades_requested": 39,
+    "wave36_sign5_chosen": 38,
+    "wave36_abstained_over_capacity": 19,
+    "wave36_abstained_alias": 0,
+    "wave36_capacity_violations": 0,
+    "wave36_rescued_search_miss_indices": [
+      57,
+      69,
+      83,
+      94
+    ],
+    "wave36_replayed_worlds_both_reflections_and_noise": 2706,
+    "wave36_selector_entries": 17251,
+    "feature_work_reduction_vs_r63": "59.96x"
+  },
+  "other_panels": {
+    "old": {
+      "total": 64,
+      "solved_verified": 64,
+      "upgrades": 9,
+      "abstained": 0,
+      "selector_entries": 8994
+    },
+    "thin": {
+      "total": 48,
+      "solved_verified": 18,
+      "upgrades": 6,
+      "abstained": 23,
+      "selector_entries": 8326
+    },
+    "ports": {
+      "total": 122,
+      "solved_verified": 116,
+      "upgrades": 0,
+      "abstained": 0,
+      "selector_entries": 10042
+    }
+  },
+  "neo_permutation_invariance": {
+    "selector_agreement_fresh96": "96/96",
+    "planner_solve_agreement_audited": "28/28"
+  },
+  "parity_vs_access_audit": {
+    "r63_silent_audit": {
+      "total": 48,
+      "weight_1_difference": 48,
+      "zero_questions_touching_diff_site": 48,
+      "verdict": "100% loss-of-access (0 site coverage), NOT parity blindness"
+    },
+    "true_parity_only_control": {
+      "total": 48,
+      "all_diff_sites_covered_ge_2": 48,
+      "sign5_solved": 0,
+      "phase4_diff_covered": 48,
+      "phase4_over_capacity_gt64": 4,
+      "phase4_solved_verified": 42,
+      "phase4_within_capacity_total": 44
+    }
+  },
+  "kill_controls": {
+    "NK1_disabled_veto_illegal_sign5_picks": 58,
+    "NK2_catalytic_tape_normal_restored": true,
+    "NK2_catalytic_tape_skip_uncompute_restored": false,
+    "NK2_sha_before": "a9f38b4d4d864ecacdbf4c9f4c5c1452e87e221a90f28a033b6881059e520917"
+  }
+}
