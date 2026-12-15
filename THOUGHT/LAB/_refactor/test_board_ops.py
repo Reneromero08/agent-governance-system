@@ -1,8 +1,11 @@
 """Local coordination regressions with no edits to the live board or index."""
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
+import hashlib
 import io
+from pathlib import Path
 import sqlite3
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -17,6 +20,11 @@ else:
     from test_board_research import append
 
 
+def attachment_bytes(rows):
+    body = "".join("\t".join(row) + "\n" for row in rows).encode()
+    return hashlib.sha256(body).hexdigest().encode() + b"\n" + body
+
+
 class Operations(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
@@ -27,6 +35,16 @@ class Operations(unittest.TestCase):
         self.enterContext(patch.object(f, "messages", return_value=self.posts))
         self.enterContext(patch.object(f, "inventory", return_value=set()))
         self.enterContext(patch.object(f, "graph_links", return_value={}))
+
+    def attachments(self, rows, *, content=None):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        path = root / verify.LOCAL_ATTACHMENTS
+        path.parent.mkdir(parents=True)
+        path.write_bytes(content if content is not None else attachment_bytes(rows))
+        self.enterContext(patch.object(verify, "LAB", root))
+        verify._ATTACHMENT_CACHE.clear()
+        self.addCleanup(verify._ATTACHMENT_CACHE.clear)
+        return path
 
     def grab(self, reader="ada", action="take", now=NOW, number=1, waiting=None, changes=None):
         args = SimpleNamespace(reader=reader, action=action, minutes=1, tag=self.ask.tag, id=number)
@@ -141,6 +159,146 @@ class Operations(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "dirty"):
                 verify.artifact_lines([path])
             self.assertEqual(f.corrections(posts, staged=True), {})
+
+    def test_local_attachment_matching_receipt_audit_and_trace_origin(self):
+        msg = note("TESTCARD-20261214113726", author="Sage")
+        history, baseline, commit = "1" * 40, "2" * 40, "3" * 40
+        self.attachments([(msg.tag, msg.version, "foo/source.py", commit, history, baseline)])
+        with patch.object(verify, "inventory", return_value={"foo/source.py": baseline}) as inventory:
+            self.assertEqual(verify.artifacts(msg.body), {"foo/source.py": baseline})
+            receipt = verify.receipt(msg, {})
+            self.assertEqual(receipt["status"], "local-artifacts-match")
+            self.assertEqual(receipt["artifacts"], {"foo/source.py": baseline})
+            self.assertEqual(receipt["attachments"]["foo/source.py"],
+                             {"source_commit": commit, "historical_git_blob": history})
+            self.assertNotIn("reproduced", receipt["status"])
+            inventory.assert_called_with({"foo/source.py"})
+            with self.assertRaisesRegex(ValueError, "No registered control"):
+                verify.receipt(replace(msg, tag="OTHER-01"), {})
+            changed = replace(msg, body=msg.body + "\nEdited")
+            with self.assertRaisesRegex(ValueError, "No registered control"):
+                verify.receipt(changed, {})
+        self.posts.clear()
+        self.posts[msg.tag] = msg
+        audit = self.audit_local(inventory={"foo/source.py": baseline})
+        self.assertIn("artifact-pinned 1", audit)
+        self.assertIn("RECHECK 0 local", audit)
+
+    def test_local_attachment_dirty_drift_downstream_and_stale_changes(self):
+        source = note("LOCAL-20261214120000", author="Sage")
+        dependent = relying(note("DOWN-20261214120001", author="Ada"), source)
+        baseline = "4" * 40
+        self.attachments([(source.tag, source.version, "foo/local.py", "5" * 40, "6" * 40, baseline)])
+        posts = {m.tag: m for m in (source, dependent)}
+        with patch.object(verify, "inventory", return_value={"foo/local.py": baseline}):
+            self.assertEqual(f.corrections(posts), {})
+        with patch.object(verify, "inventory", return_value={}):
+            changes = f.corrections(posts)
+            self.assertIn(source.tag, changes)
+            self.assertIn("artifact drift foo/local.py", changes[source.tag][0])
+            self.assertIn(dependent.tag, changes)
+            with self.assertRaisesRegex(ValueError, "Review"):
+                verify.receipt(source, changes)
+            with self.assertRaisesRegex(ValueError, "Local attached artifacts"):
+                verify.receipt(source, {})
+
+    def test_local_attachments_staged_drift_never_reads_local_data(self):
+        msg = note("STAGE-20261214120002")
+        self.attachments([(msg.tag, msg.version, "foo/staged.py", "1" * 40, "2" * 40, "3" * 40)])
+        with patch.object(verify, "_local_rows", side_effect=AssertionError), \
+             patch.object(verify, "inventory", return_value={}) as inventory:
+            self.assertEqual(verify.artifacts(msg.body, staged=True), {})
+            self.assertEqual(verify.drift({msg.tag: msg}, staged=True), {})
+            self.assertEqual(f.corrections({msg.tag: msg}, staged=True), {})
+            inventory.assert_called_with(set(), True)
+
+    def test_local_attachments_never_override_inline_pins(self):
+        msg = append(note("INLINE-01"), f"**Artifact** {'a' * 40} foo/inline.py")
+        baseline = "b" * 40
+        self.attachments([
+            (msg.tag, msg.version, "foo/inline.py", "c" * 40, "a" * 40, baseline),
+            (msg.tag, msg.version, "foo/extra.py", "c" * 40, "d" * 40, "e" * 40),
+        ])
+        self.assertEqual(verify.artifacts(msg.body), {"foo/inline.py": "a" * 40})
+        with patch.object(verify, "inventory",
+                          return_value={"foo/inline.py": baseline, "foo/extra.py": "e" * 40}):
+            self.assertEqual(verify.drift({msg.tag: msg}), {msg.tag: ["foo/inline.py"]})
+            receipt = verify.receipt(msg, {})
+            self.assertEqual(receipt["status"], "artifacts-match")
+            self.assertEqual(receipt["artifacts"], {"foo/inline.py": "a" * 40})
+            self.assertNotIn("attachments", receipt)
+
+    def test_local_attachments_ignore_registered_controls(self):
+        msg = note("BOARD-20261214050510")
+        self.attachments([(msg.tag, msg.version, "foo/control.py", "1" * 40, "2" * 40, "3" * 40)])
+        self.assertEqual(verify.artifacts(msg.body), {})
+        with patch.object(verify, "inventory", return_value={"foo/control.py": "3" * 40}):
+            self.assertEqual(verify.drift({msg.tag: msg}), {})
+
+    def test_local_attachment_snapshot_is_shared_and_refreshes_after_update(self):
+        first = note("SNAP-20261214120003", author="Sage")
+        second = note("SNAP-20261214120004", author="Ada")
+        base1, base2 = "7" * 40, "8" * 40
+        self.attachments([
+            (first.tag, first.version, "foo/one.py", "1" * 40, "2" * 40, base1),
+            (second.tag, second.version, "foo/two.py", "3" * 40, "4" * 40, base2),
+        ])
+        posts = {m.tag: m for m in (first, second)}
+        with patch.object(verify, "inventory",
+                          return_value={"foo/one.py": base1, "foo/two.py": base2}), \
+             patch.object(verify, "_local_rows", wraps=verify._local_rows) as lookup:
+            self.assertEqual(verify.drift(posts), {})
+            self.assertEqual(lookup.call_count, 1)
+        path = verify.LAB / verify.LOCAL_ATTACHMENTS
+        fresh = "9" * 40
+        path.write_bytes(attachment_bytes([
+            (first.tag, first.version, "foo/one.py", "1" * 40, "2" * 40, base1),
+            (second.tag, second.version, "foo/two.py", "3" * 40, "4" * 40, fresh),
+            (second.tag, second.version, "foo/extra.py", "3" * 40, "4" * 40, base2),
+        ]))
+        self.assertEqual(verify.artifacts(second.body),
+                         {"foo/two.py": fresh, "foo/extra.py": base2})
+
+    def test_local_attachment_missing_bad_data_and_symlinks_fail_closed(self):
+        msg = note("BADDATA-01")
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        path = root / verify.LOCAL_ATTACHMENTS
+        self.enterContext(patch.object(verify, "LAB", root))
+        verify._ATTACHMENT_CACHE.clear()
+        self.addCleanup(verify._ATTACHMENT_CACHE.clear)
+        self.assertEqual(verify.artifacts(msg.body), {})
+        path.parent.mkdir(parents=True)
+        row = (msg.tag, msg.version, "foo/a.py", "1" * 40, "2" * 40, "3" * 40)
+        bad_row = (msg.tag, msg.version, "../secret", "1" * 40, "2" * 40, "3" * 40)
+        row_bytes = ("\t".join(row) + "\n").encode()
+        for content in (
+            b"0" * 64 + b"\n" + row_bytes,
+            attachment_bytes([row[:-1]]),
+            attachment_bytes([row, row]),
+            attachment_bytes([bad_row]),
+        ):
+            path.write_bytes(content)
+            verify._ATTACHMENT_CACHE.clear()
+            self.assertEqual(verify.artifacts(msg.body), {})
+        inline = append(note("INLINE-02"), f"**Artifact** {'a' * 40} foo/inline.py")
+        self.assertEqual(verify.artifacts(inline.body), {"foo/inline.py": "a" * 40})
+        self.assertEqual(verify.receipt(inline, {})["status"], "artifacts-match")
+        for parent_link in (True, False):
+            case = Path(self.enterContext(tempfile.TemporaryDirectory()))
+            outside = Path(self.enterContext(tempfile.TemporaryDirectory()))
+            target = outside / verify.LOCAL_ATTACHMENTS
+            target.parent.mkdir(parents=True)
+            target.write_bytes(attachment_bytes([row]))
+            if parent_link:
+                (case / "_refactor").mkdir()
+                (case / "_refactor/.board-local").symlink_to(target.parent, target_is_directory=True)
+            else:
+                local = case / "_refactor/.board-local"
+                local.mkdir(parents=True)
+                (local / "artifact-attachments.tsv").symlink_to(target)
+            with patch.object(verify, "LAB", case):
+                verify._ATTACHMENT_CACHE.clear()
+                self.assertEqual(verify.artifacts(msg.body), {})
 
     def test_baselines_required_and_latency(self):
         msg = append(relying(finding(), self.ask), "**Effect** Transferred\n**Saved seconds** 10")

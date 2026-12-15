@@ -1,11 +1,34 @@
-"""Compare Git artifacts and explicitly registered controls. Never interpret card commands."""
+"""Compare Git artifacts and explicitly registered controls. Never interpret card commands.
+
+Reviewed local attachments live only in the ignored checkout-local file
+_refactor/.board-local/artifact-attachments.tsv. Its first line is the
+lowercase SHA-256 of the remaining bytes (a partial-write guard, not
+authentication). Remaining LF-terminated rows contain six TAB fields:
+card_id, board_version, Lab-relative-path, source_commit, historical_git_blob,
+baseline_git_blob. Versions are 64 lowercase hex; Git IDs are full SHA-1 or
+SHA-256 hex; paths use the Lab-relative safe-path rules. Rows are keyed by
+card ID, exact body SHA-256 and path; duplicates/malformed data are rejected.
+Attachments apply only to exact current bodies with matching header tags and
+no inline pins. Inline pins and controls stay authoritative, staged checks
+never read local data, and receipts report local-artifacts-match, never
+reproduction. To activate reviewed data, place the exact TSV at that fixed
+path; no card edits are needed. Missing or corrupt files are normal no-ops.
+"""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 
 LAB = Path(__file__).resolve().parents[1]
+LOCAL_ATTACHMENTS = Path("_refactor/.board-local/artifact-attachments.tsv")
+_ATTACHMENT_CACHE = {}
+_CARD_ID = re.compile(r"[A-Z][A-Z0-9]*-[0-9]+")
+_GIT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+_HEADER = re.compile(r"## \d{4}-\d{2}-\d{2} \| ([^\s·]+) ·")
 
 
 def valid_path(name):
@@ -14,7 +37,7 @@ def valid_path(name):
             and not any(part.startswith(".") for part in path.parts))
 
 
-def artifacts(body):
+def _inline_artifacts(body):
     result = {}
     for line in body.splitlines():
         if not line.startswith(("**Artifact**", "**Artifact:**")):
@@ -24,6 +47,92 @@ def artifacts(body):
             raise ValueError("Expected distinct **Artifact** Git-blob Lab-relative-path lines")
         result[match[2]] = match[1]
     return result
+
+
+def _parse_attachments(raw):
+    first, separator, rest = raw.partition(b"\n")
+    if (not separator or not re.fullmatch(rb"[0-9a-f]{64}", first)
+            or hashlib.sha256(rest).hexdigest().encode() != first
+            or not rest.endswith(b"\n")):
+        return {}
+    result, seen = {}, set()
+    for raw_line in rest[:-1].split(b"\n"):
+        try:
+            fields = raw_line.decode("utf-8").split("\t")
+        except UnicodeDecodeError:
+            return {}
+        if len(fields) != 6:
+            return {}
+        card_id, version, path, commit, historical, baseline = fields
+        if (not _CARD_ID.fullmatch(card_id) or not _SHA256.fullmatch(version)
+                or not valid_path(path) or not all(_GIT_ID.fullmatch(value) for value in (commit, historical, baseline))):
+            return {}
+        key = (card_id, version, path)
+        if key in seen:
+            return {}
+        seen.add(key)
+        result.setdefault((card_id, version), {})[path] = (commit, historical, baseline)
+    return result
+
+
+def _local_rows():
+    path = LAB / LOCAL_ATTACHMENTS
+    current = LAB
+    for part in LOCAL_ATTACHMENTS.parts:
+        current = current / part
+        try:
+            info = current.lstat()
+        except OSError:
+            return {}
+        if stat.S_ISLNK(info.st_mode):
+            return {}
+    if not stat.S_ISREG(info.st_mode):
+        return {}
+    signature = (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size, info.st_ctime_ns)
+    key = str(path)
+    cached = _ATTACHMENT_CACHE.get(key)
+    if cached is not None and cached[0] == signature:
+        return cached[1]
+    fd = -1
+    try:
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(path, flags)
+        opened = os.fstat(fd)
+        opened_signature = (opened.st_dev, opened.st_ino, opened.st_mtime_ns,
+                            opened.st_size, opened.st_ctime_ns)
+        if not stat.S_ISREG(opened.st_mode) or opened_signature != signature:
+            return {}
+        source = os.fdopen(fd, "rb")
+        fd = -1
+        with source:
+            raw = source.read()
+    except OSError:
+        return {}
+    finally:
+        if fd >= 0:
+            os.close(fd)
+    data = _parse_attachments(raw)
+    _ATTACHMENT_CACHE[key] = (signature, data)
+    return data
+
+
+def _local_match(body, tag=None, snapshot=None):
+    heading = _HEADER.match(body)
+    card_id = heading[1] if heading else None
+    if not card_id or card_id in CONTROLS or (tag is not None and tag != card_id):
+        return {}, card_id
+    if snapshot is None:
+        snapshot = _local_rows()
+    version = hashlib.sha256(body.encode()).hexdigest()
+    return snapshot.get((card_id, version), {}), card_id
+
+
+def artifacts(body, staged=False, tag=None, snapshot=None):
+    inline = _inline_artifacts(body)
+    if inline or staged:
+        return inline
+    rows, _ = _local_match(body, tag, snapshot)
+    return {path: values[2] for path, values in rows.items()}
 
 
 def inventory(names, staged=False):
@@ -48,7 +157,15 @@ def inventory(names, staged=False):
 
 
 def drift(posts, staged=False):
-    pins = {tag: artifacts(msg.body) for tag, msg in posts.items() if "**Artifact" in msg.body}
+    pins = {}
+    snapshot = {} if staged else _local_rows()
+    for tag, msg in posts.items():
+        if staged:
+            files = artifacts(msg.body, staged=True, tag=tag) if "**Artifact" in msg.body else {}
+        else:
+            files = artifacts(msg.body, tag=tag, snapshot=snapshot)
+        if files:
+            pins[tag] = files
     current = inventory({path for files in pins.values() for path in files}, staged)
     return {tag: paths for tag, files in pins.items()
             if (paths := [name for name, blob in files.items() if current.get(name) != blob])}
@@ -110,19 +227,33 @@ CONTROLS = {
 def receipt(msg, changes):
     if msg.tag in changes:
         raise ValueError(f"Review {msg.tag} before reuse: {changes[msg.tag]}")
-    files = artifacts(msg.body)
-    data = dict(card=msg.tag, version=msg.version, artifacts=files)
+    inline = _inline_artifacts(msg.body)
     if msg.tag in CONTROLS:
         expected_version, check, expected = CONTROLS[msg.tag]
         if msg.version != expected_version:
             raise ValueError("Reviewed card changed. Revalidate the control before running it")
+        data = dict(card=msg.tag, version=msg.version, artifacts=inline)
         actual = check()
         if actual != expected:
             raise ValueError(f"Control mismatch: {actual!r}")
         data.update(check=check.__name__, result=actual, status="reproduced")
-    elif files:
-        data.update(status="artifacts-match")
+    elif inline:
+        data = dict(card=msg.tag, version=msg.version, artifacts=inline, status="artifacts-match")
     else:
-        raise ValueError("No registered control or artifact hashes. Manual review required")
+        rows, card_id = _local_match(msg.body, msg.tag)
+        body_version = hashlib.sha256(msg.body.encode()).hexdigest()
+        if not rows or card_id != msg.tag or msg.version != body_version:
+            raise ValueError("No registered control or artifact hashes. Manual review required")
+        files = {path: values[2] for path, values in rows.items()}
+        # Do not trust an earlier corrections() map for local attachments.
+        current = inventory(set(files))
+        if any(current.get(path) != blob for path, blob in files.items()):
+            raise ValueError("Local attached artifacts changed, dirty or missing. Review before reuse")
+        attachments = {
+            path: {"source_commit": values[0], "historical_git_blob": values[1]}
+            for path, values in rows.items()
+        }
+        data = dict(card=msg.tag, version=msg.version, artifacts=files,
+                    attachments=attachments, status="local-artifacts-match")
     data["receipt_sha256"] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return data
