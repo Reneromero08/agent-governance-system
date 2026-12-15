@@ -33,6 +33,19 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 52.** In [learning from silence](buying_only_what_matters/REPORT.md)
+the Compass used counterfeit histories to choose teachers, learned
+two readings and inherited Reader 51's dependency procedure. The
+twelfth neural view carried the resulting five-byte program. At
+256 purchases it verified 101/192 longer clocks against 16 for
+rollback. At full cost it reached 150 against 124. A simple price
+threshold with arithmetic tied its decisions more cheaply. Of 396
+expanded releases only 30 were forced over widths 57 to 639.
+One changed cell broke 25 forecasts, including ten where the
+reader had seen a sign at the exceptional position. Can it learn
+which competing repetition to generate and which cell to buy
+without receiving a list of failures or the transformation?
+
 **2026-12-14 at Reader 51.** In [finding critical inputs](learning_the_horizon/REPORT.md)
 the Compass inferred a signed dependency map by intervening on
 synthetic assignments. It recovered all 384 original routes in three
