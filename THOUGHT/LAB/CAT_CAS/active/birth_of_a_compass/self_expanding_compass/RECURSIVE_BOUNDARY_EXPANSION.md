@@ -33,6 +33,20 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 65.** In [learning to correct the reading](learning_to_correct_the_reading/REPORT.md)
+the Compass identified the map, polarity, fault and displacement
+in all 286,974 cases across sixteen fresh four-port menus. Nine
+contacts were necessary and sufficient even with the reference at
+risk. A simple peak rule matched coverage with fewer clean contacts.
+The learned search solved all three five-port menus at eleven
+contacts, five of six linked menus and ten of 24 sparse ones.
+
+On linked menu 53 two polarities have only two distinguishing
+questions. One fault per explanation can make them agree on the
+entire menu. Sparse menu 94 has a solution the learner missed.
+Can the Compass discover when to invent a new measurement and
+when to change its own search, without being told which failed?
+
 **2026-12-15 at Reader 64.** In [learning to question the instrument](learning_to_question_the_instrument/REPORT.md)
 the Compass learned one recurrence for three limits on identification.
 It found both the map and effective pulse polarity for all 46,080
