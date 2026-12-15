@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 71.** In [discovering the phase law](discovering_the_phase_law/REPORT.md)
+the stable selector built doubling from anonymous gates in 24/24 frames.
+The shortest selector did so in zero, yet both solved all 224 older
+panels. On fresh clocks both adaptive searches solved 172/224 and
+certified the other 52 impossible at the offered socket. Two mounts
+needed recomposition beyond both lifts and the original input. The
+reader constructed tripling. A fixed table per clock size is capped
+at 132 even allowing nonlinear responses. Transfer used 705 contacts
+against 767 but tested 72 tables against 68. The memory cost target
+failed. Can the reader learn when to spend more search to save contacts?
+
 **2026-12-15 at Reader 70.** In [learning to break a symmetry](learning_to_break_a_symmetry/REPORT.md)
 the reader diagnosed every archived collision from public alternatives,
 kept 86 working designs and repaired 10 more, including four panels
