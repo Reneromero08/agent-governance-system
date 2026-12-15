@@ -1,5 +1,7 @@
 # The Geometry of Knowability · Lab reports
 
+Read [The Geometry of Knowability](THE_GEOMETRY_OF_KNOWABILITY.md) for the illustrated story of two worlds that look identical to an observer. The reports below trace the experiments behind it.
+
 **Where did the distinction go?** Two instruments can give the same wrong answer for very different reasons. Start with the failure you see, then follow the report to its measurements, controls and proof assumptions.
 
 | If you see this | Open | First comparison |
