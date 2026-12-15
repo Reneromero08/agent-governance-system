@@ -111,7 +111,7 @@ def run():
              fallback=len(m.fallbacks),guided_sub100=(sizes[1] or 1000)<100,
              beats_both=(sizes[1] or 1000)<min(sizes[0] or 1000,sizes[2] or 1000))
     print("Map",s,flush=True)
-    return dict(summary=s,selected=best,priority=priority,extra=K,arms=paths,
+    return dict(summary=s,selected=best,priority=PRIORITY,extra=K,arms=paths,
                 alone=dict(ids=cover,rows=rows,bill=alone),failures=m.fallbacks)
 
 
