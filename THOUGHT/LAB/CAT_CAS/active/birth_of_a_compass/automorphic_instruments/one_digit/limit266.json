@@ -1,0 +1,260 @@
+{
+  "inputs": {
+    "CompassOmit.lean": "153a38e2aeb14cc030e457ff717bc832108e0787eb3afabeabca21ab354b33d2",
+    "OMIT266.md": "51035d70cecbed11675ff109d05b8346219cc9f28fd025ec27e40defb4dd7395",
+    "TURN266.md": "538415721a304129291f0b76f4a35d11d20542ab49c0031af7dbcc7bc3b4dbef",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "direct265.py": "a4e2f99ee4cffe440a75c5736b58ab0f6d8f82ed7a635e3844747626bcacbe18",
+    "direct266.py": "2fd40c6bd964ac5e37dc5657164e151426fd398e7979e60f3148a6db14821d67",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "drop266.json": "bf7406ce9ca235445dab263b81a196629258ee8e30f46c42b26533cf310a9010",
+    "drop266.py": "d5177c7c5903eb09154f83104f1835593d13cfa8cd1741a2ff8325bf7d9e4d9f",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "limit266.py": "644f2c8f78c83f35adecee7627b5500b92093e9b16c988bbec6e8b258d7a7a4c",
+    "omit266.json": "6a3c7c1f2f333cddf888f6987e4e327ccb141824c32acc989f0ffa0b832f544e",
+    "omit266.py": "df2c05e9257852cb1fcc6211c64392c1705a9abc2e93ac879c52dbb473d6d32c",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pick266.json": "37658c7361cb01ed374a2aab0ba1305f5dd1a6cca18a08235edc3970f871a3dd",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "turn266.json": "706291cc9ba378f130eadf8a1aeddaad8d4811192cd21b92b383f55995c95ca4",
+    "turn266.py": "18cce61073181b426fb00192af2fb2719dd3de4a37a130ce06adb5e6dcc99edc",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "proof": {
+    "dependencies": {
+      "adaptive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fixed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "hit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "37dcc0985eee10fc4430be2bdde0b90f23e523e78864e2a00d48641262b065d0",
+    "sha256": "153a38e2aeb14cc030e457ff717bc832108e0787eb3afabeabca21ab354b33d2",
+    "status": "lean_kernel_verified"
+  },
+  "rows": [
+    {
+      "angle": 96,
+      "base": {
+        "forces": true,
+        "lower": 74806295,
+        "peak": 70780378518,
+        "roots": [
+          [
+            [
+              754603550632,
+              9994124939225
+            ],
+            [
+              745417773279,
+              10005946762878
+            ]
+          ],
+          [
+            [
+              755900116512,
+              10004557436461
+            ],
+            [
+              744078563317,
+              9995370858776
+            ]
+          ]
+        ],
+        "ticks": "c3a24620d6146dd9b1d4072b373e6f4c907d38554f0316df280dfd6526d491dc",
+        "upper": 74806697,
+        "valid": true
+      },
+      "omit": 14,
+      "shifted": {
+        "forces": true,
+        "lower": 74858701,
+        "peak": 70780376186,
+        "roots": [
+          [
+            [
+              773587602290,
+              10004655539224
+            ],
+            [
+              725635711816,
+              9995090161807
+            ]
+          ],
+          [
+            [
+              774597103494,
+              10006560887706
+            ],
+            [
+              724583565277,
+              9993041297486
+            ]
+          ]
+        ],
+        "ticks": "57dcb817f8b320b8cf759721a4dca340b401bd87c3316ee9fb370db60dfcd274",
+        "upper": 74859103,
+        "valid": true
+      }
+    },
+    {
+      "angle": 160,
+      "base": {
+        "forces": true,
+        "lower": 65628932,
+        "peak": 70780378517,
+        "roots": [
+          [
+            [
+              755821249032,
+              9996365256534
+            ],
+            [
+              744152614509,
+              10003694944482
+            ]
+          ],
+          [
+            [
+              753677558913,
+              10005804288673
+            ],
+            [
+              746348580370,
+              9994135513094
+            ]
+          ]
+        ],
+        "ticks": "238c9a9dcc0a12ae52afdb9bd435f9e7f90fe1c24f671461c8246af49ce1f863",
+        "upper": 65629334,
+        "valid": true
+      },
+      "omit": 36,
+      "shifted": {
+        "forces": true,
+        "lower": 65676801,
+        "peak": 70780375589,
+        "roots": [
+          [
+            [
+              774424988255,
+              10005623020546
+            ],
+            [
+              724758571623,
+              9994052943584
+            ]
+          ],
+          [
+            [
+              774110111501,
+              10007391079168
+            ],
+            [
+              725125793819,
+              9992164411608
+            ]
+          ]
+        ],
+        "ticks": "e330a4029c2d5d3e18cf9994e0d17adeb600bdce0439d27a88de56329a17903c",
+        "upper": 65677203,
+        "valid": true
+      }
+    },
+    {
+      "angle": 2,
+      "base": {
+        "forces": false,
+        "lower": 61995012,
+        "peak": 70780378518,
+        "roots": [
+          [
+            [
+              750434258566,
+              9993433830072
+            ],
+            [
+              749627704233,
+              10006568114277
+            ]
+          ],
+          [
+            [
+              756536502443,
+              10000402293364
+            ],
+            [
+              743401530911,
+              9999595762787
+            ]
+          ]
+        ],
+        "ticks": "71d5a937c5a831d6f87196935c13ac2f9db3e5e00530e9f5d6ba182613f331fe",
+        "upper": 61995414,
+        "valid": true
+      },
+      "omit": 7513,
+      "shifted": {
+        "forces": true,
+        "lower": 62050162,
+        "peak": 70780378380,
+        "roots": [
+          [
+            [
+              774579448620,
+              10006580589377
+            ],
+            [
+              724600199162,
+              9993030050449
+            ]
+          ],
+          [
+            [
+              776131018854,
+              10006367833724
+            ],
+            [
+              722924590004,
+              9993238890046
+            ]
+          ]
+        ],
+        "ticks": "3f0c5e8b346ab69617248c9d2b36ef16c33da405c5acbff1fd7468edc88342aa",
+        "upper": 62050564,
+        "valid": true
+      }
+    }
+  ],
+  "summary": {
+    "common": {
+      "forced": 91,
+      "minimum": 62030989,
+      "open": [
+        7513
+      ]
+    },
+    "fixed": {
+      "forced": 92,
+      "minimum": 62050162,
+      "open": []
+    },
+    "logs": 34580,
+    "sites": 92,
+    "worlds": 380
+  }
+}
