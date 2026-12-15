@@ -1,0 +1,58 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "batches": [
+    {
+      "receipt": "a1abc195d8bb80c3849b3efe7cceeea0",
+      "reports": [
+        {
+          "job": "axes",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a41109d466c2f93b4f539bec2712495f8f10744f82cb5cc170308fe0c1858e16",
+          "answer_sha256": "1d4e5de6e1d299165861069c7def084fa59c4a6aeb1afda8af4df68148f404f3",
+          "reused": false
+        },
+        {
+          "job": "safety",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9f2c44d0ced285c633a4c04dbb644e9037f0abb7060a84581a5419c7b8f8854f",
+          "answer_sha256": "30ddeba24a7e5bdd77b60c89cbd14a9845c135ae05d3c4d11e4b6fd405df65f0",
+          "reused": false
+        },
+        {
+          "job": "dictionary",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f91f68c34574a966516cdfae4958fbea4299390b98d34d5920c854dd04bc6aca",
+          "answer_sha256": "fda9e13eb780df2d35d36588e2bf84208ae0b227b1bc8a90c7c3dab29c6b6218",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "receipt": "68340d69ffe3abf9a7ed44216f0ccd9f",
+      "reports": [
+        {
+          "job": "minimax",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "ea9de5598e955d1ddce2eacd048c36cb04f9a87b464aa08f03264e4522af0d64",
+          "answer_sha256": "49b1d7ccdc8044ffc85ac248014b893721d7e680fbb9fed82951f42fb5dcf6f2",
+          "reused": false
+        },
+        {
+          "job": "conditioning",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "058a28e5df244ebd22359ab6f575927e51aa156aa5e66b28b2d453eb5c03a147",
+          "answer_sha256": "a18163eb51015a15e77f18104d0af28a593df7d1a8db6d3aebf233f59637c503",
+          "reused": false
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "axes": "Recheck both mixed products. Retain the relative orientation. Rejected sorting the target weights and adding .03 to companion estimates.",
+    "safety": "Use monotone all-pilot bounds, then grade against a separate reference. Buying depth b>0 costs 1535 fresh samples and 1535*b extra bits.",
+    "dictionary": "Verify dual and primal in Arb. Rejected an unscaled .03 cutoff on row mass. Include noise and angular sensitivity.",
+    "minimax": "Rejected the centering objection. The constant forces zero-sum rows and the two worlds coincide even before centering.",
+    "conditioning": "Rejected fractional bit example. Reprice the same input in the reuse branch. A depth-zero error cube already includes all pilot errors."
+  }
+}
