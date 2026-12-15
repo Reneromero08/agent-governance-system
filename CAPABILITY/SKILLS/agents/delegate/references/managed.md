@@ -1,4 +1,15 @@
-# Managed requests
+# Managed mode
+
+Use this extension when the user requests one persistent OpenCode session, supervised implementation or hands-off coordination. Keep one lead per task. Only the lead may start helpers, as many as useful, at most one level deep. Helpers work from relevant excerpts and cannot use tools or delegate. No mandatory fan-out.
+
+When the user says supervision only, delegate investigation, edits, tests and corrections. Personally inspect the diff and actual results. Never silently take over implementation. Preserve the latest receipt for the same lead across revisions.
+
+1. **Discover read-only.** Ask for a ranked, evidenced candidate, affected consumers, exact paths and a check that would disprove the finding. For cross-project work start with a compact graph query. Confirm the relevant code and current ownership. A graph edge is a lead. Archived inputs, historical experiments and active lanes require particular care.
+2. **Authorize narrowly.** Resume with the latest receipt, reviewed file hashes and exact commands. Preserve live files, readers versus writers, fallback behavior and unrelated work. For a bug ask for the original failure, then passing regression and related checks. Send corrections to this same lead with fresh grants.
+3. **Review independently.** Inspect all changed hunks, test outputs and exit codes. Check negative cases and unintended consumers. Record material corrections, rejected proposals, scope drift and independent successes in the next review field. Use evidence over multiple tasks to expand responsibility. Keep a short handoff of decisions, paths and unresolved risks when context grows. Avoid repeated failed queries, broad dumps and restarting exploration.
+4. **Finish within authority.** If a local commit is authorized and review passes, use the dispatcher's separate `commit` step for the exact tested hashes. Never give the model unrestricted Git access. No automatic push. If blocked, preserve the work and report what remains.
+
+## Requests
 
 Run `python3 -B "$dispatch" managed` with one JSON object on stdin. Start in the assigned AGS directory. Each example represents a separate call. Replace the example values with reviewed inputs.
 

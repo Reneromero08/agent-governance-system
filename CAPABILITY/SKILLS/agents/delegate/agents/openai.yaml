@@ -1,4 +1,4 @@
 interface:
   display_name: "/delegate"
   short_description: "Delegate work through OpenCode Go and verify the result"
-  default_prompt: "Use $delegate for this task. Choose how to divide the work, then verify the result."
+  default_prompt: "Use $delegate for this task. Start with regular delegation, use only relevant extensions and verify the result."

@@ -2,6 +2,13 @@
 
 # Changelog
 
+## 2026-12-14 — Regular delegation and optional feedback (v1.4.0)
+
+- A bare `/delegate` uses the directed workflow. Managed sessions, independent
+  observations and feedback review load separately within the same skill.
+  The feedback loop checks a correction against the next comparable task
+  while preserving existing permissions and verification requirements.
+
 ## 2026-12-15 — Multi-agent support and complementary mode for `/delegate` (v1.2.0)
 
 - Removed the Codex-only gate from `CAPABILITY/SKILLS/agents/delegate/` (`SKILL.md`,
