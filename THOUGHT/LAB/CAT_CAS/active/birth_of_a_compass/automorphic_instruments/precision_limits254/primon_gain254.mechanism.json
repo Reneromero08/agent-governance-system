@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_gain254",
+  "title": "Combine paid noise and bounded nuisance errors",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/DualPrice.lean",
+  "entry_object": "input_charges",
+  "exit_object": "error_radius",
+  "objects": [
+    {
+      "object_id": "input_charges",
+      "description": "Rational bounds on the two contributions to the per-weight error.",
+      "fields": [
+        {
+          "name": "measured",
+          "label": "primon_minimax_measured",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "prior",
+          "label": "primon_minimax_prior",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "measured": "1/100",
+        "prior": "1/50"
+      }
+    },
+    {
+      "object_id": "error_radius",
+      "description": "Common limiting error radius for the two oriented weights.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon_minimax_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "radius": "3/100"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_gain254",
+      "src": "input_charges",
+      "dst": "error_radius",
+      "law_expr": "radius = measured + prior",
+      "provenance": "derived",
+      "domain_proof_id": "DualPrice.gain",
+      "assumptions": [
+        "Both charges are in per-weight units. Their sum agrees with the distributed scale in DualPrice.gain at unit scale. Lower endpoints are used only for witnessed impossibility."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

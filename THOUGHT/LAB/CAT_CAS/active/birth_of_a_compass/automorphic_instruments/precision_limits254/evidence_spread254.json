@@ -1,0 +1,163 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "d2f58906380f00bd46ecc67de8029eda2dd525fb822018dfb21ed7bce7a251d4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_spread254.mechanism.json",
+    "mechanism_id": "primon_spread254",
+    "mechanism_receipt_hash": "ee2be5c621832f43a87d6657c7a9c828b0cbd77146a0a90d0674873a71ff774e",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 19.0,
+        "description": "Replay free53",
+        "error": null,
+        "passed": true,
+        "predicted": 19.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "free53"
+      },
+      {
+        "actual": 30.0,
+        "description": "Replay free61",
+        "error": null,
+        "passed": true,
+        "predicted": 30.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "free61"
+      },
+      {
+        "actual": 150.0,
+        "description": "Replay constrained",
+        "error": null,
+        "passed": true,
+        "predicted": 150.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "constrained"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay joint",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "joint"
+      },
+      {
+        "actual": 17.0,
+        "description": "Replay joint_depth",
+        "error": null,
+        "passed": true,
+        "predicted": 17.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "joint_depth"
+      }
+    ],
+    "record_sha256": "abdf526721f4f093ed79c609cf307886ab7e7ce1a616599d085ecc1cc2f4df48",
+    "upstream_receipt_hash": "8bd6d3cf8ec2226f18e50b4b70fbdb9b3babd22b7845e4ca8d95bee79e7f11a5"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "d2f58906380f00bd46ecc67de8029eda2dd525fb822018dfb21ed7bce7a251d4",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_spread254.mechanism.json",
+      "mechanism_id": "primon_spread254",
+      "mechanism_receipt_hash": "ee2be5c621832f43a87d6657c7a9c828b0cbd77146a0a90d0674873a71ff774e",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "abdf526721f4f093ed79c609cf307886ab7e7ce1a616599d085ecc1cc2f4df48"
+    },
+    "operation": "evidence_primon_spread254",
+    "parent_receipt_hash": "ee2be5c621832f43a87d6657c7a9c828b0cbd77146a0a90d0674873a71ff774e",
+    "post_sha256": "d1baaefeb328c3dd24c65bcb62d3e5e95aeaac549ba8f277edfdd65ca403c6ff",
+    "pre_sha256": "abdf526721f4f093ed79c609cf307886ab7e7ce1a616599d085ecc1cc2f4df48",
+    "pure_catalytic": false,
+    "receipt_hash": "f15ae3eb634a3100ddf17f6ecec3ab226071af542ab82546adc3a25f329bf390",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Bounds from interval witnesses in separate controlled models. Lean verifies conditional algebra.",
+  "transfers": [
+    {
+      "b": "4",
+      "inputs": {
+        "measured": "180614170263/31250000000000",
+        "prior": "12633025672643/500000000000000"
+      },
+      "lock": "63260fb87253c037d8c4b33834f7bfbccdf03089bdf0fc4e7e5d606b55a3f048",
+      "mid": {
+        "radius": "15522852396851/500000000000000"
+      },
+      "output": {
+        "separation": "15522852396851/250000000000000"
+      },
+      "p": "53",
+      "point": "441812d0a353f018df2460ddb4a182adb5e11df8b1fe4e6bf67d7d0bd4ede26d"
+    },
+    {
+      "b": "5",
+      "inputs": {
+        "measured": "1806827009789/500000000000000",
+        "prior": "12142605192529/500000000000000"
+      },
+      "lock": "e4d2b60225a63c4dd6a161d30e908ac658d15aaf980a819925fd8f2c012cb1a2",
+      "mid": {
+        "radius": "6974716101159/250000000000000"
+      },
+      "output": {
+        "separation": "6974716101159/125000000000000"
+      },
+      "p": "53",
+      "point": "c2905c8bdcd35a6d2ff52eb25f4d4e8486650dde122e45b699aba11aba89c558"
+    },
+    {
+      "b": "29",
+      "inputs": {
+        "measured": "57570304675723/1000000000000000",
+        "prior": "0"
+      },
+      "lock": "4c5ac0d2c8016806c457fa29ab4e964d22588225ffa7d9aaab0c9d774178e2dd",
+      "mid": {
+        "radius": "57570304675723/1000000000000000"
+      },
+      "output": {
+        "separation": "57570304675723/500000000000000"
+      },
+      "p": "61",
+      "point": "a43f5f2d3f4ccb01549c49e6712f51e684fb4216395e691cdbe3c1ad39568b1d"
+    },
+    {
+      "b": "30",
+      "inputs": {
+        "measured": "14392576168931/500000000000000",
+        "prior": "0"
+      },
+      "lock": "0c708a3dce579a8a4b8732ee42b38d2f15c3ce085e82bb5ceaa61acf99ed336a",
+      "mid": {
+        "radius": "14392576168931/500000000000000"
+      },
+      "output": {
+        "separation": "14392576168931/250000000000000"
+      },
+      "p": "61",
+      "point": "dc83f18f6fce6f0b0dbf93d139c19d62dd59321b05d824027f48b5ac12d3cda3"
+    }
+  ]
+}
