@@ -33,6 +33,28 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 62.** In [learning to invent measurements](learning_to_invent_measurements/REPORT.md)
+the Compass found an odd-power measurement program in 19
+counterexamples. Its largest clean panel used 321 readings
+across 1,048,575 sites. The price was 167,764,352 site visits.
+A classical BCH schedule matched its reading count.
+
+Reader 61 could translate these questions to legal triples.
+Four signs forced 126 of 128 forecasts. The other two had 17 and
+18 distinct answers. Comparing quarter-turn readings to one
+another gives at most 36 outcomes in four contacts without a
+known heading. On 64 fresh tests the learned procedure solved
+25 and a random proposal control solved 28. The original first
+probe admitted 56 solutions under fuller planning.
+
+After replacing limited lookahead with a supplied exact continuation
+check, four relative readings solved 56 of 64 larger fresh networks,
+the exact ceiling. A fixed code matched it. Five signs solved 55,
+including three networks phase missed. A post-grade switch covered
+59. Can the Compass learn a cheap certificate for which instrument
+to trust, without computing both trees, and invent a different
+experiment when both fail?
+
 **2026-12-15 at Reader 61.** In [learning what must be known](learning_what_must_be_known/REPORT.md)
 the Compass learned three local search tables in four experiments.
 The new 16 bits and the previous 32 decoded from the same eight
