@@ -1,0 +1,5897 @@
+{
+  "controls": {
+    "minusG": {
+      "reverse": {
+        "miss": 74,
+        "pass": 2
+      },
+      "shift": {
+        "miss": 76
+      },
+      "worst": 5377841662
+    },
+    "minusQ": {
+      "reverse": {
+        "miss": 74,
+        "pass": 2
+      },
+      "shift": {
+        "miss": 76
+      },
+      "worst": 4963220674
+    },
+    "plusG": {
+      "reverse": {
+        "miss": 74,
+        "pass": 2
+      },
+      "shift": {
+        "miss": 76
+      },
+      "worst": 5580871627
+    },
+    "plusQ": {
+      "reverse": {
+        "miss": 74,
+        "pass": 2
+      },
+      "shift": {
+        "miss": 76
+      },
+      "worst": 6036472091
+    },
+    "random": {
+      "reverse": {
+        "miss": 74,
+        "pass": 2
+      },
+      "shift": {
+        "miss": 76
+      },
+      "worst": 7069993518
+    }
+  },
+  "inputs": {
+    "cool255.json": "5e18d8f4173208990051c9696835c0aaa21d2f741b8a84a247416401f37b2a04",
+    "cool255.py": "bc12442f070343fcb1ba4074a471fbc971c67911125b8a444bd0a7f489d98aee",
+    "grade255.py": "d745938f9ccba0fe2c0d2c1a6f097a79d55211a2b29032aba5ab9db16e864d13",
+    "gradecool255.json": "314575d2dd6191716d103f9423d85637c2ce214f0c441b8bd76a00b5542459c9",
+    "gradecool255.py": "f19c7947c6905137ff7c19d4568df2ed14e22caa867359721c2e09d463cbfba0",
+    "grades255.json": "1d71f58cefe520f3cd2c5ce962a1b1a2ff094a596499a27b64ab4b4bba5c9f66",
+    "observer255.py": "3c45ddd5ad2eb11132b8ecbde5dc4eb048ca4055bc81329158caa9c7caff6436",
+    "optimum255.py": "c50ccaeca818195268468a1d47d969640855d8c00516445dd848476fe3c00eab",
+    "route255.py": "6921a1085169b9c2c05ce5f5f12b4eecb9c34780c4532bc9cfdce4e2003eb2e2"
+  },
+  "records": [
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2024099661,
+      "level": 0,
+      "pair": [
+        -714594693958,
+        -1403350014014
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "61be0b1e997bd4743674b72eeb340e2944304efa8b56979e4eabf94fd28e4bff"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2079446897,
+      "level": 0,
+      "pair": [
+        -714607813930,
+        -1403497689174
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "999524a1df5909631df42259b2f6e3bf5873fc3fc4fc9b43de257eda10b6a502"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1602328976,
+      "level": 0,
+      "pair": [
+        -714107724848,
+        -1403020571253
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "798cb1ed13bbfe3de7893bffa92ff7606d09928de97f388d92bbb1736b6c11f4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1808286590,
+      "level": 0,
+      "pair": [
+        -713741230491,
+        -1402498714088
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "529fa76e52256631f716b620c70a2fa3fabf0dd53de8c4319c1308a961f72da7"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2166322758,
+      "level": 0,
+      "pair": [
+        -714736917055,
+        -1403541786619
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "df96c21af7924733c4e3d7d571f1f53a6286e15d029a164fba79ff4539d7856d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2345278535,
+      "level": 1,
+      "pair": [
+        -298985527108,
+        -950161224908
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "b2623ac5fab0dd330cd6a1e8c9dc930b19631c511a5a964dcdec8896cce9bf01"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2795685794,
+      "level": 1,
+      "pair": [
+        -299451562633,
+        -950611632167
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "40a31b46a22419758c11ba36d1035801c5f623a6aa280a6d525b81b2e4d026c2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2613934901,
+      "level": 1,
+      "pair": [
+        -297930776355,
+        -948997696213
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d7cd2f8e4a562aab46b9e10461b107bd6b1db39f5b2287f18456065127ee8e22"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2931705006,
+      "level": 1,
+      "pair": [
+        -299593417746,
+        -950747651379
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "3f28d3172e8bec7cc13892ea36be783e7eb8b682a38bbb31e08947ca0f3f72e4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1962944838,
+      "level": 1,
+      "pair": [
+        -298563031071,
+        -949738805571
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "18dd2d6302b414a1ff350199bc064f3791c7db349b8c94fdff0976a69b2f5989"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 7069993518,
+      "level": 2,
+      "pair": [
+        1175820914781,
+        345961893119
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "b07146c6a7ba79f43b6876638df5bccd641aff62dff6ecafee71057d69e1878b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 6036472091,
+      "level": 2,
+      "pair": [
+        1175542624047,
+        347224745777
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "3a84a8b478ef127036ce1715b6db26966822dbc588fe606e991714b61add19d1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 4963220674,
+      "level": 2,
+      "pair": [
+        1177755368651,
+        348138062811
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "7bb874184edd26ca59c8a34e028c94c98b85e27f74160bf0ed5a57880cd7a841"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 5580871627,
+      "level": 2,
+      "pair": [
+        1176903945780,
+        347451015010
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "5cf3ccbb35c993b3f7fc13e4dd22e68a18e3a63dc889cfe8e3fdfd4c72d2dc8d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 5377841662,
+      "level": 2,
+      "pair": [
+        1176201254476,
+        348248881497
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "be804197f95c0c8a9128dc480970f53c41000ddce1c8fb964399bc8ef8059364"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1651410252,
+      "level": 3,
+      "pair": [
+        -914343416229,
+        39429949412
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "69b6869699beb120352573cb474b6b950604b7f902c5d7f025d2ac26dc18ec57"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1034231653,
+      "level": 3,
+      "pair": [
+        -913643362337,
+        40047128011
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "c9741835ec3ed76b7b206f2097f51459dce1df30e65eb4ea0c771331bff7f7dc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 792555975,
+      "level": 3,
+      "pair": [
+        -913267354435,
+        40648304562
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "1400fa553a0a85ad2a8958b80a5b9cbd1158a8cdeb0392394382df1bf23a8944"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1682669598,
+      "level": 3,
+      "pair": [
+        -914338373752,
+        39398690066
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ed1311bffa8e0d1bee79b2d2e5ccb96c33ecad37f2c94ea69c616cfa0b4a3025"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 710058272,
+      "level": 3,
+      "pair": [
+        -913341188656,
+        40371301392
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "d424331e1cc3b687e6b7e474de3ec384b712fc09d5cd0bbf8e84bf43184058a8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 476202729,
+      "level": 4,
+      "pair": [
+        1713268730854,
+        -847776660393
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "898cf4746d34881b733ccf87528f79c3722a12ab97b35f226f821bc90ee12427"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 498544851,
+      "level": 4,
+      "pair": [
+        1713261805438,
+        -848032451271
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "0aa02888008fc02d620f456c1393321f2ec622a884600653d66f9c18a864b43a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1166628297,
+      "level": 4,
+      "pair": [
+        1712540197953,
+        -848687993625
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "e3d0cbd9732c7366c5db920f22028387575652fd34b4b5b55d0ef3ba0ca9a132"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1177136748,
+      "level": 4,
+      "pair": [
+        1712544702704,
+        -848711043168
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "cfe6a2995c2e92bbcd06d0b6f10fde5c6a7b033a9876ff5141c843c80b1b0449"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 722101947,
+      "level": 4,
+      "pair": [
+        1712984724303,
+        -848110621568
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "e1563ac8dcbaf2f766880448f222674402886f2ed9a8da5c53b67ed6432a6ca6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1568420507,
+      "level": 5,
+      "pair": [
+        -463812799778,
+        -1945904035105
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "05b75acdf3fa30a638159640f5bf05e9e57c266e05139a449d7f06dc0434fa51"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1230039232,
+      "level": 5,
+      "pair": [
+        -464076597346,
+        -1946303143117
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "168cb7c7f9ce928b70360d4a54a528cb63fe5fe7a671e74fd1b4b845bc8f7532"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1552406834,
+      "level": 5,
+      "pair": [
+        -465649728349,
+        -1947960946431
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "0f8d608efa3092e499aa2fe3be92205cbb9ed01c8bf77721c058e1c5bc0592f2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1579521372,
+      "level": 5,
+      "pair": [
+        -463727115206,
+        -1946063513457
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "341e877a95da0b6cf9461f398a2bb66e10ba5bbf0e6e9300ad9b1f87da4d9d9f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1057232270,
+      "level": 5,
+      "pair": [
+        -465145662675,
+        -1947465771867
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "49a3fcd038e69b36f8669513a42c2b751ff87639e6ab928324ea3915cd27733f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1162928538,
+      "level": 6,
+      "pair": [
+        -1572459733118,
+        88578768620
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "d5a95d4ef43abb3769f1131193fbf0515b9d5252d991c789e24e03c5c3771bc8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1235869379,
+      "level": 6,
+      "pair": [
+        -1570572112740,
+        90609518527
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "e5747f8b7db31203f5370cb341301e56109639ee5423b3dc94caaf7b25ff6c56"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1306393654,
+      "level": 6,
+      "pair": [
+        -1570415616446,
+        90533360508
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "badb5121737214319209dee19422a257e34f9b75b1e1503eab5f1a210daeec16"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1377634539,
+      "level": 6,
+      "pair": [
+        -1570486669847,
+        90751283687
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "16dcd41b56fff831847f62158bf40095a69e537a36cc0ae3ffb23db8d20a251c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 612053144,
+      "level": 6,
+      "pair": [
+        -1571110408897,
+        89985702292
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "726657e2a540b7ec83fc52691f5dac383e4141527aa961427e328cf68b83dae6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 679137953,
+      "level": 7,
+      "pair": [
+        -508866230913,
+        1451809881961
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "7a53dafabc1a78fe024899614b9ea322d55100c270a151fb77370a89051414a3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 190164965,
+      "level": 7,
+      "pair": [
+        -509358597576,
+        1451390441786
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "683322ba073ec82b575f6c68c46d0e69ed631951da0b5ae3bf7a000aba24cbaf"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 272819716,
+      "level": 7,
+      "pair": [
+        -509272549150,
+        1451399045061
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "01420b0ee71c0484ba76b504521425ca38356157fac6eda4c24126262c965718"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 765614747,
+      "level": 7,
+      "pair": [
+        -509005000853,
+        1451965891568
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "145ba62f0217c41280b3ea3dc6e17b645b6c29e817fa7a61b1349325aab0772e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 874585093,
+      "level": 7,
+      "pair": [
+        -508670783773,
+        1451975412097
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "f77224c06bd4509e1100ce2fbd816d4fd21ab3d5e61d8dbd62f356428de8314c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1116894475,
+      "level": 8,
+      "pair": [
+        -669254661231,
+        955509183359
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "276fef4a662a038dfd9636e56a9bc0ab7030a96d674b67261a1cdaaf22c3ab46"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1265705057,
+      "level": 8,
+      "pair": [
+        -669403471813,
+        955393097570
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "29fa5316e2a022b34fd663040760641de7c29afa82317e92539ad906870e2847"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 840667018,
+      "level": 8,
+      "pair": [
+        -668978433774,
+        955763538532
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "dda42173f78625c378d27650da5dc8c8042f3259a9427c4faf4695d4ae3368f9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 563251033,
+      "level": 8,
+      "pair": [
+        -668001944150,
+        956173758591
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "53ce855c2a3b47cfaa268b9ff709f8e870280bc22efc6ecf98f55275ec8b62e3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 814336576,
+      "level": 8,
+      "pair": [
+        -668753681554,
+        955783117934
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b4e53e4357f463f0d487ec6cf239931d7b4a38d388833e0abdb286bd2f80a889"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 453721613,
+      "level": 9,
+      "pair": [
+        -394482827218,
+        -1350107204388
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "ba6e6b45a976994618b2a407ba9ad91cc250e30891340c95ba803ee8294e53e3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 796705896,
+      "level": 9,
+      "pair": [
+        -394238561342,
+        -1349764220105
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "d47c352824925be3b7996d308024217615857dc5f96f38cf72f6a56e4c20d5fb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1461496469,
+      "level": 9,
+      "pair": [
+        -393550974403,
+        -1349099429532
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "b3b4a9fb50381f92d6e9bf4875aaeedd86e991f206d703980d7cf275cbd55db1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 416040353,
+      "level": 9,
+      "pair": [
+        -394541555608,
+        -1350144885648
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "43010874b32d9abf6d5d9dc6d3ab14a4504f2109d1b65a8a392b4cc92a0fd38f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 134791267,
+      "level": 9,
+      "pair": [
+        -394777059540,
+        -1350586310075
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b17a28e8b959a9cbe2d8f611c3e2d5822b7231d385a047acc7b6b97ec274d81a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 312347946,
+      "level": 10,
+      "pair": [
+        1842807653312,
+        -611791698662
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "db8dcfa0264a454482a6f5ae12099ee6df22cc91175a31e70969fb09335d6158"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 594637982,
+      "level": 10,
+      "pair": [
+        1842487488829,
+        -611990251365
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "183280fe5ac56580cb68908debb11ef7aec6566a9606d25f095fb2351dd9e068"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 606143322,
+      "level": 10,
+      "pair": [
+        1842475983489,
+        -611956843512
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "adce7fa5e2023e7bf254df2ac185ca7c575626d1863aa85079e5908371c09e3d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 547793649,
+      "level": 10,
+      "pair": [
+        1843534420155,
+        -611055960264
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "357c23ee3eaf15da6798e7890126c6d4606a34de786b9df05b8af4de38914445"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 531372823,
+      "level": 10,
+      "pair": [
+        1843499176930,
+        -611043478198
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "98861f3886940a26e45016ea47421322e6bd59968f16b4f570ecd4016f110721"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 811848501,
+      "level": 11,
+      "pair": [
+        474174096589,
+        -271271824794
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "01e697494687c39136f57456026315ddc10faebf538b20925f376d098c372d02"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 736008304,
+      "level": 11,
+      "pair": [
+        474248695967,
+        -271096502331
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "ae9e89d2319839e07b0a86a22cbc54e4e5e96c596e5800fa4971aba20df6e2c0"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 399469278,
+      "level": 11,
+      "pair": [
+        474585234993,
+        -270760892545
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "bacc4151b8ddcb386829f6b0300723950a3cd1eb99192f905721fac42fcc5eb1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 705247147,
+      "level": 11,
+      "pair": [
+        474279457124,
+        -271128771440
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "0c860aeafe98a85ca6d12d5e47896aef70a3454d2a719b8ac20ff50c6404339a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 819686479,
+      "level": 11,
+      "pair": [
+        474210560001,
+        -271279662772
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b49c74c36239cfb6474fb9184cfeb0224e87a5ee04eccd43dfa70976f8dd99bb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 474693218,
+      "level": 12,
+      "pair": [
+        -469034889388,
+        76868972573
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "2dea5f00ec25accadf7ef673cfc793fcf6508609e4ce27478c6b6efebb1f4573"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 710155574,
+      "level": 12,
+      "pair": [
+        -470091766361,
+        76013632151
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "05607dbf982da103a1c2b2eb36625650be05e3be9f5516b2814ac47483068933"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 284639820,
+      "level": 12,
+      "pair": [
+        -469579284283,
+        76319395473
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "60e2412668032232b4a0fbd917f2ec06f35640898812c9add61238c3757d6200"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 610207712,
+      "level": 12,
+      "pair": [
+        -468899374894,
+        76902069947
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "79a2c13bfa8fc6f33d8b02a88c258d41a795911f733f385dc63e3d7b9cebe867"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 801475702,
+      "level": 12,
+      "pair": [
+        -468722306469,
+        77277539177
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b646193d55f48adb4dc3b40d1386012b7b0e0749524edc4d50d273e0351a2bd5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 795503854,
+      "level": 13,
+      "pair": [
+        -802345137408,
+        704236231661
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "a4830e27f1ba861c42a3100c1ac634d0c19fe72c357ae0c4836b198ca8d4e609"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 718227023,
+      "level": 13,
+      "pair": [
+        -802363413810,
+        704118479607
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "ddd9075065bab04503ea77c3a11437bf01baee6a37d0ae34db2acfd904cb1510"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 996822105,
+      "level": 13,
+      "pair": [
+        -804031043229,
+        702549341203
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d15aa5cbb1504379efa93476ac7921eb10835c01d776886b980f1e1c25524b4f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 215268350,
+      "level": 13,
+      "pair": [
+        -803067070597,
+        703655996157
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "40679b9fad657d77dfdf19359e996e663a89ea56e0bc6a6c7a067561c61a4db1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 519233037,
+      "level": 13,
+      "pair": [
+        -802623770354,
+        703959960844
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "8873c1fee38d39bc131973ff87db55596d3d4940b645024378abec88d5c45e02"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1157982546,
+      "level": 14,
+      "pair": [
+        -1389313860414,
+        181642034206
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "14e0c7130d7ae7bf0ba4676768eab72798f1e305d6603a463df951760933f8f6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 262000376,
+      "level": 14,
+      "pair": [
+        -1390287147411,
+        180746052036
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "6719031481cf0bd3ade0ceaa7a2033a7d6840387b5cb773d8e0b590ccfc253b9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 80690632,
+      "level": 14,
+      "pair": [
+        -1390325204242,
+        180439789943
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "f24cc53ef6f9f880e21e5d18faf0b4bdde1798167714eae019cba25ea537296e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1370434338,
+      "level": 14,
+      "pair": [
+        -1389014647809,
+        181735848355
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "685f0ff5e27d44c188c5e837236318b416ffde1e16b7b52b48d8f38926e64461"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 706911865,
+      "level": 14,
+      "pair": [
+        -1391055565098,
+        179904179748
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "6c64e290a94a83e7ac9e3484c9bf29dcf7830a88566cc81f63d43891e264cbc9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 525914386,
+      "level": 15,
+      "pair": [
+        464640294133,
+        1167423332770
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "66e3891fb5a58db63355bb79ebb9151088c5fef399292700cfa7dbf225c41793"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 826946227,
+      "level": 15,
+      "pair": [
+        464354126643,
+        1167064717923
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "23b48b25bd8cc486520a84914342118cece41810a4b26ce2c29a10bdfb394685"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 121077656,
+      "level": 15,
+      "pair": [
+        465263545786,
+        1167862623534
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "c8f5773e0ae5ae57397ef7dfa0ddaf3369973893c862a91bc8852d562122875b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 135740115,
+      "level": 15,
+      "pair": [
+        465233742014,
+        1168003663876
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "3d4fd95276391799b82c861cce227a0cf845a7d545b847ee58d106710351badd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 460299704,
+      "level": 15,
+      "pair": [
+        464705908815,
+        1167496364451
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "6c307cab19d75f9cfbf3339df70f091984664a4c4723ae514884a1c724c0480b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 546745623,
+      "level": 16,
+      "pair": [
+        310477358889,
+        -686310460910
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "804889b2ada299cf7215ce528364adbd7822994710e88671ee1b6f06bf0b9e10"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 210931834,
+      "level": 16,
+      "pair": [
+        310141545100,
+        -686654975213
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "2f99b2ff191cfd8ba2daf978bc0386d6657d73fe20832a5d2b95caa0c6c7ea48"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 253437607,
+      "level": 16,
+      "pair": [
+        309731577941,
+        -686986920205
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "642940ec3da86ff57e9c31bb7cdeeec82b2818b835549e1cc41fa31c9958b203"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 56218210,
+      "level": 16,
+      "pair": [
+        309986831476,
+        -686723481542
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "3756fe4dc66e5c8c820619223474fee7b03b2ad533b278378e727db8e4763260"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 385604462,
+      "level": 16,
+      "pair": [
+        310316217728,
+        -686422116169
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "1332d8e0353f476573060ef689ecc23bf4e500015735053f3a6a7ff209dbb9a9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1301731373,
+      "level": 17,
+      "pair": [
+        907849906212,
+        -1029182293982
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "ef5db7ebafd5cac04610be64da8515384c6cbd6cdf141e923ea462b1b75e04df"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1071952656,
+      "level": 17,
+      "pair": [
+        907620127495,
+        -1029388960043
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "116aba5dcee3ebb1b2cb6f45e60fde4a50c391191ad8f169dc5ac577010b8db9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 172647133,
+      "level": 17,
+      "pair": [
+        906403626772,
+        -1030265043578
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "0963902264855474810dbb778c39ca7f9740587450a927dfd592f302d11bf8ae"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 199159158,
+      "level": 17,
+      "pair": [
+        906747333997,
+        -1030278468716
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "062db4b208005c86affe66032db311121961b34df861df6f57ade2da2c2b66fe"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 741699287,
+      "level": 17,
+      "pair": [
+        907289874126,
+        -1029588777135
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "6c37016142ff2a9108fbeadc39b7f0726788077fb5240a26cde50203b237c330"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 113941422,
+      "level": 18,
+      "pair": [
+        290297791528,
+        173303722761
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "69826b1b4a3e1e283d56c449dd6cda371acd57dafc8d705b3f412b8ff241c611"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 571093833,
+      "level": 18,
+      "pair": [
+        290855457089,
+        173973597820
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "12c94f02c74042383c65aa247cc6aeff906d0e445a262c7d10d3cb731795da3a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 281172520,
+      "level": 18,
+      "pair": [
+        290675103652,
+        173643315988
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "fec79f4a21280a03923093c17bca8c709f64bcfff08d7abce0cdeb8e9b07e4a3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 236743931,
+      "level": 18,
+      "pair": [
+        290606949788,
+        173639247918
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ab5757a2788137adcfb2f027bf518ff579def448a6b4b17fd204bbae9caf97de"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 687458318,
+      "level": 18,
+      "pair": [
+        291037749150,
+        174089962305
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "7b774f49790b9f019399556563235ea9357f803ea2adf277cecc5d3c1b9495f1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1335421181,
+      "level": 19,
+      "pair": [
+        -1209963064746,
+        -602787974839
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "f822c20739294c35cf69623246947536bd031aaa9427a1077a57cef3f4a759a8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 297668559,
+      "level": 19,
+      "pair": [
+        -1208948092461,
+        -601750222217
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "ea245fc0b507e0150587007c46fd49bb922bdc03cfd8acfb3a2d7621fe1315c5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 686363437,
+      "level": 19,
+      "pair": [
+        -1209388961917,
+        -602138917095
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d9201d9e6e2909cd61b256dfb191ddc2eb6af409b448b3722331d295100b6978"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 148395193,
+      "level": 19,
+      "pair": [
+        -1208860532976,
+        -601558473931
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "c3985e95edf8dd473634aa3281ac3d348d862101611766ea9b5380a068467a67"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 209529465,
+      "level": 19,
+      "pair": [
+        -1208515865022,
+        -601337119120
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "745a0e594e830406d0637eb352a546050d276eb661d7502c73c5c3a2297a15fc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 126989968,
+      "level": 20,
+      "pair": [
+        811859699695,
+        1239439618412
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "7fa7fe5bf6ba167753f9c463d26c8e6f1fda582643d7af695775bd9d5e6532d7"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 416258218,
+      "level": 20,
+      "pair": [
+        811451967753,
+        1239309786140
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "b51b3fcd60e78695d32c9926f3d24e71b54b973bf3b919ebf5124b6b0c81cdfe"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 355186621,
+      "level": 20,
+      "pair": [
+        811547077440,
+        1239211421759
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "5ede8094c28231d798bb0f65df580dda2c3af579f53de77d386b8fefa74380e4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 758897782,
+      "level": 20,
+      "pair": [
+        812584440893,
+        1240319508887
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "1923e9fc4fd26193f91be3c436b060e0c13912552df18c866db35014c5d9464a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 18973600,
+      "level": 20,
+      "pair": [
+        811849252371,
+        1239556809227
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "a5f9bf1d16e0dee958ba6a772e6edc47c8e96227044f237e00fd23e1902ed49d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 186590870,
+      "level": 21,
+      "pair": [
+        -1684457078649,
+        1214983843232
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "cf24b671cc2a4be4a7ab23d31854e93f71766bff9175f5ca618a2b287e1d2413"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 38561595,
+      "level": 21,
+      "pair": [
+        -1684460821388,
+        1215166175449
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "35a6bb113e595c960a4b711d8ddee6584c09772068ad9f4e67f9026891c4e551"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 494194546,
+      "level": 21,
+      "pair": [
+        -1684005529915,
+        1215653225301
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "72dbbfdf3e72950470e7c00b6bc93846cc292d6d8b7395557167c610accdb1a3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 835852968,
+      "level": 21,
+      "pair": [
+        -1683597810172,
+        1215758181118
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "c46bcfe74271cbd00239e530ecf2df8b905ec26b2ebbd669286d744bfc8b9ca2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 146928615,
+      "level": 21,
+      "pair": [
+        -1684291229654,
+        1215023505487
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "5f0b188aadfaa19d2314b6604578cd247df5ffa7f65f849d43794e2d24fdb35d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 671623298,
+      "level": 22,
+      "pair": [
+        -958181832183,
+        -333487326502
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "8796c747ba822443018c05afc936cc43c30e6bb4ad5613ea47094cb49576c59e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 339477548,
+      "level": 22,
+      "pair": [
+        -959181202118,
+        -334426514780
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "026d9399349c21126862f7f37266251de36a6ec793637dc6764264c57ec4e21a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 509989238,
+      "level": 22,
+      "pair": [
+        -958374585224,
+        -333648960562
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "3b8c35ec0e32672cfac4bbad5dc4a95e2f01ee20f7263432aacb7bd66a5509b3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 158155109,
+      "level": 22,
+      "pair": [
+        -958975387991,
+        -334309954217
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "f0ec6da454d684116d50580eaa8f5f4235b2c08b559f0be5cb23856afa259ec9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 354816465,
+      "level": 22,
+      "pair": [
+        -959196541035,
+        -334434289232
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "f6777515a11e9e31df0e4a1c743a82393aa9902b433ece251e03b633787e68d9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 199877099,
+      "level": 23,
+      "pair": [
+        1497935127535,
+        -1414261333124
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "ed301a7f971dca6ad82857ae39033e2946299bd7f9f26c7c24d55f10da0a992a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1164198192,
+      "level": 23,
+      "pair": [
+        1497005494242,
+        -1415225654217
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "c0dccd8c1ca582af2ad6eec963d0593ed4560f922eb1f3ef3138de73b356bd77"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 268438325,
+      "level": 23,
+      "pair": [
+        1497505813374,
+        -1413908273945
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "221a58cbce30497177b85564dfd9ecf19a10431ae240b06a0f0b6a4bf2e2db12"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 604558608,
+      "level": 23,
+      "pair": [
+        1497351981527,
+        -1414666014633
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "fefc9ebd2859c77e5870936b82294c2829509b84bddb8b311a16013ef3b86007"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 367134364,
+      "level": 23,
+      "pair": [
+        1497407117335,
+        -1413923242925
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "f209f9575f2d3a3b3dee9707bb5d947f49cb61b4525e538198678dff4781361e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 805493309,
+      "level": 24,
+      "pair": [
+        -515307487742,
+        -1140769110091
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "92e077598b257498ba5217a126a2623006a3c205ff0e132ea7c3bc09e6ff76fd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 758495843,
+      "level": 24,
+      "pair": [
+        -515260490276,
+        -1140624309581
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "892710c447aa55535d7e4d2f1a966ce853ed63bf8fce848cc4de9c73006b8d70"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1689747445,
+      "level": 24,
+      "pair": [
+        -512926649275,
+        -1138317420290
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "025e0e9622969f21f7ed4703659717d739dde65b56aec467a5ebd633c06d96f3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 920197796,
+      "level": 24,
+      "pair": [
+        -513625114759,
+        -1139086969939
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ac525c028a0ad7257d8bc7e023eb297fb5743222b204be1db982035b5834f7a5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 272669566,
+      "level": 24,
+      "pair": [
+        -514774663999,
+        -1140194747063
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "fe6bae1ef68f66a4a6ca0b198768aab41ad60d314141fb6ed5fbc0fa496931b9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 601437139,
+      "level": 25,
+      "pair": [
+        1829241951554,
+        1258684420659
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "1f27ee081d9b4fe4cb83bf179a11960f11fc1a5ca01c47999c51a57525c91e29"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 696910813,
+      "level": 25,
+      "pair": [
+        1827952540365,
+        1257496126225
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "eeb589543b917597f9d51b6e6bc17c0a9e4b32ad6c87d524b7256fa3eb2731ca"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 232942615,
+      "level": 25,
+      "pair": [
+        1828416508563,
+        1257883020442
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d38fe950abfe620ba40af7e7caf3ee67b5d90efb047521348e9ec31aadb91d58"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 152268290,
+      "level": 25,
+      "pair": [
+        1828765862541,
+        1258244287893
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "c171ea711ffd7734166bdd22c2a09599260ce087f536e041c2732c76fa583ba1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 70520349,
+      "level": 25,
+      "pair": [
+        1828596681646,
+        1258030436017
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "71448ce25c600866007e32dc17b71989d729f9f38389f1275290ad2a9c1a4ef3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 658289216,
+      "level": 26,
+      "pair": [
+        -570865971356,
+        -53380351812
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "3b39162335f7d2796ef71a51e5a7611b29333251a109eea3d424524e63cdec6c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 715957452,
+      "level": 26,
+      "pair": [
+        -572219059848,
+        -54442893094
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "a9a198e9c2789c7a5839645c581d4b7c8a43f3aafed4c5afc2f98f64f4c45ee7"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 243141400,
+      "level": 26,
+      "pair": [
+        -571746243796,
+        -54015993941
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "ff2086a08a4aa189095c4b6468717502244dc5cad1dc134a3e5c5dc24d8b17a5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 527413499,
+      "level": 26,
+      "pair": [
+        -572030515895,
+        -54429642905
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "42b952efa1208198870e4f55bf2f53901c356d640271a5848abe3134d6fc7cb7"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 241278520,
+      "level": 26,
+      "pair": [
+        -571282982052,
+        -53843965079
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "935791bd059e89d65caf10b9f57273053cbe2dc642dbfed1b5dda236eafc6679"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 523739672,
+      "level": 27,
+      "pair": [
+        -220077296492,
+        1735207312687
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "bc9a16fb89894a5ee78fa0db0dfccdb5ae47cc2b08bb504708412ae74b7988ea"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 216242975,
+      "level": 27,
+      "pair": [
+        -219672425585,
+        1735412219826
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "bf84dc09eaca405c05e7d6fcaf48b6b80b1e929239fd833fe9133ff93c796c41"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 589962344,
+      "level": 27,
+      "pair": [
+        -219025740463,
+        1736197450225
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "e1f48d9db1661633974c5bb3946ce533465aec9b88abd5453fe5f27c9214730f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 118389977,
+      "level": 27,
+      "pair": [
+        -219456141764,
+        1735619443226
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d2b6c193355cafbc3ba0c93838a73c83629d679b0d5e449de1778f11446d1045"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 105312822,
+      "level": 27,
+      "pair": [
+        -219658869642,
+        1735525561475
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b7b8146bf4d88279e5ff158affa0aa771a77eff84851605407313a237a1e81ce"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 343212398,
+      "level": 28,
+      "pair": [
+        -1104669463751,
+        -1642496144220
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "ade141f3de19cc598e4feb8fa55f74ca69a0283dadc9bf335869a6fc22824e9f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 390460364,
+      "level": 28,
+      "pair": [
+        -1104685408622,
+        -1642545355057
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1254945b732d2e9d2bd7fc37c2e3eb7dedac55dece6bd6af3fba45be698e6031"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 113352140,
+      "level": 28,
+      "pair": [
+        -1104439603493,
+        -1642140075828
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "497df61385ec1b011a6823a5d4644fef4538fe0deaa312addf331088037a30d9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1440451097,
+      "level": 28,
+      "pair": [
+        -1105766702450,
+        -1643549067957
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "714eeb81aee558756254c616326ea5138b1c182c12c0f9d7c3945f002aac0886"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 834349272,
+      "level": 28,
+      "pair": [
+        -1105160600625,
+        -1642887593028
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "1a48404a866ad2d7891124cbd3e6fc06d25d70e9c3014ade2996c401cb9278d5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 129042010,
+      "level": 29,
+      "pair": [
+        -873391410618,
+        1616966301924
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "a97915728c6dde02aee384dbf388fe1b4563da8cf504545b84fbb8729815fc8b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 693911316,
+      "level": 29,
+      "pair": [
+        -873006002696,
+        1617779652464
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "5b04b99c2568bda956de22eaed7481ddf0095e2d81e07574394db6e0b8044987"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 700139742,
+      "level": 29,
+      "pair": [
+        -872742989484,
+        1617724507180
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "97dffc4d5ddc1af74623fa0dd25e058d8b1c7e36a61fa09dad3a0f74b5f7a405"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 413869056,
+      "level": 29,
+      "pair": [
+        -873847395496,
+        1616746478155
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d33732e72327c1295d3864761c336c7482aa0ca8d626ac5e64804847a3ae00c6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 681436642,
+      "level": 29,
+      "pair": [
+        -872962348492,
+        1617767177790
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "dfb2ea2a9fccda76aa8624d4a470a6fa04d45e23fcd4f3dac0fa0cbef6930094"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 82956170,
+      "level": 30,
+      "pair": [
+        -21381996312,
+        210155157593
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "7ff500d5425140e343b2e24b103070305ea280d1374931b8b34820670fab9fbd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 330655928,
+      "level": 30,
+      "pair": [
+        -21596211963,
+        209886358994
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "7a7a218609bc05972431971757b1146ff29e5d0be36e7f50766f0cc170b6824d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 126765324,
+      "level": 30,
+      "pair": [
+        -21425805466,
+        210134205033
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "118dbb02a2d37d8d2d6250c52f3d7b578d20b1c320d6fdcd9df6a14becfa8a25"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 547605650,
+      "level": 30,
+      "pair": [
+        -21846645792,
+        209745042539
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "b4de5ae0daac397f60955479c29045c3e4b4121316952d977d0345da4aa50f09"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1201691421,
+      "level": 30,
+      "pair": [
+        -22500731563,
+        209101154696
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "ba295c68fc1f7f4f391aa3cc235bcd5eb129e5b4ad74b746e0a75ce3e9951846"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 405505078,
+      "level": 31,
+      "pair": [
+        34288604341,
+        47387784876
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "af210850e5cf087ed10507668f31bf809ccc3fe36c542e4f6ad7783baf125619"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 125968834,
+      "level": 31,
+      "pair": [
+        34503401829,
+        47738345121
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "95bb02ab0a5aa3cc025d26890af1eb17083278d4827f5363d0513035f5b5674d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 610062572,
+      "level": 31,
+      "pair": [
+        35153205107,
+        48376368896
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "aa5024f9b1d3a1a5db60137ae665f985d4d750875a62a65bb24cc765c615c5c8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 341599570,
+      "level": 31,
+      "pair": [
+        34391234639,
+        47451690384
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "675fa942fd5818141f766d233c1d8c4f9680dabda7e968ae8f93f726f2fa60e9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 100766625,
+      "level": 31,
+      "pair": [
+        34605706272,
+        47692523329
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "4957c33a2d970d1389c26a83cf570ce6a435a7c6e439daf62914733ecb827ad4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 26053482,
+      "level": 32,
+      "pair": [
+        -500340574902,
+        835969963443
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "520496f0b45af2daf1e9c715f63a729511689dc388893321862a47c45b0d65f9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 725259352,
+      "level": 32,
+      "pair": [
+        -501053718212,
+        835496570589
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1611521118604285dea778de955a54d7c805d17a160932978fd105ffd0b366ef"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1319726831,
+      "level": 32,
+      "pair": [
+        -499479887420,
+        837263636792
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "f41f7f615a2801be2ecaa996f3c992f0a6ac83ce41785473133b1cd4c6a4deea"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 124351678,
+      "level": 32,
+      "pair": [
+        -500332181818,
+        836068261639
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "f8b983d06140e5f1eee5863d8d50ec41cce062256438b2c59f16b690f366a81a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 130682573,
+      "level": 32,
+      "pair": [
+        -500215793040,
+        835889889970
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "f763030706ac053d7da8df294ad23636aee36e5f346f129667bda80c7e438578"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1112401309,
+      "level": 33,
+      "pair": [
+        1160861075574,
+        -577013341435
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "eda139ad8eec96078ece642d66e2dbee93d5cc32765fc396a4f9e20167352c44"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 25102262,
+      "level": 33,
+      "pair": [
+        1161952969545,
+        -575962641482
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "19310ccfc55ccc40853071fad876ba9ee710f7a6575208e5a37667514f7b90ab"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 416489241,
+      "level": 33,
+      "pair": [
+        1161561755096,
+        -576396780469
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "3f6dee70c0adae43e28ce935d5efe1b029f773f10ccb8d14ff3e9e030191ed7e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 513415742,
+      "level": 33,
+      "pair": [
+        1161460061141,
+        -576436475775
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "be6a2d31815c279f168a797e0ac2e06d4d4efb595ec55605675e55133525f1a1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1045078687,
+      "level": 33,
+      "pair": [
+        1161020872511,
+        -577025369915
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b6ca24274f8d4b85654f719a0fbd7a9a4ce2d22b2578aace90f052e33e589a98"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 27143110,
+      "level": 34,
+      "pair": [
+        51317803369,
+        -578377413404
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "6a222d3e0415410eebba1139c5db1aa4ca584b94104e0ade422d2b460a17b258"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 102314587,
+      "level": 34,
+      "pair": [
+        51418959843,
+        -578360654975
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "7e1482819b5ccb249921af92208612bc0508b92166c9ad6c1019b75a5e190165"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 756046666,
+      "level": 34,
+      "pair": [
+        51921241682,
+        -577617771267
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "f912a4911b2b878e7a20f30850f697b829d79bd0d5086441d3ee5848b5b8fd14"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 597002798,
+      "level": 34,
+      "pair": [
+        50743190097,
+        -578927758979
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d428b9f501f029b41e4b28c950c3fd36c80902cb67e6f3bb4e35910126a33ca2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 123311422,
+      "level": 34,
+      "pair": [
+        51439956678,
+        -578355485473
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "f2e454fd1de3dfe3224aa847d860eb73090efad18bf14d1e8e8ba2df5f68167b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 991577919,
+      "level": 35,
+      "pair": [
+        -599657279692,
+        1691540008838
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "f602714240cae5e48725403e691b1869533c16190cf34634448b7ba90599577d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1066883045,
+      "level": 35,
+      "pair": [
+        -599812480407,
+        1692042720497
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "257d1b0bb9de2b103c60a33cd31f0242f6ecbf45cfffea9a0615be5c354ecf8c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 250923672,
+      "level": 35,
+      "pair": [
+        -600656102609,
+        1691226761124
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "ed0610291bf7ee5129438b848ccbcd68f1a1f55a75eb1b3d241d28db330f1543"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 879907447,
+      "level": 35,
+      "pair": [
+        -601390228126,
+        1690117132598
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "62b090410be419801f0eebffdb8e086bfa176486bdb201787fae809a03bf8f37"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 473168676,
+      "level": 35,
+      "pair": [
+        -600273528499,
+        1691449006128
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "450f122d63424c3267e8995171994b3570aac3689e5771bb87c482a3bf42ba80"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 91940181,
+      "level": 36,
+      "pair": [
+        1347702586452,
+        -527954264962
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "2775e4af0abf36aaae8c83f7b42c32593ba7c4309ff62baeea04fe5d94798d7d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 221481948,
+      "level": 36,
+      "pair": [
+        1347509426193,
+        -527967511503
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "16f6a2600019aaadb8c6cdfa67594429b4c9c77fe0692b59b4ef329e4749605c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 663238939,
+      "level": 36,
+      "pair": [
+        1348386702765,
+        -527277440838
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d5b36a086aa005f274fefa5eead4b5dfd843e618c8e3b6f6f687864df9b4fc03"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 54580419,
+      "level": 36,
+      "pair": [
+        1347778044245,
+        -527818138189
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "38a3c8b751b5a246b542587d0b2e93fe15f6f27b89eeee6f42a07a3e5ad06bf9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 336559958,
+      "level": 36,
+      "pair": [
+        1348060023784,
+        -527624867457
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "e3c6f6340cf5fe66b1a46a45f2476900500f5f8c8c401d86c40a5caf05bcbf68"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 97904841,
+      "level": 37,
+      "pair": [
+        -1330950117815,
+        307615950379
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "d41bcd1c403b3de3550462380e2bca3223919f5a7dfaf05786a9b10913dd9adb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 165935696,
+      "level": 37,
+      "pair": [
+        -1331067856289,
+        307428597841
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "ab4cc04ab51d39b5a4017ba370e48a5e3fb268a3694d9d494f786f5d6818b72c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1143004528,
+      "level": 37,
+      "pair": [
+        -1329941972694,
+        308726476588
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "ad17c350ec4e9c6ee39efbb21cbcac11ee3bebfbf334d65b58586aa6611c2e7f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 162808418,
+      "level": 37,
+      "pair": [
+        -1330926357631,
+        307746280478
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "6cf4d2ee78880a4316475b8c1bdf718f2df89129f957114497bd38c4407d0ee3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 217657003,
+      "level": 37,
+      "pair": [
+        -1331254618182,
+        307511051518
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "54e5d876cd8c73f6dab79fac9f499fda93e6f30b649a089a723e1d6ef96b690e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 257584783,
+      "level": 38,
+      "pair": [
+        -1927451101344,
+        -827936512907
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "9e2400a69fe327edb004306211414498703b2da71a8cd3a711df4d925cc86fc6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 306909563,
+      "level": 38,
+      "pair": [
+        -1926969854074,
+        -827416109347
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "8d267de4d2c2c5da9a406d5d494e35e5fbda143c830bf5e6828de49017f1036f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 66175913,
+      "level": 38,
+      "pair": [
+        -1927230699504,
+        -827631914704
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "fa725679ef8649a34663e64f8fa7496f0dbd290ad53685badec9969711842c9a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 677951302,
+      "level": 38,
+      "pair": [
+        -1926598812335,
+        -827104663485
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "5e4ce10905928d88c2c3a780e4ccfbe01737815cec3c49400e18133dc3b4e689"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 894628805,
+      "level": 38,
+      "pair": [
+        -1928152229949,
+        -828483477990
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "16d721d252fd3c610baa5aa8a9a1d8a236418d717931c9c71494a4783580b0d3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 724250205,
+      "level": 39,
+      "pair": [
+        1305790739000,
+        1738120930485
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "d4f81dc74b6ea1ecf20f7a0022eacd5198f9190a403a4d73c0412cea01e60f97"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 118011584,
+      "level": 39,
+      "pair": [
+        1306599427824,
+        1738937029039
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "d47e4ae03de67545f7bc9da543a4c394869e2729d8a5b675808a90c9a5a6d693"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 437619263,
+      "level": 39,
+      "pair": [
+        1306904105750,
+        1739256636718
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "de35610df74e5f219a0a15711dd20f9b691a908f5fec8a3cfdc02129694c1ea8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 109042916,
+      "level": 39,
+      "pair": [
+        1306568359646,
+        1738928060371
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "13459fc6701df2be28ce4902b6496ef2b32f1d2290bfbbf8d85b7460abd61886"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 407935017,
+      "level": 39,
+      "pair": [
+        1306894947586,
+        1739194199506
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "9a199806d446bfab37a325ea9108131a53bbda1895741193b62455f7eee43e09"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 403530832,
+      "level": 40,
+      "pair": [
+        804260470740,
+        -298040394575
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "e3282878101a2b73c18c562ea5cac08f161b0f29961268a335ab390f7bfe68d0"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 402462340,
+      "level": 40,
+      "pair": [
+        804261539232,
+        -298253210821
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "3dbde2ff591732bfca078e33974604cce7974fc268b7dbdd9324fc9631fed7ae"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 157359999,
+      "level": 40,
+      "pair": [
+        804794052023,
+        -297747427984
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "1cfeab1193fd632e75fd887f3377189e1356217780fc702681f9450ac770fc04"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 532399698,
+      "level": 40,
+      "pair": [
+        804303986446,
+        -298404382605
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "16e6ebe13cb975e555b6262fa156456d6f5f090020e3f7187d0e8db6cabc9f6f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 857733516,
+      "level": 40,
+      "pair": [
+        805453789346,
+        -297041558939
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "03a13bda8e493a54a2d07679160daff60abc32694b6869a0d8a72e0594a989dc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1796473421,
+      "level": 41,
+      "pair": [
+        782803561482,
+        -266617497081
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "20929ce9492381e97471aa8336833a6715a44d36f56edd3139e0b6035f06ece8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 288428198,
+      "level": 41,
+      "pair": [
+        784230921978,
+        -265062293354
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "8d72646c95cc2e42f6abd1a4a4673ec6d4f82968d383da966026a2a8ca05e06f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 596750313,
+      "level": 41,
+      "pair": [
+        785092383904,
+        -264373463078
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "4905643344f9c35223a609fc434eb409807296af3ce3b17f4f757558fd2b0b93"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 937310259,
+      "level": 41,
+      "pair": [
+        783599499471,
+        -265758333919
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "e841aa6f68674b975fc8c5826e2e4c7c7b5eb6be0548b84f219fdd2caba9f94a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 179741783,
+      "level": 41,
+      "pair": [
+        784463955763,
+        -265000765443
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "564e8acb3e30c7351f5bb29aa8a606a94a8b23ccbf00da22b52076b781426d6a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 377304079,
+      "level": 42,
+      "pair": [
+        669691930672,
+        862956183794
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "61ac5cc51fea433763a94d4f868797cecb8e401a9f9b1d9066d13f5d94e29567"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 819156413,
+      "level": 42,
+      "pair": [
+        669250078338,
+        862419684585
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "04a79e0df1e2d9969b87d71e3be4db846179d64643c95436eddda77ec0fbc1a2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1229552411,
+      "level": 42,
+      "pair": [
+        668845560830,
+        861986413578
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "08fd677ca4bfc8806a5cb51812a96b30f3cf384abf5fd971a601b2292ea15f70"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 282482402,
+      "level": 42,
+      "pair": [
+        669786752349,
+        862971594633
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "7e7965db3e60660266e47bbd8dbec1e55bf53a2939d7c0b75036a4359a7820c6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 260360153,
+      "level": 42,
+      "pair": [
+        669852640627,
+        862955605836
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "33109adb9a006622710ee09c318b6ef300285db772dc48659748a5db579d3ca4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 367902645,
+      "level": 43,
+      "pair": [
+        -639430690751,
+        -705999935539
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "48a9eed13190c87a19cd1b9da99fb11a1fac7fbb9e591a24da1117067f9c663d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 77946062,
+      "level": 43,
+      "pair": [
+        -639141097773,
+        -705640109779
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "982035ca31b0b45ded340319d6996f68f34334958cf07f51d51cf0785b2fbfbb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 506656294,
+      "level": 43,
+      "pair": [
+        -638669979251,
+        -705246988795
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "e2793bd91b6f24ab8eefa4d87edff87f13122d8b10e37e10223f8d7590ba5732"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 92836993,
+      "level": 43,
+      "pair": [
+        -639089998714,
+        -705625218848
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d8a29f4f212f49f018a2be05604270519de58fc128e69017fbc8b4a11b56ef50"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 226164004,
+      "level": 43,
+      "pair": [
+        -639276728719,
+        -705858196898
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "9bcdb345c102fa581a3dd7b8b45cc8abf68080f6fa60d8eeb86d92f584fe99fe"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 44440567,
+      "level": 44,
+      "pair": [
+        -271139600821,
+        1339759825965
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "8030fdc7531e0a14aaead607ed107525e842db08ec4a4aa073bfefdc7d672869"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 123195344,
+      "level": 44,
+      "pair": [
+        -271175453697,
+        1339623619469
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "89e3437e7cb7bfdf55f47bafaa6c8a29cb6d325c27050eb9ae38670660a169ba"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 343883876,
+      "level": 44,
+      "pair": [
+        -270848813547,
+        1340072435570
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "b69d6dc90fcffef85988149ab8c76d1857b9fd48844b4465596c16c9b28a4e48"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 398312924,
+      "level": 44,
+      "pair": [
+        -270841844736,
+        1340126864618
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "c0e4dbdae845049757b3e986bef6cc2ee820b468a78c088a54a0999dcaab1790"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 233412639,
+      "level": 44,
+      "pair": [
+        -271054899855,
+        1339961964333
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "067b35f6e662e2bba7efc963be9f697fd6b3d5d6aa33eb927e6f146b96e6f546"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 433680700,
+      "level": 45,
+      "pair": [
+        -453690545803,
+        -327377327877
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "94b64c575f3c7c8ecbd94399b2039754cf5711a594cfe7e1e4b9f16f040f19ef"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 188873153,
+      "level": 45,
+      "pair": [
+        -453234612835,
+        -326785825631
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "68c675ce55df5a0257bfda86fa57b8e6396fd0e0fccd8c71aa2e6c6977e11728"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 521890206,
+      "level": 45,
+      "pair": [
+        -453788418818,
+        -327376082916
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "267786117732c799438bb8648a39210259786ef486a590a92fe84ce726d2d10f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 888357283,
+      "level": 45,
+      "pair": [
+        -454108328114,
+        -327832004460
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "4198b19ddfb497400029711a50726750e30229e39948d8cfdbfabf64fd57d77a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 559125447,
+      "level": 45,
+      "pair": [
+        -452738454772,
+        -326461487335
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "37b066abd3976457eca7e0218bef00875459fb4feec329096e834db06bfa71bc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 48971374,
+      "level": 46,
+      "pair": [
+        671692300501,
+        355233013860
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "db5c6fb64c60c097221355c6c1a3d882e5bc4ccaf42495fca0d02f93d4cb8a8d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 129026546,
+      "level": 46,
+      "pair": [
+        671807041054,
+        355326995738
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "d8e82418d99d3ccf722fb00d132c057aa5907fb4195a9a02a990416693ee8bf8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 417038021,
+      "level": 46,
+      "pair": [
+        672138927492,
+        355603867513
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "092f5195f75fa3043333b3ec731b840f5415c7052d655414d5074c850da72052"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 491590342,
+      "level": 46,
+      "pair": [
+        671249681533,
+        354797442539
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "af51a25ca4f3297f643d207bafc7730b21b6d973ed05d7306e8348a5d9efc089"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 834116771,
+      "level": 46,
+      "pair": [
+        672556006242,
+        355847363427
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "2fe1012eb1e2d16017570b9aaf1833a33ffa5e06a57b63332c75a7af305a22c5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 762550750,
+      "level": 47,
+      "pair": [
+        -1443393926637,
+        -263850798043
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "8046c5d1918ab6ceb240891f9004f05a2aa8596a45ba5dbd43052ed184913aa1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 331470821,
+      "level": 47,
+      "pair": [
+        -1443880240108,
+        -264237581834
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "138f9600a7b8e801c1cc3977e260bb7c2cf120b8b68ae09f5017d7631cfb061c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 131100992,
+      "level": 47,
+      "pair": [
+        -1444083159755,
+        -264437951663
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "6e86d081b4a94f8072f3e3184473862d806a899e63020c691a3922dfa2e6a1c5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 611514574,
+      "level": 47,
+      "pair": [
+        -1444715073340,
+        -265090699393
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d2b41f499266c38e55c9fb71fa8f861bb083de9afeb0b611be34eb10606c6bb6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 789378467,
+      "level": 47,
+      "pair": [
+        -1443367098920,
+        -263810508553
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "4a53eaa444b562d024e0fbf049cbca53e94bc2596497d0efe2802035183d2f90"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 2236683695,
+      "level": 48,
+      "pair": [
+        -1240350849578,
+        1423266440503
+      ],
+      "pattern": "random",
+      "quote": 3,
+      "restored": "67c37ab79bf1b210f5c955e5d24cfe463afb94cab2d97dd060929fdae2635e84"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 1472545932,
+      "level": 48,
+      "pair": [
+        -1243414370595,
+        1426195957494
+      ],
+      "pattern": "plusQ",
+      "quote": 3,
+      "restored": "edce5ba1cb4f21deae6c6722cac3c47ee795d3a42cb916251ea95d391f5dc0c2"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 3242160169,
+      "level": 48,
+      "pair": [
+        -1239484917130,
+        1422151447190
+      ],
+      "pattern": "minusQ",
+      "quote": 4,
+      "restored": "de84967532e2134b8190078efd6127a196e959b40fdb7d85668160914208b493"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 2312271486,
+      "level": 48,
+      "pair": [
+        -1240275261787,
+        1423964236903
+      ],
+      "pattern": "plusG",
+      "quote": 3,
+      "restored": "73f419a6573f0f54acab8d4c571300992cfbc2a771fd160dbeb7c71a08b22734"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 821976009,
+      "level": 48,
+      "pair": [
+        -1242340750282,
+        1424571631350
+      ],
+      "pattern": "minusG",
+      "quote": 3,
+      "restored": "ada3408f4db8898852da4e4f5a6d6fe01c897417aa47757c747db8eda63dac21"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 409866226,
+      "level": 49,
+      "pair": [
+        630097708710,
+        -872007011343
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "fb19d60e494bb5d490aabc65e7296995dafddbe7182ac2ad83f2e4e780e07405"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1156129316,
+      "level": 49,
+      "pair": [
+        629021084859,
+        -873073296158
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "4aaaf216133afa4fbf36a7de7645e02ca3de3d02f3665a1a072c1c809201a594"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 466011011,
+      "level": 49,
+      "pair": [
+        630286056645,
+        -871957293562
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "04a0cc51e57b31dce011344a1cbf600dd106efa96b71fb9e849f5efce9af0b7e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1985840544,
+      "level": 49,
+      "pair": [
+        628191373631,
+        -873982168764
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "8d2d35e00784c12e8988fdd553ac172f48d1a4839795648097404d17c7d68102"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1553556145,
+      "level": 49,
+      "pair": [
+        628623658030,
+        -873600295741
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "78f139df19a23d09d37b8654c02c59654acaafa444c3da0298b863ade9c26bb4"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 454074377,
+      "level": 50,
+      "pair": [
+        -778330072425,
+        -844830852687
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "517d8be2dc3855fb46fdce20f5be740aa93d7853952b3507313f119bf7701357"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 713066347,
+      "level": 50,
+      "pair": [
+        -778615954503,
+        -845023298400
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1da217e40399d7012e5805945376f4318542a7d20bfd95e24d798f02fcf0edea"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 351812987,
+      "level": 50,
+      "pair": [
+        -778198546456,
+        -844728591297
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "e2a894c237b4514cc3300059ee2574a07bf3cd370c09f6bdec55455508ad5c4b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 773613899,
+      "level": 50,
+      "pair": [
+        -777204025861,
+        -843634020830
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "462fbde24e7b3c9123fa8f78f9378eb7bd38074b6d224b64678fdf71b5d096af"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 206280232,
+      "level": 50,
+      "pair": [
+        -778073569219,
+        -844583058542
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "3c77be161883da3d1a100d6f301aff013fdbe90711eed691a146e94b5f4082d3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 101209752,
+      "level": 51,
+      "pair": [
+        442147282530,
+        -1769745928206
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "7f5fb8b9ee65d096c25e7e3e722e36d63e04266cb10a390e623ab47e45346b67"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 410971108,
+      "level": 51,
+      "pair": [
+        441815942176,
+        -1770184464810
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1537ade262bfbc9027d55cc8c84cd9c7bf1bdf17695942e77d19d7490e24df36"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 571942472,
+      "level": 51,
+      "pair": [
+        442761298680,
+        -1769275567896
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "10af2e863828903f90c8e40fdcb21a95873a717ae019602d3bfdb681c3b5e5b2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1089174265,
+      "level": 51,
+      "pair": [
+        441205503679,
+        -1770898755146
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "b08efbb92e805df38b2450f492ffbe02e18f9dbeb8c1c5171b04becbc8750e39"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 313951596,
+      "level": 51,
+      "pair": [
+        442417763233,
+        -1769533186362
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "bee34f305ad120f377a47c3d687cf28fe7e46a901d894623786534a58d7a245a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 954394270,
+      "level": 52,
+      "pair": [
+        -611009258726,
+        -627233383541
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "c2b41d22ebc25639ab242dd518352a25e5900a3a57eac703512dd4d4d0ba7986"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 767996284,
+      "level": 52,
+      "pair": [
+        -612539899729,
+        -628859633798
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1cf5eb61756b953b73bd65730af065651e4a9459e33eff79d441c6c4290f78bf"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1375365872,
+      "level": 52,
+      "pair": [
+        -613171105495,
+        -629446558304
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "59f13df8721f4c76ee02a2c08a0bdec361b1f6ed140fd2e0a38148a4941060a3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 224817204,
+      "level": 52,
+      "pair": [
+        -611667062716,
+        -628017027150
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "cd4e6c029e158e8afa73a3283481ff80e38e3f9cb912184fbad445305a4eea76"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 684808976,
+      "level": 52,
+      "pair": [
+        -612480548599,
+        -628765784277
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "25ace4f10eb4627e378ea1d00ec16881bd823fa5aad60f6099b71b7a0a5484ae"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 94154550,
+      "level": 53,
+      "pair": [
+        794694609812,
+        1706645809509
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "b1ced4441d2f186cdf0ffd7d513eb49f3d518b937d64d2071c750c3c4d3806eb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 848826435,
+      "level": 53,
+      "pair": [
+        794049445200,
+        1705762603736
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "6fd9fdd0be66222a620f54b166677295ba03b014695c6bfc10c137f02f715145"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 518381038,
+      "level": 53,
+      "pair": [
+        794263854147,
+        1706202505691
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "894b2a493e4b9ec61516e3516164b36a9dd2ea67819f4a16ea65708824dbfdb1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1618397774,
+      "level": 53,
+      "pair": [
+        796241581312,
+        1708170052733
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "4e00c778d6eec77550ca85114d1804f4533cf0fa065efe079b2fff88cc759310"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 601988936,
+      "level": 53,
+      "pair": [
+        795324448910,
+        1707093361704
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "03799d0337c7dbf94436c1788b7689db73eb30e737f987f2dbbd0909b9a3d06c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 139491428,
+      "level": 54,
+      "pair": [
+        -452891725854,
+        1437928067029
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "d853c654a96d3c04f999083a7cabc621ac11f1182ffb4cea6c2d360986ff04ef"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 439442262,
+      "level": 54,
+      "pair": [
+        -453391511542,
+        1437769102624
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "204f13a60a108f39f379194179c73b8c9945a9f23f8cf27eefb4bdcd46dccf98"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 423972658,
+      "level": 54,
+      "pair": [
+        -452626584686,
+        1438402499633
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "6303ed383aa1c85348cc1c2a8002c872deaf7e5078fec4895485143a04c7bfca"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 933614978,
+      "level": 54,
+      "pair": [
+        -452159331387,
+        1438912141953
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "c868255651940094ffb1567e76af9c76e48d64b308fad93424bf3a6fdc19b1f1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 432658604,
+      "level": 54,
+      "pair": [
+        -452612546865,
+        1438411185579
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "8b2e17ab6e01f9cc8c10a9f30887fdf048f0d255cac93d2d77d8205121f1e81d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1287419574,
+      "level": 55,
+      "pair": [
+        -410203098546,
+        839621683583
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "0d71bd1a322c6101fac29ad104719f5bec0e84491d62d96b8417a3e0fa8d79fb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 865851480,
+      "level": 55,
+      "pair": [
+        -411663224230,
+        837625007224
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "427f9290682696793e9a9ff0487e92558b3aeeeab2690865fad687f3b6b9cb74"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 929493035,
+      "level": 55,
+      "pair": [
+        -411996466587,
+        837929961217
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "5bd3ce99fbdeee7b2043e1f678883c263ce7c3427bb2d4d5e67b909174b791bb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 867067258,
+      "level": 55,
+      "pair": [
+        -411934040810,
+        838001186493
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "737806a1277af0f83807f0ea36b9c383c530975319263c70f055aa8774e8d1dd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 235303971,
+      "level": 55,
+      "pair": [
+        -411302277523,
+        838414997736
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "4fbb561a233e3719a97c34ad8bfc85701e1a5cbdc5bad55f186a7e3c69596e4f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 415074268,
+      "level": 56,
+      "pair": [
+        1151668146796,
+        -1225371449881
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "471418556efb3553a8923c2355f8ac0ebe81c7dec03ca48e05baf26bd1f050fd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 645134283,
+      "level": 56,
+      "pair": [
+        1151562014780,
+        -1225759730187
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "fa83c03b337a538c6bda3d0aeac5f0dbff172469924989a436b66a0f2efeb68f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1297949237,
+      "level": 56,
+      "pair": [
+        1153333481638,
+        -1223872211543
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "071cdd3b93563f18e8c10d4762a28c5e4c3cb67ab7f04dbc114b7a05a3b3febc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 332384777,
+      "level": 56,
+      "pair": [
+        1151750836287,
+        -1225405874032
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "20b1de912d8b4227499a62645fe20efdab2e275111c0b4cc69cae2fe7bfe3c47"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1215874537,
+      "level": 56,
+      "pair": [
+        1150867346527,
+        -1226165026171
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "03a4532d986808621e72c5ac1667868de4f8c1f467b191cacf846196db8e250f"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 1304350696,
+      "level": 57,
+      "pair": [
+        397849079275,
+        -1684096307203
+      ],
+      "pattern": "random",
+      "quote": 3,
+      "restored": "ae02e88d9955a42b736ece1c588cfc8338543b12c6c236f4f56404ffd461cc03"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 1123837401,
+      "level": 57,
+      "pair": [
+        397668565980,
+        -1684461794581
+      ],
+      "pattern": "plusQ",
+      "quote": 3,
+      "restored": "a1f8b1c9af3f0db2f8187712b11e5e4cc2b1640128f64d18b27fa4a60d08b1d2"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 1453422282,
+      "level": 57,
+      "pair": [
+        397998150861,
+        -1685075475269
+      ],
+      "pattern": "minusQ",
+      "quote": 3,
+      "restored": "9baee1ef565fa1d2d731625f35acfe148d1e030f8aa2b7c371c6cccc0f323fff"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 716903713,
+      "level": 57,
+      "pair": [
+        397199210020,
+        -1684072656871
+      ],
+      "pattern": "plusG",
+      "quote": 3,
+      "restored": "3015821ad8a7adbc352241ed0a32b487c63431ea6b4e443112aabab3ff1f8e0a"
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "error": 1557565206,
+      "level": 57,
+      "pair": [
+        398102293785,
+        -1685504642596
+      ],
+      "pattern": "minusG",
+      "quote": 3,
+      "restored": "9b0ef2b89faaff9fd7f54eccb3f10536e56a0944adff39a9ff4c82278e7a9aa8"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1093343162,
+      "level": 58,
+      "pair": [
+        -1005563954612,
+        -410716919988
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "444b27a26192eac9359c38c9afdbd413628338c7f6677ddbc94a76b167bdb110"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1527672259,
+      "level": 58,
+      "pair": [
+        -1003053733896,
+        -408151134326
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "9015bf3d2589485a4559aaaa1676af042174f7fb9d71b36029dc90a049de26fc"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 572489073,
+      "level": 58,
+      "pair": [
+        -1004008917082,
+        -409199312374
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "0c142b190ea9c47e6a6a5f31fc90cfeb5209ad6d38f429616b33fb6fc4efd2cf"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 181763352,
+      "level": 58,
+      "pair": [
+        -1004399642803,
+        -409529685375
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "5108ff30ff59b2b6e3d27273f2e702597c23346c4bd7105ba82b36548ff41692"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 630461475,
+      "level": 58,
+      "pair": [
+        -1005163432461,
+        -410194669398
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "1b089ff03151cb4293c97f9e814d9e9b63af1937c3dafec0427ab47223194ff3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 936378916,
+      "level": 59,
+      "pair": [
+        -1643660477556,
+        -157775290709
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "481a6f72219d46b1f6125c5702f1bc55fc49eee9bad06e80c2cdaba883aaf27a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 191641449,
+      "level": 59,
+      "pair": [
+        -1644254790800,
+        -158674267946
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "4a7334e78911eec7ee64df34dedcaa27ec439164048abed082001900a9fefa92"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1578441691,
+      "level": 59,
+      "pair": [
+        -1642892816375,
+        -157133227934
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "30eff8078041d0abc56eb61a08d88ba9a970801d76f518710c4e3c0e0ca49bcd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 370304506,
+      "level": 59,
+      "pair": [
+        -1644471002564,
+        -159002509677
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "b5b8e9c0cd91f3a196c5ca7503c06635dcba2defc7ea4123493834aa101aee0b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1269800227,
+      "level": 59,
+      "pair": [
+        -1645636768022,
+        -159843860704
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "86b35a9797c89f491bc04f38134092112eca4260612717fdfe6f0f2f87f4ecf9"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 528630240,
+      "level": 60,
+      "pair": [
+        -981163803410,
+        1911934132714
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "f2991177ffe395494c21a80e9a6fcb83c9fbca53ce10da5d617620193a427dc3"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1283275523,
+      "level": 60,
+      "pair": [
+        -982128187245,
+        1911526090711
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "a4595aad8ca7479bba8586364a8041fb95e6c296b1240ec32784e575ce951dda"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 723228592,
+      "level": 60,
+      "pair": [
+        -980231868930,
+        1912901916364
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "9092e9ff9d6c9ca7579678180f531efa1c7ab8586f786044943ed427c83378b6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 420057239,
+      "level": 60,
+      "pair": [
+        -981118898593,
+        1912042705715
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "d881844a6d9ac9b67864ba04becf9474abe10cc554154d04818bf1e1ec659587"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 191910938,
+      "level": 60,
+      "pair": [
+        -981036822660,
+        1912541763311
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "749a067feba035d74f3dc9eef60c5a5fb8b0baaaa3daaaa58fef0ce31cbe46da"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 581303569,
+      "level": 61,
+      "pair": [
+        561380141891,
+        -898357105274
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "5308a4049c078eba4ce8d871688e24d80bbf6fc2fd1f40b51e907b8ffec94473"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1192090137,
+      "level": 61,
+      "pair": [
+        560841209077,
+        -898967891842
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "964055172fe3ba36008c408d5c1add6c19bf73cf6a335fa2dfccaea034828354"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 182809592,
+      "level": 61,
+      "pair": [
+        561904881341,
+        -897696495011
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "8395bffa72b417b66497087a12472e99c03121e6d082f8b952676d19e04ad8e2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 760367963,
+      "level": 61,
+      "pair": [
+        561118324520,
+        -898492952666
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "eebf9895c6f97393f995b13ed46b48be6bb5fd25067079d32fb36650f5bb6a67"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 484667159,
+      "level": 61,
+      "pair": [
+        561431843648,
+        -898260468864
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "e96eb8b5a04e3ae659296d1e59547d7748867e28446589fae88ba11f66d29564"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 223886511,
+      "level": 62,
+      "pair": [
+        1347872849940,
+        1105475046437
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "35ede4ea56d6478bff2566fce57e4fc96d17c5eefe0a6de23565871051572015"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1231379446,
+      "level": 62,
+      "pair": [
+        1349252315062,
+        1106782496630
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "153926856b5b24c39b83ac0e755d81ad4b9acd704bf0edc0b041393e416eeb34"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 422651308,
+      "level": 62,
+      "pair": [
+        1348318650449,
+        1105995222423
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "eeedc08f2428bae0c013878a1a14a1ebbe3e3b3a631f9d41e2aed09dc97e1265"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 487302815,
+      "level": 62,
+      "pair": [
+        1348508238431,
+        1106047521410
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "6f118cc32c34d4b62feaf0c7e61212c921a501f8e4e5eef95144752d88402a88"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 294979087,
+      "level": 62,
+      "pair": [
+        1347952252467,
+        1105353392863
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "4c87114f33d862dbc934598dc9f410b803e7eafccb4848bb17ed17d9e880529b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 400617325,
+      "level": 63,
+      "pair": [
+        810270910286,
+        118598649804
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "e47cbbdcd5916d262283f1bd7b0e1f6c09a408f90bc358eb729e67a58543596e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1332050275,
+      "level": 63,
+      "pair": [
+        811839546954,
+        120254745223
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "2538ae37e8e0b0e255a726f57d1d60a5c059499ea5566bef263bfd99018bf7ed"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 131697182,
+      "level": 63,
+      "pair": [
+        810636526040,
+        119054392130
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "016b4c5c7fe1a0851afa2552e9f101ad94a8aee7de2723b59398f119d4762362"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 287417258,
+      "level": 63,
+      "pair": [
+        810748577527,
+        119210112206
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ef64e3a1b0c52958facf74ca36c0316b27d280417df9d399d3a61711c89abe39"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 947215192,
+      "level": 63,
+      "pair": [
+        809694839710,
+        118088528157
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "078c0bc4720797a7b168e61cb11bfa959d538140a2bc0a3495666eab1e9ad011"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 564045585,
+      "level": 64,
+      "pair": [
+        629122331574,
+        140109694723
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "b853bb394c7995af5ee6b752c7845554b81e39767b13280d949702bea57ab4e5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 156785147,
+      "level": 64,
+      "pair": [
+        628715071136,
+        139714289465
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "4a045e602a9ab692b1ddffa2fd2f9e991ed14dc1db310ff709cb162448f90085"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 626467827,
+      "level": 64,
+      "pair": [
+        629111968130,
+        140233259830
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "dfd73a4561a7edb13eec759b1794488df44d1823a5072ca91f618be9959c738b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 642903602,
+      "level": 64,
+      "pair": [
+        629201189591,
+        140175408103
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "b89eb4633817ce8a0241f798d17065b8edad5ae35fee026c3ff9b3815c363adf"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 469571471,
+      "level": 64,
+      "pair": [
+        628207234424,
+        139243283762
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "578705828635e714f05015c02b86759889edc4a97b60cdaee6fe6d00518a02ef"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 413394304,
+      "level": 65,
+      "pair": [
+        -570632317331,
+        -859034578329
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "4178e526e52ac8a66876809eb9d28ca59d5cae6e42fb144401f9806cea9f3efd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 225593478,
+      "level": 65,
+      "pair": [
+        -570444516505,
+        -858780002078
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "6db26c89b6cc4f0b81a46e2ea1d904bd885ed4461e7351394849cac16bb2af86"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 667767591,
+      "level": 65,
+      "pair": [
+        -569610711575,
+        -858029096687
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "f956f5513a8596f7d31903be975c82e6e207ae03d4004845a6c14a69bb61bc93"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 835284733,
+      "level": 65,
+      "pair": [
+        -569530003442,
+        -857849211204
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "88a6d82ddb0e573bd768e3b4f5b19342b3ea3b9d6a3d9383eecdf7d9b2f5bbd1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 740695664,
+      "level": 65,
+      "pair": [
+        -569537783502,
+        -858042188804
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "7c05b87d63597f28cd5136ec3f00f8c1513879c1db06c1a1d464ea1f62a0ee0c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 990922948,
+      "level": 66,
+      "pair": [
+        -895220933259,
+        1788200581202
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "d85477b23d863234c0ffb99fa0d5e8f3cd7cb13893871daadc22623baafd949d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 941206384,
+      "level": 66,
+      "pair": [
+        -896984877468,
+        1787095930423
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "89900981c367f14a3b3ef74a30767892787dce15778ac6773cfe31d7527a424d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 937459822,
+      "level": 66,
+      "pair": [
+        -896569399283,
+        1786571901671
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "eac7fa9a007ca792ea4bfb11439ff28966328145b8cc54ee5fa0cdeb5878ac43"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 473534079,
+      "level": 66,
+      "pair": [
+        -896433001774,
+        1787035827414
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "a3c83b3f7a5ff58c8572e9515456d1f8dce527bc0a272207feb191c36a63695f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 554114944,
+      "level": 66,
+      "pair": [
+        -895702803829,
+        1787895291314
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "5d45e620ea8820ee665e0f0275d210d6976db2e834fd4806a9e625e15a5c1bba"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 243472816,
+      "level": 67,
+      "pair": [
+        299984191189,
+        -1243263692326
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "74abc77c3782cefa0aae090bfabf3221c2fe79b80b02899dadc3faee8b8fb19d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1182952081,
+      "level": 67,
+      "pair": [
+        301240555863,
+        -1241947337843
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "1bf6f8615153486322e8296618aaa3eb74ef85c50be9d377df7e9f8ab769c5c5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 563346378,
+      "level": 67,
+      "pair": [
+        299564790952,
+        -1243583565888
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "94db600b4edbf55ff396e1e7103c106a81f0f42c219800f74f4d14f1e944dddd"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 296364003,
+      "level": 67,
+      "pair": [
+        300301343243,
+        -1242762933285
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "32a839ceec69568e1eb5392d7ab75ba2f419536037d5edefe9f5637e5fc3cedb"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 861183831,
+      "level": 67,
+      "pair": [
+        299235497729,
+        -1243779184683
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "21f526892a29dc6d9cee6adaf136bfdf3b31acf731fc6198370c65d395aca0ae"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 3296217056,
+      "level": 68,
+      "pair": [
+        1075622071473,
+        -668113410292
+      ],
+      "pattern": "random",
+      "quote": 2,
+      "restored": "78e9ae1b8e8e243d83a881131329801ca44171fa2f59f249c20173031decaee5"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2407972537,
+      "level": 68,
+      "pair": [
+        1075439222190,
+        -667225165773
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "42186ef4843cf6cecfd43582042818ae8794230af30141ef34d337d37fb28d97"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 2624600021,
+      "level": 68,
+      "pair": [
+        1075950833648,
+        -667441793257
+      ],
+      "pattern": "minusQ",
+      "quote": 2,
+      "restored": "551020418fe98d20bf012bd2fd6dd558f961356518e0e22ae6c2c9a536c2bd45"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 3245347906,
+      "level": 68,
+      "pair": [
+        1075410176925,
+        -668062541142
+      ],
+      "pattern": "plusG",
+      "quote": 2,
+      "restored": "e9ec324be1eac99e61e3ee97028aba5b00c17ca7964cfffdcbb174eebc813ce2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 4359833421,
+      "level": 68,
+      "pair": [
+        1078631286656,
+        -669177026657
+      ],
+      "pattern": "minusG",
+      "quote": 2,
+      "restored": "ab95e925bbf4a8efb06399320db1ed5e26a0c0dd6cc4047c6bc90214d4bcb4a6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 471702008,
+      "level": 69,
+      "pair": [
+        -613206751880,
+        -139255433703
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "c67754a53c306c6b70959c9f923cc81d487dcedd3fe81b66d19ce1b0939dbba1"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 133052884,
+      "level": 69,
+      "pair": [
+        -613650292530,
+        -139748653488
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "13c0e2be48ff7af376993ddbc1cd65bbcb9faae199e6ca87ccad2c5be02bab62"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 277444527,
+      "level": 69,
+      "pair": [
+        -613267799158,
+        -139463571963
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d22ddbdaedff08886fbfdb73998acc85f188dc58ae37112e12ed4a96372bbff0"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 375021898,
+      "level": 69,
+      "pair": [
+        -613170221787,
+        -139420655945
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ea8743eec682a71e7842ac2a7620c1050d5fe72eebf99b3a5e8f28f212e4d031"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 507843174,
+      "level": 69,
+      "pair": [
+        -613037400511,
+        -139241152691
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "b9367f978075066f6e210c934c5deccc8db17e7443cfe59799176c960021f03f"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 284154893,
+      "level": 70,
+      "pair": [
+        -1261432574673,
+        1617537892166
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "5b7b3d08fbf127053b74672aeef520056919d60f56cc348e42406029fdf7b50b"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 609379802,
+      "level": 70,
+      "pair": [
+        -1262268585584,
+        1617224386814
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "d64461dc3d0605e8a48270055fed67ff144b6cdc282caccd29926d8aa3181a1c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 875577242,
+      "level": 70,
+      "pair": [
+        -1260841152324,
+        1618349266768
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "d005aa462a5e648d8877e7ae80879833480182d1e56753f95ab167d1474a7a1d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 859795631,
+      "level": 70,
+      "pair": [
+        -1262455182408,
+        1616731212091
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "b81a1b19bdebd60b4d03b45c22a7a5a1ed8e4e9a02a4ff7e229f4669ecbf9531"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 280052353,
+      "level": 70,
+      "pair": [
+        -1261939258135,
+        1617481533248
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "80a2746c3af1566e897a57be09007ee294c96e29a110ae7a6becad8b84c9f216"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 497227459,
+      "level": 71,
+      "pair": [
+        847846846045,
+        -479201665474
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "484b8a2933a8574309decdb61f2fc1ecb12505e51a180841d44ad3ad5e04e51a"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 491146244,
+      "level": 71,
+      "pair": [
+        848688634905,
+        -478299307960
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "a040006e3d2823820ab525c73cb5f5df2d1d2208d35a5b6600e058670517e452"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 407548594,
+      "level": 71,
+      "pair": [
+        847898974641,
+        -478824547002
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "4f4f255411c78aae8cb33005598b92e6ed0fb72dab9abe48e25c727299418884"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 728302552,
+      "level": 71,
+      "pair": [
+        848707944165,
+        -478062151652
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "da29d8ba0b31666c81d4a3858cc5f4300f44e4605f04c9176ceb6258f6df08e2"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 944578908,
+      "level": 71,
+      "pair": [
+        847880329493,
+        -479649016923
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "4af8468ec9483d31fec8664a97a3b48d625b7c86ab843176b9779a54a4ae6e6d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 678956657,
+      "level": 72,
+      "pair": [
+        1562359186217,
+        -97393613655
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "51f3da029a19cee03bb7f10dd936c6675ed13d250ecd63b352b602333750c801"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1238327934,
+      "level": 72,
+      "pair": [
+        1562918557494,
+        -96937528836
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "04d751bfd6cbefa19d2512ce4a11d433086dc4962e1f142d047bfed85f6a16f0"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 396199653,
+      "level": 72,
+      "pair": [
+        1561328086277,
+        -98302042110
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "70335a158ec4d602141ec8ed45fb28066f0ffbbd76e956fa91d43c8a03f0a05e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 583064661,
+      "level": 72,
+      "pair": [
+        1562217813424,
+        -97457410670
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "ea5908048e5320b66766f3b719bb65d78cff058d0a192cc4a5156f26642ced3e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 536600709,
+      "level": 72,
+      "pair": [
+        1562216830269,
+        -97607450146
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "ca88be5df05ee02a657c96bc8ff79ae8bd0a1aa9b5fb734fddef035074b96392"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 609767470,
+      "level": 73,
+      "pair": [
+        -163680897068,
+        -835460877310
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "e2a05916cb2942cd46bb64cd0940b341781dda3d96893e56e0e69db06270b235"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 252298282,
+      "level": 73,
+      "pair": [
+        -164490517319,
+        -836178711934
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "c395099e662da90cef335a1a2683a61c23c3a9b75595013625edccd0f876d05e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 526194314,
+      "level": 73,
+      "pair": [
+        -163768186676,
+        -835498111756
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "6b2b8fe647839085e2ebc8cdd3692266606a38c2aa7d82b940f8d0f86d5ff2f6"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 129901989,
+      "level": 73,
+      "pair": [
+        -164359701132,
+        -836101762557
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "083ca30759c7098e4c7dbcf238c1865e9e4ed5a41d4a02600d2be3385800c639"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 73316642,
+      "level": 73,
+      "pair": [
+        -164282407949,
+        -836045177210
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "56c0baef2c6d79ef9067531c226f4bb17491ce65a59a826568932498be6220ea"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 780538519,
+      "level": 74,
+      "pair": [
+        749651111926,
+        -856534948040
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "e698c736e6ec185d9bec7a0a9f14a81a847fc399b2047bc1816bebaf7f0c2798"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 971270139,
+      "level": 74,
+      "pair": [
+        751137316574,
+        -854819687810
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "e8748b3fdd5e55986c3c3c4e11b0fd3278a39a95727d5767d755adc11c2b6f1d"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 200720637,
+      "level": 74,
+      "pair": [
+        750403099686,
+        -855605122818
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "fca4b586cbeca66fdd61f09d8c6d6d08ab7086df75e58725c6ccd69f7272c486"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 426894519,
+      "level": 74,
+      "pair": [
+        750629273568,
+        -855437907378
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "a68ff0e6b5be79c6022e762aeb8bc89622c179a8c2ca9241c437a47cf85d66b7"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 169334007,
+      "level": 74,
+      "pair": [
+        750069593470,
+        -855860201487
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "9f9eb55a8161628029ff795e82aee168cd8e6d9979279a492e683a416e2ce21c"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1154878502,
+      "level": 75,
+      "pair": [
+        -1095841923486,
+        811479079692
+      ],
+      "pattern": "random",
+      "quote": 1,
+      "restored": "07b0a28b43e901b6a11e60d88fc347a84674eac5952c9964268fe265517417fe"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 541671988,
+      "level": 75,
+      "pair": [
+        -1097433808089,
+        809948572217
+      ],
+      "pattern": "plusQ",
+      "quote": 1,
+      "restored": "db348ae160a8c1ff33885630870b2979637f98fa039b347653a2228c3eea0c52"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 1346295465,
+      "level": 75,
+      "pair": [
+        -1095588372494,
+        811602733975
+      ],
+      "pattern": "minusQ",
+      "quote": 1,
+      "restored": "b6c433731e7c94f8e030c5efa9a6bef36250e92267d51367c4284185a043a4ea"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 124294493,
+      "level": 75,
+      "pair": [
+        -1096900917755,
+        810448495683
+      ],
+      "pattern": "plusG",
+      "quote": 1,
+      "restored": "3bcfcbee34a5cb970dd1eb48e2cd5e8703f38d10554f165467e8cb4792bf899e"
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "error": 424177938,
+      "level": 75,
+      "pair": [
+        -1097119374785,
+        809942555110
+      ],
+      "pattern": "minusG",
+      "quote": 1,
+      "restored": "92f05adb8d8124f485fcd96232d950dab3e3485652a2226f45cd5dc292f8fe64"
+    }
+  ],
+  "rule": {
+    "actions": {
+      "1": [
+        4,
+        1
+      ],
+      "2": [
+        4,
+        1
+      ],
+      "3": [
+        5,
+        5
+      ],
+      "4": [
+        5,
+        5
+      ]
+    },
+    "attacks": [
+      {
+        "coefficients": [
+          "3383097487522982279733301039046629575127813942847284098613319107573312579815657/275021370839202919294543309776355724231919953838789778687976383957766250378714355239861493105433",
+          "665913267680953947716449138905777513698533206628967188505733623564573496268400/275021370839202919294543309776355724231919953838789778687976383957766250378714355239861493105433",
+          "-2956830121080216554279772847371481218418828679016939891231209894435185711033598/275021370839202919294543309776355724231919953838789778687976383957766250378714355239861493105433"
+        ],
+        "denominator": "278142168816893607579562366791972238451220253246549172748784491986820399902785478568678087516308",
+        "lower_ticks": 32331195929,
+        "mask": "90f3e00da8ebcc956962997914a602b63b65cc5bd0adb4a83807d360e1483002",
+        "radius": "137177846783945567848931708595542464260897079593433781771401124395645758239910686620893789198493799132789548531877111722980048306191558712878839202657296305612416807845177/4242894295640094297629435456645168655750321151223003097354457979877099981086494119981750817053783953098440893654014722617881740383765087431638899318056000000000000000000000"
+      },
+      {
+        "coefficients": [
+          "537160109459214221235152858518733548721993092703938819867262360122001937200237/97642903633961405562746152293863322275476215539751901580960265393594480011166893022651953399344",
+          "23642419069594445503343574940487036833030278410772935200405609904999789125281/48821451816980702781373076146931661137738107769875950790480132696797240005583446511325976699672",
+          "-644878176235378116946835363340823293002460373448588822614674608024805414240079/195285807267922811125492304587726644550952431079503803161920530787188960022333786045303906798688"
+        ],
+        "denominator": "197501807975554225656474387425224215686222138068484643631366798268810629608282533869178321234844",
+        "lower_ticks": 235374659223,
+        "mask": "72a2a3bf047cbf878f3de68103156113bb7bceeeff6f218fd857aab90a0814e5",
+        "radius": "709130484257590237370212502820449862130359061956999807357335377938813983025329212512139331016099036464120423665068950873236100630291266904347632896376537424553117617710853/3012773280666198986753167026976457290798364239466111530088621630376376183491627194078671096165752950254224480881967245159393601001298086286950652791608000000000000000000000"
+      }
+    ],
+    "bits": 128940,
+    "classes": {
+      "1": 74,
+      "2": 1,
+      "3": 2,
+      "4": 1
+    },
+    "minima": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "readings": 233320
+  }
+}

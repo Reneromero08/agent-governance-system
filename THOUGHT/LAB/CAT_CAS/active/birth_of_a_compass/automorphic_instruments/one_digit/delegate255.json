@@ -1,0 +1,59 @@
+{
+  "scope": "Six independent text-only OpenCode Go Flash reviews. No targets or grading files sent.",
+  "batches": [
+    {
+      "receipt": "b22d787403bcd3d4fe8b3e97a8a47590",
+      "phase": "complementary",
+      "reports": [
+        {
+          "job": "grid",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4b37594d87e278fb0e36ee7eb83f62faa53836747179be9908045d89ae4603b3",
+          "answer_sha256": "41c8d66abae5d10072b2c4793a0c808a88d186d72470c563f1e9b4fe48043970",
+          "reconciliation": "Verified q=exp(4\u03c0k/step)r^(\u00b11) directly and included the reflected response. Replaced the stochastic squared L2 measure by the L1 response for bounded errors. A reflection is an obstruction only when admissible and freely variable."
+        },
+        {
+          "job": "algebra",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "5be67fd8da89dbd89d6f18c70343e027ae08c87de4dcf06382d89c2acfa5870f",
+          "answer_sha256": "6e2e2b1d90f39ddadeb64a3421143727bef21040fe298f86fd634da759a32c79",
+          "reconciliation": "Rejected the additive recurrence and dropping off-grid products. Frequencies multiply. Examples 52.52=2.6\u00d720.2 and 54.76=7.4\u00b2. Enumerated exact rational product support in fold255.py and used log weights in tail255.py."
+        },
+        {
+          "job": "trust",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "c91e6539700e4f490e5d46b6c7560d533016e0322d4477ed697b86844117bc86",
+          "answer_sha256": "5d4ee02dffd95b37c18f9a55e052174adb6aa6f8c4ac7ceed042102853adb66d",
+          "reconciliation": "Kept a coupled input cube and deterministic certificates. A probability bound does not supply a deterministic guarantee. Used square and secant bounds including a two-sided bound for S\u00b2, since input intervals can straddle zero."
+        }
+      ]
+    },
+    {
+      "receipt": "188f97cd5d69c3605606cc68f22d0a20",
+      "phase": "complementary",
+      "reports": [
+        {
+          "job": "duality",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "e8361c009f9739e274e3f72bdd1c72024fdf6a91ec85ae2a369ef76b6c362af3",
+          "answer_sha256": "61ba34f35792c0c629602dee9e1b12625a1030401b44c5a73a572ba2e3e11b03",
+          "reconciliation": "Verified the symmetric notch and indistinguishable shifts. The objection to random sampling is valid for Monte Carlo. Our quadrature is deterministic over the finite support. peaks255.py directly verifies two finite formulas."
+        },
+        {
+          "job": "cost",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "7d75b78353c82fd25a007ce325c46ceabe7079a3b356764f2087c5e2adef008b",
+          "answer_sha256": "e089cecca344fc34384cea2a37de3d30c1df4f2ced1bd6e77875c2fff7bf4651",
+          "reconciliation": "Confirmed positive support reduction by linear dependence. The number of distinct sites and the latest time index are separate costs. Checked a 151-site example with Arb."
+        },
+        {
+          "job": "transfer",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "cb4ba10dde2ade6252f17d40b6842336b345b43b65a8a1fc9f80b080025dafeb",
+          "answer_sha256": "f3ae7b5e236e94d645ac050e1e5eedf8060331b859dfd91b0a1ac137178318bb",
+          "reconciliation": "Confirmed that images at spacing \u03c0/log 53 begin outside the finite support. The target prime is public and only its weights are unknown. A local Jacobian kernel alone cannot prove exact global nonidentifiability. Kept the formal frequency model separate from numerical grading."
+        }
+      ]
+    }
+  ]
+}
