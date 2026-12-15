@@ -1,0 +1,169 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a1c12411f55712d845685e3e69d2f17f7aa9e333a06033748d1e07fa15eed07b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_strict269.mechanism.json",
+    "mechanism_id": "primon_strict269",
+    "mechanism_receipt_hash": "0e5a22232f56692ea0166fe53471be3a39d65a65184c205d12f62039f48d5097",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay observed",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "observed"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay kept",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "kept"
+      },
+      {
+        "actual": 44.0,
+        "description": "Replay unique",
+        "error": null,
+        "passed": true,
+        "predicted": 44.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "unique"
+      },
+      {
+        "actual": 75.0,
+        "description": "Replay shifted",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shifted"
+      },
+      {
+        "actual": 63.0,
+        "description": "Replay wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 63.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wrong"
+      },
+      {
+        "actual": 78370831397.0,
+        "description": "Replay gap",
+        "error": null,
+        "passed": true,
+        "predicted": 78370831397.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gap"
+      }
+    ],
+    "record_sha256": "93cf9938e555bc98a34764a08927e7fdb91a38345355055055c0cde92444d3f7",
+    "upstream_receipt_hash": "b182ad69ca2cf6b1cf531e4daa493200b367006b9647f0a08146fca9ff3004a4"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a1c12411f55712d845685e3e69d2f17f7aa9e333a06033748d1e07fa15eed07b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_strict269.mechanism.json",
+      "mechanism_id": "primon_strict269",
+      "mechanism_receipt_hash": "0e5a22232f56692ea0166fe53471be3a39d65a65184c205d12f62039f48d5097",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "93cf9938e555bc98a34764a08927e7fdb91a38345355055055c0cde92444d3f7"
+    },
+    "operation": "evidence_primon_strict269",
+    "parent_receipt_hash": "0e5a22232f56692ea0166fe53471be3a39d65a65184c205d12f62039f48d5097",
+    "post_sha256": "80d6e54b8082d07cb35cf9200a8010be2d0d4618c07a7382bc0934993a0c5070",
+    "pre_sha256": "93cf9938e555bc98a34764a08927e7fdb91a38345355055055c0cde92444d3f7",
+    "pure_catalytic": false,
+    "receipt_hash": "d7f4a33f278d5dd22bbc68a4ea19313c1bd4258a5ce518882755c0587bf84749",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Charge a strict gap on fixed tick intervals. Disk enclosures replayed in Python.",
+  "transfers": [
+    {
+      "arm": "finite",
+      "final": {
+        "guard": 3
+      },
+      "gap": 80521193789,
+      "initial": {
+        "per": 1
+      },
+      "lock": "26173f9dd05bf384b35b80b19ce015b996e603a9c2312d14533da23c163a5f19",
+      "mid": {
+        "both": 2
+      },
+      "point": "3a7b5a607fb74ad9feacccb37e88cb006afdc1823d28e0f5f24e96daf7becbdc"
+    },
+    {
+      "arm": "finite",
+      "final": {
+        "guard": 80521193789
+      },
+      "gap": 80521193789,
+      "initial": {
+        "per": 40260596894
+      },
+      "lock": "61e4a7515be6e57761fa619e316403443dccb1cce9e77faa22c08c20a51685db",
+      "mid": {
+        "both": 80521193788
+      },
+      "point": "d7a24b180a409e3ba4c7f586a601141c6f850deca1c7cb3573997dc8ccac711c"
+    },
+    {
+      "arm": "infinite",
+      "final": {
+        "guard": 3
+      },
+      "gap": 78370831397,
+      "initial": {
+        "per": 1
+      },
+      "lock": "26173f9dd05bf384b35b80b19ce015b996e603a9c2312d14533da23c163a5f19",
+      "mid": {
+        "both": 2
+      },
+      "point": "3a7b5a607fb74ad9feacccb37e88cb006afdc1823d28e0f5f24e96daf7becbdc"
+    },
+    {
+      "arm": "infinite",
+      "final": {
+        "guard": 78370831397
+      },
+      "gap": 78370831397,
+      "initial": {
+        "per": 39185415698
+      },
+      "lock": "af5098fc1e25386720d8bf7e502738c245ecb216b72587fa1a62b9f6da624b59",
+      "mid": {
+        "both": 78370831396
+      },
+      "point": "6238b95af33236d0749da65b60db9fe56b00d8c243bee81470be8c1b29efbefc"
+    }
+  ]
+}
