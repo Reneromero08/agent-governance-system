@@ -1,0 +1,141 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "598b680fd0425995be5f515f7f4fecf067ff4aaa26a7e6f2188a8f7719ded483",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_shift261.mechanism.json",
+    "mechanism_id": "primon_shift261",
+    "mechanism_receipt_hash": "a34d6da22a7ee230a42b2d3d907ecaa643e0ca634d36cd2c54324bd8438f7950",
+    "numerical_results": [
+      {
+        "actual": 5.0,
+        "description": "Replay singles",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "singles"
+      },
+      {
+        "actual": 7.0,
+        "description": "Replay total",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "total"
+      },
+      {
+        "actual": 2.0,
+        "description": "Replay group",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "group"
+      },
+      {
+        "actual": 28.0,
+        "description": "Replay lower",
+        "error": null,
+        "passed": true,
+        "predicted": 28.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "lower"
+      },
+      {
+        "actual": 36.0,
+        "description": "Replay upper",
+        "error": null,
+        "passed": true,
+        "predicted": 36.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "upper"
+      },
+      {
+        "actual": 10240.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 10240.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      }
+    ],
+    "record_sha256": "082d642b3f9032fa80e7204fb9c7c59d3f1074b179b0cce350fbf1d94cfb7b28",
+    "upstream_receipt_hash": "b357b2195be957798bbae72404e79bc40ccbc84d16ebfc68f2157a0af23af84c"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "598b680fd0425995be5f515f7f4fecf067ff4aaa26a7e6f2188a8f7719ded483",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_shift261.mechanism.json",
+      "mechanism_id": "primon_shift261",
+      "mechanism_receipt_hash": "a34d6da22a7ee230a42b2d3d907ecaa643e0ca634d36cd2c54324bd8438f7950",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "082d642b3f9032fa80e7204fb9c7c59d3f1074b179b0cce350fbf1d94cfb7b28"
+    },
+    "operation": "evidence_primon_shift261",
+    "parent_receipt_hash": "a34d6da22a7ee230a42b2d3d907ecaa643e0ca634d36cd2c54324bd8438f7950",
+    "post_sha256": "711bd453b200aa0425ba69d23d9333b5ec47dc4737db4b7d164cf02a9d428b1d",
+    "pre_sha256": "082d642b3f9032fa80e7204fb9c7c59d3f1074b179b0cce350fbf1d94cfb7b28",
+    "pure_catalytic": false,
+    "receipt_hash": "89167f1a16af1094f3624a7c5e71dcb61e7463c1a62c0b4f4ba6681f804182a7",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Displacement at 4549 only. The analytic comparison and interval arithmetic are separate.",
+  "transfers": [
+    {
+      "initial": {
+        "radius": "3/1000"
+      },
+      "lock": "b1c87fda6ff6c16b92ffeebfcd2d6f1caad48ce08944f17b4923d41b1e23bceb",
+      "mid": {
+        "square": "9/1000000"
+      },
+      "point": "ab12d0fe23503f7a70b5c00a9ec33c5fbbbeb9faf00ae22b2196067221576c4e",
+      "radius": "3/1000",
+      "shift": {
+        "shift": "3/35000"
+      }
+    },
+    {
+      "initial": {
+        "radius": "1/1000"
+      },
+      "lock": "fcf0feb8bc2d88ef5e20a45ad1660ccd07f53d2b64e45a0f3a6114362b3821cb",
+      "mid": {
+        "square": "1/1000000"
+      },
+      "point": "7da49c25bf52a248b716c3f8438f0be00be423acdce98ba8bc0f2c6f36b74824",
+      "radius": "1/1000",
+      "shift": {
+        "shift": "1/105000"
+      }
+    },
+    {
+      "initial": {
+        "radius": "1/10000"
+      },
+      "lock": "786de9561bfca8ffc1862404597ef01c7cb3a7a4eda6f76a38a861e36e510915",
+      "mid": {
+        "square": "1/100000000"
+      },
+      "point": "5f35702bab43cf5877047def805035a2f174c6772014bcb0f44af7fc15f69cd0",
+      "radius": "1/10000",
+      "shift": {
+        "shift": "1/10500000"
+      }
+    }
+  ]
+}

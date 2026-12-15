@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_radius261",
+  "title": "Square a requested bottleneck radius",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassResolve.lean",
+  "entry_object": "primon_bottleneck",
+  "exit_object": "primon_radiussquared",
+  "objects": [
+    {
+      "object_id": "primon_bottleneck",
+      "description": "Target radius for matching an unordered pair of zeros.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon261_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "radius": "3/1000"
+      }
+    },
+    {
+      "object_id": "primon_radiussquared",
+      "description": "Squared tolerance in the complex plane.",
+      "fields": [
+        {
+          "name": "square",
+          "label": "primon261_square",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "square": "9/1000000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_radius261",
+      "src": "primon_bottleneck",
+      "dst": "primon_radiussquared",
+      "law_expr": "square = radius * radius",
+      "provenance": "derived",
+      "domain_proof_id": "CompassResolve.square",
+      "assumptions": [
+        "Use a positive tolerance at most three thousandths."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_shift261",
+  "title": "Price the prime displacement for two incompatible pairs",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassResolve.lean",
+  "entry_object": "primon_radiussquared",
+  "exit_object": "primon_displacement",
+  "objects": [
+    {
+      "object_id": "primon_radiussquared",
+      "description": "Squared tolerance in the complex plane.",
+      "fields": [
+        {
+          "name": "square",
+          "label": "primon261_square",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "square": "9/1000000"
+      }
+    },
+    {
+      "object_id": "primon_displacement",
+      "description": "Magnitude of the signed shift at norm 4549.",
+      "fields": [
+        {
+          "name": "shift",
+          "label": "primon261_shift",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "shift": "3/35000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_shift261",
+      "src": "primon_radiussquared",
+      "dst": "primon_displacement",
+      "law_expr": "shift = square * 200 / 21",
+      "provenance": "derived",
+      "domain_proof_id": "CompassResolve.shift",
+      "assumptions": [
+        "The two competing pairs and the log error budget are certified separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
