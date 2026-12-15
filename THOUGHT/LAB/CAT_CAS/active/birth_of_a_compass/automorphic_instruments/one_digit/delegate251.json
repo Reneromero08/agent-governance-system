@@ -1,0 +1,39 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "recovery": "One standalone server stalled before creating the instrument session. Closed that child only. Original receipt reused the three verified jobs. Instrument completed on retry.",
+  "reports": [
+    {
+      "job": "frequencies",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "cd4c2ca09e178baeb05fafa891c82b6a1a50e85f71e73046159c2e068b6919b2",
+      "answer_sha256": "2a81abd08ebfc45c1962ce0cba1f950b046b554274c3caa9bec20a55e35496ce",
+      "reused": true,
+      "helpers": 0
+    },
+    {
+      "job": "instrument",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "c8362efd64840efbeabe4d3093f6e9ba87e3c1a503ba8f47cb81a697af86fd37",
+      "answer_sha256": "1b95c3cd78ebaa26c42ff8cc9c50a90d44a992a281542f59daa448383d0d1411",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "obstruction",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "3d4a96605de0de0949f714f86ee66900d759ffa29dc085e5c401b63d14a66e91",
+      "answer_sha256": "c44a211b5f91cc3c6b50f65b2b6b9b00c01dbcdb3fb55067cf94ce3db3179fb7",
+      "reused": true,
+      "helpers": 0
+    },
+    {
+      "job": "audit",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "c468e3133b8e2e5a11f384ac3912d3b43ea7cb09598ef3f8d0e7b89219db774c",
+      "answer_sha256": "f8498cb92138109e9a7b2866107e080fd9f83082c57b97951ed6f8bd0b51a3e2",
+      "reused": true,
+      "helpers": 0
+    }
+  ]
+}
