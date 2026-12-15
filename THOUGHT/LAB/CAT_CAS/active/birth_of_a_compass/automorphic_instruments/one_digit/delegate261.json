@@ -1,0 +1,80 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "95a023048b145c47ddb8d184431177a0",
+      "workers": [
+        {
+          "job": "search",
+          "session": "ses_d872c4033ffepGHLhKFx9jjdWI",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "98d3f4736b54e87708dd6b9d3bfdadf8613d3bd9462d6c5fe1441471a05dcb68",
+          "answer_sha256": "07b8c72dac2368e47ae17f42dc93f6621d2cc1bf1e014469af5955b3558faee2",
+          "review": "Used deterministic longest-side subdivision after a frozen moment ladder. Charge the leftmost real part on each cell. A failed disk test is an abstention."
+        },
+        {
+          "job": "charges",
+          "session": "ses_d872c43e6ffee0H1PAtikCtLy2",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9e7997c7a3738c7c14f959b11ef7475e2b978ea0414d81a44dc2fa7097443932",
+          "answer_sha256": "9ac4369194515a44f519b20a35a5996e6f462a1feabb21547fbf38f3ed1c86f5",
+          "review": "Kept local Taylor dominance and a separate product defect. Corrected decay to exp(-log(n/5)*(sigma-.5)/2) on half-plane coefficients."
+        },
+        {
+          "job": "pair",
+          "session": "ses_d872c4422ffef02t7omhDQemH2",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "1083aa15e2d20bec8b0ca7fc3705d4a1b54007ada18ebb0ed4ce3a9a12a4cd6f",
+          "answer_sha256": "f55d24d97f14636f9f33572df9b304ebd9cc4695d4d1f6f9271664d969d9e571",
+          "review": "An edge perturbation can leave the rectangle. Constructed an interior witness instead."
+        },
+        {
+          "job": "cluster",
+          "session": "ses_d872c43f7ffeIFt6whri1e52fg",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a051ca2d727deeb56e5899bdc7d21735fbf4a0d50c26e2ac567974c0286a71c7",
+          "answer_sha256": "99f43852fbe4978f209dae9adde10adb16a2fe176416e2d989103f677abe319c",
+          "review": "Used the real four-row value and derivative constraints. Replaced the approximate splitting constant with an interval comparison on two full circles."
+        }
+      ]
+    },
+    {
+      "receipt": "2946813faaaad068958580cfa3c0cddf",
+      "workers": [
+        {
+          "job": "ambiguity",
+          "session": "ses_d872515f7ffecfGzrxF4wpOjD9",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "b95e9a6894efa4cb01d9b2876813be0e05ef4692ad40c35b0faa318348a703e8",
+          "answer_sha256": "585b027e2e02a940111c05c711eba33d600781fcdbc54b9a48027d8dc41d6c53",
+          "review": "Used worst-case matching of unordered pairs and one transcript for both signs. The costed task does not allow average matching error."
+        },
+        {
+          "job": "upper",
+          "session": "ses_d8725166affe7zPrlIudBFUnCV",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f5f21357d19933b4b75a4574cc7d402a688b7ee2ea8121a1d05206289e24ef73",
+          "answer_sha256": "8d21eefc0413e8229a16a53b7ee99fdd10b80cf34048aed09dd3d64e3025456d",
+          "review": "Considered product lower bounds on merged components. Improved the local upper bound by factoring the approximate function and using a two-by-two matching argument."
+        },
+        {
+          "job": "jet",
+          "session": "ses_d872519e2ffe2ZsG3N7ck4ZjsB",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "fa9afdf0f2ed3f175d912da33378d2c3b224eeb5d06b006ddad9517e8578b2cd",
+          "answer_sha256": "0bbd4cd4cb88f78003a127d8b8e41e6bcddd63e27a46c3a1581c3d805589c4d3",
+          "review": "Rejected a homogeneous nullspace solve. The nonzero fixed wave and its slope must both be cancelled. Verified row rank and the sensor bound."
+        },
+        {
+          "job": "caps",
+          "session": "ses_d8725160cffeP1XAD7Bz0ycZy5",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "43a1b4f16328e7ec24cb62e1e8ed1e56bea17a1b3ee6a5f9d7f108dd34e4b82d",
+          "answer_sha256": "bb2694a974bf3983c8972ca3b9b0f74bd0f1e2c42dda31b89c16d0a1f9853d60",
+          "review": "Checked the sorted fractional allocation. Kept the norm-seven product defect separate from the joint transport. No independence assumption on true errors."
+        }
+      ]
+    }
+  ]
+}
