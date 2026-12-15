@@ -1,5 +1,7 @@
 # Platonic Idealism
 
+[**Shared J and private questions**](JSPACE.md) · CatCAS, tokenizer-free Qwen and two frozen receivers. Compare the failed block-four transplant with fresh pre-attention reconstruction. Replay from Neo3000.
+
 [**NEO Relay blind replication**](RELAY.md) · Fresh bearings, three disjoint Qwen → MiniLM image tests, model bypasses and V14. Run the audit from Neo3000.
 
 [**NEO Relay technical report**](NEO_RELAY.md) · Evidence audit, the position-only shortcut and the isolated-query protocol. Run the commands from Neo3000.
