@@ -11,7 +11,8 @@ import sqlite3
 import subprocess
 import sys
 
-from pack import check, payloads, require, scratch, sha, summary
+from pack import RETIRED, RUNS, check, output_writer, payloads, profile, require, role, scratch, sha, summary
+from overview import changes, current, selected
 
 MODEL = "subq/subq-savant-1.4"
 DENY = {"action": "*", "resource": "*", "effect": "deny"}
@@ -76,6 +77,8 @@ def database(env):
 
 
 def locate(value):
+    if value in ("ags", "lab"):
+        return selected(value)
     if not re.fullmatch(r"ses_[A-Za-z0-9]+", value):
         return scratch(value)
     with database(os.environ) as db:
@@ -108,10 +111,10 @@ def verify_session(folder, env, sid, inputs, parent=None):
         require(seen == inputs and len(seen) == answers, "Session history or attached content changed")
 
 
-def stream(cmd, folder, env, prompt, run):
+def stream(cmd, folder, env, prompt, run, writer):
     log = run / "events.jsonl"
     chunks, sid, stopped, usage = [], None, False, {}
-    with (run / "stderr.log").open("xb") as err, log.open("xb") as raw:
+    with writer.open_auto(run / "stderr.log", "xb") as err, writer.open_auto(log, "xb") as raw:
         with subprocess.Popen(cmd, cwd=folder, env=env, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=err) as proc:
             proc.stdin.write(prompt.encode())
@@ -125,7 +128,7 @@ def stream(cmd, folder, env, prompt, run):
                     except ValueError:
                         continue
                     if sid and re.fullmatch(r"ses_[A-Za-z0-9]+", sid):
-                        (run / "session-id.txt").write_text(sid + "\n")
+                        writer.write_auto(run / "session-id.txt", sid + "\n")
             code = proc.wait()
     require(code == 0, f"OpenCode exited {code}. Inspect {run}")
     with log.open("rb") as events:
@@ -170,8 +173,19 @@ def saved(directory, pack_id, fork=""):
     return record
 
 
-def packs(root):
-    """Discover saved base sessions for the chosen project, without reading prompts."""
+def packs(root, scoped=False):
+    """Whole-project discovery never falls back to topic samples or cache tests."""
+    scope = profile(root)
+    if scope and not scoped:
+        if not (RUNS / (scope + ".json")).exists():
+            return []
+        folder = selected(scope)
+        m = check(folder, live=False)
+        if m["id"] in RETIRED:
+            return []
+        base = saved(folder, m["id"])["session"] if (folder / "session.json").exists() else None
+        return [dict(summary(m), base=base, current=current(m), pack=str(folder),
+                     coverage_report=str(folder / "COVERAGE.md"))]
     if not db_path(os.environ).is_file():
         return []
     allowed = payloads()
@@ -189,10 +203,10 @@ def packs(root):
                 if manifest.is_symlink():
                     continue
                 m = json.loads(manifest.read_text())
-                if (Path(m["root"]) != root.resolve() or title != "Birdseye " + m["id"][:16]
+                if (role(m) != "scoped" or Path(m["root"]) != root.resolve() or title != "Birdseye " + m["id"][:16]
                         or saved(folder, m["id"])["session"] != sid):
                     continue
-                matches.append(dict(base=sid, pack=name, head=m["head"][:10], scopes=m["scopes"],
+                matches.append(dict(base=sid, pack=name, profile="scoped", head=m["head"][:10], scopes=m["scopes"],
                                     full=m["full"], tokens=m["tokens"]))
             except (OSError, ValueError, KeyError, TypeError):
                 continue
@@ -201,7 +215,8 @@ def packs(root):
 
 def sessions(folder):
     m = check(folder, live=False)
-    result = {"id": m["id"], "pack": str(folder), "model": MODEL, "base": None, "forks": {}}
+    result = {"id": m["id"], "head": m["head"], "pack": str(folder), "model": MODEL, "base": None, "forks": {},
+              "profile": role(m), "retired": m["id"] in RETIRED}
     if (folder / "session.json").exists():
         base = saved(folder, m["id"])
         result["base"] = base["session"]
@@ -254,15 +269,32 @@ def usage_report(folder):
             action = "prime" if not name else "fork" if turn == 1 else "resume"
             rows.append(dict(action=action, fork=name, turn=turn, session=record["session"],
                              **counts, cached_pct=cached_percent([counts])))
-    return dict(id=index["id"], model=MODEL, turns=rows,
+    return dict(id=index["id"], head=index["head"], model=MODEL, profile=index["profile"], turns=rows,
                 forks_cached_pct=cached_percent(r for r in rows if r["action"] == "fork"))
 
 
-def ask(folder, action, name="", question="", mode=None, send=None, snapshot=False):
+def cutoff_notice(m):
+    if m["format"] == 2:
+        scope = "AGS outside THOUGHT/LAB" if m["profile"] == "ags" else "THOUGHT/LAB only"
+        return (f"Your {scope} evidence stops at Git commit {m['head']}. "
+                f"Identify the snapshot as {m['head'][:12]} in your answer. "
+                "If later work matters, say you only know this snapshot, name what needs refreshing "
+                "and request a reviewed update. Never infer newer commits or unstaged changes.")
+    return (f"These selected working files used Git commit {m['head']} as a baseline. "
+            "They can include local edits. Do not assume you have later changes.")
+
+
+def ask(folder, action, name="", question="", mode=None, send=None, snapshot=False, at_commit=None):
     require(action in {"prime", "fork", "resume"}, "Choose prime, fork or resume")
-    require(not snapshot or action != "prime", "Cannot prime a stale pack")
-    m = check(folder, live=not snapshot)
+    require(not snapshot or action != "prime", "Use --at-commit with the exact overview cutoff for a pinned base")
+    require(at_commit is None or action == "prime", "Only priming takes --at-commit")
+    m = check(folder, live=not snapshot and at_commit is None)
     pack_id = m["id"]
+    require(pack_id not in RETIRED, f"Retired {role(m)}. Receipts only. Use --packs for the project overview.")
+    if at_commit is not None:
+        require(m["format"] == 2 and at_commit == m["head"], "Supply the full reviewed overview commit")
+        difference = changes(m)  # verifies the original tree and compares only this scope
+        snapshot = True
     title = "Birdseye " + pack_id[:16]
     base = history = None
     directory = folder
@@ -271,6 +303,12 @@ def ask(folder, action, name="", question="", mode=None, send=None, snapshot=Fal
         require(not question and mode == "ask", "Prime the neutral base without a task question")
         require(not (folder / "session.json").exists(), "Base already exists. Fork it.")
         prompt = COMMON + "\n\nSnapshot " + pack_id + "\n\n" + PRIME
+        if m.get("profile"):
+            prompt += ("\nThis is a navigation map. Cite paths and candidate line numbers. "
+                       "Distinguish filenames, locators and excerpts. Never infer absence, experimental "
+                       "success or a verified dependency from a partial map. Name files to open next.")
+        if at_commit is not None:
+            prompt += "\nThis base is explicitly pinned. Use the historical snapshot only."
         turn = 1
     else:
         require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", name), "Invalid fork name")
@@ -292,12 +330,16 @@ def ask(folder, action, name="", question="", mode=None, send=None, snapshot=Fal
         prompt = (REFACTOR if mode == "refactor" else ASK) + "\n\n" + question.strip()
         if snapshot:
             prompt = "Use the historical snapshot only. Do not infer current state.\n" + prompt
+    prompt = cutoff_notice(m) + "\n\n" + prompt
     run = directory / f"turn-{turn:04}"
     require(not run.exists() and not (directory / "session.pending").exists(),
             f"Unresolved attempt. Inspect {run} before any retry.")
     if send is None:
-        return dict(summary(m), model=MODEL, mode=mode, action=action, fork=name, historical=snapshot,
-                    source_session=history["session"] if history else None, sent=False)
+        preview = dict(summary(m), model=MODEL, mode=mode, action=action, fork=name, historical=snapshot,
+                       source_session=history["session"] if history else None, sent=False)
+        if at_commit is not None:
+            preview.update(checkout_commit=difference["checkout_commit"], changed_paths=difference["changed_paths"])
+        return preview
     require(send == pack_id, "Supply the exact reviewed pack ID")
     exe = shutil.which("opencode")
     require(exe, "OpenCode is unavailable")
@@ -318,9 +360,10 @@ def ask(folder, action, name="", question="", mode=None, send=None, snapshot=Fal
             cmd.extend(["-f", file])
             expected += '\n\n<file name="' + file + '">\n' + (folder / file).read_bytes().decode() + '\n</file>'
     inputs = [*inputs, sha(expected.encode())]
-    run.mkdir(mode=0o700, parents=True)
-    (run / "question.txt").write_text(prompt)
-    sid, answer, usage = stream(cmd, folder, env, prompt, run)
+    writer = output_writer(folder)
+    writer.mkdir_auto(run, mode=0o700, parents=True, exist_ok=False)
+    writer.write_auto(run / "question.txt", prompt)
+    sid, answer, usage = stream(cmd, folder, env, prompt, run, writer)
     parent = base["session"] if base else None
     if action == "resume":
         require(sid == history["session"], "Unexpected session change")
@@ -328,35 +371,39 @@ def ask(folder, action, name="", question="", mode=None, send=None, snapshot=Fal
         require(sid != parent, "The base was modified. Do not reuse.")
         verify_session(folder, env, parent, base["inputs"])
     verify_session(folder, env, sid, inputs, parent)
-    record = dict(session=sid, base=parent, id=send, model=MODEL, inputs=inputs, turn=turn,
+    record = dict(session=sid, base=parent, id=send, head=m["head"], model=MODEL, inputs=inputs, turn=turn,
                   fork=name, mode=mode, historical=snapshot, usage=usage)
-    (run / "answer.md").write_text(answer + "\n")
-    (run / "receipt.json").write_text(json.dumps(record, indent=2) + "\n")
-    with (directory / "session.pending").open("x") as tmp:
+    writer.write_auto(run / "answer.md", answer + "\n")
+    writer.write_auto(run / "receipt.json", json.dumps(record, indent=2) + "\n")
+    with writer.open_auto(directory / "session.pending", "x") as tmp:
         json.dump(record, tmp)
-    (directory / "session.pending").replace(directory / "session.json")
-    return dict(id=send, pack=str(folder), base=parent or sid, session=sid, fork=name, mode=mode,
+    writer.safe_rename(directory / "session.pending", directory / "session.json", replace=True)
+    return dict(id=send, head=m["head"], pack=str(folder), base=parent or sid, session=sid, fork=name, mode=mode,
                 turn=turn, usage=usage, answer=str(run / "answer.md"), sent=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--pack", help="Pack directory or saved base session ID")
+    cli.add_argument("--pack", help="ags, lab, a pack directory or a saved base session ID")
     action = cli.add_mutually_exclusive_group(required=True)
     action.add_argument("--prime", action="store_true", help="Create the immutable base session")
     action.add_argument("--fork", metavar="NAME", help="Start an independent question from the base")
     action.add_argument("--resume", metavar="NAME", help="Continue an existing fork")
     action.add_argument("--list", action="store_true", help="Print local session IDs and fork names")
+    action.add_argument("--changes", action="store_true", help="Compare the saved commit to current scoped HEAD locally")
     action.add_argument("--usage", action="store_true", help="Check local receipts and report cache reuse")
-    action.add_argument("--packs", action="store_true", help="Find saved bases for this project root")
+    action.add_argument("--packs", action="store_true", help="Find this project's selected overview")
+    action.add_argument("--scoped", action="store_true", help="List scoped sessions separately")
     cli.add_argument("--snapshot", action="store_true", help="Historical questions on a frozen pack only")
+    cli.add_argument("--at-commit", metavar="FULL_SHA", help="Prime only the reviewed, pinned overview as historical")
     cli.add_argument("--mode", choices=("ask", "refactor"), help="Resume inherits its saved mode")
     cli.add_argument("--send", metavar="REVIEWED_PACK_ID")
     cli.add_argument("question", nargs="?", default="")
     args = cli.parse_args()
     try:
-        if args.packs:
-            print(json.dumps(packs(Path.cwd())))
+        require(args.at_commit is None or args.prime, "--at-commit requires --prime")
+        if args.packs or args.scoped:
+            print(json.dumps(packs(Path.cwd(), args.scoped)))
             sys.exit(0)
         require(args.pack, "Specify --pack or use --packs for discovery")
         folder = locate(args.pack)
@@ -365,13 +412,16 @@ if __name__ == "__main__":
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 cli.error("Pack busy. Wait for the active turn to finish before inspecting or reusing it.")
-            if args.usage:
+            if args.changes:
+                result = changes(check(folder, live=False))
+            elif args.usage:
                 result = usage_report(folder)
             elif args.list:
                 result = sessions(folder)
             else:
                 result = ask(folder, "prime" if args.prime else "fork" if args.fork is not None else "resume",
-                             args.fork or args.resume or "", args.question, args.mode, args.send, args.snapshot)
+                             args.fork or args.resume or "", args.question, args.mode, args.send, args.snapshot,
+                             args.at_commit)
             print(json.dumps(result))
     except (ValueError, OSError, KeyError, sqlite3.Error, subprocess.CalledProcessError) as error:
         cli.error(str(error))

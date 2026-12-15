@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*'  # Trigger on version tags (v1.0.0, v3.9.0, etc.)
 
+permissions:
+  contents: read
+
 jobs:
   verify-seal:
     name: Verify Release Seal
@@ -25,7 +28,7 @@ jobs:
 
       - name: Verify release seal exists
         run: |
-          VERSION="${{ github.ref_name }}"
+          VERSION="$GITHUB_REF_NAME"
           SEAL_DIR="NAVIGATION/PROOFS/RELEASES/$VERSION"
           if [ ! -f "$SEAL_DIR/RELEASE_MANIFEST.json" ]; then
             echo "::error::$SEAL_DIR/RELEASE_MANIFEST.json not found - release is not sealed!"
@@ -39,12 +42,12 @@ jobs:
 
       - name: Verify release seal integrity
         run: |
-          VERSION="${{ github.ref_name }}"
-          python -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir . --version "$VERSION" --json | tee seal_result.json
+          VERSION="$GITHUB_REF_NAME"
+          python -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir . --version "$VERSION" --require-complete --pubkey LAW/CONTRACTS/_keys/release.pub --json | tee seal_result.json
 
           # Check if verification passed
           if ! python -c "import json; r=json.load(open('seal_result.json')); exit(0 if r.get('passed') else 1)"; then
-            echo "::error::Release seal verification FAILED - repository may have been tampered with!"
+            echo "::error::Release seal verification failed. Inspect the verifier output."
             cat seal_result.json
             exit 1
           fi
@@ -56,7 +59,7 @@ jobs:
         run: |
           echo "## Release Seal Verified" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Tag: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "Tag: $GITHUB_REF_NAME" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "\`\`\`json" >> $GITHUB_STEP_SUMMARY
           cat seal_result.json >> $GITHUB_STEP_SUMMARY
@@ -65,13 +68,13 @@ jobs:
       - name: Fail summary on broken seal
         if: failure()
         run: |
-          echo "## Release Seal BROKEN" >> $GITHUB_STEP_SUMMARY
+          echo "## Release verification failed" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Tag: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "Tag: $GITHUB_REF_NAME" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The release seal verification failed. This indicates:" >> $GITHUB_STEP_SUMMARY
+          echo "Check the failed step and the verification report. Possible causes include" >> $GITHUB_STEP_SUMMARY
           echo "- Files were modified after sealing" >> $GITHUB_STEP_SUMMARY
           echo "- The manifest or signature was tampered with" >> $GITHUB_STEP_SUMMARY
-          echo "- Files are missing from the sealed manifest" >> $GITHUB_STEP_SUMMARY
+          echo "- The inventory is incomplete, the seal uses a legacy format or paths were excluded" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "Per CCL v1.4 Section 4.1, modifications require clear notice." >> $GITHUB_STEP_SUMMARY

@@ -103,7 +103,7 @@ def generate_adr_content(
     tags_yaml = json.dumps(tag_list)
     return f"""---
 id: "ADR-{adr_number:03d}"
-title: "{title.replace('"', '\\"')}"
+title: {json.dumps(title, ensure_ascii=False)}
 status: "{status_norm}"
 date: "{date}"
 review_date: null

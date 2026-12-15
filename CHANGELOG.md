@@ -2,6 +2,21 @@
 
 # Changelog
 
+## 2026-12-15 — Release preparation
+
+- Document the governance checks, live MCP tools and research entrypoints.
+  Connect workflow filters, commands and Git evidence rules to the current layout.
+- Verify the full tracked inventory for new release seals, including Unicode
+  paths, link targets, submodule commit IDs and signed exclusions. Restore the
+  original signed `v3.9.0` manifest from its tag and document its coverage limits.
+- Review Birdseye 1.3.0 as one set with the AGS and Lab overview builders,
+  graph ranking, retrieval checks, snapshot receipts and cache guidance.
+- Route Birdseye and Delegate outputs through GuardedWriter. Cover private
+  directories, exclusive streams, locks and atomic session updates in tests.
+  Reject moves from outside the writer's approved directories.
+- Encode ADR titles as quoted YAML strings so the skill parses under the
+  Python 3.11 interpreter used by GitHub Actions.
+
 ## 2026-12-14 — Shared Birdseye sessions
 
 - Store `/birdseye` in `CAPABILITY/SKILLS/agents/birdseye` and use discovery

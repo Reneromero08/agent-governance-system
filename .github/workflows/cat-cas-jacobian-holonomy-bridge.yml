@@ -4,14 +4,14 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/jacobian_holonomy_small_wall_bridge_v1/**'
+      - 'THOUGHT/LAB/CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/jacobian_holonomy_small_wall_bridge_v1/**'
       - 'THOUGHT/LAB/CAT_CAS/tests/jacobian_holonomy_small_wall_bridge/**'
       - '.github/workflows/cat-cas-jacobian-holonomy-bridge.yml'
       - '.github/workflows/cat-cas-jacobian-holonomy-bridge-requirements.txt'
   push:
     branches: [main]
     paths:
-      - 'THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/jacobian_holonomy_small_wall_bridge_v1/**'
+      - 'THOUGHT/LAB/CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/jacobian_holonomy_small_wall_bridge_v1/**'
       - 'THOUGHT/LAB/CAT_CAS/tests/jacobian_holonomy_small_wall_bridge/**'
       - '.github/workflows/cat-cas-jacobian-holonomy-bridge.yml'
       - '.github/workflows/cat-cas-jacobian-holonomy-bridge-requirements.txt'
@@ -56,7 +56,7 @@ jobs:
       - name: Run exact reference verifier
         run: >-
           python
-          THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/jacobian_holonomy_small_wall_bridge_v1/bridge_model.py
+          THOUGHT/LAB/CAT_CAS/dormant_gold/d12_jacobian_holonomy_bridge/jacobian_holonomy_small_wall_bridge_v1/bridge_model.py
 
       - name: Run CAT_CAS governance critic
         run: python CAPABILITY/TOOLS/governance/critic.py

@@ -18,6 +18,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents
             if (p/"CAPABILITY/TOOLS/utilities/ags_lab.py").is_file())
 sys.path.insert(0, str(ROOT))
 from CAPABILITY.TOOLS.utilities import ags_lab as lab
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 
 MODEL = "opencode-go/deepseek-v4.1-flash"
 ROUTE = {"providerID": "opencode-go", "id": "deepseek-v4.1-flash"}
@@ -194,7 +195,8 @@ def load_receipt(scratch, key):
 
 
 def save_receipt(scratch, key, **fields):
-    with (scratch/f"delegate-{key}.json").open("x") as out:
+    writer = GuardedWriter.for_directory(scratch)
+    with writer.open_auto(scratch / f"delegate-{key}.json", "x") as out:
         json.dump(dict(model=MODEL, cwd=str(Path.cwd()), **fields), out)
 
 
@@ -292,7 +294,9 @@ def resolve_scratch(explicit):
     if explicit is not None:
         return _validate_non_codex_scratch(explicit)
     default_dir = ROOT / DEFAULT_SCRATCH_SUBPATH
-    default_dir.mkdir(parents=True, exist_ok=True)
+    require(not _is_ram_backed(default_dir), "RAM-backed Scratch is forbidden")
+    writer = GuardedWriter.for_directory(default_dir)
+    writer.mkdir_tmp(default_dir)
     return _validate_non_codex_scratch(default_dir)
 
 

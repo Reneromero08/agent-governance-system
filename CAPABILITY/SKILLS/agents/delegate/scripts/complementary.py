@@ -92,6 +92,7 @@ def execute(api, scratch, request):
     progress(status="started")
     started = monotonic()
     results = {}
+    writer = api.GuardedWriter.for_directory(scratch)
     with (scratch / f"delegate-{key}.json").open("r") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         pending = {}
@@ -116,9 +117,9 @@ def execute(api, scratch, request):
                         record = dict(session=report["session"], answer_sha256=digest(report["answer"]))
                         path = pending[job]
                         tmp = path.with_suffix("." + secrets.token_hex(8) + ".pending")
-                        with tmp.open("x") as out:
+                        with writer.open_auto(tmp, "x") as out:
                             json.dump(record, out)
-                        tmp.rename(path)
+                        writer.safe_rename(tmp, path)
                         results[job] = dict(report, reused=False)
                     except (OSError, ValueError, RuntimeError, KeyError, TypeError,
                             sqlite3.Error, subprocess.CalledProcessError) as exc:

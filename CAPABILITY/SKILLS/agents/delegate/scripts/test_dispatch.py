@@ -3,7 +3,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import sqlite3
 import sys
 import tempfile
@@ -188,11 +187,9 @@ class PermissionTests(unittest.TestCase):
 
 class ScratchResolutionTests(unittest.TestCase):
     def _disk_tmpdir(self):
-        base = api.ROOT / "LAW/CONTRACTS/_runs/_tmp"
-        base.mkdir(parents=True, exist_ok=True)
-        path = Path(tempfile.mkdtemp(prefix="delegate_test_", dir=str(base)))
-        self.addCleanup(shutil.rmtree, path, True)
-        return path
+        supplied = os.environ.get("AGS_LAB_SCRATCH")
+        base = api.resolve_scratch(Path(supplied) if supplied else None)
+        return Path(tempfile.mkdtemp(prefix="delegate_test_", dir=base))
 
     def test_codex_turn_enforces_strict_codex_scratch(self):
         with patch.dict(os.environ, {"CODEX_THREAD_ID": "codex-thread-123"}, clear=False), \
@@ -209,6 +206,7 @@ class ScratchResolutionTests(unittest.TestCase):
             self.assertEqual(api.resolve_scratch(disk_dir), disk_dir.resolve())
 
     def test_non_codex_defaults_to_gitignored_disk_scratch(self):
+        self.enterContext(patch.object(api, "ROOT", self._disk_tmpdir()))
         env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
         with patch.dict(os.environ, env, clear=True), \
                 patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):

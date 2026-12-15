@@ -123,5 +123,70 @@ def test_guarded_writer_mkdir_operations():
         print("✓ GuardedWriter mkdir commit-gate test passed")
 
 
+def test_private_streams_and_atomic_publication(tmp_path):
+    store = tmp_path / "packs"
+    writer = GuardedWriter.for_directory(store, durable=True)
+    with pytest.raises(FirewallViolation, match="DURABLE_WRITE_BEFORE_COMMIT"):
+        writer.mkdir_auto(store)
+    writer.open_commit_gate()
+    writer.mkdir_auto(store, mode=0o700, exist_ok=False)
+    if sys.platform != "win32":
+        assert store.stat().st_mode & 0o077 == 0
+    with pytest.raises(FileExistsError):
+        writer.mkdir_auto(store, exist_ok=False)
+    pending = store / "session.pending"
+    current = store / "session.json"
+    writer.write_auto(current, "previous")
+    with writer.open_auto(pending, "x") as output:
+        output.write("next")
+    with pytest.raises(FileExistsError):
+        writer.open_auto(pending, "x")
+    assert current.read_text() == "previous"
+    writer.safe_rename(pending, current, replace=True)
+    assert not pending.exists() and current.read_text() == "next"
+    closed = GuardedWriter.for_directory(store, durable=True)
+    with pytest.raises(FirewallViolation):
+        closed.open_auto(store / "log", "xb")
+    with pytest.raises(FirewallViolation):
+        closed.safe_rename(current, pending, replace=True)
+    with pytest.raises(ValueError):
+        writer.open_auto(current, "w")
+    assert current.read_text() == "next"
+
+
+def test_directory_writer_scopes_both_ends_of_publication(tmp_path):
+    scratch = tmp_path / "scratch"
+    writer = GuardedWriter.for_directory(scratch)
+    writer.mkdir_auto(scratch)
+    receipt = scratch / "receipt"
+    with writer.open_auto(receipt, "xb") as log:
+        log.write(b"first")
+    with writer.open_auto(receipt, "a") as lock:
+        lock.write(" second")
+    outside = tmp_path / "another"
+    outside.write_text("unchanged")
+    with pytest.raises(FirewallViolation):
+        writer.open_auto(outside, "a")
+    with pytest.raises(FirewallViolation):
+        writer.safe_rename(outside, receipt, replace=True)
+    with pytest.raises(FirewallViolation):
+        writer.safe_rename(receipt, outside, replace=True)
+    assert receipt.read_bytes() == b"first second"
+    assert outside.read_text() == "unchanged"
+
+
+def test_directory_writer_rejects_symlink_escape(tmp_path):
+    store = tmp_path / "runs"
+    writer = GuardedWriter.for_directory(store)
+    writer.mkdir_auto(store)
+    link = store / "other"
+    link.symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(ValueError):
+        GuardedWriter.for_directory(link)
+    with pytest.raises(FirewallViolation):
+        writer.open_auto(link / "output", "x")
+    assert not (tmp_path / "output").exists()
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

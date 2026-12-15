@@ -193,7 +193,8 @@ def commit(api, previous, request):
 def execute(api, scratch, request, phase):
     check(isinstance(request, dict), "Expected a JSON object")
     # Serialize resumes. A second writer must see the first turn's updated session.
-    with (scratch/"delegate-managed.lock").open("a") as lock:
+    writer = api.GuardedWriter.for_directory(scratch)
+    with writer.open_auto(scratch / "delegate-managed.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         previous = resume(api, os.environ, scratch, request["receipt"]) if "receipt" in request else {}
         if phase == "commit":
@@ -210,8 +211,8 @@ def execute(api, scratch, request, phase):
         rules = grants(request, previous)
         key = secrets.token_hex(16)
         runtime = scratch/"delegate-runtime"
-        runtime.mkdir(exist_ok=True)
         check(runtime.resolve() == runtime, "Invalid runtime path")
+        writer.mkdir_tmp(runtime, parents=False)
         env, contract = api.environment(runtime, True, rules)
         env.update(XDG_CONFIG_HOME=str(runtime/"config"), XDG_STATE_HOME=str(runtime/"state"),
                    GIT_OPTIONAL_LOCKS="0", PYTHONDONTWRITEBYTECODE="1")

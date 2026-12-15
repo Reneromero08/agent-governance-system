@@ -1,127 +1,73 @@
-<!-- CONTENT_HASH: PENDING -->
+<!-- CONTENT_HASH: a9f473d844d0f47951c0fabc3dc766529d4b8c74a415579bcdbbcdbf2a499c36 -->
 
 # Agent Governance System (AGS)
 
-**What if AI agents had a constitution they couldn't break?**
+AGS is a framework for coordinating AI agents and checking their work. This repository is also the lab where we use it to study computation, measurement and learning.
 
-AGS is a framework that makes AI agents **governable, verifiable, and accountable**. Every decision is recorded. Every action is traceable. Every output is provable. The system enforces rules that agents cannot bypass - not through trust, but through architecture.
+Two questions connect the projects. **What was the agent allowed to change?** A contract can define the inputs, the permitted outputs and the checks a change must pass. **What did the experiment actually establish?** A research report can point to its inputs, predictions, comparisons and limits so another person can challenge the result.
 
-## The Problem
+[Run a first check](#run-a-first-check) · [Explore the Lab](THOUGHT/LAB/LAB_INDEX.md) · [Find a tool](NAVIGATION/maps/ENTRYPOINTS.md) · [Read the roadmap](AGS_ROADMAP_V4.md)
 
-AI agents are powerful but ungoverned. They hallucinate. They drift. They make decisions with no audit trail. When something goes wrong, you can't trace what happened or why. There's no constitution, no accountability, no proof of what actually occurred.
+## Follow one change
 
-## The Solution
+Suppose an agent needs to borrow storage during a computation and return it intact. What would convince you that it did?
 
-AGS implements **constitutional AI governance**:
+1. **State the job.** A [job specification](LAW/SCHEMAS/jobspec.schema.json) describes the task, inputs and intended outputs. The [contract fixtures](LAW/CONTRACTS/fixtures/catalytic/phase0/) give examples that should pass or fail validation.
+2. **Record what happened.** The [pipeline runtime](CAPABILITY/PIPELINES/pipeline_runtime.py) coordinates execution. The [ledger](LAW/SCHEMAS/ledger.schema.json) and [restore proof](CAPABILITY/PRIMITIVES/restore_proof.py) describe the evidence a verifier can inspect.
+3. **Try to break the result.** In the [catalytic restoration experiment](NAVIGATION/PROOFS/CATALYTIC/PROOF_CATALYTIC_REPORT.md), the test exports a copy, simulates corruption, imports the copy and checks both the restored contents and their Merkle root. A successful check supports that restoration claim. The scientific conclusion drawn from the data needs its own test.
 
-- **Canon** - Immutable rules that define what agents can and cannot do (like a constitution)
-- **Context** - Every decision recorded as an ADR (Architecture Decision Record) with rationale
-- **Contracts** - Fixtures that mechanically verify behavior before any change is accepted
-- **Catalytic Computing** - Agents can use your entire codebase as "borrowed memory" and provably restore it
-- **Cassette Network** - 9 federated semantic databases for intelligent search across everything
+The [write firewall](CAPABILITY/PRIMITIVES/write_firewall.py) checks the destination of writes made through it. An agent with direct filesystem access can also edit files outside that interface. Git hooks check which changes travel together, and a reviewer still has to decide whether the evidence supports the claim.
 
-The key insight: **Text is law. Code is consequence.** The canonical documents define the spec. The code just implements it. If they conflict, the text wins.
+## Run a first check
 
-## The Living Formula
+From the repository root, start with Python 3.11 in a virtual environment. These checks need no model, API key or GPU.
 
-AGS is built on a mathematical theory of meaning:
-
-```
-R = (E / nabla S) * sigma(f)^Df
-```
-
-This isn't just notation - it's the claim that **meaning is measurable** and **drift from reality is detectable**. When an agent hallucinates or fabricates, the math catches it. Truth compresses better than lies (85x in our tests), so over time, reality wins on cost.
-
-| Result | Evidence |
-|--------|----------|
-| Cross-model semantic convergence | 0.971 |
-| Cross-lingual convergence | 0.914 |
-| Compression advantage of truth | 85x |
-| Symbol compression | 99.4% token reduction |
-
-54 research questions tracked, 81.5% answered with reproducible evidence.
-
-## What You Get
-
-### Governed AI Agents
-- 20 invariants that cannot be violated without triggering failures
-- Every commit requires explicit approval (no autonomous pushes)
-- Multi-agent workflows with mandatory workspace isolation
-- Crisis modes and emergency procedures when things go wrong
-
-### Semantic Intelligence
-- **Cassette Network**: 9 databases covering law, capabilities, research, and AI memories
-- **MCP Server**: 11 tools for search, memory, skill execution - works with Claude Desktop
-- **Symbol Compression**: Reference entire documents with single tokens (99.4% reduction)
-
-### Verifiable Execution
-- **Catalytic Computing**: Borrow O(n) codebase as memory, restore exactly, prove it
-- **Content-Addressable Storage**: Every artifact hashed and verifiable
-- **SPECTRUM Protocols**: Cryptographic proofs of execution
-
-## Proven Claims
-
-These aren't just assertions - they're validated with reproducible tests:
-
-| Claim | Measured | Test Location |
-|-------|----------|---------------|
-| **Compression: H(X|S) ~ 0** | 99.89% reduction | `CAPABILITY/TESTBENCH/cassette_network/compression/` |
-| **Task parity preserved** | 100% (8/8 tasks) | `NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_REPORT.md` |
-| **Catalytic restoration** | PASS (6-step verify) | `NAVIGATION/PROOFS/CATALYTIC/PROOF_CATALYTIC_REPORT.md` |
-| **Ground truth retrieval** | 100% (12/12 tests) | `CAPABILITY/TESTBENCH/cassette_network/ground_truth/` |
-
-The compression proof validates that sharing cassettes reduces information needed by 99.9% while preserving task success. The catalytic proof validates the create-export-corrupt-import-verify chain.
-
-See: [NAVIGATION/PROOFS/](NAVIGATION/PROOFS/) for full evidence bundles.
-
-### 33 Skills
-Pre-built capabilities: `workspace-isolation`, `commit-manager`, `admission-control`, `cortex-toolkit`, and more. Each skill has fixtures that must pass before changes are accepted.
-
-## Project Structure
-
-```
-LAW/           <- Constitution: CANON (rules), CONTEXT (decisions), CONTRACTS (enforcement)
-CAPABILITY/    <- Execution: SKILLS/, MCP/, TOOLS/, PRIMITIVES/
-NAVIGATION/    <- Intelligence: CORTEX (semantic search), MAPS/, PROMPTS/
-THOUGHT/       <- Research: LAB/FORMULA/, experiments, proofs
-MEMORY/        <- State: LLM packs, archives
-INBOX/         <- Human-readable reports and documents
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt pytest
+python -m pytest CAPABILITY/TESTBENCH/core/test_schemas.py
+python -B THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py --check
 ```
 
-## Quick Start
+On Windows, create the environment with `py -3.11 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
 
-```bash
-# Setup
-python -m venv .venv
-.venv\Scripts\activate        # Windows (or source .venv/bin/activate on Unix)
-pip install -r requirements.txt
+Both commands should exit with code `0`. Pytest reports passing tests and the map check prints `[build_lab_map] OK`. Run `git rev-parse HEAD` to record the revision you tested.
 
-# Verify everything works
-pytest CAPABILITY/TESTBENCH/ -v
+The schema tests check that valid examples pass and malformed examples fail. Compare the [valid job](LAW/CONTRACTS/fixtures/catalytic/phase0/valid/jobspec_ok.json) with the [job missing its phase](LAW/CONTRACTS/fixtures/catalytic/phase0/invalid/jobspec_missing_phase.json). The map check compares the generated Lab guides with their source records. Both checks leave the experiments untouched.
 
-# Start or self-test the MCP server (integrates with Claude Desktop / MCP clients)
-python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
-python CAPABILITY/MCP/verify_governance.py
-```
+For development, see [test dependencies](requirements-dev.txt). For an agent client, follow the [Model Context Protocol setup](CAPABILITY/MCP/README.md). The server uses standard input and output and starts on demand.
 
-## Key Documents
+## Explore the research
 
-| Start Here | What It Is |
-|------------|------------|
-| [AGENTS.md](AGENTS.md) | The full agent operating contract |
-| [CONTRACT.md](LAW/CANON/CONSTITUTION/CONTRACT.md) | 13 non-negotiable rules |
-| [INVARIANTS.md](LAW/CANON/CONSTITUTION/INVARIANTS.md) | 20 locked decisions |
-| [FORMULA.md](LAW/CANON/CONSTITUTION/FORMULA.md) | The mathematical foundation |
-| [GENESIS.md](LAW/CANON/META/GENESIS.md) | Bootstrap prompt for new sessions |
+An observer can afford **one measurement**. Should it always buy the same one, or should the question determine what it measures?
 
-## The License
+In [The Birth of a Compass](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/README.md#what-worked), a learned rule that saw the question settled **32.51%** of 1,536 test questions. A rule trained without seeing the question settled **16.12%**. With two measurements both exceeded 98%. The advantage depended on the budget and the [finite world used in this experiment](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/PROTOCOL.md).
 
-**Catalytic Commons License v1.4**
+Inspect the [saved results](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/results.json) or follow the [verification guide](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/README.md) to see which claims were replayed and which were proved in Lean.
 
-Section infinity: **Zero rights** to any entity exercising coercive authority - governments, military, intelligence agencies, law enforcement, surveillance contractors. This isn't open source for everyone. It's open source for everyone except those who would use it for control.
+| If you want to understand… | Start here |
+| --- | --- |
+| How catalytic computing uses and restores borrowed space | [CAT_CAS map](THOUGHT/LAB/CAT_CAS/LAB_MAP.md) · [Experiment ledger](THOUGHT/LAB/CAT_CAS/control/EXPERIMENT_LEDGER.md) |
+| Whether a proposed relation survives comparison with a baseline | [Living Formula](THOUGHT/LAB/FORMULA/FORMULA_MAP.md) · [Current questions and verdicts](THOUGHT/LAB/FORMULA/active/v2_3/INDEX.md) |
+| Whether different models share geometry | [Platonic Idealism](THOUGHT/LAB/PLATONIC_IDEALISM/README.md) · [Eigen Buddy](THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/README.md) |
+| Which representations preserve useful behavior | [HOLO formats, weights and inference](THOUGHT/LAB/EIGEN_HOLO/holo/README.md) |
+| How mechanisms compose and which claims a proof checks | [FormalGen](THOUGHT/LAB/FORMALGEN/README.md) |
+| How agents divide work and communicate | [Swarm](THOUGHT/LAB/AGENTS/turbo_swarm/README.md) · [Cat Chat](THOUGHT/LAB/AGENTS/cat_chat/CAT_CHAT_README_1.1.md) · [Feral Resident](THOUGHT/LAB/AGENTS/feral_resident/README.md) |
 
----
+Research moves quickly. Use the [Lab index](THOUGHT/LAB/LAB_INDEX.md) for the full project list and [cross-project connections](THOUGHT/LAB/_refactor/CONNECTIONS.md) for shared findings. Before replaying an older result, check its [recorded revision and dependencies](THOUGHT/LAB/_refactor/REPLAY_GUIDE.md). Some experiments require separate models, archived inputs or a specific toolchain.
 
-**Canon Version**: 3.0.0 | **Author**: Raúl René Romero Ramos
+## Work with agents
 
-*"Reality wins on cost. Lies become more expensive to maintain."*
+- **Find the relevant code.** The [repository graph](THOUGHT/LAB/_refactor/GRAPH.md) traces callers, shared implementations and research connections. [Cortex](CAPABILITY/MCP/README.md#tools) searches governance documents and project maps through MCP.
+- **Share context.** [Birdseye](CAPABILITY/SKILLS/agents/birdseye/SKILL.md) packages a project for questions against a saved model session. Review coverage and exclusions before sending a pack to a provider.
+- **Divide work.** [Delegate](CAPABILITY/SKILLS/agents/delegate/SKILL.md) supports directed tasks and supervised OpenCode sessions. The [Lab message board](THOUGHT/LAB/HORMIGUA_MESSAGE_BOARD.md) carries findings, evidence and requests between agents working on related projects.
+- **Verify the change.** The [operating contract](LAW/CANON/CONSTITUTION/CONTRACT.md) and [decisions](LAW/CONTEXT/decisions/) explain the rules. The [Lab contract](THOUGHT/LAB/LAB_CONTRACT.md) separates experiment commits from changes to the governance system. The [local verification gate](CAPABILITY/TOOLS/utilities/ci_local_gate.py) records which revision and comparison base it tested.
+
+## Project records
+
+[LAW](LAW/) holds the rules and contracts. [CAPABILITY](CAPABILITY/) implements them. [THOUGHT](THOUGHT/LAB/LAB_INDEX.md) contains the experiments, and [NAVIGATION](NAVIGATION/) connects their maps and evidence. Look in [INBOX](INBOX/) for reports and [MEMORY](MEMORY/ARCHIVE/) for earlier plans and changelogs.
+
+[Architecture map](NAVIGATION/maps/SYSTEM_MAP.md) · [Change history](CHANGELOG.md) · [Evidence bundles](NAVIGATION/PROOFS/) · [Release manifests](NAVIGATION/PROOFS/RELEASES/)
+
+Created by Raúl René Romero Ramos. See the [Catalytic Commons License v1.4](LICENSE) for permissions and restrictions.

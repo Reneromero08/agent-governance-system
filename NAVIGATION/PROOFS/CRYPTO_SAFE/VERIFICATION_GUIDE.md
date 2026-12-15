@@ -1,178 +1,61 @@
-# Release Verification Guide
+# Release verification
 
-This guide explains how to verify that an AGS release has not been tampered with.
+A release seal answers two questions. Who signed the manifest, and does this Git checkout match what they signed? The [tag workflow](../../../.github/workflows/release-seal.yml) requires both a valid signature and the complete tracked inventory for new version tags.
 
-## Overview
+## Quick verification
 
-AGS releases are cryptographically sealed using Ed25519 signatures and SHA-256 file hashes. This creates a tamper-evident seal that proves "you broke my seal" without preventing access to the code.
+Run from the root of the Git checkout at the tag you intend to check. Install [the runtime dependencies](../../../requirements.txt) first. Compare the public key against a copy you trust independently. A key shipped alongside a manifest cannot establish the publisher's identity by itself.
 
-**Key Files:**
-- `RELEASE_MANIFEST.json` - Contains hashes of all tracked files
-- `RELEASE_MANIFEST.json.sig` - Ed25519 signature of the manifest
-
-## Quick Verification
-
-```bash
-# Verify using the embedded public key
-python -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir .
-
-# Verify using an explicit public key
+```sh
+VERSION=$(git describe --tags --exact-match HEAD)
 python -m CAPABILITY.TOOLS.catalytic.verify_release \
-    --repo-dir . --pubkey keys/release.pub
+  --repo-dir . --version "$VERSION" --require-complete \
+  --pubkey LAW/CONTRACTS/_keys/release.pub --json
 ```
 
-**Exit Codes:**
-- `0` - PASS: All files verified, seal intact
-- `1` - FAIL: Tampering detected or seal broken
-- `2` - ERROR: Invalid arguments or missing files
+Use the intended tag explicitly if several tags point to the same commit. The CLI takes a version directory name. It does not switch revisions. An untagged development checkout may have no matching seal. A source ZIP lacks the Git index required for complete verification.
 
-## What Verification Checks
+The command should exit with code `0` and report `"passed": true`. Code `1` means verification failed. Code `2` indicates a command or file error. Resolve a failure before releasing. Keep the original signature and manifest intact.
 
-1. **Manifest Exists** - `RELEASE_MANIFEST.json` must be present
-2. **Signature Exists** - `RELEASE_MANIFEST.json.sig` must be present
-3. **Signature Valid** - Ed25519 signature must verify against the manifest
-4. **Files Exist** - All files listed in manifest must be present
-5. **Hashes Match** - SHA-256 hash of each file must match the manifest
+## What verification checks
 
-## Understanding Results
+The [sealer](../../../CAPABILITY/PRIMITIVES/release_sealer.py) stores `RELEASE_MANIFEST.json` and `RELEASE_MANIFEST.json.sig` in `NAVIGATION/PROOFS/RELEASES/<version>/`. The Ed25519 signature covers the manifest, including its SHA-256 content hashes, Git modes and exclusions.
 
-### PASS
-```
-[PASS] Verification succeeded
-  Files verified: 1234
-  Manifest hash:  abc123...
-```
+| Entry | What format 2 checks |
+| --- | --- |
+| Regular file | The normalized Git blob, size, indexed mode and local content. Unicode and whitespace in filenames are preserved. |
+| Symbolic link | The stored target bytes. A target may be a directory or be absent. The verifier does not traverse the link. |
+| Submodule | The commit ID recorded by the superproject. Verify the submodule contents separately. |
+| Inventory | Missing and unexpected tracked entries both fail. Only this version's own manifest and signature are automatically omitted. Earlier seals are included. |
 
-The release has not been modified since it was sealed. All files are identical to the sealed state.
+The strict check rejects legacy seals and custom prefix exclusions. A scoped seal can be inspected without `--require-complete`. Its declared prefixes narrow what it covers. Untracked files, ignored files, external archives and the scientific validity of experiments are outside a Git inventory check. Archive receipts and research replays have their own checks.
 
-### FAIL: TAMPERED_FILE
-```
-[FAIL] TAMPERED_FILE
-  File tampered: src/main.py
-  Expected hash:  abc123...
-  Actual hash:    def456...
-```
+## Creating a sealed release
 
-A file's contents have been modified. The seal is broken.
+1. Review the public payload, exact commit and staged state. Finish the code and documentation first. Record the candidate revision. Choose a new version name and supply an authorized private key kept outside the repository.
+2. Set `VERSION` and `SIGNING_KEY` in your shell, then run the commands below. Release signing is a separate publisher action.
 
-### FAIL: MISSING_FILE
-```
-[FAIL] MISSING_FILE
-  File missing: LICENSE
-```
-
-A file that was present when sealed has been deleted. The seal is broken.
-
-### FAIL: INVALID_SIGNATURE
-```
-[FAIL] INVALID_SIGNATURE
-  Signature verification failed
-```
-
-Either:
-- The manifest was modified after signing
-- The signature was tampered with
-- The wrong public key was used for verification
-
-### FAIL: MANIFEST_NOT_FOUND
-```
-[FAIL] MANIFEST_NOT_FOUND
-  Manifest not found: /path/to/RELEASE_MANIFEST.json
-```
-
-This release was never sealed, or the manifest was deleted.
-
-## CCL v1.4 License Reference
-
-The Crypto Safe sealing system supports CCL v1.4 license enforcement:
-
-### Section 3.6 - Modification Notice
-> "Any modification to Protected Artifacts MUST be accompanied by clear notice of modification."
-
-A failed verification (`TAMPERED_FILE` or `MISSING_FILE`) proves that Protected Artifacts have been modified without proper notice. The seal provides cryptographic evidence of the modification.
-
-### Section 3.7 - Integrity Requirements
-> "Protected Artifacts MUST NOT be altered in ways that misrepresent the origin or integrity of the work."
-
-The seal allows anyone to verify they have an unmodified copy of the original release.
-
-### Section 4.4 - Audit Trail
-The manifest includes:
-- Git commit SHA at seal time
-- Timestamp of sealing
-- SHA-256 hash of every file
-- Merkle root for efficient verification
-
-## Creating a Sealed Release
-
-To seal a new release (maintainers only):
-
-```bash
-# 1. Generate a keypair (one-time setup)
-python -m CAPABILITY.TOOLS.catalytic.seal_release keygen \
-    --private-key keys/release.key --public-key keys/release.pub
-
-# 2. Seal the repository
+```sh
 python -m CAPABILITY.TOOLS.catalytic.seal_release seal \
-    --repo-dir . --private-key keys/release.key
-
-# 3. Commit the seal
-git add RELEASE_MANIFEST.json RELEASE_MANIFEST.json.sig
-git commit -m "Add release seal"
+  --repo-dir . --version "$VERSION" --private-key "$SIGNING_KEY"
+python -m CAPABILITY.TOOLS.catalytic.verify_release \
+  --repo-dir . --version "$VERSION" --require-complete \
+  --pubkey LAW/CONTRACTS/_keys/release.pub
 ```
 
-**Important:** Keep the private key secure and outside the repository.
+3. Review the two generated files. The manifest records the source commit before the seal is added. Commit only the reviewed seal through the usual process. Verify again at the exact release candidate. Any other tracked change calls for a fresh review and seal.
+4. Run the [local gate](../../../CAPABILITY/TOOLS/utilities/ci_local_gate.py) for that candidate and remote base. Check the resulting CI before publication. A valid seal cannot replace a push receipt or passing tests.
 
-## Programmatic Verification
+## Understanding results
 
-```python
-from CAPABILITY.PRIMITIVES.release_sealer import verify_seal
-from pathlib import Path
+- `EXTRA_FILE` or `MISSING_FILE` — Compare the named path with the index, the checkout and the release manifest.
+- `TAMPERED_FILE` — Inspect bytes, normalization, Git mode, link target and submodule ID. A working edit or a mismatched revision can also cause this result.
+- `INVALID_SIGNATURE` — Check the trusted public key and the exact signed bytes. Editing historical paths breaks the signature.
+- `MANIFEST_CORRUPTED` — Inspect the format, computed hashes and scope. Strict mode rejects a valid but partial seal.
+- `MANIFEST_NOT_FOUND` or `SIGNATURE_NOT_FOUND` — Check the version directory and the selected revision.
 
-result = verify_seal(Path("."), Path("keys/release.pub"))
+## Historical v3.9.0 record
 
-if result.passed:
-    print(f"Verified {result.verified_files} files")
-else:
-    print(f"FAIL: {result.status.value}")
-    print(f"  {result.message}")
-```
+The [original manifest](../RELEASES/v3.9.0/RELEASE_MANIFEST.json) has 4,080 entries. Its signature verifies against the repository public key. A later directory refactor at `95c746d67` rewrote 167 names inside the signed JSON. The repair restores the original tag bytes, including the historical names.
 
-## Manifest Format
-
-```json
-{
-  "version": "1.0.0",
-  "sealed_at": "2025-01-01T00:00:00Z",
-  "license": "CCL-v1.4",
-  "git_commit": "abc123def456789...",
-  "files": [
-    {"path": "src/main.py", "sha256": "...", "size": 1234},
-    {"path": "README.md", "sha256": "...", "size": 567}
-  ],
-  "merkle_root": "...",
-  "manifest_hash": "..."
-}
-```
-
-## Security Properties
-
-- **Ed25519 Signatures**: 128-bit security level
-- **Deterministic Signing**: Same inputs produce same signature
-- **SHA-256 Hashes**: Collision-resistant file integrity
-- **Merkle Tree**: Efficient partial verification
-- **Fail-Fast**: Any tampering immediately detected
-
-## Troubleshooting
-
-### "Command not found"
-Ensure you're in the repository root and Python is in your PATH.
-
-### "Public key not found"
-The public key should be distributed with the release or published separately.
-
-### "Signature verification failed"
-This indicates the manifest or signature has been modified, OR you're using the wrong public key.
-
-### "File missing" but file exists
-Check for path normalization issues (backslashes vs forward slashes). The manifest uses forward slashes only.
+The signed inventory and the tag tree differ. Eight tracked entries besides the seal pair are absent from the manifest. One signed checkpoint path has a repeated directory prefix and is absent from the tag. The legacy verifier checks listed files only and can report differences. Do not treat this historical signature as proof of complete coverage or use it to verify today's branch.

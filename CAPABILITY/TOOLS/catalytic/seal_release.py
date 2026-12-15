@@ -10,15 +10,15 @@ Usage:
   python -m CAPABILITY.TOOLS.catalytic.seal_release keygen
 
   # Seal the repository (uses default key location)
-  python -m CAPABILITY.TOOLS.catalytic.seal_release seal --repo-dir .
+  python -m CAPABILITY.TOOLS.catalytic.seal_release seal --repo-dir . --version "$VERSION"
 
   # Seal with custom key path
   python -m CAPABILITY.TOOLS.catalytic.seal_release seal \
-      --repo-dir . --private-key /path/to/custom.key
+      --repo-dir . --version "$VERSION" --private-key /path/to/custom.key
 
   # Seal with exclusions
   python -m CAPABILITY.TOOLS.catalytic.seal_release seal \
-      --repo-dir . --exclude .ags-cas --exclude .git
+      --repo-dir . --version "$VERSION" --exclude examples/
 
 Exit codes:
   0: Success

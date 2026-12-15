@@ -6,26 +6,26 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/phase6-legacy-regression.yml"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/carrier_witness_closure/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/l4b_orbitstate/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/gate_r/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/combined_observability_campaign/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/contracts/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/runtime/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/analysis/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/qualification/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/schemas/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/tests/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/acquisition/**"
-      - "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/10_cross_core_wormhole/slot2_pdn/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/carrier_witness_closure/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/l4b_orbitstate/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/gate_r/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/combined_observability_campaign/**"
+      - "THOUGHT/LAB/CAT_CAS/primitives/p03_holo_runtime/holo_runtime/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/holo_runtime_v2/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/contracts/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/runtime/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/analysis/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/qualification/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/schemas/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/tests/**"
+      - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/acquisition/**"
+      - "THOUGHT/LAB/CAT_CAS/baselines/b08_phase_bm_reference/phase6_construct_terminus/10_cross_core_wormhole/slot2_pdn/**"
 
 permissions:
   contents: read
 
 env:
-  FRONTIER_ROOT: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier
+  FRONTIER_ROOT: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6
 
 jobs:
   phase6-v1-v2-and-gate-r:
@@ -40,36 +40,36 @@ jobs:
         run: python -m pip install --disable-pip-version-check "numpy>=1.26,<3"
 
       - name: Phase 6B.5D carrier consolidation
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/carrier_witness_closure
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/carrier_witness_closure
         run: python theory_gate_audit/test_carrier_consolidation.py
 
       - name: Gate R orbit-state and review tests
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/l4b_orbitstate
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/l4b_orbitstate
         run: |
           make clean all test
           make run
 
       - name: Gate R status verification
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/gate_r
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/gate_r
         run: |
           python test_gate_r_review.py
           python verify_gate_r_status.py
 
       - name: Combined observability V1/V2 Python tests
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/combined_observability_campaign
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/combined_observability_campaign
         run: |
           python -m py_compile *.py
           python verify_campaign_authorization.py
           python -m unittest discover -s . -p 'test_*.py' -v
 
       - name: Combined analysis and V2 contract tests
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/combined_observability_campaign
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/combined_observability_campaign
         run: |
           python -m unittest discover -s analysis -p 'test_*.py' -v
           python -m unittest discover -s v2 -p 'test_*.py' -v
 
       - name: Holo runtime V1 & V2 strict C, ASan/UBSan, and waveform tests
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/holo_runtime_v2
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/holo_runtime_v2
         run: |
           gcc -std=c11 -O2 -pthread -Wall -Wextra -Werror combined_pdn_runner.c combined_pdn_hardware.c captured_file.c -o combined_pdn_runner -lm
           python -m unittest -v test_combined_pdn_runner.py test_captured_file.py test_waveform_equivalence.py test_slot2_primitive_identity.py
@@ -78,7 +78,7 @@ jobs:
           rm -f combined_pdn_runner combined_pdn_runner_asan combined_pdn_runner_ubsan
 
       - name: Verify combined plan binding
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6
         run: python gate_r/verify_combined_plan_binding.py --repo-root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/combined_plan"
 
   phase6b6-nonhardware-qualification:
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-24.04
     defaults:
       run:
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6
     steps:
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
         with:
@@ -94,8 +94,18 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.11"
+      - name: Verify the original qualification snapshot after history migration
+        working-directory: .
+        run: |
+          set -euo pipefail
+          subject=d351a62f4f211589d57359d872734757b6e280d9
+          tree=1a927b20cb2d712a7220a823621c8fc83cbc984d
+          if ! git cat-file -e "$subject^{commit}" 2>/dev/null; then
+            git fetch --no-tags --no-write-fetch-head --depth=1 origin "$subject"
+          fi
+          test "$(git rev-parse "$subject^{tree}")" = "$tree"
       - name: Install qualification dependencies
-        run: python -m pip install --disable-pip-version-check -r ../../../../../../../../requirements.txt
+        run: python -m pip install --disable-pip-version-check -r "$GITHUB_WORKSPACE/requirements.txt"
       - name: Qualification contract, strict C, equivalence, and focused tests
         run: |
           set -euo pipefail
@@ -127,7 +137,7 @@ jobs:
           python "$FRONTIER_ROOT/phase6b6/acquisition/gate_a/verify_gate_a_exact_bindings.py"
           python "$FRONTIER_ROOT/phase6b6/acquisition/gate_a/verify_gate_a_plan_bindings.py"
       - name: Gate A adapter Python tests, C strict/ASan/UBSan self-tests, and bundle check
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/acquisition/gate_a/adapter
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/acquisition/gate_a/adapter
         run: |
           set -euo pipefail
           python -m compileall -q .
@@ -164,7 +174,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Frequency precondition tests and verification
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/acquisition/gate_a/frequency_precondition
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/acquisition/gate_a/frequency_precondition
         run: |
           set -euo pipefail
           python -m compileall -q .
@@ -172,7 +182,7 @@ jobs:
           python verify_gate_a_frequency_precondition_review.py
           python verify_gate_a_frequency_precondition_observation.py
       - name: Frequency preparation and authority transport checks
-        working-directory: THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/14_noncollapse_frontier/phase6b6/acquisition/gate_a/frequency_preparation
+        working-directory: THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/acquisition/gate_a/frequency_preparation
         run: |
           set -euo pipefail
           python -m compileall -q .

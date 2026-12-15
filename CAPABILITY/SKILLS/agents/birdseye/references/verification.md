@@ -1,6 +1,33 @@
 # Checking Birdseye results
 
-## KV-cache evidence
+## Full overview forks
+
+On 2026-12-15 the AGS and Lab overview sessions each received a README review
+question in a fresh fork. Neither request attached a new pack. Local usage
+receipts for those two turns showed the following counters.
+
+| Scope | Snapshot | Input | Cache read | Cache write |
+| --- | --- | ---: | ---: | ---: |
+| AGS | `177cbf8e4` | 800,641 | 0 | 0 |
+| Lab | `a01ed3fcd` | 3,043,295 | 0 | 0 |
+
+The same AGS and Lab bases had 99.90% and 99.97% cached input on their
+earlier Platonic inventory forks. The Lab follow-up still had 99.14% after
+17 minutes idle. The README requests came about 4 hours 9 minutes and
+3 hours 49 minutes after the last completed AGS and Lab turns respectively.
+Both preserved the original pack message hash. An older benchmark fork also
+missed after 37 minutes on the same day. These gaps do not establish an
+expiration time or the amount billed.
+
+Save the base ID for continuity. Budget for a full read after a pause and
+group related questions while the pack is active. [SubQ's API documentation](https://docs.subq.ai/endpoints/chat-completions-api/)
+recommends a consistent `prompt_cache_key` or `x-session-id` to improve
+reuse odds. It gives no guaranteed retention period. A local fork record
+alone cannot tell us which key reached the provider.
+
+## Historical KV-cache benchmark
+
+The 36-file sample tested session reuse. Its base and all forks are retired from project discovery and Q&A. Use the Lab overview for navigation. Keep the old receipts for cache analysis only.
 
 On 2026-12-14 (Arizona), OpenCode ran `subq/subq-savant-1.4` on 36 complete Lab files at `66dc96e01`. The pack estimate was 75,204 tokens. The two forks asked different questions from the same neutral base. Only research received a follow-up.
 

@@ -1,8 +1,8 @@
 ---
 title: AGS Roadmap V4 (Remaining Work Only)
-version: 4.6.1
-last_updated: 2026-12-06
-scope: Unfinished phases only - Swarm, Omega, and Core Backlog (Phases 1-8, Crypto Safe v3.9.0, EEG Phase 1, CAT_CAS 3.10, CI/MCP/Governance Deslopification COMPLETE)
+version: 4.6.2
+last_updated: 2026-12-15
+scope: Open work and historical milestones for governance, research and agent coordination
 style: agent-readable, task-oriented, minimal ambiguity
 status: Active
 supersedes: AGS_ROADMAP_MASTER.md (deprecated)
@@ -14,7 +14,9 @@ notes:
 
 # AGS Roadmap V4 — Remaining Phases
 
-This roadmap tracks **only unfinished work**. Completed milestones are summarized below and preserved in Git history & `CHANGELOG.md`.
+The version above tracks this document. Release tags have their own [signed records](NAVIGATION/PROOFS/RELEASES/). Start with the [feature map](NAVIGATION/maps/FEATURE_MAP.md) for current commands and the [Lab index](THOUGHT/LAB/LAB_INDEX.md) for research.
+
+The [Swarm inventory](THOUGHT/LAB/AGENTS/turbo_swarm/README.md) links delegation research across projects. The [board](THOUGHT/LAB/_refactor/handoffs/README.md) carries cross-project requests and evidence. The runtime integration below remains a separate goal.
 
 ## Completed Phases (Summary)
 
@@ -25,13 +27,13 @@ This roadmap tracks **only unfinished work**. Completed milestones are summarize
 | 3 | CAT Chat (Deterministic Chat) | CORE COMPLETE | Consolidated under `THOUGHT/LAB/AGENTS/cat_chat` |
 | 4.1–4.6 | Catalytic Architecture (`CMP-01`, `SPECTRUM-02..06`) | COMPLETE | Active Canon & verified in CI |
 | 5 | Vector / Symbol Integration (`SPC`, `GOV-IR`, `Codebook Sync`) | COMPLETE | Protocol docs in `NAVIGATION/CORTEX/docs/`, code in `CAPABILITY/TOOLS/spc/` & `NAVIGATION/CORTEX/network/` |
-| 6 | Cassette Network (`resident.db`) | COMPLETE | Local simplification per §3.11.9 |
+| 6 | Cassette Network | PROTOTYPE | Optional local data. See [Cortex](NAVIGATION/CORTEX/README.md). |
 | 7 | Vector ELO (`elo_db`, `elo_engine`, `elo_dashboard`) | CORE COMPLETE | Salvaged & hardened in `ADR-046` |
-| 8.0–8.5 | Resident AI (Vector Memory) | COMPLETE | `NAVIGATION/CORTEX/cassettes/resident.db` |
-| Crypto Safe | Repo Sealing (`seal_release`, `verify_release`, CCL v1.4) | COMPLETE (`v3.9.0`) | 28 tests, `LAW/CONTRACTS/_keys/release.pub`, `release-seal.yml` (encryption 1.3.x deferred) |
+| 8.0–8.5 | Resident AI (Vector Memory) | PROTOTYPE | Live integration remains open in `3.11.9. |
+| Crypto Safe | Repo sealing | HISTORICAL | `v3.9.0` used the first manifest format. See [verification limits](NAVIGATION/PROOFS/CRYPTO_SAFE/VERIFICATION_GUIDE.md). |
 | 3.9 (P1) | Formula V4 EEG Validation (THINGS-EEG + EEGBCI) | PHASE 1 COMPLETE | Synthetic pass / real-data null; open follow-ups 3.9.7–3.9.9 below |
 | 3.10 | Catalytic Space Complexity Lab (`CAT_CAS`) | COMPLETE | 3.10.1–3.10.7 complete (incl. 12.5x Catalytic KV Cache) |
-| Dec 2026 | Repo Purge, CI/Testbench Deslop, Pure-Stdlib MCP & Governance Refactor (`ADR-041`–`046`) | COMPLETE | 8 pure-stdlib MCP tools, zero Node.js in governance CI, 18 crisp active Canon docs |
+| Dec 2026 | CI, testbench and governance refactor (`ADR-041`–`046`) | IMPLEMENTED | The [current MCP interface](CAPABILITY/MCP/MCP_SPEC.md#2-tools) includes 12 tools, four for the Lab board. |
 
 ---
 
@@ -56,7 +58,7 @@ Every task must produce:
 - [ ] 2.1.2 Task queue primitives (dispatch/ack/complete) (Z.6.2)
 - [ ] 2.1.3 Chain of command (escalate/directive/resolve) (Z.6.3)
 - [ ] 2.1.4 Governor pattern for tiny workers (Z.6.4)
-- [ ] 2.1.5 Wire `CAPABILITY/PIPELINES/model_router.py` with `swarm.schema.json`-enforced `CAPABILITY/PIPELINES/swarm_runtime.py` (`NAVIGATION/CORTEX/docs/DISTRIBUTED_PROOF_OF_THOUGHT.md`), iterating experimental swarm runs in `THOUGHT/LAB/TURBO_SWARM/` without tripping main governance
+- [ ] 2.1.5 Wire `CAPABILITY/PIPELINES/model_router.py` with `swarm.schema.json`-enforced `CAPABILITY/PIPELINES/swarm_runtime.py` (`NAVIGATION/CORTEX/docs/DISTRIBUTED_PROOF_OF_THOUGHT.md`), iterating experimental swarm runs in `THOUGHT/LAB/AGENTS/turbo_swarm/` without tripping main governance
 
 ## 2.2 Delegation Protocol (D.1)
 - [ ] 2.2.1 Define JSON directive schema (`task_id`, `model_class`, `allowed_paths`, `read_paths`, `deliverable_types`, `required_verifications`)
@@ -99,7 +101,7 @@ Every task must produce:
 ## 3.8 Cassette Network Global Protocol (`NAVIGATION/CORTEX/docs/CASSETTE_NETWORK_THEORY.md`)
 - [ ] 3.8.1–3.8.5 Internet-scale `snp://` URIs, remote sync, P2P DHT discovery, multi-language SDKs, DAO governance spec
 
-## 3.9 Formula V4 EEG Follow-Ups (`THOUGHT/LAB/FORMULA/v4/eeg/`)
+## 3.9 Formula V4 EEG Follow-Ups (`THOUGHT/LAB/FORMULA/baselines/v4/eeg/`)
 - [ ] 3.9.7 Multi-subject extension for Task 2 (50 subjects in `ds003825`)
 - [ ] 3.9.8 Find genuine Eureka/insight EEG dataset to replace target-detection proxy
 - [ ] 3.9.9 Find flow-state EEG dataset with adequate sampling rate (≥ 500 Hz)
@@ -109,10 +111,10 @@ Every task must produce:
 - [ ] 3.11.2 Cross-process GC locking + explicit operator acknowledgement & ledger logging for `allow_empty_roots=True`
 - [ ] 3.11.3 Content-hash addressed receipts (`sha256:<digest>.json`) with run-directory pointers and receipt compression
 - [x] 3.11.4 Salvage & fix `canonical-doc-enforcer`, unify `CONTENT_HASH` convention, and add `validate.py` + fixture (`ADR-046`)
-- [x] 3.11.5 Rebuild pure-stdlib `CAPABILITY/MCP/server.py` (8 live tools) and align `mcp-toolkit` (`7e5477ce`, `64c00116`)
+- [x] 3.11.5 Rebuild `CAPABILITY/MCP/server.py` and align `mcp-toolkit` (`7e5477ce`, `64c00116`). The initial eight tools preceded board integration.
 - [ ] 3.11.6 Automated end-to-end agent onboarding / bootstrap CI test
 - [ ] 3.11.7 Add Pre-ELO vs Post-ELO retrieval regimes to `NAVIGATION/PROOFS/COMPRESSION/proof_compression_run.py` and remove its `_tmp` script dependency
-- [ ] 3.11.8 Archive historical `CHANGELOG.md` entries into `LAW/CONTEXT/archive/CHANGELOG_HISTORY.md` if root changelog growth becomes excessive
+- [ ] 3.11.8 Archive historical `CHANGELOG.md` entries into `MEMORY/ARCHIVE/changelogs/` if root changelog growth becomes excessive
 - [ ] 3.11.9 Wire live `resident.db` + lightweight auto-refreshed summary index (`RESEARCH_INDEX.md`, `DIRECTION_LOCK.md`, `FINDINGS_*.md`, `ADR-*.md`) and daily Linux agent MCP config (`LAW/CONTRACTS/ags_mcp_entrypoint.py`)
 - [ ] 3.11.10 Wire salvaged ELO ranking (`CAPABILITY/PRIMITIVES/elo_{db,engine}.py`) into live MCP `cortex_query` (`CAPABILITY/MCP/server.py`): log search hits under `LAW/CONTRACTS/_runs/mcp_logs/` and feed `elo_engine.process_search_log()` for deterministic, zero-ML ELO-weighted re-ranking (feeds §3.11.7)
 - [ ] 3.11.11 Add live `TokenReceipt` telemetry (`CAPABILITY/PRIMITIVES/token_receipt.py`, `LAW/CANON/SEMANTIC/TOKEN_RECEIPT_SPEC.md`) to MCP `canon_read`, `context_search`, and `cortex_query` calls for auditable token-savings proofs
@@ -138,8 +140,8 @@ Every task must produce:
 
 | Metric | Target |
 |--------|--------|
-| Repo seal (`LAW/CONTRACTS/_keys/release.pub`) | All tracked files hashed + Ed25519 signed (COMPLETE `v3.9.0`) |
-| Seal verification | 100% tampering detection (COMPLETE `v3.9.0`) |
+| Repo seal (`LAW/CONTRACTS/_keys/release.pub`) | A signed inventory for the candidate, including link targets and submodule commit IDs |
+| Seal verification | Verify the signature and compare the full tracked set at the tag. Record exceptions explicitly. |
 | Swarm delegation | Deterministic worker receipts (Phase 2) |
 | ELO convergence | Variance < 10% after 100 sessions (§3.6 / §3.11.7) |
 
@@ -149,6 +151,7 @@ Every task must produce:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 4.6.2 | 2026-12-15 | Clarified live MCP tools, Swarm ownership, optional memory and release verification. |
 | 4.6.1 | 2026-12-06 | Added post-`ADR-046` expansion items: §2.1.5 (`model_router` + `swarm_runtime` + `THOUGHT/LAB/TURBO_SWARM` prototyping), §3.11.10 (live MCP `cortex_query` ELO feedback loop), §3.11.11 (MCP `TokenReceipt` telemetry), §3.11.12 (single-call MCP `governance_check` preflight), and `CAPABILITY/TOOLS/spc/` + Lab prototyping path in §3.13.1. |
 | 4.6.0 | 2026-12-06 | Archived completed Phase 1 Crypto Safe, EEG Phase 1, and CAT_CAS 3.10 details into summary table; marked §3.11.4–§3.11.5 complete (`ADR-046`); fixed `release.pub`, `THOUGHT/DEPRECATED/` paths, and removed retired LITE-pack metric. |
 | 4.5.2 | 2026-12-03 | Added Sections 3.11–3.13 consolidating confirmed unbuilt core backlog, Persistent Self-Model (L0–L5), and 50-Year Constitutional Architecture. |

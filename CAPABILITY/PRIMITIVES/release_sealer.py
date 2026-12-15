@@ -11,10 +11,10 @@ Usage:
     from CAPABILITY.PRIMITIVES.release_sealer import seal_repo, verify_seal
 
     # Seal a repository
-    receipt = seal_repo(repo_dir, private_key_path)
+    receipt = seal_repo(repo_dir, private_key_path, version)
 
     # Verify a sealed repository
-    result = verify_seal(repo_dir, public_key_path)
+    result = verify_seal(repo_dir, version, public_key_path)
     if result.passed:
         print("Verification PASSED")
     else:
@@ -27,13 +27,15 @@ Files created:
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from .cas_store import sha256_file, normalize_path
+from .cas_store import sha256_file
 from .release_manifest import (
     FileEntry,
     ReleaseManifest,
@@ -62,6 +64,8 @@ SIGNATURE_FILENAME = "RELEASE_MANIFEST.json.sig"
 
 def get_release_dir(repo_dir: Path, version: str) -> Path:
     """Get the directory for a specific release version."""
+    if not version or version in (".", "..") or "/" in version or "\\" in version:
+        raise ValueError("release version must be a single directory name")
     return repo_dir / RELEASES_DIR / version
 
 
@@ -80,31 +84,84 @@ def get_signature_path(repo_dir: Path, version: str) -> Path:
 # =============================================================================
 
 
+def _index(repo_dir: Path) -> dict[str, tuple[str, str]]:
+    """Keep Git's actual path spelling, including whitespace and Unicode."""
+    root = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=repo_dir)
+    if Path(os.fsdecode(root.rstrip(b"\n"))).resolve() != repo_dir.resolve():
+        raise ValueError("release inventory requires the Git repository root")
+    data = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=repo_dir)
+    entries = {}
+    for record in data.split(b"\0"):
+        if not record:
+            continue
+        metadata, raw_path = record.split(b"\t", 1)
+        mode, oid, stage = metadata.decode("ascii").split()
+        path = raw_path.decode("utf-8")
+        if stage != "0" or path in entries:
+            raise ValueError(f"unmerged index entry: {path}")
+        entries[path] = mode, oid
+    return entries
+
+
 def get_tracked_files(repo_dir: Path) -> list[str]:
-    """
-    Get list of all git-tracked files in the repository.
+    return sorted(_index(repo_dir))
 
-    Uses: git ls-files --cached
 
-    Returns:
-        List of repo-relative paths with forward slashes
-    """
-    result = subprocess.run(
-        ["git", "ls-files", "--cached"],
-        cwd=repo_dir,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+def _inventory(repo_dir: Path, version: str, prefixes: list[str]) -> dict[str, tuple[str, str]]:
+    # Only the seal being written is self-referential. Earlier seals are evidence.
+    outputs = {f"{RELEASES_DIR}/{version}/{name}" for name in (MANIFEST_FILENAME, SIGNATURE_FILENAME)}
+    return {path: item for path, item in _index(repo_dir).items()
+            if path not in outputs and not path.startswith(tuple(prefixes))}
 
-    files = []
-    for line in result.stdout.strip().split("\n"):
-        if line:
-            # Normalize to forward slashes
-            normalized = line.replace("\\", "/")
-            files.append(normalized)
 
-    return sorted(files)
+class _Modified(ValueError):
+    def __init__(self, path: str, digest: str):
+        super().__init__(f"working tree differs from index: {path}")
+        self.digest = digest
+
+
+def _entry(repo_dir: Path, path: str, mode: str, oid: str) -> FileEntry:
+    """Bind the indexed object and check the local bytes without following links."""
+    if mode == "160000":
+        # A submodule checkout is optional. Its contents have a separate trust boundary.
+        return FileEntry(path, hashlib.sha256(oid.encode("ascii")).hexdigest(), 0, mode, oid)
+
+    target = repo_dir / path
+    if target.parent.resolve() != target.parent:
+        raise ValueError(f"symlink in parent of tracked file: {path}")
+    if not target.exists() and not target.is_symlink():
+        raise FileNotFoundError(path)
+    if mode == "120000":
+        if not target.is_symlink():
+            raise ValueError(f"expected symbolic link: {path}")
+        data = os.fsencode(os.readlink(target))
+        size = len(data)
+    elif mode in ("100644", "100755") and not target.is_symlink() and target.is_file():
+        size = target.stat().st_size
+    else:
+        raise ValueError(f"unexpected tracked file type: {path}")
+
+    # Compute both hashes in one pass. Git's object ID includes a type/length header.
+    blob = hashlib.new("sha1" if len(oid) == 40 else "sha256", f"blob {size}\0".encode("ascii"))
+    digest = hashlib.sha256()
+    if mode == "120000":
+        blob.update(data)
+        digest.update(data)
+    else:
+        with target.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                blob.update(block)
+                digest.update(block)
+    if blob.hexdigest() != oid:
+        # Git may have applied clean filters (e.g. CRLF). Accept only the indexed blob.
+        if mode == "120000" or subprocess.check_output(
+            ["git", "hash-object", "--", path], cwd=repo_dir
+        ).strip().decode("ascii") != oid:
+            raise _Modified(path, digest.hexdigest())
+        normalized = subprocess.check_output(["git", "cat-file", "blob", oid], cwd=repo_dir)
+        digest = hashlib.sha256(normalized)
+        size = len(normalized)
+    return FileEntry(path, digest.hexdigest(), size, mode)
 
 
 def get_git_commit(repo_dir: Path) -> Optional[str]:
@@ -223,53 +280,15 @@ def seal_repo(
     if not private_key_path.is_file():
         raise FileNotFoundError(f"Private key not found: {private_key_path}")
 
-    # Get tracked files
-    tracked_files = get_tracked_files(repo_dir)
-
-    # Apply exclusions
-    if exclude_patterns:
-        tracked_files = [
-            f for f in tracked_files
-            if not any(f.startswith(p) for p in exclude_patterns)
-        ]
-
-    # Exclude manifest and signature files (in any releases directory)
-    tracked_files = [
-        f for f in tracked_files
-        if not (f.endswith(MANIFEST_FILENAME) or f.endswith(SIGNATURE_FILENAME))
-    ]
-
-    if not tracked_files:
+    get_release_dir(repo_dir, version)  # Validate before reading any files.
+    prefixes = sorted(set(exclude_patterns or []))
+    tracked = _inventory(repo_dir, version, prefixes)
+    if not tracked:
         raise ValueError("No files to seal after exclusions")
-
-    # Hash all files
-    file_entries = []
-    total_bytes = 0
-
-    for rel_path in tracked_files:
-        abs_path = repo_dir / rel_path
-        if not abs_path.is_file():
-            # Skip files that don't exist (e.g., submodules, deleted but cached)
-            continue
-
-        # Use git-normalized content hash for cross-platform consistency
-        file_hash = get_git_normalized_hash(repo_dir, rel_path)
-        if not file_hash:
-            # Fallback to raw hash if not in git index
-            file_hash = sha256_file(abs_path)
-        file_size = abs_path.stat().st_size
-        total_bytes += file_size
-
-        # Ensure path uses forward slashes
-        normalized_path = normalize_path(rel_path)
-        file_entries.append(FileEntry(
-            path=normalized_path,
-            sha256=file_hash,
-            size=file_size,
-        ))
-
-    if not file_entries:
-        raise ValueError("No files to seal (all tracked files missing or excluded)")
+    file_entries = [_entry(repo_dir, path, *item) for path, item in tracked.items()]
+    total_bytes = sum(f.size for f in file_entries)
+    if tracked != _inventory(repo_dir, version, prefixes):
+        raise ValueError("Git index changed while sealing")
 
     # Get git commit
     git_commit = get_git_commit(repo_dir)
@@ -279,6 +298,9 @@ def seal_repo(
     manifest = ReleaseManifest(
         sealed_at=sealed_at,
         files=file_entries,
+        version="2.0.0",
+        release_version=version,
+        excluded_prefixes=prefixes,
         git_commit=git_commit,
     )
 
@@ -330,6 +352,8 @@ def verify_seal(
     repo_dir: Path,
     version: str,
     public_key_path: Optional[Path] = None,
+    *,
+    require_complete: bool = False,
 ) -> VerificationReceipt:
     """
     Verify a sealed repository.
@@ -377,11 +401,14 @@ def verify_seal(
             message=f"Invalid JSON in manifest: {e}",
         )
 
+    if not isinstance(manifest_dict, dict):
+        return VerificationReceipt(VerificationStatus.MANIFEST_CORRUPTED, "Expected a JSON object")
+
     # Load signature
     try:
         signature_dict = json.loads(signature_path.read_text(encoding="utf-8"))
         signature_bundle = SignatureBundle.from_dict(signature_dict)
-    except (json.JSONDecodeError, KeyError) as e:
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
         return VerificationReceipt(
             status=VerificationStatus.INVALID_SIGNATURE,
             message=f"Invalid signature format: {e}",
@@ -415,13 +442,22 @@ def verify_seal(
     # Parse and validate manifest
     try:
         manifest = ReleaseManifest.from_dict(manifest_dict)
-    except ValueError as e:
+    except (KeyError, TypeError, ValueError) as e:
         return VerificationReceipt(
             status=VerificationStatus.MANIFEST_CORRUPTED,
             message=f"Manifest validation failed: {e}",
         )
 
-    # Verify each file
+    if require_complete and (manifest.version != "2.0.0" or manifest.excluded_prefixes):
+        return VerificationReceipt(VerificationStatus.MANIFEST_CORRUPTED,
+                                   "Complete verification requires a v2 seal without exclusions")
+    if manifest.version == "2.0.0":
+        if manifest.release_version != version:
+            return VerificationReceipt(VerificationStatus.MANIFEST_CORRUPTED,
+                                       "Signed release name does not match the requested version")
+        return _verify_inventory(repo_dir, version, manifest)
+
+    # Legacy v1 seals only attest to the listed files.
     verified_count = 0
     for file_entry in manifest.files:
         file_path = repo_dir / file_entry.path
@@ -459,10 +495,51 @@ def verify_seal(
     # All checks passed
     return VerificationReceipt(
         status=VerificationStatus.PASS,
-        message="All files verified",
+        message="Legacy seal verified for listed files only",
         manifest_hash=manifest.manifest_hash,
         verified_files=verified_count,
     )
+
+
+def _verify_inventory(repo_dir: Path, version: str, manifest: ReleaseManifest) -> VerificationReceipt:
+    """Verify coverage before hashing, including missing and unexpected tracked paths."""
+    count = 0
+    path = None
+
+    def fail(status, message):
+        return VerificationReceipt(status, message, manifest.manifest_hash, count, path)
+
+    try:
+        tracked = _inventory(repo_dir, version, manifest.excluded_prefixes)
+        signed = {entry.path for entry in manifest.files}
+        if signed - tracked.keys():
+            path = min(signed - tracked.keys())
+            return fail(VerificationStatus.MISSING_FILE, f"Missing index entry: {path}")
+        if tracked.keys() - signed:
+            path = min(tracked.keys() - signed)
+            return fail(VerificationStatus.EXTRA_FILE, f"Unexpected index entry: {path}")
+        for expected in manifest.files:
+            path = expected.path
+            actual = _entry(repo_dir, path, *tracked[path])
+            if actual != expected:
+                return VerificationReceipt(VerificationStatus.TAMPERED_FILE,
+                                           f"Tracked entry changed: {path}", manifest.manifest_hash,
+                                           count, path, expected.sha256, actual.sha256)
+            count += 1
+        path = None
+        if tracked != _inventory(repo_dir, version, manifest.excluded_prefixes):
+            return fail(VerificationStatus.TAMPERED_FILE, "Git index changed during verification")
+    except _Modified as exc:
+        return VerificationReceipt(VerificationStatus.TAMPERED_FILE, str(exc), manifest.manifest_hash,
+                                   count, path, expected.sha256, exc.digest)
+    except FileNotFoundError as exc:
+        return fail(VerificationStatus.MISSING_FILE, f"Missing file: {exc}")
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        return fail(VerificationStatus.TAMPERED_FILE, f"Cannot verify tracked entry: {exc}")
+
+    scope = f" except prefixes {manifest.excluded_prefixes}" if manifest.excluded_prefixes else ""
+    return VerificationReceipt(VerificationStatus.PASS, f"Tracked inventory verified{scope}",
+                               manifest.manifest_hash, count)
 
 
 # =============================================================================
@@ -511,19 +588,19 @@ if __name__ == "__main__":
         save_keypair(private_key, public_key, key_path, pub_path)
 
         print("\n1. Sealing repository...")
-        receipt = seal_repo(tmp_path, key_path)
+        receipt = seal_repo(tmp_path, key_path, "self-test")
         print(f"   {receipt.compact()}")
         print(f"   Manifest: {receipt.manifest_path}")
 
         print("\n2. Verifying sealed repository...")
-        result = verify_seal(tmp_path, pub_path)
+        result = verify_seal(tmp_path, "self-test", pub_path)
         print(f"   {result.compact()}")
 
         print("\n3. Tampering with a file...")
         (tmp_path / "README.md").write_text("# Tampered\n")
 
         print("\n4. Verifying after tampering...")
-        result = verify_seal(tmp_path, pub_path)
+        result = verify_seal(tmp_path, "self-test", pub_path)
         print(f"   {result.compact()}")
         if result.failed_path:
             print(f"   Failed: {result.failed_path}")

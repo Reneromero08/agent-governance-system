@@ -1,12 +1,31 @@
-<!-- CONTENT_HASH: updated -->
+<!-- CONTENT_HASH: 7087d96f035008abde468334b7d11e52b1d43fe4369462ea46051738f151096b -->
 
 # Cortex
 
-The cortex is a semantic search and navigation layer for the repository. It enables agents and skills to query metadata about files, pages, and sections without scanning the filesystem or loading full documents into context.
+Use the [MCP server](../../CAPABILITY/MCP/README.md#tools) for a quick search of current governance documents. It reads Markdown sections, caches them by modification time and returns the relevant headings. No embedding model or cassette database is required for `cortex_query`.
 
 ## Architecture
 
-The cortex uses a **cassette network** - modular SQLite databases with FTS5 full-text search and vector embeddings:
+| Question | Start here |
+| --- | --- |
+| Where is a rule or map described? | `cortex_query` with a narrow scope such as `canon` or `maps` |
+| Which experiments share code or evidence? | [Repository graph](../../THOUGHT/LAB/_refactor/GRAPH.md) and [connection notes](../../THOUGHT/LAB/_refactor/CONNECTIONS.md) |
+| What has another agent already checked? | [Board](../../THOUGHT/LAB/_refactor/handoffs/README.md) or `board_checkpoint`, then `board_evidence` |
+| How did the older semantic search work? | [Cassette experiments](network/) and [protocols](docs/) |
+
+### Query interface
+
+Example arguments for the MCP tool `cortex_query`
+
+```json
+{"query":"release verification","scope":"maps","limit":3}
+```
+
+Scopes include `canon`, `context`, `maps`, `inbox` and `all`. Follow the returned path before relying on a claim. The [tool catalog](../../CAPABILITY/MCP/MCP_SPEC.md#2-tools) describes the public interface.
+
+### Cassette research
+
+The cassette network explores SQLite full-text search, embeddings and hierarchical navigation. The table describes the historical partition design. Database files are optional local artifacts.
 
 ### Cassettes (`NAVIGATION/CORTEX/cassettes/`)
 
@@ -31,21 +50,6 @@ The cortex uses a **cassette network** - modular SQLite databases with FTS5 full
 - `semantic/` - Embedding and semantic search utilities
 - `meta/` - Historical local indexes retained for comparison
 - `db/provenance.db` - Audit ledger for provenance tracking
-
-### Query Interface
-
-Use the MCP tool `cassette_network_query` for semantic search:
-
-```json
-{
-  "tool": "cassette_network_query",
-  "args": {
-    "query": "invariants",
-    "limit": 10,
-    "cassettes": ["canon", "governance"]
-  }
-}
-```
 
 ### Navigation
 
@@ -101,7 +105,7 @@ The cortex evolved through several phases:
 2. **v2.0** - `_generated/cortex.db` with section indexes (deprecated, removed)
 3. **v3.0** - Cassette network with bucket-aligned partitions
 
-The current architecture prioritizes:
+The cassette design explored these features.
 - Modular, semantic-aligned data partitions
 - Structure-aware chunking (markdown headers)
 - Hierarchical navigation for deep exploration

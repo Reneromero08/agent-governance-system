@@ -76,6 +76,14 @@ class GuardedWriter:
             exclusions=exclusions,
         )
 
+    @classmethod
+    def for_directory(cls, root: Path, *, durable: bool = False) -> GuardedWriter:
+        """Limit writes to a caller-approved absolute directory. Durable starts closed."""
+        if not root.is_absolute() or root == root.parent or root.resolve() != root:
+            raise ValueError("Expected a canonical directory without symlinks")
+        return cls(root.parent, tmp_roots=[] if durable else [root.name],
+                   durable_roots=[root.name] if durable else [])
+
     def write_tmp(self, path: str | Path, data: str | bytes) -> None:
         """
         Write to temporary domain (allowed during execution).
@@ -163,7 +171,12 @@ class GuardedWriter:
         else:
             self.write_durable(path, data)
 
-    def mkdir_auto(self, path: str | Path, parents: bool = True, exist_ok: bool = True) -> None:
+    def open_auto(self, path: str | Path, mode: str):
+        """Preserve exclusive file creation and lock semantics through the firewall."""
+        return self.firewall.safe_open(path, mode, kind=self.firewall.classify_path(path))
+
+    def mkdir_auto(self, path: str | Path, parents: bool = True, exist_ok: bool = True,
+                   *, mode: int = 0o777) -> None:
         """
         Create directory in automatic domain (tmp or durable based on path).
 
@@ -175,10 +188,8 @@ class GuardedWriter:
         Raises:
             FirewallViolation: If mkdir violates firewall policy
         """
-        if self._is_tmp_path(path):
-            self.mkdir_tmp(path, parents=parents, exist_ok=exist_ok)
-        else:
-            self.mkdir_durable(path, parents=parents, exist_ok=exist_ok)
+        self.firewall.safe_mkdir(path, kind=self.firewall.classify_path(path),
+                                 parents=parents, exist_ok=exist_ok, mode=mode)
 
     def open_commit_gate(self) -> None:
         """
@@ -200,7 +211,7 @@ class GuardedWriter:
         """
         self.firewall.safe_unlink(path)
 
-    def safe_rename(self, src: str | Path, dst: str | Path) -> None:
+    def safe_rename(self, src: str | Path, dst: str | Path, *, replace: bool = False) -> None:
         """
         Rename/move a file or directory with firewall enforcement.
 
@@ -211,7 +222,7 @@ class GuardedWriter:
         Raises:
             FirewallViolation: If rename violates firewall policy
         """
-        self.firewall.safe_rename(src, dst)
+        self.firewall.safe_rename(src, dst, replace=replace)
 
     def copy(self, src: str | Path, dst: str | Path) -> None:
         """

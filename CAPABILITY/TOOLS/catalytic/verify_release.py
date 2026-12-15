@@ -7,11 +7,11 @@ provisions (Sections 3.6, 3.7, 4.4).
 
 Usage:
   # Verify with embedded public key
-  python -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir .
+  python -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir . --version v3.9.0
 
   # Verify with explicit public key
   python -m CAPABILITY.TOOLS.catalytic.verify_release \
-      --repo-dir . --pubkey keys/release.pub
+      --repo-dir . --version v3.9.0 --pubkey LAW/CONTRACTS/_keys/release.pub
 
 Exit codes:
   0: Verification PASSED - all files match the sealed manifest
@@ -73,6 +73,8 @@ def main() -> int:
         "--pubkey",
         help=f"Path to public key file (default: {DEFAULT_PUBLIC_KEY.relative_to(REPO_ROOT)})",
     )
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Require a v2 Git inventory seal with no excluded prefixes")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose output")
 
@@ -81,7 +83,7 @@ def main() -> int:
     repo_dir = Path(args.repo_dir).resolve()
     if args.pubkey:
         public_key_path = Path(args.pubkey).resolve()
-    elif DEFAULT_PUBLIC_KEY.exists():
+    elif DEFAULT_PUBLIC_KEY.exists() or args.require_complete:
         public_key_path = DEFAULT_PUBLIC_KEY
     else:
         public_key_path = None
@@ -95,7 +97,12 @@ def main() -> int:
         return 2
 
     # Verify
-    result = verify_seal(repo_dir, args.version, public_key_path)
+    try:
+        result = verify_seal(repo_dir, args.version, public_key_path,
+                             require_complete=args.require_complete)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
     if args.json:
         print(json.dumps(result.to_dict(), indent=2))
@@ -103,7 +110,7 @@ def main() -> int:
         print(result.verbose())
     else:
         if result.passed:
-            print(f"[PASS] Verification succeeded")
+            print(f"[PASS] {result.message}")
             print(f"  Files verified: {result.verified_files}")
             if result.manifest_hash:
                 print(f"  Manifest hash:  {result.manifest_hash[:16]}...")

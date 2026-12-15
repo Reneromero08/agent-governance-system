@@ -55,6 +55,8 @@ class FileEntry:
     path: str
     sha256: str
     size: int
+    mode: Optional[str] = None
+    gitlink: Optional[str] = None
 
     def __post_init__(self):
         """Validate file entry fields."""
@@ -62,6 +64,12 @@ class FileEntry:
             raise ValueError("path cannot be empty")
         if "\\" in self.path:
             raise ValueError(f"path must use forward slashes: {self.path}")
+        if any(part in ("", ".", "..") for part in self.path.split("/")):
+            raise ValueError(f"invalid relative path: {self.path}")
+        if self.mode not in (None, "100644", "100755", "120000", "160000"):
+            raise ValueError(f"invalid Git mode: {self.mode}")
+        if (self.mode == "160000") != (self.gitlink is not None):
+            raise ValueError("gitlink requires a submodule commit and mode 160000")
         if len(self.sha256) != 64:
             raise ValueError(f"sha256 must be 64 hex chars, got {len(self.sha256)}")
         if self.size < 0:
@@ -73,6 +81,8 @@ class FileEntry:
             "path": self.path,
             "sha256": self.sha256,
             "size": self.size,
+            **({"mode": self.mode} if self.mode is not None else {}),
+            **({"gitlink": self.gitlink} if self.gitlink is not None else {}),
         }
 
     @classmethod
@@ -82,6 +92,8 @@ class FileEntry:
             path=d["path"],
             sha256=d["sha256"],
             size=d["size"],
+            mode=d.get("mode"),
+            gitlink=d.get("gitlink"),
         )
 
 
@@ -114,6 +126,9 @@ class ReleaseManifest:
     license: str = "CCL-v1.4"
     git_commit: Optional[str] = None
 
+    excluded_prefixes: List[str] = field(default_factory=list)
+    release_version: Optional[str] = None
+
     # Auto-computed fields
     merkle_root: str = field(default="", init=False)
     manifest_hash: str = field(default="", init=False)
@@ -127,6 +142,19 @@ class ReleaseManifest:
         # Validate files list
         if not self.files:
             raise ValueError("files list cannot be empty")
+
+        if self.version == "2.0.0":
+            if not isinstance(self.release_version, str) or not self.release_version:
+                raise ValueError("version 2 requires a release name")
+            if any(f.mode is None for f in self.files):
+                raise ValueError("version 2 requires a Git mode for each entry")
+            if not isinstance(self.excluded_prefixes, list) or any(
+                not isinstance(p, str) or not p for p in self.excluded_prefixes
+            ):
+                raise ValueError("invalid excluded prefixes")
+        elif (self.version != "1.0.0" or self.excluded_prefixes or self.release_version is not None
+              or any(f.mode for f in self.files)):
+            raise ValueError("unsupported manifest format")
 
         # Sort files by path for determinism
         self.files = sorted(self.files, key=lambda f: f.path)
@@ -188,6 +216,8 @@ class ReleaseManifest:
             "license": self.license,
             "git_commit": self.git_commit,
             "files": [f.to_dict() for f in self.files],
+            **({"excluded_prefixes": self.excluded_prefixes, "release_version": self.release_version}
+               if self.version == "2.0.0" else {}),
         }
 
     def _compute_manifest_hash(self) -> str:
@@ -217,6 +247,8 @@ class ReleaseManifest:
             version=d.get("version", "1.0.0"),
             license=d.get("license", "CCL-v1.4"),
             git_commit=d.get("git_commit"),
+            excluded_prefixes=d.get("excluded_prefixes", []),
+            release_version=d.get("release_version"),
         )
 
         # Verify computed fields match stored values

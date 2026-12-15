@@ -1,0 +1,37 @@
+profile	question	target	anchor
+ags	Where are membership proofs checked against a manifest root?	CAPABILITY/PRIMITIVES/merkle.py	verify_membership
+ags	Who permits a write when the commit gate is open?	CAPABILITY/PRIMITIVES/write_firewall.py	open_commit_gate
+ags	How is a token count tied to a reproducible query hash?	CAPABILITY/PRIMITIVES/token_receipt.py	hash_query
+ags	Where do we replay a chain of restore bundles?	CAPABILITY/PRIMITIVES/restore_runner.py	restore_chain
+ags	Which implementation puts a stream into content addressed storage?	CAPABILITY/PRIMITIVES/cas_store.py	put_stream
+ags	Where do run records persist the hashes of outputs?	CAPABILITY/RUNS/records.py	put_output_hashes
+ags	Who handles the fallback chain when selecting a model?	CAPABILITY/PIPELINES/model_router.py	EmptyFallbackChainError
+ags	How is deletion parsed from Git push refs during Lab isolation?	CAPABILITY/TOOLS/utilities/lab_scope.py	parse_push_refs
+ags	Where do we materialize a stored artifact from a reference?	CAPABILITY/ARTIFACTS/store.py	materialize
+ags	Which cassette verifier checks session integrity?	NAVIGATION/CORTEX/network/receipt_verifier.py	verify_session_integrity
+ags	Find semantic neighbors in Cortex memory.	NAVIGATION/CORTEX/network/memory_cassette.py	semantic_neighbors
+ags	How are fixtures for skill contracts executed?	LAW/CONTRACTS/runner.py	run_skill_fixture
+ags	Where is tool governance enforced on the MCP server?	CAPABILITY/MCP/server.py	governed_tool
+ags	Who computes the repository digest for a restore proof?	CAPABILITY/PRIMITIVES/repo_digest.py	compute_digest
+lab	Where is the Rust step for catalytic inference on the 27B model?	CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/inference_engine.rs	catalytic_inference_step
+lab	How does Eigen Buddy map a prompt onto Feral vectors for catalytic inference?	EIGEN_HOLO/eigen_buddy/core/catalytic_inference.py	catalytic_infer
+lab	Which 27B experiment encodes a qubit lattice?	EIGEN_HOLO/holo/pipeline/05_inference/catalytic_27b.py	QubitLatticeEncoder
+lab	Where is Qwen phase rail forward propagation implemented?	EIGEN_HOLO/holo/weights/pipeline/04_inference/qwen35_phase_engine.py	forward_phase_rail
+lab	Which Qwen HOLO engine handles decoder prefill?	EIGEN_HOLO/holo/weights/pipeline/04_inference/qwen35_holo_engine.py	prefill
+lab	Which schema seals a HOLO object by digest?	CAT_CAS/_lib/holo_schema.py	seal_holo_object
+lab	Where does CAT CHAT assemble context and record the budget?	AGENTS/cat_chat/catalytic_chat/context_assembler.py	ContextAssembler
+lab	Who calculates information gain for the Compass policy?	CAT_CAS/active/birth_of_a_compass/compass_policy.py	info_gain
+lab	Where is the analysis choice manifest created for Small Wall validation?	CAT_CAS/active/small_wall_phase6/phase6b6/analysis/pipeline.py	create_analysis_choice_manifest
+lab	Find the finite mode conditional Gaussian loop obstruction in Phase QEMU V9.	CAT_CAS/primitives/p03_qemu_phase_devices/phase_qemu_v9/conditional_gaussian_closed_loop_obstruction.py	CLAIM
+lab	What report discusses the Toffoli budget for mode 9 dirty ancilla QPE?	CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/reports/REPORT_E222_MODE9.md	Toffoli budget
+lab	Where is the V9 QEC derivation evaluated on held out distances?	FORMULA/baselines/v4/qec_precision_sweep/v9/code/derivation_test.py	evaluate_derivation
+lab	Where does the MERA graph use an Edmonds Karp minimum cut?	FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_graph.py	edmonds_karp_min_cut
+lab	Where are certified chains enumerated in FormalGen?	FORMALGEN/formalgen/compositional_graph.py	enumerate_certified_chains
+lab	Which shared spectral primitive computes the participation ratio?	_lib/spectral.py	participation_ratio
+lab	Which oracle sweeps gamma on three dimensional slices?	ORACLE/visualizer/engine/oracle_3d.py	gamma_sweep
+lab	Where is the deterministic fallback encoder for Feral geometric memory?	AGENTS/feral_resident/memory/geometric_memory.py	DeterministicTextEncoder
+lab	Where does the STCONN adversarial harness meter space?	CAT_CAS/active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py	SpaceMeter
+lab	Which Wall 2 probe compares real and GF2 ranks for an MPO?	CAT_CAS/active/c_wall_2_multitape/moonshot_core/wall2_mpo_rank_killcheck.py	gf2_rank
+lab	What orders the dependencies between message board cards?	_refactor/board.py	dependency_order
+lab	How does the repository graph resolve citation locations?	_refactor/repo_graph.py	citation_locations
+lab	Where does the shared catalytic engine check memory allocations?	CAT_CAS/_lib/catalytic_engine.py	MemoryTracker

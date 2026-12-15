@@ -361,12 +361,26 @@ class WriteFirewall:
         else:
             path_obj.write_bytes(data)
 
+    def safe_open(self, path: str | Path, mode: str, kind: str = "tmp"):
+        """Create an exclusive stream or open an append-only lock in a permitted domain."""
+        if mode not in ("x", "xb", "a"):
+            raise ValueError("Expected exclusive creation or append mode")
+        valid, violation = self._validate_write_operation(path, kind)
+        if not valid:
+            raise FirewallViolation(violation)
+        target = self._target_path(path)
+        if mode == "xb":
+            return target.open(mode)
+        return target.open(mode, encoding="utf-8")
+
     def safe_mkdir(
         self,
         path: str | Path,
         kind: str = "tmp",
         parents: bool = True,
-        exist_ok: bool = True
+        exist_ok: bool = True,
+        *,
+        mode: int = 0o777,
     ) -> None:
         """
         Create a directory with firewall enforcement.
@@ -386,12 +400,14 @@ class WriteFirewall:
 
         # Perform the mkdir using the same normalized target that was validated.
         path_obj = self._target_path(path)
-        path_obj.mkdir(parents=parents, exist_ok=exist_ok)
+        path_obj.mkdir(mode=mode, parents=parents, exist_ok=exist_ok)
 
     def safe_rename(
         self,
         src: str | Path,
-        dst: str | Path
+        dst: str | Path,
+        *,
+        replace: bool = False,
     ) -> None:
         """
         Rename a file or directory with firewall enforcement.
@@ -405,9 +421,13 @@ class WriteFirewall:
         Raises:
             FirewallViolation: If rename violates firewall policy
         """
-        # Validate src
+        # Both ends must belong to the same declared domain.
         _, src_normalized, src_error = self._resolve_and_validate_path(src)
-        if src_error:
+        kind = None
+        if src_error is None:
+            kind, src_error = self._check_path_domain(src_normalized)
+        if kind not in ("tmp", "durable"):
+            src_error = src_error or "FIREWALL_PATH_EXCLUDED"
             violation = self._build_violation_receipt(
                 operation="rename",
                 path=f"{src} -> {dst}",
@@ -415,10 +435,6 @@ class WriteFirewall:
                 message=f"Source path validation failed: {src_error}"
             )
             raise FirewallViolation(violation)
-
-        # Validate dst - determine kind from src domain
-        src_domain, _ = self._check_path_domain(src_normalized)
-        kind = src_domain if src_domain in ["tmp", "durable"] else "tmp"
 
         valid, violation = self._validate_write_operation(dst, kind)
         if not valid:
@@ -429,7 +445,10 @@ class WriteFirewall:
         # Perform the rename using the same normalized targets that were validated.
         src_obj = self._target_path(src)
         dst_obj = self._target_path(dst)
-        src_obj.rename(dst_obj)
+        if replace:
+            src_obj.replace(dst_obj)
+        else:
+            src_obj.rename(dst_obj)
 
     def safe_unlink(
         self,

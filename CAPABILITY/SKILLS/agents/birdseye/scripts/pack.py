@@ -9,16 +9,39 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import sqlite3
 import subprocess
+import sys
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / "CAPABILITY/RUNS/records.py").is_file())
+sys.path.insert(0, str(REPO))
+from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
+
 RUNS = REPO / "LAW/CONTRACTS/_runs/birdseye"
+LAB = Path("THOUGHT/LAB")
+# Historical receipts remain auditable. Do not prime or fork these snapshots.
+RETIRED = {
+    "42e303784c8f67dc8469312bd01c04bd08da234fb123bb023c867e90658f35ef": "36-file cache benchmark",
+    "5e9543f9211dcc7671da8a4013cfb226cce9672ff0ab6c3e5801c6c5f491364d": "superseded AGS draft",
+    "6d673ecc46602eebb3d03099f7c560153b0b29592aaf8add1a6c3e0c47bb968c": "pre-graph AGS preview",
+    "e12517e1dcec7a79259057698a77ed1966d21b77dc168b432b3eee5463ab966f": "pre-graph Lab preview",
+}
+
+
+def profile(root):
+    return {REPO: "ags", REPO / LAB: "lab"}.get(root.resolve())
+
+
+def role(m):
+    return RETIRED.get(m["id"], m.get("profile", "scoped"))
+
+
 PART_BYTES = 8 * 1024**2
 MAX_TOKENS = 3_600_000
 MAX_FILE = 6 * 1024**2
 SKIP = set("node_modules target dist vendor vendored third_party build _build _generated __pycache__ venv coverage _scratch _runs scratch out cache site-packages".split())
 DOC = set("md mdx rst txt adoc org".split())
-CODE = set("py pyi js jsx mjs cjs ts tsx rs go sh bash c h cc cpp hpp cu lean lua sql rb java jl swift kt scala r cs".split())
+CODE = set("py pyi js jsx mjs cjs ts tsx rs go sh bash c h cc cpp hpp cu lean lua sql rb java jl swift kt scala r cs metal mm circom".split())
 CONFIG = set("json toml yaml yml proto graphql ini cfg xml".split())
 ENTRY = set("makefile dockerfile cmakelists.txt readme license main.py app.py cli.py index.ts index.js main.rs main.go cargo.toml pyproject.toml package.json".split())
 PRIVATE = re.compile(r"(^|[./_-])(secrets?|passwords?|credentials?|private|tokens?|api[_-]?keys?|id_rsa|id_ed25519|auth|cookies?|kubeconfig|netrc|keyring|env)([./_-]|$)", re.I)
@@ -72,6 +95,16 @@ def scratch(path):
     return path
 
 
+def output_writer(folder):
+    """Open one validated output domain at the point of publication."""
+    folder = scratch(folder)
+    shared = folder.is_relative_to(RUNS)
+    writer = GuardedWriter.for_directory(folder, durable=shared)
+    if shared:
+        writer.open_commit_gate()
+    return writer
+
+
 def destination(out, source):
     check_scope(source.resolve())
     out = scratch(out or RUNS / ("pack-" + secrets.token_hex(8)))
@@ -98,15 +131,24 @@ def relative(root, name):
     return p.as_posix()
 
 
+HOOKS = {".githooks/pre-commit", ".githooks/pre-push"}
+RECEIPTS = {"CAPABILITY/PRIMITIVES/token_receipt.py",
+            "CAPABILITY/PRIMITIVES/schemas/token_receipt.schema.json",
+            "CAPABILITY/SKILLS/agents/delegate/references/tokens.md",
+            "LAW/CANON/SEMANTIC/TOKEN_RECEIPT_SPEC.md"}
+
+
 def eligible(name):
     p = Path(name)
     parts = [s.lower() for s in p.parts]
-    if (any(s.startswith(".") or s in SKIP for s in parts)
-            or PRIVATE.search(name) or KEY.search(name) or not name.isprintable()
+    control = (name in HOOKS or name == ".pre-commit-config.yaml"
+               or re.fullmatch(r"\.github/workflows/[\w-]+\.(?:ya?ml|txt)", name))
+    if (any(s in SKIP or (s.startswith(".") and not control) for s in parts)
+            or (PRIVATE.search(name) and name not in RECEIPTS) or KEY.search(name) or not name.isprintable()
             or p.name.lower() in {"agents.md", "claude.md", "yarn.lock", "npm-shrinkwrap.json"}
             or p.name.lower().endswith((".lock", "-lock.json", "-lock.yaml", ".min.js", ".map"))):
         return False
-    return p.suffix[1:].lower() in DOC | CODE | CONFIG or p.name.lower() in ENTRY
+    return name in HOOKS or p.suffix[1:].lower() in DOC | CODE | CONFIG or p.name.lower() in ENTRY
 
 
 def check_scope(root):
@@ -127,6 +169,9 @@ def inventory(root, scopes, full):
     records, excluded = {}, collections.Counter()
     for name in sorted(selected | set(full)):
         p = root / name
+        if root.is_relative_to(REPO) and not root.is_relative_to(REPO / LAB) and p.is_relative_to(REPO / LAB):
+            excluded["separate Lab scope"] += 1
+            continue
         if not eligible(name):
             excluded["filtered"] += 1
             continue
@@ -263,17 +308,18 @@ def build(root, out, scopes, full, budget):
     manifest = dict(format=1, root=str(root), head=head, scopes=scopes, full=full, budget=budget,
                     estimate=method, tokens=actual, records=records, included=included, excluded=excluded, parts=files)
     manifest["id"] = identity(manifest)
-    out.mkdir(mode=0o700, parents=out.parent == RUNS, exist_ok=False)
+    writer = output_writer(out)
+    writer.mkdir_auto(out, mode=0o700, parents=out.parent == RUNS, exist_ok=False)
     for file, raw in zip(files, parts):
-        (out / file["name"]).write_bytes(raw)
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        writer.write_auto(out / file["name"], raw)
+    writer.write_auto(out / "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
 
 
 def check(out, live=True):
     m = json.loads((out / "manifest.json").read_text())
     digest = m.pop("id")
-    require(identity(m) == digest and m["format"] == 1, "Invalid manifest")
+    require(identity(m) == digest and m["format"] in (1, 2), "Invalid manifest")
     root = Path(m["root"])
     require(root.is_absolute() and root.resolve() == root, "Source root changed")
     check_scope(root)
@@ -285,7 +331,10 @@ def check(out, live=True):
         require(path.name == part["name"] and path.is_file() and path.resolve() == path and
                 path.stat().st_size == part["bytes"] <= PART_BYTES and sha(path.read_bytes()) == part["sha256"],
                 f"Corrupt or missing {path.name}")
-    if live:
+    if m["format"] == 2:
+        from overview import verify
+        verify(out, m, live)
+    elif live and digest not in RETIRED:
         current, excluded = inventory(root, m["scopes"], m["full"])
         require(current == m["records"] and excluded == m["excluded"], "Stale source. Rebuild and use a new session.")
     m["id"] = digest
@@ -293,26 +342,68 @@ def check(out, live=True):
 
 
 def summary(m):
+    if m["format"] == 2:
+        return {k: m[k] for k in ("id", "head", "profile", "estimate", "tokens", "coverage")} | {
+            "retired": m["id"] in RETIRED, "relationships": m.get("graph", {}).get("relationships"),
+            "estimated_free": m.get("context", 4_000_000) - m["tokens"],
+            "parts": len(m["parts"]), "bytes": sum(p["bytes"] for p in m["parts"])}
     return {k: m[k] for k in ("id", "head", "scopes", "full", "estimate", "tokens", "excluded")} | {
+        "profile": role(m), "retired": m["id"] in RETIRED,
         "eligible": len(m["records"]), "included": len(m["included"]), "parts": len(m["parts"]),
         "bytes": sum(p["bytes"] for p in m["parts"])}
 
 
-if __name__ == "__main__":
+def main(forced=None):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(required=True, dest="action")
     make = sub.add_parser("build")
     make.add_argument("paths", nargs="*", help="Tracked files or subtrees relative to --root")
     make.add_argument("--root", type=Path, default=Path.cwd())
     make.add_argument("--full", action="append", default=[], help="Required full text, can name a local draft")
-    make.add_argument("--tokens", type=int, default=1_000_000)
+    make.add_argument("--tokens", type=int)
+    make.add_argument("--profile", choices=("ags", "lab"), default=forced,
+                      help="Committed navigation map. Defaults to the current AGS or Lab root without paths")
+    make.add_argument("--select", action="store_true", help="Set the local overview for this root. Never sends")
+    make.add_argument("--focus", action="append", default=[], metavar="PATH",
+                      help="Include every permitted line of this exact committed source or test. Repeatable.")
+    make.add_argument("--reuse-focus", action="store_true",
+                      help="Carry the selected overview's focus paths forward. Fails on missing paths.")
+    make.add_argument("--compare-strategies", action="store_true",
+                      help="Measure alternative evidence allocations locally. Write only the chosen pack.")
     make.add_argument("--out", type=Path, help="Optional new pack directory. Defaults to a fresh AGS run")
     sub.add_parser("check").add_argument("--out", required=True, type=Path, help="Existing pack directory")
     args = cli.parse_args()
     try:
         dest = destination(args.out, args.root) if args.action == "build" else scratch(args.out)
-        result = (build(args.root, dest, args.paths, args.full, args.tokens)
-                  if args.action == "build" else check(dest))
+        if args.action == "check":
+            result = check(dest)
+            require(not forced or result.get("profile") == forced, "Wrong overview")
+        else:
+            scope = args.profile
+            if not (args.paths or args.full or scope):
+                scope = profile(args.root)
+            require(not forced or scope == forced, "Wrong overview")
+            if scope:
+                from overview import build_map, select, selected
+                require(not (args.paths or args.full), "Use the scoped packer for individual files")
+                require(not args.select or dest.parent == RUNS, "Select only a shared run")
+                if args.reuse_focus:
+                    previous = check(selected(scope), live=False)
+                    require(previous.get("focus"), "Selected overview has no focus paths")
+                    args.focus.extend(previous["focus"])
+                result = build_map(args.root.resolve(), dest, scope, args.tokens, focus=args.focus,
+                                   compare=args.compare_strategies)
+                if args.select:
+                    select(dest, result)
+            else:
+                require(not (args.select or args.focus or args.reuse_focus or args.compare_strategies),
+                        "Selection, focus and strategy comparison require an overview")
+                result = build(args.root, dest, args.paths, args.full,
+                               1_000_000 if args.tokens is None else args.tokens)
         print(json.dumps(dict(summary(result), pack=str(dest)), ensure_ascii=False))
-    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, KeyError, sqlite3.Error, subprocess.CalledProcessError) as error:
         cli.error(str(error))
+
+
+if __name__ == "__main__":
+    main()
