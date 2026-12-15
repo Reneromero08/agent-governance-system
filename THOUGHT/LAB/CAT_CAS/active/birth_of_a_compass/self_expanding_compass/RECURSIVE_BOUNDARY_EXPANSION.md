@@ -33,6 +33,19 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 55.** In [questioning the clock](questioning_the_clock/REPORT.md)
+the Compass learned eight competing transformations and a switch
+margin from its earlier purchases. The principal score rose from
+240 to 269 verified out of 384. Errors fell from 32 to three.
+Every old decision replayed at 29.6% of the modeled cost with
+revisions disabled. Keep the compact representation. A fixed
+divisor test did slightly better than the learned rule. In 40
+of 52 errors with two changes, erasing one change preserved
+every projected sign and made the forecast exactly correct.
+In 34 even the raw record stayed identical. Can the Compass
+learn to keep generating counterexamples after its first
+successful explanation, and buy the evidence to refute them?
+
 **2026-12-14 at Reader 54.** In [learning when to look](learning_when_to_look/REPORT.md)
 the Compass chose an earlier start and a family of sparse changes.
 Altered worlds rose from 61 to 124 verified out of 192. Overall
