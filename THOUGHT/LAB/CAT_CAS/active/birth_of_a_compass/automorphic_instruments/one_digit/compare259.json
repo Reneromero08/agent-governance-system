@@ -1,0 +1,136 @@
+{
+  "abstention_examples": {
+    "complex1/2": [
+      "-4481",
+      "0",
+      0,
+      -9697937910697,
+      0,
+      355421270647
+    ],
+    "phase1": [
+      "-4481",
+      "35633/4",
+      0,
+      4207224289,
+      269319456024,
+      89992214493
+    ],
+    "phase1/2": [
+      "-4481",
+      "35633/4",
+      0,
+      -2146164154509,
+      827727302592,
+      114209101634
+    ]
+  },
+  "global_sign": true,
+  "inputs": {
+    "PHASEPLAN259.md": "1d889c56bee0461c35550b242e7113d73ea765ab7a33b1b1f9fc83c6c56cc2dd",
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "audit257.py": "76bdf96f45f033ea2f88b73d1f59a2eb931318b94d641617c3c7be7c5a891cc4",
+    "bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "compare259.py": "a352f921b1bbfbc5ad346b9f98213d3f48dbf8e2100635bf3ecb47763557bd77",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "phase259.json": "630a3247ceb34302d6774352f86eab833c5f4a9c04eaed57e37fe26c97fa84af",
+    "phase259.py": "075d1c3f4dcabb8e1e416755f267bafa3aabc109befd1aa10a312d837eafb66c",
+    "sealed259.json": "763a01f5c52fe88d86233a54da7cefc6933cb3c3871d746b24272fee0768d352",
+    "tube259.py": "e9a356faec707099f7c984eb888f2a78ea95fca94d7000e38f743136147d0bcb"
+  },
+  "misses": [],
+  "rows": {
+    "1": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 65840653192,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 265,
+      "phase_actual": 315,
+      "phase_worst": 555181926913
+    },
+    "1/2": {
+      "complex": 0,
+      "complex_actual": 315,
+      "complex_worst": 360507343496,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 265,
+      "phase_actual": 315,
+      "phase_worst": 313069644815
+    },
+    "2": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 2202083368,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 5213103375
+    },
+    "3": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 73993651,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 132205715
+    },
+    "4": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 2493878,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 3738856
+    },
+    "5": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 84759,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 110297
+    },
+    "6": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 3213,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 3544
+    },
+    "7": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 630,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 604
+    },
+    "8": {
+      "complex": 315,
+      "complex_actual": 315,
+      "complex_worst": 664,
+      "graded": 315,
+      "over_disk": 0,
+      "phase": 315,
+      "phase_actual": 315,
+      "phase_worst": 550
+    }
+  },
+  "same_complex": 233,
+  "unit": 1000000000000000
+}
