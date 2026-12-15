@@ -12,6 +12,12 @@ Read [The Geometry of Knowability](THE_GEOMETRY_OF_KNOWABILITY.md) for the illus
 | More samples fail to separate two signals | [Frequencies and orientation](frequencies.md) | Sample spacing, neighboring harmonics and a missing direction convention |
 | Correct readings cease to identify the same object | [Binding and memory](binding.md) | Linked rows versus anonymous lists, actual replies versus all permitted replies |
 
+## Enter the hypothesis
+
+**Entropy is the boundary.** Use this [Lab rule](../../../DIRECTION_LOCK.md#why) when framing a Compass experiment. Say which distinctions the observer receives, which are withheld and what question must be settled. Predict how changing one boundary condition will change the answer, then test that prediction. Track the alternatives that remain compatible together. An empty set calls for revisiting the assumptions. A nonempty set whose members all agree settles the question under those assumptions.
+
+In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that each fit belonged to exactly one wave reduced 32 local choices to one assignment. Duplicating one compulsory choice left none. A separate test found that neither of two synthetic finite waves could satisfy the proposed infinite reflection law within the stated bounds.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
