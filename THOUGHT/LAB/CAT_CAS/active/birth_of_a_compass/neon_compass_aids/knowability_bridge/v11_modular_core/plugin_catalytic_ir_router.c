@@ -17,6 +17,7 @@
 #define P44_MAX_NODES     16U
 #define P44_MAX_STEPS     16U
 #define P44_HALT_NODE     0xFFU
+#define P44_NOP_BRANCH_OP 0xFFFFFFFEU  /* Pure control-flow bus branch node (no leaf side effects) */
 
 /* Predicate kinds evaluated against ((bus[pred_slot] >> pred_shift) & pred_mask) vs pred_val */
 #define P44_PRED_ALWAYS   0U
@@ -100,10 +101,12 @@ static int p44_preflight_validate(
             nd->opcode == HOLO_OP_IR_ROUTER || nd->opcode == HOLO_OP_NEO_UART_RESERVED) {
             *out_fail_node = i; *out_reason = "forbidden_ir_opcode"; return 0;
         }
-        const HoloModuleDesc *m = v11_find_module(nd->opcode);
-        if (!m || !m->fn) { *out_fail_node = i; *out_reason = "unregistered_ir_opcode"; return 0; }
-        if (m->range_hi >= HOLO_V11_BUS_BASE || m->return_policy != HOLO_RET_EXACT_SHA256) {
-            *out_fail_node = i; *out_reason = "invalid_ir_module_policy"; return 0;
+        const HoloModuleDesc *m = (nd->opcode == P44_NOP_BRANCH_OP) ? 0 : v11_find_module(nd->opcode);
+        if (nd->opcode != P44_NOP_BRANCH_OP) {
+            if (!m || !m->fn) { *out_fail_node = i; *out_reason = "unregistered_ir_opcode"; return 0; }
+            if (m->range_hi >= HOLO_V11_BUS_BASE || m->return_policy != HOLO_RET_EXACT_SHA256) {
+                *out_fail_node = i; *out_reason = "invalid_ir_module_policy"; return 0;
+            }
         }
         if (nd->pay_off > body_len || nd->pay_len > body_len - nd->pay_off) {
             *out_fail_node = i; *out_reason = "out_of_bounds_ir_payload"; return 0;
@@ -118,7 +121,7 @@ static int p44_preflight_validate(
             *out_fail_node = i; *out_reason = "out_of_bounds_next_false"; return 0;
         }
         /* Validate EVERY declared node's HoloCapV11 SHA-256 BEFORE Node 0 runs (even untaken branches!) */
-        if (m->cap_policy == HOLO_CAP_POLICY_CAP10) {
+        if (m && m->cap_policy == HOLO_CAP_POLICY_CAP10) {
             if (nd->pay_len < (uint32_t)m->cap_payload_off + HOLO_V11_CAP10_BYTES) {
                 *out_fail_node = i; *out_reason = "short_ir_capsule_payload"; return 0;
             }
@@ -182,12 +185,14 @@ void run_op_catalytic_ir_router_v12(
     v11_set_in_pipeline(1);
     while (cur != P44_HALT_NODE && steps < hdr.max_steps) {
         const P44IrNode *nd = &nodes[cur];
-        const HoloModuleDesc *m = v11_find_module(nd->opcode);
         exec_nodes[steps] = cur;
         exec_ops[steps]   = nd->opcode;
 
-        m->fn(tape, kill_tape, pay + body_off + nd->pay_off, nd->pay_len,
-              sha_work_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        if (nd->opcode != P44_NOP_BRANCH_OP) {
+            const HoloModuleDesc *m = v11_find_module(nd->opcode);
+            m->fn(tape, kill_tape, pay + body_off + nd->pay_off, nd->pay_len,
+                  sha_work_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        }
 
         uint8_t sha_work_mid[32];
         v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_WORK_BYTES, sha_work_mid);

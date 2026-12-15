@@ -25,6 +25,166 @@
 #define P43_MAX_EDGES   128U
 #define P43_N_NODES     32U
 #define P43_ABSENT_N    64U
+#define P43_HDC_D       240U
+#define P43_HDC_FEAT    16U
+#define P43_HDC_CAP_SZ  560U
+#define P43_HDC_SEAL_OF 528U
+
+typedef struct {
+    uint8_t  magic[8];        /* "HOLOHDC1" */
+    uint32_t generation;      /* 0..3 */
+    uint16_t flags;           /* 0x0011 = VER_1 | SEALED */
+    uint16_t wall_mask;       /* bit0=Wall1, bit3=Wall4, bit4=Kuramoto */
+    uint8_t  parent_sha[32];  /* prior seal_sha (zeros at gen 0) */
+    int16_t  bundle_i16[240]; /* 480B superposed cross-wall holographic vector */
+    uint8_t  seal_sha[32];    /* FIPS 180-4 SHA-256 over bytes [0..527] */
+} HoloHdcCap;
+_Static_assert(sizeof(HoloHdcCap) == 560U, "HoloHdcCap must be 560 bytes");
+
+static inline uint32_t p43_rd_u32(const uint8_t *p);
+static inline uint32_t p43_mix32(uint32_t x);
+static inline uint32_t p43_key_word(uint32_t key_mode, uint32_t edge_id, uint32_t coord, uint32_t seed);
+
+static void p43_copy(void *dst, const void *src, uint32_t n) {
+    uint8_t *d = (uint8_t *)dst; const uint8_t *s = (const uint8_t *)src;
+    for (uint32_t i = 0U; i < n; i++) d[i] = s[i];
+}
+static void p43_emit_hex(const uint8_t *buf, uint32_t len) {
+    static const char hx[17] = "0123456789abcdef";
+    for (uint32_t i = 0U; i < len; i++) {
+        v11_serial_putc(hx[(buf[i] >> 4) & 0xFU]);
+        v11_serial_putc(hx[buf[i] & 0xFU]);
+    }
+}
+static int p43_verify_hdc_cap(const HoloHdcCap *cap, uint8_t out_chk[32]) {
+    const uint8_t m[8] = { 'H','O','L','O','H','D','C','1' };
+    for (uint32_t i = 0U; i < 8U; i++) if (cap->magic[i] != m[i]) return 0;
+    if (cap->generation > 3U || cap->flags != 0x0011U) return 0;
+    v11_sha256_bytes((const uint8_t *)cap, P43_HDC_SEAL_OF, out_chk);
+    return v11_sha_eq(out_chk, cap->seal_sha);
+}
+static void p43_run_persistent_hdc_cap(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    /* Payload (576B): 16B cmd header [wall_idx(0..2), feat16_bits, dmg_pct, seed] + 560B parent HoloHdcCap */
+    uint32_t wall_idx = p43_rd_u32(pay + 0U);
+    uint32_t feat_bits = p43_rd_u32(pay + 4U);
+    uint32_t dmg_pct  = p43_rd_u32(pay + 8U);
+    uint32_t seed     = p43_rd_u32(pay + 12U);
+    HoloHdcCap cap;
+    p43_copy(&cap, pay + 16U, P43_HDC_CAP_SZ);
+    uint8_t in_chk[32];
+    int verified = p43_verify_hdc_cap(&cap, in_chk);
+    uint32_t in_gen = cap.generation;
+    uint32_t wall_bits[3] = { 1U << 0, 1U << 3, 1U << 4 };
+    int tamper_rejected = (!verified || wall_idx >= 3U || (cap.wall_mask & wall_bits[wall_idx]) != 0U) ? 1 : 0;
+
+    uint32_t dec_bits_clean[3] = { 0U, 0U, 0U };
+    uint32_t dec_bits_dmg[3]   = { 0U, 0U, 0U };
+    uint32_t absent_fp = 0U;
+    uint8_t out_seal[32];
+    for (uint32_t i = 0U; i < 32U; i++) out_seal[i] = 0U;
+
+    if (!tamper_rejected) {
+        /* 1. Superpose new wall's 16 bipolar features into cap.bundle_i16[0..239] */
+        p43_copy(cap.parent_sha, cap.seal_sha, 32U);
+        cap.generation = in_gen + 1U;
+        cap.wall_mask = (uint16_t)(cap.wall_mask | wall_bits[wall_idx]);
+        for (uint32_t f = 0U; f < P43_HDC_FEAT; f++) {
+            uint32_t key_id = wall_idx * 32U + f;
+            int32_t sgn = ((feat_bits >> f) & 1U) ? 1 : -1;
+            for (uint32_t i = 0U; i < P43_HDC_D; i++) {
+                uint32_t kw = p43_key_word(1U, key_id, i, seed);
+                int32_t kv = (kw == 1U) ? 1 : -1;
+                cap.bundle_i16[i] = (int16_t)(cap.bundle_i16[i] + sgn * kv);
+            }
+        }
+        v11_sha256_bytes((const uint8_t *)&cap, P43_HDC_SEAL_OF, cap.seal_sha);
+        p43_copy(out_seal, cap.seal_sha, 32U);
+
+        /* 2. Blind-decode ALL absorbed walls simultaneously right off occupied dirty RAM tape[0..239] (0% AND dmg_pct%)! */
+        for (uint32_t pass = 0U; pass < 2U; pass++) {
+            uint32_t dp = (pass == 0U) ? 0U : dmg_pct;
+            uint32_t applied[P43_HDC_D];
+            for (uint32_t i = 0U; i < P43_HDC_D; i++) {
+                int32_t v = (int32_t)cap.bundle_i16[i];
+                if (dp > 0U && (p43_mix32(seed ^ 0xDA4A6E99U ^ (i * 0x9E3779B9U)) % 100U) < dp) v = 0;
+                applied[i] = (uint32_t)v;
+            }
+            /* Exact Z/2^32Z modular catalytic projection on occupied dirty tape[0..239] */
+            uint32_t y0[48 + 16];
+            for (uint32_t w = 0U; w < 3U; w++) {
+                for (uint32_t f = 0U; f < P43_HDC_FEAT; f++) {
+                    uint32_t kid = w * 32U + f, acc = 0U;
+                    for (uint32_t i = 0U; i < P43_HDC_D; i++) acc += p43_key_word(1U, kid, i, seed) * tape[i];
+                    y0[w * 16U + f] = acc;
+                }
+            }
+            for (uint32_t a = 0U; a < 16U; a++) {
+                uint32_t acc = 0U;
+                for (uint32_t i = 0U; i < P43_HDC_D; i++) acc += p43_key_word(1U, 200U + a, i, seed) * tape[i];
+                y0[48U + a] = acc;
+            }
+            for (uint32_t i = 0U; i < P43_HDC_D; i++) tape[i] = tape[i] + applied[i];
+            for (uint32_t w = 0U; w < 3U; w++) {
+                if ((cap.wall_mask & wall_bits[w]) == 0U) continue;
+                uint32_t bits = 0U;
+                for (uint32_t f = 0U; f < P43_HDC_FEAT; f++) {
+                    uint32_t kid = w * 32U + f, y1 = 0U;
+                    for (uint32_t i = 0U; i < P43_HDC_D; i++) y1 += p43_key_word(1U, kid, i, seed) * tape[i];
+                    int32_t sc = (int32_t)(y1 - y0[w * 16U + f]);
+                    if (sc > 0) bits |= (1U << f);
+                }
+                if (pass == 0U) dec_bits_clean[w] = bits;
+                else            dec_bits_dmg[w]   = bits;
+            }
+            if (pass == 0U) {
+                for (uint32_t a = 0U; a < 16U; a++) {
+                    uint32_t y1 = 0U;
+                    for (uint32_t i = 0U; i < P43_HDC_D; i++) y1 += p43_key_word(1U, 200U + a, i, seed) * tape[i];
+                    int32_t sc = (int32_t)(y1 - y0[48U + a]);
+                    if (sc < 0) sc = -sc;
+                    if (sc >= 195) absent_fp++;
+                }
+            }
+            for (int32_t i = (int32_t)P43_HDC_D - 1; i >= 0; i--) tape[(uint32_t)i] = tape[(uint32_t)i] - applied[(uint32_t)i];
+        }
+    }
+
+    (void)kill_tape; (void)pay_len;
+    uint8_t sha_after[32];
+    uint32_t check_bytes = v11_get_in_pipeline() ? HOLO_V11_WORK_BYTES : HOLO_V11_TAPE_BYTES;
+    v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, check_bytes, sha_after);
+    int restored = v11_sha_eq(sha_before, sha_after);
+
+    v11_emit_json_begin();
+    v11_serial_puts("{\"opcode\":43,\"op_name\":\"HOLO_HDC_PERSISTENT_CAP\",\"mb_magic_ok\":true");
+    v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
+    v11_serial_puts("\",\"initrd_bytes\":"); v11_serial_put_u32(initrd_len);
+    v11_serial_puts(",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
+    v11_serial_puts("\",\"holo_json_sha256\":\""); v11_serial_put_sha(holo_sha);
+    v11_serial_puts("\",\"tape_bytes\":"); v11_serial_put_u32(check_bytes);
+    v11_serial_puts(",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
+    v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
+    v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
+    v11_serial_puts(",\"parent_seal_verified\":"); v11_serial_puts(verified ? "true" : "false");
+    v11_serial_puts(",\"tamper_rejected\":"); v11_serial_puts(tamper_rejected ? "true" : "false");
+    v11_serial_puts(",\"in_generation\":"); v11_serial_put_u32(in_gen);
+    v11_serial_puts(",\"out_generation\":"); v11_serial_put_u32(cap.generation);
+    v11_serial_puts(",\"wall_mask\":"); v11_serial_put_u32(cap.wall_mask);
+    v11_serial_puts(",\"absent_fp\":"); v11_serial_put_u32(absent_fp);
+    v11_serial_puts(",\"decoded_clean\":[");
+    v11_serial_put_u32(dec_bits_clean[0]); v11_serial_putc(','); v11_serial_put_u32(dec_bits_clean[1]); v11_serial_putc(','); v11_serial_put_u32(dec_bits_clean[2]);
+    v11_serial_puts("],\"decoded_dmg25\":[");
+    v11_serial_put_u32(dec_bits_dmg[0]); v11_serial_putc(','); v11_serial_put_u32(dec_bits_dmg[1]); v11_serial_putc(','); v11_serial_put_u32(dec_bits_dmg[2]);
+    v11_serial_puts("],\"out_seal_sha256\":\""); v11_serial_put_sha(out_seal);
+    v11_serial_puts("\",\"minted_hdc_cap_hex\":\""); p43_emit_hex((const uint8_t *)&cap, P43_HDC_CAP_SZ);
+    v11_serial_puts("\"}");
+    v11_emit_json_end();
+}
 
 static inline uint32_t p43_rd_u32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
@@ -272,6 +432,10 @@ static void run_op_hdc_tape_memory(
     const uint8_t sha_before[32], const uint8_t initrd_sha[32],
     const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
 ) {
+    if (pay_len == 16U + P43_HDC_CAP_SZ) {
+        p43_run_persistent_hdc_cap(tape, kill_tape, pay, pay_len, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
     /* Payload (optional, 12B): [0..3]=bus_mode (0=TRUE_CLEAN, 1=SIGN_SHUFFLED_NULL, 2=REWIRED_NULL),
        [4..7]=seed, [8..11]=publish_bus (0 or 1) */
     uint32_t bus_mode    = (pay_len >= 4U)  ? p43_rd_u32(pay + 0U) : 0U;

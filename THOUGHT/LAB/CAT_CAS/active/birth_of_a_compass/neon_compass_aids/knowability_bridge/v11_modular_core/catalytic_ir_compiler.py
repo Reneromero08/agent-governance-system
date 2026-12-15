@@ -25,6 +25,7 @@ HOLO_V11_BUS_BASE = 4000
 HOLO_OP_PIPELINE = 18
 HOLO_OP_IR_ROUTER = 44
 HOLO_OP_NEO_UART_RESERVED = 0x4E454F0B
+P44_NOP_BRANCH_OP = 0xFFFFFFFE
 
 PRED_MAP = {
     "ALWAYS": 0,
@@ -76,11 +77,14 @@ def compile_catalytic_ir(
     for idx, nd in enumerate(nodes):
         if nd.opcode in (0, HOLO_OP_PIPELINE, HOLO_OP_IR_ROUTER, HOLO_OP_NEO_UART_RESERVED):
             raise IrCompileError(f"Node {idx}: forbidden opcode {hex(nd.opcode)}")
-        if nd.opcode not in reg:
-            raise IrCompileError(f"Node {idx}: unregistered opcode {hex(nd.opcode)}")
-        m = reg[nd.opcode]
-        if int(m["hi"]) >= HOLO_V11_BUS_BASE or int(m["lo"]) > int(m["hi"]):
-            raise IrCompileError(f"Node {idx}: invalid dirty-RAM range [{m['lo']}..{m['hi']}]")
+        if nd.opcode == P44_NOP_BRANCH_OP:
+            m = {"name": "NOP_BRANCH", "lo": 0, "hi": 0, "br": 0xFF, "bw": 0, "cp": 0}
+        else:
+            if nd.opcode not in reg:
+                raise IrCompileError(f"Node {idx}: unregistered opcode {hex(nd.opcode)}")
+            m = reg[nd.opcode]
+            if int(m["hi"]) >= HOLO_V11_BUS_BASE or int(m["lo"]) > int(m["hi"]):
+                raise IrCompileError(f"Node {idx}: invalid dirty-RAM range [{m['lo']}..{m['hi']}]")
         if nd.pred_kind not in PRED_MAP:
             raise IrCompileError(f"Node {idx}: unknown predicate {nd.pred_kind}")
         if not (0 <= nd.pred_slot < 8) or not (0 <= nd.pred_shift < 32):
@@ -105,8 +109,10 @@ def compile_catalytic_ir(
     # Static bus dataflow check: if a node branches on bus[slot] (pred_kind != ALWAYS),
     # that slot must be writable by either the node itself or a reachable predecessor.
     if check_bus_dataflow:
+        def node_bw(op: int) -> int:
+            return 0 if op == P44_NOP_BRANCH_OP else int(reg[op]["bw"])
         written_at: Dict[int, int] = {i: 0 for i in range(n)}
-        written_at[entry_node] = int(reg[nodes[entry_node].opcode]["bw"])
+        written_at[entry_node] = node_bw(nodes[entry_node].opcode)
         changed = True
         while changed:
             changed = False
@@ -114,7 +120,7 @@ def compile_catalytic_ir(
                 cur_w = written_at[i]
                 for tgt in (nd.next_true, nd.next_false):
                     if tgt is not None:
-                        nxt_w = written_at[tgt] | cur_w | int(reg[nodes[tgt].opcode]["bw"])
+                        nxt_w = written_at[tgt] | cur_w | node_bw(nodes[tgt].opcode)
                         if nxt_w != written_at[tgt]:
                             written_at[tgt] = nxt_w
                             changed = True

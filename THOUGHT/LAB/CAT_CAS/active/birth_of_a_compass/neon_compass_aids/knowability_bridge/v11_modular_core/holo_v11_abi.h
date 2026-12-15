@@ -29,6 +29,9 @@
 #define HOLO_OP_HDC_MEMORY        43U
 #define HOLO_OP_IR_ROUTER         44U
 #define HOLO_OP_KURAMOTO_LAB      45U
+#define HOLO_OP_AI_STEER_BRIDGE   46U
+#define HOLO_OP_WALL1_4REG_EXP    47U
+#define HOLO_OP_WALL4_P140        48U
 #define HOLO_OP_NEO_UART_RESERVED 0x4E454F0BU
 
 /* Return & admission policies (fail-closed before Stage 0!) */
@@ -125,6 +128,9 @@ void v11_register_legacy_ops(void);
 void v11_register_plugin_wall1_turbo_512x(void);
 void v11_register_plugin_hdc_tape_memory(void);
 void v11_register_plugin_kuramoto_substrate_lab(void);
+void v11_register_plugin_ai_steer_bridge(void);
+void v11_register_plugin_wall1_4reg_expander(void);
+void v11_register_plugin_wall4_p140_strike(void);
 void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,
