@@ -1,0 +1,55 @@
+{
+  "grid": 96,
+  "rows": [
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 13374586338,
+      "norm": 14037247157176618,
+      "offset": 439038701,
+      "r": "28.3674128215609613",
+      "sample": 2428,
+      "seed": "28.367412822",
+      "spectral_error": 247677526,
+      "wall": 466030
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 41222727744,
+      "norm": 13933348591228995,
+      "offset": 430928501,
+      "r": "28.7722021885690715",
+      "sample": 7219,
+      "seed": "28.772202189",
+      "spectral_error": 763383849,
+      "wall": 1385964
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 158248600821,
+      "norm": 13718385272127796,
+      "offset": 265889701,
+      "r": "29.6336060687341103",
+      "sample": 25723,
+      "seed": "29.633606069",
+      "spectral_error": 2930529646,
+      "wall": 4938666
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 12831310858,
+      "norm": 13616178420783808,
+      "offset": 227700401,
+      "r": "30.0548714452277004",
+      "sample": 2013,
+      "seed": "30.054871445",
+      "spectral_error": 237616869,
+      "wall": 386408
+    }
+  ],
+  "taylor": 56,
+  "unit": 1000000000000000000
+}
