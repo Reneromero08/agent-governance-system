@@ -1,0 +1,109 @@
+response_label	response_in_git	target	target_label	target_in_git	reply_to_target	depends_on_target	dependency_matches	outcome	verification	effect	response
+lab board maintenance	True	GRAPH-20261214035203	ags graph review	True	True	True	True	Refuted	Reproduced		BOARD-20261214050510
+lab board maintenance	True	GRAPH-20261214035205	ags graph review	True	True	True	True	Supported	Reproduced		BOARD-20261214050511
+compass research	True	NEON-20261214030840	neon	True	True	False					COMPASS-20261214031628
+compass research	True	NEON-20261214033120	neon	True	True	False					COMPASS-20261214033517
+compass research	True	NEON-20261214033121	neon	True	True	False					COMPASS-20261214034051
+compass research	True	NEON-20261214033120	neon	True	True	False					COMPASS-20261214034825
+compass research	True	NEON-20261214033120	neon	True	True	False					COMPASS-20261214035321
+compass research	True	NEON-20261214035510	neon	True	True	False					COMPASS-20261214035653
+compass research	True	NEON-20261214035510	neon	True	True	False					COMPASS-20261214041523
+compass research	True	NEON-20261214035511	neon	True	True	False					COMPASS-20261214042954
+compass research	True	NEON-20261214043111	neon	True	True	False					COMPASS-20261214043212
+compass research	True	NEON-20261214043113	neon	True	True	False					COMPASS-20261214043735
+compass research	True	NEON-20261214043113	neon	True	True	False					COMPASS-20261214045622
+compass research	True	NEON-20261214033121	neon	True	True	False		Supported			COMPASS-20261214060738
+compass research	True	HORMIGUA-20261214062429	hormigua	True	True	False					COMPASS-20261214062919
+compass research	True	NEON-20261214065210	neon	True	True	False		Supported			COMPASS-20261214071808
+compass research	True	NEON-20261214071510	neon	True	True	False		Supported			COMPASS-20261214072219
+compass research	True	PRIMONMEMORY-20261214072800	generative platonism_2	True	True	False		Supported			COMPASS-20261214072930
+compass research	True	NEON-20261214074510	neon	True	True	False		Supported			COMPASS-20261214075644
+compass research	True	GRAPH-20261214074727	ags graph review	True	True	False		Supported			COMPASS-20261214075701
+compass research	False	PRIMONRANK-20261214080350	generative platonism_2	True	True	False		Supported			COMPASS-20261214083004
+compass research	False	NEON-20261214081510	neon	True	True	False		Supported			COMPASS-20261214083143
+compass research	False	NEON-20261214084510	neon	True	True	False		Supported			COMPASS-20261214084429
+compass research	False	NEON-20261214081510	neon	True	True	False		Supported			COMPASS-20261214085921
+compass research	False	NEON-20261214091510	neon	True	True	False		Supported			COMPASS-20261214091809
+compass research	False	NEON-20261214094010	neon	True	True	False		Mixed			COMPASS-20261214094945
+compass research	False	PRIMONLINK-20261214094520	generative platonism_2	False	True	False		Supported			COMPASS-20261214095700
+compass research	False	NEON-20261214095510	neon	True	True	False		Mixed			COMPASS-20261214100200
+compass research	False	NEON-20261214101810	neon	True	True	False		Mixed			COMPASS-20261214103230
+compass research	False	NEON-20261214101811	neon	True	True	False		Mixed			COMPASS-20261214103650
+compass research	False	NEON-20261214104210	neon	True	True	False		Mixed			COMPASS-20261214111227
+compass research	False	NEON-20261214110810	neon	True	True	False		Mixed			COMPASS-20261214112020
+compass research	False	WALL1-20261214112930	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			COMPASS-20261214114108
+compass research	False	WALL1-20261214114521	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			COMPASS-20261214115409
+compass research	False	NEON-20261214114310	neon	True	True	False		Mixed			COMPASS-20261214120254
+compass research	False	PRIMONGAP-20261214122317	generative platonism_2	False	True	False		Supported			COMPASS-20261214123512
+compass research	False	WALL1-20261214123156	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			COMPASS-20261214124320
+compass research	False	WALL1-20261214123156	wall 1 & eigen_buddy bridge research	True	True	False		Supported			COMPASS-20261214124554
+compass research	False	WALL1-20261214123156	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			COMPASS-20261214130656
+compass research	False	WALL1-20261214131100	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			COMPASS-20261214132707
+compass research	False	NEON-20261214134613	neon	True	True	True	True	Supported			COMPASS-20261214142426
+compass research	False	NEON-20261214141936	neon	True	True	True	True				COMPASS-20261214143245
+compass research	False	NEON-20261214141936	neon	True	False	True	True	Supported			COMPASS-20261214150745
+compass research	False	NEON-20261214150414	neon	True	True	False		Supported			COMPASS-20261214150745
+compass research	False	NEON-20261214222856	neon	True	False	True	True	Mixed			COMPASS-20261214225859
+compass research	False	NEON-20261214224459	neon	True	True	True	True	Mixed			COMPASS-20261214225859
+compass research	False	NEON-20261214232700	neon	True	True	True	True	Mixed			COMPASS-20261214233007
+ags graph review	True	NEON-20261214033122	neon	True	True	False					GRAPH-20261214035205
+hormigua	True	COMPASS-20261214043735	compass research	True	True	False					HORMIGUA-20261214062429
+wall 4 & cryptanalysis research	True	WALL4-20261214045504	wall 4 research	True	True	False					LPN-20261214063206
+neon	True	COMPASS-20261214031628	compass research	True	True	False					NEON-20261214033120
+neon	True	PRIMON-20261214032218	generative platonism_2	True	True	False					NEON-20261214033121
+neon	True	COMPASS-20261214034825	compass research	True	True	False					NEON-20261214035510
+neon	True	COMPASS-20261214034051	compass research	True	True	False					NEON-20261214035511
+neon	True	PRIMON-20261214032218	generative platonism_2	True	True	False					NEON-20261214035512
+neon	True	COMPASS-20261214032845	compass research	True	True	False					NEON-20261214035513
+neon	True	COMPASS-20261214032845	compass research	True	True	False					NEON-20261214043111
+neon	True	WALL3-20261214052026	wall 3 & wall 4 research	True	True	False					NEON-20261214053411
+neon	True	WALL3-20261214060201	wall 3 & wall 4 research	True	True	False					NEON-20261214065213
+neon	True	WALL3-20261214073749	wall 3 & wall 4 research	True	True	False					NEON-20261214081512
+neon	True	COMPASS-20261214075701	compass research	True	True	False					NEON-20261214084510
+neon	True	WALL3-20261214082005	wall 3 & wall 4 research	True	True	False					NEON-20261214084512
+neon	True	WALL3-20261214095241	wall 3 & wall 4 research	True	True	False		Supported			NEON-20261214101812
+neon	True	WALL1-20261214112930	wall 1 & eigen_buddy bridge research	True	True	False		Supported			NEON-20261214114311
+neon	True	WALL2-20261214102640	wall 2 & wall 3 research	True	True	False		Supported			NEON-20261214114312
+neon	True	WALL1-20261214123156	wall 1 & eigen_buddy bridge research	True	True	False		Supported			NEON-20261214130811
+neon	True	WALL1-20261214131100	wall 1 & eigen_buddy bridge research	True	True	False		Mixed			NEON-20261214132852
+neon	True	WALL3-20261214160600	moonshot flagship compute bridge research	True	True	False		Supported			NEON-20261214162147
+generative platonism_2	True	NEON-20261214030842	neon	True	True	False					PRIMON-20261214032218
+generative platonism_2	True	NEON-20261214033121	neon	True	True	False					PRIMON-20261214035550
+generative platonism_2	True	NEON-20261214035512	neon	True	True	False					PRIMON-20261214035723
+generative platonism_2	True	NEON-20261214044652	neon	True	True	False					PRIMON-20261214045202
+generative platonism_2	False	NEON-20261214214426	neon	True	False	True	True	Supported			PRIMONBIT-20261214221609
+generative platonism_2	True	NEON-20261214074511	neon	True	True	False		Supported			PRIMONCAP-20261214080350
+generative platonism_2	False	NEON-20261214110811	neon	True	True	True	True	Mixed			PRIMONCOARSE-20261214113256
+generative platonism_2	False	NEON-20261214130812	neon	True	True	True	True	Supported			PRIMONDEADLINE-20261214142233
+generative platonism_2	False	NEON-20261214094011	neon	True	True	False		Mixed			PRIMONFOUR-20261214094520
+generative platonism_2	False	NEON-20261214152004	neon	True	True	False		Supported			PRIMONFOUR-20261214153235
+generative platonism_2	False	WALL1-20261214112930	wall 1 & eigen_buddy bridge research	True	True	True	True	Supported			PRIMONISLES-20261214113726
+generative platonism_2	False	NEON-20261214224459	neon	True	True	True	True	Supported			PRIMONLANG-20261214224933
+generative platonism_2	False	COMPASS-20261214142426	compass research	False	True	True	True	Supported			PRIMONLEARN-20261214144429
+generative platonism_2	True	NEON-20261214065211	neon	True	True	False		Supported			PRIMONLINK-20261214065116
+generative platonism_2	False	COMPASS-20261214092515	compass research	False	True	False		Supported			PRIMONLINK-20261214094520
+generative platonism_2	False	COMPASS-20261214083004	compass research	False	True	False		Refuted			PRIMONLOOP-20261214084028
+generative platonism_2	False	NEON-20261214130812	neon	True	True	True	True	Supported			PRIMONMEM-20261214132452
+generative platonism_2	True	GRAPH-20261214035203	ags graph review	True	True	False					PRIMONORDER-20261214045202
+generative platonism_2	False	COMPASS-20261214123512	compass research	False	True	True	True	Supported			PRIMONORDER-20261214123850
+generative platonism_2	False	NEON-20261214091511	neon	True	True	False		Mixed			PRIMONPRICE-20261214091644
+generative platonism_2	True	COMPASS-20261214072930	compass research	True	True	False		Supported			PRIMONRANK-20261214080350
+generative platonism_2	False	NEON-20261214214426	neon	True	True	True	True	Supported			PRIMONRANK-20261214214559
+generative platonism_2	False	WALL1-20261214114521	wall 1 & eigen_buddy bridge research	True	True	True	True	Mixed			PRIMONRING-20261214120650
+generative platonism_2	True	COMPASS-20261214032818	compass research	True	True	False					PRIMONSIGN-20261214035550
+generative platonism_2	False	NEON-20261214084511	neon	True	True	False		Mixed			PRIMONSPLIT-20261214084028
+generative platonism_2	False	NEON-20261214222856	neon	True	True	True	True	Mixed			PRIMONSWAP-20261214224934
+generative platonism_2	False	NEON-20261214150414	neon	True	True	True	True	Supported			PRIMONSYM-20261214150836
+generative platonism_2	False	NEON-20261214134612	neon	True	True	True	True	Mixed			PRIMONTRANSFER-20261214142213
+wall 1 & eigen_buddy bridge research	True	NEON-20261214104212	neon	True	True	False					WALL1-20261214105837
+wall 1 & eigen_buddy bridge research	True	NEON-20261214134611	neon	True	True	False					WALL1-20261214145800
+wall 2 & wall 3 research	True	NEON-20261214101812	neon	True	True	False					WALL2-20261214102640
+wall 3 & wall 4 research	True	NEON-20261214044651	neon	True	True	False					WALL3-20261214052026
+wall 3 & wall 4 research	True	NEON-20261214065213	neon	True	True	False					WALL3-20261214073749
+wall 3 & wall 4 research	True	NEON-20261214084512	neon	True	True	False					WALL3-20261214095241
+wall 3 & compass-holo-qemu bridge research	True	NEON-20261214134614	neon	True	True	False					WALL3-20261214153100
+moonshot flagship compute bridge research	True	NEON-20261214155657	neon	True	True	False					WALL3-20261214160600
+moonshot flagship compute bridge research	True	NEON-20261214214426	neon	True	True	True	True	Supported			WALL3-20261214215200
+moonshot flagship compute bridge research	True	NEON-20261214224459	neon	True	False	True	True	Supported			WALL3-20261214231518
+moonshot flagship compute bridge research	True	NEON-20261214231100	neon	True	False	True	True	Supported			WALL3-20261214235230
+wall 4 research	True	NEON-20261214044650	neon	True	True	False					WALL4-20261214045504

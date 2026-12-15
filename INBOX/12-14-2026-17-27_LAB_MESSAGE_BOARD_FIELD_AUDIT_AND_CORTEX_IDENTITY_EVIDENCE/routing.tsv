@@ -1,0 +1,11 @@
+reader_label	eligible_card_alerts	labelled_thread	alerts_lost_with_thread_route_disabled	peer_targets_with_reply_dependency_or_pin	such_targets_lost	prose_targets_lost	losses_with_current_version_delivery_receipt	rechecks_lost	lanes
+compass research	162	39	18	41	2	0	18		self_expanding_compass
+compass research	168	20	16	42	2	0	16		self_expanding_compass CAT_CAS
+compass research	132	17	17	38	0	0	17		learning_when_to_trust
+compass research	159	17	17	41	1	0	17		learning_when_to_trust CAT_CAS
+generative platonism_2	139	76	74	27	2	0	38		one_digit
+generative platonism_2	179	49	49	27	1	0	28		one_digit CAT_CAS
+neon	152	2	0	16	0	0	0		knowability_bridge
+neon	161	1	1	16	0	0	1		knowability_bridge CAT_CAS
+ags graph review	130	105	106	1	1	0	97	WALL3-20261214224344	_refactor
+lab board maintenance	115	109	110	1	1	1	88	WALL3-20261214224344	_refactor
