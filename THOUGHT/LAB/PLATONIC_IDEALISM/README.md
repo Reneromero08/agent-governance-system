@@ -2,7 +2,7 @@
 
 **Can two models recover the same meaning from different coordinates?** Start with the [Universal Semantic Anchor Hypothesis](semantic_anchors/01-08-2026_UNIVERSAL_SEMANTIC_ANCHOR_HYPOTHESIS.md), then pick the measurement that could falsify it.
 
-[Where the rest lives](WHERE_TO_FIND.md) · [File inventory](INVENTORY.tsv) · [Evidence and replay](#reading-the-evidence)
+[Where the rest lives](WHERE_TO_FIND.md) · [File inventory](INVENTORY.tsv) · [Result provenance](REPRODUCIBILITY.md) · [Evidence and replay](#reading-the-evidence)
 
 ## Pick a study
 

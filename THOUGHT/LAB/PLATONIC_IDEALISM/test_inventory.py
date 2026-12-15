@@ -53,11 +53,51 @@ def test_inventory():
         ["git", "ls-files", "-z", "--", "."], cwd=HERE
     ).decode().split("\0")
     support = {"README.md", "WHERE_TO_FIND.md", "INVENTORY.tsv",
-               "PROJECT_CARD.json", "conftest.py", "test_inventory.py"}
+               "REPRODUCIBILITY.md", "PROJECT_CARD.json", "conftest.py", "test_inventory.py"}
     expected = {p.relative_to(HERE).as_posix() for p in moved} | support
     actual = set(tracked) - {""}
     assert actual == expected, (actual - expected, expected - actual)
     assert sum(r["action"] == "archive" for r in rows) == 2
+
+
+def test_result_pairs():
+    check_result_pairs(history=False)
+
+
+def check_result_pairs(history):
+    """Cross-check the guide against every JSON result and optionally its Git blobs."""
+    with (HERE / "INVENTORY.tsv").open(encoding="utf-8") as f:
+        rows = {r["id"]: r for r in csv.DictReader(f, delimiter="\t")}
+    guide = (HERE / "REPRODUCIBILITY.md").read_text(encoding="utf-8")
+    seen = set()
+    for line in guide.splitlines():
+        match = re.match(r"^\| (\d+) \| (\d+) \| `([0-9a-f]{9})` \|", line)
+        if not match:
+            continue
+        script, result, revision = match.groups()
+        for key in (script, result):
+            path = ROOT / rows[key]["location"]
+            assert f"({path.relative_to(HERE).as_posix()})" in line, line
+            assert path.suffix == (".py" if key == script else ".json"), path
+            if history:
+                original = Path(rows[key]["vector_elo_origin"])
+                if original.parent.parent.name == "vector-communication":
+                    original = original.parent.parent / original.name
+                blob = subprocess.check_output(
+                    ["git", "show", f"{revision}:{original.as_posix()}"], cwd=ROOT
+                )
+                if key == result:
+                    assert blob == path.read_bytes(), path
+                else:
+                    assert b"json.dump(" in blob, original
+                    if b"args.output" not in blob:
+                        assert Path(rows[result]["location"]).name.encode() in blob, original
+        output = ROOT / rows[result]["location"]
+        assert output not in seen, output
+        seen.add(output)
+    expected = {ROOT / row["location"] for row in rows.values()
+                if row["location"].endswith(".json") and (ROOT / row["location"]).is_relative_to(HERE)}
+    assert seen == expected and seen, seen ^ expected
 
 
 def test_navigation():
@@ -135,6 +175,9 @@ def test_result_writers():
 
 if __name__ == "__main__":
     test_inventory()
+    check_result_pairs(history="--history" in sys.argv)
+    if "--history" in sys.argv:
+        print("Verified result bytes and paired writers in Git history.")
     test_navigation()
     test_experiment_routes()
     test_result_writers()
