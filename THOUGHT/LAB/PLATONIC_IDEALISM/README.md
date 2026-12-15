@@ -1,5 +1,7 @@
 # Platonic Idealism
 
+[**NEO Relay blind replication**](RELAY.md) · Fresh bearings, three disjoint Qwen → MiniLM image tests, model bypasses and V14. Run the audit from Neo3000.
+
 [**NEO Relay technical report**](NEO_RELAY.md) · Evidence audit, the position-only shortcut and the isolated-query protocol. Run the commands from Neo3000.
 
 [**NEO · HOLO weights and model communication**](HOLO.md) · Archive locations, measured failures and CatCAS tests.
