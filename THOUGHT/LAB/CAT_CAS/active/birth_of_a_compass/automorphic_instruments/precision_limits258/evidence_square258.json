@@ -1,0 +1,193 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a51da6f55cafe9051aab847c785d94b5622b9289c49127c07bf9a9c50b0bdc10",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_square258.mechanism.json",
+    "mechanism_id": "primon_square258",
+    "mechanism_receipt_hash": "c2fccb7318c86661eb1cca8de0d1ce9e1f6b650314536b50ac43a03ac93905b3",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 349.0,
+        "description": "Replay joint",
+        "error": null,
+        "passed": true,
+        "predicted": 349.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "joint"
+      },
+      {
+        "actual": 234.0,
+        "description": "Replay outer",
+        "error": null,
+        "passed": true,
+        "predicted": 234.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outer"
+      },
+      {
+        "actual": 1755.0,
+        "description": "Replay gaussian",
+        "error": null,
+        "passed": true,
+        "predicted": 1755.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gaussian"
+      }
+    ],
+    "record_sha256": "4ce1ba622574d0069b4233d8f7ca1b4ed9eba2c872d89c9652d3c2405636201a",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "cancel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "charge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chebyshev": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "direction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "discharge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "floorBits": [],
+      "gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "halo": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "loss": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ramified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "rates": [],
+      "square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "step": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "b343cf514ed006da692991e77b2a891f3e54f9a2e4740eaa37abb44f2773050c",
+    "sha256": "9417b4d30b133285dbde0f0aa13c4d94740d9269b9a24cfa31ab5514b7ddac6b",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a51da6f55cafe9051aab847c785d94b5622b9289c49127c07bf9a9c50b0bdc10",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_square258.mechanism.json",
+      "mechanism_id": "primon_square258",
+      "mechanism_receipt_hash": "c2fccb7318c86661eb1cca8de0d1ce9e1f6b650314536b50ac43a03ac93905b3",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4ce1ba622574d0069b4233d8f7ca1b4ed9eba2c872d89c9652d3c2405636201a"
+    },
+    "operation": "evidence_primon_square258",
+    "parent_receipt_hash": "c2fccb7318c86661eb1cca8de0d1ce9e1f6b650314536b50ac43a03ac93905b3",
+    "post_sha256": "2cbee28959bf50d60b8ca2b488b8cee67aa43abad02d223fdfd80e037d4505ef",
+    "pre_sha256": "4ce1ba622574d0069b4233d8f7ca1b4ed9eba2c872d89c9652d3c2405636201a",
+    "pure_catalytic": false,
+    "receipt_hash": "75391a625b0b29a85c48b713190fbd305649be4b9c8268711c9d516627a0af47",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Equation witnesses for affine perturbations with bounded imaginary response. The dimension argument and analytic log inequality are separate.",
+  "sources": {
+    "../one_digit/CompassSample.lean": "9417b4d30b133285dbde0f0aa13c4d94740d9269b9a24cfa31ab5514b7ddac6b",
+    "../one_digit/PLAN258.md": "b611c55782311ac8897684eec1e1396976130bbd7e96a8771e1a47cd797e91ed",
+    "../one_digit/atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "../one_digit/audit257.json": "e414a756b4fb8f92ebdb036adbcab7721a816f20e89d9254d590f18385296057",
+    "../one_digit/audit257.py": "76bdf96f45f033ea2f88b73d1f59a2eb931318b94d641617c3c7be7c5a891cc4",
+    "../one_digit/audit258.json": "8a567f3fbe42efbd0f21b6934618ac4f30db08352b7c611a9e2ebc7e1b00e5b5",
+    "../one_digit/audit258.py": "f6feba5df3a740265e6cc290294840feedef3cb3af9ee3e0c6933799d802e880",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "../one_digit/curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "../one_digit/delegate258.json": "d115fe818f8cd4bbfbc2767152d375619f5677629c21b581346d86282449aa0d",
+    "../one_digit/dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "../one_digit/frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade258.json": "3a9867651b019efaf8346e871e0dac1ca39da8c450f8ebaed20979a6a1b1bf99",
+    "../one_digit/grade258.py": "1ee8ff7f30396724b025794663754b586e43c475baf6687373fc61c84ed6fbd1",
+    "../one_digit/joint257.py": "635ce7572b66fed61067f29f0710e2e7399263c234a733d6364ed2f7f51e10bd",
+    "../one_digit/levels240.py": "38feb336a76aa4bbc9ec900c5ed7889b3ae1194895793e601c39331355e373d0",
+    "../one_digit/limits257.json": "55ba4cbb376bdf92a8bf53f422f200ce68e4bee551d00d2b9801202682826d58",
+    "../one_digit/limits257.py": "648705000a0c60a8322721c11581c1ad763324694fa7ffbe2dad5aae19dcc0fb",
+    "../one_digit/lower258.json": "d817dd5739cf4db06380f4d413d07df442382ad1186bfe499729b82d24b487d7",
+    "../one_digit/lower258.py": "bc6b5f627ca4d3de07684f22fbeea395e9570d68c09c973317bc1923a951e8a7",
+    "../one_digit/observer258.py": "b8c43988dd3b827c1cbedf4df690f4d05e6546197b3c6e2c6cafcee1d5673f49",
+    "../one_digit/outer257.json": "4a4fe448cad8af679b3f795ac3ab615454f332903cf075de760e257192dfd1e4",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "../one_digit/rerender251.py": "d6c337604b93a149f8e0fe94c7bc50bcfe4b56ded1bc71e00d88b7cbf8c9a3b8",
+    "../one_digit/residual257.py": "8e6761f2e8a8d969781c139c758d2d6ccd691e280c9887981ce96f16039badf4",
+    "../one_digit/run258.py": "93dd06f586967947c52c2cafc1281e48aa60697b74d584bcdab83fb8566a339e",
+    "../one_digit/sample242.py": "f3416b01086bcabe3d5f0625a61ea5e9234663f3fca68b7a8ddf640132c5de2b",
+    "../one_digit/sealed258.json": "428f508a06dcf63567bd801f2ce156135c326b1b7f2fd0a1ef153167be40b60a",
+    "../one_digit/settle257.json": "9e7616ebfdc3abba9e7212d7f98b482b215c9f26dc8b0730c60c1b41e55a1523",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/thin256.py": "66049e8cbb15c67cfe4d0ebca9e5af1dedcac3fd4aff2742d0d8e84dcbf33fbf",
+    "../one_digit/thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "../one_digit/thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "../one_digit/transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify258.py": "7af9153689d80c7a8d042eba143f0bb088485a32fee224c93671c9c36efd999e",
+    "../one_digit/waves251.py": "8ce688ae2a7f6ef070be1059962c82583d4cdc8e5bd4819ce85b026917b0bc9f"
+  }
+}

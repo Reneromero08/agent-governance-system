@@ -1,0 +1,159 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "41101d48d9b615b3136b2476ddbd80b129d6cbccd91e2898b049439b14b6e0d9",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_charge258.mechanism.json",
+    "mechanism_id": "primon_charge258",
+    "mechanism_receipt_hash": "9cff14bbff996a41475474c557d77eb9747e112f400e6b484dc34feb499624d0",
+    "numerical_results": [
+      {
+        "actual": 10240.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 10240.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 27.0,
+        "description": "Replay inner",
+        "error": null,
+        "passed": true,
+        "predicted": 27.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "inner"
+      },
+      {
+        "actual": 31.0,
+        "description": "Replay outer",
+        "error": null,
+        "passed": true,
+        "predicted": 31.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outer"
+      },
+      {
+        "actual": 1414.0,
+        "description": "Replay codes",
+        "error": null,
+        "passed": true,
+        "predicted": 1414.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "codes"
+      },
+      {
+        "actual": 620.0,
+        "description": "Replay rows",
+        "error": null,
+        "passed": true,
+        "predicted": 620.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rows"
+      },
+      {
+        "actual": 228.0,
+        "description": "Replay retrospective",
+        "error": null,
+        "passed": true,
+        "predicted": 228.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "retrospective"
+      }
+    ],
+    "record_sha256": "b599e816d02b690d7945bdcd19cad24f50274344a6aa4aed4cdaf0d89df50296",
+    "upstream_receipt_hash": "75391a625b0b29a85c48b713190fbd305649be4b9c8268711c9d516627a0af47"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "41101d48d9b615b3136b2476ddbd80b129d6cbccd91e2898b049439b14b6e0d9",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_charge258.mechanism.json",
+      "mechanism_id": "primon_charge258",
+      "mechanism_receipt_hash": "9cff14bbff996a41475474c557d77eb9747e112f400e6b484dc34feb499624d0",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "b599e816d02b690d7945bdcd19cad24f50274344a6aa4aed4cdaf0d89df50296"
+    },
+    "operation": "evidence_primon_charge258",
+    "parent_receipt_hash": "9cff14bbff996a41475474c557d77eb9747e112f400e6b484dc34feb499624d0",
+    "post_sha256": "b3c1c4d609bd869f3cfdc74fdb8e671361edc9a996225173c38848c0d926648d",
+    "pre_sha256": "b599e816d02b690d7945bdcd19cad24f50274344a6aa4aed4cdaf0d89df50296",
+    "pure_catalytic": false,
+    "receipt_hash": "db21a483f1bf396ad89156388bebfb0cca555e376d8d851bc3803127459ef366",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Half-square bound for common-gain ambiguity. Numerical controls and the 620 interval sums are separate evidence.",
+  "transfers": [
+    {
+      "charge": {
+        "charge": "36678231528104372538386175747629992740788089/312499697187294860804238435395076772351495259985481576178"
+      },
+      "depth": 27,
+      "initial": {
+        "radius": "6056255569913176355467/12499993943744430086823644533"
+      },
+      "lock": "7fe74a7e5fe114b5c4efc84fcbeb8630271d491402f0dd3583b8b5ea0af99743",
+      "mid": {
+        "area": "36678231528104372538386175747629992740788089/156249848593647430402119217697538386175747629992740788089"
+      },
+      "point": "106d91eb912a37b3f9190211270c588fa8d596ac042b580eedbfa44b4584e2ca",
+      "task": "inner"
+    },
+    {
+      "charge": {
+        "charge": "36275274559323822058055770238392213264201/31249999904769654909724663693147644116111540476784426528402"
+      },
+      "depth": 31,
+      "initial": {
+        "radius": "190460690325651770851/124999999809539309674348229149"
+      },
+      "lock": "52c165dce6af0afbc348f81143affe31d3192fc6aa1c9a677599ba6dda4a7af0",
+      "mid": {
+        "area": "36275274559323822058055770238392213264201/15624999952384827454862331846573822058055770238392213264201"
+      },
+      "point": "904a887610adde0141fdc3c001bba9032a2a17e4098dde090d10032b04118d16",
+      "task": "outer"
+    },
+    {
+      "charge": {
+        "charge": "975363496956129788813611127901453166840497201/124999968769191891490141180860577627222255802906333680994402"
+      },
+      "depth": 31,
+      "initial": {
+        "radius": "31230810059236852731399/249999968769189940763147268601"
+      },
+      "lock": "dd88af8131be517d3cc4fbb5f01fd4b127f57fbf7eef17e5409a956e97b14f1b",
+      "mid": {
+        "area": "975363496956129788813611127901453166840497201/62499984384595945745070590430288813611127901453166840497201"
+      },
+      "point": "7a77d1430e2518df4ef7541e113575b4f29217eb21fceadfd57aee4c5b1f3755",
+      "task": "joint"
+    },
+    {
+      "charge": {
+        "charge": "4124759931832115735602121154748271776738921521/1999999743102832497597959104075471204242309496543553477843042"
+      },
+      "depth": 33,
+      "initial": {
+        "radius": "64224293937980476140039/999999935775706062019523859961"
+      },
+      "lock": "95b71415871979ad431e0475c10521a553a9d12998fad7e9007fa41a2607f7ef",
+      "mid": {
+        "area": "4124759931832115735602121154748271776738921521/999999871551416248798979552037735602121154748271776738921521"
+      },
+      "point": "e31e675385f7f3f923ee207e8ccae54d515ce578f6d04984054752f417e2aed8",
+      "task": "ordered"
+    }
+  ]
+}

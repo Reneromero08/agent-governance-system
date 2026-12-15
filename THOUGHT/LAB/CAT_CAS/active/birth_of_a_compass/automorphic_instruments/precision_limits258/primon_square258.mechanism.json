@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_square258",
+  "title": "Square the normalized imaginary leakage",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSample.lean",
+  "entry_object": "odd_ratio",
+  "exit_object": "odd_square",
+  "objects": [
+    {
+      "object_id": "odd_ratio",
+      "description": "Upper radius for the imaginary response after constant gain cancellation.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon258_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "radius": "1/20"
+      }
+    },
+    {
+      "object_id": "odd_square",
+      "description": "Square of the normalized radius.",
+      "fields": [
+        {
+          "name": "area",
+          "label": "primon258_area",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "area": "1/400"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_square258",
+      "src": "odd_ratio",
+      "dst": "odd_square",
+      "law_expr": "area = radius * radius",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSample.square",
+      "assumptions": [
+        "Each amplitude is affine about one base packet. The common real part has already been canceled. The ratio is bounded separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

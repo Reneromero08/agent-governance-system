@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_charge258",
+  "title": "Price a quadratic log magnitude remainder",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSample.lean",
+  "entry_object": "odd_square",
+  "exit_object": "odd_charge",
+  "objects": [
+    {
+      "object_id": "odd_square",
+      "description": "Square of the normalized radius.",
+      "fields": [
+        {
+          "name": "area",
+          "label": "primon258_area",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "area": "1/400"
+      }
+    },
+    {
+      "object_id": "odd_charge",
+      "description": "Upper charge to the natural log of the magnitude.",
+      "fields": [
+        {
+          "name": "charge",
+          "label": "primon258_charge",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "charge": "1/800"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_charge258",
+      "src": "odd_square",
+      "dst": "odd_charge",
+      "law_expr": "charge = area / 2",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSample.charge",
+      "assumptions": [
+        "The log of one plus a nonnegative square is bounded by the square. This prices the log magnitude, with gain centering checked separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
