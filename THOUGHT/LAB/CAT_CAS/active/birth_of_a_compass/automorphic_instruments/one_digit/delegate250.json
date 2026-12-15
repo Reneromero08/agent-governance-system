@@ -1,0 +1,39 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "preflight": "First OpenCode models lookup stalled before worker creation. Retried same receipt and verified the pinned route.",
+  "reports": [
+    {
+      "job": "skeptic",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "467f4eb971c2cd625e53b63e1ef62a65eadb934f970fcd510a8b02defa052168",
+      "answer_sha256": "f3f21465bac5a606db0963f26dba3f52280ee0897e8f256b34cfb0d85fdbf0ce",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "coverage",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "175f714e501864f5e77367b58a6989320afdb36fb453ea537f3a3c16a478e274",
+      "answer_sha256": "70bb4f7776bbb38d86efb087868069c442ce4afbdeb14b5a1850b859e97791f6",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "counterexample",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "fdc76fe970f66e1b501674a5b170ff126760d9111c402fcd464fa0a99e2cde54",
+      "answer_sha256": "14c1c6330dc41835800da478f631da2526c52e5066bbd85482d9dc79f93f6fb3",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "schedule",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "250791ca2d6b332ac457fb0ccd0d4179ea1646ef7ee086033ec85981ab76713c",
+      "answer_sha256": "db331dc419a1aca497851da679443b599956c9aefc8d6b379ecdbaa146ecca20",
+      "reused": false,
+      "helpers": 0
+    }
+  ]
+}

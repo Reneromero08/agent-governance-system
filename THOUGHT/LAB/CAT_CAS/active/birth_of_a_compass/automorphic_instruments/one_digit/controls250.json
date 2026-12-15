@@ -1,0 +1,54 @@
+{
+  "cost_after": 6325,
+  "cost_before": 6324,
+  "edges": 11253,
+  "first": 256,
+  "inputs": {
+    "controls250.py": "d719a87e63c9a4619319f59521b9bcd3f9e0ef62f483bfa565673dbc9c0aa225",
+    "delegate250.json": "6dad84e93e706853e169604dbb2009de476490ee62d66393ba4415fa557a625a",
+    "proof250.py": "0869068c03883f7336c4d7dedbae6693cd80a765ceb2eba56b5ef132d837bc25",
+    "swarm250.py": "64d9a04670852a87b2831c0488d58333b7eb1f101779858ea1b09ca871bdfaa1"
+  },
+  "minimal": [
+    [
+      172,
+      1,
+      1,
+      1
+    ],
+    [
+      64,
+      1,
+      2,
+      0
+    ],
+    [
+      10,
+      1,
+      2,
+      1
+    ]
+  ],
+  "pairs": 2094081,
+  "placements": 389499066,
+  "prices": {
+    "adjacent": 190278,
+    "any_two": 380556,
+    "isolated": 380742
+  },
+  "rejection": [
+    [
+      264,
+      1,
+      3,
+      1
+    ],
+    [
+      256,
+      1,
+      3,
+      0
+    ]
+  ],
+  "second": 264
+}

@@ -1,0 +1,126 @@
+{
+  "distinguishers": [
+    52,
+    59,
+    118,
+    187,
+    213,
+    234,
+    323
+  ],
+  "early": {
+    "aliases": [],
+    "collisions": [],
+    "distinct": 7,
+    "rows": 62,
+    "unpaired": 0
+  },
+  "historical_responses": 4270,
+  "identification": {
+    "example": [
+      52
+    ],
+    "minimum": 1,
+    "patterns": [
+      [
+        {
+          "copies": 1,
+          "eligible": [
+            52,
+            59,
+            118,
+            187,
+            213,
+            234,
+            323
+          ]
+        }
+      ]
+    ],
+    "ways": 7
+  },
+  "identification_and_twins": {
+    "example": [
+      52,
+      59,
+      172
+    ],
+    "minimum": 3,
+    "patterns": [
+      [
+        {
+          "copies": 1,
+          "eligible": [
+            172,
+            185
+          ]
+        },
+        {
+          "copies": 2,
+          "eligible": [
+            52,
+            59,
+            118,
+            187,
+            213,
+            234,
+            323
+          ]
+        }
+      ]
+    ],
+    "ways": 42
+  },
+  "inputs": {
+    "grade247.json": "fca9b68c4ca62ec4054a709b16ff182aa4aa681715337c4edc4be41e39bb25cf",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "reader250.py": "0ddb9d1c524875419d787db9ccd3b644fb3132839912c72e7a3251e662509578",
+    "screen242.py": "fad84bc9c2a5df5fcc9a11854e4886644c949be2d96b440dcc5bfc25ba93bc1f",
+    "swarm249.json": "236b47780290a747aa90b0c878554e4e3e9f2d2d6c330b25d61855364abd9da1",
+    "swarm249.py": "d0b238f51e6aadcd5bf247725fa80846f05c7185e23894445bf3bce7bc7492d8",
+    "transfer250.py": "738a1da7f9ecddc2765868d612457de4906ce514250cab80f7cafc7438b091cf"
+  },
+  "late": {
+    "aliases": [
+      [
+        4,
+        5
+      ]
+    ],
+    "collisions": [
+      {
+        "button": 1,
+        "choices": [
+          4,
+          5
+        ],
+        "looks_clean": false
+      },
+      {
+        "button": 2,
+        "choices": [
+          4,
+          5
+        ],
+        "looks_clean": false
+      },
+      {
+        "button": 4,
+        "choices": [
+          4,
+          5
+        ],
+        "looks_clean": true
+      }
+    ],
+    "distinct": 6,
+    "rows": 610,
+    "unpaired": 1
+  },
+  "schedule_attempts": {
+    "late": "Missing replicates",
+    "one": "Missing replicates",
+    "paired": "This schedule needs one uniquely thin two-copy cut"
+  }
+}

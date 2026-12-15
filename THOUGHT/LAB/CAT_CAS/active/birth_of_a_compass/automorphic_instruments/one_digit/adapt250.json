@@ -1,0 +1,40 @@
+{
+  "clean": 1882331,
+  "deferred": [
+    {
+      "button": 4,
+      "choices": [
+        5,
+        6,
+        7
+      ],
+      "copies": 2
+    }
+  ],
+  "direct": 30,
+  "early_ids": [
+    52,
+    59,
+    172
+  ],
+  "eligible_edges": 20694267,
+  "guard": 1881307,
+  "inputs": {
+    "adapt250.py": "efbefb83ff8780b9e2f3bc65502b333aa7ce60b14529c7bf7f3e8862f6937cde",
+    "proof250.py": "0869068c03883f7336c4d7dedbae6693cd80a765ceb2eba56b5ef132d837bc25",
+    "reader250.py": "0ddb9d1c524875419d787db9ccd3b644fb3132839912c72e7a3251e662509578",
+    "swarm250.py": "64d9a04670852a87b2831c0488d58333b7eb1f101779858ea1b09ca871bdfaa1",
+    "transfer250.json": "e8a3b7a0ee59a114df5a533b20fdbbd11b804766d7cd6b7aa93717d0cc2ecf6a"
+  },
+  "prices": {
+    "1881307": 58,
+    "1881308": 8,
+    "1881309": 36,
+    "1881310": 24,
+    "1882331": 9,
+    "1882332": 4,
+    "1882333": 8
+  },
+  "rows": 613,
+  "stable": 147
+}
