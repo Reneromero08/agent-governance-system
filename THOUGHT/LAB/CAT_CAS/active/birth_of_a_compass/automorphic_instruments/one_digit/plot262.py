@@ -2,7 +2,7 @@
 
 FRAME: calibration
 CARRIER: catalytic_tape
-REPRO: bash ../compass_cpu.sh map262.py --check
+REPRO: bash ../compass_cpu.sh plot262.py --check
 MOONSHOT_BRANCH: birth_of_a_compass
 CORE_TARGET: Q34 isolate every recoverable finite wave zero from log magnitudes
 BRANCH_STATUS: OPEN
