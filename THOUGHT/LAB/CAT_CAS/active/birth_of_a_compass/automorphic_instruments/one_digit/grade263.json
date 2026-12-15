@@ -1,0 +1,7926 @@
+{
+  "coarse": [
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 13438740,
+          "root": 1,
+          "signed": 628
+        },
+        {
+          "actual": 13133632,
+          "root": 0,
+          "signed": 590
+        },
+        {
+          "actual": 20171536,
+          "root": 2,
+          "signed": 873
+        },
+        {
+          "actual": 17778832,
+          "root": 3,
+          "signed": 768
+        },
+        {
+          "actual": 30331085,
+          "root": 4,
+          "signed": 1466
+        },
+        {
+          "actual": 37278473,
+          "root": 5,
+          "signed": 1869
+        }
+      ],
+      "level": 14
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 5440299,
+          "root": 0,
+          "signed": 673
+        },
+        {
+          "actual": 11694335,
+          "root": 2,
+          "signed": 1524
+        },
+        {
+          "actual": 15238510,
+          "root": 1,
+          "signed": 2202
+        },
+        {
+          "actual": 28937440,
+          "root": 3,
+          "signed": 3989
+        }
+      ],
+      "level": 42
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 14533646,
+          "root": 0,
+          "signed": 1093
+        },
+        {
+          "actual": 13372041,
+          "root": 3,
+          "signed": 1359
+        },
+        {
+          "actual": 26526793,
+          "root": 1,
+          "signed": 2169
+        },
+        {
+          "actual": 17099773,
+          "root": 2,
+          "signed": 1491
+        },
+        {
+          "actual": 40545266,
+          "root": 4,
+          "signed": 3356
+        }
+      ],
+      "level": 64
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4633757,
+          "root": 1,
+          "signed": 1009
+        },
+        {
+          "actual": 2968068,
+          "root": 0,
+          "signed": 1334
+        },
+        {
+          "actual": 4503222,
+          "root": 3,
+          "signed": 1389
+        },
+        {
+          "actual": 11430637,
+          "root": 2,
+          "signed": 1605
+        },
+        {
+          "actual": 14789005,
+          "root": 4,
+          "signed": 1350
+        },
+        {
+          "actual": 15403400,
+          "root": 5,
+          "signed": 1871
+        }
+      ],
+      "level": 5
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 14774658,
+          "root": 0,
+          "signed": 1006
+        },
+        {
+          "actual": 19673106,
+          "root": 1,
+          "signed": 1320
+        },
+        {
+          "actual": 16070633,
+          "root": 2,
+          "signed": 1085
+        },
+        {
+          "actual": 26775967,
+          "root": 3,
+          "signed": 1819
+        },
+        {
+          "actual": 20150806,
+          "root": 4,
+          "signed": 1374
+        },
+        {
+          "actual": 21333524,
+          "root": 5,
+          "signed": 1482
+        }
+      ],
+      "level": 60
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6502486,
+          "root": 0,
+          "signed": 836
+        },
+        {
+          "actual": 6810496,
+          "root": 1,
+          "signed": 1089
+        },
+        {
+          "actual": 14732215,
+          "root": 2,
+          "signed": 1836
+        },
+        {
+          "actual": 10990954,
+          "root": 3,
+          "signed": 1401
+        },
+        {
+          "actual": 15442486,
+          "root": 4,
+          "signed": 4149
+        }
+      ],
+      "level": 28
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10180744,
+          "root": 0,
+          "signed": 710
+        },
+        {
+          "actual": 26897277,
+          "root": 2,
+          "signed": 2063
+        },
+        {
+          "actual": 20368482,
+          "root": 3,
+          "signed": 1431
+        },
+        {
+          "actual": 31826762,
+          "root": 1,
+          "signed": 2565
+        },
+        {
+          "actual": 50855158,
+          "root": 4,
+          "signed": 4626
+        },
+        {
+          "actual": 86443852,
+          "root": 5,
+          "signed": 7629
+        }
+      ],
+      "level": 22
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 1622378,
+          "root": 0,
+          "signed": 323
+        },
+        {
+          "actual": 5652223,
+          "root": 1,
+          "signed": 1171
+        },
+        {
+          "actual": 4607657,
+          "root": 2,
+          "signed": 1192
+        },
+        {
+          "actual": 6007206,
+          "root": 3,
+          "signed": 1560
+        }
+      ],
+      "level": 47
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 6007213,
+          "root": 0,
+          "signed": 640
+        },
+        {
+          "actual": 6145220,
+          "root": 1,
+          "signed": 693
+        },
+        {
+          "actual": 8527076,
+          "root": 2,
+          "signed": 1022
+        },
+        {
+          "actual": 14136753,
+          "root": 4,
+          "signed": 1713
+        },
+        {
+          "actual": 11339843,
+          "root": 5,
+          "signed": 1561
+        },
+        {
+          "actual": 19820322,
+          "root": 3,
+          "signed": 2653
+        },
+        {
+          "actual": 34016407,
+          "root": 6,
+          "signed": 4106
+        }
+      ],
+      "level": 23
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 640632,
+          "root": 0,
+          "signed": 14
+        },
+        {
+          "actual": 2631412,
+          "root": 1,
+          "signed": 327
+        },
+        {
+          "actual": 3525869,
+          "root": 3,
+          "signed": 690
+        },
+        {
+          "actual": 1294043,
+          "root": 2,
+          "signed": 589
+        },
+        {
+          "actual": 1068942,
+          "root": 4,
+          "signed": 940
+        }
+      ],
+      "level": 57
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 1343979,
+          "root": 0,
+          "signed": 553
+        },
+        {
+          "actual": 1970720,
+          "root": 1,
+          "signed": 495
+        },
+        {
+          "actual": 2668758,
+          "root": 2,
+          "signed": 983
+        },
+        {
+          "actual": 4788467,
+          "root": 3,
+          "signed": 1780
+        },
+        {
+          "actual": 6728573,
+          "root": 4,
+          "signed": 2151
+        },
+        {
+          "actual": 6598780,
+          "root": 5,
+          "signed": 1989
+        }
+      ],
+      "level": 63
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5017884,
+          "root": 0,
+          "signed": 504
+        },
+        {
+          "actual": 5523607,
+          "root": 1,
+          "signed": 641
+        },
+        {
+          "actual": 8503900,
+          "root": 2,
+          "signed": 818
+        },
+        {
+          "actual": 5300000,
+          "root": 3,
+          "signed": 713
+        },
+        {
+          "actual": 16237740,
+          "root": 4,
+          "signed": 1709
+        },
+        {
+          "actual": 47215878,
+          "root": 5,
+          "signed": 5841
+        }
+      ],
+      "level": 72
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 9077037,
+          "root": 0,
+          "signed": 1041
+        },
+        {
+          "actual": 15163140,
+          "root": 1,
+          "signed": 1686
+        },
+        {
+          "actual": 13450791,
+          "root": 2,
+          "signed": 1582
+        },
+        {
+          "actual": 13682785,
+          "root": 3,
+          "signed": 1601
+        },
+        {
+          "actual": 71430497,
+          "root": 4,
+          "signed": 8073
+        }
+      ],
+      "level": 36
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 4335250,
+          "root": 1,
+          "signed": 806
+        },
+        {
+          "actual": 2249151,
+          "root": 2,
+          "signed": 767
+        },
+        {
+          "actual": 5073363,
+          "root": 0,
+          "signed": 1213
+        },
+        {
+          "actual": 5314307,
+          "root": 3,
+          "signed": 1573
+        }
+      ],
+      "level": 40
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 14498541,
+          "root": 0,
+          "signed": 909
+        },
+        {
+          "actual": 18490327,
+          "root": 1,
+          "signed": 1206
+        },
+        {
+          "actual": 17439801,
+          "root": 6,
+          "signed": 1569
+        },
+        {
+          "actual": 34496971,
+          "root": 2,
+          "signed": 2340
+        },
+        {
+          "actual": 27761549,
+          "root": 3,
+          "signed": 2124
+        },
+        {
+          "actual": 28654198,
+          "root": 4,
+          "signed": 2468
+        },
+        {
+          "actual": 30733014,
+          "root": 5,
+          "signed": 2189
+        }
+      ],
+      "level": 19
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4211426,
+          "root": 0,
+          "signed": 731
+        },
+        {
+          "actual": 7550767,
+          "root": 1,
+          "signed": 1061
+        },
+        {
+          "actual": 15433923,
+          "root": 3,
+          "signed": 1541
+        },
+        {
+          "actual": 20270433,
+          "root": 2,
+          "signed": 2416
+        },
+        {
+          "actual": 15773529,
+          "root": 4,
+          "signed": 2249
+        },
+        {
+          "actual": 23276217,
+          "root": 5,
+          "signed": 3204
+        }
+      ],
+      "level": 4
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 26108166,
+          "root": 2,
+          "signed": 874
+        },
+        {
+          "actual": 37469615,
+          "root": 0,
+          "signed": 1294
+        },
+        {
+          "actual": 31306550,
+          "root": 1,
+          "signed": 1059
+        },
+        {
+          "actual": 37996168,
+          "root": 4,
+          "signed": 1393
+        },
+        {
+          "actual": 38898500,
+          "root": 5,
+          "signed": 1406
+        },
+        {
+          "actual": 69297886,
+          "root": 3,
+          "signed": 2499
+        }
+      ],
+      "level": 3
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7553207,
+          "root": 0,
+          "signed": 1022
+        },
+        {
+          "actual": 5060728,
+          "root": 2,
+          "signed": 797
+        },
+        {
+          "actual": 7794340,
+          "root": 1,
+          "signed": 1163
+        },
+        {
+          "actual": 7574608,
+          "root": 4,
+          "signed": 1302
+        },
+        {
+          "actual": 18270129,
+          "root": 3,
+          "signed": 2365
+        },
+        {
+          "actual": 23095512,
+          "root": 5,
+          "signed": 3589
+        }
+      ],
+      "level": 54
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 12180290,
+          "root": 0,
+          "signed": 1462
+        },
+        {
+          "actual": 9243393,
+          "root": 1,
+          "signed": 1461
+        },
+        {
+          "actual": 5084177,
+          "root": 2,
+          "signed": 1838
+        },
+        {
+          "actual": 19441380,
+          "root": 4,
+          "signed": 3645
+        },
+        {
+          "actual": 11430991,
+          "root": 5,
+          "signed": 3276
+        },
+        {
+          "actual": 35855353,
+          "root": 3,
+          "signed": 5494
+        }
+      ],
+      "level": 45
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 778080,
+          "root": 0,
+          "signed": 775
+        },
+        {
+          "actual": 963586,
+          "root": 1,
+          "signed": 1296
+        },
+        {
+          "actual": 1857774,
+          "root": 2,
+          "signed": 1799
+        },
+        {
+          "actual": 393076,
+          "root": 3,
+          "signed": 1432
+        },
+        {
+          "actual": 568379,
+          "root": 4,
+          "signed": 1489
+        },
+        {
+          "actual": 3158184,
+          "root": 5,
+          "signed": 3794
+        }
+      ],
+      "level": 46
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 4339223,
+          "root": 0,
+          "signed": 995
+        },
+        {
+          "actual": 22943312,
+          "root": 2,
+          "signed": 1486
+        },
+        {
+          "actual": 13387052,
+          "root": 3,
+          "signed": 1492
+        },
+        {
+          "actual": 17656695,
+          "root": 4,
+          "signed": 1386
+        },
+        {
+          "actual": 28585798,
+          "root": 1,
+          "signed": 2607
+        }
+      ],
+      "level": 50
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 5701188,
+          "root": 0,
+          "signed": 946
+        },
+        {
+          "actual": 9975807,
+          "root": 2,
+          "signed": 1382
+        },
+        {
+          "actual": 7218172,
+          "root": 3,
+          "signed": 1460
+        },
+        {
+          "actual": 7954419,
+          "root": 4,
+          "signed": 1339
+        },
+        {
+          "actual": 9710367,
+          "root": 1,
+          "signed": 2841
+        }
+      ],
+      "level": 74
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 12874747,
+          "root": 0,
+          "signed": 784
+        },
+        {
+          "actual": 14130286,
+          "root": 1,
+          "signed": 912
+        },
+        {
+          "actual": 19652377,
+          "root": 2,
+          "signed": 1186
+        },
+        {
+          "actual": 17367110,
+          "root": 3,
+          "signed": 1054
+        },
+        {
+          "actual": 21979850,
+          "root": 6,
+          "signed": 1371
+        },
+        {
+          "actual": 26739257,
+          "root": 4,
+          "signed": 1727
+        },
+        {
+          "actual": 27884433,
+          "root": 5,
+          "signed": 1901
+        }
+      ],
+      "level": 18
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10243337,
+          "root": 0,
+          "signed": 632
+        },
+        {
+          "actual": 15508721,
+          "root": 1,
+          "signed": 934
+        },
+        {
+          "actual": 13341310,
+          "root": 2,
+          "signed": 839
+        },
+        {
+          "actual": 24709778,
+          "root": 3,
+          "signed": 1617
+        },
+        {
+          "actual": 26467003,
+          "root": 4,
+          "signed": 1750
+        },
+        {
+          "actual": 28689176,
+          "root": 5,
+          "signed": 1954
+        }
+      ],
+      "level": 20
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 2243766,
+          "root": 1,
+          "signed": 663
+        },
+        {
+          "actual": 4491996,
+          "root": 0,
+          "signed": 1289
+        },
+        {
+          "actual": 3487952,
+          "root": 2,
+          "signed": 1135
+        },
+        {
+          "actual": 3017428,
+          "root": 3,
+          "signed": 1937
+        },
+        {
+          "actual": 3920932,
+          "root": 4,
+          "signed": 1423
+        },
+        {
+          "actual": 2011732,
+          "root": 5,
+          "signed": 1508
+        },
+        {
+          "actual": 878359,
+          "root": 6,
+          "signed": 1731
+        }
+      ],
+      "level": 15
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 1694733,
+          "root": 0,
+          "signed": 1137
+        },
+        {
+          "actual": 5605799,
+          "root": 1,
+          "signed": 2127
+        },
+        {
+          "actual": 3551674,
+          "root": 2,
+          "signed": 1374
+        },
+        {
+          "actual": 15133945,
+          "root": 3,
+          "signed": 3712
+        },
+        {
+          "actual": 23472092,
+          "root": 4,
+          "signed": 5007
+        }
+      ],
+      "level": 61
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 21759488,
+          "root": 1,
+          "signed": 2124
+        },
+        {
+          "actual": 26929926,
+          "root": 0,
+          "signed": 2284
+        },
+        {
+          "actual": 33801984,
+          "root": 2,
+          "signed": 2663
+        },
+        {
+          "actual": 60555185,
+          "root": 3,
+          "signed": 4826
+        }
+      ],
+      "level": 41
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 10950958,
+          "root": 0,
+          "signed": 1145
+        },
+        {
+          "actual": 17396406,
+          "root": 1,
+          "signed": 1698
+        },
+        {
+          "actual": 16029852,
+          "root": 2,
+          "signed": 1500
+        },
+        {
+          "actual": 32960747,
+          "root": 4,
+          "signed": 2935
+        },
+        {
+          "actual": 55943161,
+          "root": 3,
+          "signed": 4973
+        }
+      ],
+      "level": 58
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 18039938,
+          "root": 1,
+          "signed": 1508
+        },
+        {
+          "actual": 34692891,
+          "root": 0,
+          "signed": 2167
+        },
+        {
+          "actual": 27433196,
+          "root": 2,
+          "signed": 2859
+        },
+        {
+          "actual": 41502176,
+          "root": 3,
+          "signed": 3271
+        }
+      ],
+      "level": 38
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7041464,
+          "root": 0,
+          "signed": 764
+        },
+        {
+          "actual": 4057936,
+          "root": 1,
+          "signed": 861
+        },
+        {
+          "actual": 12995582,
+          "root": 2,
+          "signed": 1295
+        },
+        {
+          "actual": 5282953,
+          "root": 4,
+          "signed": 1707
+        },
+        {
+          "actual": 14433869,
+          "root": 5,
+          "signed": 2056
+        },
+        {
+          "actual": 15128205,
+          "root": 3,
+          "signed": 2377
+        }
+      ],
+      "level": 8
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 6047118,
+          "root": 1,
+          "signed": 937
+        },
+        {
+          "actual": 7544305,
+          "root": 0,
+          "signed": 1083
+        },
+        {
+          "actual": 18211036,
+          "root": 2,
+          "signed": 2455
+        },
+        {
+          "actual": 12688547,
+          "root": 3,
+          "signed": 2297
+        },
+        {
+          "actual": 28254518,
+          "root": 5,
+          "signed": 4800
+        },
+        {
+          "actual": 36609988,
+          "root": 4,
+          "signed": 5708
+        },
+        {
+          "actual": 46080565,
+          "root": 6,
+          "signed": 7216
+        }
+      ],
+      "level": 21
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7338853,
+          "root": 0,
+          "signed": 561
+        },
+        {
+          "actual": 12247277,
+          "root": 1,
+          "signed": 935
+        },
+        {
+          "actual": 9042735,
+          "root": 2,
+          "signed": 677
+        },
+        {
+          "actual": 16980365,
+          "root": 3,
+          "signed": 1338
+        },
+        {
+          "actual": 30196851,
+          "root": 4,
+          "signed": 2526
+        },
+        {
+          "actual": 56517087,
+          "root": 5,
+          "signed": 4828
+        }
+      ],
+      "level": 65
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 712691,
+          "root": 0,
+          "signed": 544
+        },
+        {
+          "actual": 1134060,
+          "root": 2,
+          "signed": 787
+        },
+        {
+          "actual": 3038339,
+          "root": 1,
+          "signed": 1065
+        },
+        {
+          "actual": 2290773,
+          "root": 3,
+          "signed": 2095
+        },
+        {
+          "actual": 4632404,
+          "root": 4,
+          "signed": 1548
+        },
+        {
+          "actual": 1750549,
+          "root": 5,
+          "signed": 2777
+        }
+      ],
+      "level": 66
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 2404730,
+          "root": 0,
+          "signed": 379
+        },
+        {
+          "actual": 6557280,
+          "root": 1,
+          "signed": 1274
+        },
+        {
+          "actual": 11601201,
+          "root": 2,
+          "signed": 1401
+        },
+        {
+          "actual": 19293674,
+          "root": 3,
+          "signed": 2724
+        },
+        {
+          "actual": 25111898,
+          "root": 4,
+          "signed": 3536
+        },
+        {
+          "actual": 27517151,
+          "root": 5,
+          "signed": 3525
+        }
+      ],
+      "level": 27
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 22122309,
+          "root": 0,
+          "signed": 1101
+        },
+        {
+          "actual": 24271183,
+          "root": 1,
+          "signed": 1120
+        },
+        {
+          "actual": 30811209,
+          "root": 2,
+          "signed": 1451
+        },
+        {
+          "actual": 32492096,
+          "root": 3,
+          "signed": 1553
+        },
+        {
+          "actual": 89961077,
+          "root": 4,
+          "signed": 5478
+        },
+        {
+          "actual": 122578851,
+          "root": 5,
+          "signed": 6717
+        }
+      ],
+      "level": 16
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 9811647,
+          "root": 0,
+          "signed": 1085
+        },
+        {
+          "actual": 37213333,
+          "root": 2,
+          "signed": 3932
+        },
+        {
+          "actual": 66194911,
+          "root": 3,
+          "signed": 5829
+        }
+      ],
+      "level": 49
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 1724439,
+          "root": 0,
+          "signed": 518
+        },
+        {
+          "actual": 2326545,
+          "root": 2,
+          "signed": 613
+        },
+        {
+          "actual": 3434210,
+          "root": 3,
+          "signed": 819
+        },
+        {
+          "actual": 4008131,
+          "root": 1,
+          "signed": 1127
+        },
+        {
+          "actual": 7118617,
+          "root": 4,
+          "signed": 1965
+        },
+        {
+          "actual": 8257183,
+          "root": 5,
+          "signed": 2298
+        }
+      ],
+      "level": 10
+    },
+    {
+      "count": 3,
+      "hits": [
+        {
+          "actual": 11179800,
+          "root": 0,
+          "signed": 1113
+        },
+        {
+          "actual": 25526072,
+          "root": 1,
+          "signed": 2369
+        },
+        {
+          "actual": 48253539,
+          "root": 2,
+          "signed": 4224
+        }
+      ],
+      "level": 53
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 12532232,
+          "root": 0,
+          "signed": 1079
+        },
+        {
+          "actual": 25296157,
+          "root": 1,
+          "signed": 2213
+        },
+        {
+          "actual": 26570324,
+          "root": 2,
+          "signed": 2395
+        },
+        {
+          "actual": 39986957,
+          "root": 4,
+          "signed": 3516
+        },
+        {
+          "actual": 55564568,
+          "root": 3,
+          "signed": 4530
+        }
+      ],
+      "level": 69
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 1470449,
+          "root": 1,
+          "signed": 660
+        },
+        {
+          "actual": 6458529,
+          "root": 0,
+          "signed": 1038
+        },
+        {
+          "actual": 4464631,
+          "root": 3,
+          "signed": 2033
+        },
+        {
+          "actual": 4069570,
+          "root": 2,
+          "signed": 2243
+        }
+      ],
+      "level": 26
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6853825,
+          "root": 0,
+          "signed": 798
+        },
+        {
+          "actual": 15229515,
+          "root": 1,
+          "signed": 1785
+        },
+        {
+          "actual": 14923961,
+          "root": 2,
+          "signed": 1905
+        },
+        {
+          "actual": 10974741,
+          "root": 3,
+          "signed": 1422
+        },
+        {
+          "actual": 11023353,
+          "root": 4,
+          "signed": 1476
+        },
+        {
+          "actual": 10355779,
+          "root": 5,
+          "signed": 1354
+        }
+      ],
+      "level": 73
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5607591,
+          "root": 1,
+          "signed": 1350
+        },
+        {
+          "actual": 5694137,
+          "root": 0,
+          "signed": 1281
+        },
+        {
+          "actual": 9860721,
+          "root": 4,
+          "signed": 1433
+        },
+        {
+          "actual": 5992617,
+          "root": 5,
+          "signed": 1600
+        },
+        {
+          "actual": 10147827,
+          "root": 2,
+          "signed": 2025
+        },
+        {
+          "actual": 9715000,
+          "root": 3,
+          "signed": 2596
+        }
+      ],
+      "level": 0
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 5034116,
+          "root": 0,
+          "signed": 1057
+        },
+        {
+          "actual": 6687116,
+          "root": 1,
+          "signed": 1100
+        },
+        {
+          "actual": 11343040,
+          "root": 2,
+          "signed": 1374
+        },
+        {
+          "actual": 20672681,
+          "root": 3,
+          "signed": 1958
+        },
+        {
+          "actual": 4885155,
+          "root": 4,
+          "signed": 1703
+        }
+      ],
+      "level": 34
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 9457726,
+          "root": 0,
+          "signed": 821
+        },
+        {
+          "actual": 11640615,
+          "root": 3,
+          "signed": 1365
+        },
+        {
+          "actual": 14932013,
+          "root": 1,
+          "signed": 1057
+        },
+        {
+          "actual": 4246546,
+          "root": 2,
+          "signed": 1172
+        },
+        {
+          "actual": 11677591,
+          "root": 4,
+          "signed": 2044
+        }
+      ],
+      "level": 43
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 11269263,
+          "root": 0,
+          "signed": 981
+        },
+        {
+          "actual": 8500223,
+          "root": 1,
+          "signed": 714
+        },
+        {
+          "actual": 19390586,
+          "root": 3,
+          "signed": 1679
+        },
+        {
+          "actual": 15507047,
+          "root": 4,
+          "signed": 1449
+        },
+        {
+          "actual": 29631931,
+          "root": 2,
+          "signed": 2695
+        }
+      ],
+      "level": 55
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 349268,
+          "root": 0,
+          "signed": 33
+        },
+        {
+          "actual": 1785715,
+          "root": 1,
+          "signed": 153
+        },
+        {
+          "actual": 14007460,
+          "root": 2,
+          "signed": 1298
+        },
+        {
+          "actual": 29973618,
+          "root": 3,
+          "signed": 3037
+        }
+      ],
+      "level": 68
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 201132,
+          "root": 0,
+          "signed": 49
+        },
+        {
+          "actual": 1022747,
+          "root": 1,
+          "signed": 164
+        },
+        {
+          "actual": 4128218,
+          "root": 2,
+          "signed": 635
+        },
+        {
+          "actual": 7364047,
+          "root": 3,
+          "signed": 893
+        }
+      ],
+      "level": 2
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5665208,
+          "root": 0,
+          "signed": 1045
+        },
+        {
+          "actual": 7277517,
+          "root": 1,
+          "signed": 1252
+        },
+        {
+          "actual": 24754994,
+          "root": 3,
+          "signed": 3807
+        },
+        {
+          "actual": 31126112,
+          "root": 2,
+          "signed": 5385
+        }
+      ],
+      "level": 39
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 6668667,
+          "root": 0,
+          "signed": 447
+        },
+        {
+          "actual": 11099286,
+          "root": 1,
+          "signed": 781
+        },
+        {
+          "actual": 19108013,
+          "root": 2,
+          "signed": 1601
+        },
+        {
+          "actual": 18033061,
+          "root": 3,
+          "signed": 1416
+        },
+        {
+          "actual": 60131975,
+          "root": 4,
+          "signed": 6783
+        }
+      ],
+      "level": 1
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 2340289,
+          "root": 0,
+          "signed": 434
+        },
+        {
+          "actual": 5672452,
+          "root": 1,
+          "signed": 787
+        },
+        {
+          "actual": 12404781,
+          "root": 2,
+          "signed": 1684
+        },
+        {
+          "actual": 12468028,
+          "root": 3,
+          "signed": 1737
+        },
+        {
+          "actual": 24942380,
+          "root": 4,
+          "signed": 3220
+        }
+      ],
+      "level": 59
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 1795787,
+          "root": 0,
+          "signed": 779
+        },
+        {
+          "actual": 3105759,
+          "root": 1,
+          "signed": 866
+        },
+        {
+          "actual": 5223340,
+          "root": 4,
+          "signed": 1422
+        },
+        {
+          "actual": 3831205,
+          "root": 2,
+          "signed": 1933
+        },
+        {
+          "actual": 2811225,
+          "root": 5,
+          "signed": 1636
+        },
+        {
+          "actual": 7752691,
+          "root": 3,
+          "signed": 2279
+        }
+      ],
+      "level": 25
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 2141993,
+          "root": 0,
+          "signed": 928
+        },
+        {
+          "actual": 1701523,
+          "root": 1,
+          "signed": 755
+        },
+        {
+          "actual": 1707152,
+          "root": 3,
+          "signed": 753
+        },
+        {
+          "actual": 3444736,
+          "root": 2,
+          "signed": 1209
+        },
+        {
+          "actual": 6818489,
+          "root": 4,
+          "signed": 1912
+        },
+        {
+          "actual": 17154183,
+          "root": 5,
+          "signed": 5047
+        }
+      ],
+      "level": 32
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 3623216,
+          "root": 0,
+          "signed": 891
+        },
+        {
+          "actual": 7368760,
+          "root": 2,
+          "signed": 1412
+        },
+        {
+          "actual": 7766316,
+          "root": 3,
+          "signed": 1576
+        },
+        {
+          "actual": 8187879,
+          "root": 1,
+          "signed": 2879
+        },
+        {
+          "actual": 22209002,
+          "root": 4,
+          "signed": 4555
+        }
+      ],
+      "level": 75
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 991956,
+          "root": 0,
+          "signed": 625
+        },
+        {
+          "actual": 23106152,
+          "root": 1,
+          "signed": 1888
+        },
+        {
+          "actual": 6433913,
+          "root": 2,
+          "signed": 1470
+        },
+        {
+          "actual": 16659643,
+          "root": 3,
+          "signed": 2054
+        },
+        {
+          "actual": 15566611,
+          "root": 4,
+          "signed": 3163
+        }
+      ],
+      "level": 30
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 19002458,
+          "root": 0,
+          "signed": 1102
+        },
+        {
+          "actual": 16194008,
+          "root": 1,
+          "signed": 1046
+        },
+        {
+          "actual": 19583098,
+          "root": 2,
+          "signed": 1298
+        },
+        {
+          "actual": 40134138,
+          "root": 4,
+          "signed": 2770
+        },
+        {
+          "actual": 90595244,
+          "root": 3,
+          "signed": 5871
+        }
+      ],
+      "level": 33
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8413268,
+          "root": 0,
+          "signed": 1021
+        },
+        {
+          "actual": 18345542,
+          "root": 1,
+          "signed": 1325
+        },
+        {
+          "actual": 19443135,
+          "root": 3,
+          "signed": 2611
+        },
+        {
+          "actual": 41339445,
+          "root": 4,
+          "signed": 2737
+        },
+        {
+          "actual": 30799301,
+          "root": 5,
+          "signed": 3344
+        }
+      ],
+      "level": 12
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 6002236,
+          "root": 0,
+          "signed": 525
+        },
+        {
+          "actual": 7266848,
+          "root": 1,
+          "signed": 716
+        },
+        {
+          "actual": 7705073,
+          "root": 2,
+          "signed": 704
+        },
+        {
+          "actual": 12850048,
+          "root": 3,
+          "signed": 1246
+        },
+        {
+          "actual": 10720927,
+          "root": 4,
+          "signed": 1101
+        }
+      ],
+      "level": 37
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 1812115,
+          "root": 0,
+          "signed": 329
+        },
+        {
+          "actual": 1423402,
+          "root": 1,
+          "signed": 1043
+        },
+        {
+          "actual": 4371175,
+          "root": 2,
+          "signed": 1446
+        },
+        {
+          "actual": 12147687,
+          "root": 3,
+          "signed": 1576
+        },
+        {
+          "actual": 36281390,
+          "root": 4,
+          "signed": 5228
+        }
+      ],
+      "level": 70
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 16391857,
+          "root": 0,
+          "signed": 822
+        },
+        {
+          "actual": 19042083,
+          "root": 1,
+          "signed": 1056
+        },
+        {
+          "actual": 38908900,
+          "root": 2,
+          "signed": 2073
+        },
+        {
+          "actual": 36391740,
+          "root": 3,
+          "signed": 1898
+        },
+        {
+          "actual": 41519555,
+          "root": 4,
+          "signed": 2468
+        },
+        {
+          "actual": 44563424,
+          "root": 5,
+          "signed": 2783
+        }
+      ],
+      "level": 44
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 9129439,
+          "root": 0,
+          "signed": 951
+        },
+        {
+          "actual": 8119258,
+          "root": 2,
+          "signed": 866
+        },
+        {
+          "actual": 14191741,
+          "root": 4,
+          "signed": 1244
+        },
+        {
+          "actual": 11737086,
+          "root": 1,
+          "signed": 1076
+        },
+        {
+          "actual": 20521479,
+          "root": 5,
+          "signed": 1934
+        },
+        {
+          "actual": 28031016,
+          "root": 3,
+          "signed": 2608
+        }
+      ],
+      "level": 13
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4968987,
+          "root": 0,
+          "signed": 1373
+        },
+        {
+          "actual": 23567865,
+          "root": 2,
+          "signed": 1813
+        },
+        {
+          "actual": 7783876,
+          "root": 3,
+          "signed": 1736
+        },
+        {
+          "actual": 13752156,
+          "root": 1,
+          "signed": 2348
+        },
+        {
+          "actual": 21512460,
+          "root": 4,
+          "signed": 2985
+        },
+        {
+          "actual": 26311740,
+          "root": 5,
+          "signed": 3035
+        }
+      ],
+      "level": 35
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10077329,
+          "root": 1,
+          "signed": 1846
+        },
+        {
+          "actual": 8882720,
+          "root": 2,
+          "signed": 1422
+        },
+        {
+          "actual": 8222326,
+          "root": 3,
+          "signed": 1598
+        },
+        {
+          "actual": 12593534,
+          "root": 0,
+          "signed": 2644
+        },
+        {
+          "actual": 14688838,
+          "root": 4,
+          "signed": 2597
+        },
+        {
+          "actual": 21964247,
+          "root": 5,
+          "signed": 3707
+        }
+      ],
+      "level": 24
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 7374044,
+          "root": 0,
+          "signed": 860
+        },
+        {
+          "actual": 15389256,
+          "root": 1,
+          "signed": 2027
+        },
+        {
+          "actual": 8165771,
+          "root": 3,
+          "signed": 4013
+        },
+        {
+          "actual": 18455172,
+          "root": 2,
+          "signed": 4651
+        }
+      ],
+      "level": 62
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7687627,
+          "root": 0,
+          "signed": 759
+        },
+        {
+          "actual": 12217467,
+          "root": 1,
+          "signed": 890
+        },
+        {
+          "actual": 12029009,
+          "root": 2,
+          "signed": 1130
+        },
+        {
+          "actual": 23995714,
+          "root": 3,
+          "signed": 2016
+        },
+        {
+          "actual": 14552055,
+          "root": 4,
+          "signed": 1490
+        },
+        {
+          "actual": 23331902,
+          "root": 5,
+          "signed": 2008
+        }
+      ],
+      "level": 11
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 15689261,
+          "root": 1,
+          "signed": 1462
+        },
+        {
+          "actual": 24686212,
+          "root": 3,
+          "signed": 2727
+        },
+        {
+          "actual": 26481520,
+          "root": 0,
+          "signed": 2603
+        },
+        {
+          "actual": 24187651,
+          "root": 2,
+          "signed": 2515
+        },
+        {
+          "actual": 38353390,
+          "root": 4,
+          "signed": 4217
+        },
+        {
+          "actual": 66223010,
+          "root": 5,
+          "signed": 7229
+        }
+      ],
+      "level": 31
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 2708521,
+          "root": 0,
+          "signed": 482
+        },
+        {
+          "actual": 3688905,
+          "root": 1,
+          "signed": 687
+        },
+        {
+          "actual": 14742238,
+          "root": 3,
+          "signed": 1667
+        },
+        {
+          "actual": 19232204,
+          "root": 2,
+          "signed": 2586
+        }
+      ],
+      "level": 52
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6510783,
+          "root": 0,
+          "signed": 542
+        },
+        {
+          "actual": 11440773,
+          "root": 1,
+          "signed": 913
+        },
+        {
+          "actual": 7297757,
+          "root": 2,
+          "signed": 647
+        },
+        {
+          "actual": 12285670,
+          "root": 3,
+          "signed": 997
+        },
+        {
+          "actual": 18386693,
+          "root": 4,
+          "signed": 1370
+        },
+        {
+          "actual": 47126618,
+          "root": 5,
+          "signed": 3595
+        }
+      ],
+      "level": 51
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 6116846,
+          "root": 1,
+          "signed": 682
+        },
+        {
+          "actual": 11482770,
+          "root": 0,
+          "signed": 1205
+        },
+        {
+          "actual": 15287119,
+          "root": 2,
+          "signed": 1468
+        },
+        {
+          "actual": 24013825,
+          "root": 3,
+          "signed": 2435
+        },
+        {
+          "actual": 39782722,
+          "root": 4,
+          "signed": 3893
+        }
+      ],
+      "level": 71
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 5200095,
+          "root": 0,
+          "signed": 660
+        },
+        {
+          "actual": 12160776,
+          "root": 1,
+          "signed": 1693
+        },
+        {
+          "actual": 13521118,
+          "root": 3,
+          "signed": 1983
+        },
+        {
+          "actual": 10116432,
+          "root": 4,
+          "signed": 1495
+        },
+        {
+          "actual": 8170598,
+          "root": 5,
+          "signed": 1407
+        },
+        {
+          "actual": 14517829,
+          "root": 2,
+          "signed": 2364
+        },
+        {
+          "actual": 11421811,
+          "root": 6,
+          "signed": 2250
+        }
+      ],
+      "level": 9
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4371143,
+          "root": 3,
+          "signed": 617
+        },
+        {
+          "actual": 2531978,
+          "root": 0,
+          "signed": 601
+        },
+        {
+          "actual": 2416328,
+          "root": 1,
+          "signed": 523
+        },
+        {
+          "actual": 3695714,
+          "root": 2,
+          "signed": 933
+        },
+        {
+          "actual": 8056029,
+          "root": 4,
+          "signed": 2562
+        },
+        {
+          "actual": 10467663,
+          "root": 5,
+          "signed": 3398
+        }
+      ],
+      "level": 6
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 59082,
+          "root": 0,
+          "signed": 10
+        },
+        {
+          "actual": 559838,
+          "root": 1,
+          "signed": 43
+        },
+        {
+          "actual": 2415368,
+          "root": 2,
+          "signed": 327
+        },
+        {
+          "actual": 6112602,
+          "root": 3,
+          "signed": 912
+        }
+      ],
+      "level": 48
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 1122537,
+          "root": 1,
+          "signed": 939
+        },
+        {
+          "actual": 404834,
+          "root": 0,
+          "signed": 1106
+        },
+        {
+          "actual": 4984250,
+          "root": 2,
+          "signed": 1193
+        },
+        {
+          "actual": 1884215,
+          "root": 3,
+          "signed": 2399
+        },
+        {
+          "actual": 5592780,
+          "root": 4,
+          "signed": 2232
+        },
+        {
+          "actual": 4332194,
+          "root": 5,
+          "signed": 2900
+        }
+      ],
+      "level": 17
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6163623,
+          "root": 0,
+          "signed": 552
+        },
+        {
+          "actual": 15670552,
+          "root": 1,
+          "signed": 1664
+        },
+        {
+          "actual": 16773634,
+          "root": 2,
+          "signed": 1615
+        },
+        {
+          "actual": 19956510,
+          "root": 3,
+          "signed": 1481
+        },
+        {
+          "actual": 20756895,
+          "root": 5,
+          "signed": 2912
+        },
+        {
+          "actual": 39587181,
+          "root": 4,
+          "signed": 5155
+        }
+      ],
+      "level": 29
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4320988,
+          "root": 1,
+          "signed": 895
+        },
+        {
+          "actual": 7253786,
+          "root": 0,
+          "signed": 1006
+        },
+        {
+          "actual": 2608213,
+          "root": 2,
+          "signed": 1114
+        },
+        {
+          "actual": 16317836,
+          "root": 3,
+          "signed": 1128
+        },
+        {
+          "actual": 17714242,
+          "root": 4,
+          "signed": 1695
+        },
+        {
+          "actual": 19824352,
+          "root": 5,
+          "signed": 1704
+        }
+      ],
+      "level": 7
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 15222852,
+          "root": 0,
+          "signed": 679
+        },
+        {
+          "actual": 18986618,
+          "root": 1,
+          "signed": 909
+        },
+        {
+          "actual": 16702313,
+          "root": 3,
+          "signed": 900
+        },
+        {
+          "actual": 18939594,
+          "root": 2,
+          "signed": 1147
+        },
+        {
+          "actual": 35634809,
+          "root": 4,
+          "signed": 1959
+        },
+        {
+          "actual": 35154705,
+          "root": 5,
+          "signed": 1813
+        }
+      ],
+      "level": 67
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7221151,
+          "root": 0,
+          "signed": 794
+        },
+        {
+          "actual": 8330707,
+          "root": 1,
+          "signed": 925
+        },
+        {
+          "actual": 16136368,
+          "root": 2,
+          "signed": 1734
+        },
+        {
+          "actual": 16454851,
+          "root": 3,
+          "signed": 1721
+        },
+        {
+          "actual": 12852390,
+          "root": 4,
+          "signed": 1397
+        },
+        {
+          "actual": 38815440,
+          "root": 5,
+          "signed": 4024
+        }
+      ],
+      "level": 56
+    }
+  ],
+  "codec": {
+    "depth24": 18677760,
+    "depth27": 21012480,
+    "index_bytes": 4183040,
+    "index_digest": "297ad4ba291a5bfea9aa0dc85729c70e26ffac2984c4d602b98a90c251a45531",
+    "readings": 778240,
+    "residue_bytes": 1945600,
+    "residue_digest": "dfc48ae75b26b342a1292e51bff362c8ee81aeae88d4e7fb00dcb500a68b5d7d"
+  },
+  "fine": [
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5093043,
+          "root": 0,
+          "signed": 73
+        },
+        {
+          "actual": 5555075,
+          "root": 1,
+          "signed": 78
+        },
+        {
+          "actual": 7182375,
+          "root": 2,
+          "signed": 106
+        },
+        {
+          "actual": 6588169,
+          "root": 3,
+          "signed": 94
+        },
+        {
+          "actual": 11729725,
+          "root": 4,
+          "signed": 173
+        },
+        {
+          "actual": 14228503,
+          "root": 5,
+          "signed": 211
+        }
+      ],
+      "level": 14
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 5879934,
+          "root": 0,
+          "signed": 77
+        },
+        {
+          "actual": 11713496,
+          "root": 2,
+          "signed": 181
+        },
+        {
+          "actual": 19259079,
+          "root": 1,
+          "signed": 264
+        },
+        {
+          "actual": 30507939,
+          "root": 3,
+          "signed": 450
+        },
+        {
+          "actual": 57257680,
+          "root": 4,
+          "signed": 799
+        }
+      ],
+      "level": 42
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 10207603,
+          "root": 0,
+          "signed": 135
+        },
+        {
+          "actual": 12305746,
+          "root": 2,
+          "signed": 179
+        },
+        {
+          "actual": 10382368,
+          "root": 3,
+          "signed": 148
+        },
+        {
+          "actual": 18658043,
+          "root": 1,
+          "signed": 264
+        },
+        {
+          "actual": 27687320,
+          "root": 4,
+          "signed": 384
+        }
+      ],
+      "level": 64
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10356008,
+          "root": 0,
+          "signed": 160
+        },
+        {
+          "actual": 8650541,
+          "root": 1,
+          "signed": 122
+        },
+        {
+          "actual": 14341808,
+          "root": 2,
+          "signed": 190
+        },
+        {
+          "actual": 11618542,
+          "root": 3,
+          "signed": 166
+        },
+        {
+          "actual": 11805696,
+          "root": 4,
+          "signed": 160
+        },
+        {
+          "actual": 16687372,
+          "root": 5,
+          "signed": 217
+        }
+      ],
+      "level": 5
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8485758,
+          "root": 0,
+          "signed": 123
+        },
+        {
+          "actual": 11003660,
+          "root": 1,
+          "signed": 158
+        },
+        {
+          "actual": 9202572,
+          "root": 2,
+          "signed": 119
+        },
+        {
+          "actual": 16215105,
+          "root": 3,
+          "signed": 217
+        },
+        {
+          "actual": 11913537,
+          "root": 4,
+          "signed": 158
+        },
+        {
+          "actual": 12193026,
+          "root": 5,
+          "signed": 164
+        }
+      ],
+      "level": 60
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7646483,
+          "root": 0,
+          "signed": 103
+        },
+        {
+          "actual": 8763072,
+          "root": 1,
+          "signed": 132
+        },
+        {
+          "actual": 16617699,
+          "root": 2,
+          "signed": 219
+        },
+        {
+          "actual": 12961010,
+          "root": 3,
+          "signed": 168
+        },
+        {
+          "actual": 28371726,
+          "root": 4,
+          "signed": 418
+        },
+        {
+          "actual": 77596852,
+          "root": 5,
+          "signed": 1155
+        }
+      ],
+      "level": 28
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6063873,
+          "root": 0,
+          "signed": 87
+        },
+        {
+          "actual": 11936896,
+          "root": 3,
+          "signed": 171
+        },
+        {
+          "actual": 22049380,
+          "root": 1,
+          "signed": 295
+        },
+        {
+          "actual": 17490266,
+          "root": 2,
+          "signed": 241
+        },
+        {
+          "actual": 34014259,
+          "root": 4,
+          "signed": 456
+        },
+        {
+          "actual": 58307541,
+          "root": 5,
+          "signed": 786
+        }
+      ],
+      "level": 22
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 2926799,
+          "root": 0,
+          "signed": 38
+        },
+        {
+          "actual": 10169407,
+          "root": 1,
+          "signed": 144
+        },
+        {
+          "actual": 9063059,
+          "root": 2,
+          "signed": 133
+        },
+        {
+          "actual": 12816870,
+          "root": 3,
+          "signed": 186
+        }
+      ],
+      "level": 47
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 6006619,
+          "root": 0,
+          "signed": 79
+        },
+        {
+          "actual": 6283829,
+          "root": 1,
+          "signed": 85
+        },
+        {
+          "actual": 8474382,
+          "root": 2,
+          "signed": 124
+        },
+        {
+          "actual": 14258157,
+          "root": 4,
+          "signed": 202
+        },
+        {
+          "actual": 12824032,
+          "root": 5,
+          "signed": 169
+        },
+        {
+          "actual": 21164404,
+          "root": 3,
+          "signed": 303
+        },
+        {
+          "actual": 36939866,
+          "root": 6,
+          "signed": 485
+        }
+      ],
+      "level": 23
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 635958,
+          "root": 0,
+          "signed": 2
+        },
+        {
+          "actual": 3172224,
+          "root": 1,
+          "signed": 41
+        },
+        {
+          "actual": 5150672,
+          "root": 2,
+          "signed": 70
+        },
+        {
+          "actual": 5870476,
+          "root": 3,
+          "signed": 86
+        },
+        {
+          "actual": 7058304,
+          "root": 4,
+          "signed": 106
+        }
+      ],
+      "level": 57
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5570648,
+          "root": 0,
+          "signed": 69
+        },
+        {
+          "actual": 4121338,
+          "root": 1,
+          "signed": 58
+        },
+        {
+          "actual": 8226199,
+          "root": 2,
+          "signed": 119
+        },
+        {
+          "actual": 14768718,
+          "root": 3,
+          "signed": 211
+        },
+        {
+          "actual": 15560929,
+          "root": 5,
+          "signed": 220
+        },
+        {
+          "actual": 17763370,
+          "root": 4,
+          "signed": 249
+        }
+      ],
+      "level": 63
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4892303,
+          "root": 0,
+          "signed": 63
+        },
+        {
+          "actual": 6435293,
+          "root": 1,
+          "signed": 80
+        },
+        {
+          "actual": 7387825,
+          "root": 2,
+          "signed": 100
+        },
+        {
+          "actual": 5300000,
+          "root": 3,
+          "signed": 76
+        },
+        {
+          "actual": 14363363,
+          "root": 4,
+          "signed": 206
+        },
+        {
+          "actual": 46328375,
+          "root": 5,
+          "signed": 684
+        }
+      ],
+      "level": 72
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 8908513,
+          "root": 0,
+          "signed": 126
+        },
+        {
+          "actual": 14246998,
+          "root": 1,
+          "signed": 203
+        },
+        {
+          "actual": 13396583,
+          "root": 2,
+          "signed": 171
+        },
+        {
+          "actual": 12842717,
+          "root": 3,
+          "signed": 174
+        },
+        {
+          "actual": 65430025,
+          "root": 4,
+          "signed": 902
+        }
+      ],
+      "level": 36
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 7171160,
+          "root": 1,
+          "signed": 93
+        },
+        {
+          "actual": 5847836,
+          "root": 2,
+          "signed": 85
+        },
+        {
+          "actual": 10328274,
+          "root": 0,
+          "signed": 149
+        },
+        {
+          "actual": 13794429,
+          "root": 3,
+          "signed": 191
+        }
+      ],
+      "level": 40
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 7262916,
+          "root": 0,
+          "signed": 111
+        },
+        {
+          "actual": 10003899,
+          "root": 1,
+          "signed": 145
+        },
+        {
+          "actual": 14395303,
+          "root": 6,
+          "signed": 180
+        },
+        {
+          "actual": 19621492,
+          "root": 2,
+          "signed": 271
+        },
+        {
+          "actual": 18450684,
+          "root": 3,
+          "signed": 243
+        },
+        {
+          "actual": 20508656,
+          "root": 4,
+          "signed": 272
+        },
+        {
+          "actual": 18372104,
+          "root": 5,
+          "signed": 245
+        }
+      ],
+      "level": 19
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6444162,
+          "root": 0,
+          "signed": 90
+        },
+        {
+          "actual": 9523462,
+          "root": 1,
+          "signed": 129
+        },
+        {
+          "actual": 13902559,
+          "root": 3,
+          "signed": 181
+        },
+        {
+          "actual": 20776882,
+          "root": 2,
+          "signed": 274
+        },
+        {
+          "actual": 18687639,
+          "root": 4,
+          "signed": 255
+        },
+        {
+          "actual": 25857055,
+          "root": 5,
+          "signed": 347
+        }
+      ],
+      "level": 4
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7824803,
+          "root": 2,
+          "signed": 106
+        },
+        {
+          "actual": 11031119,
+          "root": 0,
+          "signed": 156
+        },
+        {
+          "actual": 9663173,
+          "root": 1,
+          "signed": 129
+        },
+        {
+          "actual": 12397141,
+          "root": 4,
+          "signed": 166
+        },
+        {
+          "actual": 12646235,
+          "root": 5,
+          "signed": 166
+        },
+        {
+          "actual": 19532705,
+          "root": 3,
+          "signed": 290
+        }
+      ],
+      "level": 3
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7260316,
+          "root": 2,
+          "signed": 90
+        },
+        {
+          "actual": 8858422,
+          "root": 0,
+          "signed": 124
+        },
+        {
+          "actual": 9433107,
+          "root": 1,
+          "signed": 131
+        },
+        {
+          "actual": 10826259,
+          "root": 4,
+          "signed": 142
+        },
+        {
+          "actual": 19172094,
+          "root": 3,
+          "signed": 285
+        },
+        {
+          "actual": 32525783,
+          "root": 5,
+          "signed": 430
+        }
+      ],
+      "level": 54
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 12180076,
+          "root": 0,
+          "signed": 178
+        },
+        {
+          "actual": 11816401,
+          "root": 1,
+          "signed": 172
+        },
+        {
+          "actual": 15706946,
+          "root": 2,
+          "signed": 201
+        },
+        {
+          "actual": 30491882,
+          "root": 4,
+          "signed": 431
+        },
+        {
+          "actual": 27782112,
+          "root": 5,
+          "signed": 379
+        },
+        {
+          "actual": 49793505,
+          "root": 3,
+          "signed": 651
+        }
+      ],
+      "level": 45
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6265996,
+          "root": 0,
+          "signed": 95
+        },
+        {
+          "actual": 10548906,
+          "root": 1,
+          "signed": 155
+        },
+        {
+          "actual": 15882535,
+          "root": 2,
+          "signed": 200
+        },
+        {
+          "actual": 11903768,
+          "root": 3,
+          "signed": 160
+        },
+        {
+          "actual": 11763449,
+          "root": 4,
+          "signed": 158
+        },
+        {
+          "actual": 33779882,
+          "root": 5,
+          "signed": 443
+        }
+      ],
+      "level": 46
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 8288956,
+          "root": 0,
+          "signed": 115
+        },
+        {
+          "actual": 13593042,
+          "root": 2,
+          "signed": 176
+        },
+        {
+          "actual": 12703878,
+          "root": 3,
+          "signed": 176
+        },
+        {
+          "actual": 11546240,
+          "root": 4,
+          "signed": 153
+        },
+        {
+          "actual": 21717098,
+          "root": 1,
+          "signed": 301
+        }
+      ],
+      "level": 50
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 7375059,
+          "root": 0,
+          "signed": 103
+        },
+        {
+          "actual": 12398985,
+          "root": 2,
+          "signed": 166
+        },
+        {
+          "actual": 12577965,
+          "root": 3,
+          "signed": 175
+        },
+        {
+          "actual": 10871590,
+          "root": 4,
+          "signed": 150
+        },
+        {
+          "actual": 22251366,
+          "root": 1,
+          "signed": 337
+        }
+      ],
+      "level": 74
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 7175840,
+          "root": 0,
+          "signed": 96
+        },
+        {
+          "actual": 8457977,
+          "root": 1,
+          "signed": 110
+        },
+        {
+          "actual": 9459516,
+          "root": 2,
+          "signed": 143
+        },
+        {
+          "actual": 9405403,
+          "root": 3,
+          "signed": 127
+        },
+        {
+          "actual": 14956811,
+          "root": 4,
+          "signed": 204
+        },
+        {
+          "actual": 11271040,
+          "root": 6,
+          "signed": 163
+        },
+        {
+          "actual": 16680399,
+          "root": 5,
+          "signed": 219
+        }
+      ],
+      "level": 18
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6043656,
+          "root": 0,
+          "signed": 78
+        },
+        {
+          "actual": 8019789,
+          "root": 2,
+          "signed": 102
+        },
+        {
+          "actual": 8410437,
+          "root": 1,
+          "signed": 113
+        },
+        {
+          "actual": 13366378,
+          "root": 3,
+          "signed": 190
+        },
+        {
+          "actual": 13597735,
+          "root": 4,
+          "signed": 202
+        },
+        {
+          "actual": 15105370,
+          "root": 5,
+          "signed": 221
+        }
+      ],
+      "level": 20
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 5567139,
+          "root": 1,
+          "signed": 82
+        },
+        {
+          "actual": 11131271,
+          "root": 0,
+          "signed": 154
+        },
+        {
+          "actual": 10092763,
+          "root": 2,
+          "signed": 132
+        },
+        {
+          "actual": 12207710,
+          "root": 4,
+          "signed": 166
+        },
+        {
+          "actual": 13562754,
+          "root": 5,
+          "signed": 171
+        },
+        {
+          "actual": 14936225,
+          "root": 6,
+          "signed": 191
+        },
+        {
+          "actual": 16035655,
+          "root": 3,
+          "signed": 222
+        }
+      ],
+      "level": 15
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 9090201,
+          "root": 0,
+          "signed": 129
+        },
+        {
+          "actual": 12468442,
+          "root": 2,
+          "signed": 157
+        },
+        {
+          "actual": 17898954,
+          "root": 1,
+          "signed": 253
+        },
+        {
+          "actual": 30270007,
+          "root": 3,
+          "signed": 449
+        },
+        {
+          "actual": 38737024,
+          "root": 4,
+          "signed": 584
+        }
+      ],
+      "level": 61
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 16814467,
+          "root": 1,
+          "signed": 244
+        },
+        {
+          "actual": 19011825,
+          "root": 0,
+          "signed": 266
+        },
+        {
+          "actual": 22550000,
+          "root": 2,
+          "signed": 304
+        },
+        {
+          "actual": 40028933,
+          "root": 3,
+          "signed": 545
+        }
+      ],
+      "level": 41
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 10097691,
+          "root": 0,
+          "signed": 132
+        },
+        {
+          "actual": 15759122,
+          "root": 1,
+          "signed": 206
+        },
+        {
+          "actual": 11957114,
+          "root": 2,
+          "signed": 177
+        },
+        {
+          "actual": 22763397,
+          "root": 4,
+          "signed": 331
+        },
+        {
+          "actual": 39674977,
+          "root": 3,
+          "signed": 592
+        }
+      ],
+      "level": 58
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 12891350,
+          "root": 1,
+          "signed": 180
+        },
+        {
+          "actual": 19706768,
+          "root": 0,
+          "signed": 258
+        },
+        {
+          "actual": 22053839,
+          "root": 2,
+          "signed": 330
+        },
+        {
+          "actual": 26997411,
+          "root": 3,
+          "signed": 363
+        }
+      ],
+      "level": 38
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6906753,
+          "root": 0,
+          "signed": 93
+        },
+        {
+          "actual": 7044721,
+          "root": 1,
+          "signed": 105
+        },
+        {
+          "actual": 12096505,
+          "root": 2,
+          "signed": 155
+        },
+        {
+          "actual": 13172185,
+          "root": 4,
+          "signed": 199
+        },
+        {
+          "actual": 19267043,
+          "root": 3,
+          "signed": 274
+        },
+        {
+          "actual": 16284933,
+          "root": 5,
+          "signed": 231
+        }
+      ],
+      "level": 8
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 9767412,
+          "root": 0,
+          "signed": 131
+        },
+        {
+          "actual": 9403000,
+          "root": 1,
+          "signed": 114
+        },
+        {
+          "actual": 19199644,
+          "root": 2,
+          "signed": 281
+        },
+        {
+          "actual": 17125488,
+          "root": 3,
+          "signed": 231
+        },
+        {
+          "actual": 31969661,
+          "root": 5,
+          "signed": 458
+        },
+        {
+          "actual": 49083463,
+          "root": 4,
+          "signed": 659
+        },
+        {
+          "actual": 51469480,
+          "root": 6,
+          "signed": 753
+        }
+      ],
+      "level": 21
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5318906,
+          "root": 0,
+          "signed": 69
+        },
+        {
+          "actual": 7798759,
+          "root": 1,
+          "signed": 116
+        },
+        {
+          "actual": 6864595,
+          "root": 2,
+          "signed": 84
+        },
+        {
+          "actual": 11019806,
+          "root": 3,
+          "signed": 159
+        },
+        {
+          "actual": 19175841,
+          "root": 4,
+          "signed": 282
+        },
+        {
+          "actual": 36517418,
+          "root": 5,
+          "signed": 539
+        }
+      ],
+      "level": 65
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4744322,
+          "root": 0,
+          "signed": 63
+        },
+        {
+          "actual": 6166639,
+          "root": 2,
+          "signed": 86
+        },
+        {
+          "actual": 10207581,
+          "root": 1,
+          "signed": 125
+        },
+        {
+          "actual": 12681331,
+          "root": 4,
+          "signed": 184
+        },
+        {
+          "actual": 17851298,
+          "root": 3,
+          "signed": 244
+        },
+        {
+          "actual": 24164621,
+          "root": 5,
+          "signed": 332
+        }
+      ],
+      "level": 66
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 3577580,
+          "root": 0,
+          "signed": 47
+        },
+        {
+          "actual": 11751934,
+          "root": 1,
+          "signed": 153
+        },
+        {
+          "actual": 11367595,
+          "root": 2,
+          "signed": 167
+        },
+        {
+          "actual": 21897546,
+          "root": 3,
+          "signed": 304
+        },
+        {
+          "actual": 27356557,
+          "root": 4,
+          "signed": 388
+        },
+        {
+          "actual": 26708454,
+          "root": 5,
+          "signed": 386
+        }
+      ],
+      "level": 27
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10220916,
+          "root": 0,
+          "signed": 133
+        },
+        {
+          "actual": 9039215,
+          "root": 1,
+          "signed": 135
+        },
+        {
+          "actual": 12562536,
+          "root": 2,
+          "signed": 172
+        },
+        {
+          "actual": 12565669,
+          "root": 3,
+          "signed": 184
+        },
+        {
+          "actual": 35908480,
+          "root": 4,
+          "signed": 511
+        },
+        {
+          "actual": 49137130,
+          "root": 5,
+          "signed": 696
+        }
+      ],
+      "level": 16
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 7637120,
+          "root": 0,
+          "signed": 120
+        },
+        {
+          "actual": 29835939,
+          "root": 1,
+          "signed": 414
+        },
+        {
+          "actual": 31384446,
+          "root": 2,
+          "signed": 456
+        },
+        {
+          "actual": 52457599,
+          "root": 3,
+          "signed": 688
+        }
+      ],
+      "level": 49
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4561581,
+          "root": 0,
+          "signed": 64
+        },
+        {
+          "actual": 5420751,
+          "root": 2,
+          "signed": 76
+        },
+        {
+          "actual": 6842416,
+          "root": 3,
+          "signed": 100
+        },
+        {
+          "actual": 10683889,
+          "root": 1,
+          "signed": 137
+        },
+        {
+          "actual": 15314275,
+          "root": 4,
+          "signed": 227
+        },
+        {
+          "actual": 17308639,
+          "root": 5,
+          "signed": 257
+        }
+      ],
+      "level": 10
+    },
+    {
+      "count": 3,
+      "hits": [
+        {
+          "actual": 8544778,
+          "root": 0,
+          "signed": 128
+        },
+        {
+          "actual": 20169250,
+          "root": 1,
+          "signed": 283
+        },
+        {
+          "actual": 35307734,
+          "root": 2,
+          "signed": 484
+        }
+      ],
+      "level": 53
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 8995380,
+          "root": 0,
+          "signed": 128
+        },
+        {
+          "actual": 18893147,
+          "root": 1,
+          "signed": 258
+        },
+        {
+          "actual": 19093957,
+          "root": 2,
+          "signed": 276
+        },
+        {
+          "actual": 27853149,
+          "root": 4,
+          "signed": 410
+        },
+        {
+          "actual": 40121119,
+          "root": 3,
+          "signed": 537
+        }
+      ],
+      "level": 69
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 5765391,
+          "root": 1,
+          "signed": 81
+        },
+        {
+          "actual": 10049432,
+          "root": 0,
+          "signed": 126
+        },
+        {
+          "actual": 14404795,
+          "root": 3,
+          "signed": 194
+        },
+        {
+          "actual": 18848374,
+          "root": 2,
+          "signed": 256
+        }
+      ],
+      "level": 26
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6853825,
+          "root": 0,
+          "signed": 96
+        },
+        {
+          "actual": 15364197,
+          "root": 1,
+          "signed": 214
+        },
+        {
+          "actual": 16575786,
+          "root": 2,
+          "signed": 220
+        },
+        {
+          "actual": 11929257,
+          "root": 3,
+          "signed": 164
+        },
+        {
+          "actual": 12259625,
+          "root": 4,
+          "signed": 166
+        },
+        {
+          "actual": 11570026,
+          "root": 5,
+          "signed": 152
+        }
+      ],
+      "level": 73
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 10259962,
+          "root": 0,
+          "signed": 154
+        },
+        {
+          "actual": 11529059,
+          "root": 1,
+          "signed": 163
+        },
+        {
+          "actual": 12746378,
+          "root": 4,
+          "signed": 166
+        },
+        {
+          "actual": 13272854,
+          "root": 5,
+          "signed": 183
+        },
+        {
+          "actual": 17699037,
+          "root": 2,
+          "signed": 234
+        },
+        {
+          "actual": 20488635,
+          "root": 3,
+          "signed": 284
+        }
+      ],
+      "level": 0
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 8919800,
+          "root": 0,
+          "signed": 129
+        },
+        {
+          "actual": 9192477,
+          "root": 1,
+          "signed": 123
+        },
+        {
+          "actual": 12875324,
+          "root": 2,
+          "signed": 167
+        },
+        {
+          "actual": 11593019,
+          "root": 4,
+          "signed": 174
+        },
+        {
+          "actual": 18365512,
+          "root": 3,
+          "signed": 233
+        }
+      ],
+      "level": 34
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 7149211,
+          "root": 0,
+          "signed": 102
+        },
+        {
+          "actual": 9850290,
+          "root": 1,
+          "signed": 126
+        },
+        {
+          "actual": 8460866,
+          "root": 2,
+          "signed": 121
+        },
+        {
+          "actual": 11415549,
+          "root": 3,
+          "signed": 166
+        },
+        {
+          "actual": 16128795,
+          "root": 4,
+          "signed": 231
+        }
+      ],
+      "level": 43
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 6303053,
+          "root": 1,
+          "signed": 83
+        },
+        {
+          "actual": 8605508,
+          "root": 0,
+          "signed": 121
+        },
+        {
+          "actual": 13310489,
+          "root": 3,
+          "signed": 196
+        },
+        {
+          "actual": 12622880,
+          "root": 4,
+          "signed": 168
+        },
+        {
+          "actual": 20657827,
+          "root": 2,
+          "signed": 303
+        }
+      ],
+      "level": 55
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 349268,
+          "root": 0,
+          "signed": 4
+        },
+        {
+          "actual": 881862,
+          "root": 1,
+          "signed": 18
+        },
+        {
+          "actual": 11010666,
+          "root": 2,
+          "signed": 157
+        },
+        {
+          "actual": 23313044,
+          "root": 3,
+          "signed": 349
+        }
+      ],
+      "level": 68
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 201132,
+          "root": 0,
+          "signed": 6
+        },
+        {
+          "actual": 1022747,
+          "root": 1,
+          "signed": 17
+        },
+        {
+          "actual": 5804740,
+          "root": 2,
+          "signed": 78
+        },
+        {
+          "actual": 8133322,
+          "root": 3,
+          "signed": 106
+        }
+      ],
+      "level": 2
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8774804,
+          "root": 0,
+          "signed": 128
+        },
+        {
+          "actual": 9926401,
+          "root": 1,
+          "signed": 140
+        },
+        {
+          "actual": 31494469,
+          "root": 3,
+          "signed": 434
+        },
+        {
+          "actual": 44592081,
+          "root": 2,
+          "signed": 641
+        },
+        {
+          "actual": 53377312,
+          "root": 4,
+          "signed": 705
+        },
+        {
+          "actual": 128973928,
+          "root": 5,
+          "signed": 1771
+        }
+      ],
+      "level": 39
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 4483946,
+          "root": 0,
+          "signed": 56
+        },
+        {
+          "actual": 7051743,
+          "root": 1,
+          "signed": 96
+        },
+        {
+          "actual": 12945960,
+          "root": 2,
+          "signed": 191
+        },
+        {
+          "actual": 11875994,
+          "root": 3,
+          "signed": 169
+        },
+        {
+          "actual": 44502015,
+          "root": 4,
+          "signed": 662
+        }
+      ],
+      "level": 1
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 4447927,
+          "root": 0,
+          "signed": 52
+        },
+        {
+          "actual": 6761002,
+          "root": 1,
+          "signed": 96
+        },
+        {
+          "actual": 13951455,
+          "root": 2,
+          "signed": 201
+        },
+        {
+          "actual": 13624606,
+          "root": 3,
+          "signed": 195
+        },
+        {
+          "actual": 24942380,
+          "root": 4,
+          "signed": 364
+        }
+      ],
+      "level": 59
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6690464,
+          "root": 0,
+          "signed": 96
+        },
+        {
+          "actual": 7312822,
+          "root": 1,
+          "signed": 106
+        },
+        {
+          "actual": 11545927,
+          "root": 4,
+          "signed": 169
+        },
+        {
+          "actual": 14796722,
+          "root": 5,
+          "signed": 192
+        },
+        {
+          "actual": 16890488,
+          "root": 2,
+          "signed": 227
+        },
+        {
+          "actual": 17751964,
+          "root": 3,
+          "signed": 262
+        }
+      ],
+      "level": 25
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8330329,
+          "root": 0,
+          "signed": 114
+        },
+        {
+          "actual": 7220423,
+          "root": 1,
+          "signed": 94
+        },
+        {
+          "actual": 7440150,
+          "root": 3,
+          "signed": 93
+        },
+        {
+          "actual": 10307652,
+          "root": 2,
+          "signed": 146
+        },
+        {
+          "actual": 14392228,
+          "root": 4,
+          "signed": 213
+        },
+        {
+          "actual": 37532127,
+          "root": 5,
+          "signed": 558
+        }
+      ],
+      "level": 32
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 7514593,
+          "root": 0,
+          "signed": 103
+        },
+        {
+          "actual": 12745029,
+          "root": 2,
+          "signed": 161
+        },
+        {
+          "actual": 13942924,
+          "root": 3,
+          "signed": 178
+        },
+        {
+          "actual": 22781378,
+          "root": 1,
+          "signed": 339
+        },
+        {
+          "actual": 39221978,
+          "root": 4,
+          "signed": 542
+        }
+      ],
+      "level": 75
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 4994669,
+          "root": 0,
+          "signed": 78
+        },
+        {
+          "actual": 12351698,
+          "root": 2,
+          "signed": 171
+        },
+        {
+          "actual": 17771277,
+          "root": 1,
+          "signed": 225
+        },
+        {
+          "actual": 16019070,
+          "root": 3,
+          "signed": 206
+        },
+        {
+          "actual": 22043982,
+          "root": 4,
+          "signed": 303
+        }
+      ],
+      "level": 30
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 9247748,
+          "root": 0,
+          "signed": 135
+        },
+        {
+          "actual": 9486985,
+          "root": 1,
+          "signed": 128
+        },
+        {
+          "actual": 9734491,
+          "root": 2,
+          "signed": 141
+        },
+        {
+          "actual": 22454013,
+          "root": 4,
+          "signed": 303
+        },
+        {
+          "actual": 49063124,
+          "root": 3,
+          "signed": 683
+        }
+      ],
+      "level": 33
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8699545,
+          "root": 0,
+          "signed": 124
+        },
+        {
+          "actual": 11612954,
+          "root": 1,
+          "signed": 158
+        },
+        {
+          "actual": 19593360,
+          "root": 2,
+          "signed": 245
+        },
+        {
+          "actual": 15717467,
+          "root": 3,
+          "signed": 223
+        },
+        {
+          "actual": 23923304,
+          "root": 4,
+          "signed": 309
+        },
+        {
+          "actual": 24075366,
+          "root": 5,
+          "signed": 337
+        }
+      ],
+      "level": 12
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 4574521,
+          "root": 0,
+          "signed": 66
+        },
+        {
+          "actual": 6687173,
+          "root": 1,
+          "signed": 88
+        },
+        {
+          "actual": 5863294,
+          "root": 2,
+          "signed": 86
+        },
+        {
+          "actual": 10365174,
+          "root": 3,
+          "signed": 142
+        },
+        {
+          "actual": 7562070,
+          "root": 4,
+          "signed": 115
+        }
+      ],
+      "level": 37
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 2385283,
+          "root": 0,
+          "signed": 38
+        },
+        {
+          "actual": 8220412,
+          "root": 1,
+          "signed": 115
+        },
+        {
+          "actual": 12178643,
+          "root": 2,
+          "signed": 177
+        },
+        {
+          "actual": 14100438,
+          "root": 3,
+          "signed": 183
+        },
+        {
+          "actual": 45820607,
+          "root": 4,
+          "signed": 616
+        }
+      ],
+      "level": 70
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7465267,
+          "root": 0,
+          "signed": 101
+        },
+        {
+          "actual": 9116464,
+          "root": 1,
+          "signed": 125
+        },
+        {
+          "actual": 17043037,
+          "root": 3,
+          "signed": 229
+        },
+        {
+          "actual": 18655566,
+          "root": 2,
+          "signed": 251
+        },
+        {
+          "actual": 19935650,
+          "root": 4,
+          "signed": 284
+        },
+        {
+          "actual": 21296445,
+          "root": 5,
+          "signed": 313
+        }
+      ],
+      "level": 44
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 8225746,
+          "root": 0,
+          "signed": 115
+        },
+        {
+          "actual": 6812986,
+          "root": 2,
+          "signed": 105
+        },
+        {
+          "actual": 9596543,
+          "root": 1,
+          "signed": 129
+        },
+        {
+          "actual": 10988291,
+          "root": 4,
+          "signed": 148
+        },
+        {
+          "actual": 21729454,
+          "root": 3,
+          "signed": 299
+        },
+        {
+          "actual": 15864916,
+          "root": 5,
+          "signed": 212
+        }
+      ],
+      "level": 13
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 11554308,
+          "root": 0,
+          "signed": 167
+        },
+        {
+          "actual": 17256755,
+          "root": 2,
+          "signed": 217
+        },
+        {
+          "actual": 14791918,
+          "root": 3,
+          "signed": 209
+        },
+        {
+          "actual": 20113989,
+          "root": 1,
+          "signed": 280
+        },
+        {
+          "actual": 25062746,
+          "root": 4,
+          "signed": 338
+        },
+        {
+          "actual": 24210672,
+          "root": 5,
+          "signed": 321
+        }
+      ],
+      "level": 35
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 16230387,
+          "root": 1,
+          "signed": 220
+        },
+        {
+          "actual": 12756101,
+          "root": 2,
+          "signed": 172
+        },
+        {
+          "actual": 13612572,
+          "root": 3,
+          "signed": 190
+        },
+        {
+          "actual": 22595189,
+          "root": 0,
+          "signed": 309
+        },
+        {
+          "actual": 20045776,
+          "root": 4,
+          "signed": 297
+        },
+        {
+          "actual": 28646348,
+          "root": 5,
+          "signed": 423
+        }
+      ],
+      "level": 24
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 7979966,
+          "root": 0,
+          "signed": 99
+        },
+        {
+          "actual": 17615406,
+          "root": 1,
+          "signed": 232
+        },
+        {
+          "actual": 31351569,
+          "root": 3,
+          "signed": 464
+        },
+        {
+          "actual": 37897972,
+          "root": 2,
+          "signed": 547
+        }
+      ],
+      "level": 62
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6982442,
+          "root": 0,
+          "signed": 93
+        },
+        {
+          "actual": 8174850,
+          "root": 1,
+          "signed": 107
+        },
+        {
+          "actual": 9268652,
+          "root": 2,
+          "signed": 135
+        },
+        {
+          "actual": 12316094,
+          "root": 4,
+          "signed": 175
+        },
+        {
+          "actual": 17216119,
+          "root": 3,
+          "signed": 236
+        },
+        {
+          "actual": 16851238,
+          "root": 5,
+          "signed": 225
+        }
+      ],
+      "level": 11
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 11657580,
+          "root": 1,
+          "signed": 174
+        },
+        {
+          "actual": 21581069,
+          "root": 0,
+          "signed": 307
+        },
+        {
+          "actual": 19210893,
+          "root": 2,
+          "signed": 279
+        },
+        {
+          "actual": 24222644,
+          "root": 3,
+          "signed": 321
+        },
+        {
+          "actual": 33714062,
+          "root": 4,
+          "signed": 469
+        },
+        {
+          "actual": 60051121,
+          "root": 5,
+          "signed": 824
+        }
+      ],
+      "level": 31
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 3473266,
+          "root": 0,
+          "signed": 51
+        },
+        {
+          "actual": 5845081,
+          "root": 1,
+          "signed": 81
+        },
+        {
+          "actual": 14569599,
+          "root": 3,
+          "signed": 191
+        },
+        {
+          "actual": 22619054,
+          "root": 2,
+          "signed": 311
+        }
+      ],
+      "level": 52
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4747721,
+          "root": 0,
+          "signed": 68
+        },
+        {
+          "actual": 8096504,
+          "root": 1,
+          "signed": 112
+        },
+        {
+          "actual": 6488783,
+          "root": 2,
+          "signed": 79
+        },
+        {
+          "actual": 7769448,
+          "root": 3,
+          "signed": 108
+        },
+        {
+          "actual": 11771596,
+          "root": 4,
+          "signed": 165
+        },
+        {
+          "actual": 28209575,
+          "root": 5,
+          "signed": 414
+        }
+      ],
+      "level": 51
+    },
+    {
+      "count": 5,
+      "hits": [
+        {
+          "actual": 5125581,
+          "root": 1,
+          "signed": 77
+        },
+        {
+          "actual": 9252283,
+          "root": 0,
+          "signed": 131
+        },
+        {
+          "actual": 13402209,
+          "root": 2,
+          "signed": 180
+        },
+        {
+          "actual": 21431865,
+          "root": 3,
+          "signed": 284
+        },
+        {
+          "actual": 31240986,
+          "root": 4,
+          "signed": 467
+        }
+      ],
+      "level": 71
+    },
+    {
+      "count": 7,
+      "hits": [
+        {
+          "actual": 5437443,
+          "root": 0,
+          "signed": 81
+        },
+        {
+          "actual": 13911824,
+          "root": 1,
+          "signed": 201
+        },
+        {
+          "actual": 12607281,
+          "root": 4,
+          "signed": 171
+        },
+        {
+          "actual": 12916184,
+          "root": 5,
+          "signed": 160
+        },
+        {
+          "actual": 20531877,
+          "root": 2,
+          "signed": 269
+        },
+        {
+          "actual": 16636979,
+          "root": 3,
+          "signed": 224
+        },
+        {
+          "actual": 17762941,
+          "root": 6,
+          "signed": 229
+        }
+      ],
+      "level": 9
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5641657,
+          "root": 0,
+          "signed": 74
+        },
+        {
+          "actual": 5136875,
+          "root": 1,
+          "signed": 65
+        },
+        {
+          "actual": 8443880,
+          "root": 2,
+          "signed": 113
+        },
+        {
+          "actual": 5934352,
+          "root": 3,
+          "signed": 76
+        },
+        {
+          "actual": 19774967,
+          "root": 4,
+          "signed": 291
+        },
+        {
+          "actual": 25290458,
+          "root": 5,
+          "signed": 372
+        }
+      ],
+      "level": 6
+    },
+    {
+      "count": 4,
+      "hits": [
+        {
+          "actual": 59082,
+          "root": 0,
+          "signed": 2
+        },
+        {
+          "actual": 836501,
+          "root": 1,
+          "signed": 5
+        },
+        {
+          "actual": 2963260,
+          "root": 2,
+          "signed": 41
+        },
+        {
+          "actual": 8547141,
+          "root": 3,
+          "signed": 111
+        }
+      ],
+      "level": 48
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7528563,
+          "root": 1,
+          "signed": 114
+        },
+        {
+          "actual": 9082235,
+          "root": 0,
+          "signed": 134
+        },
+        {
+          "actual": 11010553,
+          "root": 2,
+          "signed": 142
+        },
+        {
+          "actual": 19555159,
+          "root": 3,
+          "signed": 275
+        },
+        {
+          "actual": 18941177,
+          "root": 4,
+          "signed": 251
+        },
+        {
+          "actual": 22909046,
+          "root": 5,
+          "signed": 321
+        }
+      ],
+      "level": 17
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 4360442,
+          "root": 0,
+          "signed": 57
+        },
+        {
+          "actual": 14357141,
+          "root": 1,
+          "signed": 201
+        },
+        {
+          "actual": 14230884,
+          "root": 2,
+          "signed": 195
+        },
+        {
+          "actual": 13660078,
+          "root": 3,
+          "signed": 175
+        },
+        {
+          "actual": 22099210,
+          "root": 5,
+          "signed": 326
+        },
+        {
+          "actual": 40863436,
+          "root": 4,
+          "signed": 596
+        }
+      ],
+      "level": 29
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 7997366,
+          "root": 1,
+          "signed": 109
+        },
+        {
+          "actual": 8369645,
+          "root": 0,
+          "signed": 122
+        },
+        {
+          "actual": 8919347,
+          "root": 2,
+          "signed": 134
+        },
+        {
+          "actual": 10772618,
+          "root": 3,
+          "signed": 135
+        },
+        {
+          "actual": 14971002,
+          "root": 4,
+          "signed": 199
+        },
+        {
+          "actual": 14418721,
+          "root": 5,
+          "signed": 197
+        }
+      ],
+      "level": 7
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 5362974,
+          "root": 0,
+          "signed": 84
+        },
+        {
+          "actual": 7217202,
+          "root": 1,
+          "signed": 108
+        },
+        {
+          "actual": 7549224,
+          "root": 3,
+          "signed": 99
+        },
+        {
+          "actual": 9982076,
+          "root": 2,
+          "signed": 125
+        },
+        {
+          "actual": 16186440,
+          "root": 5,
+          "signed": 209
+        },
+        {
+          "actual": 17324760,
+          "root": 4,
+          "signed": 227
+        }
+      ],
+      "level": 67
+    },
+    {
+      "count": 6,
+      "hits": [
+        {
+          "actual": 6938325,
+          "root": 0,
+          "signed": 98
+        },
+        {
+          "actual": 7557997,
+          "root": 1,
+          "signed": 105
+        },
+        {
+          "actual": 15871259,
+          "root": 2,
+          "signed": 199
+        },
+        {
+          "actual": 14809438,
+          "root": 3,
+          "signed": 188
+        },
+        {
+          "actual": 11547542,
+          "root": 4,
+          "signed": 155
+        },
+        {
+          "actual": 34582769,
+          "root": 5,
+          "signed": 487
+        }
+      ],
+      "level": 56
+    }
+  ],
+  "inputs": {
+    "PLAN263.md": "5a43d5a87e7c0333e212dcf5f5b6f94bb2d16605aa051db11661494935de22ff",
+    "coarse263.json": "7ecf3dca85deb6816730bddb0647e6cdd39276713691efdc840951ab4be8613f",
+    "fine262.json": "96d9246a79f8911082014e3e7f63625a127f4d6c0d033f1767fa1a707da0c5fc",
+    "fine263.json": "dd732674d0c12e15087d82b7c9abe899f6f4d4e3296b60474869d11ff99264a6",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade261.json": "5004a0aaac9bb7085c909a219d806cc8b3b865f59c9b8703e562f4cf5ed10877",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "grade262.py": "328922f0b75abd61b074ac5cffe292c2c099fa3478224abf4c8bfab450a915c5",
+    "grade263.py": "87cb040f58cffdbd09dc09dfcb9b6e4894d0fbb5a2e00d5690ae28a5c8c0db3d",
+    "grid263.py": "7bb47c47c99ad31366a3d3e8525fd6c1a59c7873000fcde8489748f828023f2e",
+    "pack262.json": "f3aac43c28736e3b1eba9510634edc1c1dda641a05a98e2b08b2baef156b54e1",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pilot262.json": "aa096077f5ffca8539a70abad682039172a23fdc33096d0a8400dcf26acda710",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1",
+    "signed263.py": "ec8a11e196d2a37cae1b32352002fc9d505deeb556173769a8150b34776f79df"
+  },
+  "numeric": {
+    "dots": 196,
+    "entries": 20272,
+    "peak": 257593,
+    "sites": [
+      0,
+      1,
+      127,
+      128,
+      129,
+      2007,
+      5120,
+      10239
+    ]
+  },
+  "policies": [
+    {
+      "control_extra_bits": 6963200,
+      "control_extra_depth": 1044480,
+      "depth": 19968000,
+      "error": 128973928,
+      "largest": 2985,
+      "located": 417,
+      "observation_bits": 42065920,
+      "radius": 3000,
+      "refined": 42,
+      "request_bits": 76,
+      "sites": 778240,
+      "total_bits": 42065996
+    },
+    {
+      "control_extra_bits": 614400,
+      "control_extra_depth": 92160,
+      "depth": 20920320,
+      "error": 128973928,
+      "largest": 1771,
+      "located": 415,
+      "observation_bits": 48414720,
+      "radius": 1000,
+      "refined": 73,
+      "request_bits": 76,
+      "sites": 778240,
+      "total_bits": 48414796
+    }
+  ],
+  "predictions": {
+    "all_primary": true,
+    "identity": true,
+    "secondary": true,
+    "upgrade": true
+  },
+  "root_unit": 1000000,
+  "totals": [
+    {
+      "checked": 411,
+      "complete": 71,
+      "missed": [
+        [
+          0,
+          14,
+          {
+            "actual": 30331085,
+            "root": 4,
+            "signed": 1466
+          }
+        ],
+        [
+          0,
+          14,
+          {
+            "actual": 37278473,
+            "root": 5,
+            "signed": 1869
+          }
+        ],
+        [
+          1,
+          42,
+          {
+            "actual": 11694335,
+            "root": 2,
+            "signed": 1524
+          }
+        ],
+        [
+          1,
+          42,
+          {
+            "actual": 15238510,
+            "root": 1,
+            "signed": 2202
+          }
+        ],
+        [
+          1,
+          42,
+          {
+            "actual": 28937440,
+            "root": 3,
+            "signed": 3989
+          }
+        ],
+        [
+          2,
+          64,
+          {
+            "actual": 14533646,
+            "root": 0,
+            "signed": 1093
+          }
+        ],
+        [
+          2,
+          64,
+          {
+            "actual": 13372041,
+            "root": 3,
+            "signed": 1359
+          }
+        ],
+        [
+          2,
+          64,
+          {
+            "actual": 26526793,
+            "root": 1,
+            "signed": 2169
+          }
+        ],
+        [
+          2,
+          64,
+          {
+            "actual": 17099773,
+            "root": 2,
+            "signed": 1491
+          }
+        ],
+        [
+          2,
+          64,
+          {
+            "actual": 40545266,
+            "root": 4,
+            "signed": 3356
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 4633757,
+            "root": 1,
+            "signed": 1009
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 2968068,
+            "root": 0,
+            "signed": 1334
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 4503222,
+            "root": 3,
+            "signed": 1389
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 11430637,
+            "root": 2,
+            "signed": 1605
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 14789005,
+            "root": 4,
+            "signed": 1350
+          }
+        ],
+        [
+          3,
+          5,
+          {
+            "actual": 15403400,
+            "root": 5,
+            "signed": 1871
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 14774658,
+            "root": 0,
+            "signed": 1006
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 19673106,
+            "root": 1,
+            "signed": 1320
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 16070633,
+            "root": 2,
+            "signed": 1085
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 26775967,
+            "root": 3,
+            "signed": 1819
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 20150806,
+            "root": 4,
+            "signed": 1374
+          }
+        ],
+        [
+          4,
+          60,
+          {
+            "actual": 21333524,
+            "root": 5,
+            "signed": 1482
+          }
+        ],
+        [
+          5,
+          28,
+          {
+            "actual": 6810496,
+            "root": 1,
+            "signed": 1089
+          }
+        ],
+        [
+          5,
+          28,
+          {
+            "actual": 14732215,
+            "root": 2,
+            "signed": 1836
+          }
+        ],
+        [
+          5,
+          28,
+          {
+            "actual": 10990954,
+            "root": 3,
+            "signed": 1401
+          }
+        ],
+        [
+          5,
+          28,
+          {
+            "actual": 15442486,
+            "root": 4,
+            "signed": 4149
+          }
+        ],
+        [
+          6,
+          22,
+          {
+            "actual": 26897277,
+            "root": 2,
+            "signed": 2063
+          }
+        ],
+        [
+          6,
+          22,
+          {
+            "actual": 20368482,
+            "root": 3,
+            "signed": 1431
+          }
+        ],
+        [
+          6,
+          22,
+          {
+            "actual": 31826762,
+            "root": 1,
+            "signed": 2565
+          }
+        ],
+        [
+          6,
+          22,
+          {
+            "actual": 50855158,
+            "root": 4,
+            "signed": 4626
+          }
+        ],
+        [
+          6,
+          22,
+          {
+            "actual": 86443852,
+            "root": 5,
+            "signed": 7629
+          }
+        ],
+        [
+          7,
+          47,
+          {
+            "actual": 5652223,
+            "root": 1,
+            "signed": 1171
+          }
+        ],
+        [
+          7,
+          47,
+          {
+            "actual": 4607657,
+            "root": 2,
+            "signed": 1192
+          }
+        ],
+        [
+          7,
+          47,
+          {
+            "actual": 6007206,
+            "root": 3,
+            "signed": 1560
+          }
+        ],
+        [
+          8,
+          23,
+          {
+            "actual": 8527076,
+            "root": 2,
+            "signed": 1022
+          }
+        ],
+        [
+          8,
+          23,
+          {
+            "actual": 14136753,
+            "root": 4,
+            "signed": 1713
+          }
+        ],
+        [
+          8,
+          23,
+          {
+            "actual": 11339843,
+            "root": 5,
+            "signed": 1561
+          }
+        ],
+        [
+          8,
+          23,
+          {
+            "actual": 19820322,
+            "root": 3,
+            "signed": 2653
+          }
+        ],
+        [
+          8,
+          23,
+          {
+            "actual": 34016407,
+            "root": 6,
+            "signed": 4106
+          }
+        ],
+        [
+          10,
+          63,
+          {
+            "actual": 4788467,
+            "root": 3,
+            "signed": 1780
+          }
+        ],
+        [
+          10,
+          63,
+          {
+            "actual": 6728573,
+            "root": 4,
+            "signed": 2151
+          }
+        ],
+        [
+          10,
+          63,
+          {
+            "actual": 6598780,
+            "root": 5,
+            "signed": 1989
+          }
+        ],
+        [
+          11,
+          72,
+          {
+            "actual": 16237740,
+            "root": 4,
+            "signed": 1709
+          }
+        ],
+        [
+          11,
+          72,
+          {
+            "actual": 47215878,
+            "root": 5,
+            "signed": 5841
+          }
+        ],
+        [
+          12,
+          36,
+          {
+            "actual": 9077037,
+            "root": 0,
+            "signed": 1041
+          }
+        ],
+        [
+          12,
+          36,
+          {
+            "actual": 15163140,
+            "root": 1,
+            "signed": 1686
+          }
+        ],
+        [
+          12,
+          36,
+          {
+            "actual": 13450791,
+            "root": 2,
+            "signed": 1582
+          }
+        ],
+        [
+          12,
+          36,
+          {
+            "actual": 13682785,
+            "root": 3,
+            "signed": 1601
+          }
+        ],
+        [
+          12,
+          36,
+          {
+            "actual": 71430497,
+            "root": 4,
+            "signed": 8073
+          }
+        ],
+        [
+          13,
+          40,
+          {
+            "actual": 5073363,
+            "root": 0,
+            "signed": 1213
+          }
+        ],
+        [
+          13,
+          40,
+          {
+            "actual": 5314307,
+            "root": 3,
+            "signed": 1573
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 18490327,
+            "root": 1,
+            "signed": 1206
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 17439801,
+            "root": 6,
+            "signed": 1569
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 34496971,
+            "root": 2,
+            "signed": 2340
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 27761549,
+            "root": 3,
+            "signed": 2124
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 28654198,
+            "root": 4,
+            "signed": 2468
+          }
+        ],
+        [
+          14,
+          19,
+          {
+            "actual": 30733014,
+            "root": 5,
+            "signed": 2189
+          }
+        ],
+        [
+          15,
+          4,
+          {
+            "actual": 7550767,
+            "root": 1,
+            "signed": 1061
+          }
+        ],
+        [
+          15,
+          4,
+          {
+            "actual": 15433923,
+            "root": 3,
+            "signed": 1541
+          }
+        ],
+        [
+          15,
+          4,
+          {
+            "actual": 20270433,
+            "root": 2,
+            "signed": 2416
+          }
+        ],
+        [
+          15,
+          4,
+          {
+            "actual": 15773529,
+            "root": 4,
+            "signed": 2249
+          }
+        ],
+        [
+          15,
+          4,
+          {
+            "actual": 23276217,
+            "root": 5,
+            "signed": 3204
+          }
+        ],
+        [
+          16,
+          3,
+          {
+            "actual": 37469615,
+            "root": 0,
+            "signed": 1294
+          }
+        ],
+        [
+          16,
+          3,
+          {
+            "actual": 31306550,
+            "root": 1,
+            "signed": 1059
+          }
+        ],
+        [
+          16,
+          3,
+          {
+            "actual": 37996168,
+            "root": 4,
+            "signed": 1393
+          }
+        ],
+        [
+          16,
+          3,
+          {
+            "actual": 38898500,
+            "root": 5,
+            "signed": 1406
+          }
+        ],
+        [
+          16,
+          3,
+          {
+            "actual": 69297886,
+            "root": 3,
+            "signed": 2499
+          }
+        ],
+        [
+          17,
+          54,
+          {
+            "actual": 7553207,
+            "root": 0,
+            "signed": 1022
+          }
+        ],
+        [
+          17,
+          54,
+          {
+            "actual": 7794340,
+            "root": 1,
+            "signed": 1163
+          }
+        ],
+        [
+          17,
+          54,
+          {
+            "actual": 7574608,
+            "root": 4,
+            "signed": 1302
+          }
+        ],
+        [
+          17,
+          54,
+          {
+            "actual": 18270129,
+            "root": 3,
+            "signed": 2365
+          }
+        ],
+        [
+          17,
+          54,
+          {
+            "actual": 23095512,
+            "root": 5,
+            "signed": 3589
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 12180290,
+            "root": 0,
+            "signed": 1462
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 9243393,
+            "root": 1,
+            "signed": 1461
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 5084177,
+            "root": 2,
+            "signed": 1838
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 19441380,
+            "root": 4,
+            "signed": 3645
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 11430991,
+            "root": 5,
+            "signed": 3276
+          }
+        ],
+        [
+          18,
+          45,
+          {
+            "actual": 35855353,
+            "root": 3,
+            "signed": 5494
+          }
+        ],
+        [
+          19,
+          46,
+          {
+            "actual": 963586,
+            "root": 1,
+            "signed": 1296
+          }
+        ],
+        [
+          19,
+          46,
+          {
+            "actual": 1857774,
+            "root": 2,
+            "signed": 1799
+          }
+        ],
+        [
+          19,
+          46,
+          {
+            "actual": 393076,
+            "root": 3,
+            "signed": 1432
+          }
+        ],
+        [
+          19,
+          46,
+          {
+            "actual": 568379,
+            "root": 4,
+            "signed": 1489
+          }
+        ],
+        [
+          19,
+          46,
+          {
+            "actual": 3158184,
+            "root": 5,
+            "signed": 3794
+          }
+        ],
+        [
+          20,
+          50,
+          {
+            "actual": 22943312,
+            "root": 2,
+            "signed": 1486
+          }
+        ],
+        [
+          20,
+          50,
+          {
+            "actual": 13387052,
+            "root": 3,
+            "signed": 1492
+          }
+        ],
+        [
+          20,
+          50,
+          {
+            "actual": 17656695,
+            "root": 4,
+            "signed": 1386
+          }
+        ],
+        [
+          20,
+          50,
+          {
+            "actual": 28585798,
+            "root": 1,
+            "signed": 2607
+          }
+        ],
+        [
+          21,
+          74,
+          {
+            "actual": 9975807,
+            "root": 2,
+            "signed": 1382
+          }
+        ],
+        [
+          21,
+          74,
+          {
+            "actual": 7218172,
+            "root": 3,
+            "signed": 1460
+          }
+        ],
+        [
+          21,
+          74,
+          {
+            "actual": 7954419,
+            "root": 4,
+            "signed": 1339
+          }
+        ],
+        [
+          21,
+          74,
+          {
+            "actual": 9710367,
+            "root": 1,
+            "signed": 2841
+          }
+        ],
+        [
+          22,
+          18,
+          {
+            "actual": 19652377,
+            "root": 2,
+            "signed": 1186
+          }
+        ],
+        [
+          22,
+          18,
+          {
+            "actual": 17367110,
+            "root": 3,
+            "signed": 1054
+          }
+        ],
+        [
+          22,
+          18,
+          {
+            "actual": 21979850,
+            "root": 6,
+            "signed": 1371
+          }
+        ],
+        [
+          22,
+          18,
+          {
+            "actual": 26739257,
+            "root": 4,
+            "signed": 1727
+          }
+        ],
+        [
+          22,
+          18,
+          {
+            "actual": 27884433,
+            "root": 5,
+            "signed": 1901
+          }
+        ],
+        [
+          23,
+          20,
+          {
+            "actual": 24709778,
+            "root": 3,
+            "signed": 1617
+          }
+        ],
+        [
+          23,
+          20,
+          {
+            "actual": 26467003,
+            "root": 4,
+            "signed": 1750
+          }
+        ],
+        [
+          23,
+          20,
+          {
+            "actual": 28689176,
+            "root": 5,
+            "signed": 1954
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 4491996,
+            "root": 0,
+            "signed": 1289
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 3487952,
+            "root": 2,
+            "signed": 1135
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 3017428,
+            "root": 3,
+            "signed": 1937
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 3920932,
+            "root": 4,
+            "signed": 1423
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 2011732,
+            "root": 5,
+            "signed": 1508
+          }
+        ],
+        [
+          24,
+          15,
+          {
+            "actual": 878359,
+            "root": 6,
+            "signed": 1731
+          }
+        ],
+        [
+          25,
+          61,
+          {
+            "actual": 1694733,
+            "root": 0,
+            "signed": 1137
+          }
+        ],
+        [
+          25,
+          61,
+          {
+            "actual": 5605799,
+            "root": 1,
+            "signed": 2127
+          }
+        ],
+        [
+          25,
+          61,
+          {
+            "actual": 3551674,
+            "root": 2,
+            "signed": 1374
+          }
+        ],
+        [
+          25,
+          61,
+          {
+            "actual": 15133945,
+            "root": 3,
+            "signed": 3712
+          }
+        ],
+        [
+          25,
+          61,
+          {
+            "actual": 23472092,
+            "root": 4,
+            "signed": 5007
+          }
+        ],
+        [
+          26,
+          41,
+          {
+            "actual": 21759488,
+            "root": 1,
+            "signed": 2124
+          }
+        ],
+        [
+          26,
+          41,
+          {
+            "actual": 26929926,
+            "root": 0,
+            "signed": 2284
+          }
+        ],
+        [
+          26,
+          41,
+          {
+            "actual": 33801984,
+            "root": 2,
+            "signed": 2663
+          }
+        ],
+        [
+          26,
+          41,
+          {
+            "actual": 60555185,
+            "root": 3,
+            "signed": 4826
+          }
+        ],
+        [
+          27,
+          58,
+          {
+            "actual": 10950958,
+            "root": 0,
+            "signed": 1145
+          }
+        ],
+        [
+          27,
+          58,
+          {
+            "actual": 17396406,
+            "root": 1,
+            "signed": 1698
+          }
+        ],
+        [
+          27,
+          58,
+          {
+            "actual": 16029852,
+            "root": 2,
+            "signed": 1500
+          }
+        ],
+        [
+          27,
+          58,
+          {
+            "actual": 32960747,
+            "root": 4,
+            "signed": 2935
+          }
+        ],
+        [
+          27,
+          58,
+          {
+            "actual": 55943161,
+            "root": 3,
+            "signed": 4973
+          }
+        ],
+        [
+          28,
+          38,
+          {
+            "actual": 18039938,
+            "root": 1,
+            "signed": 1508
+          }
+        ],
+        [
+          28,
+          38,
+          {
+            "actual": 34692891,
+            "root": 0,
+            "signed": 2167
+          }
+        ],
+        [
+          28,
+          38,
+          {
+            "actual": 27433196,
+            "root": 2,
+            "signed": 2859
+          }
+        ],
+        [
+          28,
+          38,
+          {
+            "actual": 41502176,
+            "root": 3,
+            "signed": 3271
+          }
+        ],
+        [
+          29,
+          8,
+          {
+            "actual": 12995582,
+            "root": 2,
+            "signed": 1295
+          }
+        ],
+        [
+          29,
+          8,
+          {
+            "actual": 5282953,
+            "root": 4,
+            "signed": 1707
+          }
+        ],
+        [
+          29,
+          8,
+          {
+            "actual": 14433869,
+            "root": 5,
+            "signed": 2056
+          }
+        ],
+        [
+          29,
+          8,
+          {
+            "actual": 15128205,
+            "root": 3,
+            "signed": 2377
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 7544305,
+            "root": 0,
+            "signed": 1083
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 18211036,
+            "root": 2,
+            "signed": 2455
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 12688547,
+            "root": 3,
+            "signed": 2297
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 28254518,
+            "root": 5,
+            "signed": 4800
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 36609988,
+            "root": 4,
+            "signed": 5708
+          }
+        ],
+        [
+          30,
+          21,
+          {
+            "actual": 46080565,
+            "root": 6,
+            "signed": 7216
+          }
+        ],
+        [
+          31,
+          65,
+          {
+            "actual": 16980365,
+            "root": 3,
+            "signed": 1338
+          }
+        ],
+        [
+          31,
+          65,
+          {
+            "actual": 30196851,
+            "root": 4,
+            "signed": 2526
+          }
+        ],
+        [
+          31,
+          65,
+          {
+            "actual": 56517087,
+            "root": 5,
+            "signed": 4828
+          }
+        ],
+        [
+          32,
+          66,
+          {
+            "actual": 3038339,
+            "root": 1,
+            "signed": 1065
+          }
+        ],
+        [
+          32,
+          66,
+          {
+            "actual": 2290773,
+            "root": 3,
+            "signed": 2095
+          }
+        ],
+        [
+          32,
+          66,
+          {
+            "actual": 4632404,
+            "root": 4,
+            "signed": 1548
+          }
+        ],
+        [
+          32,
+          66,
+          {
+            "actual": 1750549,
+            "root": 5,
+            "signed": 2777
+          }
+        ],
+        [
+          33,
+          27,
+          {
+            "actual": 6557280,
+            "root": 1,
+            "signed": 1274
+          }
+        ],
+        [
+          33,
+          27,
+          {
+            "actual": 11601201,
+            "root": 2,
+            "signed": 1401
+          }
+        ],
+        [
+          33,
+          27,
+          {
+            "actual": 19293674,
+            "root": 3,
+            "signed": 2724
+          }
+        ],
+        [
+          33,
+          27,
+          {
+            "actual": 25111898,
+            "root": 4,
+            "signed": 3536
+          }
+        ],
+        [
+          33,
+          27,
+          {
+            "actual": 27517151,
+            "root": 5,
+            "signed": 3525
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 22122309,
+            "root": 0,
+            "signed": 1101
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 24271183,
+            "root": 1,
+            "signed": 1120
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 30811209,
+            "root": 2,
+            "signed": 1451
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 32492096,
+            "root": 3,
+            "signed": 1553
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 89961077,
+            "root": 4,
+            "signed": 5478
+          }
+        ],
+        [
+          34,
+          16,
+          {
+            "actual": 122578851,
+            "root": 5,
+            "signed": 6717
+          }
+        ],
+        [
+          35,
+          49,
+          {
+            "actual": 9811647,
+            "root": 0,
+            "signed": 1085
+          }
+        ],
+        [
+          35,
+          49,
+          {
+            "actual": 37213333,
+            "root": 2,
+            "signed": 3932
+          }
+        ],
+        [
+          35,
+          49,
+          {
+            "actual": 66194911,
+            "root": 3,
+            "signed": 5829
+          }
+        ],
+        [
+          36,
+          10,
+          {
+            "actual": 4008131,
+            "root": 1,
+            "signed": 1127
+          }
+        ],
+        [
+          36,
+          10,
+          {
+            "actual": 7118617,
+            "root": 4,
+            "signed": 1965
+          }
+        ],
+        [
+          36,
+          10,
+          {
+            "actual": 8257183,
+            "root": 5,
+            "signed": 2298
+          }
+        ],
+        [
+          37,
+          53,
+          {
+            "actual": 11179800,
+            "root": 0,
+            "signed": 1113
+          }
+        ],
+        [
+          37,
+          53,
+          {
+            "actual": 25526072,
+            "root": 1,
+            "signed": 2369
+          }
+        ],
+        [
+          37,
+          53,
+          {
+            "actual": 48253539,
+            "root": 2,
+            "signed": 4224
+          }
+        ],
+        [
+          38,
+          69,
+          {
+            "actual": 12532232,
+            "root": 0,
+            "signed": 1079
+          }
+        ],
+        [
+          38,
+          69,
+          {
+            "actual": 25296157,
+            "root": 1,
+            "signed": 2213
+          }
+        ],
+        [
+          38,
+          69,
+          {
+            "actual": 26570324,
+            "root": 2,
+            "signed": 2395
+          }
+        ],
+        [
+          38,
+          69,
+          {
+            "actual": 39986957,
+            "root": 4,
+            "signed": 3516
+          }
+        ],
+        [
+          38,
+          69,
+          {
+            "actual": 55564568,
+            "root": 3,
+            "signed": 4530
+          }
+        ],
+        [
+          39,
+          26,
+          {
+            "actual": 6458529,
+            "root": 0,
+            "signed": 1038
+          }
+        ],
+        [
+          39,
+          26,
+          {
+            "actual": 4464631,
+            "root": 3,
+            "signed": 2033
+          }
+        ],
+        [
+          39,
+          26,
+          {
+            "actual": 4069570,
+            "root": 2,
+            "signed": 2243
+          }
+        ],
+        [
+          40,
+          73,
+          {
+            "actual": 15229515,
+            "root": 1,
+            "signed": 1785
+          }
+        ],
+        [
+          40,
+          73,
+          {
+            "actual": 14923961,
+            "root": 2,
+            "signed": 1905
+          }
+        ],
+        [
+          40,
+          73,
+          {
+            "actual": 10974741,
+            "root": 3,
+            "signed": 1422
+          }
+        ],
+        [
+          40,
+          73,
+          {
+            "actual": 11023353,
+            "root": 4,
+            "signed": 1476
+          }
+        ],
+        [
+          40,
+          73,
+          {
+            "actual": 10355779,
+            "root": 5,
+            "signed": 1354
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 5607591,
+            "root": 1,
+            "signed": 1350
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 5694137,
+            "root": 0,
+            "signed": 1281
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 9860721,
+            "root": 4,
+            "signed": 1433
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 5992617,
+            "root": 5,
+            "signed": 1600
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 10147827,
+            "root": 2,
+            "signed": 2025
+          }
+        ],
+        [
+          41,
+          0,
+          {
+            "actual": 9715000,
+            "root": 3,
+            "signed": 2596
+          }
+        ],
+        [
+          42,
+          34,
+          {
+            "actual": 5034116,
+            "root": 0,
+            "signed": 1057
+          }
+        ],
+        [
+          42,
+          34,
+          {
+            "actual": 6687116,
+            "root": 1,
+            "signed": 1100
+          }
+        ],
+        [
+          42,
+          34,
+          {
+            "actual": 11343040,
+            "root": 2,
+            "signed": 1374
+          }
+        ],
+        [
+          42,
+          34,
+          {
+            "actual": 20672681,
+            "root": 3,
+            "signed": 1958
+          }
+        ],
+        [
+          42,
+          34,
+          {
+            "actual": 4885155,
+            "root": 4,
+            "signed": 1703
+          }
+        ],
+        [
+          43,
+          43,
+          {
+            "actual": 11640615,
+            "root": 3,
+            "signed": 1365
+          }
+        ],
+        [
+          43,
+          43,
+          {
+            "actual": 14932013,
+            "root": 1,
+            "signed": 1057
+          }
+        ],
+        [
+          43,
+          43,
+          {
+            "actual": 4246546,
+            "root": 2,
+            "signed": 1172
+          }
+        ],
+        [
+          43,
+          43,
+          {
+            "actual": 11677591,
+            "root": 4,
+            "signed": 2044
+          }
+        ],
+        [
+          44,
+          55,
+          {
+            "actual": 19390586,
+            "root": 3,
+            "signed": 1679
+          }
+        ],
+        [
+          44,
+          55,
+          {
+            "actual": 15507047,
+            "root": 4,
+            "signed": 1449
+          }
+        ],
+        [
+          44,
+          55,
+          {
+            "actual": 29631931,
+            "root": 2,
+            "signed": 2695
+          }
+        ],
+        [
+          45,
+          68,
+          {
+            "actual": 14007460,
+            "root": 2,
+            "signed": 1298
+          }
+        ],
+        [
+          45,
+          68,
+          {
+            "actual": 29973618,
+            "root": 3,
+            "signed": 3037
+          }
+        ],
+        [
+          47,
+          39,
+          {
+            "actual": 5665208,
+            "root": 0,
+            "signed": 1045
+          }
+        ],
+        [
+          47,
+          39,
+          {
+            "actual": 7277517,
+            "root": 1,
+            "signed": 1252
+          }
+        ],
+        [
+          47,
+          39,
+          {
+            "actual": 24754994,
+            "root": 3,
+            "signed": 3807
+          }
+        ],
+        [
+          47,
+          39,
+          {
+            "actual": 31126112,
+            "root": 2,
+            "signed": 5385
+          }
+        ],
+        [
+          48,
+          1,
+          {
+            "actual": 19108013,
+            "root": 2,
+            "signed": 1601
+          }
+        ],
+        [
+          48,
+          1,
+          {
+            "actual": 18033061,
+            "root": 3,
+            "signed": 1416
+          }
+        ],
+        [
+          48,
+          1,
+          {
+            "actual": 60131975,
+            "root": 4,
+            "signed": 6783
+          }
+        ],
+        [
+          49,
+          59,
+          {
+            "actual": 12404781,
+            "root": 2,
+            "signed": 1684
+          }
+        ],
+        [
+          49,
+          59,
+          {
+            "actual": 12468028,
+            "root": 3,
+            "signed": 1737
+          }
+        ],
+        [
+          49,
+          59,
+          {
+            "actual": 24942380,
+            "root": 4,
+            "signed": 3220
+          }
+        ],
+        [
+          50,
+          25,
+          {
+            "actual": 5223340,
+            "root": 4,
+            "signed": 1422
+          }
+        ],
+        [
+          50,
+          25,
+          {
+            "actual": 3831205,
+            "root": 2,
+            "signed": 1933
+          }
+        ],
+        [
+          50,
+          25,
+          {
+            "actual": 2811225,
+            "root": 5,
+            "signed": 1636
+          }
+        ],
+        [
+          50,
+          25,
+          {
+            "actual": 7752691,
+            "root": 3,
+            "signed": 2279
+          }
+        ],
+        [
+          51,
+          32,
+          {
+            "actual": 3444736,
+            "root": 2,
+            "signed": 1209
+          }
+        ],
+        [
+          51,
+          32,
+          {
+            "actual": 6818489,
+            "root": 4,
+            "signed": 1912
+          }
+        ],
+        [
+          51,
+          32,
+          {
+            "actual": 17154183,
+            "root": 5,
+            "signed": 5047
+          }
+        ],
+        [
+          52,
+          75,
+          {
+            "actual": 7368760,
+            "root": 2,
+            "signed": 1412
+          }
+        ],
+        [
+          52,
+          75,
+          {
+            "actual": 7766316,
+            "root": 3,
+            "signed": 1576
+          }
+        ],
+        [
+          52,
+          75,
+          {
+            "actual": 8187879,
+            "root": 1,
+            "signed": 2879
+          }
+        ],
+        [
+          52,
+          75,
+          {
+            "actual": 22209002,
+            "root": 4,
+            "signed": 4555
+          }
+        ],
+        [
+          53,
+          30,
+          {
+            "actual": 23106152,
+            "root": 1,
+            "signed": 1888
+          }
+        ],
+        [
+          53,
+          30,
+          {
+            "actual": 6433913,
+            "root": 2,
+            "signed": 1470
+          }
+        ],
+        [
+          53,
+          30,
+          {
+            "actual": 16659643,
+            "root": 3,
+            "signed": 2054
+          }
+        ],
+        [
+          53,
+          30,
+          {
+            "actual": 15566611,
+            "root": 4,
+            "signed": 3163
+          }
+        ],
+        [
+          54,
+          33,
+          {
+            "actual": 19002458,
+            "root": 0,
+            "signed": 1102
+          }
+        ],
+        [
+          54,
+          33,
+          {
+            "actual": 16194008,
+            "root": 1,
+            "signed": 1046
+          }
+        ],
+        [
+          54,
+          33,
+          {
+            "actual": 19583098,
+            "root": 2,
+            "signed": 1298
+          }
+        ],
+        [
+          54,
+          33,
+          {
+            "actual": 40134138,
+            "root": 4,
+            "signed": 2770
+          }
+        ],
+        [
+          54,
+          33,
+          {
+            "actual": 90595244,
+            "root": 3,
+            "signed": 5871
+          }
+        ],
+        [
+          55,
+          12,
+          {
+            "actual": 8413268,
+            "root": 0,
+            "signed": 1021
+          }
+        ],
+        [
+          55,
+          12,
+          {
+            "actual": 18345542,
+            "root": 1,
+            "signed": 1325
+          }
+        ],
+        [
+          55,
+          12,
+          {
+            "actual": 19443135,
+            "root": 3,
+            "signed": 2611
+          }
+        ],
+        [
+          55,
+          12,
+          {
+            "actual": 41339445,
+            "root": 4,
+            "signed": 2737
+          }
+        ],
+        [
+          55,
+          12,
+          {
+            "actual": 30799301,
+            "root": 5,
+            "signed": 3344
+          }
+        ],
+        [
+          56,
+          37,
+          {
+            "actual": 12850048,
+            "root": 3,
+            "signed": 1246
+          }
+        ],
+        [
+          56,
+          37,
+          {
+            "actual": 10720927,
+            "root": 4,
+            "signed": 1101
+          }
+        ],
+        [
+          57,
+          70,
+          {
+            "actual": 1423402,
+            "root": 1,
+            "signed": 1043
+          }
+        ],
+        [
+          57,
+          70,
+          {
+            "actual": 4371175,
+            "root": 2,
+            "signed": 1446
+          }
+        ],
+        [
+          57,
+          70,
+          {
+            "actual": 12147687,
+            "root": 3,
+            "signed": 1576
+          }
+        ],
+        [
+          57,
+          70,
+          {
+            "actual": 36281390,
+            "root": 4,
+            "signed": 5228
+          }
+        ],
+        [
+          58,
+          44,
+          {
+            "actual": 19042083,
+            "root": 1,
+            "signed": 1056
+          }
+        ],
+        [
+          58,
+          44,
+          {
+            "actual": 38908900,
+            "root": 2,
+            "signed": 2073
+          }
+        ],
+        [
+          58,
+          44,
+          {
+            "actual": 36391740,
+            "root": 3,
+            "signed": 1898
+          }
+        ],
+        [
+          58,
+          44,
+          {
+            "actual": 41519555,
+            "root": 4,
+            "signed": 2468
+          }
+        ],
+        [
+          58,
+          44,
+          {
+            "actual": 44563424,
+            "root": 5,
+            "signed": 2783
+          }
+        ],
+        [
+          59,
+          13,
+          {
+            "actual": 14191741,
+            "root": 4,
+            "signed": 1244
+          }
+        ],
+        [
+          59,
+          13,
+          {
+            "actual": 11737086,
+            "root": 1,
+            "signed": 1076
+          }
+        ],
+        [
+          59,
+          13,
+          {
+            "actual": 20521479,
+            "root": 5,
+            "signed": 1934
+          }
+        ],
+        [
+          59,
+          13,
+          {
+            "actual": 28031016,
+            "root": 3,
+            "signed": 2608
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 4968987,
+            "root": 0,
+            "signed": 1373
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 23567865,
+            "root": 2,
+            "signed": 1813
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 7783876,
+            "root": 3,
+            "signed": 1736
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 13752156,
+            "root": 1,
+            "signed": 2348
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 21512460,
+            "root": 4,
+            "signed": 2985
+          }
+        ],
+        [
+          60,
+          35,
+          {
+            "actual": 26311740,
+            "root": 5,
+            "signed": 3035
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 10077329,
+            "root": 1,
+            "signed": 1846
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 8882720,
+            "root": 2,
+            "signed": 1422
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 8222326,
+            "root": 3,
+            "signed": 1598
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 12593534,
+            "root": 0,
+            "signed": 2644
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 14688838,
+            "root": 4,
+            "signed": 2597
+          }
+        ],
+        [
+          61,
+          24,
+          {
+            "actual": 21964247,
+            "root": 5,
+            "signed": 3707
+          }
+        ],
+        [
+          62,
+          62,
+          {
+            "actual": 15389256,
+            "root": 1,
+            "signed": 2027
+          }
+        ],
+        [
+          62,
+          62,
+          {
+            "actual": 8165771,
+            "root": 3,
+            "signed": 4013
+          }
+        ],
+        [
+          62,
+          62,
+          {
+            "actual": 18455172,
+            "root": 2,
+            "signed": 4651
+          }
+        ],
+        [
+          63,
+          11,
+          {
+            "actual": 12029009,
+            "root": 2,
+            "signed": 1130
+          }
+        ],
+        [
+          63,
+          11,
+          {
+            "actual": 23995714,
+            "root": 3,
+            "signed": 2016
+          }
+        ],
+        [
+          63,
+          11,
+          {
+            "actual": 14552055,
+            "root": 4,
+            "signed": 1490
+          }
+        ],
+        [
+          63,
+          11,
+          {
+            "actual": 23331902,
+            "root": 5,
+            "signed": 2008
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 15689261,
+            "root": 1,
+            "signed": 1462
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 24686212,
+            "root": 3,
+            "signed": 2727
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 26481520,
+            "root": 0,
+            "signed": 2603
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 24187651,
+            "root": 2,
+            "signed": 2515
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 38353390,
+            "root": 4,
+            "signed": 4217
+          }
+        ],
+        [
+          64,
+          31,
+          {
+            "actual": 66223010,
+            "root": 5,
+            "signed": 7229
+          }
+        ],
+        [
+          65,
+          52,
+          {
+            "actual": 14742238,
+            "root": 3,
+            "signed": 1667
+          }
+        ],
+        [
+          65,
+          52,
+          {
+            "actual": 19232204,
+            "root": 2,
+            "signed": 2586
+          }
+        ],
+        [
+          66,
+          51,
+          {
+            "actual": 18386693,
+            "root": 4,
+            "signed": 1370
+          }
+        ],
+        [
+          66,
+          51,
+          {
+            "actual": 47126618,
+            "root": 5,
+            "signed": 3595
+          }
+        ],
+        [
+          67,
+          71,
+          {
+            "actual": 11482770,
+            "root": 0,
+            "signed": 1205
+          }
+        ],
+        [
+          67,
+          71,
+          {
+            "actual": 15287119,
+            "root": 2,
+            "signed": 1468
+          }
+        ],
+        [
+          67,
+          71,
+          {
+            "actual": 24013825,
+            "root": 3,
+            "signed": 2435
+          }
+        ],
+        [
+          67,
+          71,
+          {
+            "actual": 39782722,
+            "root": 4,
+            "signed": 3893
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 12160776,
+            "root": 1,
+            "signed": 1693
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 13521118,
+            "root": 3,
+            "signed": 1983
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 10116432,
+            "root": 4,
+            "signed": 1495
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 8170598,
+            "root": 5,
+            "signed": 1407
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 14517829,
+            "root": 2,
+            "signed": 2364
+          }
+        ],
+        [
+          68,
+          9,
+          {
+            "actual": 11421811,
+            "root": 6,
+            "signed": 2250
+          }
+        ],
+        [
+          69,
+          6,
+          {
+            "actual": 8056029,
+            "root": 4,
+            "signed": 2562
+          }
+        ],
+        [
+          69,
+          6,
+          {
+            "actual": 10467663,
+            "root": 5,
+            "signed": 3398
+          }
+        ],
+        [
+          71,
+          17,
+          {
+            "actual": 404834,
+            "root": 0,
+            "signed": 1106
+          }
+        ],
+        [
+          71,
+          17,
+          {
+            "actual": 4984250,
+            "root": 2,
+            "signed": 1193
+          }
+        ],
+        [
+          71,
+          17,
+          {
+            "actual": 1884215,
+            "root": 3,
+            "signed": 2399
+          }
+        ],
+        [
+          71,
+          17,
+          {
+            "actual": 5592780,
+            "root": 4,
+            "signed": 2232
+          }
+        ],
+        [
+          71,
+          17,
+          {
+            "actual": 4332194,
+            "root": 5,
+            "signed": 2900
+          }
+        ],
+        [
+          72,
+          29,
+          {
+            "actual": 15670552,
+            "root": 1,
+            "signed": 1664
+          }
+        ],
+        [
+          72,
+          29,
+          {
+            "actual": 16773634,
+            "root": 2,
+            "signed": 1615
+          }
+        ],
+        [
+          72,
+          29,
+          {
+            "actual": 19956510,
+            "root": 3,
+            "signed": 1481
+          }
+        ],
+        [
+          72,
+          29,
+          {
+            "actual": 20756895,
+            "root": 5,
+            "signed": 2912
+          }
+        ],
+        [
+          72,
+          29,
+          {
+            "actual": 39587181,
+            "root": 4,
+            "signed": 5155
+          }
+        ],
+        [
+          73,
+          7,
+          {
+            "actual": 7253786,
+            "root": 0,
+            "signed": 1006
+          }
+        ],
+        [
+          73,
+          7,
+          {
+            "actual": 2608213,
+            "root": 2,
+            "signed": 1114
+          }
+        ],
+        [
+          73,
+          7,
+          {
+            "actual": 16317836,
+            "root": 3,
+            "signed": 1128
+          }
+        ],
+        [
+          73,
+          7,
+          {
+            "actual": 17714242,
+            "root": 4,
+            "signed": 1695
+          }
+        ],
+        [
+          73,
+          7,
+          {
+            "actual": 19824352,
+            "root": 5,
+            "signed": 1704
+          }
+        ],
+        [
+          74,
+          67,
+          {
+            "actual": 18939594,
+            "root": 2,
+            "signed": 1147
+          }
+        ],
+        [
+          74,
+          67,
+          {
+            "actual": 35634809,
+            "root": 4,
+            "signed": 1959
+          }
+        ],
+        [
+          74,
+          67,
+          {
+            "actual": 35154705,
+            "root": 5,
+            "signed": 1813
+          }
+        ],
+        [
+          75,
+          56,
+          {
+            "actual": 16136368,
+            "root": 2,
+            "signed": 1734
+          }
+        ],
+        [
+          75,
+          56,
+          {
+            "actual": 16454851,
+            "root": 3,
+            "signed": 1721
+          }
+        ],
+        [
+          75,
+          56,
+          {
+            "actual": 12852390,
+            "root": 4,
+            "signed": 1397
+          }
+        ],
+        [
+          75,
+          56,
+          {
+            "actual": 38815440,
+            "root": 5,
+            "signed": 4024
+          }
+        ]
+      ],
+      "worst": 122578851
+    },
+    {
+      "checked": 417,
+      "complete": 76,
+      "missed": [
+        [
+          5,
+          28,
+          {
+            "actual": 77596852,
+            "root": 5,
+            "signed": 1155
+          }
+        ],
+        [
+          47,
+          39,
+          {
+            "actual": 128973928,
+            "root": 5,
+            "signed": 1771
+          }
+        ]
+      ],
+      "worst": 128973928
+    }
+  ],
+  "unit": 1000000000000
+}
