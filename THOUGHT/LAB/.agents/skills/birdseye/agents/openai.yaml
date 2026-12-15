@@ -1,4 +1,0 @@
-interface:
-  display_name: "/birdseye"
-  short_description: "Ask Savant about a reusable project snapshot"
-  default_prompt: "Use $birdseye to map the relevant files, ask Savant my question, and check its answer against the sources."
