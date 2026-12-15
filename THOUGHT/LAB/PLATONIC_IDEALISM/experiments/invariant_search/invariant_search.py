@@ -345,6 +345,6 @@ if __name__ == "__main__":
 
     # Save results
     output_path = 'invariant_search_results.json'
-    with open(output_path, 'w') as f:
+    with open(output_path, 'x') as f:
         json.dump(results, f, indent=2)
     print(f"\nResults saved to: {output_path}")

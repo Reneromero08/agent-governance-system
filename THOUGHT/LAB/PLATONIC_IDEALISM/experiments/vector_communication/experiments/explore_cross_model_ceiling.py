@@ -447,7 +447,7 @@ if __name__ == "__main__":
     results = main()
 
     # Save results
-    output_path = Path(__file__).parent / "cross_model_exploration_results.json"
-    with open(output_path, 'w') as f:
+    output_path = Path.cwd() / "cross_model_exploration_results.json"
+    with open(output_path, 'x') as f:
         json.dump(results, f, indent=2, default=str)
     print(f"\nResults saved to: {output_path}")

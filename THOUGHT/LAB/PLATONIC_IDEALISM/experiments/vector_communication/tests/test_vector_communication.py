@@ -581,7 +581,7 @@ def run_all_tests():
         "tests": [asdict(r) for r in results]
     }
 
-    with open("test_results.json", "w") as f:
+    with open("test_results.json", "x") as f:
         json.dump(output, f, indent=2, default=str)
 
     print(f"\n  Results saved to test_results.json")

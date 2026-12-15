@@ -645,8 +645,8 @@ if __name__ == "__main__":
     results["cross_model"] = cross_model_results
 
     # Save results
-    output_path = Path(__file__).parent / "dark_forest_full_scale_results.json"
-    with open(output_path, 'w') as f:
+    output_path = Path.cwd() / "dark_forest_full_scale_results.json"
+    with open(output_path, 'x') as f:
         json.dump(results, f, indent=2, default=str)
 
     elapsed = time.time() - start_time

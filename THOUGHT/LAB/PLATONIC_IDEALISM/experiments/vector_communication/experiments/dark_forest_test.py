@@ -356,8 +356,8 @@ if __name__ == "__main__":
     results = run_dark_forest_test()
 
     # Save results
-    output_path = Path(__file__).parent / "dark_forest_results.json"
-    with open(output_path, 'w') as f:
+    output_path = Path.cwd() / "dark_forest_results.json"
+    with open(output_path, 'x') as f:
         json.dump(results, f, indent=2)
     print(f"\nResults saved to: {output_path}")
 

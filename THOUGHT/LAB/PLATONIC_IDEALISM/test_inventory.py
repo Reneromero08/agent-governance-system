@@ -103,8 +103,39 @@ def test_experiment_routes():
                 assert src.with_suffix(".py").is_file() or src.is_dir(), (path, src)
 
 
+def test_result_writers():
+    """Audit output paths without importing model or service clients."""
+    names = set()
+    explicit = 0
+    for path in (HERE / "experiments").rglob("*.py"):
+        tree = ast.parse(path.read_bytes(), filename=str(path))
+        for call in (n for n in ast.walk(tree) if isinstance(n, ast.Call)):
+            func = ast.unparse(call.func)
+            assert not func.endswith((".write_text", ".write_bytes", ".open")), path
+            if func != "open":
+                continue
+            assert len(call.args) == 2 and ast.literal_eval(call.args[1]) == "x", path
+            target = call.args[0]
+            if ast.unparse(target) == "args.output":
+                explicit += 1
+                assert path.name == "semantic_anchor_test.py"
+                continue
+            if isinstance(target, ast.Name):
+                target, = (n.value for n in ast.walk(tree) if isinstance(n, ast.Assign)
+                           and any(isinstance(t, ast.Name) and t.id == target.id
+                                   for t in n.targets))
+            if isinstance(target, ast.BinOp):
+                assert isinstance(target.op, ast.Div) and ast.unparse(target.left) == "Path.cwd()", path
+                target = target.right
+            name = ast.literal_eval(target)
+            assert Path(name).name == name and name.endswith(".json") and name not in names, path
+            names.add(name)
+    assert len(names) == 12 and explicit == 1
+
+
 if __name__ == "__main__":
     test_inventory()
     test_navigation()
     test_experiment_routes()
-    print("Verified the 221-record inventory, navigation and experiment paths.")
+    test_result_writers()
+    print("Verified the 221-record inventory, navigation, experiment paths and result writers.")

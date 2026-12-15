@@ -221,7 +221,7 @@ if __name__ == "__main__":
     results, best = main()
 
     # Save
-    output_path = Path(__file__).parent / "maximize_push_results.json"
-    with open(output_path, 'w') as f:
+    output_path = Path.cwd() / "maximize_push_results.json"
+    with open(output_path, 'x') as f:
         json.dump({"results": results, "best": best}, f, indent=2)
     print(f"\nResults saved to: {output_path}")

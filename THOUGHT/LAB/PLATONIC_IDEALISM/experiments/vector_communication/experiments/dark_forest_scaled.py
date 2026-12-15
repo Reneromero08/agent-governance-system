@@ -456,8 +456,8 @@ if __name__ == "__main__":
     results = run_scaled_test()
 
     # Save results
-    output_path = Path(__file__).parent / "dark_forest_scaled_results.json"
-    with open(output_path, 'w') as f:
+    output_path = Path.cwd() / "dark_forest_scaled_results.json"
+    with open(output_path, 'x') as f:
         json.dump(results, f, indent=2, default=str)
 
     print(f"\nTime: {time.time() - start:.1f}s")

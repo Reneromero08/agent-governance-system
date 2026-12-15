@@ -16,7 +16,6 @@ from scipy.spatial.distance import cosine, cdist
 from scipy.linalg import orthogonal_procrustes
 from datetime import datetime
 import json
-import os
 import sys
 
 # Fix Windows console encoding
@@ -408,11 +407,9 @@ def test_cross_model_resolution():
         }
 
     # Save results
-    results_dir = os.path.join(os.path.dirname(__file__), "results")
-    os.makedirs(results_dir, exist_ok=True)
-    results_path = os.path.join(results_dir, "cross_model_symbols.json")
+    results_path = "cross_model_symbols.json"
 
-    with open(results_path, 'w', encoding='utf-8') as f:
+    with open(results_path, 'x', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
 
     print(f"\nResults saved to: {results_path}")

@@ -248,6 +248,6 @@ if __name__ == "__main__":
     results = test_alignment()
 
     # Save results
-    with open('eigen_alignment_results.json', 'w') as f:
+    with open('eigen_alignment_results.json', 'x') as f:
         json.dump(results, f, indent=2)
     print(f"\nResults saved to: eigen_alignment_results.json")

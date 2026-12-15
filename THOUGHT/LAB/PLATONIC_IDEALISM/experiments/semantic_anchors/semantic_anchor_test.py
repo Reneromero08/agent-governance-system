@@ -385,7 +385,7 @@ def main():
 
     # Save results
     if args.output:
-        with open(args.output, 'w') as f:
+        with open(args.output, 'x') as f:
             json.dump(results, f, indent=2)
         print(f"\nResults saved to: {args.output}")
 
