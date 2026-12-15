@@ -1,0 +1,122 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "f263c86168a38980d64299768a8d75f9",
+      "workers": [
+        {
+          "job": "nuisance",
+          "session": "ses_d86d95bb6ffer6SeIaaFRaldp5",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f0714a46a00593d8becd2e14620513bf6ab478a07ecdc1704984a692c521459f",
+          "answer_sha256": "944422b00ab832dc4207ca66514b1281a3f00efbdd9f9a8edb2bca5a59f5d0ca",
+          "review": "The support dual has a free gain equation. Used one common zero path for all deletion witnesses. Coordinatewise targets are essential."
+        },
+        {
+          "job": "witness",
+          "session": "ses_d86d958adffe4bBYmecKvZpcZp",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "03ad0fffa05610c1286b3279eed6e21dd82548b982e3346869a54491c855dcb8",
+          "answer_sha256": "fce90bd8c32b75f2405065c286cf0d1846fa55aec22693b1ec60aca4e61aa8f2",
+          "review": "A linear kernel alone does not settle a nonlinear diameter. Checked both signs on every original integer and enclosed the displaced roots."
+        },
+        {
+          "job": "uniform",
+          "session": "ses_d86d95bbefferD4TDREClLVjpN",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "511a3c7b8a48ef4c12736ab28dab282ad97725e95f2e26bb8cdde727eec0c83a",
+          "answer_sha256": "7a45aa3088828d7ac1c03983e28d69a070dc9a28ed3f63082f96eb36c95336e5",
+          "review": "Kept the complex log remainder and a zero-sum row. No assumption that independent extremal errors are jointly realizable."
+        },
+        {
+          "job": "archive",
+          "session": "ses_d86d95b24ffeGd5r25s5rbpMUI",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a1e9296666f5568ee665cdf0998ec99804e4ca1f96908b9b9d4988df27e1833e",
+          "answer_sha256": "4264da05b29dbaeb3d5219e8489a44ef1d5e432addb8f271fae3bdd534fa4fde",
+          "review": "Computed two projected real prices over one error vector. Real extremizers of one row need not maximize a complex modulus."
+        }
+      ]
+    },
+    {
+      "receipt": "aae1319a9ee86c51d8af2792491e9b5b",
+      "workers": [
+        {
+          "job": "pull",
+          "session": "ses_d86d324a6ffeaJ93vC1dgEyQBd",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "552ccae284749a4091986420a95541d465afd5aedf054a8bd2c07a852117cb11",
+          "answer_sha256": "016ef4b6519f9b78b9e2b0794fe2645174bc24747e39802a44fff55729eda5b7",
+          "review": "Used the residual as measured minus fit. Charged the true derivative remainder and its grid mismatch separately with a plain transpose."
+        },
+        {
+          "job": "fixed",
+          "session": "ses_d86d3275bffej4R4cXLZAaxPln",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "cd8f2879b93c71a6756cfe5bacf36b9782e225baa4dcfa07d922db3b6a49afe2",
+          "answer_sha256": "057a6da4f8ea8dff418a335ffb0cee58bbe021cf6690ab8f066f288891798bba",
+          "review": "The proposed overflow example concerns 28-bit entries. Our 28-bit reciprocal is reduced to a 22-bit fractional grid before multiplication by the price. Verified 196 integer products and 20272 direct complex quotients. Only the derivative of the log is used."
+        },
+        {
+          "job": "angular",
+          "session": "ses_d86d3238effeVr1D2Nc4q4qPrW",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "d701a6e4d78e454a7e5a02fa98411f8895b9fae594cba6818a41fff7ee668ed3",
+          "answer_sha256": "e1a71270f2e11f92e7952281f0d8861b25b57e10b68d7509d21c602470bc0f3a",
+          "review": "The rays cover the direction of a single complex value. The drift bound handles every point of each circle independently."
+        }
+      ]
+    },
+    {
+      "receipt": "23d8ab3850db4b2c95dacceb51a004da",
+      "workers": [
+        {
+          "job": "lower",
+          "session": "ses_d86cdd4efffeq1lW20DArvcEcP",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "14c983c001712b136793cab5f543d4c9a3c78b405863bcff7c6fe8347989de44",
+          "answer_sha256": "f7c02363a3723d27b7574f09344c262c101b0ec5ab52435984dac8fa5d1301eb",
+          "review": "Componentwise exact costs require the support union. A single common loss can cost less. Replayed the four-site counterexample over rationals."
+        },
+        {
+          "job": "uniform",
+          "session": "ses_d86cdd4fbffeTRRFoKcVX0pTX5",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "d6bf34bbd1967a35bbbfbdede4798e036291f2329077af5be1cd4c30cd9b5c16",
+          "answer_sha256": "9fa36726f777767669f51a542e1a8521b556907dfdadc51f5525aa675301c7b9",
+          "review": "Rejected a cubic shortcut about the varying mean. It replaces the baseline derivative and drops a mixed quadratic term. Used the telescoping series about the fixed baseline."
+        },
+        {
+          "job": "finite",
+          "session": "ses_d86cdd1e3ffeRAIwdIcUVxP0De",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "7acc91abf23f5c1092d9ea22422aaf709b4116f0cae22915ddf4fa19bef13650",
+          "answer_sha256": "c590647edeea4d1acbd294e74da8e2f647b04f40fca7ebfaca9ccd82a86a62ee",
+          "review": "The complex bound uses unit-modulus phases and a strict denominator. The same 139 columns remain when sites are dropped. Tested every proposed rounded reading separately."
+        }
+      ]
+    },
+    {
+      "receipt": "ffd61f8cb15760b4f7e210cdd47e6805",
+      "workers": [
+        {
+          "job": "prox",
+          "session": "ses_d86c8f840ffeItyRBENdUsaGc6",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4267ff59e9bd1bdc22adf42f1beaab5d8a45f81ac922dd34702398be32b1ea5c",
+          "answer_sha256": "45ec2bd8fcfe0de61e090d78f96dfe64f7039d1c943eea6f5c245c27667be3ac",
+          "review": "Used shrinkage and affine projection only for proposals. Integer rows cancel gain exactly. A residual in the 620 coefficient equations is charged by a separate prior."
+        },
+        {
+          "job": "tilt",
+          "session": "ses_d86c8f83effe26hkLh20z2Rw2b",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "0c1b037413e0bb5da8f32a4b55881489837770bbadbc84c5f9d61e8f73704d8d",
+          "answer_sha256": "c8d76e873eb590227344eb12ad03bc020ee63935d8ec3e8a5fd3f0692c84f1f6",
+          "review": "Minimize among certified prices for each ray separately and maximize over a complete turn. A negative one-sided price is allowed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_fifth263",
+  "title": "Convert a ratio into a diameter allowance at radius one fifth",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassGain.lean",
+  "entry_object": "primon_gainamplified",
+  "exit_object": "primon_gainextra",
+  "objects": [
+    {
+      "object_id": "primon_gainamplified",
+      "description": "Remainder ratio when the prior perturbation ratio is at most one tenth.",
+      "fields": [
+        {
+          "name": "amplified",
+          "label": "primon263_amplified",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "amplified": "1/1000"
+      }
+    },
+    {
+      "object_id": "primon_gainextra",
+      "description": "Extra diameter allowance at circle radius one fifth.",
+      "fields": [
+        {
+          "name": "extra",
+          "label": "primon263_extra",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "extra": "1/5000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_fifth263",
+      "src": "primon_gainamplified",
+      "dst": "primon_gainextra",
+      "law_expr": "extra = amplified / 5",
+      "provenance": "derived",
+      "domain_proof_id": "CompassGain.fifth",
+      "assumptions": [
+        "Use a contour of radius one fifth and the two-root midpoint normalization."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

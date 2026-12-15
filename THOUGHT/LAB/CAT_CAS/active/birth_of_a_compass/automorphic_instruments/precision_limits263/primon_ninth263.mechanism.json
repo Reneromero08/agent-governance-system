@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_ninth263",
+  "title": "Bound the higher terms when the prior consumes one tenth of the margin",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassGain.lean",
+  "entry_object": "primon_gainratio",
+  "exit_object": "primon_gainamplified",
+  "objects": [
+    {
+      "object_id": "primon_gainratio",
+      "description": "Bound for the perturbation of the half-difference divided by the boundary margin.",
+      "fields": [
+        {
+          "name": "ratio",
+          "label": "primon263_ratio",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "ratio": "9/1000"
+      }
+    },
+    {
+      "object_id": "primon_gainamplified",
+      "description": "Remainder ratio when the prior perturbation ratio is at most one tenth.",
+      "fields": [
+        {
+          "name": "amplified",
+          "label": "primon263_amplified",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "amplified": "1/1000"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_ninth263",
+      "src": "primon_gainratio",
+      "dst": "primon_gainamplified",
+      "law_expr": "amplified = ratio / 9",
+      "provenance": "derived",
+      "domain_proof_id": "CompassGain.ninth",
+      "assumptions": [
+        "Take the envelope at prior ratio one tenth. The analytic estimate is checked separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
