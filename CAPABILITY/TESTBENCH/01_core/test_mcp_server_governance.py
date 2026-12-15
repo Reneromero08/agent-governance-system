@@ -66,11 +66,15 @@ def test_initialize_version_negotiation_ping_and_tools_list(isolated_mcp_server)
         "governance_check",
         "skill_discovery",
         "skill_run",
+        "board_checkpoint",
+        "board_discover",
+        "board_evidence",
+        "board_tasks",
         "session_info",
     }
     for name, tool in tools_by_name.items():
         ann = tool["annotations"]
-        if name == "skill_run":
+        if name in {"skill_run", "board_checkpoint", "board_tasks"}:
             assert ann["readOnlyHint"] is False
         else:
             assert ann["readOnlyHint"] is True

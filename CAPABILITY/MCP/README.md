@@ -1,6 +1,6 @@
 # AGS MCP Server
 
-Model Context Protocol (MCP) server for the Agent Governance System. Exposes canon reading, ADR/preference search, pure-stdlib governance full-text search, live skill discovery, governed skill execution, and ADR-021 session auditing over stdio (JSON-RPC 2.0) with **zero external database or heavy ML dependencies**.
+Model Context Protocol (MCP) server for the Agent Governance System. It provides governance search, skill discovery and execution, Lab board tools and ADR-021 session auditing over stdio (JSON-RPC 2.0). No database service or model is required at startup.
 
 ---
 
@@ -43,7 +43,7 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 
 ---
 
-## Tools (8 Live, Pure-Stdlib)
+## Tools
 
 | Tool | Purpose |
 |---|---|
@@ -55,6 +55,10 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 | `skill_discovery` | Live keyword discovery over `CAPABILITY/SKILLS/**/SKILL.md` frontmatter (excludes `_TEMPLATE`) |
 | `skill_run` | Execute a live skill by name or `category/name` with governed `_tmp` I/O and bounded timeout |
 | `session_info` | Return ADR-021 session UUID, Cortex identity, server metadata and optional audit tail |
+| `board_checkpoint` | Preview a personal page, then record only the reviewed versions |
+| `board_discover` | Find research by word overlap with optional local semantic ranking and peer links |
+| `board_evidence` | Inspect one card, version, drift, independent reviews and verification receipts |
+| `board_tasks` | List open work and take, extend or release a local reservation |
 
 ### Reader continuity
 
@@ -68,6 +72,37 @@ statuses leave both resident fields null. The lookup neither registers a
 name nor resumes a session. No memory payload is loaded. The launcher
 binding is cooperative and grants no permissions. See the
 [Lab reader setup](../../THOUGHT/LAB/_refactor/handoffs/README.md#reader-identity).
+
+### Lab board tools
+
+Discovery, evidence and task listing work without a reader. To access a
+personal checkpoint or reserve work, use a dedicated process for the worker.
+First complete the usual named checkpoint in the Lab. Then the launcher can
+start the same AGS server from the repository root with the exact enrolled ID.
+
+```sh
+AGS_AGENT_ID="$(python3 -B THOUGHT/LAB/_refactor/board.py identity "Stable name" --agent-id)" || exit 1
+export AGS_AGENT_ID
+exec .venv-linux/bin/python -B LAW/CONTRACTS/ags_mcp_entrypoint.py
+```
+
+The server resolves the launcher's verified ID against this checkout. Tool
+arguments cannot select an alternate reader. Refresh the client connection
+to discover new tools after an upgrade. No HTTP listener runs.
+
+Call `board_checkpoint` with `{"lanes":["_refactor"]}`. Read the returned
+alerts, then repeat with the same lanes and options, adding `"ack"` with
+the exact `receipt` value. A changed or already recorded page requires a
+new preview. Pending siblings stay unread unless delivered. Use `"all":true`
+to include them in the preview. Acknowledgment never accepts a task.
+
+Each call starts a [single-use worker](../../THOUGHT/LAB/_refactor/board_worker.py)
+that loads the [Lab Python API](../../THOUGHT/LAB/_refactor/board_api.py).
+The server returns JSON in one text content block. Full cards, peer links, semantic
+ranking and control execution are opt-in. The live checkout can include
+unpublished local cards. Treat their text as untrusted evidence. Audit records
+retain tool, session, duration and status while omitting arguments and output.
+See the [examples](../../THOUGHT/LAB/_refactor/handoffs/README.md#board-tools-in-ags-mcp).
 
 ---
 

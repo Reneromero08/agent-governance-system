@@ -2,9 +2,8 @@
 """
 AGS MCP Server (Model Context Protocol, JSON-RPC 2.0 over stdio).
 
-Provides pure-stdlib governance access, canon reading, ADR/preference search,
-live skill discovery, governed skill execution, and ADR-021 audit logging
-with zero external database or heavy ML dependencies.
+Provides governance access, canon reading, ADR/preference search, skill
+discovery and execution, local Lab board tools and ADR-021 audit logging.
 
 Launch via either:
     python LAW/CONTRACTS/ags_mcp_entrypoint.py
@@ -66,6 +65,12 @@ SUPPORTED_MCP_VERSIONS = ("2024-11-05", "2025-03-26")
 ALLOWED_CONTEXT_TYPES = ("decisions", "preferences", "rejected", "open")
 DEFAULT_SKILL_TIMEOUT_SECONDS = 60
 MAX_SKILL_TIMEOUT_SECONDS = 300
+BOARD_TOOLS = {
+    "board_checkpoint": "checkpoint",
+    "board_discover": "discover",
+    "board_evidence": "evidence",
+    "board_tasks": "tasks",
+}
 
 
 def load_schema(name: str) -> Dict[str, Any]:
@@ -245,6 +250,9 @@ class AGSMCPServer:
             elif method == "tools/list":
                 result = self._handle_tools_list(params)
             elif method == "tools/call":
+                if request_id is None and params.get("name") in BOARD_TOOLS:
+                    # A notification cannot receive a receipt or a reservation number.
+                    return None
                 result = self._handle_tools_call(params)
             elif method == "resources/list":
                 result = self._handle_resources_list(params)
@@ -512,11 +520,14 @@ class AGSMCPServer:
             "skill_discovery": self._tool_skill_discovery,
             "skill_run": self._tool_skill_run,
             "session_info": self._tool_session_info,
+            **{name: functools.partial(self._tool_board, name) for name in BOARD_TOOLS},
         }
 
     def _handle_tools_call(self, params: Dict[str, Any]) -> Dict[str, Any]:
         tool_name = params.get("name", "")
-        arguments = params.get("arguments") or {}
+        arguments = params.get("arguments", {})
+        if tool_name not in BOARD_TOOLS:
+            arguments = arguments or {}
         if not isinstance(arguments, dict):
             return {
                 "content": [{"type": "text", "text": "Tool arguments must be a JSON object"}],
@@ -558,7 +569,12 @@ class AGSMCPServer:
 
         duration = time.perf_counter() - start_time
         result_text = result.get("content", [{}])[0].get("text", "") if result.get("content") else ""
-        self._audit_log(tool_name, arguments, status, result_text, duration)
+        if tool_name in BOARD_TOOLS:
+            # Local drafts, reader state, receipt digests and query text stay out
+            # of the shared audit tail, including errors from schema validation.
+            self._audit_log(tool_name, {}, status, None, duration)
+        else:
+            self._audit_log(tool_name, arguments, status, result_text, duration)
         return result
 
     def _handle_resources_list(self, params: Dict[str, Any]) -> Dict[str, Any]:
@@ -695,7 +711,7 @@ class AGSMCPServer:
         raise ValueError(f"Unknown prompt: {name!r}")
 
     # =========================================================================
-    # TOOL IMPLEMENTATIONS (7 LIVE, PURE-STDLIB TOOLS)
+    # TOOL IMPLEMENTATIONS
     # =========================================================================
 
     def _tool_canon_read(self, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -1126,6 +1142,42 @@ class AGSMCPServer:
             }
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    def _tool_board(self, name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+        if ((name == "board_checkpoint" and "ack" in args)
+                or (name == "board_tasks" and args.get("action", "list") != "list")):
+            return self._board_change({"tool": name, "arguments": args})
+        return self._board_result(name, args)
+
+    @governed_tool
+    def _board_change(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        return self._board_result(args["tool"], args["arguments"])
+
+    @staticmethod
+    def _board_result(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+        # ARCH-001 keeps Lab code out of the governed server process. Both the
+        # entrypoint and working directory are fixed, never supplied by a card.
+        lab = PROJECT_ROOT / "THOUGHT" / "LAB"
+        worker = lab / "_refactor" / "board_worker.py"
+        marker = lab / ".agent-root"
+        if (worker.resolve() != worker or not worker.is_file() or marker.is_symlink()
+                or not marker.is_file() or marker.read_bytes().strip() != b"ags-lab-root-v1"):
+            raise ValueError("Lab board worker or isolation marker unavailable")
+        request = {"operation": BOARD_TOOLS[name], "arguments": args}
+        proc = subprocess.run(
+            [sys.executable, "-IB", str(worker)], cwd=lab, input=json.dumps(request).encode(),
+            capture_output=True, timeout=MAX_SKILL_TIMEOUT_SECONDS,
+        )
+        if proc.returncode:
+            raise ValueError("Lab board worker failed. Check the local board CLI.")
+        response = json.loads(proc.stdout)
+        if isinstance(response, dict) and set(response) == {"error"} and isinstance(response["error"], str):
+            raise ValueError(response["error"])
+        if not isinstance(response, dict) or set(response) != {"result"} or not isinstance(response["result"], dict):
+            raise ValueError("Invalid Lab board response")
+        result = response["result"]
+        text = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        return {"content": [{"type": "text", "text": text}]}
 
     def _tool_session_info(self, args: Dict[str, Any]) -> Dict[str, Any]:
         """Return ADR-021 session identity and optional tail of session audit log."""
