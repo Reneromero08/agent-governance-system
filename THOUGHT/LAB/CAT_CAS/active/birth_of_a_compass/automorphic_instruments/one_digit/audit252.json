@@ -1,0 +1,2748 @@
+{
+  "inputs": {
+    "audit252.py": "8e22adc4efb9efcad4c1a892bd97d73fb6415fba1e7039695e22c101bfb84dac",
+    "dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "grade252.py": "87990943957312b52c5c69994e53f4e17d5b23e41d04ede96c6a2b5c24ac440a",
+    "grades252.json": "f9935e19b082bddf4b2b5aa0991a41e24f03020d659b643f1d5801952302585d",
+    "precision252.json": "f209b335c39b656d1a7f518e0b5e4b464dcc3d3e1723986b87bfafe3a3de4682",
+    "precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "refine252.json": "37c2a2b82bad7f392f4c1de361485d6d1c7a9fc8a39ec0625631578bb32f5f33",
+    "refine252.py": "4f3b0f59129d88d7eb1291d2477439985c423b993e30972c5979fa376b9e0908",
+    "sealed252.json": "b33dc9676814e321ae4d1c772f8e0d40231776609a408997389a1704985ca9a9",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "rows": [
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2239239991,
+          "bound": 2239239991,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 447815862,
+            "full": 447114229,
+            "target_only": 5422464
+          }
+        },
+        "17": {
+          "base": 8144018725,
+          "bound": 8144018725,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 41245984,
+            "full": 73923952,
+            "target_only": 40673737
+          }
+        },
+        "29": {
+          "base": 14090644920,
+          "bound": 14090644920,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3858128561,
+          "bound": 3858128561,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3443517886,
+            "full": 3466360596,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6953268489,
+          "bound": 6953268489,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4872560782,
+            "full": 4973280039,
+            "target_only": 107464050
+          }
+        },
+        "29": {
+          "base": 14485033301,
+          "bound": 14485033301,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2691566168,
+            "full": 2644533180,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 2,
+      "scores": {
+        "13": {
+          "base": 92335210590,
+          "bound": 22561304402,
+          "one_less": {
+            "anchor_only": 45267457401,
+            "full": 45272483031,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 92153496555,
+            "full": 92163554910,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 89290702690,
+          "bound": 21819039630,
+          "one_less": {
+            "anchor_only": 43719941346,
+            "full": 43753695739,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 89000265200,
+            "full": 89066991681,
+            "target_only": 12601227
+          }
+        },
+        "29": {
+          "base": 64931659867,
+          "bound": 17322460021,
+          "one_less": {
+            "anchor_only": 30222671170,
+            "full": 30227144173,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 61737107381,
+            "full": 61746108431,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1829911720,
+          "bound": 1829911720,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 773236054,
+            "full": 787115250,
+            "target_only": 8740577
+          }
+        },
+        "17": {
+          "base": 6035213719,
+          "bound": 6035213719,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1954788402,
+            "full": 2020110552,
+            "target_only": 69215173
+          }
+        },
+        "29": {
+          "base": 14012192624,
+          "bound": 14012192624,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1228525092,
+            "full": 1297905976,
+            "target_only": 38871320
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1583112818,
+          "bound": 1583112818,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 56916404,
+            "full": 84688065,
+            "target_only": 22887035
+          }
+        },
+        "17": {
+          "base": 5563528607,
+          "bound": 5563528607,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 614264187,
+            "full": 471674449,
+            "target_only": 133990278
+          }
+        },
+        "29": {
+          "base": 14343633171,
+          "bound": 14343633171,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2720933920,
+            "full": 2675926666,
+            "target_only": 265775407
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 10230460199,
+          "bound": 10230460199,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 10082896668,
+            "full": 10100463513,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 10988096693,
+          "bound": 10988096693,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 10365610506,
+            "full": 10318279434,
+            "target_only": 38140609
+          }
+        },
+        "29": {
+          "base": 15236013579,
+          "bound": 15236013579,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 7449999796,
+            "full": 7666868872,
+            "target_only": 199876561
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2154534485,
+          "bound": 2154534485,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 533094162,
+            "full": 545407815,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6268167330,
+          "bound": 6268167330,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 84762599,
+            "full": 201965484,
+            "target_only": 1842083
+          }
+        },
+        "29": {
+          "base": 14213599892,
+          "bound": 14213599892,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1523392990,
+            "full": 1566531868,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2562996691,
+          "bound": 2562996691,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1338381603,
+            "full": 1354907555,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7594702079,
+          "bound": 7594702079,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 74659659,
+            "target_only": 71539802
+          }
+        },
+        "29": {
+          "base": 13937108045,
+          "bound": 13937108045,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 130477210,
+            "full": 199265088,
+            "target_only": 89649495
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 15157256190,
+          "bound": 15157256190,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 15037468498,
+            "full": 15052440579,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 13199650230,
+          "bound": 13199650230,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 12795952836,
+            "full": 12796760675,
+            "target_only": 75782196
+          }
+        },
+        "29": {
+          "base": 14042973722,
+          "bound": 14042973722,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 805388995,
+            "full": 771799453,
+            "target_only": 145805658
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1953140932,
+          "bound": 1953140932,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 531588927,
+            "full": 527205928,
+            "target_only": 8297721
+          }
+        },
+        "17": {
+          "base": 6957780760,
+          "bound": 6957780760,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1489054682,
+            "full": 1536622347,
+            "target_only": 51531041
+          }
+        },
+        "29": {
+          "base": 13818812956,
+          "bound": 13818812956,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1341737206,
+            "full": 1378185780,
+            "target_only": 40098389
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1751460451,
+          "bound": 1751460451,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5957224286,
+          "bound": 5957224286,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1445008052,
+            "full": 1386772910,
+            "target_only": 6748952
+          }
+        },
+        "29": {
+          "base": 13919182116,
+          "bound": 13919182116,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 38178752,
+            "full": 263072783,
+            "target_only": 190238187
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4885489236,
+          "bound": 4885489236,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4605551090,
+            "full": 4636407634,
+            "target_only": 20295256
+          }
+        },
+        "17": {
+          "base": 6186747309,
+          "bound": 6186747309,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4247728705,
+            "full": 4282282487,
+            "target_only": 37621548
+          }
+        },
+        "29": {
+          "base": 14224387873,
+          "bound": 14224387873,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3620542550,
+            "full": 3602956295,
+            "target_only": 167267880
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 17762256295,
+          "bound": 17762256295,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 17653681799,
+            "full": 17654075544,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6830632481,
+          "bound": 6830632481,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 6130734293,
+            "full": 6100430023,
+            "target_only": 4107502
+          }
+        },
+        "29": {
+          "base": 17734795716,
+          "bound": 17734795716,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 12402751912,
+            "full": 12444140663,
+            "target_only": 341549477
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2121068900,
+          "bound": 2121068900,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1241056471,
+            "full": 1273751778,
+            "target_only": 6036943
+          }
+        },
+        "17": {
+          "base": 5830722652,
+          "bound": 5830722652,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1327146672,
+            "full": 1428079257,
+            "target_only": 89493733
+          }
+        },
+        "29": {
+          "base": 14263807506,
+          "bound": 14263807506,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1886635810,
+            "full": 2012608844,
+            "target_only": 511979565
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 5218878436,
+          "bound": 5218878436,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4444171661,
+            "full": 4450275859,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5118352910,
+          "bound": 5118352910,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 460600819,
+            "full": 350255446,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 13975101199,
+          "bound": 13975101199,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 632825641,
+            "full": 550700316,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1887712072,
+          "bound": 1887712072,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 522471881,
+            "full": 534735317,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6061196973,
+          "bound": 6061196973,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 461314918,
+            "full": 324786371,
+            "target_only": 70921746
+          }
+        },
+        "29": {
+          "base": 14226526406,
+          "bound": 14226526406,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3434242211,
+            "full": 3391410533,
+            "target_only": 53407156
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2909473484,
+          "bound": 2909473484,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2414076389,
+            "full": 2426390591,
+            "target_only": 1273758
+          }
+        },
+        "17": {
+          "base": 5845459163,
+          "bound": 5845459163,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3095362570,
+            "full": 3033888604,
+            "target_only": 158013584
+          }
+        },
+        "29": {
+          "base": 14100977938,
+          "bound": 14100977938,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2967261856,
+            "full": 3008109901,
+            "target_only": 181146979
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 11995728057,
+          "bound": 11995728057,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 11820135179,
+            "full": 11842857710,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 8934636957,
+          "bound": 8934636957,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8181524684,
+            "full": 8242380499,
+            "target_only": 1033751
+          }
+        },
+        "29": {
+          "base": 18622390788,
+          "bound": 18622390788,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 13756110706,
+            "full": 13778899128,
+            "target_only": 12530769
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4449043158,
+          "bound": 4449043158,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4117754453,
+            "full": 4141002175,
+            "target_only": 7472406
+          }
+        },
+        "17": {
+          "base": 5662748214,
+          "bound": 5662748214,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3077296374,
+            "full": 3171538767,
+            "target_only": 93059827
+          }
+        },
+        "29": {
+          "base": 14436176123,
+          "bound": 14436176123,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4962619372,
+            "full": 4788840729,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3914170967,
+          "bound": 3914170967,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3522362970,
+            "full": 3536931062,
+            "target_only": 470812
+          }
+        },
+        "17": {
+          "base": 5242101574,
+          "bound": 5242101574,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2100865109,
+            "full": 2057004210,
+            "target_only": 177492288
+          }
+        },
+        "29": {
+          "base": 13902527514,
+          "bound": 13902527514,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1744349468,
+            "full": 1718866938,
+            "target_only": 714106
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2337353442,
+          "bound": 2337353442,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 236276199,
+            "full": 247019361,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 8706206061,
+          "bound": 8706206061,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 739327120,
+            "full": 718975561,
+            "target_only": 39331095
+          }
+        },
+        "29": {
+          "base": 13800019482,
+          "bound": 13800019482,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 559811234,
+            "full": 589980815,
+            "target_only": 41938440
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3314803791,
+          "bound": 3314803791,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2926951113,
+            "full": 2952157682,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6736702338,
+          "bound": 6736702338,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 5177466779,
+            "full": 5305465248,
+            "target_only": 121662577
+          }
+        },
+        "29": {
+          "base": 14689822785,
+          "bound": 14689822785,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 5597748925,
+            "full": 5565912769,
+            "target_only": 220495961
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2004775496,
+          "bound": 2004775496,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1168490782,
+            "full": 1178300948,
+            "target_only": 46435
+          }
+        },
+        "17": {
+          "base": 6015903608,
+          "bound": 6015903608,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2634279822,
+            "full": 2653858174,
+            "target_only": 39022102
+          }
+        },
+        "29": {
+          "base": 14200747927,
+          "bound": 14200747927,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1537142493,
+            "full": 1487828392,
+            "target_only": 358098996
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 21950183693,
+          "bound": 21950183693,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 21013422252,
+            "full": 21020351269,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 9747764852,
+          "bound": 9747764852,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8722411050,
+            "full": 8812966581,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14077028282,
+          "bound": 14077028282,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2634724378,
+            "full": 2787987354,
+            "target_only": 3711827
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1876936677,
+          "bound": 1876936677,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 999156995,
+            "full": 1014419185,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5313042842,
+          "bound": 5313042842,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 854091336,
+            "full": 768826061,
+            "target_only": 63589118
+          }
+        },
+        "29": {
+          "base": 13982688041,
+          "bound": 13982688041,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2408559271,
+            "full": 2488451033,
+            "target_only": 53447001
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3645293693,
+          "bound": 3645293693,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3249919888,
+            "full": 3257517922,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 10467181697,
+          "bound": 10467181697,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 9293438324,
+            "full": 9411023281,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14092671751,
+          "bound": 14092671751,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2725505576,
+            "full": 2728515159,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 2,
+      "scores": {
+        "13": {
+          "base": 87319863871,
+          "bound": 21623017394,
+          "one_less": {
+            "anchor_only": 42722830508,
+            "full": 42730037807,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 86769141830,
+            "full": 86783459829,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 39413806563,
+          "bound": 9803453896,
+          "one_less": {
+            "anchor_only": 19127626333,
+            "full": 19142982967,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 38913381914,
+            "full": 38943867822,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 73227277995,
+          "bound": 18268480021,
+          "one_less": {
+            "anchor_only": 35417003258,
+            "full": 35409450528,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 71846552394,
+            "full": 71831440645,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3103577736,
+          "bound": 3103577736,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1248915855,
+            "full": 1267966252,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5793567361,
+          "bound": 5793567361,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14702480414,
+          "bound": 14702480414,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 26076745,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3700855579,
+          "bound": 3700855579,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3123933300,
+            "full": 3152842300,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6564877946,
+          "bound": 6564877946,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4675355234,
+            "full": 4756119026,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14311645834,
+          "bound": 14311645834,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2600290785,
+            "full": 2588797190,
+            "target_only": 277734479
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2745094253,
+          "bound": 2745094253,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2246212527,
+            "full": 2254973071,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5779459745,
+          "bound": 5779459745,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3983059536,
+            "full": 4082217236,
+            "target_only": 62946007
+          }
+        },
+        "29": {
+          "base": 15617841199,
+          "bound": 15617841199,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8221778646,
+            "full": 8140091298,
+            "target_only": 223969527
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 11953060175,
+          "bound": 11953060175,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 11722257962,
+            "full": 11737165527,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 11105041087,
+          "bound": 11105041087,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 10508219757,
+            "full": 10550734409,
+            "target_only": 2664234
+          }
+        },
+        "29": {
+          "base": 20408209258,
+          "bound": 20408209258,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 16136597516,
+            "full": 16185467889,
+            "target_only": 15161930
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3499217041,
+          "bound": 3499217041,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7613168965,
+          "bound": 7613168965,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 13965564337,
+          "bound": 13965564337,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 46441246,
+            "full": 40102101,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 11176399240,
+          "bound": 11176399240,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 11040094812,
+            "full": 11052146346,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 14764695213,
+          "bound": 14764695213,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 14408187252,
+            "full": 14390072517,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14256466216,
+          "bound": 14256466216,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4126035625,
+            "full": 4137244377,
+            "target_only": 128844705
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2848335680,
+          "bound": 2848335680,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2078094132,
+            "full": 2074073400,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6601435102,
+          "bound": 6601435102,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 497646356,
+            "full": 556503470,
+            "target_only": 51357407
+          }
+        },
+        "29": {
+          "base": 13785696985,
+          "bound": 13785696985,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 553416682,
+            "full": 613987709,
+            "target_only": 50826234
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 14268297745,
+          "bound": 14268297745,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 13833800578,
+            "full": 13847484696,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7600703619,
+          "bound": 7600703619,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 6611839491,
+            "full": 6568838857,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 15823400946,
+          "bound": 15823400946,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8428705083,
+            "full": 8240496840,
+            "target_only": 80804018
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3217620357,
+          "bound": 3217620357,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2820533868,
+            "full": 2838072998,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 14130350570,
+          "bound": 14130350570,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 13465877328,
+            "full": 13441016017,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14508756880,
+          "bound": 14508756880,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4644887882,
+            "full": 4867248201,
+            "target_only": 457356094
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2399738414,
+          "bound": 2399738414,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1159211772,
+            "full": 1158456101,
+            "target_only": 14868742
+          }
+        },
+        "17": {
+          "base": 7680061256,
+          "bound": 7680061256,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 421924507,
+            "full": 431016188,
+            "target_only": 22327648
+          }
+        },
+        "29": {
+          "base": 13850889238,
+          "bound": 13850889238,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 257661362,
+            "full": 201712919,
+            "target_only": 12485804
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2066466019,
+          "bound": 2066466019,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 290445382,
+            "full": 316074998,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7359970322,
+          "bound": 7359970322,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1253312503,
+            "full": 1426278118,
+            "target_only": 140524680
+          }
+        },
+        "29": {
+          "base": 13858641345,
+          "bound": 13858641345,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 707078371,
+            "full": 692899984,
+            "target_only": 3424063
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2586558799,
+          "bound": 2586558799,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1806815234,
+            "full": 1841013268,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5576273501,
+          "bound": 5576273501,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2190545256,
+            "full": 2207728949,
+            "target_only": 12193103
+          }
+        },
+        "29": {
+          "base": 14014923355,
+          "bound": 14014923355,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 539610028,
+            "full": 551369894,
+            "target_only": 213497456
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 7713655821,
+          "bound": 7713655821,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 7443967740,
+            "full": 7463724844,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 3845204395,
+          "bound": 3845204395,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 373448525,
+            "full": 393256861,
+            "target_only": 13300962
+          }
+        },
+        "29": {
+          "base": 14418309943,
+          "bound": 14418309943,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 5044732619,
+            "full": 4988466986,
+            "target_only": 6338709
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2386706335,
+          "bound": 2386706335,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1856961469,
+            "full": 1867194557,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4380765028,
+          "bound": 4380765028,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2500048129,
+            "full": 2491247843,
+            "target_only": 25583160
+          }
+        },
+        "29": {
+          "base": 16148147994,
+          "bound": 16148147994,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 9683983176,
+            "full": 9611814453,
+            "target_only": 202135476
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1816180345,
+          "bound": 1816180345,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 744218521,
+            "full": 757608957,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6770856526,
+          "bound": 6770856526,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4659822936,
+            "full": 4740273876,
+            "target_only": 72792185
+          }
+        },
+        "29": {
+          "base": 14260569550,
+          "bound": 14260569550,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4044872715,
+            "full": 3963791440,
+            "target_only": 15364592
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4170081113,
+          "bound": 4170081113,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3536630243,
+            "full": 3544320982,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7177566597,
+          "bound": 7177566597,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 5935371792,
+            "full": 6021725491,
+            "target_only": 63081418
+          }
+        },
+        "29": {
+          "base": 15626622551,
+          "bound": 15626622551,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8047917568,
+            "full": 8130133413,
+            "target_only": 617197074
+          }
+        }
+      }
+    },
+    {
+      "extra": 1,
+      "scores": {
+        "13": {
+          "base": 62514539637,
+          "bound": 31049289271,
+          "one_less": {
+            "anchor_only": 62046086345,
+            "full": 62052432057,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 62046086345,
+            "full": 62052432057,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 51935459836,
+          "bound": 25829406747,
+          "one_less": {
+            "anchor_only": 51309982553,
+            "full": 51376911693,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 51309982553,
+            "full": 51376911693,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 23339096416,
+          "bound": 11741178901,
+          "one_less": {
+            "anchor_only": 19610136213,
+            "full": 19614416568,
+            "target_only": 9862028
+          },
+          "stress": {
+            "anchor_only": 19610136213,
+            "full": 19614416568,
+            "target_only": 9862028
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2362695445,
+          "bound": 2362695445,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1263653350,
+            "full": 1279343434,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7196775438,
+          "bound": 7196775438,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1430452783,
+            "full": 1462677785,
+            "target_only": 32045443
+          }
+        },
+        "29": {
+          "base": 13873000478,
+          "bound": 13873000478,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 898625775,
+            "full": 971985864,
+            "target_only": 102093056
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4400062178,
+          "bound": 4400062178,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4042617206,
+            "full": 4054134265,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5103115344,
+          "bound": 5103115344,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2484687758,
+            "full": 2442708565,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14080727168,
+          "bound": 14080727168,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1131951679,
+            "full": 1201785129,
+            "target_only": 217609938
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2241634903,
+          "bound": 2241634903,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1039502346,
+            "full": 1063031662,
+            "target_only": 1976600
+          }
+        },
+        "17": {
+          "base": 7104964686,
+          "bound": 7104964686,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 206675388,
+            "full": 238701927,
+            "target_only": 22401517
+          }
+        },
+        "29": {
+          "base": 13853059759,
+          "bound": 13853059759,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1188746519,
+            "full": 1195902345,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 8856385999,
+          "bound": 8856385999,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8617574848,
+            "full": 8650037619,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7767569794,
+          "bound": 7767569794,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 6768526054,
+            "full": 6742187382,
+            "target_only": 69896220
+          }
+        },
+        "29": {
+          "base": 14280036159,
+          "bound": 14280036159,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4150068577,
+            "full": 4241579742,
+            "target_only": 160909315
+          }
+        }
+      }
+    },
+    {
+      "extra": 4,
+      "scores": {
+        "13": {
+          "base": 124842397290,
+          "bound": 8967559348,
+          "one_less": {
+            "anchor_only": 12366963213,
+            "full": 12369330000,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 121114958817,
+            "full": 121133687728,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 302593944464,
+          "bound": 21486344432,
+          "one_less": {
+            "anchor_only": 30306003809,
+            "full": 30300163755,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 294153654788,
+            "full": 294109595946,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 89674269487,
+          "bound": 7646560157,
+          "one_less": {
+            "anchor_only": 9633927140,
+            "full": 9630325461,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 86028301050,
+            "full": 85999416195,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 6691846144,
+          "bound": 6691846144,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 9718051525,
+          "bound": 9718051525,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 16690685746,
+          "bound": 16690685746,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 0,
+            "full": 0,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2573680600,
+          "bound": 2573680600,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1809809222,
+            "full": 1819779839,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6165223973,
+          "bound": 6165223973,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1713449290,
+            "full": 1789271410,
+            "target_only": 44720062
+          }
+        },
+        "29": {
+          "base": 14045045272,
+          "bound": 14045045272,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2025234248,
+            "full": 2085642759,
+            "target_only": 218067743
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1745771962,
+          "bound": 1745771962,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 733563995,
+            "full": 756219520,
+            "target_only": 8404391
+          }
+        },
+        "17": {
+          "base": 5594564742,
+          "bound": 5594564742,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1727310564,
+            "full": 1756966302,
+            "target_only": 25991596
+          }
+        },
+        "29": {
+          "base": 13934696474,
+          "bound": 13934696474,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 813731082,
+            "full": 756766956,
+            "target_only": 85288643
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 11770865313,
+          "bound": 11770865313,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 11432704259,
+            "full": 11446583657,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6634306827,
+          "bound": 6634306827,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 5667137868,
+            "full": 5629895521,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 16531788174,
+          "bound": 16531788174,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 10358808637,
+            "full": 10265445570,
+            "target_only": 41266473
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3656161353,
+          "bound": 3656161353,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3110669230,
+            "full": 3122298501,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5100966050,
+          "bound": 5100966050,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1204250915,
+            "full": 1108333700,
+            "target_only": 67275706
+          }
+        },
+        "29": {
+          "base": 14108622383,
+          "bound": 14108622383,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2383772364,
+            "full": 2202363183,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4028400551,
+          "bound": 4028400551,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3351616961,
+            "full": 3381871681,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5829091841,
+          "bound": 5829091841,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2954316025,
+            "full": 2886030339,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14347257985,
+          "bound": 14347257985,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2727787934,
+            "full": 2735427303,
+            "target_only": 25700559
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 13372117208,
+          "bound": 13372117208,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 12628042492,
+            "full": 12646666732,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 25653927385,
+          "bound": 25653927385,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 24153080257,
+            "full": 24241559584,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14596479344,
+          "bound": 14596479344,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 749284622,
+            "full": 919987803,
+            "target_only": 424516659
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2023376511,
+          "bound": 2023376511,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 592159111,
+            "full": 584312676,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6650381487,
+          "bound": 6650381487,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 17365041,
+            "full": 176987470,
+            "target_only": 145930198
+          }
+        },
+        "29": {
+          "base": 14015532459,
+          "bound": 14015532459,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1266140901,
+            "full": 1416293175,
+            "target_only": 254512177
+          }
+        }
+      }
+    },
+    {
+      "extra": 4,
+      "scores": {
+        "13": {
+          "base": 19036631232,
+          "bound": 1863749205,
+          "one_less": {
+            "anchor_only": 1532327692,
+            "full": 1530973721,
+            "target_only": 437535933
+          },
+          "stress": {
+            "anchor_only": 17601997850,
+            "full": 17591068208,
+            "target_only": 427178170
+          }
+        },
+        "17": {
+          "base": 214337473131,
+          "bound": 16688288658,
+          "one_less": {
+            "anchor_only": 18923011853,
+            "full": 18918851349,
+            "target_only": 4847104662
+          },
+          "stress": {
+            "anchor_only": 204550627174,
+            "full": 204519492578,
+            "target_only": 4837306110
+          }
+        },
+        "29": {
+          "base": 367633256241,
+          "bound": 29583373548,
+          "one_less": {
+            "anchor_only": 33114524711,
+            "full": 33124797777,
+            "target_only": 9344967312
+          },
+          "stress": {
+            "anchor_only": 350541541020,
+            "full": 350623724274,
+            "target_only": 9416867282
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3011736623,
+          "bound": 3011736623,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2235126594,
+            "full": 2253739245,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6770909645,
+          "bound": 6770909645,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1144900276,
+            "full": 1276598695,
+            "target_only": 109312672
+          }
+        },
+        "29": {
+          "base": 13833821518,
+          "bound": 13833821518,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 188519937,
+            "full": 141419580,
+            "target_only": 1478569
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 4648649848,
+          "bound": 4648649848,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4355374366,
+            "full": 4354940928,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4866897531,
+          "bound": 4866897531,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2035025051,
+            "full": 2038051296,
+            "target_only": 15533367
+          }
+        },
+        "29": {
+          "base": 14199639584,
+          "bound": 14199639584,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3219937952,
+            "full": 3263962412,
+            "target_only": 281008726
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 8215412125,
+          "bound": 8215412125,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 7969222102,
+            "full": 7979104458,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5223810507,
+          "bound": 5223810507,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3453903374,
+            "full": 3365760422,
+            "target_only": 48883607
+          }
+        },
+        "29": {
+          "base": 13906266748,
+          "bound": 13906266748,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 456641648,
+            "full": 472682581,
+            "target_only": 38249833
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2640995549,
+          "bound": 2640995549,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1983282174,
+            "full": 2003627482,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6199491529,
+          "bound": 6199491529,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3917062986,
+            "full": 3865567770,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14211744601,
+          "bound": 14211744601,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3685459595,
+            "full": 3661473757,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2107732485,
+          "bound": 2107732485,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 898372002,
+            "full": 914572527,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6441995361,
+          "bound": 6441995361,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1041436818,
+            "full": 970564321,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14021710505,
+          "bound": 14021710505,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1164793718,
+            "full": 1067170249,
+            "target_only": 2043485
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2515034862,
+          "bound": 2515034862,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1935293513,
+            "full": 1948390596,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5439542628,
+          "bound": 5439542628,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3233590304,
+            "full": 3212955400,
+            "target_only": 81926002
+          }
+        },
+        "29": {
+          "base": 13967155352,
+          "bound": 13967155352,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2220311232,
+            "full": 2301486734,
+            "target_only": 76033959
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 8053508161,
+          "bound": 8053508161,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 7771409709,
+            "full": 7795459228,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4562543602,
+          "bound": 4562543602,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3117967850,
+            "full": 3184384406,
+            "target_only": 16176185
+          }
+        },
+        "29": {
+          "base": 15572642660,
+          "bound": 15572642660,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8172502875,
+            "full": 8238982334,
+            "target_only": 257940155
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 3148536334,
+          "bound": 3148536334,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2504422177,
+            "full": 2509820343,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5645289464,
+          "bound": 5645289464,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2532343194,
+            "full": 2552107847,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 13879723011,
+          "bound": 13879723011,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 272067037,
+            "full": 299061729,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 9377913912,
+          "bound": 9377913912,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8577940877,
+            "full": 8587386016,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 13361911185,
+          "bound": 13361911185,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 11427692301,
+            "full": 11515992660,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 19615754972,
+          "bound": 19615754972,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 13533238247,
+            "full": 13419054258,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2281255541,
+          "bound": 2281255541,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1091560643,
+            "full": 1103873944,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 6911497717,
+          "bound": 6911497717,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 528181747,
+            "full": 714429365,
+            "target_only": 169911567
+          }
+        },
+        "29": {
+          "base": 13909394968,
+          "bound": 13909394968,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1387876322,
+            "full": 1343307155,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 1,
+      "scores": {
+        "13": {
+          "base": 104233368314,
+          "bound": 51342374815,
+          "one_less": {
+            "anchor_only": 103374088143,
+            "full": 103378307568,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 103374088143,
+            "full": 103378307568,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 41855228062,
+          "bound": 20635537227,
+          "one_less": {
+            "anchor_only": 41313436321,
+            "full": 41342294471,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 41313436321,
+            "full": 41342294471,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 42260216356,
+          "bound": 20944627132,
+          "one_less": {
+            "anchor_only": 40214100831,
+            "full": 40143242441,
+            "target_only": 0
+          },
+          "stress": {
+            "anchor_only": 40214100831,
+            "full": 40143242441,
+            "target_only": 0
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2131088003,
+          "bound": 2131088003,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 307122406,
+            "full": 320491313,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 7847157106,
+          "bound": 7847157106,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1344355908,
+            "full": 1478507920,
+            "target_only": 106046880
+          }
+        },
+        "29": {
+          "base": 13866656933,
+          "bound": 13866656933,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1173931060,
+            "full": 1241175044,
+            "target_only": 61877751
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2484908882,
+          "bound": 2484908882,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1951969964,
+            "full": 1958464231,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4437806423,
+          "bound": 4437806423,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1526506096,
+            "full": 1508645997,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14036230626,
+          "bound": 14036230626,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2871932246,
+            "full": 2894682066,
+            "target_only": 6096433
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 8501261772,
+          "bound": 8501261772,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 8230003882,
+            "full": 8243737145,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 29960365224,
+          "bound": 29960365224,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 29607969875,
+            "full": 29639535256,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 25940963634,
+          "bound": 25940963634,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 22782429520,
+            "full": 22790797984,
+            "target_only": 507203758
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 7844767477,
+          "bound": 7844767477,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 7633338920,
+            "full": 7642933109,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4253339671,
+          "bound": 4253339671,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1267892826,
+            "full": 1288431824,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 13931845491,
+          "bound": 13931845491,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 688639165,
+            "full": 720231894,
+            "target_only": 189392103
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 7045616692,
+          "bound": 7045616692,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 6740368210,
+            "full": 6776229173,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5499054034,
+          "bound": 5499054034,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 4045249395,
+            "full": 4144077163,
+            "target_only": 60477095
+          }
+        },
+        "29": {
+          "base": 14263338717,
+          "bound": 14263338717,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3341322569,
+            "full": 3517270068,
+            "target_only": 411493213
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 2055236084,
+          "bound": 2055236084,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1335531496,
+            "full": 1353763035,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 5518171941,
+          "bound": 5518171941,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 2840906991,
+            "full": 2867596299,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 13974636370,
+          "bound": 13974636370,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1195607519,
+            "full": 1162902302,
+            "target_only": 129291785
+          }
+        }
+      }
+    },
+    {
+      "extra": 0,
+      "scores": {
+        "13": {
+          "base": 1556290747,
+          "bound": 1556290747,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 136779156,
+            "full": 155531187,
+            "target_only": 0
+          }
+        },
+        "17": {
+          "base": 4917684978,
+          "bound": 4917684978,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 1087906448,
+            "full": 1031133764,
+            "target_only": 0
+          }
+        },
+        "29": {
+          "base": 14234312004,
+          "bound": 14234312004,
+          "one_less": null,
+          "stress": {
+            "anchor_only": 3568935193,
+            "full": 3659043409,
+            "target_only": 22620135
+          }
+        }
+      }
+    }
+  ]
+}
