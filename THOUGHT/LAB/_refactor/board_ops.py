@@ -27,7 +27,7 @@ def claims(db, posts):
             if tag in posts and posts[tag].version == version}
 
 
-def reserve(db, args, now, posts, pending, changes, waiting, addressed):
+def reserve_result(db, args, now, posts, pending, changes, waiting, addressed):
     """Caller holds BEGIN IMMEDIATE through the eligibility check and insertion."""
     if args.action != "take":
         row = db.execute("SELECT tag,version FROM task_claims WHERE id=? AND owner=? AND expires>?",
@@ -37,7 +37,7 @@ def reserve(db, args, now, posts, pending, changes, waiting, addressed):
         tag, version = row
         if args.action == "drop":
             db.execute("UPDATE task_claims SET expires=? WHERE id=?", (now, args.id))
-            return f"Released task #{args.id} {tag}"
+            return dict(id=tag, claim=args.id, status="RELEASED")
         if tag not in posts or posts[tag].version != version:
             raise ValueError("Task changed. Review before claiming again")
     else:
@@ -62,7 +62,18 @@ def reserve(db, args, now, posts, pending, changes, waiting, addressed):
             raise ValueError("Claim replaced")
         number = args.id
         db.execute("UPDATE task_claims SET expires=? WHERE id=?", (end, number))
-    return f"Task #{number} {tag} held by {args.reader} for {args.minutes}m"
+    return dict(id=tag, claim=number, status="HELD", owner=args.reader, expires=end)
+
+
+def reservation_line(result, minutes):
+    if result["status"] == "RELEASED":
+        return f"Released task #{result['claim']} {result['id']}"
+    return f"Task #{result['claim']} {result['id']} held by {result['owner']} for {minutes}m"
+
+
+def reserve(db, args, now, posts, pending, changes, waiting, addressed):
+    result = reserve_result(db, args, now, posts, pending, changes, waiting, addressed)
+    return reservation_line(result, getattr(args, "minutes", None))
 
 
 def prior_trials(posts, lanes, changes):

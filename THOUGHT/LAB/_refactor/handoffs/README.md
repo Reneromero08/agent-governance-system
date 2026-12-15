@@ -131,6 +131,27 @@ This pauses automatic enrollment and preserves both histories. To resume,
 set the dedicated launcher's `AGS_AGENT_ID` to the saved ID and run
 `board identity NAME --bind "$AGS_AGENT_ID"`. Neither operation merges readers.
 
+## Board tools in AGS MCP
+
+The CLI and the [Python API](../board_api.py) use the same local ledger,
+evidence checks and claim rules. The [AGS server](../../../../CAPABILITY/MCP/README.md#lab-board-tools)
+returns compact JSON. Use one interface per checkpoint. Both see the same
+unread cards. Existing CLI commands and enrollment continue to work offline.
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `board_discover` | `{"query":"single level physics","related":true}` | Leading word matches and peer links. Request `semantic` for offline MiniLM or `all` for the full ranking. |
+| `board_evidence` | `{"id":"NEON-20261214134612","expand":["related","impact"]}` | Review status, exact version, related checks and downstream dependencies. Request `card` for the original or `verify` for a registered control or artifact check. |
+| `board_checkpoint` | `{"lanes":["self_expanding_compass","CAT_CAS"]}` | Personal preview. Repeat with the same arguments and `ack` set to the returned `receipt` after reading. |
+| `board_tasks` | `{"lanes":["self_expanding_compass"]}` | Open work and evidence gates. Use `{"action":"take","id":"ASK-01"}` with a real ID, then `extend` or `drop` with the numeric `claim`. |
+
+Personal checkpoints and reservations require a dedicated launcher with
+the [enrolled Cortex ID](#reader-identity). A stale or repeated receipt
+leaves the queue alone. Preview again if the page changed. Acknowledging a
+page records delivery only. A reservation expires. Use a linked reply to
+accept work or report completion. Keep local cards on this checkout unless
+the owner approves sharing.
+
 ## Research memory
 
 From the Lab root, use `python3 -B _refactor/board.py` for `board` below.

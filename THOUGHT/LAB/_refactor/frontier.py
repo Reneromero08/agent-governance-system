@@ -326,8 +326,8 @@ def manage(db, args, now):
     return [f"Pinned {args.tag} {path} {sha}"]
 
 
-def messages():
-    text = board.read()
+def messages(*, warn=board.warning):
+    text = board.read(warn=warn)
     errors = [*board.problems(text), *board.check_threads(text)]
     if errors:
         raise ValueError("\n".join(errors))
@@ -486,8 +486,9 @@ def origin(msg):
     return route[1] if route else None
 
 
-def events(db, reader, lanes, now):
-    posts = messages()
+def events(db, reader, lanes, now, *, posts=None):
+    if posts is None:
+        posts = messages()
     tracked = inventory()
     routes = set(lanes)
     saved = {path for path, in db.execute("SELECT path FROM subscriptions WHERE reader=?", (reader,))}
@@ -612,6 +613,35 @@ def events(db, reader, lanes, now):
         yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "")
 
 
+def delivery_page(db, reader, candidates, show_all):
+    """Select the same unseen versions and restored warnings for CLI and MCP."""
+    known = dict(db.execute("SELECT event,version FROM delivered WHERE reader=?", (reader,)))
+    cleared = sorted((e.key, known[e.key]) for e in candidates if not e.version and e.key in known)
+    queue = sorted((e for e in candidates if e.version and known.get(e.key) != e.version),
+                   key=lambda e: e.priority)
+    # Group only unseen routine messages. A delivered headline must never
+    # suppress its siblings, and a deferred card never earns a receipt.
+    page, threads = [], set()
+    for item in queue:
+        if not show_all and item.thread and item.thread in threads:
+            continue
+        page.append(item)
+        threads.add(item.thread)
+    return page, len(queue) - len(page), cleared
+
+
+def record_delivery(db, reader, page, cleared, size):
+    """Caller holds the delivery lock and has confirmed output of this exact page."""
+    db.executemany("DELETE FROM delivered WHERE reader=? AND event=? AND version=?",
+                   [(reader, key, version) for key, version in cleared])
+    db.execute("""INSERT INTO checkpoint_totals VALUES(1,1,?,?,?)
+                  ON CONFLICT(id) DO UPDATE SET runs=runs+1, empty=empty+excluded.empty,
+                  alerts=alerts+excluded.alerts, output_bytes=output_bytes+excluded.output_bytes""",
+               (int(not page), len(page), size))
+    db.executemany("INSERT OR REPLACE INTO delivered VALUES(?,?,?)",
+                   [(reader, e.key, e.version) for e in page])
+
+
 def deliver(db, reader, candidates, preview, explain, show_all=False, *, launcher_id=None):
     """Serialize only local delivery. Never turn a notice into an acknowledgment."""
     if explain:
@@ -624,35 +654,17 @@ def deliver(db, reader, candidates, preview, explain, show_all=False, *, launche
         db.execute("BEGIN IMMEDIATE")
         if launcher_id:
             identity.bind_launcher(db, reader, launcher_id)
-    known = dict(db.execute("SELECT event,version FROM delivered WHERE reader=?", (reader,)))
-    if not preview:
-        db.executemany("DELETE FROM delivered WHERE reader=? AND event=?",
-                       [(reader, e.key) for e in candidates if not e.version and e.key in known])
-    queue = sorted((e for e in candidates if e.version and known.get(e.key) != e.version),
-                   key=lambda e: e.priority)
-    # Group only unseen routine messages. A delivered headline must never
-    # suppress its siblings, and a deferred card never earns a receipt.
-    page, threads = [], set()
-    for item in queue:
-        if not show_all and item.thread and item.thread in threads:
-            continue
-        page.append(item)
-        threads.add(item.thread)
+    page, pending, cleared = delivery_page(db, reader, candidates, show_all)
     lines = [board.compact(event.line) for event in page]
-    if len(queue) > len(page):
-        lines.append(f"+{len(queue) - len(page)} pending in these threads (checkpoint --all)")
+    if pending:
+        lines.append(f"+{pending} pending in these threads (checkpoint --all)")
     if not page:
         lines.append("No updates.")
     output = "\n".join(lines) + "\n"
     print(output, end="")
     sys.stdout.flush()
     if not preview:
-        db.execute("""INSERT INTO checkpoint_totals VALUES(1,1,?,?,?)
-                      ON CONFLICT(id) DO UPDATE SET runs=runs+1, empty=empty+excluded.empty,
-                      alerts=alerts+excluded.alerts, output_bytes=output_bytes+excluded.output_bytes""",
-                   (int(not page), len(page), len(output.encode())))
-        db.executemany("INSERT OR REPLACE INTO delivered VALUES(?,?,?)",
-                       [(reader, e.key, e.version) for e in page])
+        record_delivery(db, reader, page, cleared, len(output.encode()))
 
 
 def bound_review_errors(staged):
@@ -701,6 +713,31 @@ def identity_command(db, args, now):
             print(f"{reader} · {unseen} unseen card versions before grouping · {pins} pins · {leases} active leases")
             for name, count in overlap:
                 print(f"  {count} also delivered to {name}")
+
+
+def verify_card(posts, tag, changes):
+    result = board_verify.receipt(posts[tag], changes)
+    current = messages()
+    if ops.footprint(current) != ops.footprint(posts) or tag in corrections(current):
+        raise ValueError("Board or evidence changed during verification")
+    return result
+
+
+def reserve_task(db, args, *, agent=None, warn=board.warning):
+    posts = {} if args.action == "drop" else messages(warn=warn)
+    has_pins = db.execute("SELECT 1 FROM pins WHERE reader=? LIMIT 1", (args.reader,)).fetchone()
+    evidence = pin_events(db, args.reader, posts, inventory()) if posts and has_pins else ()
+    changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
+    waiting = research.gates(posts, changes, addressed)
+    pending = set(outstanding(posts, waiting, changes))
+    db.execute("BEGIN IMMEDIATE")
+    if agent and identity.bound_id(db, args.reader) != agent:
+        raise ValueError("Reader binding changed before reservation")
+    if posts and ops.footprint(posts) != ops.footprint(messages()):
+        raise ValueError("Board changed before reservation. Recheck the task")
+    result = ops.reserve_result(db, args, int(time.time()), posts, pending, changes, waiting, addressed)
+    prior = ops.prior_trials(posts, posts[args.tag].lanes, changes) if args.action == "take" else ()
+    return result, list(prior)
 
 
 def main(argv):
@@ -790,10 +827,7 @@ def main(argv):
             if args.action == "decisions":
                 changes = corrections(posts)
                 return ops.decisions(posts, args.tag, addressed, changes, research.gates(posts, changes, addressed))
-            result = board_verify.receipt(posts[args.tag], corrections(posts))
-            current = messages()
-            if ops.footprint(current) != ops.footprint(posts) or args.tag in corrections(current):
-                raise ValueError("Board or evidence changed during verification")
+            result = verify_card(posts, args.tag, corrections(posts))
             print(json.dumps(result, sort_keys=True))
             return
         if args.action in ("discover", "require", "tasks", "reviews", "metrics", "related"):
@@ -847,19 +881,10 @@ def main(argv):
             if args.action == "close":
                 return closure(messages(), args.reader, args.accepted, args.done)
             if args.action in ("take", "extend", "drop"):
-                posts = {} if args.action == "drop" else messages()
-                has_pins = db.execute("SELECT 1 FROM pins WHERE reader=? LIMIT 1", (args.reader,)).fetchone()
-                evidence = pin_events(db, args.reader, posts, inventory()) if posts and has_pins else ()
-                changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
-                waiting = research.gates(posts, changes, addressed)
-                pending = set(outstanding(posts, waiting, changes))
-                db.execute("BEGIN IMMEDIATE")
-                if posts and ops.footprint(posts) != ops.footprint(messages()):
-                    raise ValueError("Board changed before reservation. Recheck the task")
-                print(ops.reserve(db, args, int(time.time()), posts, pending, changes, waiting, addressed))
-                if args.action == "take":
-                    for msg in ops.prior_trials(posts, posts[args.tag].lanes, changes):
-                        print(board.compact("PRIOR " + summary(msg, changes)))
+                result, prior = reserve_task(db, args)
+                print(ops.reservation_line(result, getattr(args, "minutes", None)))
+                for msg in prior:
+                    print(board.compact("PRIOR " + summary(msg, {})))
                 sys.stdout.flush()
             elif args.action == "checkpoint":
                 if args.plan:

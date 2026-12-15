@@ -163,7 +163,11 @@ def merge(text, extras):
     return "\n\n".join(part.strip() for part in [text[:start], *extras, text[start:]] if part.strip())
 
 
-def read(strict=False):
+def warning(message):
+    print(message, file=sys.stderr)
+
+
+def read(strict=False, *, warn=warning):
     if BOARD.is_symlink() or CARDS.is_symlink():
         raise ValueError("Expected a regular Lab board and handoff directory")
     base = BOARD.read_text(encoding="utf-8")
@@ -182,12 +186,12 @@ def read(strict=False):
         except (OSError, ValueError) as exc:
             if strict:
                 raise
-            print(compact(f"Board warning | skipping {path.name} | {exc}"), file=sys.stderr)
+            warn(compact(f"Board warning | skipping {path.name} | {exc}"))
     text = merge(base, [body for _, body in sorted(extras, reverse=True)])
-    return text if strict else isolate(text, reserved)
+    return text if strict else isolate(text, reserved, warn=warn)
 
 
-def isolate(text, original=()):
+def isolate(text, original=(), *, warn=warning):
     """Discard broken live branches for this read only. Never repair a file or validate Git here."""
     entries = list(posts(text))
     broken, missing_id = {}, False
@@ -197,7 +201,7 @@ def isolate(text, original=()):
         if not tag:
             if title not in LEGACY:
                 missing_id = True
-                print(compact(f"Board warning | skipping unnamed post | {title}"), file=sys.stderr)
+                warn(compact(f"Board warning | skipping unnamed post | {title}"))
             continue
         if tag in replies:
             broken[tag] = "duplicate ID"
@@ -243,10 +247,9 @@ def isolate(text, original=()):
                 broken[child] = f"blocked by {parent}"
                 queue.append(child)
     for tag in initial:
-        print(compact(f"Board warning | skipping {tag} | {broken[tag]}"), file=sys.stderr)
+        warn(compact(f"Board warning | skipping {tag} | {broken[tag]}"))
     if len(broken) > len(initial):
-        print(f"Board warning | withheld {len(broken) - len(initial)} downstream cards until repaired",
-              file=sys.stderr)
+        warn(f"Board warning | withheld {len(broken) - len(initial)} downstream cards until repaired")
     start = HEADING.search(text).start()
     return merge(text[:start], [body for tag, title, _, body in entries
                                 if tag not in broken and (tag or title in LEGACY)])

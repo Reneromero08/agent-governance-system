@@ -6,7 +6,6 @@ import json
 import math
 import re
 import subprocess
-import sys
 
 if __package__:
     from . import board
@@ -62,40 +61,52 @@ def leads(scores, cards, show_all):
     return ranked[:max(gaps)[1]] if gaps else ranked
 
 
-def discover(posts, args, changes, summarize, read_current):
-    cards = [m for m in posts.values() if not args.lane or m.lanes.intersection(args.lane)]
+def rankings(posts, queries, lanes, read_current, *, semantic=True, show_all=False, warn=board.warning):
+    """Yield independent score components. Selection never mixes their scales."""
+    cards = [m for m in posts.values() if not lanes or m.lanes.intersection(lanes)]
     if not cards:
-        print("No cards in scope.")
-        return set()
-    if any(not q.strip() for q in args.queries):
+        return
+    if any(not q.strip() for q in queries):
         raise ValueError("Provide a research question")
-    rankings = None
-    if not getattr(args, "lexical", False):
+    vectors = None
+    if semantic:
         try:
-            rankings = similarities(args.queries, cards)
+            vectors = similarities(queries, cards)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
-            print(f"Semantic search unavailable. Using word overlap. {exc}", file=sys.stderr)
+            warn(f"Semantic search unavailable. Using word overlap. {exc}")
     # Model startup is long enough for another agent to edit evidence or
     # post a correction. Never show a stale ranking as the live board.
-    current = read_current()
-    if {k: m.version for k, m in posts.items()} != {k: m.version for k, m in current.items()}:
-        raise ValueError("Board changed during discovery. Rerun for current results.")
-    shown = set()
-    for i, (query, weights) in enumerate(zip(args.queries, lexical(args.queries, cards), strict=True)):
+    if semantic:
+        current = read_current()
+        if {k: m.version for k, m in posts.items()} != {k: m.version for k, m in current.items()}:
+            raise ValueError("Board changed during discovery. Rerun for current results.")
+    for i, (query, weights) in enumerate(zip(queries, lexical(queries, cards), strict=True)):
         # Keep every prior semantic lead. Union the independently selected lexical
         # cluster, with scores labelled separately rather than mixing unlike scales.
-        matches = {m.tag: (f"{s:.3f}", m) for s, m in
-                   (leads(rankings[i], cards, args.all) if rankings is not None else [])}
-        for weight, msg in leads(weights, cards, args.all):
-            if weight > 0 or (args.all and rankings is None):
-                prefix = matches.get(msg.tag, ("",))[0]
-                matches[msg.tag] = ((prefix + f" WORDS {weight:.3f}").strip(), msg)
-        print(f"Leads for {board.compact(query)} ({len(matches)}/{len(cards)})")
-        for score, msg in matches.values():
+        matches = {m.tag: {"cosine": s} for s, m in
+                   (leads(vectors[i], cards, show_all) if vectors is not None else [])}
+        for weight, msg in leads(weights, cards, show_all):
+            if weight > 0 or (show_all and vectors is None):
+                matches.setdefault(msg.tag, {})["words"] = weight
+        yield query, len(cards), matches
+
+
+def discover(posts, args, changes, summarize, read_current):
+    shown = set()
+    scope = 0
+    for query, scope, matches in rankings(posts, args.queries, args.lane, read_current,
+                                          semantic=not getattr(args, "lexical", False),
+                                          show_all=getattr(args, "all", False)):
+        print(f"Leads for {board.compact(query)} ({len(matches)}/{scope})")
+        for tag, scores in matches.items():
+            msg = posts[tag]
+            score = " ".join(f"{'WORDS ' if key == 'words' else ''}{value:.3f}" for key, value in scores.items())
             shown.add(msg.tag)
             print(f"{score} {board.compact(summarize(msg, changes))}")
-        if len(matches) < len(cards):
+        if len(matches) < scope:
             print("Use --all for the full ranking.")
+    if not scope:
+        print("No cards in scope.")
     return shown
 
 
@@ -195,7 +206,7 @@ def gates(posts, changes, addressed):
     return waiting
 
 
-def task_lines(posts, pending, changes, waiting, lanes, claims=None, now=0):
+def task_rows(posts, pending, changes, waiting, lanes, claims=None, now=0):
     for tag in pending:
         msg = posts[tag]
         if lanes and not msg.lanes.intersection(lanes):
@@ -203,18 +214,34 @@ def task_lines(posts, pending, changes, waiting, lanes, claims=None, now=0):
         if tag in changes:
             status = "RECHECK"
         elif waiting.get(tag):
-            status = "WAIT " + " ".join(waiting[tag])
+            status = "WAIT"
         else:
             status = {"Request": "READY", "Accepted": "ACTIVE", "Blocked": "BLOCKED"}[msg.state]
         owner = msg.recipient if msg.state == "Request" else msg.author
         claim = (claims or {}).get(tag)
+        row = dict(id=tag, title=msg.headline, status=status, owner=owner)
+        if status == "WAIT":
+            row["waiting"] = waiting[tag]
         if claim and tag not in changes and not waiting.get(tag):
             number, name, end = claim
+            row["claim"] = number
             if end > now:
-                status, owner = f"HELD #{number} ({end-now}s)", name
+                row.update(status="HELD", owner=name, expires=end)
             else:
-                status = f"AVAILABLE after #{number}"
-        yield board.compact(f"{status} {tag} · {owner} · {msg.headline}")
+                row["status"] = "AVAILABLE"
+        yield row
+
+
+def task_lines(posts, pending, changes, waiting, lanes, claims=None, now=0):
+    for row in task_rows(posts, pending, changes, waiting, lanes, claims, now):
+        status = row["status"]
+        if status == "WAIT":
+            status += " " + " ".join(row["waiting"])
+        if status == "HELD":
+            status += f" #{row['claim']} ({row['expires']-now}s)"
+        if status == "AVAILABLE":
+            status += f" after #{row['claim']}"
+        yield board.compact(f"{status} {row['id']} · {row['owner']} · {row['title']}")
 
 
 def reproduction_seconds(reports):
