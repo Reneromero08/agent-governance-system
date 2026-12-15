@@ -1,0 +1,43 @@
+{
+  "mode": "complementary",
+  "receipt": "01bdfe52c113e198c2bc6f6e3d38066c",
+  "recovery": "One stalled normalization worker was stopped after 903 seconds. Resuming the same receipt reverified three answers and completed the remaining assignment.",
+  "reports": [
+    {
+      "job": "spectral",
+      "session": "ses_d85cc7fc1ffeBz3pRF76rlDVES",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "1f8d552c7dae8b73a4f58037742161a03f5adfe1e8d620bf4b58a8a8dbb5319e",
+      "answer_sha256": "9a571b273aa2a7609bc13447962ef7881038a4c0333a3ec5d940eba12adb0ab5",
+      "reused": true,
+      "review": "Kept the compactness and isolation requirements. Put the corrected trial in the Dirichlet operator domain, not the harmonic lift with nonzero trace. Proved uniqueness separately via incompatible orthogonal norms."
+    },
+    {
+      "job": "boundary",
+      "session": "ses_d85cc7fbaffe10sj0bU7KIwXfy",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "51c6ac8df7a5fb6f630a05fb804f24dc93a4e9ed8ed9ad9f930fd92bda7d66b4",
+      "answer_sha256": "6ea9f86edf4317242d02de9eef4e51972d371c7319457ac81f1a1defee1b9b7c",
+      "reused": true,
+      "review": "Kept the one-variable tensor split. Used a larger ellipse of parameter 3 with a direct integral majorant and 96 roots. The reviewer used a different ellipse and an unnecessary small-argument estimate."
+    },
+    {
+      "job": "normalization",
+      "session": "ses_d85be88a4ffejuviE1hgY1tgSv",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "acb75e3a5d67e719a056e9ea830cd9aff26cbe59a60892ad01eaf304aac99f56",
+      "answer_sha256": "29a56170c7fc153b8332bca7239ee195a4eda94fb3ac0a56de1456ad56005826",
+      "reused": false,
+      "review": "A fixed-height extraction would be too weak, as the reviewer warned. Rejected the proposed need for a Hecke bound. Evaluate at height inversely proportional to the mode length and prove a contraction in the global supremum. Checking each integer linear combination avoids relying on the numerical rank or singular values."
+    },
+    {
+      "job": "geometry",
+      "session": "ses_d85cc7fc6ffex8556FQic6H7Cl",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "d54750d4fa9b70c58b9fe23f0e3faded3fefe9041d35e2319bafad6bbec87624",
+      "answer_sha256": "e5a6eba0dcfaeaf1e1e81ccc4f55a291cf501c6c7386f8ddbf66c9057cc9e67d",
+      "reused": true,
+      "review": "Confirmed the mirror angles and the distinction between an angular series and one Euler product. Used a weak reflected test to cover all finite corners without assuming smoothness there."
+    }
+  ]
+}
