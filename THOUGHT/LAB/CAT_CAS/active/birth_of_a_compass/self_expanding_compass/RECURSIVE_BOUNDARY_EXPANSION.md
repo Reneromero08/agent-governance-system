@@ -33,6 +33,16 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 47.** In [buying refutations](generating_refutations/REPORT.md)
+the eighth neural view carried a program selected on 144 imagined
+exercises. Targeted questions verified 381 of 384 forecasts versus 186
+at random timing with identical purchase counts, and 352 for the parent.
+The new reader had zero wrong releases, declined all 192 stress cases
+and spent 7.39% more measured work than its parent on the 384 forecasts.
+Two refusals still admitted conflicting worlds. One never opened the
+search. Can the same disagreement principle replace the inherited 416
+readings at startup and teach the Compass which erasures carry evidence?
+
 **2026-12-14 at Reader 46.** In [learning when to forget](generating_counterexamples/REPORT.md),
 four incomplete memories generated 1,632 simulated histories. Training
 on them selected a new ranking of clocks. It improved verified forecasts
