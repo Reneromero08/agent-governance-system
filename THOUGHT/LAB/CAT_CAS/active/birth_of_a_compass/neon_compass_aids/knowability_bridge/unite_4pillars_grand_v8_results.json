@@ -1,0 +1,658 @@
+{
+  "frame": "bridge",
+  "branch_status": "OPEN",
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "unified_vm_v8_source": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/holo_qemu_unified_4pillar_vm_v8.c",
+  "unified_vm_v8_elf_bytes": 346512,
+  "unified_vm_v8_elf_sha256": "1d37ebaa9b2f4ef7584b60568dd95a697a8055d352ebfd01eadc907307101d63",
+  "unified_vm_v8_opcodes": 37,
+  "compiled_in_problem_tables": 0,
+  "zero_expected_answers_in_holo_packets": true,
+  "elf_banned_float_div64_tokens": [],
+  "expected_tape_sha256": "7911f3ffb8a3b451c3f9426e45853ebd74039ca599e7e2c276008f14f2148017",
+  "expected_work_tape_sha256": "728094b3381a9a67d4ce754bbed494fc161e7de4f8c86100cac70485f8911b48",
+  "holo_v140_chain": {
+    "n_steps": 6,
+    "schema_errors": 0,
+    "final_ledger_sha256": "c49ea9604a7cc1005b43a3729a83e76436e9a0daaa15f90f56184ff4f0ffdfd7",
+    "steps": [
+      {
+        "step": 1,
+        "step_id": "boot1_op18_volatile_all4walls_4way_steered",
+        "opcode": 18,
+        "holo_json_sha256": "22b8d6fd49585767a53f4b24fbd8eef72c5f993418315279f7c881e09b680934",
+        "initrd_sha256": "7dbfeab173d28bc2408fbeaa5761a425f9c13bec97677fc41849b4b22e7b7415",
+        "initrd_bytes": 1231648,
+        "qemu_s": 119.043,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 2,
+        "step_id": "boot2_op18_quiet_lean_control_ablation",
+        "opcode": 18,
+        "holo_json_sha256": "debb856201b77e3fa4d4c1d32841bc286679fdf089f31f1e2b25ecce043a4ad3",
+        "initrd_sha256": "23e16d8dac5c18d8768e5addf0ef136d200304bc7f38cdcc1c7c413a891507e5",
+        "initrd_bytes": 1217312,
+        "qemu_s": 31.718,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 3,
+        "step_id": "boot3_op35_wall3_slm2_1M_zeroclean_and_4M_sub120",
+        "opcode": 35,
+        "holo_json_sha256": "e2573ac2408f3ba5a4e8e9fff6cc79643f8e5a6f6dd82633425b4a3dc2700b38",
+        "initrd_sha256": "3e4901d11c336c781edd05ec2548008161df3ce1a96326a78f8e437ed435eff8",
+        "initrd_bytes": 84,
+        "qemu_s": 57.32,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 4,
+        "step_id": "boot4_op37_world_first_zeroshot_n8192_128x_scale",
+        "opcode": 37,
+        "holo_json_sha256": "cbcac65dc6e98706db5d4f6a6be3c7b8463389a6e6485c9bd41a12777afc040d",
+        "initrd_sha256": "f294b99e6eb3176d5e0217f552eecf37e9378e5d6a7a3564a91d6d92d216aaaf",
+        "initrd_bytes": 9435220,
+        "qemu_s": 232.813,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 5,
+        "step_id": "boot5_op29_qemu_p145_pure_cavity",
+        "opcode": 29,
+        "holo_json_sha256": "2a962ced94c5f831bb4f1276542935dccfd5c78c66f6c2f4d04ae8d84c18f48c",
+        "initrd_sha256": "f13bb430831685b712236189301b9de06d8d798dcd4636ce62207b5ff3a148f5",
+        "initrd_bytes": 17530,
+        "qemu_s": 18.492,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 6,
+        "step_id": "boot6_op18_5stage_v7_wave32_regression",
+        "opcode": 18,
+        "holo_json_sha256": "f1a688c82e1b8df57f35d788fc07faf899d393ab3b55795d9137d076ea596776",
+        "initrd_sha256": "80d41d808a5d061a8236f38104c452011e2643252a555af4d98802abdcb14481",
+        "initrd_bytes": 127668,
+        "qemu_s": 5.415,
+        "tape_restored_exact": true
+      }
+    ]
+  },
+  "boot1_vs_boot2_all4walls_4way_adaptive_ablation": {
+    "stage_opcodes": [
+      32,
+      33,
+      34,
+      37,
+      36,
+      35,
+      29
+    ],
+    "zero_rng_confound_lanczos_seed_hex": "0x13579bdf",
+    "volatile_boot1": {
+      "qemu_s": 119.043,
+      "bus_steered_consumers": 4,
+      "final_bus": [
+        1398031698,
+        4724,
+        9,
+        2,
+        12,
+        4,
+        5,
+        1517289984
+      ],
+      "in_guest_chain_sha256": "0758b82cdcf1f61bc309f1656259023e795b7c95e02be9286ef7f365d2bc9d45",
+      "s1_op32_wave34a_cold48": {
+        "n_streams": 16,
+        "issued_match": 16,
+        "paid_match": 16,
+        "exact_ok": 12,
+        "stress_issued": 0,
+        "fut_ok": 1536,
+        "fut_tot": 1536,
+        "total_paid": 4724,
+        "volatility_events": 9,
+        "steering_mode": 2,
+        "nk3_skip_detected": true
+      },
+      "s2_op33_wave34b_gf2053": {
+        "n_cases": 16,
+        "exact": 16,
+        "zerosum_broken": 13,
+        "nk_perturb_detected": true,
+        "nk3_skip_detected": true
+      },
+      "s3_op34_wave33b_ca3_128": {
+        "n_cases": 16,
+        "exact": 16,
+        "q_match": 16,
+        "sum_tot_q": 1488,
+        "nk3_skip_detected": true
+      },
+      "s4_op37_wall1_n1024_2tape": {
+        "eff_tapes": 2,
+        "eff_ring_cap": 64,
+        "dirty_cells_used": 329,
+        "n_unseen_graphs": 32,
+        "n_pos": 16,
+        "n_neg": 16,
+        "full_pos_solved": 15,
+        "full_neg_fp": 0,
+        "full_per_family": {
+          "double_broom_sink_source_trap": 4,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 3,
+          "reconvergent_bbrs_comb": 4
+        },
+        "zero_phase_pos_solved": 9,
+        "zero_phase_neg_fp": 0,
+        "zero_phase_per_family": {
+          "double_broom_sink_source_trap": 3,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 2,
+          "reconvergent_bbrs_comb": 0
+        },
+        "blind_pos_solved": 7,
+        "blind_neg_fp": 0,
+        "corrupt_ram_pos_solved": 6,
+        "corrupt_ram_neg_fp": 0,
+        "nk_skip_uncompute_detected": true
+      },
+      "s5_op36_wall2_ktape_2_to_128": {
+        "adaptive_upgraded": true,
+        "eff_cursors": 4,
+        "eff_role_switch": true,
+        "constpool_k2_k4_k8_exact": true,
+        "nc1_freeze_killed": true,
+        "nc2_corrupt_detected": true,
+        "nk3_skip_detected": true,
+        "ladder_host_fnv_exact": 7,
+        "ladder_k2_to_k128": [
+          {
+            "k": 2,
+            "cells": 48,
+            "lean_cuts": 9,
+            "haz_cuts": 0,
+            "switches": 1,
+            "phases": 2
+          },
+          {
+            "k": 4,
+            "cells": 96,
+            "lean_cuts": 41,
+            "haz_cuts": 0,
+            "switches": 3,
+            "phases": 4
+          },
+          {
+            "k": 8,
+            "cells": 192,
+            "lean_cuts": 153,
+            "haz_cuts": 0,
+            "switches": 7,
+            "phases": 8
+          },
+          {
+            "k": 16,
+            "cells": 384,
+            "lean_cuts": 281,
+            "haz_cuts": 0,
+            "switches": 7,
+            "phases": 8
+          },
+          {
+            "k": 32,
+            "cells": 768,
+            "lean_cuts": 537,
+            "haz_cuts": 0,
+            "switches": 7,
+            "phases": 8
+          },
+          {
+            "k": 64,
+            "cells": 1536,
+            "lean_cuts": 1049,
+            "haz_cuts": 0,
+            "switches": 7,
+            "phases": 8
+          },
+          {
+            "k": 128,
+            "cells": 3072,
+            "lean_cuts": 2073,
+            "haz_cuts": 0,
+            "switches": 7,
+            "phases": 8
+          }
+        ],
+        "cliff_k16_s_wild_1_2_4_8": [
+          {
+            "s_wild": 1,
+            "lean_cuts": 281,
+            "haz_cuts": 0,
+            "phases": 8
+          },
+          {
+            "s_wild": 2,
+            "lean_cuts": 328,
+            "haz_cuts": 8,
+            "phases": 16
+          },
+          {
+            "s_wild": 4,
+            "lean_cuts": 422,
+            "haz_cuts": 38,
+            "phases": 46
+          },
+          {
+            "s_wild": 8,
+            "lean_cuts": 610,
+            "haz_cuts": 98,
+            "phases": 106
+          }
+        ]
+      },
+      "s6_op35_wall3_sl1023_1m_upgraded": {
+        "adaptive_upgraded": true,
+        "sl11_a": {
+          "mode_b": 0,
+          "m": 10,
+          "bits": 121,
+          "gate_ok": 1024,
+          "and_n": 10000,
+          "and_ops": 1263104,
+          "and_errs": 0,
+          "nc1_n": 1000,
+          "nc1_ones": 8,
+          "nc1_zeros": 8,
+          "nc1_errs": 0,
+          "nk3": 1
+        },
+        "sl1023_b_1m": {
+          "mode_b": 1,
+          "m": 1022,
+          "bits": 1023,
+          "gate_ok": 33,
+          "and_n": 1000000,
+          "and_ops": 16820736,
+          "and_errs": 0,
+          "nc1_n": 0,
+          "nc1_ones": 0,
+          "nc1_zeros": 0,
+          "nc1_errs": 0,
+          "nk3": 1
+        }
+      },
+      "s7_op29_wall4_p150_s800002": {
+        "adaptive_upgraded": true,
+        "solved_cyc": 1,
+        "solved_rk": 4,
+        "raw_unsat": 290,
+        "final_unsat": 0,
+        "nk2_corrupt_unsat": 366,
+        "nk3_skip_detected": true,
+        "kissat_5s_status": "TIMEOUT"
+      }
+    },
+    "quiet_boot2_control": {
+      "qemu_s": 31.718,
+      "speedup_vs_volatile_x": 3.75,
+      "bus_steered_consumers": 0,
+      "final_bus": [
+        1398031698,
+        2596,
+        0,
+        0,
+        9,
+        0,
+        0,
+        294
+      ],
+      "in_guest_chain_sha256": "faf1ed9980d2e38e8a8f2124025b071721c3e556c83d71a2a311f4030199227d",
+      "s1_op32_wave34a_quiet9": {
+        "n_streams": 9,
+        "issued_match": 9,
+        "paid_match": 9,
+        "exact_ok": 9,
+        "stress_issued": 0,
+        "fut_ok": 1152,
+        "fut_tot": 1152,
+        "total_paid": 2596,
+        "volatility_events": 0,
+        "steering_mode": 0,
+        "nk3_skip_detected": true
+      },
+      "s4_op37_wall1_n1024_1tape_lean": {
+        "eff_tapes": 1,
+        "eff_ring_cap": 0,
+        "dirty_cells_used": 329,
+        "n_unseen_graphs": 32,
+        "n_pos": 16,
+        "n_neg": 16,
+        "full_pos_solved": 12,
+        "full_neg_fp": 0,
+        "full_per_family": {
+          "double_broom_sink_source_trap": 2,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 2,
+          "reconvergent_bbrs_comb": 4
+        },
+        "zero_phase_pos_solved": 1,
+        "zero_phase_neg_fp": 0,
+        "zero_phase_per_family": {
+          "double_broom_sink_source_trap": 1,
+          "layered_binary_dag": 0,
+          "expander_coupled_long_path": 0,
+          "reconvergent_bbrs_comb": 0
+        },
+        "blind_pos_solved": 0,
+        "blind_neg_fp": 0,
+        "corrupt_ram_pos_solved": 0,
+        "corrupt_ram_neg_fp": 0,
+        "nk_skip_uncompute_detected": true
+      },
+      "s5_op36_wall2_ktape_lean": {
+        "adaptive_upgraded": false,
+        "eff_cursors": 1,
+        "eff_role_switch": false,
+        "constpool_k2_k4_k8_exact": true,
+        "nc1_freeze_killed": true,
+        "nc2_corrupt_detected": true,
+        "nk3_skip_detected": true,
+        "ladder_host_fnv_exact": 7,
+        "ladder_k2_to_k128": [
+          {
+            "k": 2,
+            "cells": 48,
+            "lean_cuts": 9,
+            "haz_cuts": 9,
+            "switches": 0,
+            "phases": 10
+          },
+          {
+            "k": 4,
+            "cells": 96,
+            "lean_cuts": 41,
+            "haz_cuts": 41,
+            "switches": 0,
+            "phases": 42
+          },
+          {
+            "k": 8,
+            "cells": 192,
+            "lean_cuts": 153,
+            "haz_cuts": 153,
+            "switches": 0,
+            "phases": 154
+          },
+          {
+            "k": 16,
+            "cells": 384,
+            "lean_cuts": 281,
+            "haz_cuts": 281,
+            "switches": 0,
+            "phases": 282
+          },
+          {
+            "k": 32,
+            "cells": 768,
+            "lean_cuts": 537,
+            "haz_cuts": 537,
+            "switches": 0,
+            "phases": 538
+          },
+          {
+            "k": 64,
+            "cells": 1536,
+            "lean_cuts": 1049,
+            "haz_cuts": 1049,
+            "switches": 0,
+            "phases": 1050
+          },
+          {
+            "k": 128,
+            "cells": 3072,
+            "lean_cuts": 2073,
+            "haz_cuts": 2073,
+            "switches": 0,
+            "phases": 2074
+          }
+        ],
+        "cliff_k16_s_wild_1_2_4_8": [
+          {
+            "s_wild": 1,
+            "lean_cuts": 281,
+            "haz_cuts": 0,
+            "phases": 8
+          },
+          {
+            "s_wild": 2,
+            "lean_cuts": 328,
+            "haz_cuts": 8,
+            "phases": 16
+          },
+          {
+            "s_wild": 4,
+            "lean_cuts": 422,
+            "haz_cuts": 38,
+            "phases": 46
+          },
+          {
+            "s_wild": 8,
+            "lean_cuts": 610,
+            "haz_cuts": 98,
+            "phases": 106
+          }
+        ]
+      },
+      "s6_op35_wall3_sl11_lean": {
+        "adaptive_upgraded": false,
+        "tiers_run": [
+          "sl11_a"
+        ]
+      },
+      "s7_op29_wall4_p150_lean": {
+        "adaptive_upgraded": false,
+        "eff_cycles": 1,
+        "final_unsat": 38
+      }
+    }
+  },
+  "boot3_op35_wall3_slm2_million_and_4million_records": {
+    "qemu_s": 57.32,
+    "nk3_skip_detected": true,
+    "tiers": {
+      "sl11_a": {
+        "mode_b": 0,
+        "m": 10,
+        "bits": 121,
+        "gate_ok": 1024,
+        "and_n": 10000,
+        "and_ops": 1263104,
+        "and_errs": 0,
+        "nc1_n": 1000,
+        "nc1_ones": 8,
+        "nc1_zeros": 8,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl19_a": {
+        "mode_b": 0,
+        "m": 18,
+        "bits": 361,
+        "gate_ok": 19,
+        "and_n": 100000,
+        "and_ops": 18858496,
+        "and_errs": 0,
+        "nc1_n": 5832,
+        "nc1_ones": 8,
+        "nc1_zeros": 8,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl35_a": {
+        "mode_b": 0,
+        "m": 34,
+        "bits": 1225,
+        "gate_ok": 35,
+        "and_n": 100000,
+        "and_ops": 9170432,
+        "and_errs": 0,
+        "nc1_n": 1156,
+        "nc1_ones": 8,
+        "nc1_zeros": 8,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl63_a_1m": {
+        "mode_b": 0,
+        "m": 62,
+        "bits": 3969,
+        "gate_ok": 63,
+        "and_n": 1000000,
+        "and_ops": 129319936,
+        "and_errs": 0,
+        "nc1_n": 0,
+        "nc1_ones": 0,
+        "nc1_zeros": 0,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl127_b_1m": {
+        "mode_b": 1,
+        "m": 126,
+        "bits": 127,
+        "gate_ok": 43,
+        "and_n": 1000000,
+        "and_ops": 69851136,
+        "and_errs": 0,
+        "nc1_n": 0,
+        "nc1_ones": 0,
+        "nc1_zeros": 0,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl255_b_1m": {
+        "mode_b": 1,
+        "m": 254,
+        "bits": 255,
+        "gate_ok": 37,
+        "and_n": 1000000,
+        "and_ops": 53117312,
+        "and_errs": 0,
+        "nc1_n": 0,
+        "nc1_ones": 0,
+        "nc1_zeros": 0,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl1023_b_1m": {
+        "mode_b": 1,
+        "m": 1022,
+        "bits": 1023,
+        "gate_ok": 33,
+        "and_n": 1000000,
+        "and_ops": 16820736,
+        "and_errs": 0,
+        "nc1_n": 0,
+        "nc1_ones": 0,
+        "nc1_zeros": 0,
+        "nc1_errs": 0,
+        "nk3": 1
+      },
+      "sl1023_b_4m": {
+        "mode_b": 1,
+        "m": 1022,
+        "bits": 1023,
+        "gate_ok": 33,
+        "and_n": 4000000,
+        "and_ops": 174529536,
+        "and_errs": 0,
+        "nc1_n": 0,
+        "nc1_ones": 0,
+        "nc1_zeros": 0,
+        "nc1_errs": 0,
+        "nk3": 1
+      }
+    }
+  },
+  "boot4_op37_world_first_zeroshot_n8192_128x_scale": {
+    "pytorch_train_n": [
+      48,
+      64
+    ],
+    "pytorch_train_s": 14.146,
+    "eval_n": 8192,
+    "scale_vs_train_x": 128.0,
+    "bouncing_dirty_tapes": 2,
+    "packed_ring_cells": 64,
+    "dirty_cells_used": 329,
+    "sublinear_ram_x": 20.43,
+    "complex_phase_lift_x": 5.0,
+    "exact_radj_transpose_verified": true,
+    "honest_broom_cliff_note": "double_broom at dist=2,729 (128x scale) scored 0/4 zero-shot while layered_dag=4/4, expander=2/4, reconvergent=4/4.",
+    "n_unseen_graphs": 32,
+    "n_pos": 16,
+    "n_neg": 16,
+    "full_pos_solved": 10,
+    "full_neg_fp": 0,
+    "full_per_family": {
+      "double_broom_sink_source_trap": 0,
+      "layered_binary_dag": 4,
+      "expander_coupled_long_path": 2,
+      "reconvergent_bbrs_comb": 4
+    },
+    "zero_phase_pos_solved": 2,
+    "zero_phase_neg_fp": 0,
+    "zero_phase_per_family": {
+      "double_broom_sink_source_trap": 0,
+      "layered_binary_dag": 0,
+      "expander_coupled_long_path": 2,
+      "reconvergent_bbrs_comb": 0
+    },
+    "blind_pos_solved": 2,
+    "blind_neg_fp": 0,
+    "corrupt_ram_pos_solved": 1,
+    "corrupt_ram_neg_fp": 0,
+    "nk_skip_uncompute_detected": true,
+    "qemu_s": 232.813
+  },
+  "boot5_op29_qemu_p145_pure_cavity": {
+    "qemu_s": 18.492,
+    "n_vars": 500,
+    "m_clauses": 2907,
+    "p0": 0.145,
+    "seed": 805004,
+    "lan_m": 36,
+    "solved_cyc": 0,
+    "solved_rk": 3,
+    "k2_best_raw_unsat": 314,
+    "after_bethe_unsat": 2,
+    "final_unsat": 0,
+    "nk2_corrupt_unsat": 377,
+    "nk3_skip_detected": true,
+    "kissat_5s_status": "TIMEOUT",
+    "kissat_5s_ms": 5000.0,
+    "honest_p140_reweight_probe_note": "6-tape clause-reweighted pure-integer cavity probe on p0=0.140 still stalled at 33-36 UNSAT (seeds 810001-810002); Wall 4 p0=0.140 remains OPEN."
+  },
+  "boot6_op18_5stage_v7_wave32_regression": {
+    "qemu_s": 5.415,
+    "stage_opcodes": [
+      28,
+      26,
+      27,
+      31,
+      19
+    ],
+    "in_guest_chain_sha256": "4f635442a6fa0bdf172d52cf6ac85e4d528f86c2f35b20ffc46197f1231aee5e",
+    "op28_host_exact": 20,
+    "op26_fut_bits_ok": 1536,
+    "op27_cat_exact": 16,
+    "op27_ord_exact": 16,
+    "op31_twotape_haz_cuts": 0,
+    "op19_and13122_errs": 0,
+    "op19_nc1_2187_errs": 0
+  },
+  "total_runtime_s": 499.356
+}
