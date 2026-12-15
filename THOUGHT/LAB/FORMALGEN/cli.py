@@ -148,8 +148,15 @@ def _committed_compass_pins(root: Path) -> dict:
     return json.loads(_read_blobs(root, [oid])[oid])
 
 
-def _manifest_failures(root: Path, read_bytes, previous: dict, pins: dict, rows: Sequence[dict]) -> Iterable[str]:
-    """Check the proposed bindings, including pins with no matching record."""
+def _manifest_failures(
+    root: Path, read_bytes, previous: Optional[dict], pins: dict, rows: Sequence[dict],
+    checked_dirs: Collection[Path],
+) -> Iterable[str]:
+    """A pin is still binding when its record and evidence disappear together."""
+    if previous is None:
+        # An unchanged manifest only needs the studies affected by this commit.
+        pins = {source: group for source, group in pins.items()
+                if (root / COMPASS_ROOT / source).parent in checked_dirs}
     for rel, digest in _compass_hashes(pins).items():
         try:
             raw = read_bytes(root / rel)
@@ -164,7 +171,6 @@ def _manifest_failures(root: Path, read_bytes, previous: dict, pins: dict, rows:
     owners = set()
     for source, group in pins.items():
         folder = (Path(COMPASS_ROOT) / source).parent
-        changed = group != previous.get(source)
         if not group["models"]:
             yield f"No models for staged Compass proof: {source}"
         for mid, pin in group["models"].items():
@@ -172,9 +178,9 @@ def _manifest_failures(root: Path, read_bytes, previous: dict, pins: dict, rows:
                 yield f"Duplicate staged Compass model: {mid}"
             owners.add(mid)
             key = (folder, mid)
-            if changed and (key not in records or records[key] != pin["record_sha256"]):
+            if (root / folder) in checked_dirs and (key not in records or records[key] != pin["record_sha256"]):
                 yield f"Missing or mismatched staged Compass record: {mid}"
-    for source, group in previous.items():
+    for source, group in (previous or {}).items():
         folder = (Path(COMPASS_ROOT) / source).parent
         for mid in group["models"]:
             if mid not in owners and (folder, mid) in records:
@@ -284,9 +290,13 @@ def _index_snapshot(root: Path):
             raise ValueError(f"Expected regular staged file: {name}")
         blobs[root / name] = oid
 
-    # Checking indirect references needs every pinned envelope. Batch
-    # just that set, leaving unrelated studies and binary inputs on demand.
+    # Batch the two inventories independently. Unrelated changes need neither,
+    # and binary attachments are still fetched on demand.
     manifest = root / COMPASS_MANIFEST
+
+    @cache
+    def mechanism_blobs():
+        return _read_blobs(root, {blobs[p] for p in _indexed_lab_mechanisms(root, blobs)})
 
     @cache
     def pinned_blobs():
@@ -299,7 +309,9 @@ def _index_snapshot(root: Path):
             raise FileNotFoundError(f"Not in index: {path}")
         oid = blobs[path]
         data = None
-        if manifest in blobs and path.is_relative_to(root / COMPASS_ROOT):
+        if path.name.endswith(MECHANISM_SUFFIX):
+            data = mechanism_blobs().get(oid)
+        elif manifest in blobs and path.is_relative_to(root / COMPASS_ROOT):
             data = pinned_blobs().get(oid)
         if data is None:
             data = _read_blobs(root, (oid,))[oid]
@@ -324,11 +336,15 @@ def is_formalgen_backed_evidence(rel_path: str, root: Path, files=None) -> bool:
     return p.is_file() and any(list(d.glob(f"*{MECHANISM_SUFFIX}")) for d in dirs)
 
 
-def _indexed_lab_evidence(root: Path, files: Collection[Path]) -> List[Path]:
+def _indexed_lab_mechanisms(root: Path, files: Collection[Path]) -> set[Path]:
     """Match full Lab discovery without consulting the working tree."""
     lab = root / "THOUGHT" / "LAB"
-    dirs = {p.parent for p in files if p.name.endswith(MECHANISM_SUFFIX)
+    return {p for p in files if p.name.endswith(MECHANISM_SUFFIX)
             and p.is_relative_to(lab) and SKIP_DIR_NAMES.isdisjoint(p.relative_to(lab).parts)}
+
+
+def _indexed_lab_evidence(root: Path, files: Collection[Path]) -> List[Path]:
+    dirs = {p.parent for p in _indexed_lab_mechanisms(root, files)}
     return sorted(p for p in files if p.match("evidence_*.json") and not dirs.isdisjoint(_evidence_dirs(p)))
 
 
@@ -672,54 +688,53 @@ def _check_paths(paths: Sequence[str]) -> Tuple[int, Dict[str, Any]]:
 # check: changed-mode and full mode share one validators block
 # --------------------------------------------------------------------------- #
 def _validate_staged_mechanisms(
-    pipeline: FormalGenPipeline, staged: Sequence[str], root: Path, read
+    pipeline: FormalGenPipeline, staged: Sequence[str], root: Path, read,
+    files: Optional[Collection[Path]] = None,
 ) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     seen = _registered_sha256(pipeline)
     parent: Optional[str] = None
 
-    for rel in staged:
-        if not rel.endswith(MECHANISM_SUFFIX):
-            continue
-        path = root / rel
+    # Index unchanged definitions first. Keep their canonical hashes separate
+    # from verified records so an identical staged copy still gets checked.
+    selected = [root / rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
+    active = _indexed_lab_mechanisms(root, files) if files is not None and selected else set()
+    unchanged = set() if active.isdisjoint(selected) else active.difference(selected)
+    peers: Dict[str, Dict[str, str]] = {}
+    for path in [*sorted(unchanged), *selected]:
+        rel = path.relative_to(root).as_posix()
         try:
             mech = mechanism_from_text(read(path), path)
         except (ValueError, OSError) as exc:
             rows.append({"path": rel, "loaded": False, "accepted": False, "error": str(exc)})
             continue
-        if mech.mechanism_id in seen:
-            if seen[mech.mechanism_id] == mech.sha256():
-                rows.append(
-                    {
-                        "path": rel,
-                        "loaded": True,
-                        "accepted": True,
-                        "mechanism_id": mech.mechanism_id,
-                        "deduplicated": True,
-                        "record_sha256": mech.sha256(),
-                    }
-                )
+        mid, digest = mech.mechanism_id, mech.sha256()
+        if path in unchanged:
+            peers.setdefault(mid, {})[digest] = rel
+            continue
+
+        identity = {"path": rel, "loaded": True, "mechanism_id": mid, "record_sha256": digest}
+        others = peers.get(mid, {}) if path in active else {}
+        conflict = next((name for sha, name in others.items() if sha != digest), None)
+        if conflict is not None:
+            rows.append({**identity, "accepted": False,
+                         "error": f"conflicting records for {mid}: {rel} and {conflict}"})
+            continue
+        if mid in seen:
+            if seen[mid] == digest:
+                rows.append({**identity, "accepted": True, "deduplicated": True})
             else:
-                rows.append(
-                    {
-                        "path": rel,
-                        "loaded": True,
-                        "accepted": False,
-                        "mechanism_id": mech.mechanism_id,
-                        "record_sha256": mech.sha256(),
-                        "error": (
-                            f"mechanism_id {mech.mechanism_id!r} collides with a registered "
-                            "mechanism carrying different content"
-                        ),
-                    }
-                )
+                rows.append({
+                    **identity, "accepted": False,
+                    "error": f"mechanism_id {mid!r} collides with a registered mechanism carrying different content",
+                })
             continue
         row = _register(pipeline, mech, parent)
         row["path"] = rel
         row["loaded"] = True
         if row.get("receipt_hash"):
             parent = row["receipt_hash"]
-        seen[mech.mechanism_id] = mech.sha256()
+        seen[mid] = digest
         rows.append(row)
     return rows
 
@@ -771,7 +786,8 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     records = [rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
     compass_inputs = {rel for rel in staged if rel.startswith(COMPASS_ROOT)}
     pins = None
-    previous = {}
+    previous = None
+    pinned_dirs = set()
     if (candidates or records or compass_inputs or COMPASS_MANIFEST in staged) and (root / ".git").exists():
         files, read = _index_snapshot(root)
         if root / COMPASS_MANIFEST in files:
@@ -786,10 +802,11 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     if files is not None:
         changed_dirs = {(root / rel).parent for rel in records}
         pinned_dirs = {(root / rel).parent for rel in staged if rel in hashes}
-        if COMPASS_MANIFEST in staged and pins is not None:
-            for source in previous.keys() | pins.keys():
-                if previous.get(source) != pins.get(source):
-                    pinned_dirs.add((root / COMPASS_ROOT / source).parent)
+        if pins is not None:
+            for source in (previous or {}).keys() | pins.keys():
+                folder = (root / COMPASS_ROOT / source).parent
+                if folder in changed_dirs or (previous is not None and previous.get(source) != pins.get(source)):
+                    pinned_dirs.add(folder)
         if compass_inputs:
             for rel, owner in _compass_dependents(root, files, read, compass_inputs, hashes):
                 pinned_dirs.add(owner)
@@ -837,14 +854,15 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 
     remaining = [rel for rel in records if files is None or root / rel in files]
     with use_index_reader(index_bytes_reader if files is not None else None, pins=pins):
-        staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
+        staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read, files)
         payload["staged_mechanisms"] = staged_rows
         failures.extend(_failure_rows(staged_rows))
-        if COMPASS_MANIFEST in staged:
-            if pins is None:
-                failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
-            else:
-                failures.extend(_manifest_failures(root, index_bytes_reader, previous, pins, staged_rows))
+        if pins is None and (COMPASS_MANIFEST in staged or pinned_dirs):
+            failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
+        elif pins is not None and (previous is not None or pinned_dirs):
+            failures.extend(_manifest_failures(
+                root, index_bytes_reader, previous, pins, staged_rows, pinned_dirs,
+            ))
 
         # An unchanged child in another study can lose its only verified parent.
         # Resolve all active links against this index, including after deletions.

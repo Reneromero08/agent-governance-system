@@ -147,8 +147,10 @@ that matches its staged pin can identify those inputs.
 
 For edits to `compass_pins.json`, the check compares the staged manifest
 with `HEAD` and rechecks the studies whose pins were added, changed or
-removed. A record that remains in the index must keep its pin. If a proof
-moves, stage its new path and the updated references together.
+removed. Pins also apply when the manifest is unchanged. To retire a
+pinned record, stage the removal of its mechanism, evidence and pin
+together. If a proof moves, stage its new path and the updated references
+together.
 
 Directory audits validate every nested evidence file. When a caller
 passes a subset of the mechanisms, receipt totals cover those records.
@@ -626,6 +628,12 @@ Git index blobs and resolves upstream links across active Lab studies.
 Replacing, renaming or removing a parent can break an unchanged child's
 link. The check reports that child's path with `FG-REC-005`. If a parent's
 receipt hash changes, reseal and stage its dependents with the new hash.
+
+For each staged mechanism, the check compares its ID and canonical record
+hash with other active records in the Git index. Identical definitions
+can share an ID even if the JSON formatting differs. A different record
+needs its own ID. A move is valid when the old path is gone from the index
+and the remaining evidence and pins still resolve.
 
 `CAT_CAS` tape receipts, `EIGEN_HOLO` `.holo` weight receipts, `AGENTS/cat_chat`
 bundle receipts and `FORMULA` evidence receipts all share one schema

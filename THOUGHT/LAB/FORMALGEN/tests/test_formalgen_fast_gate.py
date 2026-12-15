@@ -96,8 +96,12 @@ def stage_blob(tmp_path, monkeypatch):
     monkeypatch.setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", source)
     git("read-tree", "HEAD")
 
-    def stage(path: Path, data: bytes, mode="100644"):
+    def stage(path: Path, data: bytes | None, mode="100644"):
         rel = path.relative_to(root).as_posix()
+        if data is None:
+            # Omit the entry from this test's private index only.
+            git("update-index", "--index-info", data=f"0 {'0' * 40}\t{rel}\n".encode())
+            return rel
         oid = git("hash-object", "-w", "--stdin", data=data)
         git("update-index", "--add", "--cacheinfo", mode, oid, rel)
         return rel
@@ -240,6 +244,33 @@ def test_fast_changed_triggers_when_only_receipt_lib_staged(stage_blob):
     assert not payload.get("skipped")
     assert payload["relevant_paths"] == [rel]
     assert code == 0
+
+
+def test_fast_changed_rejects_id_conflicting_with_unchanged_record(stage_blob, monkeypatch):
+    original = LAB_ROOT / "FORMULA/active/v2_3/q25_sigma/q25_sigma.mechanism.json"
+    model = mechanism_from_json(original)
+    extra = ROOT / "corpus/examples/q25_review.mechanism.json"
+    changed = replace(model, title=model.title + " (updated)")
+    rel = stage_blob(extra, mechanism_to_json(changed).encode())
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [])
+    code, report = cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1
+    assert any("q25_sigma" in msg and rel in msg and original.name in msg for msg in report["failures"])
+
+
+@LIVE_LEAN
+def test_fast_changed_requires_retiring_the_pin_with_its_record(stage_blob, monkeypatch):
+    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
+    mechanism = study / "inquiry_separates.mechanism.json"
+    evidence = study / "evidence_separates.json"
+    stage_blob(mechanism, None)
+    stage_blob(evidence, None)
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [study / "evidence_span.json"])
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert code == 1 and report["record_equations"]["verified"] == 1
+    assert any("inquiry_separates" in msg for msg in report["failures"])
+    assert any("evidence_separates.json" in msg for msg in report["failures"])
+    assert mechanism.is_file() and evidence.is_file()
 
 
 def test_fast_compass_snapshot_preserves_bytes(stage_blob):

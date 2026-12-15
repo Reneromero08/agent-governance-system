@@ -174,6 +174,36 @@ def test_staged_paths_include_both_names_on_rename(monkeypatch):
     assert cli.staged_paths(ROOT) == ["old name.json", "new name.json"]
 
 
+@LIVE
+@pytest.mark.parametrize("case", ["identical", "conflicting", "moved", "archived"])
+def test_staged_ids_use_the_active_index(monkeypatch, case):
+    root = cli.repo_root()
+    target = ROOT / "corpus/examples/q25_review.mechanism.json"
+    record = json.loads(Q25.read_bytes())
+    files = {}
+    changed = [target]
+    if case == "moved":
+        changed.append(Q25)
+        record["title"] += " (moved and updated)"
+    else:
+        other = dict(record)
+        if case != "identical":
+            other["title"] += " (different indexed record)"
+        source = Q25.parent / "_archive" / Q25.name if case == "archived" else Q25
+        files[source] = json.dumps(other, indent=2)
+    files[target] = json.dumps(record, sort_keys=True)
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [p.relative_to(root).as_posix() for p in changed])
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    if case == "conflicting":
+        # The unchanged index blob can differ from the original working file.
+        assert code == 1 and report["record_equations"]["gaps"] == ["q25_sigma"]
+        assert any("conflicting records for q25_sigma" in msg for msg in report["failures"])
+    else:
+        assert code == 0 and report["record_equations"]["verified"] == 1
+        assert [row["path"] for row in report["staged_mechanisms"]] == [target.relative_to(root).as_posix()]
+
+
 def test_shared_script_triggers_only_owners_with_matching_evidence():
     root = cli.repo_root()
     script = cli.COMPASS_ROOT + "self_expanding_compass/geometry.py"
@@ -198,6 +228,9 @@ def test_shared_script_triggers_only_owners_with_matching_evidence():
     ("record_sha256", "mismatched staged Compass record"),
     ("evidence_sha256", "Changed Compass artifact: evidence_span.json"),
     ("orphan", "mismatched staged Compass record: nonexistent"),
+    ("retire", None),
+    ("stale", "Missing staged Compass artifact"),
+    ("stale_reformatted", "Missing staged Compass artifact"),
 ])
 def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected):
     root = cli.repo_root()
@@ -211,7 +244,17 @@ def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected
     for mid, pin in models.items():
         for path in (proof.with_name(pin["evidence"]), proof.with_name(mid + ".mechanism.json")):
             files[path] = path.read_text()
-    if change == "remove":
+    changed = [cli.COMPASS_MANIFEST]
+    if change in {"retire", "stale", "stale_reformatted"}:
+        if change == "stale":
+            changed.clear()
+        for name in ("inquiry_separates.mechanism.json", "evidence_separates.json"):
+            path = proof.with_name(name)
+            files.pop(path)
+            changed.append(path.relative_to(root).as_posix())
+        if change == "retire":
+            models.pop("inquiry_separates")
+    elif change == "remove":
         pins.clear()
     elif change == "orphan":
         models["nonexistent"] = models["inquiry_span"]
@@ -219,15 +262,40 @@ def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected
         models["inquiry_span"][change] = "0" * 64
     files[manifest] = json.dumps(pins)
     monkeypatch.setattr(cli, "_committed_compass_pins", lambda _: previous)
-    monkeypatch.setattr(cli, "staged_paths", lambda _: [cli.COMPASS_MANIFEST])
+    monkeypatch.setattr(cli, "staged_paths", lambda _: changed)
     monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
     code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
-    assert {r["mechanism_id"] for r in report["staged_mechanisms"]} == {"inquiry_span", "inquiry_separates"}
+    remaining = {p.name.removesuffix(cli.MECHANISM_SUFFIX) for p in files
+                 if p.name.endswith(cli.MECHANISM_SUFFIX)}
+    assert {r["mechanism_id"] for r in report["staged_mechanisms"]} == remaining
     if expected is None:
-        assert code == 0 and report["record_equations"]["verified"] == 2
-        assert report["evidence_custody"]["verified_seals"] == 2
+        assert code == 0 and report["record_equations"]["verified"] == len(remaining)
+        assert report["evidence_custody"]["verified_seals"] == len(remaining)
     else:
         assert code == 1 and any(expected in msg for msg in report["failures"])
+
+
+def test_last_compass_record_cannot_disappear_without_retiring_the_group(monkeypatch):
+    root = cli.repo_root()
+    manifest = root / cli.COMPASS_MANIFEST
+    source = "active_inquiry/Inquiry.lean"
+    proof = root / cli.COMPASS_ROOT / source
+    previous = {source: json.loads(manifest.read_bytes())[source]}
+    files = {manifest: json.dumps(previous), proof: proof.read_text()}
+    removed = [proof.with_name(name).relative_to(root).as_posix()
+               for mid, pin in previous[source]["models"].items()
+               for name in (mid + ".mechanism.json", pin["evidence"])]
+    monkeypatch.setattr(cli, "_committed_compass_pins", lambda _: previous)
+    monkeypatch.setattr(cli, "staged_paths", lambda _: removed)
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
+    code, report = cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1 and report["staged_mechanisms"] == []
+    for mid in previous[source]["models"]:
+        assert any(f"mismatched staged Compass record: {mid}" in msg for msg in report["failures"])
+
+    files[manifest] = "{}"
+    removed.append(cli.COMPASS_MANIFEST)
+    assert cli.run_check([], changed=True, skip_corpus=True)[0] == 0
 
 
 def test_archive_cannot_supply_a_missing_parent(staged_pair):
