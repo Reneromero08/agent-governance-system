@@ -1,0 +1,23 @@
+{
+  "independent": 20166311424504039,
+  "inputs": {
+    "JOINTPLAN259.md": "4f10694705c74090024405035e15a75900daf1afb6fb61b0da7e1572e00b0ff7",
+    "compare259.json": "6adae9d2b1833e82898b4a02c6b53484f971489107324bc19bc2b671a6a96018",
+    "joint259.json": "5e6b833de574a546bb35ec716d0cdd92cc123e80bbf0dd96dfd7e86be4319ca4",
+    "jointcheck259.py": "23a1e042323101658fe62b92386f1bc0b831de55890f725f90db8ac2cbb9db44",
+    "phase259.json": "630a3247ceb34302d6774352f86eab833c5f4a9c04eaed57e37fe26c97fa84af",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab"
+  },
+  "retrospective": {
+    "1": {
+      "angles": 295,
+      "values": 315
+    },
+    "1/2": {
+      "angles": 305,
+      "values": 315
+    }
+  },
+  "unit": 1000000000000000000
+}
