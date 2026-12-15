@@ -33,6 +33,15 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 45.** The [memory study](generating_memory/REPORT.md)
+compared the same 128 future jobs for every controller. The new
+memory reached 144/144 with 10,240 observations. With at most 640,
+targeted measurements reached 80/144 versus 90/144 for even spacing.
+Why did they get 47/48 ordinary sequences but only 17/48 inverted
+ones? When two changes cancel, the instrument can keep asking the
+same question. Can the Compass use two compatible worlds to generate
+a controller that makes both of them observable?
+
 **2026-12-14 at Reader 44.** In the [observation study](learning_from_failures/REPORT.md)
 the Compass fitted a new filter and support requirement from 51 old paid
 histories. At 640 jobs it recovered one of 17 exposed sets and three of
