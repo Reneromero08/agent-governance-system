@@ -1,0 +1,178 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "32af1eacd78501d91bea27c19a6d76208a14da21ce17a0cfc503f2fdef9a1c2c",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_charge268.mechanism.json",
+    "mechanism_id": "primon_charge268",
+    "mechanism_receipt_hash": "cab4006c15ea4123a5c4ade98eb0699a6b0407ada215fe6a8a6fa40a9b3c529f",
+    "numerical_results": [
+      {
+        "actual": 23.0,
+        "description": "Replay cells",
+        "error": null,
+        "passed": true,
+        "predicted": 23.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cells"
+      },
+      {
+        "actual": 2210.0,
+        "description": "Replay floor_gap",
+        "error": null,
+        "passed": true,
+        "predicted": 2210.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "floor_gap"
+      },
+      {
+        "actual": 23.0,
+        "description": "Replay fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 23.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 21.0,
+        "description": "Replay digits",
+        "error": null,
+        "passed": true,
+        "predicted": 21.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "digits"
+      },
+      {
+        "actual": 4.0,
+        "description": "Replay witnesses",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "witnesses"
+      },
+      {
+        "actual": 75.0,
+        "description": "Replay shifted",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shifted"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay matched",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "matched"
+      },
+      {
+        "actual": 405.0,
+        "description": "Replay reflected",
+        "error": null,
+        "passed": true,
+        "predicted": 405.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "reflected"
+      }
+    ],
+    "record_sha256": "6f6be68dc37b39135a5954878bca0cf207c73bf716d1c082b3010369fe9b6905",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "charge": [
+        "propext",
+        "Quot.sound"
+      ],
+      "empty": [],
+      "excludes": [
+        "propext",
+        "Quot.sound"
+      ],
+      "floor": [
+        "propext",
+        "Quot.sound"
+      ],
+      "forced": []
+    },
+    "lock_sha256": "ea7a305aad5e718aa44973025420058ab7f76a626123b7e22704b45fc1118a5a",
+    "sha256": "ca5cfdcb504d0bccdead0c7c270a566e9980749b770952b1d56c99fc826898f8",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "32af1eacd78501d91bea27c19a6d76208a14da21ce17a0cfc503f2fdef9a1c2c",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_charge268.mechanism.json",
+      "mechanism_id": "primon_charge268",
+      "mechanism_receipt_hash": "cab4006c15ea4123a5c4ade98eb0699a6b0407ada215fe6a8a6fa40a9b3c529f",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "6f6be68dc37b39135a5954878bca0cf207c73bf716d1c082b3010369fe9b6905"
+    },
+    "operation": "evidence_primon_charge268",
+    "parent_receipt_hash": "cab4006c15ea4123a5c4ade98eb0699a6b0407ada215fe6a8a6fa40a9b3c529f",
+    "post_sha256": "5a04dc74e35c9e1063e1822485a89f2316def13efa77cec7fd0127c58f2996e9",
+    "pre_sha256": "6f6be68dc37b39135a5954878bca0cf207c73bf716d1c082b3010369fe9b6905",
+    "pure_catalytic": false,
+    "receipt_hash": "62305a1575da74fa996ec062d15f7d116970071e735031e0a04a3c0c7f06ca2a",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Conditional integer inequalities and assignment logic. Real analysis and input bounds are separate.",
+  "sources": {
+    "../one_digit/CompassBoundary268.lean": "ca5cfdcb504d0bccdead0c7c270a566e9980749b770952b1d56c99fc826898f8",
+    "../one_digit/PLAN268.md": "690642dd4de71a936607086f929dff85cd4523a632848f195c4bc1ebd8ab4ae2",
+    "../one_digit/RECHECK268.md": "76a1990fa3ca254498ad68932c4937e403c50ce2d3d9ddedf550236f85aa2994",
+    "../one_digit/archive268.json": "580a93f19d1d7dd0351a6e87c448b1dd7de903d6b765eee642c4f9cfa947ddf0",
+    "../one_digit/archive268.py": "2cf3b652570e69e40dbd70f532a04b6169f6e19b358374a01c8f0eec83c7715d",
+    "../one_digit/atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "../one_digit/binding268.json": "aab2697f71eb01c9472d8d9b7e5ef4887f7abb34a2fa59f6f4e4c6a6a21d0311",
+    "../one_digit/binding268.py": "1c86adee6c3d026c498b0c4e5107b3e3b455677fa13afca102328f0d25b3b9f2",
+    "../one_digit/boundary260.py": "c40782f01f3bbdc486d4cce02470171e7234c2cc422d2aa8fdafe261fce9cabb",
+    "../one_digit/bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "../one_digit/cluster261.json": "85e20b2e9fb68991a06e1abdc26868f9f57aa4422c8aa18d466ff8edac5f3ca2",
+    "../one_digit/delegate268.json": "36a7a846805f09e69c53c373c4390f4bb8af2776e7279c28cbccc072422ac9b4",
+    "../one_digit/double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "../one_digit/frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "../one_digit/glue268.json": "692bb80c135c22b9051f2a0bf71bf11beb6efeef25e0ba6ee0464ec23439ee48",
+    "../one_digit/glue268.py": "f9685de4daf4087910a713136eadc28cd493149d0dc2ff2a78d1ef36621f5965",
+    "../one_digit/grade261.json": "5004a0aaac9bb7085c909a219d806cc8b3b865f59c9b8703e562f4cf5ed10877",
+    "../one_digit/integral268.json": "78005496df90ef7123dd7fcd6bb0c6333bf81f74ba0763b4d920cbea53a2b29d",
+    "../one_digit/integral268.py": "02757ff83ba09ade58ea8ee3abebd99e8ba3ab765829a219a842705e4cd62070",
+    "../one_digit/invert268.json": "7cb22d74d1f472ffa927dda59046b3215af8d234b5a2d956877b0482e85ecb29",
+    "../one_digit/invert268.py": "04098da16cd8a7eca8ca5d3c3069002f75e150c970815e444b5df5c626821650",
+    "../one_digit/judge267.json": "7be6e1d927b563b7a770b6d3056585846100dec67844bc7962298898ce9760b4",
+    "../one_digit/judge267.py": "9291fb365388df02fe5631e5e0960855e6f292ed0c91ebc57ef4daf7fd067e68",
+    "../one_digit/levels240.json": "b7c73781ce630f192a9f18d8ac1516d3cd46e50e2c42990831133d91fefbbe44",
+    "../one_digit/levels241.json": "00b0c8112d681f50d636ba364d7cbd2d73d8c7221bb270d01b419492b3b624bb",
+    "../one_digit/levels242.json": "b806dd920064db8a99f74db571bb0a927a7b7b29124c67b0b142924c2ee388f7",
+    "../one_digit/off267.json": "5635e9053af00492070734bb81089ea603f89c31398d6053a781c852a933290e",
+    "../one_digit/offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/pin266.json": "b46c8c1dba03bd928c3b741690e4b6bea82796ae71a7948a213976a3f952bfa1",
+    "../one_digit/posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "../one_digit/posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "../one_digit/sample242.py": "f3416b01086bcabe3d5f0625a61ea5e9234663f3fca68b7a8ddf640132c5de2b",
+    "../one_digit/scan239.json": "5a83543585690d23b5efa621ac3835418042db5d90cc993d366f6a9538ba17bd",
+    "../one_digit/sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "../one_digit/truth260.json": "06bf6afc8caff2c69d73846c5764d868c8e060b433948eb1ceaf7890b3a08d09",
+    "../one_digit/verify268.py": "ac1033466a14e99da718643184c781ed7e14abe3c413128224f0868012b9c500",
+    "../one_digit/worlds261.json": "54af0026a7720e0d40c806f9c9a186021f166377af724e3af1009182b3deefcf"
+  }
+}

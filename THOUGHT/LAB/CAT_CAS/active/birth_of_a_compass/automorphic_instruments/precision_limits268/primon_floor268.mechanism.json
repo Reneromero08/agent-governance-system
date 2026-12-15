@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_floor268",
+  "title": "Convert a closed error bound to a strict exclusion threshold",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassBoundary268.lean",
+  "entry_object": "primon_268_allowance",
+  "exit_object": "primon_268_required",
+  "objects": [
+    {
+      "object_id": "primon_268_allowance",
+      "description": "Upper ticks including the omitted infinite contribution.",
+      "fields": [
+        {
+          "name": "allowance",
+          "label": "primon268_allowance",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "temperature": 0,
+            "amount": 0,
+            "current": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "allowance": 29
+      }
+    },
+    {
+      "object_id": "primon_268_required",
+      "description": "Least sufficient positive lower bound in integer ticks.",
+      "fields": [
+        {
+          "name": "required",
+          "label": "primon268_required",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "temperature": 0,
+            "amount": 0,
+            "current": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "required": 30
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_floor268",
+      "src": "primon_268_allowance",
+      "dst": "primon_268_required",
+      "law_expr": "required = allowance + 1",
+      "provenance": "derived",
+      "domain_proof_id": "CompassBoundary268.floor",
+      "assumptions": [
+        "Positive mass lower bound is rounded down in the same ticks and must reach the required value."
+      ]
+    }
+  ]
+}

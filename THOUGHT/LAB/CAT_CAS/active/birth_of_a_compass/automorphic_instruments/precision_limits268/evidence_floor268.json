@@ -1,0 +1,464 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4118db45d636c33c476c69731d213dd18393d710e99f939beac01ea8f5bb8d4d",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_floor268.mechanism.json",
+    "mechanism_id": "primon_floor268",
+    "mechanism_receipt_hash": "99ac91be8ed5542881aae1d7f0b8967ac390fe63a72ffc0197b8b4293e4041d9",
+    "numerical_results": [
+      {
+        "actual": 23.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 23.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 23.0,
+        "description": "Replay complete",
+        "error": null,
+        "passed": true,
+        "predicted": 23.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "complete"
+      },
+      {
+        "actual": 32.0,
+        "description": "Replay choices",
+        "error": null,
+        "passed": true,
+        "predicted": 32.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "choices"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay whole",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "whole"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay named",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "named"
+      },
+      {
+        "actual": 71.0,
+        "description": "Replay first",
+        "error": null,
+        "passed": true,
+        "predicted": 71.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay final",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "final"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay nearest",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "nearest"
+      }
+    ],
+    "record_sha256": "62da3063fe8f51972a8deb29c3cd5db3f13b207b9a7694451f47d3598f009604",
+    "upstream_receipt_hash": "62305a1575da74fa996ec062d15f7d116970071e735031e0a04a3c0c7f06ca2a"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4118db45d636c33c476c69731d213dd18393d710e99f939beac01ea8f5bb8d4d",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_floor268.mechanism.json",
+      "mechanism_id": "primon_floor268",
+      "mechanism_receipt_hash": "99ac91be8ed5542881aae1d7f0b8967ac390fe63a72ffc0197b8b4293e4041d9",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "62da3063fe8f51972a8deb29c3cd5db3f13b207b9a7694451f47d3598f009604"
+    },
+    "operation": "evidence_primon_floor268",
+    "parent_receipt_hash": "99ac91be8ed5542881aae1d7f0b8967ac390fe63a72ffc0197b8b4293e4041d9",
+    "post_sha256": "b80320d9e90e8d29c97066b9509424f422013d014a3bf1f0c6a92075c06b0b86",
+    "pre_sha256": "62da3063fe8f51972a8deb29c3cd5db3f13b207b9a7694451f47d3598f009604",
+    "pure_catalytic": false,
+    "receipt_hash": "94ca02c580a70866f26671604d5a96b55e7d41dc423fc4fa6ee033d4572125da",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Two integer charges in each spectral interval. Independent interval checks and assignment enumeration are replayed in Python.",
+  "transfers": [
+    {
+      "credit": 1511188039,
+      "final": {
+        "required": 64295
+      },
+      "initial": {
+        "cost": 64293
+      },
+      "lock": "22556409f528bc2cc88072b2463c521c4d8eee93d6643d03bdd7624ec64177f3",
+      "mid": {
+        "allowance": 64294
+      },
+      "point": "63c7b3c723e74e8dc7e8490f448875b59bcc6f0dc7e50912a77314f20e92417c",
+      "start": 28
+    },
+    {
+      "credit": 975515029,
+      "final": {
+        "required": 49819
+      },
+      "initial": {
+        "cost": 49817
+      },
+      "lock": "d703ff7deb8e72c8b7466adf4d62bcbb4724eae99f82d374e8e6edf748d5c62a",
+      "mid": {
+        "allowance": 49818
+      },
+      "point": "26e1c6e721862be1e0f77d7d80f44843ec33470be9e215b090a7fce68a3ecaec",
+      "start": 29
+    },
+    {
+      "credit": 620226158,
+      "final": {
+        "required": 38250
+      },
+      "initial": {
+        "cost": 38248
+      },
+      "lock": "9c355353377cfb4bb923598e9431ae142ec405c679f293ec6f2cf5b6a0d87742",
+      "mid": {
+        "allowance": 38249
+      },
+      "point": "47a2469376f3c63d4af41bd286956a8303260d5b11ddfcafaee39c78d8ed5ea2",
+      "start": 30
+    },
+    {
+      "credit": 388342969,
+      "final": {
+        "required": 29100
+      },
+      "initial": {
+        "cost": 29098
+      },
+      "lock": "7a875e763d31e0e463c82b159fa6cff3ebedfdaf648ec2267dbae5ff6db7e49d",
+      "mid": {
+        "allowance": 29099
+      },
+      "point": "80c7fbb70885b3150e2d605d920d54b3df280f57508653bd618fff17a7a43dda",
+      "start": 31
+    },
+    {
+      "credit": 239426918,
+      "final": {
+        "required": 21936
+      },
+      "initial": {
+        "cost": 21934
+      },
+      "lock": "94e32b5e7e7dd705527446bb71ed405fdb87c11457a1264013b87719fea7ab1a",
+      "mid": {
+        "allowance": 21935
+      },
+      "point": "2052618129434f4bb7c44ed466dfd4ee0a2198ee06a682b078df2a213375dcce",
+      "start": 32
+    },
+    {
+      "credit": 145331533,
+      "final": {
+        "required": 16384
+      },
+      "initial": {
+        "cost": 16382
+      },
+      "lock": "6aadd4f9e6bf6ce5576aa2b9b448e139a9d3b03233837231b686a2d4e07fcc03",
+      "mid": {
+        "allowance": 16383
+      },
+      "point": "cb73a669703118c1676cadb23cfc7637bc614a8d8dd240603c76de9cebfb9d12",
+      "start": 33
+    },
+    {
+      "credit": 86837547,
+      "final": {
+        "required": 12125
+      },
+      "initial": {
+        "cost": 12123
+      },
+      "lock": "0d6c4df85214ad0d92098ca3aa37668b7b0f979c3c523c47aed8761c04f46859",
+      "mid": {
+        "allowance": 12124
+      },
+      "point": "675b070d8c0a3ff1f8d96512c0f024f82bbc6cda0af676e9b9e285c0db8a579d",
+      "start": 34
+    },
+    {
+      "credit": 51067167,
+      "final": {
+        "required": 8890
+      },
+      "initial": {
+        "cost": 8888
+      },
+      "lock": "14698f31389612b6836ba5abb743c18b88662ea3b2fb6fc1042cc1e76d0fd732",
+      "mid": {
+        "allowance": 8889
+      },
+      "point": "65c74135afb9c7d3662d7d0c0b76a7c1e9670e0dd6449f4a6049d1c2ced1c66b",
+      "start": 35
+    },
+    {
+      "credit": 29551699,
+      "final": {
+        "required": 6458
+      },
+      "initial": {
+        "cost": 6456
+      },
+      "lock": "81cac7a8da141148855152fcb8d1da9e86726e42840d9a76a7ee018f17e62a74",
+      "mid": {
+        "allowance": 6457
+      },
+      "point": "8e0b00d70ff59040a87901abb9e7d120e19879ad612c0207903c8152cd332fd3",
+      "start": 36
+    },
+    {
+      "credit": 16824560,
+      "final": {
+        "required": 4648
+      },
+      "initial": {
+        "cost": 4646
+      },
+      "lock": "526c01eb96b95e030baa9dbf472f84dfa7fcefea1ccfc7215ec83baf8a85fd4e",
+      "mid": {
+        "allowance": 4647
+      },
+      "point": "8760634e6df452692c64e35386b6867f6f0c9e5d1ca64766570ef75534361774",
+      "start": 37
+    },
+    {
+      "credit": 9421797,
+      "final": {
+        "required": 3315
+      },
+      "initial": {
+        "cost": 3313
+      },
+      "lock": "24a349f2c5721c32ddf1af7383d85822ee01e73aff8bee3b178a127b7064467e",
+      "mid": {
+        "allowance": 3314
+      },
+      "point": "1fb334ac4d6c1ec56712706ba3a65790b81ba021a5a11113ad7ba0e7f4589811",
+      "start": 38
+    },
+    {
+      "credit": 5188653,
+      "final": {
+        "required": 2342
+      },
+      "initial": {
+        "cost": 2340
+      },
+      "lock": "57f1f95bd0a79c3eab3f74091d907b9ef51150aa4271ca250d452b674e8892ad",
+      "mid": {
+        "allowance": 2341
+      },
+      "point": "c43716d9ffab374164fbbe6b1dde830739eeeb34f3c64d3fe41f8f3dae0a1867",
+      "start": 39
+    },
+    {
+      "credit": 2809326,
+      "final": {
+        "required": 1639
+      },
+      "initial": {
+        "cost": 1637
+      },
+      "lock": "c12b015075c7cc2052999cdac734131f479298e63be8f18525a73d774f6c41ef",
+      "mid": {
+        "allowance": 1638
+      },
+      "point": "ce87865c6020a9a4b1104d965b53b274b3f7a2f92d6a45bd5a050c14f1106b5b",
+      "start": 40
+    },
+    {
+      "credit": 1495084,
+      "final": {
+        "required": 1137
+      },
+      "initial": {
+        "cost": 1135
+      },
+      "lock": "060cfc19ff3cd20473b761ebcd4ea06b5ef9ddc337c70dc80cbe645bd7179c17",
+      "mid": {
+        "allowance": 1136
+      },
+      "point": "d5e24419479fcdeacae97da33c39f91af31b6037da1b82225a8d7a02bab1f8d6",
+      "start": 41
+    },
+    {
+      "credit": 781856,
+      "final": {
+        "required": 781
+      },
+      "initial": {
+        "cost": 779
+      },
+      "lock": "9711a3614a2ea53087cd742bf8cb1479133112fe8238ce6cd0732f9f44099f64",
+      "mid": {
+        "allowance": 780
+      },
+      "point": "d78bb249b5fb52d45f661279f16d8cee26dcd15bf3613467e264c44a8ff07e86",
+      "start": 42
+    },
+    {
+      "credit": 401662,
+      "final": {
+        "required": 532
+      },
+      "initial": {
+        "cost": 530
+      },
+      "lock": "7abfcb5ffa02b7ddc67fe3c353243deadb7fa24dbe8b6691cf9ab064f9995abf",
+      "mid": {
+        "allowance": 531
+      },
+      "point": "fbda6110edfdc7145810841b6ff8ddb9371862b2d75ec2932962788406c96dbe",
+      "start": 43
+    },
+    {
+      "credit": 202644,
+      "final": {
+        "required": 359
+      },
+      "initial": {
+        "cost": 357
+      },
+      "lock": "296c17e68490b3e57a065441dc65a4024ea73421aceb66b229ddcf5de72785ab",
+      "mid": {
+        "allowance": 358
+      },
+      "point": "d2998b7d7a83d3f01e29d2451db53d54bcb87112668c33bcb254443430748b50",
+      "start": 44
+    },
+    {
+      "credit": 100369,
+      "final": {
+        "required": 240
+      },
+      "initial": {
+        "cost": 238
+      },
+      "lock": "bcfe35dfdc9cc1499100a68364ded1f00f1697d0da2536b14d327ed6b3bdf120",
+      "mid": {
+        "allowance": 239
+      },
+      "point": "0bf1d0dc5765904f49e2e1f610c0e757536c1a7cea2e67507ff014ec047b2d2b",
+      "start": 45
+    },
+    {
+      "credit": 48788,
+      "final": {
+        "required": 160
+      },
+      "initial": {
+        "cost": 158
+      },
+      "lock": "5a0fe2196f6fe2a4a57be475b77a33133dd5610e30f9886772babe073c5f145b",
+      "mid": {
+        "allowance": 159
+      },
+      "point": "8386b098f9bc8f2605a072597cfa9edf217355d1752343f2648dbad1dfc83beb",
+      "start": 46
+    },
+    {
+      "credit": 23264,
+      "final": {
+        "required": 105
+      },
+      "initial": {
+        "cost": 103
+      },
+      "lock": "62d2992ba2ba33b955467a16d1af4eeb59722aba3af80d596ffec0e4f2a28e78",
+      "mid": {
+        "allowance": 104
+      },
+      "point": "2dbc3da4e00389fb8a213c22049f5393620f0af6962c8d33b614e7791bc0c6b8",
+      "start": 47
+    },
+    {
+      "credit": 10879,
+      "final": {
+        "required": 69
+      },
+      "initial": {
+        "cost": 67
+      },
+      "lock": "cbe7f5e1d6e849bc4ab43ffd9a5a02dbb4e23ba6e8c2c5a6df7cda94af1379ee",
+      "mid": {
+        "allowance": 68
+      },
+      "point": "5299201543a17f6f73e1e916b894f0ee2008ac73e9983c3eb1015d347364aa57",
+      "start": 48
+    },
+    {
+      "credit": 4986,
+      "final": {
+        "required": 45
+      },
+      "initial": {
+        "cost": 43
+      },
+      "lock": "94214bf1a3b10956b800ecfd067e8d5f765c9bb388bfd9cb43ea98da06e10b81",
+      "mid": {
+        "allowance": 44
+      },
+      "point": "33f179fbfd0adf4e936bc89f777f5bb9292f493abe19c5aa84b25c2efba67838",
+      "start": 49
+    },
+    {
+      "credit": 2239,
+      "final": {
+        "required": 30
+      },
+      "initial": {
+        "cost": 28
+      },
+      "lock": "02ca3027bffc916e0917b85ea2c0b721834e2d7c017c7d98ef84e8ab7f81c455",
+      "mid": {
+        "allowance": 29
+      },
+      "point": "2324189a3396a1f40f2aba71ac6c528fdbc5afe75c917497661006bf7bcb61eb",
+      "start": 50
+    }
+  ]
+}

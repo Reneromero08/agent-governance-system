@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_charge268",
+  "title": "Reserve one tick for every omitted norm together",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassBoundary268.lean",
+  "entry_object": "primon_268_cost",
+  "exit_object": "primon_268_allowance",
+  "objects": [
+    {
+      "object_id": "primon_268_cost",
+      "description": "Upper ticks for adverse finite terms.",
+      "fields": [
+        {
+          "name": "cost",
+          "label": "primon268_cost",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "temperature": 0,
+            "amount": 0,
+            "current": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "cost": 28
+      }
+    },
+    {
+      "object_id": "primon_268_allowance",
+      "description": "Upper ticks including the omitted infinite contribution.",
+      "fields": [
+        {
+          "name": "allowance",
+          "label": "primon268_allowance",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "temperature": 0,
+            "amount": 0,
+            "current": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "allowance": 29
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_charge268",
+      "src": "primon_268_cost",
+      "dst": "primon_268_allowance",
+      "law_expr": "allowance = cost + 1",
+      "provenance": "derived",
+      "domain_proof_id": "CompassBoundary268.charge",
+      "assumptions": [
+        "The analytic tail is bounded above by one tick."
+      ]
+    }
+  ]
+}
