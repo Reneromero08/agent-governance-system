@@ -1,0 +1,2526 @@
+{
+  "box": [
+    {
+      "errors": [],
+      "released": 73
+    },
+    {
+      "errors": [],
+      "released": 75
+    },
+    {
+      "errors": [],
+      "released": 76
+    }
+  ],
+  "coarse": {
+    "errors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "released": 76
+  },
+  "cyclic": {
+    "errors": [
+      0,
+      2,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      44,
+      46,
+      47,
+      49,
+      51,
+      54,
+      55,
+      57,
+      61,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "released": 76
+  },
+  "disk": {
+    "errors": [],
+    "released": 76
+  },
+  "first_passed": true,
+  "inputs": {
+    "PLAN260.md": "8bc100df2b54086f7697718e2e3d2f5d9443efd00ece9abd64852f88d754d74f",
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "local260.json": "e64fd580a235151034e3dcf5c68bfa5289d6d6e12c0559d8ace33ba15e48bba6",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "truth260.json": "06bf6afc8caff2c69d73846c5764d868c8e060b433948eb1ceaf7890b3a08d09",
+    "truth260.py": "90ffd05bd3086a71828e7ec111adba12d536da3dd47e9f83634948cbd6cf454f"
+  },
+  "order": 184,
+  "rows": [
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10556683174,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 14,
+      "input": "9f46a08c824475cf8ab75e0581d526551a728e3d088d63ade35bfa7548dc142b",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 346,
+        "count": 6,
+        "depth": 4,
+        "leaves": 197,
+        "margin": 79574448813,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6144243154,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        null,
+        5,
+        5
+      ],
+      "id": 42,
+      "input": "eae891e7120375c21c15f656ca39ec0244739f8ee1f33e0786601319441a0396",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 298,
+        "count": 5,
+        "depth": 10,
+        "leaves": 173,
+        "margin": 5975716,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 11587934979,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 64,
+      "input": "1745f85cc4d3c979fc6ae7e42302ce100ed9c8cf3f63d3923eda0e35d2fba808",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 280,
+        "count": 5,
+        "depth": 5,
+        "leaves": 164,
+        "margin": 6185857320,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6678595821,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 5,
+      "input": "a5ff6694218c21431029bdb95e2af655367e62c91ba415a174aec6deebb13593",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 356,
+        "count": 6,
+        "depth": 4,
+        "leaves": 202,
+        "margin": 6409665900,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9500202990,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 60,
+      "input": "acf3508160cddb9098604cbb20c870a7ba5955b5635ec55b4379773066de7688",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 338,
+        "count": 6,
+        "depth": 4,
+        "leaves": 193,
+        "margin": 61873303251,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9573055619,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 28,
+      "input": "bf004423731aea434f7481281c8b6edaf1e18338f9f825291fad41e41a701c96",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 472,
+        "count": 6,
+        "depth": 10,
+        "leaves": 260,
+        "margin": 372148848,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10472022344,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 22,
+      "input": "c762ad9cd49f00f6b66bada19ebbaf0b213a38a156ef6d73b60f57c188317c48",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 378,
+        "count": 6,
+        "depth": 5,
+        "leaves": 213,
+        "margin": 1596170699,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10422194330,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 47,
+      "input": "22bed28609ace744b3ac39afca312be4bf3a401c97fcd2bf11d41837b9bad7b3",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 222,
+        "count": 4,
+        "depth": 5,
+        "leaves": 135,
+        "margin": 37291939285,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10753707343,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 23,
+      "input": "23c82d9bbd2aecbc07278db1841b7c9351f689d1298a8436989d39144ba67d3b",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 408,
+        "count": 7,
+        "depth": 7,
+        "leaves": 228,
+        "margin": 8035265374,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 15756786340,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 57,
+      "input": "1a057e3ff3c2f02e5ba4f22de631bbc00d1dee4feb2bbf0fe2d3815854aee9d9",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 222,
+        "count": 5,
+        "depth": 4,
+        "leaves": 135,
+        "margin": 97249052422,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 16946510066,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 63,
+      "input": "394ec00823bb95e89338865e8cbea3b9fb87929d5a75afcf177fabe55b0b0bde",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 310,
+        "count": 6,
+        "depth": 4,
+        "leaves": 179,
+        "margin": 21078941686,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 16256137124,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 72,
+      "input": "9cd1d4f1fbb3a58d950cd19b551d577d5ed719a2ce677bb52b41e58855326a84",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 328,
+        "count": 6,
+        "depth": 6,
+        "leaves": 188,
+        "margin": 30248866383,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6995365767,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 36,
+      "input": "ca2ad6afd5d9b5203257113171e88d5ef2376d7b82c17687432c304202919134",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 304,
+        "count": 5,
+        "depth": 5,
+        "leaves": 176,
+        "margin": 49959218782,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10005176827,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 40,
+      "input": "e9dba883409107e01cfe31a9d5a0081faa0792a1733706ae712e29527069a84a",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 230,
+        "count": 4,
+        "depth": 4,
+        "leaves": 139,
+        "margin": 178160180488,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7804744275,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 19,
+      "input": "89bf2b68a85ee21939b73a7a4138aa6a67e87c60d98c6714efd166d5db0508dd",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 378,
+        "count": 7,
+        "depth": 5,
+        "leaves": 213,
+        "margin": 41459519209,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10255868819,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 4,
+      "input": "c1286fa26bff44fa1bbeb8ce3f04f0e07a9d8da47cf11daf156e12a00e2fd231",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 348,
+        "count": 6,
+        "depth": 4,
+        "leaves": 198,
+        "margin": 2590156609,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7737836876,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 3,
+      "input": "369dfbc6f5526c2950a6257f3fa77a5e113b68b5c79d2a6f89be496cdd91a116",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 318,
+        "count": 6,
+        "depth": 4,
+        "leaves": 183,
+        "margin": 76606955928,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7562009264,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 54,
+      "input": "3af8b50c68a28660ba832b798e830dd72659709588bee025248832f820b13f95",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 290,
+        "count": 6,
+        "depth": 6,
+        "leaves": 169,
+        "margin": 5682977651,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9112422093,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 45,
+      "input": "4c89d61c03aedf9e20dd6a45f2c269e94a2714f97100ec0ed2113ae9d68e36a1",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 332,
+        "count": 6,
+        "depth": 7,
+        "leaves": 190,
+        "margin": 426142227,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9117197021,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 46,
+      "input": "667e5705e398f4c84398494b9ca1a4225d179f5df6cb42b8a37f0553496c4f6f",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 318,
+        "count": 6,
+        "depth": 5,
+        "leaves": 183,
+        "margin": 686668231,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 4935299859,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 50,
+      "input": "727a9893dcdb46b680045c1134b8c588a5948faf5d5253469a67cbb9c7bd8d73",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 216,
+        "count": 5,
+        "depth": 4,
+        "leaves": 132,
+        "margin": 14331155696,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5821078106,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 74,
+      "input": "20b79d683c1bf40073420f8818d0c868fe244e6be0f5d5ec824f380a66f8d2e5",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 360,
+        "count": 5,
+        "depth": 9,
+        "leaves": 204,
+        "margin": 4038618388,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8236771677,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 18,
+      "input": "d583ad7a93afa09f98a806faa2fffe9ff0202e4e56c4cde925da30279cd59766",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 386,
+        "count": 7,
+        "depth": 5,
+        "leaves": 217,
+        "margin": 1520993859,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10887025280,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 20,
+      "input": "57700590ec64e609fced01f3422ceea4be65d48cb88e2e5076750e05fb3605a3",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 354,
+        "count": 6,
+        "depth": 5,
+        "leaves": 201,
+        "margin": 50269377027,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10087382332,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 15,
+      "input": "179460653a5adb3676667317dd0a4edf0715b9b7088747fe357a4a1738e22344",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 396,
+        "count": 7,
+        "depth": 4,
+        "leaves": 222,
+        "margin": 30409680560,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8013403869,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 61,
+      "input": "8d6ce8d0b2d8ca9a5cccdef9cbc423a05544e5e5d54454f7de5ba3a559b55d44",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 288,
+        "count": 5,
+        "depth": 6,
+        "leaves": 168,
+        "margin": 766320064,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 3844515123,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 41,
+      "input": "142ea0679ea3de11fccee65367798d4f1924f339a9dc46db386098719c7fb2f4",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 302,
+        "count": 4,
+        "depth": 7,
+        "leaves": 175,
+        "margin": 1577690138,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7239970275,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 58,
+      "input": "8e482f62f0d0c8e75ff540f0768f2528f1637523e68206888fbb574cfcaf8e9e",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 276,
+        "count": 5,
+        "depth": 6,
+        "leaves": 162,
+        "margin": 11499178226,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5738168381,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 38,
+      "input": "c626d0b090c26b2c8b850b62f3764bf4b5e33f13e61c9c93eb684c242af243f5",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 364,
+        "count": 4,
+        "depth": 7,
+        "leaves": 206,
+        "margin": 4244565725,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8056404951,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 8,
+      "input": "92d341cc7d81a1f6e263e2ab9eba13d5e154bf9f08af60e7859f182909ed68b1",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 354,
+        "count": 6,
+        "depth": 5,
+        "leaves": 201,
+        "margin": 10204212682,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6708641813,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 21,
+      "input": "7eda5739a4e71ce16e9dc30ec3d6d8ec940af4d32a794c3e140e173068b9b6d8",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 436,
+        "count": 7,
+        "depth": 6,
+        "leaves": 242,
+        "margin": 18407737537,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 14195911729,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 65,
+      "input": "b5a8724922b017476f1bd7fd5c67e10a119a22a47a2735e6c47d0b75011f6b94",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 306,
+        "count": 6,
+        "depth": 4,
+        "leaves": 177,
+        "margin": 916752528,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5666012237,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 66,
+      "input": "26fcaf171e152c8481edf7064c8b7e7b14db10f9e378036460333dd17d594bae",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 284,
+        "count": 6,
+        "depth": 5,
+        "leaves": 166,
+        "margin": 16640786351,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 17472429641,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 27,
+      "input": "0202c8e94decdb6e86c4b841f31243e7445f99e9ca19e0bcb4e64561694965a8",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 380,
+        "count": 6,
+        "depth": 5,
+        "leaves": 214,
+        "margin": 7331141603,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5987317358,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 16,
+      "input": "4befd29a735111b843e394d5e18c879630b56b776457f37e20e024cab8481364",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 392,
+        "count": 6,
+        "depth": 5,
+        "leaves": 220,
+        "margin": 79433558020,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5070326268,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 49,
+      "input": "ff09ed159b840c2544b058e998c9399ee9c75e537ee8f7b1ee01c97a0020ae8e",
+      "naive": 1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 380,
+        "count": 4,
+        "depth": 9,
+        "leaves": 214,
+        "margin": 325325984,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 12231514556,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 10,
+      "input": "51fd9efe3b25ab18dc5be9dcb984057f19b22512d33288d338a628587ac3da15",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 344,
+        "count": 6,
+        "depth": 4,
+        "leaves": 196,
+        "margin": 15783864204,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5782470227,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        3,
+        3,
+        3
+      ],
+      "id": 53,
+      "input": "8b225c68eec4ac3d96b45b71b0e9bfdfcdcdbe47099ee784b2c8cdba50cf09da",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 184,
+        "count": 3,
+        "depth": 4,
+        "leaves": 116,
+        "margin": 817246477,
+        "panels": 48,
+        "reverse": -3
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5797100205,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 69,
+      "input": "c132a723679c4c277b525b6b005ba6454f747712d1fcd9d0f899bb1b07863453",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 260,
+        "count": 5,
+        "depth": 5,
+        "leaves": 154,
+        "margin": 1844823115,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10662796392,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 26,
+      "input": "ee10342ad7616e2b3b22b733b77dfdd4e49cede19dd9801b6e63d92f880a9433",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 304,
+        "count": 4,
+        "depth": 5,
+        "leaves": 176,
+        "margin": 4593852797,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5873437971,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 73,
+      "input": "94502d6f95d9303a07b664fe3897544a35df04627e5572f033a070124f22dbd9",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 364,
+        "count": 6,
+        "depth": 4,
+        "leaves": 206,
+        "margin": 625545807,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6274456640,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 0,
+      "input": "c083e6531e69c4ffac2b3129b1caee65485b64c3e821cdd846667435f742910d",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 342,
+        "count": 6,
+        "depth": 4,
+        "leaves": 195,
+        "margin": 69697986263,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9582904716,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 34,
+      "input": "441ede9edac9dfa66ae03ba8866d2fea32900c9161b7bfa26e33bedaf88f3b4c",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 310,
+        "count": 5,
+        "depth": 5,
+        "leaves": 179,
+        "margin": 7019865743,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 12687216769,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 43,
+      "input": "86f1406ce758f8ae2b15b537f834ce3f0aadba3aea998243e787fac7a11d7172",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 276,
+        "count": 5,
+        "depth": 4,
+        "leaves": 162,
+        "margin": 17053275172,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 11163721470,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 55,
+      "input": "9127cae59f925868de154cd785dc254974862fee3700a949e1abe841610de0e9",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 270,
+        "count": 5,
+        "depth": 5,
+        "leaves": 159,
+        "margin": 12751777566,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7424895299,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 68,
+      "input": "946ecc8426d0d80f9cae579ce385ea752ac738c164aa9afea48c643d58a385c3",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 158,
+        "count": 4,
+        "depth": 4,
+        "leaves": 103,
+        "margin": 22022079548,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10202864126,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 2,
+      "input": "948ec1edfe087361eacd4f6e5fb32cf3372fa5b4f69d2ac5b803f208704480cb",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 220,
+        "count": 4,
+        "depth": 4,
+        "leaves": 134,
+        "margin": 24886042183,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9755291486,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 39,
+      "input": "06ef81e4de3d519213b6b6d214723ccbf1d1f456fdccd30b6c0c56ac7fdbd233",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 474,
+        "count": 6,
+        "depth": 8,
+        "leaves": 261,
+        "margin": 1812698733,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 14408590923,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 1,
+      "input": "82535450613af7761616894ac874ba03fe64ee22194aa092e7091ca95f865634",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 334,
+        "count": 5,
+        "depth": 5,
+        "leaves": 191,
+        "margin": 1880906976,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8108437789,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 59,
+      "input": "1b4ae342dde75333ed9bf7b414d45d8532be565926342cfdb6d555cdd595631d",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 292,
+        "count": 5,
+        "depth": 5,
+        "leaves": 170,
+        "margin": 26872750887,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8938766198,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 25,
+      "input": "2dfac82b1929a4f213d48939ec5a194f2417a8a2159c1ef78df366ef1a385064",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 362,
+        "count": 6,
+        "depth": 5,
+        "leaves": 205,
+        "margin": 15725736835,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 12884135690,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 32,
+      "input": "1dd56b9a8c08dc463e99e928fc3305488ffcbfa51ee640c39d072f6282496d5b",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 292,
+        "count": 6,
+        "depth": 4,
+        "leaves": 170,
+        "margin": 21656892927,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5847542905,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 75,
+      "input": "7dcda08bdc76551ef7cace5133c92da47878baacd141f63dd0d77ecc96153b0c",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 304,
+        "count": 5,
+        "depth": 6,
+        "leaves": 176,
+        "margin": 1832285389,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 13190905927,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 30,
+      "input": "579095790b0afa63a52e93fc0bb5a581d22633227e37521ab5939de7e6ba87d5",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 322,
+        "count": 5,
+        "depth": 5,
+        "leaves": 185,
+        "margin": 4119426054,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9066664220,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 33,
+      "input": "189e9b58ffa996ff7145907dea7852f2d308a1f69f0aa36b459192431c49bf7c",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 350,
+        "count": 5,
+        "depth": 7,
+        "leaves": 199,
+        "margin": 4486343087,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6392967172,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        null,
+        null,
+        6
+      ],
+      "id": 12,
+      "input": "d73093efce402facb30cff04f3aeee1d7d0b9bae5c63be5fb7289066eb2e7276",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 498,
+        "count": 6,
+        "depth": 9,
+        "leaves": 273,
+        "margin": 2072390118,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 16480919335,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        null,
+        5,
+        5
+      ],
+      "id": 37,
+      "input": "70a9688168b757eea6447f09c5036692a83f8138d6bc1dfacef44bba38823a88",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 400,
+        "count": 5,
+        "depth": 12,
+        "leaves": 224,
+        "margin": 34864206,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10078137913,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 70,
+      "input": "1554f490c8b4a9aea5625531c5d4a44bdae44bf253e3aff972b6d54390f82b48",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 192,
+        "count": 5,
+        "depth": 5,
+        "leaves": 120,
+        "margin": 424212141,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10762477277,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 44,
+      "input": "afa15471a14bb3e213c19c9a64ff86a0d577d2687a594e7cdfaa4c87424055db",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 318,
+        "count": 6,
+        "depth": 5,
+        "leaves": 183,
+        "margin": 12825738358,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6995870791,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 13,
+      "input": "7300dcd089745a071eb5f1588363205b4da38bc8a57da59ac4eecba4fe69c20e",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 386,
+        "count": 6,
+        "depth": 5,
+        "leaves": 217,
+        "margin": 11991615366,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8351043475,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 35,
+      "input": "d190fb7dfdc0c49f4e6a02d7a53a76f1f765d5a1232e5e118b9e73282fb10fbd",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 290,
+        "count": 6,
+        "depth": 4,
+        "leaves": 169,
+        "margin": 19948356246,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6174072295,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 24,
+      "input": "cb9d7dac0a1f03ac8347c23fc70aa6d68fa601c1d738ba0ce2665884463eb11e",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 388,
+        "count": 6,
+        "depth": 5,
+        "leaves": 218,
+        "margin": 44338509511,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 4750353827,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 62,
+      "input": "7769efda4b1c28979fec7d7e2455a59fd2d88f4a455d11046c040fe138fcf8c4",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 194,
+        "count": 4,
+        "depth": 4,
+        "leaves": 121,
+        "margin": 114603827,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 8086972464,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 11,
+      "input": "f74822bd551606d013ef038827af389f21c1ff7e0a0f9f9524c99eb54c27b09b",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 362,
+        "count": 6,
+        "depth": 5,
+        "leaves": 205,
+        "margin": 15580903346,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 5252184437,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 31,
+      "input": "d595e920bf9a63169aa9d8232d03462230f900fe9b978e6294455a922e820d7b",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 406,
+        "count": 6,
+        "depth": 6,
+        "leaves": 227,
+        "margin": 4578866455,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 3499408175,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 52,
+      "input": "7c27d6b4558cfd38309a290c72791c039b30f3639fec6e53f67176885a04cc5f",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 318,
+        "count": 4,
+        "depth": 7,
+        "leaves": 183,
+        "margin": 26467605944,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 17062363943,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 51,
+      "input": "35b16ca4cc15e2f8aa37dc9175a16b9dd5b4871a967d7f832bb86220438ee6c3",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 296,
+        "count": 6,
+        "depth": 4,
+        "leaves": 172,
+        "margin": 34118884288,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10423757375,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        5,
+        5,
+        5
+      ],
+      "id": 71,
+      "input": "233fbd7fe74996b1cad884558d3ebcd10f4ad17ab980790ae6a5bb118578d2e2",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 308,
+        "count": 5,
+        "depth": 6,
+        "leaves": 178,
+        "margin": 1516190648,
+        "panels": 48,
+        "reverse": -5
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10501940656,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        7,
+        7,
+        7
+      ],
+      "id": 9,
+      "input": "1bcf1597dd5345d5e518583763c6099cbe5b0f71433068db397914a81ae526db",
+      "naive": -1,
+      "one": 1,
+      "rectangle": {
+        "attempts": 370,
+        "count": 7,
+        "depth": 4,
+        "leaves": 209,
+        "margin": 2114722460,
+        "panels": 48,
+        "reverse": -7
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 12367223655,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 6,
+      "input": "cb7dbeb6d73ef27ec4f0f31005235a71451511d40511b6d9832e17a61f280378",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 336,
+        "count": 6,
+        "depth": 4,
+        "leaves": 192,
+        "margin": 100920747078,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 13129069701,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        4,
+        4,
+        4
+      ],
+      "id": 48,
+      "input": "fb54c99978f456fd0ae383f8a32ca12ca0b1c2f66e6dc6f6483d9e4459dde161",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 182,
+        "count": 4,
+        "depth": 4,
+        "leaves": 115,
+        "margin": 41761898483,
+        "panels": 48,
+        "reverse": -4
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7192229119,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 17,
+      "input": "0cf4c52bf456eb9c34aa8b0b05515613166785c27244706d8d48fdb86688547f",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 352,
+        "count": 6,
+        "depth": 4,
+        "leaves": 200,
+        "margin": 41589889552,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 6588306977,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 29,
+      "input": "44f71cd9945e9b67f2b5b0f0dec4eafef7076133caad51741f19135ea38d3947",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 322,
+        "count": 6,
+        "depth": 6,
+        "leaves": 185,
+        "margin": 3077801627,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 7299590989,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 7,
+      "input": "51f4aff1e3bb2e266dadad37a96e80764046baa4652eb413c4e469f89b9afb2a",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 356,
+        "count": 6,
+        "depth": 4,
+        "leaves": 202,
+        "margin": 21160634491,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 10886737446,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 67,
+      "input": "a4b69f84ff26206751c71465d21bc6fbd019a4315165cc4491f272e7bb4811ac",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 358,
+        "count": 6,
+        "depth": 4,
+        "leaves": 203,
+        "margin": 4440880658,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    },
+    {
+      "covered": true,
+      "disk": {
+        "attempts": 7,
+        "count": 1,
+        "depth": 2,
+        "leaves": 4,
+        "margin": 9659600659,
+        "panels": 1,
+        "reverse": -1
+      },
+      "estimates": [
+        6,
+        6,
+        6
+      ],
+      "id": 56,
+      "input": "d7d6a9d1c21ba402f27878b935b18cfdbaf7eca8e538b4b9e79a5528884e0c04",
+      "naive": 0,
+      "one": 1,
+      "rectangle": {
+        "attempts": 360,
+        "count": 6,
+        "depth": 8,
+        "leaves": 204,
+        "margin": 584865402,
+        "panels": 48,
+        "reverse": -6
+      },
+      "shifted": true
+    }
+  ],
+  "scale": 1000000000000,
+  "veto": 76,
+  "zeros": 417
+}
