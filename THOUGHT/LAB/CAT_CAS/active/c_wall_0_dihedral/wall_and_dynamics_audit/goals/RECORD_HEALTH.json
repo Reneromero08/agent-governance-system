@@ -1,32 +1,34 @@
 {
-  "latest": 219,
+  "latest": 235,
   "ledger": {
     "experiments": 206,
     "checks": 2840,
     "pass": 2737
   },
-  "phase": 218,
-  "phase_name": "E218_KLOOSTERMAN",
-  "sok_date": "2026-12-03",
-  "control_date": "2026-12-02",
+  "phase": 235,
+  "phase_name": "E235_SURFACE_CNOT",
+  "sok_date": "2026-12-15",
+  "control_date": "2026-12-03",
   "control_frontier": true,
   "index": {
-    "py": 211,
-    "reports": 124,
-    "preregs": 151,
-    "json": 207,
-    "distinct_e": 213,
-    "checks_indexed": 2792
+    "py": 226,
+    "reports": 137,
+    "preregs": 164,
+    "json": 222,
+    "distinct_e": 229,
+    "checks_indexed": 2866
   },
   "carriers": {
-    "unknown": 164,
+    "unknown": 150,
+    "software_orbit": 28,
+    "pdn_lockin": 5,
     "catalytic_tape": 11,
     "audio": 3,
-    "software_orbit": 9,
     "qemu_phase": 12,
     "mixed": 3,
     "cache_residency": 12,
-    "hardware_probe": 1
+    "hardware_probe": 1,
+    "phase_cavity": 14
   },
   "superseded": [
     143
@@ -35,16 +37,24 @@
     "experiments": 4,
     "probes": 2
   },
-  "issues": [
-    "last 6xx section (6fs) does not name E219",
-    "SMALL_WALL_STATE phase E218 != latest E219",
-    "E217: experiment .py without REPORT",
-    "E219: experiment .py without REPORT"
-  ],
+  "issues": [],
   "warnings": [
-    "control state 2026-12-02 older than SOK 2026-12-03",
-    "ledger experiments 206 != distinct E 213 (sub-bricks/probes may explain)"
+    "control state 2026-12-03 older than SOK 2026-12-15",
+    "ledger experiments 206 != distinct E 229 (sub-bricks/probes may explain)"
   ],
+  "grouped_reports": {
+    "217": "REPORT_E215_QPE_TAPE.md",
+    "219": "REPORT_E215_QPE_TAPE.md",
+    "220": "REPORT_E221_ADELIC.md",
+    "223": "REPORT_E222_EH.md",
+    "233": "REPORT_E232_QROM.md"
+  },
+  "native_sources": {
+    "231": [
+      "hw/e231_wmul.c",
+      "hw/e231_traj.c"
+    ]
+  },
   "numbers": {
     "py": [
       1,
@@ -257,7 +267,22 @@
       215,
       217,
       218,
-      219
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      232,
+      233,
+      234,
+      235
     ],
     "reports": [
       90,
@@ -383,7 +408,20 @@
       213,
       214,
       215,
-      218
+      218,
+      221,
+      222,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      234,
+      235
     ],
     "preregs": [
       63,
@@ -536,7 +574,20 @@
       215,
       217,
       218,
-      219
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      229,
+      230,
+      231,
+      234,
+      235
     ],
     "json": [
       1,
@@ -745,7 +796,22 @@
       213,
       214,
       215,
-      218
+      218,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      232,
+      233,
+      234,
+      235
     ]
   }
 }

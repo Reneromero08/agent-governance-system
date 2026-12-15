@@ -1,12 +1,26 @@
 # State of knowledge
 
-Home: `THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/`.
+Home: `THOUGHT/LAB/CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/`.
 
 Working memory for this programme. Load this first; it indexes the rest. It is not a paper
 and it is not for a referee. The rule that matters: every number here is tied to a file that
 produced it, and anything withdrawn stays withdrawn.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-15.
+Report inventory SHA-256: `1a1fa948e95ba2d66506ac068b14224090b3460686902a2881bdc768635e6366`
+
+## What changed after E218
+
+The [ledger](reports/FINAL_WALL_REPORT.md) now traces the readout, arithmetic and
+cost studies through E235. [E220](reports/REPORT_E221_ADELIC.md) corrects the
+qubit labels. [E233](reports/REPORT_E232_QROM.md) separates the two kinds of
+gate costs. [E235](reports/REPORT_E235_CNOT.md) is a conditional cost estimate.
+It gives no measured device performance or end-to-end demonstration. The earlier
+research positions below retain their original scope.
+
+When a numbered report changes, review the result and refresh this summary.
+Run `python3 -B tools/record_health.py --report-digest` from CAT_CAS to record
+the reviewed set. File timestamps vary between checkouts.
 
 ## Operating mode: here, no
 
@@ -208,7 +222,7 @@ qpe_tape   the 45-qubit tape: 42/39/45 qubits, success 0.9999985;
            the bottleneck; the 48q packed tape is cancelled (E215).
 kloosterman the Kloosterman pre-fold phase: small-N live (z 3.61..9.87);
           24-bit null (z -0.74/-1.27); the channel is O(r), not
-          poly(log N) (E218). E215-E217 (45/48-qubit tape) in flight.
+          poly(log N) (E218). See E215 for the cancelled 48q run.
 algorithm the exact order route is the QPE (E116, O(N), 2^2048 at RSA, consumptive);
           classical routes are O(r)/O(sqrt r)/subexponential (E125/E127/E128/E136);
           SMT cost tracks r (E141); the learned model memorizes (E142).

@@ -41,8 +41,15 @@ def render(s):
         f"scratch       {s['scratch']['experiments']} experiments / "
         f"{s['scratch']['probes']} probes",
         f"issues        {issues[0]}",
+        *(f"              {item}" for item in issues[1:]),
         f"warnings      {warnings[0]}",
+        *(f"              {item}" for item in warnings[1:]),
         "```",
+        "",
+        "## Evidence filed under another number",
+        "",
+        *(f"- E{e}: [shared report](../reports/{name})"
+          for e, name in s["grouped_reports"].items()),
         "",
         "## Recent E numbers",
         "",
@@ -51,6 +58,10 @@ def render(s):
         marks = []
         if e in s["numbers"]["py"]:
             marks.append("py")
+        if e in s["native_sources"]:
+            marks.append("C")
+        if e in s["grouped_reports"]:
+            marks.append("shared report")
         if e in s["numbers"]["reports"]:
             marks.append("report")
         if e in s["numbers"]["preregs"]:

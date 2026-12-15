@@ -1,9 +1,29 @@
 # CAT_CAS Storage Manifest
 
-Large data artifacts (>1 MB binary / >100 MB anything) live **in their owning
-experiment**, are **gitignored** (see [`../.gitignore`](../.gitignore)), and are
-listed here as per-experiment requirements. Paths are relative to the experiment
-directory so they stay correct across the track reorganization.
+## Decide what belongs in Git
+
+Ask what another researcher needs to challenge the result. Size and extension
+alone cannot tell you whether a file is disposable.
+
+| If the file is… | Keep it here |
+| --- | --- |
+| A protocol, verifier, seed, ordered input list or compact result | In the owning experiment, with revision, parameters and replay command. |
+| A frozen prediction or input consumed later by a scorer | Preserve the exact bytes and their pre-scoring commitment. Keep existing tracked evidence in place. Verify the digest before scoring. |
+| A reproducible build, cache or intermediate | Use managed disk Scratch for temporary work. Record the generator, dependencies, inputs and expected checks before retiring any unique output. |
+| A large external dataset, weight file or irreplaceable run | Use the [archive guide](../../_archive/README.md). Keep a portable receipt with package name, size, SHA-256, source revision, recovery instructions and a tested restore. Respect access and license limits. |
+
+A `.holo` suffix can represent several different things. For example,
+[Compass run 59](../active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/run59.py)
+records predictions before grading. Regenerating them after seeing outcomes
+would change the evidence. A digest verifies a recovered file but cannot
+reconstruct it. Check the [replay guide](../../_refactor/REPLAY_GUIDE.md)
+before moving a dependency. Never substitute a fresh run for a historical one.
+
+## Historical artifact locations
+
+These paths are relative to the experiment names used when the records were
+made. Use the [Lab map](../LAB_MAP.md) to find current owners. The table covers
+selected large inputs and explicit exceptions.
 
 | Owner exp | Path (within exp) | Size | What it is | How to obtain / regenerate | Untracked because |
 |-----------|-------------------|------|------------|----------------------------|-------------------|
@@ -29,8 +49,10 @@ their documented paths.
 builds and test records, the Compass S-unit input, GPT-2 and Qwen HOLO
 evidence, graph benchmarks and 29 historical indexes. The
 [SHA-256 receipt](../../_archive/2026-12-13_lab_scratch.sha256) covers
-six ZIPs, the recovery guide and the graph inventory. Only the older QEMU
-payload was captured. The later V11 through V13 workspace stays separate.
+six ZIPs, the recovery guide and the graph inventory. This batch covers the older QEMU payload.
+The [separate V13 archive](../../_archive/README.md#phase-qemu-v13) has
+[its own checksums](../../_archive/2026-12-13_qemu_v13.sha256). Its original
+build directory was named V11. Use the V13 inventory to reconstruct the build.
 
 ### Gemini SAVANT_PACK and CAT_CHAT, 2026-12-11
 
@@ -48,22 +70,20 @@ The [file checksums](../../_archive/2026-12-11_gemini.sha256) match
 byte, and the CAT_CHAT database passed SQLite's integrity check. The ZIP
 contains chat data and worker logs. Keep it private.
 
-Verify the archive on the mounted drive with
+To check this Gemini ZIP, set `AGS_ARCHIVE` to the mounted `01_AGS_ARCHIVE` directory and run
 
 ```sh
-archive='/run/media/reneshizzle/860_1/Reneshizzle/Reneshizzle SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip'
+archive="${AGS_ARCHIVE:?Set the archive root}/02_LAB_RESEARCH/2026-12-11_Gemini_SAVANT_PACK_CAT_CHAT.zip"
 printf '%s  %s\n' '91f593c085dfdd0ed5e8a897f1459af23562935d53bde3d8f1dc00a51172d5f3' "$archive" | sha256sum --check -
 ```
 
-The `Reneshizzle SG` link resolves to `/run/media/reneshizzle/Seagate/Reneshizzle SG`.
 For recovery, verify the ZIP first and select only the required files.
 Check for an existing database before restoring CAT_CHAT.
 
 ### Dormant worktrees, 2026-12-03
 
-Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03) are archived off the primary SSD at:
-
-`/run/media/reneshizzle/Seagate/Reneshizzle SG/CCC/01_AGS_ARCHIVE/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`
+The December 3 archive is `01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/`
+under the mounted archive root.
 
 | Archive Path | Size | Pairs With (`lab/consolidated`) | Contents |
 |--------------|------|---------------------------------|----------|
@@ -72,11 +92,12 @@ Large gitignored local artifacts from consolidated dormant worktrees (2026-12-03
 | `catvm_uncommitted_paths_fix.patch` | ~2 KB | `CAPABILITY/PRIMITIVES/paths.py` | Uncommitted `.git` fallback patch from `agent-governance-system-catvm` (kept outside `LAB_PAYLOAD` per `lab_scope.py`) |
 | `quantum_verification_binaries/` | 168 KB | `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit/experiments/` | 9 compiled Linux ELF binaries (`e101_walksat`, `openssl_*`, `rsa_*`) + `SHA256SUMS` archived from `codex/catalytic-quantum-universal-verification` (all `.c` sources remain tracked in Git) |
 
-See [`ARCHIVE_MANIFEST.md`](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/01_FULL_REPO_BACKUPS/2026-12-03_worktree_consolidation/ARCHIVE_MANIFEST.md) inside the archive directory and [`../../CONSOLIDATION_MAP.md`](../../CONSOLIDATION_MAP.md).
+See `ARCHIVE_MANIFEST.md` inside that archive directory and the
+[consolidation map](../../CONSOLIDATION_MAP.md).
 
-## Rules
+## Large files
 
-- A new >100 MB artifact: place it inside its experiment, add a `.gitignore`
-  pattern if not already covered, and add a row here.
-- Never commit these; never relocate the exp-16 weights (load-bearing external
-  path). See [CONVENTIONS.md](CONVENTIONS.md) section 9.
+Keep new artifacts above 100 MB outside Git. Add a narrowly scoped ignore
+rule and document the location, access and recovery method here. Preserve
+the exp-16 weights at the location expected by their loaders.
+See [CONVENTIONS.md](CONVENTIONS.md) section 9.

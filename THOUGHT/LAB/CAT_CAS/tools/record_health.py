@@ -11,9 +11,9 @@ duplicate sections, stale live phase, missing control frontier).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
-from datetime import datetime
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -56,6 +56,37 @@ def _carrier_of(path: Path) -> str:
     doc = m.group(1) if m else ""
     c = re.search(r"^CARRIER:\s*([a-z_]+)", doc, re.M)
     return c.group(1) if c else "unknown"
+
+
+# Require the cited passage before crediting a shared report.
+GROUPED = {
+    217: ("REPORT_E215_QPE_TAPE.md", "48-qubit packed tape was cancelled"),
+    219: ("REPORT_E215_QPE_TAPE.md", "experiments/E219_qpe_c.py"),
+    220: ("REPORT_E221_ADELIC.md", "E220 label correction"),
+    223: ("REPORT_E222_EH.md", "experiments/E223_eh_short_dlp.py"),
+    233: ("REPORT_E232_QROM.md", "Correction (E233)"),
+}
+
+
+def report_digest():
+    """Bind the summary to report contents regardless of checkout timestamps."""
+    digest = hashlib.sha256()
+    for path in sorted(REP.glob("REPORT_E*.md")):
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def report_routes(reports):
+    grouped = {e: name for e, (name, marker) in GROUPED.items()
+               if e not in reports and marker in _read(REP / name)}
+    native = {}
+    sources = ["hw/e231_wmul.c", "hw/e231_traj.c"]
+    report = _read(REP / "REPORT_E231_WMUL.md")
+    if 231 in reports and all((EXP / name).is_file() and Path(name).name in report
+                              for name in sources):
+        native[231] = sources
+    return grouped, native
 
 
 def build():
@@ -112,12 +143,11 @@ def build():
     sokm = re.search(r"Last updated:\s*(\d{4}-\d{2}-\d{2})", _read(SOK))
     if sokm:
         sok_date = sokm.group(1)
-    newest_date = None
-    report_mtimes = [p.stat().st_mtime for p in REP.glob("REPORT_E*.md")]
-    if report_mtimes:
-        newest_date = datetime.fromtimestamp(max(report_mtimes)).date().isoformat()
-    if sok_date and newest_date and sok_date < newest_date:
-        issues.append(f"SOK last updated {sok_date} < newest report {newest_date}")
+    if not sok_date:
+        issues.append("SOK last updated date missing")
+    reviewed = re.search(r"^Report inventory SHA-256: `([a-f0-9]{64})`", _read(SOK), re.M)
+    if not reviewed or reviewed.group(1) != report_digest():
+        issues.append("SOK report inventory changed. Review the reports before updating the digest.")
 
     control = {}
     control_date = None
@@ -142,12 +172,13 @@ def build():
         else:
             issues.append(f"orphan prereg E{e}: no experiment, report, or SUPERSEDED mark")
 
+    grouped, native = report_routes(reports)
     for e in sorted(py):
-        if e >= 116 and e not in reports:
+        if e >= 116 and e not in reports and e not in grouped:
             issues.append(f"E{e}: experiment .py without REPORT")
     for e in sorted(reports):
-        if e >= 116 and e not in py:
-            issues.append(f"E{e}: report without experiment .py")
+        if e >= 116 and e not in py and e not in native:
+            issues.append(f"E{e}: report without experiment source")
 
     distinct_e = len(all_e)
     if ledger and ledger["experiments"] != distinct_e:
@@ -184,6 +215,8 @@ def build():
         "scratch": scratch,
         "issues": issues,
         "warnings": warnings,
+        "grouped_reports": grouped,
+        "native_sources": native,
         "numbers": {"py": sorted(py), "reports": sorted(reports),
                     "preregs": sorted(preregs), "json": sorted(jsons)},
     }
@@ -193,7 +226,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--check", action="store_true", help="scan without writing")
+    ap.add_argument("--report-digest", action="store_true", help="print the report hash without writing")
     args = ap.parse_args()
+    if args.report_digest:
+        print(report_digest())
+        return 0
     s = build()
     if not args.check:
         MANIFEST.write_text(json.dumps(s, indent=2) + "\n")

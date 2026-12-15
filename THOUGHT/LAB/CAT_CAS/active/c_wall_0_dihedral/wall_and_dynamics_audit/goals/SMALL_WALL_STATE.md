@@ -1,10 +1,14 @@
 # Small Wall State - the join programme
 
-**Scope:** `7_decoder/50_phase_bm_cpu/50_7_wall_and_dynamics_audit`.
-The live record at `7_decoder/.../live_small_wall/SMALL_WALL_STATE.md` belongs to a
-different live run and is not mutated here.
+**Scope:** `active/c_wall_0_dihedral/wall_and_dynamics_audit/` within CAT_CAS.
 
-**Current phase:** `E218_KLOOSTERMAN`
+**Current phase:** `E235_SURFACE_CNOT`
+
+The [E235 budget](../reports/REPORT_E235_CNOT.md) assumes a transversal operation
+costs one memory cycle. At distance 29 the model fits its error budget at the two
+lower rates and exceeds it at the highest. The [ledger](../reports/FINAL_WALL_REPORT.md)
+distinguishes simulations, software trajectories and estimates. Older status tokens
+below record the earlier work. This update changes no run authority.
 
 ---
 

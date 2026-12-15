@@ -4320,7 +4320,27 @@ The small-N channel is live in 5 of 6 cases (`z` 3.61..9.87); the 24-bit semipri
 7/7. No jackpot.
 
 
-## 7. Where it stands after E218
+## 6ft. From sequential readout to the E235 error budget
+
+**Record review, 2026-12-15.** The original evidence totals above describe
+the earlier ledger. The [generated index](../goals/STATE.generated.md) counts
+distinct experiment numbers. Neither count is a new test run.
+
+| Record | Where to find the evidence |
+| --- | --- |
+| E217 and E219 | [E215, sections 3–4](REPORT_E215_QPE_TAPE.md) records cancellation of the packed 48-qubit attempt and the switch to the Griffiths–Niu readout. E219 names that readout in [Python](../experiments/E219_griffiths_niu.py) and [C via Python](../experiments/E219_qpe_c.py). The proposed blind study at the end of E218 used the same number in a plan only. |
+| E220–221 | [E221](REPORT_E221_ADELIC.md) corrects the legacy `3n` size label. The [two-array record](../experiments/E220_2array_evidence.json) now includes the row still pending in that report. |
+| E222–224 | [Mode 9](REPORT_E222_MODE9.md) and [short-DLP post-processing](REPORT_E222_EH.md) share E222. The latter contains E223, including its failed first variant and the [saved test](../experiments/E223_eh_short_dlp.json). [E224](REPORT_E224_QUANTUM_LOOP.md) treats the loop separately. |
+| E225–231 | [Windowing](REPORT_E225_WINDOWED.md), [doubling](REPORT_E226_DOUBLING.md), [lazy reduction](REPORT_E227_LAZY.md), [workspace](REPORT_E228_WORKSPACE.md), [gates](REPORT_E229_GATE_LAZY.md) and [bit trajectories](REPORT_E230_BIT_TRAJ.md) lead to [E231](REPORT_E231_WMUL.md). Its sources are [the C multiplier](../experiments/hw/e231_wmul.c) and [trajectory driver](../experiments/hw/e231_traj.c). |
+| E232–235 | The [E233 correction in E232](REPORT_E232_QROM.md) separates CCX and CNOT costs. [E234](REPORT_E234_QROM_TRAJ.md) checks a gate trajectory. [E235](REPORT_E235_CNOT.md) estimates the CNOT budget using a one-cycle memory model. |
+
+## 7. Where it stands after E235
+
+In the [saved E235 calculation](../experiments/E235_surface_cnot.json), the
+distance-29 model fits the 0.127 error budget at physical error rates 0.0005
+and 0.001. It exceeds the budget at 0.002. The one-cycle assumption still
+needs circuit-level validation. No hardware measurement follows from this estimate.
+The earlier position below is retained for comparison.
 
 ### The position after E218
 
