@@ -18,6 +18,10 @@ COMPASS = graph.connections.COMPASS
 QUESTION = re.compile(r"(?:formula[ /]+)?q0?([1-9]\d?)", re.I)
 MEMORY = Path(__file__).with_name("research_memory.json")
 HISTORY = Path(__file__).with_name("reviewed_connections.json")
+BRIEF_REGISTRY_HINT = (
+    "Reviewed brief registry unavailable or out of sync with the graph index. "
+    "Check ags-graph status and retry."
+)
 
 
 def read_registry(path):
@@ -208,22 +212,31 @@ def paragraphs(text):
         yield hashlib.sha256(body.encode()).hexdigest(), text.count("\n", 0, entry.start()) + 1
 
 
-def current_text(db, path, valid):
+def current_text(db, path, valid, *, stale=""):
     row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (str(path),)).fetchone()
-    if row and valid(db, str(path), row[0]):
+    if not row:
+        return ""
+    if valid(db, str(path), row[0]):
         data = (graph.ROOT / path).read_bytes()
         if hashlib.sha256(data).hexdigest() == row[0]:
             return data.decode("utf-8")
-    return ""
+    return stale
+
+
+def _route_state(db, valid):
+    """Return current brief routes and whether a tracked registry is out of sync."""
+    text = current_text(db, LAB / "_refactor/reviewed_connections.json", valid, stale=None)
+    if text is None:
+        return [], True
+    if not text:
+        return [], False
+    return [record for record in json.loads(text)
+            if "brief" in record and len(record["pair"]) == 2 and record["receipt"]], False
 
 
 def routes(db, valid):
     """Only the current tracked registry can route a checked finding to another lane."""
-    path = LAB / "_refactor/reviewed_connections.json"
-    text = current_text(db, path, valid)
-    for record in json.loads(text) if text else ():
-        if "brief" in record and len(record["pair"]) == 2 and record["receipt"]:
-            yield record
+    yield from _route_state(db, valid)[0]
 
 
 def confirmed(db, valid, record):
@@ -270,8 +283,11 @@ def brief(db, term, valid, overlay=None):
         from . import experiment_map
     else:
         import experiment_map
-    entries = list(routes(db, valid))
+    entries, registry_unavailable = _route_state(db, valid)
     if not term:
+        if registry_unavailable:
+            yield BRIEF_REGISTRY_HINT
+            return
         for item in entries:
             info = item["brief"]
             yield f"{info['key']} | {info['question']}"
@@ -293,7 +309,12 @@ def brief(db, term, valid, overlay=None):
                 yield "Vault lead | " + note
         return
     folders = []
-    lines = list(experiment_map.brief(db, term, valid, on_folder=folders.append))
+    try:
+        lines = list(experiment_map.brief(db, term, valid, on_folder=folders.append))
+    except experiment_map.NoIndexedPath as exc:
+        if registry_unavailable:
+            raise experiment_map.NoIndexedPath(f"{exc} · {BRIEF_REGISTRY_HINT}") from exc
+        raise
     if folders and folders[0] != LAB:
         pointers = _folder_pointers(db, valid, folders[0], entries)
         if pointers:

@@ -13,6 +13,10 @@ else:
     import lab_routes
 
 
+class NoIndexedPath(ValueError):
+    """No indexed Lab path matches the requested term."""
+
+
 BAND = re.compile(r"(BAND|REPLAY|TRANSFER)(\d+)\.md$")
 ENTRY = ("README.md", "PROTOCOL.md", "HYPOTHESIS.md", "VERDICT.md", "RESULTS.md",
          "REPLAY.md", "HANDOFF.md", "INDEX.md", "LAB_INDEX.md", "LAB_MAP.md", "PROJECT_CARD.json")
@@ -95,7 +99,7 @@ def resolve(db, term):
         if matches:
             choices = ", ".join(str(m.relative_to(graph.LAB)) for m in sorted(matches)[:3])
             raise ValueError(f"Ambiguous Lab folder. Use a full path such as {choices}")
-    raise ValueError(f"No indexed Lab path for {term}")
+    raise NoIndexedPath(f"No indexed Lab path for {term}")
 
 
 def role(path):

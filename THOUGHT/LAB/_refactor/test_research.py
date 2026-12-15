@@ -10,9 +10,10 @@ import unittest
 from unittest.mock import patch
 
 if __package__:
-    from . import ags_graph as cli, research as r
+    from . import ags_graph as cli, experiment_map as em, research as r
 else:
     import ags_graph as cli
+    import experiment_map as em
     import research as r
 
 
@@ -131,6 +132,65 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("Recheck phase | ags-graph brief phase", text)
         self.assertNotIn("Reviewed |", text)
         self.assertNotIn("secret result", text)
+
+    def test_brief_registry_drift_hint_and_recovery_do_not_expose_stale_data(self):
+        folder = r.LAB / "EIGEN_HOLO/eigen_buddy"
+        left, right = folder / "README.md", r.LAB / "CAT_CAS/b/tape.json"
+        control = folder / "controls/run.json"
+        pair = {str(p): self.put(p, p.name) for p in (left, right)}
+        receipt = {str(control): self.put(control, "run")}
+        info = dict(key="phase", names=["Phase Alias"], question="secret question",
+                    result="secret result", limit="secret limit", reuse="secret reuse",
+                    next="secret next", test="test_phase")
+        registry = r.LAB / "_refactor/reviewed_connections.json"
+        entry = dict(pair=pair, receipt=receipt, brief=info)
+        self.put(registry, json.dumps([entry]))
+        self.files[registry] = b"{unparseable drift"
+        with self.assertRaises(ValueError) as caught:
+            list(r.brief(self.db, "phase", cli.valid))
+        message = str(caught.exception)
+        self.assertIn("No indexed Lab path for phase", message)
+        self.assertIn("ags-graph status", message)
+        self.assertIn("retry", message.casefold())
+        self.assertIsInstance(caught.exception, em.NoIndexedPath)
+        listing = "\n".join(r.brief(self.db, "", cli.valid))
+        self.assertIn("ags-graph status", listing)
+        self.assertIn("retry", listing.casefold())
+        self.assertNotIn("phase |", listing)
+        folder_text = "\n".join(r.brief(self.db, r.relative(folder), cli.valid))
+        self.assertIn(r.relative(folder), folder_text)
+        self.assertNotIn("Reviewed |", folder_text)
+        for text in (message, listing, folder_text):
+            for secret in ("secret question", "secret result", "secret limit",
+                           "secret reuse", "secret next"):
+                self.assertNotIn(secret, text)
+        self.put(registry, json.dumps([entry]))
+        self.assertIn("Result | secret result", "\n".join(r.brief(self.db, "phase", cli.valid)))
+        self.assertIn("phase | secret question", "\n".join(r.brief(self.db, "", cli.valid)))
+        with self.assertRaises(ValueError) as fresh:
+            list(r.brief(self.db, "unknown", cli.valid))
+        self.assertIsInstance(fresh.exception, em.NoIndexedPath)
+        self.assertEqual(str(fresh.exception), "No indexed Lab path for unknown")
+
+    def test_brief_drift_preserves_invalid_and_ambiguous_paths(self):
+        registry = r.LAB / "_refactor/reviewed_connections.json"
+        self.put(registry, "[]")
+        self.files[registry] = b"[]\n"
+        with self.assertRaisesRegex(ValueError, "^Expected a Lab path") as invalid:
+            list(r.brief(self.db, "../escape", cli.valid))
+        self.assertNotIsInstance(invalid.exception, em.NoIndexedPath)
+        for name in ("one", "two"):
+            self.put(r.LAB / "FORMULA" / name / "shared" / "README.md", "guide")
+        with self.assertRaisesRegex(ValueError, "^Ambiguous Lab folder") as ambiguous:
+            list(r.brief(self.db, "shared", cli.valid))
+        self.assertNotIsInstance(ambiguous.exception, em.NoIndexedPath)
+
+    def test_brief_without_indexed_registry_keeps_original_behavior(self):
+        with self.assertRaises(ValueError) as missing:
+            list(r.brief(self.db, "unknown", cli.valid))
+        self.assertEqual(type(missing.exception), em.NoIndexedPath)
+        self.assertEqual(str(missing.exception), "No indexed Lab path for unknown")
+        self.assertEqual(list(r.brief(self.db, "", cli.valid)), [])
 
     def test_question_groups_current_tracked_targets_and_keeps_authority(self):
         folder = r.COMPASS / "worlds"
