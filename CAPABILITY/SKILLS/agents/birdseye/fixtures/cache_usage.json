@@ -1,0 +1,7 @@
+{
+  "prime": {"input": 75341, "cache": {"read": 0, "write": 0}},
+  "research": {"input": 6047, "cache": {"read": 75264, "write": 0}},
+  "architecture": {"input": 152, "cache": {"read": 81152, "write": 0}},
+  "resume": {"input": 7214, "cache": {"read": 81280, "write": 0}},
+  "forks_cached_pct": 96.19
+}

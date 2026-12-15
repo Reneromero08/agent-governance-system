@@ -2,6 +2,14 @@
 
 # Changelog
 
+## 2026-12-14 — Shared Birdseye sessions
+
+- Store `/birdseye` in `CAPABILITY/SKILLS/agents/birdseye` and use discovery
+  links in main and the Lab. Coordinators can create reusable Savant packs in
+  `LAW/CONTRACTS/_runs/birdseye/` without a Codex session.
+- Fork independent questions, resume saved discussions and check local
+  cache receipts with `/birdseye usage`. Preserve existing pack locations.
+
 ## 2026-12-14 — Optional token guidance for /delegate (v1.5.0)
 
 - Keep shared context concise and send focused follow-ups to the same
