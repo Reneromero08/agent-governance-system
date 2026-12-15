@@ -1,0 +1,3212 @@
+{
+  "bounds": [
+    21490,
+    24560
+  ],
+  "cases": {
+    "minusG": [
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 0,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 1,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 2,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 3,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 4,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 5,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 6,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 7,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 8,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 9,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 10,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 11,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 12,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 13,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 14,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 15,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 16,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 17,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 18,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 19,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 20,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 21,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 22,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 23,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 24,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 25,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 26,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 27,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 28,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 29,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 30,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 31,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 32,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 33,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 34,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 35,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 36,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 37,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 38,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 39,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 40,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 41,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 42,
+        "readings": 1535
+      },
+      {
+        "bits": 3070,
+        "branch": "transport",
+        "depth": 2,
+        "level": 43,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 44,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 45,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 46,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 47,
+        "readings": 1535
+      },
+      {
+        "bits": 6140,
+        "branch": "transport",
+        "depth": 4,
+        "level": 48,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 49,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 50,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 51,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 52,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 53,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 54,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 55,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 56,
+        "readings": 1535
+      },
+      {
+        "bits": 7675,
+        "branch": "transport",
+        "depth": 5,
+        "level": 57,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 58,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 59,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 60,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 61,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 62,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 63,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 64,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 65,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 66,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 67,
+        "readings": 1535
+      },
+      {
+        "bits": 4605,
+        "branch": "transport",
+        "depth": 3,
+        "level": 68,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 69,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 70,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 71,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 72,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 73,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 74,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 75,
+        "readings": 1535
+      }
+    ],
+    "minusQ": [
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 0,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 1,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 2,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 3,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 4,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 5,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 6,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 7,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 8,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 9,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 10,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 11,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 12,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 13,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 14,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 15,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 16,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 17,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 18,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 19,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 20,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 21,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 22,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 23,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 24,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 25,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 26,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 27,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 28,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 29,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 30,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 31,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 32,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 33,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 34,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 35,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 36,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 37,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 38,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 39,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 40,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 41,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 42,
+        "readings": 1535
+      },
+      {
+        "bits": 3070,
+        "branch": "transport",
+        "depth": 2,
+        "level": 43,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 44,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 45,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 46,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 47,
+        "readings": 1535
+      },
+      {
+        "bits": 7675,
+        "branch": "transport",
+        "depth": 5,
+        "level": 48,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 49,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 50,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 51,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 52,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 53,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 54,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 55,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 56,
+        "readings": 1535
+      },
+      {
+        "bits": 9210,
+        "branch": "transport",
+        "depth": 6,
+        "level": 57,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 58,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 59,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 60,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 61,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 62,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 63,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 64,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 65,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 66,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 67,
+        "readings": 1535
+      },
+      {
+        "bits": 4605,
+        "branch": "transport",
+        "depth": 3,
+        "level": 68,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 69,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 70,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 71,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 72,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 73,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 74,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 75,
+        "readings": 1535
+      }
+    ],
+    "plusG": [
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 0,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 1,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 2,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 3,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 4,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 5,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 6,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 7,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 8,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 9,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 10,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 11,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 12,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 13,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 14,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 15,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 16,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 17,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 18,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 19,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 20,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 21,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 22,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 23,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 24,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 25,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 26,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 27,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 28,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 29,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 30,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 31,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 32,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 33,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 34,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 35,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 36,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 37,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 38,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 39,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 40,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 41,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 42,
+        "readings": 1535
+      },
+      {
+        "bits": 3070,
+        "branch": "transport",
+        "depth": 2,
+        "level": 43,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 44,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 45,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 46,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 47,
+        "readings": 1535
+      },
+      {
+        "bits": 6140,
+        "branch": "transport",
+        "depth": 4,
+        "level": 48,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 49,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 50,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 51,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 52,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 53,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 54,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 55,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 56,
+        "readings": 1535
+      },
+      {
+        "bits": 7675,
+        "branch": "transport",
+        "depth": 5,
+        "level": 57,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 58,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 59,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 60,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 61,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 62,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 63,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 64,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 65,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 66,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 67,
+        "readings": 1535
+      },
+      {
+        "bits": 4605,
+        "branch": "transport",
+        "depth": 3,
+        "level": 68,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 69,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 70,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 71,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 72,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 73,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 74,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 75,
+        "readings": 1535
+      }
+    ],
+    "plusQ": [
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 0,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 1,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 2,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 3,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 4,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 5,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 6,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 7,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 8,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 9,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 10,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 11,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 12,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 13,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 14,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 15,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 16,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 17,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 18,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 19,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 20,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 21,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 22,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 23,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 24,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 25,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 26,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 27,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 28,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 29,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 30,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 31,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 32,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 33,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 34,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 35,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 36,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 37,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 38,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 39,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 40,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 41,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 42,
+        "readings": 1535
+      },
+      {
+        "bits": 3070,
+        "branch": "transport",
+        "depth": 2,
+        "level": 43,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 44,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 45,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 46,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 47,
+        "readings": 1535
+      },
+      {
+        "bits": 6140,
+        "branch": "transport",
+        "depth": 4,
+        "level": 48,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 49,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 50,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 51,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 52,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 53,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 54,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 55,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 56,
+        "readings": 1535
+      },
+      {
+        "bits": 7675,
+        "branch": "transport",
+        "depth": 5,
+        "level": 57,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 58,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 59,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 60,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 61,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 62,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 63,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 64,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 65,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 66,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 67,
+        "readings": 1535
+      },
+      {
+        "bits": 4605,
+        "branch": "transport",
+        "depth": 3,
+        "level": 68,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 69,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 70,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 71,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 72,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 73,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 74,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 75,
+        "readings": 1535
+      }
+    ],
+    "random": [
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 0,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 1,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 2,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 3,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 4,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 5,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 6,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 7,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 8,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 9,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 10,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 11,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 12,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 13,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 14,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 15,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 16,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 17,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 18,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 19,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 20,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 21,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 22,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 23,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 24,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 25,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 26,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 27,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 28,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 29,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 30,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 31,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 32,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 33,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 34,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 35,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 36,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 37,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 38,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 39,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 40,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 41,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 42,
+        "readings": 1535
+      },
+      {
+        "bits": 3070,
+        "branch": "transport",
+        "depth": 2,
+        "level": 43,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 44,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 45,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 46,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 47,
+        "readings": 1535
+      },
+      {
+        "bits": 6140,
+        "branch": "transport",
+        "depth": 4,
+        "level": 48,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 49,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 50,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 51,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 52,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 53,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 54,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 55,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 56,
+        "readings": 1535
+      },
+      {
+        "bits": 7675,
+        "branch": "transport",
+        "depth": 5,
+        "level": 57,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 58,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 59,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 60,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 61,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 62,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 63,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 64,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 65,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 66,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 67,
+        "readings": 1535
+      },
+      {
+        "bits": 4605,
+        "branch": "transport",
+        "depth": 3,
+        "level": 68,
+        "readings": 3070
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 69,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 70,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 71,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 72,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 73,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 74,
+        "readings": 1535
+      },
+      {
+        "bits": 0,
+        "branch": "raw",
+        "depth": 0,
+        "level": 75,
+        "readings": 1535
+      }
+    ]
+  },
+  "covered": 76,
+  "envelope": [
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 0,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 1,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 2,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 3,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 4,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 5,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 6,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 7,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 8,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 9,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 10,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 11,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 12,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 13,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 14,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 15,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 16,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 17,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 18,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 19,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 20,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 21,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 22,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 23,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 24,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 25,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 26,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 27,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 28,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 29,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 30,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 31,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 32,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 33,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 34,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 35,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 36,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 37,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 38,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 39,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 40,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 41,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 42,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 2,
+      "level": 43,
+      "lo": 2
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 44,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 45,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 46,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 47,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 5,
+      "level": 48,
+      "lo": 4
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 49,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 50,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 51,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 52,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 53,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 54,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 55,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 56,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 6,
+      "level": 57,
+      "lo": 5
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 58,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 59,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 60,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 61,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 62,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 63,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 64,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 65,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 66,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 67,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 3,
+      "level": 68,
+      "lo": 3
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 69,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 70,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 71,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 72,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 73,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 74,
+      "lo": 0
+    },
+    {
+      "covered": true,
+      "hi": 0,
+      "level": 75,
+      "lo": 0
+    }
+  ],
+  "inputs": {
+    "budgets253.json": "3d9bb86f05ee0a47f99b78e48287c600ccf8197da0dc1226306a43afa28cdc89",
+    "coverage253.json": "cc162cf1d8adc7ccee02a854969cc9eb262a9a8fde910cfed5dfc915a621ea5b",
+    "coverage253.py": "ca6486f9105313eb6fb80b9a16e3a38ad7617b5277de358dd8b35a5307c8d0b0",
+    "cube253.py": "3c2eb4ae7e64059674772f007290af68751c5290122c3340bfe2df3e17c63b57",
+    "forecasts253.json": "392b18ae355f4fe044b75269a795fe56f031b032c183ef7e5c44709aef37cd94",
+    "grades253.json": "e3b4e0be2181af1cf64f0e195fb6ffd0822e2825c954f7a1e10601ea56acd71d",
+    "predict253.py": "d03ee6c4c5e9bb926d087d8156cfc7e496ef5b8fb4c1f0a1c9876344c2ccc393",
+    "repair253.json": "bc90318376474290459cdcb886f783f40ae8be9f6c3eacd29124a654f0833bba",
+    "repair253.py": "aae287512d3675f7d3dd5f2e0823239c4b48f3cff640038e335aefc56ea96d37",
+    "switch253.py": "94066f0e49fc9426c3fddbca7337ef764d5d315af66008f6b8087f6f25c4e7e8"
+  },
+  "scope": "Retrospective policy on frozen 253 tickets",
+  "summary": {
+    "minusG": {
+      "bits": 21490,
+      "counts": {
+        "original_actual_miss": 38,
+        "original_actual_pass": 38,
+        "original_robust_miss": 64,
+        "original_robust_pass": 12,
+        "repaired_actual_pass": 76,
+        "repaired_robust_pass": 76
+      },
+      "readings": 122800
+    },
+    "minusQ": {
+      "bits": 24560,
+      "counts": {
+        "original_actual_miss": 26,
+        "original_actual_pass": 50,
+        "original_robust_miss": 64,
+        "original_robust_pass": 12,
+        "repaired_actual_pass": 76,
+        "repaired_robust_pass": 76
+      },
+      "readings": 122800
+    },
+    "plusG": {
+      "bits": 21490,
+      "counts": {
+        "original_actual_miss": 38,
+        "original_actual_pass": 38,
+        "original_robust_miss": 64,
+        "original_robust_pass": 12,
+        "repaired_actual_pass": 76,
+        "repaired_robust_pass": 76
+      },
+      "readings": 122800
+    },
+    "plusQ": {
+      "bits": 21490,
+      "counts": {
+        "original_actual_miss": 27,
+        "original_actual_pass": 49,
+        "original_robust_miss": 64,
+        "original_robust_pass": 12,
+        "repaired_actual_pass": 76,
+        "repaired_robust_pass": 76
+      },
+      "readings": 122800
+    },
+    "random": {
+      "bits": 21490,
+      "counts": {
+        "original_actual_miss": 26,
+        "original_actual_pass": 50,
+        "original_robust_miss": 64,
+        "original_robust_pass": 12,
+        "repaired_actual_pass": 76,
+        "repaired_robust_pass": 76
+      },
+      "readings": 122800
+    }
+  }
+}
