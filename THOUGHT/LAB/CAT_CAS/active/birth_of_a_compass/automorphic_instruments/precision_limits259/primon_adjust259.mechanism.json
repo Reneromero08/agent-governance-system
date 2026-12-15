@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_adjust259",
+  "title": "Remove the even harmonic response at norm 2837",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassClock.lean",
+  "entry_object": "peak_budget",
+  "exit_object": "peak_corrected",
+  "objects": [
+    {
+      "object_id": "peak_budget",
+      "description": "Total correction cost before the even window gain.",
+      "fields": [
+        {
+          "name": "total",
+          "label": "primon259_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "total": "8287/8224"
+      }
+    },
+    {
+      "object_id": "peak_corrected",
+      "description": "Error multiplier after division by the known response at norm 2837.",
+      "fields": [
+        {
+          "name": "corrected",
+          "label": "primon259_corrected",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "corrected": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_adjust259",
+      "src": "peak_budget",
+      "dst": "peak_corrected",
+      "law_expr": "corrected = total * 8224 / 8287",
+      "provenance": "derived",
+      "domain_proof_id": "CompassClock.adjust",
+      "assumptions": [
+        "The order of the window is sixteen and the norm is above half the disk. The direct gain of 8287/8224 is justified separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

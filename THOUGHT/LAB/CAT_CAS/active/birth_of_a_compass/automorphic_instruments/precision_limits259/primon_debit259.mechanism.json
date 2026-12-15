@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_debit259",
+  "title": "Add the peak noise and leakage charges",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassClock.lean",
+  "entry_object": "peak_errors",
+  "exit_object": "peak_budget",
+  "objects": [
+    {
+      "object_id": "peak_errors",
+      "description": "Absolute noise including the nonlinear remainder, and residual interference in units of one raw error.",
+      "fields": [
+        {
+          "name": "noise",
+          "label": "primon259_noise",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        },
+        {
+          "name": "leak",
+          "label": "primon259_leak",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "noise": 1,
+        "leak": "63/8224"
+      }
+    },
+    {
+      "object_id": "peak_budget",
+      "description": "Total correction cost before the even window gain.",
+      "fields": [
+        {
+          "name": "total",
+          "label": "primon259_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "total": "8287/8224"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_debit259",
+      "src": "peak_errors",
+      "dst": "peak_budget",
+      "law_expr": "total = noise + leak",
+      "provenance": "derived",
+      "domain_proof_id": "CompassClock.debit",
+      "assumptions": [
+        "Both inputs are nonnegative upper bounds in raw log error units. The first includes the log remainder."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

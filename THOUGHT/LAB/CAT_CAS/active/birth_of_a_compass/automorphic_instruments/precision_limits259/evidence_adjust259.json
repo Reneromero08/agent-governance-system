@@ -1,0 +1,127 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "f67d4ddb45d1b6b528200e44668970d4c4f4c998cb89d1610863fde51b4ce8cb",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_adjust259.mechanism.json",
+    "mechanism_id": "primon_adjust259",
+    "mechanism_receipt_hash": "a2ec3dc1539c2c8342125fa0dfaee2b3cbc85b10695b20c7f50ebdde2cceccfc",
+    "numerical_results": [
+      {
+        "actual": 2107390.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 2107390.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 233.0,
+        "description": "Replay same",
+        "error": null,
+        "passed": true,
+        "predicted": 233.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "same"
+      },
+      {
+        "actual": 2835.0,
+        "description": "Replay waves",
+        "error": null,
+        "passed": true,
+        "predicted": 2835.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "waves"
+      },
+      {
+        "actual": 765977.0,
+        "description": "Replay cutoff",
+        "error": null,
+        "passed": true,
+        "predicted": 765977.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cutoff"
+      }
+    ],
+    "record_sha256": "4e475a299cb0a052859ae9147197372d5a51276aba7e37bc31446cf8261a3362",
+    "upstream_receipt_hash": "fd9a3c79e4eab346dfdb30f387b1d1bcbb83e3ea504d7a5a5c8debe617f5638b"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "f67d4ddb45d1b6b528200e44668970d4c4f4c998cb89d1610863fde51b4ce8cb",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_adjust259.mechanism.json",
+      "mechanism_id": "primon_adjust259",
+      "mechanism_receipt_hash": "a2ec3dc1539c2c8342125fa0dfaee2b3cbc85b10695b20c7f50ebdde2cceccfc",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4e475a299cb0a052859ae9147197372d5a51276aba7e37bc31446cf8261a3362"
+    },
+    "operation": "evidence_primon_adjust259",
+    "parent_receipt_hash": "a2ec3dc1539c2c8342125fa0dfaee2b3cbc85b10695b20c7f50ebdde2cceccfc",
+    "post_sha256": "d13f6749f063685a95e49b10a8886c08f11e13b9c5c467ad3ea99ce2d1275199",
+    "pre_sha256": "4e475a299cb0a052859ae9147197372d5a51276aba7e37bc31446cf8261a3362",
+    "pure_catalytic": false,
+    "receipt_hash": "2471ef0a1a5ba96c81c27c0268a88f787cbf0acbe82ef763f5c8057562d6295b",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Divide a charge by the gain of the even window at norm 2837. No certification of spectra or existence.",
+  "transfers": [
+    {
+      "adjusted": {
+        "corrected": "5390034061328568489893208159/5430968311389289062500000000"
+      },
+      "depth": 23,
+      "initial": {
+        "leak": "64465452143/1000000000000000",
+        "noise": "83886172967000083886172967/83886079867000000000000000"
+      },
+      "lock": "d6544bc76106abd2a212c2979f20c3564aac94ee73d62ee7a4c7d318200096e2",
+      "mid": {
+        "total": "20972895180266803462619487/20971519966750000000000000"
+      },
+      "point": "ec67e015b78c7adfb19624300d834596da38ccf25a226132b1d9f4b99bb2dc7b",
+      "prime": 2837
+    },
+    {
+      "adjusted": {
+        "corrected": "829235549963687527168105243/835533587029945312500000000"
+      },
+      "depth": 24,
+      "initial": {
+        "leak": "64465452143/1000000000000000",
+        "noise": "12905557920538474444019459/12905550759000000000000000"
+      },
+      "lock": "eed4b5e6dd2004c47d98932121cd058da90fdc0b158f1be425b0d64186f23e81",
+      "mid": {
+        "total": "3226597470675826953961499/3226387689750000000000000"
+      },
+      "point": "e30165f21f794e0065ba32abb6e8a11f31b9eb80224309dac543a67b9cc0f4b3",
+      "prime": 2837
+    },
+    {
+      "adjusted": {
+        "corrected": "21560118325926676579769688159/21723873271389289062500000000"
+      },
+      "depth": 25,
+      "initial": {
+        "leak": "64465452143/1000000000000000",
+        "noise": "335544412967000335544412967/335544319867000000000000000"
+      },
+      "lock": "9da49aa7aae11ec491875dbe99a4ee98d7b5cad29136e1618f25f97ae8e6b7c6",
+      "mid": {
+        "total": "83891510995823644279259487/83886079966750000000000000"
+      },
+      "point": "43e0220d1c3132cc9f2ce0357873fcd2923afe61c883740733be9c480f293b2d",
+      "prime": 2837
+    }
+  ]
+}
