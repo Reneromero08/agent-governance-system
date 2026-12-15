@@ -1,0 +1,25 @@
+{
+  "earlier_verifier": "9fee8dc5e",
+  "format": "solver status and message",
+  "mixed": [
+    [
+      0,
+      "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    ],
+    [
+      4,
+      "(HiGHS Status 0: Not Set)"
+    ]
+  ],
+  "reader_rejections_before_isolation": 3,
+  "separate": [
+    [
+      0,
+      "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    ],
+    [
+      0,
+      "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    ]
+  ]
+}
