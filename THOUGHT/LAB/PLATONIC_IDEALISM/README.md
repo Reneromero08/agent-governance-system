@@ -1,6 +1,6 @@
 # Platonic Idealism
 
-[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · The eight-position Qwen intervention passed all 56 checks. Both blinded panels verified exact tape recovery. Only 13/42 transfer comparisons passed and MPNet changed 16 signs against dense reconstruction. Neo3000 eb2d212.
+[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · [Blind reconstruction](NEO_GUARDED.md#10-blind-reconstruction-results) reached 86.55% against 83.12% for matched ridge. All 32,768 candidate decisions agreed with dense J. Includes the original 13/42 transfer result and the [diagnosis of 16 MPNet disagreements](NEO_GUARDED.md#8-why-mpnet-changed-16-signs). Neo3000 e9ea2a3.
 
 [**NEO on V15 dirty tape**](NEO_V15.md) · A byte-exact Qwen gate substitution and a separate shared J test with two receivers. Includes rollback, abstentions and the failed compact factors.
 
