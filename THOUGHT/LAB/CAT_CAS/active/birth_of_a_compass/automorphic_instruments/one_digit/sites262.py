@@ -49,9 +49,13 @@ def codec(quotes):
             return int.from_bytes(raw,"little",signed=True)
         t,o = stream("".join(signed(tick(j),63) for j in recovered))
     readings = {j:int(t[63*k:63*k+63],2)-2**62 for k,j in enumerate(recovered)}
-    d,w = stream("".join(f"{ranks[j]:010b}"+signed(n,32) for q in quotes for j,n in q["dual"]))
-    pairs = [[recovered[int(d[k:k+10],2)],int(d[k+10:k+42],2)-2**31]
-             for k in range(0,len(d),42)]
+    # The first version's signed 32-bit field overflowed for the two
+    # amplitude certificates. A uniform signed 34-bit field suffices.
+    peak = max(abs(n) for q in quotes for j,n in q["dual"])
+    need(2**32<=peak<2**33,"Changed width")
+    d,w = stream("".join(f"{ranks[j]:010b}"+signed(n,34) for q in quotes for j,n in q["dual"]))
+    pairs = [[recovered[int(d[k:k+10],2)],int(d[k+10:k+44],2)-2**33]
+             for k in range(0,len(d),44)]
     prices = [dict(dual=pairs[k:k+139]) for k in range(0,len(pairs),139)]
     need(len(prices)==10 and all(t["dual"]==q["dual"] for t,q in zip(prices,quotes,strict=True)),
          "Dual codec")
