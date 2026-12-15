@@ -1,0 +1,174 @@
+{
+  "inputs": {
+    "BASIS265.md": "5efd7df22e43af115e5e46832781d9834a7ec7048e6b8ef36d65591fd5a89971",
+    "angle264.py": "7452d77333ad6bc312de9b66241ad0bc03b21b4278438cd4f2276d5b123bde4a",
+    "basis265.json": "01a289cf6ab34cf24d89ddc7f1e246dd0b2116c1dbfca0a8d2def9a629e3af36",
+    "basis265.py": "1ad593e9585a10f86c0bafc1104ec9af4ba0a4b774433c2809033cdbb72f23a5",
+    "codec265.py": "a2215a1a917eb4801e4bdec1e09965589c28c6ef1cc5002a867f21bda350ad2e",
+    "decode265.py": "71acb45f371bc27db435e2f20c5e8370d33c533b1e985fbcd42b5f69e835c539",
+    "direct264.json": "333cb3c31df0199d7502bf18a58eab0326074fa35248e9c23f750a701097ec0b",
+    "direct265.json": "3f81457812b05e1d2f4fffa8c14dbe8d14dd49087c6d6cc381fc3f5f3b70eb2c",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "off264.json": "7d643ac649c364075fe6c944028f34825c4610a1cd9480fa8e4bf0ac015dd61c",
+    "off265.json": "869f784929b07d0eeb94f5e4d6eaefbe98342a29c703608d2db4d638079f4ce8",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pick264.json": "baa39ad018f891cdae7a5727833af586cd5def27e4a148003074adb51807e384",
+    "pick264.py": "ea0d712b47b8358a5e76bfb6ce107d9f7609316b09e7442ea94623a2e4799355",
+    "pick265.json": "f42d6e9d19876ae5fc858e7e1765b4ac6132cc2d4315f2f382270cff544ca05b",
+    "pick265.py": "aa9f14b7453d8f483ae10d72dfd84ad65ee51997820bfc72a592c417a58272f9",
+    "prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034"
+  },
+  "summary": {
+    "coded": {
+      "first": 3,
+      "previous": -8,
+      "saving": 56
+    },
+    "enough": true,
+    "legacy": {
+      "first": 62,
+      "previous": -24,
+      "saving": 40
+    },
+    "match": true,
+    "raw": {
+      "first": 3,
+      "previous": -9,
+      "saving": 54
+    },
+    "short": true
+  },
+  "trials": [
+    {
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "code": "90973cd8a3c54d4b5808e426f11e409b56c484a39f3eaea8fbde8ee57e7c64d9",
+      "spec": {
+        "strips": {
+          "3": 30690094,
+          "32": 28945036,
+          "128": 20256004,
+          "224": 28035380
+        },
+        "systems": [
+          96,
+          94,
+          95,
+          95,
+          92,
+          96
+        ],
+        "verified": {
+          "next": 4,
+          "pieces": [
+            61388694000001,
+            633610998725,
+            2395057821,
+            8706161,
+            34589,
+            147
+          ],
+          "speed": 30694347,
+          "upper": 62025141,
+          "vertices": 8
+        }
+      },
+      "stats": {
+        "cases": 3,
+        "charge": [
+          1451,
+          1036,
+          6489,
+          81
+        ],
+        "first": 9080,
+        "legacy": 24808,
+        "matches": 3,
+        "old": 31392,
+        "padded": [
+          1456,
+          1040,
+          6496,
+          88
+        ],
+        "price": 62025141,
+        "raw_next": 6570,
+        "raw_setup": 2487,
+        "repeat": 6584,
+        "setup": 2496,
+        "sites": 103,
+        "systems": 6
+      }
+    },
+    {
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "code": "ab683130c8a9aad83d4271b6687ff41f932c8482c62b7bbfbf7fa7ea9907576f",
+      "spec": {
+        "strips": {
+          "3": 30690094,
+          "5": 30678968,
+          "32": 28974090,
+          "128": 20275902,
+          "224": 28035380
+        },
+        "systems": [
+          95,
+          95,
+          95,
+          95,
+          92,
+          96,
+          96
+        ],
+        "verified": {
+          "next": 2,
+          "pieces": [
+            61383510000001,
+            633582021602,
+            2394962458,
+            8705823,
+            34588,
+            147
+          ],
+          "speed": 30691755,
+          "upper": 62019928,
+          "vertices": 10
+        }
+      },
+      "stats": {
+        "cases": 3,
+        "charge": [
+          1437,
+          1185,
+          6426,
+          81
+        ],
+        "first": 9152,
+        "legacy": 28736,
+        "matches": 3,
+        "old": 35256,
+        "padded": [
+          1440,
+          1192,
+          6432,
+          88
+        ],
+        "price": 62019928,
+        "raw_next": 6507,
+        "raw_setup": 2622,
+        "repeat": 6520,
+        "setup": 2632,
+        "sites": 102,
+        "systems": 7
+      }
+    }
+  ]
+}
