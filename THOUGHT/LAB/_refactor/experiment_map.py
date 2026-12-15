@@ -70,18 +70,25 @@ def legacy_routes():
 
 
 def resolve(db, term):
-    """Prefer literal Lab paths, then try a unique folder name."""
+    """Prefer literal Lab paths, then try a unique folder name or suffix."""
     p = Path(term or ".")
     if p.is_absolute() or ".." in p.parts:
         raise ValueError("Expected a Lab path or unique Lab folder name")
-    base = p if p.is_relative_to(graph.LAB) else graph.LAB / p
+    rooted = p.is_relative_to(graph.LAB)
+    base = p if rooted else graph.LAB / p
     if lab_routes.indexed(db, base):
         return base
-    if len(p.parts) == 1:
+    if not rooted and p.parts:
         prefix = str(graph.LAB) + "/"
-        files = (s[len(prefix):] for s, in db.execute(
-            "SELECT path FROM files WHERE instr(path,?)=1 AND instr(path,?)>0", (prefix, "/" + str(p) + "/")))
-        matches = {graph.LAB / s for s in lab_routes.matches(files, {p.name})[p.name]}
+        suffix = p.parts
+        matches = set()
+        for path, in db.execute(
+                "SELECT path FROM files WHERE instr(path,?)=1 AND instr(path,?)>0",
+                (prefix, "/" + p.as_posix() + "/")):
+            parts = path[len(prefix):].split("/")[:-1]
+            for end in range(len(suffix), len(parts) + 1):
+                if tuple(parts[end - len(suffix):end]) == suffix:
+                    matches.add(graph.LAB.joinpath(*parts[:end]))
         if len(matches) == 1:
             return matches.pop()
         if matches:

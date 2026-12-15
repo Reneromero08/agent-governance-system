@@ -36,10 +36,14 @@ class ExperimentMapTests(unittest.TestCase):
             self.addCleanup(mock.stop)
 
     def add(self, name, text="", tracked=True):
-        path = self.folder / name
+        return self.add_relative(self.folder.relative_to(nav.graph.LAB) / name, text, tracked)
+
+    def add_relative(self, relative, text="", tracked=True):
+        path = nav.graph.LAB / relative
         self.data[path] = text.encode()
         self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
                         (str(path), hashlib.sha256(text.encode()).hexdigest(), len(text), tracked))
+        return path
 
     def report(self, **kwargs):
         return nav.build(self.db, "example", lambda _, name: Path(name) in self.data, **kwargs)
@@ -106,6 +110,48 @@ class ExperimentMapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous"):
             nav.resolve(self.db, "example")
         self.assertEqual(nav.resolve(self.db, "CAT_CAS/active/example"), self.folder)
+
+    def test_short_unique_directory_suffixes_resolve_for_map_and_brief(self):
+        first = self.add_relative("CAT_CAS/scans/c_wall_1_stconn/moonshot_core/README.md",
+                                  "CORE_TARGET: wall one\n")
+        second = self.add_relative("CAT_CAS/scans/c_wall_2_multitape/moonshot_core/README.md",
+                                   "CORE_TARGET: wall two\n")
+        self.assertEqual(nav.resolve(self.db, "c_wall_1_stconn/moonshot_core"), first.parent)
+        self.assertEqual(nav.resolve(self.db, "c_wall_2_multitape/moonshot_core"), second.parent)
+        report = nav.build(self.db, "c_wall_1_stconn/moonshot_core", lambda *_: True)
+        self.assertEqual(report["scope"], str(first.parent.relative_to(nav.graph.LAB)))
+        brief = list(nav.brief(self.db, "c_wall_2_multitape/moonshot_core", lambda *_: True))
+        self.assertIn("Question | wall two", "\n".join(brief))
+
+    def test_ambiguous_short_suffix_lists_bounded_full_choices(self):
+        matches = [self.add_relative(f"CAT_CAS/{name}/c_wall/shared/moonshot_core/README.md").parent
+                   for name in ("a", "b", "c", "d")]
+        with self.assertRaisesRegex(ValueError, "Ambiguous") as raised:
+            nav.resolve(self.db, "c_wall/shared/moonshot_core")
+        message = str(raised.exception)
+        choices = [str(path.relative_to(nav.graph.LAB)) for path in sorted(matches)]
+        for choice in choices[:3]:
+            self.assertIn(choice, message)
+        self.assertNotIn(choices[3], message)
+
+    def test_literal_special_characters_and_component_boundaries(self):
+        literal = self.add_relative("CAT_CAS/special_dir_%[x]/moonshot_core/README.md")
+        self.add_relative("CAT_CAS/specialXdir_%[x]/moonshot_core/README.md")
+        self.assertEqual(nav.resolve(self.db, "special_dir_%[x]/moonshot_core"), literal.parent)
+        for bad in ("shot_core", "dir_%[x]/moonshot_core", "special_dir_%[x]/moonshot_corex"):
+            with self.assertRaisesRegex(ValueError, "No indexed Lab path"):
+                nav.resolve(self.db, bad)
+
+    def test_exact_indexed_path_and_root_precedence(self):
+        exact = self.add_relative("exact/leaf/README.md").parent
+        self.add_relative("CAT_CAS/nested/exact/leaf/README.md")
+        self.assertEqual(nav.resolve(self.db, "exact/leaf"), exact)
+        self.assertEqual(nav.resolve(self.db, "."), nav.graph.LAB)
+        self.assertEqual(nav.resolve(self.db, str(nav.graph.LAB)), nav.graph.LAB)
+        rooted = self.add_relative("CAT_CAS/root_only/moonshot_core/README.md").parent
+        with self.assertRaisesRegex(ValueError, "No indexed Lab path"):
+            nav.resolve(self.db, str(nav.graph.LAB / "root_only/moonshot_core"))
+        self.assertEqual(nav.resolve(self.db, str(rooted.relative_to(nav.graph.LAB))), rooted)
 
     def test_ordinary_folders_keep_their_guides_first(self):
         self.add("other/README.md", "# A study")
