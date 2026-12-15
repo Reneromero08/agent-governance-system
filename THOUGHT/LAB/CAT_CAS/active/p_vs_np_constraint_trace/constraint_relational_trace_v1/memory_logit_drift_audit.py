@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import ulp
 
 from .catalytic_existential_trace import CLAIM_CEILING
 from .constraint_holo import ConstraintHoloError
@@ -66,7 +67,12 @@ def audit_memory_logit_drift(
         for value in samples
     )
     expected = parameters.gamma - parameters.delta
-    independent = all(value == expected for value in observed)
+    # Each rate passes through multiplication and division before subtraction.
+    # Bound roundoff at the scale of the operands, including near cancellation.
+    independent = all(
+        abs(value - expected) <= 4 * ulp(max(abs(sample), abs(parameters.gamma), abs(parameters.delta)))
+        for sample, value in zip(samples, observed, strict=True)
+    )
     nonzero = expected != 0.0
     excludes_interior_recurrence = independent and nonzero
 

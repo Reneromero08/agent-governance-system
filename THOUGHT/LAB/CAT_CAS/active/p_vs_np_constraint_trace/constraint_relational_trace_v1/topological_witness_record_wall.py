@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import pairwise
 
 from .catalytic_existential_trace import CLAIM_CEILING
 from .odd_parity_fixed_deadline_counterexample import odd_parity_three_variable_holo
@@ -62,7 +63,7 @@ def audit_topological_witness_record_wall() -> TopologicalWitnessRecordWallAudit
     )
     increments = tuple(
         tuple(right[index] - left[index] for index in range(3))
-        for left, right in zip(waypoints, waypoints[1:], strict=True)
+        for left, right in pairwise(waypoints)
     )
     net_displacement = tuple(
         sum(increment[index] for increment in increments) for index in range(3)

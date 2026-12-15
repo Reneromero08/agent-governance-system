@@ -7,6 +7,8 @@ from .catalytic_existential_trace import CLAIM_CEILING
 from .constraint_holo import ConstraintHolo, ConstraintHoloError
 from .polynomial_phase_selector_flow import (
     PolynomialPhaseSelectorFlowState,
+    _literal_defects,
+    exact_clause_violation_from_defects,
     phase_clause_violation_values,
     phase_threshold_assignment,
     polynomial_phase_selector_flow_derivative,
@@ -180,10 +182,6 @@ def _chart_derivative(
         truth_gain=truth_gain,
         gradient_mode=gradient_mode,
     )
-    cap = max(
-        1.0,
-        parameters.long_memory_cap_factor * max(1, len(holo.clauses)),
-    )
     angle_derivative = tuple(
         cosine * ds - sine * dc
         for cosine, sine, dc, ds in zip(
@@ -194,33 +192,22 @@ def _chart_derivative(
             strict=True,
         )
     )
-    short_logit_derivative = tuple(
-        delta / (value * (1.0 - value))
-        for value, delta in zip(
-            state.short_memory, derivative.short_memory, strict=True
-        )
-    )
-    long_logit_derivative = tuple(
-        delta / (value * (1.0 - value / cap))
-        for value, delta in zip(
-            state.long_memory, derivative.long_memory, strict=True
-        )
-    )
+    # Cancel logistic and replicator factors analytically. During implicit
+    # solver probes, a finite logit can round to an exact 0 or 1 in the
+    # native coordinates. Dividing the native derivative then gives 0/0.
+    defects = _literal_defects(holo, state)
+    violations = tuple(exact_clause_violation_from_defects(row, truth_gain) for row in defects)
+    short_logit_derivative = tuple(parameters.beta * (v - parameters.gamma) for v in violations)
+    long_logit_derivative = tuple(parameters.alpha * (v - parameters.delta) for v in violations)
+
+    # On a unit simplex d log(w_i/w_j)/dt = rate * (cost_j - cost_i).
+    # Each pair contains the two literals other than the omitted one, in order.
     clause_ratio_derivative = tuple(
-        derivative.clause_selector[clause_index][index]
-        / state.clause_selector[clause_index][index]
-        - derivative.clause_selector[clause_index][2]
-        / state.clause_selector[clause_index][2]
-        for clause_index in range(len(holo.clauses))
-        for index in range(2)
+        selector_rate * (row[2] - row[i]) for row in defects for i in (0, 1)
     )
     pair_ratio_derivative = tuple(
-        derivative.pair_selector[clause_index][2 * pair_index]
-        / state.pair_selector[clause_index][2 * pair_index]
-        - derivative.pair_selector[clause_index][2 * pair_index + 1]
-        / state.pair_selector[clause_index][2 * pair_index + 1]
-        for clause_index in range(len(holo.clauses))
-        for pair_index in range(3)
+        selector_rate * (row[j] - row[i])
+        for row in defects for i, j in ((1, 2), (0, 2), (0, 1))
     )
     return (
         angle_derivative

@@ -12,8 +12,13 @@ PACKAGE_PARENT = (
 sys.path.insert(0, str(PACKAGE_PARENT))
 
 from constraint_relational_trace_v1.adaptive_phase_logit_flow import (  # noqa: E402
+    _chart_derivative,
+    _chart_to_state,
     audit_phase_logit_coordinate_identity,
     integrate_adaptive_phase_logit_flow,
+)
+from constraint_relational_trace_v1.self_organizing_clause_flow import (  # noqa: E402
+    SelfOrganizingFlowParameters,
 )
 from constraint_relational_trace_v1.structured_clause_families import (  # noqa: E402
     exact_three_parity_cycle_holo,
@@ -81,3 +86,16 @@ def test_phase_resource_receipts_are_finite() -> None:
     assert all(isfinite(value) and value >= 0.0 for value in values)
     assert 0.0 < run.minimum_clause_selector_weight <= 1.0
     assert 0.0 < run.minimum_pair_selector_weight <= 1.0
+
+
+def test_phase_chart_derivative_stays_finite_when_native_weights_round_to_zero() -> None:
+    holo = exact_three_parity_cycle_holo(4, total_charge=0)
+    params = SelfOrganizingFlowParameters()
+    n, m = len(holo.variables), len(holo.clauses)
+    chart = (0.3,) * n + (1000.0,) * m + (-1000.0,) * (6 * m)
+    state = _chart_to_state(holo, chart, params)
+    assert state.short_memory[0] == 1.0 and state.long_memory[0] == 0.0
+    assert state.pair_selector[0][0] == 0.0
+    slope = _chart_derivative(holo, state, params, 20.0, 10.0, 4.0, "exact_product")
+    assert len(slope) == len(chart) and all(map(isfinite, slope))
+    assert any(component != 0.0 for component in slope[n + 2 * m:])
