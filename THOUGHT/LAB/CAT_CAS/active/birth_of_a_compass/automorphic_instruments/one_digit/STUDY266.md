@@ -405,6 +405,44 @@ construction, verified the results and prepared the evidence.
 | One shared tape | 5e45276f1, f356d30d9, c50057018, 9ea3b304a, 5b3a85f82 |
 | Independent series and panel | d639501f3, fd5a6efc0, 80eb65bea, 61e84215b, e4b79db53, af7805754 |
 
+## A smaller point radius exists
+
+Neon's Lab card NEON-20261215123000 suggested planar Jung
+bounds in the context of linear midpoint polygons. Here the
+diameter applies to the **entire nonlinear midpoint set**.
+There is no additional nonlinear term to pay if one proves
+existence of an enclosing circle directly for this set.
+
+For each realizable packet, take the closure of all
+compatible midpoints. It is nonempty, compact, and has
+diameter at most $D=62022429$ trillionths. A least enclosing
+disk exists by compactness. Its center lies in the convex
+hull of its contacts, since otherwise a small move toward
+all contacts contracts the disk. More explicitly, the
+separating direction still works in a neighborhood of the
+contacts, and the compact remainder has positive slack.
+At most three contacts suffice. In the plane any convex
+combination of more than three points has an affine
+dependence along which the weights can move until one is
+zero. This also makes the convex hull of the contact set
+compact. With two contacts they are antipodal. With three,
+no consecutive angular gap exceeds 180 degrees, and one
+must be at least 120 degrees. Its chord is at least
+$\sqrt{3}R$, giving $3R^2\le D^2$ in all cases.
+
+In integer ticks $3(35808666)^2<D^2<3(35808667)^2$.
+Consequently a center exists with point radius at most
+**35.808667** for every realizable transcript. The direct
+pair at 92 A requires at least **30.9890475** for some
+transcript. Likewise the omitted-site pairs force all
+92 visits for a point tolerance strictly below **31.013999**,
+if such accuracy is achievable. The frozen reader does
+not compute these smallest circles. Its guarantee on
+accepted reports stays at 62.022431. Obtaining a certified
+center from measurements and accounting for output rounding
+is a separate constructive task. This is an analytic
+corollary, outside the formal receipts.
+
 ## Next falsifiable question
 
 Can a single outside time replace two of the mandatory times?
