@@ -33,6 +33,21 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 63.** In [learning to choose instruments](learning_to_choose_instruments/REPORT.md)
+the Compass searched 170 programs and gave its first contact a
+sixteenth-turn pulse. A second change balanced the four residues.
+The device solved 73 of 96 fresh network families in four readings.
+Nineteen families exceed the 64-record ceiling. A separate checker
+found plans for the other four. The retrained instrument selector
+lost one solve and requested 36 more upgrades than its first rule.
+
+With new access to triples of output signs, six phase contacts
+identify all 384 signed permutations of four ports. Move the pulse
+outside an unknown reflection and all 384 answers become the
+opposite map. Can the Compass discover an experiment that tells
+a reflected world from a reflected instrument, and learn when
+to withhold a conclusion if the two remain indistinguishable?
+
 **2026-12-15 at Reader 62.** In [learning to invent measurements](learning_to_invent_measurements/REPORT.md)
 the Compass found an odd-power measurement program in 19
 counterexamples. Its largest clean panel used 321 readings
