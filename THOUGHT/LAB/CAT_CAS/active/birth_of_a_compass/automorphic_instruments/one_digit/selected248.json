@@ -1,0 +1,142 @@
+{
+  "inputs": {
+    "PLAN248.md": "d6a117c6a877764332fe839e89b3982a3ca747d56841eba5da13851d66690791",
+    "design248.py": "2bbe365e6982858571f135b149dc39d4dd6a29a3a043842bf45b77c98d13688c",
+    "join248.py": "f88617aa9363289b1bfd2d975a09653ccd3993f36867bbcdbd4f43a9b36e092b",
+    "select248.py": "84b9fdfe6cdf233b7f9dc1ef615758b4c395b6af4baa1e77142f6594e605439b"
+  },
+  "library": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      1921,
+      1922,
+      1924
+    ],
+    [
+      4969,
+      4970,
+      4972
+    ],
+    [
+      5457,
+      5458,
+      5460
+    ],
+    [
+      7281,
+      7282,
+      7284
+    ],
+    [
+      8065,
+      8066,
+      8068
+    ],
+    [
+      8193,
+      8194,
+      8196
+    ],
+    [
+      9657,
+      9658,
+      9660
+    ],
+    [
+      9825,
+      9826,
+      9828
+    ],
+    [
+      10969,
+      10970,
+      10972
+    ],
+    [
+      14337,
+      14338,
+      14340
+    ],
+    [
+      16377,
+      16378,
+      16380
+    ],
+    [
+      16379,
+      16381,
+      16382
+    ]
+  ],
+  "profiles": 19,
+  "teams": {
+    "ordered": {
+      "ids": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        9,
+        10,
+        11
+      ],
+      "lower": 24,
+      "presses": 156,
+      "questions": 24,
+      "requirements": 186,
+      "sufficient_teams": 80
+    },
+    "single": {
+      "ids": [
+        0,
+        11,
+        12
+      ],
+      "lower": 9,
+      "presses": 78,
+      "questions": 9,
+      "requirements": 22,
+      "sufficient_teams": 2590
+    },
+    "union": {
+      "ids": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "lower": 27,
+      "presses": 195,
+      "questions": 27,
+      "requirements": 331,
+      "sufficient_teams": 40
+    },
+    "xor": {
+      "ids": [
+        0,
+        1,
+        3,
+        8,
+        10,
+        11
+      ],
+      "lower": 18,
+      "presses": 102,
+      "questions": 18,
+      "requirements": 147,
+      "sufficient_teams": 866
+    }
+  },
+  "tested": 8192,
+  "width": 14
+}
