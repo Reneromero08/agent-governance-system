@@ -1,0 +1,48 @@
+{
+  "dual": {
+    "amplitude": 146282258,
+    "axes": [
+      30091921,
+      28451610,
+      22830840,
+      16841055,
+      15013142,
+      16550646,
+      20545758,
+      27315774,
+      122689109,
+      79661042
+    ],
+    "sites": 603,
+    "speed": 30681456
+  },
+  "inner": {
+    "excess": 6942658,
+    "margin": 6949067039,
+    "q": 23765628731,
+    "shift": 165148948
+  },
+  "inputs": {
+    "FAN262.md": "488722b157b41f2bfbcaa1dd5a6ffc10dc6ecfad0043f58b450978e67c375c9d",
+    "centroid262.json": "a64638c591e94bf01f578a6a9e3e09d8f745bfed2bc33a2d7ec47d49dd8659bb",
+    "coherent262.json": "0b3a2907a73854444e40d787c8c87694d6344bfbad9809eb0358bacf883caa1f",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "rays262.json": "6f9710db0f1fc58a722b0e6c24d46fc49298c9f9d2d6a6cd23e361c808c49ed5"
+  },
+  "outer": {
+    "excess": 331441,
+    "margin": 87822187473,
+    "q": 2571334353,
+    "shift": 225820208
+  },
+  "summary": {
+    "below": true,
+    "diameter": 62025793,
+    "gap": 1750722,
+    "unit": 1000000000000,
+    "witness": 60275071
+  }
+}
