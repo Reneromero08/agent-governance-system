@@ -1,0 +1,99 @@
+{
+  "groups": [
+    {
+      "center": [
+        749951,
+        9999981
+      ],
+      "future": [
+        {
+          "h": 3000000,
+          "midpoint": {
+            "bound": 2568969,
+            "depth": 29,
+            "outer": 3
+          },
+          "pair": {
+            "bound": 2965501,
+            "depth": 35,
+            "outer": 2
+          }
+        },
+        {
+          "h": 1000000,
+          "midpoint": {
+            "bound": 623902,
+            "depth": 31,
+            "outer": 3
+          },
+          "pair": {
+            "bound": 741219,
+            "depth": 39,
+            "outer": 2
+          }
+        }
+      ],
+      "inner": 49152,
+      "input": "2f9bac8db9d5883dbf8983b0a4c62e3abc5606fa86918aefae3d30c57c2b79f6",
+      "log_radius": [
+        20281311,
+        13946464,
+        10309762,
+        9238397,
+        10190504
+      ],
+      "midpoint": 807269,
+      "pair": 49152000,
+      "slopes": [
+        {
+          "certified": 9510040,
+          "errors": [
+            10340324167405109,
+            17621638944421385,
+            153555112115722
+          ],
+          "estimate": 7834394,
+          "first": 339564178266009,
+          "second": 3231304517564376839,
+          "slope": [
+            0,
+            0
+          ],
+          "tail": 50291060462715844
+        },
+        {
+          "certified": 807269,
+          "errors": [
+            4338657751274178,
+            3102348951359977,
+            10974286718937
+          ],
+          "estimate": 133320,
+          "first": 339564305197868,
+          "second": 3230692082760276202,
+          "slope": [
+            1983971,
+            127878
+          ],
+          "tail": 521865393947996
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "PLAN262.md": "817611257cb5d4a072c5a9ae771d8bb9741d1f5dd51dc05a1d45bbda3243cdcd",
+    "centroid262.py": "71b7c9eca0f6b7b2c3002457d08d0a9834982ceb34540e1b16b07fe7d1d33a1d",
+    "contour260.py": "f00ff453eceaad9725785aab1f15ad01c893a9c90b3fdad05b480226a269f292",
+    "disk262.py": "092ec5977d5810538794d7fe610efd3efd9508130f6b8ca859583891b1b4c2b0",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "pilot262.json": "aa096077f5ffca8539a70abad682039172a23fdc33096d0a8400dcf26acda710",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "prices261.py": "b810529c90f8e0f4ef34e386b66c0a180e739579d0e0aad6847324f3a7349866",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1"
+  },
+  "order": 12,
+  "position": 1000000000,
+  "slope": 1000000,
+  "units": 1000000000000000000
+}
