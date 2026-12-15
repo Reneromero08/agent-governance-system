@@ -1,0 +1,109 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "890bcb048aec9a42cfae4ff23c38ca68",
+      "workers": [
+        {
+          "job": "moment",
+          "session": "ses_d87087f71ffeZCxxLl02RudkZq",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "3d4707eaed82359af6bc803eb7327db777d4e5a431efc47280538b9a39dd9366",
+          "answer_sha256": "d0582077fbb947598852d4bf93f06314b49719cee33ff0d4a9aa9d903f3b00ac",
+          "review": "Adopted the log-ratio integral. Used a uniform margin from the dominant Taylor term and a separate tilted bound."
+        },
+        {
+          "job": "shape",
+          "session": "ses_d87087f80ffehyQxdfw3cvM0Do",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "c3fbf5c11794c3774d4cd4e5c5b1f91c6b042f224a859a443904b209f408d8cb",
+          "answer_sha256": "5a83a007d264254f07933c28f2d1934161da430110d98be2a3bacf8da017eeb9",
+          "review": "Kept power sums as candidates for future work. A complex square needs the cross term in the error. Toy reflections need independent membership checks."
+        },
+        {
+          "job": "isolate",
+          "session": "ses_d87087c5effe3rIGnAMOVloDvk",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "67edf8218519435fe42c19501edea6300b7e68ca654f68bcc5a5eb79fdb0ae8a",
+          "answer_sha256": "f22fa7ddb76a8be9fcac0efaa1223dc1627d10c442c052549a11e39bad0b487e",
+          "review": "Used the disk factors and discounted future errors. A finite price is possible once the fine residual and a uniform future price are supplied."
+        },
+        {
+          "job": "hard",
+          "session": "ses_d87087c7effefY7Z29JSeVR87y",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a696c4988c1331238f41bbbaa77dd672d802258d253975efe57e241aeb89ac49",
+          "answer_sha256": "ccbaf7620978c03b0b574bb85da66f1e3a242a348de65cb7f8bb766c55f66785",
+          "review": "Single-line reflections can match unrestricted analytic functions. The actual counterexamples here use admissible split prime weights."
+        }
+      ]
+    },
+    {
+      "receipt": "16187fdcf66c7ea8d52c4918886ede88",
+      "workers": [
+        {
+          "job": "reverse",
+          "session": "ses_d87023d84ffetIU9HGRLKGM0yI",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a15de0bdb8b7e42f2d9bf73b803c9e3fa10bb59186cef7cae311528a31ed64aa",
+          "answer_sha256": "a36d934c78a75bc4202c3f95d3061f30f077c76cf4bf012efd6a2ca8f9157e67",
+          "review": "Checked the reverse disk inequality and two by two matching. Cubic obstruction in law262 gives the missing Hall witness."
+        },
+        {
+          "job": "sharp",
+          "session": "ses_d8702418fffeWEejpvdkgRV23D",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "d8ee849c7ea97d9745ed056cc4a220641a77bcefaa523222f0e51d3354d9fd86",
+          "answer_sha256": "0615bc4dee0bdc573186dc2b2fbf259728be50f42f4b3c11e9c6c450707eeb9e",
+          "review": "The repeated-root Blaschke extremizer works. The per-zero estimate is sharp in all orders. Its extension to a matching fails for three."
+        },
+        {
+          "job": "tilt",
+          "session": "ses_d87023db0ffekUDDt7uLC0SbAv",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "85f1a82e7ebe1a77663b7934c597ce7383c35e58be979bdffae9420d9522a7a5",
+          "answer_sha256": "ac7aed7840bc0c5653ebbc35dc5e4b4ab07a89cb2e9ad43581f79e7816005977",
+          "review": "Repriced all derivatives including the quadratic denominator. Tested refusal at zero curvature and retained the untilted control."
+        },
+        {
+          "job": "charge",
+          "session": "ses_d87024161ffeh4AlrF2EV3I8XX",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4a5550c5a57811ce9758a3ab5b24e5deb42b34c30857347b670f8dd7dd6ab02d",
+          "answer_sha256": "092310f5958eb44a4a43f5f151cde50c6ad0c8c54a296daaa1c792fc7adaffbb",
+          "review": "A 43-bit field holds the quotient of the tape tick by the step. The residual needs another 20 bits. Checked actual byte round trips and swapped packets."
+        }
+      ]
+    },
+    {
+      "receipt": "30673acecdcadc68167bc71cc24c94fc",
+      "workers": [
+        {
+          "job": "residue",
+          "session": "ses_d86f87e3affe0pVMnEEmHty7U9",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f10e43f26b6b8cf860627216d57858af1dd1519baf045dbf5c10a059a5044877",
+          "answer_sha256": "2eae10284ab44ef2f07683e0d75d882d0ffed0013b029fcec2057d7dff5ead38",
+          "review": "Confirmed the signed half-residue on the double root. Certified perturbed positions separately and bounded the nonlinear remainder for the whole box."
+        },
+        {
+          "job": "dual",
+          "session": "ses_d86f87e40ffegFjoC05bqmbbRG",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "b9a82aa7017283c589781a167d03a17231c292dd239a4351cb8f37f2b0cceaf1",
+          "answer_sha256": "cce8af28d7935f02a9b2864d71b1bfac94e4d81679c974da4c016ea75c359a83",
+          "review": "Used signed dual charges with exact interval recomputation of the matrix, residual and objective."
+        },
+        {
+          "job": "log",
+          "session": "ses_d86f87df6ffeqrwLhMS9Se0XC0",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "69db6190af037e7871ec367a44fa1c93bd5bf43f609cfdecd00c44198f9875f5",
+          "answer_sha256": "b9496322c2edd33ae8126ca0cd0f63b7ff3da5c6ebf237d1f53a4bd17e218418",
+          "review": "Distinguished the tick from the allowed error. Noise may move a reading to the common integer. Verified both signs against that integer and paid the nonlinear and rounding costs."
+        }
+      ]
+    }
+  ]
+}
