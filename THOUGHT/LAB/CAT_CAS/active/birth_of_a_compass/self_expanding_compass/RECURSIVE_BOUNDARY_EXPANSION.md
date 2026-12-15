@@ -33,6 +33,20 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 69.** In [learning from its own discoveries](learning_from_its_own_discoveries/REPORT.md)
+the reader completed 42 of 48 uninterrupted chains against a target
+of 43. It identified the next response law with 243 calibration
+questions versus 301 with memory erased. The best fixed strategy
+with the same first discovery used 241. The stronger strategy claim
+failed. The reader retained all 48 first constructions.
+
+After scoring, nine witness pairs in the six failed chains gave
+identical responses under every one of 336 legal wirings after a
+shared phase rotation. This established a ceiling of 42 on these
+chains. The reader did not diagnose that ceiling itself. Can it
+certify when no legal question can work and derive what kind of
+access would break that symmetry?
+
 **2026-12-15 at Reader 68.** In [learning to escape](learning_to_escape/REPORT.md)
 the Compass kept 172 successes and added 142 on 430 fresh games.
 A wider search near the leaves accounted for most of the gain.
