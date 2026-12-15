@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 49.** In [learning a comparison](learning_to_compare_handles/REPORT.md)
+the Compass used 16,566 historical clock agreements to select a signed
+measurement on opaque handles. It passed the 40-fold purchase test,
+192/192 ordinary versus 189/192 long, at most 227 ordinary purchases
+versus 10,240. Core rose from 308/384 to 384/384. The anticipated
+hand rule tied. The 64- and 100-fold tests failed. No other reflected
+equality comparison could resolve any of the 46,689 remaining silent
+probes. Three unanimous stress forecasts were wrong despite accurate
+readings. A longer audit avoided all three here. Can the Compass
+generate an experiment that challenges agreement itself?
+
 **2026-12-14 at Reader 48.** In [starting without a seed](acquiring_from_zero/REPORT.md)
 the Compass used old forced signs to read a previously ignored sensor
 event and generated a three-term opening from difficult clocks. The
