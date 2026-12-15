@@ -1,0 +1,82 @@
+{
+  "mode": "complementary",
+  "evidence": "Independent text-only proposals. No holdout answers sent. Corrections below are local.",
+  "batches": [
+    {
+      "mode": "complementary",
+      "receipt": "72a9222f6b07c405efa8e3f1a8645abf",
+      "workers": [
+        {
+          "job": "analytic",
+          "session": "ses_d87d9296fffeQEYew9PcJBbxRs",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "232cfb97388b44a9e5da0f3fb9e764e25ba8d6cfdc0802b84b95977dd57b8d26",
+          "answer_sha256": "99fab2fa718b9a30db4086261721e16e0528c8f04ee2c6eec0a19eed3ff01327",
+          "review": "Use the deterministic absolute response and an independent coefficient envelope. The worker substituted a linear signal for the log. Instead of fitting a residual as a tail bound we derive dominance from the local weight bounds and invert the nonlinear map."
+        },
+        {
+          "job": "pilot",
+          "session": "ses_d87d92d2affeFxSlNUvUlusewE",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "05cf0acfab7bb0c7910ca149ebc1fade7901b504ee1518f038c330e8eaa998e9",
+          "answer_sha256": "84b1ffb0db44fd41c558b290b0eef89d9beb2acc7c82b3ebe43c0a65f8f63e1e",
+          "review": "Reject the additive-ratio alias. The phase is proportional to log r. Exact alias shifts on this grid multiply ratios by 73^4. The reciprocal two-mode counterexample still warns against treating span as a proof."
+        },
+        {
+          "job": "phase",
+          "session": "ses_d87d929d0ffernA1rhPe23ZIeR",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "1016019a56bada0721af787b2f439f162a0c3e5be5b76124ec5560095a484506",
+          "answer_sha256": "4e5d5244853578dd69eed0d7ccef0d46a58fc40c453921cd18bd539472a04e08",
+          "review": "Use the real logarithmic derivative and signed Gram matrix. Improve the crude Taylor Lipschitz constant with an exact disk under complex inversion. Keep the single-slice reciprocal control from 256."
+        },
+        {
+          "job": "architecture",
+          "session": "ses_d87d92d14ffeLo2911p6Q9qe1C",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "bcb3f8af4a0f2fec038e66ad2bb212d3b1b264edec6fa4fed9d111649f8b05b5",
+          "answer_sha256": "87889983138e10beca2e887ca41e65374c799612e8324d6a34ba6771c4c504f0",
+          "review": "Test arithmetic stress at 89 and 97 alongside 73. Substitute the certified local angular rule and the last-row noise scale for the unproved product-of-angles predictor. The tolerance is on error, not on the answer itself."
+        }
+      ]
+    },
+    {
+      "mode": "complementary",
+      "receipt": "e7116c3a19a886bed4fb25f4b5c71a8e",
+      "workers": [
+        {
+          "job": "inverse",
+          "session": "ses_d87d2d229ffexQ1reo6MrHdsUe",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "18d738b8f5daf96a1a844377a2bf3b64b73daa8453cad0b218985c51e102a69b",
+          "answer_sha256": "da2d9a369d4912cce9d5dd43b0877af2a8c55df7513eed4defe0e77bba8e0f2e",
+          "review": "Checked the weighted derivative identity by polynomial expansion. Use the projected cosine singular-value lower bound including the DC column. The alternate injectivity estimate is unnecessary."
+        },
+        {
+          "job": "iterations",
+          "session": "ses_d87d2d21fffeCiL47OyEd73ltW",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4f44d250f9a9e3f404a70cb3658bf85e11dab1b02b1c537b309e8842c48ce20d",
+          "answer_sha256": "c17062ec6b0011fb670d94e067348c0479e2f247589ae84885e1c7fb70bfce46",
+          "review": "Use Euclidean projection onto the real L1 ball. Retain the reciprocal-disk scale alpha, which is not one. After mean removal the noise bound follows in weighted L2, not pointwise."
+        },
+        {
+          "job": "frame",
+          "session": "ses_d87d2d228ffe981NSMuIxUDtY5",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f37ddc195ad1d97bfef6616c8970aa2de90a11f9b1ceb8199901165555b96d48",
+          "answer_sha256": "37cffd830637f618e4a02e838f5fafa2aa30f8dec27a6939f9a3179b99da07a5",
+          "review": "Checked the signed Gram off-diagonal sums with outward Arb enclosures on 58638 close pairs. The largest certified upper bound is below .132. The proposed mean-density near-pair objection did not survive enumeration."
+        },
+        {
+          "job": "cost",
+          "session": "ses_d87d2d1b2ffe9klwvDfu38LJUb",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "098d89c9c78173020534c08970cd0f4af2fecaa223257797fd0903a465980138",
+          "answer_sha256": "a2e1aeb6f9ac7803f60eca0621008f8306741a54d4698f1ea5e6fe6aa66c8840",
+          "review": "The heat model in the reply is inapplicable. Keep only the mixed-product coefficient idea. Use opposite common shifts, the actual p^(-sigma/2) weights, a nonvanishing denominator and all relevant prime powers."
+        }
+      ]
+    }
+  ]
+}
