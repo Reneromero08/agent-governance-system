@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_deliver267",
+  "title": "Reserve two ticks for a rounded feasible response",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassCenter267.lean",
+  "entry_object": "primon_267_radius",
+  "exit_object": "primon_267_point",
+  "objects": [
+    {
+      "object_id": "primon_267_radius",
+      "description": "Unrounded estimate error in trillionths.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon267_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "radius": 31967169
+      }
+    },
+    {
+      "object_id": "primon_267_point",
+      "description": "Delivery bound in trillionths including the two ticks of rounding reserve.",
+      "fields": [
+        {
+          "name": "point",
+          "label": "primon267_point",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "point": 31967171
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_deliver267",
+      "src": "primon_267_radius",
+      "dst": "primon_267_point",
+      "law_expr": "point = radius + 2",
+      "provenance": "derived",
+      "domain_proof_id": "CompassCenter267.deliver",
+      "assumptions": [
+        "Two tick Euclidean reserve covers rounding to the transmitted point."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

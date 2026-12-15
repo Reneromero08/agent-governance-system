@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_combine267",
+  "title": "Bound the error of a corrected disk center",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassCenter267.lean",
+  "entry_object": "primon_267_parts",
+  "exit_object": "primon_267_radius",
+  "objects": [
+    {
+      "object_id": "primon_267_parts",
+      "description": "Radius of the linear disk and total nonlinear estimation allowance in trillionths.",
+      "fields": [
+        {
+          "name": "primary",
+          "label": "primon267_primary",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        },
+        {
+          "name": "rest",
+          "label": "primon267_rest",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "primary": 31620845,
+        "rest": 346324
+      }
+    },
+    {
+      "object_id": "primon_267_radius",
+      "description": "Unrounded estimate error in trillionths.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon267_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "radius": 31967169
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_combine267",
+      "src": "primon_267_parts",
+      "dst": "primon_267_radius",
+      "law_expr": "radius = primary + rest",
+      "provenance": "derived",
+      "domain_proof_id": "CompassCenter267.combine",
+      "assumptions": [
+        "The linear disk encloses every compatible linear response. The estimated quadratic has a certified residual and all higher orders are covered absolutely."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

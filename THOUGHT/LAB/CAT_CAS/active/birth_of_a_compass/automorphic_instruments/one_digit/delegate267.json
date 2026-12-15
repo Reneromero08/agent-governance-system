@@ -1,0 +1,72 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "6be70cd231c87bbacab974f4c9aa21c0",
+      "workers": [
+        {
+          "job": "polygon",
+          "session": "ses_d8644775affe5zERPz2ebNHTxn",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "19a117921ec6a8784ff740de286a8a2be31b1e3453544cf9407ca0b03ddfa694",
+          "answer_sha256": "b8135c07b565f50adbfd60c1e0830ecd85caf729b17361e5bf126c4c9f56ae90",
+          "review": "Used the three-contact reduction. A circle can have more contacts. Only a defining subset needs at most three. Exact rational intersections replace KKT enumeration."
+        },
+        {
+          "job": "affine",
+          "session": "ses_d86447774ffeizXX65l2AD8LVk",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "32cec3903601063948f7427f9c9eda567f5c7ff49c6279c518e2fd581f3e0dca",
+          "answer_sha256": "aca495539a72a1c4cb3c3c4f6db8a4fd7fcc213af1a285a64bb0208bdd848292",
+          "review": "The signed support expression is correct for the relaxed linear model. No nonlinear optimality follows. Affine optimization is outside this checkpoint."
+        },
+        {
+          "job": "quadratic",
+          "session": "ses_d86447725ffeEsUvgtg8NNsTkX",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "46b143c7ede9749123fc30164b87f303f76dc554c22695cd04384e91366dabdb",
+          "answer_sha256": "0c51b35996082ae50085c783e27e5b3c2be51e0368f0e4153585d665487a8a1a",
+          "review": "Use the quadratic expansion with factor 1/2 for the local coefficient convention. Interpolate the moments and bound their product errors. No per-column LP."
+        },
+        {
+          "job": "adversary",
+          "session": "ses_d864476e0ffejHXAUDQU230bCs",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "519f6bee8328d59fc9218e2e12b0f1e28acbd042ad67228df3f312e16b09c74b",
+          "answer_sha256": "0f7482bf5d48403a063b6c6b0088ef35f7b314221266985694cbd24347fb27c6",
+          "review": "Eliminate the common measurement via coordinate ranges. Used a single simultaneous barycentric support fit and tested actual integer readings against the nonlinear wave."
+        },
+        {
+          "job": "compression",
+          "session": "ses_d86447456ffe6kFHOji5V0FeBl",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f8464eaa08d7baa0815b67e329387f309453f4aa00cdd60065abbc9b8ec34d1f",
+          "answer_sha256": "b61d5683b4a498e815db52c6039474c7bc0d9c0600a4269b4e0447bcd3e544b0",
+          "review": "Rejected the proposed code. A decoder cannot presume the unknown local center. The written basis is rectangular. Kept all 81 output bits and charged every field."
+        }
+      ]
+    },
+    {
+      "receipt": "12431736a08111c7e9c6e15354706bc2",
+      "workers": [
+        {
+          "job": "vertex",
+          "session": "ses_d863fd1c3ffee29tAxd51gGr6f",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "0417a9db36a57ba393ef9477fdc48ec4bdd3cb0cb9889d105c32bc5f1aa7b99e",
+          "answer_sha256": "6b6dae2ab27fdb57beaa6c071213fa21b805385d344f8505eae686a7d297b1b0",
+          "review": "Positive widths and spanning normals checked explicitly. Repeated points and collinearity already take the longest-side branch. The claimed general segment radius is not used."
+        },
+        {
+          "job": "budget",
+          "session": "ses_d863fd1e9ffenonPb7ISCi5zXP",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9a88aec0c66baf0ec8713849cb5745a0c126a4f21ab4ca15ca4967236b670237",
+          "answer_sha256": "090542cfd611d273f83ab9f4bdbaa0bb6d23a3bfe34f5a67eebbeb11b5125ea1",
+          "review": "Checked the three objections. pick267 explicitly adds the estimated quadratic. Higher orders pay full absolute prior. B and errors are outward integer ticks and cross is integral, so integer ceiling is exact. Added an independent rounding check."
+        }
+      ]
+    }
+  ]
+}
