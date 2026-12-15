@@ -1,0 +1,39 @@
+{
+  "cells": 192510,
+  "depth": 27,
+  "inputs": {
+    "JOINTPLAN259.md": "4f10694705c74090024405035e15a75900daf1afb6fb61b0da7e1572e00b0ff7",
+    "audit258.json": "8a567f3fbe42efbd0f21b6934618ac4f30db08352b7c611a9e2ebc7e1b00e5b5",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "joint259.py": "df9dc5a18da835d33b786da82d33cadd76af1cff4f7ecca90374a7472eef8d01",
+    "major259.py": "abfef214d63b44c38ebbf31f251e316b02c5ef0f9e3f5d6da99fd3cdc1f22afd",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tube259.py": "e9a356faec707099f7c984eb888f2a78ea95fca94d7000e38f743136147d0bcb"
+  },
+  "passed": true,
+  "rows": {
+    "1": {
+      "dc": 83449912,
+      "dynamics": 2466437057524419,
+      "joint": 3714457504682258,
+      "marginal": 13890732293240272,
+      "projection": 1248020363707928
+    },
+    "1/2": {
+      "dc": 434440948,
+      "dynamics": 12850964316944975,
+      "joint": 19489809004874065,
+      "marginal": 72045004125615994,
+      "projection": 6638844253488143
+    },
+    "7": {
+      "dc": 1,
+      "dynamics": 10313507,
+      "joint": 14512609,
+      "marginal": 71716145,
+      "projection": 4199102
+    }
+  },
+  "unit": 1000000000000000000
+}
