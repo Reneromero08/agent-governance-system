@@ -1,0 +1,160 @@
+{
+  "contour_ratio": [
+    131824067084181667,
+    131824067084181668
+  ],
+  "inputs": {
+    "CompassCenter.lean": "79a8c9ceb2dde9a55f468969e32291ad60a539fa44a926bd0da748cbf6e3a113",
+    "center261.py": "061c3a21c8524b11ec9de718cca725d2f324a70d75daf54628ad80a2fe115108",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "resolution261.json": "5b1c7bb5430b159d0777782bbdc04c4b852c3a2ba73db4d5cf4ffd51dc9c80a6",
+    "resolution261.py": "6c603c7cd28336e23b4befe1996375d6da65ffda4b4ed2015c60428a8ceb213c",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "worlds261.json": "54af0026a7720e0d40c806f9c9a186021f166377af724e3af1009182b3deefcf"
+  },
+  "lean": {
+    "dependencies": {
+      "approx": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bits": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "odd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "residue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "separation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "b799efe2acd653309eb5e0520d9f98b725b7542dcd02121ec6d2f43d66d8f3bf",
+    "sha256": "79a8c9ceb2dde9a55f468969e32291ad60a539fa44a926bd0da748cbf6e3a113",
+    "status": "lean_kernel_verified"
+  },
+  "maximum": "1/50000",
+  "necessary": 340000000,
+  "odd_tail": "40541428125/17586043403791",
+  "prices": [
+    {
+      "centroid": [
+        28,
+        41
+      ],
+      "h": "1/50000",
+      "pair": [
+        43,
+        50
+      ],
+      "precision_units": 419840,
+      "saved_at_least": 2,
+      "side_bits": 0,
+      "sites": 10240
+    },
+    {
+      "centroid": [
+        29,
+        42
+      ],
+      "h": "1/100000",
+      "pair": [
+        45,
+        52
+      ],
+      "precision_units": 430080,
+      "saved_at_least": 3,
+      "side_bits": 0,
+      "sites": 10240
+    },
+    {
+      "centroid": [
+        32,
+        45
+      ],
+      "h": "1/1000000",
+      "pair": [
+        51,
+        59
+      ],
+      "precision_units": 460800,
+      "saved_at_least": 6,
+      "side_bits": 0,
+      "sites": 10240
+    },
+    {
+      "centroid": [
+        35,
+        48
+      ],
+      "h": "1/10000000",
+      "pair": [
+        58,
+        66
+      ],
+      "precision_units": 491520,
+      "saved_at_least": 10,
+      "side_bits": 0,
+      "sites": 10240
+    },
+    {
+      "centroid": [
+        42,
+        55
+      ],
+      "h": "1/1000000000",
+      "pair": [
+        71,
+        79
+      ],
+      "precision_units": 563200,
+      "saved_at_least": 16,
+      "side_bits": 0,
+      "sites": 10240
+    },
+    {
+      "centroid": [
+        52,
+        65
+      ],
+      "h": "1/1000000000000",
+      "pair": [
+        91,
+        99
+      ],
+      "precision_units": 665600,
+      "saved_at_least": 26,
+      "side_bits": 0,
+      "sites": 10240
+    }
+  ],
+  "reference_unit": 1000000000000,
+  "residue": [
+    348623364863459,
+    348623364863460
+  ],
+  "sufficient": 2360000000000,
+  "twice_center_delta": [
+    -98300113,
+    -8908604
+  ],
+  "unit": 1000000000000000
+}
