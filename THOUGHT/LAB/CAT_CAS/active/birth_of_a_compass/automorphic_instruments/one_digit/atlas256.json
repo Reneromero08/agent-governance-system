@@ -1,0 +1,3862 @@
+{
+  "counts": {
+    "both": 73,
+    "difference": 233
+  },
+  "inputs": {
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "frontier255.py": "e61e838518b5768c2441734f2e6f7adda010c657c872d54e9d3b20eab5748f2f",
+    "thin256.py": "66049e8cbb15c67cfe4d0ebca9e5af1dedcac3fd4aff2742d0d8e84dcbf33fbf",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "log": {
+    "atoms": 1268,
+    "edges": 16880,
+    "ratios": 3288,
+    "removed": 1667,
+    "retained": 1621,
+    "scalar_powers": 16,
+    "split_atoms": 516,
+    "trials": [
+      "94a876d9ec492d4b62fd9fcbbaf718b14d627612acfbc472ef986fa7eb2ba09e",
+      "fc18564f3d6192a0a14473067cbed2de898435f5c1491eaaf8281ee3178d8187",
+      "0ade825e51b237905758babbfaacef7631341da068ae5b394769012d94b649fc",
+      "95e0fbfd0d56f2960c73dbe5def737fbe73712f5e0dc31a99f984e3fd8a0dbd4",
+      "32edff1522f2741d78aa24b11f78570ab5d0b0c15d1127facbffd0d7feb4cfd1",
+      "ba08813c52a4aa7fa3b1912287505367e9f9492ac6ced98967109825bd491c1a",
+      "868e0dc95ae5ec7d2ffcf94354150550b74dcf754bdfb7cb7959b1401f983ea5",
+      "87f74692cb20d41bf3728636570c59b2fe5f9fdd98f537d249775a0582fce480"
+    ]
+  },
+  "rows": {
+    "13": {
+      "direction": [
+        3,
+        2
+      ],
+      "mixed": [
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "17": {
+      "direction": [
+        4,
+        1
+      ],
+      "mixed": [
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "29": {
+      "direction": [
+        5,
+        2
+      ],
+      "mixed": [
+        [
+          9,
+          8
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "37": {
+      "direction": [
+        6,
+        1
+      ],
+      "mixed": [
+        [
+          11,
+          8
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "41": {
+      "direction": [
+        5,
+        4
+      ],
+      "mixed": [
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "53": {
+      "direction": [
+        7,
+        2
+      ],
+      "mixed": [
+        [
+          12,
+          11
+        ],
+        [
+          16,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "61": {
+      "direction": [
+        6,
+        5
+      ],
+      "mixed": [
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "73": {
+      "direction": [
+        8,
+        3
+      ],
+      "mixed": [
+        [
+          14,
+          13
+        ],
+        [
+          19,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "89": {
+      "direction": [
+        8,
+        5
+      ],
+      "mixed": [
+        [
+          18,
+          11
+        ],
+        [
+          21,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "97": {
+      "direction": [
+        9,
+        4
+      ],
+      "mixed": [
+        [
+          17,
+          14
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "101": {
+      "direction": [
+        10,
+        1
+      ],
+      "mixed": [
+        [
+          19,
+          12
+        ],
+        [
+          21,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "109": {
+      "direction": [
+        10,
+        3
+      ],
+      "mixed": [
+        [
+          17,
+          16
+        ],
+        [
+          23,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "113": {
+      "direction": [
+        8,
+        7
+      ],
+      "mixed": [
+        [
+          22,
+          9
+        ],
+        [
+          23,
+          6
+        ]
+      ],
+      "mode": "both"
+    },
+    "137": {
+      "direction": [
+        11,
+        4
+      ],
+      "mixed": [
+        [
+          19,
+          18
+        ],
+        [
+          26,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "149": {
+      "direction": [
+        10,
+        7
+      ],
+      "mixed": [
+        [
+          24,
+          13
+        ],
+        [
+          27,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "157": {
+      "direction": [
+        11,
+        6
+      ],
+      "mixed": [
+        [
+          23,
+          16
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "173": {
+      "direction": [
+        13,
+        2
+      ],
+      "mixed": [
+        [
+          24,
+          17
+        ],
+        [
+          28,
+          9
+        ]
+      ],
+      "mode": "both"
+    },
+    "181": {
+      "direction": [
+        10,
+        9
+      ],
+      "mixed": [
+        [
+          28,
+          11
+        ],
+        [
+          29,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "193": {
+      "direction": [
+        12,
+        7
+      ],
+      "mixed": [
+        [
+          26,
+          17
+        ],
+        [
+          31,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "197": {
+      "direction": [
+        14,
+        1
+      ],
+      "mixed": [
+        [
+          27,
+          16
+        ],
+        [
+          29,
+          12
+        ]
+      ],
+      "mode": "both"
+    },
+    "229": {
+      "direction": [
+        15,
+        2
+      ],
+      "mixed": [
+        [
+          28,
+          19
+        ],
+        [
+          32,
+          11
+        ]
+      ],
+      "mode": "both"
+    },
+    "233": {
+      "direction": [
+        13,
+        8
+      ],
+      "mixed": [
+        [
+          29,
+          18
+        ],
+        [
+          34,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "241": {
+      "direction": [
+        15,
+        4
+      ],
+      "mixed": [
+        [
+          26,
+          23
+        ],
+        [
+          34,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "257": {
+      "direction": [
+        16,
+        1
+      ],
+      "mixed": [
+        [
+          31,
+          18
+        ],
+        [
+          33,
+          14
+        ]
+      ],
+      "mode": "both"
+    },
+    "269": {
+      "direction": [
+        13,
+        10
+      ],
+      "mixed": [
+        [
+          33,
+          16
+        ],
+        [
+          36,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "277": {
+      "direction": [
+        14,
+        9
+      ],
+      "mixed": [
+        [
+          32,
+          19
+        ],
+        [
+          37,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "281": {
+      "direction": [
+        16,
+        5
+      ],
+      "mixed": [
+        [
+          27,
+          26
+        ],
+        [
+          37,
+          6
+        ]
+      ],
+      "mode": "both"
+    },
+    "293": {
+      "direction": [
+        17,
+        2
+      ],
+      "mixed": [
+        [
+          32,
+          21
+        ],
+        [
+          36,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "313": {
+      "direction": [
+        13,
+        12
+      ],
+      "mixed": [
+        [
+          37,
+          14
+        ],
+        [
+          38,
+          11
+        ]
+      ],
+      "mode": "both"
+    },
+    "317": {
+      "direction": [
+        14,
+        11
+      ],
+      "mixed": [
+        [
+          36,
+          17
+        ],
+        [
+          39,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "337": {
+      "direction": [
+        16,
+        9
+      ],
+      "mixed": [
+        [
+          34,
+          23
+        ],
+        [
+          41,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "349": {
+      "direction": [
+        18,
+        5
+      ],
+      "mixed": [
+        [
+          31,
+          28
+        ],
+        [
+          41,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "353": {
+      "direction": [
+        17,
+        8
+      ],
+      "mixed": [
+        [
+          33,
+          26
+        ],
+        [
+          42,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "373": {
+      "direction": [
+        18,
+        7
+      ],
+      "mixed": [
+        [
+          32,
+          29
+        ],
+        [
+          43,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "389": {
+      "direction": [
+        17,
+        10
+      ],
+      "mixed": [
+        [
+          37,
+          24
+        ],
+        [
+          44,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "397": {
+      "direction": [
+        19,
+        6
+      ],
+      "mixed": [
+        [
+          32,
+          31
+        ],
+        [
+          44,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "401": {
+      "direction": [
+        20,
+        1
+      ],
+      "mixed": [
+        [
+          39,
+          22
+        ],
+        [
+          41,
+          18
+        ]
+      ],
+      "mode": "both"
+    },
+    "409": {
+      "direction": [
+        20,
+        3
+      ],
+      "mixed": [
+        [
+          37,
+          26
+        ],
+        [
+          43,
+          14
+        ]
+      ],
+      "mode": "both"
+    },
+    "421": {
+      "direction": [
+        15,
+        14
+      ],
+      "mixed": [
+        [
+          43,
+          16
+        ],
+        [
+          44,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "433": {
+      "direction": [
+        17,
+        12
+      ],
+      "mixed": [
+        [
+          41,
+          22
+        ],
+        [
+          46,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "449": {
+      "direction": [
+        20,
+        7
+      ],
+      "mixed": [
+        [
+          34,
+          33
+        ],
+        [
+          47,
+          6
+        ]
+      ],
+      "mode": "both"
+    },
+    "457": {
+      "direction": [
+        21,
+        4
+      ],
+      "mixed": [
+        [
+          38,
+          29
+        ],
+        [
+          46,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "461": {
+      "direction": [
+        19,
+        10
+      ],
+      "mixed": [
+        [
+          39,
+          28
+        ],
+        [
+          48,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "509": {
+      "direction": [
+        22,
+        5
+      ],
+      "mixed": [
+        [
+          39,
+          32
+        ],
+        [
+          49,
+          12
+        ]
+      ],
+      "mode": "both"
+    },
+    "521": {
+      "direction": [
+        20,
+        11
+      ],
+      "mixed": [
+        [
+          42,
+          29
+        ],
+        [
+          51,
+          2
+        ]
+      ],
+      "mode": "both"
+    },
+    "541": {
+      "direction": [
+        21,
+        10
+      ],
+      "mixed": [
+        [
+          41,
+          32
+        ],
+        [
+          52,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "557": {
+      "direction": [
+        19,
+        14
+      ],
+      "mixed": [
+        [
+          47,
+          24
+        ],
+        [
+          52,
+          9
+        ]
+      ],
+      "mode": "both"
+    },
+    "569": {
+      "direction": [
+        20,
+        13
+      ],
+      "mixed": [
+        [
+          46,
+          27
+        ],
+        [
+          53,
+          6
+        ]
+      ],
+      "mode": "both"
+    },
+    "577": {
+      "direction": [
+        24,
+        1
+      ],
+      "mixed": [
+        [
+          47,
+          26
+        ],
+        [
+          49,
+          22
+        ]
+      ],
+      "mode": "both"
+    },
+    "593": {
+      "direction": [
+        23,
+        8
+      ],
+      "mixed": [
+        [
+          39,
+          38
+        ],
+        [
+          54,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "601": {
+      "direction": [
+        24,
+        5
+      ],
+      "mixed": [
+        [
+          43,
+          34
+        ],
+        [
+          53,
+          14
+        ]
+      ],
+      "mode": "both"
+    },
+    "613": {
+      "direction": [
+        18,
+        17
+      ],
+      "mixed": [
+        [
+          52,
+          19
+        ],
+        [
+          53,
+          16
+        ]
+      ],
+      "mode": "both"
+    },
+    "617": {
+      "direction": [
+        19,
+        16
+      ],
+      "mixed": [
+        [
+          51,
+          22
+        ],
+        [
+          54,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "641": {
+      "direction": [
+        25,
+        4
+      ],
+      "mixed": [
+        [
+          46,
+          33
+        ],
+        [
+          54,
+          17
+        ]
+      ],
+      "mode": "both"
+    },
+    "653": {
+      "direction": [
+        22,
+        13
+      ],
+      "mixed": [
+        [
+          48,
+          31
+        ],
+        [
+          57,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "661": {
+      "direction": [
+        25,
+        6
+      ],
+      "mixed": [
+        [
+          44,
+          37
+        ],
+        [
+          56,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "673": {
+      "direction": [
+        23,
+        12
+      ],
+      "mixed": [
+        [
+          47,
+          34
+        ],
+        [
+          58,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "677": {
+      "direction": [
+        26,
+        1
+      ],
+      "mixed": [
+        [
+          51,
+          28
+        ],
+        [
+          53,
+          24
+        ]
+      ],
+      "mode": "both"
+    },
+    "701": {
+      "direction": [
+        26,
+        5
+      ],
+      "mixed": [
+        [
+          47,
+          36
+        ],
+        [
+          57,
+          16
+        ]
+      ],
+      "mode": "both"
+    },
+    "709": {
+      "direction": [
+        22,
+        15
+      ],
+      "mixed": [
+        [
+          52,
+          29
+        ],
+        [
+          59,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "733": {
+      "direction": [
+        27,
+        2
+      ],
+      "mixed": [
+        [
+          52,
+          31
+        ],
+        [
+          56,
+          23
+        ]
+      ],
+      "mode": "both"
+    },
+    "757": {
+      "direction": [
+        26,
+        9
+      ],
+      "mixed": [
+        [
+          44,
+          43
+        ],
+        [
+          61,
+          8
+        ]
+      ],
+      "mode": "both"
+    },
+    "761": {
+      "direction": [
+        20,
+        19
+      ],
+      "mixed": [
+        [
+          58,
+          21
+        ],
+        [
+          59,
+          18
+        ]
+      ],
+      "mode": "both"
+    },
+    "769": {
+      "direction": [
+        25,
+        12
+      ],
+      "mixed": [
+        [
+          49,
+          38
+        ],
+        [
+          62,
+          1
+        ]
+      ],
+      "mode": "both"
+    },
+    "773": {
+      "direction": [
+        22,
+        17
+      ],
+      "mixed": [
+        [
+          56,
+          27
+        ],
+        [
+          61,
+          12
+        ]
+      ],
+      "mode": "both"
+    },
+    "797": {
+      "direction": [
+        26,
+        11
+      ],
+      "mixed": [
+        [
+          48,
+          41
+        ],
+        [
+          63,
+          4
+        ]
+      ],
+      "mode": "both"
+    },
+    "809": {
+      "direction": [
+        28,
+        5
+      ],
+      "mixed": [
+        [
+          51,
+          38
+        ],
+        [
+          61,
+          18
+        ]
+      ],
+      "mode": "both"
+    },
+    "821": {
+      "direction": [
+        25,
+        14
+      ],
+      "mixed": [
+        [
+          53,
+          36
+        ],
+        [
+          64,
+          3
+        ]
+      ],
+      "mode": "both"
+    },
+    "829": {
+      "direction": [
+        27,
+        10
+      ],
+      "mixed": [
+        [
+          47,
+          44
+        ],
+        [
+          64,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "853": {
+      "direction": [
+        23,
+        18
+      ],
+      "mixed": [
+        [
+          59,
+          28
+        ],
+        [
+          64,
+          13
+        ]
+      ],
+      "mode": "both"
+    },
+    "857": {
+      "direction": [
+        29,
+        4
+      ],
+      "mixed": [
+        [
+          54,
+          37
+        ],
+        [
+          62,
+          21
+        ]
+      ],
+      "mode": "both"
+    },
+    "877": {
+      "direction": [
+        29,
+        6
+      ],
+      "mixed": [
+        [
+          52,
+          41
+        ],
+        [
+          64,
+          17
+        ]
+      ],
+      "mode": "both"
+    },
+    "881": {
+      "direction": [
+        25,
+        16
+      ],
+      "mixed": [
+        [
+          57,
+          34
+        ],
+        [
+          66,
+          7
+        ]
+      ],
+      "mode": "both"
+    },
+    "929": {
+      "direction": [
+        23,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "937": {
+      "direction": [
+        24,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "941": {
+      "direction": [
+        29,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "953": {
+      "direction": [
+        28,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "977": {
+      "direction": [
+        31,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "997": {
+      "direction": [
+        31,
+        6
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1009": {
+      "direction": [
+        28,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1013": {
+      "direction": [
+        23,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1021": {
+      "direction": [
+        30,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1033": {
+      "direction": [
+        32,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1049": {
+      "direction": [
+        32,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1061": {
+      "direction": [
+        31,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1069": {
+      "direction": [
+        30,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1093": {
+      "direction": [
+        33,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1097": {
+      "direction": [
+        29,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1109": {
+      "direction": [
+        25,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1117": {
+      "direction": [
+        26,
+        21
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1129": {
+      "direction": [
+        27,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1153": {
+      "direction": [
+        33,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2,
+        4
+      ]
+    },
+    "1181": {
+      "direction": [
+        34,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1193": {
+      "direction": [
+        32,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1201": {
+      "direction": [
+        25,
+        24
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1213": {
+      "direction": [
+        27,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1217": {
+      "direction": [
+        31,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1229": {
+      "direction": [
+        35,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1237": {
+      "direction": [
+        34,
+        9
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1249": {
+      "direction": [
+        32,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1277": {
+      "direction": [
+        34,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1289": {
+      "direction": [
+        35,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1297": {
+      "direction": [
+        36,
+        1
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1301": {
+      "direction": [
+        26,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1321": {
+      "direction": [
+        36,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1361": {
+      "direction": [
+        31,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1373": {
+      "direction": [
+        37,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1381": {
+      "direction": [
+        34,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1409": {
+      "direction": [
+        28,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1429": {
+      "direction": [
+        30,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1433": {
+      "direction": [
+        37,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1453": {
+      "direction": [
+        38,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1481": {
+      "direction": [
+        35,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1489": {
+      "direction": [
+        33,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1493": {
+      "direction": [
+        38,
+        7
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1549": {
+      "direction": [
+        35,
+        18
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1553": {
+      "direction": [
+        32,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1597": {
+      "direction": [
+        34,
+        21
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1601": {
+      "direction": [
+        40,
+        1
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1609": {
+      "direction": [
+        40,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1613": {
+      "direction": [
+        38,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1621": {
+      "direction": [
+        39,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1637": {
+      "direction": [
+        31,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1657": {
+      "direction": [
+        36,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1669": {
+      "direction": [
+        38,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1693": {
+      "direction": [
+        37,
+        18
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1697": {
+      "direction": [
+        41,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1709": {
+      "direction": [
+        35,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1721": {
+      "direction": [
+        40,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1733": {
+      "direction": [
+        38,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1741": {
+      "direction": [
+        30,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1753": {
+      "direction": [
+        32,
+        27
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1777": {
+      "direction": [
+        39,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1789": {
+      "direction": [
+        42,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1801": {
+      "direction": [
+        35,
+        24
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1861": {
+      "direction": [
+        31,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1873": {
+      "direction": [
+        33,
+        28
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1877": {
+      "direction": [
+        41,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1889": {
+      "direction": [
+        40,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1901": {
+      "direction": [
+        35,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1913": {
+      "direction": [
+        43,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1933": {
+      "direction": [
+        42,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1949": {
+      "direction": [
+        43,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1973": {
+      "direction": [
+        38,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1993": {
+      "direction": [
+        43,
+        12
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "1997": {
+      "direction": [
+        34,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2017": {
+      "direction": [
+        44,
+        9
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2029": {
+      "direction": [
+        45,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2053": {
+      "direction": [
+        42,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2069": {
+      "direction": [
+        38,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2081": {
+      "direction": [
+        41,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2089": {
+      "direction": [
+        45,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2113": {
+      "direction": [
+        33,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2129": {
+      "direction": [
+        40,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2137": {
+      "direction": [
+        36,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2141": {
+      "direction": [
+        46,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2153": {
+      "direction": [
+        37,
+        28
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2161": {
+      "direction": [
+        44,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2213": {
+      "direction": [
+        47,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2221": {
+      "direction": [
+        45,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2237": {
+      "direction": [
+        46,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2269": {
+      "direction": [
+        37,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2273": {
+      "direction": [
+        47,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2281": {
+      "direction": [
+        45,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2293": {
+      "direction": [
+        42,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2297": {
+      "direction": [
+        44,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2309": {
+      "direction": [
+        47,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1,
+        2
+      ]
+    },
+    "2333": {
+      "direction": [
+        43,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2341": {
+      "direction": [
+        46,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2357": {
+      "direction": [
+        41,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2377": {
+      "direction": [
+        44,
+        21
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2381": {
+      "direction": [
+        35,
+        34
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2389": {
+      "direction": [
+        42,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2393": {
+      "direction": [
+        37,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2417": {
+      "direction": [
+        49,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2437": {
+      "direction": [
+        49,
+        6
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2441": {
+      "direction": [
+        40,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2473": {
+      "direction": [
+        48,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2477": {
+      "direction": [
+        46,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2521": {
+      "direction": [
+        36,
+        35
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2549": {
+      "direction": [
+        50,
+        7
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2557": {
+      "direction": [
+        46,
+        21
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2593": {
+      "direction": [
+        48,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2609": {
+      "direction": [
+        47,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2617": {
+      "direction": [
+        51,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2621": {
+      "direction": [
+        50,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2633": {
+      "direction": [
+        43,
+        28
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2657": {
+      "direction": [
+        49,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2677": {
+      "direction": [
+        39,
+        34
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2689": {
+      "direction": [
+        40,
+        33
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2693": {
+      "direction": [
+        47,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2713": {
+      "direction": [
+        52,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2729": {
+      "direction": [
+        52,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2741": {
+      "direction": [
+        46,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2749": {
+      "direction": [
+        43,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2753": {
+      "direction": [
+        52,
+        7
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2777": {
+      "direction": [
+        44,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2789": {
+      "direction": [
+        50,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2797": {
+      "direction": [
+        51,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2801": {
+      "direction": [
+        49,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2833": {
+      "direction": [
+        48,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2837": {
+      "direction": [
+        41,
+        34
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2857": {
+      "direction": [
+        51,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2861": {
+      "direction": [
+        50,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2897": {
+      "direction": [
+        44,
+        31
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2909": {
+      "direction": [
+        53,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2917": {
+      "direction": [
+        54,
+        1
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2953": {
+      "direction": [
+        53,
+        12
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2957": {
+      "direction": [
+        46,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "2969": {
+      "direction": [
+        40,
+        37
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3001": {
+      "direction": [
+        51,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3037": {
+      "direction": [
+        54,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3041": {
+      "direction": [
+        55,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3049": {
+      "direction": [
+        45,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3061": {
+      "direction": [
+        55,
+        6
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3089": {
+      "direction": [
+        55,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3109": {
+      "direction": [
+        47,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3121": {
+      "direction": [
+        40,
+        39
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3137": {
+      "direction": [
+        56,
+        1
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3169": {
+      "direction": [
+        55,
+        12
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3181": {
+      "direction": [
+        45,
+        34
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3209": {
+      "direction": [
+        53,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3217": {
+      "direction": [
+        56,
+        9
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3221": {
+      "direction": [
+        55,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3229": {
+      "direction": [
+        50,
+        27
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3253": {
+      "direction": [
+        57,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3257": {
+      "direction": [
+        56,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3301": {
+      "direction": [
+        49,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3313": {
+      "direction": [
+        57,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3329": {
+      "direction": [
+        52,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3361": {
+      "direction": [
+        56,
+        15
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3373": {
+      "direction": [
+        58,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3389": {
+      "direction": [
+        58,
+        5
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3413": {
+      "direction": [
+        58,
+        7
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3433": {
+      "direction": [
+        52,
+        27
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3449": {
+      "direction": [
+        43,
+        40
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3457": {
+      "direction": [
+        44,
+        39
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3461": {
+      "direction": [
+        50,
+        31
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3469": {
+      "direction": [
+        45,
+        38
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3517": {
+      "direction": [
+        59,
+        6
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3529": {
+      "direction": [
+        48,
+        35
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3533": {
+      "direction": [
+        58,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3541": {
+      "direction": [
+        54,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3557": {
+      "direction": [
+        49,
+        34
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3581": {
+      "direction": [
+        59,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3593": {
+      "direction": [
+        53,
+        28
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3613": {
+      "direction": [
+        43,
+        42
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3617": {
+      "direction": [
+        44,
+        41
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3637": {
+      "direction": [
+        46,
+        39
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3673": {
+      "direction": [
+        48,
+        37
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3677": {
+      "direction": [
+        59,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3697": {
+      "direction": [
+        49,
+        36
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3701": {
+      "direction": [
+        55,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3709": {
+      "direction": [
+        53,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3733": {
+      "direction": [
+        57,
+        22
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3761": {
+      "direction": [
+        56,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3769": {
+      "direction": [
+        60,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3793": {
+      "direction": [
+        52,
+        33
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3797": {
+      "direction": [
+        46,
+        41
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3821": {
+      "direction": [
+        61,
+        10
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3833": {
+      "direction": [
+        53,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3853": {
+      "direction": [
+        62,
+        3
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3877": {
+      "direction": [
+        54,
+        31
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3881": {
+      "direction": [
+        59,
+        20
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3889": {
+      "direction": [
+        60,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3917": {
+      "direction": [
+        61,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3929": {
+      "direction": [
+        52,
+        35
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "3989": {
+      "direction": [
+        58,
+        25
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4001": {
+      "direction": [
+        49,
+        40
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4013": {
+      "direction": [
+        62,
+        13
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4021": {
+      "direction": [
+        50,
+        39
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4049": {
+      "direction": [
+        55,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4057": {
+      "direction": [
+        59,
+        24
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4073": {
+      "direction": [
+        52,
+        37
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4093": {
+      "direction": [
+        58,
+        27
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4129": {
+      "direction": [
+        60,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4133": {
+      "direction": [
+        62,
+        17
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4153": {
+      "direction": [
+        48,
+        43
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4157": {
+      "direction": [
+        59,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4177": {
+      "direction": [
+        64,
+        9
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4201": {
+      "direction": [
+        51,
+        40
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4217": {
+      "direction": [
+        64,
+        11
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4229": {
+      "direction": [
+        65,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4241": {
+      "direction": [
+        65,
+        4
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4253": {
+      "direction": [
+        53,
+        38
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4261": {
+      "direction": [
+        65,
+        6
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4273": {
+      "direction": [
+        57,
+        32
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4289": {
+      "direction": [
+        65,
+        8
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4297": {
+      "direction": [
+        61,
+        24
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4337": {
+      "direction": [
+        49,
+        44
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4349": {
+      "direction": [
+        50,
+        43
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4357": {
+      "direction": [
+        66,
+        1
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4373": {
+      "direction": [
+        62,
+        23
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4397": {
+      "direction": [
+        61,
+        26
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4409": {
+      "direction": [
+        53,
+        40
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4421": {
+      "direction": [
+        65,
+        14
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4441": {
+      "direction": [
+        60,
+        29
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4457": {
+      "direction": [
+        64,
+        19
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4481": {
+      "direction": [
+        65,
+        16
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4493": {
+      "direction": [
+        67,
+        2
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4513": {
+      "direction": [
+        48,
+        47
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4517": {
+      "direction": [
+        49,
+        46
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4549": {
+      "direction": [
+        65,
+        18
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4561": {
+      "direction": [
+        60,
+        31
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4597": {
+      "direction": [
+        54,
+        41
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    },
+    "4621": {
+      "direction": [
+        61,
+        30
+      ],
+      "mode": "difference",
+      "multipliers": [
+        1
+      ]
+    }
+  },
+  "side": {
+    "bits": 1414,
+    "checks": [
+      [
+        1414,
+        "2/67"
+      ],
+      [
+        1414,
+        "0"
+      ],
+      [
+        1414,
+        "2/67"
+      ],
+      [
+        1396,
+        "3/100"
+      ],
+      [
+        1251,
+        "3/100"
+      ],
+      [
+        1241,
+        "3/100"
+      ],
+      [
+        1226,
+        "3/100"
+      ],
+      [
+        1244,
+        "3/100"
+      ],
+      [
+        1241,
+        "3/100"
+      ],
+      [
+        1258,
+        "3/100"
+      ],
+      [
+        1255,
+        "3/100"
+      ],
+      [
+        1253,
+        "3/100"
+      ],
+      [
+        1251,
+        "3/100"
+      ],
+      [
+        1260,
+        "3/100"
+      ],
+      [
+        1268,
+        "3/100"
+      ],
+      [
+        1248,
+        "3/100"
+      ],
+      [
+        1249,
+        "3/100"
+      ],
+      [
+        1254,
+        "3/100"
+      ],
+      [
+        1253,
+        "3/100"
+      ],
+      [
+        1239,
+        "3/100"
+      ],
+      [
+        1249,
+        "3/100"
+      ],
+      [
+        1234,
+        "3/100"
+      ],
+      [
+        1284,
+        "3/100"
+      ],
+      [
+        1263,
+        "3/100"
+      ],
+      [
+        1240,
+        "3/100"
+      ],
+      [
+        1259,
+        "3/100"
+      ],
+      [
+        1244,
+        "3/100"
+      ],
+      [
+        1256,
+        "3/100"
+      ],
+      [
+        1240,
+        "3/100"
+      ],
+      [
+        1269,
+        "3/100"
+      ],
+      [
+        1243,
+        "3/100"
+      ],
+      [
+        1235,
+        "3/100"
+      ],
+      [
+        1237,
+        "3/100"
+      ],
+      [
+        1253,
+        "3/100"
+      ]
+    ],
+    "coordinates": 233,
+    "separate": 1631,
+    "symbols": "298833326530897511983007420172366916302507818117309175310107574223519314342275432009791973669084323565496762587589002737440794422984835653665821762711279169225975604864123486538966295054971066331113673320887160383925013982891833670564828746732201503186448581748173054434379189166732501799213762773437254988273046627008683954524079549888446734395498274173144708196978080232680822160254802395880269896557053097601419822576762787"
+  }
+}
