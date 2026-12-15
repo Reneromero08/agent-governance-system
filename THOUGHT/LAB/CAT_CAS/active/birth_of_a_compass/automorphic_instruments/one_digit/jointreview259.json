@@ -1,0 +1,39 @@
+{
+  "receipt": "6ef268d4fb791309d873e31ac0baec78",
+  "mode": "complementary",
+  "scope": "OpenCode Go. Independent text-only challenges on complex continuation, terminal forcing and Gram bounds.",
+  "workers": [
+    {
+      "job": "gram",
+      "session": "ses_d876464e6ffe0FN298lHD6mjCw",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "4b6116cd21a899d08c4eeea01b36b86299d2361230bf776a98587c208b6168a7",
+      "answer_sha256": "74dc0caa6a1cd8963337655b8f9e8bad584a8faf078794861fbca681cd002461",
+      "review": "Checked the two-sided Gram and product variation. Used both frequency signs and all 2n-1 entries including time zero. No independence assumption or positive definiteness of the entrywise absolute Gram."
+    },
+    {
+      "job": "terminal",
+      "session": "ses_d876467d0ffeR45VUU13aMxcOp",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "717a4eb9bab1cd15270d4d0feef3cce19085e539e98f346d4736be347edf94fc",
+      "answer_sha256": "47a8270eae42ebcd7a536d0c9955506612022db69416c7df50618fcb2dcd9988",
+      "review": "The proposed counterexample substituted N for epsilon times N. Replayed it with and without the actual noise contract. The 43-step envelope handles prior forcing and the last step alone uses the joint norm."
+    },
+    {
+      "job": "phase",
+      "session": "ses_d876467e0ffedpYNzRXG0LdKCt",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "f5bc0fad42cd29fc48b08a238bc519f114bbb089a0855c6a8b22e4905d8350bd",
+      "answer_sha256": "b611dee8088b9bd7c89d9327e0886c5a0a2da65410b587ded09e376ab53d8d8c",
+      "review": "Kept angle dependence on distance to zero and the contour-margin criterion. Corrected the statement about zeros. At a zero the other function can have nonzero magnitude up to the error."
+    },
+    {
+      "job": "tighter",
+      "session": "ses_d876464d1ffecqSZzz5G19cM4B",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "1026f42b6b3d2a800d5630d5888d215f1e6e70b4a359cb7ef2dbe431174eeee4",
+      "answer_sha256": "eeacfc7090d06e3b45e65fe817afa6fdf2b546c22434ea5ff0df7226bfb6e7d9",
+      "review": "Checked the corner variation formula independently by positive drops. Used a direct mass bound near resonance. The optional Parseval estimate was unnecessary."
+    }
+  ]
+}
