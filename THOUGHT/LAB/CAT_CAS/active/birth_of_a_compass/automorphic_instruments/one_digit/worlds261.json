@@ -1,0 +1,192 @@
+{
+  "inputs": {
+    "CLUSTERPLAN261.md": "da248a305aa865aae2a8c86ae8436fcf6928db70ae6e79cf9ff5fbffa524cd71",
+    "cluster261.json": "85e20b2e9fb68991a06e1abdc26868f9f57aa4422c8aa18d466ff8edac5f3ca2",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "search261.py": "82e38cc29d711f9a3815f97dd9312eec9eb31521610cd86e3ed34eb922bfedbb",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "root_error": 100,
+  "summary": {
+    "arcs": 286,
+    "circles": 63,
+    "corner": 0,
+    "count": 7,
+    "duplicates_rejected": true,
+    "first_left": 2,
+    "forecasts": true,
+    "group": [
+      {
+        "center": [
+          749950,
+          9999982
+        ],
+        "count": 2,
+        "radius": 65536,
+        "slack": 7808236503
+      }
+    ],
+    "left": 0,
+    "singles": 5
+  },
+  "unit": 1000000000000,
+  "worlds": [
+    {
+      "arcs": 95,
+      "controls": {
+        "grid_fixed": 5,
+        "grid_packed": 5,
+        "grid_slow": 5,
+        "grid_uniform": 5,
+        "moments_packed": 5,
+        "moments_slow": 5,
+        "moments_uniform": 5
+      },
+      "disks": 21,
+      "fixed": {
+        "attempts": 15,
+        "count": 2,
+        "depth": 3,
+        "leaves": 8,
+        "margin": 167232063,
+        "panels": 1,
+        "reverse": -2
+      },
+      "group": {
+        "attempts": 21,
+        "count": 2,
+        "depth": 4,
+        "leaves": 11,
+        "margin": 6604578,
+        "panels": 1,
+        "reverse": -2
+      },
+      "outer": {
+        "attempts": 502,
+        "count": 7,
+        "depth": 7,
+        "leaves": 275,
+        "margin": 4603228055,
+        "panels": 48,
+        "reverse": -7
+      },
+      "reference": [
+        [
+          750000000000,
+          10000000000000
+        ],
+        [
+          750000000000,
+          10000000000000
+        ]
+      ],
+      "sign": 0
+    },
+    {
+      "arcs": 95,
+      "controls": {
+        "grid_fixed": 5,
+        "grid_packed": 5,
+        "grid_slow": 5,
+        "grid_uniform": 5,
+        "moments_packed": 5,
+        "moments_slow": 5,
+        "moments_uniform": 5
+      },
+      "disks": 21,
+      "fixed": {
+        "attempts": 15,
+        "count": 2,
+        "depth": 3,
+        "leaves": 8,
+        "margin": 82801358,
+        "panels": 1,
+        "reverse": -2
+      },
+      "group": {
+        "attempts": 21,
+        "count": 2,
+        "depth": 4,
+        "leaves": 11,
+        "margin": 81560859,
+        "panels": 1,
+        "reverse": -2
+      },
+      "outer": {
+        "attempts": 502,
+        "count": 7,
+        "depth": 7,
+        "leaves": 275,
+        "margin": 4425922064,
+        "panels": 48,
+        "reverse": -7
+      },
+      "reference": [
+        [
+          755829942348,
+          10000526361288
+        ],
+        [
+          744120906377,
+          9999469184421
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "arcs": 96,
+      "controls": {
+        "grid_fixed": 5,
+        "grid_packed": 5,
+        "grid_slow": 5,
+        "grid_uniform": 5,
+        "moments_packed": 5,
+        "moments_slow": 5,
+        "moments_uniform": 5
+      },
+      "disks": 21,
+      "fixed": {
+        "attempts": 15,
+        "count": 2,
+        "depth": 3,
+        "leaves": 8,
+        "margin": 99465257,
+        "panels": 1,
+        "reverse": -2
+      },
+      "group": {
+        "attempts": 23,
+        "count": 2,
+        "depth": 4,
+        "leaves": 12,
+        "margin": 1129777978,
+        "panels": 1,
+        "reverse": -2
+      },
+      "outer": {
+        "attempts": 502,
+        "count": 7,
+        "depth": 7,
+        "leaves": 275,
+        "margin": 4780586719,
+        "panels": 48,
+        "reverse": -7
+      },
+      "reference": [
+        [
+          749495999394,
+          10005856502081
+        ],
+        [
+          750553149444,
+          9994147952232
+        ]
+      ],
+      "sign": -1
+    }
+  ]
+}
