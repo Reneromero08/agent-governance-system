@@ -2,6 +2,37 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
+## Make each discovery generate its successor
+
+Give each generation a harder job than solving the last benchmark.
+Have the Compass expose two possible worlds that explain what it saw
+but demand different decisions. Let it design a way to tell them
+apart, distill that method into a reusable instrument, and discover a
+new place where the instrument fails. Let it change the very procedure
+by which it found that instrument. When a new task needs a different
+representation, measurement or objective, let the Compass propose
+one and test it against a version deprived of the change.
+
+The ambition is a system that builds its own experimental sciences.
+Can it turn a predictor into an instrument for finding missing evidence,
+an invariant into a generator of worlds, and two independently acquired
+discoveries into a capability neither parent possesses? Carry verified
+mechanisms into alien domains with different observables. Keep seeking
+orders of magnitude in reach per unit of experience, work and memory.
+No fixed number of successful generations ends the objective.
+
+Begin with the 16-fold challenge. Use 640 observations to match the
+parent given 10,240, predicting the **same future**. Track both elapsed
+time and paid observations. Check for shifted laws, information loss,
+counterexamples, negative transfer and extra search cost. Use failures
+to create the next test. Keep historical protocols immutable.
+
+At each decision consult the live Lab board, commits and relevant
+local experiments. Use /delegate through OpenCode Go DeepSeek Flash
+for exploration and implementation. The coordinating assistant owns
+the research choices and verification. Record which discoveries came
+from the Compass, which operations were supplied, and what each cost.
+
 **2026-12-14 at Reader 44.** In the [observation study](learning_from_failures/REPORT.md)
 the Compass fitted a new filter and support requirement from 51 old paid
 histories. At 640 jobs it recovered one of 17 exposed sets and three of
