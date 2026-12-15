@@ -88,7 +88,8 @@ def evidence(id, *, expand=()):
     posts = frontier.messages(warn=warnings.append)
     if id not in posts:
         raise ValueError("Unknown or currently unreadable card")
-    changes = frontier.corrections(posts)
+    links = frontier.evidence_links(posts) if "impact" in expand else None
+    changes, artifacts = frontier.review_snapshot(posts, links)
     local = ops.local_only(posts)
     msg = posts[id]
     data = _brief(msg, changes, local)
@@ -102,15 +103,16 @@ def evidence(id, *, expand=()):
         data["card"] = msg.body
     if "related" in expand:
         _links(data, posts, {id}, changes, local)
-    if "impact" in expand:
-        links = frontier.evidence_links(posts)
+    if links is not None:
         data["dependencies"] = links[id]
-        affected = {id}
         data["downstream"] = []
-        for child in board.dependency_order(links):
-            if via := affected.intersection(links.get(child, {})):
-                affected.add(child)
-                data["downstream"].append(dict(_brief(posts[child], changes, local), via=sorted(via)))
+        for child, via, follow_ups in frontier.impact_rows(posts, id, links, changes, artifacts, local=local):
+            row = data
+            if child != id:
+                row = dict(_brief(posts[child], changes, local), via=via)
+                data["downstream"].append(row)
+            if follow_ups:
+                row["follow_ups"] = follow_ups
     if "verify" in expand:
         data["receipt"] = frontier.verify_card(posts, id, changes)
     return _result(data, warnings)

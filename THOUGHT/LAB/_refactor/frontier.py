@@ -121,6 +121,11 @@ def evidence_links(posts):
 
 def corrections(posts, links=None, drift=None, staged=False):
     """Propagate the underlying reason once, even across a diamond of consumers."""
+    return review_snapshot(posts, links, drift, staged)[0]
+
+
+def review_snapshot(posts, links=None, drift=None, staged=False):
+    """Keep each card's own changed files separate from reasons inherited through its sources."""
     if links is None:
         links = evidence_links(posts)
     replaced = {}
@@ -165,7 +170,7 @@ def corrections(posts, links=None, drift=None, staged=False):
                     disputes.setdefault(tag, set()).update(disputes[source])
         for tag, issues in disputes.items():
             result[tag] = sorted(issues.union(result.get(tag, ())))
-    return result
+    return result, artifacts
 
 
 def usage(*, hints=0, trails=0, cli_acks=0, mcp_acks=0):
@@ -268,21 +273,58 @@ def thread_pointer(posts, root):
     trail_pointer(posts, [root, *sorted(members - {root})], branch, corrections(posts, links))
 
 
+def impact_rows(posts, tag, links, changes, artifacts, *, local=None):
+    """Only dependencies extend the graph. Matching replies annotate their own parent."""
+    affected = {tag: []}
+    for child in board.dependency_order(links):
+        if sources := affected.keys() & links.get(child, {}).keys():
+            affected[child] = sorted(sources)
+
+    follow_ups = {}
+    targets = affected.keys() & artifacts.keys()
+    if targets:
+        for reply in posts.values():
+            if (reply.parent not in targets or reply.state not in {"Replayed", "Done"}
+                    or reply.tag in changes or reply.tag in board_verify.CONTROLS):
+                continue
+            # The same snapshot checked every pin for drift. Require the reply itself
+            # to name each changed path, independent of any checkout-local attachments.
+            pins = board_verify.artifacts(reply.body, staged=True)
+            paths = artifacts[reply.parent]
+            if not set(paths) <= pins.keys():
+                continue
+            if local is None:
+                try:
+                    local = ops.local_only(posts)
+                except (OSError, ValueError, subprocess.CalledProcessError):
+                    board.warning("Could not compare replies with HEAD. Omitting follow-up hints.")
+                    break
+            row = {"id": reply.tag, "status": "artifacts-match", "changed_files": len(paths)}
+            if reply.tag in local:
+                row["local"] = True
+            follow_ups.setdefault(reply.parent, []).append(row)
+    for child, via in affected.items():
+        yield child, via, follow_ups.get(child, [])
+
+
 def impact(posts, tag):
     links = evidence_links(posts)
-    changes = corrections(posts, links)
+    changes, artifacts = review_snapshot(posts, links)
     if tag not in posts and not any(tag in sources for sources in links.values()):
         raise ValueError(f"Unknown card {tag}")
-    affected = {tag}
-    print(board.compact(summary(posts[tag], changes)) if tag in posts else f"MISSING {tag}")
-    for source, version in links.get(tag, {}).items():
-        print(f"  USES {source}@{version[:12]}")
-    for child in board.dependency_order(links):
-        sources = affected.intersection(links.get(child, {}))
-        if sources:
-            affected.add(child)
-            print(f"  VIA {', '.join(sorted(sources))} -> {board.compact(summary(posts[child], changes))}")
-    print(f"{len(affected) - 1} downstream")
+    rows = list(impact_rows(posts, tag, links, changes, artifacts))
+    for child, via, follow_ups in rows:
+        if child == tag:
+            print(board.compact(summary(posts[tag], changes)) if tag in posts else f"MISSING {tag}")
+            for source, version in links.get(tag, {}).items():
+                print(f"  USES {source}@{version[:12]}")
+        else:
+            print(f"  VIA {', '.join(via)} -> {board.compact(summary(posts[child], changes))}")
+        for reply in follow_ups:
+            label = "LOCAL " if reply.get("local") else ""
+            n = reply["changed_files"]
+            print(f"  FOLLOW-UP {label}· file hashes match ({n}/{n} changed) · board.py --one {reply['id']}")
+    print(f"{len(rows) - 1} downstream")
     trail_pointer(posts, [tag], links, changes)
 
 

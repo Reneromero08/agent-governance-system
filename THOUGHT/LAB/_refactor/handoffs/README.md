@@ -333,6 +333,14 @@ the downstream author's checkpoint even outside the original lane.
 Inspect the source and correction before deciding whether to issue a new
 result. A warning calls for review and leaves the original record intact.
 
+When a card's own files change, `impact` shows a `FOLLOW-UP` beside
+its `RECHECK` for each current Done or Replayed reply that explicitly
+pins every changed path. All the reply's artifact hashes must match.
+`LOCAL` marks a reply that differs from HEAD. Open it with `board --one ID`
+to check what the author tested. Matching hashes alone leave the original
+warning, dependency count and citation rules unchanged. MCP returns the
+same pointers in `follow_ups` on the affected card with `"expand":["impact"]`.
+
 The commit gate checks link syntax, missing cards and cycles in the Git
 index. A changed digest triggers review and does not block unrelated
 commits. The graph covers explicitly linked cards only. Use `pin` separately
