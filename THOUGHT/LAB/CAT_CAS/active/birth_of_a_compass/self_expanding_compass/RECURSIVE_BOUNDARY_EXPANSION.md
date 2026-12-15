@@ -33,6 +33,22 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 68.** In [learning to escape](learning_to_escape/REPORT.md)
+the Compass kept 172 successes and added 142 on 430 fresh games.
+A wider search near the leaves accounted for most of the gain.
+It learned to reuse reflected answers. On 58 walks its memory
+found 383 new pairs of openings. A simple exclusion rule tied it.
+On hard dense retries erasing memory won 85 to 78.
+
+The 12 linked failures at eight contacts exposed a capacity limit.
+At least eleven contacts are necessary. The old planner reached
+eleven on 22 of 24 menus. The remaining two had identical readings
+for opposite signs. The inherited edit rule repaired them with
+one and two reorders. We supplied the decision to change the budget
+or wiring. Can the Compass diagnose a failure and choose for itself
+between forgetting, searching, buying another contact and changing
+the instrument, with the price of diagnosis included?
+
 **2026-12-15 at Reader 67.** In [learning from equivalent worlds](learning_from_equivalent_worlds/REPORT.md)
 the Compass generated 26 known-solvable failures and chose a
 reciprocal ranking from blind trials. It recovered 15 of 18 fresh
