@@ -1,0 +1,197 @@
+{
+  "arms": {
+    "feedback": {
+      "accepted": 66,
+      "attempted": 66,
+      "issues": 0,
+      "progress": [
+        {
+          "binding": 5383,
+          "credit": "202516583111962319547/217327633951013116300",
+          "exposed": 4200,
+          "lower": 1,
+          "policy": "d1e3a643bd4029bb9994bf552505c700f6d444171e961f41f531e6ab5ab13ad3",
+          "scaled": 93184920,
+          "used": 1,
+          "witness": 0
+        },
+        {
+          "binding": 8250,
+          "credit": "29191291113162521183/31029452133858054885",
+          "exposed": 7567,
+          "lower": 1,
+          "policy": "bf692fb2448cabbf82e65332f53e28fc248e5ffe4edd67fdc0e1f379b35570a4",
+          "scaled": 94076076,
+          "used": 2,
+          "witness": 0
+        },
+        {
+          "binding": 16,
+          "credit": "302410497285655349752437900800/67702694533970081788571811507",
+          "exposed": 2232,
+          "lower": 5,
+          "policy": "268aae9090ecb0c5e4ae54784f81ff05cd81cee7fb234619afb7274149ff98b3",
+          "scaled": 446674241,
+          "used": 17,
+          "witness": 3
+        },
+        {
+          "binding": 5511,
+          "credit": "729386864681971773198455034643/142505538470486301395673850769",
+          "exposed": 3512,
+          "lower": 6,
+          "policy": "b278b69f948d53864f27247d89b30f980d2b7c3cc1cfb6d695af68c1f1ee0662",
+          "scaled": 511830538,
+          "used": 33,
+          "witness": 12
+        },
+        {
+          "binding": 17,
+          "credit": "18808573492691494677274869395768/3554833266558225232276853114875",
+          "exposed": 4048,
+          "lower": 6,
+          "policy": "fbebd142b0143ab35914fbfd3837784198ef2c87e071045b1c6df2f6ea18eccb",
+          "scaled": 529098612,
+          "used": 49,
+          "witness": 2
+        },
+        {
+          "binding": 8998,
+          "credit": "497446605768787262703793/91997447205553482125521",
+          "exposed": 4109,
+          "lower": 6,
+          "policy": "aa33a357ac34b23a3b16e49e2e25a900739c966c7f5d1c7102582a8a8fe1553d",
+          "scaled": 540717836,
+          "used": 65,
+          "witness": 16
+        }
+      ],
+      "rounds": 744
+    },
+    "uniform": {
+      "accepted": 66,
+      "attempted": 66,
+      "issues": 0,
+      "progress": [
+        {
+          "binding": 5383,
+          "credit": "202516583111962319547/217327633951013116300",
+          "exposed": 4200,
+          "lower": 1,
+          "policy": "d1e3a643bd4029bb9994bf552505c700f6d444171e961f41f531e6ab5ab13ad3",
+          "scaled": 93184920,
+          "used": 1,
+          "witness": 0
+        },
+        {
+          "binding": 8250,
+          "credit": "29191291113162521183/31029452133858054885",
+          "exposed": 7567,
+          "lower": 1,
+          "policy": "bf692fb2448cabbf82e65332f53e28fc248e5ffe4edd67fdc0e1f379b35570a4",
+          "scaled": 94076076,
+          "used": 2,
+          "witness": 0
+        },
+        {
+          "binding": 74,
+          "credit": "20062963916768326973/18479117662182576140",
+          "exposed": 7572,
+          "lower": 2,
+          "policy": "b9a0ac72f3285e1d66bf5f32d9edf4acc49ce71fd35e3a0eb70131c57f0f272e",
+          "scaled": 108571005,
+          "used": 17,
+          "witness": 0
+        },
+        {
+          "binding": 5549,
+          "credit": "5133161963979005547/4659137053059192380",
+          "exposed": 7466,
+          "lower": 2,
+          "policy": "1fc08fc66d0ebe6bad096078cc402ebe6fa256f4174f4fe49f1d164eb2606a59",
+          "scaled": 110174092,
+          "used": 32,
+          "witness": 0
+        },
+        {
+          "binding": 35,
+          "credit": "15563403120859891081/13835219768879882420",
+          "exposed": 7586,
+          "lower": 2,
+          "policy": "2b33547ad6b414cff25293b229b3634207d163ea02958e8832ae353adb98791e",
+          "scaled": 112491188,
+          "used": 48,
+          "witness": 0
+        },
+        {
+          "binding": 54,
+          "credit": "2252476319984083608/1963671362868199013",
+          "exposed": 7627,
+          "lower": 2,
+          "policy": "452b052ad263f02fe7cc74af6bb2b3259ec1521d581861f7e8e7d729f38fae28",
+          "scaled": 114707397,
+          "used": 64,
+          "witness": 0
+        }
+      ],
+      "rounds": 597
+    }
+  },
+  "guards": {
+    "debit": "62484587746460029924439329981/882795598948391517683712000000000000000000",
+    "limit": "19/268435456000000",
+    "relative": "199998139/200000000",
+    "ticks": 70780357108,
+    "units": 1000000000000000000000000
+  },
+  "inputs": {
+    "BASIS264.md": "078ce2bc2d047fd42ee8612cb322ec3597de5e4bfe824775e4f66cb9e6395834",
+    "DUAL263.md": "59fee4c3e5f00d63ad2c5cc370eb3bd61e05ba8be5dd76abe3d85d14f06f057d",
+    "PLAN266.md": "acd838d0ed080b6a533a1349d8517f941fc41d26114ba27f00c6b8b72cfd1367",
+    "angle264.py": "7452d77333ad6bc312de9b66241ad0bc03b21b4278438cd4f2276d5b123bde4a",
+    "audit266.py": "3df91047cf769853c4c572f533f20b6415ace6dc331cf8139afb56bae0ea41c4",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "cut262.py": "efd21465a1aa454ba4144d46b784b9d0d0e25380e65dbd9a49db8d887fae1a27",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "gain263.json": "07f1706e17855890f737c87eeafb2b4b0259686c717e41079bd77e4fb2866e98",
+    "gain263.py": "12e84f1e2d0276d6ebfc9c670cb9aff6f73c8e2b5742e68b7bc5e6904142f659",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "jet263.py": "1d33d4faeedcb9462c305c2ec7b27dc44910db2c5a809c37b242ec39dfc2d15f",
+    "judge265.py": "9e5461378974604e55e7b1c96d28156b807d8898ee26de2bb1007e52e3e88dbd",
+    "odd266.py": "dfff40fb875fac86c554dd8b9e6bc87a7d694ee773452481c92a99e3ca9c65e5",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "repair266.json": "266d169346414d4a113a4b1149029ef4e9f79fee162aa32cecaa8f832a95d9d1",
+    "repair266.py": "42caaa2ca2bb5067593ca243331dd26d13366489d9d23f399428695c4cedf978",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "swap265.json": "7747352553d6ad33ee921e56e70b6f80611ea326330bb63485932264e409b03a",
+    "wall264.json": "5fcdc1390acddf06d451d7e38da04635a8d30657e55da882db3e4738e14b3a57",
+    "wall264.py": "4b4881e2fc054d0a5d868b5574c133b7668461ae0824b5bf1f568bbafe81684e"
+  },
+  "nonlinear": {
+    "first": 62088619,
+    "grid": 100000000,
+    "lower": 62079586,
+    "margin": 9034,
+    "minimum_sufficient": 438219999538,
+    "objective_error": 344558,
+    "odd": [
+      7031,
+      1
+    ],
+    "price": "2193/5000",
+    "ratio": 94929248619,
+    "tail": 2003,
+    "unit": 1000000000000
+  },
+  "summary": {
+    "beats": true,
+    "control": 114707397,
+    "credit": 540717836,
+    "lower": 6,
+    "nine": false
+  }
+}
