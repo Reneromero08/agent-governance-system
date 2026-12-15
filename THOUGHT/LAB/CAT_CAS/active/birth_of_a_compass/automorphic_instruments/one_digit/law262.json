@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "CompassDisk.lean": "b4b69386b2b470da9727cf5ddae825f9ffd84daef3584f5d54b601e433afcbeb",
+    "centroid262.json": "a64638c591e94bf01f578a6a9e3e09d8f745bfed2bc33a2d7ec47d49dd8659bb",
+    "centroid262.py": "71b7c9eca0f6b7b2c3002457d08d0a9834982ceb34540e1b16b07fe7d1d33a1d",
+    "coherent262.json": "0b3a2907a73854444e40d787c8c87694d6344bfbad9809eb0358bacf883caa1f",
+    "disk262.py": "092ec5977d5810538794d7fe610efd3efd9508130f6b8ca859583891b1b4c2b0",
+    "fan262.json": "dfe84242c2417e6c8aa1e1a66b8e912ee6a61bbe39d2e0fd9f92d603c5e31d00",
+    "grade262.json": "3af16a16a59f6294df0ed56cb5709049cfd33d22b3389452942ca2807455a22e",
+    "law262.py": "d2db6de3666b3aa3d4a20f651b2a211039e55478e5b1c4a09da6fef9fcb735ec",
+    "pilot262.json": "aa096077f5ffca8539a70abad682039172a23fdc33096d0a8400dcf26acda710",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1"
+  },
+  "negative": {
+    "bottleneck": "1/5",
+    "cubic_ratio": "1/162",
+    "denominator_refusal": true,
+    "links": [
+      [
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        false
+      ]
+    ],
+    "nearest": "1/10",
+    "one_way": "0",
+    "pair_cost": "1/4"
+  },
+  "priced": 5803,
+  "sharp": 198
+}
