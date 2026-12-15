@@ -12,7 +12,7 @@
   {
     "pair": {
       "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/joint_sampling/geometry.py": "faec97444e1e9813ab92f8d2371dc0764dcb7fabdc8be2ac8e2b605026f0c7e2",
-      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py": "34ad66cec1664b819654f0aad98dae1cf0aac14f7989f904082f275f948adc76"
+      "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/01_distill/holographic_cybernetic_engine.py": "85285ab8bd3a31b9a3c5e7a13def971d680325ea9d0c776c4bf5887629a344ac"
     },
     "receipt": {
       "THOUGHT/LAB/_refactor/connection_checks.py": "dd2a39d65d06b0214e313e655957e9f03c09ab546d6b6811a093928ca01b2a35",
@@ -58,7 +58,7 @@
   {
     "pair": {
       "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/families.holo": "01a5df40310b266d0e5901d0306c04d24eaf52ab1ed46e63bbcf2530c54bcac2",
-      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/VERDICT.md": "78ab394aac862ebf75e728ca5b27fcc52fa726cacb1295b72bae1d34430bb2e0"
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/VERDICT.md": "6d44b29b2539e724c36fc05016045af07b398fdef142a20af444ed599e1669a9"
     },
     "receipt": {
       "THOUGHT/LAB/_refactor/test_research_bridges.py": "17110466226eb4c3a570754a7fa7f94af4ffc6ed08331da5a7c82c4a1b362d14",
@@ -189,7 +189,7 @@
   {
     "pair": {
       "THOUGHT/LAB/CAT_CAS/baselines/b09_catalytic_register_records/n_stages/n33_bpspace_sketch_and_gfp_crt_wall2/verify_n33_bpspace_sketch_and_gfp_crt.py": "2c017ab86edb7476973eb0d581d124cfcdae4f5ef6ee01db84e1baeed3ba6689",
-      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism_v2.py": "f77b26d049ee1491782ea2b50cbe7a7d699811005c51843bcb8fbf5b05d5ff84"
+      "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism_v2.py": "f02585b83cfc09ccf83666cda2a566e66734f5df58b74c830ec5779becd074e7"
     },
     "receipt": {
       "THOUGHT/LAB/_refactor/test_connections.py": "cd31f96191fecd009b52312d0a4d11558fd1b22ace78565ee7aa5c23d1580096",
