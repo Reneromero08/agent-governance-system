@@ -33,6 +33,18 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 54.** In [learning when to look](learning_when_to_look/REPORT.md)
+the Compass chose an earlier start and a family of sparse changes.
+Altered worlds rose from 61 to 124 verified out of 192. Overall
+it added one answer at 4.82 times the cost and failed every
+obsolete-prefix case. Preserve the prior readers. Each of 22
+familiar-pair errors chose a wrong base. The companion base had
+fewer than 13 direct matches at that choice. Testing smaller
+signed divisors on the same prefix recovered 20 bases but
+retrospective substitution also cost 70 good answers. Can the
+Compass discover when its own promotion rule is obstructing it,
+change what it buys, and track alternatives at much lower cost?
+
 **2026-12-14 at Reader 53.** In [generating challengers](generating_challengers/REPORT.md)
 37 anonymous histories favored the same refinement after masking.
 It removed 20 errors and raised fully solved near-double pairs
