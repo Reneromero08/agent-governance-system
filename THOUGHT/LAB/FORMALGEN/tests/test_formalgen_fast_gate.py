@@ -75,14 +75,34 @@ def _model(
     )
 
 
-def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        ["git", "-C", str(repo), *args],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        check=True,
-    )
+@pytest.fixture
+def stage_blob(tmp_path, monkeypatch):
+    """Exercise Git's index without a checkout, a commit or writes to the caller's index."""
+    for key in list(os.environ):
+        if key.startswith("GIT_"):
+            monkeypatch.delenv(key)
+    root = cli.repo_root()
+
+    def git(*args, data=None):
+        return subprocess.check_output(
+            ["git", "-C", str(root), "-c", "core.splitIndex=false", *args], input=data,
+        ).decode("utf-8").strip()
+
+    source = git("rev-parse", "--path-format=absolute", "--git-path", "objects")
+    objects = tmp_path / "objects"
+    objects.mkdir()
+    monkeypatch.setenv("GIT_INDEX_FILE", str(tmp_path / "index"))
+    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", str(objects))
+    monkeypatch.setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", source)
+    git("read-tree", "HEAD")
+
+    def stage(path: Path, data: bytes, mode="100644"):
+        rel = path.relative_to(root).as_posix()
+        oid = git("hash-object", "-w", "--stdin", data=data)
+        git("update-index", "--add", "--cacheinfo", mode, oid, rel)
+        return rel
+
+    return stage
 
 
 @LIVE_LEAN
@@ -184,83 +204,53 @@ def test_fast_verification_tier_draft_vs_verified(tmp_path, monkeypatch):
     assert effective_verification_tier(replace(prose_verified, title="Mutated Title")) == "verified"
 
 
-def test_fast_real_git_index_snapshot_and_staged_tampering(tmp_path, monkeypatch):
-    # Isolate the temporary repository when this test runs inside a Git hook.
-    for key in list(os.environ):
-        if key.startswith("GIT_"):
-            monkeypatch.delenv(key, raising=False)
+def test_fast_real_git_index_snapshot_and_staged_tampering(stage_blob, monkeypatch):
+    root = cli.repo_root()
+    study = LAB_ROOT / "FORMULA/active/v2_3/q25_sigma"
+    mechanism = study / "q25_sigma.mechanism.json"
+    evidence = study / "results/evidence_q25.json"
+    orig = evidence.read_text(encoding="utf-8")
+    stage_blob(mechanism, mechanism.read_bytes())
+    stage_blob(evidence, evidence.read_bytes())
+    blobs, read = cli._index_snapshot(root)
+    assert mechanism in blobs and evidence in blobs
+    assert read(mechanism) == mechanism.read_text(encoding="utf-8")
+    assert read(evidence) == orig
 
-    _git(tmp_path, "init")
-    _git(tmp_path, "config", "user.name", "FormalGen Test")
-    _git(tmp_path, "config", "user.email", "formalgen-test@example.invalid")
-
-    src_dir = LAB_ROOT / "FORMULA" / "active" / "v2_3" / "q25_sigma"
-    dst_dir = tmp_path / "THOUGHT" / "LAB" / "FORMULA" / "active" / "v2_3" / "q25_sigma"
-    (dst_dir / "results").mkdir(parents=True)
-
-    mech_dst = dst_dir / "q25_sigma.mechanism.json"
-    ev_dst = dst_dir / "results" / "evidence_q25.json"
-    orig_mech = (src_dir / "q25_sigma.mechanism.json").read_text(encoding="utf-8")
-    orig_ev = (src_dir / "results" / "evidence_q25.json").read_text(encoding="utf-8")
-    mech_dst.write_text(orig_mech, encoding="utf-8")
-    ev_dst.write_text(orig_ev, encoding="utf-8")
-
-    rel_mech = mech_dst.relative_to(tmp_path).as_posix()
-    rel_ev = ev_dst.relative_to(tmp_path).as_posix()
-    _git(tmp_path, "add", rel_mech, rel_ev)
-    _git(tmp_path, "commit", "-m", "commit clean q25 mechanism and evidence")
-
-    blobs, read = cli._index_snapshot(tmp_path)
-    assert mech_dst in blobs and ev_dst in blobs
-    assert read(mech_dst) == orig_mech
-    assert read(ev_dst) == orig_ev
-
-    tampered_ev = json.dumps(dict(json.loads(orig_ev), measured_value=42))
-    ev_dst.write_text(tampered_ev, encoding="utf-8")
-    _git(tmp_path, "add", rel_ev)
-    ev_dst.write_text(orig_ev, encoding="utf-8")
-
-    monkeypatch.setattr(cli, "repo_root", lambda: tmp_path)
+    tampered = json.dumps(dict(json.loads(orig), measured_value=42))
+    stage_blob(evidence, tampered.encode("utf-8"))
+    # Limit this gate to the fixture's seal instead of auditing every study.
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [evidence])
     code, payload = cli.run_check([], changed=True, skip_corpus=True)
     assert code == 1
     assert any("payload digest" in failure for failure in payload["failures"])
 
-    sym_path = dst_dir / "results" / "evidence_sym.json"
-    sym_path.symlink_to("evidence_q25.json")
-    _git(tmp_path, "add", sym_path.relative_to(tmp_path).as_posix())
+    outside = root / "OTHER/evidence_outside.json"
+    stage_blob(outside, b"target.json", mode="120000")
+    lab_blobs, _ = cli._index_snapshot(root)
+    assert outside not in lab_blobs
+    stage_blob(evidence.with_name("evidence_sym.json"), b"evidence_q25.json", mode="120000")
     with pytest.raises(ValueError, match="Expected regular staged file"):
-        cli._index_snapshot(tmp_path)
-
-    # A symlink outside THOUGHT/LAB/ must be ignored by Lab-scoped _index_snapshot.
-    _git(tmp_path, "reset", "HEAD", sym_path.relative_to(tmp_path).as_posix())
-    sym_path.unlink()
-    outside_dir = tmp_path / "OTHER"
-    outside_dir.mkdir()
-    (outside_dir / "target.json").write_text("{}", encoding="utf-8")
-    outside_sym = outside_dir / "evidence_outside.json"
-    outside_sym.symlink_to("target.json")
-    _git(tmp_path, "add", outside_sym.relative_to(tmp_path).as_posix())
-    lab_blobs, _ = cli._index_snapshot(tmp_path)
-    assert outside_sym not in lab_blobs
+        cli._index_snapshot(root)
 
 
-def test_fast_changed_triggers_when_only_receipt_lib_staged(tmp_path, monkeypatch):
-    for key in list(os.environ):
-        if key.startswith("GIT_"):
-            monkeypatch.delenv(key, raising=False)
-    _git(tmp_path, "init")
-    _git(tmp_path, "config", "user.name", "FormalGen Test")
-    _git(tmp_path, "config", "user.email", "formalgen-test@example.invalid")
-    receipt_dst = tmp_path / "THOUGHT" / "LAB" / "_lib" / "receipt.py"
-    receipt_dst.parent.mkdir(parents=True)
-    receipt_dst.write_text("# receipt lib\n", encoding="utf-8")
-    rel = receipt_dst.relative_to(tmp_path).as_posix()
-    _git(tmp_path, "add", rel)
-    monkeypatch.setattr(cli, "repo_root", lambda: tmp_path)
+def test_fast_changed_triggers_when_only_receipt_lib_staged(stage_blob):
+    rel = stage_blob(LAB_ROOT / "_lib/receipt.py", b"# receipt lib\n")
     code, payload = cli.run_check([], changed=True, skip_corpus=True)
     assert not payload.get("skipped")
     assert payload["relevant_paths"] == [rel]
     assert code == 0
+
+
+def test_fast_compass_snapshot_preserves_bytes(stage_blob):
+    root = cli.repo_root()
+    proof = root / cli.COMPASS_ROOT / "active_inquiry/Inquiry.lean"
+    packet = proof.with_name("fixture.holo")
+    stage_blob(proof, b"-- comment\r\n")
+    stage_blob(packet, b"\x00\xff\r\n")
+    _, read = cli._index_snapshot(root)
+    assert read(proof) == "-- comment\r\n"
+    assert read(packet) == b"\x00\xff\r\n"
 
 
 @LIVE_LEAN
@@ -282,3 +272,73 @@ def test_fast_staged_compass_lean_tampering_caught_from_index(tmp_path, monkeypa
         review = source_review(inquiry_mech)
         assert not review.passed
         assert any("Changed Compass artifact" in issue for issue in review.issues)
+
+
+@LIVE_LEAN
+@pytest.mark.parametrize("omitted", ["Inquiry.lean", "evidence_span.json"])
+def test_fast_changed_requires_indexed_compass_inputs(monkeypatch, omitted):
+    """An unstaged local copy must never repair an incomplete commit."""
+    root = cli.repo_root()
+    study = LAB_ROOT / "CAT_CAS/active/birth_of_a_compass/active_inquiry"
+    missing = study / omitted
+    assert missing.is_file()
+    files = {path: path.read_text(encoding="utf-8") for path in (
+        study / "Inquiry.lean", study / "inquiry_span.mechanism.json", study / "evidence_span.json"
+    ) if path != missing}
+
+    def read(path):
+        if path not in files:
+            raise FileNotFoundError(path)
+        return files[path]
+
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [missing.relative_to(root).as_posix()])
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, read))
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert code == 1
+    assert report["record_equations"]["gaps"] == ["inquiry_span"]
+    assert any(f"Missing Compass artifact: {omitted}" in msg for msg in report["failures"])
+    if omitted == "Inquiry.lean":
+        assert report["evidence_custody"]["verified_seals"] == 0
+        assert not report["staged_evidence"][0]["passed"]
+    assert source_review(mechanism_from_json(study / "inquiry_span.mechanism.json")).passed
+
+
+@LIVE_LEAN
+def test_fast_changed_uses_the_staged_compass_manifest(monkeypatch):
+    root = cli.repo_root()
+    study = root / cli.COMPASS_ROOT / "active_inquiry"
+    manifest = root / cli.COMPASS_MANIFEST
+    proof = study / "Inquiry.lean"
+    mechanism = study / "inquiry_span.mechanism.json"
+    evidence = study / "evidence_span.json"
+    pins = json.loads(manifest.read_text())
+    pins["active_inquiry/Inquiry.lean"]["lean_sha256"] = "0" * 64
+    files = {p: p.read_text() for p in (proof, mechanism, evidence)}
+    files[manifest] = json.dumps(pins)
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [mechanism.relative_to(root).as_posix()])
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert code == 1 and any("Changed Compass artifact: Inquiry.lean" in e for e in report["failures"])
+    assert source_review(mechanism_from_json(mechanism)).passed
+
+
+@LIVE_LEAN
+def test_fast_proof_referenced_by_evidence_is_also_required(monkeypatch):
+    root = cli.repo_root()
+    base = root / cli.COMPASS_ROOT
+    study = base / "self_expanding_compass/learned_coordinates/closure"
+    mechanism = study / "compass_recombine.mechanism.json"
+    evidence = study / "evidence_compass_recombine.json"
+    proof = study / "Rule.lean"
+    inputs = json.loads(evidence.read_text())["compass_files_sha256"]
+    files = {base / name: (base / name).read_bytes() for name in inputs if base / name != proof}
+    files[mechanism] = mechanism.read_text()
+    files[evidence] = evidence.read_text()
+    files[study / "Emitted.lean"] = (study / "Emitted.lean").read_text()
+    assert proof.is_file() and proof.relative_to(base).as_posix() in inputs
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [proof.relative_to(root).as_posix()])
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert code == 1
+    assert report["record_equations"]["gaps"] == ["compass_recombine"]
+    assert any("Missing Compass artifact: Rule.lean" in error for error in report["failures"])

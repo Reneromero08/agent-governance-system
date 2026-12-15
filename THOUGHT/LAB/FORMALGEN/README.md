@@ -139,6 +139,12 @@ record and evidence envelope. Changes to the pinned artifacts
 invalidate the corresponding checks. The v2 witness binds each observation
 while the v1 diagram IDs remain reproducible.
 
+`check --changed` reads the Compass pins, proofs, evidence and supporting
+files from Git's index. A local copy cannot satisfy a missing staged input.
+Changing or removing a Lean file also rechecks studies that reference it
+through a pinned evidence envelope. If a proof moves, stage its new path
+and the updated references together.
+
 Directory audits validate every nested evidence file. When a caller
 passes a subset of the mechanisms, receipt totals cover those records.
 `evidence_custody.other_verified_seals` lists valid seals for other

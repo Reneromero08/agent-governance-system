@@ -35,6 +35,8 @@ directory on ``sys.path`` itself. Numerical screening uses SciPy/HiGHS.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -57,7 +59,7 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
     build_lab_mechanism_corpus,
     get_mechanism_by_id,
 )
-from formalgen.compass import use_index_reader  # noqa: E402
+from formalgen.compass import _PINS, use_index_reader  # noqa: E402
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
 from formalgen.diagnostics import audit_evidence_file, audit_evidence_paths, audit_theory_directory  # noqa: E402
 from formalgen.equations import record_obligations  # noqa: E402
@@ -94,25 +96,42 @@ SCIENCE_EXACT_FILES: Tuple[str, ...] = (
     "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py",
 )
 MECHANISM_SUFFIX = ".mechanism.json"
+COMPASS_ROOT = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
+COMPASS_MANIFEST = "THOUGHT/LAB/FORMALGEN/formalgen/compass_pins.json"
+
+
+def _compass_hashes(pins) -> Dict[str, str]:
+    hashes = {}
+    for rel, group in pins.items():
+        proof = Path(COMPASS_ROOT) / rel
+        hashes[proof.as_posix()] = group["lean_sha256"]
+        for pin in group["models"].values():
+            hashes[proof.with_name(pin["evidence"]).as_posix()] = pin["evidence_sha256"]
+    return hashes
 
 
 @cache
 def _pinned_compass_paths() -> frozenset[str]:
-    pins_path = FORMALGEN_DIR / "formalgen" / "compass_pins.json"
-    if not pins_path.is_file():
-        return frozenset()
-    data = json.loads(pins_path.read_text(encoding="utf-8"))
-    base = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
-    paths = set()
-    for rel_lean, group in data.items():
-        lean_rel = rel_lean.replace("\\", "/")
-        paths.add(base + lean_rel)
-        parent = Path(lean_rel).parent.as_posix()
-        for pin in group.get("models", {}).values():
-            ev = pin.get("evidence")
-            if ev:
-                paths.add(f"{base}{parent}/{ev}" if parent != "." else base + ev)
-    return frozenset(paths)
+    return frozenset(_compass_hashes(_PINS))
+
+
+def _as_bytes(data: str | bytes) -> bytes:
+    return data.encode("utf-8") if isinstance(data, str) else data
+
+
+def _proof_dependents(root, files, read, proofs, hashes):
+    """Only an evidence blob matching its pin can declare additional proof inputs."""
+    for rel, digest in hashes.items():
+        path = root / rel
+        if path.suffix != ".json" or path not in files:
+            continue
+        raw = _as_bytes(read(path))
+        if hashlib.sha256(raw).hexdigest() != digest:
+            continue
+        for name in json.loads(raw).get("compass_files_sha256", {}):
+            if COMPASS_ROOT + name in proofs:
+                yield COMPASS_ROOT + name, path.parent
+
 
 GRAPH_MAX_LENGTH = 3
 GRAPH_MAX_CHAINS = 500
@@ -156,27 +175,48 @@ def staged_paths(root: Path) -> List[str]:
     return [name for name in proc.stdout.split("\0") if name]
 
 
-def is_science_path(rel_path: str) -> bool:
+def is_science_path(rel_path: str, *, pinned: Optional[Collection[str]] = None) -> bool:
     posix = rel_path.replace("\\", "/")
     if posix.endswith(MECHANISM_SUFFIX):
         return True
-    if posix in SCIENCE_EXACT_FILES or posix in _pinned_compass_paths():
+    if posix in SCIENCE_EXACT_FILES or posix in (pinned if pinned is not None else _pinned_compass_paths()):
         return True
     return any(posix == prefix.rstrip("/") or posix.startswith(prefix) for prefix in SCIENCE_PREFIXES)
 
 
+def _read_blobs(root: Path, oids: Collection[str]) -> Dict[str, bytes]:
+    """Fetch the requested object IDs in one Git process, preserving exact bytes."""
+    if not oids:
+        return {}
+    result = subprocess.run(
+        ["git", "-C", str(root), "cat-file", "--batch"],
+        input="".join(oid + "\n" for oid in oids).encode("ascii"),
+        capture_output=True, timeout=60, check=True,
+    )
+    stream = io.BytesIO(result.stdout)
+    data = {}
+    for oid in oids:
+        name, kind, length = stream.readline().split()
+        if name.decode("ascii") != oid or kind != b"blob":
+            raise ValueError(f"Unexpected Git object for {oid}")
+        data[oid] = stream.read(int(length))
+        if stream.read(1) != b"\n":
+            raise ValueError(f"Incomplete Git blob for {oid}")
+    return data
+
+
 def _index_snapshot(root: Path):
-    """Read the indexed Lab blobs, including unchanged mechanisms and pinned Compass proofs."""
+    """Snapshot Lab blob IDs, fetching content only when a check needs it."""
     if (root / "THOUGHT" / "LAB").is_dir():
         pathspecs = [
             ":(glob)THOUGHT/LAB/**/*.mechanism.json",
             ":(glob)THOUGHT/LAB/**/evidence_*.json",
+            # Pinned evidence can name additional inputs, including binary .holo files.
+            COMPASS_ROOT,
+            COMPASS_MANIFEST,
         ]
     else:
         pathspecs = [":(glob)**/*.mechanism.json", ":(glob)**/evidence_*.json"]
-    compass_base = root / "THOUGHT" / "LAB" / "CAT_CAS" / "active" / "birth_of_a_compass"
-    if compass_base.is_dir():
-        pathspecs.append(":(glob)THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/**/*.lean")
     proc = subprocess.run(
         ["git", "-C", str(root), "ls-files", "--stage", "-z", "--", *pathspecs],
         capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
@@ -188,17 +228,35 @@ def _index_snapshot(root: Path):
         meta, name = row.split("\t", 1)
         mode, oid, stage = meta.split()
         if stage != "0" or not mode.startswith("100"):
+            # Ignore unrelated non-regular files. Any pin referring to one
+            # will fail as missing instead of following a working-tree link.
+            if not (name == COMPASS_MANIFEST or name.endswith((MECHANISM_SUFFIX, ".lean"))
+                    or Path(name).match("evidence_*.json")):
+                continue
             raise ValueError(f"Expected regular staged file: {name}")
         blobs[root / name] = oid
+
+    # Checking indirect proof references needs every pinned envelope. Batch
+    # just that set, leaving unrelated studies and binary inputs on demand.
+    manifest = root / COMPASS_MANIFEST
+
+    @cache
+    def pinned_blobs():
+        hashes = _compass_hashes(json.loads(read(manifest)))
+        return _read_blobs(root, {blobs[root / rel] for rel in hashes if root / rel in blobs})
 
     @cache
     def read(path):
         if path not in blobs:
             raise FileNotFoundError(f"Not in index: {path}")
-        return subprocess.run(
-            ["git", "-C", str(root), "cat-file", "blob", blobs[path]],
-            capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
-        ).stdout
+        oid = blobs[path]
+        data = None
+        if manifest in blobs and path.is_relative_to(root / COMPASS_ROOT):
+            data = pinned_blobs().get(oid)
+        if data is None:
+            data = _read_blobs(root, (oid,))[oid]
+        # Preserve line endings for hash checks and leave binary dependencies intact.
+        return data.decode("utf-8") if path.suffix in (".json", ".lean") else data
 
     return blobs, read
 
@@ -659,34 +717,40 @@ def _register_corpus(
 def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     root = repo_root()
     staged = staged_paths(root)
-    relevant = [rel for rel in staged if is_science_path(rel)]
     files = None
     read = lambda path: path.read_text(encoding="utf-8")
     candidates = [rel for rel in staged if Path(rel).match("evidence_*.json")]
     records = [rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
-    pinned_staged = [rel for rel in staged if rel.replace("\\", "/") in _pinned_compass_paths()]
-    if (candidates or records or pinned_staged) and (root / ".git").exists():
+    proofs = {rel for rel in staged if rel.startswith(COMPASS_ROOT) and rel.endswith(".lean")}
+    pins = None
+    if (candidates or records or proofs or COMPASS_MANIFEST in staged) and (root / ".git").exists():
         files, read = _index_snapshot(root)
+        if root / COMPASS_MANIFEST in files:
+            pins = json.loads(read(root / COMPASS_MANIFEST))
+    hashes = _compass_hashes(_PINS if pins is None else pins)
+    relevant = [rel for rel in staged if is_science_path(rel, pinned=hashes)]
     staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
-    # A staged record or pinned Compass Lean change can invalidate unchanged seals/models in the index.
+    # A proof or evidence change can invalidate unchanged Compass records.
     affected = {rel for rel in staged_evidence if files is None or root / rel in files}
     if files is not None:
         changed_dirs = {(root / rel).parent for rel in records}
-        for rel in pinned_staged:
-            if rel.endswith(".lean"):
-                pdir = (root / rel).parent
-                changed_dirs.add(pdir)
-                for path in files:
-                    if path.parent == pdir and path.name.endswith(MECHANISM_SUFFIX):
-                        rel_mech = path.relative_to(root).as_posix()
-                        if rel_mech not in records:
-                            records.append(rel_mech)
+        pinned_dirs = {(root / rel).parent for rel in staged if rel in hashes}
+        if proofs:
+            for rel, owner in _proof_dependents(root, files, read, proofs, hashes):
+                pinned_dirs.add(owner)
+                if rel not in relevant:
+                    relevant.append(rel)
+        changed_dirs.update(pinned_dirs)
         # EH-10 commits to all previous stage seals, including the Grok screen.
         for rel in staged_evidence:
             ledger = (root / rel).with_name("evidence_eh10.json")
             if ledger in files:
                 affected.add(ledger.relative_to(root).as_posix())
         for path in files:
+            if path.parent in pinned_dirs and path.name.endswith(MECHANISM_SUFFIX):
+                rel = path.relative_to(root).as_posix()
+                if rel not in records:
+                    records.append(rel)
             if path.match("evidence_*.json") and not changed_dirs.isdisjoint(_evidence_dirs(path)):
                 affected.add(path.relative_to(root).as_posix())
 
@@ -709,28 +773,34 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 
     pipeline = FormalGenPipeline()
     failures: List[str] = []
+    if COMPASS_MANIFEST in staged:
+        if pins is None:
+            failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
+        else:
+            failures.extend(f"Missing staged Compass artifact: {rel}" for rel in hashes
+                            if root / rel not in files)
 
-    index_bytes_reader = (
-        (lambda p: read(p).encode("utf-8") if p in files else p.read_bytes())
-        if files is not None
-        else None
-    )
+    def index_bytes_reader(path: Path) -> bytes:
+        # Absence from the index is authoritative even if a local copy exists.
+        if path not in files:
+            raise FileNotFoundError(path)
+        return _as_bytes(read(path))
+
     remaining = [rel for rel in records if files is None or root / rel in files]
-    with use_index_reader(index_bytes_reader):
+    with use_index_reader(index_bytes_reader if files is not None else None, pins=pins):
         staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
-    payload["staged_mechanisms"] = staged_rows
-    failures.extend(_failure_rows(staged_rows))
+        payload["staged_mechanisms"] = staged_rows
+        failures.extend(_failure_rows(staged_rows))
 
-    # An unchanged child in another study can lose its only verified parent.
-    # Resolve all active links against this index, including after deletions.
-    unresolved = set()
-    if files is not None and (records or staged_evidence):
-        custody = audit_evidence_paths(_indexed_lab_evidence(root, files), read=read)
-        payload["evidence_custody"] = custody
-        unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
+        # An unchanged child in another study can lose its only verified parent.
+        # Resolve all active links against this index, including after deletions.
+        unresolved = set()
+        if files is not None and (records or staged_evidence):
+            custody = audit_evidence_paths(_indexed_lab_evidence(root, files), read=read)
+            payload["evidence_custody"] = custody
+            unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
 
-    evidence_rows: List[Dict[str, Any]] = []
-    with use_index_reader(index_bytes_reader):
+        evidence_rows: List[Dict[str, Any]] = []
         for rel in sorted(affected | unresolved):
             ev_errs = audit_evidence_file(root / rel, read=read, verify_lean=(rel in affected))
             if rel in unresolved:

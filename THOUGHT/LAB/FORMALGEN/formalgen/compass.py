@@ -23,11 +23,15 @@ from .typing_and_feasibility import rational
 
 _ROOT = Path(__file__).resolve().parents[2] / "CAT_CAS/active/birth_of_a_compass"
 _PINS = json.loads(Path(__file__).with_name("compass_pins.json").read_text(encoding="utf-8"))
-_INDEX = {mid: (source, group["lean_sha256"], pin)
-          for source, group in _PINS.items() for mid, pin in group["models"].items()}
-_INDEX_READ_BYTES: ContextVar[Optional[Callable[[Path], bytes]]] = ContextVar(
-    "formalgen_compass_index_read_bytes", default=None
-)
+
+
+def _model_index(pins):
+    return {mid: (source, group["lean_sha256"], pin)
+            for source, group in pins.items() for mid, pin in group["models"].items()}
+
+
+_INDEX = _model_index(_PINS)
+_INPUTS = ContextVar("formalgen_compass_inputs", default=(None, _INDEX))
 _NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)")
 _SEC_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\b")
 _END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$")
@@ -35,13 +39,13 @@ _PRINT_RE = re.compile(r"^#print axioms (\S+)")
 
 
 @contextmanager
-def use_index_reader(reader: Optional[Callable[[Path], bytes]]):
-    """Read pinned Compass artifacts from a Git index snapshot during --changed checks."""
-    token = _INDEX_READ_BYTES.set(reader)
+def use_index_reader(reader: Optional[Callable[[Path], bytes]], *, pins=None):
+    """Resolve both the pin manifest and its artifacts in the same staged snapshot."""
+    token = _INPUTS.set((reader, _INDEX if pins is None else _model_index(pins)))
     try:
         yield
     finally:
-        _INDEX_READ_BYTES.reset(token)
+        _INPUTS.reset(token)
 
 
 def _printed_axioms_qualified(lean: str) -> list[str]:
@@ -102,7 +106,7 @@ class Observation:
 
 
 def _pinned(path: Path, digest: str) -> bytes:
-    reader = _INDEX_READ_BYTES.get()
+    reader, _ = _INPUTS.get()
     try:
         if path.resolve() != path or not path.is_relative_to(_ROOT):
             raise ValueError(f"Unexpected Compass path: {path.name}")
@@ -143,7 +147,8 @@ def _case47(src: dict[str, Fraction], metrics: dict[str, Fraction]) -> dict[str,
 
 def observation(record: MechanismRecord, law: MorphismSpec, src: dict[str, Fraction],
                 target: ObjectSpec) -> Observation | None:
-    entry = _INDEX.get(record.mechanism_id)
+    _, index = _INPUTS.get()
+    entry = index.get(record.mechanism_id)
     if not entry:
         return None
     relative, digest, pin = entry
