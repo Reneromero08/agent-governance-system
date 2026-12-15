@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_double269",
+  "title": "Charge both observations in the log difference",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassContrast269.lean",
+  "entry_object": "primon_269_per",
+  "exit_object": "primon_269_both",
+  "objects": [
+    {
+      "object_id": "primon_269_per",
+      "description": "Maximum paid log error per reading in units of 1e-13.",
+      "fields": [
+        {
+          "name": "per",
+          "label": "primon269_per",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 10000000000000
+        }
+      ],
+      "witness": {
+        "per": 1
+      }
+    },
+    {
+      "object_id": "primon_269_both",
+      "description": "Combined log error for a difference.",
+      "fields": [
+        {
+          "name": "both",
+          "label": "primon269_both",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 20000000000000
+        }
+      ],
+      "witness": {
+        "both": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_double269",
+      "src": "primon_269_per",
+      "dst": "primon_269_both",
+      "law_expr": "both = per + per",
+      "provenance": "derived",
+      "domain_proof_id": "CompassContrast269.doubleFee",
+      "assumptions": [
+        "Same additive gain and a common bound on each log error."
+      ]
+    }
+  ]
+}
