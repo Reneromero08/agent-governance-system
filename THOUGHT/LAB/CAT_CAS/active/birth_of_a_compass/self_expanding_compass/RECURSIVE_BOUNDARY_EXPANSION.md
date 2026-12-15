@@ -33,6 +33,16 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 48.** In [starting without a seed](acquiring_from_zero/REPORT.md)
+the Compass used old forced signs to read a previously ignored sensor
+event and generated a three-term opening from difficult clocks. The
+40-fold test missed at 171/192 versus long 192. At 384 purchases it
+reached 191. All 50 core refusals at 256 belonged to eleven bags with
+the same hidden nominal size. The new sensor never fired there. In
+38 cases every surviving law had a missing sign. A separate midstream
+change produced a wrong release. Keep 47 available. Can a buyer invent
+a new measurement inside its solver and decide when it needs the port?
+
 **2026-12-14 at Reader 47.** In [buying refutations](generating_refutations/REPORT.md)
 the eighth neural view carried a program selected on 144 imagined
 exercises. Targeted questions verified 381 of 384 forecasts versus 186
