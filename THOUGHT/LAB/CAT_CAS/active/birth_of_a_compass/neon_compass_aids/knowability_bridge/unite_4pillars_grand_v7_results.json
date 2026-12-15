@@ -1,0 +1,390 @@
+{
+  "frame": "bridge",
+  "branch_status": "OPEN",
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "unified_vm_v7_source": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/holo_qemu_unified_4pillar_vm_v7.c",
+  "unified_vm_v7_elf_bytes": 279320,
+  "unified_vm_v7_elf_sha256": "f988559d48e200c064b58c4edbda52bbf1a53c76df918a2ce61bd79ee0275e52",
+  "unified_vm_v7_opcodes": 31,
+  "compiled_in_problem_tables": 0,
+  "zero_expected_answers_in_holo_packets": true,
+  "elf_banned_float_div64_tokens": [],
+  "expected_tape_sha256": "7911f3ffb8a3b451c3f9426e45853ebd74039ca599e7e2c276008f14f2148017",
+  "expected_work_tape_sha256": "728094b3381a9a67d4ce754bbed494fc161e7de4f8c86100cac70485f8911b48",
+  "holo_v140_chain": {
+    "n_steps": 6,
+    "schema_errors": 0,
+    "final_ledger_sha256": "5117f3e44d89a3ca2cef489855df827be162b73cf7ae6139b23acac9f3f310ae",
+    "steps": [
+      {
+        "step": 1,
+        "step_id": "boot1_op18_volatile_all4walls_7stage_pipeline",
+        "opcode": 18,
+        "holo_json_sha256": "391618387ff02aed292cd4a3c88f20b27eae78fc09d5e92591b3b2653661a9f7",
+        "initrd_sha256": "5ae91e0c2125568093296cde8992ab6620971bc734dd4b1caf1b01d7582bfb8d",
+        "initrd_bytes": 1324756,
+        "qemu_s": 115.742,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 2,
+        "step_id": "boot2_op18_quiet_lean_control_7stage_ablation",
+        "opcode": 18,
+        "holo_json_sha256": "8407a5bc220e98a90aad06a89d85e9f725b2ff5e85e48517456e542934458b9e",
+        "initrd_sha256": "f9f5de8368c77324e143e1524de4d09b32a3593e0df2bf0a4834ee0c0242768e",
+        "initrd_bytes": 1260188,
+        "qemu_s": 59.275,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 3,
+        "step_id": "boot3_op29_world_first_qemu_p145_pure_cavity",
+        "opcode": 29,
+        "holo_json_sha256": "3c4b9e06ce3ad3b9c9d0e65288489c46181e75ac0797477b9e4086a411af4027",
+        "initrd_sha256": "85f77934219b3b9502da269904b47a27b4fa08188e12e2d8037443d2091a428c",
+        "initrd_bytes": 17530,
+        "qemu_s": 18.329,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 4,
+        "step_id": "boot4_op30_world_first_zeroshot_n4096_64x_scale",
+        "opcode": 30,
+        "holo_json_sha256": "c20c754e91a9bb7b261e77d197ab37dbc6126cac3abf843db73ab5f97c85513b",
+        "initrd_sha256": "3a9a20135dde3219344d0832f83897d076f6605e84e7700411736fde022746a2",
+        "initrd_bytes": 4717588,
+        "qemu_s": 154.803,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 5,
+        "step_id": "boot5_op19_sky_1byte_a5_and39366_nc1_6561_z5_59049",
+        "opcode": 19,
+        "holo_json_sha256": "d71aeea698fb019a9db0305c18deffed0b63232c060f67b0248d8e168afe9577",
+        "initrd_sha256": "75659366255691cdf3a347ab336b2faa73305e05a026b5e1da24f16b1d5c19fa",
+        "initrd_bytes": 4332,
+        "qemu_s": 67.369,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 6,
+        "step_id": "boot6_op18_5stage_regression_bundle",
+        "opcode": 18,
+        "holo_json_sha256": "d1a03656ac84113c443d468afccb4d8652921425a56b57feeb4e1529e69b643d",
+        "initrd_sha256": "54d5cc3ab2a115736f521cd171daf9b3e747ff2af1c8a4f4dbb04f0b2fbc8ab9",
+        "initrd_bytes": 64720,
+        "qemu_s": 10.661,
+        "tape_restored_exact": true
+      }
+    ]
+  },
+  "boot1_vs_boot2_all4walls_3way_adaptive_ablation": {
+    "stage_opcodes": [
+      28,
+      26,
+      27,
+      30,
+      31,
+      19,
+      29
+    ],
+    "zero_rng_confound_lanczos_seed_hex": "0x13579bdf",
+    "volatile_boot1": {
+      "qemu_s": 115.742,
+      "bus_steered_consumers": 3,
+      "final_bus": [
+        1398031698,
+        1200205,
+        38,
+        2,
+        202113028,
+        3,
+        526501,
+        1517289984
+      ],
+      "in_guest_chain_sha256": "2dc0408f83aab4d74fe296a5ac015da260f59725a161c7c3a19cc687fbb2e9c5",
+      "s1_op28_wave32_jg_ring": {
+        "n_streams": 20,
+        "total_jobs": 15360,
+        "host_exact": 20,
+        "sum_v32": 1200205,
+        "sum_strict": 1201223,
+        "sum_v31_strict": 1202653,
+        "sum_join": 1254641,
+        "sum_locks": 38,
+        "jg_armed": 4,
+        "steering_mode": 2,
+        "nk3_skip_detected": true
+      },
+      "s2_op26_wave32_mdl_em_guard": {
+        "n_streams": 12,
+        "dirty_cells_used": 704,
+        "host_exact": 12,
+        "guard_pass": 12,
+        "fut_streams_exact": 12,
+        "fut_bits_ok": 1536,
+        "fut_bits_tot": 1536,
+        "nk3_skip_detected": true
+      },
+      "s3_op27_wave32_bitplane5": {
+        "cat_exact": 16,
+        "clean_fp": 0,
+        "ord_exact": 16,
+        "q_match": 16,
+        "sat_hits": 0,
+        "sum_raw": 494,
+        "sum_id": 407,
+        "sum_tot": 901,
+        "nk3_skip_detected": true
+      },
+      "s4_op30_wall1_n1024": {
+        "n_unseen_graphs": 32,
+        "n_pos": 16,
+        "n_neg": 16,
+        "dirty_cells_used": 361,
+        "full_pos_solved": 13,
+        "full_neg_fp": 0,
+        "full_per_family": {
+          "double_broom_sink_source_trap": 3,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 2,
+          "reconvergent_bbrs_comb": 4
+        },
+        "zero_phase_pos_solved": 12,
+        "zero_phase_neg_fp": 0,
+        "zero_phase_per_family": {
+          "double_broom_sink_source_trap": 3,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 1,
+          "reconvergent_bbrs_comb": 4
+        },
+        "blind_pos_solved": 8,
+        "blind_neg_fp": 0,
+        "corrupt_ram_pos_solved": 6,
+        "corrupt_ram_neg_fp": 0,
+        "nk_skip_uncompute_detected": true
+      },
+      "s5_op31_wall2_twotape_bounce": {
+        "adaptive_upgraded": true,
+        "eff_cursors": 2,
+        "eff_role_switch": true,
+        "gf24_input_a_exact": true,
+        "gf24_input_b_exact": true,
+        "gf24_adds_a": 10188,
+        "gf24_adds_b": 10446,
+        "gf24_cross_asm": 398,
+        "gf24_cross_eval": 838,
+        "gf24_pruned_is_fresh": 2880,
+        "nc1_freeze_killed": true,
+        "nc2_corrupt_killed": true,
+        "nk3_skip_detected": true,
+        "pp_T": 128,
+        "pp_r1_revs": 95,
+        "pp_r2_revs": 42,
+        "pp_max_amp2": 36,
+        "pp_role_switches": 2,
+        "pp_lean_cuts": 7,
+        "pp_active_haz_cuts": 0,
+        "pp_active_total_phases": 3,
+        "pp_2tape_fnv32_host_exact": true
+      },
+      "s6_op19_wall3_1byte": {
+        "bool_and13122_errs": 0,
+        "nc1_2187_errs": 0,
+        "nc1_2187_ones": 8,
+        "nc1_2187_zeros": 8
+      },
+      "s7_op29_wall4_p150_s800002": {
+        "adaptive_upgraded": true,
+        "solved_cyc": 1,
+        "solved_rk": 4,
+        "raw_unsat": 290,
+        "final_unsat": 0,
+        "nk2_corrupt_unsat": 366,
+        "nk3_skip_detected": true,
+        "kissat_5s_status": "TIMEOUT"
+      }
+    },
+    "quiet_boot2_control": {
+      "qemu_s": 59.275,
+      "bus_steered_consumers": 0,
+      "final_bus": [
+        1398031698,
+        326836,
+        0,
+        0,
+        202113024,
+        0,
+        526501,
+        294
+      ],
+      "in_guest_chain_sha256": "43e833728aebf75ada920e3be981971fb435efc2c95586d3ef7c011900401b96",
+      "s1_op28_wave32_quiet": {
+        "n_streams": 6,
+        "total_jobs": 4608,
+        "host_exact": 6,
+        "sum_v32": 326836,
+        "sum_strict": 326983,
+        "sum_v31_strict": 326983,
+        "sum_join": 323181,
+        "sum_locks": 0,
+        "jg_armed": 0,
+        "steering_mode": 0,
+        "nk3_skip_detected": true
+      },
+      "s4_op30_wall1_n1024_lean": {
+        "n_unseen_graphs": 32,
+        "n_pos": 16,
+        "n_neg": 16,
+        "dirty_cells_used": 329,
+        "full_pos_solved": 12,
+        "full_neg_fp": 0,
+        "full_per_family": {
+          "double_broom_sink_source_trap": 2,
+          "layered_binary_dag": 4,
+          "expander_coupled_long_path": 2,
+          "reconvergent_bbrs_comb": 4
+        },
+        "zero_phase_pos_solved": 2,
+        "zero_phase_neg_fp": 0,
+        "zero_phase_per_family": {
+          "double_broom_sink_source_trap": 1,
+          "layered_binary_dag": 0,
+          "expander_coupled_long_path": 1,
+          "reconvergent_bbrs_comb": 0
+        },
+        "blind_pos_solved": 0,
+        "blind_neg_fp": 0,
+        "corrupt_ram_pos_solved": 0,
+        "corrupt_ram_neg_fp": 0,
+        "nk_skip_uncompute_detected": true
+      },
+      "s5_op31_wall2_twotape_lean": {
+        "adaptive_upgraded": false,
+        "eff_cursors": 1,
+        "eff_role_switch": false,
+        "gf24_input_a_exact": true,
+        "gf24_input_b_exact": true,
+        "gf24_adds_a": 10188,
+        "gf24_adds_b": 10446,
+        "gf24_cross_asm": 398,
+        "gf24_cross_eval": 838,
+        "gf24_pruned_is_fresh": 2880,
+        "nc1_freeze_killed": true,
+        "nc2_corrupt_killed": true,
+        "nk3_skip_detected": true,
+        "pp_T": 128,
+        "pp_r1_revs": 95,
+        "pp_r2_revs": 42,
+        "pp_max_amp2": 36,
+        "pp_role_switches": 2,
+        "pp_lean_cuts": 7,
+        "pp_active_haz_cuts": 7,
+        "pp_active_total_phases": 8,
+        "pp_2tape_fnv32_host_exact": true
+      },
+      "s7_op29_wall4_p150_lean": {
+        "adaptive_upgraded": false,
+        "eff_cycles": 1,
+        "final_unsat": 38
+      }
+    }
+  },
+  "boot3_op29_world_first_qemu_p145_pure_cavity": {
+    "qemu_s": 18.329,
+    "n_vars": 500,
+    "m_clauses": 2907,
+    "p0": 0.145,
+    "seed": 805004,
+    "lan_m": 36,
+    "zero_host_k2": true,
+    "zero_floats": true,
+    "zero_probsat": true,
+    "solved_cyc": 0,
+    "solved_rk": 3,
+    "k2_best_raw_unsat": 314,
+    "after_bethe_unsat": 2,
+    "final_unsat": 0,
+    "nk2_corrupt_unsat": 377,
+    "nk3_skip_detected": true,
+    "kissat_5s_status": "TIMEOUT",
+    "kissat_5s_ms": 5000.0,
+    "honest_p140_cliff_note": "p0=0.140 stayed 0/4 pure cavity in native probe (best_fin=29..33); Wall 4 remains OPEN."
+  },
+  "boot4_op30_world_first_zeroshot_n4096_64x_scale": {
+    "pytorch_train_n": [
+      48,
+      64
+    ],
+    "pytorch_train_s": 14.962,
+    "eval_n": 4096,
+    "scale_vs_train_x": 64.0,
+    "dirty_cells_used": 361,
+    "sublinear_ram_x": 11.35,
+    "complex_phase_lift_x": 2.2,
+    "exact_radj_transpose_verified": true,
+    "honest_broom_cliff_note": "double_broom at dist=1,364 (64x scale) scored 0/4 zero-shot while layered_dag=4/4, expander=3/4, reconvergent=4/4.",
+    "n_unseen_graphs": 32,
+    "n_pos": 16,
+    "n_neg": 16,
+    "full_pos_solved": 11,
+    "full_neg_fp": 0,
+    "full_per_family": {
+      "double_broom_sink_source_trap": 0,
+      "layered_binary_dag": 4,
+      "expander_coupled_long_path": 3,
+      "reconvergent_bbrs_comb": 4
+    },
+    "zero_phase_pos_solved": 5,
+    "zero_phase_neg_fp": 0,
+    "zero_phase_per_family": {
+      "double_broom_sink_source_trap": 0,
+      "layered_binary_dag": 0,
+      "expander_coupled_long_path": 1,
+      "reconvergent_bbrs_comb": 4
+    },
+    "blind_pos_solved": 4,
+    "blind_neg_fp": 0,
+    "corrupt_ram_pos_solved": 4,
+    "corrupt_ram_neg_fp": 0,
+    "nk_skip_uncompute_detected": true,
+    "qemu_s": 154.803
+  },
+  "boot5_op19_sky_1byte_a5_w8_world_records": {
+    "qemu_s": 67.369,
+    "a5_table_sha256": "8a4e784915ba2b2b19171fcbcdede0d50a90ec8adaf13acc1613819ed56b35a7",
+    "bool_and39366_bits": 7,
+    "bool_and39366_sublinear_x": 5623.7,
+    "bool_and39366_errs": 0,
+    "bool_and39366_ops": 2147483648,
+    "nc1_6561_bits": 7,
+    "nc1_6561_sublinear_x": 937.3,
+    "nc1_6561_ones": 4,
+    "nc1_6561_zeros": 4,
+    "nc1_6561_errs": 0,
+    "nc1_6561_ops": 536870912,
+    "z5_and59049_bits": 6,
+    "z5_and59049_sublinear_x": 9841.5,
+    "z5_and59049_errs": 0,
+    "z5_and59049_ops": 4294967296,
+    "nk3_skip_uncompute_detected": true
+  },
+  "boot6_op18_5stage_regression_bundle": {
+    "qemu_s": 10.661,
+    "stage_opcodes": [
+      25,
+      21,
+      15,
+      5,
+      6
+    ],
+    "in_guest_chain_sha256": "261beeef23243d2fcc6cf3eb38b66d789a705830c1157a7e5c8a9d8af7c008b7",
+    "op25_study249_exact": 12,
+    "op25_study249_trap44_556_caught": true,
+    "op21_rewire128_exact": 16,
+    "op15_and19683_errs": 0,
+    "op5_oh5_errs": 0,
+    "op6_score27_cap_safe": 16
+  },
+  "total_runtime_s": 487.784
+}
