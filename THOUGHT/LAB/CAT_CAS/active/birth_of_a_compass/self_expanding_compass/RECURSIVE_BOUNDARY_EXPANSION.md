@@ -33,6 +33,23 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 58.** In [learning to test its clock](learning_to_test_its_clock/REPORT.md)
+the Compass invented a calendar using no new real histories.
+It gained 190 verified forecasts but added 58 errors in 2,560
+fresh cases. A fixed random calendar beat the learned one.
+In 40 of the 43 hard errors the chosen period and actual period
+shared a factor without either dividing the other. The buyer
+skipped all 294 dates where their known signs clashed. A
+post-grade search generated the actual rival in all 43. Given
+that rival, 56 counterfactual purchases exposed the wrong choice
+in the 40 separable cases. On a constructed calendar it takes
+nine adaptive questions to match 447 fixed questions. A single
+extra date brings both down to one. Lean verified the tree bound
+and Python checked every omission and response branch. Can the
+Compass invent a policy for testing rivals before it knows which
+one matters, keep the useful old abilities and fit the policy
+in the eight remaining independent readout rows?
+
 **2026-12-14 at Reader 57.** In [generating its own tests](generating_its_own_tests/REPORT.md)
 the learner made 24 exams against its inherited buyer and 19
 against the first replacement from 16 old histories. It selected
