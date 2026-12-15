@@ -1,0 +1,80 @@
+{
+  "alias": {
+    "clockwise": -1,
+    "endpoint": 0,
+    "reversed": 1
+  },
+  "gram": {
+    "absolute_tolerance": "1e-14",
+    "full": 192510,
+    "toy": 570
+  },
+  "inputs": {
+    "boundary260.json": "dfa630cfabf5ca16a141d7f1fc8021affdbe0e973542957f6775bbdd44066df5",
+    "boundary260.py": "c40782f01f3bbdc486d4cce02470171e7234c2cc422d2aa8fdafe261fce9cabb",
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "contour260.py": "f00ff453eceaad9725785aab1f15ad01c893a9c90b3fdad05b480226a269f292",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.json": "9cf10c089722ae5741c1a242976f73ecabdfb3e090ecf851d3d2da1db301f7bb",
+    "local260.json": "e64fd580a235151034e3dcf5c68bfa5289d6d6e12c0559d8ace33ba15e48bba6",
+    "observer258.py": "b8c43988dd3b827c1cbedf4df690f4d05e6546197b3c6e2c6cafcee1d5673f49",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "robust260.json": "966a592f33f956fedbf017da59ca4b75c54ba5b591ac6df353ef61a24d8fb142",
+    "stimulus260.json": "bcca05762e61c4e768f90031051272daea21df4607f18c1af6efaa4542e5195c",
+    "test260.py": "2cb3b862b52645d4793ab6525619c488524c63f98813a5f383cc7fc218716625",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "tight260.py": "477deac496a27e405ee8c1d293153fdbc5116fb1e8c3608c7a1e670e85f3cc4c",
+    "truth260.json": "06bf6afc8caff2c69d73846c5764d868c8e060b433948eb1ceaf7890b3a08d09"
+  },
+  "summary": {
+    "corners_wrong": 76,
+    "costs": [
+      {
+        "pairs": 43514,
+        "proposals": 407,
+        "tries": 76,
+        "vertices": 5747
+      },
+      {
+        "pairs": 0,
+        "proposals": 0,
+        "tries": 0,
+        "vertices": 5757
+      },
+      {
+        "pairs": 0,
+        "proposals": 0,
+        "tries": 0,
+        "vertices": 148
+      },
+      {
+        "pairs": 43514,
+        "proposals": 407,
+        "tries": 76,
+        "vertices": 5938
+      }
+    ],
+    "disks": 76,
+    "grade_pieces": [
+      14176,
+      304
+    ],
+    "released": [
+      73,
+      75,
+      76
+    ],
+    "shifted_wrong": 45,
+    "zeros": 417
+  },
+  "witness": {
+    "integer_sha": "a1f1deb3f64465c9148973d3d4a7f217f6e6a9a2c29d8f574b891c3e7975e2da",
+    "log_ticks": 500110,
+    "sites": 10240,
+    "unit": 1000000000000000000000000
+  }
+}
