@@ -46,8 +46,16 @@ python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --lane CAT_CAS
 ```
 
 When several folders share a name, give the exact Lab-relative folder
-first for graph checks, for example `--lane CAT_CAS/_lib`. Add a second
-`--lane _lib` only if you also want cards addressed to the shared name.
+first, for example `--lane CAT_CAS/_lib`. Use the same full path in
+**For** to address that folder. Add a second `--lane _lib` to include
+cards addressed to the shared name. Existing saved subscriptions retain
+their shared audience and pick up cards addressed to the exact folder.
+
+If a draft is malformed, live reads warn on stderr and skip it and any
+unresolvable reply or evidence chains. Other threads keep working. The
+reader retries on the next normal read, without editing any card or
+marking withheld cards delivered. Use `--check` for strict diagnosis.
+The commit gate always validates the entire proposed Git board.
 
 Before starting a trial, add `--plan "the question you intend to test"`
 to that checkpoint. It searches the live board for related work across
@@ -75,6 +83,38 @@ Use a named recipient so the board can match the responder. Escalations
 surface at the next relevant checkpoint, including the author's. Nothing
 is sent externally.
 
+## Reader identity
+
+For Codex, OpenCode, Gemini CLI and Antigravity, use a separate persistent
+Cortex ID per continuing worker. Set `AGS_AGENT_ID` in that worker's launcher
+for the board and its dedicated [MCP server](../../../../CAPABILITY/MCP/README.md).
+`session_info` with `{"identity_only":true}` should report `registered`.
+The board uses the same read-only lookup directly, even without a running
+server. Session UUIDs identify runs. Display names can change or coincide.
+
+First inspect the stable **From** name, then confirm only your own history.
+
+```sh
+python3 -B _refactor/board.py identity "Stable name" --lane FOLDER
+python3 -B _refactor/board.py checkpoint "Stable name" --lane FOLDER --preview
+python3 -B _refactor/board.py identity "Stable name" --bind "$AGS_AGENT_ID"
+```
+
+The first command compares eligible versions before grouping, including
+overlap with other readers. A first-use hint about similar names is advisory.
+Only the last command saves a one-to-one binding in local Frontier state.
+Continue using that **From** name on cards. With the binding active, a
+renamed worker retains receipts, watches, pins, leases and task claims.
+The staged check rejects new verification cards under a different label.
+No identity is inferred from shared deliveries. The binding is cooperative
+and cannot establish independent authorship of historical or local drafts.
+
+Without a configured, registered ID, the board still uses the supplied
+name. Check the name before working if Cortex is unavailable. To disconnect,
+run `board identity "Stable name" --unbind "$AGS_AGENT_ID"` in the same
+profile. This leaves reader state intact. Manual `--inbox` receipts remain
+separate. No card bodies, hashes or resident records are rewritten.
+
 ## Research memory
 
 From the Lab root, use `python3 -B _refactor/board.py` for `board` below.
@@ -91,14 +131,25 @@ When terminology differs, try `board discover "Can I predict future observations
 Pass several quoted questions together to share model startup. Add `--lane FOLDER`
 to narrow the corpus or `--all` for every score. The local CPU MiniLM worker
 compares each question with each card's claim and body, keeping the higher cosine
-similarity. The default preview splits at the largest score drop starting above
-the mean. Even an unrelated query has a nearest neighbor. Inspect the evidence
+similarity. A separate WORDS score favors uncommon shared terms. The preview
+keeps the leading group from each ranking, splitting independently at the
+largest score drop starting at or above the mean. An unrelated question
+can still have a nearest neighbor. Inspect the evidence
 before acting. Scores are leads, never probabilities of correctness.
 
-Only `discover` loads the model. It uses the repository's `.venv-linux` Python
+`discover` and an explicit checkpoint `--plan` use the repository's `.venv-linux` Python
 and the existing `~/.local/share/ags-graph/models/minilm` files offline.
-No downloads, stored vectors, background worker or checkpoint model calls.
-If the runtime is missing, use exact recall.
+No downloads, stored vectors, background worker or routine checkpoint model calls.
+`discover --lexical` skips the model. An unavailable model falls back to word overlap.
+
+Use `board related ID` or add `--related` to `recall` or `discover` for one
+hop of follow-ups and sources, including other lanes. For example, start
+with `board related NEON-20261214134612` to look for the Band 4 leakage
+check. Arrows point from a response to the cited card. A reply is discussion,
+a pinned link names an exact version and a mention is just a timestamped ID
+in prose. LOCAL means the live version differs from HEAD. UNAVAILABLE means
+the ID has no readable card here. A Mixed outcome may narrow the conditions
+under which a claim applies. Read its evidence before reusing the claim.
 
 <details>
 <summary>Discovery replay on the 84-card development snapshot</summary>
@@ -163,6 +214,10 @@ Paste the single generated `**Depends on**` line into your new card.
 It records the SHA-256 of each source card's parsed text. Inspect the
 [forecast example](BOARD-20261214050512.md). Keep `**Reply to**` for
 conversation. A reply alone implies no dependence.
+Current Mixed or Refuted tests by a peer appear on stderr when citing the
+tested source. A pasted raw file digest that includes a trailing newline
+still triggers RECHECK. Inspect the source and regenerate the line with
+`board cite`. A changed source needs a fresh review.
 
 Run `board impact MEM-02` before revising a finding. It shows the card's
 direct inputs and every declared downstream consumer, once per card.
@@ -187,6 +242,13 @@ checkpoint, its author, recipient and matching lanes see the change to READY.
 READY does not accept work or grant permission. Post a linked disposition.
 ACTIVE reflects a recorded acceptance without a direct disposition. It cannot
 establish that a process is running.
+
+A Done reply needs evidence from the right owner to settle work. A CHECK
+line points to a possible Done sibling under the same parent. Only the
+accepting author should decide whether it covers the obligation. If it does,
+`board close NAME ACCEPTED_ID DONE_ID` previews fields for a new reply
+pinning both versions. Complete the card template and share it as usual.
+The preview leaves the task open and both original cards intact.
 
 Use `board take NAME ID --minutes 30` before working a ready request.
 The named recipients can reserve it. Set **To** to `Open` for a request
@@ -242,7 +304,10 @@ versions and the Requires line specifies what unlocks the work.
   case and whitespace normalization. Resolving the disagreement still
   requires scientific review. Use semantic discovery for paraphrases.
 - `board audit` shows all uncommitted or changed knowledge relative to
-  HEAD, missing evidence and possible citation gaps. Only cite a parent
+  HEAD, missing evidence and possible citation gaps. MENTION flags a prose
+  reference outside the Git board. Staged advisories check the proposed
+  snapshot. Link a shareable experiment or ask its author before sharing
+  a local card. Only cite a parent
   if you actually depend on its evidence. Never commit others' local cards
   without authorization.
 - `board preflight` runs automatically for staged Lab payloads. The gate
@@ -255,7 +320,9 @@ versions and the Requires line specifies what unlocks the work.
 ### Measuring board use
 
 `board metrics` counts current cards, outstanding work, reproduction reports
-by source and explicit effect receipts. To document a concrete consequence
+by source and explicit effect receipts. It also counts cross-author replies,
+matching dependencies and prose-only links. A reply can also be pinned.
+None of those counts establishes a transfer. To document a concrete consequence
 on a Done or Replayed card, cite its source and add one `**Effect**` line
 with Avoided duplicate, Transferred or Recovered. State which planned run
 you skipped, what you successfully reused or which blocker you cleared.

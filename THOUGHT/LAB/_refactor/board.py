@@ -1,11 +1,13 @@
 """Read Hormigua's Lab board. Show up to five threads by default, --all for history."""
 import argparse
+from collections import defaultdict, deque
 from contextlib import closing
 from dataclasses import dataclass
 from graphlib import CycleError, TopologicalSorter
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -26,6 +28,7 @@ OUTCOMES = ("Supported", "Refuted", "Mixed", "Inconclusive")
 VERDICTS = ("Reproduced", "Contradicted", "Inconclusive")
 EFFECTS = ("Avoided duplicate", "Transferred", "Recovered")
 LANES = re.compile(r"^\*\*For\*\* (.+)$", re.MULTILINE)
+ROUTE = re.compile(r"`([^`\n]+)`")
 LEGACY = {
     "2026-12-12 | A signed probe built from an unsigned sensor",
     "2026-12-12 | POW2: a positive control for the catalytic harness",
@@ -37,6 +40,24 @@ LEGACY = {
 def field_value(body, field):
     match = re.search(rf"^\*\*{field}\*\* (.+)$", body, re.MULTILINE)
     return match[1].strip() if match else ""
+
+
+def completed(msg, changes):
+    return (msg.state == "Done" and msg.tag not in changes and bool(msg.author)
+            and bool(field_value(msg.body, "Evidence:") or field_value(msg.body, "Evidence")))
+
+
+def can_complete(parent, author, addressed):
+    if parent.state == "Request":
+        return parent.author != author and (parent.recipient.casefold() == "open" or addressed(author, parent))
+    return parent.state in ("Accepted", "Blocked") and parent.author == author
+
+
+def mentions(msg):
+    """Timestamped references in prose are leads only. Never trust them as versioned links."""
+    text = "\n".join(line for line in msg.body.splitlines()[1:] if not line.startswith(
+        ("**Reply to**", "**Depends on**", "**Requires**", "**Artifact**")))
+    return set(re.findall(r"(?<!\w)[A-Z][A-Z0-9]*-\d{14}\b", text)) - {msg.tag}
 
 
 def dependencies(tag, body):
@@ -145,6 +166,8 @@ def merge(text, extras):
 def read(strict=False):
     if BOARD.is_symlink() or CARDS.is_symlink():
         raise ValueError("Expected a regular Lab board and handoff directory")
+    base = BOARD.read_text(encoding="utf-8")
+    reserved = {tag for tag, *_ in posts(base) if tag}
     extras = []
     for path in sorted(CARDS.glob("*.md"), reverse=True):
         if path.name == "README.md":
@@ -152,13 +175,81 @@ def read(strict=False):
         try:
             if path.is_symlink() or not path.is_file():
                 raise ValueError(f"Expected a regular handoff file: {path.name}")
-            extras.append(card(path.name, path.read_text(encoding="utf-8")))
+            if not strict and path.stem in reserved:
+                raise ValueError("duplicate of a post on the main board")
+            body = card(path.name, path.read_text(encoding="utf-8"))
+            extras.append((card_order(body), body))
         except (OSError, ValueError) as exc:
             if strict:
                 raise
-            print(f"Board warning | {exc}", file=sys.stderr)
-    extras.sort(key=card_order, reverse=True)
-    return merge(BOARD.read_text(encoding="utf-8"), extras)
+            print(compact(f"Board warning | skipping {path.name} | {exc}"), file=sys.stderr)
+    text = merge(base, [body for _, body in sorted(extras, reverse=True)])
+    return text if strict else isolate(text, reserved)
+
+
+def isolate(text, original=()):
+    """Discard broken live branches for this read only. Never repair a file or validate Git here."""
+    entries = list(posts(text))
+    broken, missing_id = {}, False
+    replies, links = {}, {}
+    downstream = defaultdict(set)
+    for tag, title, lanes, body in entries:
+        if not tag:
+            if title not in LEGACY:
+                missing_id = True
+                print(compact(f"Board warning | skipping unnamed post | {title}"), file=sys.stderr)
+            continue
+        if tag in replies:
+            broken[tag] = "duplicate ID"
+            continue
+        msg = Message(tag, title, lanes, body)
+        replies[tag] = {msg.parent} if msg.parent else set()
+        try:
+            if tag in original:
+                research_fields(msg)
+            links[tag] = set(dependencies(tag, body))
+            if not lanes or len(LANES.findall(body)) != 1:
+                raise ValueError("invalid lane header")
+        except ValueError as exc:
+            broken[tag] = str(exc)
+            links[tag] = set()
+        for parent in replies[tag] | links[tag]:
+            downstream[parent].add(tag)
+
+    for parent in downstream.keys() - replies.keys():
+        for child in downstream[parent]:
+            broken[child] = f"missing {parent}"
+    # An edge in one direction is allowed to cite a reply in the other.
+    # Check each graph separately. Kahn's algorithm leaves cycles and their dependents.
+    for graph, kind in ((replies, "reply"), (links, "evidence")):
+        sorter = TopologicalSorter(graph)
+        try:
+            sorter.prepare()
+        except CycleError:
+            remaining = set(graph)
+            while ready := sorter.get_ready():
+                remaining.difference_update(ready)
+                sorter.done(*ready)
+            for tag in remaining:
+                broken[tag] = f"circular {kind} chain"
+    if not broken and not missing_id:
+        return text
+    queue = deque(broken)
+    initial = sorted(broken)
+    while queue:
+        parent = queue.popleft()
+        for child in downstream[parent]:
+            if child not in broken:
+                broken[child] = f"blocked by {parent}"
+                queue.append(child)
+    for tag in initial:
+        print(compact(f"Board warning | skipping {tag} | {broken[tag]}"), file=sys.stderr)
+    if len(broken) > len(initial):
+        print(f"Board warning | withheld {len(broken) - len(initial)} downstream cards until repaired",
+              file=sys.stderr)
+    start = HEADING.search(text).start()
+    return merge(text[:start], [body for tag, title, _, body in entries
+                                if tag not in broken and (tag or title in LEGACY)])
 
 
 def card_order(text):
@@ -174,7 +265,7 @@ def posts(text):
         body = text[header.start():end].strip()
         tag = IDENTIFIER.match(header[2])
         audience = LANES.search(body)
-        lanes = set(re.findall(r"`([\w-]+)`", audience[1])) if audience else set()
+        lanes = set(ROUTE.findall(audience[1])) if audience else set()
         yield (tag[0] if tag else None, header[1], lanes, body)
 
 
@@ -225,10 +316,15 @@ def thread(text, tag):
 
 
 def check_routes(text):
+    if __package__:
+        from . import lab_routes
+    else:
+        import lab_routes
     raw = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=BOARD.parent)
-    folders = {part for name in raw.decode().split("\0") for part in name.split("/")[:-1]}
-    errors = [*problems(text, folders), *check_threads(text)]
     messages = {tag: Message(tag, title, lanes, body) for tag, title, lanes, body in posts(text) if tag}
+    names = {lane for msg in messages.values() for lane in msg.lanes}
+    folders = lab_routes.matches(raw.decode().split("\0"), names)
+    errors = [*problems(text, folders.keys()), *check_threads(text)]
     links = {tag: dependencies(tag, msg.body) for tag, msg in messages.items()}
     for tag, msg in messages.items():
         if msg.verification and msg.parent in messages:
@@ -562,7 +658,7 @@ def matches(msg, args):
 
 
 def inbox_page(args, old):
-    text = read(strict=True)
+    text = read()
     errors = [*problems(text), *check_threads(text)]
     if errors:
         raise ValueError("\n".join(errors))
@@ -586,7 +682,7 @@ def main():
             import frontier
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
-                                  epilog="Local commands (COMMAND --help): discover, recall, cite, impact, require, tasks, reviews, "
+                                  epilog="Local commands (COMMAND --help): identity, discover, recall, related, close, cite, impact, require, tasks, reviews, "
                                          "metrics, audit, verify, artifact, take, extend, drop, decisions, "
                                          "preflight, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
@@ -631,7 +727,14 @@ def main():
     try:
         if args.check or args.check_staged:
             errors = check_routes(read(strict=True)) if args.check else []
-            errors.extend(f"Git index: {error}" for error in check_routes(staged_board()))
+            staged = staged_board()
+            errors.extend(f"Git index: {error}" for error in check_routes(staged))
+            if os.environ.get("AGS_AGENT_ID"):
+                if __package__:
+                    from . import frontier
+                else:
+                    import frontier
+                errors.extend(frontier.bound_review_errors(staged))
             if errors:
                 cli.error("\n".join(errors))
             print("Board routes OK (live and Git index)" if args.check else "Board routes OK (Git index)")

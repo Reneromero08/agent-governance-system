@@ -1,5 +1,6 @@
 """Offline Frontier tests. No writes to checkout state, live index or graph."""
 from contextlib import redirect_stdout
+from dataclasses import replace
 from datetime import datetime, timezone
 import io
 import sqlite3
@@ -235,6 +236,9 @@ class Frontier(unittest.TestCase):
         self.posts["R-02"] = note("R-02", "Accepted", "Ben", "Ada", reply="ASK-01")
         self.assertEqual(set(f.escalations(self.posts, NOW + 172800)), {"R-02"})
         self.posts["R-03"] = note("R-03", "Done", "Ben", "Ada", reply="R-02")
+        self.assertIn("R-02", list(f.escalations(self.posts, NOW + 172800)))
+        reply = self.posts["R-03"]
+        self.posts[reply.tag] = replace(reply, body=reply.body + "\n**Evidence:** Verified output")
         self.assertFalse(list(f.escalations(self.posts, NOW + 172800)))
         self.assertNotIn("REQUEST ASK-01", self.check("ben", now=NOW + 172800))
         self.posts["R-04"] = note("R-04", "Blocked", "Ben", "Ada", reply="R-02")

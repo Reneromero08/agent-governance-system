@@ -71,26 +71,43 @@ def prior_trials(posts, lanes, changes):
             yield msg
 
 
-def decisions(posts, tag, addressed):
+def disposition(msg, child, addressed, changes, waiting):
+    if child.state not in board.DISPOSITIONS or child.parent != msg.tag:
+        return False
+    if waiting.get(msg.tag) and child.state not in ("Superseded", "Declined"):
+        return False
+    if child.state == "Done" and msg.state in ("Request", "Blocked", "Accepted"):
+        return (msg.tag not in changes and board.completed(child, changes)
+                and board.can_complete(msg, child.author, addressed))
+    if child.author == msg.author:
+        return child.state == "Superseded" or msg.state != "Request"
+    return msg.recipient.casefold() == "open" or addressed(child.author, msg)
+
+
+def siblings(posts, task, changes):
+    """These are suggestions. A sibling is never proof of completion by itself."""
+    if task.state != "Accepted" or not task.parent or task.tag in changes:
+        return
+    for other in posts.values():
+        if (other.parent == task.parent and other.author == task.author
+                and board.completed(other, changes)):
+            yield other
+
+
+def decisions(posts, tag, addressed, changes=None, waiting=None):
     if tag not in posts:
         raise ValueError("Unknown card")
     msg = posts[tag]
     print(board.compact(f"{tag} {msg.state} {msg.author} -> {msg.recipient}"))
     found = False
     for child in posts.values():
-        if child.parent != tag or child.state not in board.DISPOSITIONS:
-            continue
-        if msg.state == "Request":
-            relevant = (child.author == msg.author and child.state == "Superseded" or
-                        child.author != msg.author and (msg.recipient.casefold() == "open" or
-                                                         addressed(child.author, msg)))
-        else:
-            relevant = child.author == msg.author or addressed(child.author, msg)
-        if relevant:
+        if disposition(msg, child, addressed, changes or {}, waiting or {}):
             found = True
             print(board.compact(f"{child.state} {child.tag} by {child.author} · {child.headline}"))
     if not found:
         print("No matching disposition. Silence grants no consent.")
+        for other in siblings(posts, msg, changes or {}):
+            print(board.compact(f"Possible completion {other.tag} · {other.headline} · board.py close --help"))
 
 
 def disagreements(posts, changes):
@@ -116,11 +133,15 @@ def local_only(posts):
     return {tag for tag, m in posts.items() if m.body not in committed}
 
 
-def guidance(posts, subset, changes):
+def guidance(posts, subset, changes, local=()):
     for tag in sorted(subset):
         msg = posts[tag]
         if tag in changes:
             yield f"RECHECK {tag} {' / '.join(changes[tag])}"
+        for other in sorted(board.mentions(msg)):
+            if other not in posts or other in local:
+                yield (f"MENTION {tag} references {other} outside the Git board. "
+                       "Link a committed experiment or ask the author before sharing.")
         if msg.outcome or msg.state in ("Done", "Replayed"):
             if not (board.field_value(msg.body, "Evidence:") or board.field_value(msg.body, "Evidence")):
                 yield f"EVIDENCE {tag} add a replay and its limits"
@@ -159,7 +180,7 @@ def audit(posts, changes):
     print(f"{len(local)} of {len(posts)} cards absent or changed relative to HEAD")
     for owner, tags in sorted(by_author(posts, local).items()):
         print(board.compact(f"LOCAL {owner or 'archive'} · {', '.join(sorted(tags))}"))
-    for line in guidance(posts, posts, changes):
+    for line in guidance(posts, posts, changes, local):
         print(board.compact(line))
 
 

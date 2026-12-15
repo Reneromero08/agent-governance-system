@@ -3,7 +3,10 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from statistics import median
 import json
+import math
+import re
 import subprocess
+import sys
 
 if __package__:
     from . import board
@@ -33,6 +36,32 @@ def similarities(queries, cards):
     return json.loads(result.stdout)
 
 
+def terms(text):
+    return set(re.findall(r"[^\W_]+", text.casefold()))
+
+
+def lexical(queries, cards):
+    """Score each overlapping research term once. Names, lanes and routing metadata don't vote."""
+    docs = [terms(" ".join(passages(m))) for m in cards]
+    frequencies = Counter(word for doc in docs for word in doc)
+    weights = {word: math.log((len(cards) + 1) / (n + 1)) for word, n in frequencies.items()}
+    for query in queries:
+        words = terms(query)
+        scores = [math.fsum(weights[w] for w in words & doc) for doc in docs]
+        # In a single-card scope even an exact match has zero inverse frequency.
+        yield scores if any(scores) else [float(len(words & doc)) for doc in docs]
+
+
+def leads(scores, cards, show_all):
+    ranked = sorted(zip(scores, cards, strict=True), key=lambda p: -p[0])
+    if show_all:
+        return ranked
+    mean = sum(scores) / len(scores)
+    gaps = [(a - b, i) for i, ((a, _), (b, _)) in enumerate(zip(ranked, ranked[1:]), 1)
+            if a >= mean and a > b]
+    return ranked[:max(gaps)[1]] if gaps else ranked
+
+
 def discover(posts, args, changes, summarize, read_current):
     cards = [m for m in posts.values() if not args.lane or m.lanes.intersection(args.lane)]
     if not cards:
@@ -40,28 +69,69 @@ def discover(posts, args, changes, summarize, read_current):
         return set()
     if any(not q.strip() for q in args.queries):
         raise ValueError("Provide a research question")
-    rankings = similarities(args.queries, cards)
+    rankings = None
+    if not getattr(args, "lexical", False):
+        try:
+            rankings = similarities(args.queries, cards)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"Semantic search unavailable. Using word overlap. {exc}", file=sys.stderr)
     # Model startup is long enough for another agent to edit evidence or
     # post a correction. Never show a stale ranking as the live board.
     current = read_current()
     if {k: m.version for k, m in posts.items()} != {k: m.version for k, m in current.items()}:
         raise ValueError("Board changed during discovery. Rerun for current results.")
     shown = set()
-    for query, scores in zip(args.queries, rankings, strict=True):
-        ranked = sorted(zip(scores, cards, strict=True), key=lambda p: -p[0])
-        # Show the leading cluster separated by the biggest score drop
-        # above the mean. No fixed count, confidence claim or silent cutoff.
-        mean = sum(scores) / len(scores)
-        gaps = [(a - b, i) for i, ((a, _), (b, _)) in enumerate(zip(ranked, ranked[1:]), 1)
-                if a >= mean and a > b]
-        count = len(cards) if args.all or not gaps else max(gaps)[1]
-        print(f"Leads for {board.compact(query)} ({count}/{len(cards)})")
-        for score, msg in ranked[:count]:
+    for i, (query, weights) in enumerate(zip(args.queries, lexical(args.queries, cards), strict=True)):
+        # Keep every prior semantic lead. Union the independently selected lexical
+        # cluster, with scores labelled separately rather than mixing unlike scales.
+        matches = {m.tag: (f"{s:.3f}", m) for s, m in
+                   (leads(rankings[i], cards, args.all) if rankings is not None else [])}
+        for weight, msg in leads(weights, cards, args.all):
+            if weight > 0 or (args.all and rankings is None):
+                prefix = matches.get(msg.tag, ("",))[0]
+                matches[msg.tag] = ((prefix + f" WORDS {weight:.3f}").strip(), msg)
+        print(f"Leads for {board.compact(query)} ({len(matches)}/{len(cards)})")
+        for score, msg in matches.values():
             shown.add(msg.tag)
-            print(f"{score:.3f} {board.compact(summarize(msg, changes))}")
-        if count < len(cards):
+            print(f"{score} {board.compact(summarize(msg, changes))}")
+        if len(matches) < len(cards):
             print("Use --all for the full ranking.")
     return shown
+
+
+def connections(posts):
+    """Keep prose as navigation only. It never participates in a gate or correction."""
+    for m in posts.values():
+        sources = board.dependencies(m.tag, m.body)
+        labels = defaultdict(list)
+        if m.parent:
+            labels[m.parent].append("reply")
+        for source, version in sources.items():
+            current = source in posts and posts[source].version == version
+            labels[source].append("pinned" if current else "stale pin")
+        for source in sorted(board.mentions(m) - labels.keys()):
+            labels[source].append("mention")
+        for source, kinds in labels.items():
+            yield m.tag, source, "+".join(kinds)
+
+
+def related(posts, targets, changes, local):
+    for child, source, kind in connections(posts):
+        if child in targets:
+            origin, arrow, other = child, "->", source
+        elif source in targets:
+            origin, arrow, other = source, "<-", child
+        else:
+            continue
+        msg = posts.get(other)
+        flags = ["LOCAL"] if other in local else []
+        if other in changes:
+            flags.append("RECHECK")
+        if msg:
+            flags.extend(filter(None, [msg.outcome or msg.state, msg.verification, msg.headline]))
+        else:
+            flags.append("UNAVAILABLE")
+        yield board.compact(f"{origin} {arrow} {kind} {other} " + " ".join(flags))
 
 
 def reviews(posts, changes):
@@ -102,22 +172,14 @@ def gates(posts, changes, addressed):
     reports = reviews(posts, changes)
     completed = set()
     for msg in posts.values():
-        if msg.state != "Done" or msg.tag in changes or not msg.author:
-            continue
-        if not (board.field_value(msg.body, "Evidence:") or board.field_value(msg.body, "Evidence")):
-            continue
-        if verdict(reports[msg.tag]) == "Disputed":
+        if not board.completed(msg, changes) or verdict(reports[msg.tag]) == "Disputed":
             continue
         completed.add(msg.tag)
         parent = posts.get(msg.parent)
-        while parent and parent.tag not in changes:
-            if parent.state == "Request":
-                if parent.author != msg.author and (parent.recipient.casefold() == "open" or addressed(msg.author, parent)):
-                    completed.add(parent.tag)
-                break
-            if parent.state not in ("Accepted", "Blocked") or parent.author != msg.author:
-                break
+        while parent and parent.tag not in changes and board.can_complete(parent, msg.author, addressed):
             completed.add(parent.tag)
+            if parent.state == "Request":
+                break
             parent = posts.get(parent.parent)
     waiting = {}
     for tag in board.dependency_order({k: m.requires for k, m in posts.items()}):
@@ -178,6 +240,12 @@ def metrics(db, posts, changes, pending, waiting):
     counts = Counter(verdict(group) for group in reports.values())
     effects = Counter(m.effect for m in posts.values() if m.effect and m.tag not in changes)
     print(f"Live board · {len(posts)} cards · {len(changes)} flagged for review")
+    peer = Counter(kind for a, b, kind in connections(posts) if b in posts and posts[a].author
+                   and posts[b].author and posts[a].author != posts[b].author)
+    replies = sum(n for kind, n in peer.items() if "reply" in kind)
+    pinned = sum(n for kind, n in peer.items() if "pinned" in kind)
+    print(f"Cross-author links · {replies} replies · {pinned} matching dependencies · "
+          f"{peer['mention']} prose only · counts can overlap and do not prove transfer")
     print(f"Open work · {len(pending)} total · {sum(bool(waiting.get(t)) for t in pending)} waiting on prerequisites")
     print("Reviewed sources · " + " · ".join(f"{name} {counts[name]}" for name in
           ("Reproduced", "Disputed", "Inconclusive")))

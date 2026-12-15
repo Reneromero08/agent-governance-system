@@ -68,6 +68,8 @@ class Operations(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.grab(action="extend")
         self.posts["FIN-01"] = note("FIN-01", "Done", author="Ben", reply="ASK-01")
+        self.assertIn("ASK-01", list(f.outstanding(self.posts)))
+        self.posts["FIN-01"] = append(self.posts["FIN-01"], "**Evidence:** Verified output")
         with self.assertRaises(ValueError):
             self.grab("ben")
 
