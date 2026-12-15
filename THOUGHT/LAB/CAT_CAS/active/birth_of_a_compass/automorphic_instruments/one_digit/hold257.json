@@ -1,0 +1,168 @@
+{
+  "inputs": {
+    "cube254.py": "9063ffa903133bc8e95d66e3236ca91492e4e542ddbd6990ce879d5bd41af89f",
+    "grade257.py": "6e14c310f8f0cfb76b6bdd8b96d38dff8221b6b6f7902b0004e2f21955577ecd",
+    "hold257.py": "d9cf178edf7f77e0ca664bf1ed174f29ae1881986f9b854135290e738f15e06c",
+    "menu257.json": "cd17c8b5fae3baa1caae4a25eb16f79f8b06ba81843c9516c05bd5ba901e8096",
+    "menu257.py": "0e9ff045a207091cd407def3c1b5602d22133ff31f4818e94bca314076cede49",
+    "pilot257.json": "9da6b9a4c57c6c89bc345d03d8bfd777cf3db7b37e6a74121dbf1c4f4b447438",
+    "sealed257.json": "11267ccccf3b3b16ffb2369b13258b8cb05e03421aa1f48c063d2518ffccc3bd",
+    "settle257.json": "9e7616ebfdc3abba9e7212d7f98b482b215c9f26dc8b0730c60c1b41e55a1523"
+  },
+  "observed": {
+    "minusG": 732195,
+    "minusQ": 732195,
+    "plusG": 732195,
+    "plusQ": 732195,
+    "random": 732195
+  },
+  "witnesses": {
+    "0.2": [
+      {
+        "answer": [
+          1280076552874,
+          626204367632
+        ],
+        "arm": "first",
+        "depth": 6,
+        "level": 48,
+        "minimum_error": 30008159731,
+        "pilot": "minusQ",
+        "prime": 73,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -1487294905021,
+          -366355353446
+        ],
+        "arm": "clean",
+        "depth": 6,
+        "level": 57,
+        "minimum_error": 277491506523,
+        "pilot": "plusG",
+        "prime": 73,
+        "setting": 4
+      }
+    ],
+    "0.3": [
+      {
+        "answer": [
+          777430017840,
+          -443227486328
+        ],
+        "arm": "second",
+        "depth": 5,
+        "level": 6,
+        "minimum_error": 30023506226,
+        "pilot": "plusG",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -88051103459,
+          830203659913
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 7,
+        "minimum_error": 30083613603,
+        "pilot": "minusQ",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -264035555726,
+          158981174781
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 9,
+        "minimum_error": 30100977817,
+        "pilot": "plusG",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -1151854089599,
+          1471361209868
+        ],
+        "arm": "second",
+        "depth": 5,
+        "level": 14,
+        "minimum_error": 30381323881,
+        "pilot": "minusG",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -1072888815312,
+          -576858274087
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 19,
+        "minimum_error": 30017150023,
+        "pilot": "random",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -467976767662,
+          -1637729381421
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 23,
+        "minimum_error": 30190555892,
+        "pilot": "plusG",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -837581093,
+          1527385188801
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 32,
+        "minimum_error": 31796512338,
+        "pilot": "minusG",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          546836979213,
+          -1255883565835
+        ],
+        "arm": "second",
+        "depth": 5,
+        "level": 35,
+        "minimum_error": 31570806008,
+        "pilot": "minusQ",
+        "prime": 97,
+        "setting": 4
+      },
+      {
+        "answer": [
+          -186958262154,
+          -3322226917
+        ],
+        "arm": "first",
+        "depth": 5,
+        "level": 66,
+        "minimum_error": 31907451356,
+        "pilot": "plusG",
+        "prime": 97,
+        "setting": 4
+      }
+    ]
+  }
+}
