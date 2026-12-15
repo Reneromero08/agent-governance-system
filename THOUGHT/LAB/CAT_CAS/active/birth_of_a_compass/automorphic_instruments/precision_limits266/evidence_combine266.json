@@ -1,0 +1,260 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "dd81d682f41cd473ea9082723e6f1b61fdbd3f9e5f35f7255ebc2ec7acc7777c",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_combine266.mechanism.json",
+    "mechanism_id": "primon_combine266",
+    "mechanism_receipt_hash": "c20435e534a1b459af63aae9ea42757efeb446a1f353e934ab2499f891e01beb",
+    "numerical_results": [
+      {
+        "actual": 3.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 6.0,
+        "description": "Replay demand",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "demand"
+      },
+      {
+        "actual": 540717836.0,
+        "description": "Replay credit",
+        "error": null,
+        "passed": true,
+        "predicted": 540717836.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "credit"
+      },
+      {
+        "actual": 11.0,
+        "description": "Replay forced",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "forced"
+      },
+      {
+        "actual": 10.0,
+        "description": "Replay prefix",
+        "error": null,
+        "passed": true,
+        "predicted": 10.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "prefix"
+      },
+      {
+        "actual": 62400842.0,
+        "description": "Replay separated",
+        "error": null,
+        "passed": true,
+        "predicted": 62400842.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "separated"
+      }
+    ],
+    "record_sha256": "388c7dacd0b984ffe71a197d2e1d0a9b58d467870e3ffbd21092ba81dc98db51",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "mixed": {
+      "dependencies": {
+        "addTerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "arbitrary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "combine": [
+          "propext",
+          "Quot.sound"
+        ],
+        "credit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "deliver": [
+          "propext",
+          "Quot.sound"
+        ],
+        "gain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "oddTwo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "paid": [
+          "propext",
+          "Quot.sound"
+        ],
+        "pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "remaining": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "repair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "secant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "slope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "spare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "fb1a24df288b2087f56d58bc9960e8c1a78c69fe7c2e6e386af9860bfc3c40ad",
+      "sha256": "078175b49d1929bda98c435a7232f3d901a31d0ac52f1c3df1aa20615a793464",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "dd81d682f41cd473ea9082723e6f1b61fdbd3f9e5f35f7255ebc2ec7acc7777c",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_combine266.mechanism.json",
+      "mechanism_id": "primon_combine266",
+      "mechanism_receipt_hash": "c20435e534a1b459af63aae9ea42757efeb446a1f353e934ab2499f891e01beb",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "388c7dacd0b984ffe71a197d2e1d0a9b58d467870e3ffbd21092ba81dc98db51"
+    },
+    "operation": "evidence_primon_combine266",
+    "parent_receipt_hash": "c20435e534a1b459af63aae9ea42757efeb446a1f353e934ab2499f891e01beb",
+    "post_sha256": "2fb8848b3b27e889ec39c42681913bbed8f6429824067cf6e86e408d3dfb8e28",
+    "pre_sha256": "388c7dacd0b984ffe71a197d2e1d0a9b58d467870e3ffbd21092ba81dc98db51",
+    "pure_catalytic": false,
+    "receipt_hash": "af58ddb50fc438e069c9a41f84e1f3fcdfa0024c85114f5d3b8eb2a439a6b690",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Conditional scalar lemmas in Lean. Exact integer correction replay and analytic enclosures are checked separately outside the kernel.",
+  "sources": {
+    "../one_digit/BASIS264.md": "078ce2bc2d047fd42ee8612cb322ec3597de5e4bfe824775e4f66cb9e6395834",
+    "../one_digit/CROSS266.md": "3b2be3b923fc74bd50e9d19ade6a8e9a7823725a655b2655a21760957f59c8f8",
+    "../one_digit/CompassCover.lean": "6cf8ce04538895b38004d0cd7ef14a9d600a8378419aa0fbdd0f65cc3878d236",
+    "../one_digit/CompassMixed.lean": "078175b49d1929bda98c435a7232f3d901a31d0ac52f1c3df1aa20615a793464",
+    "../one_digit/DUAL263.md": "59fee4c3e5f00d63ad2c5cc370eb3bd61e05ba8be5dd76abe3d85d14f06f057d",
+    "../one_digit/JOINT266.md": "c38ea8325b1f9446e72923ba3685469c06c6417c0151091fa1517bdeadfe9e41",
+    "../one_digit/PAID266.md": "0d9d6650e8ff6a9789528bcef0860269ee2a18e1a7d5c57c28036dccc43af5bb",
+    "../one_digit/PIN266.md": "c5dac458fa7d4ae6b8e7753539574f80a1f9619e5d364b8399295f88687cbd5f",
+    "../one_digit/PLAN266.md": "acd838d0ed080b6a533a1349d8517f941fc41d26114ba27f00c6b8b72cfd1367",
+    "../one_digit/SLIDE266.md": "619370c40248f56e695119562dddf4cbabaa81a32618ce8accf0635347800ccf",
+    "../one_digit/angle264.json": "80a7ee2166bd4864ae54df04150073a201bc3d9a8e22708ec913462d4a40d445",
+    "../one_digit/angle264.py": "7452d77333ad6bc312de9b66241ad0bc03b21b4278438cd4f2276d5b123bde4a",
+    "../one_digit/atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "../one_digit/attacks264.json": "6ebe0d1e416bce20641f26a317362516e65f5e97d38ce1319c6d3480578da624",
+    "../one_digit/attacks264.py": "b55e412ec715b0df6abd1d5d8d617e303228bfed77abc84edb2cc1023fa9ff86",
+    "../one_digit/audit266.json": "abc58569ffe829c8c157d31da5a2747dc3fd235af02f8ebbfb840d2ec1829550",
+    "../one_digit/audit266.py": "3df91047cf769853c4c572f533f20b6415ace6dc331cf8139afb56bae0ea41c4",
+    "../one_digit/bare265.json": "f9e15081411e9ead641da63536bfc1d2e5abcd39ad47f8c834b6ee79cbe69889",
+    "../one_digit/bare265.py": "2f98386c80605d9c7c03cfc796b52798fef81b290177158d27108ebced8849b5",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/challenge263.json": "7c0ae6a84f1b62c6d88b772416eaf2d3864b4bbf224b0785a021cfc8ef13c0f7",
+    "../one_digit/codec265.py": "a2215a1a917eb4801e4bdec1e09965589c28c6ef1cc5002a867f21bda350ad2e",
+    "../one_digit/coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "../one_digit/cross266.json": "9c4df7ff29e8c88acfa5446271dc6dc697bee5bb8bf304f92f9377b7eef9ac6f",
+    "../one_digit/cross266.py": "5c3b7d5d3f4c1dad2afc581f7505de26b72b122ad69f9c9190354a8b1f492095",
+    "../one_digit/cut262.py": "efd21465a1aa454ba4144d46b784b9d0d0e25380e65dbd9a49db8d887fae1a27",
+    "../one_digit/delegate266.json": "52309b858442ca5dfd406d534fbd6c96139f1d85ef61f94f0ac1f42ecc5e9650",
+    "../one_digit/direct265.py": "a4e2f99ee4cffe440a75c5736b58ab0f6d8f82ed7a635e3844747626bcacbe18",
+    "../one_digit/direct266.json": "070c1dd66f70bc4288a952aebd5406113db17f8432d07799348a8c9937ef6286",
+    "../one_digit/direct266.py": "2fd40c6bd964ac5e37dc5657164e151426fd398e7979e60f3148a6db14821d67",
+    "../one_digit/double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "../one_digit/double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "../one_digit/fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "../one_digit/frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "../one_digit/grant266.json": "aac2af2697ad2b2469a3feebfaad9800f5bf580f4eb7b5672059eea39adb02c2",
+    "../one_digit/grant266.py": "b6d1d1b43f3ba3851a8649d2bbf0ffbe122c13e7b0860c6434afe2223bf4bf93",
+    "../one_digit/jet263.json": "7ea4c5abf3f108126127d49cc949e7a358bd7b06604771467be9d1f8f726799f",
+    "../one_digit/joint266.json": "1ebb263ceab950dbaf129d193ab61eb581c345ba572f8dbdefb97159d3bcb209",
+    "../one_digit/joint266.py": "2e44628d73ef7aef65cd61d6000a6aa770c1550824ff0528a769b5fe7854edd2",
+    "../one_digit/map265.json": "2f4c8afef5881fecb8e88b076bb1994a01ae908589b277ef434d55b40c9f43e7",
+    "../one_digit/map265.py": "0ab68be1958a7c565214873b2464cba5f5747c526ad2a2c3e4a8fe839b41172e",
+    "../one_digit/odd266.py": "dfff40fb875fac86c554dd8b9e6bc87a7d694ee773452481c92a99e3ca9c65e5",
+    "../one_digit/off265.py": "30427ff3ea8f4784113445ca62a522d910fa9d7e11ecfe33f7167c2a6e878ca8",
+    "../one_digit/off266.json": "243e8bffa7dc4b1689be0dde272549d621d6a3994fc794eaf077362570d67f91",
+    "../one_digit/off266.py": "ef514d7d7e86d4d8eb6698a1a15a419562d3d00cfe23cd59c7ff84a87b400859",
+    "../one_digit/offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "../one_digit/paid266.json": "ac3fcefa8d2bd93fe3412837aeb327bd214fbebe4bdc31f41d3ae22f5c1e9828",
+    "../one_digit/paid266.py": "a7296e112565edf7fde89628cda89bb6394a270fe44e26f2f5a01888dc8da9f3",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "../one_digit/pick264.py": "ea0d712b47b8358a5e76bfb6ce107d9f7609316b09e7442ea94623a2e4799355",
+    "../one_digit/pick266.json": "37658c7361cb01ed374a2aab0ba1305f5dd1a6cca18a08235edc3970f871a3dd",
+    "../one_digit/pick266.py": "698cca4202735730d362ca40afe71eaaa93d19bf4b76d8d58b7edbb763844675",
+    "../one_digit/pin266.json": "b46c8c1dba03bd928c3b741690e4b6bea82796ae71a7948a213976a3f952bfa1",
+    "../one_digit/pin266.py": "06411a0c43546f20c1b21536e58b49fdb061281445da54efa5e5ed09eff4646a",
+    "../one_digit/prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "../one_digit/repair266.json": "266d169346414d4a113a4b1149029ef4e9f79fee162aa32cecaa8f832a95d9d1",
+    "../one_digit/repair266.py": "42caaa2ca2bb5067593ca243331dd26d13366489d9d23f399428695c4cedf978",
+    "../one_digit/replay266.py": "dcd0fbf72786e113d3d7c17206d947536b967a42a48d420809ce2c8e3ace227a",
+    "../one_digit/reuse264.json": "4fca24ad101feb4ac254a52dc6bb66c9371404fe5dad2e9451b07d48bca9b20b",
+    "../one_digit/search266.py": "e63ae07132ca3a674c7e81e5264702652aadf2c7d284efb2e567d6fdb19711d5",
+    "../one_digit/settle265.json": "8bb466e6ddf1addd018b8f850cda276071b91be33bcb58a081ac47c94e39d86f",
+    "../one_digit/settle265.py": "1c5f5ea9e31a270784dc9513c2bb3650668b1b6e9adc9701bb8433988ddc1a09",
+    "../one_digit/sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "../one_digit/slide266.json": "e498533d308b94ae4be398f4750edf776ada6d7378f22cf974281f814489a879",
+    "../one_digit/slide266.py": "684e3a27963c22da5a6329cc0646222e413d64a8ed2f00da7bb4e48c4d093626",
+    "../one_digit/stress266.json": "d6c5bf39541236a340110d9a74715092112af93dc2b7ef6b855a00cdc18650cd",
+    "../one_digit/swap265.json": "7747352553d6ad33ee921e56e70b6f80611ea326330bb63485932264e409b03a",
+    "../one_digit/swap265.py": "2d07399502520cd15fc81bd7ba9a8e1d7e448e4dd293a60553c7d14d862b2ba2",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/tree264.json": "ace7d51675f2be29f03d8057040c651715d9e4bc7e56c24e132b2a7ef0cd5937",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify266.py": "c544aa74e57c1b7e503e85ddd5a0cb018c269171b8b321f95c1130e5735402f6",
+    "../one_digit/wall264.json": "5fcdc1390acddf06d451d7e38da04635a8d30657e55da882db3e4738e14b3a57",
+    "../one_digit/wall264.py": "4b4881e2fc054d0a5d868b5574c133b7668461ae0824b5bf1f568bbafe81684e",
+    "../one_digit/wire266.json": "e9536fb5c237dde36e2558a752f819a8299a36339aa34a0b5214c18e0ca43639",
+    "../one_digit/wire266.py": "e554d17a3fc8756a570208cda501a8fdb81e04295549f7df1585e47715d87f71",
+    "../one_digit/worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  }
+}

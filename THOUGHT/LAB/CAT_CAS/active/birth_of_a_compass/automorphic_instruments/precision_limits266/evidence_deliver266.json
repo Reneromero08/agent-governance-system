@@ -1,0 +1,181 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "1a62c10104f1b15eaae784630a560318c64178baa237e85d56c7248b9673b594",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_deliver266.mechanism.json",
+    "mechanism_id": "primon_deliver266",
+    "mechanism_receipt_hash": "bc7ed39e4ec7dfbfec2aaecc9612d89bcf209aa57edf8dbce246d7463dd370f9",
+    "numerical_results": [
+      {
+        "actual": 92.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 92.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 460.0,
+        "description": "Replay visits",
+        "error": null,
+        "passed": true,
+        "predicted": 460.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "visits"
+      },
+      {
+        "actual": 32184.0,
+        "description": "Replay bits",
+        "error": null,
+        "passed": true,
+        "predicted": 32184.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bits"
+      },
+      {
+        "actual": 7.0,
+        "description": "Replay answers",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "answers"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay gain",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 62022429.0,
+        "description": "Replay diameter",
+        "error": null,
+        "passed": true,
+        "predicted": 62022429.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "diameter"
+      },
+      {
+        "actual": 61978095.0,
+        "description": "Replay witness",
+        "error": null,
+        "passed": true,
+        "predicted": 61978095.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "witness"
+      },
+      {
+        "actual": 2.0,
+        "description": "Replay failures",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "failures"
+      },
+      {
+        "actual": 31015977.0,
+        "description": "Replay worst",
+        "error": null,
+        "passed": true,
+        "predicted": 31015977.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worst"
+      },
+      {
+        "actual": 28980.0,
+        "description": "Replay sensor",
+        "error": null,
+        "passed": true,
+        "predicted": 28980.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor"
+      }
+    ],
+    "record_sha256": "f8ef2e9ab12ba27fa8220cc1c6fbdb506ae58f05116ba562a04403f13a083678",
+    "upstream_receipt_hash": "af58ddb50fc438e069c9a41f84e1f3fcdfa0024c85114f5d3b8eb2a439a6b690"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "1a62c10104f1b15eaae784630a560318c64178baa237e85d56c7248b9673b594",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_deliver266.mechanism.json",
+      "mechanism_id": "primon_deliver266",
+      "mechanism_receipt_hash": "bc7ed39e4ec7dfbfec2aaecc9612d89bcf209aa57edf8dbce246d7463dd370f9",
+      "numerical_tests_passed": 10,
+      "numerical_tests_run": 10,
+      "producer": "formalgen_evidence",
+      "record_sha256": "f8ef2e9ab12ba27fa8220cc1c6fbdb506ae58f05116ba562a04403f13a083678"
+    },
+    "operation": "evidence_primon_deliver266",
+    "parent_receipt_hash": "bc7ed39e4ec7dfbfec2aaecc9612d89bcf209aa57edf8dbce246d7463dd370f9",
+    "post_sha256": "7de67c000cfebf32b8a2fb8ee42ba89d245bda529698801c4bbe62c261150181",
+    "pre_sha256": "f8ef2e9ab12ba27fa8220cc1c6fbdb506ae58f05116ba562a04403f13a083678",
+    "pure_catalytic": false,
+    "receipt_hash": "3ccc4c556b0b6b1913f1afb7427e39e1be05e9c78627b46e14279cbfe9c6e291",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "The two equations add the remainder and response allowance. Numerical replays verify selected schedules, actual packets and opposite waves in the finite family.",
+  "transfers": [
+    {
+      "final": {
+        "point": 61647168
+      },
+      "initial": {
+        "primary": 61644323,
+        "rest": 2843
+      },
+      "lock": "186addbfb58ddec9faf879f940fba970c7c5cfd06c7bc0f240322f15cc71fd57",
+      "mid": {
+        "diameter": 61647166
+      },
+      "point": "c33f466e97d4009f193269c25971c6ff81f32dc78d4b4ac4a936587b9988d92b"
+    },
+    {
+      "final": {
+        "point": 61929187
+      },
+      "initial": {
+        "primary": 61926204,
+        "rest": 2981
+      },
+      "lock": "e0b92e54fb5dc8e9d815ea3dace2347c7a31c9b8c66697943f6871322b1e156e",
+      "mid": {
+        "diameter": 61929185
+      },
+      "point": "83d0e52a9f115e54436d62dc5091d2e6d4218e99b58df4d3527c2efd0e4f0250"
+    },
+    {
+      "final": {
+        "point": 62022431
+      },
+      "initial": {
+        "primary": 62019444,
+        "rest": 2985
+      },
+      "lock": "29c22da6c3595eb361bc910af1dc54890ffec50c7166fe30bdedb953c2961d05",
+      "mid": {
+        "diameter": 62022429
+      },
+      "point": "506414e40852cee02cd9dd936a3fb52449fbccd558caa7aebff23ffa10b11bb8"
+    }
+  ]
+}
