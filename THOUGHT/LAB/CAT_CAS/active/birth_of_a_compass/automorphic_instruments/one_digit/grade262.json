@@ -1,0 +1,3874 @@
+{
+  "coding": {
+    "depth24": 18677760,
+    "depth27": 21012480,
+    "index_bytes": 4183040,
+    "index_digest": "297ad4ba291a5bfea9aa0dc85729c70e26ffac2984c4d602b98a90c251a45531",
+    "readings": 778240,
+    "residue_bytes": 1945600,
+    "residue_digest": "dfc48ae75b26b342a1292e51bff362c8ee81aeae88d4e7fb00dcb500a68b5d7d"
+  },
+  "common": {
+    "checks": [
+      {
+        "arcs": 648,
+        "circles": 128,
+        "sign": 0,
+        "upper": 52554834
+      },
+      {
+        "arcs": 649,
+        "circles": 128,
+        "sign": 1,
+        "upper": 29629109
+      },
+      {
+        "arcs": 648,
+        "circles": 128,
+        "sign": -1,
+        "upper": 76575471
+      }
+    ],
+    "cross_lower": 8278202931
+  },
+  "inputs": {
+    "PLAN262.md": "817611257cb5d4a072c5a9ae771d8bb9741d1f5dd51dc05a1d45bbda3243cdcd",
+    "centroid262.json": "a64638c591e94bf01f578a6a9e3e09d8f745bfed2bc33a2d7ec47d49dd8659bb",
+    "disk262.py": "092ec5977d5810538794d7fe610efd3efd9508130f6b8ca859583891b1b4c2b0",
+    "fine262.json": "96d9246a79f8911082014e3e7f63625a127f4d6c0d033f1767fa1a707da0c5fc",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "grade261.json": "5004a0aaac9bb7085c909a219d806cc8b3b865f59c9b8703e562f4cf5ed10877",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "grade262.py": "328922f0b75abd61b074ac5cffe292c2c099fa3478224abf4c8bfab450a915c5",
+    "pack262.json": "f3aac43c28736e3b1eba9510634edc1c1dda641a05a98e2b08b2baef156b54e1",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1",
+    "worlds261.json": "54af0026a7720e0d40c806f9c9a186021f166377af724e3af1009182b3deefcf",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "rows": [
+    {
+      "certificates": [
+        {
+          "actual": 5924718,
+          "limit": 341758,
+          "naive": false,
+          "proxy": 5924718,
+          "root": 1
+        },
+        {
+          "actual": 5448910,
+          "limit": 313310,
+          "naive": false,
+          "proxy": 5448910,
+          "root": 0
+        },
+        {
+          "actual": 7559161,
+          "limit": 456312,
+          "naive": false,
+          "proxy": 7559161,
+          "root": 2
+        },
+        {
+          "actual": 6812376,
+          "limit": 409255,
+          "naive": false,
+          "proxy": 6812376,
+          "root": 3
+        },
+        {
+          "actual": 11991966,
+          "limit": 781618,
+          "naive": false,
+          "proxy": 11991966,
+          "root": 4
+        },
+        {
+          "actual": 14461156,
+          "limit": 1007817,
+          "naive": false,
+          "proxy": 14461156,
+          "root": 5
+        }
+      ],
+      "coarse": "709678b84fa9bfd078883b55ed8afd1827c49c52e74a4ba7d800fc395f751957",
+      "final": 6,
+      "final_circles": 141,
+      "fine": "9f46a08c824475cf8ab75e0581d526551a728e3d088d63ade35bfa7548dc142b",
+      "initial": 6,
+      "initial_circles": 98,
+      "level": 14
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5562754,
+          "limit": 358123,
+          "naive": false,
+          "proxy": 5562754,
+          "root": 0
+        },
+        {
+          "actual": 12359977,
+          "limit": 784817,
+          "naive": false,
+          "proxy": 12359977,
+          "root": 2
+        },
+        {
+          "actual": 19807317,
+          "limit": 1302551,
+          "naive": false,
+          "proxy": 19807317,
+          "root": 1
+        },
+        {
+          "actual": 30066928,
+          "limit": 2275837,
+          "naive": false,
+          "proxy": 30066928,
+          "root": 3
+        }
+      ],
+      "coarse": "e0f3e4a6c993def1c1433c2b61456cfd5391ea19591e9d8d820b370cf861e17d",
+      "final": 5,
+      "final_circles": 89,
+      "fine": "eae891e7120375c21c15f656ca39ec0244739f8ee1f33e0786601319441a0396",
+      "initial": 4,
+      "initial_circles": 55,
+      "level": 42
+    },
+    {
+      "certificates": [
+        {
+          "actual": 10189382,
+          "limit": 584042,
+          "naive": false,
+          "proxy": 10189382,
+          "root": 0
+        },
+        {
+          "actual": 10170157,
+          "limit": 696317,
+          "naive": false,
+          "proxy": 10170157,
+          "root": 3
+        },
+        {
+          "actual": 18587342,
+          "limit": 1161568,
+          "naive": false,
+          "proxy": 18587342,
+          "root": 1
+        },
+        {
+          "actual": 12325503,
+          "limit": 777640,
+          "naive": false,
+          "proxy": 12325503,
+          "root": 2
+        },
+        {
+          "actual": 28000127,
+          "limit": 1989131,
+          "naive": false,
+          "proxy": 28000127,
+          "root": 4
+        }
+      ],
+      "coarse": "e651a9a06875c79908a3e21b8c086c2cdd3f79ea5eda543e12ec81d97c271804",
+      "final": 5,
+      "final_circles": 106,
+      "fine": "1745f85cc4d3c979fc6ae7e42302ce100ed9c8cf3f63d3923eda0e35d2fba808",
+      "initial": 5,
+      "initial_circles": 69,
+      "level": 64
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8670094,
+          "limit": 524497,
+          "naive": false,
+          "proxy": 8670094,
+          "root": 1
+        },
+        {
+          "actual": 10821760,
+          "limit": 675836,
+          "naive": false,
+          "proxy": 10821760,
+          "root": 0
+        },
+        {
+          "actual": 11426690,
+          "limit": 724846,
+          "naive": false,
+          "proxy": 11426690,
+          "root": 3
+        },
+        {
+          "actual": 13940181,
+          "limit": 911967,
+          "naive": false,
+          "proxy": 13940181,
+          "root": 2
+        },
+        {
+          "actual": 12264627,
+          "limit": 782225,
+          "naive": false,
+          "proxy": 12264627,
+          "root": 4
+        },
+        {
+          "actual": 16207054,
+          "limit": 1114971,
+          "naive": false,
+          "proxy": 16207054,
+          "root": 5
+        }
+      ],
+      "coarse": "30861187d28d168a2dfdc24111dfc3fc4e9ac41783a8002d87399ded5c2ed922",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "a5ff6694218c21431029bdb95e2af655367e62c91ba415a174aec6deebb13593",
+      "initial": 6,
+      "initial_circles": 88,
+      "level": 5
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8354159,
+          "limit": 486649,
+          "naive": false,
+          "proxy": 8354159,
+          "root": 0
+        },
+        {
+          "actual": 11080653,
+          "limit": 689070,
+          "naive": false,
+          "proxy": 11080653,
+          "root": 1
+        },
+        {
+          "actual": 9174641,
+          "limit": 617828,
+          "naive": false,
+          "proxy": 9174641,
+          "root": 2
+        },
+        {
+          "actual": 16741085,
+          "limit": 1113482,
+          "naive": false,
+          "proxy": 16741085,
+          "root": 3
+        },
+        {
+          "actual": 11495648,
+          "limit": 757915,
+          "naive": false,
+          "proxy": 11495648,
+          "root": 4
+        },
+        {
+          "actual": 12265774,
+          "limit": 847293,
+          "naive": false,
+          "proxy": 12265774,
+          "root": 5
+        }
+      ],
+      "coarse": "b1a77f725cff9d02656ab4c3c0c6aa1deaa358619bbbe964b7a4f5b1bdb952c3",
+      "final": 6,
+      "final_circles": 136,
+      "fine": "acf3508160cddb9098604cbb20c870a7ba5955b5635ec55b4379773066de7688",
+      "initial": 6,
+      "initial_circles": 89,
+      "level": 60
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7510527,
+          "limit": 436923,
+          "naive": false,
+          "proxy": 7510527,
+          "root": 0
+        },
+        {
+          "actual": 9322399,
+          "limit": 565889,
+          "naive": false,
+          "proxy": 9322399,
+          "root": 1
+        },
+        {
+          "actual": 16343512,
+          "limit": 1077811,
+          "naive": false,
+          "proxy": 16343512,
+          "root": 2
+        },
+        {
+          "actual": 12730253,
+          "limit": 804232,
+          "naive": false,
+          "proxy": 12730253,
+          "root": 3
+        },
+        {
+          "actual": 28523447,
+          "limit": 2240359,
+          "naive": false,
+          "proxy": 28523447,
+          "root": 4
+        }
+      ],
+      "coarse": "be64e497cab40f20a06ca71a1f87ad269869fcdb9cfe8286e01611069c86ecff",
+      "final": 6,
+      "final_circles": 114,
+      "fine": "bf004423731aea434f7481281c8b6edaf1e18338f9f825291fad41e41a701c96",
+      "initial": 5,
+      "initial_circles": 71,
+      "level": 28
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5939926,
+          "limit": 341777,
+          "naive": false,
+          "proxy": 5939926,
+          "root": 0
+        },
+        {
+          "actual": 17277145,
+          "limit": 1172326,
+          "naive": false,
+          "proxy": 17277145,
+          "root": 2
+        },
+        {
+          "actual": 11999043,
+          "limit": 764688,
+          "naive": false,
+          "proxy": 11999043,
+          "root": 3
+        },
+        {
+          "actual": 21760931,
+          "limit": 1554065,
+          "naive": false,
+          "proxy": 21760931,
+          "root": 1
+        },
+        {
+          "actual": 34447863,
+          "limit": 3069347,
+          "naive": false,
+          "proxy": 34447863,
+          "root": 4
+        },
+        {
+          "actual": 58384255,
+          "limit": 6733007,
+          "naive": false,
+          "proxy": 58384255,
+          "root": 5
+        }
+      ],
+      "coarse": "e7a3a541ffcfaae4f4629da211e408bd8c71161edbf589c07f78795329b8850b",
+      "final": 6,
+      "final_circles": 122,
+      "fine": "c762ad9cd49f00f6b66bada19ebbaf0b213a38a156ef6d73b60f57c188317c48",
+      "initial": 6,
+      "initial_circles": 77,
+      "level": 22
+    },
+    {
+      "certificates": [
+        {
+          "actual": 2883917,
+          "limit": 181867,
+          "naive": false,
+          "proxy": 2883917,
+          "root": 0
+        },
+        {
+          "actual": 10339717,
+          "limit": 603977,
+          "naive": false,
+          "proxy": 10339717,
+          "root": 1
+        },
+        {
+          "actual": 9213772,
+          "limit": 607039,
+          "naive": false,
+          "proxy": 9213772,
+          "root": 2
+        },
+        {
+          "actual": 13061524,
+          "limit": 830874,
+          "naive": false,
+          "proxy": 13061524,
+          "root": 3
+        }
+      ],
+      "coarse": "b9bb6e9ebad4970e1516dad8c719ee5120d31785902df78589874040018d7ae8",
+      "final": 4,
+      "final_circles": 94,
+      "fine": "22bed28609ace744b3ac39afca312be4bf3a401c97fcd2bf11d41837b9bad7b3",
+      "initial": 4,
+      "initial_circles": 63,
+      "level": 47
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5908592,
+          "limit": 336136,
+          "naive": false,
+          "proxy": 5908592,
+          "root": 0
+        },
+        {
+          "actual": 6254828,
+          "limit": 358715,
+          "naive": false,
+          "proxy": 6254828,
+          "root": 1
+        },
+        {
+          "actual": 8804028,
+          "limit": 536178,
+          "naive": false,
+          "proxy": 8804028,
+          "root": 2
+        },
+        {
+          "actual": 14129012,
+          "limit": 931367,
+          "naive": false,
+          "proxy": 14129012,
+          "root": 4
+        },
+        {
+          "actual": 13166327,
+          "limit": 876199,
+          "naive": false,
+          "proxy": 13166327,
+          "root": 5
+        },
+        {
+          "actual": 20778324,
+          "limit": 1501898,
+          "naive": false,
+          "proxy": 20778324,
+          "root": 3
+        },
+        {
+          "actual": 37218373,
+          "limit": 3966517,
+          "naive": false,
+          "proxy": 37218373,
+          "root": 6
+        }
+      ],
+      "coarse": "66fd0a58455b66318ac72279b8795a8590f217596791fc766e0149ff9c6f5459",
+      "final": 7,
+      "final_circles": 143,
+      "fine": "23c82d9bbd2aecbc07278db1841b7c9351f689d1298a8436989d39144ba67d3b",
+      "initial": 7,
+      "initial_circles": 91,
+      "level": 23
+    },
+    {
+      "certificates": [
+        {
+          "actual": 104104,
+          "limit": 8564,
+          "naive": false,
+          "proxy": 104104,
+          "root": 0
+        },
+        {
+          "actual": 3085557,
+          "limit": 169206,
+          "naive": false,
+          "proxy": 3085557,
+          "root": 1
+        },
+        {
+          "actual": 6091186,
+          "limit": 334850,
+          "naive": false,
+          "proxy": 6091186,
+          "root": 3
+        },
+        {
+          "actual": 4811620,
+          "limit": 302090,
+          "naive": false,
+          "proxy": 4811620,
+          "root": 2
+        },
+        {
+          "actual": 7151632,
+          "limit": 476371,
+          "naive": false,
+          "proxy": 7151632,
+          "root": 4
+        }
+      ],
+      "coarse": "e681a456fc8f7dcf24b38f2371bb039b36c4cce695e389a895d6f6ac61d9b294",
+      "final": 5,
+      "final_circles": 133,
+      "fine": "1a057e3ff3c2f02e5ba4f22de631bbc00d1dee4feb2bbf0fe2d3815854aee9d9",
+      "initial": 5,
+      "initial_circles": 101,
+      "level": 57
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5053364,
+          "limit": 275792,
+          "naive": false,
+          "proxy": 5053364,
+          "root": 0
+        },
+        {
+          "actual": 4519056,
+          "limit": 282056,
+          "naive": false,
+          "proxy": 4519056,
+          "root": 1
+        },
+        {
+          "actual": 8569499,
+          "limit": 511740,
+          "naive": false,
+          "proxy": 8569499,
+          "root": 2
+        },
+        {
+          "actual": 14851670,
+          "limit": 956726,
+          "naive": false,
+          "proxy": 14851670,
+          "root": 3
+        },
+        {
+          "actual": 17269909,
+          "limit": 1187099,
+          "naive": false,
+          "proxy": 17269909,
+          "root": 4
+        },
+        {
+          "actual": 15164779,
+          "limit": 1064829,
+          "naive": false,
+          "proxy": 15164779,
+          "root": 5
+        }
+      ],
+      "coarse": "ad0a60916e652389759c29a0c539f15f30ed55bff667e2c9fbd4ae77936031ce",
+      "final": 6,
+      "final_circles": 138,
+      "fine": "394ec00823bb95e89338865e8cbea3b9fb87929d5a75afcf177fabe55b0b0bde",
+      "initial": 6,
+      "initial_circles": 95,
+      "level": 63
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4701997,
+          "limit": 257302,
+          "naive": false,
+          "proxy": 4701997,
+          "root": 0
+        },
+        {
+          "actual": 6086558,
+          "limit": 342892,
+          "naive": false,
+          "proxy": 6086558,
+          "root": 1
+        },
+        {
+          "actual": 7209757,
+          "limit": 429619,
+          "naive": false,
+          "proxy": 7209757,
+          "root": 2
+        },
+        {
+          "actual": 5322313,
+          "limit": 358514,
+          "naive": false,
+          "proxy": 5322313,
+          "root": 3
+        },
+        {
+          "actual": 14632166,
+          "limit": 928530,
+          "naive": false,
+          "proxy": 14632166,
+          "root": 4
+        },
+        {
+          "actual": 46600045,
+          "limit": 3995825,
+          "naive": false,
+          "proxy": 46600045,
+          "root": 5
+        }
+      ],
+      "coarse": "c731994830c18d73e896d3eda657e9520e539855606233934c432f86f9a09ab2",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "9cd1d4f1fbb3a58d950cd19b551d577d5ed719a2ce677bb52b41e58855326a84",
+      "initial": 6,
+      "initial_circles": 91,
+      "level": 72
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8646781,
+          "limit": 519204,
+          "naive": false,
+          "proxy": 8646781,
+          "root": 0
+        },
+        {
+          "actual": 14191011,
+          "limit": 896783,
+          "naive": false,
+          "proxy": 14191011,
+          "root": 1
+        },
+        {
+          "actual": 13373028,
+          "limit": 925327,
+          "naive": false,
+          "proxy": 13373028,
+          "root": 2
+        },
+        {
+          "actual": 12783257,
+          "limit": 889619,
+          "naive": false,
+          "proxy": 12783257,
+          "root": 3
+        },
+        {
+          "actual": 65845968,
+          "limit": 6878488,
+          "naive": false,
+          "proxy": 65845968,
+          "root": 4
+        }
+      ],
+      "coarse": "7c4288f153b4ebc718ed642206f48e4bfee3c3181aa438a44106d81b2a01c5f5",
+      "final": 5,
+      "final_circles": 104,
+      "fine": "ca2ad6afd5d9b5203257113171e88d5ef2376d7b82c17687432c304202919134",
+      "initial": 5,
+      "initial_circles": 66,
+      "level": 36
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7070619,
+          "limit": 444183,
+          "naive": false,
+          "proxy": 7070619,
+          "root": 1
+        },
+        {
+          "actual": 5871017,
+          "limit": 384776,
+          "naive": false,
+          "proxy": 5871017,
+          "root": 2
+        },
+        {
+          "actual": 10717391,
+          "limit": 629332,
+          "naive": false,
+          "proxy": 10717391,
+          "root": 0
+        },
+        {
+          "actual": 13426297,
+          "limit": 822049,
+          "naive": false,
+          "proxy": 13426297,
+          "root": 3
+        }
+      ],
+      "coarse": "571d0f59dfaa78c8a8ea98c9cf60d095134d62447c5d0b12aba36c75f2ea3207",
+      "final": 4,
+      "final_circles": 93,
+      "fine": "e9dba883409107e01cfe31a9d5a0081faa0792a1733706ae712e29527069a84a",
+      "initial": 4,
+      "initial_circles": 63,
+      "level": 40
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7600524,
+          "limit": 453964,
+          "naive": false,
+          "proxy": 7600524,
+          "root": 0
+        },
+        {
+          "actual": 10127280,
+          "limit": 631628,
+          "naive": false,
+          "proxy": 10127280,
+          "root": 1
+        },
+        {
+          "actual": 14129554,
+          "limit": 955796,
+          "naive": false,
+          "proxy": 14129554,
+          "root": 6
+        },
+        {
+          "actual": 19596761,
+          "limit": 1399878,
+          "naive": false,
+          "proxy": 19596761,
+          "root": 2
+        },
+        {
+          "actual": 18565046,
+          "limit": 1306138,
+          "naive": false,
+          "proxy": 18565046,
+          "root": 3
+        },
+        {
+          "actual": 21003988,
+          "limit": 1554865,
+          "naive": false,
+          "proxy": 21003988,
+          "root": 4
+        },
+        {
+          "actual": 18081989,
+          "limit": 1307997,
+          "naive": false,
+          "proxy": 18081989,
+          "root": 5
+        }
+      ],
+      "coarse": "4afa7096afa71e5118637b4c3841dddc2be268e1c36a40e0c180eca902a961f2",
+      "final": 7,
+      "final_circles": 153,
+      "fine": "89bf2b68a85ee21939b73a7a4138aa6a67e87c60d98c6714efd166d5db0508dd",
+      "initial": 7,
+      "initial_circles": 98,
+      "level": 19
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6110715,
+          "limit": 350078,
+          "naive": false,
+          "proxy": 6110715,
+          "root": 0
+        },
+        {
+          "actual": 9061513,
+          "limit": 553182,
+          "naive": false,
+          "proxy": 9061513,
+          "root": 1
+        },
+        {
+          "actual": 14060084,
+          "limit": 929147,
+          "naive": false,
+          "proxy": 14060084,
+          "root": 3
+        },
+        {
+          "actual": 20774200,
+          "limit": 1500504,
+          "naive": false,
+          "proxy": 20774200,
+          "root": 2
+        },
+        {
+          "actual": 18520823,
+          "limit": 1324107,
+          "naive": false,
+          "proxy": 18520823,
+          "root": 4
+        },
+        {
+          "actual": 25694779,
+          "limit": 1990014,
+          "naive": false,
+          "proxy": 25694779,
+          "root": 5
+        }
+      ],
+      "coarse": "0cff8e744381b8a7eaf534f5636401f4b7695d428a4e5c210f9768f68cecc3b5",
+      "final": 6,
+      "final_circles": 130,
+      "fine": "c1286fa26bff44fa1bbeb8ce3f04f0e07a9d8da47cf11daf156e12a00e2fd231",
+      "initial": 6,
+      "initial_circles": 84,
+      "level": 4
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7804911,
+          "limit": 464682,
+          "naive": false,
+          "proxy": 7804911,
+          "root": 2
+        },
+        {
+          "actual": 10808657,
+          "limit": 666231,
+          "naive": false,
+          "proxy": 10808657,
+          "root": 0
+        },
+        {
+          "actual": 9152798,
+          "limit": 553149,
+          "naive": false,
+          "proxy": 9152798,
+          "root": 1
+        },
+        {
+          "actual": 12640349,
+          "limit": 815906,
+          "naive": false,
+          "proxy": 12640349,
+          "root": 4
+        },
+        {
+          "actual": 12529363,
+          "limit": 813299,
+          "naive": false,
+          "proxy": 12529363,
+          "root": 5
+        },
+        {
+          "actual": 19614432,
+          "limit": 1376942,
+          "naive": false,
+          "proxy": 19614432,
+          "root": 3
+        }
+      ],
+      "coarse": "9fcd3dc893732ff81954b8358f771785ef93042f2f028e89f8d7905d5690f3ff",
+      "final": 6,
+      "final_circles": 135,
+      "fine": "369dfbc6f5526c2950a6257f3fa77a5e113b68b5c79d2a6f89be496cdd91a116",
+      "initial": 6,
+      "initial_circles": 88,
+      "level": 3
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8727902,
+          "limit": 522030,
+          "naive": false,
+          "proxy": 8727902,
+          "root": 0
+        },
+        {
+          "actual": 7066214,
+          "limit": 456575,
+          "naive": false,
+          "proxy": 7066214,
+          "root": 2
+        },
+        {
+          "actual": 9623239,
+          "limit": 634516,
+          "naive": false,
+          "proxy": 9623239,
+          "root": 1
+        },
+        {
+          "actual": 10652657,
+          "limit": 724726,
+          "naive": false,
+          "proxy": 10652657,
+          "root": 4
+        },
+        {
+          "actual": 19064975,
+          "limit": 1238578,
+          "naive": false,
+          "proxy": 19064975,
+          "root": 3
+        },
+        {
+          "actual": 32252989,
+          "limit": 2346484,
+          "naive": false,
+          "proxy": 32252989,
+          "root": 5
+        }
+      ],
+      "coarse": "915563b890f7dab379e114e9ab69c2ffc62599eb96328a0fa574e6f35debf3a4",
+      "final": 6,
+      "final_circles": 128,
+      "fine": "3af8b50c68a28660ba832b798e830dd72659709588bee025248832f820b13f95",
+      "initial": 6,
+      "initial_circles": 84,
+      "level": 54
+    },
+    {
+      "certificates": [
+        {
+          "actual": 12037664,
+          "limit": 721725,
+          "naive": false,
+          "proxy": 12037664,
+          "root": 0
+        },
+        {
+          "actual": 12158086,
+          "limit": 776841,
+          "naive": false,
+          "proxy": 12158086,
+          "root": 1
+        },
+        {
+          "actual": 15322990,
+          "limit": 1067449,
+          "naive": false,
+          "proxy": 15322990,
+          "root": 2
+        },
+        {
+          "actual": 30528335,
+          "limit": 2224010,
+          "naive": false,
+          "proxy": 30528335,
+          "root": 4
+        },
+        {
+          "actual": 27857489,
+          "limit": 2033812,
+          "naive": false,
+          "proxy": 27857489,
+          "root": 5
+        },
+        {
+          "actual": 49610355,
+          "limit": 5048547,
+          "naive": false,
+          "proxy": 49610355,
+          "root": 3
+        }
+      ],
+      "coarse": "e9fc138b84e3bcc9dbda23424125de11a1a5993b0ad72ad30e5ed6ed68c32ac3",
+      "final": 6,
+      "final_circles": 115,
+      "fine": "4c89d61c03aedf9e20dd6a45f2c269e94a2714f97100ec0ed2113ae9d68e36a1",
+      "initial": 6,
+      "initial_circles": 70,
+      "level": 45
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6512605,
+          "limit": 377798,
+          "naive": false,
+          "proxy": 6512605,
+          "root": 0
+        },
+        {
+          "actual": 10918321,
+          "limit": 686306,
+          "naive": false,
+          "proxy": 10918321,
+          "root": 1
+        },
+        {
+          "actual": 15635228,
+          "limit": 1086325,
+          "naive": false,
+          "proxy": 15635228,
+          "root": 2
+        },
+        {
+          "actual": 11745265,
+          "limit": 794692,
+          "naive": false,
+          "proxy": 11745265,
+          "root": 3
+        },
+        {
+          "actual": 11913132,
+          "limit": 832904,
+          "naive": false,
+          "proxy": 11913132,
+          "root": 4
+        },
+        {
+          "actual": 33640911,
+          "limit": 2589251,
+          "naive": false,
+          "proxy": 33640911,
+          "root": 5
+        }
+      ],
+      "coarse": "b69a80287c3a249da64cd0f8a94be3aa788308fe3d56a3c66e7f6e61626cb35e",
+      "final": 6,
+      "final_circles": 131,
+      "fine": "667e5705e398f4c84398494b9ca1a4225d179f5df6cb42b8a37f0553496c4f6f",
+      "initial": 6,
+      "initial_circles": 84,
+      "level": 46
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7872808,
+          "limit": 497340,
+          "naive": false,
+          "proxy": 7872808,
+          "root": 0
+        },
+        {
+          "actual": 13598178,
+          "limit": 864476,
+          "naive": false,
+          "proxy": 13598178,
+          "root": 2
+        },
+        {
+          "actual": 12649901,
+          "limit": 819698,
+          "naive": false,
+          "proxy": 12649901,
+          "root": 3
+        },
+        {
+          "actual": 11668746,
+          "limit": 786158,
+          "naive": false,
+          "proxy": 11668746,
+          "root": 4
+        },
+        {
+          "actual": 22056511,
+          "limit": 1559499,
+          "naive": false,
+          "proxy": 22056511,
+          "root": 1
+        }
+      ],
+      "coarse": "355b7b1be6896688e89a8d91f7c3fbe353e8d6906534106b7d83e4208c2f5199",
+      "final": 5,
+      "final_circles": 110,
+      "fine": "727a9893dcdb46b680045c1134b8c588a5948faf5d5253469a67cbb9c7bd8d73",
+      "initial": 5,
+      "initial_circles": 72,
+      "level": 50
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7876612,
+          "limit": 530766,
+          "naive": false,
+          "proxy": 7876612,
+          "root": 0
+        },
+        {
+          "actual": 12850811,
+          "limit": 799863,
+          "naive": false,
+          "proxy": 12850811,
+          "root": 2
+        },
+        {
+          "actual": 12551011,
+          "limit": 790720,
+          "naive": false,
+          "proxy": 12551011,
+          "root": 3
+        },
+        {
+          "actual": 11203337,
+          "limit": 756715,
+          "naive": false,
+          "proxy": 11203337,
+          "root": 4
+        },
+        {
+          "actual": 22736696,
+          "limit": 1539154,
+          "naive": false,
+          "proxy": 22736696,
+          "root": 1
+        }
+      ],
+      "coarse": "d39a3c11ed868c80d586c4ebc6652f5c4b7f6f99c2543eedeb20b88f58c6c7a4",
+      "final": 5,
+      "final_circles": 110,
+      "fine": "20b79d683c1bf40073420f8818d0c868fe244e6be0f5d5ec824f380a66f8d2e5",
+      "initial": 5,
+      "initial_circles": 70,
+      "level": 74
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6994660,
+          "limit": 414581,
+          "naive": false,
+          "proxy": 6994660,
+          "root": 0
+        },
+        {
+          "actual": 8567635,
+          "limit": 567120,
+          "naive": false,
+          "proxy": 8567635,
+          "root": 1
+        },
+        {
+          "actual": 9880283,
+          "limit": 613738,
+          "naive": false,
+          "proxy": 9880283,
+          "root": 2
+        },
+        {
+          "actual": 9011759,
+          "limit": 552026,
+          "naive": false,
+          "proxy": 9011759,
+          "root": 3
+        },
+        {
+          "actual": 11073889,
+          "limit": 704380,
+          "naive": false,
+          "proxy": 11073889,
+          "root": 6
+        },
+        {
+          "actual": 15312073,
+          "limit": 1021234,
+          "naive": false,
+          "proxy": 15312073,
+          "root": 4
+        },
+        {
+          "actual": 16642566,
+          "limit": 1145373,
+          "naive": false,
+          "proxy": 16642566,
+          "root": 5
+        }
+      ],
+      "coarse": "3d29de5129e82014e5ac4c68f0f1dba9a2871e615378afd5d7ec9f705b450812",
+      "final": 7,
+      "final_circles": 148,
+      "fine": "d583ad7a93afa09f98a806faa2fffe9ff0202e4e56c4cde925da30279cd59766",
+      "initial": 7,
+      "initial_circles": 97,
+      "level": 18
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6021316,
+          "limit": 344386,
+          "naive": false,
+          "proxy": 6021316,
+          "root": 0
+        },
+        {
+          "actual": 8333485,
+          "limit": 507053,
+          "naive": false,
+          "proxy": 8333485,
+          "root": 1
+        },
+        {
+          "actual": 7575546,
+          "limit": 456468,
+          "naive": false,
+          "proxy": 7575546,
+          "root": 2
+        },
+        {
+          "actual": 13461981,
+          "limit": 898740,
+          "naive": false,
+          "proxy": 13461981,
+          "root": 3
+        },
+        {
+          "actual": 13899055,
+          "limit": 946560,
+          "naive": false,
+          "proxy": 13899055,
+          "root": 4
+        },
+        {
+          "actual": 15484064,
+          "limit": 1088306,
+          "naive": false,
+          "proxy": 15484064,
+          "root": 5
+        }
+      ],
+      "coarse": "b4e6f3bb5efd45a58fc6d2d0d874b1a290579ab54d263a39ba711b4302964d88",
+      "final": 6,
+      "final_circles": 137,
+      "fine": "57700590ec64e609fced01f3422ceea4be65d48cb88e2e5076750e05fb3605a3",
+      "initial": 6,
+      "initial_circles": 94,
+      "level": 20
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5558598,
+          "limit": 321578,
+          "naive": false,
+          "proxy": 5558598,
+          "root": 1
+        },
+        {
+          "actual": 10844768,
+          "limit": 682662,
+          "naive": false,
+          "proxy": 10844768,
+          "root": 0
+        },
+        {
+          "actual": 10407001,
+          "limit": 675454,
+          "naive": false,
+          "proxy": 10407001,
+          "root": 2
+        },
+        {
+          "actual": 16492827,
+          "limit": 1152854,
+          "naive": false,
+          "proxy": 16492827,
+          "root": 3
+        },
+        {
+          "actual": 11995297,
+          "limit": 788789,
+          "naive": false,
+          "proxy": 11995297,
+          "root": 4
+        },
+        {
+          "actual": 13295795,
+          "limit": 900663,
+          "naive": false,
+          "proxy": 13295795,
+          "root": 5
+        },
+        {
+          "actual": 14591443,
+          "limit": 1026813,
+          "naive": false,
+          "proxy": 14591443,
+          "root": 6
+        }
+      ],
+      "coarse": "3cbde955ffb78a8c63182dfc0e1c9bdcd227e1d6105de34c9276634414f43ff1",
+      "final": 7,
+      "final_circles": 154,
+      "fine": "179460653a5adb3676667317dd0a4edf0715b9b7088747fe357a4a1738e22344",
+      "initial": 7,
+      "initial_circles": 101,
+      "level": 15
+    },
+    {
+      "certificates": [
+        {
+          "actual": 9569399,
+          "limit": 630049,
+          "naive": false,
+          "proxy": 9569399,
+          "root": 0
+        },
+        {
+          "actual": 18050022,
+          "limit": 1193588,
+          "naive": false,
+          "proxy": 18050022,
+          "root": 1
+        },
+        {
+          "actual": 12188276,
+          "limit": 798096,
+          "naive": false,
+          "proxy": 12188276,
+          "root": 2
+        },
+        {
+          "actual": 30601869,
+          "limit": 2092550,
+          "naive": false,
+          "proxy": 30601869,
+          "root": 3
+        },
+        {
+          "actual": 38794635,
+          "limit": 2929759,
+          "naive": false,
+          "proxy": 38794635,
+          "root": 4
+        }
+      ],
+      "coarse": "1b2c453981ad301fbcf4d770490434dd592e87c95e314d62496a0174dff93874",
+      "final": 5,
+      "final_circles": 98,
+      "fine": "8d6ce8d0b2d8ca9a5cccdef9cbc423a05544e5e5d54454f7de5ba3a559b55d44",
+      "initial": 5,
+      "initial_circles": 60,
+      "level": 61
+    },
+    {
+      "certificates": [
+        {
+          "actual": 16360558,
+          "limit": 1106248,
+          "naive": false,
+          "proxy": 16360558,
+          "root": 1
+        },
+        {
+          "actual": 18498519,
+          "limit": 1265137,
+          "naive": false,
+          "proxy": 18498519,
+          "root": 0
+        },
+        {
+          "actual": 22314100,
+          "limit": 1565801,
+          "naive": false,
+          "proxy": 22314100,
+          "root": 2
+        },
+        {
+          "actual": 40597729,
+          "limit": 3203182,
+          "naive": false,
+          "proxy": 40597729,
+          "root": 3
+        }
+      ],
+      "coarse": "7583182f6156c06ba34d89cdde6c8fe7882e17a9bfa4be81652acde5a0408421",
+      "final": 4,
+      "final_circles": 81,
+      "fine": "142ea0679ea3de11fccee65367798d4f1924f339a9dc46db386098719c7fb2f4",
+      "initial": 4,
+      "initial_circles": 50,
+      "level": 41
+    },
+    {
+      "certificates": [
+        {
+          "actual": 9746717,
+          "limit": 622909,
+          "naive": false,
+          "proxy": 9746717,
+          "root": 0
+        },
+        {
+          "actual": 15407729,
+          "limit": 963798,
+          "naive": false,
+          "proxy": 15407729,
+          "root": 1
+        },
+        {
+          "actual": 12414891,
+          "limit": 803484,
+          "naive": false,
+          "proxy": 12414891,
+          "root": 2
+        },
+        {
+          "actual": 22330570,
+          "limit": 1606857,
+          "naive": false,
+          "proxy": 22330570,
+          "root": 4
+        },
+        {
+          "actual": 40102634,
+          "limit": 3155503,
+          "naive": false,
+          "proxy": 40102634,
+          "root": 3
+        }
+      ],
+      "coarse": "579085fd90f2c98abb745d50d159336f8e2361023ce9ed251c79cc19b4de7dad",
+      "final": 5,
+      "final_circles": 100,
+      "fine": "8e482f62f0d0c8e75ff540f0768f2528f1637523e68206888fbb574cfcaf8e9e",
+      "initial": 5,
+      "initial_circles": 62,
+      "level": 58
+    },
+    {
+      "certificates": [
+        {
+          "actual": 12955568,
+          "limit": 812491,
+          "naive": false,
+          "proxy": 12955568,
+          "root": 1
+        },
+        {
+          "actual": 19822601,
+          "limit": 1324201,
+          "naive": false,
+          "proxy": 19822601,
+          "root": 0
+        },
+        {
+          "actual": 22519656,
+          "limit": 1579310,
+          "naive": false,
+          "proxy": 22519656,
+          "root": 2
+        },
+        {
+          "actual": 26531572,
+          "limit": 1939454,
+          "naive": false,
+          "proxy": 26531572,
+          "root": 3
+        }
+      ],
+      "coarse": "9acd0dbbbf305f15b5a997194a626d1a51b6bf692f58c78590d7d9e5d9f0b65c",
+      "final": 4,
+      "final_circles": 82,
+      "fine": "c626d0b090c26b2c8b850b62f3764bf4b5e33f13e61c9c93eb684c242af243f5",
+      "initial": 4,
+      "initial_circles": 52,
+      "level": 38
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6976098,
+          "limit": 409684,
+          "naive": false,
+          "proxy": 6976098,
+          "root": 0
+        },
+        {
+          "actual": 7234062,
+          "limit": 430018,
+          "naive": false,
+          "proxy": 7234062,
+          "root": 1
+        },
+        {
+          "actual": 11901714,
+          "limit": 745586,
+          "naive": false,
+          "proxy": 11901714,
+          "root": 2
+        },
+        {
+          "actual": 13447823,
+          "limit": 899936,
+          "naive": false,
+          "proxy": 13447823,
+          "root": 4
+        },
+        {
+          "actual": 16663476,
+          "limit": 1191329,
+          "naive": false,
+          "proxy": 16663476,
+          "root": 5
+        },
+        {
+          "actual": 19517837,
+          "limit": 1444084,
+          "naive": false,
+          "proxy": 19517837,
+          "root": 3
+        }
+      ],
+      "coarse": "857ff56c0cfbc80224e99fd83bed3d099bea99dcae8756ed141b101e4e245fcd",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "92d341cc7d81a1f6e263e2ab9eba13d5e154bf9f08af60e7859f182909ed68b1",
+      "initial": 6,
+      "initial_circles": 90,
+      "level": 8
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8876516,
+          "limit": 531061,
+          "naive": false,
+          "proxy": 8876516,
+          "root": 1
+        },
+        {
+          "actual": 9633726,
+          "limit": 588113,
+          "naive": false,
+          "proxy": 9633726,
+          "root": 0
+        },
+        {
+          "actual": 18867172,
+          "limit": 1374090,
+          "naive": false,
+          "proxy": 18867172,
+          "root": 2
+        },
+        {
+          "actual": 17475254,
+          "limit": 1212110,
+          "naive": false,
+          "proxy": 17475254,
+          "root": 3
+        },
+        {
+          "actual": 31797401,
+          "limit": 2746471,
+          "naive": false,
+          "proxy": 31797401,
+          "root": 5
+        },
+        {
+          "actual": 48992341,
+          "limit": 5079436,
+          "naive": false,
+          "proxy": 48992341,
+          "root": 4
+        },
+        {
+          "actual": 51837251,
+          "limit": 7783996,
+          "naive": false,
+          "proxy": 51837251,
+          "root": 6
+        }
+      ],
+      "coarse": "cce7c5d8a8241c051d6d449f4d5e7112fb3e8b88048071a3c03367f0972a60a8",
+      "final": 7,
+      "final_circles": 135,
+      "fine": "7eda5739a4e71ce16e9dc30ec3d6d8ec940af4d32a794c3e140e173068b9b6d8",
+      "initial": 7,
+      "initial_circles": 79,
+      "level": 21
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5328382,
+          "limit": 300301,
+          "naive": false,
+          "proxy": 5328382,
+          "root": 0
+        },
+        {
+          "actual": 8326187,
+          "limit": 479860,
+          "naive": false,
+          "proxy": 8326187,
+          "root": 1
+        },
+        {
+          "actual": 6193091,
+          "limit": 346115,
+          "naive": false,
+          "proxy": 6193091,
+          "root": 2
+        },
+        {
+          "actual": 11254761,
+          "limit": 715514,
+          "naive": false,
+          "proxy": 11254761,
+          "root": 3
+        },
+        {
+          "actual": 19506001,
+          "limit": 1408413,
+          "naive": false,
+          "proxy": 19506001,
+          "root": 4
+        },
+        {
+          "actual": 36747278,
+          "limit": 3029497,
+          "naive": false,
+          "proxy": 36747278,
+          "root": 5
+        }
+      ],
+      "coarse": "35a614f11688673972b20c868e92aa372b7217fed42e831622b8106e9d0b8573",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "b5a8724922b017476f1bd7fd5c67e10a119a22a47a2735e6c47d0b75011f6b94",
+      "initial": 6,
+      "initial_circles": 90,
+      "level": 65
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4492478,
+          "limit": 288339,
+          "naive": false,
+          "proxy": 4492478,
+          "root": 0
+        },
+        {
+          "actual": 6680932,
+          "limit": 443895,
+          "naive": false,
+          "proxy": 6680932,
+          "root": 2
+        },
+        {
+          "actual": 9782280,
+          "limit": 623219,
+          "naive": false,
+          "proxy": 9782280,
+          "root": 1
+        },
+        {
+          "actual": 17592275,
+          "limit": 1217927,
+          "naive": false,
+          "proxy": 17592275,
+          "root": 3
+        },
+        {
+          "actual": 12339372,
+          "limit": 780445,
+          "naive": false,
+          "proxy": 12339372,
+          "root": 4
+        },
+        {
+          "actual": 24447976,
+          "limit": 1697449,
+          "naive": false,
+          "proxy": 24447976,
+          "root": 5
+        }
+      ],
+      "coarse": "bc5113a155f6df2843ff26f405130332dbe7c6f5c9284cb53f1bf8b2b7f40ba7",
+      "final": 6,
+      "final_circles": 133,
+      "fine": "26fcaf171e152c8481edf7064c8b7e7b14db10f9e378036460333dd17d594bae",
+      "initial": 6,
+      "initial_circles": 90,
+      "level": 66
+    },
+    {
+      "certificates": [
+        {
+          "actual": 3550004,
+          "limit": 193434,
+          "naive": false,
+          "proxy": 3550004,
+          "root": 0
+        },
+        {
+          "actual": 11837312,
+          "limit": 749268,
+          "naive": false,
+          "proxy": 11837312,
+          "root": 1
+        },
+        {
+          "actual": 11733821,
+          "limit": 748591,
+          "naive": false,
+          "proxy": 11733821,
+          "root": 2
+        },
+        {
+          "actual": 21696941,
+          "limit": 1734289,
+          "naive": false,
+          "proxy": 21696941,
+          "root": 3
+        },
+        {
+          "actual": 27515829,
+          "limit": 2290110,
+          "naive": false,
+          "proxy": 27515829,
+          "root": 4
+        },
+        {
+          "actual": 26483626,
+          "limit": 2090889,
+          "naive": false,
+          "proxy": 26483626,
+          "root": 5
+        }
+      ],
+      "coarse": "f6572303b014d961aee02d2ff460231afa7561800ecfaab46dcfce034d61cc4a",
+      "final": 6,
+      "final_circles": 126,
+      "fine": "0202c8e94decdb6e86c4b841f31243e7445f99e9ca19e0bcb4e64561694965a8",
+      "initial": 6,
+      "initial_circles": 84,
+      "level": 27
+    },
+    {
+      "certificates": [
+        {
+          "actual": 10169841,
+          "limit": 624739,
+          "naive": false,
+          "proxy": 10169841,
+          "root": 0
+        },
+        {
+          "actual": 9266399,
+          "limit": 569506,
+          "naive": false,
+          "proxy": 9266399,
+          "root": 1
+        },
+        {
+          "actual": 12870604,
+          "limit": 830054,
+          "naive": false,
+          "proxy": 12870604,
+          "root": 2
+        },
+        {
+          "actual": 12436547,
+          "limit": 800135,
+          "naive": false,
+          "proxy": 12436547,
+          "root": 3
+        },
+        {
+          "actual": 36362964,
+          "limit": 3345212,
+          "naive": false,
+          "proxy": 36362964,
+          "root": 4
+        },
+        {
+          "actual": 49276574,
+          "limit": 6442709,
+          "naive": false,
+          "proxy": 49276574,
+          "root": 5
+        }
+      ],
+      "coarse": "6b22b3c24ff7f53a1916aadeec318733eba2a796e8e8b2e056b27e701a9e3b41",
+      "final": 6,
+      "final_circles": 123,
+      "fine": "4befd29a735111b843e394d5e18c879630b56b776457f37e20e024cab8481364",
+      "initial": 6,
+      "initial_circles": 75,
+      "level": 16
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8124204,
+          "limit": 544653,
+          "naive": false,
+          "proxy": 8124204,
+          "root": 0
+        },
+        {
+          "actual": 31598869,
+          "limit": 2318427,
+          "naive": false,
+          "proxy": 31598869,
+          "root": 2
+        },
+        {
+          "actual": 52008862,
+          "limit": 4501317,
+          "naive": false,
+          "proxy": 52008862,
+          "root": 3
+        }
+      ],
+      "coarse": "0e2156d9bb7ad394d6d6462c3f15440c8762201849408560525c8c5f252bd172",
+      "final": 4,
+      "final_circles": 69,
+      "fine": "ff09ed159b840c2544b058e998c9399ee9c75e537ee8f7b1ee01c97a0020ae8e",
+      "initial": 3,
+      "initial_circles": 29,
+      "level": 49
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4812763,
+          "limit": 272800,
+          "naive": false,
+          "proxy": 4812763,
+          "root": 0
+        },
+        {
+          "actual": 5526686,
+          "limit": 319725,
+          "naive": false,
+          "proxy": 5526686,
+          "root": 2
+        },
+        {
+          "actual": 7136818,
+          "limit": 422862,
+          "naive": false,
+          "proxy": 7136818,
+          "root": 3
+        },
+        {
+          "actual": 10569787,
+          "limit": 646718,
+          "naive": false,
+          "proxy": 10569787,
+          "root": 1
+        },
+        {
+          "actual": 15754820,
+          "limit": 1095280,
+          "naive": false,
+          "proxy": 15754820,
+          "root": 4
+        },
+        {
+          "actual": 17696856,
+          "limit": 1264957,
+          "naive": false,
+          "proxy": 17696856,
+          "root": 5
+        }
+      ],
+      "coarse": "057c773a40ccf9efcdc122e1b3aae36d5b7f394841a3c14ad7c524701b60b607",
+      "final": 6,
+      "final_circles": 139,
+      "fine": "51fd9efe3b25ab18dc5be9dcb984057f19b22512d33288d338a628587ac3da15",
+      "initial": 6,
+      "initial_circles": 95,
+      "level": 10
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8783999,
+          "limit": 563851,
+          "naive": false,
+          "proxy": 8783999,
+          "root": 0
+        },
+        {
+          "actual": 20099844,
+          "limit": 1325124,
+          "naive": false,
+          "proxy": 20099844,
+          "root": 1
+        },
+        {
+          "actual": 35161967,
+          "limit": 2635319,
+          "naive": false,
+          "proxy": 35161967,
+          "root": 2
+        }
+      ],
+      "coarse": "b135344f0e3db785f1a0a4586eed06d81f178a6afcd6337b733008fec03d91eb",
+      "final": 3,
+      "final_circles": 63,
+      "fine": "8b225c68eec4ac3d96b45b71b0e9bfdfcdcdbe47099ee784b2c8cdba50cf09da",
+      "initial": 3,
+      "initial_circles": 39,
+      "level": 53
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8949094,
+          "limit": 562752,
+          "naive": false,
+          "proxy": 8949094,
+          "root": 0
+        },
+        {
+          "actual": 18889986,
+          "limit": 1261860,
+          "naive": false,
+          "proxy": 18889986,
+          "root": 1
+        },
+        {
+          "actual": 18909627,
+          "limit": 1308752,
+          "naive": false,
+          "proxy": 18909627,
+          "root": 2
+        },
+        {
+          "actual": 27638034,
+          "limit": 1993253,
+          "naive": false,
+          "proxy": 27638034,
+          "root": 4
+        },
+        {
+          "actual": 39851562,
+          "limit": 2969063,
+          "naive": false,
+          "proxy": 39851562,
+          "root": 3
+        }
+      ],
+      "coarse": "0430d00f35da9e8e78b62fb43fb8edbb6cc5e16ebccad2963251fb664eed2d37",
+      "final": 5,
+      "final_circles": 99,
+      "fine": "c132a723679c4c277b525b6b005ba6454f747712d1fcd9d0f899bb1b07863453",
+      "initial": 5,
+      "initial_circles": 60,
+      "level": 69
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5737036,
+          "limit": 330211,
+          "naive": false,
+          "proxy": 5737036,
+          "root": 1
+        },
+        {
+          "actual": 9815293,
+          "limit": 591499,
+          "naive": false,
+          "proxy": 9815293,
+          "root": 0
+        },
+        {
+          "actual": 14444396,
+          "limit": 1040370,
+          "naive": false,
+          "proxy": 14444396,
+          "root": 3
+        },
+        {
+          "actual": 18662355,
+          "limit": 1333063,
+          "naive": false,
+          "proxy": 18662355,
+          "root": 2
+        }
+      ],
+      "coarse": "03831112d09d131df66a402481c0bd9de2ea18d6b06b1d9f1922df94588425f8",
+      "final": 4,
+      "final_circles": 90,
+      "fine": "ee10342ad7616e2b3b22b733b77dfdd4e49cede19dd9801b6e63d92f880a9433",
+      "initial": 4,
+      "initial_circles": 60,
+      "level": 26
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6616657,
+          "limit": 404491,
+          "naive": false,
+          "proxy": 6616657,
+          "root": 0
+        },
+        {
+          "actual": 14951188,
+          "limit": 974651,
+          "naive": false,
+          "proxy": 14951188,
+          "root": 1
+        },
+        {
+          "actual": 16418139,
+          "limit": 1130202,
+          "naive": false,
+          "proxy": 16418139,
+          "root": 2
+        },
+        {
+          "actual": 11939280,
+          "limit": 793476,
+          "naive": false,
+          "proxy": 11939280,
+          "root": 3
+        },
+        {
+          "actual": 12719484,
+          "limit": 865948,
+          "naive": false,
+          "proxy": 12719484,
+          "root": 4
+        },
+        {
+          "actual": 11862323,
+          "limit": 803440,
+          "naive": false,
+          "proxy": 11862323,
+          "root": 5
+        }
+      ],
+      "coarse": "d675b540767bf20b440986313a5c64db2dcc7b7fe502b34a64f20b18d4411210",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "94502d6f95d9303a07b664fe3897544a35df04627e5572f033a070124f22dbd9",
+      "initial": 6,
+      "initial_circles": 87,
+      "level": 73
+    },
+    {
+      "certificates": [
+        {
+          "actual": 11259425,
+          "limit": 695268,
+          "naive": false,
+          "proxy": 11259425,
+          "root": 1
+        },
+        {
+          "actual": 10479128,
+          "limit": 646223,
+          "naive": false,
+          "proxy": 10479128,
+          "root": 0
+        },
+        {
+          "actual": 12921340,
+          "limit": 851425,
+          "naive": false,
+          "proxy": 12921340,
+          "root": 4
+        },
+        {
+          "actual": 13357449,
+          "limit": 902424,
+          "naive": false,
+          "proxy": 13357449,
+          "root": 5
+        },
+        {
+          "actual": 17689415,
+          "limit": 1234382,
+          "naive": false,
+          "proxy": 17689415,
+          "root": 2
+        },
+        {
+          "actual": 20976945,
+          "limit": 1550384,
+          "naive": false,
+          "proxy": 20976945,
+          "root": 3
+        }
+      ],
+      "coarse": "0185bb818f01892cd683f78cf84c982d58ab8994cc9318265521497850614825",
+      "final": 6,
+      "final_circles": 131,
+      "fine": "c083e6531e69c4ffac2b3129b1caee65485b64c3e821cdd846667435f742910d",
+      "initial": 6,
+      "initial_circles": 84,
+      "level": 0
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8967080,
+          "limit": 525941,
+          "naive": false,
+          "proxy": 8967080,
+          "root": 0
+        },
+        {
+          "actual": 8933413,
+          "limit": 577284,
+          "naive": false,
+          "proxy": 8933413,
+          "root": 1
+        },
+        {
+          "actual": 12502283,
+          "limit": 761550,
+          "naive": false,
+          "proxy": 12502283,
+          "root": 2
+        },
+        {
+          "actual": 17925912,
+          "limit": 1182291,
+          "naive": false,
+          "proxy": 17925912,
+          "root": 3
+        },
+        {
+          "actual": 11780620,
+          "limit": 838424,
+          "naive": false,
+          "proxy": 11780620,
+          "root": 4
+        }
+      ],
+      "coarse": "b2172b56e00f1857e5ab17a109d263d978ef70e60c8ca6cf6f1cfcb68bde3d6a",
+      "final": 5,
+      "final_circles": 106,
+      "fine": "441ede9edac9dfa66ae03ba8866d2fea32900c9161b7bfa26e33bedaf88f3b4c",
+      "initial": 5,
+      "initial_circles": 69,
+      "level": 34
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7442741,
+          "limit": 423052,
+          "naive": false,
+          "proxy": 7442741,
+          "root": 0
+        },
+        {
+          "actual": 11821689,
+          "limit": 720812,
+          "naive": false,
+          "proxy": 11821689,
+          "root": 3
+        },
+        {
+          "actual": 9667440,
+          "limit": 600954,
+          "naive": false,
+          "proxy": 9667440,
+          "root": 1
+        },
+        {
+          "actual": 8199920,
+          "limit": 574538,
+          "naive": false,
+          "proxy": 8199920,
+          "root": 2
+        },
+        {
+          "actual": 16133425,
+          "limit": 1094615,
+          "naive": false,
+          "proxy": 16133425,
+          "root": 4
+        }
+      ],
+      "coarse": "81620749254498ce43207daeab77c5f3f5ef16d809b0ae3ec151a04d77a79085",
+      "final": 5,
+      "final_circles": 109,
+      "fine": "86f1406ce758f8ae2b15b537f834ce3f0aadba3aea998243e787fac7a11d7172",
+      "initial": 5,
+      "initial_circles": 72,
+      "level": 43
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8948489,
+          "limit": 512907,
+          "naive": false,
+          "proxy": 8948489,
+          "root": 0
+        },
+        {
+          "actual": 6005168,
+          "limit": 376279,
+          "naive": false,
+          "proxy": 6005168,
+          "root": 1
+        },
+        {
+          "actual": 13457910,
+          "limit": 885302,
+          "naive": false,
+          "proxy": 13457910,
+          "root": 3
+        },
+        {
+          "actual": 12927595,
+          "limit": 830486,
+          "naive": false,
+          "proxy": 12927595,
+          "root": 4
+        },
+        {
+          "actual": 20504171,
+          "limit": 1481333,
+          "naive": false,
+          "proxy": 20504171,
+          "root": 2
+        }
+      ],
+      "coarse": "55c22990b45aedc9633ee377c86ba01c416d81a6662bbae5d7b711443e8daa60",
+      "final": 5,
+      "final_circles": 112,
+      "fine": "9127cae59f925868de154cd785dc254974862fee3700a949e1abe841610de0e9",
+      "initial": 5,
+      "initial_circles": 75,
+      "level": 55
+    },
+    {
+      "certificates": [
+        {
+          "actual": 269909,
+          "limit": 20175,
+          "naive": false,
+          "proxy": 269909,
+          "root": 0
+        },
+        {
+          "actual": 1355160,
+          "limit": 88546,
+          "naive": false,
+          "proxy": 1355160,
+          "root": 1
+        },
+        {
+          "actual": 10646270,
+          "limit": 643173,
+          "naive": false,
+          "proxy": 10646270,
+          "root": 2
+        },
+        {
+          "actual": 23112635,
+          "limit": 1631133,
+          "naive": false,
+          "proxy": 23112635,
+          "root": 3
+        }
+      ],
+      "coarse": "0380ddaecf3bc5542856f7fa9b59a05e38b88111d44db4d17cc71f9b2cbe50c1",
+      "final": 4,
+      "final_circles": 102,
+      "fine": "946ecc8426d0d80f9cae579ce385ea752ac738c164aa9afea48c643d58a385c3",
+      "initial": 4,
+      "initial_circles": 76,
+      "level": 68
+    },
+    {
+      "certificates": [
+        {
+          "actual": 389161,
+          "limit": 27728,
+          "naive": false,
+          "proxy": 389161,
+          "root": 0
+        },
+        {
+          "actual": 1325992,
+          "limit": 92651,
+          "naive": false,
+          "proxy": 1325992,
+          "root": 1
+        },
+        {
+          "actual": 5689127,
+          "limit": 325698,
+          "naive": false,
+          "proxy": 5689127,
+          "root": 2
+        },
+        {
+          "actual": 8068646,
+          "limit": 506788,
+          "naive": false,
+          "proxy": 8068646,
+          "root": 3
+        }
+      ],
+      "coarse": "077225371097c3cb6e043abd93d45dba0c82a7606ae857ec10941e08e57f71ff",
+      "final": 4,
+      "final_circles": 106,
+      "fine": "948ec1edfe087361eacd4f6e5fb32cf3372fa5b4f69d2ac5b803f208704480cb",
+      "initial": 4,
+      "initial_circles": 82,
+      "level": 2
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8594740,
+          "limit": 502580,
+          "naive": false,
+          "proxy": 8594740,
+          "root": 0
+        },
+        {
+          "actual": 9927568,
+          "limit": 655836,
+          "naive": false,
+          "proxy": 9927568,
+          "root": 1
+        },
+        {
+          "actual": 31693098,
+          "limit": 2409737,
+          "naive": false,
+          "proxy": 31693098,
+          "root": 3
+        },
+        {
+          "actual": 31126112,
+          "limit": 16384000,
+          "naive": false,
+          "proxy": 44564993,
+          "root": 2
+        }
+      ],
+      "coarse": "f96b3bcf0e808db53d069226293ab68b5a8a5f24d700f5f73eedb0288f802030",
+      "final": 6,
+      "final_circles": 93,
+      "fine": "06ef81e4de3d519213b6b6d214723ccbf1d1f456fdccd30b6c0c56ac7fdbd233",
+      "initial": 4,
+      "initial_circles": 44,
+      "level": 39
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4164523,
+          "limit": 231474,
+          "naive": false,
+          "proxy": 4164523,
+          "root": 0
+        },
+        {
+          "actual": 6950330,
+          "limit": 402339,
+          "naive": false,
+          "proxy": 6950330,
+          "root": 1
+        },
+        {
+          "actual": 13330532,
+          "limit": 854986,
+          "naive": false,
+          "proxy": 13330532,
+          "root": 2
+        },
+        {
+          "actual": 12054367,
+          "limit": 753290,
+          "naive": false,
+          "proxy": 12054367,
+          "root": 3
+        },
+        {
+          "actual": 44772875,
+          "limit": 4381387,
+          "naive": false,
+          "proxy": 44772875,
+          "root": 4
+        }
+      ],
+      "coarse": "3fcd29fa703e343dfb1bc3a067d633435566b2ef59957af9ab3f671d997d7cae",
+      "final": 5,
+      "final_circles": 111,
+      "fine": "82535450613af7761616894ac874ba03fe64ee22194aa092e7091ca95f865634",
+      "initial": 5,
+      "initial_circles": 73,
+      "level": 1
+    },
+    {
+      "certificates": [
+        {
+          "actual": 3950882,
+          "limit": 241882,
+          "naive": false,
+          "proxy": 3950882,
+          "root": 0
+        },
+        {
+          "actual": 6941494,
+          "limit": 411526,
+          "naive": false,
+          "proxy": 6941494,
+          "root": 1
+        },
+        {
+          "actual": 14234469,
+          "limit": 919025,
+          "naive": false,
+          "proxy": 14234469,
+          "root": 2
+        },
+        {
+          "actual": 13599519,
+          "limit": 926315,
+          "naive": false,
+          "proxy": 13599519,
+          "root": 3
+        },
+        {
+          "actual": 24954525,
+          "limit": 1852444,
+          "naive": false,
+          "proxy": 24954525,
+          "root": 4
+        }
+      ],
+      "coarse": "966963b07fe6ea23646d06989f601c4240238fb9e26a4ce888d9073e63813e9f",
+      "final": 5,
+      "final_circles": 112,
+      "fine": "1b4ae342dde75333ed9bf7b414d45d8532be565926342cfdb6d555cdd595631d",
+      "initial": 5,
+      "initial_circles": 76,
+      "level": 59
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6950509,
+          "limit": 404687,
+          "naive": false,
+          "proxy": 6950509,
+          "root": 0
+        },
+        {
+          "actual": 7503986,
+          "limit": 445474,
+          "naive": false,
+          "proxy": 7503986,
+          "root": 1
+        },
+        {
+          "actual": 11696656,
+          "limit": 742933,
+          "naive": false,
+          "proxy": 11696656,
+          "root": 4
+        },
+        {
+          "actual": 16973160,
+          "limit": 1164969,
+          "naive": false,
+          "proxy": 16973160,
+          "root": 2
+        },
+        {
+          "actual": 14514867,
+          "limit": 974753,
+          "naive": false,
+          "proxy": 14514867,
+          "root": 5
+        },
+        {
+          "actual": 17888204,
+          "limit": 1256257,
+          "naive": false,
+          "proxy": 17888204,
+          "root": 3
+        }
+      ],
+      "coarse": "90683f13f5ea793cbc7bb86ae87846ae94f780c77ae437188d08af548f29c382",
+      "final": 6,
+      "final_circles": 134,
+      "fine": "2dfac82b1929a4f213d48939ec5a194f2417a8a2159c1ef78df366ef1a385064",
+      "initial": 6,
+      "initial_circles": 90,
+      "level": 25
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8303755,
+          "limit": 479145,
+          "naive": false,
+          "proxy": 8303755,
+          "root": 0
+        },
+        {
+          "actual": 6942631,
+          "limit": 393250,
+          "naive": false,
+          "proxy": 6942631,
+          "root": 1
+        },
+        {
+          "actual": 7132520,
+          "limit": 413252,
+          "naive": false,
+          "proxy": 7132520,
+          "root": 3
+        },
+        {
+          "actual": 10369826,
+          "limit": 633724,
+          "naive": false,
+          "proxy": 10369826,
+          "root": 2
+        },
+        {
+          "actual": 14829881,
+          "limit": 1028554,
+          "naive": false,
+          "proxy": 14829881,
+          "root": 4
+        },
+        {
+          "actual": 37958826,
+          "limit": 3144966,
+          "naive": false,
+          "proxy": 37958826,
+          "root": 5
+        }
+      ],
+      "coarse": "c2273743a7ae6e019e4e98d8be72953a6e72f589e7f0796b36e1560680efd46e",
+      "final": 6,
+      "final_circles": 135,
+      "fine": "1dd56b9a8c08dc463e99e928fc3305488ffcbfa51ee640c39d072f6282496d5b",
+      "initial": 6,
+      "initial_circles": 90,
+      "level": 32
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7288727,
+          "limit": 465983,
+          "naive": false,
+          "proxy": 7288727,
+          "root": 0
+        },
+        {
+          "actual": 12455859,
+          "limit": 825245,
+          "naive": false,
+          "proxy": 12455859,
+          "root": 2
+        },
+        {
+          "actual": 13502111,
+          "limit": 914590,
+          "naive": false,
+          "proxy": 13502111,
+          "root": 3
+        },
+        {
+          "actual": 22657985,
+          "limit": 1530358,
+          "naive": false,
+          "proxy": 22657985,
+          "root": 1
+        },
+        {
+          "actual": 39036355,
+          "limit": 2973532,
+          "naive": false,
+          "proxy": 39036355,
+          "root": 4
+        }
+      ],
+      "coarse": "1aeed46ff0bd3cd5d75a3c41f9ae7dbb3e5bceeb42d494c8fc7795672b113718",
+      "final": 5,
+      "final_circles": 103,
+      "fine": "7dcda08bdc76551ef7cace5133c92da47878baacd141f63dd0d77ecc96153b0c",
+      "initial": 5,
+      "initial_circles": 64,
+      "level": 75
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5241406,
+          "limit": 295142,
+          "naive": false,
+          "proxy": 5241406,
+          "root": 0
+        },
+        {
+          "actual": 17453529,
+          "limit": 1145475,
+          "naive": false,
+          "proxy": 17453529,
+          "root": 1
+        },
+        {
+          "actual": 12169069,
+          "limit": 806254,
+          "naive": false,
+          "proxy": 12169069,
+          "root": 2
+        },
+        {
+          "actual": 15776138,
+          "limit": 1121606,
+          "naive": false,
+          "proxy": 15776138,
+          "root": 3
+        },
+        {
+          "actual": 21822924,
+          "limit": 1635269,
+          "naive": false,
+          "proxy": 21822924,
+          "root": 4
+        }
+      ],
+      "coarse": "d9a888f197a2c1fcf68ba8d677f685c428b19fa5945f9f54038812c6de2df0e1",
+      "final": 5,
+      "final_circles": 107,
+      "fine": "579095790b0afa63a52e93fc0bb5a581d22633227e37521ab5939de7e6ba87d5",
+      "initial": 5,
+      "initial_circles": 71,
+      "level": 30
+    },
+    {
+      "certificates": [
+        {
+          "actual": 9493634,
+          "limit": 559301,
+          "naive": false,
+          "proxy": 9493634,
+          "root": 0
+        },
+        {
+          "actual": 9740563,
+          "limit": 577350,
+          "naive": false,
+          "proxy": 9740563,
+          "root": 1
+        },
+        {
+          "actual": 9704593,
+          "limit": 651516,
+          "naive": false,
+          "proxy": 9704593,
+          "root": 2
+        },
+        {
+          "actual": 22126041,
+          "limit": 1537661,
+          "naive": false,
+          "proxy": 22126041,
+          "root": 4
+        },
+        {
+          "actual": 49066484,
+          "limit": 5213853,
+          "naive": false,
+          "proxy": 49066484,
+          "root": 3
+        }
+      ],
+      "coarse": "d91596f97f85b43cdc10bdf16384e3d0b3f0327427aaaa11c623c7e5e5b83636",
+      "final": 5,
+      "final_circles": 102,
+      "fine": "189e9b58ffa996ff7145907dea7852f2d308a1f69f0aa36b459192431c49bf7c",
+      "initial": 5,
+      "initial_circles": 63,
+      "level": 33
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8357962,
+          "limit": 513362,
+          "naive": false,
+          "proxy": 8357962,
+          "root": 0
+        },
+        {
+          "actual": 12046330,
+          "limit": 770417,
+          "naive": false,
+          "proxy": 12046330,
+          "root": 1
+        },
+        {
+          "actual": 15947675,
+          "limit": 1212409,
+          "naive": false,
+          "proxy": 15947675,
+          "root": 3
+        },
+        {
+          "actual": 24035160,
+          "limit": 1803200,
+          "naive": false,
+          "proxy": 24035160,
+          "root": 4
+        },
+        {
+          "actual": 24503082,
+          "limit": 2004812,
+          "naive": false,
+          "proxy": 24503082,
+          "root": 5
+        }
+      ],
+      "coarse": "bedfcd65e6fcbd474560a1ae5e82bead0bd1f10e21cc96487d9e1b687dc5ee1e",
+      "final": 6,
+      "final_circles": 111,
+      "fine": "d73093efce402facb30cff04f3aeee1d7d0b9bae5c63be5fb7289066eb2e7276",
+      "initial": 5,
+      "initial_circles": 68,
+      "level": 12
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4896997,
+          "limit": 268807,
+          "naive": false,
+          "proxy": 4896997,
+          "root": 0
+        },
+        {
+          "actual": 6801842,
+          "limit": 388143,
+          "naive": false,
+          "proxy": 6801842,
+          "root": 1
+        },
+        {
+          "actual": 6215462,
+          "limit": 371172,
+          "naive": false,
+          "proxy": 6215462,
+          "root": 2
+        },
+        {
+          "actual": 10096966,
+          "limit": 661401,
+          "naive": false,
+          "proxy": 10096966,
+          "root": 3
+        },
+        {
+          "actual": 7973012,
+          "limit": 552483,
+          "naive": false,
+          "proxy": 7973012,
+          "root": 4
+        }
+      ],
+      "coarse": "f402a97635ae9dd50a6820c38f5cc35333ca50beab6f880c58f0f729e2a6d7b1",
+      "final": 5,
+      "final_circles": 117,
+      "fine": "70a9688168b757eea6447f09c5036692a83f8138d6bc1dfacef44bba38823a88",
+      "initial": 5,
+      "initial_circles": 80,
+      "level": 37
+    },
+    {
+      "certificates": [
+        {
+          "actual": 2752429,
+          "limit": 177327,
+          "naive": false,
+          "proxy": 2752429,
+          "root": 0
+        },
+        {
+          "actual": 7805649,
+          "limit": 522242,
+          "naive": false,
+          "proxy": 7805649,
+          "root": 1
+        },
+        {
+          "actual": 12128676,
+          "limit": 715290,
+          "naive": false,
+          "proxy": 12128676,
+          "root": 2
+        },
+        {
+          "actual": 14030900,
+          "limit": 916128,
+          "naive": false,
+          "proxy": 14030900,
+          "root": 3
+        },
+        {
+          "actual": 45211071,
+          "limit": 3511400,
+          "naive": false,
+          "proxy": 45211071,
+          "root": 4
+        }
+      ],
+      "coarse": "5b4f6c09a47ec6b28e86f3bcd7253dcc14b5d186bca2588a170dcfa59a0f22e8",
+      "final": 5,
+      "final_circles": 106,
+      "fine": "1554f490c8b4a9aea5625531c5d4a44bdae44bf253e3aff972b6d54390f82b48",
+      "initial": 5,
+      "initial_circles": 69,
+      "level": 70
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7760929,
+          "limit": 443814,
+          "naive": false,
+          "proxy": 7760929,
+          "root": 0
+        },
+        {
+          "actual": 8867711,
+          "limit": 560124,
+          "naive": false,
+          "proxy": 8867711,
+          "root": 1
+        },
+        {
+          "actual": 18221520,
+          "limit": 1175871,
+          "naive": false,
+          "proxy": 18221520,
+          "root": 2
+        },
+        {
+          "actual": 16879849,
+          "limit": 1081775,
+          "naive": false,
+          "proxy": 16879849,
+          "root": 3
+        },
+        {
+          "actual": 19645953,
+          "limit": 1393679,
+          "naive": false,
+          "proxy": 19645953,
+          "root": 4
+        },
+        {
+          "actual": 21492199,
+          "limit": 1563123,
+          "naive": false,
+          "proxy": 21492199,
+          "root": 5
+        }
+      ],
+      "coarse": "a4a4b8ebab364e951a855a13cc6de20d2e43b5921e452a78e5385c8648c409d0",
+      "final": 6,
+      "final_circles": 131,
+      "fine": "afa15471a14bb3e213c19c9a64ff86a0d577d2687a594e7cdfaa4c87424055db",
+      "initial": 6,
+      "initial_circles": 85,
+      "level": 44
+    },
+    {
+      "certificates": [
+        {
+          "actual": 8006992,
+          "limit": 481976,
+          "naive": false,
+          "proxy": 8006992,
+          "root": 0
+        },
+        {
+          "actual": 7119679,
+          "limit": 426794,
+          "naive": false,
+          "proxy": 7119679,
+          "root": 2
+        },
+        {
+          "actual": 11347793,
+          "limit": 719698,
+          "naive": false,
+          "proxy": 11347793,
+          "root": 4
+        },
+        {
+          "actual": 9188849,
+          "limit": 571405,
+          "naive": false,
+          "proxy": 9188849,
+          "root": 1
+        },
+        {
+          "actual": 15877862,
+          "limit": 1136745,
+          "naive": false,
+          "proxy": 15877862,
+          "root": 5
+        },
+        {
+          "actual": 21935853,
+          "limit": 1629193,
+          "naive": false,
+          "proxy": 21935853,
+          "root": 3
+        }
+      ],
+      "coarse": "8cee86190bd2c81a9cfd6ac1c5914f140f0a2b2165d1c0e774d6723e3bde151c",
+      "final": 6,
+      "final_circles": 135,
+      "fine": "7300dcd089745a071eb5f1588363205b4da38bc8a57da59ac4eecba4fe69c20e",
+      "initial": 6,
+      "initial_circles": 91,
+      "level": 13
+    },
+    {
+      "certificates": [
+        {
+          "actual": 11306797,
+          "limit": 678104,
+          "naive": false,
+          "proxy": 11306797,
+          "root": 0
+        },
+        {
+          "actual": 16783926,
+          "limit": 1086160,
+          "naive": false,
+          "proxy": 16783926,
+          "root": 2
+        },
+        {
+          "actual": 14475821,
+          "limit": 915174,
+          "naive": false,
+          "proxy": 14475821,
+          "root": 3
+        },
+        {
+          "actual": 19860949,
+          "limit": 1320577,
+          "naive": false,
+          "proxy": 19860949,
+          "root": 1
+        },
+        {
+          "actual": 24918863,
+          "limit": 1817069,
+          "naive": false,
+          "proxy": 24918863,
+          "root": 4
+        },
+        {
+          "actual": 24277553,
+          "limit": 1777330,
+          "naive": false,
+          "proxy": 24277553,
+          "root": 5
+        }
+      ],
+      "coarse": "4069d7d1d882eb0324e6e06108602e5425f9cb0e5875300a73bcc32068d3684c",
+      "final": 6,
+      "final_circles": 126,
+      "fine": "d190fb7dfdc0c49f4e6a02d7a53a76f1f765d5a1232e5e118b9e73282fb10fbd",
+      "initial": 6,
+      "initial_circles": 80,
+      "level": 35
+    },
+    {
+      "certificates": [
+        {
+          "actual": 16345950,
+          "limit": 1065460,
+          "naive": false,
+          "proxy": 16345950,
+          "root": 1
+        },
+        {
+          "actual": 13099378,
+          "limit": 817433,
+          "naive": false,
+          "proxy": 13099378,
+          "root": 2
+        },
+        {
+          "actual": 13628949,
+          "limit": 880390,
+          "naive": false,
+          "proxy": 13628949,
+          "root": 3
+        },
+        {
+          "actual": 22412821,
+          "limit": 1592378,
+          "naive": false,
+          "proxy": 22412821,
+          "root": 0
+        },
+        {
+          "actual": 20243305,
+          "limit": 1485193,
+          "naive": false,
+          "proxy": 20243305,
+          "root": 4
+        },
+        {
+          "actual": 28542413,
+          "limit": 2235051,
+          "naive": false,
+          "proxy": 28542413,
+          "root": 5
+        }
+      ],
+      "coarse": "ec1b005f77092f124aaa12e2a115494315667662330d8a493bafd4da6861d479",
+      "final": 6,
+      "final_circles": 127,
+      "fine": "cb9d7dac0a1f03ac8347c23fc70aa6d68fa601c1d738ba0ce2665884463eb11e",
+      "initial": 6,
+      "initial_circles": 80,
+      "level": 24
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7696515,
+          "limit": 492660,
+          "naive": false,
+          "proxy": 7696515,
+          "root": 0
+        },
+        {
+          "actual": 17458891,
+          "limit": 1198269,
+          "naive": false,
+          "proxy": 17458891,
+          "root": 1
+        },
+        {
+          "actual": 31376222,
+          "limit": 2287477,
+          "naive": false,
+          "proxy": 31376222,
+          "root": 3
+        },
+        {
+          "actual": 38328931,
+          "limit": 2898341,
+          "naive": false,
+          "proxy": 38328931,
+          "root": 2
+        }
+      ],
+      "coarse": "62e79668fc728f9e66a17d923191147bc7c12e14e74edf3d760fad98d4d2e9b8",
+      "final": 4,
+      "final_circles": 80,
+      "fine": "7769efda4b1c28979fec7d7e2455a59fd2d88f4a455d11046c040fe138fcf8c4",
+      "initial": 4,
+      "initial_circles": 50,
+      "level": 62
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6574655,
+          "limit": 386921,
+          "naive": false,
+          "proxy": 6574655,
+          "root": 0
+        },
+        {
+          "actual": 8212459,
+          "limit": 498078,
+          "naive": false,
+          "proxy": 8212459,
+          "root": 1
+        },
+        {
+          "actual": 9379283,
+          "limit": 581318,
+          "naive": false,
+          "proxy": 9379283,
+          "root": 2
+        },
+        {
+          "actual": 17373453,
+          "limit": 1215669,
+          "naive": false,
+          "proxy": 17373453,
+          "root": 3
+        },
+        {
+          "actual": 11898363,
+          "limit": 775934,
+          "naive": false,
+          "proxy": 11898363,
+          "root": 4
+        },
+        {
+          "actual": 16807559,
+          "limit": 1186314,
+          "naive": false,
+          "proxy": 16807559,
+          "root": 5
+        }
+      ],
+      "coarse": "52b6bb8bfb4c0b468fccb417a09240c5da1e471a82fdac641e7fa6d38ee11f7b",
+      "final": 6,
+      "final_circles": 135,
+      "fine": "f74822bd551606d013ef038827af389f21c1ff7e0a0f9f9524c99eb54c27b09b",
+      "initial": 6,
+      "initial_circles": 91,
+      "level": 11
+    },
+    {
+      "certificates": [
+        {
+          "actual": 12152932,
+          "limit": 767744,
+          "naive": false,
+          "proxy": 12152932,
+          "root": 1
+        },
+        {
+          "actual": 24248752,
+          "limit": 1683932,
+          "naive": false,
+          "proxy": 24248752,
+          "root": 3
+        },
+        {
+          "actual": 21729046,
+          "limit": 1509099,
+          "naive": false,
+          "proxy": 21729046,
+          "root": 0
+        },
+        {
+          "actual": 18645730,
+          "limit": 1336658,
+          "naive": false,
+          "proxy": 18645730,
+          "root": 2
+        },
+        {
+          "actual": 34123233,
+          "limit": 2711834,
+          "naive": false,
+          "proxy": 34123233,
+          "root": 4
+        },
+        {
+          "actual": 60049351,
+          "limit": 6063983,
+          "naive": false,
+          "proxy": 60049351,
+          "root": 5
+        }
+      ],
+      "coarse": "294000743f712c2e324b7b1d1c3dd1f701fc16f174aee8f2339748b9688b8184",
+      "final": 6,
+      "final_circles": 116,
+      "fine": "d595e920bf9a63169aa9d8232d03462230f900fe9b978e6294455a922e820d7b",
+      "initial": 6,
+      "initial_circles": 70,
+      "level": 31
+    },
+    {
+      "certificates": [
+        {
+          "actual": 3648237,
+          "limit": 247729,
+          "naive": false,
+          "proxy": 3648237,
+          "root": 0
+        },
+        {
+          "actual": 5730735,
+          "limit": 369107,
+          "naive": false,
+          "proxy": 5730735,
+          "root": 1
+        },
+        {
+          "actual": 14804942,
+          "limit": 1000157,
+          "naive": false,
+          "proxy": 14804942,
+          "root": 3
+        },
+        {
+          "actual": 22794118,
+          "limit": 1538651,
+          "naive": false,
+          "proxy": 22794118,
+          "root": 2
+        }
+      ],
+      "coarse": "44388337a2b9adbc8fd0c07bcbd631a8d0de8849e770432f69d8e945fd4ee7e8",
+      "final": 4,
+      "final_circles": 91,
+      "fine": "7c27d6b4558cfd38309a290c72791c039b30f3639fec6e53f67176885a04cc5f",
+      "initial": 4,
+      "initial_circles": 61,
+      "level": 52
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4984318,
+          "limit": 273693,
+          "naive": false,
+          "proxy": 4984318,
+          "root": 0
+        },
+        {
+          "actual": 8079572,
+          "limit": 474647,
+          "naive": false,
+          "proxy": 8079572,
+          "root": 1
+        },
+        {
+          "actual": 6097019,
+          "limit": 362375,
+          "naive": false,
+          "proxy": 6097019,
+          "root": 2
+        },
+        {
+          "actual": 7604792,
+          "limit": 511369,
+          "naive": false,
+          "proxy": 7604792,
+          "root": 3
+        },
+        {
+          "actual": 11691729,
+          "limit": 723910,
+          "naive": false,
+          "proxy": 11691729,
+          "root": 4
+        },
+        {
+          "actual": 28377579,
+          "limit": 2131571,
+          "naive": false,
+          "proxy": 28377579,
+          "root": 5
+        }
+      ],
+      "coarse": "4bca1182550a0618c9572638b97d63bef041d1a9b2982d79ddb81291eca7aea7",
+      "final": 6,
+      "final_circles": 137,
+      "fine": "35b16ca4cc15e2f8aa37dc9175a16b9dd5b4871a967d7f832bb86220438ee6c3",
+      "initial": 6,
+      "initial_circles": 96,
+      "level": 51
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5426186,
+          "limit": 357870,
+          "naive": false,
+          "proxy": 5426186,
+          "root": 1
+        },
+        {
+          "actual": 9121227,
+          "limit": 618661,
+          "naive": false,
+          "proxy": 9121227,
+          "root": 0
+        },
+        {
+          "actual": 12939126,
+          "limit": 764382,
+          "naive": false,
+          "proxy": 12939126,
+          "root": 2
+        },
+        {
+          "actual": 21193199,
+          "limit": 1430887,
+          "naive": false,
+          "proxy": 21193199,
+          "root": 3
+        },
+        {
+          "actual": 31302245,
+          "limit": 2249139,
+          "naive": false,
+          "proxy": 31302245,
+          "root": 4
+        }
+      ],
+      "coarse": "b7f035bd58f6ba3097e8eb02fc921d46b6fc57fa6250944372618788ba9a9705",
+      "final": 5,
+      "final_circles": 105,
+      "fine": "233fbd7fe74996b1cad884558d3ebcd10f4ad17ab980790ae6a5bb118578d2e2",
+      "initial": 5,
+      "initial_circles": 67,
+      "level": 71
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5590889,
+          "limit": 319593,
+          "naive": false,
+          "proxy": 5590889,
+          "root": 0
+        },
+        {
+          "actual": 14152550,
+          "limit": 925560,
+          "naive": false,
+          "proxy": 14152550,
+          "root": 1
+        },
+        {
+          "actual": 16181842,
+          "limit": 1128837,
+          "naive": false,
+          "proxy": 16181842,
+          "root": 3
+        },
+        {
+          "actual": 12735339,
+          "limit": 856324,
+          "naive": false,
+          "proxy": 12735339,
+          "root": 4
+        },
+        {
+          "actual": 12571334,
+          "limit": 857221,
+          "naive": false,
+          "proxy": 12571334,
+          "root": 5
+        },
+        {
+          "actual": 20567165,
+          "limit": 1513308,
+          "naive": false,
+          "proxy": 20567165,
+          "root": 2
+        },
+        {
+          "actual": 17778544,
+          "limit": 1332484,
+          "naive": false,
+          "proxy": 17778544,
+          "root": 6
+        }
+      ],
+      "coarse": "0b545d157498e6623ae1323b8536240a40bcfeef7132ae248ea42321bc3abd29",
+      "final": 7,
+      "final_circles": 153,
+      "fine": "1bcf1597dd5345d5e518583763c6099cbe5b0f71433068db397914a81ae526db",
+      "initial": 7,
+      "initial_circles": 100,
+      "level": 9
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5870541,
+          "limit": 335996,
+          "naive": false,
+          "proxy": 5870541,
+          "root": 3
+        },
+        {
+          "actual": 5398284,
+          "limit": 309720,
+          "naive": false,
+          "proxy": 5398284,
+          "root": 0
+        },
+        {
+          "actual": 4864079,
+          "limit": 272709,
+          "naive": false,
+          "proxy": 4864079,
+          "root": 1
+        },
+        {
+          "actual": 8063995,
+          "limit": 481590,
+          "naive": false,
+          "proxy": 8063995,
+          "root": 2
+        },
+        {
+          "actual": 20187669,
+          "limit": 1460620,
+          "naive": false,
+          "proxy": 20187669,
+          "root": 4
+        },
+        {
+          "actual": 25631930,
+          "limit": 1976113,
+          "naive": false,
+          "proxy": 25631930,
+          "root": 5
+        }
+      ],
+      "coarse": "57ae30a64f4162609ea44c1a2c8d5beef3759cfbb5c87375aafb9daab3ee6494",
+      "final": 6,
+      "final_circles": 138,
+      "fine": "cb7dbeb6d73ef27ec4f0f31005235a71451511d40511b6d9832e17a61f280378",
+      "initial": 6,
+      "initial_circles": 96,
+      "level": 6
+    },
+    {
+      "certificates": [
+        {
+          "actual": 70417,
+          "limit": 6124,
+          "naive": false,
+          "proxy": 70417,
+          "root": 0
+        },
+        {
+          "actual": 350351,
+          "limit": 26777,
+          "naive": false,
+          "proxy": 350351,
+          "root": 1
+        },
+        {
+          "actual": 2943674,
+          "limit": 166842,
+          "naive": false,
+          "proxy": 2943674,
+          "root": 2
+        },
+        {
+          "actual": 8605101,
+          "limit": 507202,
+          "naive": false,
+          "proxy": 8605101,
+          "root": 3
+        }
+      ],
+      "coarse": "1899142cabae56a520e0bd38b42008fcbde970a2dd99f613883312974ea6795e",
+      "final": 4,
+      "final_circles": 115,
+      "fine": "fb54c99978f456fd0ae383f8a32ca12ca0b1c2f66e6dc6f6483d9e4459dde161",
+      "initial": 4,
+      "initial_circles": 92,
+      "level": 48
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7651503,
+          "limit": 461211,
+          "naive": false,
+          "proxy": 7651503,
+          "root": 1
+        },
+        {
+          "actual": 9367759,
+          "limit": 571852,
+          "naive": false,
+          "proxy": 9367759,
+          "root": 0
+        },
+        {
+          "actual": 10877140,
+          "limit": 688003,
+          "naive": false,
+          "proxy": 10877140,
+          "root": 2
+        },
+        {
+          "actual": 19712587,
+          "limit": 1401307,
+          "naive": false,
+          "proxy": 19712587,
+          "root": 3
+        },
+        {
+          "actual": 18799732,
+          "limit": 1357520,
+          "naive": false,
+          "proxy": 18799732,
+          "root": 4
+        },
+        {
+          "actual": 23393144,
+          "limit": 1762027,
+          "naive": false,
+          "proxy": 23393144,
+          "root": 5
+        }
+      ],
+      "coarse": "ddfa8ac48b4eeff5947d2045469067ab580c7c88d45e52da6fe966351ad394ab",
+      "final": 6,
+      "final_circles": 131,
+      "fine": "0cf4c52bf456eb9c34aa8b0b05515613166785c27244706d8d48fdb86688547f",
+      "initial": 6,
+      "initial_circles": 85,
+      "level": 17
+    },
+    {
+      "certificates": [
+        {
+          "actual": 4406405,
+          "limit": 297038,
+          "naive": false,
+          "proxy": 4406405,
+          "root": 0
+        },
+        {
+          "actual": 14221229,
+          "limit": 897377,
+          "naive": false,
+          "proxy": 14221229,
+          "root": 1
+        },
+        {
+          "actual": 14234603,
+          "limit": 892344,
+          "naive": false,
+          "proxy": 14234603,
+          "root": 2
+        },
+        {
+          "actual": 13604633,
+          "limit": 880638,
+          "naive": false,
+          "proxy": 13604633,
+          "root": 3
+        },
+        {
+          "actual": 22186702,
+          "limit": 1624594,
+          "naive": false,
+          "proxy": 22186702,
+          "root": 5
+        },
+        {
+          "actual": 40400154,
+          "limit": 3530638,
+          "naive": false,
+          "proxy": 40400154,
+          "root": 4
+        }
+      ],
+      "coarse": "8104f3a015d703611eff036d0a5f1d788be91a63aa5a33f8f24ec4c622af6129",
+      "final": 6,
+      "final_circles": 127,
+      "fine": "44f71cd9945e9b67f2b5b0f0dec4eafef7076133caad51741f19135ea38d3947",
+      "initial": 6,
+      "initial_circles": 82,
+      "level": 29
+    },
+    {
+      "certificates": [
+        {
+          "actual": 7581491,
+          "limit": 452461,
+          "naive": false,
+          "proxy": 7581491,
+          "root": 1
+        },
+        {
+          "actual": 8715732,
+          "limit": 530999,
+          "naive": false,
+          "proxy": 8715732,
+          "root": 0
+        },
+        {
+          "actual": 9084732,
+          "limit": 561471,
+          "naive": false,
+          "proxy": 9084732,
+          "root": 2
+        },
+        {
+          "actual": 10378292,
+          "limit": 647439,
+          "naive": false,
+          "proxy": 10378292,
+          "root": 3
+        },
+        {
+          "actual": 14664652,
+          "limit": 973441,
+          "naive": false,
+          "proxy": 14664652,
+          "root": 4
+        },
+        {
+          "actual": 14826142,
+          "limit": 1001266,
+          "naive": false,
+          "proxy": 14826142,
+          "root": 5
+        }
+      ],
+      "coarse": "08a3ca353e1ea4b2377f7a8028aea0a1afd10550f9daf74f64828cdab4ccd6cb",
+      "final": 6,
+      "final_circles": 137,
+      "fine": "51f4aff1e3bb2e266dadad37a96e80764046baa4652eb413c4e469f89b9afb2a",
+      "initial": 6,
+      "initial_circles": 91,
+      "level": 7
+    },
+    {
+      "certificates": [
+        {
+          "actual": 5751251,
+          "limit": 327678,
+          "naive": false,
+          "proxy": 5751251,
+          "root": 0
+        },
+        {
+          "actual": 7703073,
+          "limit": 484873,
+          "naive": false,
+          "proxy": 7703073,
+          "root": 1
+        },
+        {
+          "actual": 7316096,
+          "limit": 489267,
+          "naive": false,
+          "proxy": 7316096,
+          "root": 3
+        },
+        {
+          "actual": 9841019,
+          "limit": 672428,
+          "naive": false,
+          "proxy": 9841019,
+          "root": 2
+        },
+        {
+          "actual": 17539635,
+          "limit": 1217529,
+          "naive": false,
+          "proxy": 17539635,
+          "root": 4
+        },
+        {
+          "actual": 15725377,
+          "limit": 1077511,
+          "naive": false,
+          "proxy": 15725377,
+          "root": 5
+        }
+      ],
+      "coarse": "c04613bcf8eaa9051345c3b65e5fed651187bf049b68758b6e4dc94ecfe10b13",
+      "final": 6,
+      "final_circles": 138,
+      "fine": "a4b69f84ff26206751c71465d21bc6fbd019a4315165cc4491f272e7bb4811ac",
+      "initial": 6,
+      "initial_circles": 95,
+      "level": 67
+    },
+    {
+      "certificates": [
+        {
+          "actual": 6673197,
+          "limit": 384088,
+          "naive": false,
+          "proxy": 6673197,
+          "root": 0
+        },
+        {
+          "actual": 7510723,
+          "limit": 485928,
+          "naive": false,
+          "proxy": 7510723,
+          "root": 1
+        },
+        {
+          "actual": 15548906,
+          "limit": 1051788,
+          "naive": false,
+          "proxy": 15548906,
+          "root": 2
+        },
+        {
+          "actual": 14505687,
+          "limit": 1016646,
+          "naive": false,
+          "proxy": 14505687,
+          "root": 3
+        },
+        {
+          "actual": 11724333,
+          "limit": 798292,
+          "naive": false,
+          "proxy": 11724333,
+          "root": 4
+        },
+        {
+          "actual": 38815440,
+          "limit": 12288000,
+          "naive": null,
+          "proxy": null,
+          "root": 5
+        }
+      ],
+      "coarse": "85246cc6dec83febbaaea1ed3d62bb2405ba6da03f1cc1054bff8f794a9cae28",
+      "final": 6,
+      "final_circles": 123,
+      "fine": "d7d6a9d1c21ba402f27878b935b18cfdbaf7eca8e538b4b9e79a5528884e0c04",
+      "initial": 6,
+      "initial_circles": 77,
+      "level": 56
+    }
+  ],
+  "shifted": [
+    {
+      "hits": [
+        3
+      ],
+      "pilot": 7,
+      "wave": 68
+    },
+    {
+      "hits": [
+        3
+      ],
+      "pilot": 27,
+      "wave": 30
+    },
+    {
+      "hits": [
+        3
+      ],
+      "pilot": 27,
+      "wave": 32
+    },
+    {
+      "hits": [
+        2
+      ],
+      "pilot": 30,
+      "wave": 27
+    },
+    {
+      "hits": [
+        2
+      ],
+      "pilot": 30,
+      "wave": 32
+    },
+    {
+      "hits": [
+        5
+      ],
+      "pilot": 31,
+      "wave": 66
+    },
+    {
+      "hits": [
+        4
+      ],
+      "pilot": 32,
+      "wave": 27
+    },
+    {
+      "hits": [
+        4
+      ],
+      "pilot": 32,
+      "wave": 30
+    },
+    {
+      "hits": [
+        4
+      ],
+      "pilot": 53,
+      "wave": 17
+    },
+    {
+      "hits": [
+        1
+      ],
+      "pilot": 55,
+      "wave": 0
+    },
+    {
+      "hits": [
+        5
+      ],
+      "pilot": 66,
+      "wave": 31
+    },
+    {
+      "hits": [
+        1
+      ],
+      "pilot": 68,
+      "wave": 7
+    }
+  ],
+  "summary": {
+    "error_max": 65845968,
+    "final": 417,
+    "final_circles": 9014,
+    "initial": 411,
+    "initial_circles": 5896,
+    "naive_failed": 410,
+    "naive_passed": 0,
+    "predictions": {
+      "additional": true,
+      "delivery": true,
+      "early": true,
+      "future": true,
+      "initial": true,
+      "midpoint": true,
+      "refuse": true
+    },
+    "swaps": 30825,
+    "wrong": 12,
+    "wrong_complete": 0
+  },
+  "unit": 1000000000000
+}
