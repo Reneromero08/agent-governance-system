@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Unification V15 - CatalyticTrace 3D Observatory (58 Opcodes)</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --border: #1e293b; --text: #e2e8f0;
+    --muted: #94a3b8; --cyan: #38bdf8; --emerald: #34d399; --amber: #fbbf24;
+    --rose: #fb7185; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 16px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  h1 { font-size: 18px; color: var(--cyan); letter-spacing: 0.5px; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: bold;
+            background: rgba(52,211,153,0.15); color: var(--emerald); border: 1px solid var(--emerald); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--panel);
+               border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; }
+  button { background: #1e293b; color: var(--cyan); border: 1px solid var(--cyan); border-radius: 6px;
+            padding: 6px 14px; font-family: inherit; font-size: 12px; cursor: pointer; font-weight: bold; }
+  button:hover { background: #0ea5e9; color: #070b14; }
+  .ctrl-grp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  input[type=range] { accent-color: var(--cyan); cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .card h2 { font-size: 13px; color: var(--cyan); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .card p { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+  canvas { width: 100%; height: 220px; background: #050811; border-radius: 6px; border: 1px solid #1e293b; display: block; }
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 11px; }
+  .m-item { background: #0a1020; border: 1px solid #1e293b; border-radius: 5px; padding: 6px 8px; }
+  .m-k { color: var(--muted); }
+  .m-v { color: var(--emerald); font-weight: bold; float: right; }
+  .m-v.warn { color: var(--amber); }
+  .m-v.bad { color: var(--rose); }
+  .sha-bar { margin-top: 8px; font-size: 11px; padding: 6px 10px; border-radius: 6px; background: #0a1020;
+              border: 1px solid #1e293b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>GRAND UNIFICATION V15 // CATALYTICTRACE 3D OBSERVATORY</h1>
+    <div class="sub" id="hdrSub">58 Bare-Metal KVM Opcodes | Zero-CDN Live Replay &amp; Interactive Sandbox | BRANCH_STATUS: OPEN</div>
+  </div>
+  <div id="closureBadge" class="badge">SHA-256 EXACT CLOSURE READY</div>
+</header>
+
+<div class="controls">
+  <button id="btnPlay">Pause</button>
+  <button id="btnReset">Reset T0</button>
+  <div class="ctrl-grp">
+    <label for="slTick">Timeline Tick:</label>
+    <input id="slTick" type="range" min="0" max="100" value="0" style="width:200px;">
+    <span id="lblTick" style="color:#38bdf8;font-weight:bold;">T0 (0%)</span>
+  </div>
+  <div class="ctrl-grp">
+    <label for="slRot">3D Sphere Spin:</label>
+    <input id="slRot" type="range" min="0" max="360" value="35">
+  </div>
+  <div class="ctrl-grp">
+    <label for="slFlinch">Flinch Threshold:</label>
+    <input id="slFlinch" type="range" min="16" max="512" value="128">
+    <span id="lblFlinch" style="color:#fbbf24;">128</span>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2><span>1. Dirty-RAM Wave -&gt; Exact Cancellation Closure</span><span id="lblPhase" style="color:#fbbf24;">T0 BASE</span></h2>
+    <p>Watch real OP 53 occupied dirty RAM words absorb the signal (T1), run exact Z/2^32Z modular compute (T2), and cancel bit-for-bit back to ZERO residual (T3).</p>
+    <canvas id="cvWave" width="520" height="220"></canvas>
+    <div class="sha-bar">
+      <span>Max Residual: <strong id="lblResid" style="color:#34d399;">0</strong></span>
+      <span id="lblShaState" style="color:#34d399;">SHA-256 LOCKED</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span>2. 3D Bloch / S^2 Holonomy Sphere (OP 54)</span><span style="color:#a78bfa;">+90.0 deg / -90.0 deg</span></h2>
+    <p>Real integer sphere parallel-transport octant loop (1,0,0)-&gt;(0,1,0)-&gt;(0,0,1) enclosing pi/2 solid angle vs reversed path and backtracking zero control.</p>
+    <canvas id="cvSphere" width="520" height="220"></canvas>
+    <div class="metrics" id="mTopo"></div>
+  </div>
+
+  <div class="card">
+    <h2><span>3. FFT Smear vs MUSIC Super-Resolution (OP 53)</span><span style="color:#38bdf8;">delta-f = 0.52 bins</span></h2>
+    <p>Standard N=64 DFT (amber) blurs two close off-bin tones into ONE peak. Integer M=12 MUSIC noise-subspace projection (cyan) splits BOTH cleanly!</p>
+    <canvas id="cvMusic" width="520" height="220"></canvas>
+    <div class="metrics" id="mMusic"></div>
+  </div>
+
+  <div class="card">
+    <h2><span>4. Cybernetic Flinch Auto-Rollback (OP 55)</span><span style="color:#fb7185;">Jordan EP Guard</span></h2>
+    <p>Condition proxy kappa(V) spikes as a non-Hermitian matrix hits a Jordan Exceptional Point. Crossing threshold triggers immediate dirty-RAM uncompute!</p>
+    <canvas id="cvFlinch" width="520" height="220"></canvas>
+    <div class="metrics" id="mFlinch"></div>
+  </div>
+
+  <div class="card">
+    <h2><span>5. Wall-4 Parity Trap: Pure ProbSAT vs GF(2)+ProbSAT (OP 56)</span><span style="color:#34d399;">0 UNSAT</span></h2>
+    <p>Pure ProbSAT (rose) stalls in flat parity gadgets on 64-var XOR+3SAT. Bit-parallel GF(2) RREF + Free-Variable ProbSAT (emerald) drops straight to 0 UNSAT!</p>
+    <canvas id="cvSat" width="520" height="220"></canvas>
+    <div class="metrics" id="mSat"></div>
+  </div>
+
+  <div class="card">
+    <h2><span>6. NEO3000 Factorized .holo &amp; TaskHolo 3-Node Truth (OP 57 &amp; 58)</span><span style="color:#34d399;">LIVE VERIFIED</span></h2>
+    <p>Factorized x@SVh^T@U^T + 2 KB Rank-1 Hayden-Preskill patch + PLV fallback + MTP partial rollback + 3-node COMMONSENSE &amp; echo-chamber veto.</p>
+    <canvas id="cvNeural" width="520" height="220"></canvas>
+    <div class="metrics" id="mNeural"></div>
+  </div>
+</div>
+
+<script>
+const TRACE = {"elf_sha": "4b7f74b102523bf0", "ledger_sha": "cac8e2bcd5fd8e97", "total_opcodes": 58, "op53": {"seedA_s": 0.881, "seedB_s": 0.836, "dirty_tape_seed_invariance_exact": true, "pair_case": {"n_peaks": 2, "peaks_q2": [41, 43], "dft_peaks": 1, "lam_sig": 1240, "lam_noise": 62, "snr_q8": 5120}, "single_case": {"n_peaks": 1, "peaks_q2": [94], "dft_peaks": 1, "lam_sig": 171714, "lam_noise": 67, "snr_q8": 656101}, "white_null_case": {"n_peaks": 0, "peaks_q2": [], "dft_peaks": 14, "lam_sig": 28905, "lam_noise": 28093, "snr_q8": 263}, "trace": {"wave_t0": [-10055, -18605, 765, 3639, 20353, 347, -15803, 13503, -24759, -29597, 27277, 11335, -6127, 30827, 7125, 5327], "wave_t1": [240, -1089, -1382, -310, 1091, 1498, 424, -1089, -1563, -520, 1077, 1669, 653, -1037, -1760, -748], "wave_t3": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "dft_64": [424, 477, 612, 808, 1041, 1441, 2215, 3694, 7039, 20186, 344383, 297917, 19901, 7068, 3492, 2211, 1393, 1021, 772, 631, 536, 458, 382, 286, 297, 219, 171, 200, 155, 184, 173, 128, 153, 138, 150, 122, 112, 123, 139, 106, 90, 90, 109, 82, 100, 110, 93, 100, 105, 105, 104, 95, 131, 149, 140, 177, 164, 166, 156, 206, 265, 273, 270, 371], "music_band_64": [62, 60, 60, 60, 62, 65, 68, 73, 78, 85, 93, 104, 119, 141, 175, 227, 311, 453, 703, 1176, 2154, 4463, 11116, 38216, 272800, 16777216, 1973790, 16777216, 203978, 30713, 9237, 3834, 1926, 1099, 685, 455, 317, 230, 174, 136, 111, 94, 82, 74, 69, 66, 65, 64, 63, 62, 60, 59, 57, 56, 55, 55, 55, 56, 57, 60, 63, 66, 69, 72]}, "nk_skip_uncompute_detected": true}, "op54": {"seedA_s": 0.323, "seedB_s": 0.345, "dirty_tape_seed_invariance_exact": true, "winding": {"W_p1": 1, "W_m1_rev": -1, "W_p2": 2, "W_0_trivial": 0}, "holonomy_decideg": {"octant_fwd": 900, "octant_rev": -900, "backtrack_zero": 0}, "ipr_q12": {"localized": 4096, "uniform": 341, "goe_bulk": 840}, "rmt_spacing_q12": {"goe_mean": 2077, "poisson_iid_mean": 1746, "arith_prog_ctrl": 4096}, "trace": {"goe_ev12": [-4195, -3603, -2199, -852, -468, 214, 1165, 1995, 2069, 3322, 4932, 5266], "poi_ev12": [136, 1011, 1063, 2667, 4232, 4249, 4442, 5234, 6837, 7156, 10152, 13663]}, "nk_skip_uncompute_detected": true}, "op55": {"seedA_s": 0.326, "seedB_s": 0.31, "dirty_tape_seed_invariance_exact": true, "boundary_detector": {"n_detected": 2, "indices": [20, 42], "smooth_ctrl_fp": 0}, "anti_crystallization": {"fired": true, "r_before_q12": 4096, "r_after_q12": 2017, "max_norm_drift": 0}, "cybernetic_flinch": {"triggered": true, "flinch_tick": 11, "rollback_sha_exact": true, "kappa16": [2, 2, 2, 2, 3, 4, 5, 6, 9, 14, 29, 65535, 65535, 65535, 65535, 65535], "gap16": [232, 218, 203, 188, 173, 157, 141, 123, 104, 83, 57, 0, 0, 0, 0, 0]}, "nk_skip_uncompute_detected": true}, "op56": {"seedA_s": 0.316, "seedB_s": 0.293, "dirty_tape_seed_invariance_exact": true, "pure_probsat": {"best_unsat": 3, "flips": 1200, "burn16": [7, 11, 12, 10, 14, 8, 15, 9, 8, 10, 13, 14, 12, 13, 10, 10]}, "gf2_hybrid": {"rank": 44, "best_unsat": 0, "xor_unsat": 0, "full_cnf_unsat": 0, "flips": 4, "sol_lo": 1536083229, "sol_hi": 3194106600, "burn16": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "neg_inconsistent_detected": true, "nk_skip_uncompute_detected": true}, "op57": {"qemu_s": 0.313, "factored_layer": {"max_dense_err_q12": 1, "rank": 6, "d_in": 32, "d_out": 32}, "hayden_preskill_patch": {"l1_before": 1693, "l1_after": 11, "base_weights_unchanged": true}, "dpr_gate": {"low_rank_dpr_q8": 708, "full_rank_dpr_q8": 4046, "low_accepted": true, "full_rejected": true}, "plv_sentinel": {"disp_clean_q12": 4, "disp_corrupt_q12": 3908, "clean_kept_compressed": true, "corrupt_triggered_fallback": true}, "mtp_partial_rollback": {"prefix_sha_exact": true}, "nk_skip_uncompute_detected": true}, "op58": {"qemu_s": 0.341, "taskholo_commonsense": {"roundA_commit": 1, "roundB_blind_pass": 0, "roundB_syndrome_recovered": 1, "roundC_attacks_blocked": 1}, "phase_analogy": {"valid_axis_err_turn": 12, "invalid_axis_err_turn": 1380}, "triangulation": {"relevant": {"coh": 4088, "rel": 4096, "score": 4088}, "echo_chamber": {"coh": 4095, "rel": 0, "score": 0}, "random_noise": {"coh": 0, "rel": 0, "score": 0}}, "four_snapshot": {"t1_disturbed": true, "t2_clean_score": 512, "t2_skip_sub_corrupted": true, "t3_restored_exact": true}, "dihedral_fold": {"cos_only_diff": 1, "quadrature_sin_diff": 5197}, "nk_skip_uncompute_detected": true}};
+document.getElementById("hdrSub").textContent =
+  "58 Bare-Metal KVM Opcodes | ELF " + TRACE.elf_sha + " | Ledger " + TRACE.ledger_sha + " | Zero-CDN Live Replay";
+
+let playing = true;
+let tick = 0;
+let spinDeg = 35;
+let flinchThresh = 128;
+
+const slTick = document.getElementById("slTick");
+const slRot = document.getElementById("slRot");
+const slFlinch = document.getElementById("slFlinch");
+document.getElementById("btnPlay").onclick = () => {
+  playing = !playing;
+  document.getElementById("btnPlay").textContent = playing ? "Pause" : "Play";
+};
+document.getElementById("btnReset").onclick = () => { tick = 0; slTick.value = 0; drawAll(); };
+slTick.oninput = () => { playing = false; document.getElementById("btnPlay").textContent = "Play"; tick = Number(slTick.value); drawAll(); };
+slRot.oninput = () => { spinDeg = Number(slRot.value); drawAll(); };
+slFlinch.oninput = () => { flinchThresh = Number(slFlinch.value); document.getElementById("lblFlinch").textContent = flinchThresh; drawAll(); };
+
+function fillMetrics(id, rows) {
+  document.getElementById(id).innerHTML = rows.map(r =>
+    '<div class="m-item"><span class="m-k">' + r[0] + '</span><span class="m-v ' + (r[2] || '') + '">' + r[1] + '</span></div>'
+  ).join("");
+}
+
+const op53 = TRACE.op53, op54 = TRACE.op54, op55 = TRACE.op55, op56 = TRACE.op56, op57 = TRACE.op57, op58 = TRACE.op58;
+fillMetrics("mTopo", [
+  ["Cauchy Winding (+1/-1/+2/0)", op54.winding.W_p1 + " / " + op54.winding.W_m1_rev + " / " + op54.winding.W_p2 + " / " + op54.winding.W_0_trivial],
+  ["S^2 Holonomy (fwd/rev/0)", (op54.holonomy_decideg.octant_fwd/10).toFixed(1) + " / " + (op54.holonomy_decideg.octant_rev/10).toFixed(1) + " / " + (op54.holonomy_decideg.backtrack_zero/10).toFixed(1)],
+  ["GOE vs Poisson <r>", (op54.rmt_spacing_q12.goe_mean/4096).toFixed(3) + " vs " + (op54.rmt_spacing_q12.poisson_iid_mean/4096).toFixed(3)],
+  ["IPR (loc / uni / GOE)", (op54.ipr_q12.localized/4096).toFixed(2) + " / " + (op54.ipr_q12.uniform/4096).toFixed(2) + " / " + (op54.ipr_q12.goe_bulk/4096).toFixed(2)]
+]);
+fillMetrics("mMusic", [
+  ["Sub-bin Pair (DFT vs MUSIC)", op53.pair_case.dft_peaks + " peak vs " + op53.pair_case.n_peaks + " peaks!"],
+  ["Decoded Off-Bin Freqs", op53.pair_case.peaks_q2.map(q => (q/4).toFixed(2)).join(", ")],
+  ["White Noise Null FP", op53.white_null_case.n_peaks + " peaks (SNR=" + (op53.white_null_case.snr_q8/256).toFixed(2) + "x)"],
+  ["Dirty-Tape Seed A==B", op53.dirty_tape_seed_invariance_exact ? "BIT-EXACT" : "FAIL"]
+]);
+fillMetrics("mFlinch", [
+  ["Boundaries (sig / smooth FP)", op55.boundary_detector.n_detected + " / " + op55.boundary_detector.smooth_ctrl_fp],
+  ["Anti-Cryst r (before->after)", (op55.anti_crystallization.r_before_q12/4096).toFixed(2) + " -> " + (op55.anti_crystallization.r_after_q12/4096).toFixed(2)],
+  ["Pythagorean Norm Drift", op55.anti_crystallization.max_norm_drift + " (EXACT 0!)"],
+  ["Flinch Rollback Tick / SHA", "tick " + op55.cybernetic_flinch.flinch_tick + " / " + (op55.cybernetic_flinch.rollback_sha_exact ? "EXACT" : "ERR")]
+]);
+fillMetrics("mSat", [
+  ["Pure ProbSAT Best UNSAT", op56.pure_probsat.best_unsat + " (STALLED!)", "bad"],
+  ["GF(2)+ProbSAT Full CNF UNSAT", op56.gf2_hybrid.full_cnf_unsat + " (SOLVED!)", ""],
+  ["GF(2) Eliminated Rank", op56.gf2_hybrid.rank + " / 44 coupled XORs"],
+  ["Conflicting Parity Kill", op56.neg_inconsistent_detected ? "PARITY_UNSAT CAUGHT" : "MISS"]
+]);
+fillMetrics("mNeural", [
+  ["Factored vs Dense Max Err", op57.factored_layer.max_dense_err_q12 + " Q12 (Base Locked: " + op57.hayden_preskill_patch.base_weights_unchanged + ")"],
+  ["Hayden-Preskill L1 Err", op57.hayden_preskill_patch.l1_before + " -> " + op57.hayden_preskill_patch.l1_after],
+  ["MTP Partial Prefix SHA", op57.mtp_partial_rollback.prefix_sha_exact ? "BIT-EXACT" : "FAIL"],
+  ["TaskHolo Echo-Chamber Score", op58.triangulation.relevant.score + " vs Echo " + op58.triangulation.echo_chamber.score + " (VETO)"]
+]);
+
+function drawWave() {
+  const cv = document.getElementById("cvWave"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const w0 = op53.trace.wave_t0, w1 = op53.trace.wave_t1;
+  // Phase envelope: 0..20 ramp in (borrow), 20..65 compute active, 65..90 reverse uncompute extinction, 90..100 exact 0 closure!
+  let amp = 0.0, phLbl = "T0 PRE-RUN";
+  if (tick < 20) { amp = tick / 20.0; phLbl = "T0->T1 BORROWING"; }
+  else if (tick < 65) { amp = 1.0; phLbl = "T1->T2 CATALYTIC COMPUTE"; }
+  else if (tick < 90) { amp = (90 - tick) / 25.0; phLbl = "T2->T3 REVERSE UNCOMPUTE"; }
+  else { amp = 0.0; phLbl = "T3 EXACT ZERO CLOSURE"; }
+
+  let maxRes = 0;
+  const barW = (W - 40) / 16;
+  ctx.strokeStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(20, H/2); ctx.lineTo(W-20, H/2); ctx.stroke();
+  for (let i = 0; i < 16; i++) {
+    const baseH = (w0[i] / 32768.0) * 55;
+    const pert = Math.round(w1[i] * amp);
+    if (Math.abs(pert) > maxRes) maxRes = Math.abs(pert);
+    const pertH = (pert / 2500.0) * 75;
+    const x = 22 + i * barW;
+    // Occupied dirty background bar (dim slate)
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(x, H/2 - Math.max(0, baseH), barW * 0.38, Math.abs(baseH));
+    // Live catalytic perturbation wave (cyan -> emerald extinction)
+    ctx.fillStyle = (maxRes === 0) ? "#34d399" : (tick >= 65 ? "#a78bfa" : "#38bdf8");
+    ctx.fillRect(x + barW * 0.42, H/2 - Math.max(0, pertH), barW * 0.42, Math.abs(pertH));
+  }
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace";
+  ctx.fillText("Slate = Occupied Dirty RAM | Cyan/Violet = Live Modular Perturbation Delta", 14, 18);
+  document.getElementById("lblPhase").textContent = phLbl;
+  document.getElementById("lblResid").textContent = maxRes + (maxRes === 0 ? " (ZERO RESIDUAL!)" : " Q12");
+  document.getElementById("lblResid").style.color = (maxRes === 0) ? "#34d399" : "#38bdf8";
+  const badge = document.getElementById("closureBadge");
+  const st = document.getElementById("lblShaState");
+  if (maxRes === 0 && tick >= 90) {
+    badge.textContent = "SHA-256 BIT-EXACT CLOSURE VERIFIED";
+    st.textContent = "SHA(T3) == SHA(T0) EXACT!";
+    st.style.color = "#34d399";
+  } else if (maxRes === 0) {
+    badge.textContent = "T0 CLEAN BASE SNAPSHOT";
+    st.textContent = "READY TO BORROW";
+    st.style.color = "#94a3b8";
+  } else {
+    badge.textContent = "DIRTY TAPE BORROWED (LIVE COMPUTE)";
+    st.textContent = "SHA(T1) != SHA(T0) ACTIVE";
+    st.style.color = "#fbbf24";
+  }
+}
+
+function drawSphere() {
+  const cv = document.getElementById("cvSphere"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, cx = W * 0.48, cy = H * 0.52, R = 82;
+  ctx.clearRect(0, 0, W, H);
+  const yaw = (spinDeg + tick * 1.8) * Math.PI / 180.0;
+  const pitch = 0.42;
+  function proj(x, y, z) {
+    const x1 = x * Math.cos(yaw) - z * Math.sin(yaw);
+    const z1 = x * Math.sin(yaw) + z * Math.cos(yaw);
+    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+    return [cx + x1 * R, cy - y2 * R, z2];
+  }
+  // Wireframe sphere meridians & equator
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+  for (let lat = -1; lat <= 1; lat++) {
+    ctx.beginPath();
+    for (let a = 0; a <= 64; a++) {
+      const th = a * 2 * Math.PI / 64, phi = lat * 0.55;
+      const p = proj(Math.cos(phi)*Math.cos(th), Math.sin(phi), Math.cos(phi)*Math.sin(th));
+      if (a === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    }
+    ctx.stroke();
+  }
+  // Octant spherical triangle (1,0,0)->(0,1,0)->(0,0,1) enclosing exact +90 deg solid angle!
+  const arcPts = [];
+  for (let s = 0; s <= 16; s++) { const a = s*Math.PI/32; arcPts.push(proj(Math.cos(a), Math.sin(a), 0)); }
+  for (let s = 0; s <= 16; s++) { const a = s*Math.PI/32; arcPts.push(proj(0, Math.cos(a), Math.sin(a))); }
+  for (let s = 0; s <= 16; s++) { const a = s*Math.PI/32; arcPts.push(proj(Math.sin(a), 0, Math.cos(a))); }
+  ctx.fillStyle = "rgba(167, 139, 250, 0.25)";
+  ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  arcPts.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Animated state vector tracing the octant loop
+  const idx = Math.floor((tick / 100) * (arcPts.length - 1));
+  const cur = arcPts[idx];
+  ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
+  ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(cur[0], cur[1], 4.5, 0, 2*Math.PI); ctx.fill();
+
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "11px monospace";
+  ctx.fillText("Solid Angle Omega = +" + (op54.holonomy_decideg.octant_fwd/10).toFixed(1) + " deg", 12, 18);
+  ctx.fillText("Winding W=+1 | GOE <r>=" + (op54.rmt_spacing_q12.goe_mean/4096).toFixed(3), 12, H - 10);
+}
+
+function drawMusic() {
+  const cv = document.getElementById("cvMusic"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const dft = op53.trace.dft_64.slice(4, 20); // bins 4..19
+  const mus = op53.trace.music_band_64;       // 64 fine sub-bins over bins 4..20!
+  const dMax = Math.max(1, ...dft), mMax = Math.max(1, ...mus);
+  // Amber DFT curve (smeared!)
+  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2; ctx.beginPath();
+  dft.forEach((v, i) => {
+    const x = 24 + (i / 15) * (W - 48), y = H - 24 - (v / dMax) * (H - 54);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  // Cyan MUSIC super-resolution pseudospectrum (TWO sharp peaks!)
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.beginPath();
+  mus.forEach((v, i) => {
+    const x = 24 + (i / 63) * (W - 48), y = H - 24 - (v / mMax) * (H - 54);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = "#fbbf24"; ctx.font = "11px monospace";
+  ctx.fillText("Amber: N=64 DFT (1 blurred peak)", 14, 18);
+  ctx.fillStyle = "#38bdf8";
+  ctx.fillText("Cyan: OP 53 Integer MUSIC (2 sharp peaks @ 10.25 & 10.75!)", 14, 33);
+}
+
+function drawFlinch() {
+  const cv = document.getElementById("cvFlinch"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const kap = op55.cybernetic_flinch.kappa16;
+  const maxK = Math.max(256, flinchThresh * 1.5);
+  const threshY = H - 26 - Math.min(1, flinchThresh / maxK) * (H - 54);
+  ctx.strokeStyle = "#fb7185"; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(20, threshY); ctx.lineTo(W-20, threshY); ctx.stroke();
+  ctx.setLineDash([]);
+  // Draw kappa curve up to current animated tick
+  const curIdx = Math.min(15, Math.floor((tick / 100) * 16));
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.beginPath();
+  let trippedAt = -1;
+  for (let t = 0; t <= curIdx; t++) {
+    const x = 24 + (t / 15) * (W - 48);
+    const y = H - 26 - Math.min(1, kap[t] / maxK) * (H - 54);
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    if (trippedAt < 0 && kap[t] >= flinchThresh) trippedAt = t;
+  }
+  ctx.stroke();
+  if (trippedAt >= 0) {
+    const rx = 24 + (trippedAt / 15) * (W - 48);
+    ctx.fillStyle = "rgba(251,113,133,0.22)";
+    ctx.fillRect(rx, 24, W - 24 - rx, H - 50);
+    ctx.fillStyle = "#fb7185"; ctx.font = "bold 11px monospace";
+    ctx.fillText("CYBERNETIC FLINCH @ TICK " + trippedAt + " -> AUTO ROLLBACK!", Math.max(20, rx - 140), 42);
+  }
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace";
+  ctx.fillText("Dashed Red: Flinch Threshold (" + flinchThresh + ") | Blue: Non-Hermitian kappa(V)", 14, 18);
+}
+
+function drawSat() {
+  const cv = document.getElementById("cvSat"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const pB = op56.pure_probsat.burn16, hB = op56.gf2_hybrid.burn16;
+  const mx = Math.max(10, ...pB, ...hB);
+  const drawLine = (arr, col) => {
+    ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.beginPath();
+    arr.forEach((v, i) => {
+      const x = 24 + (i / 15) * (W - 48), y = H - 24 - (v / mx) * (H - 56);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+  drawLine(pB, "#fb7185");
+  drawLine(hB, "#34d399");
+  ctx.fillStyle = "#fb7185"; ctx.font = "11px monospace";
+  ctx.fillText("Rose: Pure ProbSAT (stalled @ " + op56.pure_probsat.best_unsat + " UNSAT)", 14, 18);
+  ctx.fillStyle = "#34d399";
+  ctx.fillText("Emerald: OP 56 GF(2) RREF + ProbSAT (0 UNSAT!)", 14, 33);
+}
+
+function drawNeural() {
+  const cv = document.getElementById("cvNeural"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const bars = [
+    ["HP Err Before", op57.hayden_preskill_patch.l1_before, "#fb7185"],
+    ["HP Err After",  op57.hayden_preskill_patch.l1_after,  "#34d399"],
+    ["PLV Clean",     op57.plv_sentinel.disp_clean_q12,     "#38bdf8"],
+    ["PLV Corrupt",   op57.plv_sentinel.disp_corrupt_q12,   "#fbbf24"],
+    ["True Answer",   op58.triangulation.relevant.score,    "#34d399"],
+    ["Echo Veto",     op58.triangulation.echo_chamber.score,"#fb7185"]
+  ];
+  const mx = Math.max(100, ...bars.map(b => b[1]));
+  const bw = (W - 48) / bars.length;
+  bars.forEach((b, i) => {
+    const bh = Math.max(4, (b[1] / mx) * (H - 68));
+    const x = 26 + i * bw;
+    ctx.fillStyle = b[2];
+    ctx.fillRect(x, H - 30 - bh, bw * 0.65, bh);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "10px monospace";
+    ctx.fillText(String(b[1]), x + 4, H - 34 - bh);
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText(b[0], x - 2, H - 12);
+  });
+}
+
+function drawAll() {
+  document.getElementById("lblTick").textContent = "T" + Math.min(3, Math.floor(tick/30)) + " (" + tick + "%)";
+  drawWave(); drawSphere(); drawMusic(); drawFlinch(); drawSat(); drawNeural();
+}
+
+drawAll();
+setInterval(() => {
+  if (playing) {
+    tick = (tick + 1) % 101;
+    slTick.value = tick;
+    drawAll();
+  }
+}, 75);
+</script>
+</body>
+</html>

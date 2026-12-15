@@ -1,0 +1,632 @@
+{
+  "experiment": "GRAND_UNIFICATION_V15_58OP_COMPLETE_LIVING_OBSERVATORY",
+  "branch_status": "OPEN",
+  "swarm_provenance": {
+    "vault_audit_28_workers": [
+      "5fdfa1a814ec496777016fa6dffedbf3",
+      "6d3d9fe4dc5257a91fc205e37f581570",
+      "49b514ccb985efbe11c23abb33b95cd2"
+    ],
+    "v15_design_redteam_workers": [
+      "8aa16ac84859de158edfb191d8199514",
+      "19ce210a3d6cd9b91cf5a1ebe95491bf"
+    ]
+  },
+  "modular_build": {
+    "elf_bytes": 521628,
+    "elf_sha256": "4b7f74b102523bf060ad983bdc6c4862cf48a0c3d9fa6ca8b53a630960cb8fbf",
+    "v11_4tu_backcompat_linked": true,
+    "banned_instructions": [],
+    "full_build_s": 11.079,
+    "incremental_plugin_rebuild_s": 0.253,
+    "untouched_v10_c_sha256": "b6717206614077cb",
+    "v15_source_sha256": {
+      "v11_core_registry.c": "03e27c2b00779d60",
+      "v11_legacy_ops.c": "5c3e75bb1dc152dd",
+      "plugin_wall1_turbo_512x.c": "77c23e48e4db5607",
+      "plugin_hdc_tape_memory.c": "fed584bca3e69c3f",
+      "plugin_catalytic_ir_router.c": "31a0f4319cccab91",
+      "plugin_kuramoto_substrate_lab.c": "6a93b7c3d86e1fa0",
+      "plugin_ai_steer_bridge.c": "f8f1756ac964d025",
+      "plugin_wall1_4reg_expander.c": "25a893719e16a82c",
+      "plugin_wall4_p140_strike.c": "a7faf66ffaa561c9",
+      "plugin_resonator_cleanup.c": "efa8442f507027e8",
+      "plugin_torus_fft_cavity_sieve.c": "1cc881ad6e5b85f3",
+      "plugin_hdc_16k_sequence.c": "a9a850c64e6c0dd4",
+      "plugin_codebook_head2head.c": "de39852441597d1d",
+      "plugin_music_superres.c": "8484e52c2dc7c907",
+      "plugin_topo_goe_sensors.c": "2ef32cbbc93661e8",
+      "plugin_flinch_boundary_guard.c": "ce2a491ffc4c3958",
+      "plugin_wall4_gf2_probsat.c": "5f0d50b7d8e68d95",
+      "plugin_factored_neural_patch.c": "1555a1c346b599eb",
+      "plugin_taskholo_commonsense.c": "37bb7393a2cdb274",
+      "holo_v11_abi.h": "53d0f24399598c88"
+    }
+  },
+  "pytorch_train_s": 13.412,
+  "total_wall_s": 31.047,
+  "op53_music_superres": {
+    "seedA_s": 0.881,
+    "seedB_s": 0.836,
+    "dirty_tape_seed_invariance_exact": true,
+    "pair_case": {
+      "n_peaks": 2,
+      "peaks_q2": [
+        41,
+        43
+      ],
+      "dft_peaks": 1,
+      "lam_sig": 1240,
+      "lam_noise": 62,
+      "snr_q8": 5120
+    },
+    "single_case": {
+      "n_peaks": 1,
+      "peaks_q2": [
+        94
+      ],
+      "dft_peaks": 1,
+      "lam_sig": 171714,
+      "lam_noise": 67,
+      "snr_q8": 656101
+    },
+    "white_null_case": {
+      "n_peaks": 0,
+      "peaks_q2": [],
+      "dft_peaks": 14,
+      "lam_sig": 28905,
+      "lam_noise": 28093,
+      "snr_q8": 263
+    },
+    "trace": {
+      "wave_t0": [
+        -10055,
+        -18605,
+        765,
+        3639,
+        20353,
+        347,
+        -15803,
+        13503,
+        -24759,
+        -29597,
+        27277,
+        11335,
+        -6127,
+        30827,
+        7125,
+        5327
+      ],
+      "wave_t1": [
+        240,
+        -1089,
+        -1382,
+        -310,
+        1091,
+        1498,
+        424,
+        -1089,
+        -1563,
+        -520,
+        1077,
+        1669,
+        653,
+        -1037,
+        -1760,
+        -748
+      ],
+      "wave_t3": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dft_64": [
+        424,
+        477,
+        612,
+        808,
+        1041,
+        1441,
+        2215,
+        3694,
+        7039,
+        20186,
+        344383,
+        297917,
+        19901,
+        7068,
+        3492,
+        2211,
+        1393,
+        1021,
+        772,
+        631,
+        536,
+        458,
+        382,
+        286,
+        297,
+        219,
+        171,
+        200,
+        155,
+        184,
+        173,
+        128,
+        153,
+        138,
+        150,
+        122,
+        112,
+        123,
+        139,
+        106,
+        90,
+        90,
+        109,
+        82,
+        100,
+        110,
+        93,
+        100,
+        105,
+        105,
+        104,
+        95,
+        131,
+        149,
+        140,
+        177,
+        164,
+        166,
+        156,
+        206,
+        265,
+        273,
+        270,
+        371
+      ],
+      "music_band_64": [
+        62,
+        60,
+        60,
+        60,
+        62,
+        65,
+        68,
+        73,
+        78,
+        85,
+        93,
+        104,
+        119,
+        141,
+        175,
+        227,
+        311,
+        453,
+        703,
+        1176,
+        2154,
+        4463,
+        11116,
+        38216,
+        272800,
+        16777216,
+        1973790,
+        16777216,
+        203978,
+        30713,
+        9237,
+        3834,
+        1926,
+        1099,
+        685,
+        455,
+        317,
+        230,
+        174,
+        136,
+        111,
+        94,
+        82,
+        74,
+        69,
+        66,
+        65,
+        64,
+        63,
+        62,
+        60,
+        59,
+        57,
+        56,
+        55,
+        55,
+        55,
+        56,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72
+      ]
+    },
+    "nk_skip_uncompute_detected": true
+  },
+  "op54_topo_goe_sensors": {
+    "seedA_s": 0.323,
+    "seedB_s": 0.345,
+    "dirty_tape_seed_invariance_exact": true,
+    "winding": {
+      "W_p1": 1,
+      "W_m1_rev": -1,
+      "W_p2": 2,
+      "W_0_trivial": 0
+    },
+    "holonomy_decideg": {
+      "octant_fwd": 900,
+      "octant_rev": -900,
+      "backtrack_zero": 0
+    },
+    "ipr_q12": {
+      "localized": 4096,
+      "uniform": 341,
+      "goe_bulk": 840
+    },
+    "rmt_spacing_q12": {
+      "goe_mean": 2077,
+      "poisson_iid_mean": 1746,
+      "arith_prog_ctrl": 4096
+    },
+    "trace": {
+      "goe_ev12": [
+        -4195,
+        -3603,
+        -2199,
+        -852,
+        -468,
+        214,
+        1165,
+        1995,
+        2069,
+        3322,
+        4932,
+        5266
+      ],
+      "poi_ev12": [
+        136,
+        1011,
+        1063,
+        2667,
+        4232,
+        4249,
+        4442,
+        5234,
+        6837,
+        7156,
+        10152,
+        13663
+      ]
+    },
+    "nk_skip_uncompute_detected": true
+  },
+  "op55_flinch_boundary_guard": {
+    "seedA_s": 0.326,
+    "seedB_s": 0.31,
+    "dirty_tape_seed_invariance_exact": true,
+    "boundary_detector": {
+      "n_detected": 2,
+      "indices": [
+        20,
+        42
+      ],
+      "smooth_ctrl_fp": 0
+    },
+    "anti_crystallization": {
+      "fired": true,
+      "r_before_q12": 4096,
+      "r_after_q12": 2017,
+      "max_norm_drift": 0
+    },
+    "cybernetic_flinch": {
+      "triggered": true,
+      "flinch_tick": 11,
+      "rollback_sha_exact": true,
+      "kappa16": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        14,
+        29,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "gap16": [
+        232,
+        218,
+        203,
+        188,
+        173,
+        157,
+        141,
+        123,
+        104,
+        83,
+        57,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "nk_skip_uncompute_detected": true
+  },
+  "op56_wall4_gf2_probsat": {
+    "seedA_s": 0.316,
+    "seedB_s": 0.293,
+    "dirty_tape_seed_invariance_exact": true,
+    "pure_probsat": {
+      "best_unsat": 3,
+      "flips": 1200,
+      "burn16": [
+        7,
+        11,
+        12,
+        10,
+        14,
+        8,
+        15,
+        9,
+        8,
+        10,
+        13,
+        14,
+        12,
+        13,
+        10,
+        10
+      ]
+    },
+    "gf2_hybrid": {
+      "rank": 44,
+      "best_unsat": 0,
+      "xor_unsat": 0,
+      "full_cnf_unsat": 0,
+      "flips": 4,
+      "sol_lo": 1536083229,
+      "sol_hi": 3194106600,
+      "burn16": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "neg_inconsistent_detected": true,
+    "nk_skip_uncompute_detected": true
+  },
+  "op57_factored_neural_patch": {
+    "qemu_s": 0.313,
+    "factored_layer": {
+      "max_dense_err_q12": 1,
+      "rank": 6,
+      "d_in": 32,
+      "d_out": 32
+    },
+    "hayden_preskill_patch": {
+      "l1_before": 1693,
+      "l1_after": 11,
+      "base_weights_unchanged": true
+    },
+    "dpr_gate": {
+      "low_rank_dpr_q8": 708,
+      "full_rank_dpr_q8": 4046,
+      "low_accepted": true,
+      "full_rejected": true
+    },
+    "plv_sentinel": {
+      "disp_clean_q12": 4,
+      "disp_corrupt_q12": 3908,
+      "clean_kept_compressed": true,
+      "corrupt_triggered_fallback": true
+    },
+    "mtp_partial_rollback": {
+      "prefix_sha_exact": true
+    },
+    "nk_skip_uncompute_detected": true
+  },
+  "op58_taskholo_commonsense": {
+    "qemu_s": 0.341,
+    "taskholo_commonsense": {
+      "roundA_commit": 1,
+      "roundB_blind_pass": 0,
+      "roundB_syndrome_recovered": 1,
+      "roundC_attacks_blocked": 1
+    },
+    "phase_analogy": {
+      "valid_axis_err_turn": 12,
+      "invalid_axis_err_turn": 1380
+    },
+    "triangulation": {
+      "relevant": {
+        "coh": 4088,
+        "rel": 4096,
+        "score": 4088
+      },
+      "echo_chamber": {
+        "coh": 4095,
+        "rel": 0,
+        "score": 0
+      },
+      "random_noise": {
+        "coh": 0,
+        "rel": 0,
+        "score": 0
+      }
+    },
+    "four_snapshot": {
+      "t1_disturbed": true,
+      "t2_clean_score": 512,
+      "t2_skip_sub_corrupted": true,
+      "t3_restored_exact": true
+    },
+    "dihedral_fold": {
+      "cos_only_diff": 1,
+      "quadrature_sin_diff": 5197
+    },
+    "nk_skip_uncompute_detected": true
+  },
+  "holo_ledger_v140": {
+    "final_holo_sha256": "cac8e2bcd5fd8e97daf457c59da36401e0cb656672bbe97b5935592150096caa",
+    "schema_validation_errors": [],
+    "steps": [
+      {
+        "step": 1,
+        "step_id": "boot1_op42_v15_reg",
+        "opcode": 42,
+        "holo_json_sha256": "77d1a881afb65e4e72e161c36267dae23597e962aeaf1b49f1368ccb4d224f62",
+        "initrd_sha256": "315258dc515110d25e44c5a5adf86050fe48e1d7c6560b16bf359ff53123d667",
+        "initrd_bytes": 64,
+        "qemu_s": 0.665,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 2,
+        "step_id": "boot2a_op53_music_sA",
+        "opcode": 53,
+        "holo_json_sha256": "54e9bccf88ebd1fc48fb76af32ae8f1f2c9f18bddd125d24c5330ebbf1b8345a",
+        "initrd_sha256": "6d9fb1422dafa7e69cb481ef622dd2ebf9cfb1d751f8f64b9bb0250547fb2a38",
+        "initrd_bytes": 848,
+        "qemu_s": 0.881,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 3,
+        "step_id": "boot2b_op53_music_sB",
+        "opcode": 53,
+        "holo_json_sha256": "ac9aee21d2b59e173dbb95df2eec9029bb813f8e23577b64ab2278f3f11158db",
+        "initrd_sha256": "87a44813462c7a0d7865de23774b19c43acdcffaa1c877cf116b2f331fad797e",
+        "initrd_bytes": 848,
+        "qemu_s": 0.836,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 4,
+        "step_id": "boot3a_op54_topo_sA",
+        "opcode": 54,
+        "holo_json_sha256": "a5b0865c002df026e3af282f4d1de2292f9beeb728346710b1a162842074802e",
+        "initrd_sha256": "7a797dc7b16bd76d49b0229f4755513c23e9f16691792b58c2b4ec50741dc86e",
+        "initrd_bytes": 68,
+        "qemu_s": 0.323,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 5,
+        "step_id": "boot3b_op54_topo_sB",
+        "opcode": 54,
+        "holo_json_sha256": "a7b4d45aa93526d2397c3b87c24722908e691b2a15c149aeb68954816e816dea",
+        "initrd_sha256": "03d72909f15b05af0406d927294a9af89199faf5ff6a07b61da2ad44a09cdbc7",
+        "initrd_bytes": 68,
+        "qemu_s": 0.345,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 6,
+        "step_id": "boot4a_op55_flinch_sA",
+        "opcode": 55,
+        "holo_json_sha256": "ef12be773032de5ae69d69c41e27b7723339040d57aee96857650ff4303330b9",
+        "initrd_sha256": "103f871daa7dfdd9261a875c3cc2e86f3ac5da8cf35e911204bc6bf012ae5ef7",
+        "initrd_bytes": 68,
+        "qemu_s": 0.326,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 7,
+        "step_id": "boot4b_op55_flinch_sB",
+        "opcode": 55,
+        "holo_json_sha256": "676e2dc8ca4e989a3af883e7aa7eb33b133679052c55793a4486241ebc6af964",
+        "initrd_sha256": "f6a9d7b572675a8b99a4733a79acdbf61632a57b62a43464b316429122c0e366",
+        "initrd_bytes": 68,
+        "qemu_s": 0.31,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 8,
+        "step_id": "boot5a_op56_gf2sat_sA",
+        "opcode": 56,
+        "holo_json_sha256": "e4905102f3eef11e378776bd8fa06ec5ac3124fc76e15ee2249a9a27f161c3f1",
+        "initrd_sha256": "d90d5a771e8e0734c6dd165ea2ba1e03dca75b34b6be92440a4006cb9aa35a8d",
+        "initrd_bytes": 1696,
+        "qemu_s": 0.316,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 9,
+        "step_id": "boot5b_op56_gf2sat_sB",
+        "opcode": 56,
+        "holo_json_sha256": "afa57eed37075497400fd771e8953d60ea5acbfc497f468e0b54874c0e1fcf39",
+        "initrd_sha256": "ff0be4595babae81bbec1d23e0009b74a5c3f0773ca7ed5d7080e2568b8df41b",
+        "initrd_bytes": 1696,
+        "qemu_s": 0.293,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 10,
+        "step_id": "boot6_op57_factored_patch",
+        "opcode": 57,
+        "holo_json_sha256": "67bcf0130437aa6413908883a0d5343a9c2af376b47e5d37dba578c6f4451f93",
+        "initrd_sha256": "4fbec6c6d0e18b43f11951f074e7ce0471f0aaaf957ad2897492adb369cfd418",
+        "initrd_bytes": 1224,
+        "qemu_s": 0.313,
+        "tape_restored_exact": true
+      },
+      {
+        "step": 11,
+        "step_id": "boot7_op58_taskholo_cs",
+        "opcode": 58,
+        "holo_json_sha256": "55efee62ee82fdcd69dc3495be02762349134172683c3f88a23fe1125f3b8118",
+        "initrd_sha256": "8efe320ae051aa71608ce415a10f54ed7207a363b6366dfe3b92b58b0e27f762",
+        "initrd_bytes": 68,
+        "qemu_s": 0.341,
+        "tape_restored_exact": true
+      }
+    ]
+  }
+}

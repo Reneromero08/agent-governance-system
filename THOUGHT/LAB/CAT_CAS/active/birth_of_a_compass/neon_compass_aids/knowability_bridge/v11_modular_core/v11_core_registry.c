@@ -290,6 +290,12 @@ __attribute__((weak)) void v11_register_plugin_resonator_cleanup(void) {}
 __attribute__((weak)) void v11_register_plugin_torus_fft_cavity_sieve(void) {}
 __attribute__((weak)) void v11_register_plugin_hdc_16k_sequence(void) {}
 __attribute__((weak)) void v11_register_plugin_codebook_head2head(void) {}
+__attribute__((weak)) void v11_register_plugin_music_superres(void) {}
+__attribute__((weak)) void v11_register_plugin_topo_goe_sensors(void) {}
+__attribute__((weak)) void v11_register_plugin_flinch_boundary_guard(void) {}
+__attribute__((weak)) void v11_register_plugin_wall4_gf2_probsat(void) {}
+__attribute__((weak)) void v11_register_plugin_factored_neural_patch(void) {}
+__attribute__((weak)) void v11_register_plugin_taskholo_commonsense(void) {}
 __attribute__((weak)) void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,
@@ -321,6 +327,12 @@ static void v11_init_all_modules(void) {
     v11_register_plugin_torus_fft_cavity_sieve();
     v11_register_plugin_hdc_16k_sequence();
     v11_register_plugin_codebook_head2head();
+    v11_register_plugin_music_superres();
+    v11_register_plugin_topo_goe_sensors();
+    v11_register_plugin_flinch_boundary_guard();
+    v11_register_plugin_wall4_gf2_probsat();
+    v11_register_plugin_factored_neural_patch();
+    v11_register_plugin_taskholo_commonsense();
     HoloModuleDesc info_d = {
         HOLO_OP_REGISTRY_INFO, "HOLO_REGISTRY_INTROSPECT",
         0U, 0U, 0U, 0x00U, 0x00U, HOLO_RET_EXACT_SHA256, HOLO_CAP_POLICY_NONE, 0U, 0U,

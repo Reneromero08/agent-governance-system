@@ -36,6 +36,12 @@
 #define HOLO_OP_TORUS_FFT         50U
 #define HOLO_OP_HDC_16K_SEQ       51U
 #define HOLO_OP_CODEBOOK_H2H      52U
+#define HOLO_OP_MUSIC_SUPERRES    53U
+#define HOLO_OP_TOPO_GOE_SENSORS  54U
+#define HOLO_OP_FLINCH_GUARD      55U
+#define HOLO_OP_WALL4_GF2_SAT     56U
+#define HOLO_OP_FACTORED_PATCH    57U
+#define HOLO_OP_TASKHOLO_CS       58U
 #define HOLO_OP_NEO_UART_RESERVED 0x4E454F0BU
 
 /* Return & admission policies (fail-closed before Stage 0!) */
@@ -139,6 +145,12 @@ void v11_register_plugin_resonator_cleanup(void);
 void v11_register_plugin_torus_fft_cavity_sieve(void);
 void v11_register_plugin_hdc_16k_sequence(void);
 void v11_register_plugin_codebook_head2head(void);
+void v11_register_plugin_music_superres(void);
+void v11_register_plugin_topo_goe_sensors(void);
+void v11_register_plugin_flinch_boundary_guard(void);
+void v11_register_plugin_wall4_gf2_probsat(void);
+void v11_register_plugin_factored_neural_patch(void);
+void v11_register_plugin_taskholo_commonsense(void);
 void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,
