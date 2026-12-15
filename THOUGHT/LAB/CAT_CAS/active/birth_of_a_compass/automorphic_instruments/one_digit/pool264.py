@@ -64,6 +64,7 @@ def run():
              sites=count,upper=upper,sub128=count<128,beats_prefix=count<best.get("prefix",(309,))[0])
     print("Design",s,"times",ids,flush=True)
     return dict(summary=s,ids=ids,weights=rows,grid=D,residual_unit=SCALE_PRICE,
+                solver_fallbacks=model.failures,
                 unit=UNIT,axes=AXES,target=TARGET,trials=log)
 
 

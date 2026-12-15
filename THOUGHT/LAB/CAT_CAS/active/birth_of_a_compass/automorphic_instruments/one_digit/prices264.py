@@ -48,13 +48,21 @@ def fit(mat,c):
     g = np.column_stack((mat,np.ones(len(mat))))
     with catch_warnings():
         simplefilter("ignore",OptimizeWarning)
-        sol = linprog(-np.r_[c,0.],A_ub=np.vstack((g,-g)),b_ub=np.full(2*len(g),float(CAP)),
-                      bounds=[(-1,1)]*n+[(None,None)],method="highs-ds",
-                      options=dict(threads=1,parallel=False,primal_feasibility_tolerance=1e-9,
-                                   dual_feasibility_tolerance=1e-9))
+        # The simplex solver reported status 15 (feasible, unknown)
+        # on the original shared run. Record all fallbacks and
+        # recheck their rounded prices identically.
+        attempts = []
+        for method,tol in (("highs-ds",1e-9),("highs-ipm",1e-9),("highs-ds",1e-7)):
+            sol = linprog(-np.r_[c,0.],A_ub=np.vstack((g,-g)),b_ub=np.full(2*len(g),float(CAP)),
+                          bounds=[(-1,1)]*n+[(None,None)],method=method,
+                          options=dict(threads=1,parallel=False,primal_feasibility_tolerance=tol,
+                                       dual_feasibility_tolerance=tol))
+            if sol.success:
+                break
+            attempts.append([method,str(tol),sol.message])
     need(sol.success,"Price proposal "+sol.message)
     a,b = np.split(sol.ineqlin.marginals,2)
-    return centering(b-a)
+    return centering(b-a),attempts
 
 
 class Family:
@@ -66,6 +74,7 @@ class Family:
         self.obj = np.asarray([[float(x) for x in c] for c in self.targets])
         self.bank = {}
         self.mat = {}
+        self.failures = []
         self.prior,self.affine = coefficients(f)
         r = arb(1)/5
         self.mass = ball(E)*sum(abs(f.u[p])*(r*abs(arb(33)/10-f.f[p])).exp() for p in f.ps)
@@ -79,7 +88,13 @@ class Family:
     def propose(self,ids):
         self.extend(ids)
         a = np.stack([self.mat[j] for j in ids])
-        return [fit(a,c) for c in self.obj]
+        rows = []
+        for k,c in zip(AXES,self.obj,strict=True):
+            row,problems = fit(a,c)
+            if problems:
+                self.failures.append(dict(ids=ids,axis=k,problems=problems))
+            rows.append(row)
+        return rows
 
     def strips(self,ids,rows):
         self.extend(ids)
