@@ -1,0 +1,82 @@
+{
+  "mode": "complementary",
+  "evidence": "Text-only proposals and falsifiers, no wave answers. Each decision rechecked locally.",
+  "batches": [
+    {
+      "mode": "complementary",
+      "receipt": "86a997941908c914c44cc2dc60c23e7f",
+      "workers": [
+        {
+          "job": "schedule",
+          "session": "ses_d87fcdd07ffercgriP4AHSODo2",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "8c276dce31301290112090283768284837192fbd34a59292ae95063bf291d147",
+          "answer_sha256": "7a7870309e3fe243cbf0d44a132354aa27ccef1f1266b5197f4da7c2d4595da2",
+          "review": "Retained the sqrt(2) timing as a separate arm. The inherited step was pi/log p. The quoted peak timing was a different 53 control, and its reflected decimal need not be a supported line. Held 1535 sites fixed."
+        },
+        {
+          "job": "bias",
+          "session": "ses_d87fcdcddffe46E86btMMX7stw",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "ebaa18ea9c2bc9edc27a58bdc8cff8211eaaa528f49026dd7b1c7cfa80c6cf3b",
+          "answer_sha256": "5a3cc27218a91b2ec533d44b9c466d6888f1b30140f7988c85d6f4678c14d70f",
+          "review": "A stable sum bias of .10 times the angular factor displaces both weights by .05 even under exact repeatability. Kept zero-noise falsifiers. Did not allow uncharged probes of future depths."
+        },
+        {
+          "job": "disk",
+          "session": "ses_d87fcd96dffezSdAPooLtpDWK6",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "0fedc9b9474a6101841a3f804219f7a15a9cc8111fb97a5a5d2cb126c6566658",
+          "answer_sha256": "162edff05b382f0fdaca0ce11e8502c817d855b2bb4ae455e978320f7ade0c1b",
+          "review": "Retained the outer cutoff after enumerating multipliers 2 and 4. Replaced a proposed pair whose contrast changes and whose separation only equals twice tolerance with a common shift of .08."
+        },
+        {
+          "job": "critic",
+          "session": "ses_d87fcd9f5ffedLkmveI1agmAOi",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "95a2f0a260ff8f4caa5002faa042afc63a9fce36befd43b42beb9750e556a866",
+          "answer_sha256": "ea408e41bc6b986a383d92ee5a988212452f514e7931d03d373e83b5a8195fdd",
+          "review": "A general exponential sum need not have an ordinary periodic Fourier series. The proposed Lp norm was a misreading of a log coefficient. Used finite squared-power products and two damping settings instead."
+        }
+      ]
+    },
+    {
+      "mode": "complementary",
+      "receipt": "1ac1fedf7687a41b14537b154d04e19c",
+      "workers": [
+        {
+          "job": "oddzero",
+          "session": "ses_d87f76489ffentKPQuugC5ErUr",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9eebebe9cb6014d2517665bece9b3d0f462e3f77d4ea2ad76556b5378651c1cd",
+          "answer_sha256": "54fb25df4cfda06a062dd14661c0088aa72eb6fb1f113a1780caae6155ffb0d3",
+          "review": "Kept unit invariance explicit. A high split prime outside the mixed cutoff is no counterexample to cancellation of a term containing a conjugation-fixed local factor."
+        },
+        {
+          "job": "ratios",
+          "session": "ses_d87f76463ffegqokT89IinPnyG",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "54af47ba65860a7a1d2e1335f081f501c9dace9894a69b89623b5024775037f7",
+          "answer_sha256": "2039cb7f7f2db6d4a54c0809b4379463763146815942b52abfd8ac6fabad3310",
+          "review": "Unique large prime ratios are sufficient to read cross products. The proposed quadratic uses a sum of squares instead of power at t zero, and assumed a small root. The descending proof needs no large prime reference and only the leading norm must be known."
+        },
+        {
+          "job": "threshold",
+          "session": "ses_d87f76474ffeSr6KqlurWAuJpU",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "47146d94fac6dbdc05e10f699ec1d208db4eca87b3476547ca8ee31245cbda70",
+          "answer_sha256": "768b1148955a0ef68c10eea2de4d96960f8a93627cd34414fb941200bdd45a76",
+          "review": "Retained the balanced-shift adversary. A signed sum measurement would suffice. Reading a log of a positive norm ratio alone cannot establish the sign or a calibrated sum."
+        },
+        {
+          "job": "mask",
+          "session": "ses_d87f76512ffelXNP6TKD3hhRWu",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "ad8e9c22b1820d88d89c90059999e74e0fba3233b0c10edd0df8f7e248a9ad39",
+          "answer_sha256": "4bfc7b9c93cff847e000f510e6cb6869e4517220f5e92ff50e5df10997014e8e",
+          "review": "Used a sharp mixed-radix code. Differences are signed under global orientation. Interval lengths use absolute differences. For a product lower bound use separated points in every coordinate, with no extra orientation bit when the greater anchor fixes the convention."
+        }
+      ]
+    }
+  ]
+}
