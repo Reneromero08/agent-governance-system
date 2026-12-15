@@ -1,0 +1,239 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "0113c2eaaafd7eaa01bf576863ef327cb1a6194b1d1efec34e54ea7f300a3189",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_movement256.mechanism.json",
+    "mechanism_id": "primon_movement256",
+    "mechanism_receipt_hash": "1edbb25f0fea27c50d81a2849f3e2206a8b25654aef64c571df8532bb1db80c0",
+    "numerical_results": [
+      {
+        "actual": 1520.0,
+        "description": "Replay quotes",
+        "error": null,
+        "passed": true,
+        "predicted": 1520.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "quotes"
+      },
+      {
+        "actual": 4.0,
+        "description": "Replay open_before",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "open_before"
+      },
+      {
+        "actual": 73.0,
+        "description": "Replay primary",
+        "error": null,
+        "passed": true,
+        "predicted": 73.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "primary"
+      },
+      {
+        "actual": 75.0,
+        "description": "Replay alternative",
+        "error": null,
+        "passed": true,
+        "predicted": 75.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "alternative"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay after",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "after"
+      },
+      {
+        "actual": 128940.0,
+        "description": "Replay exact",
+        "error": null,
+        "passed": true,
+        "predicted": 128940.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exact"
+      }
+    ],
+    "record_sha256": "a0c3735f14395092181d2adf831e0832c36a1308794e3fc28778e7547d52c905",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "balanced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "decode": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "interior": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "midpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "moment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "necessary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pivot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "radix": [],
+      "residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "e78fd0e6432926ef79aad053a3dab4de98a287caa1d2a25288ff97ca124e585e",
+    "sha256": "a2ddcdc521f15b3dc2d25a695466d6d46cde7934bd4068efea41b174d00e3247",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "0113c2eaaafd7eaa01bf576863ef327cb1a6194b1d1efec34e54ea7f300a3189",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_movement256.mechanism.json",
+      "mechanism_id": "primon_movement256",
+      "mechanism_receipt_hash": "1edbb25f0fea27c50d81a2849f3e2206a8b25654aef64c571df8532bb1db80c0",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "a0c3735f14395092181d2adf831e0832c36a1308794e3fc28778e7547d52c905"
+    },
+    "operation": "evidence_primon_movement256",
+    "parent_receipt_hash": "1edbb25f0fea27c50d81a2849f3e2206a8b25654aef64c571df8532bb1db80c0",
+    "post_sha256": "292810cca5efdaed51fc2942c1127b2333c61051d77cd7d258ada53ba0508791",
+    "pre_sha256": "a0c3735f14395092181d2adf831e0832c36a1308794e3fc28778e7547d52c905",
+    "pure_catalytic": false,
+    "receipt_hash": "40c7eba1a8e236c1198401a718d9453ba4ef2431fbd26afd5cb1f0667bea92d1",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Blind failure, subsequent calibrated menu and exact finite sensor model. No form existence claim.",
+  "sources": {
+    "../one_digit/MENU256.md": "f93610e50ca4f264bb098365f46c3605c03b219104669c63e9c23eb9e1f408ba",
+    "../one_digit/PLAN256.md": "c147d22c9fe0fe3002b4b353e4eb6636bbc87085d73646d94d0da754828662f4",
+    "../one_digit/TwoSlices.lean": "a2ddcdc521f15b3dc2d25a695466d6d46cde7934bd4068efea41b174d00e3247",
+    "../one_digit/atlas256.json": "b8c9ab41048582187343e2f6ec0ae2ba901e99e732e32525efe5468c9c9fc358",
+    "../one_digit/atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/bridge256.json": "79196d65d7d6940b744a7cea621e2e9c088c2a599151eb8ce34aad28c9d50fe1",
+    "../one_digit/bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "../one_digit/collect256.py": "e02f9ccb4cd18ee6fb537f13e0dfd74ff65dac92d67b5ba114a9b6d0035eed8e",
+    "../one_digit/cool256.json": "3e763165471d37679d944b459f645d4b2f55080474dc72db73581410d22dadb4",
+    "../one_digit/cool256.py": "907f42663e2d4f8343a147845d98b6524979fa80407e685c20026e6bf3620f9e",
+    "../one_digit/cosine252.py": "3738b9af96fe955700d969e4ddce4b61670ab740f72a58265c8c14dcdbadb9b6",
+    "../one_digit/cosine255_0.json": "311899879c0ceeda8ef8426f3290510a860f449e2ca5663f7659eb00155b600d",
+    "../one_digit/cosine255_1.json": "2c41a1a0617de3d7258db72e29acca68338e7344c381b746420b398588dc2031",
+    "../one_digit/cosine256.py": "8122829d6fa375f08c64663d5eb76d0c08794bc0045dc96c59a3e5c798a3fc2c",
+    "../one_digit/cosine256_0.json": "55e611ca7c32c208dadd2ed3a13e3a7ac6904fd689483e39a9da46185d63d019",
+    "../one_digit/cosine256_1.json": "3f4165b3cf37501f07ea7cb9ca7b6a573b51ef8639e08eba9dc1b0c4eb47c732",
+    "../one_digit/coverage253.py": "ca6486f9105313eb6fb80b9a16e3a38ad7617b5277de358dd8b35a5307c8d0b0",
+    "../one_digit/cube254.py": "9063ffa903133bc8e95d66e3236ca91492e4e542ddbd6990ce879d5bd41af89f",
+    "../one_digit/curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "../one_digit/delegate256.json": "bc71bb90ff52c65c114adeff6db0b58a56da0e2090c08000045301ec102b4e74",
+    "../one_digit/dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "../one_digit/design254.py": "cfe5e2d81fac6e8f28773ec54c02a7bbde11c63dff1f8edcb263412427d448f8",
+    "../one_digit/emit253.py": "d582bbb4f52483b78b2c33dff38965a18fbb518c6bbc1511bc7c27e0a3582a6b",
+    "../one_digit/even230.py": "dd5b4e3119b0fb1dcd3de182d25d9b7de75aeaa18ce2a1c7a931e6594a8ef40f",
+    "../one_digit/frontier255.py": "e61e838518b5768c2441734f2e6f7adda010c657c872d54e9d3b20eab5748f2f",
+    "../one_digit/grade230.py": "a15ea1ded7a600ec555b580768f63706aa8d2baa063b002c835aaad8eb10617e",
+    "../one_digit/grade252.py": "87990943957312b52c5c69994e53f4e17d5b23e41d04ede96c6a2b5c24ac440a",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade255.py": "d745938f9ccba0fe2c0d2c1a6f097a79d55211a2b29032aba5ab9db16e864d13",
+    "../one_digit/grade256.py": "31aa5785fd39a5a217dc579e757bc7a6919e954f307cbfaf1565af37d33dfa42",
+    "../one_digit/grades256.json": "4030fdf3e2d8cc018ea7b86ede2670e917cf9ac688dd2ce45a9551914aff3b78",
+    "../one_digit/levels240.py": "38feb336a76aa4bbc9ec900c5ed7889b3ae1194895793e601c39331355e373d0",
+    "../one_digit/long256.txt": "7e05cb80788054f6273c86aa8bb02ce20a27f2ee6325a96b6ea6c1a608aadda3",
+    "../one_digit/lower256.json": "51617cb2594ebd8db86b62da2bcf74ec0fada92806970d47294506040b4c2263",
+    "../one_digit/lower256.py": "279e5252950fa615f5cd8fba022ce31f69adc09948e376ef7631fc11b466c285",
+    "../one_digit/menu256.json": "c279d0e64808f6a8ad515f465ba2af095e30e5487f99b86bf6b77269070eb02c",
+    "../one_digit/menu256.py": "0c28e432bcc9d54f2c22055a9b4dc484a21bc1b91c567b896c2b6dac56d284d3",
+    "../one_digit/observer256.py": "87c03b59051cc64e64d413865351e4402f57c10d0cbb8d446a0319b60a8260d6",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/phase256.json": "945d7b36ee85c2a0a78657e00b4249856a79458e5238f1bf350b74f50ba177e6",
+    "../one_digit/phase256.py": "85edc9cb143bad720f229e4d1a8b8467edda22c2e10299704e77eb7257db182e",
+    "../one_digit/picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "../one_digit/precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "../one_digit/prices256.json": "b6a5deedd0a60c470311fad7f16ab5c88efde09ae7d6680d8c53aba350ec6d93",
+    "../one_digit/quiet251.py": "b6398af158663e912d4d2996b934eaf6c9e5e9188bdd7b76ac1ab47b91d5bc89",
+    "../one_digit/refine252.py": "4f3b0f59129d88d7eb1291d2477439985c423b993e30972c5979fa376b9e0908",
+    "../one_digit/regrade256.json": "bbafce267e7c8e16ddec08f26bb7768d8e7be88d40a4c18012ea072cb5690e80",
+    "../one_digit/regrade256.py": "ec0b80373891c04ca99a105939ee8114b56ccd6660ee5845e5a26a48d36aeae6",
+    "../one_digit/render256.json": "80a743e0bdad75b731bccc3c361375632a58fcfafecb5ef1c0a81bbbb64bb283",
+    "../one_digit/render256.py": "e56d87035b29cde3ee0644382a19bde6cf5a3d421de1a9c9f4ed779a2dfafb3c",
+    "../one_digit/rerender251.py": "d6c337604b93a149f8e0fe94c7bc50bcfe4b56ded1bc71e00d88b7cbf8c9a3b8",
+    "../one_digit/sample242.py": "f3416b01086bcabe3d5f0625a61ea5e9234663f3fca68b7a8ddf640132c5de2b",
+    "../one_digit/sealed256.json": "88b8b9c21049743300b30fa8d8b1367d247fa700b1b45377753e9298a4137a3f",
+    "../one_digit/sector256.json": "7f0a4a37bfc8363510a96d453dfa39a023e21ca03f2755ef3ec0b3c04f0b4f4a",
+    "../one_digit/sector256.py": "28036483681dc817e633309dd288f0b4976c92c9a7a91d1e04ec1fc6561d8c2f",
+    "../one_digit/short256.txt": "b76be11c9c1d8c5c6856a3b12aebf5060f3f45f3767cbceeeebb9956ab68815f",
+    "../one_digit/spacing255.py": "1216a4441371858bd02909794b94b316ca50470091fcfc68d522ee1c67985588",
+    "../one_digit/spill256.json": "bed70da5125db27680436e04ed0ec1764bbb0c4b00099d950087d2653c69711d",
+    "../one_digit/spill256.py": "ffd1cf33baa71d43f11ac62f6bd0979796305f46eb53bfbd9e559f8c813951df",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/thin256.json": "8444c7802cd74c19301e534c336a7dc29d61f36f87fd7cd4b77f8ebc4637bbc7",
+    "../one_digit/thin256.py": "66049e8cbb15c67cfe4d0ebca9e5af1dedcac3fd4aff2742d0d8e84dcbf33fbf",
+    "../one_digit/transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify256.py": "38e76bb270f856636e84c96565a68dee67d5a52c2cf03d7e96547d92b378f771",
+    "../one_digit/waves251.py": "8ce688ae2a7f6ef070be1059962c82583d4cdc8e5bd4819ce85b026917b0bc9f"
+  }
+}

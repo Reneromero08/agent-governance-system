@@ -1,0 +1,217 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b8905623e11d13a457ba6fcdf6c51355487a6d96661a94c17704dce8cb9a1769",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_charge256.mechanism.json",
+    "mechanism_id": "primon_charge256",
+    "mechanism_receipt_hash": "df30110f6d2f7e1009345f840d4ba4044d3c8c43f68630db5cd89631800320b1",
+    "numerical_results": [
+      {
+        "actual": 8.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 73.0,
+        "description": "Replay pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 73.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 233.0,
+        "description": "Replay differences",
+        "error": null,
+        "passed": true,
+        "predicted": 233.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "differences"
+      },
+      {
+        "actual": 19.0,
+        "description": "Replay pivots",
+        "error": null,
+        "passed": true,
+        "predicted": 19.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pivots"
+      },
+      {
+        "actual": 1414.0,
+        "description": "Replay side",
+        "error": null,
+        "passed": true,
+        "predicted": 1414.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "side"
+      }
+    ],
+    "record_sha256": "4292f9381a72a7710fd48181cab78eb65c77d2d27c9687c93d446ac4618bd217",
+    "upstream_receipt_hash": "40c7eba1a8e236c1198401a718d9453ba4ef2431fbd26afd5cb1f0667bea92d1"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b8905623e11d13a457ba6fcdf6c51355487a6d96661a94c17704dce8cb9a1769",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_charge256.mechanism.json",
+      "mechanism_id": "primon_charge256",
+      "mechanism_receipt_hash": "df30110f6d2f7e1009345f840d4ba4044d3c8c43f68630db5cd89631800320b1",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4292f9381a72a7710fd48181cab78eb65c77d2d27c9687c93d446ac4618bd217"
+    },
+    "operation": "evidence_primon_charge256",
+    "parent_receipt_hash": "df30110f6d2f7e1009345f840d4ba4044d3c8c43f68630db5cd89631800320b1",
+    "post_sha256": "d97bfc3b13bd0b99c9ad9fe04578dcead29751ca54b7fec6a27c22d1b5eb6995",
+    "pre_sha256": "4292f9381a72a7710fd48181cab78eb65c77d2d27c9687c93d446ac4618bd217",
+    "pure_catalytic": false,
+    "receipt_hash": "620789cee720aa875f4cc93accc22b8e42e5568b4a3c9996590701e0c0b5c243",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Local residual equations, exact grouped example and finite code. The full time-domain reconstruction is analytical.",
+  "transfers": [
+    {
+      "displacement": "-9/3200",
+      "inputs": {
+        "delta": "1/32",
+        "shift": "3/50"
+      },
+      "lock": "ccaba4905133b6504e485f2a3cbeb1edc24fd9d4c64b6aceb63c2bc5d00fdf35",
+      "mid": {
+        "response": "3/1600"
+      },
+      "output": {
+        "cap": "3/6400"
+      },
+      "point": "9b80243ddfbf75c299e360526e00c5c432cc3b0a66cacc2176afb3a25924e711",
+      "t": "1/2"
+    },
+    {
+      "displacement": "-3/800",
+      "inputs": {
+        "delta": "1/32",
+        "shift": "2/25"
+      },
+      "lock": "81125b28ceebf323baf4112dfdab19ba6cf14dd6720e28e5504cabc4538c52cb",
+      "mid": {
+        "response": "1/400"
+      },
+      "output": {
+        "cap": "1/1600"
+      },
+      "point": "d635284b84410eb34898097b8840b8c9164da696feca5718d4f4ae0e8c736198",
+      "t": "1/2"
+    },
+    {
+      "displacement": "-819/148882797363200",
+      "inputs": {
+        "delta": "271/1488827973632",
+        "shift": "3/50"
+      },
+      "lock": "f10659116cf2bf5b5580084e57e729f6fec7700ecfaeda0e7d56334b94f58ded",
+      "mid": {
+        "response": "813/74441398681600"
+      },
+      "output": {
+        "cap": "813/297765594726400"
+      },
+      "point": "aa2988ae8704069b597925f61c766e59a64a193f7385458d778e15824fff3854",
+      "t": "1/272"
+    },
+    {
+      "displacement": "-273/37220699340800",
+      "inputs": {
+        "delta": "271/1488827973632",
+        "shift": "2/25"
+      },
+      "lock": "a548cc6c3b90a970c99a1c58cf13f0ab4a1a7d1b0d462286fdd4cbbcbd97c9d9",
+      "mid": {
+        "response": "271/18610349670400"
+      },
+      "output": {
+        "cap": "271/74441398681600"
+      },
+      "point": "bf972660e0b2175f861ab25c779ee257e4884f426f2e06ab61abfed94a109784",
+      "t": "1/272"
+    },
+    {
+      "displacement": "-2475/1689192602",
+      "inputs": {
+        "delta": "35000/844596301",
+        "shift": "3/50"
+      },
+      "lock": "e7dadda7448314a1f09bafad942bb1ca0a030103265a5778c42b55dbdaae1b6d",
+      "mid": {
+        "response": "2100/844596301"
+      },
+      "output": {
+        "cap": "525/844596301"
+      },
+      "point": "cd79cd88988ae0a7fed823289b8c5106ac29c20c6838cd2bea4d68d14e236d1a",
+      "t": "5/61"
+    },
+    {
+      "displacement": "-1650/844596301",
+      "inputs": {
+        "delta": "35000/844596301",
+        "shift": "2/25"
+      },
+      "lock": "01de0d7ffb0aea5c7d33884a6cd257361be62db70a8e499461e447ae6a9cf59f",
+      "mid": {
+        "response": "2800/844596301"
+      },
+      "output": {
+        "cap": "700/844596301"
+      },
+      "point": "7f46543fec3fecfd9318b02d03db13636f152124fe9e5bf34d303cf690ce9a0c",
+      "t": "5/61"
+    },
+    {
+      "displacement": "-347175/8455691280628842496",
+      "inputs": {
+        "delta": "2886875/2113922820157210624",
+        "shift": "3/50"
+      },
+      "lock": "140e2235302017d235f0b450779860c751e10042525cfa0cc4f3c93d9cafa331",
+      "mid": {
+        "response": "346425/4227845640314421248"
+      },
+      "output": {
+        "cap": "346425/16911382561257684992"
+      },
+      "point": "b7f805ac1e1662e57617a54c04c37bbf5e8cf873025c73bd3e76ec142605f220",
+      "t": "5/4624"
+    },
+    {
+      "displacement": "-115725/2113922820157210624",
+      "inputs": {
+        "delta": "2886875/2113922820157210624",
+        "shift": "2/25"
+      },
+      "lock": "dac791d8c0c814ef8dbebb595637ad9c3e7c8d45bb3792425f2d54956de974f3",
+      "mid": {
+        "response": "115475/1056961410078605312"
+      },
+      "output": {
+        "cap": "115475/4227845640314421248"
+      },
+      "point": "e9cb2bd2ec0d0c00f74b8f48cb80febac8b2b67badc8abe853e625f4d1feb9a1",
+      "t": "5/4624"
+    }
+  ]
+}

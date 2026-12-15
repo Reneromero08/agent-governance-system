@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_movement256",
+  "title": "Compute the residual displacement at an isolated two-slice pivot",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/TwoSlices.lean",
+  "entry_object": "endpoint_pair",
+  "exit_object": "response_difference",
+  "objects": [
+    {
+      "object_id": "endpoint_pair",
+      "description": "Difference of normalized signed quantities and the determinant of an isolated two-slice pivot.",
+      "fields": [
+        {
+          "name": "delta",
+          "label": "primon256_delta",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "angular_scale"
+          },
+          "lower": -4,
+          "upper": 4
+        },
+        {
+          "name": "shift",
+          "label": "primon256_shift",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "relative_weight"
+          },
+          "lower": -4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "delta": "1/32",
+        "shift": "2/25"
+      }
+    },
+    {
+      "object_id": "response_difference",
+      "description": "Signed change of the two corrected residuals after subtraction.",
+      "fields": [
+        {
+          "name": "response",
+          "label": "primon256_response",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ratio_residual"
+          },
+          "lower": -4,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "response": "1/400"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_movement256",
+      "src": "endpoint_pair",
+      "dst": "response_difference",
+      "law_expr": "response = delta * shift",
+      "provenance": "derived",
+      "domain_proof_id": "TwoSlices.residual",
+      "assumptions": [
+        "The determinant delta is t^4*(1-t) where 0<t<1. Shift denotes the signed separation of two normalized endpoint values. The other unknown is free."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
