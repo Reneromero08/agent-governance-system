@@ -49,6 +49,7 @@ static void c_memcpy(void *dst, const void *src, uint32_t n) {
 int v11_register_module(const HoloModuleDesc *desc) {
     if (!desc || !desc->fn || desc->opcode == 0U ||
         desc->opcode == HOLO_OP_PIPELINE ||
+        desc->opcode == HOLO_OP_IR_ROUTER ||
         desc->opcode == HOLO_OP_NEO_UART_RESERVED) return 0;
     if (desc->range_hi >= HOLO_V11_BUS_BASE || desc->range_lo > desc->range_hi) return 0;
     if (desc->return_policy != HOLO_RET_EXACT_SHA256) return 0;
@@ -279,6 +280,20 @@ static void run_op_holo_pipeline_v11(
     v11_serial_puts("\"}\nQEMU_JSON_END\n");
 }
 
+/* Weak optional V12 plugin hooks (so 4-TU V11 builds & NEO3000 link cleanly without V12 plugins!) */
+__attribute__((weak)) void v11_register_plugin_hdc_tape_memory(void) {}
+__attribute__((weak)) void v11_register_plugin_kuramoto_substrate_lab(void) {}
+__attribute__((weak)) void run_op_catalytic_ir_router_v12(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+) {
+    (void)tape; (void)kill_tape; (void)pay; (void)pay_len;
+    (void)sha_before; (void)initrd_sha; (void)holo_sha; (void)initrd_len; (void)abc_sha;
+    v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"op44_plugin_not_linked\"}\nQEMU_JSON_END\n");
+}
+
 /* Weak extension hooks for external linkers (e.g., NEO3000 neo_install / neo_route_ok) */
 __attribute__((weak)) void v11_register_external_modules(void) {}
 __attribute__((weak)) int v11_external_route_ok(uint32_t opcode, const uint8_t *pay, uint32_t pay_len) {
@@ -290,6 +305,8 @@ static void v11_init_all_modules(void) {
     g_v11_nmods = 0U;
     v11_register_legacy_ops();
     v11_register_plugin_wall1_turbo_512x();
+    v11_register_plugin_hdc_tape_memory();
+    v11_register_plugin_kuramoto_substrate_lab();
     HoloModuleDesc info_d = {
         HOLO_OP_REGISTRY_INFO, "HOLO_REGISTRY_INTROSPECT",
         0U, 0U, 0U, 0x00U, 0x00U, HOLO_RET_EXACT_SHA256, HOLO_CAP_POLICY_NONE, 0U, 0U,
@@ -358,6 +375,8 @@ void kmain(uint32_t mb_magic, uint32_t mbi_addr) {
 
     if (hdr.opcode == HOLO_OP_PIPELINE) {
         run_op_holo_pipeline_v11(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
+    } else if (hdr.opcode == HOLO_OP_IR_ROUTER) {
+        run_op_catalytic_ir_router_v12(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
     } else {
         const HoloModuleDesc *m = v11_find_module(hdr.opcode);
         if (!m || !m->fn) {

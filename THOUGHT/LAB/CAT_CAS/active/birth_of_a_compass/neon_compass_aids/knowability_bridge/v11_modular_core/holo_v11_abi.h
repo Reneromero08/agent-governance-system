@@ -22,10 +22,13 @@
 #define HOLO_V11_BUS_WORDS        8U
 #define HOLO_V11_BUS_MAGIC        0x53544552U
 
-/* Preserved universal pipeline opcode + V11 new opcodes + reserved NEO UART opcode */
+/* Preserved universal pipeline opcode + V11/V12 opcodes + reserved NEO UART opcode */
 #define HOLO_OP_PIPELINE          18U
 #define HOLO_OP_TURBO_512X        41U
 #define HOLO_OP_REGISTRY_INFO     42U
+#define HOLO_OP_HDC_MEMORY        43U
+#define HOLO_OP_IR_ROUTER         44U
+#define HOLO_OP_KURAMOTO_LAB      45U
 #define HOLO_OP_NEO_UART_RESERVED 0x4E454F0BU
 
 /* Return & admission policies (fail-closed before Stage 0!) */
@@ -117,9 +120,17 @@ int32_t  v11_q_sin_q15(int32_t rad_q12);
 int      v11_verify_cap11(const HoloCapV11 *cap, uint8_t out_check_sha[32]);
 void     v11_emit_cap11_hex(const HoloCapV11 *cap);
 
-/* Plugin registration entrypoints & weak NEO3000 external link hooks */
+/* Plugin registration entrypoints & weak NEO3000 / V12 optional link hooks */
 void v11_register_legacy_ops(void);
 void v11_register_plugin_wall1_turbo_512x(void);
+void v11_register_plugin_hdc_tape_memory(void);
+void v11_register_plugin_kuramoto_substrate_lab(void);
+void run_op_catalytic_ir_router_v12(
+    volatile uint32_t *tape, volatile uint32_t *kill_tape,
+    const uint8_t *pay, uint32_t pay_len,
+    const uint8_t sha_before[32], const uint8_t initrd_sha[32],
+    const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
+);
 void v11_register_external_modules(void);
 int  v11_external_route_ok(uint32_t opcode, const uint8_t *pay, uint32_t pay_len);
 
