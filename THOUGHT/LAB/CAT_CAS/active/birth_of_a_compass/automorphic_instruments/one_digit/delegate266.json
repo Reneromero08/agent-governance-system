@@ -1,0 +1,80 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "49215652ce3718ca7e8eda406ce3b6a8",
+      "workers": [
+        {
+          "job": "sparse",
+          "session": "ses_d866fb931ffe3Cb3yJv3KIztcR",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2fdc63e1cb478a9f2762370e3252d987644680ad402d728750ddec065f71d5ad",
+          "answer_sha256": "dc271103ba3ac76bdd6d8850faf1903848d1ba1acd330fb2b3b8486d67083587",
+          "review": "Retain signed slack for each site. A large support at the optimum says little about schedules below the requested threshold. Reject an unverified solver bound."
+        },
+        {
+          "job": "kernel",
+          "session": "ses_d866fbd22ffeBzcx5ayABCwTBA",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "7fbd85bc0a310d1fb564388cd0274e94ac3e7261712de9c48aea7aa7ff1c0cac",
+          "answer_sha256": "bdbf1cf6f82c842b26be8093416495fc3572a6a9a0aa2a7312c912f9665ef9e3",
+          "review": "A null space witness can suffice, but flat prior Fourier weights would discard the actual complex baseline. Keep all real projections at the complex sites."
+        },
+        {
+          "job": "graph",
+          "session": "ses_d866fbcf9ffesTOnc3aMSu9OXD",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "25d229f583f43d42caac120317754d7fcb5a33ed0c6b5fca4249a4b024762a9c",
+          "answer_sha256": "f5af375918a9927750a62e041bef8afcb39c9e6110a098495006b722c2b4ea0d",
+          "review": "Conditional pruning is useful. A fractional relaxation by itself may leave a substantial gap. Test against concrete waves at a fixed prefix."
+        },
+        {
+          "job": "width",
+          "session": "ses_d866fbd39ffeY4FKDg9L0T4cFi",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "e193f002a9a761337fda501cd6d9500d9c2b39f7cf09e2f1cd07f92cb7eefcbf",
+          "answer_sha256": "12329ff895c3727715a9948c58728cd3dbf269355ac3303cd5c21f900d2e6b42",
+          "review": "Accepted the mixed coefficient. No bound from the difference readings directly constrains the mean. Keep the cubic term outside the linear program."
+        },
+        {
+          "job": "plane",
+          "session": "ses_d866fbc7fffeImsziHevWNdwsF",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "e286cbc357308e8ae50d75d512a9322fb2207f5f745f1518bf27e7d20ed8074e",
+          "answer_sha256": "298ba28810ee58226985413c4ae7d00a173d64dc71fb5bc384edfbde7d3c8304",
+          "review": "Reprice all directions on deletion. A linear support function is convex in direction, not concave. A feasible dual price gives an upper bound only."
+        }
+      ]
+    },
+    {
+      "receipt": "dbf426b646c8b1023329cea1b26365af",
+      "workers": [
+        {
+          "job": "correct",
+          "session": "ses_d86695536ffeCXpFUiNyTfOMEh",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "0485841e469d3f1c3b71cff80923f8a7024ebc8f908a1fcc933602285322ac5a",
+          "answer_sha256": "1681be1639857cfd32fb88fd198174a4d13851a5cc0e0436e1fae018890013bd",
+          "review": "Use proportional corrections paid per signed excess. The suggested zero-objective example violates positive surplus. Treat gain separately from the coefficient box."
+        },
+        {
+          "job": "poly",
+          "session": "ses_d8669551effeoC4oe2dm1IhX8r",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2215623a3c39620f11c1e39210aeed19d8352710806a8211a379035cc8427da5",
+          "answer_sha256": "69720f99f9160764b48b08efcd55d28b963aafaaf18a88bd6f443eae1deb0826",
+          "review": "Adopt secant envelope and the shared coordinate constraint. Zero sum is on measurement prices to remove gain. No universal quadratic scaling in the difference."
+        },
+        {
+          "job": "tight",
+          "session": "ses_d86695206ffe0zmggbIeTWsOWu",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4fb9f4134cf7a88974aba98a6de9f1232ef7921307279223e95f4806df892805",
+          "answer_sha256": "46ef18e43f3a3628760b4ae886fef49401b15163a00b0f08eafd7b8d42cb4d88",
+          "review": "A scalar counterexample illustrates remaining slack. A fixed linear envelope need not attain the true maximum."
+        }
+      ]
+    }
+  ]
+}

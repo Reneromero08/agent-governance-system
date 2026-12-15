@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_combine266",
+  "title": "Compose two orders with the higher remainder",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassMixed.lean",
+  "entry_object": "primon_266_parts",
+  "exit_object": "primon_266_diameter",
+  "objects": [
+    {
+      "object_id": "primon_266_parts",
+      "description": "First and second order enclosure and separate higher order allowance, both in trillionths.",
+      "fields": [
+        {
+          "name": "primary",
+          "label": "primon266_primary",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        },
+        {
+          "name": "rest",
+          "label": "primon266_rest",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "primary": 62019444,
+        "rest": 2985
+      }
+    },
+    {
+      "object_id": "primon_266_diameter",
+      "description": "Upper bound for the separation of compatible complex pair midpoints in trillionths.",
+      "fields": [
+        {
+          "name": "diameter",
+          "label": "primon266_diameter",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1000000000
+        }
+      ],
+      "witness": {
+        "diameter": 62022429
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_combine266",
+      "src": "primon_266_parts",
+      "dst": "primon_266_diameter",
+      "law_expr": "diameter = primary + rest",
+      "provenance": "derived",
+      "domain_proof_id": "CompassMixed.combine",
+      "assumptions": [
+        "Both enclosures apply to the same pair of worlds. All intermediate bounds are outward rounded."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
