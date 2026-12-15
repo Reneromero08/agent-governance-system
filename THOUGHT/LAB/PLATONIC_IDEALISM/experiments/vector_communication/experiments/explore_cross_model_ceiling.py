@@ -18,13 +18,18 @@ Usage:
 
 import sys
 from pathlib import Path
+
 from datetime import datetime, timezone
 import numpy as np
 from scipy.linalg import orthogonal_procrustes
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-import json
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -87,7 +92,8 @@ def test_corruption_tolerance(key_a, key_b, embed_a, embed_b, candidates, n_tria
     results = {}
     test_msg = MESSAGES[0]
 
-    for pct in [0.0, 0.25, 0.50, 0.75, 0.90]:
+    record.parameters["width_trials"] = n_trials
+    for pct in record.parameter("width_corruption", [0.0, 0.25, 0.50, 0.75, 0.90]):
         n_corrupt = int(k * pct)
         if n_corrupt >= k:
             continue
@@ -96,7 +102,7 @@ def test_corruption_tolerance(key_a, key_b, embed_a, embed_b, candidates, n_tria
         for trial in range(n_trials):
             vec = pair.encode_a_to_b(test_msg, embed_a)
             if n_corrupt > 0:
-                np.random.seed(trial)
+                np.random.seed(record.seed(trial))
                 indices = np.random.choice(len(vec), n_corrupt, replace=False)
                 vec[indices] = 0.0
             match, _ = pair.decode_at_b(vec, candidates, embed_b)
@@ -115,12 +121,12 @@ def explore_optimal_k():
     print("=" * 60)
 
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -129,7 +135,7 @@ def explore_optimal_k():
     candidates = MESSAGES + DISTRACTORS
     results = {}
 
-    for k in [8, 12, 16, 20, 24, 28, 31]:
+    for k in record.parameter("k", [8, 12, 16, 20, 24, 28, 31]):
         print(f"\n  Testing k={k}...")
         key_nomic = AlignmentKey.create("nomic", embed_nomic, anchors=STABLE_32, k=k)
         key_mini = AlignmentKey.create("mini", embed_mini, anchors=STABLE_32, k=k)
@@ -148,13 +154,13 @@ def explore_ensemble_decoding():
     print("=" * 60)
 
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
-    model_mpnet = SentenceTransformer('all-mpnet-base-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
+    model_mpnet = record.load(SentenceTransformer, 'all-mpnet-base-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -180,19 +186,19 @@ def explore_ensemble_decoding():
 
     results = {"single_mini": [], "single_mpnet": [], "ensemble": []}
 
-    for pct in [0.0, 0.25, 0.50, 0.75]:
+    for pct in record.parameter("other_corruption", [0.0, 0.25, 0.50, 0.75]):
         n_corrupt = int(k * pct)
         single_mini_success = 0
         single_mpnet_success = 0
         ensemble_success = 0
-        n_trials = 20
+        n_trials = record.parameter("other_trials", 20)
 
         for trial in range(n_trials):
             vec_mini = pair_nm.encode_a_to_b(test_msg, embed_nomic)
             vec_mpnet = pair_np.encode_a_to_b(test_msg, embed_nomic)
 
             if n_corrupt > 0:
-                np.random.seed(trial)
+                np.random.seed(record.seed(trial))
                 indices = np.random.choice(len(vec_mini), n_corrupt, replace=False)
                 vec_mini[indices] = 0.0
                 vec_mpnet[indices] = 0.0
@@ -232,12 +238,12 @@ def explore_candidate_pool_scaling():
     print("=" * 60)
 
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -265,19 +271,20 @@ def explore_candidate_pool_scaling():
     test_msg = MESSAGES[0]
     results = {}
 
-    for n_candidates in [4, 8, 12, 16]:
+    record.inputs["extended_pool"] = all_candidates
+    for n_candidates in record.parameter("n_candidates", [4, 8, 12, 16]):
         candidates = [test_msg] + [c for c in all_candidates if c != test_msg][:n_candidates-1]
 
         pool_results = {}
-        for pct in [0.0, 0.25, 0.50, 0.75]:
+        for pct in record.parameter("other_corruption", [0.0, 0.25, 0.50, 0.75]):
             n_corrupt = int(k * pct)
             successes = 0
-            n_trials = 20
+            n_trials = record.parameter("other_trials", 20)
 
             for trial in range(n_trials):
                 vec = pair.encode_a_to_b(test_msg, embed_nomic)
                 if n_corrupt > 0:
-                    np.random.seed(trial)
+                    np.random.seed(record.seed(trial))
                     indices = np.random.choice(len(vec), n_corrupt, replace=False)
                     vec[indices] = 0.0
                 match, _ = pair.decode_at_b(vec, candidates, embed_mini)
@@ -299,12 +306,12 @@ def explore_weighted_dimensions():
     print("=" * 60)
 
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -339,17 +346,17 @@ def explore_weighted_dimensions():
 
     results = {"unweighted": [], "weighted": []}
 
-    for pct in [0.0, 0.25, 0.50, 0.75]:
+    for pct in record.parameter("other_corruption", [0.0, 0.25, 0.50, 0.75]):
         n_corrupt = int(k * pct)
         unweighted_success = 0
         weighted_success = 0
-        n_trials = 20
+        n_trials = record.parameter("other_trials", 20)
 
         for trial in range(n_trials):
             vec = pair.encode_a_to_b(test_msg, embed_nomic)
 
             if n_corrupt > 0:
-                np.random.seed(trial)
+                np.random.seed(record.seed(trial))
                 indices = np.random.choice(len(vec), n_corrupt, replace=False)
                 vec[indices] = 0.0
 
@@ -392,6 +399,7 @@ def main():
     print(f"Timestamp: {datetime.now(timezone.utc).isoformat()}")
 
     print("\nLoading models...")
+    record.inputs.update(anchors=STABLE_32, messages=MESSAGES, distractors=DISTRACTORS)
     all_results = {}
 
     # Run explorations
@@ -448,6 +456,5 @@ if __name__ == "__main__":
 
     # Save results
     output_path = Path.cwd() / "cross_model_exploration_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2, default=str)
+    record.write(output_path, results, default=str)
     print(f"\nResults saved to: {output_path}")

@@ -20,14 +20,20 @@ Usage:
     python invariant_search.py
 """
 
-import json
 import sys
+from pathlib import Path
+
 import time
 from itertools import combinations
 from typing import Dict, List, Tuple
 
 import numpy as np
 from scipy.stats import pearsonr, spearmanr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Models to test
 MODELS = {
@@ -52,7 +58,7 @@ def load_model(name: str):
     from sentence_transformers import SentenceTransformer
     print(f"  Loading {name}...", end=" ", flush=True)
     start = time.time()
-    model = SentenceTransformer(MODELS[name])
+    model = record.load(SentenceTransformer, MODELS[name])
     print(f"({time.time()-start:.1f}s)")
     _model_cache[name] = model
     return model
@@ -344,7 +350,8 @@ if __name__ == "__main__":
     results = test_invariants()
 
     # Save results
+    record.inputs["anchors"] = ANCHOR_WORDS
+    record.parameters.update(e5_prefix=E5_PREFIX, reference=results["reference_model"])
     output_path = 'invariant_search_results.json'
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2)
+    record.write(output_path, results)
     print(f"\nResults saved to: {output_path}")

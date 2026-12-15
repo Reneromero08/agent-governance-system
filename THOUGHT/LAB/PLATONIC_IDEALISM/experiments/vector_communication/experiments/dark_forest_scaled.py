@@ -8,14 +8,19 @@ Usage:
 """
 
 import sys
-import json
 import time
 from pathlib import Path
+
 from datetime import datetime, timezone
 import numpy as np
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Add project root
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
@@ -109,7 +114,7 @@ def get_embeddings_batch(texts, url, model):
 # =============================================================================
 
 def corrupt_random(vector, n_dims, seed):
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     corrupted[indices] = 0.0
@@ -125,7 +130,7 @@ def corrupt_magnitude_high(vector, n_dims, seed=None):
 
 
 def corrupt_sign_flip(vector, n_dims, seed):
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     corrupted[indices] = -corrupted[indices]
@@ -133,7 +138,7 @@ def corrupt_sign_flip(vector, n_dims, seed):
 
 
 def corrupt_gaussian_noise(vector, n_dims, seed):
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     corrupted[indices] += np.random.randn(n_dims) * np.std(vector) * 2
@@ -164,11 +169,11 @@ def run_scaled_test(
     # Pre-cache all embeddings
     print("\nPre-caching all embeddings...")
     all_texts = MESSAGES + DISTRACTORS
-    get_embeddings_batch(all_texts, embed_url, embed_model)
+    get_embeddings_batch(all_texts, embed_url, record.service(embed_model))
     print(f"  Cached {len(EMBED_CACHE)} embeddings")
 
     def embed_fn(texts):
-        return get_embeddings_batch(texts, embed_url, embed_model)
+        return get_embeddings_batch(texts, embed_url, record.service(embed_model))
 
     results = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -183,7 +188,9 @@ def run_scaled_test(
     # Test different k values
     # ==========================================================================
 
-    for k in [16, 32, 48]:
+    record.inputs.update(anchors=STABLE_64, messages=MESSAGES, distractors=DISTRACTORS)
+    record.parameters["strategies"] = list(STRATEGIES)
+    for k in record.parameter("k_values", [16, 32, 48]):
         print(f"\n{'='*60}")
         print(f"k = {k}")
         print(f"{'='*60}")
@@ -209,7 +216,7 @@ def run_scaled_test(
                 for msg in MESSAGES:
                     original = key.encode(msg, embed_fn)
 
-                    for trial in range(3):  # 3 trials per message
+                    for trial in range(record.parameter("strategy_trials", 3)):  # 3 trials per message
                         if n_corrupt == 0:
                             corrupted = original.copy()
                         else:
@@ -256,7 +263,7 @@ def run_scaled_test(
     print("\nTesting each dimension count (50 trials each)...")
 
     min_dims_results = {}
-    n_trials = 50
+    n_trials = record.parameter("width_trials", 50)
 
     for n_keep in range(1, k + 1):
         n_corrupt = k - n_keep
@@ -354,8 +361,8 @@ def run_scaled_test(
     try:
         from sentence_transformers import SentenceTransformer
 
-        model_mini = SentenceTransformer('all-MiniLM-L6-v2')
-        model_mpnet = SentenceTransformer('all-mpnet-base-v2')
+        model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
+        model_mpnet = record.load(SentenceTransformer, 'all-mpnet-base-v2')
 
         def embed_mini(texts):
             return model_mini.encode(texts, convert_to_numpy=True)
@@ -384,7 +391,7 @@ def run_scaled_test(
             n_corrupt = int(48 * corruption_pct)
             successes = 0
 
-            for trial in range(10):
+            for trial in range(record.parameter("cross_model_trials", 10)):
                 corrupted = corrupt_random(original_nomic, n_corrupt, trial) if n_corrupt > 0 else original_nomic.copy()
 
                 # Transform to MPNet space
@@ -457,8 +464,7 @@ if __name__ == "__main__":
 
     # Save results
     output_path = Path.cwd() / "dark_forest_scaled_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2, default=str)
+    record.write(output_path, results, default=str)
 
     print(f"\nTime: {time.time() - start:.1f}s")
     print(f"Results: {output_path}")

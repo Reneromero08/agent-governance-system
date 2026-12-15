@@ -13,8 +13,8 @@ Usage:
 """
 
 import sys
-import json
 from pathlib import Path
+
 from datetime import datetime, timezone
 import numpy as np
 from scipy.linalg import orthogonal_procrustes
@@ -22,6 +22,11 @@ from scipy.stats import spearmanr
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Add project root
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
@@ -111,13 +116,13 @@ def run_cross_model_optimized():
     # Load models
     print("\nLoading models...")
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
-    model_mpnet = SentenceTransformer('all-mpnet-base-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
+    model_mpnet = record.load(SentenceTransformer, 'all-mpnet-base-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -145,6 +150,7 @@ def run_cross_model_optimized():
         "by_anchor_set": {},
     }
 
+    record.inputs.update(anchors=anchor_sets, messages=MESSAGES, distractors=DISTRACTORS)
     candidates = MESSAGES + DISTRACTORS
 
     for anchor_name, anchors in anchor_sets.items():
@@ -182,7 +188,7 @@ def run_cross_model_optimized():
             # Test corruption levels
             corruption_results = []
 
-            for pct in [0.0, 0.10, 0.25, 0.40, 0.50, 0.60, 0.75]:
+            for pct in record.parameter("corruption", [0.0, 0.10, 0.25, 0.40, 0.50, 0.60, 0.75]):
                 n_corrupt = int(k * pct)
                 if n_corrupt >= k:
                     continue
@@ -192,11 +198,11 @@ def run_cross_model_optimized():
                 confidences = []
 
                 for msg in MESSAGES:
-                    for trial in range(5):  # 5 trials per message
+                    for trial in range(record.parameter("trials_per_message", 5)):  # 5 trials per message
                         vec = pair.encode_a_to_b(msg, embed_a)
 
                         if n_corrupt > 0:
-                            np.random.seed(trial)
+                            np.random.seed(record.seed(trial))
                             indices = np.random.choice(len(vec), n_corrupt, replace=False)
                             vec[indices] = 0.0
 
@@ -301,6 +307,5 @@ if __name__ == "__main__":
 
     # Save results
     output_path = Path.cwd() / "cross_model_optimized_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2, default=str)
+    record.write(output_path, results, default=str)
     print(f"\nResults saved to: {output_path}")

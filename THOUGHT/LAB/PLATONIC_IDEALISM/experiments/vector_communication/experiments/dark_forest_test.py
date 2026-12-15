@@ -20,12 +20,17 @@ Usage:
 """
 
 import sys
-import json
 from pathlib import Path
+
 import numpy as np
 import requests
 from dataclasses import dataclass
 from typing import List, Tuple, Dict, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Add project root
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
@@ -71,7 +76,7 @@ def corrupt_vector(vector: np.ndarray, n_dims: int, seed: int = None) -> Tuple[n
         (corrupted_vector, list_of_zeroed_indices)
     """
     if seed is not None:
-        np.random.seed(seed)
+        np.random.seed(record.seed(seed))
 
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
@@ -138,7 +143,7 @@ def run_dark_forest_test(
 
     # Create embedding function
     def embed_fn(texts):
-        return get_embedding(texts, embed_url, embed_model)
+        return get_embedding(texts, embed_url, record.service(embed_model))
 
     # Create alignment key
     print("Creating alignment key...")
@@ -170,6 +175,8 @@ def run_dark_forest_test(
     }
 
     # Test each corruption level
+    record.inputs.update(anchors=STABLE_64, message=message, candidates=candidates)
+    record.parameters.update(k=k, corruption=corruption_levels, trials=n_trials)
     for n_corrupt in corruption_levels:
         print(f"\n{'='*50}")
         print(f"CORRUPTION LEVEL: {n_corrupt}/{k} dimensions ({100*n_corrupt/k:.0f}%)")
@@ -296,7 +303,7 @@ def run_llm_corruption_demo(
 
     # Create key and encode
     def embed_fn(texts):
-        return get_embedding(texts, embed_url, embed_model)
+        return get_embedding(texts, embed_url, record.service(embed_model))
 
     key = AlignmentKey.create("nomic", embed_fn, anchors=STABLE_64, k=k)
     original = key.encode(message, embed_fn)
@@ -357,8 +364,7 @@ if __name__ == "__main__":
 
     # Save results
     output_path = Path.cwd() / "dark_forest_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2)
+    record.write(output_path, results)
     print(f"\nResults saved to: {output_path}")
 
     # Run live demo

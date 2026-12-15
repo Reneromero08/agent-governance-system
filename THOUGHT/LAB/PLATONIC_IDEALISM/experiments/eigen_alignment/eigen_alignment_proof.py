@@ -8,11 +8,18 @@ Uses proper MDS (double-centered Gram matrix) and Procrustes rotation.
 Result: Does mapping via eigenvectors improve cross-model similarity?
 """
 
-import json
 import numpy as np
+import sys
+from pathlib import Path
+
 from scipy.spatial.distance import cdist
 from scipy.linalg import orthogonal_procrustes
 from typing import Dict, List, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Models to test
 MODELS = {
@@ -31,7 +38,7 @@ def load_model(name: str):
         return _model_cache[name]
     from sentence_transformers import SentenceTransformer
     print(f"  Loading {name}...", end=" ", flush=True)
-    model = SentenceTransformer(MODELS[name])
+    model = record.load(SentenceTransformer, MODELS[name])
     print("done")
     _model_cache[name] = model
     return model
@@ -76,7 +83,7 @@ def classical_mds(D2: np.ndarray, k: int = None) -> Tuple[np.ndarray, np.ndarray
     eigenvectors = eigenvectors[:, idx]
 
     # Keep only positive eigenvalues
-    pos_mask = eigenvalues > 1e-10
+    pos_mask = eigenvalues > record.parameter("eigenvalue_cutoff", 1e-10)
     if k is None:
         k = np.sum(pos_mask)
     k = min(k, np.sum(pos_mask))
@@ -245,9 +252,10 @@ def test_alignment():
 
 
 if __name__ == "__main__":
+    record.inputs.update(anchors=ANCHORS, test_words=TEST_WORDS)
+    record.parameters["e5_prefix"] = "query: "
     results = test_alignment()
 
     # Save results
-    with open('eigen_alignment_results.json', 'x') as f:
-        json.dump(results, f, indent=2)
+    record.write('eigen_alignment_results.json', results)
     print(f"\nResults saved to: eigen_alignment_results.json")

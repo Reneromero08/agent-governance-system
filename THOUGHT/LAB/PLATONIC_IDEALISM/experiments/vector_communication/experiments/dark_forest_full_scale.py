@@ -15,15 +15,20 @@ Usage:
 """
 
 import sys
-import json
 import time
 from pathlib import Path
+
 from datetime import datetime, timezone
 from dataclasses import dataclass, field
 from typing import List, Tuple, Dict, Optional
 import numpy as np
 import requests
 from scipy import stats
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Add project root
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
@@ -111,7 +116,7 @@ DISTRACTORS = {
 
 def corrupt_random(vector: np.ndarray, n_dims: int, seed: int) -> Tuple[np.ndarray, List[int]]:
     """Random dimension deletion."""
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     corrupted[indices] = 0.0
@@ -155,7 +160,7 @@ def corrupt_magnitude_high(vector: np.ndarray, n_dims: int, seed: int = None) ->
 
 def corrupt_gaussian_noise(vector: np.ndarray, n_dims: int, seed: int) -> Tuple[np.ndarray, List[int]]:
     """Add Gaussian noise to random dimensions instead of zeroing."""
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     noise_scale = np.std(vector) * 2  # Strong noise
@@ -165,7 +170,7 @@ def corrupt_gaussian_noise(vector: np.ndarray, n_dims: int, seed: int) -> Tuple[
 
 def corrupt_sign_flip(vector: np.ndarray, n_dims: int, seed: int) -> Tuple[np.ndarray, List[int]]:
     """Flip signs of random dimensions."""
-    np.random.seed(seed)
+    np.random.seed(record.seed(seed))
     corrupted = vector.copy()
     indices = np.random.choice(len(vector), n_dims, replace=False)
     corrupted[indices] = -corrupted[indices]
@@ -265,7 +270,7 @@ def run_full_scale_test(
 
     # Create embedding function
     def embed_fn(texts):
-        return get_embedding_api(texts, embed_url, embed_model)
+        return get_embedding_api(texts, embed_url, record.service(embed_model))
 
     results = {
         "test_id": "dark-forest-full-scale",
@@ -456,7 +461,7 @@ def run_full_scale_test(
         successes = 0
 
         for trial in range(20):  # 20 trials per test
-            np.random.seed(trial)
+            np.random.seed(record.seed(trial))
             corrupted = original.copy()
             indices = np.random.choice(k, n_corrupt, replace=False)
             corrupted[indices] = 0.0
@@ -551,14 +556,14 @@ def run_cross_model_corruption_test(
 
     try:
         from sentence_transformers import SentenceTransformer
-        model_b = SentenceTransformer('all-MiniLM-L6-v2')
-        model_c = SentenceTransformer('all-mpnet-base-v2')
+        model_b = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
+        model_c = record.load(SentenceTransformer, 'all-mpnet-base-v2')
     except ImportError:
         print("sentence-transformers not available, skipping cross-model test")
         return {}
 
     def embed_fn_a(texts):
-        return get_embedding_api(texts, embed_url, embed_model_a)
+        return get_embedding_api(texts, embed_url, record.service(embed_model_a))
 
     def embed_fn_b(texts):
         return model_b.encode(texts, convert_to_numpy=True)
@@ -603,7 +608,7 @@ def run_cross_model_corruption_test(
                 successes = 0
 
                 for trial in range(10):
-                    np.random.seed(trial)
+                    np.random.seed(record.seed(trial))
                     corrupted = original.copy()
                     if n_corrupt > 0:
                         indices = np.random.choice(k, n_corrupt, replace=False)
@@ -644,10 +649,11 @@ if __name__ == "__main__":
     cross_model_results = run_cross_model_corruption_test()
     results["cross_model"] = cross_model_results
 
+    record.inputs.update(anchors=STABLE_64, messages=TEST_MESSAGES, distractors=DISTRACTORS)
+    record.parameters.update(results["parameters"])
     # Save results
     output_path = Path.cwd() / "dark_forest_full_scale_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2, default=str)
+    record.write(output_path, results, default=str)
 
     elapsed = time.time() - start_time
     print(f"\n\nTotal time: {elapsed:.1f} seconds")

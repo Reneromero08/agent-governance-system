@@ -13,13 +13,19 @@ Usage:
 """
 
 import sys
-import json
 from pathlib import Path
+
 from datetime import datetime, timezone
 import numpy as np
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+from masking_sweep import evaluate_masks
+
+record = RunRecord(__file__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -88,24 +94,10 @@ def test_config(anchor_name, anchors, k, embed_a, embed_b, name_a, name_b, n_tri
         print(f"Error: {e}")
         return None
 
-    results = {"residual": pair.procrustes_residual}
-
-    for pct in [0.0, 0.25, 0.50, 0.75, 0.90]:
-        n_corrupt = int(k * pct)
-        successes = 0
-
-        for trial in range(n_trials):
-            vec = pair.encode_a_to_b(TEST_MSG, embed_a)
-            if n_corrupt > 0:
-                np.random.seed(trial)
-                indices = np.random.choice(len(vec), n_corrupt, replace=False)
-                vec[indices] = 0.0
-            match, _ = pair.decode_at_b(vec, CANDIDATES, embed_b)
-            if match == TEST_MSG:
-                successes += 1
-
-        results[f"{int(pct*100)}%"] = successes / n_trials
-
+    results = evaluate_masks(
+        pair, k, TEST_MSG, CANDIDATES, embed_a, embed_b, record,
+        levels=[0.0, 0.25, 0.50, 0.75, 0.90], trials=n_trials,
+    )
     print(f"50%={results['50%']*100:.0f}%, 75%={results['75%']*100:.0f}%")
     return results
 
@@ -118,12 +110,12 @@ def main():
 
     print("\nLoading models...")
     from sentence_transformers import SentenceTransformer
-    model_mini = SentenceTransformer('all-MiniLM-L6-v2')
+    model_mini = record.load(SentenceTransformer, 'all-MiniLM-L6-v2')
 
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
 
     def embed_mini(texts):
@@ -140,7 +132,8 @@ def main():
         "ANCHOR_777": list(ANCHOR_777),
     }
 
-    k_values = [64, 96, 128, 192, 256]
+    record.inputs.update(anchors=anchor_sets, messages=TEST_MSG, candidates=CANDIDATES)
+    k_values = record.parameter("k_values", [64, 96, 128, 192, 256])
 
     all_results = []
     best_config = None
@@ -222,6 +215,5 @@ if __name__ == "__main__":
 
     # Save
     output_path = Path.cwd() / "maximize_push_results.json"
-    with open(output_path, 'x') as f:
-        json.dump({"results": results, "best": best}, f, indent=2)
+    record.write(output_path, {"results": results, "best": best})
     print(f"\nResults saved to: {output_path}")

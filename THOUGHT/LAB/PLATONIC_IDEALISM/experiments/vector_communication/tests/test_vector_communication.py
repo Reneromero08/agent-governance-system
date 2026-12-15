@@ -11,7 +11,6 @@ Tests:
 """
 
 import numpy as np
-import json
 from datetime import datetime
 from typing import List, Dict, Tuple
 from dataclasses import dataclass, asdict
@@ -19,6 +18,11 @@ from scipy.stats import spearmanr
 
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 _LAB_ROOT = Path(__file__).resolve().parents[4]
 if str(_LAB_ROOT) not in sys.path:
@@ -148,6 +152,7 @@ def test_model_compatibility_matrix(models: Dict[str, any]) -> TestResult:
         "I love building things",
         "Mathematics is beautiful",
     ]
+    record.inputs["test_model_compatibility_matrix.test_messages"] = test_messages
 
     for i, name_a in enumerate(model_names):
         for j, name_b in enumerate(model_names):
@@ -206,6 +211,7 @@ def test_scale(model_a, model_b, pool_sizes=[10, 20, 50, 100]) -> TestResult:
     channel = VectorChannelTest(model_a, model_b, anchors, k=48)
 
     # Generate a large pool of sentences
+    record.parameters["pool_sizes"] = pool_sizes
     base_messages = [
         "The quick brown fox jumps over the lazy dog",
         "I love programming and building things",
@@ -213,6 +219,7 @@ def test_scale(model_a, model_b, pool_sizes=[10, 20, 50, 100]) -> TestResult:
         "She walked slowly through the quiet forest",
         "The coffee was hot and delicious",
     ]
+    record.inputs["test_scale.base_messages"] = base_messages
 
     # Distractors
     distractors = [
@@ -248,6 +255,7 @@ def test_scale(model_a, model_b, pool_sizes=[10, 20, 50, 100]) -> TestResult:
         "Doors open and close",
         # Continue generating more...
     ] * 3  # Repeat to get enough
+    record.inputs["test_scale.distractors"] = distractors
 
     results = {}
     for pool_size in pool_sizes:
@@ -297,6 +305,7 @@ def test_paraphrase_discrimination(model_a, model_b) -> TestResult:
         ("She speaks three languages", "She is trilingual"),
         ("The car is expensive", "The vehicle costs a lot"),
     ]
+    record.inputs["test_paraphrase_discrimination.test_pairs"] = test_pairs
 
     results = []
     for original, paraphrase in test_pairs:
@@ -347,15 +356,17 @@ def test_dimensionality_stress(model_a, model_b) -> TestResult:
         "Mathematics is beautiful",
         "The weather is cold today",
     ]
+    record.inputs["test_dimensionality_stress.test_messages"] = test_messages
     candidates = test_messages + [
         "The cat sat on the mat",
         "He ran across the street",
         "Science explains nature",
         "It's hot outside",
     ]
+    record.inputs["test_dimensionality_stress.candidates"] = candidates
 
     results = {}
-    for k in [4, 8, 16, 24, 32, 48, 64]:
+    for k in record.parameter("widths", [4, 8, 16, 24, 32, 48, 64]):
         channel = VectorChannelTest(model_a, model_b, anchors, k=k)
 
         correct = 0
@@ -396,9 +407,12 @@ def test_noise_robustness(model_a, model_b) -> TestResult:
         "I love building things",
         "Mathematics is beautiful",
     ]
+    record.inputs["test_noise_robustness.test_messages"] = test_messages
     candidates = test_messages + ["The cat sat", "He ran fast", "Science rules"]
+    record.inputs["test_noise_robustness.candidates"] = candidates
 
     noise_levels = [0.0, 0.01, 0.05, 0.1, 0.2, 0.5]
+    record.parameters["test_noise_robustness.noise_levels"] = noise_levels
     results = {}
 
     for noise_std in noise_levels:
@@ -408,6 +422,9 @@ def test_noise_robustness(model_a, model_b) -> TestResult:
 
             # Add Gaussian noise
             if noise_std > 0:
+                if "noise_rng_state" not in record.parameters:
+                    kind, keys, position, cached, value = np.random.get_state()
+                    record.parameters["noise_rng_state"] = [kind, keys.tolist(), position, cached, value]
                 noise = np.random.randn(len(vec)) * noise_std
                 vec = vec + noise
 
@@ -447,7 +464,9 @@ def test_random_baseline(model_a, model_b) -> TestResult:
         "I love building things",
         "Mathematics is beautiful",
     ]
+    record.inputs["test_random_baseline.test_messages"] = test_messages
     candidates = test_messages + ["The cat sat", "He ran fast", "Science rules"]
+    record.inputs["test_random_baseline.candidates"] = candidates
 
     # Test trained
     correct_trained = 0
@@ -465,7 +484,7 @@ def test_random_baseline(model_a, model_b) -> TestResult:
     k = 48
 
     # Random projection matrices
-    np.random.seed(42)
+    np.random.seed(record.seed(42))
     P_a = np.random.randn(dim_a, k)
     P_b = np.random.randn(dim_b, k)
 
@@ -532,13 +551,13 @@ def run_all_tests():
     # Load models
     print("\nLoading models...")
     models = {
-        "MiniLM": SentenceTransformer('all-MiniLM-L6-v2'),
-        "MPNet": SentenceTransformer('all-mpnet-base-v2'),
+        "MiniLM": record.load(SentenceTransformer, 'all-MiniLM-L6-v2'),
+        "MPNet": record.load(SentenceTransformer, 'all-mpnet-base-v2'),
     }
 
     # Check if more models available
     try:
-        models["paraphrase"] = SentenceTransformer('paraphrase-MiniLM-L6-v2')
+        models["paraphrase"] = record.load(SentenceTransformer, 'paraphrase-MiniLM-L6-v2')
         print("  Loaded 3 models")
     except:
         print("  Loaded 2 models")
@@ -548,6 +567,7 @@ def run_all_tests():
 
     results = []
 
+    record.inputs["anchors"] = get_anchors_128()
     # Run tests
     results.append(test_model_compatibility_matrix(models))
     results.append(test_scale(model_a, model_b))
@@ -581,8 +601,7 @@ def run_all_tests():
         "tests": [asdict(r) for r in results]
     }
 
-    with open("test_results.json", "x") as f:
-        json.dump(output, f, indent=2, default=str)
+    record.write("test_results.json", output, default=str)
 
     print(f"\n  Results saved to test_results.json")
 

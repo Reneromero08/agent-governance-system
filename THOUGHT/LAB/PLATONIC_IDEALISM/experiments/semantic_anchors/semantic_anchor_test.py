@@ -26,14 +26,19 @@ Dependencies:
 """
 
 import argparse
-import json
 import sys
 import time
 from pathlib import Path
+
 from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 from scipy.stats import pearsonr, spearmanr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Anchor word sets
 ANCHOR_WORDS_CORE = ['dog', 'love', 'up', 'true', 'king']
@@ -110,7 +115,7 @@ def load_model(model_name: str):
 
     print(f"  Loading {model_name}...", end=" ", flush=True)
     start = time.time()
-    model = SentenceTransformer(model_info['id'])
+    model = record.load(SentenceTransformer, model_info['id'])
     elapsed = time.time() - start
     print(f"({elapsed:.1f}s)")
 
@@ -385,8 +390,9 @@ def main():
 
     # Save results
     if args.output:
-        with open(args.output, 'x') as f:
-            json.dump(results, f, indent=2)
+        record.inputs["words"] = words
+        record.parameters.update(quick=args.quick, extended=args.extended, models=models)
+        record.write(args.output, results)
         print(f"\nResults saved to: {args.output}")
 
     print("\n" + "=" * 60)

@@ -15,8 +15,13 @@ import numpy as np
 from scipy.spatial.distance import cosine, cdist
 from scipy.linalg import orthogonal_procrustes
 from datetime import datetime
-import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 # Fix Windows console encoding
 if sys.platform == 'win32':
@@ -81,7 +86,7 @@ def load_models():
 
         for model_name, short_name in model_names:
             try:
-                model = SentenceTransformer(model_name)
+                model = record.load(SentenceTransformer, model_name)
                 models[short_name] = model
                 print(f"  Loaded: {model_name}")
             except Exception as e:
@@ -409,8 +414,9 @@ def test_cross_model_resolution():
     # Save results
     results_path = "cross_model_symbols.json"
 
-    with open(results_path, 'x', encoding='utf-8') as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
+    record.inputs.update(symbols=GOVERNANCE_SYMBOLS, expansions=SYMBOL_EXPANSIONS)
+    record.parameters["model_order"] = model_names
+    record.write(results_path, results, ensure_ascii=False)
 
     print(f"\nResults saved to: {results_path}")
 

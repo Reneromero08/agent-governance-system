@@ -49,4 +49,16 @@ Four output names have no match in the tracked Lab tree or its reachable history
 | [Ceiling](experiments/vector_communication/experiments/explore_cross_model_ceiling.py) | `cross_model_exploration_results.json` |
 | [Maximize](experiments/vector_communication/experiments/maximize_cross_model.py) | `maximize_results.json` |
 
-For a [new run](README.md#replaying-a-study-safely), keep the commit, exact command, package versions, model revisions, ordered inputs, seeds and trial outputs alongside the new result. Preserve the original comparison separately.
+## New runs
+
+Use the [replay instructions](README.md#replaying-a-study-safely). The original nine JSON files stay unchanged. New JSON objects include `_provenance` alongside the original result fields.
+
+| Field | How to compare two runs |
+|---|---|
+| `git_commit_at_start`, `script`, `script_sha256_at_start`, `script_dirty_at_save` | Check the script hash as well as the commit. The dirty flag covers the script only. Local edits to dependencies can still affect a run. |
+| `models` | Local revisions come from the loaded transformer configuration when available. A null revision means unknown. The embedding services identify a model by name alone. |
+| `inputs`, `ordered_inputs_sha256` | Compare the ordered inputs before the scores. The digest covers compact UTF-8 JSON in insertion order, including vocabulary, messages and candidate sets supplied by each study. Keep the JSON private if the inputs are sensitive. |
+| `parameters`, `numpy_seed_counts` | Inspect the study settings and the count of explicit NumPy seed calls per value. The large cross-model sweep records process-dependent message offsets. The communication suite also records the NumPy state just before the first noise draw. |
+| `saved_utc`, `python`, `packages` | Check runtime versions. A version list cannot recover model weights or guarantee deterministic GPU execution. |
+
+For a new driver, create one [RunRecord](platonic_run.py) at startup. Register inputs in order and capture settings where they are used. Route model loads, service identifiers and explicit seeds through the recorder. Save with `record.write(path, result)`. Avoid secrets and endpoint URLs. The [offline tests](test_run_record.py) exercise the record format and width check with synthetic inputs.

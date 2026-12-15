@@ -54,6 +54,7 @@ def test_inventory():
     ).decode().split("\0")
     support = {"README.md", "WHERE_TO_FIND.md", "INVENTORY.tsv",
                "REPRODUCIBILITY.md", "PROJECT_CARD.json", "conftest.py", "test_inventory.py"}
+    support.update({"platonic_run.py", "masking_sweep.py", "test_run_record.py"})
     expected = {p.relative_to(HERE).as_posix() for p in moved} | support
     actual = set(tracked) - {""}
     assert actual == expected, (actual - expected, expected - actual)
@@ -149,12 +150,20 @@ def test_result_writers():
     explicit = 0
     for path in (HERE / "experiments").rglob("*.py"):
         tree = ast.parse(path.read_bytes(), filename=str(path))
-        for call in (n for n in ast.walk(tree) if isinstance(n, ast.Call)):
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+        writer = any(ast.unparse(call.func) == "record.write" for call in calls)
+        for call in calls:
             func = ast.unparse(call.func)
             assert not func.endswith((".write_text", ".write_bytes", ".open")), path
-            if func != "open":
+            assert func not in {"open", "json.dump"}, path
+            if not writer:
                 continue
-            assert len(call.args) == 2 and ast.literal_eval(call.args[1]) == "x", path
+            assert func != "SentenceTransformer", path
+            if func == "np.random.seed":
+                assert ast.unparse(call.args[0]).startswith("record.seed("), path
+            if func != "record.write":
+                continue
+            assert len(call.args) == 2, path
             target = call.args[0]
             if ast.unparse(target) == "args.output":
                 explicit += 1

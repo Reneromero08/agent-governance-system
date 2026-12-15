@@ -25,12 +25,16 @@
 
 From the Lab root, run `python3 -B PLATONIC_IDEALISM/test_inventory.py`. This checks the Git file list against the inventory, follows both pre-split and recent aliases, and checks links and saved evidence without importing the experiments. The [shared vocabulary test](../_lib/tests/test_formula_anchors.py) checks the 27 FORMULA readers separately.
 
+## New results
+
+The [shared writer](platonic_run.py) adds one `_provenance` field to each JSON result. See [what it records](REPRODUCIBILITY.md#new-runs) before comparing runs. Consumers that iterate through score keys should skip that field. Use one process per study.
+
 ## Replaying a study safely
 
 Use a fresh disk-backed run directory for each replay. From there, invoke the script by absolute path. Agents should use an allocated Scratch payload. The twelve fixed-name JSON writers now save in the working directory, including symbol resolution and vector communication. The semantic anchor study only saves when given `--output`. Use a fresh filename there too.
 
-All thirteen writers exclusively create the destination. If it exists, even as a symlink, the save fails with `FileExistsError` and leaves it untouched. Check the destination before starting an expensive run because the collision check happens at save time. A failed serialization can leave a partial new file. Use a fresh directory for retries.
+All thirteen writers exclusively create the destination. If it exists, even as a symlink, the save fails with `FileExistsError` and leaves it untouched. Check the destination before starting an expensive run because the collision check happens at save time. Serialization finishes before file creation. An interrupted disk write can still leave a partial file. Use a fresh directory for retries.
 
 Model downloads and configured service calls are still possible. Automatic pytest discovery skips the historical experiment tree. The [inventory](INVENTORY.tsv) records hashes at migration time, before these writer changes.
 
-The [fast sweep](experiments/vector_communication/experiments/maximize_fast.py) uses the generator when it is on the import path and otherwise builds different 128- and 256-word lists. Its saved scores identify sizes, not the exact vocabulary. Record the ordered words and their digest before comparing new runs.
+The [fast sweep](experiments/vector_communication/experiments/maximize_fast.py) uses the generator when it is on the import path and otherwise builds different 128- and 256-word lists. The January scores identify sizes alone. New results include the ordered words. Both sweeps use the [same masking loop](masking_sweep.py), which refuses a vector whose width differs from the requested k.

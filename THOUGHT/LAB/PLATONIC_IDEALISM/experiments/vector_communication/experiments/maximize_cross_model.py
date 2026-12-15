@@ -15,8 +15,8 @@ Usage:
 """
 
 import sys
-import json
 from pathlib import Path
+
 from datetime import datetime, timezone
 import numpy as np
 from scipy.linalg import orthogonal_procrustes
@@ -24,6 +24,11 @@ from scipy.stats import spearmanr
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from platonic_run import RunRecord
+
+record = RunRecord(__file__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -158,6 +163,8 @@ def test_cross_model_accuracy(
 
     results = {}
 
+    record.parameters.update(corruption=corruption_levels, requested_trials=n_trials, trials_per_message=n_trials // len(test_messages),
+                             message_seed_offsets=[hash(msg) % 10000 for msg in test_messages])
     for pct in corruption_levels:
         n_corrupt = int(k * pct)
         if n_corrupt >= k:
@@ -172,7 +179,7 @@ def test_cross_model_accuracy(
                 vec = pair.encode_a_to_b(msg, embed_a)
 
                 if n_corrupt > 0:
-                    np.random.seed(trial + hash(msg) % 10000)
+                    np.random.seed(record.seed(trial + hash(msg) % 10000))
                     indices = np.random.choice(len(vec), n_corrupt, replace=False)
                     vec[indices] = 0.0
 
@@ -215,13 +222,13 @@ def run_large_scale_experiment():
     def embed_nomic(texts):
         return get_embeddings_cached(
             texts, "http://10.5.0.2:1234/v1/embeddings",
-            "text-embedding-nomic-embed-text-v1.5"
+            record.service("text-embedding-nomic-embed-text-v1.5")
         )
     models["nomic"] = embed_nomic
 
     # Local models
     for name in ["all-MiniLM-L6-v2", "all-mpnet-base-v2", "all-MiniLM-L12-v2"]:
-        model = SentenceTransformer(name)
+        model = record.load(SentenceTransformer, name)
         models[name] = lambda texts, m=model: m.encode(texts, convert_to_numpy=True)
         print(f"  Loaded {name}")
 
@@ -236,7 +243,8 @@ def run_large_scale_experiment():
     }
 
     # k values to test (must be < n_anchors)
-    k_values = [16, 32, 48, 64, 96, 128]
+    record.inputs.update(anchors=anchor_sets, messages=TEST_MESSAGES, distractors=DISTRACTORS)
+    k_values = record.parameter("k_values", [16, 32, 48, 64, 96, 128])
 
     candidates = TEST_MESSAGES + DISTRACTORS
 
@@ -361,6 +369,5 @@ if __name__ == "__main__":
 
     # Save results
     output_path = Path.cwd() / "maximize_results.json"
-    with open(output_path, 'x') as f:
-        json.dump(results, f, indent=2, default=str)
+    record.write(output_path, results, default=str)
     print(f"\nResults saved to: {output_path}")
