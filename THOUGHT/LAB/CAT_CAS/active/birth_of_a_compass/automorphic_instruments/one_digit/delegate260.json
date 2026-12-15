@@ -1,0 +1,80 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "54f9e2f9adbb74d4dc6b278afcd0369a",
+      "workers": [
+        {
+          "job": "contour",
+          "session": "ses_d8757f7ceffevlO96elRvMNOFp",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "35fe2cb34fead2a6df5aa00176488de0a42e35e58cad9ec454d05fcbb05c82f5",
+          "answer_sha256": "b449327c2c16391e2834770bc1ea7a27b29e00a2dfc688a1b33a53305bdc3372",
+          "review": "Use disks on entire arcs for the separate audit. An inconclusive disk does not prove a zero."
+        },
+        {
+          "job": "audit",
+          "session": "ses_d8757fa4affeihLGjIFVlGpmem",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "7fedf9d872ab448af98b0816a4bc461c55f3a4de7feb5c585f889a2fdf758ea5",
+          "answer_sha256": "9db7ea560c09383a49212c33fe692d407d07cbe170762dcc2960847e0297cb1e",
+          "review": "Use continuous local argument bounds. Unguarded quadrature and a generic sample spacing cannot certify a winding."
+        },
+        {
+          "job": "numerics",
+          "session": "ses_d8757fa68ffewehSYr16mUNGVB",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "5f6dfa8a07eb9601f51ccc76cb894322d60423849a4a3f02581a93a28b658ea9",
+          "answer_sha256": "ea13e14f00ce1888e7fd5f334c9929f15b4d6e60da8e9427a74c3c176152ffe1",
+          "review": "Charge dyadic candidate and Arb residual, including the measured minus estimated log and its gain."
+        },
+        {
+          "job": "lower",
+          "session": "ses_d8757fa6dffeEkfd2hWwHAxBAm",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4fa294e28ade5f91bb695c6f9d9a778e65be3acde3f05a03fcd5377008bffbce",
+          "answer_sha256": "0a82373bbdb80a5acc6b47a17990072ffdaf405e572c9100e0e13ece04d50741",
+          "review": "Rejected the proposed p^-s sensor and line. Use the actual half-log norm frequencies of the order-64 channel."
+        }
+      ]
+    },
+    {
+      "receipt": "cae05c27ba4d73c6a3ddfaa5461c2a22",
+      "workers": [
+        {
+          "job": "boundary",
+          "session": "ses_d8751c573ffeZOYkIe9Xl108p8",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "94ca37b14c051ea577b9bf02ca24ae71fbf8133d500b90664f8519e42353f153",
+          "answer_sha256": "055a2acdf733a7937d016c7e48134253b63e45f900d487ca17911139e4989e2f",
+          "review": "Adopted the boundary-crossing obstruction. Prove clearance in both worlds. Log measurements stay on real part seven."
+        },
+        {
+          "job": "posterior",
+          "session": "ses_d8751c8b6ffesnJ1jVu8BXHiry",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "99e133e168cb84339efe94dd0de50efae8ebb4d86030b3108f49427324f98952",
+          "answer_sha256": "a1e4685d44d7484c99cfd7e77025794d795581ca5a6f0a3f075633b49f6f7ece",
+          "review": "The normalization objection substitutes the row norm for epsilon times that norm. Kept the scale explicit."
+        },
+        {
+          "job": "path",
+          "session": "ses_d8751c940ffe3mXpgf6vpGqbIa",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "ae121747e4277dee6b95873b535779dd4f6416681fa7605c9ddbc0d473623b56",
+          "answer_sha256": "55b18da2131c73f58a7f66488e47d90470b5bbf68fa191b51aafc6d74ae5758f",
+          "review": "Use half-open positive-ray crossings and reverse checks. Moving to another ray need not change orientation."
+        },
+        {
+          "job": "integer",
+          "session": "ses_d8751c5f5ffe7i596B2Q6w0clL",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "205a351cd6aa6e3f288bd5c3adc24f24655d7d61aea5906fb78ee19d1738f358",
+          "answer_sha256": "9e8b3a08dc27030e0067967f682965a2271308c9264829b8bbd2ad3b656cc50e",
+          "review": "Accepted the 4/U phase charge. Paid 24/U plus the centered cosine error. No independent-noise averaging."
+        }
+      ]
+    }
+  ]
+}
