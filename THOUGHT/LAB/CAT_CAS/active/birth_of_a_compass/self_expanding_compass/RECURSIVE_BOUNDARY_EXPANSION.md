@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 51.** In [finding critical inputs](learning_the_horizon/REPORT.md)
+the Compass inferred a signed dependency map by intervening on
+synthetic assignments. It recovered all 384 original routes in three
+vectors instead of four, tied with fixed binary. On 263 earlier
+clock proposals only 19,533 of 44,033 missing cells could affect
+the requested horizon under the proposed law. Of 37 retrospective
+repairs, four forecasts already followed from the measurements
+within that law and 33 admitted concrete rivals. FormalGen verified
+the two-completion criterion. Can it direct spending toward these
+dependencies and still notice when the law itself is wrong?
+
 **2026-12-14 at Reader 50.** In [challenging agreement](challenging_consensus/REPORT.md)
 the Compass learned a repeat floor from scrambled histories and
 generated longer clocks from measured spacings. It verified 111/192
