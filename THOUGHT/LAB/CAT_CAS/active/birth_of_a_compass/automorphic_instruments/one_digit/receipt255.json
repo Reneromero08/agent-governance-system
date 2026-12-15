@@ -1,0 +1,41 @@
+{
+  "actions": {
+    "0": 68,
+    "1": 6,
+    "5": 2
+  },
+  "bits": 24560,
+  "inputs": {
+    "WindowMenu.lean": "b05ba2acd5260ae5c1462f54323b2d9ba7a9aeec685cff2e5445d5caea5d8c7e",
+    "menu255.json": "3ab0ace3ffbb65fbd7e853709fd55094b676bfa7c125b799912acbfa0fcd928f",
+    "menu255.py": "be344e2bc7f3ad0e42648ac12be615d5eca697098f494eac68fd4b23774ebe43",
+    "receipt255.py": "d2a2f61920d9b597400619e9d2334a4fa475ab8350f2e7ba7ef7d41daa2cef5e",
+    "six255.json": "86baad4eff040866c16366ac94cefdd609fe85e5ddb7c9b3fcb3ecb0b81e2f69",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c",
+    "window255.json": "5db64fd3a8583b5588d4341e2dd273b3ce4ce671f903bf7076b0958b0875ce73"
+  },
+  "proof": {
+    "dependencies": {
+      "bill": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "common": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "4eee990a514e3e0c3ab9a8aec1a5811a8bd3a7cdf1945cd7d087bdbdf4f8f39c",
+    "sha256": "b05ba2acd5260ae5c1462f54323b2d9ba7a9aeec685cff2e5445d5caea5d8c7e",
+    "status": "lean_kernel_verified"
+  },
+  "readings": 128940
+}
