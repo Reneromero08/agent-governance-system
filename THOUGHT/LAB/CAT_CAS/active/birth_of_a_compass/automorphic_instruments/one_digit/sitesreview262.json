@@ -1,0 +1,31 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "receipt": "20f78e5f81e978b8bb918d65c5e145d6",
+  "workers": [
+    {
+      "job": "essential",
+      "session": "ses_d86e90105ffewV7lJEAlYW6YAb",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "dafeb0ab809feee40e8035862b82d711537631ce5006273f2921f0a54fb0c7e8",
+      "answer_sha256": "4eed91fd59ae1e5ea33a5647333f1ed9645fd2079875d9a2a23edd4a7fa9fbbf",
+      "review": "Require strict slack and signed exact duals. The union prices simultaneous preservation. A single objective can use fewer sites."
+    },
+    {
+      "job": "subset",
+      "session": "ses_d86e90387ffe0xT9xtbQRhov0b",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "5a59012a2a73390f1a59227db49f41306023a71e71d1ad035f162c00876d5567",
+      "answer_sha256": "c2df4234b255f5fa3a4e2b90fa3e89d130eb37bf6ae50126ab25de0db772f402",
+      "review": "Adopted the warning about unknown gains and minimized costs. Discarded the suggestion that every removed row must be redundant. Replaying the same upper bound needs only its own support. Full-feasible witnesses provide the lower bound separately."
+    },
+    {
+      "job": "price",
+      "session": "ses_d86e900adffeuNyNnESSu6XntA",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "ceae56089ec93ee4ba7896e062f9c7d1d5d7bb2f4df6dd39005beaf891d2c57b",
+      "answer_sha256": "01001cff87683b959cd501babb7ed55860fd659309dd0a90f57c1b011c8e055b",
+      "review": "Use a strictly slack step along each signed inverse column. Bound all changes by its column sum times 100/99. Costs for independent deletions cannot be summed for one new problem."
+    }
+  ]
+}
