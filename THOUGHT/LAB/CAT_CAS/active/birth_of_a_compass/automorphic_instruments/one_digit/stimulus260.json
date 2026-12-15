@@ -1,0 +1,24 @@
+{
+  "cases": 76,
+  "depth": 27,
+  "horizon": "8907.93",
+  "inputs": {
+    "PLAN260.md": "8bc100df2b54086f7697718e2e3d2f5d9443efd00ece9abd64852f88d754d74f",
+    "dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "levels240.py": "38feb336a76aa4bbc9ec900c5ed7889b3ae1194895793e601c39331355e373d0",
+    "observer258.py": "b8c43988dd3b827c1cbedf4df690f4d05e6546197b3c6e2c6cafcee1d5673f49",
+    "picard230.py": "24e33e9d1bac918972c03d08b7f9a5fe8b1ca4fcdf0ccaa1f7d9d7ab0daec27d",
+    "rerender251.py": "d6c337604b93a149f8e0fe94c7bc50bcfe4b56ded1bc71e00d88b7cbf8c9a3b8",
+    "run258.py": "93dd06f586967947c52c2cafc1281e48aa60697b74d584bcdab83fb8566a339e",
+    "sample242.py": "f3416b01086bcabe3d5f0625a61ea5e9234663f3fca68b7a8ddf640132c5de2b",
+    "sealed258.json": "428f508a06dcf63567bd801f2ce156135c326b1b7f2fd0a1ef153167be40b60a",
+    "stimulus260.py": "477b9a953721768055f5c4decefd9bf68b960d7d4fd4fee91d3fa8b59b58042a",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "waves251.py": "8ce688ae2a7f6ef070be1059962c82583d4cdc8e5bd4819ce85b026917b0bc9f"
+  },
+  "precision_units": 21012480,
+  "prior": "e734a4b51129bbf6e37a7d80163001bb4d0a0c61e1beb4aa937b9ac3595269cc",
+  "public": "edff218c88f09767bf0bdbe72e18dc7460b9080024eff78c8e4e14b51e64629e",
+  "scale": 1000000000000000000,
+  "sites": 10240
+}
