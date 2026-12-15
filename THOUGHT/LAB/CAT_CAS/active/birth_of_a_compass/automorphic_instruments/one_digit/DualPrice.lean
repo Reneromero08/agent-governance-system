@@ -52,6 +52,7 @@ theorem angular (u v r d : R) : d*((u+r)+(v+r))-d*(u+v) = 2*d*r := by
   grind
 -- END_PROOF:angular
 
+section ordering
 variable [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
 
 theorem cost (e g r p : R) (h : -g <= e ∧ e <= g) (k : -p <= r ∧ r <= p) :
@@ -90,6 +91,30 @@ theorem total (terms : List (R × R))
     grind
 -- END_PROOF:total
 
+end ordering
+
+theorem fixed (x y : R) : -((-x)*(-y)) = -(x*y) := by
+-- BEGIN_PROOF:fixed
+  grind
+-- END_PROOF:fixed
+
+theorem split (x y u v : R) : x*y-u*v = (x-u)*y+u*(y-v) := by
+-- BEGIN_PROOF:split
+  grind
+-- END_PROOF:split
+
+theorem removal (g z y error response : R) :
+    (g+response*z+error-response*y)-g = error+response*(z-y) := by
+-- BEGIN_PROOF:removal
+  grind
+-- END_PROOF:removal
+
+theorem same (x y z a b : R) (hit : x+a = z) (other : y+b = z) :
+    (x+a)-(y+b) = 0 := by
+-- BEGIN_PROOF:same
+  grind
+-- END_PROOF:same
+
 end DualPrice
 #print axioms DualPrice.shift
 #print axioms DualPrice.cancel
@@ -103,3 +128,7 @@ end DualPrice
 #print axioms DualPrice.resolve
 #print axioms DualPrice.reuse
 #print axioms DualPrice.total
+#print axioms DualPrice.fixed
+#print axioms DualPrice.split
+#print axioms DualPrice.removal
+#print axioms DualPrice.same
