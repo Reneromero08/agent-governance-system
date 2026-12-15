@@ -1,0 +1,131 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ca56c80b939a85423617c2968a44cc60827fef1310a638db47a2e62e3f86b1f5",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_fifth263.mechanism.json",
+    "mechanism_id": "primon_fifth263",
+    "mechanism_receipt_hash": "a51d20e1219d7b6531954090e6e9dad886f3b27a9650121255da837fa378f66b",
+    "numerical_results": [
+      {
+        "actual": 308.0,
+        "description": "Replay repriced",
+        "error": null,
+        "passed": true,
+        "predicted": 308.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "repriced"
+      },
+      {
+        "actual": 114807184.0,
+        "description": "Replay universal",
+        "error": null,
+        "passed": true,
+        "predicted": 114807184.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "universal"
+      },
+      {
+        "actual": 60333248.0,
+        "description": "Replay counterexample",
+        "error": null,
+        "passed": true,
+        "predicted": 60333248.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "counterexample"
+      },
+      {
+        "actual": 656.0,
+        "description": "Replay axis",
+        "error": null,
+        "passed": true,
+        "predicted": 656.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "axis"
+      },
+      {
+        "actual": 363.0,
+        "description": "Replay control",
+        "error": null,
+        "passed": true,
+        "predicted": 363.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "control"
+      }
+    ],
+    "record_sha256": "77ff3fe9eb41e02ea8fef76387a27741d8d14fdabaa0928726a2993c31fab2c4",
+    "upstream_receipt_hash": "72d1f400e12686166c34f6fc30280d80700a1fb63cb769914b9d86643f3dc51c"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ca56c80b939a85423617c2968a44cc60827fef1310a638db47a2e62e3f86b1f5",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_fifth263.mechanism.json",
+      "mechanism_id": "primon_fifth263",
+      "mechanism_receipt_hash": "a51d20e1219d7b6531954090e6e9dad886f3b27a9650121255da837fa378f66b",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "77ff3fe9eb41e02ea8fef76387a27741d8d14fdabaa0928726a2993c31fab2c4"
+    },
+    "operation": "evidence_primon_fifth263",
+    "parent_receipt_hash": "a51d20e1219d7b6531954090e6e9dad886f3b27a9650121255da837fa378f66b",
+    "post_sha256": "b3e5af4cd6646cf257564554370734d56946368ce0e0c9e164ba99ffab1b0a44",
+    "pre_sha256": "77ff3fe9eb41e02ea8fef76387a27741d8d14fdabaa0928726a2993c31fab2c4",
+    "pure_catalytic": false,
+    "receipt_hash": "e345c96e1d8ec80c8b1fd88891a37e68cff1bb2ae85a86aece9fa841991f3a20",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "One-fifth circle only. The witness concerns arithmetic given a boundary ratio, independent of the analytic derivation.",
+  "transfers": [
+    {
+      "extra": {
+        "extra": "1/5000"
+      },
+      "initial": {
+        "ratio": "9/1000"
+      },
+      "lock": "12cce92c3824683ade02ee06c754021a8dc8b38680ff41f5c1cf774e551e2272",
+      "mid": {
+        "amplified": "1/1000"
+      },
+      "point": "d640fdbbe9f56d3833caf8267fe4db7bb5d4f7b7fb7c29c83672ffbf83b1eba3",
+      "ratio": "9/1000"
+    },
+    {
+      "extra": {
+        "extra": "517127593/9000000000000"
+      },
+      "initial": {
+        "ratio": "517127593/200000000000"
+      },
+      "lock": "058e084ea5fd24ddef6f4114bef40f5d35a84b236aaaae7ba1631ffd96da4c2e",
+      "mid": {
+        "amplified": "517127593/1800000000000"
+      },
+      "point": "6fd3c97d4eb1e3ec4d84d8068348431dea468dd403f174504e3c6b24d20f9f3b",
+      "ratio": "517127593/200000000000"
+    },
+    {
+      "extra": {
+        "extra": "429134843/7500000000000"
+      },
+      "initial": {
+        "ratio": "1287404529/500000000000"
+      },
+      "lock": "072c87faf377248a6f3738ecb7647e0336c7993befda256cdbc91a337e0d43a5",
+      "mid": {
+        "amplified": "429134843/1500000000000"
+      },
+      "point": "eeae77d01fbe2062bdba35c1f822e16f2cc4ab3e1f0495e5d9d3a9e76e83108c",
+      "ratio": "1287404529/500000000000"
+    }
+  ]
+}
