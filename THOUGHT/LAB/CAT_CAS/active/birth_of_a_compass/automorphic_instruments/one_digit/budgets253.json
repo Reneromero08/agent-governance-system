@@ -1,0 +1,5329 @@
+{
+  "rows": [
+    {
+      "gap": 3415237945252,
+      "pilot": [
+        1866947559783,
+        -983107346922
+      ],
+      "primary": 1,
+      "primary_radius": 10542080151,
+      "raw": 0,
+      "raw_radius": 21085291585,
+      "tape": "4d91c5704b375fb757dd7b235d297f50d11ca33e67e418e36e8ad3128279347d",
+      "transport": 1,
+      "transport_radius": 11952392352
+    },
+    {
+      "gap": 3418695302295,
+      "pilot": [
+        1868350542927,
+        -984636586298
+      ],
+      "primary": 1,
+      "primary_radius": 10542066107,
+      "raw": 0,
+      "raw_radius": 21085261612,
+      "tape": "2c643a7207ec81a53f6b1591dd4e8a772887f6d2021171c895c18c6e5a4ac451",
+      "transport": 1,
+      "transport_radius": 11952259505
+    },
+    {
+      "gap": 3411471496289,
+      "pilot": [
+        1864960047280,
+        -981915744310
+      ],
+      "primary": 1,
+      "primary_radius": 10542095653,
+      "raw": 0,
+      "raw_radius": 21085324650,
+      "tape": "e46d0636fd1c0e29fe2116f8b81f600bec598af2e53cda4b7e54a19cc02d78f8",
+      "transport": 1,
+      "transport_radius": 11952545697
+    },
+    {
+      "gap": 3415080390887,
+      "pilot": [
+        1845623609811,
+        -1004296315804
+      ],
+      "primary": 1,
+      "primary_radius": 10542080740,
+      "raw": 0,
+      "raw_radius": 21085292848,
+      "tape": "ebad6a82b5a4b39ad01c9f61fc9400d335024e808571b00abbdd4cbdeced6a24",
+      "transport": 1,
+      "transport_radius": 11952399495
+    },
+    {
+      "gap": 3415090227760,
+      "pilot": [
+        1887688530455,
+        -962257564903
+      ],
+      "primary": 1,
+      "primary_radius": 10542080926,
+      "raw": 0,
+      "raw_radius": 21085293217,
+      "tape": "cd082160a67c4c6525254804fb5fbdff8e0a1c2db11368d808f0fbb5a8f5b258",
+      "transport": 1,
+      "transport_radius": 11952403864
+    },
+    {
+      "gap": 1959965609821,
+      "pilot": [
+        -844113658671,
+        913818405492
+      ],
+      "primary": 1,
+      "primary_radius": 10577223580,
+      "raw": 0,
+      "raw_radius": 21157961464,
+      "tape": "a1f5b7356e9e5f5a5b6890371c6a96649eee7bed9172aa31cfe00d7387b2366c",
+      "transport": 1,
+      "transport_radius": 12393097520
+    },
+    {
+      "gap": 1966493785638,
+      "pilot": [
+        -846073212570,
+        917708327812
+      ],
+      "primary": 1,
+      "primary_radius": 10576882285,
+      "raw": 0,
+      "raw_radius": 21157252260,
+      "tape": "99b459fa7eeef6b0096068ee5dbe6ccbff5187a853edf7a764076e809d8f72e3",
+      "transport": 1,
+      "transport_radius": 12389512782
+    },
+    {
+      "gap": 1953910942735,
+      "pilot": [
+        -840787860616,
+        911755390152
+      ],
+      "primary": 1,
+      "primary_radius": 10577561247,
+      "raw": 0,
+      "raw_radius": 21158661828,
+      "tape": "573e936ba37cba7bafd2ab9d766e3c76ceafbda1f55e22c5d1594299a18bf95a",
+      "transport": 1,
+      "transport_radius": 12396487490
+    },
+    {
+      "gap": 1960204644140,
+      "pilot": [
+        -864459354912,
+        893710316643
+      ],
+      "primary": 1,
+      "primary_radius": 10577211870,
+      "raw": 0,
+      "raw_radius": 21157937095,
+      "tape": "bc1f6ed51b461fafb3106145bc9cd8a1b757ca356128cb55b3ba547fc5914b12",
+      "transport": 1,
+      "transport_radius": 12392988055
+    },
+    {
+      "gap": 1960220276962,
+      "pilot": [
+        -822410850428,
+        935762533436
+      ],
+      "primary": 1,
+      "primary_radius": 10577210368,
+      "raw": 0,
+      "raw_radius": 21157934014,
+      "tape": "712327a367249fa1126f679b91d36579008747a889bbb9976b93fef00a026da2",
+      "transport": 1,
+      "transport_radius": 12392971112
+    },
+    {
+      "gap": 441854985246,
+      "pilot": [
+        524161470825,
+        42244642603
+      ],
+      "primary": 1,
+      "primary_radius": 12484951841,
+      "raw": 0,
+      "raw_radius": 25241757146,
+      "tape": "07638dbe926053bf4295ad679257c57d3835126292572029703572acb7e37435",
+      "transport": 2,
+      "transport_radius": 9489329997
+    },
+    {
+      "gap": 468939156281,
+      "pilot": [
+        540307760950,
+        28835729664
+      ],
+      "primary": 1,
+      "primary_radius": 12231829247,
+      "raw": 0,
+      "raw_radius": 24689068140,
+      "tape": "2eafc006ff5ab518e6833f27642a19393e604189d057675edec6e85344659ce6",
+      "transport": 2,
+      "transport_radius": 9218205302
+    },
+    {
+      "gap": 413013093859,
+      "pilot": [
+        509464525553,
+        59001096865
+      ],
+      "primary": 1,
+      "primary_radius": 12821196537,
+      "raw": 0,
+      "raw_radius": 25979442364,
+      "tape": "9d225f10a88af763cdc69a4cb5f2f2cb2b3271eb8e46284b0434747dff12ebc3",
+      "transport": 2,
+      "transport_radius": 9828444050
+    },
+    {
+      "gap": 441829066647,
+      "pilot": [
+        504324084085,
+        22427562470
+      ],
+      "primary": 1,
+      "primary_radius": 12485293345,
+      "raw": 0,
+      "raw_radius": 25242495178,
+      "tape": "f9ed1c6e5c51a3714a232d796a713f93caac180549505cf784cb144761ac2593",
+      "transport": 2,
+      "transport_radius": 9489681519
+    },
+    {
+      "gap": 441894584591,
+      "pilot": [
+        546413885773,
+        64443580663
+      ],
+      "primary": 1,
+      "primary_radius": 12484632204,
+      "raw": 0,
+      "raw_radius": 25241046606,
+      "tape": "c70525b5624a29b7e66ade93bfb89239695ca164326d8ed732462ee8e31b735a",
+      "transport": 2,
+      "transport_radius": 9488995267
+    },
+    {
+      "gap": 2378283926775,
+      "pilot": [
+        -498924968656,
+        1190754345207
+      ],
+      "primary": 1,
+      "primary_radius": 10546360388,
+      "raw": 0,
+      "raw_radius": 21094750380,
+      "tape": "1df1358d0ee9fa7808ce319815b3808b4e755d0e24ad7e71f63165b98a97a108",
+      "transport": 1,
+      "transport_radius": 11945731284
+    },
+    {
+      "gap": 2383700187272,
+      "pilot": [
+        -500561500841,
+        1192881224829
+      ],
+      "primary": 1,
+      "primary_radius": 10546259869,
+      "raw": 0,
+      "raw_radius": 21094540228,
+      "tape": "001ea3515c5c7c82be9057734542b171984feea99b9196aa6eed0f8db3951b68",
+      "transport": 1,
+      "transport_radius": 11944535806
+    },
+    {
+      "gap": 2373327008792,
+      "pilot": [
+        -497236189027,
+        1188894826120
+      ],
+      "primary": 1,
+      "primary_radius": 10546449648,
+      "raw": 0,
+      "raw_radius": 21094937243,
+      "tape": "431bf4f0c97a3e86507bd216dff6ab0674a2a9ad6410334246356bc94436b623",
+      "transport": 1,
+      "transport_radius": 11946773642
+    },
+    {
+      "gap": 2378511836740,
+      "pilot": [
+        -519926274132,
+        1169865662577
+      ],
+      "primary": 1,
+      "primary_radius": 10546354725,
+      "raw": 0,
+      "raw_radius": 21094738641,
+      "tape": "d580e46523e0332ddf09e3d8dc3c1d4228dbc655ef7b0af4bd95c6b3e4a15dd8",
+      "transport": 1,
+      "transport_radius": 11945654450
+    },
+    {
+      "gap": 2378526669177,
+      "pilot": [
+        -477875496223,
+        1211914468819
+      ],
+      "primary": 1,
+      "primary_radius": 10546354060,
+      "raw": 0,
+      "raw_radius": 21094737279,
+      "tape": "83218c460179b59885c3a0cac6f88b626057208332c6080c935620269e782d65",
+      "transport": 1,
+      "transport_radius": 11945643596
+    },
+    {
+      "gap": 2274908215858,
+      "pilot": [
+        -1135779133807,
+        -295262939035
+      ],
+      "primary": 1,
+      "primary_radius": 10528065598,
+      "raw": 0,
+      "raw_radius": 21057780865,
+      "tape": "497593334393166b29c9ba32577f6fe2824c0aa1f4354be6f6fbaf3bab2c9cf9",
+      "transport": 1,
+      "transport_radius": 11492057210
+    },
+    {
+      "gap": 2280081210360,
+      "pilot": [
+        -1136983365996,
+        -294595808481
+      ],
+      "primary": 1,
+      "primary_radius": 10528040524,
+      "raw": 0,
+      "raw_radius": 21057724356,
+      "tape": "742c2a0aa56911393a0443202199f107fb727aecc904d4d27faf7f954eddf217",
+      "transport": 1,
+      "transport_radius": 11491805749
+    },
+    {
+      "gap": 2269238017457,
+      "pilot": [
+        -1135342864619,
+        -296906243002
+      ],
+      "primary": 1,
+      "primary_radius": 10528092710,
+      "raw": 0,
+      "raw_radius": 21057842100,
+      "tape": "4e2bcbdf5dc5c28a7f1dc253f5d1d8ac28797572f2c9b74da4f8476542612c03",
+      "transport": 1,
+      "transport_radius": 11492319281
+    },
+    {
+      "gap": 2274659384124,
+      "pilot": [
+        -1157191594492,
+        -316773542472
+      ],
+      "primary": 1,
+      "primary_radius": 10528066625,
+      "raw": 0,
+      "raw_radius": 21057783221,
+      "tape": "f40e19c290bbd657a7011f9ab2490f286d32468e0bdf93be9c5473a87dcffdba",
+      "transport": 1,
+      "transport_radius": 11492063164
+    },
+    {
+      "gap": 2274672765908,
+      "pilot": [
+        -1115137089159,
+        -274726056017
+      ],
+      "primary": 1,
+      "primary_radius": 10528066332,
+      "raw": 0,
+      "raw_radius": 21057782610,
+      "tape": "5bcbf69b2244ebc63b66f684ee7f426d4e69cb934f334d4e4b86925a63bed5dd",
+      "transport": 1,
+      "transport_radius": 11492055391
+    },
+    {
+      "gap": 1236807736596,
+      "pilot": [
+        1352085044402,
+        -911631259710
+      ],
+      "primary": 1,
+      "primary_radius": 11144335469,
+      "raw": 0,
+      "raw_radius": 22309377782,
+      "tape": "ef8e3cf736c4bf7a46f2ad6645b949c0839fbf3d3e1fb9f250dd032d374491f1",
+      "transport": 1,
+      "transport_radius": 15575886363
+    },
+    {
+      "gap": 1246956878124,
+      "pilot": [
+        1361353190679,
+        -920925329614
+      ],
+      "primary": 1,
+      "primary_radius": 11133471182,
+      "raw": 0,
+      "raw_radius": 22287176565,
+      "tape": "6a33325030dc4519abfa53fb7b07bcec1a34f3b23de0b0d00b040c89fa210b03",
+      "transport": 1,
+      "transport_radius": 15539279943
+    },
+    {
+      "gap": 1227005918620,
+      "pilot": [
+        1342747813556,
+        -902985078909
+      ],
+      "primary": 1,
+      "primary_radius": 11155082081,
+      "raw": 0,
+      "raw_radius": 22331341876,
+      "tape": "5a2b6fa5137deac29d60dc005dd5b141fb113e9c460eaac5bbe3283b34157997",
+      "transport": 1,
+      "transport_radius": 15611755764
+    },
+    {
+      "gap": 1237005872074,
+      "pilot": [
+        1331045179060,
+        -933001946671
+      ],
+      "primary": 1,
+      "primary_radius": 11144103606,
+      "raw": 0,
+      "raw_radius": 22308904430,
+      "tape": "5e4b806814f6aa1ecf07c558dce0744b195d6fa878257297c712e195cf90f177",
+      "transport": 1,
+      "transport_radius": 15575106132
+    },
+    {
+      "gap": 1237037369168,
+      "pilot": [
+        1373129321440,
+        -890981958158
+      ],
+      "primary": 1,
+      "primary_radius": 11144073309,
+      "raw": 0,
+      "raw_radius": 22308842400,
+      "tape": "173cdef5940f2f74a81fff65ad0c81e246afccac8f7bac43d720391b244617f2",
+      "transport": 1,
+      "transport_radius": 15575004844
+    },
+    {
+      "gap": 2531070333846,
+      "pilot": [
+        1725458838034,
+        -1220358547231
+      ],
+      "primary": 1,
+      "primary_radius": 10583956732,
+      "raw": 0,
+      "raw_radius": 21170266045,
+      "tape": "e820d82fb13ab295f4a1dd24ca63caec8586adc8a354d9827a4e42931aabd409",
+      "transport": 1,
+      "transport_radius": 12536072121
+    },
+    {
+      "gap": 2536029561824,
+      "pilot": [
+        1727257898398,
+        -1224248285198
+      ],
+      "primary": 1,
+      "primary_radius": 10583712690,
+      "raw": 0,
+      "raw_radius": 21169768069,
+      "tape": "d422802e7f9511951f9113d8da1f20f107a2da2b0cfc8f7c5f1432f93b2aba43",
+      "transport": 1,
+      "transport_radius": 12534115273
+    },
+    {
+      "gap": 2526285814446,
+      "pilot": [
+        1721218518004,
+        -1218886222041
+      ],
+      "primary": 1,
+      "primary_radius": 10584183125,
+      "raw": 0,
+      "raw_radius": 21170728332,
+      "tape": "5419e9fd5904912378933e4a5295d9b366c0f6860ea7276d18b616e665c933aa",
+      "transport": 1,
+      "transport_radius": 12537848697
+    },
+    {
+      "gap": 2531156552420,
+      "pilot": [
+        1703207738145,
+        -1242589686747
+      ],
+      "primary": 1,
+      "primary_radius": 10583947171,
+      "raw": 0,
+      "raw_radius": 21170246693,
+      "tape": "6ebee7d0f1535616870a4ce489a3d5a17b9b84e551e2cb50b7b51cb0ca1d8c8e",
+      "transport": 1,
+      "transport_radius": 12535973453
+    },
+    {
+      "gap": 2531168201027,
+      "pilot": [
+        1745274075727,
+        -1200550218002
+      ],
+      "primary": 1,
+      "primary_radius": 10583947200,
+      "raw": 0,
+      "raw_radius": 21170246735,
+      "tape": "0368bfb05151fce9d0c4398038b3c8da65af0c436aa16a297c159d3ba35b6fb5",
+      "transport": 1,
+      "transport_radius": 12535976264
+    },
+    {
+      "gap": 3159102107595,
+      "pilot": [
+        754405597018,
+        1509600644388
+      ],
+      "primary": 1,
+      "primary_radius": 10523981415,
+      "raw": 0,
+      "raw_radius": 21048876048,
+      "tape": "3263bac63eb018a2d15d87ddde19b599864f8067f4ff57fcfe6263bd4da755d1",
+      "transport": 1,
+      "transport_radius": 11358619945
+    },
+    {
+      "gap": 3163067714759,
+      "pilot": [
+        754051743572,
+        1510278626346
+      ],
+      "primary": 1,
+      "primary_radius": 10523996909,
+      "raw": 0,
+      "raw_radius": 21048905619,
+      "tape": "1100174449c981430961b83c3dc5e3731497d815c3193c9e8582ce5d45099c66",
+      "transport": 1,
+      "transport_radius": 11359065187
+    },
+    {
+      "gap": 3155257641862,
+      "pilot": [
+        754615829236,
+        1509052142843
+      ],
+      "primary": 1,
+      "primary_radius": 10523968596,
+      "raw": 0,
+      "raw_radius": 21048851835,
+      "tape": "afa02661fc49ef23c566e4b6ee1a2b0477e883cbc2edf4ff1841d9499f20cff0",
+      "transport": 1,
+      "transport_radius": 11358276641
+    },
+    {
+      "gap": 3159159457121,
+      "pilot": [
+        733304856762,
+        1488644039616
+      ],
+      "primary": 1,
+      "primary_radius": 10523982804,
+      "raw": 0,
+      "raw_radius": 21048878831,
+      "tape": "1529e1d716d265cb730174af8d38319224fe5c4d0ec25a60c49e96d96ee5a54e",
+      "transport": 1,
+      "transport_radius": 11358673200
+    },
+    {
+      "gap": 3159170726503,
+      "pilot": [
+        775362091550,
+        1530687354028
+      ],
+      "primary": 1,
+      "primary_radius": 10523982697,
+      "raw": 0,
+      "raw_radius": 21048878609,
+      "tape": "cba45c0f74092f8833bc585a8dcf1e1c1a50223605278f6b2dadbc8dc1feebfe",
+      "transport": 1,
+      "transport_radius": 11358668376
+    },
+    {
+      "gap": 1036147548381,
+      "pilot": [
+        -1322005094655,
+        1111266302572
+      ],
+      "primary": 1,
+      "primary_radius": 12054304070,
+      "raw": 0,
+      "raw_radius": 24151970534,
+      "tape": "fd07e4ede6db892a19e7b2d5444dbb3944d0a4b5b9546983fb3f7877f22f5706",
+      "transport": 2,
+      "transport_radius": 9017236560
+    },
+    {
+      "gap": 1047852032171,
+      "pilot": [
+        -1335031861812,
+        1125734329975
+      ],
+      "primary": 1,
+      "primary_radius": 12016105217,
+      "raw": 0,
+      "raw_radius": 24074174412,
+      "tape": "167da94c14530b4528efc6c0c29d80eb063985d23e1811b848cf41d21fb72b12",
+      "transport": 1,
+      "transport_radius": 17966055994
+    },
+    {
+      "gap": 1024044695804,
+      "pilot": [
+        -1307421642961,
+        1097460498072
+      ],
+      "primary": 1,
+      "primary_radius": 12095469431,
+      "raw": 0,
+      "raw_radius": 24235816337,
+      "tape": "64f6657b0acff27db2b0a7c7f5da8996d2d62d0e71720e4b3f5271b47f170966",
+      "transport": 2,
+      "transport_radius": 9059245822
+    },
+    {
+      "gap": 1036002461995,
+      "pilot": [
+        -1342316149663,
+        1090637929579
+      ],
+      "primary": 1,
+      "primary_radius": 12054818419,
+      "raw": 0,
+      "raw_radius": 24153017349,
+      "tape": "d07ca2efcacf91a1fc6b8e62c16ea4d900d910b4b36e2ea5561796faef7f2531",
+      "transport": 2,
+      "transport_radius": 9017765936
+    },
+    {
+      "gap": 1036031041573,
+      "pilot": [
+        -1300298101817,
+        1132717645135
+      ],
+      "primary": 1,
+      "primary_radius": 12054715903,
+      "raw": 0,
+      "raw_radius": 24152808731,
+      "tape": "1ef42a0d3a2acbedcecdbab734a2aa13756fff476f177a538bbe04051067e7a4",
+      "transport": 2,
+      "transport_radius": 9017660175
+    },
+    {
+      "gap": 2841459736324,
+      "pilot": [
+        1264865722651,
+        -286139990739
+      ],
+      "primary": 1,
+      "primary_radius": 10533623880,
+      "raw": 0,
+      "raw_radius": 21068560586,
+      "tape": "48d8f16550570fd454dc7f441189f1fefab05b5a170d6bd7420d52ef1bde4f3a",
+      "transport": 1,
+      "transport_radius": 11695149984
+    },
+    {
+      "gap": 2845655120119,
+      "pilot": [
+        1266381523174,
+        -286949446607
+      ],
+      "primary": 1,
+      "primary_radius": 10533613068,
+      "raw": 0,
+      "raw_radius": 21068535785,
+      "tape": "7c7850b2461b0767ce2b5b5fceec69897ad0f100319fdd540881d5ba135a7f9c",
+      "transport": 1,
+      "transport_radius": 11695029318
+    },
+    {
+      "gap": 2836970984589,
+      "pilot": [
+        1263644672448,
+        -284877038905
+      ],
+      "primary": 1,
+      "primary_radius": 10533635278,
+      "raw": 0,
+      "raw_radius": 21068586801,
+      "tape": "62155744fa0b86670120966f85a13cbc2c240254d822a811c31ecd52dd543b8f",
+      "transport": 1,
+      "transport_radius": 11695273947
+    },
+    {
+      "gap": 2841309994942,
+      "pilot": [
+        1243982969590,
+        -306934177781
+      ],
+      "primary": 1,
+      "primary_radius": 10533624032,
+      "raw": 0,
+      "raw_radius": 21068561003,
+      "tape": "9e8146419709b5e3a045744463ca6c608d814f0b9483c2d450093bb6bf0650a8",
+      "transport": 1,
+      "transport_radius": 11695147467
+    },
+    {
+      "gap": 2841322745260,
+      "pilot": [
+        1286044984265,
+        -264894066005
+      ],
+      "primary": 1,
+      "primary_radius": 10533624189,
+      "raw": 0,
+      "raw_radius": 21068561312,
+      "tape": "a0166ffffbe5ff9d69db7fdd73eb037e1ca4717775582dc243759908a78a5c6c",
+      "transport": 1,
+      "transport_radius": 11695152820
+    },
+    {
+      "gap": 2344317733703,
+      "pilot": [
+        -1569337650650,
+        -736778660522
+      ],
+      "primary": 1,
+      "primary_radius": 10527039965,
+      "raw": 0,
+      "raw_radius": 21055629517,
+      "tape": "b1c51490c6a0dfc0451fb59a7641d11fce1cb6e00393c4b2e836d0b4fae2bf25",
+      "transport": 1,
+      "transport_radius": 11495056898
+    },
+    {
+      "gap": 2349579830092,
+      "pilot": [
+        -1569941640324,
+        -735343647323
+      ],
+      "primary": 1,
+      "primary_radius": 10527035702,
+      "raw": 0,
+      "raw_radius": 21055615395,
+      "tape": "e2a4827bb49195d9abafb34f1bd7e7b1efce14edda66735c9ee2a5dd901bbf04",
+      "transport": 1,
+      "transport_radius": 11495038031
+    },
+    {
+      "gap": 2339052815071,
+      "pilot": [
+        -1568428901772,
+        -737513393551
+      ],
+      "primary": 1,
+      "primary_radius": 10527051167,
+      "raw": 0,
+      "raw_radius": 21055657823,
+      "tape": "36bdd513587ed40d1f569eb4e8259452b80ede6ecb6d78eb716a1ca1484f06fb",
+      "transport": 1,
+      "transport_radius": 11495317535
+    },
+    {
+      "gap": 2344313960931,
+      "pilot": [
+        -1590212769556,
+        -757450629263
+      ],
+      "primary": 1,
+      "primary_radius": 10527043468,
+      "raw": 0,
+      "raw_radius": 21055636660,
+      "tape": "862bf2f4f9b16b131ceaa064a6f9f7efab96c03f0022b50baff57df892d06e0a",
+      "transport": 1,
+      "transport_radius": 11495179296
+    },
+    {
+      "gap": 2344330501931,
+      "pilot": [
+        -1548159935447,
+        -715404248745
+      ],
+      "primary": 1,
+      "primary_radius": 10527043223,
+      "raw": 0,
+      "raw_radius": 21055636145,
+      "tape": "7682f24ff54c676d836c544b10e32e92a9d5f6cb8f16063f93ae2f570c0b04df",
+      "transport": 1,
+      "transport_radius": 11495171098
+    },
+    {
+      "gap": 1762313318882,
+      "pilot": [
+        -48039586795,
+        -1559562568572
+      ],
+      "primary": 1,
+      "primary_radius": 10590604201,
+      "raw": 0,
+      "raw_radius": 21185619333,
+      "tape": "e2190abbda9201a898daaabea5126dd372c70c9c99eb5fc0fa539c1782710433",
+      "transport": 1,
+      "transport_radius": 12538252774
+    },
+    {
+      "gap": 1769322030303,
+      "pilot": [
+        -44769870315,
+        -1562395784505
+      ],
+      "primary": 1,
+      "primary_radius": 10590062916,
+      "raw": 0,
+      "raw_radius": 21184495628,
+      "tape": "690afe35b7335e7748dc9549d9d0f0225755ff1d1186fd87dafc298baf5f14c3",
+      "transport": 1,
+      "transport_radius": 12533521347
+    },
+    {
+      "gap": 1755333301491,
+      "pilot": [
+        -51133360376,
+        -1556717871843
+      ],
+      "primary": 1,
+      "primary_radius": 10591161141,
+      "raw": 0,
+      "raw_radius": 21186775089,
+      "tape": "f041b6c946e3c3f937ca6499c5bc3e52938b7c47042acee9a433b87bb4bc6caf",
+      "transport": 1,
+      "transport_radius": 12543166394
+    },
+    {
+      "gap": 1762334900409,
+      "pilot": [
+        -68977660299,
+        -1580584359159
+      ],
+      "primary": 1,
+      "primary_radius": 10590608666,
+      "raw": 0,
+      "raw_radius": 21185628270,
+      "tape": "581990e1ba18b4465eb3a118a887b26e9af074b9b07cad04e4f128901b6eea2b",
+      "transport": 1,
+      "transport_radius": 12538309260
+    },
+    {
+      "gap": 1762348190646,
+      "pilot": [
+        -26913750362,
+        -1538541117259
+      ],
+      "primary": 1,
+      "primary_radius": 10590608496,
+      "raw": 0,
+      "raw_radius": 21185627871,
+      "tape": "d1bb388c4481db6b20b3adb4c90809dabfbcb87463a15be4cf0a0b3aca3461c9",
+      "transport": 1,
+      "transport_radius": 12538310282
+    },
+    {
+      "gap": 964932960281,
+      "pilot": [
+        -1069477036720,
+        1922496086120
+      ],
+      "primary": 1,
+      "primary_radius": 13854083329,
+      "raw": 0,
+      "raw_radius": 27777834379,
+      "tape": "11a2cda5c687944c808f88a63d5e152b3ca70f3249359608fc325061072585b4",
+      "transport": 2,
+      "transport_radius": 10509329655
+    },
+    {
+      "gap": 977527071314,
+      "pilot": [
+        -1089419530110,
+        1941617134059
+      ],
+      "primary": 1,
+      "primary_radius": 13763615324,
+      "raw": 0,
+      "raw_radius": 27594275218,
+      "tape": "1c6e84c1c77d41d9b146c2262d4fa7076fb265e74897e18e6417fab7b2ee4a68",
+      "transport": 2,
+      "transport_radius": 10443679819
+    },
+    {
+      "gap": 951955034261,
+      "pilot": [
+        -1050112276103,
+        1901655819561
+      ],
+      "primary": 1,
+      "primary_radius": 13950442498,
+      "raw": 0,
+      "raw_radius": 27973405722,
+      "tape": "09a1f978136759526822d756456e3c2176cf9a23073cec8bbc09d6449ed0dda1",
+      "transport": 2,
+      "transport_radius": 10579001976
+    },
+    {
+      "gap": 964808216654,
+      "pilot": [
+        -1090895029941,
+        1900718299473
+      ],
+      "primary": 1,
+      "primary_radius": 13855058335,
+      "raw": 0,
+      "raw_radius": 27779811679,
+      "tape": "99135353f6694b85b8f34161bf4b36ce4ceecc9cee14f73d588a5eea0358428e",
+      "transport": 2,
+      "transport_radius": 10510036223
+    },
+    {
+      "gap": 964843338328,
+      "pilot": [
+        -1048899640099,
+        1942817517932
+      ],
+      "primary": 1,
+      "primary_radius": 13854789645,
+      "raw": 0,
+      "raw_radius": 27779266671,
+      "tape": "52da62a6c6b0f58d259b5e900cdc0f2ec452b902cbfca8640407679b8063dbac",
+      "transport": 2,
+      "transport_radius": 10509841510
+    },
+    {
+      "gap": 2342360097373,
+      "pilot": [
+        -605422816588,
+        -1653095072372
+      ],
+      "primary": 1,
+      "primary_radius": 10532629266,
+      "raw": 0,
+      "raw_radius": 21066953170,
+      "tape": "8cb4330078d77ec37e3c8295accba0df174c6d67b105e1d8bfcdbaa405fbc370",
+      "transport": 1,
+      "transport_radius": 11638613663
+    },
+    {
+      "gap": 2347822156010,
+      "pilot": [
+        -604076725214,
+        -1654078225808
+      ],
+      "primary": 1,
+      "primary_radius": 10532602099,
+      "raw": 0,
+      "raw_radius": 21066891848,
+      "tape": "580ecead5424d01c4308627e230eb4220ad5e16ac052b3749a109b62bbcf46d2",
+      "transport": 1,
+      "transport_radius": 11638134543
+    },
+    {
+      "gap": 2337286381222,
+      "pilot": [
+        -606790182532,
+        -1652023045820
+      ],
+      "primary": 1,
+      "primary_radius": 10532649143,
+      "raw": 0,
+      "raw_radius": 21066999285,
+      "tape": "f7ca67202ce67beb88345c78a632f7566be10884260fb6edc17f41f846c61915",
+      "transport": 1,
+      "transport_radius": 11638901498
+    },
+    {
+      "gap": 2342551665888,
+      "pilot": [
+        -626462310201,
+        -1674072104156
+      ],
+      "primary": 1,
+      "primary_radius": 10532625393,
+      "raw": 0,
+      "raw_radius": 21066945084,
+      "tape": "d1d6e40874a28895342295fc44666a98ed31abf4ec689f7958c73bdf3da4d933",
+      "transport": 1,
+      "transport_radius": 11638511716
+    },
+    {
+      "gap": 2342568717621,
+      "pilot": [
+        -584402012645,
+        -1632031752412
+      ],
+      "primary": 1,
+      "primary_radius": 10532625554,
+      "raw": 0,
+      "raw_radius": 21066945393,
+      "tape": "1194e442512df62bdbde51945cb7c2d2f8d549fdb974fd5198cc71a6808dcda3",
+      "transport": 1,
+      "transport_radius": 11638517402
+    },
+    {
+      "gap": 1997468012291,
+      "pilot": [
+        -372967632280,
+        828585217041
+      ],
+      "primary": 1,
+      "primary_radius": 10545097983,
+      "raw": 0,
+      "raw_radius": 21092850970,
+      "tape": "7b995995fd4d5583ed6956d7fd20aebd838d31b8842b91dc309efc49e790edf8",
+      "transport": 1,
+      "transport_radius": 11942944725
+    },
+    {
+      "gap": 2003791600815,
+      "pilot": [
+        -374266791976,
+        831099930496
+      ],
+      "primary": 1,
+      "primary_radius": 10544969269,
+      "raw": 0,
+      "raw_radius": 21092576187,
+      "tape": "66e3776b71a701a42675e780e210d09e3191b28d70a1612abfe03f8d1a934289",
+      "transport": 1,
+      "transport_radius": 11941101381
+    },
+    {
+      "gap": 1991448132469,
+      "pilot": [
+        -370916176171,
+        827073806953
+      ],
+      "primary": 1,
+      "primary_radius": 10545223880,
+      "raw": 0,
+      "raw_radius": 21093119555,
+      "tape": "b88cf4c11903c11c9fe2fadf08350ed89150b965994c9c29717954c50743f3f9",
+      "transport": 1,
+      "transport_radius": 11944771627
+    },
+    {
+      "gap": 1997622821602,
+      "pilot": [
+        -393620752591,
+        808064705743
+      ],
+      "primary": 1,
+      "primary_radius": 10545096236,
+      "raw": 0,
+      "raw_radius": 21092847098,
+      "tape": "7b0c1012bea3dc540595af7e7b9545dea5a90434ba345009bea3e51006a8327d",
+      "transport": 1,
+      "transport_radius": 11942930537
+    },
+    {
+      "gap": 1997635979466,
+      "pilot": [
+        -351568025698,
+        850114841808
+      ],
+      "primary": 1,
+      "primary_radius": 10545095591,
+      "raw": 0,
+      "raw_radius": 21092845758,
+      "tape": "f6665ee6d9add659bdd9171b19a126e30c476e45106958ceec2b60a45bcaff2f",
+      "transport": 1,
+      "transport_radius": 11942918482
+    },
+    {
+      "gap": 2468413737406,
+      "pilot": [
+        -607387747328,
+        165755863563
+      ],
+      "primary": 1,
+      "primary_radius": 10525851151,
+      "raw": 0,
+      "raw_radius": 21053071175,
+      "tape": "e2132d3b48727ecc14fcd7ab2d662a97a98ee7b309dc5e49fc930ab067c8a1cb",
+      "transport": 1,
+      "transport_radius": 11425803107
+    },
+    {
+      "gap": 2473459557176,
+      "pilot": [
+        -608536137343,
+        166170491657
+      ],
+      "primary": 1,
+      "primary_radius": 10525847111,
+      "raw": 0,
+      "raw_radius": 21053058786,
+      "tape": "bfacd41e26310b388c579cea46588e0c1c3938ae5a607b41f6c9ca9914459fda",
+      "transport": 1,
+      "transport_radius": 11425886282
+    },
+    {
+      "gap": 2463468512025,
+      "pilot": [
+        -607337442952,
+        164299769546
+      ],
+      "primary": 1,
+      "primary_radius": 10525855434,
+      "raw": 0,
+      "raw_radius": 21053084004,
+      "tape": "6bcaab24c7447fd2e386cdbf3c731611e3d0cf031d30a14057da22ce84814b1a",
+      "transport": 1,
+      "transport_radius": 11425734732
+    },
+    {
+      "gap": 2468463168213,
+      "pilot": [
+        -628965561992,
+        144212639193
+      ],
+      "primary": 1,
+      "primary_radius": 10525851303,
+      "raw": 0,
+      "raw_radius": 21053071446,
+      "tape": "803d9fc3f75d3da79b46ac95dfc1cb3b2df1f0268ce37418db79ea9c18ccbcf8",
+      "transport": 1,
+      "transport_radius": 11425812133
+    },
+    {
+      "gap": 2468475010595,
+      "pilot": [
+        -586909662262,
+        186259265928
+      ],
+      "primary": 1,
+      "primary_radius": 10525851141,
+      "raw": 0,
+      "raw_radius": 21053071106,
+      "tape": "0db3efdeab2a437845332d316ddc5fea4f51f0e345c7ef79d4c3521e95f6ee8c",
+      "transport": 1,
+      "transport_radius": 11425805728
+    },
+    {
+      "gap": 2017035235650,
+      "pilot": [
+        696670397661,
+        595219109121
+      ],
+      "primary": 1,
+      "primary_radius": 10519479274,
+      "raw": 0,
+      "raw_radius": 21040238374,
+      "tape": "297011a93c1cde14306c28ec5257c4b81b60a63947ac4235051536429394a45f",
+      "transport": 1,
+      "transport_radius": 11007804154
+    },
+    {
+      "gap": 2023379132125,
+      "pilot": [
+        697118471948,
+        595268444752
+      ],
+      "primary": 1,
+      "primary_radius": 10519507657,
+      "raw": 0,
+      "raw_radius": 21040290659,
+      "tape": "374c62cf8f630c661c79793bd84b6a0303237ab19421eb370a5c82b62b9c3617",
+      "transport": 1,
+      "transport_radius": 11008754553
+    },
+    {
+      "gap": 2011153414786,
+      "pilot": [
+        696449621542,
+        595263861271
+      ],
+      "primary": 1,
+      "primary_radius": 10519453543,
+      "raw": 0,
+      "raw_radius": 21040191222,
+      "tape": "6a4b3b07abbe50816c3f4c5425712124322525dc3508e8f8c8d5b09ec204dd10",
+      "transport": 1,
+      "transport_radius": 11007012777
+    },
+    {
+      "gap": 2017268290903,
+      "pilot": [
+        675755568967,
+        574242952617
+      ],
+      "primary": 1,
+      "primary_radius": 10519480570,
+      "raw": 0,
+      "raw_radius": 21040240857,
+      "tape": "87a1b908b8d20a2fe8c402899271742de56e322b2c7d0b69347870948c4ff3fc",
+      "transport": 1,
+      "transport_radius": 11007878787
+    },
+    {
+      "gap": 2017282779552,
+      "pilot": [
+        717812916352,
+        616288961537
+      ],
+      "primary": 1,
+      "primary_radius": 10519480689,
+      "raw": 0,
+      "raw_radius": 21040241097,
+      "tape": "03a9ef44f235c9dd6ff641663b1e91b343afaa2ab361f87684f115bc96b641af",
+      "transport": 1,
+      "transport_radius": 11007889737
+    },
+    {
+      "gap": 1106670335371,
+      "pilot": [
+        -1072058789115,
+        -1473778996622
+      ],
+      "primary": 1,
+      "primary_radius": 10553170706,
+      "raw": 0,
+      "raw_radius": 21113625175,
+      "tape": "8816b4b02e7210afa57acb032a2188de5df42f6c4af464ed6e78d2525e57d049",
+      "transport": 1,
+      "transport_radius": 11810223182
+    },
+    {
+      "gap": 1117434844857,
+      "pilot": [
+        -1069272114593,
+        -1474934002194
+      ],
+      "primary": 1,
+      "primary_radius": 10552497806,
+      "raw": 0,
+      "raw_radius": 21112110131,
+      "tape": "376e969f58a5ce1870d8925cb9fb675d873df00b0ab764e4e04ab81c3d247012",
+      "transport": 1,
+      "transport_radius": 11802067435
+    },
+    {
+      "gap": 1095140331748,
+      "pilot": [
+        -1073668776398,
+        -1471210487460
+      ],
+      "primary": 1,
+      "primary_radius": 10553915313,
+      "raw": 0,
+      "raw_radius": 21115303347,
+      "tape": "cbad9a63c42fb0c2450eeacaeca38d4940615b39d9b55be35e0b120ba3fc6d4e",
+      "transport": 1,
+      "transport_radius": 11819307511
+    },
+    {
+      "gap": 1106330106633,
+      "pilot": [
+        -1092490186933,
+        -1494104376508
+      ],
+      "primary": 1,
+      "primary_radius": 10553195277,
+      "raw": 0,
+      "raw_radius": 21113680010,
+      "tape": "1beec85bbc8246fec0a2ea7ee93632a6cff83defd56d98fbb1444cfb283af880",
+      "transport": 1,
+      "transport_radius": 11810535454
+    },
+    {
+      "gap": 1106357389776,
+      "pilot": [
+        -1050430452445,
+        -1452060364801
+      ],
+      "primary": 1,
+      "primary_radius": 10553194496,
+      "raw": 0,
+      "raw_radius": 21113678086,
+      "tape": "37ed39402063a28d35747cd1cafe904df8d99240d73abc489d51c2167d824989",
+      "transport": 1,
+      "transport_radius": 11810530003
+    },
+    {
+      "gap": 1917884527968,
+      "pilot": [
+        -1073618690322,
+        -202058562230
+      ],
+      "primary": 1,
+      "primary_radius": 10536353954,
+      "raw": 0,
+      "raw_radius": 21075201310,
+      "tape": "9e6d8abfc024f4ea5ec7627fb15257347ba50c3c48fd45700fa659f0ffa62686",
+      "transport": 1,
+      "transport_radius": 11748897184
+    },
+    {
+      "gap": 1924253972897,
+      "pilot": [
+        -1074288520448,
+        -199911007466
+      ],
+      "primary": 1,
+      "primary_radius": 10536261985,
+      "raw": 0,
+      "raw_radius": 21075000932,
+      "tape": "9bd7813d02f5008b65e1f2c5ec3646f2c5ba192ecea40c377c098d1a1f1ff909",
+      "transport": 1,
+      "transport_radius": 11747494764
+    },
+    {
+      "gap": 1911381876143,
+      "pilot": [
+        -1071711983437,
+        -203137086177
+      ],
+      "primary": 1,
+      "primary_radius": 10536444426,
+      "raw": 0,
+      "raw_radius": 21075399078,
+      "tape": "4ff8e8d3ee15f0f26de2301d34586905a2065b108870c675f85423be1863d114",
+      "transport": 1,
+      "transport_radius": 11750248743
+    },
+    {
+      "gap": 1917817427693,
+      "pilot": [
+        -1094027063539,
+        -222545962862
+      ],
+      "primary": 1,
+      "primary_radius": 10536352987,
+      "raw": 0,
+      "raw_radius": 21075199478,
+      "tape": "2695e9aa8c64cccaffe17f0d30f94723579824a944f554a49fea7dab5449ad77",
+      "transport": 1,
+      "transport_radius": 11748867980
+    },
+    {
+      "gap": 1917840020108,
+      "pilot": [
+        -1051978425877,
+        -180497145291
+      ],
+      "primary": 1,
+      "primary_radius": 10536352264,
+      "raw": 0,
+      "raw_radius": 21075197959,
+      "tape": "91514e8d53b284af88083a2d76cec989f49bce84ec83efe3fb6351c2958a7c60",
+      "transport": 1,
+      "transport_radius": 11748853789
+    },
+    {
+      "gap": 1961185224819,
+      "pilot": [
+        1777547605455,
+        -596916527419
+      ],
+      "primary": 1,
+      "primary_radius": 10632580079,
+      "raw": 0,
+      "raw_radius": 21269540679,
+      "tape": "c0200c9ed42fd9efb423555ed6de50c59a7682e3670a220e6c83de6911ef9eff",
+      "transport": 1,
+      "transport_radius": 13028801018
+    },
+    {
+      "gap": 1967792354900,
+      "pilot": [
+        1782213479196,
+        -600273013230
+      ],
+      "primary": 1,
+      "primary_radius": 10631827296,
+      "raw": 0,
+      "raw_radius": 21267999676,
+      "tape": "c067bc6048f1c2b2efb6ab943ae7fd8e24bb9d670ce657be265f2e64fdde5af2",
+      "transport": 1,
+      "transport_radius": 13023474671
+    },
+    {
+      "gap": 1955205494942,
+      "pilot": [
+        1774243318822,
+        -592956242210
+      ],
+      "primary": 1,
+      "primary_radius": 10633265747,
+      "raw": 0,
+      "raw_radius": 21270944483,
+      "tape": "1c2e8dd0ed791a71c744faaaa915e33f246941647f4daaa48641bd5dd9643eac",
+      "transport": 1,
+      "transport_radius": 13033667907
+    },
+    {
+      "gap": 1961497557570,
+      "pilot": [
+        1757199780308,
+        -617636356483
+      ],
+      "primary": 1,
+      "primary_radius": 10632543759,
+      "raw": 0,
+      "raw_radius": 21269466350,
+      "tape": "28a77c09a5094bee53a8b0d0c2d1d544d212aadc6e73c921a07a7086e29dfcf3",
+      "transport": 1,
+      "transport_radius": 13028548028
+    },
+    {
+      "gap": 1961520484506,
+      "pilot": [
+        1799269164921,
+        -575605046209
+      ],
+      "primary": 1,
+      "primary_radius": 10632542121,
+      "raw": 0,
+      "raw_radius": 21269462963,
+      "tape": "32b314c08ba7a42f27febd5fed81a75f9ff98e5b08ba98e3b61ecd451a846ea7",
+      "transport": 1,
+      "transport_radius": 13028537700
+    },
+    {
+      "gap": 3634330513517,
+      "pilot": [
+        103114516212,
+        -870033332462
+      ],
+      "primary": 1,
+      "primary_radius": 10527400142,
+      "raw": 0,
+      "raw_radius": 21055582977,
+      "tape": "597c30c35f3698a0032509fd4c811b46f54fb8c714bd6200ef8de1a2ff78f40e",
+      "transport": 1,
+      "transport_radius": 11437715572
+    },
+    {
+      "gap": 3637818935202,
+      "pilot": [
+        103298182085,
+        -870958689514
+      ],
+      "primary": 1,
+      "primary_radius": 10527417882,
+      "raw": 0,
+      "raw_radius": 21055617580,
+      "tape": "29a5b19984e959c615fcdd061efb53886c9c6c7ff6293a092100af7e4b757e7b",
+      "transport": 1,
+      "transport_radius": 11438165434
+    },
+    {
+      "gap": 3631032020398,
+      "pilot": [
+        102009968739,
+        -870341050958
+      ],
+      "primary": 1,
+      "primary_radius": 10527384049,
+      "raw": 0,
+      "raw_radius": 21055551653,
+      "tape": "a35403083f11f4f3935b5a913df79d0120acce8b90c5e90aacfc719bc9114a53",
+      "transport": 1,
+      "transport_radius": 11437354728
+    },
+    {
+      "gap": 3634422714490,
+      "pilot": [
+        81623143258,
+        -891670463999
+      ],
+      "primary": 1,
+      "primary_radius": 10527400917,
+      "raw": 0,
+      "raw_radius": 21055584518,
+      "tape": "81aad69ba3a7a0445f77c75d72061cbc0fc55046482337bb08fa852e61e0fd65",
+      "transport": 1,
+      "transport_radius": 11437756908
+    },
+    {
+      "gap": 3634431409574,
+      "pilot": [
+        123685390590,
+        -849629659538
+      ],
+      "primary": 1,
+      "primary_radius": 10527401025,
+      "raw": 0,
+      "raw_radius": 21055584733,
+      "tape": "9a110f0be1b2643345d095e928b19cb5eb04d6223966f3dec7dacdd743965f23",
+      "transport": 1,
+      "transport_radius": 11437763239
+    },
+    {
+      "gap": 1636102084116,
+      "pilot": [
+        749982460496,
+        1307880095337
+      ],
+      "primary": 1,
+      "primary_radius": 10532187374,
+      "raw": 0,
+      "raw_radius": 21067314064,
+      "tape": "be8690f894926d7bdb82920f9d89878379e0488fdc08f971c23d056ae61046f4",
+      "transport": 1,
+      "transport_radius": 11560219065
+    },
+    {
+      "gap": 1643817024649,
+      "pilot": [
+        750118901369,
+        1310616408900
+      ],
+      "primary": 1,
+      "primary_radius": 10532093537,
+      "raw": 0,
+      "raw_radius": 21067098682,
+      "tape": "c50b3da0efffb4f15b288954621f5aa50d32d081ae6d64c9e00428202209f092",
+      "transport": 1,
+      "transport_radius": 11558468145
+    },
+    {
+      "gap": 1628746932191,
+      "pilot": [
+        752330736082,
+        1307729320739
+      ],
+      "primary": 1,
+      "primary_radius": 10532277035,
+      "raw": 0,
+      "raw_radius": 21067520181,
+      "tape": "3a31bc533c1e507efd9d0c603528264acea46759f987c15d59780dd7324291c3",
+      "transport": 1,
+      "transport_radius": 11561885949
+    },
+    {
+      "gap": 1636291049313,
+      "pilot": [
+        730195278876,
+        1288150812375
+      ],
+      "primary": 1,
+      "primary_radius": 10532184770,
+      "raw": 0,
+      "raw_radius": 21067308154,
+      "tape": "89ba6f56b7de54c7082dc5b2623710df87f30a01d2262e78eacc9627c8d58854",
+      "transport": 1,
+      "transport_radius": 11560165696
+    },
+    {
+      "gap": 1636307606050,
+      "pilot": [
+        772248351192,
+        1330200924607
+      ],
+      "primary": 1,
+      "primary_radius": 10532184232,
+      "raw": 0,
+      "raw_radius": 21067306996,
+      "tape": "f8c2ac1df0fd2884e3ee98563dd2d3e3ecdaf4ea10ad56ed5f4f2696b6751744",
+      "transport": 1,
+      "transport_radius": 11560151981
+    },
+    {
+      "gap": 2238346405823,
+      "pilot": [
+        -66256969006,
+        990793504008
+      ],
+      "primary": 1,
+      "primary_radius": 10532774094,
+      "raw": 0,
+      "raw_radius": 21067422961,
+      "tape": "e2f80267c0709a6f6da68f9f8c706ae29c06accfd8b4dec13cdc6683a84c91a3",
+      "transport": 1,
+      "transport_radius": 11634625498
+    },
+    {
+      "gap": 2243914388109,
+      "pilot": [
+        -69592936782,
+        989862746652
+      ],
+      "primary": 1,
+      "primary_radius": 10532729599,
+      "raw": 0,
+      "raw_radius": 21067325296,
+      "tape": "ee5c18e8426d7199f53d76806e307ee0ac1d4154657fbf72d3bb3ecd670a2c45",
+      "transport": 1,
+      "transport_radius": 11633837292
+    },
+    {
+      "gap": 2232894926258,
+      "pilot": [
+        -67352769496,
+        986954370366
+      ],
+      "primary": 1,
+      "primary_radius": 10532809807,
+      "raw": 0,
+      "raw_radius": 21067502646,
+      "tape": "0cb633a42ac99d1f56f856d64a14b4781852bea6be0b7878bf23f11a3e3df47a",
+      "transport": 1,
+      "transport_radius": 11635142733
+    },
+    {
+      "gap": 2238404448162,
+      "pilot": [
+        -89501147887,
+        967386118156
+      ],
+      "primary": 1,
+      "primary_radius": 10532769672,
+      "raw": 0,
+      "raw_radius": 21067413878,
+      "tape": "de782e0471cc31f884e8a974e5eea2d7cdc9c6fbd912f0ca8fa906eae7398ea2",
+      "transport": 1,
+      "transport_radius": 11634489616
+    },
+    {
+      "gap": 2238418428120,
+      "pilot": [
+        -47447827015,
+        1009434267445
+      ],
+      "primary": 1,
+      "primary_radius": 10532769338,
+      "raw": 0,
+      "raw_radius": 21067413180,
+      "tape": "4ec791a20bd8e8cc1a1009c13d7ca145958ceedeac134674cd026cf8c85f3dc2",
+      "transport": 1,
+      "transport_radius": 11634480701
+    },
+    {
+      "gap": 945891087386,
+      "pilot": [
+        -1087977493426,
+        411097301154
+      ],
+      "primary": 1,
+      "primary_radius": 11344912555,
+      "raw": 0,
+      "raw_radius": 22729256435,
+      "tape": "6a71a9ec2128407c91999bfcbfa12cb52d0f1b0644ec59c1f340a1623b51a611",
+      "transport": 1,
+      "transport_radius": 16226434179
+    },
+    {
+      "gap": 959028722561,
+      "pilot": [
+        -1098553150832,
+        421266782427
+      ],
+      "primary": 1,
+      "primary_radius": 11320976431,
+      "raw": 0,
+      "raw_radius": 22679833581,
+      "tape": "3ecebe300b8cfd08ecbde347b400391f8104bea6891b5952be658cf5d603157e",
+      "transport": 1,
+      "transport_radius": 16153395691
+    },
+    {
+      "gap": 932932760532,
+      "pilot": [
+        -1078209332820,
+        400277715204
+      ],
+      "primary": 1,
+      "primary_radius": 11369494788,
+      "raw": 0,
+      "raw_radius": 22780034531,
+      "tape": "5eaa50a68e5ae63832d114699b77a5e2ef0c6c57fc3158016debf43585fcf2cb",
+      "transport": 1,
+      "transport_radius": 16300215212
+    },
+    {
+      "gap": 946047842644,
+      "pilot": [
+        -1109459457649,
+        389803018475
+      ],
+      "primary": 1,
+      "primary_radius": 11344553606,
+      "raw": 0,
+      "raw_radius": 22728518063,
+      "tape": "a91b502c8b88ae96db9c2b9f8d41647c0308236c34907d327befde1c78177fb1",
+      "transport": 1,
+      "transport_radius": 16225336483
+    },
+    {
+      "gap": 946093603103,
+      "pilot": [
+        -1067445783402,
+        431884236514
+      ],
+      "primary": 1,
+      "primary_radius": 11344463205,
+      "raw": 0,
+      "raw_radius": 22728331594,
+      "tape": "48938301da87c8fae7c60c3fb1e6f58c3994c5247c2ee88b7369f5c368a0c4a9",
+      "transport": 1,
+      "transport_radius": 16225060636
+    },
+    {
+      "gap": 2127482456126,
+      "pilot": [
+        -22354748655,
+        -224480126787
+      ],
+      "primary": 1,
+      "primary_radius": 10518770131,
+      "raw": 0,
+      "raw_radius": 21038836601,
+      "tape": "d4d813b17b46b7ba1c197d9900b21d29fcafdc93ef0e645095a33c44fdbf3da1",
+      "transport": 1,
+      "transport_radius": 11092527464
+    },
+    {
+      "gap": 2133494271146,
+      "pilot": [
+        -22818835073,
+        -225585818127
+      ],
+      "primary": 1,
+      "primary_radius": 10518784432,
+      "raw": 0,
+      "raw_radius": 21038860710,
+      "tape": "a99e6edfa73213e6d840c3e86425d3dd63f20844ede0a21e9ec40127711b1449",
+      "transport": 1,
+      "transport_radius": 11093250267
+    },
+    {
+      "gap": 2121896254721,
+      "pilot": [
+        -23725861558,
+        -225339014188
+      ],
+      "primary": 1,
+      "primary_radius": 10518757431,
+      "raw": 0,
+      "raw_radius": 21038815486,
+      "tape": "37825230a7e0aa490cb2f46f0c2d5d2973de82de5dd59b08be756a89407b8fdb",
+      "transport": 1,
+      "transport_radius": 11091909281
+    },
+    {
+      "gap": 2127694276810,
+      "pilot": [
+        -44300368242,
+        -246484676899
+      ],
+      "primary": 1,
+      "primary_radius": 10518770863,
+      "raw": 0,
+      "raw_radius": 21038837941,
+      "tape": "14384dff9bb5a134ac149435172b3d1ad53b6af14ec0df30f297c62ff7913351",
+      "transport": 1,
+      "transport_radius": 11092574800
+    },
+    {
+      "gap": 2127712054126,
+      "pilot": [
+        -2243647877,
+        -204440835969
+      ],
+      "primary": 1,
+      "primary_radius": 10518770994,
+      "raw": 0,
+      "raw_radius": 21038838201,
+      "tape": "7dac942ed66c08af3b1994ae4dc6c2235a6757ef4a31e7cf7860258f33bdba42",
+      "transport": 1,
+      "transport_radius": 11092584492
+    },
+    {
+      "gap": 1451457588577,
+      "pilot": [
+        1778141653085,
+        -393819931107
+      ],
+      "primary": 1,
+      "primary_radius": 10822779256,
+      "raw": 0,
+      "raw_radius": 21656821979,
+      "tape": "06df9a022f3b727c393da993ca2dc9136aa41223bcf12e591db6f2934af5eac6",
+      "transport": 1,
+      "transport_radius": 14270616781
+    },
+    {
+      "gap": 1459592601341,
+      "pilot": [
+        1783768420167,
+        -400301003038
+      ],
+      "primary": 1,
+      "primary_radius": 10819355764,
+      "raw": 0,
+      "raw_radius": 21649805621,
+      "tape": "c6914a9bf0b6fc9a7c5c9cd3a9789f6bb52359318a4e8134c37c097b475b095a",
+      "transport": 1,
+      "transport_radius": 14253685311
+    },
+    {
+      "gap": 1442605606139,
+      "pilot": [
+        1770696244021,
+        -387919543791
+      ],
+      "primary": 1,
+      "primary_radius": 10826547205,
+      "raw": 0,
+      "raw_radius": 21664545732,
+      "tape": "9c15fabfd04305fe0580ba81ff26107ba73e295a265af2a6bd0ad8c5794ecbf4",
+      "transport": 1,
+      "transport_radius": 14289039446
+    },
+    {
+      "gap": 1451116483933,
+      "pilot": [
+        1756216079079,
+        -415148614097
+      ],
+      "primary": 1,
+      "primary_radius": 10822899572,
+      "raw": 0,
+      "raw_radius": 21657069420,
+      "tape": "fbdc474bcd626341b927711a8e8ce883f6af9d309fa66a1c2203e8afe15a45c3",
+      "transport": 1,
+      "transport_radius": 14271205037
+    },
+    {
+      "gap": 1451131436791,
+      "pilot": [
+        1798285675964,
+        -373109023628
+      ],
+      "primary": 1,
+      "primary_radius": 10822895412,
+      "raw": 0,
+      "raw_radius": 21657060820,
+      "tape": "91517802f626ac6d619f9383a59081b770061370070362d02a000722fc792026",
+      "transport": 1,
+      "transport_radius": 14271186277
+    },
+    {
+      "gap": 517663545923,
+      "pilot": [
+        -477961253404,
+        -733909006906
+      ],
+      "primary": 1,
+      "primary_radius": 10813215813,
+      "raw": 0,
+      "raw_radius": 21704922838,
+      "tape": "91cb2d9634697b2cc3cd69394900c1f417b0a6f7b4b19662ed323285058e6f59",
+      "transport": 1,
+      "transport_radius": 13935368954
+    },
+    {
+      "gap": 538804639217,
+      "pilot": [
+        -472980612313,
+        -739372285668
+      ],
+      "primary": 1,
+      "primary_radius": 10789388167,
+      "raw": 0,
+      "raw_radius": 21648341551,
+      "tape": "db8b735112ec60c88d2c96399b25139b4a13e46755b4ab9c02bbd9c585a1fddd",
+      "transport": 1,
+      "transport_radius": 13799587446
+    },
+    {
+      "gap": 490924384598,
+      "pilot": [
+        -485165366713,
+        -727872522172
+      ],
+      "primary": 1,
+      "primary_radius": 10847635076,
+      "raw": 0,
+      "raw_radius": 21787491009,
+      "tape": "2cd57c2313f840302637db88bbdb03de2f14311a7d042aed1aea12fd8775016d",
+      "transport": 1,
+      "transport_radius": 14127534377
+    },
+    {
+      "gap": 515398578251,
+      "pilot": [
+        -499968416269,
+        -754780227046
+      ],
+      "primary": 1,
+      "primary_radius": 10815929852,
+      "raw": 0,
+      "raw_radius": 21711395053,
+      "tape": "585cd343b7a8dd2b765dd8f0b208a06838f6f7ab50867f1fe307ffeab2602d15",
+      "transport": 1,
+      "transport_radius": 13950510850
+    },
+    {
+      "gap": 515443009657,
+      "pilot": [
+        -457902827599,
+        -712739315993
+      ],
+      "primary": 1,
+      "primary_radius": 10815881560,
+      "raw": 0,
+      "raw_radius": 21711278513,
+      "tape": "a012053c500f912fd32d910d47b6a21c305419697565536e7fa636914a359e6a",
+      "transport": 1,
+      "transport_radius": 13950242955
+    },
+    {
+      "gap": 2035402094639,
+      "pilot": [
+        -1636720854886,
+        1411445397572
+      ],
+      "primary": 1,
+      "primary_radius": 10671682920,
+      "raw": 0,
+      "raw_radius": 21347993234,
+      "tape": "61bfb0f7094825757704fcff17e36857c7978f1e106dc030e59ad9b3b47cd5bd",
+      "transport": 1,
+      "transport_radius": 13345042147
+    },
+    {
+      "gap": 2041636094139,
+      "pilot": [
+        -1639865290022,
+        1417662805241
+      ],
+      "primary": 1,
+      "primary_radius": 10670654717,
+      "raw": 0,
+      "raw_radius": 21345902110,
+      "tape": "3eaecdeb30e2f23bd660fb38402cdbba25f9d0af619936a0619224532fc42208",
+      "transport": 1,
+      "transport_radius": 13339153712
+    },
+    {
+      "gap": 2029512675790,
+      "pilot": [
+        -1631138560345,
+        1408282970654
+      ],
+      "primary": 1,
+      "primary_radius": 10672671277,
+      "raw": 0,
+      "raw_radius": 21350003238,
+      "tape": "de5f40e395a0a82765171507726fd2f43b94dc65c953e502f82efeb32cdd6fa0",
+      "transport": 1,
+      "transport_radius": 13350726470
+    },
+    {
+      "gap": 2035573963147,
+      "pilot": [
+        -1656528502214,
+        1391951105629
+      ],
+      "primary": 1,
+      "primary_radius": 10671660591,
+      "raw": 0,
+      "raw_radius": 21347947678,
+      "tape": "a73300e0ee20ac71285f4b8da84d6e0ab336a252246dfc8d2b34f5c6d91d17a9",
+      "transport": 1,
+      "transport_radius": 13344924256
+    },
+    {
+      "gap": 2035592857788,
+      "pilot": [
+        -1614488938378,
+        1434008260450
+      ],
+      "primary": 1,
+      "primary_radius": 10671656270,
+      "raw": 0,
+      "raw_radius": 21347938917,
+      "tape": "4f96c6806ea35a9045dff69e8b3d8cfd60bb57ce393aab798e84722ecae5543a",
+      "transport": 1,
+      "transport_radius": 13344897372
+    },
+    {
+      "gap": 1690581674670,
+      "pilot": [
+        415744076485,
+        -1951553748493
+      ],
+      "primary": 1,
+      "primary_radius": 10714262422,
+      "raw": 0,
+      "raw_radius": 21435555755,
+      "tape": "1d04b3892289106bec1217d1600750acaeff8bd6f342c6088b417eec791ed36c",
+      "transport": 1,
+      "transport_radius": 13581799151
+    },
+    {
+      "gap": 1697995823127,
+      "pilot": [
+        421350733144,
+        -1956330013289
+      ],
+      "primary": 1,
+      "primary_radius": 10712510669,
+      "raw": 0,
+      "raw_radius": 21431973102,
+      "tape": "20b1b4a2dd0dfae312577149c6331f7ffc93b7c6dc58b8d741c2461c29748e39",
+      "transport": 1,
+      "transport_radius": 13571749994
+    },
+    {
+      "gap": 1683410482766,
+      "pilot": [
+        410777736195,
+        -1946438451455
+      ],
+      "primary": 1,
+      "primary_radius": 10715965241,
+      "raw": 0,
+      "raw_radius": 21439039137,
+      "tape": "9fd99091d16deb53356f3baefcbc4d1e580bd50cb7f71e594c534bcd49b591a9",
+      "transport": 1,
+      "transport_radius": 13591567903
+    },
+    {
+      "gap": 1690710770915,
+      "pilot": [
+        395040541164,
+        -1972414058602
+      ],
+      "primary": 1,
+      "primary_radius": 10714227781,
+      "raw": 0,
+      "raw_radius": 21435485024,
+      "tape": "657e9daabdf83e5182ae9726f8158b6749cca8c571625537e442ffa3822af35d",
+      "transport": 1,
+      "transport_radius": 13581594097
+    },
+    {
+      "gap": 1690726990968,
+      "pilot": [
+        437109863088,
+        -1930376341096
+      ],
+      "primary": 1,
+      "primary_radius": 10714225417,
+      "raw": 0,
+      "raw_radius": 21435480143,
+      "tape": "cae886c1e7edd6f676c1e91e3ffc99f9a8cad0e844ce789781469a3c10ee1c66",
+      "transport": 1,
+      "transport_radius": 13581582604
+    },
+    {
+      "gap": 1606084918337,
+      "pilot": [
+        993649654211,
+        -1072963689736
+      ],
+      "primary": 1,
+      "primary_radius": 10710702852,
+      "raw": 0,
+      "raw_radius": 21428980266,
+      "tape": "ee7af5f3ad3d6b0b9f2e3224e808179efabf326b98525e7ebe99f2a5f5ec4ed6",
+      "transport": 1,
+      "transport_radius": 13543766490
+    },
+    {
+      "gap": 1614022115067,
+      "pilot": [
+        998302763015,
+        -1078566335991
+      ],
+      "primary": 1,
+      "primary_radius": 10708899217,
+      "raw": 0,
+      "raw_radius": 21425276698,
+      "tape": "5b5094298ed4873aeb5d68f541a50bbf1d684e6e8bc37091a9a8f2b9f84c4aad",
+      "transport": 1,
+      "transport_radius": 13532763017
+    },
+    {
+      "gap": 1598652824816,
+      "pilot": [
+        988067769239,
+        -1068985803432
+      ],
+      "primary": 1,
+      "primary_radius": 10712416982,
+      "raw": 0,
+      "raw_radius": 21432500528,
+      "tape": "a20a456c92689d5e0aeb5e079c598b2a0cd8e2e3ce4689ef2d8f2cb7a2cc9251",
+      "transport": 1,
+      "transport_radius": 13554252611
+    },
+    {
+      "gap": 1606342009168,
+      "pilot": [
+        972160768642,
+        -1094802090638
+      ],
+      "primary": 1,
+      "primary_radius": 10710647637,
+      "raw": 0,
+      "raw_radius": 21428866748,
+      "tape": "2131b06a595e727f70e83f02326e4d5c529ced5b27982f80f086d54250cfa464",
+      "transport": 1,
+      "transport_radius": 13543437324
+    },
+    {
+      "gap": 1606369693387,
+      "pilot": [
+        1014233322527,
+        -1052773607741
+      ],
+      "primary": 1,
+      "primary_radius": 10710642762,
+      "raw": 0,
+      "raw_radius": 21428856683,
+      "tape": "459cdc9d7eff53d3b27978a128c9c11247dcbe66bfb9f045f386581d967258d1",
+      "transport": 1,
+      "transport_radius": 13543408681
+    },
+    {
+      "gap": 1090622306958,
+      "pilot": [
+        422773611070,
+        -1465410345110
+      ],
+      "primary": 1,
+      "primary_radius": 11245318590,
+      "raw": 0,
+      "raw_radius": 22518748221,
+      "tape": "135ea2dd334cdbcc6d9bd50542d01fc48566e62b73c9d46be9782f1648921d67",
+      "transport": 1,
+      "transport_radius": 15872767757
+    },
+    {
+      "gap": 1101914853761,
+      "pilot": [
+        433474644945,
+        -1474290011776
+      ],
+      "primary": 1,
+      "primary_radius": 11229246815,
+      "raw": 0,
+      "raw_radius": 22485787487,
+      "tape": "cfd7d9420def6625f70b1131ae714a887060cbc9cd57d62b075f20afc7a1fcd7",
+      "transport": 1,
+      "transport_radius": 15822582451
+    },
+    {
+      "gap": 1079288251982,
+      "pilot": [
+        413541155126,
+        -1455023442193
+      ],
+      "primary": 1,
+      "primary_radius": 11262200588,
+      "raw": 0,
+      "raw_radius": 22553367586,
+      "tape": "2538b2f498572bb1b71aba2ff1f8c3acce92541830706f0cdb29162be91d5e9b",
+      "transport": 1,
+      "transport_radius": 15924368682
+    },
+    {
+      "gap": 1090643008595,
+      "pilot": [
+        402516189546,
+        -1485717204579
+      ],
+      "primary": 1,
+      "primary_radius": 11245299501,
+      "raw": 0,
+      "raw_radius": 22518708698,
+      "tape": "c98ea7eaa2e005410d2c20f763d3798f9751b1dec7f7c42ee604d6fbe7c3e136",
+      "transport": 1,
+      "transport_radius": 15872710526
+    },
+    {
+      "gap": 1090677451697,
+      "pilot": [
+        444601061397,
+        -1443697700302
+      ],
+      "primary": 1,
+      "primary_radius": 11245253772,
+      "raw": 0,
+      "raw_radius": 22518614774,
+      "tape": "b349bf8bcef43abd3fd5096e2bc5d4fc84254f06c2ea7607cf4f986007796d42",
+      "transport": 1,
+      "transport_radius": 15872570549
+    },
+    {
+      "gap": 2475151375557,
+      "pilot": [
+        -1602082330190,
+        1605940580723
+      ],
+      "primary": 1,
+      "primary_radius": 10597228074,
+      "raw": 0,
+      "raw_radius": 21197103693,
+      "tape": "e84968b44eeea1be4fdfa4e9c052cb49db047a418efffacb5b0ea04c4530779b",
+      "transport": 1,
+      "transport_radius": 12764173829
+    },
+    {
+      "gap": 2480166139386,
+      "pilot": [
+        -1604648243532,
+        1609725572723
+      ],
+      "primary": 1,
+      "primary_radius": 10596945583,
+      "raw": 0,
+      "raw_radius": 21196526770,
+      "tape": "1272fedff92346ac6683b7a31bfe75ee44e358ebf30b4df5bf664ea67aab704f",
+      "transport": 1,
+      "transport_radius": 12761691230
+    },
+    {
+      "gap": 2470203629804,
+      "pilot": [
+        -1598558118233,
+        1602963989899
+      ],
+      "primary": 1,
+      "primary_radius": 10597497345,
+      "raw": 0,
+      "raw_radius": 21197653983,
+      "tape": "a52c48b5b796aacecceef415cae485987be4e02477df04ce457d327d47395e2c",
+      "transport": 1,
+      "transport_radius": 12766512891
+    },
+    {
+      "gap": 2475184408411,
+      "pilot": [
+        -1622631402582,
+        1585322511763
+      ],
+      "primary": 1,
+      "primary_radius": 10597221181,
+      "raw": 0,
+      "raw_radius": 21197089770,
+      "tape": "4820d60d52a512b0cea233532a304efb3d52e561a53b50e43fbdc255f227fd6e",
+      "transport": 1,
+      "transport_radius": 12764098880
+    },
+    {
+      "gap": 2475195385428,
+      "pilot": [
+        -1580581515896,
+        1627373607532
+      ],
+      "primary": 1,
+      "primary_radius": 10597219989,
+      "raw": 0,
+      "raw_radius": 21197087355,
+      "tape": "270b6487afb4b9832c996105428269545a17ddfebd10f4f41571b51ce94124c0",
+      "transport": 1,
+      "transport_radius": 12764087028
+    },
+    {
+      "gap": 1009416350062,
+      "pilot": [
+        824901915035,
+        1061781218450
+      ],
+      "primary": 1,
+      "primary_radius": 10534739709,
+      "raw": 0,
+      "raw_radius": 21076192456,
+      "tape": "38597699b739cd763a9d927b3f2d6f7fe7e0ff2cc57ac6c28c8127bb4099ea08",
+      "transport": 1,
+      "transport_radius": 11448012518
+    },
+    {
+      "gap": 1021081930016,
+      "pilot": [
+        823056507872,
+        1062651749425
+      ],
+      "primary": 1,
+      "primary_radius": 10534339518,
+      "raw": 0,
+      "raw_radius": 21075214164,
+      "tape": "04d92b3a8a87fa39408d9f5b6299840dbdaac858400602be47619d45f899dd14",
+      "transport": 1,
+      "transport_radius": 11441395184
+    },
+    {
+      "gap": 996628825603,
+      "pilot": [
+        825580453487,
+        1059462028731
+      ],
+      "primary": 1,
+      "primary_radius": 10535188964,
+      "raw": 0,
+      "raw_radius": 21077294726,
+      "tape": "952c1673d5d4defeec574e9d9e1c9d5147780e00cf0c41b2a8ce84ff9185f138",
+      "transport": 1,
+      "transport_radius": 11455437828
+    },
+    {
+      "gap": 1008912889519,
+      "pilot": [
+        803285010354,
+        1040039716075
+      ],
+      "primary": 1,
+      "primary_radius": 10534756231,
+      "raw": 0,
+      "raw_radius": 21076233215,
+      "tape": "b02958dc93994c075077de21f92e62b4e7f601822802956221e94591f0b535a3",
+      "transport": 1,
+      "transport_radius": 11448275005
+    },
+    {
+      "gap": 1008946036825,
+      "pilot": [
+        845334417580,
+        1082091595466
+      ],
+      "primary": 1,
+      "primary_radius": 10534754393,
+      "raw": 0,
+      "raw_radius": 21076228924,
+      "tape": "cf9e5f204f06420d6fcde7ed944b4790e8e6a13d87b6b6444aad5e297c8a95d0",
+      "transport": 1,
+      "transport_radius": 11448239720
+    },
+    {
+      "gap": 2738179875625,
+      "pilot": [
+        -445673173161,
+        -1023734279382
+      ],
+      "primary": 1,
+      "primary_radius": 10522464773,
+      "raw": 0,
+      "raw_radius": 21046002629,
+      "tape": "8c12b46d5e2e500061bbc9a15a22ce74e6480a2d2065cbe15d4ec0c9472a1b32",
+      "transport": 1,
+      "transport_radius": 11290107166
+    },
+    {
+      "gap": 2742486170402,
+      "pilot": [
+        -444416262328,
+        -1023414272812
+      ],
+      "primary": 1,
+      "primary_radius": 10522476263,
+      "raw": 0,
+      "raw_radius": 21046023411,
+      "tape": "cf3b1522ed7abbbfd1594d889d2c0a42dbabfa011fd830400ce115f9602bab85",
+      "transport": 1,
+      "transport_radius": 11290515644
+    },
+    {
+      "gap": 2733474438930,
+      "pilot": [
+        -445732520097,
+        -1022761543180
+      ],
+      "primary": 1,
+      "primary_radius": 10522452409,
+      "raw": 0,
+      "raw_radius": 21045980315,
+      "tape": "999731957d7a5ba955416155e7ee843dc00c43abe507501b46f942dbb69e0247",
+      "transport": 1,
+      "transport_radius": 11289666800
+    },
+    {
+      "gap": 2737977440256,
+      "pilot": [
+        -466103682010,
+        -1044109339511
+      ],
+      "primary": 1,
+      "primary_radius": 10522464262,
+      "raw": 0,
+      "raw_radius": 21046001708,
+      "tape": "40c127adbb105fd1e6cbfe80c65526043090277f9e5a348d712e49f4fc9af9e9",
+      "transport": 1,
+      "transport_radius": 11290087340
+    },
+    {
+      "gap": 2737990584318,
+      "pilot": [
+        -424044372446,
+        -1002067204491
+      ],
+      "primary": 1,
+      "primary_radius": 10522464400,
+      "raw": 0,
+      "raw_radius": 21046001982,
+      "tape": "016da13955426c1cf937ff19abaccdd96d489f0e0eaba1278f0cdb593be0b6dc",
+      "transport": 1,
+      "transport_radius": 11290094509
+    },
+    {
+      "gap": 1023791994100,
+      "pilot": [
+        -976981427598,
+        687911551574
+      ],
+      "primary": 1,
+      "primary_radius": 11250054015,
+      "raw": 0,
+      "raw_radius": 22532054903,
+      "tape": "e3f77b460d7070b6918e43570730d1052f4be8df784078342b5c776b1aefafed",
+      "transport": 1,
+      "transport_radius": 15913182613
+    },
+    {
+      "gap": 1035929406865,
+      "pilot": [
+        -987628788309,
+        696978225758
+      ],
+      "primary": 1,
+      "primary_radius": 11231120441,
+      "raw": 0,
+      "raw_radius": 22493121124,
+      "tape": "af160e3cf6403596b9cb0c8a38c2fcb1741b19e1beeae1a113496511aa1c3577",
+      "transport": 1,
+      "transport_radius": 15855011402
+    },
+    {
+      "gap": 1011822796272,
+      "pilot": [
+        -968364676927,
+        677065249390
+      ],
+      "primary": 1,
+      "primary_radius": 11269220442,
+      "raw": 0,
+      "raw_radius": 22571490024,
+      "tape": "bffdb752283c1d010393aed8958dd995fac3094ac74cffe47b87840ac1a59212",
+      "transport": 1,
+      "transport_radius": 15971959968
+    },
+    {
+      "gap": 1023927090188,
+      "pilot": [
+        -999063514504,
+        666040711918
+      ],
+      "primary": 1,
+      "primary_radius": 11249832272,
+      "raw": 0,
+      "raw_radius": 22531599116,
+      "tape": "99f87a9a2139b00914cc3a39015f1eae46544c8f0c4354e7a0045d725e8b83fb",
+      "transport": 1,
+      "transport_radius": 15912500760
+    },
+    {
+      "gap": 1023967001946,
+      "pilot": [
+        -957045466472,
+        708118278931
+      ],
+      "primary": 1,
+      "primary_radius": 11249763990,
+      "raw": 0,
+      "raw_radius": 22531458866,
+      "tape": "f110d0a35e1a6e5cc1d6817e6ffce9c47dfcbefcb72db388f2b9cc3e306bbc4d",
+      "transport": 1,
+      "transport_radius": 15912290171
+    },
+    {
+      "gap": 1222485461042,
+      "pilot": [
+        1594280015741,
+        -1100743268340
+      ],
+      "primary": 1,
+      "primary_radius": 11472807893,
+      "raw": 0,
+      "raw_radius": 22971002131,
+      "tape": "e23fd66bb71cb4a810599f8b3b89024291aa44dbbf746060de8f8b90ffcbcb38",
+      "transport": 1,
+      "transport_radius": 16613567661
+    },
+    {
+      "gap": 1231844234939,
+      "pilot": [
+        1605421208958,
+        -1110221700746
+      ],
+      "primary": 1,
+      "primary_radius": 11457306978,
+      "raw": 0,
+      "raw_radius": 22939452870,
+      "tape": "9568fe5c2d08e4321840f50a4d725e692bf8a1adafa5afade9b85441aa2fabd8",
+      "transport": 1,
+      "transport_radius": 16571512974
+    },
+    {
+      "gap": 1211644705823,
+      "pilot": [
+        1582807788693,
+        -1088275125688
+      ],
+      "primary": 1,
+      "primary_radius": 11491046989,
+      "raw": 0,
+      "raw_radius": 23008135182,
+      "tape": "dc71295bcbea03586233b5c8c84ed9324dbfc366d3321b421770b730465ac03b",
+      "transport": 1,
+      "transport_radius": 16663027743
+    },
+    {
+      "gap": 1221770343760,
+      "pilot": [
+        1573115089319,
+        -1120301525672
+      ],
+      "primary": 1,
+      "primary_radius": 11473979216,
+      "raw": 0,
+      "raw_radius": 22973387021,
+      "tape": "fdcea322f271d0310fc34824dafcb9c7a8049c3942525a7d84c404325a1357a5",
+      "transport": 1,
+      "transport_radius": 16616740688
+    },
+    {
+      "gap": 1221802086855,
+      "pilot": [
+        1615205813271,
+        -1078287205741
+      ],
+      "primary": 1,
+      "primary_radius": 11473930934,
+      "raw": 0,
+      "raw_radius": 22973288624,
+      "tape": "78bbb8ca37ed582405e8be04d0427e9bdea6a2e80a63c2c36f450c563543abe4",
+      "transport": 1,
+      "transport_radius": 16616610158
+    },
+    {
+      "gap": 3202116485475,
+      "pilot": [
+        -449045054204,
+        770026996743
+      ],
+      "primary": 1,
+      "primary_radius": 10526886649,
+      "raw": 0,
+      "raw_radius": 21054757332,
+      "tape": "331d37f929b9656d558fbd83dff5a9c14fd9907abf38c9c9d914f1389bcf416d",
+      "transport": 1,
+      "transport_radius": 11494911081
+    },
+    {
+      "gap": 3206000609273,
+      "pilot": [
+        -450159264198,
+        770305272730
+      ],
+      "primary": 1,
+      "primary_radius": 10526896117,
+      "raw": 0,
+      "raw_radius": 21054774596,
+      "tape": "730043080093c819a01fe8c3e0e2c7d46adf9e1a2907a04e5f54188a5a23a269",
+      "transport": 1,
+      "transport_radius": 11495129317
+    },
+    {
+      "gap": 3198296807984,
+      "pilot": [
+        -449064807463,
+        768544746656
+      ],
+      "primary": 1,
+      "primary_radius": 10526876703,
+      "raw": 0,
+      "raw_radius": 21054739071,
+      "tape": "e6162804e4dc30628be35f6d28fcaaa194293c429f2f3fd4898dbac9abc22856",
+      "transport": 1,
+      "transport_radius": 11494664033
+    },
+    {
+      "gap": 3202145889231,
+      "pilot": [
+        -470641017595,
+        748403421821
+      ],
+      "primary": 1,
+      "primary_radius": 10526886461,
+      "raw": 0,
+      "raw_radius": 21054756936,
+      "tape": "8ef99c895b167d3d6bdbec39862ab59d62953e3102aca60f4182ef134f62a4a8",
+      "transport": 1,
+      "transport_radius": 11494898498
+    },
+    {
+      "gap": 3202156161515,
+      "pilot": [
+        -428583982838,
+        790447526296
+      ],
+      "primary": 1,
+      "primary_radius": 10526886340,
+      "raw": 0,
+      "raw_radius": 21054756685,
+      "tape": "785406da9705dfde328539c8113d79060a51fd794e92b420f2856ca37770f914",
+      "transport": 1,
+      "transport_radius": 11494894043
+    },
+    {
+      "gap": 3024535495475,
+      "pilot": [
+        1448687661878,
+        -9304224820
+      ],
+      "primary": 1,
+      "primary_radius": 10529973415,
+      "raw": 0,
+      "raw_radius": 21061087258,
+      "tape": "ef302f11d625fb7f605c0c0a25f8cab852a85449c4909f81b5c3b17a6936dbec",
+      "transport": 1,
+      "transport_radius": 11627729657
+    },
+    {
+      "gap": 3028271877619,
+      "pilot": [
+        1449989326833,
+        -9769320798
+      ],
+      "primary": 1,
+      "primary_radius": 10529979125,
+      "raw": 0,
+      "raw_radius": 21061096515,
+      "tape": "e7859de1f0e3f84190369cbd40a6cd751d0413f03d74e0ea8772768d3b30523d",
+      "transport": 1,
+      "transport_radius": 11627776891
+    },
+    {
+      "gap": 3020116244388,
+      "pilot": [
+        1447650183338,
+        -8103713563
+      ],
+      "primary": 1,
+      "primary_radius": 10529965377,
+      "raw": 0,
+      "raw_radius": 21061073715,
+      "tape": "8631a26e07ef0db62e8cf924efa29d0c6a4932eb7fadb3d66a079d51a4a7bc2c",
+      "transport": 1,
+      "transport_radius": 11627625982
+    },
+    {
+      "gap": 3024191812467,
+      "pilot": [
+        1427789211522,
+        -29957974867
+      ],
+      "primary": 1,
+      "primary_radius": 10529972135,
+      "raw": 0,
+      "raw_radius": 21061084878,
+      "tape": "229444e0a519014f33b14658caf441d0179a89b3a6759560b1f571b8088719df",
+      "transport": 1,
+      "transport_radius": 11627697394
+    },
+    {
+      "gap": 3024201808053,
+      "pilot": [
+        1469851574330,
+        12083664786
+      ],
+      "primary": 1,
+      "primary_radius": 10529972321,
+      "raw": 0,
+      "raw_radius": 21061085248,
+      "tape": "f56467f4ef9b5f7b6479192af27e9eb0942af36e9d4f8fd0e00dce2750e74172",
+      "transport": 1,
+      "transport_radius": 11627703782
+    },
+    {
+      "gap": 2093078596973,
+      "pilot": [
+        1616918978073,
+        -1694005915580
+      ],
+      "primary": 1,
+      "primary_radius": 10682689900,
+      "raw": 0,
+      "raw_radius": 21369916283,
+      "tape": "26653e500a60ed3b51b035d189dd8d708dc9fa972184dc41730ca0ff02832b69",
+      "transport": 1,
+      "transport_radius": 13493758032
+    },
+    {
+      "gap": 2098968382176,
+      "pilot": [
+        1621936100393,
+        -1698362302689
+      ],
+      "primary": 1,
+      "primary_radius": 10681882121,
+      "raw": 0,
+      "raw_radius": 21368269487,
+      "tape": "39fef256a1f5c1f0f5136fee474483f9836ce1a5fc31b91ebd47c107975f100b",
+      "transport": 1,
+      "transport_radius": 13488201532
+    },
+    {
+      "gap": 2087190158631,
+      "pilot": [
+        1612250758418,
+        -1689365294360
+      ],
+      "primary": 1,
+      "primary_radius": 10683507886,
+      "raw": 0,
+      "raw_radius": 21371583896,
+      "tape": "5393a40d405c96bdf23b4b1c55bf84e6e713745963a9f252396506163c83e7aa",
+      "transport": 1,
+      "transport_radius": 13499407262
+    },
+    {
+      "gap": 2093081955660,
+      "pilot": [
+        1596065566693,
+        -1714890333382
+      ],
+      "primary": 1,
+      "primary_radius": 10682691749,
+      "raw": 0,
+      "raw_radius": 21369919994,
+      "tape": "922e9c02f03e9090c3de6dc73de87a429de0275d74c509ea1dabe4e534640d87",
+      "transport": 1,
+      "transport_radius": 13493778504
+    },
+    {
+      "gap": 2093093154779,
+      "pilot": [
+        1638134325981,
+        -1672850297571
+      ],
+      "primary": 1,
+      "primary_radius": 10682691182,
+      "raw": 0,
+      "raw_radius": 21369918812,
+      "tape": "6e68c2eef55332ac35f35b206d618c7426a58dab25f596d8f3cd0559afeed4ee",
+      "transport": 1,
+      "transport_radius": 13493776596
+    },
+    {
+      "gap": 1509029609947,
+      "pilot": [
+        -1024859049027,
+        422281963587
+      ],
+      "primary": 1,
+      "primary_radius": 10630679489,
+      "raw": 0,
+      "raw_radius": 21268303967,
+      "tape": "727b863442088f6869883965768e4f439b7eb237f01535a617c7d160368edd98",
+      "transport": 1,
+      "transport_radius": 12843283055
+    },
+    {
+      "gap": 1517245118725,
+      "pilot": [
+        -1029147503537,
+        425904301463
+      ],
+      "primary": 1,
+      "primary_radius": 10629399726,
+      "raw": 0,
+      "raw_radius": 21265649265,
+      "tape": "cd7b7ca17a20d125b9591f0abbfed55d03b7c50638249ec733398608d5d48ffc",
+      "transport": 1,
+      "transport_radius": 12833950490
+    },
+    {
+      "gap": 1500897666216,
+      "pilot": [
+        -1021658634106,
+        417752283905
+      ],
+      "primary": 1,
+      "primary_radius": 10632007112,
+      "raw": 0,
+      "raw_radius": 21271055784,
+      "tape": "fa92de570dcd1a681d34e5641bd2e695cc5a52af4589b15ec29a88f223cedec6",
+      "transport": 1,
+      "transport_radius": 12852783064
+    },
+    {
+      "gap": 1509082481686,
+      "pilot": [
+        -1046435337785,
+        400810726125
+      ],
+      "primary": 1,
+      "primary_radius": 10630679972,
+      "raw": 0,
+      "raw_radius": 21268304514,
+      "tape": "549fe9cf5fd72e0e169d0cda16c68a208ef7d7ef2df3a50b306731cd413338a4",
+      "transport": 1,
+      "transport_radius": 12843299322
+    },
+    {
+      "gap": 1509104574988,
+      "pilot": [
+        -1004392127915,
+        442867187259
+      ],
+      "primary": 1,
+      "primary_radius": 10630675110,
+      "raw": 0,
+      "raw_radius": 21268294502,
+      "tape": "bd38038d6f542ad123f5a8bfe514364f6c1252661ec6c28af07b626b978a6abb",
+      "transport": 1,
+      "transport_radius": 12843263086
+    },
+    {
+      "gap": 1377050316830,
+      "pilot": [
+        -155303891633,
+        1365980853816
+      ],
+      "primary": 1,
+      "primary_radius": 10703990392,
+      "raw": 0,
+      "raw_radius": 21417869837,
+      "tape": "d1b81fc786a33022ebeb3d200c7bc33461618ab8d9613d4664a121b70d8e3759",
+      "transport": 1,
+      "transport_radius": 13381873852
+    },
+    {
+      "gap": 1385934452949,
+      "pilot": [
+        -158118046947,
+        1372920550572
+      ],
+      "primary": 1,
+      "primary_radius": 10701383872,
+      "raw": 0,
+      "raw_radius": 21412489060,
+      "tape": "c5d9408772694c66e805ebf101eae00cdfec02eb12c24fc1013c39d990cf683b",
+      "transport": 1,
+      "transport_radius": 13367072875
+    },
+    {
+      "gap": 1368015450787,
+      "pilot": [
+        -148566325609,
+        1362710430770
+      ],
+      "primary": 1,
+      "primary_radius": 10706653765,
+      "raw": 0,
+      "raw_radius": 21423371067,
+      "tape": "34dcb5ac056a9917a2f5c33c1290fae616d32c3231dfd1921e437399eaee6eb8",
+      "transport": 1,
+      "transport_radius": 13396993832
+    },
+    {
+      "gap": 1376991016229,
+      "pilot": [
+        -174377532507,
+        1346801620707
+      ],
+      "primary": 1,
+      "primary_radius": 10703997343,
+      "raw": 0,
+      "raw_radius": 21417884653,
+      "tape": "946637e80a4764f01d160c9a4c353b75c998858ca1c642bcf777fbee5bd7b70c",
+      "transport": 1,
+      "transport_radius": 13381902513
+    },
+    {
+      "gap": 1377017183160,
+      "pilot": [
+        -132339148771,
+        1388861669318
+      ],
+      "primary": 1,
+      "primary_radius": 10703987770,
+      "raw": 0,
+      "raw_radius": 21417864968,
+      "tape": "a9332d157f06449c982d76d5c8ff6c8d4e6d36081de49af9485c20b8afa19608",
+      "transport": 1,
+      "transport_radius": 13381846145
+    },
+    {
+      "gap": 1953979929464,
+      "pilot": [
+        -614035455393,
+        -588100040253
+      ],
+      "primary": 1,
+      "primary_radius": 10518356038,
+      "raw": 0,
+      "raw_radius": 21037950514,
+      "tape": "9c4c66117a470d20e7a549081e633dae80cb1f17768f3d1b0ef0073f5a08b610",
+      "transport": 1,
+      "transport_radius": 11013312373
+    },
+    {
+      "gap": 1960221204011,
+      "pilot": [
+        -613909382044,
+        -587828380329
+      ],
+      "primary": 1,
+      "primary_radius": 10518382684,
+      "raw": 0,
+      "raw_radius": 21037999901,
+      "tape": "673484778e68dc7c3c077c8264e27f387a6d926fb740e1d8ba90a2bcfcd985e6",
+      "transport": 1,
+      "transport_radius": 11014403459
+    },
+    {
+      "gap": 1947585891271,
+      "pilot": [
+        -614173754486,
+        -588213545927
+      ],
+      "primary": 1,
+      "primary_radius": 10518328211,
+      "raw": 0,
+      "raw_radius": 21037899124,
+      "tape": "8e02ea400ea9c4fdee4da0282abf94b141e99e8c4ce54f995886bd4215b0e621",
+      "transport": 1,
+      "transport_radius": 11012338279
+    },
+    {
+      "gap": 1953902394075,
+      "pilot": [
+        -635068690980,
+        -609042886436
+      ],
+      "primary": 1,
+      "primary_radius": 10518355430,
+      "raw": 0,
+      "raw_radius": 21037949472,
+      "tape": "884e9af9848ce4364b2891724e07b30cb5cdf378500875564786e7092d53d3ee",
+      "transport": 1,
+      "transport_radius": 11013374983
+    },
+    {
+      "gap": 1953925128297,
+      "pilot": [
+        -593014658309,
+        -566998827103
+      ],
+      "primary": 1,
+      "primary_radius": 10518355540,
+      "raw": 0,
+      "raw_radius": 21037949662,
+      "tape": "512fc069a290e701400f98ea2d37b8771821767c8ded6fa7b9b405aa3eb19a65",
+      "transport": 1,
+      "transport_radius": 11013369520
+    },
+    {
+      "gap": 1456607672072,
+      "pilot": [
+        -636706847582,
+        763173034050
+      ],
+      "primary": 1,
+      "primary_radius": 10641351147,
+      "raw": 0,
+      "raw_radius": 21290366721,
+      "tape": "b7891857f2874c5cc8c488f34a5e223700fe5e3e67f4a114b98af73278f199b6",
+      "transport": 1,
+      "transport_radius": 13001481156
+    },
+    {
+      "gap": 1465311028784,
+      "pilot": [
+        -639716589809,
+        768508648410
+      ],
+      "primary": 1,
+      "primary_radius": 10639813594,
+      "raw": 0,
+      "raw_radius": 21287174915,
+      "tape": "7067d0fefd2f440e3b06fe83e7431ff2fcbb3dd2c474ce5fc941c93cbb6c6ab6",
+      "transport": 1,
+      "transport_radius": 12990587607
+    },
+    {
+      "gap": 1448386001248,
+      "pilot": [
+        -631938582547,
+        760056187778
+      ],
+      "primary": 1,
+      "primary_radius": 10642834283,
+      "raw": 0,
+      "raw_radius": 21293445726,
+      "tape": "20eb19fe0f494790d39fb45d566ff428d309e6b870ce2c9233782c31965a58ef",
+      "transport": 1,
+      "transport_radius": 13011901982
+    },
+    {
+      "gap": 1456864144786,
+      "pilot": [
+        -656862592396,
+        743266366736
+      ],
+      "primary": 1,
+      "primary_radius": 10641306027,
+      "raw": 0,
+      "raw_radius": 21290273014,
+      "tape": "ad2c079a8f54898f9e85567b63ededf8a9046833534a0f30b78c5b67f442ffa3",
+      "transport": 1,
+      "transport_radius": 13001158496
+    },
+    {
+      "gap": 1456882041676,
+      "pilot": [
+        -614816303758,
+        785322193210
+      ],
+      "primary": 1,
+      "primary_radius": 10641301480,
+      "raw": 0,
+      "raw_radius": 21290263646,
+      "tape": "fed147a24be75af9ea70bfa46570edbfa8790919970143b3bd8d1d102425b5e2",
+      "transport": 1,
+      "transport_radius": 13001124793
+    },
+    {
+      "gap": 566697702018,
+      "pilot": [
+        -1323796526193,
+        112502941623
+      ],
+      "primary": 1,
+      "primary_radius": 17007198068,
+      "raw": 1,
+      "raw_radius": 17007198068,
+      "tape": "2ec31b11e9b88c91a15463969d8e6626ac422545f5c5e91ffe620808c4bc08dd",
+      "transport": 2,
+      "transport_radius": 12777174896
+    },
+    {
+      "gap": 587090900337,
+      "pilot": [
+        -1349567246956,
+        138393529581
+      ],
+      "primary": 1,
+      "primary_radius": 16598027809,
+      "raw": 1,
+      "raw_radius": 16598027809,
+      "tape": "e5a1e460496de993986e954d40f67054b474600bbe7c80173a6b0d68f822d559",
+      "transport": 2,
+      "transport_radius": 12502714117
+    },
+    {
+      "gap": 543486497747,
+      "pilot": [
+        -1294654900072,
+        82805291338
+      ],
+      "primary": 1,
+      "primary_radius": 17519536832,
+      "raw": 1,
+      "raw_radius": 17519536832,
+      "tape": "ce7c214b90631ba0c6a8dba72acc7f046567c86b83520916058aaed285fb2587",
+      "transport": 2,
+      "transport_radius": 13118412120
+    },
+    {
+      "gap": 565690186908,
+      "pilot": [
+        -1343645768481,
+        90084029348
+      ],
+      "primary": 1,
+      "primary_radius": 17028245022,
+      "raw": 1,
+      "raw_radius": 17028245022,
+      "tape": "f55b915713b79a6ee92a9958bd4af4f7739517a5eafa6ab3fafbadcc40036f5f",
+      "transport": 2,
+      "transport_radius": 12791243756
+    },
+    {
+      "gap": 565727771071,
+      "pilot": [
+        -1301641832907,
+        132180245891
+      ],
+      "primary": 1,
+      "primary_radius": 17027428737,
+      "raw": 1,
+      "raw_radius": 17027428737,
+      "tape": "6910d4df1712a5354818e1b24f1f2621b2586f4f17dca8c87ba849cc742fa5a6",
+      "transport": 2,
+      "transport_radius": 12790700395
+    },
+    {
+      "gap": 2939181881060,
+      "pilot": [
+        224765264861,
+        -168854035448
+      ],
+      "primary": 1,
+      "primary_radius": 10522340354,
+      "raw": 0,
+      "raw_radius": 21045599411,
+      "tape": "19574e52787acd5c5af63a535b58cebf70e6e2457877722f28d4bf27ef5dec3c",
+      "transport": 1,
+      "transport_radius": 11213360145
+    },
+    {
+      "gap": 2943362288838,
+      "pilot": [
+        225025737899,
+        -169138959675
+      ],
+      "primary": 1,
+      "primary_radius": 10522359235,
+      "raw": 0,
+      "raw_radius": 21045635662,
+      "tape": "e3f88fe88b04b9a77dc890207b810bf0d05b90005a3f2dbdc387ceafbaa477f4",
+      "transport": 1,
+      "transport_radius": 11213900132
+    },
+    {
+      "gap": 2934967833452,
+      "pilot": [
+        224095810594,
+        -168873418922
+      ],
+      "primary": 1,
+      "primary_radius": 10522321106,
+      "raw": 0,
+      "raw_radius": 21045562416,
+      "tape": "adfeaf8c336e7d328006fa9d6ddb3436597c74babf927db15738c4d2f9a6717d",
+      "transport": 1,
+      "transport_radius": 11212778116
+    },
+    {
+      "gap": 2939162062115,
+      "pilot": [
+        203531303812,
+        -190027478283
+      ],
+      "primary": 1,
+      "primary_radius": 10522340133,
+      "raw": 0,
+      "raw_radius": 21045598960,
+      "tape": "e592169032417a99d2947e9316534e849ab493579e866f79c30e8e0c2cbd43a5",
+      "transport": 1,
+      "transport_radius": 11213335675
+    },
+    {
+      "gap": 2939174053950,
+      "pilot": [
+        245590594981,
+        -147985250656
+      ],
+      "primary": 1,
+      "primary_radius": 10522340230,
+      "raw": 0,
+      "raw_radius": 21045599154,
+      "tape": "f29a4943eca836b95bef87617c99989ab3c3690c4a3f8ed24340b9d5319b5d6d",
+      "transport": 1,
+      "transport_radius": 11213342804
+    },
+    {
+      "gap": 1759572213749,
+      "pilot": [
+        710921524421,
+        993923414911
+      ],
+      "primary": 1,
+      "primary_radius": 10519373184,
+      "raw": 0,
+      "raw_radius": 21040642018,
+      "tape": "713cf9adb78513ec306b11e25931bca260decc4e6b053f26f10534da3e085af5",
+      "transport": 1,
+      "transport_radius": 11155554225
+    },
+    {
+      "gap": 1766030156328,
+      "pilot": [
+        711440585877,
+        995391341945
+      ],
+      "primary": 1,
+      "primary_radius": 10519363872,
+      "raw": 0,
+      "raw_radius": 21040612337,
+      "tape": "0e92978ec343ad2a7d16873d0d68011236d6eb7e63607663e1d5f20e536ab7b1",
+      "transport": 1,
+      "transport_radius": 11155552231
+    },
+    {
+      "gap": 1752003130431,
+      "pilot": [
+        712215839658,
+        993953832751
+      ],
+      "primary": 1,
+      "primary_radius": 10519380993,
+      "raw": 0,
+      "raw_radius": 21040670448,
+      "tape": "2c7d1226d91d0b3d099a91aceb41b1c4fbb71c3bb65c7412e177d355571d90d4",
+      "transport": 1,
+      "transport_radius": 11155393208
+    },
+    {
+      "gap": 1759020424629,
+      "pilot": [
+        690800395486,
+        973650088839
+      ],
+      "primary": 1,
+      "primary_radius": 10519372391,
+      "raw": 0,
+      "raw_radius": 21040641237,
+      "tape": "a63685cbe75f1c70797454ffc492ca5a65e54e98e4a8f4f02850a6d12addf46b",
+      "transport": 1,
+      "transport_radius": 11155473081
+    },
+    {
+      "gap": 1759040826095,
+      "pilot": [
+        732853696590,
+        1015697419276
+      ],
+      "primary": 1,
+      "primary_radius": 10519372148,
+      "raw": 0,
+      "raw_radius": 21040640699,
+      "tape": "6a98a8b9e63421b63da1e0ba15b56746a0a0313a8ea2fbcc75501e9a5c5be9a8",
+      "transport": 1,
+      "transport_radius": 11155463251
+    },
+    {
+      "gap": 2956943447873,
+      "pilot": [
+        1667751891400,
+        740203464602
+      ],
+      "primary": 1,
+      "primary_radius": 10525511384,
+      "raw": 0,
+      "raw_radius": 21052073439,
+      "tape": "77d85eb5cb13898ad3b43b160d89391bd94291942bebf9f808271b508b31f39c",
+      "transport": 1,
+      "transport_radius": 11425762566
+    },
+    {
+      "gap": 2961103955569,
+      "pilot": [
+        1669958376798,
+        740958357639
+      ],
+      "primary": 1,
+      "primary_radius": 10525524630,
+      "raw": 0,
+      "raw_radius": 21052097926,
+      "tape": "61432a46ab7d0cbaad5bf301ab29486254c851f0928c031470c82f657425932c",
+      "transport": 1,
+      "transport_radius": 11426099776
+    },
+    {
+      "gap": 2952762267105,
+      "pilot": [
+        1668278259249,
+        741967058838
+      ],
+      "primary": 1,
+      "primary_radius": 10525499253,
+      "raw": 0,
+      "raw_radius": 21052051258,
+      "tape": "5490fbc1b47f363ab1debe56d8602996e2029eca82aed5302f89423a3b2862f6",
+      "transport": 1,
+      "transport_radius": 11425510408
+    },
+    {
+      "gap": 2956930781463,
+      "pilot": [
+        1648088214330,
+        720441161749
+      ],
+      "primary": 1,
+      "primary_radius": 10525511879,
+      "raw": 0,
+      "raw_radius": 21052074462,
+      "tape": "3c5711d371e4a4671bec82feb432d3201f0af70959988a8a237bf93a94a6e3eb",
+      "transport": 1,
+      "transport_radius": 11425801116
+    },
+    {
+      "gap": 2956941324306,
+      "pilot": [
+        1690149293869,
+        762483382535
+      ],
+      "primary": 1,
+      "primary_radius": 10525512000,
+      "raw": 0,
+      "raw_radius": 21052074704,
+      "tape": "43fbfe33800d5e292d8d6b1c42fb5a7fd12a2fc1632562a3315ffaa525bcacab",
+      "transport": 1,
+      "transport_radius": 11425808176
+    },
+    {
+      "gap": 1282808362242,
+      "pilot": [
+        1808436540412,
+        -1301963894633
+      ],
+      "primary": 1,
+      "primary_radius": 11599989807,
+      "raw": 0,
+      "raw_radius": 23224571797,
+      "tape": "e706d6cc5ecd134d04cc381bf0d897bf17cde7966d9254f2ba15ef973062f48b",
+      "transport": 1,
+      "transport_radius": 17053829050
+    },
+    {
+      "gap": 1292794215836,
+      "pilot": [
+        1820878995715,
+        -1313783978803
+      ],
+      "primary": 1,
+      "primary_radius": 11581982147,
+      "raw": 0,
+      "raw_radius": 23188018255,
+      "tape": "ac283a0f2f11f891281f9fb927518a307c24f1d6bba259e070095aae53e0b922",
+      "transport": 1,
+      "transport_radius": 17008833990
+    },
+    {
+      "gap": 1273551310498,
+      "pilot": [
+        1797206491126,
+        -1290766897058
+      ],
+      "primary": 1,
+      "primary_radius": 11617058387,
+      "raw": 0,
+      "raw_radius": 23259223470,
+      "tape": "b810bdd0f9a969342530c04b80f8fde3916d37bdfb042868c7e0dd09d05abdde",
+      "transport": 1,
+      "transport_radius": 17096336602
+    },
+    {
+      "gap": 1283190651289,
+      "pilot": [
+        1788036962107,
+        -1323321101509
+      ],
+      "primary": 1,
+      "primary_radius": 11599313282,
+      "raw": 0,
+      "raw_radius": 23223198034,
+      "tape": "840174117a45074692c8196075b74fc7564adfcee7f696847901f457fec430cf",
+      "transport": 1,
+      "transport_radius": 17052146746
+    },
+    {
+      "gap": 1283227017112,
+      "pilot": [
+        1830135869564,
+        -1281317119221
+      ],
+      "primary": 1,
+      "primary_radius": 11599251728,
+      "raw": 0,
+      "raw_radius": 23223072983,
+      "tape": "f158c575508af6d9e41fc414dd92be73d4cb95cc85ceed697700cb9515b2bb43",
+      "transport": 1,
+      "transport_radius": 17051993873
+    },
+    {
+      "gap": 267321482209,
+      "pilot": [
+        -1789630939594,
+        570490858829
+      ],
+      "primary": 4,
+      "primary_radius": 12883329018,
+      "raw": 3,
+      "raw_radius": 25909554969,
+      "tape": "bcb88a4a7073e40f6bd00941bbad82fbf6b252c34668e7a287ac9042a55462d2",
+      "transport": 4,
+      "transport_radius": 17345589185
+    },
+    {
+      "gap": 312665481802,
+      "pilot": [
+        -1990610129112,
+        769847825034
+      ],
+      "primary": 4,
+      "primary_radius": 11015997966,
+      "raw": 3,
+      "raw_radius": 22120548301,
+      "tape": "a9f9a81e015544343b2d2a8b57058532ecac9caf69bb20961f0c1404ee171acf",
+      "transport": 4,
+      "transport_radius": 14121961048
+    },
+    {
+      "gap": 220095705364,
+      "pilot": [
+        -1582294594549,
+        360889568616
+      ],
+      "primary": 4,
+      "primary_radius": 15669993550,
+      "raw": 4,
+      "raw_radius": 15669993550,
+      "tape": "93b14315d2960a7eb0502de4f413a6743bd94de2114d85592c17fe531368a249",
+      "transport": 5,
+      "transport_radius": 11886756788
+    },
+    {
+      "gap": 270321837769,
+      "pilot": [
+        -1824872200100,
+        561746597786
+      ],
+      "primary": 4,
+      "primary_radius": 12740039704,
+      "raw": 3,
+      "raw_radius": 25618173331,
+      "tape": "ecd00dc74da937bd3944509bc714b922b3c0b76a44bc8e6b127fa229b22ffa48",
+      "transport": 4,
+      "transport_radius": 17073337532
+    },
+    {
+      "gap": 270421757793,
+      "pilot": [
+        -1783270638910,
+        604228911172
+      ],
+      "primary": 4,
+      "primary_radius": 12735317478,
+      "raw": 3,
+      "raw_radius": 25608572588,
+      "tape": "8fde09d08e331eb1621dce8d7486243dc2fa271ae34ab7201fb63e6ae4474141",
+      "transport": 4,
+      "transport_radius": 17064448335
+    },
+    {
+      "gap": 2443676217656,
+      "pilot": [
+        -198415916151,
+        124091602274
+      ],
+      "primary": 1,
+      "primary_radius": 10522174004,
+      "raw": 0,
+      "raw_radius": 21045494627,
+      "tape": "efd265de40b741332c0b5022dd55eab0bf86ce714898a55b1b59de17e39658dd",
+      "transport": 1,
+      "transport_radius": 11194049577
+    },
+    {
+      "gap": 2449130176102,
+      "pilot": [
+        -199166431525,
+        123956830283
+      ],
+      "primary": 1,
+      "primary_radius": 10522192008,
+      "raw": 0,
+      "raw_radius": 21045527382,
+      "tape": "f7af615ac792e85f9fcb1a026a00931325e0c46bd2de30f92964b8b1746d608e",
+      "transport": 1,
+      "transport_radius": 11194588241
+    },
+    {
+      "gap": 2439040281093,
+      "pilot": [
+        -198867734827,
+        122983590350
+      ],
+      "primary": 1,
+      "primary_radius": 10522157850,
+      "raw": 0,
+      "raw_radius": 21045465026,
+      "tape": "dff0f5d6f71c4bd7a8890e966d1bbf97bdcfdf42e7e67bda8bd70ccf10e31283",
+      "transport": 1,
+      "transport_radius": 11193515903
+    },
+    {
+      "gap": 2444084694031,
+      "pilot": [
+        -220046125312,
+        102447585947
+      ],
+      "primary": 1,
+      "primary_radius": 10522174946,
+      "raw": 0,
+      "raw_radius": 21045496234,
+      "tape": "408827a6fa6d34636b6f31a27716f44a099d5bf24bbae34e7c27f85615d42a43",
+      "transport": 1,
+      "transport_radius": 11194054599
+    },
+    {
+      "gap": 2444096176651,
+      "pilot": [
+        -177988789344,
+        144493582949
+      ],
+      "primary": 1,
+      "primary_radius": 10522174922,
+      "raw": 0,
+      "raw_radius": 21045496171,
+      "tape": "243b41d35d13e7ffecd54a30fde8f8334a68df5d6c1eba4cf81a58428435fa6e",
+      "transport": 1,
+      "transport_radius": 11194049158
+    },
+    {
+      "gap": 2451499493984,
+      "pilot": [
+        -668572008302,
+        -1910971731765
+      ],
+      "primary": 1,
+      "primary_radius": 10532282976,
+      "raw": 0,
+      "raw_radius": 21066206127,
+      "tape": "2d5e4652e4b0bd8431933689923294202d81861618a8d6fefcd24e1e7c53e541",
+      "transport": 1,
+      "transport_radius": 11653303381
+    },
+    {
+      "gap": 2456736352305,
+      "pilot": [
+        -666505196669,
+        -1911518694288
+      ],
+      "primary": 1,
+      "primary_radius": 10532240703,
+      "raw": 0,
+      "raw_radius": 21066115389,
+      "tape": "d36ce678706718dbd4a8ffbb63f5ec83c38271923fe0331e44f13d357ca34377",
+      "transport": 1,
+      "transport_radius": 11652842498
+    },
+    {
+      "gap": 2446675075255,
+      "pilot": [
+        -669419723678,
+        -1909274965866
+      ],
+      "primary": 1,
+      "primary_radius": 10532318748,
+      "raw": 0,
+      "raw_radius": 21066283340,
+      "tape": "52b3ec62ba074299d98e0c67629ea692b9ca37fec161600c43f970243d3a8da7",
+      "transport": 1,
+      "transport_radius": 11653652021
+    },
+    {
+      "gap": 2451704339015,
+      "pilot": [
+        -688991924014,
+        -1931419089073
+      ],
+      "primary": 1,
+      "primary_radius": 10532279444,
+      "raw": 0,
+      "raw_radius": 21066198780,
+      "tape": "1e30c8b71cfe012d8d2d201d85d8bcaea8200a04e5c44cb1b7abeb6e50323df5",
+      "transport": 1,
+      "transport_radius": 11653240927
+    },
+    {
+      "gap": 2451717410857,
+      "pilot": [
+        -646930441968,
+        -1889377125487
+      ],
+      "primary": 1,
+      "primary_radius": 10532279661,
+      "raw": 0,
+      "raw_radius": 21066199204,
+      "tape": "5049d7f7f5d204415df1037a8e747d91d1c7c5fff400216d03322f0124900d23",
+      "transport": 1,
+      "transport_radius": 11653247320
+    },
+    {
+      "gap": 2197521731125,
+      "pilot": [
+        -663843923619,
+        18868240377
+      ],
+      "primary": 1,
+      "primary_radius": 10525391887,
+      "raw": 0,
+      "raw_radius": 21052424907,
+      "tape": "9adc9f90306caef5230aa9887a63522b86eeb72ec5b879d7f4ed24f59a3be050",
+      "transport": 1,
+      "transport_radius": 11381737931
+    },
+    {
+      "gap": 2202563269902,
+      "pilot": [
+        -664709193193,
+        19584944456
+      ],
+      "primary": 1,
+      "primary_radius": 10525376432,
+      "raw": 0,
+      "raw_radius": 21052387823,
+      "tape": "3902da7aca9a9e5169ca6ce129268f24f6bcba2b48f93badb6f6b87795035e17",
+      "transport": 1,
+      "transport_radius": 11381635264
+    },
+    {
+      "gap": 2191334763009,
+      "pilot": [
+        -663324863532,
+        17534036335
+      ],
+      "primary": 1,
+      "primary_radius": 10525412513,
+      "raw": 0,
+      "raw_radius": 21052473873,
+      "tape": "54ee662f19e375b47c871560ae40d8c0381af30bd0f04b09e6c705b92067e3b7",
+      "transport": 1,
+      "transport_radius": 11381922545
+    },
+    {
+      "gap": 2196948738918,
+      "pilot": [
+        -685045245583,
+        -2462967710
+      ],
+      "primary": 1,
+      "primary_radius": 10525394479,
+      "raw": 0,
+      "raw_radius": 21052430839,
+      "tape": "e6baf59ec92a668d05c8917567399e8f80a6da1e054251a826725a6c6592b3a0",
+      "transport": 1,
+      "transport_radius": 11381779668
+    },
+    {
+      "gap": 2196963641049,
+      "pilot": [
+        -642991108114,
+        39584245432
+      ],
+      "primary": 1,
+      "primary_radius": 10525394232,
+      "raw": 0,
+      "raw_radius": 21052430315,
+      "tape": "cf56ccd4039084c94eef13d327f445fa724254d46fcc8e797c9d25dedd15571b",
+      "transport": 1,
+      "transport_radius": 11381771891
+    },
+    {
+      "gap": 1119903891529,
+      "pilot": [
+        -1039969211671,
+        1747308444418
+      ],
+      "primary": 1,
+      "primary_radius": 11992725181,
+      "raw": 0,
+      "raw_radius": 24021985030,
+      "tape": "b47a706551888fb81848859a9d52e91985c1adcd4e9a0b79f78c7665355839a4",
+      "transport": 1,
+      "transport_radius": 17910929095
+    },
+    {
+      "gap": 1131447446344,
+      "pilot": [
+        -1053620456705,
+        1762348716765
+      ],
+      "primary": 1,
+      "primary_radius": 11960448022,
+      "raw": 0,
+      "raw_radius": 23956359184,
+      "tape": "c8109e79e7565ba2af21e56fbe06b4e8b0a297a6cf81d3b7632574550f29445d",
+      "transport": 1,
+      "transport_radius": 17840225689
+    },
+    {
+      "gap": 1109424644774,
+      "pilot": [
+        -1026554558098,
+        1734630779818
+      ],
+      "primary": 1,
+      "primary_radius": 12023005463,
+      "raw": 0,
+      "raw_radius": 24083556821,
+      "tape": "ca5dfcf07e77133ebb6b78ff45ef0561a0986bf8d140976a5c07c3ca7bc4da45",
+      "transport": 1,
+      "transport_radius": 17976356150
+    },
+    {
+      "gap": 1120473777382,
+      "pilot": [
+        -1061159765360,
+        1727514478705
+      ],
+      "primary": 1,
+      "primary_radius": 11991081593,
+      "raw": 0,
+      "raw_radius": 24018643667,
+      "tape": "648d3abb8cb3b618ed48848bfadaae33142b1be7980b84b7e34805663c9cd376",
+      "transport": 1,
+      "transport_radius": 17907351317
+    },
+    {
+      "gap": 1120506528541,
+      "pilot": [
+        -1019150047444,
+        1769599815838
+      ],
+      "primary": 1,
+      "primary_radius": 11990981905,
+      "raw": 0,
+      "raw_radius": 24018441123,
+      "tape": "daa8f13c8dfa890d87af9ededac8e919e2a30f4dc2ed479b82a6ded346991146",
+      "transport": 1,
+      "transport_radius": 17907133386
+    },
+    {
+      "gap": 2018796888895,
+      "pilot": [
+        -562471132083,
+        206660766258
+      ],
+      "primary": 1,
+      "primary_radius": 10530305192,
+      "raw": 0,
+      "raw_radius": 21062684654,
+      "tape": "b38318a739531520cbbf37907c275ced2bcc53e87f7aaae404ec747ab37b7b84",
+      "transport": 1,
+      "transport_radius": 11593234997
+    },
+    {
+      "gap": 2024870416981,
+      "pilot": [
+        -563428229035,
+        207877953986
+      ],
+      "primary": 1,
+      "primary_radius": 10530266531,
+      "raw": 0,
+      "raw_radius": 21062595758,
+      "tape": "ebcaa43af05b94833a7619cd909b9dfa555f39947f681d63b98afb43689c827a",
+      "transport": 1,
+      "transport_radius": 11592430271
+    },
+    {
+      "gap": 2012643084620,
+      "pilot": [
+        -561449870177,
+        205247624496
+      ],
+      "primary": 1,
+      "primary_radius": 10530338811,
+      "raw": 0,
+      "raw_radius": 21062763467,
+      "tape": "88ef96d5fd72d594f00a6d4a2164a71558be79dc1234e6253a6cffe0fc1de8ba",
+      "transport": 1,
+      "transport_radius": 11593877952
+    },
+    {
+      "gap": 2018755618243,
+      "pilot": [
+        -583466047118,
+        185540743137
+      ],
+      "primary": 1,
+      "primary_radius": 10530302611,
+      "raw": 0,
+      "raw_radius": 21062679441,
+      "tape": "9e26fd9f4815650c113ccbfe49b0c6c5fab5274e6ced584fb68560c6930afd14",
+      "transport": 1,
+      "transport_radius": 11593153163
+    },
+    {
+      "gap": 2018776398089,
+      "pilot": [
+        -541415652754,
+        227588435965
+      ],
+      "primary": 1,
+      "primary_radius": 10530302205,
+      "raw": 0,
+      "raw_radius": 21062678577,
+      "tape": "87135b32de1db7a02f5e766e6b4ba7e7a90b6b6606261877e011576231d35aca",
+      "transport": 1,
+      "transport_radius": 11593141792
+    },
+    {
+      "gap": 1864514728406,
+      "pilot": [
+        684448458420,
+        353242764795
+      ],
+      "primary": 1,
+      "primary_radius": 10523059604,
+      "raw": 0,
+      "raw_radius": 21047924576,
+      "tape": "6105df8e52379fe42737608964278be730786283a692003d38ec6bb644d5ccb8",
+      "transport": 1,
+      "transport_radius": 11307441776
+    },
+    {
+      "gap": 1871185771275,
+      "pilot": [
+        683521380422,
+        351208792067
+      ],
+      "primary": 1,
+      "primary_radius": 10523074242,
+      "raw": 0,
+      "raw_radius": 21047943669,
+      "tape": "8080f7d689152494ca1491843514e5c6203b685e262c5f410821a0d5045428e6",
+      "transport": 1,
+      "transport_radius": 11307479039
+    },
+    {
+      "gap": 1857966390786,
+      "pilot": [
+        681981554156,
+        352061800919
+      ],
+      "primary": 1,
+      "primary_radius": 10523043440,
+      "raw": 0,
+      "raw_radius": 21047902026,
+      "tape": "0886520d9ea101da9833cbbe8bcffa50ebb19fc56fe76296ac377e38998b49a7",
+      "transport": 1,
+      "transport_radius": 11307220422
+    },
+    {
+      "gap": 1864582179822,
+      "pilot": [
+        661722907793,
+        330610637398
+      ],
+      "primary": 1,
+      "primary_radius": 10523058744,
+      "raw": 0,
+      "raw_radius": 21047922581,
+      "tape": "0b896ca6fb0dcb9351f9f23582c01bf44792b7757921f98e61ae84460819a5fb",
+      "transport": 1,
+      "transport_radius": 11307341186
+    },
+    {
+      "gap": 1864593412687,
+      "pilot": [
+        703782026899,
+        372657955434
+      ],
+      "primary": 1,
+      "primary_radius": 10523058870,
+      "raw": 0,
+      "raw_radius": 21047922831,
+      "tape": "fcd64b10559bb669807d6aa0eedbe9d89fb6e6f0aa1814d7367654fc33e25619",
+      "transport": 1,
+      "transport_radius": 11307351066
+    },
+    {
+      "gap": 899473555157,
+      "pilot": [
+        -1512560428541,
+        512675817687
+      ],
+      "primary": 1,
+      "primary_radius": 12487093496,
+      "raw": 0,
+      "raw_radius": 25038023702,
+      "tape": "abe270ef49f9d99f299dca338b46a5a5935c79a28f92a0e5987b9051f5c83a1c",
+      "transport": 2,
+      "transport_radius": 9446664347
+    },
+    {
+      "gap": 913220278723,
+      "pilot": [
+        -1527044135069,
+        529157383674
+      ],
+      "primary": 1,
+      "primary_radius": 12419483616,
+      "raw": 0,
+      "raw_radius": 24900006371,
+      "tape": "8b4e143e6e021498bca05cdb32964ec93741e624482785f85f671fce8e0652bb",
+      "transport": 2,
+      "transport_radius": 9386276123
+    },
+    {
+      "gap": 885775280552,
+      "pilot": [
+        -1496478536619,
+        497949504415
+      ],
+      "primary": 1,
+      "primary_radius": 12557799968,
+      "raw": 0,
+      "raw_radius": 25182403453,
+      "tape": "365186d901508e558bd3aa2dd6a109030b0ec3e578a122ad8624e8c04ca5f715",
+      "transport": 2,
+      "transport_radius": 9508940267
+    },
+    {
+      "gap": 899578240570,
+      "pilot": [
+        -1532876506633,
+        492621971863
+      ],
+      "primary": 1,
+      "primary_radius": 12486623520,
+      "raw": 0,
+      "raw_radius": 25037062564,
+      "tape": "0614793f807460e4c6da6c62e487bdcfee3ff183d144e78c8b97ca05a747cc79",
+      "transport": 2,
+      "transport_radius": 9446248149
+    },
+    {
+      "gap": 899626652692,
+      "pilot": [
+        -1490882000593,
+        534720751723
+      ],
+      "primary": 1,
+      "primary_radius": 12486368811,
+      "raw": 0,
+      "raw_radius": 25036542843,
+      "tape": "7247866e81f70afc9482e5b393b444c435f8218fe18a7775cc233c7fe739000e",
+      "transport": 2,
+      "transport_radius": 9446022124
+    },
+    {
+      "gap": 2743448832280,
+      "pilot": [
+        47723757340,
+        -700443162833
+      ],
+      "primary": 1,
+      "primary_radius": 10525251414,
+      "raw": 0,
+      "raw_radius": 21051634888,
+      "tape": "3bc13ca426be7282d69ecb082ba3caf697aace4777ea19d8d14fdb63c0888b04",
+      "transport": 1,
+      "transport_radius": 11409575063
+    },
+    {
+      "gap": 2748282276470,
+      "pilot": [
+        49059481746,
+        -700358194354
+      ],
+      "primary": 1,
+      "primary_radius": 10525262323,
+      "raw": 0,
+      "raw_radius": 21051653906,
+      "tape": "545c35c9564e6f4e4543e49e9d85b17ea33400bdc1f02646e7d9cc54529d8024",
+      "transport": 1,
+      "transport_radius": 11409863097
+    },
+    {
+      "gap": 2739287263735,
+      "pilot": [
+        47470880577,
+        -699427425210
+      ],
+      "primary": 1,
+      "primary_radius": 10525239640,
+      "raw": 0,
+      "raw_radius": 21051613698,
+      "tape": "b8feae06a45121fdb9b005dfc771a014cfcf4043fccd15df65184b758c289e61",
+      "transport": 1,
+      "transport_radius": 11409242778
+    },
+    {
+      "gap": 2743781203514,
+      "pilot": [
+        27235984867,
+        -720913763824
+      ],
+      "primary": 1,
+      "primary_radius": 10525250863,
+      "raw": 0,
+      "raw_radius": 21051633557,
+      "tape": "40b241ecdcb7caaada24654afb2dd3518c801d6123942b35d0f9368814cf4b36",
+      "transport": 1,
+      "transport_radius": 11409548901
+    },
+    {
+      "gap": 2743795708812,
+      "pilot": [
+        69295327908,
+        -678872806232
+      ],
+      "primary": 1,
+      "primary_radius": 10525251063,
+      "raw": 0,
+      "raw_radius": 21051633955,
+      "tape": "4c97167020ddf15bc17711ce3ab6e2064b70d2451027aa69e52a3a3b68590a09",
+      "transport": 1,
+      "transport_radius": 11409555822
+    },
+    {
+      "gap": 255245039483,
+      "pilot": [
+        785423570786,
+        -2056135899389
+      ],
+      "primary": 4,
+      "primary_radius": 17033624053,
+      "raw": 4,
+      "raw_radius": 17033624053,
+      "tape": "c73322e4cc374971039c4cb9ca53b7fba8c2cef9e9e08c4b451a4b91990bc4ef",
+      "transport": 5,
+      "transport_radius": 11496477552
+    },
+    {
+      "gap": 297888980112,
+      "pilot": [
+        1023869154920,
+        -2292428650728
+      ],
+      "primary": 4,
+      "primary_radius": 14585050018,
+      "raw": 3,
+      "raw_radius": 29299787311,
+      "tape": "631116db7973e72514eb90fa60c79e35f5fd8fc1483dd5c92c951381e26a5681",
+      "transport": 5,
+      "transport_radius": 9268340845
+    },
+    {
+      "gap": 198556152980,
+      "pilot": [
+        470586526645,
+        -1739867505729
+      ],
+      "primary": 5,
+      "primary_radius": 10925728688,
+      "raw": 4,
+      "raw_radius": 21961226930,
+      "tape": "912738af0345adf83c9e612d92abc5ca7ff9ee853af33b72c053f6a04ddc237b",
+      "transport": 6,
+      "transport_radius": 9318091459
+    },
+    {
+      "gap": 253091778924,
+      "pilot": [
+        753298384613,
+        -2064283509724
+      ],
+      "primary": 4,
+      "primary_radius": 17179520472,
+      "raw": 4,
+      "raw_radius": 17179520472,
+      "tape": "b3385c9bd65ce5ff8c18d6fd8265c492dd23013e5e88dc3e8fc906b1b902b462",
+      "transport": 5,
+      "transport_radius": 11646932457
+    },
+    {
+      "gap": 253193486946,
+      "pilot": [
+        795930077906,
+        -2022785427728
+      ],
+      "primary": 4,
+      "primary_radius": 17172579454,
+      "raw": 4,
+      "raw_radius": 17172579454,
+      "tape": "97837b94b49d7dbe6dd1268939cb3f4c5b3498221a71e7860bcd61487035add2",
+      "transport": 5,
+      "transport_radius": 11639717329
+    },
+    {
+      "gap": 2776150675483,
+      "pilot": [
+        1160394804806,
+        357378112985
+      ],
+      "primary": 1,
+      "primary_radius": 10525441064,
+      "raw": 0,
+      "raw_radius": 21052010186,
+      "tape": "9303efd322ada7375714c876d35ecc41296173ded1e44b1bc251dd47a50f5b4e",
+      "transport": 1,
+      "transport_radius": 11421604879
+    },
+    {
+      "gap": 2780500263343,
+      "pilot": [
+        1162184226670,
+        357801187418
+      ],
+      "primary": 1,
+      "primary_radius": 10525454459,
+      "raw": 0,
+      "raw_radius": 21052034529,
+      "tape": "f0c90d2332e67fb5028a49bc09ae9f780ba2a918ed547d0afa50071790a14b62",
+      "transport": 1,
+      "transport_radius": 11421923641
+    },
+    {
+      "gap": 2771616946754,
+      "pilot": [
+        1160527546930,
+        358781744239
+      ],
+      "primary": 1,
+      "primary_radius": 10525428114,
+      "raw": 0,
+      "raw_radius": 21051986899,
+      "tape": "08c4a8a50f0bd2faea160e8a28bab38534f90d96a65259cd7fe3cb5f17528f98",
+      "transport": 1,
+      "transport_radius": 11421345011
+    },
+    {
+      "gap": 2776057098895,
+      "pilot": [
+        1140325921035,
+        337269289700
+      ],
+      "primary": 1,
+      "primary_radius": 10525441222,
+      "raw": 0,
+      "raw_radius": 21052010577,
+      "tape": "ed0844d023ae7f17b350b080c6e5a0c8c344ad50509fb33887c0f730ed68ad92",
+      "transport": 1,
+      "transport_radius": 11421630052
+    },
+    {
+      "gap": 2776067217791,
+      "pilot": [
+        1182386826502,
+        379312667980
+      ],
+      "primary": 1,
+      "primary_radius": 10525441344,
+      "raw": 0,
+      "raw_radius": 21052010822,
+      "tape": "e250a1c33f341923362c42399a97886882dac0c9c872a8fbb7a479dbe10eb0c2",
+      "transport": 1,
+      "transport_radius": 11421637404
+    },
+    {
+      "gap": 1786136364767,
+      "pilot": [
+        1191161899843,
+        184262086773
+      ],
+      "primary": 1,
+      "primary_radius": 10550118041,
+      "raw": 0,
+      "raw_radius": 21103461448,
+      "tape": "b0b367ca4ef9b1295116a203cfff33d3e06ca0eb07ea6d16a462844784cc9835",
+      "transport": 1,
+      "transport_radius": 11865849126
+    },
+    {
+      "gap": 1793038404356,
+      "pilot": [
+        1193732906928,
+        182955589550
+      ],
+      "primary": 1,
+      "primary_radius": 10549890807,
+      "raw": 0,
+      "raw_radius": 21102980172,
+      "tape": "e4735720023540ab5acedb5b4283e2f80c7e69152d1bed130d3d81a7fc7a8358",
+      "transport": 1,
+      "transport_radius": 11863260275
+    },
+    {
+      "gap": 1779226229746,
+      "pilot": [
+        1189484081429,
+        186536237731
+      ],
+      "primary": 1,
+      "primary_radius": 10550343348,
+      "raw": 0,
+      "raw_radius": 21103939147,
+      "tape": "ec65812438666884ad8f199587903491343b0ce7f0af462567a18ab0d1282ac6",
+      "transport": 1,
+      "transport_radius": 11868403576
+    },
+    {
+      "gap": 1786136186047,
+      "pilot": [
+        1170581454146,
+        163721473369
+      ],
+      "primary": 1,
+      "primary_radius": 10550115605,
+      "raw": 0,
+      "raw_radius": 21103456501,
+      "tape": "256279aa2448b45bab3915070be8ad349700158bb56cb245fef5adec378ba159",
+      "transport": 1,
+      "transport_radius": 11865810948
+    },
+    {
+      "gap": 1786155150327,
+      "pilot": [
+        1212642976499,
+        205762911583
+      ],
+      "primary": 1,
+      "primary_radius": 10550115557,
+      "raw": 0,
+      "raw_radius": 21103456347,
+      "tape": "4a5fcb664aeabc62b515c4044a5f7e2865786b7a9140494f1e1f8e8b2adf99a2",
+      "transport": 1,
+      "transport_radius": 11865812984
+    },
+    {
+      "gap": 1465407100195,
+      "pilot": [
+        -144059995633,
+        -729552720288
+      ],
+      "primary": 1,
+      "primary_radius": 10542072299,
+      "raw": 0,
+      "raw_radius": 21088192064,
+      "tape": "ab066529a7a2feb396d79baff93f5aaefa4c54e55f801dd5f9629e5a489f947d",
+      "transport": 1,
+      "transport_radius": 11717566027
+    },
+    {
+      "gap": 1473590885531,
+      "pilot": [
+        -142763493411,
+        -731577757284
+      ],
+      "primary": 1,
+      "primary_radius": 10541792579,
+      "raw": 0,
+      "raw_radius": 21087583482,
+      "tape": "c22140bcfa1f8969a541804ea81450e944958650e56b99419c2ed33f8b6bfe66",
+      "transport": 1,
+      "transport_radius": 11714313380
+    },
+    {
+      "gap": 1456759120841,
+      "pilot": [
+        -146481862238,
+        -728535130410
+      ],
+      "primary": 1,
+      "primary_radius": 10542377943,
+      "raw": 0,
+      "raw_radius": 21088856691,
+      "tape": "9f2a7de50e30f5b2f2460c3b0ec01ebcde96a81fddfa4fa39255c5b8f8ee3476",
+      "transport": 1,
+      "transport_radius": 11721175834
+    },
+    {
+      "gap": 1465189410664,
+      "pilot": [
+        -165647867206,
+        -751083434831
+      ],
+      "primary": 1,
+      "primary_radius": 10542082526,
+      "raw": 0,
+      "raw_radius": 21088213971,
+      "tape": "74922397d63f03d7d293c93c85128198492d4eab7e2d3e081cfb06c51638672f",
+      "transport": 1,
+      "transport_radius": 11717703668
+    },
+    {
+      "gap": 1465208935607,
+      "pilot": [
+        -123587933197,
+        -709039008150
+      ],
+      "primary": 1,
+      "primary_radius": 10542082517,
+      "raw": 0,
+      "raw_radius": 21088213867,
+      "tape": "676d2f903aeec87b0657df539938aadab620e5011d5f424c4163699bb2748fc9",
+      "transport": 1,
+      "transport_radius": 11717707685
+    },
+    {
+      "gap": 1673597390609,
+      "pilot": [
+        -850108508986,
+        549419699297
+      ],
+      "primary": 1,
+      "primary_radius": 10587827621,
+      "raw": 0,
+      "raw_radius": 21180509419,
+      "tape": "5a72fd9464fcf334d71098f2856b4ebfc2c395e45a0c1a21b75645729ffa6155",
+      "transport": 1,
+      "transport_radius": 12474720482
+    },
+    {
+      "gap": 1680635478795,
+      "pilot": [
+        -853033944514,
+        552365715917
+      ],
+      "primary": 1,
+      "primary_radius": 10587256643,
+      "raw": 0,
+      "raw_radius": 21179318674,
+      "tape": "c476f03ea28b17cab1fb20309ed78a341e0e0a5b0a911b1142347f1f12d251f8",
+      "transport": 1,
+      "transport_radius": 12469387227
+    },
+    {
+      "gap": 1665895304103,
+      "pilot": [
+        -847225316309,
+        545888628565
+      ],
+      "primary": 1,
+      "primary_radius": 10588464208,
+      "raw": 0,
+      "raw_radius": 21181836911,
+      "tape": "4292f7367bbe9f56bba830c2f183746ebac342a30b3c33cdc2ca5bc76b5430f7",
+      "transport": 1,
+      "transport_radius": 12480633804
+    },
+    {
+      "gap": 1673272588642,
+      "pilot": [
+        -871160134040,
+        528107176823
+      ],
+      "primary": 1,
+      "primary_radius": 10587855272,
+      "raw": 0,
+      "raw_radius": 21180567015,
+      "tape": "92e6c5112f382473ec67e9cf48603d0576964f0c321690d3003d27a048a10893",
+      "transport": 1,
+      "transport_radius": 12474978834
+    },
+    {
+      "gap": 1673290656446,
+      "pilot": [
+        -829112789461,
+        570160830296
+      ],
+      "primary": 1,
+      "primary_radius": 10587852935,
+      "raw": 0,
+      "raw_radius": 21180562193,
+      "tape": "a80e7fe62454fbbb3ae7282c10fd3ae83c0c8ee7c33b94f8e51a405008e75a81",
+      "transport": 1,
+      "transport_radius": 12474955347
+    },
+    {
+      "gap": 2509307161973,
+      "pilot": [
+        1950186432408,
+        -861763517574
+      ],
+      "primary": 1,
+      "primary_radius": 10580402398,
+      "raw": 0,
+      "raw_radius": 21163147485,
+      "tape": "cd3c9b69b944d020cb88337a695387199ba4357b19460c29181c457e6c758e30",
+      "transport": 1,
+      "transport_radius": 12479739053
+    },
+    {
+      "gap": 2514311790581,
+      "pilot": [
+        1954083453993,
+        -863560091114
+      ],
+      "primary": 1,
+      "primary_radius": 10580186424,
+      "raw": 0,
+      "raw_radius": 21162705635,
+      "tape": "103280f8cb0f497e8df17ed60230ed94c4987beec80961ca0f0928b0b643b3fd",
+      "transport": 1,
+      "transport_radius": 12477909802
+    },
+    {
+      "gap": 2504478574344,
+      "pilot": [
+        1948210439726,
+        -858352737266
+      ],
+      "primary": 1,
+      "primary_radius": 10580616074,
+      "raw": 0,
+      "raw_radius": 21163584510,
+      "tape": "f43e677c7b54f16234ed3851ba73361d642e5b3ee83cac83197cb4bcf194b83b",
+      "transport": 1,
+      "transport_radius": 12481566974
+    },
+    {
+      "gap": 2509392653379,
+      "pilot": [
+        1930116395338,
+        -881977473068
+      ],
+      "primary": 1,
+      "primary_radius": 10580400632,
+      "raw": 0,
+      "raw_radius": 21163143806,
+      "tape": "25ff2eb609db9a275a09f2d64c3689b756b90bf80e6c655f9a08e6a562f198b1",
+      "transport": 1,
+      "transport_radius": 12479730737
+    },
+    {
+      "gap": 2509407344534,
+      "pilot": [
+        1972182836156,
+        -839940693129
+      ],
+      "primary": 1,
+      "primary_radius": 10580400532,
+      "raw": 0,
+      "raw_radius": 21163143583,
+      "tape": "63f244377e8105b207332176e8e6b64840010146f3e33e6f72e89107dfdd71d8",
+      "transport": 1,
+      "transport_radius": 12479731726
+    },
+    {
+      "gap": 1694591726279,
+      "pilot": [
+        -959376882916,
+        -222408563972
+      ],
+      "primary": 1,
+      "primary_radius": 10538776730,
+      "raw": 0,
+      "raw_radius": 21080692893,
+      "tape": "22d50347927ef91165c7b74af8104ea688457f8ebfccb18566e3449ee5ed1848",
+      "transport": 1,
+      "transport_radius": 11779057253
+    },
+    {
+      "gap": 1701656341828,
+      "pilot": [
+        -961814903136,
+        -221837634107
+      ],
+      "primary": 1,
+      "primary_radius": 10538627245,
+      "raw": 0,
+      "raw_radius": 21080366542,
+      "tape": "8beae911f64a6e660cf486a4e8f526f8a746ace3ba47c2193fdab22ef5dca8c5",
+      "transport": 1,
+      "transport_radius": 11776877751
+    },
+    {
+      "gap": 1687085999128,
+      "pilot": [
+        -958991632033,
+        -225309387486
+      ],
+      "primary": 1,
+      "primary_radius": 10538932562,
+      "raw": 0,
+      "raw_radius": 21081033892,
+      "tape": "3822127212ec0a251cfc02e2063672d7dbfda57a9d7c3f6c61c6679881c384da",
+      "transport": 1,
+      "transport_radius": 11781311717
+    },
+    {
+      "gap": 1694373831201,
+      "pilot": [
+        -981430431700,
+        -244594973783
+      ],
+      "primary": 1,
+      "primary_radius": 10538779255,
+      "raw": 0,
+      "raw_radius": 21080698700,
+      "tape": "1264fb597b54033c6c0770a4cbe74dd41a063da4d6313ca7cc4d824b40a8ba5f",
+      "transport": 1,
+      "transport_radius": 11779083840
+    },
+    {
+      "gap": 1694399833072,
+      "pilot": [
+        -939383002733,
+        -202545148586
+      ],
+      "primary": 1,
+      "primary_radius": 10538778216,
+      "raw": 0,
+      "raw_radius": 21080696500,
+      "tape": "d0b39d9cca91e251b4378a8cb62c3705864bf3841fa399bd65bbf2ba0be08bd4",
+      "transport": 1,
+      "transport_radius": 11779065426
+    },
+    {
+      "gap": 1163203592219,
+      "pilot": [
+        -1595826803152,
+        368851110361
+      ],
+      "primary": 1,
+      "primary_radius": 11124189867,
+      "raw": 0,
+      "raw_radius": 22271275657,
+      "tape": "1fdd85c6048db41787bbede2672fa314d319e9371cbbcbd8332a38ed652cd706",
+      "transport": 1,
+      "transport_radius": 15471623234
+    },
+    {
+      "gap": 1173549025312,
+      "pilot": [
+        -1603818371844,
+        378268945213
+      ],
+      "primary": 1,
+      "primary_radius": 11113477345,
+      "raw": 0,
+      "raw_radius": 22249282012,
+      "tape": "1e732ef47591923c1eaa8ad79b434d35fd4a0b3b2616385e35e6fbd8019f6923",
+      "transport": 1,
+      "transport_radius": 15432349405
+    },
+    {
+      "gap": 1152343943526,
+      "pilot": [
+        -1586259377491,
+        360041223754
+      ],
+      "primary": 1,
+      "primary_radius": 11135697151,
+      "raw": 0,
+      "raw_radius": 22294908051,
+      "tape": "368f3e24c5518670db59ae2c3a6c2c73ba2f31390e90be702ec0860ad46c8955",
+      "transport": 1,
+      "transport_radius": 15513427168
+    },
+    {
+      "gap": 1162982797081,
+      "pilot": [
+        -1616096089746,
+        348162387796
+      ],
+      "primary": 1,
+      "primary_radius": 11124393053,
+      "raw": 0,
+      "raw_radius": 22271693875,
+      "tape": "8e12cbe808abe69ecb40a78e4978d86c805cdd7f60f2be14712e6fe058e3984f",
+      "transport": 1,
+      "transport_radius": 15472356126
+    },
+    {
+      "gap": 1163006832620,
+      "pilot": [
+        -1574063417548,
+        390229539089
+      ],
+      "primary": 1,
+      "primary_radius": 11124364125,
+      "raw": 0,
+      "raw_radius": 22271634612,
+      "tape": "8994217a1d31d5cccacb1f79043902948232c5ec5660f50b6b5cc2748f5c6ca7",
+      "transport": 1,
+      "transport_radius": 15472250270
+    },
+    {
+      "gap": 1987616585715,
+      "pilot": [
+        1314761075919,
+        155848975350
+      ],
+      "primary": 1,
+      "primary_radius": 10547023666,
+      "raw": 0,
+      "raw_radius": 21096691166,
+      "tape": "9de38cb9c577443df3566a81731fb0b68b1443a3ab91a49d27be4662cb0ac923",
+      "transport": 1,
+      "transport_radius": 11939567065
+    },
+    {
+      "gap": 1994211914459,
+      "pilot": [
+        1316489035547,
+        153639384911
+      ],
+      "primary": 1,
+      "primary_radius": 10546854368,
+      "raw": 0,
+      "raw_radius": 21096334640,
+      "tape": "85834429e9b30c11512ab41d7189d48c48200db6b04bc6719d421bbedd68bedf",
+      "transport": 1,
+      "transport_radius": 11937771025
+    },
+    {
+      "gap": 1981810443362,
+      "pilot": [
+        1312507682521,
+        156937636096
+      ],
+      "primary": 1,
+      "primary_radius": 10547179796,
+      "raw": 0,
+      "raw_radius": 21097019543,
+      "tape": "bdd04bf92731be9cc478f237310e7237a957750a504a334a0240c36113794c74",
+      "transport": 1,
+      "transport_radius": 11941265625
+    },
+    {
+      "gap": 1988014729082,
+      "pilot": [
+        1293470187791,
+        134263572206
+      ],
+      "primary": 1,
+      "primary_radius": 10547016153,
+      "raw": 0,
+      "raw_radius": 21096675122,
+      "tape": "ab65738b76d97636e6fc08e4ea99185ee38a7c8c7351051c5e8101803359263e",
+      "transport": 1,
+      "transport_radius": 11939503726
+    },
+    {
+      "gap": 1988026969177,
+      "pilot": [
+        1335532093649,
+        176307885388
+      ],
+      "primary": 1,
+      "primary_radius": 10547016340,
+      "raw": 0,
+      "raw_radius": 21096675475,
+      "tape": "fc86e1d54f52925b2bd28f7456caca0f603873886042316a36764aaf2793e67f",
+      "transport": 1,
+      "transport_radius": 11939509360
+    },
+    {
+      "gap": 1092573839767,
+      "pilot": [
+        801928632082,
+        410403703867
+      ],
+      "primary": 1,
+      "primary_radius": 10553059201,
+      "raw": 0,
+      "raw_radius": 21113645568,
+      "tape": "5054016e1fe5fda9fb0e3bf856720516e30526d35ec6736cd17c012e1681792f",
+      "transport": 1,
+      "transport_radius": 11893531359
+    },
+    {
+      "gap": 1103939514913,
+      "pilot": [
+        804662337464,
+        409055872446
+      ],
+      "primary": 1,
+      "primary_radius": 10552327601,
+      "raw": 0,
+      "raw_radius": 21111994479,
+      "tape": "d670cf3a4391ca047e3a67d6e960ea27764f47d8af60fc2be79d1b33fe60dbb4",
+      "transport": 1,
+      "transport_radius": 11884634260
+    },
+    {
+      "gap": 1081345607017,
+      "pilot": [
+        800274838646,
+        412791373792
+      ],
+      "primary": 1,
+      "primary_radius": 10553797452,
+      "raw": 0,
+      "raw_radius": 21115315033,
+      "tape": "695f4bf2f207345312dcc16dd57b004808f4c79f42f5b6ee0bad444f4443e09c",
+      "transport": 1,
+      "transport_radius": 11902531198
+    },
+    {
+      "gap": 1092680936048,
+      "pilot": [
+        781449168156,
+        389893462215
+      ],
+      "primary": 1,
+      "primary_radius": 10553050922,
+      "raw": 0,
+      "raw_radius": 21113627101,
+      "tape": "2e3d59ba92c2dbc6645d851397b5742a864626a67160388fbde7be8dc3091a8d",
+      "transport": 1,
+      "transport_radius": 11893426655
+    },
+    {
+      "gap": 1092720982882,
+      "pilot": [
+        823508797650,
+        431932994285
+      ],
+      "primary": 1,
+      "primary_radius": 10553049286,
+      "raw": 0,
+      "raw_radius": 21113623231,
+      "tape": "617e0588f0cc7cc40497c423ed7e66bd1db4779bb6b22014ff9062418cd9c410",
+      "transport": 1,
+      "transport_radius": 11893409947
+    },
+    {
+      "gap": 2860509458915,
+      "pilot": [
+        -1083908541695,
+        1863304041486
+      ],
+      "primary": 1,
+      "primary_radius": 10559256605,
+      "raw": 0,
+      "raw_radius": 21120224167,
+      "tape": "a324340d9bf0bee0339e3dea54d6559886c8e2908db6486db5599e190ebbe780",
+      "transport": 1,
+      "transport_radius": 12276171288
+    },
+    {
+      "gap": 2864770332315,
+      "pilot": [
+        -1087434455933,
+        1864278348678
+      ],
+      "primary": 1,
+      "primary_radius": 10559173851,
+      "raw": 0,
+      "raw_radius": 21120053732,
+      "tape": "82c19537f88a72c9ed40134f64e190c8f666121c574b99de3dbc03e3705ff42e",
+      "transport": 1,
+      "transport_radius": 12275314339
+    },
+    {
+      "gap": 2856148378387,
+      "pilot": [
+        -1083361880627,
+        1859536700794
+      ],
+      "primary": 1,
+      "primary_radius": 10559348782,
+      "raw": 0,
+      "raw_radius": 21120413676,
+      "tape": "8c125afbedb185b96a7c0f3b1a3d9b89bd94d0f54cb650eca9bd637f9e82549d",
+      "transport": 1,
+      "transport_radius": 12277173676
+    },
+    {
+      "gap": 2860457472044,
+      "pilot": [
+        -1106426197752,
+        1840885129064
+      ],
+      "primary": 1,
+      "primary_radius": 10559261373,
+      "raw": 0,
+      "raw_radius": 21120233808,
+      "tape": "6cea56c539b1db8613f0b69c3499d96075d2f32d34e88f93adb5ae776bcbd6ff",
+      "transport": 1,
+      "transport_radius": 12276244678
+    },
+    {
+      "gap": 2860467735692,
+      "pilot": [
+        -1064373538333,
+        1882933319893
+      ],
+      "primary": 1,
+      "primary_radius": 10559260795,
+      "raw": 0,
+      "raw_radius": 21120232634,
+      "tape": "d393faafdf2e191a1d65ed24a0fd11563206f5cec8c3364911a3a1a37beae70f",
+      "transport": 1,
+      "transport_radius": 12276236799
+    },
+    {
+      "gap": 418430782937,
+      "pilot": [
+        -680002849231,
+        1336222031506
+      ],
+      "primary": 3,
+      "primary_radius": 9194108964,
+      "raw": 2,
+      "raw_radius": 18469012070,
+      "tape": "54fb810610739f20164b80dfc672cb4e99da84d09768b756379a5dbfe6a26ea0",
+      "transport": 3,
+      "transport_radius": 12391742945
+    },
+    {
+      "gap": 448334841506,
+      "pilot": [
+        -753174152983,
+        1407149063296
+      ],
+      "primary": 2,
+      "primary_radius": 17300960622,
+      "raw": 2,
+      "raw_radius": 17300960622,
+      "tape": "df6f58e776ea0dbc54910b20d69e622a561cc80f534811118cde8a7470fce1f7",
+      "transport": 3,
+      "transport_radius": 11649862300
+    },
+    {
+      "gap": 389431850513,
+      "pilot": [
+        -611587724971,
+        1264918029584
+      ],
+      "primary": 3,
+      "primary_radius": 9843976365,
+      "raw": 2,
+      "raw_radius": 19788525790,
+      "tape": "89b2ec95c8c31242d4bb0320aad7728b3113dfd44060df3050b8c3ab1c557019",
+      "transport": 3,
+      "transport_radius": 13251979308
+    },
+    {
+      "gap": 419874901768,
+      "pilot": [
+        -705793125466,
+        1317400693504
+      ],
+      "primary": 3,
+      "primary_radius": 9164242110,
+      "raw": 2,
+      "raw_radius": 18408435947,
+      "tape": "746c9e67da0e27211780ae4e45e03bd45078aece5f1686305d1e70bcaca01f78",
+      "transport": 3,
+      "transport_radius": 12352907073
+    },
+    {
+      "gap": 419959954281,
+      "pilot": [
+        -663951897188,
+        1359649544035
+      ],
+      "primary": 3,
+      "primary_radius": 9162478910,
+      "raw": 2,
+      "raw_radius": 18404860188,
+      "tape": "c751008fff04701897cd93bffead0d275410feeb741189889e7dabd55db2b770",
+      "transport": 3,
+      "transport_radius": 12350616668
+    },
+    {
+      "gap": 3234053737218,
+      "pilot": [
+        -534692045859,
+        -1212781459098
+      ],
+      "primary": 1,
+      "primary_radius": 10524716081,
+      "raw": 0,
+      "raw_radius": 21050302408,
+      "tape": "6022a378e116b4eb7b8f79de2072d590e441bf83b1a3bd7bf421414eb49a19ea",
+      "transport": 1,
+      "transport_radius": 11359874681
+    },
+    {
+      "gap": 3237945567898,
+      "pilot": [
+        -533606473433,
+        -1212567548763
+      ],
+      "primary": 1,
+      "primary_radius": 10524733328,
+      "raw": 0,
+      "raw_radius": 21050335653,
+      "tape": "00e810fccfe786bb528f151d8239fc99badf500665964393980136ad5f9a4304",
+      "transport": 1,
+      "transport_radius": 11360344718
+    },
+    {
+      "gap": 3230315456777,
+      "pilot": [
+        -534776148201,
+        -1212058785934
+      ],
+      "primary": 1,
+      "primary_radius": 10524700093,
+      "raw": 0,
+      "raw_radius": 21050271642,
+      "tape": "46f9dffac6bfc6ce7257a3f992ea4b0689edba2edf035e62a46f63d506591e5f",
+      "transport": 1,
+      "transport_radius": 11359431466
+    },
+    {
+      "gap": 3234126939406,
+      "pilot": [
+        -555221179900,
+        -1233333736402
+      ],
+      "primary": 1,
+      "primary_radius": 10524716411,
+      "raw": 0,
+      "raw_radius": 21050303045,
+      "tape": "4ad6f1698801e1fff94adbfae2e8f3e00924a3014470aa27cd521e6c8e6a9e08",
+      "transport": 1,
+      "transport_radius": 11359884875
+    },
+    {
+      "gap": 3234138585590,
+      "pilot": [
+        -513161016281,
+        -1191293023790
+      ],
+      "primary": 1,
+      "primary_radius": 10524716551,
+      "raw": 0,
+      "raw_radius": 21050303325,
+      "tape": "930b8b5c20e20eb290422d17d6ee16746843d4d527aa256adc8f01158c4443a6",
+      "transport": 1,
+      "transport_radius": 11359891294
+    },
+    {
+      "gap": 1638554065939,
+      "pilot": [
+        721214217112,
+        324123390950
+      ],
+      "primary": 1,
+      "primary_radius": 10524523758,
+      "raw": 0,
+      "raw_radius": 21051549584,
+      "tape": "b995acdbce9186562fbc462ec4fb989693405481f3884b5ea45c84fab52e340a",
+      "transport": 1,
+      "transport_radius": 11397125157
+    },
+    {
+      "gap": 1646004165503,
+      "pilot": [
+        721768286217,
+        322870995239
+      ],
+      "primary": 1,
+      "primary_radius": 10524483712,
+      "raw": 0,
+      "raw_radius": 21051448747,
+      "tape": "9904a1e79a0224eac2a29c3bf1e6ef09470f70dbd4e2744cc60f67345f8b7c1f",
+      "transport": 1,
+      "transport_radius": 11396333859
+    },
+    {
+      "gap": 1630957151047,
+      "pilot": [
+        719584299031,
+        324373172046
+      ],
+      "primary": 1,
+      "primary_radius": 10524564041,
+      "raw": 0,
+      "raw_radius": 21051651532,
+      "tape": "acff1bd9048dff58032ff6fd34fd169b04673dc6701c52eb43efaa0c34465ee0",
+      "transport": 1,
+      "transport_radius": 11397905208
+    },
+    {
+      "gap": 1638490509465,
+      "pilot": [
+        699648924497,
+        302596728277
+      ],
+      "primary": 1,
+      "primary_radius": 10524523349,
+      "raw": 0,
+      "raw_radius": 21051548879,
+      "tape": "0bfe8761b9b8f6cb7a682af26e3474bd9cfa15010f174d7dd717e4b9af9f4e41",
+      "transport": 1,
+      "transport_radius": 11397103056
+    },
+    {
+      "gap": 1638505353007,
+      "pilot": [
+        741707755118,
+        344643344602
+      ],
+      "primary": 1,
+      "primary_radius": 10524523550,
+      "raw": 0,
+      "raw_radius": 21051549265,
+      "tape": "031c27d8187c69c5875b7ae0df771bdb72ead2b70877e943dc21f7393dbf35a8",
+      "transport": 1,
+      "transport_radius": 11397112339
+    },
+    {
+      "gap": 855260190366,
+      "pilot": [
+        -394096568139,
+        45907361652
+      ],
+      "primary": 1,
+      "primary_radius": 10625195064,
+      "raw": 0,
+      "raw_radius": 21269255049,
+      "tape": "5a905e3ad0359e5616c44622582912ce3458422b035eabace833805addbd44ed",
+      "transport": 1,
+      "transport_radius": 12684987951
+    },
+    {
+      "gap": 870821443149,
+      "pilot": [
+        -398426980849,
+        49567640832
+      ],
+      "primary": 1,
+      "primary_radius": 10621028977,
+      "raw": 0,
+      "raw_radius": 21260010283,
+      "tape": "3eb08a93020a3de327f08cff18668d6b48cba1d8ab5208237aa83183a3e719b1",
+      "transport": 1,
+      "transport_radius": 12652186942
+    },
+    {
+      "gap": 842027738752,
+      "pilot": [
+        -391367704146,
+        41834437891
+      ],
+      "primary": 1,
+      "primary_radius": 10628924061,
+      "raw": 0,
+      "raw_radius": 21277542517,
+      "tape": "3d54443822689288ab5865de09718cbd045bbf17ad98a8c77474ebd2598da671",
+      "transport": 1,
+      "transport_radius": 12713959872
+    },
+    {
+      "gap": 856529528780,
+      "pilot": [
+        -415951211066,
+        24703584648
+      ],
+      "primary": 1,
+      "primary_radius": 10624843286,
+      "raw": 0,
+      "raw_radius": 21268474539,
+      "tape": "f5d6e4b296d99f5dde227cbd3db627c28bf424980661bc186d43e91479b1bb99",
+      "transport": 1,
+      "transport_radius": 12682258732
+    },
+    {
+      "gap": 856561652794,
+      "pilot": [
+        -373905898720,
+        66760918826
+      ],
+      "primary": 1,
+      "primary_radius": 10624832193,
+      "raw": 0,
+      "raw_radius": 21268450251,
+      "tape": "a131505c6fd456fb87360d9dfa62996b99f1ff34a3d31aae26519db30088c8aa",
+      "transport": 1,
+      "transport_radius": 12682170591
+    },
+    {
+      "gap": 1609013830140,
+      "pilot": [
+        475777348427,
+        -1609122194620
+      ],
+      "primary": 1,
+      "primary_radius": 10705706096,
+      "raw": 0,
+      "raw_radius": 21418889270,
+      "tape": "7124be675489355ed745d5832d6046750a458ac325d4b8b1ad50dd044ea0397e",
+      "transport": 1,
+      "transport_radius": 13413139812
+    },
+    {
+      "gap": 1616111225158,
+      "pilot": [
+        480741374707,
+        -1613381935400
+      ],
+      "primary": 1,
+      "primary_radius": 10704115901,
+      "raw": 0,
+      "raw_radius": 21415623975,
+      "tape": "3490a772a7e83e84172c52a8daaeb810fac9080792fa167edc805bd50eae18a2",
+      "transport": 1,
+      "transport_radius": 13403324578
+    },
+    {
+      "gap": 1600773593960,
+      "pilot": [
+        470449027836,
+        -1603761204094
+      ],
+      "primary": 1,
+      "primary_radius": 10707585577,
+      "raw": 0,
+      "raw_radius": 21422748700,
+      "tape": "3d353cc580d25bcb043cc4e85d3e72b3a5e896be42899564d9b22a0ccdbff88f",
+      "transport": 1,
+      "transport_radius": 13424681494
+    },
+    {
+      "gap": 1608450285947,
+      "pilot": [
+        454571952127,
+        -1629600702078
+      ],
+      "primary": 1,
+      "primary_radius": 10705834036,
+      "raw": 0,
+      "raw_radius": 21419151969,
+      "tape": "694f08184d2e9256d2c5e9641875d3fa8930036f9a6e5e2d7b443db69ddab7b1",
+      "transport": 1,
+      "transport_radius": 13413928036
+    },
+    {
+      "gap": 1608471096685,
+      "pilot": [
+        496642046155,
+        -1587566033196
+      ],
+      "primary": 1,
+      "primary_radius": 10705830784,
+      "raw": 0,
+      "raw_radius": 21419145238,
+      "tape": "98315c10acca6185d5b055f2c7a51a29f7b668946d9386172493c253a7c05b3a",
+      "transport": 1,
+      "transport_radius": 13413909984
+    },
+    {
+      "gap": 1331273999963,
+      "pilot": [
+        1858292914711,
+        -260945436501
+      ],
+      "primary": 1,
+      "primary_radius": 10925259563,
+      "raw": 0,
+      "raw_radius": 21865451350,
+      "tape": "582b0c95c6382aa5613935da1a08179d82de0469f6956f3dab73fee28abcb98f",
+      "transport": 1,
+      "transport_radius": 14719363335
+    },
+    {
+      "gap": 1339665608140,
+      "pilot": [
+        1863266467363,
+        -269329046389
+      ],
+      "primary": 1,
+      "primary_radius": 10920296560,
+      "raw": 0,
+      "raw_radius": 21855268058,
+      "tape": "ca76e100afa1854b331e15f3f4ccbae80c59cf3c8b87293f6bab6f04da736641",
+      "transport": 1,
+      "transport_radius": 14697020504
+    },
+    {
+      "gap": 1321112023946,
+      "pilot": [
+        1848152794525,
+        -254875420526
+      ],
+      "primary": 1,
+      "primary_radius": 10931379084,
+      "raw": 0,
+      "raw_radius": 21878010421,
+      "tape": "b2eb5a3ab05061f3aa14c655e036539114a0d751e3067815349bab1c7c5fa387",
+      "transport": 1,
+      "transport_radius": 14746765744
+    },
+    {
+      "gap": 1330405511216,
+      "pilot": [
+        1834695441947,
+        -283139387910
+      ],
+      "primary": 1,
+      "primary_radius": 10925769336,
+      "raw": 0,
+      "raw_radius": 21866497754,
+      "tape": "38229f0f04f7dbbf7c68f3b60fb0bc9aa141aed1714513205cdf8f6ecae7d11f",
+      "transport": 1,
+      "transport_radius": 14721652217
+    },
+    {
+      "gap": 1330436806920,
+      "pilot": [
+        1876775193290,
+        -241116452395
+      ],
+      "primary": 1,
+      "primary_radius": 10925753222,
+      "raw": 0,
+      "raw_radius": 21866464596,
+      "tape": "48ec60e3775bfac62596a8a1f2e8646694021a726b15a5a822c4f7d1c8e07099",
+      "transport": 1,
+      "transport_radius": 14721580457
+    },
+    {
+      "gap": 1893939803925,
+      "pilot": [
+        1287628652257,
+        -595503562908
+      ],
+      "primary": 1,
+      "primary_radius": 10601946308,
+      "raw": 0,
+      "raw_radius": 21208013625,
+      "tape": "b2ce00281a05726e9d6ed692585f8f801924bed94c220b3f7413ac8977cfca5a",
+      "transport": 1,
+      "transport_radius": 12687690766
+    },
+    {
+      "gap": 1900062200051,
+      "pilot": [
+        1290016485516,
+        -599238776172
+      ],
+      "primary": 1,
+      "primary_radius": 10601468979,
+      "raw": 0,
+      "raw_radius": 21207027660,
+      "tape": "0a90f1374c5787712d0b9f145d690910c32f714e8d0e4d054a2344e61b1b89ca",
+      "transport": 1,
+      "transport_radius": 12683493508
+    },
+    {
+      "gap": 1887042648752,
+      "pilot": [
+        1283177979693,
+        -593085931385
+      ],
+      "primary": 1,
+      "primary_radius": 10602490410,
+      "raw": 0,
+      "raw_radius": 21209137601,
+      "tape": "71cbf4f55acc5cf06644bcf41ac3bdc0d9f37fd50d8a041a49b797111bb1bcdb",
+      "transport": 1,
+      "transport_radius": 12692486538
+    },
+    {
+      "gap": 1893557354682,
+      "pilot": [
+        1265570312639,
+        -617189117503
+      ],
+      "primary": 1,
+      "primary_radius": 10601977009,
+      "raw": 0,
+      "raw_radius": 21208077010,
+      "tape": "ccb9a5e3f93775e8d560695525894b958946c11fa5e5889e36afe90367d571b6",
+      "transport": 1,
+      "transport_radius": 12687962085
+    },
+    {
+      "gap": 1893569873765,
+      "pilot": [
+        1307635199522,
+        -575146637047
+      ],
+      "primary": 1,
+      "primary_radius": 10601976840,
+      "raw": 0,
+      "raw_radius": 21208076621,
+      "tape": "4d83533159c777f8504678a093f129223bb5484e4257737d001cfe0bfbc35f48",
+      "transport": 1,
+      "transport_radius": 12687962973
+    },
+    {
+      "gap": 1879398733755,
+      "pilot": [
+        -824973838205,
+        1014637226873
+      ],
+      "primary": 1,
+      "primary_radius": 10592993102,
+      "raw": 0,
+      "raw_radius": 21190110010,
+      "tape": "7a5f85460bcba0894d16a746081ac621c26ad95c5f66c95957e4536de14a4a16",
+      "transport": 1,
+      "transport_radius": 12615102359
+    },
+    {
+      "gap": 1886231993449,
+      "pilot": [
+        -827925089912,
+        1018271363914
+      ],
+      "primary": 1,
+      "primary_radius": 10592471213,
+      "raw": 0,
+      "raw_radius": 21189030824,
+      "tape": "fa34e653c2a7fa578ef974778e6bf910484b7b96437541e612b923971118732e",
+      "transport": 1,
+      "transport_radius": 12610314524
+    },
+    {
+      "gap": 1873102498345,
+      "pilot": [
+        -821849542713,
+        1011541602981
+      ],
+      "primary": 1,
+      "primary_radius": 10593465788,
+      "raw": 0,
+      "raw_radius": 21191088200,
+      "tape": "b990c75ed1aa9159ca77008669829b0c5e3b348a748ead145c5390c319944033",
+      "transport": 1,
+      "transport_radius": 12619414646
+    },
+    {
+      "gap": 1879668327092,
+      "pilot": [
+        -845914783876,
+        993885096708
+      ],
+      "primary": 1,
+      "primary_radius": 10592966981,
+      "raw": 0,
+      "raw_radius": 21190056251,
+      "tape": "a8bd14c941f54380c2e181a41a597a4fc3d90ef643751cff83e039b95d619765",
+      "transport": 1,
+      "transport_radius": 12614848365
+    },
+    {
+      "gap": 1879689091998,
+      "pilot": [
+        -803871148965,
+        1035939170362
+      ],
+      "primary": 1,
+      "primary_radius": 10592964655,
+      "raw": 0,
+      "raw_radius": 21190051477,
+      "tape": "e5387b2606c956ef14fb728a4e471483cc56aead1189b1f6134447e01f00a41e",
+      "transport": 1,
+      "transport_radius": 12614824472
+    }
+  ],
+  "rules": [
+    "2278157991729399794354640611114270171427975525148212909698486328125/2465036157251131752059209388606235144339926365001794151058923665631",
+    "-62907888270863642461531847348828014773829914606719/152214200233450528559804138174517974884637692126081",
+    "389202965950287650910763966641622575919528952406068638052551705795/2465036157251131752059209388606235144339926365001794151058923665631"
+  ]
+}
