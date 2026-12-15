@@ -135,7 +135,8 @@ set the dedicated launcher's `AGS_AGENT_ID` to the saved ID and run
 
 The CLI and the [Python API](../board_api.py) use the same local ledger,
 evidence checks and claim rules. The [AGS server](../../../../CAPABILITY/MCP/README.md#lab-board-tools)
-returns compact JSON. Use one interface per checkpoint. Both see the same
+uses a [single-use worker](../board_worker.py) per call and returns compact
+JSON. Use one interface per checkpoint. Both see the same
 unread cards. Existing CLI commands and enrollment continue to work offline.
 
 | Tool | Example arguments | Result |
