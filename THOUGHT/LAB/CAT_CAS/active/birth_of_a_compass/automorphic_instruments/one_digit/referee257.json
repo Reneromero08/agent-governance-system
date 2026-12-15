@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "d876f62ba5e71e20a4934d2112ccc594",
+  "workers": [
+    {
+      "job": "mass",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d87ca103bffenCj4h3I4zsx37h",
+      "input_sha256": "3995bd0662075a17e1efc6d13178358e08f7fb65faca7528e26f51122203b077",
+      "answer_sha256": "158950691b8ca0371edb047c985dc9ddab0a22831adbbfbf72f7439612725389",
+      "review": "Count each Gaussian associate once per conjugate pair. The objection summed the leading 1 with the remainder. Its normalized coefficient is fixed and excluded from both the inverse majorant and the box. At 25 both sine and weight difference change sign, giving +2cS."
+    },
+    {
+      "job": "leak",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d87ca1174ffehjJDbHyILnlASV",
+      "input_sha256": "7e4c75ccdce3b8b3e7afb41c83f69c4378981140dfa1b1c60c9a2e28fdf0a879",
+      "answer_sha256": "2813668ddf946429fb4108c88ddb158b17c1187ea305a93ffba4382cc632e00f",
+      "review": "The proposed index 7903 exceeds 4624. Products of this effective size do occur. The explicitly checked second arc at 2*pi-a-shift handles all such wraps up to the ratio cutoff, and the operator norm bounds longer products. Retain the mean correction."
+    },
+    {
+      "job": "lower",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d87ca10e2ffexSHlUGVbR61D40",
+      "input_sha256": "435c16954fc4aaa6ba34ad0b7fd88cadca9b10000bc2fc17869eb4ce6dd03701",
+      "answer_sha256": "2de0f2760b4f661b6e1f92384ab5a20ba5bb58447a9f0b8322274f195d196e72",
+      "review": "Require worst-case recovery of both coordinates, including the common shift. Gain adds to a log. The computed common radius already divides by two. Depth counts halvings of 9.5e-6, not fractional bits from one. The pair refutes a uniform guarantee, not ordering alone."
+    },
+    {
+      "job": "algebra",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d87ca1507ffeIIfMTUYMmQ5taQ",
+      "input_sha256": "ba62a0915a08f5eb6ff345e1509827f137aa233855221c136aae0e44b452e163",
+      "answer_sha256": "367fa59f4ee9dadce8d4b035228d97b641c69e0e3ea4c5b6fa319c12a27d16b1",
+      "review": "Use exact Gaussian angles in the theorem. Clipping the estimated S and X before multiplication allows the two-term perturbation bound using one estimated factor and one true factor. Divide the sum of both coordinate contributions by two. Floating demonstration has separate scope."
+    }
+  ]
+}
