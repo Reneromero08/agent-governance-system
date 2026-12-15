@@ -78,7 +78,7 @@ def predict(mode):
             _,book = pick(material,sides[:LONG])
             entry = buyers(book[-WINDOW:],learner,plan,params,48200+i)
             if name in PRIMARY:
-                raw,_,cost,_ = parent(book,params[0])
+                raw,_,cost,_,_ = parent(book,params[0])
                 entry["rows"]["long44"] = [raw,LONG,cost,int(bool(raw))]
             bag[name] = entry
         archive.append(bag)
