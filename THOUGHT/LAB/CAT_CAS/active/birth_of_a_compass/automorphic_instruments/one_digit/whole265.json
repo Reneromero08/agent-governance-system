@@ -1,0 +1,151 @@
+{
+  "arms": {
+    "active": {
+      "answer": [
+        16,
+        49,
+        0,
+        33,
+        74,
+        8762,
+        5801
+      ],
+      "floor": 7,
+      "groups": 563,
+      "reduced": 498,
+      "trials": [
+        {
+          "answer": null,
+          "depth": 6,
+          "stats": {
+            "disjoint": 2186,
+            "last": 59748,
+            "reuse": 1403
+          },
+          "status": "no",
+          "visits": 7235
+        },
+        {
+          "answer": [
+            16,
+            49,
+            0,
+            33,
+            74,
+            8762,
+            5801
+          ],
+          "depth": 7,
+          "stats": {
+            "disjoint": 23,
+            "last": 2816,
+            "reuse": 3
+          },
+          "status": "yes",
+          "visits": 139
+        }
+      ]
+    },
+    "initial": {
+      "answer": [
+        1,
+        24,
+        33,
+        71,
+        10139,
+        128
+      ],
+      "floor": 6,
+      "groups": 263,
+      "reduced": 232,
+      "trials": [
+        {
+          "answer": [
+            1,
+            24,
+            33,
+            71,
+            10139,
+            128
+          ],
+          "depth": 6,
+          "stats": {
+            "last": 37
+          },
+          "status": "yes",
+          "visits": 8
+        }
+      ]
+    },
+    "uniform": {
+      "answer": [
+        17,
+        0,
+        35,
+        72,
+        130,
+        219
+      ],
+      "floor": 6,
+      "groups": 264,
+      "reduced": 233,
+      "trials": [
+        {
+          "answer": [
+            17,
+            0,
+            35,
+            72,
+            130,
+            219
+          ],
+          "depth": 6,
+          "stats": {
+            "disjoint": 13,
+            "last": 291
+          },
+          "status": "yes",
+          "visits": 67
+        }
+      ]
+    }
+  },
+  "cap": 2000000,
+  "inputs": {
+    "PACK265.md": "da399cb8d83c55396b1a55706126b4f695c1b268516aec4b1565b31afeef0552",
+    "PLAN265.md": "8fa9035682afbc4119704e7cf6aaeabb80be2cc079ca22663fd94515e710c930",
+    "WALL264.md": "ea07d0623d95bb6f99188804ee98e4d4c63e1796356bdf879342f2a21045d30a",
+    "WHOLE265.md": "f41155be77b0865194261da6606acd42e076ed436fc9376e175e351bbbb30ca4",
+    "angle264.json": "80a7ee2166bd4864ae54df04150073a201bc3d9a8e22708ec913462d4a40d445",
+    "attacks264.json": "6ebe0d1e416bce20641f26a317362516e65f5e97d38ce1319c6d3480578da624",
+    "attacks264.py": "b55e412ec715b0df6abd1d5d8d617e303228bfed77abc84edb2cc1023fa9ff86",
+    "challenge263.json": "7c0ae6a84f1b62c6d88b772416eaf2d3864b4bbf224b0785a021cfc8ef13c0f7",
+    "check265.json": "4e1faf16f9261a4925d51ea2efb9d77940bb1fd0d6f2964830bf0b80fd1371e5",
+    "check265.py": "9ef70e5e770d12cb01de5daa8c21a222ef2a908a69d53e8dd5b294dc5a2931d3",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "compact265.json": "53778819b782dd1c7e0d38b3838e00ca18294384e11c684dabc35e7d62fb8f16",
+    "compact265.py": "73d96b8d59072b64d3d0fe7c127ab3d8aaa6b8cc1d001dd8b76fb3bb0263796c",
+    "counter264.json": "2ebfa616f1763adb3f14125ae39371fe481c50f46f1f2a4f8c5056d282631c8a",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "jet263.json": "7ea4c5abf3f108126127d49cc949e7a358bd7b06604771467be9d1f8f726799f",
+    "judge265.json": "e3e94348adcb215070e4b2aa92f12772943ab008a8253a372ae512618a5b6d25",
+    "judge265.py": "9e5461378974604e55e7b1c96d28156b807d8898ee26de2bb1007e52e3e88dbd",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "pack265.json": "240873c0d8e10863085a009d4d15e570b027b314626d3ccde29d4b5a06f8280c",
+    "pack265.py": "1debb9c2c030ad68330024ebdcadc179f8c956178b32c7c9af7013ec3e485fe2",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "reuse264.json": "4fca24ad101feb4ac254a52dc6bb66c9371404fe5dad2e9451b07d48bca9b20b",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "six264.json": "49ab1f71cbc7c26efaf57cdadea4e9f06225424dc8fd29563dd3a2af8d2b5e09",
+    "tree264.json": "ace7d51675f2be29f03d8057040c651715d9e4bc7e56c24e132b2a7ef0cd5937",
+    "wall264.json": "5fcdc1390acddf06d451d7e38da04635a8d30657e55da882db3e4738e14b3a57",
+    "wall264.py": "4b4881e2fc054d0a5d868b5574c133b7668461ae0824b5bf1f568bbafe81684e",
+    "whole265.py": "9aa1dbc0fcd80a4f9b871b2126bd170e11c2fd7933a0a6659cd8213a583f37ee",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  }
+}
