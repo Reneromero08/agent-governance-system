@@ -1,0 +1,31 @@
+{
+  "skill": "delegate",
+  "version": "1.3.0",
+  "mode": "complementary",
+  "reports": [
+    {
+      "job": "detection",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "020664b174bbe79667f7a07dafa980f37a1bc93fab00eb46feac2a4990170c44",
+      "answer_sha256": "9191e1f930e96e2ed817f9a3fb370a5219259c7ebbfb96512051ace5a338bb1c",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "design",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "5ff1e7d641def9c7cda95f638c95d50dca54cec5af28a57cbc91a99c0d540aec",
+      "answer_sha256": "fae795f38dd41413c0c06422445be86ca7c6b9696c9674442b712fe9b07026f1",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "audit",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "5d8a3a25333618a6aa40da30de1437b0060040d13b306d4cecf23e0b98bd85ed",
+      "answer_sha256": "7951fabcbabe4718415b8ab0b914bfa7545ba84b055239b003ea490a423e8a8a",
+      "reused": false,
+      "helpers": 0
+    }
+  ]
+}
