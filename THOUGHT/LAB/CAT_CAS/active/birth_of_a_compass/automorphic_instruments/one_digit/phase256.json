@@ -1,0 +1,133 @@
+{
+  "ambiguity": {
+    "alternative": [
+      2,
+      1
+    ],
+    "damped": [
+      1,
+      2
+    ],
+    "harmonic": [
+      5,
+      4
+    ],
+    "ratios": [
+      "8",
+      "2"
+    ],
+    "second": [
+      "2/9",
+      "8/81"
+    ]
+  },
+  "dense": [
+    {
+      "nonzero": 1182,
+      "normalized": "3577f4d687651d746d92c26b94cd102876c9a43c44c71399d25670f3dead9180",
+      "operations": {
+        "double": 19,
+        "products": 10539,
+        "single": 2496
+      },
+      "top": 4624
+    },
+    {
+      "nonzero": 1172,
+      "normalized": "dd732adba2829897114744198adb30c40ad98efd05bb92ef377c8412b3caebbc",
+      "operations": {
+        "double": 11,
+        "products": 10039,
+        "single": 2490
+      },
+      "top": 4580
+    },
+    {
+      "nonzero": 2,
+      "normalized": "d301e39369a9d98d9b785abe52622bcc9731e9a85d61a98231d6dd7f62f10094",
+      "operations": {
+        "double": 1,
+        "products": 0
+      },
+      "top": 10
+    },
+    {
+      "nonzero": 1,
+      "normalized": "a10c0ca5a215b8af33ea61f8aad67ced14f8bd7406b299267303716d2eb6fe46",
+      "operations": {},
+      "top": 5
+    }
+  ],
+  "dim": 1268,
+  "distinct": 538959,
+  "inputs": {
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "phase256.py": "85edc9cb143bad720f229e4d1a8b8467edda22c2e10299704e77eb7257db182e"
+  },
+  "precision": 1024,
+  "sites": 1077918,
+  "time": [
+    {
+      "modes": [
+        5,
+        10
+      ],
+      "operations": {
+        "double": 1,
+        "products": 0
+      },
+      "places": 20,
+      "ratios": 2,
+      "readings": 4
+    },
+    {
+      "modes": [
+        5,
+        10
+      ],
+      "operations": {
+        "double": 1,
+        "products": 0
+      },
+      "places": 20,
+      "ratios": 2,
+      "readings": 4
+    },
+    {
+      "modes": [
+        5,
+        10,
+        13,
+        20,
+        25,
+        50
+      ],
+      "operations": {
+        "double": 3,
+        "products": 6,
+        "single": 4
+      },
+      "places": 20,
+      "ratios": 12,
+      "readings": 24
+    },
+    {
+      "modes": [
+        5,
+        10,
+        25,
+        61,
+        125,
+        305
+      ],
+      "operations": {
+        "double": 3,
+        "products": 6,
+        "single": 4
+      },
+      "places": 20,
+      "ratios": 12,
+      "readings": 24
+    }
+  ]
+}
