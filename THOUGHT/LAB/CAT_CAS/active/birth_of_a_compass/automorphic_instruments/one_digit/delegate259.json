@@ -1,0 +1,81 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "scope": "Text exploration and adversarial review. Local design, implementation, proof and grading.",
+  "batches": [
+    {
+      "receipt": "c12ef92f06af0838a8a5af6862c2f9f3",
+      "workers": [
+        {
+          "job": "clock",
+          "session": "ses_d8785f2b6ffexUOLPAqV48liW3",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "3526c2b50ba1418f9fa9858960cbb4bfa9ffe1d0636338cca0ce522c1f3460f9",
+          "answer_sha256": "afcbd7e0d8bbb024f1c1b0d8086f85eb59bd740f4ba82f6011201e7f5b1bd433",
+          "review": "Used extrema and a deterministic absolute moment. Independent averaging would not control bounded errors."
+        },
+        {
+          "job": "sharp",
+          "session": "ses_d8785f2c3ffen1NQ0zkSEwit8O",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "99816402f0c3109dad321f0b7101fa3d4f3c24e092124d6017ccdeb12d10bba4",
+          "answer_sha256": "b742ba79b36db00dd3c23f0f5f5c239b39f92c71ff9d6c4b144f8067735bca8d",
+          "review": "Used the linear functional cost. Necessity uses actual opposing worlds, without a linearity assumption."
+        },
+        {
+          "job": "tensor",
+          "session": "ses_d8785f2a8ffec2KNDdzCw7XHvJ",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "cc998882217557bfd6ba21d9e95ca40dfed1edf327abfe2021907e1ce4d1d323",
+          "answer_sha256": "ffeeb6661490bf71b85ae97dcd1da38ef76d89c309fe9fde7efafcb8b7e64317",
+          "review": "Used finite residual products and priced all ratio collisions. A limiting torus average alone does not buy finite observations."
+        },
+        {
+          "job": "duality",
+          "session": "ses_d8785f029ffemgB3PKviRQv8rZ",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "46b6144331c88b870b5ab9d7932e78b3a0aac4009e219bf4acac08c3bbe210c5",
+          "answer_sha256": "8f7944400bef7650b07ed225490ea37b8f272ef125018804339344f388e5c02b",
+          "review": "Kept the possibility of unit L1 response. Rejected the mixed-line product shortcut because angular multiplication has two terms."
+        }
+      ]
+    },
+    {
+      "receipt": "cb8cd9c32116281af78cdd85fd37adcd",
+      "workers": [
+        {
+          "job": "alias",
+          "session": "ses_d8780c969fferHfjbNELMBwYuu",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9ab742c3b371b6b6e9ada84eedc79b569600d8d6b6c2d6bb6184cb370f1bc82d",
+          "answer_sha256": "e70e22c8cb5010e98f88ff28b6d9c9c2306ab8d3154b9f5e2711b69c454bf685",
+          "review": "Checked odd resonance and frequency wrap explicitly. Coarse asymptotic separation alone missed undamping costs."
+        },
+        {
+          "job": "ramify",
+          "session": "ses_d8780c963ffetNiucT17B9eH1a",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "fb5890bf663dabfed0b389161f62e7ea06a757781cc0049dca2bd758f792ce1f",
+          "answer_sha256": "3d9278bf3d4e266fd5465e6ce73bd8494375383410cba478746d8ce516ed313b",
+          "review": "Checked the pure ratio-four inverse coefficient. Used absolute ladder end bounds and a smaller positive taper."
+        },
+        {
+          "job": "error",
+          "session": "ses_d8780c958ffe5vzH06474HK3Oa",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "8f4e6b926561bd889dca71353eeee6004d8da36e7d3af00db4b77ecc4b462274",
+          "answer_sha256": "71465f21d9e0a5046cc630dc0e1224bc0dd0f8e48d467a031cc7260ae94718e5",
+          "review": "Used the squared anchor bound in two overlapping bins with multiplication by the anchor in the output."
+        },
+        {
+          "job": "residual",
+          "session": "ses_d8780c967ffe36GOUwGuHqwKHx",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "e5d5c1998e84c888d8b37a2c7d9b776ee50b3f711b8deecbf26b77285c0b545d",
+          "answer_sha256": "57ef7b5022da93dcfed9ca1d48d3eec8eb30311ec1cc8adf4281ff8847b31609",
+          "review": "Used the true denominator in the log remainder and verified the two-term recurrence."
+        }
+      ]
+    }
+  ]
+}
