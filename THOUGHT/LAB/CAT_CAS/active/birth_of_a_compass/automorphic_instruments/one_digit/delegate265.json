@@ -1,0 +1,72 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "aa98918d3627d1ada54514b64c3cc73c",
+      "workers": [
+        {
+          "job": "squeeze",
+          "session": "ses_d8691fbccffe5x7BlPCq7o75T1",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "748ddbe1de30c2966e275d56125cc1f970c5e2b88ff96cc1ae16b2790be8271d",
+          "answer_sha256": "6c67a44141d4a5473f88d42bd24c5b55a200bd52233c0ea70b3b9daba226afc7",
+          "review": "Kept hard protection of every paid time. Used Euclidean projection, never the suggested permissive slack or deletion of granted sites."
+        },
+        {
+          "job": "price",
+          "session": "ses_d8691fb7affeMXD4jEyyPE3yhC",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a9833ac9f919dfac20a1f906f6344de09c3a4c341dc2591c896ff2c841ee8380",
+          "answer_sha256": "43b830c54def1f609973b5e0b0397dcda6274b72bc31dd7d821ab82bb45a7185",
+          "review": "Used fractional certificates on a common transcript. Dense moment heuristics alone cannot exclude schedules."
+        },
+        {
+          "job": "hit",
+          "session": "ses_d8691fb7cffeaibnEcoeLKDjuX",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "62caec06ab0c859c3496e1840c2f87af419d7d756a8d5c5e03336f4aabd4b607",
+          "answer_sha256": "fcbfb7aa752331896c9b6350e72ff18fa9b3ac6f0db7b0d5e3cff2633ea45462",
+          "review": "Used containment pruning, equal incidence and a shared proof with exact support checks."
+        },
+        {
+          "job": "time",
+          "session": "ses_d8691fb56ffesi5n67C0Z4aeQV",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4d532d4e1096c5482871763dbdb9d04c552b5a941ad3c25fe89c49582fcd5750",
+          "answer_sha256": "54db5e51b96bf70201b19b73d45f8ad54bf819706ead5823f6c35c80df6868f2",
+          "review": "Kept irregular frequencies, complex baseline and a separate midpoint proof. No quadrature assumption."
+        }
+      ]
+    },
+    {
+      "receipt": "91a54d27602d56207fd13109a095b3d0",
+      "workers": [
+        {
+          "job": "masstest",
+          "session": "ses_d868d11d8ffeTnZphqv7HT7fDo",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "b253872f68e8273ef8e5a5ef5ef9620fb04568ea6fab516fb1b137fcbe74d85c",
+          "answer_sha256": "f4a8be9be3a3f597e2160ff31047324bbc87c280b7b30af057d937122f687381",
+          "review": "Charged distinct visits only. Distinguished diameter from point radius. A weaker path-dependent bound alone does not refute the certificate."
+        },
+        {
+          "job": "active",
+          "session": "ses_d868d11d5ffepTKtcXz43gwD7m",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2d38bb9acd7361a1c262f63ce6d9266489bd3c92a393b259a21b1b60b5c85982",
+          "answer_sha256": "a3c9d82835d3f8c23597c98ac186f3558347a30edd491a562704038228ab75e0",
+          "review": "Used exact integer tests to examine the proposed heuristic. Large support alone does not establish degeneracy."
+        },
+        {
+          "job": "lowergap",
+          "session": "ses_d868d0f8affe62Be811bEKHGXY",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "4f42b49f51001f555b2d863868c095dbc38f523ef8dbc4813d99c83a479eae7b",
+          "answer_sha256": "1222455d0cb673c7e7e6d7820d54059b9817dede613d2faa01515fd2e2dbfef3",
+          "review": "Used support splits with terminal intersections instead of fractional leaves. Strict integral thresholds require exceeding the multiple."
+        }
+      ]
+    }
+  ]
+}
