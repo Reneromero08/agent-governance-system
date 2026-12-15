@@ -96,7 +96,8 @@ def run():
     ctx.prec,ctx.threads = 192,1
     predictions = load("posterior260.json")["rows"]
     amps = [(arb(m)/5)**(arb(13)/4) for m in NS]
-    env = dict.union(*caps())
+    odds,ladder = caps()
+    env = odds | ladder
     out = []
     for i,inputs,truth,p,t,u in zip(ids,packet.T,data,predictions,
             load("contour260.json")["rows"],load("tight260.json")["rows"],strict=True):
