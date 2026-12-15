@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "menu255.json": "3ab0ace3ffbb65fbd7e853709fd55094b676bfa7c125b799912acbfa0fcd928f",
+    "optimum255.json": "4e7d08a17ab91a8bf701ac5b832172cf0cf2b68ad8d93eea9285f92acba6a549",
+    "signal255.py": "ace3ee17e94030c6b51a50be4c84e8304a1d741379910b0bd20860b04b5405d1"
+  },
+  "results": [
+    {
+      "classes": [
+        1,
+        5
+      ],
+      "code": "000101110001",
+      "hist": [
+        74,
+        2
+      ],
+      "plans": 2850,
+      "width": 12
+    },
+    {
+      "classes": [
+        0,
+        1,
+        5
+      ],
+      "code": "101100001010101111110111101011000101001",
+      "hist": [
+        68,
+        6,
+        2
+      ],
+      "plans": 527964740100,
+      "width": 39
+    }
+  ]
+}
