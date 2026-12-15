@@ -825,6 +825,75 @@ def _nxn_compression_check(content: str, relpath: str) -> List[str]:
     return violations
 
 
+def _is_exact_circuit_check(test: ast.expr) -> bool:
+    """Require both output and restoration error counts to be exactly zero."""
+    if not isinstance(test, ast.BoolOp) or not isinstance(test.op, ast.And):
+        return False
+    counters = {}
+    for term in test.values:
+        match term:
+            case ast.Compare(
+                left=ast.Subscript(value=ast.Name(id=name), slice=ast.Constant(value=key)),
+                ops=[ast.Eq()], comparators=[ast.Constant(value=0)],
+            ):
+                counters.setdefault(name, set()).add(key)
+            case _:
+                return False
+    return len(test.values) == 2 and any(
+        keys & {"errs", "errors", "mismatches"} and keys & {"rest", "restoration_errors"}
+        for keys in counters.values()
+    )
+
+
+def _is_status_tally(field: ast.keyword) -> bool:
+    """Recognize a direct sum of existing status fields, without thresholds."""
+    match field:
+        case ast.keyword(arg="gate", value=ast.Call(
+            func=ast.Name(id="sum"), keywords=[],
+            args=[ast.GeneratorExp(
+                elt=ast.Subscript(value=ast.Name(id=row), slice=ast.Constant(value="passed" | "failed")),
+                generators=[ast.comprehension(target=ast.Name(id=item), ifs=[])],
+            )],
+        )):
+            return row == item
+    return False
+
+
+def _has_hardening_gate(content: str) -> bool:
+    # Preserve standalone, snake_case and camelCase labels without treating
+    # word endings like "delegate" and "conjugate" as gates.
+    gate = r'(?:(?<![a-zA-Z])(?i:gate)|(?<=[a-z])(?:Gate|GATE))'
+    # Distinguish numbered gates from circuit resource counts ("8-gate 7-query").
+    numbered = re.compile(r'(?i:hardening[\s_-]*gate)|' + gate + r'(?:\s+|[_-]|\s*#\s*)\d')
+    if numbered.search(re.sub(r'\b\d+-gate(?=\s+\d+-query\b)', '', content, flags=re.I)):
+        return True
+    status = re.compile(gate + r'.*(?i:pass|fail)')
+    if not status.search(content):
+        return False
+
+    # A count of existing decisions and an exact circuit invariant are not
+    # empirical decisions. Only mask the recognized expression, never its line.
+    try:
+        tree = ast.parse(content)
+    except (SyntaxError, ValueError, RecursionError):
+        return True
+    lines = content.encode("utf-8").split(b"\n")  # AST columns count UTF-8 bytes.
+    for node in ast.walk(tree):
+        match node:
+            case ast.Call(func=ast.Name(id="dict"), keywords=fields):
+                for field in fields:
+                    if _is_status_tally(field):
+                        i, start = field.lineno - 1, field.col_offset
+                        lines[i] = lines[i][:start] + b"    " + lines[i][start + 4:]
+            case ast.Assert(test=test, msg=ast.JoinedStr(values=[
+                ast.Constant(value=label), ast.FormattedValue(value=ast.Name(), format_spec=None)
+            ]) as msg) if _is_exact_circuit_check(test):
+                if msg.lineno == msg.end_lineno and label.strip().lower() == "gate failed:":
+                    i, start, end = msg.lineno - 1, msg.col_offset, msg.end_col_offset
+                    lines[i] = lines[i][:start] + b" " * (end - start) + lines[i][end:]
+    return bool(status.search(b"\n".join(lines).decode("utf-8")))
+
+
 def _missing_null_model_check(content: str, relpath: str) -> List[str]:
     """
     M-5: Flag hardening gates without null model comparison.
@@ -832,16 +901,13 @@ def _missing_null_model_check(content: str, relpath: str) -> List[str]:
     baseline would fail.
     """
     violations = []
-    has_gates = bool(re.search(
-        r'GATE\s+\d|HARDENING\s+GATE|GATE.*PASS|GATE.*FAIL',
-        content, re.IGNORECASE))
     has_null = bool(re.search(
         r'null|baseline|shuffle|permut|randomiz',
         content, re.IGNORECASE))
     # Exempt validation scripts (they are the null models)
     is_validation = 'validation' in relpath.lower()
 
-    if has_gates and not has_null and not is_validation:
+    if not has_null and not is_validation and _has_hardening_gate(content):
         violations.append(
             f"{relpath}: M-5 MISSING NULL MODEL — "
             f"Hardening gates present but no null/shuffled/random baseline "
@@ -863,9 +929,10 @@ def _missing_statistics_check(content: str, relpath: str) -> List[str]:
         r'deterministic.*(identity|computation|evaluation|topological|invariant|pass.fail|binary)|'
         r'analytic\s+(identity|transform)|no\s+empirical\s+variance',
         content, re.IGNORECASE))
-    has_numeric_output = bool(re.search(
-        r'print\(.*\d+\.\d+.*\)|log_and_print\(.*\d+\.\d+.*\)',
-        content))
+    # A dotted version (4.35.0) is not a measurement. Keep every other
+    # decimal in the same message eligible for the statistics check.
+    output = re.sub(r'(?<!\d)\d+(?:\.\d+){2,}', '<version>', content)
+    has_numeric_output = bool(re.search(r'(?:log_and_)?print\(.*\d+\.\d+.*\)', output))
 
     if has_numeric_output and not has_results:
         violations.append(

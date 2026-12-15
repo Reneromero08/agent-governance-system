@@ -4,6 +4,9 @@
 
 ## 2026-12-15 — Release preparation
 
+- Correct CAT_CAS critic matches on filenames, circuit counts, verification
+  diagnostics and software versions. Test that hardening gates still require
+  a baseline and measured results still require statistics in the same files.
 - Document the governance checks, live MCP tools and research entrypoints.
   Connect workflow filters, commands and Git evidence rules to the current layout.
 - Verify the full tracked inventory for new release seals, including Unicode

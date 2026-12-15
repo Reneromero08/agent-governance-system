@@ -74,6 +74,57 @@ def test_cat_cas_manifesto_helpers_detect_real_violations() -> None:
     assert not critic._nxn_compression_check("H = np.zeros((N, N))\n", "linear.py")
 
 
+_GATE_COUNT = 'summary = dict(gate=sum(row["passed"] for row in rows))'
+_CIRCUIT_CHECK = 'assert run["errs"] == 0 and run["rest"] == 0, f"Gate failed: {run}"'
+
+
+@pytest.mark.parametrize("source", [
+    '"delegate262.json verify.py CompassDisk.lean"',
+    '"conjugate 2-i"',
+    '"CONJUGATE 2-i"',
+    '"8-gate 7-query reversible circuit"',
+    'first_sample = n_gate - 100_000',
+    _GATE_COUNT,
+    'label = "δ"; ' + _GATE_COUNT,
+    _CIRCUIT_CHECK,
+])
+def test_m5_distinguishes_reporting_from_hardening(source: str) -> None:
+    check = critic._missing_null_model_check
+    assert not check(source, "exp.py")
+    assert check(source + '\nprint("Gate failed")', "exp.py")
+    assert check(source + '; print("GATE 2")', "exp.py")
+
+
+@pytest.mark.parametrize("source", [
+    'print("HARDENING GATE")',
+    'print("8-gate 7-query circuit, GATE 2")',
+    'gate_passed = score > 0.9',
+    'qualityGatePassed = score > 0.9',
+    'print("GATE_3")',
+    'gate = sum(row["passed"] for row in rows) > 5',
+    'assert score > 0.9, "Gate failed"',
+    'assert run["errs"] == 0 and run["rest"] < 1, "Gate failed"',
+    'assert a["errs"] == 0 and b["rest"] == 0, f"Gate failed: {a}"',
+    'assert a["errs"] == 0 and a["rest"] < 1, f"Gate failed: {a}"',
+    'assert run["errs"] == 0 and run["rest"] == 0, "HARDENING GATE 1 failed"',
+    _CIRCUIT_CHECK + '; print("Gate failed")',
+    _GATE_COUNT + '; gate_failed = True',
+    'print("Gate failed"',  # Incomplete source must still be checked.
+])
+def test_m5_preserves_gate_findings(source: str) -> None:
+    assert critic._missing_null_model_check(source, "exp.py")
+
+
+@pytest.mark.parametrize("call", ["print", "log_and_print"])
+def test_m6_distinguishes_versions_from_measurements(call: str) -> None:
+    check = critic._missing_statistics_check
+    assert not check(f'{call}("Lean 4.35.0 Kernel Verification", flush=True)', "exp.py")
+    for text in ("0.91", "Lean 4.35.0 score 0.91", "0.91 with v1.2.34"):
+        source = f'{call}("{text}")'
+        assert check(source, "exp.py")
+        assert not check(source + '\nprint("p=0.02")', "exp.py")
+
+
 def test_check_cat_cas_manifesto_is_diff_scoped(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
