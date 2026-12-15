@@ -1,6 +1,6 @@
 # Platonic Idealism
 
-[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · [Blind reconstruction](NEO_GUARDED.md#10-blind-reconstruction-results) reached 86.55% against 83.12% for matched ridge. All 32,768 candidate decisions agreed with dense J. Includes the original 13/42 transfer result and the [diagnosis of 16 MPNet disagreements](NEO_GUARDED.md#8-why-mpnet-changed-16-signs). Neo3000 e9ea2a3.
+[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · [Frozen receiver transfer](NEO_GUARDED.md#12-transfer-results-and-limits) reached 81.41% with aligned MPNet, 50.45% without alignment and 86.57% with Qwen. A [separate direct probe](NEO_GUARDED.md#13-where-the-lost-accuracy-went) preserved all 32,768 signs after inversion. Includes the [earlier blind test](NEO_GUARDED.md#10-blind-reconstruction-results) and [MPNet diagnosis](NEO_GUARDED.md#8-why-mpnet-changed-16-signs). Neo3000 f6eb2b6.
 
 [**NEO on V15 dirty tape**](NEO_V15.md) · A byte-exact Qwen gate substitution and a separate shared J test with two receivers. Includes rollback, abstentions and the failed compact factors.
 
