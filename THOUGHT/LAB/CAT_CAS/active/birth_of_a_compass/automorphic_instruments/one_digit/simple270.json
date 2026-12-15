@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "allowance": 2660,
+      "drift": 1,
+      "norm": 6651,
+      "seed": "28.367412822",
+      "separation": 10642,
+      "simple": true
+    },
+    {
+      "allowance": 8208,
+      "drift": 1,
+      "norm": 9482,
+      "seed": "28.772202189",
+      "separation": 10756,
+      "simple": true
+    },
+    {
+      "allowance": 38695,
+      "drift": 1,
+      "norm": 40108,
+      "seed": "29.633606069",
+      "separation": 41521,
+      "simple": true
+    },
+    {
+      "allowance": 3350,
+      "drift": 1,
+      "norm": 6426,
+      "seed": "30.054871445",
+      "separation": 9502,
+      "simple": true
+    }
+  ],
+  "unit": 100000
+}
