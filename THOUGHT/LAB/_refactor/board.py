@@ -686,7 +686,7 @@ def main():
         return frontier.main(sys.argv[1:])
     cli = argparse.ArgumentParser(description=__doc__,
                                   epilog="Local commands (COMMAND --help): identity, discover, recall, related, close, cite, impact, require, tasks, reviews, "
-                                         "metrics, audit, verify, artifact, take, extend, drop, decisions, "
+                                         "trail, metrics, audit, verify, artifact, take, extend, drop, decisions, "
                                          "preflight, watch, unwatch, checkpoint, claim, renew, "
                                          "release, leases, subscribe, unsubscribe, pin, unpin, status")
     cli.add_argument("post", nargs="?", help="Show one entry by ID, e.g. GEOM-01")

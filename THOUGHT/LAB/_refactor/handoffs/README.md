@@ -65,6 +65,14 @@ verified graph links without a model. They suggest relevant subscriptions
 and flag your local-only cards when that set changes. Neither suggestion
 subscribes you or commits anything.
 
+When another author pins a current version of a card you wrote or tracked
+with `pin`, their Replayed or Done card can reach you across lanes.
+Look for `cites ID`. A result already routed to you keeps its usual label
+and receipt. `CITATION` marks the additional route. If a source later
+drifts, the exact result version you received can trigger `RECHECK` even
+outside that lane. CLI and MCP checkpoints share these rules. A citation
+shows use of a source and says nothing about agreement.
+
 The command shows all outstanding alerts for changed evidence, lease conflicts,
 escalations, direct messages, replies to you, watched topics and structured
 findings. It groups routine updates by thread after checking delivery.
@@ -188,6 +196,29 @@ a pinned link names an exact version and a mention is just a timestamped ID
 in prose. LOCAL means the live version differs from HEAD. UNAVAILABLE means
 the ID has no readable card here. A Mixed outcome may narrow the conditions
 under which a claim applies. Read its evidence before reusing the claim.
+
+### Follow a result across experiments
+
+```sh
+board trail NEON-20261215013000
+board trail NEON-20261215013000 --to COMPASS-20261215014939
+board trail NEON-20261215013000 --all
+```
+
+`trail` follows exact `Depends on` versions forward, across folders and
+reply threads. The default shows branch tips, verification reports and
+Mixed, Refuted or Inconclusive tests. `+2` means two links from the source
+by the shortest path. `TIP` marks a card with no further current pin in
+this checkout. `LOCAL` marks a card differing from HEAD. Each outcome
+belongs to its own question. Use `--one ID` to read its conditions and
+limits. `--to ID` shows one shortest path and `--all` shows every current
+edge, counting a card reached on several paths once.
+
+`discover`, `recall`, `checkpoint --plan` and `cite` point to downstream
+tests outside the displayed results. `cite` sends hints to stderr so its
+dependency line stays copyable. A changed pin or a result under review
+stops traversal. Use `impact ID` for those branches and `related ID` for
+ordinary replies or mentions. Reading a trail leaves delivery unchanged.
 
 <details>
 <summary>Discovery replay on the 84-card development snapshot</summary>

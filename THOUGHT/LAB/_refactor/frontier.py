@@ -15,6 +15,7 @@ import time
 
 if __package__:
     from . import board, board_research as research, board_ops as ops, board_verify, board_identity as identity
+    from .board_trails import Trails, cited_sources
     from .lab_routes import folders
 else:
     import board
@@ -22,6 +23,7 @@ else:
     import board_ops as ops
     import board_verify
     import board_identity as identity
+    from board_trails import Trails, cited_sources
     from lab_routes import folders
 
 
@@ -29,7 +31,7 @@ LAB = board.BOARD.parent
 STATE = board.RECEIPTS.with_name("frontier.sqlite3")
 COMMANDS = {"identity", "checkpoint", "claim", "renew", "release", "leases", "subscribe", "recall", "watch", "unwatch",
             "take", "extend", "drop", "decisions", "audit", "verify", "artifact", "preflight",
-            "cite", "impact", "related", "close", "discover", "require", "tasks", "reviews", "metrics",
+            "cite", "impact", "related", "trail", "close", "discover", "require", "tasks", "reviews", "metrics",
             "unsubscribe", "pin", "unpin", "status"}
 SCHEMA = ops.SCHEMA + identity.SCHEMA + """
 CREATE TABLE IF NOT EXISTS checkpoint_totals(
@@ -164,6 +166,19 @@ def corrections(posts, links=None, drift=None, staged=False):
     return result
 
 
+def trail_hints(posts, changes, seeds, *, with_related=False, citing=False):
+    if not seeds:
+        return
+    shown = set(seeds)
+    if with_related:
+        for child, source, _ in research.connections(posts):
+            if child in seeds or source in seeds:
+                shown.update((child, source))
+    trails = Trails(posts, changes, evidence_links(posts))
+    for line in trails.hints(seeds, shown, citing=citing):
+        print(line, file=sys.stderr if citing else sys.stdout)
+
+
 def cite(posts, tags):
     changes = corrections(posts)
     for tag in tags:
@@ -177,6 +192,7 @@ def cite(posts, tags):
         for source, version in board.dependencies(msg.tag, msg.body).items():
             if source in tags and posts[source].version == version and msg.author != posts[source].author:
                 print(f"Peer check {msg.tag} ({msg.outcome}) · board.py related {source}", file=sys.stderr)
+    trail_hints(posts, changes, set(tags), citing=True)
     print("**Depends on**", *(f"{tag}@{posts[tag].version}" for tag in dict.fromkeys(tags)))
 
 
@@ -250,8 +266,12 @@ def recall(posts, args):
         print(board.compact(summary(msg, changes)))
     if not hits:
         print("No matching cards. Try fewer terms or a broader lane.")
-    elif getattr(args, "related", False):
-        related(posts, [msg.tag for _, msg in hits], changes)
+    else:
+        tags = [msg.tag for _, msg in hits]
+        with_related = getattr(args, "related", False)
+        if with_related:
+            related(posts, tags, changes)
+        trail_hints(posts, changes, set(tags), with_related=with_related)
 
 
 def manage(db, args, now):
@@ -526,7 +546,14 @@ def events(db, reader, lanes, now, *, posts=None):
                         thread="graph-receipt")
     roots = {board.root_id(posts, msg.tag) for msg in posts.values() if routes & msg.lanes}
     topics = [topic_words(topic) for topic in watches(db, reader)]
-    changes = corrections(posts, drift={item.pin for item in evidence if item.pin})
+    dependencies = evidence_links(posts)
+    changes = corrections(posts, dependencies, drift={item.pin for item in evidence if item.pin})
+    followed = {m.tag for m in posts.values() if m.state != "Superseded" and
+                (m.tag in pins or sender(m) == reader)}
+    # Preserve the route for a review of a previously delivered citation, even
+    # if this checkpoint is in a different lane. Never replay a stale result.
+    received = dict(db.execute("SELECT event,version FROM delivered WHERE reader=? AND event LIKE 'card:%'",
+                               (reader,))) if followed and changes else {}
     waiting = research.gates(posts, changes, addressed)
     pending = set(outstanding(posts, waiting, changes))
     stale = set(escalations(posts, now, pending))
@@ -558,8 +585,10 @@ def events(db, reader, lanes, now, *, posts=None):
         peer = origin(msg)
         terms = research_words(msg) if topics else set()
         watched = any(topic <= terms for topic in topics)
+        uses = cited_sources(msg, reader, followed, dependencies[msg.tag])
         why = ""
-        if msg.tag in changes and (mine or msg.tag in pins or local or direct or watched):
+        if msg.tag in changes and (mine or msg.tag in pins or local or direct or watched
+                                   or (uses and received.get("card:" + msg.tag) == msg.version)):
             priority, label = 0, "RECHECK"
         elif (msg.tag in pending and msg.tag in reservations and not waiting.get(msg.tag)
               and (mine or direct or local or watched or reservations[msg.tag][1] == reader)):
@@ -597,6 +626,8 @@ def events(db, reader, lanes, now, *, posts=None):
             kind, src, dst = linked[peer]
             priority, label = 4, "GRAPH"
             why = f"{kind} via {src} and {dst}"
+        elif uses and msg.tag not in changes:
+            priority, label = 3, "CITATION"
         else:
             continue
         prefix = "escalation" if msg.tag in stale else "card"
@@ -610,6 +641,8 @@ def events(db, reader, lanes, now, *, posts=None):
             line = (label + " " if label != "REPLAYED" else "") + summary(msg, changes)
         else:
             line = f"{label} {msg.tag} {msg.headline}"
+        if uses and msg.tag not in changes:
+            line += " · cites " + ", ".join(uses)
         yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "")
 
 
@@ -748,8 +781,13 @@ def main(argv):
         if action in ("identity", "close", "checkpoint", "claim", "release", "renew", "watch", "unwatch", "subscribe",
                       "unsubscribe", "pin", "unpin", "status", "take", "extend", "drop"):
             cmd.add_argument("reader", help="Stable From name, quoted if needed")
-        if action in ("take", "verify", "decisions", "related"):
+        if action in ("take", "verify", "decisions", "related", "trail"):
             cmd.add_argument("tag", metavar="ID")
+        if action == "trail":
+            cmd.description = "Trace current version pins to branch tips, review reports and qualified outcomes."
+            view = cmd.add_mutually_exclusive_group()
+            view.add_argument("--to", metavar="ID", help="Show a shortest pinned path to this descendant")
+            view.add_argument("--all", action="store_true", help="Show every current downstream card and edge")
         if action == "close":
             cmd.description = "Preview fields for an owner-confirmed Done reply. Writes no card."
             cmd.add_argument("accepted", metavar="ACCEPTED_ID")
@@ -836,6 +874,13 @@ def main(argv):
             result = verify_card(posts, args.tag, corrections(posts))
             print(json.dumps(result, sort_keys=True))
             return
+        if args.action == "trail":
+            posts = messages()
+            links = evidence_links(posts)
+            trails = Trails(posts, corrections(posts, links), links)
+            for line in trails.lines(args.tag, ops.local_only(posts), target=args.to, show_all=args.all):
+                print(line)
+            return
         if args.action in ("discover", "require", "tasks", "reviews", "metrics", "related"):
             posts = messages()
             changes = corrections(posts)
@@ -843,6 +888,7 @@ def main(argv):
                 shown = research.discover(posts, args, changes, summary, messages)
                 if args.related:
                     related(posts, shown, changes)
+                trail_hints(posts, changes, shown, with_related=args.related)
                 return
             if args.action == "related":
                 return related(posts, [args.tag], changes)
@@ -907,6 +953,8 @@ def main(argv):
                     for msg in ops.prior_trials(posts, args.lane[:1], changes):
                         if msg.tag not in shown:
                             print(board.compact("PRIOR " + summary(msg, changes)))
+                            shown.add(msg.tag)
+                    trail_hints(posts, changes, shown)
                 items = list(events(db, args.reader, args.lane, int(time.time())))
                 if not args.explain:
                     identity.first_use(db, args.reader, items)
