@@ -1,0 +1,159 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a1c12411f55712d845685e3e69d2f17f7aa9e333a06033748d1e07fa15eed07b",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_strict270.mechanism.json",
+    "mechanism_id": "primon_strict270",
+    "mechanism_receipt_hash": "358b0a87759a51bd8410cbae5b7a392f66916e7098282928928c577839ac6053",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 96.0,
+        "description": "Replay corners",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "corners"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay onebit",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "onebit"
+      },
+      {
+        "actual": 13073.0,
+        "description": "Replay split",
+        "error": null,
+        "passed": true,
+        "predicted": 13073.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "split"
+      },
+      {
+        "actual": 6780.0,
+        "description": "Replay leastsign",
+        "error": null,
+        "passed": true,
+        "predicted": 6780.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "leastsign"
+      },
+      {
+        "actual": 2402.0,
+        "description": "Replay leastsize",
+        "error": null,
+        "passed": true,
+        "predicted": 2402.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "leastsize"
+      }
+    ],
+    "record_sha256": "6fc8a79b8b3d9fee2d2beddc8942533d2e5aa1f05f6782b7d5e44316bfba22a3",
+    "upstream_receipt_hash": "5ce3691acb85d1ae5419e41494c213b95e323e70b2f1a6c7df1b46d9c3a793fc"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a1c12411f55712d845685e3e69d2f17f7aa9e333a06033748d1e07fa15eed07b",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_strict270.mechanism.json",
+      "mechanism_id": "primon_strict270",
+      "mechanism_receipt_hash": "358b0a87759a51bd8410cbae5b7a392f66916e7098282928928c577839ac6053",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "6fc8a79b8b3d9fee2d2beddc8942533d2e5aa1f05f6782b7d5e44316bfba22a3"
+    },
+    "operation": "evidence_primon_strict270",
+    "parent_receipt_hash": "358b0a87759a51bd8410cbae5b7a392f66916e7098282928928c577839ac6053",
+    "post_sha256": "e3fca37b580991c26feab59f26c02cd84d3ab9c01b43e7f23f93bbdd55ac4bed",
+    "pre_sha256": "6fc8a79b8b3d9fee2d2beddc8942533d2e5aa1f05f6782b7d5e44316bfba22a3",
+    "pure_catalytic": false,
+    "receipt_hash": "fc3f0387f041b69a2c213cad6ad89b0d9b0310ef2cd0227c1deac425bb095d33",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Strict gap in units of 1e-5. Wave enclosures replayed in Python.",
+  "transfers": [
+    {
+      "arm": "least_sign",
+      "final": {
+        "guard": 3
+      },
+      "gap": 6780,
+      "initial": {
+        "per": 1
+      },
+      "lock": "cf32da5d5b9d5cd55bef18e5cdee3082032a5c948c2be140b074cf08deec6939",
+      "mid": {
+        "both": 2
+      },
+      "point": "dbe396f7062e73aca5fa4f8901432934061f8575cc5c0ed0c6897013eea5c697"
+    },
+    {
+      "arm": "least_sign",
+      "final": {
+        "guard": 2401
+      },
+      "gap": 6780,
+      "initial": {
+        "per": 1200
+      },
+      "lock": "d115db7eede90d06c77c8dc6414cbbcd873b1655dcf5b5469db2d05752850637",
+      "mid": {
+        "both": 2400
+      },
+      "point": "1d8b828737ec95cbe5ddb57f41148dcc5d16d6bb0d23b90a064ea899a36339dc"
+    },
+    {
+      "arm": "least_size",
+      "final": {
+        "guard": 3
+      },
+      "gap": 2402,
+      "initial": {
+        "per": 1
+      },
+      "lock": "cf32da5d5b9d5cd55bef18e5cdee3082032a5c948c2be140b074cf08deec6939",
+      "mid": {
+        "both": 2
+      },
+      "point": "dbe396f7062e73aca5fa4f8901432934061f8575cc5c0ed0c6897013eea5c697"
+    },
+    {
+      "arm": "least_size",
+      "final": {
+        "guard": 2401
+      },
+      "gap": 2402,
+      "initial": {
+        "per": 1200
+      },
+      "lock": "d115db7eede90d06c77c8dc6414cbbcd873b1655dcf5b5469db2d05752850637",
+      "mid": {
+        "both": 2400
+      },
+      "point": "1d8b828737ec95cbe5ddb57f41148dcc5d16d6bb0d23b90a064ea899a36339dc"
+    }
+  ]
+}

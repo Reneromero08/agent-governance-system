@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_strict270",
+  "title": "Demand a strict gap beyond the paid contrast error",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassContrast270.lean",
+  "entry_object": "primon_270_both",
+  "exit_object": "primon_270_guard",
+  "objects": [
+    {
+      "object_id": "primon_270_both",
+      "description": "Combined log error for a difference.",
+      "fields": [
+        {
+          "name": "both",
+          "label": "primon270_both",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 20000000000000
+        }
+      ],
+      "witness": {
+        "both": 2
+      }
+    },
+    {
+      "object_id": "primon_270_guard",
+      "description": "Smallest integer separation beyond the combined error.",
+      "fields": [
+        {
+          "name": "guard",
+          "label": "primon270_guard",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 30000000000000
+        }
+      ],
+      "witness": {
+        "guard": 3
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_strict270",
+      "src": "primon_270_both",
+      "dst": "primon_270_guard",
+      "law_expr": "guard = both + 1",
+      "provenance": "derived",
+      "domain_proof_id": "CompassContrast270.strictFee",
+      "assumptions": [
+        "Outward integer endpoints use the same log ticks."
+      ]
+    }
+  ]
+}
