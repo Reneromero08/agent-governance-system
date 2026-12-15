@@ -1,0 +1,101 @@
+{
+  "wave": "35D",
+  "elf_bytes": 19412,
+  "elf_sha256": "082e5606c3db6c56e134b11d3203984a4bde39e13bfd945d085da7fbefbf1002",
+  "elf_audit": {
+    "pure_int_objdump_clean": true,
+    "forbidden_hits": []
+  },
+  "boot1_op1_r49_popperian": {
+    "meta": {
+      "packet_bytes": 35200,
+      "n_streams": 16,
+      "n_stress": 4,
+      "exp_issued": 12,
+      "exp_exact": 12,
+      "tape_seed": 889271553
+    },
+    "boot": {
+      "elapsed_s": 0.138,
+      "initrd_bytes": 35200,
+      "initrd_sha256": "213a3f19036e4b81df54164e8e6fe60b144322fd471ed7cd0ca5debe0ad197b4",
+      "tape_sha256": "8962209c08cbbcd47bab22e176ec6510f4b292a20feced0402db6401b29089b7",
+      "tape_restored": true,
+      "op_lines": [
+        "OP1_R49_POPPERIAN issued_match=16 paid_match=16 exact_ok=12 stress_issued=0 fut_ok=1536 fut_tot=1536 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP1_R49_POPPERIAN": {
+        "issued_match": 16,
+        "paid_match": 16,
+        "exact_ok": 12,
+        "stress_issued": 0,
+        "fut_ok": 1536,
+        "fut_tot": 1536,
+        "nk3": 1
+      }
+    }
+  },
+  "boot2_op2_kaiser6_stencil": {
+    "meta": {
+      "packet_bytes": 86408,
+      "suite_name": "kaiser_6_full",
+      "n_sites": 1535,
+      "n_levels": 6,
+      "expected_checks": 48,
+      "tape_seed": 889337090
+    },
+    "boot": {
+      "elapsed_s": 0.123,
+      "initrd_bytes": 86408,
+      "initrd_sha256": "56914353886d56e770e1136974a67952e8102c80d5f1b45894dd8eab91df494e",
+      "tape_sha256": "1cfd91ced3357f95557033f6d70c1ea123fb5694e17a557e423e94a3497a24b1",
+      "tape_restored": true,
+      "op_lines": [
+        "OP2_KAISER6_STENCIL levels=6 checks_ok=48 checks_tot=48 max_err_ticks=52643216 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP2_KAISER6_STENCIL": {
+        "levels": 6,
+        "checks_ok": 48,
+        "checks_tot": 48,
+        "max_err_ticks": 52643216,
+        "nk3": 1
+      }
+    }
+  },
+  "boot3_op3_sl7_tree": {
+    "meta": {
+      "packet_bytes": 74,
+      "n_trees": 4,
+      "expected_nodes": 26,
+      "expected_xors": 19925,
+      "tape_seed": 889402627
+    },
+    "boot": {
+      "elapsed_s": 0.143,
+      "initrd_bytes": 74,
+      "initrd_sha256": "6a541ddaebb2f9b2e7ee66aa9bfc082a2e4dbdd0e65358208735c4c4f3d935e8",
+      "tape_sha256": "aeb450912faac658c13f9bb9695b0322ce8b4dadff0b0290cb6f5b7226a26f45",
+      "tape_restored": true,
+      "op_lines": [
+        "OP3_SL7_TREE trees=4 roots_exact=4 nodes=26 rest_ok=26 rest_fail=0 sl7_xors=19925 nk3=1"
+      ]
+    },
+    "parsed": {
+      "OP3_SL7_TREE": {
+        "trees": 4,
+        "roots_exact": 4,
+        "nodes": 26,
+        "rest_ok": 26,
+        "rest_fail": 0,
+        "sl7_xors": 19925,
+        "nk3": 1
+      }
+    }
+  },
+  "all_boots_tape_restored": true,
+  "elapsed_s": 0.855
+}

@@ -1,0 +1,234 @@
+{
+  "wave": "35C",
+  "candidate": "cand_slm2_wall2_falsifier.py",
+  "unwrapped_sl7_treeeval_H1_to_H4": [
+    {
+      "height": 1,
+      "n_leaves": 2,
+      "b": 3,
+      "dirty_bits_sl7": 49,
+      "got": 5,
+      "expected": 5,
+      "exact": true,
+      "nodes_eval": 1,
+      "sl7_xor_ops": 801,
+      "restore_ok": 1,
+      "restore_fail": 0,
+      "peak_recursion_depth": 2,
+      "nk3": 1
+    },
+    {
+      "height": 2,
+      "n_leaves": 4,
+      "b": 3,
+      "dirty_bits_sl7": 49,
+      "got": 6,
+      "expected": 6,
+      "exact": true,
+      "nodes_eval": 3,
+      "sl7_xor_ops": 2333,
+      "restore_ok": 3,
+      "restore_fail": 0,
+      "peak_recursion_depth": 3,
+      "nk3": 1
+    },
+    {
+      "height": 3,
+      "n_leaves": 8,
+      "b": 3,
+      "dirty_bits_sl7": 49,
+      "got": 1,
+      "expected": 1,
+      "exact": true,
+      "nodes_eval": 7,
+      "sl7_xor_ops": 5440,
+      "restore_ok": 7,
+      "restore_fail": 0,
+      "peak_recursion_depth": 4,
+      "nk3": 1
+    },
+    {
+      "height": 4,
+      "n_leaves": 16,
+      "b": 3,
+      "dirty_bits_sl7": 49,
+      "got": 2,
+      "expected": 2,
+      "exact": true,
+      "nodes_eval": 15,
+      "sl7_xor_ops": 11351,
+      "restore_ok": 15,
+      "restore_fail": 0,
+      "peak_recursion_depth": 5,
+      "nk3": 1
+    }
+  ],
+  "immutable_core_wall2_harness_report": {
+    "candidate": "cand_slm2_wall2_falsifier.py",
+    "overall_verdict": "PRUNED",
+    "elapsed_sec": 0.0205,
+    "results": [
+      {
+        "target": "balanced_s5_pingpong",
+        "verdict": "PRUNED_NO_SUB_SQRT_SCALING",
+        "alpha_top": 0.3643,
+        "marginal_vs_sqrtT": 1.0,
+        "ratios_vs_sqrtT": [
+          3.875,
+          2.4375,
+          1.7188,
+          1.3594,
+          1.1797
+        ],
+        "records": [
+          {
+            "w": 8,
+            "t": 8,
+            "T": 64,
+            "peak_bits": 31,
+            "ratio_vs_sqrtT": 3.875,
+            "tracemalloc_peak_bytes": 344
+          },
+          {
+            "w": 16,
+            "t": 16,
+            "T": 256,
+            "peak_bits": 39,
+            "ratio_vs_sqrtT": 2.4375,
+            "tracemalloc_peak_bytes": 536
+          },
+          {
+            "w": 32,
+            "t": 32,
+            "T": 1024,
+            "peak_bits": 55,
+            "ratio_vs_sqrtT": 1.7188,
+            "tracemalloc_peak_bytes": 920
+          },
+          {
+            "w": 64,
+            "t": 64,
+            "T": 4096,
+            "peak_bits": 87,
+            "ratio_vs_sqrtT": 1.3594,
+            "tracemalloc_peak_bytes": 1688
+          },
+          {
+            "w": 128,
+            "t": 128,
+            "T": 16384,
+            "peak_bits": 151,
+            "ratio_vs_sqrtT": 1.1797,
+            "tracemalloc_peak_bytes": 3224
+          }
+        ]
+      },
+      {
+        "target": "tall_skinny_treeeval",
+        "verdict": "PRUNED_LINEAR_HEIGHT_STACK",
+        "height_exp_top": 0.5986,
+        "marginal_vs_H": 4.0,
+        "ratios_vs_H": [
+          25.125,
+          14.5625,
+          9.2812,
+          6.6406,
+          5.3203
+        ],
+        "records": [
+          {
+            "H": 8,
+            "b": 3,
+            "peak_bits": 201,
+            "ratio_vs_H": 25.125
+          },
+          {
+            "H": 16,
+            "b": 3,
+            "peak_bits": 233,
+            "ratio_vs_H": 14.5625
+          },
+          {
+            "H": 32,
+            "b": 3,
+            "peak_bits": 297,
+            "ratio_vs_H": 9.2812
+          },
+          {
+            "H": 64,
+            "b": 3,
+            "peak_bits": 425,
+            "ratio_vs_H": 6.6406
+          },
+          {
+            "H": 128,
+            "b": 3,
+            "peak_bits": 681,
+            "ratio_vs_H": 5.3203
+          }
+        ]
+      }
+    ]
+  },
+  "qemu_op3_export_treeeval_H1_to_H4": [
+    {
+      "height": 1,
+      "leaves": [
+        4,
+        4
+      ],
+      "expected_root": 5
+    },
+    {
+      "height": 2,
+      "leaves": [
+        1,
+        4,
+        6,
+        0
+      ],
+      "expected_root": 6
+    },
+    {
+      "height": 3,
+      "leaves": [
+        4,
+        3,
+        4,
+        6,
+        1,
+        3,
+        5,
+        7
+      ],
+      "expected_root": 1
+    },
+    {
+      "height": 4,
+      "leaves": [
+        1,
+        7,
+        7,
+        5,
+        3,
+        6,
+        5,
+        7,
+        7,
+        5,
+        5,
+        6,
+        4,
+        0,
+        6,
+        3
+      ],
+      "expected_root": 2
+    }
+  ],
+  "honest_separation_verdict": "SL(m+1, 2) palindromic-square transvections cleanly execute unwrapped nonlinear TreeEval with 0 clean workspace bits/node (49 dirty bits in SL(7,2), 100% exact on H=1..4) and drive C-Wall 3 NC^1 fan-in time to O(N^{1+eps}), YET honestly earn PRUNED on immutable core_wall2_harness.py: tall_skinny_treeeval marginal_vs_H = 4.0 (height_exp_top = 0.5986), balanced_s5_pingpong alpha_top = 0.3643 (marginal = 1.0). C-Wall 2 (o(H) sequential stack / S_cat * S_clean < T) remains OPEN.",
+  "tape_sha256_before": "2cbe33e4489de33514c348982efab143120e1f9c861b60a170c5335ac4c423b4",
+  "tape_sha256_after": "2cbe33e4489de33514c348982efab143120e1f9c861b60a170c5335ac4c423b4",
+  "tape_restored": true,
+  "elapsed_s": 0.076
+}
