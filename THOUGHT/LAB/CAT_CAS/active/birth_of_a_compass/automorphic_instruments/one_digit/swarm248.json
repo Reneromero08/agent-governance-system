@@ -1,0 +1,689 @@
+{
+  "families": {
+    "ordered": {
+      "calls": 24,
+      "panels": {
+        "calibration": {
+          "cases": 143282,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 65670,
+          "reversals": 65670,
+          "solo": 65670
+        },
+        "nominal_all": {
+          "cases": 62630411,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 27162520,
+          "reversals": 27162520,
+          "solo": 27162520
+        },
+        "nominal_early": {
+          "cases": 7057794,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 2502610,
+          "reversals": 2502610,
+          "solo": 2502610
+        },
+        "nominal_late": {
+          "cases": 1409710,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 637890,
+          "reversals": 637890,
+          "solo": 637890
+        },
+        "nominal_mixed": {
+          "cases": 54162907,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 24022020,
+          "reversals": 24022020,
+          "solo": 24022020
+        },
+        "stress_all": {
+          "cases": 62630411,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 27162520,
+          "reversals": 27162520,
+          "solo": 27162520
+        },
+        "stress_early": {
+          "cases": 7057794,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 2502610,
+          "reversals": 2502610,
+          "solo": 2502610
+        },
+        "stress_late": {
+          "cases": 1409710,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 637890,
+          "reversals": 637890,
+          "solo": 637890
+        },
+        "stress_mixed": {
+          "cases": 54162907,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 24022020,
+          "reversals": 24022020,
+          "solo": 24022020
+        }
+      },
+      "presses": 156,
+      "scramble": {
+        "ordered": {
+          "gates": 110,
+          "histogram": {
+            "75": 1,
+            "78": 2,
+            "80": 1,
+            "81": 1,
+            "82": 2,
+            "83": 4,
+            "84": 5,
+            "85": 8,
+            "86": 3,
+            "87": 6,
+            "88": 6,
+            "89": 8,
+            "90": 5,
+            "91": 8,
+            "92": 8,
+            "93": 11,
+            "94": 9,
+            "95": 9,
+            "96": 9,
+            "97": 9,
+            "98": 3,
+            "99": 5,
+            "100": 1,
+            "101": 3,
+            "102": 1
+          },
+          "maximum": 102,
+          "minimum": 75,
+          "perfect": 0,
+          "total_seen": 11677,
+          "trials": 128
+        }
+      },
+      "synthetic": {
+        "ordered": {
+          "affected": 18480,
+          "cases": 43909
+        }
+      },
+      "teams": [
+        [
+          16,
+          512,
+          2048
+        ],
+        [
+          496,
+          992,
+          2528
+        ],
+        [
+          4317,
+          4813,
+          6349
+        ],
+        [
+          5406,
+          5902,
+          7438
+        ],
+        [
+          8567,
+          9063,
+          10599
+        ],
+        [
+          9403,
+          9899,
+          11435
+        ],
+        [
+          13328,
+          13824,
+          15360
+        ],
+        [
+          13823,
+          14319,
+          15855
+        ]
+      ],
+      "wirings": 2311
+    },
+    "single": {
+      "calls": 9,
+      "panels": {
+        "calibration": {
+          "cases": 14384,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 3894,
+          "reversals": 3894,
+          "solo": 3894
+        },
+        "nominal_all": {
+          "cases": 6287432,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1588092,
+          "reversals": 1588092,
+          "solo": 1588092
+        },
+        "nominal_early": {
+          "cases": 708528,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 156398,
+          "reversals": 156398,
+          "solo": 156398
+        },
+        "nominal_late": {
+          "cases": 141520,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 44165,
+          "reversals": 44165,
+          "solo": 44165
+        },
+        "nominal_mixed": {
+          "cases": 5437384,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1387529,
+          "reversals": 1387529,
+          "solo": 1387529
+        },
+        "stress_all": {
+          "cases": 6287432,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1588092,
+          "reversals": 1588092,
+          "solo": 1588092
+        },
+        "stress_early": {
+          "cases": 708528,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 156398,
+          "reversals": 156398,
+          "solo": 156398
+        },
+        "stress_late": {
+          "cases": 141520,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 44165,
+          "reversals": 44165,
+          "solo": 44165
+        },
+        "stress_mixed": {
+          "cases": 5437384,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1387529,
+          "reversals": 1387529,
+          "solo": 1387529
+        }
+      },
+      "presses": 78,
+      "scramble": {
+        "single": {
+          "gates": 11,
+          "histogram": {
+            "11": 128
+          },
+          "maximum": 11,
+          "minimum": 11,
+          "perfect": 128,
+          "total_seen": 1408,
+          "trials": 128
+        }
+      },
+      "synthetic": {
+        "single": {
+          "affected": 1089,
+          "cases": 4408
+        }
+      },
+      "teams": [
+        [
+          16,
+          512,
+          2048
+        ],
+        [
+          13823,
+          14319,
+          15855
+        ],
+        [
+          14335,
+          15871,
+          16367
+        ]
+      ],
+      "wirings": 232
+    },
+    "union": {
+      "calls": 27,
+      "panels": {
+        "calibration": {
+          "cases": 229214,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 102399,
+          "reversals": 102399,
+          "solo": 102399
+        },
+        "nominal_all": {
+          "cases": 100192397,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 42331872,
+          "reversals": 42331872,
+          "solo": 42331872
+        },
+        "nominal_early": {
+          "cases": 11290638,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 3910313,
+          "reversals": 3910313,
+          "solo": 3910313
+        },
+        "nominal_late": {
+          "cases": 2255170,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1001000,
+          "reversals": 1001000,
+          "solo": 1001000
+        },
+        "nominal_mixed": {
+          "cases": 86646589,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 37420559,
+          "reversals": 37420559,
+          "solo": 37420559
+        },
+        "stress_all": {
+          "cases": 100192397,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 42331872,
+          "reversals": 42331872,
+          "solo": 42331872
+        },
+        "stress_early": {
+          "cases": 11290638,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 3910313,
+          "reversals": 3910313,
+          "solo": 3910313
+        },
+        "stress_late": {
+          "cases": 2255170,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1001000,
+          "reversals": 1001000,
+          "solo": 1001000
+        },
+        "stress_mixed": {
+          "cases": 86646589,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 37420559,
+          "reversals": 37420559,
+          "solo": 37420559
+        }
+      },
+      "presses": 195,
+      "scramble": {
+        "ordered": {
+          "gates": 110,
+          "histogram": {
+            "75": 1,
+            "78": 2,
+            "80": 1,
+            "81": 1,
+            "82": 2,
+            "83": 4,
+            "84": 5,
+            "85": 8,
+            "86": 3,
+            "87": 6,
+            "88": 6,
+            "89": 8,
+            "90": 5,
+            "91": 8,
+            "92": 8,
+            "93": 11,
+            "94": 9,
+            "95": 9,
+            "96": 9,
+            "97": 9,
+            "98": 3,
+            "99": 5,
+            "100": 1,
+            "101": 3,
+            "102": 1
+          },
+          "maximum": 102,
+          "minimum": 75,
+          "perfect": 0,
+          "total_seen": 11677,
+          "trials": 128
+        },
+        "single": {
+          "gates": 11,
+          "histogram": {
+            "11": 128
+          },
+          "maximum": 11,
+          "minimum": 11,
+          "perfect": 128,
+          "total_seen": 1408,
+          "trials": 128
+        },
+        "xor": {
+          "gates": 55,
+          "histogram": {
+            "51": 1,
+            "52": 2,
+            "53": 9,
+            "54": 56,
+            "55": 60
+          },
+          "maximum": 55,
+          "minimum": 51,
+          "perfect": 60,
+          "total_seen": 6956,
+          "trials": 128
+        }
+      },
+      "synthetic": {
+        "ordered": {
+          "affected": 18480,
+          "cases": 43909
+        },
+        "single": {
+          "affected": 1089,
+          "cases": 4408
+        },
+        "xor": {
+          "affected": 9240,
+          "cases": 21964
+        }
+      },
+      "teams": [
+        [
+          16,
+          512,
+          2048
+        ],
+        [
+          496,
+          992,
+          2528
+        ],
+        [
+          4317,
+          4813,
+          6349
+        ],
+        [
+          5406,
+          5902,
+          7438
+        ],
+        [
+          8567,
+          9063,
+          10599
+        ],
+        [
+          9403,
+          9899,
+          11435
+        ],
+        [
+          13328,
+          13824,
+          15360
+        ],
+        [
+          13823,
+          14319,
+          15855
+        ],
+        [
+          14335,
+          15871,
+          16367
+        ]
+      ],
+      "wirings": 3697
+    },
+    "xor": {
+      "calls": 18,
+      "panels": {
+        "calibration": {
+          "cases": 71672,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 32835,
+          "reversals": 32835,
+          "solo": 32835
+        },
+        "nominal_all": {
+          "cases": 31328756,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 13581260,
+          "reversals": 13581260,
+          "solo": 13581260
+        },
+        "nominal_early": {
+          "cases": 3530424,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1251305,
+          "reversals": 1251305,
+          "solo": 1251305
+        },
+        "nominal_late": {
+          "cases": 705160,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 318945,
+          "reversals": 318945,
+          "solo": 318945
+        },
+        "nominal_mixed": {
+          "cases": 27093172,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 12011010,
+          "reversals": 12011010,
+          "solo": 12011010
+        },
+        "stress_all": {
+          "cases": 31328756,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 13581260,
+          "reversals": 13581260,
+          "solo": 13581260
+        },
+        "stress_early": {
+          "cases": 3530424,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 1251305,
+          "reversals": 1251305,
+          "solo": 1251305
+        },
+        "stress_late": {
+          "cases": 705160,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 318945,
+          "reversals": 318945,
+          "solo": 318945
+        },
+        "stress_mixed": {
+          "cases": 27093172,
+          "false_alarms": 0,
+          "local": 0,
+          "pooled": 12011010,
+          "reversals": 12011010,
+          "solo": 12011010
+        }
+      },
+      "presses": 102,
+      "scramble": {
+        "xor": {
+          "gates": 55,
+          "histogram": {
+            "47": 1,
+            "48": 1,
+            "49": 1,
+            "50": 14,
+            "51": 21,
+            "52": 31,
+            "53": 46,
+            "54": 11,
+            "55": 2
+          },
+          "maximum": 55,
+          "minimum": 47,
+          "perfect": 2,
+          "total_seen": 6669,
+          "trials": 128
+        }
+      },
+      "synthetic": {
+        "xor": {
+          "affected": 9240,
+          "cases": 21964
+        }
+      },
+      "teams": [
+        [
+          16,
+          512,
+          2048
+        ],
+        [
+          496,
+          992,
+          2528
+        ],
+        [
+          4442,
+          4938,
+          6474
+        ],
+        [
+          8604,
+          9100,
+          10636
+        ],
+        [
+          13328,
+          13824,
+          15360
+        ],
+        [
+          13823,
+          14319,
+          15855
+        ]
+      ],
+      "wirings": 1156
+    }
+  },
+  "historical": {
+    "additional": 186,
+    "affected": 1067,
+    "earlier": 990,
+    "fresh": 558,
+    "original": 3158,
+    "placements": 88,
+    "pooled": 1067,
+    "reused": 372
+  },
+  "inputs": {
+    "PLAN248.md": "d6a117c6a877764332fe839e89b3982a3ca747d56841eba5da13851d66690791",
+    "blind247.py": "dd17167e893c24091bcb798a82582c18f321c3cc08cbb6e9192f99a103008730",
+    "companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "design248.py": "2bbe365e6982858571f135b149dc39d4dd6a29a3a043842bf45b77c98d13688c",
+    "gas242.json": "de6a72930b7250a522c7f927e19397e180b347f40ba30d1a96fe5a50cb503082",
+    "grade246.py": "b07c3e17e6412a3cc1f75dbc5b88fc8ee2aa7b16d228abf881ad79e6c5db4995",
+    "grade247.json": "fca9b68c4ca62ec4054a709b16ff182aa4aa681715337c4edc4be41e39bb25cf",
+    "grade247.py": "6a7b7f0fb8aa9f5691d0479fc0e52fcc3d3eeb46f87a28eaabd36458b05dfa28",
+    "inspect240.py": "16e0e1abc47c5a3418336320242f388c533577f2488913b9cbb3913164313820",
+    "join248.py": "f88617aa9363289b1bfd2d975a09653ccd3993f36867bbcdbd4f43a9b36e092b",
+    "law246.py": "d706fba55342c5e68bbd72637e9fec0e94dd3788c8ba50dc67be7cf324a9b3b2",
+    "learn246.py": "2ff7044ef61f5408c6a077ea542723f2c3f24cc77d3930ee4f2e95760287b749",
+    "learn247.py": "ea4e2a36075d7f92360b19df55f5cafe8f1f3c036936c0893ed09e88a380acf0",
+    "learned247.json": "9d15ae2510a3fac4f0596f70c1f3e43d265bd9f00dc915a459918c6947696fb6",
+    "pool247.json": "0c6b3003f8af2e3b6b583c450fbdefd30b0ccd46c4f54585aadc2d0159b02f10",
+    "rewire247.json": "ce8467d05990388bf38ae0796dca1f4597ffb442ef4841e7e5e8acd88fb746b9",
+    "screen242.py": "fad84bc9c2a5df5fcc9a11854e4886644c949be2d96b440dcc5bfc25ba93bc1f",
+    "select248.py": "84b9fdfe6cdf233b7f9dc1ef615758b4c395b6af4baa1e77142f6594e605439b",
+    "selected248.json": "0af0866e283ba70de65ee3e0078558d92e67a1bd2905e8e3e25a9a523c1ce922",
+    "swarm248.py": "e231b056ae7d69af5e951bff29d6add776433ef5465de21b2375f4917d10e7c2",
+    "train245.py": "7146779b235ffe1910340f4ff258efdbf3f5b9089441a1cc45f3feb79f4d4242"
+  },
+  "known_addresses": [
+    4,
+    9,
+    11
+  ],
+  "prior_calibration": 3158,
+  "pulse": {
+    "first_invisible": {
+      "clear": 2049,
+      "pattern": 1,
+      "warning": 2561
+    },
+    "tested": 2047,
+    "witnessed": 7
+  },
+  "tape": "f385d7950c717a2d72d4ae745034a5e1205413ba81b38aa9d877b11a5efdf9a0",
+  "warnings": {
+    "calibration": 62,
+    "nominal_all": 27101,
+    "nominal_early": 3054,
+    "nominal_late": 610,
+    "nominal_mixed": 23437,
+    "stress_all": 27101,
+    "stress_early": 3054,
+    "stress_late": 610,
+    "stress_mixed": 23437
+  },
+  "wave": {
+    "rows": "e43511772ee854ee8094fc95ba5620b750ac8b82ae80ca9ecdf0ac2253df64a2",
+    "tape": "a2dc35f1cd6d6d321b623a12f329560df3fa251dfc7361970c097478f77fdaae",
+    "values": "4c95145894d88242bad8389cf4241bcb7981dc5e9c9a40de3b035d18597f1d0d"
+  }
+}

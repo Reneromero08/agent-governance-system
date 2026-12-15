@@ -1,0 +1,2518 @@
+{
+  "both": {
+    "histogram": {
+      "0": 45,
+      "1": 11,
+      "2": 33
+    },
+    "lower": 2,
+    "total": 77,
+    "worst": 2
+  },
+  "cases": [
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3346,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": null
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3608,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        0,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3588,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3584,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        0,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3570,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        0,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3564,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        0,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3609,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        1,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3589,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3585,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3571,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        1,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3565,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        1,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3609,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        2,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3589,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3585,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3571,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        2,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3565,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        2,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3610,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        3,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3590,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3586,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3572,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        3,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3610,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3590,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3586,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3572,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3609,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        6,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3589,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        6,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3585,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        6,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3571,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        6,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3565,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3610,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3590,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        7,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3586,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        7,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3572,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        7,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3610,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        8,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3590,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        8,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3586,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        8,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3572,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        8,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        8,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3609,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        10,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3589,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        10,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3585,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        10,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3571,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        10,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3565,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        10,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3610,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        12,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3590,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        12,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3586,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        12,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3572,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        12,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        12,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3604,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        4,
+        13,
+        6
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 12,
+        "digest": "039437ac0fd9be7f50fb7273b197a0bd604c0d91b72be9a1781b194281d93de3"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 1,
+        "digest": "6b5eac72028601e7a18163b56fd5a7641b83ddb7366765288b3c03f6c7d3e857",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3584,
+      "missed": [
+        26
+      ],
+      "prior_hits": 10,
+      "required": 11,
+      "wiring": [
+        4,
+        13,
+        1
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 19,
+        "digest": "d14e26b029c289c026c766e64097faab737ff908206c901725efda8476bab451"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3580,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 16,
+      "required": 18,
+      "wiring": [
+        4,
+        13,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 26,
+        "digest": "edae585792fbe8201107e1edfbac387ddd8b416a6e7f414e3ff18aa82af72220"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3566,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 23,
+      "required": 25,
+      "wiring": [
+        4,
+        13,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 27,
+        "digest": "caaaaa10f88d569ff0b0d179e88cc45ebe9f6c379640561977edc75397462fd8"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 2,
+        "digest": "4b9780f359079d225a155a7f478671b9a98485c0e3ccc1d36622acf99981f16d",
+        "extra": [
+          [
+            26,
+            14319,
+            1
+          ],
+          [
+            52,
+            14319,
+            1
+          ]
+        ]
+      },
+      "earlier": 3560,
+      "missed": [
+        26,
+        52
+      ],
+      "prior_hits": 25,
+      "required": 27,
+      "wiring": [
+        4,
+        13,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3590,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3576,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3570,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        0,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3592,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3578,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3572,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3591,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3577,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3571,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3589,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3575,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3569,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3589,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3575,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        5,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3569,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3591,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        6,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3577,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        6,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3571,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3592,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        7,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3578,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        7,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3572,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        7,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3592,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        8,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3578,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        8,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3572,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        8,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3591,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        10,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3577,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3571,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        10,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3592,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        12,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3578,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        12,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3572,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        12,
+        7
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 2,
+        "digest": "25458fe74f1304b4f43c680679b64a54df38711e1ac5df381699bc35bd30b77c"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3586,
+      "missed": [],
+      "prior_hits": 0,
+      "required": 0,
+      "wiring": [
+        1,
+        13,
+        3
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 9,
+        "digest": "0b6732965609ade57825abf1a42f9e7106eebfcfb5bca55ce0a2660b3e3f79c5"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3572,
+      "missed": [],
+      "prior_hits": 7,
+      "required": 7,
+      "wiring": [
+        1,
+        13,
+        5
+      ]
+    },
+    {
+      "adaptive": {
+        "compatible": 89,
+        "count": 10,
+        "digest": "9a1894f036bdbe66ace217e2551377c2935839d30b61300b9c38da1bedc6b27d"
+      },
+      "both": {
+        "compatible": 1,
+        "count": 0,
+        "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "earlier": 3566,
+      "missed": [],
+      "prior_hits": 9,
+      "required": 9,
+      "wiring": [
+        1,
+        13,
+        7
+      ]
+    }
+  ],
+  "common": [
+    [
+      26,
+      14319
+    ],
+    [
+      52,
+      14319
+    ]
+  ],
+  "common_distinct": {
+    "2": 89
+  },
+  "common_hits": 1067,
+  "initial_only": {
+    "histogram": {
+      "2": 23,
+      "9": 11,
+      "10": 11,
+      "12": 11,
+      "19": 11,
+      "26": 11,
+      "27": 11
+    },
+    "lower": 27,
+    "total": 1179,
+    "worst": 27
+  },
+  "inputs": {
+    "blind246.py": "3c3dd3b28beea23fb327ebbb3baf47b4aaeb0a99faaa46fb5ff027bb5c495aa3",
+    "blind247.py": "dd17167e893c24091bcb798a82582c18f321c3cc08cbb6e9192f99a103008730",
+    "complement248.json": "919f7481fffd42d77234097d3a8548aefe38ad3a8fa9c8b553f1956bfbb74e1b",
+    "complement248.py": "da2091ed2ce584ebc1e04aea0f3db614526d2fc7390d217e011fc30cbfbb03ac",
+    "join248.py": "f88617aa9363289b1bfd2d975a09653ccd3993f36867bbcdbd4f43a9b36e092b",
+    "learn246.py": "2ff7044ef61f5408c6a077ea542723f2c3f24cc77d3930ee4f2e95760287b749",
+    "learn247.py": "ea4e2a36075d7f92360b19df55f5cafe8f1f3c036936c0893ed09e88a380acf0",
+    "pool247.py": "c29f8ae4780f2df9137382255876d4610e29200d50cb3825c8f2519a9d392c1c",
+    "repair248.py": "bc21dd4987c9c36479280485b0b38e4e6a374f407dee312e0a1d9741b6b5aa46",
+    "rewire247.json": "ce8467d05990388bf38ae0796dca1f4597ffb442ef4841e7e5e8acd88fb746b9",
+    "rewire247.py": "131b8f08be7b48ffaafdcfd7b3b3e55e56a794a00efa2dd775a9fa259b781306"
+  },
+  "prior_replies": [
+    3346,
+    3610
+  ]
+}

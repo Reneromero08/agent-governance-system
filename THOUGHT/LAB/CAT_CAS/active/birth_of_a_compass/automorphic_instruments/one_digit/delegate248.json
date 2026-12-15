@@ -1,0 +1,66 @@
+{
+  "dispatcher_sha256": "95edeb71fb41ac9855eb3ca39288e823e65a6fa6440bf403df4efaf7cd30a075",
+  "goal": "Study 248, same 76 numerical levels. Can the Compass deliberately select complementary observers whose pooled raw evidence exposes reversals neither detects alone? Assess what the existing code does and what its data allow. Do not solve or implement a new design during exploration.",
+  "inputs": {
+    "design248.py": "2bbe365e6982858571f135b149dc39d4dd6a29a3a043842bf45b77c98d13688c",
+    "join248.py": "f88617aa9363289b1bfd2d975a09653ccd3993f36867bbcdbd4f43a9b36e092b",
+    "test_flash248.py": "b6a05224b8218f4e05f1a39538087b0cb33689f50cbbe748254464efe3f4bff2"
+  },
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "note": "Local route record from six successful dispatcher verifications. Session identifiers are hashed. Hashes bind final integrated code separately from raw responses. Numerical replay uses no model.",
+  "phases": {
+    "explore": [
+      {
+        "children": 0,
+        "input_sha256": "d6cd5cadfe786aed3dc6d898489b20c48a762229137078f8e13e8dbcb36b8a3d",
+        "job": "raw witness validity",
+        "response_sha256": "a8dbfd28d282147e733fa10e760ccfec99eba88b29a65cf027e6013517f7ef5b",
+        "session_sha256": "655845e85c8b91ecc7ab37916e4d88de7fe13158c9edab08404f42115c076c4d"
+      },
+      {
+        "children": 0,
+        "input_sha256": "72039b7c6defcc9f6bd768e3713781e0d7ac9493dfe0810f43d3f8b09bd28949",
+        "job": "sign of intervention",
+        "response_sha256": "7a5085a4f66572f0ded4e1ada53019b15cf46f44b53c6b841dbe8d1db6f7c396",
+        "session_sha256": "bd49cf3358257463b72451dc48d10d139ec06e7d4ff8fb02234fe915b375830f"
+      },
+      {
+        "children": 0,
+        "input_sha256": "5b081ad32c4b9100fb0644c637258472d88fa5b10f0fb24fd773b33a0c5ba84d",
+        "job": "selection and budget audit",
+        "response_sha256": "d53e62efb9d935b4e52f61403805e85976bf738eba3384c658ed843c3cb5c503",
+        "session_sha256": "4d701a5406ca58e264c24b2d48acf72ff68169fcb585ae5d2939727b1d76686f"
+      }
+    ],
+    "work": [
+      {
+        "children": 0,
+        "input_sha256": "dead83140ea9d1dec1af7c4bd996a30371a517ce9bb2f6c2c7da74f58628cae8",
+        "job": "design248.py",
+        "response_sha256": "adb3f9c848bc60a19fa588a2f03b56ae9d2dd0e3805c29f5c382c07288db53e7",
+        "session_sha256": "16727b838d473274a49234641a5f3a36c0b79bc027afd18b2849e4596a06364b"
+      },
+      {
+        "children": 0,
+        "input_sha256": "623e4f7efe06be6ea2808cbe75929d819fe97f5e6301a833d002dc8952ea1e73",
+        "job": "join248.py",
+        "response_sha256": "da3a4f3fec919d75d9a1e8a7b2388e9a256adf89884df01d0051eb749a2fcce0",
+        "session_sha256": "950709429fec2bf2213ef2ae48610ca0c90d20fa80e3b2bd13da759672cdf099"
+      },
+      {
+        "children": 0,
+        "input_sha256": "c23b78b784de300343bf8ca32d2fa5ddceee65f3152a7e2008d23c0f2e527201",
+        "job": "test_flash248.py",
+        "response_sha256": "17eb390bfdc735ce59ff530511684271f8b518ff80683d38bb9547d0326ce3a8",
+        "session_sha256": "fdc60ab841f5ab8ec34feb076f72f1e07d7fc6406e85f8c35e28a68feea5b70e"
+      }
+    ]
+  },
+  "revalidation": {
+    "checks": "1.1.0 read-only route, parent, completion, phase, directory, goal, context and assignments for all six original sessions plus synthesis for work.",
+    "dispatcher_sha256": "68dce8a4c88fc0c019ca4b160e47ac334c13ebb65bf43ad2d974fd9465aa0814",
+    "skill_sha256": "7a71fd95875abbe967a6cd103580d4c629d2f63cf9e7d21bc4deb48c39040c9b"
+  },
+  "skill_sha256": "0389bbd9b7c57e501276490e0293cbb298afb563743c1356599f1f14444d5cc6",
+  "workflow": "delegate 1.0.0"
+}
