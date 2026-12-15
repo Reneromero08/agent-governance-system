@@ -1,0 +1,82 @@
+{
+  "mode": "complementary",
+  "evidence": "OpenCode Go text-only review of design and proof. No unseen answers supplied. Dispositions are local.",
+  "batches": [
+    {
+      "mode": "complementary",
+      "receipt": "06fc59038de63b4815d38bcb55ce366b",
+      "workers": [
+        {
+          "job": "time",
+          "session": "ses_d87a76f07ffenFNQjZaSxmNXRo",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "25cfef52a989100a077d14cfeb72aec649cfee6aeab50ef937add211b08c07f0",
+          "answer_sha256": "5657bfda732fd316c8f893801f5cde425f5b306647fac3fc4c986d0c8b44ca3e",
+          "review": "Retain a clock and test the kernel. Periodic alias counts or distinct phases alone do not show sufficient inversion stability. Applied trapezoidal row weights."
+        },
+        {
+          "job": "dual",
+          "session": "ses_d87a76eebffen51oMRPXfVuWCH",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "c3a175b8294391a4183fe84f81a78159c37bac5fd127f9d22e89e0f992b9c247",
+          "answer_sha256": "74537063042b4e842b97c0b150e485e15ea2fd8676d4e5ee5e36ce82f045c29e",
+          "review": "Retain majorants for the influence of the logarithm. Replaced a diameter estimate with a centered, componentwise projected solve. Both gain and stopping error are charged."
+        },
+        {
+          "job": "count",
+          "session": "ses_d87a76f35ffejpOpkc0218OM5N",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f2c75576890936f0c675f4d55a6c3e172082b7906fcc6533c97f9db9a7359ca0",
+          "answer_sha256": "d0cdea102c2a4babc4ed687fca0f80745e891f96a9466e85cbfbb7feb7a0c99c",
+          "review": "Rejected the proposed 74-site count. A pair contains two coordinates, and rank alone does not prove a minimax tolerance or exclude adaptive choice. Used an affine high-prime family with a checked noise allowance."
+        },
+        {
+          "job": "steer",
+          "session": "ses_d87a76ee0ffeAw1udoRryspxeE",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a317dc4ac250ca11ab7bb832f8adc3674294203d2645c51e2e7305add53993e0",
+          "answer_sha256": "ab6a4d93a7cba8628d05c1e93615d1abb9e14fe75258be96e77722ae0b59db91",
+          "review": "Used only real times on the fixed angular channel. Imaginary time steering would change the measurement."
+        }
+      ]
+    },
+    {
+      "mode": "complementary",
+      "receipt": "371c4f56a05285062561bbc908fc329d",
+      "workers": [
+        {
+          "job": "derivative",
+          "session": "ses_d879bbe20ffeLsovB4ZNtJDggU",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "1259ca3cc5c7f8ce036a8a8de7926bb32831096c3ccb2b8a3efacb8f3fa9896e",
+          "answer_sha256": "1b8b54cb6b64eec971244df3aa3d6d5cfdc3de7d9fa9384fdd29af28a9ad9881",
+          "review": "Verified the extra terms at 32 and 64. The proposal missed compatible products when differentiating. Included these in G and used their exact pure-power cancellation."
+        },
+        {
+          "job": "tail",
+          "session": "ses_d879bbe3bffe1K4f9jgdGVWP0m",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "7ab178ef797d66360e548e8b497cf72d95c5b4b3bde0046b9b2424c5496cfa21",
+          "answer_sha256": "bf40a86d155b41f638df66bb84d950d6005f6a193872704d326477d3a1245635",
+          "review": "Accepted the far integral test. Rejected the proposed squared decay bound for a single Dirichlet factor. Ordered distances and 1+cot^2 give a direct 27 bound."
+        },
+        {
+          "job": "adversary",
+          "session": "ses_d879bbdd0ffe32iKRgyq5WmYpl",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9ddbe156163c5236b804d0b806f14977a26908c2de364272fd228661404d97cf",
+          "answer_sha256": "1a478270959200bd57e7ac95dff1cb9467376eccb328ebd3e5d3ec9d995f2467",
+          "review": "The sharper gain argument only treats one sign. Keep both with denominator 1-z. Bound every column over the full cube by direct Gaussian multiplication."
+        },
+        {
+          "job": "contraction",
+          "session": "ses_d879bc124ffemAxiKTpxa2zl0O",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "89b9a2f6849e7d7506c0411bbf9379ab92f8cdaba51418c34e5de641d75c49fa",
+          "answer_sha256": "ffc1918bf257e08086af5564b4541b5da11499b6c19472e1b04900c44dd4d8e2",
+          "review": "Accepted the box and weighted transient requirements. Only parameter derivatives occur. Tail masses subtract positive majorant coefficients in the same ratio coordinate. Used componentwise forcing, not a global worst gain."
+        }
+      ]
+    }
+  ]
+}
