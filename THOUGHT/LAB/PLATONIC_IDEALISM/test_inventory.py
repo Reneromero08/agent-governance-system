@@ -52,7 +52,7 @@ def test_inventory():
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "."], cwd=HERE
     ).decode().split("\0")
-    support = {"CATALYTIC_COMPUTING.md", "HOLO.md", "NEO_RELAY.md", "RELAY.md", "JSPACE.md", "NEO_V15.md", "README.md", "WHERE_TO_FIND.md", "INVENTORY.tsv",
+    support = {"CATALYTIC_COMPUTING.md", "HOLO.md", "NEO_RELAY.md", "RELAY.md", "JSPACE.md", "NEO_V15.md", "NEO_GUARDED.md", "README.md", "WHERE_TO_FIND.md", "INVENTORY.tsv",
                "REPRODUCIBILITY.md", "PROJECT_CARD.json", "conftest.py", "test_inventory.py"}
     support.update({"platonic_run.py", "masking_sweep.py", "test_run_record.py"})
     expected = {p.relative_to(HERE).as_posix() for p in moved} | support
