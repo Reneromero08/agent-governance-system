@@ -1,0 +1,93 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "batches": [
+    {
+      "receipt": "c20472a905f0728fe56c4f355921eefc",
+      "workers": [
+        {
+          "job": "sharing",
+          "session": "ses_d86b67122ffeFOmrOYnoW6QBxE",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "53805c9a0c4e3c5d7850d33d15862cd5cc3a89bfece16b6d4eb433e57ddef7d1",
+          "answer_sha256": "5d28d95fcaed671bf0a1a5ae5718e2a82c5cc4547aff8ae6b4c9dc18e6d957a3",
+          "review": "Refit a common support across objectives. Reuse unchanged zero weights only after the full certificate is rechecked."
+        },
+        {
+          "job": "lower",
+          "session": "ses_d86b67486ffejRyUav4etKJLyj",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "a6a925594e899f6a0751e98d8016a1042a2d8067494b638588cd744506de7a3d",
+          "answer_sha256": "b3a541ba591f529b9db098bf52edf5c676f3f3439328826c58a788a448db34eb",
+          "review": "A bounded cube always allows a finite zero-price-row bound. Count the entire error tolerance for opposing worlds, with signs and the nonlinear log debit checked separately."
+        },
+        {
+          "job": "interference",
+          "session": "ses_d86b670a0ffe6X6Q6EXbqqr2m1",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "209f86c17859698caeb5f959cbeb700007ba62e4ecf99f5773a5c0955c1cf4da",
+          "answer_sha256": "c308b407a1eadb26670ec824a8f021344fbc7ec271241b9c61ae0518845a95dd",
+          "review": "Sparsity in the coefficient vector alone does not imply that a sparse time schedule works. Check the actual query support."
+        },
+        {
+          "job": "anisotropy",
+          "session": "ses_d86b674faffeU79YS5AiDeyOwA",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "9ac77e368edb85badfd8a3f343f686e85c625669e1a36fa4833eeab9971c2db0",
+          "answer_sha256": "ff98e1e81fa8f1acd8565588ab32d45acf11c74331d80de2faa5ef9308ea411d",
+          "review": "The full complex displacement controls the quadratic log remainder even when the first real projection vanishes."
+        }
+      ]
+    },
+    {
+      "receipt": "27e2fe008b395f34e30a5adcbc440f02",
+      "workers": [
+        {
+          "job": "guards",
+          "session": "ses_d86af0522ffeMJPD2rYSDidt3q",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "5ef525a4ac71b69a4f66dcf080bcd286727bd9f4386ea9512c57c10a5f8da7d0",
+          "answer_sha256": "abafce5de389e5215379f02f92e30c967dc6b931a2c287648eb89ab6fd09e7a1",
+          "review": "Use exact integer dot products with a bound on the scaled offset and compare the full rational debit in original log units."
+        },
+        {
+          "job": "adaptive",
+          "session": "ses_d86af04cdffe81yzPdM1cWpXbA",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "23e772df7c08df2267ff6671e80b306f997021b79fa1c3446078442b2b8e3e72",
+          "answer_sha256": "35828eaab8c358de9729115a93e2de1f6063fa9d270216518f5e278c03cda246",
+          "review": "A single baseline path suffices. A superset of possible exceptions is safe for necessity. A hit is not a recovery algorithm."
+        },
+        {
+          "job": "repair",
+          "session": "ses_d86af077bffeaLh1KOQ0VFf3lZ",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "f750d506942f57afc1b61d41eaefa6e7854d1caa048db4270d53e415c22a0c33",
+          "answer_sha256": "1052bdbd919eb2981230d06edd7bee076310f3d313895f7c47d725e91124af60",
+          "review": "Reprice the normal at the worst complex polygon vertex. Check both signs. No guaranteed improvement from a surrogate magnitude heuristic."
+        }
+      ]
+    },
+    {
+      "receipt": "aae042213ea996917678ff6e67c7d35d",
+      "workers": [
+        {
+          "job": "induct",
+          "session": "ses_d86a75327ffenGmlc36ocr1NNT",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2febe1eecd200357777c7ad8dd8eeddfd423b1648b807fdc780c5423f830aad9",
+          "answer_sha256": "5e201dc8f9e3250720f7052e3f0ccd5cf02ddec0c8608896cbeb6db3c163d1ae",
+          "review": "Use a proof tree of forced hits on the entire fixed baseline path. A child grants the whole block, so hits are distinct. No requirement that the next region be inside the previous one. No high-probability randomized claim."
+        },
+        {
+          "job": "caveat",
+          "session": "ses_d86a75331ffeU88NkgIFdaSLLr",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2e8629b72f67e29974d0c4042955e723f9bf15fc0aa55bdea6d8d7f0e1dd8bf9",
+          "answer_sha256": "4811bdc99acf8539f87ef34a614353963c75b45e179ba11a38d6ac84643a1558",
+          "review": "Exact nonlinear compatibility is needed to claim a candidate can produce the tape. A reported point uses only a comparison to the true wave over the larger relaxed set. Charge two ticks per surrogate in that comparison, four ticks for two approximate adversarial midpoints."
+        }
+      ]
+    }
+  ]
+}

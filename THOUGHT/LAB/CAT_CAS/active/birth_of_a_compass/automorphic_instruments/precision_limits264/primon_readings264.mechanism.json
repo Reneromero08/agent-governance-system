@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_readings264",
+  "title": "Charge 63 bits for each log sample",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassCover.lean",
+  "entry_object": "primon_264_sites",
+  "exit_object": "primon_264_sensor",
+  "objects": [
+    {
+      "object_id": "primon_264_sites",
+      "description": "Number of selected time sites on one path.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "primon264_sites",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 10240
+        }
+      ],
+      "witness": {
+        "sites": 103
+      }
+    },
+    {
+      "object_id": "primon_264_sensor",
+      "description": "Fixed width measurement bits on that path.",
+      "fields": [
+        {
+          "name": "sensor",
+          "label": "primon264_sensor",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 645120
+        }
+      ],
+      "witness": {
+        "sensor": 6489
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_readings264",
+      "src": "primon_264_sites",
+      "dst": "primon_264_sensor",
+      "law_expr": "sensor = 63 * sites",
+      "provenance": "derived",
+      "domain_proof_id": "CompassCover.readings",
+      "assumptions": [
+        "A signed integer uses the fixed 63-bit format in the public transmission range."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

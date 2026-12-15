@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_reply264",
+  "title": "Charge the acceptance bit and two signed complex coordinates",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassCover.lean",
+  "entry_object": "primon_264_sensor",
+  "exit_object": "primon_264_exchange",
+  "objects": [
+    {
+      "object_id": "primon_264_sensor",
+      "description": "Fixed width measurement bits on that path.",
+      "fields": [
+        {
+          "name": "sensor",
+          "label": "primon264_sensor",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 645120
+        }
+      ],
+      "witness": {
+        "sensor": 6489
+      }
+    },
+    {
+      "object_id": "primon_264_exchange",
+      "description": "Unpadded sensor and response bits with the schedule already shared.",
+      "fields": [
+        {
+          "name": "exchange",
+          "label": "primon264_exchange",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 645201
+        }
+      ],
+      "witness": {
+        "exchange": 6570
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_reply264",
+      "src": "primon_264_sensor",
+      "dst": "primon_264_exchange",
+      "law_expr": "exchange = sensor + 81",
+      "provenance": "derived",
+      "domain_proof_id": "CompassCover.reply",
+      "assumptions": [
+        "The schedule and price message are already shared. The unpadded reply uses 1 + 40 + 40 bits."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
