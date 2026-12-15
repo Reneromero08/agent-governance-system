@@ -33,6 +33,15 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 45, generated actions.** In the
+[measurement study](generating_memory/ACTIONS.md) the Compass inferred
+which answers each arm could expose, then compiled a two-term rule
+from the possible worlds. It went from 84 to 138 of 144 at unchanged
+access and 86 to 143 on a wider calendar. A simpler control tied both
+totals. The one wide miss was an abstention. A reading already paid
+for contradicted the law the reader chose. Can the Compass tell when
+its own act of forgetting created the apparent law?
+
 **2026-12-14 at Reader 45.** The [memory study](generating_memory/REPORT.md)
 compared the same 128 future jobs for every controller. The new
 memory reached 144/144 with 10,240 observations. With at most 640,
