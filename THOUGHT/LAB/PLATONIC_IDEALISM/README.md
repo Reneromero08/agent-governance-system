@@ -4,6 +4,10 @@
 
 [Where the rest lives](WHERE_TO_FIND.md) · [File inventory](INVENTORY.tsv) · [Result provenance](REPRODUCIBILITY.md) · [Evidence and replay](#reading-the-evidence)
 
+## Platonic Idealism ↔ Catalytic Computing
+
+[Follow the eight research connections](WHERE_TO_FIND.md#platonic-idealism-and-catalytic-computing) from four hidden signs to a recovered tesseract. The guide separates what observers can learn, which implementations they share and how to test whether a reusable workspace helps.
+
 ## Pick a study
 
 | Question | Experiment | Original evidence |
