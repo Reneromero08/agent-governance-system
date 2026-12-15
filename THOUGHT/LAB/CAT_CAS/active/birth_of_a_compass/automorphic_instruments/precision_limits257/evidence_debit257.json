@@ -1,0 +1,245 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b439de03c21ee6f0c571d757680135841e8f26a69dd0898723c444d6c37b05e5",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_debit257.mechanism.json",
+    "mechanism_id": "primon_debit257",
+    "mechanism_receipt_hash": "ecdf0e96284b6fb8a0551786dc88e5d38e5d54a96e0eec7939887982f1f2afd7",
+    "numerical_results": [
+      {
+        "actual": 8.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 219.0,
+        "description": "Replay pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 219.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "pairs"
+      },
+      {
+        "actual": 233.0,
+        "description": "Replay outer",
+        "error": null,
+        "passed": true,
+        "predicted": 233.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outer"
+      },
+      {
+        "actual": 27.0,
+        "description": "Replay necessity",
+        "error": null,
+        "passed": true,
+        "predicted": 27.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "necessity"
+      },
+      {
+        "actual": 27.0,
+        "description": "Replay sufficiency",
+        "error": null,
+        "passed": true,
+        "predicted": 27.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sufficiency"
+      },
+      {
+        "actual": 31.0,
+        "description": "Replay contrast",
+        "error": null,
+        "passed": true,
+        "predicted": 31.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "contrast"
+      },
+      {
+        "actual": 1414.0,
+        "description": "Replay bits",
+        "error": null,
+        "passed": true,
+        "predicted": 1414.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bits"
+      }
+    ],
+    "record_sha256": "9bbd9b60cc6d99da7b6a2918ea6fedccfd55b4096789eb1a50dca41fd878780c",
+    "upstream_receipt_hash": "16777861e82cb08b5f5446e330c9d742d51ae2d417e88ba7f273347153408df2"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b439de03c21ee6f0c571d757680135841e8f26a69dd0898723c444d6c37b05e5",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_debit257.mechanism.json",
+      "mechanism_id": "primon_debit257",
+      "mechanism_receipt_hash": "ecdf0e96284b6fb8a0551786dc88e5d38e5d54a96e0eec7939887982f1f2afd7",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9bbd9b60cc6d99da7b6a2918ea6fedccfd55b4096789eb1a50dca41fd878780c"
+    },
+    "operation": "evidence_primon_debit257",
+    "parent_receipt_hash": "ecdf0e96284b6fb8a0551786dc88e5d38e5d54a96e0eec7939887982f1f2afd7",
+    "post_sha256": "cc3f78b50ccada13f0051bcc722647f5213099b1df8183abeba133e7ac5389f0",
+    "pre_sha256": "9bbd9b60cc6d99da7b6a2918ea6fedccfd55b4096789eb1a50dca41fd878780c",
+    "pure_catalytic": false,
+    "receipt_hash": "a040a4ba8a51af5251613b8c31d9fc35a2c03798d350a739925b9f40a5320b9d",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Exact propagated radii and linked mean debits. Analytic stability and numerical implementations checked separately.",
+  "transfers": [
+    {
+      "depth": 31,
+      "inputs": {
+        "delta": "5071478008933",
+        "shift": "19/4294967296000000"
+      },
+      "lock": "0a16a2c5ba7389fbef1c5d40bf6227d4154746cbb53d6e411a5fce6039765de5",
+      "mid": {
+        "response": "96358082169727/4294967296000000"
+      },
+      "output": {
+        "cap": "96358082169727/8589934592000000"
+      },
+      "p": 3701,
+      "point": "cb57f35a699c18fd12fdede906ba7c5827158ad83617f2a5900b3840c32ccad0",
+      "symbols": 107
+    },
+    {
+      "depth": 33,
+      "inputs": {
+        "delta": "5071478008933",
+        "shift": "19/17179869184000000"
+      },
+      "lock": "0fa48bb2c07920d4929a3b35a98071fd87bf3738e5839bc7b36f168bf9642183",
+      "mid": {
+        "response": "96358082169727/17179869184000000"
+      },
+      "output": {
+        "cap": "96358082169727/34359738368000000"
+      },
+      "p": 3701,
+      "point": "a5ad00011981d51fbce2fe25146d103b06feb5c55fc2552f50f922987d5b5c10",
+      "symbols": 74
+    },
+    {
+      "depth": 31,
+      "inputs": {
+        "delta": "1571875952764",
+        "shift": "19/4294967296000000"
+      },
+      "lock": "2ee692a3bb61026e85ac7bc25f3bb63c3b0f73e3c8dc1c9637925d0671a125b1",
+      "mid": {
+        "response": "7466410775629/1073741824000000"
+      },
+      "output": {
+        "cap": "7466410775629/2147483648000000"
+      },
+      "p": 3853,
+      "point": "bd31b332aed7c597bd434779a3cc6e0b93a0c381ffa3e07697b66f761bd4cfd5",
+      "symbols": 76
+    },
+    {
+      "depth": 33,
+      "inputs": {
+        "delta": "1571875952764",
+        "shift": "19/17179869184000000"
+      },
+      "lock": "67248180c31f6dca87e058f6d3aaaf71b92c4398913f6b79f5e0c5cfa31afe9a",
+      "mid": {
+        "response": "7466410775629/4294967296000000"
+      },
+      "output": {
+        "cap": "7466410775629/8589934592000000"
+      },
+      "p": 3853,
+      "point": "50dcb5ad52ef09c7593c10b3a059d8d72d9d46f1f3667660e9e613ff4cfcc497",
+      "symbols": 69
+    },
+    {
+      "depth": 31,
+      "inputs": {
+        "delta": "275887635193",
+        "shift": "19/4294967296000000"
+      },
+      "lock": "4ebf1608405bf491b740c21e2801a01885fc1a47058e49401bed05413932c852",
+      "mid": {
+        "response": "5241865068667/4294967296000000"
+      },
+      "output": {
+        "cap": "5241865068667/8589934592000000"
+      },
+      "p": 4597,
+      "point": "571b59c6bee97c4f1c36d8d6b5ab3527cebf0c1e675a74697ba516995f5f46db",
+      "symbols": 69
+    },
+    {
+      "depth": 33,
+      "inputs": {
+        "delta": "275887635193",
+        "shift": "19/17179869184000000"
+      },
+      "lock": "7b6e5a2dc343c090ec41baff48f4929db580a4b3881e66320d914e08f76974b6",
+      "mid": {
+        "response": "5241865068667/17179869184000000"
+      },
+      "output": {
+        "cap": "5241865068667/34359738368000000"
+      },
+      "p": 4597,
+      "point": "0dcbef2c3056b2825e50f6392bec0deb81e7b7e05803b03227cfdf477b63545f",
+      "symbols": 68
+    },
+    {
+      "depth": 31,
+      "inputs": {
+        "delta": "177864781368",
+        "shift": "19/4294967296000000"
+      },
+      "lock": "14b8a8eaa2d56e483b26c68e2cd10bacaf26e033637e9f64cd01c504f1440b2e",
+      "mid": {
+        "response": "422428855749/536870912000000"
+      },
+      "output": {
+        "cap": "422428855749/1073741824000000"
+      },
+      "p": 4621,
+      "point": "160505a43db086677a1737f0e93842c498201ba37a5747da4dbe3e7535db4396",
+      "symbols": 68
+    },
+    {
+      "depth": 33,
+      "inputs": {
+        "delta": "177864781368",
+        "shift": "19/17179869184000000"
+      },
+      "lock": "32bfffd71239e33864935b44289a256263756c0ddcc4213ec0253bf12a6b052c",
+      "mid": {
+        "response": "422428855749/2147483648000000"
+      },
+      "output": {
+        "cap": "422428855749/4294967296000000"
+      },
+      "p": 4621,
+      "point": "8467d52c1a4452c74ebd277f623538e7e0f9acfe6c35431fa579abf2e0e13bae",
+      "symbols": 67
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_contrast257",
+  "title": "Propagate raw log radius to an outer contrast error budget",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSlice.lean",
+  "entry_object": "log_radius",
+  "exit_object": "contrast_budget",
+  "objects": [
+    {
+      "object_id": "log_radius",
+      "description": "Certified amplification rounded up and raw log error radius.",
+      "fields": [
+        {
+          "name": "delta",
+          "label": "primon257_delta",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "contrast_per_log"
+          },
+          "lower": 0,
+          "upper": 100000000000000
+        },
+        {
+          "name": "shift",
+          "label": "primon257_shift",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_error"
+          },
+          "lower": 0,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "delta": "1/32",
+        "shift": "2/25"
+      }
+    },
+    {
+      "object_id": "contrast_budget",
+      "description": "Upper bound on the recovered contrast error.",
+      "fields": [
+        {
+          "name": "response",
+          "label": "primon257_response",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "weight_error"
+          },
+          "lower": 0,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "response": "1/400"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_contrast257",
+      "src": "log_radius",
+      "dst": "contrast_budget",
+      "law_expr": "response = delta * shift",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSlice.price",
+      "assumptions": [
+        "Delta bounds the two contributions from the prime line and the anchor. Shift is the raw log radius. The finite frame and the uniform anchor constraint are external hypotheses."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

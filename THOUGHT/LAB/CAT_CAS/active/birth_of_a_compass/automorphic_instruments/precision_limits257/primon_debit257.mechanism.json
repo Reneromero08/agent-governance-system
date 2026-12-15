@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_debit257",
+  "title": "Convert contrast error into the share spent on each ordered weight",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSlice.lean",
+  "entry_object": "contrast_budget",
+  "exit_object": "contrast_share",
+  "objects": [
+    {
+      "object_id": "contrast_budget",
+      "description": "Upper bound on the recovered contrast error.",
+      "fields": [
+        {
+          "name": "response",
+          "label": "primon257_response",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "weight_error"
+          },
+          "lower": 0,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "response": "1/400"
+      }
+    },
+    {
+      "object_id": "contrast_share",
+      "description": "Allowance for contrast error within the target coordinate budget.",
+      "fields": [
+        {
+          "name": "cap",
+          "label": "primon257_cap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "weight_error"
+          },
+          "lower": 0,
+          "upper": 4
+        }
+      ],
+      "witness": {
+        "cap": "1/800"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_debit257",
+      "src": "contrast_budget",
+      "dst": "contrast_share",
+      "law_expr": "cap = response / 2",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSlice.combine",
+      "assumptions": [
+        "The decoder returns the estimated mean plus and minus half the estimated contrast. A separate mean radius must still be charged."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
