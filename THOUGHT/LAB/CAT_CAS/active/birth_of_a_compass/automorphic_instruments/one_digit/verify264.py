@@ -70,21 +70,18 @@ def chain(mechanisms):
 
 
 def replay():
-    import json
-    from cover264 import run as cover
-    from pick264 import run as reader
-    from direct264 import run as grade
+    import sys
     for name in SOURCE:
         if name.endswith(".json"):
             check(load(name).get("inputs",{}))
-    def repeat(name,run):
-        before = load(name+".json")
-        before.pop("inputs")
-        need(json.loads(encoded(run()))==before,"Replay "+name)
-        return before
-    p = repeat("cover264",cover)
-    a = repeat("pick264",reader)
-    b = repeat("direct264",grade)
+    def repeat(name):
+        # Each command checks its entire sealed JSON byte for byte.
+        # No simplex or process-global solver state may cross stages.
+        subprocess.run([sys.executable,"-B",name+".py","--check"],cwd=HERE,check=True)
+        return load(name+".json")
+    p = repeat("cover264")
+    a = repeat("pick264")
+    b = repeat("direct264")
     return p["summary"],a,b["summary"]
 
 
