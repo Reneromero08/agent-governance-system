@@ -1,6 +1,7 @@
 """Exact measurements, sealed JSON and cross-directory Git index regressions."""
 from __future__ import annotations
 
+from copy import deepcopy
 from decimal import Decimal
 from fractions import Fraction
 import json
@@ -171,6 +172,62 @@ def test_staged_paths_include_both_names_on_rename(monkeypatch):
 
     monkeypatch.setattr(cli.subprocess, "run", diff)
     assert cli.staged_paths(ROOT) == ["old name.json", "new name.json"]
+
+
+def test_shared_script_triggers_only_owners_with_matching_evidence():
+    root = cli.repo_root()
+    script = cli.COMPASS_ROOT + "self_expanding_compass/geometry.py"
+    study = (root / script).parent / "learned_coordinates"
+    first = study / "evidence_eigen_absolute_edit.json"
+    second = study / "discovery/evidence_compass_discovery.json"
+    files = {path: path.read_bytes() for path in (first, second)}
+    hashes = cli._compass_hashes(cli._PINS)
+
+    def owners():
+        return set(cli._compass_dependents(root, files, files.__getitem__, {script}, hashes))
+
+    assert owners() == {(script, first.parent), (script, second.parent)}
+    files[second] += b" "
+    assert owners() == {(script, first.parent)}
+
+
+@LIVE
+@pytest.mark.parametrize("change,expected", [
+    ("add", None),
+    ("remove", "Removed Compass pin"),
+    ("record_sha256", "mismatched staged Compass record"),
+    ("evidence_sha256", "Changed Compass artifact: evidence_span.json"),
+    ("orphan", "mismatched staged Compass record: nonexistent"),
+])
+def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected):
+    root = cli.repo_root()
+    manifest = root / cli.COMPASS_MANIFEST
+    source = "active_inquiry/Inquiry.lean"
+    proof = root / cli.COMPASS_ROOT / source
+    pins = {source: json.loads(manifest.read_bytes())[source]}
+    previous = {} if change == "add" else deepcopy(pins)
+    files = {proof: proof.read_text()}
+    models = pins[source]["models"]
+    for mid, pin in models.items():
+        for path in (proof.with_name(pin["evidence"]), proof.with_name(mid + ".mechanism.json")):
+            files[path] = path.read_text()
+    if change == "remove":
+        pins.clear()
+    elif change == "orphan":
+        models["nonexistent"] = models["inquiry_span"]
+    elif change != "add":
+        models["inquiry_span"][change] = "0" * 64
+    files[manifest] = json.dumps(pins)
+    monkeypatch.setattr(cli, "_committed_compass_pins", lambda _: previous)
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [cli.COMPASS_MANIFEST])
+    monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert {r["mechanism_id"] for r in report["staged_mechanisms"]} == {"inquiry_span", "inquiry_separates"}
+    if expected is None:
+        assert code == 0 and report["record_equations"]["verified"] == 2
+        assert report["evidence_custody"]["verified_seals"] == 2
+    else:
+        assert code == 1 and any(expected in msg for msg in report["failures"])
 
 
 def test_archive_cannot_supply_a_missing_parent(staged_pair):

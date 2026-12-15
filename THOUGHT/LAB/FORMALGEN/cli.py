@@ -69,6 +69,7 @@ from formalgen.lean_certifier import (  # noqa: E402
 )
 from formalgen.loader import (  # noqa: E402
     SKIP_DIR_NAMES,
+    _reject_duplicate_json_keys,
     discover_mechanism_files,
     mechanism_from_json,
     mechanism_from_text,
@@ -119,8 +120,8 @@ def _as_bytes(data: str | bytes) -> bytes:
     return data.encode("utf-8") if isinstance(data, str) else data
 
 
-def _proof_dependents(root, files, read, proofs, hashes):
-    """Only an evidence blob matching its pin can declare additional proof inputs."""
+def _compass_dependents(root, files, read, changed, hashes):
+    """Only a verified envelope can name additional inputs, of any file type."""
     for rel, digest in hashes.items():
         path = root / rel
         if path.suffix != ".json" or path not in files:
@@ -129,8 +130,55 @@ def _proof_dependents(root, files, read, proofs, hashes):
         if hashlib.sha256(raw).hexdigest() != digest:
             continue
         for name in json.loads(raw).get("compass_files_sha256", {}):
-            if COMPASS_ROOT + name in proofs:
-                yield COMPASS_ROOT + name, path.parent
+            dep = (Path(COMPASS_ROOT) / name).as_posix()
+            if dep in changed:
+                yield dep, path.parent
+
+
+def _committed_compass_pins(root: Path) -> dict:
+    """The worktree may already contain the proposed pins, including removals."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", f"HEAD:{COMPASS_MANIFEST}"],
+        capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode == 1:  # New manifest or initial commit.
+        return {}
+    result.check_returncode()
+    oid = result.stdout.strip()
+    return json.loads(_read_blobs(root, [oid])[oid])
+
+
+def _manifest_failures(root: Path, read_bytes, previous: dict, pins: dict, rows: Sequence[dict]) -> Iterable[str]:
+    """Check the proposed bindings, including pins with no matching record."""
+    for rel, digest in _compass_hashes(pins).items():
+        try:
+            raw = read_bytes(root / rel)
+        except FileNotFoundError:
+            yield f"Missing staged Compass artifact: {rel}"
+            continue
+        if hashlib.sha256(raw).hexdigest() != digest:
+            yield f"Changed staged Compass artifact: {rel}"
+
+    records = {(Path(row["path"]).parent, row["mechanism_id"]): row["record_sha256"]
+               for row in rows if row.get("record_sha256")}
+    owners = set()
+    for source, group in pins.items():
+        folder = (Path(COMPASS_ROOT) / source).parent
+        changed = group != previous.get(source)
+        if not group["models"]:
+            yield f"No models for staged Compass proof: {source}"
+        for mid, pin in group["models"].items():
+            if mid in owners:
+                yield f"Duplicate staged Compass model: {mid}"
+            owners.add(mid)
+            key = (folder, mid)
+            if changed and (key not in records or records[key] != pin["record_sha256"]):
+                yield f"Missing or mismatched staged Compass record: {mid}"
+    for source, group in previous.items():
+        folder = (Path(COMPASS_ROOT) / source).parent
+        for mid in group["models"]:
+            if mid not in owners and (folder, mid) in records:
+                yield f"Removed Compass pin for an existing staged record: {mid}"
 
 
 GRAPH_MAX_LENGTH = 3
@@ -236,7 +284,7 @@ def _index_snapshot(root: Path):
             raise ValueError(f"Expected regular staged file: {name}")
         blobs[root / name] = oid
 
-    # Checking indirect proof references needs every pinned envelope. Batch
+    # Checking indirect references needs every pinned envelope. Batch
     # just that set, leaving unrelated studies and binary inputs on demand.
     manifest = root / COMPASS_MANIFEST
 
@@ -721,22 +769,29 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     read = lambda path: path.read_text(encoding="utf-8")
     candidates = [rel for rel in staged if Path(rel).match("evidence_*.json")]
     records = [rel for rel in staged if rel.endswith(MECHANISM_SUFFIX)]
-    proofs = {rel for rel in staged if rel.startswith(COMPASS_ROOT) and rel.endswith(".lean")}
+    compass_inputs = {rel for rel in staged if rel.startswith(COMPASS_ROOT)}
     pins = None
-    if (candidates or records or proofs or COMPASS_MANIFEST in staged) and (root / ".git").exists():
+    previous = {}
+    if (candidates or records or compass_inputs or COMPASS_MANIFEST in staged) and (root / ".git").exists():
         files, read = _index_snapshot(root)
         if root / COMPASS_MANIFEST in files:
-            pins = json.loads(read(root / COMPASS_MANIFEST))
+            pins = json.loads(read(root / COMPASS_MANIFEST), object_pairs_hook=_reject_duplicate_json_keys)
+            if COMPASS_MANIFEST in staged:
+                previous = _committed_compass_pins(root)
     hashes = _compass_hashes(_PINS if pins is None else pins)
     relevant = [rel for rel in staged if is_science_path(rel, pinned=hashes)]
     staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
-    # A proof or evidence change can invalidate unchanged Compass records.
+    # A changed pin or input can invalidate unchanged Compass records.
     affected = {rel for rel in staged_evidence if files is None or root / rel in files}
     if files is not None:
         changed_dirs = {(root / rel).parent for rel in records}
         pinned_dirs = {(root / rel).parent for rel in staged if rel in hashes}
-        if proofs:
-            for rel, owner in _proof_dependents(root, files, read, proofs, hashes):
+        if COMPASS_MANIFEST in staged and pins is not None:
+            for source in previous.keys() | pins.keys():
+                if previous.get(source) != pins.get(source):
+                    pinned_dirs.add((root / COMPASS_ROOT / source).parent)
+        if compass_inputs:
+            for rel, owner in _compass_dependents(root, files, read, compass_inputs, hashes):
                 pinned_dirs.add(owner)
                 if rel not in relevant:
                     relevant.append(rel)
@@ -773,12 +828,6 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 
     pipeline = FormalGenPipeline()
     failures: List[str] = []
-    if COMPASS_MANIFEST in staged:
-        if pins is None:
-            failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
-        else:
-            failures.extend(f"Missing staged Compass artifact: {rel}" for rel in hashes
-                            if root / rel not in files)
 
     def index_bytes_reader(path: Path) -> bytes:
         # Absence from the index is authoritative even if a local copy exists.
@@ -791,6 +840,11 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read)
         payload["staged_mechanisms"] = staged_rows
         failures.extend(_failure_rows(staged_rows))
+        if COMPASS_MANIFEST in staged:
+            if pins is None:
+                failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
+            else:
+                failures.extend(_manifest_failures(root, index_bytes_reader, previous, pins, staged_rows))
 
         # An unchanged child in another study can lose its only verified parent.
         # Resolve all active links against this index, including after deletions.

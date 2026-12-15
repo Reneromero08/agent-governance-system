@@ -139,11 +139,16 @@ record and evidence envelope. Changes to the pinned artifacts
 invalidate the corresponding checks. The v2 witness binds each observation
 while the v1 diagram IDs remain reproducible.
 
-`check --changed` reads the Compass pins, proofs, evidence and supporting
-files from Git's index. A local copy cannot satisfy a missing staged input.
-Changing or removing a Lean file also rechecks studies that reference it
-through a pinned evidence envelope. If a proof moves, stage its new path
-and the updated references together.
+`check --changed` reads Compass proofs, evidence and supporting files from
+Git's index. A local copy cannot satisfy a missing staged input. Changing
+or removing any file listed in `compass_files_sha256` rechecks every study
+that depends on it, including studies in other directories. Only evidence
+that matches its staged pin can identify those inputs.
+
+For edits to `compass_pins.json`, the check compares the staged manifest
+with `HEAD` and rechecks the studies whose pins were added, changed or
+removed. A record that remains in the index must keep its pin. If a proof
+moves, stage its new path and the updated references together.
 
 Directory audits validate every nested evidence file. When a caller
 passes a subset of the mechanisms, receipt totals cover those records.

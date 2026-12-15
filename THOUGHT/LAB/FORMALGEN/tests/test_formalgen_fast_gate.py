@@ -322,23 +322,59 @@ def test_fast_changed_uses_the_staged_compass_manifest(monkeypatch):
     assert source_review(mechanism_from_json(mechanism)).passed
 
 
+def test_fast_manifest_only_edit_rechecks_unchanged_owners(stage_blob, monkeypatch):
+    manifest = cli.repo_root() / cli.COMPASS_MANIFEST
+    pins = json.loads(manifest.read_bytes())
+    group = pins["active_inquiry/Inquiry.lean"]
+    group["lean_sha256"] = "0" * 64
+    rel = stage_blob(manifest, json.dumps(pins).encode())
+    # The worktree can already contain the edit. Compare with the committed pins.
+    monkeypatch.setattr(cli, "_PINS", pins)
+    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [
+        study / pin["evidence"] for pin in group["models"].values()
+    ])
+    code, report = cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1 and report["relevant_paths"] == [rel]
+    assert {row["mechanism_id"] for row in report["staged_mechanisms"]} == set(group["models"])
+    assert len(report["staged_evidence"]) == len(group["models"])
+    assert all(not row["passed"] for row in report["staged_evidence"])
+    assert any("Changed Compass artifact: Inquiry.lean" in msg for msg in report["failures"])
+
+
+def test_fast_staged_packet_rechecks_owners_and_skips_unrelated_files(stage_blob, monkeypatch):
+    study = cli.repo_root() / cli.COMPASS_ROOT / "self_expanding_compass/learned_coordinates/closure"
+    stage_blob(study / "unrelated.holo", b"\xff")
+    assert cli.run_check([], changed=True, skip_corpus=True)[1]["skipped"]
+    packet = study / "successor.holo"
+    rel = stage_blob(packet, packet.read_bytes() + b"\x00")
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [
+        path for path in files if path.parent == study and path.match("evidence_*.json")
+    ])
+    code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
+    assert code == 1 and report["relevant_paths"] == [rel]
+    assert set(report["record_equations"]["gaps"]) == {"compass_recombine", "compass_complete"}
+    assert any("Changed Compass artifact: successor.holo" in msg for msg in report["failures"])
+
+
 @LIVE_LEAN
-def test_fast_proof_referenced_by_evidence_is_also_required(monkeypatch):
+@pytest.mark.parametrize("name", ["Rule.lean", "successor.holo"])
+def test_fast_input_referenced_by_evidence_is_also_required(monkeypatch, name):
     root = cli.repo_root()
     base = root / cli.COMPASS_ROOT
     study = base / "self_expanding_compass/learned_coordinates/closure"
     mechanism = study / "compass_recombine.mechanism.json"
     evidence = study / "evidence_compass_recombine.json"
-    proof = study / "Rule.lean"
+    missing = study / name
     inputs = json.loads(evidence.read_text())["compass_files_sha256"]
-    files = {base / name: (base / name).read_bytes() for name in inputs if base / name != proof}
+    files = {base / rel: (base / rel).read_bytes() for rel in inputs if base / rel != missing}
     files[mechanism] = mechanism.read_text()
     files[evidence] = evidence.read_text()
     files[study / "Emitted.lean"] = (study / "Emitted.lean").read_text()
-    assert proof.is_file() and proof.relative_to(base).as_posix() in inputs
-    monkeypatch.setattr(cli, "staged_paths", lambda _: [proof.relative_to(root).as_posix()])
+    assert missing.is_file() and missing.relative_to(base).as_posix() in inputs
+    monkeypatch.setattr(cli, "staged_paths", lambda _: [missing.relative_to(root).as_posix()])
     monkeypatch.setattr(cli, "_index_snapshot", lambda _: (files, files.__getitem__))
     code, report = cli.run_check([], changed=True, skip_corpus=True, require_equations=True)
     assert code == 1
     assert report["record_equations"]["gaps"] == ["compass_recombine"]
-    assert any("Missing Compass artifact: Rule.lean" in error for error in report["failures"])
+    assert any(f"Missing Compass artifact: {name}" in error for error in report["failures"])
