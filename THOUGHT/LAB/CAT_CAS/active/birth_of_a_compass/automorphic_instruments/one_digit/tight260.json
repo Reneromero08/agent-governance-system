@@ -1,0 +1,1264 @@
+{
+  "inputs": {
+    "TIGHTPLAN260.md": "9694cc854e948501817f6d523d288ed9df88a4cb75f08368d0f6f760204abcef",
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "contour260.py": "f00ff453eceaad9725785aab1f15ad01c893a9c90b3fdad05b480226a269f292",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "joint259.py": "df9dc5a18da835d33b786da82d33cadd76af1cff4f7ecca90374a7472eef8d01",
+    "major259.py": "abfef214d63b44c38ebbf31f251e316b02c5ef0f9e3f5d6da99fd3cdc1f22afd",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tight260.py": "477deac496a27e405ee8c1d293153fdbc5116fb1e8c3608c7a1e670e85f3cc4c"
+  },
+  "rate": {
+    "atoms": [
+      "1",
+      "2",
+      "4",
+      "13/5",
+      "29/5",
+      "26/5",
+      "37/5",
+      "8",
+      "58/5",
+      "13",
+      "41/5",
+      "74/5",
+      "17/5",
+      "52/5",
+      "26",
+      "16",
+      "116/5",
+      "5",
+      "82/5",
+      "53/5",
+      "34/5"
+    ],
+    "dynamics": "223081211213133820690285932563/12500000000000000000",
+    "matrix": "d74576e7e4668ceddcbf82e0b7d249636211a80c451f9a367c3675ca42f484e3",
+    "projection": 5151566262,
+    "residual": "594364197166484360962139/500000000000",
+    "steps": 16
+  },
+  "rows": [
+    {
+      "dynamics": 1263772149,
+      "input": "9f46a08c824475cf8ab75e0581d526551a728e3d088d63ade35bfa7548dc142b",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 192929414742,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "eae891e7120375c21c15f656ca39ec0244739f8ee1f33e0786601319441a0396",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 5,
+        "leaves": 69,
+        "margin": 4460128732,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 69
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "1745f85cc4d3c979fc6ae7e42302ce100ed9c8cf3f63d3923eda0e35d2fba808",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 70,
+        "margin": 29297726183,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "a5ff6694218c21431029bdb95e2af655367e62c91ba415a174aec6deebb13593",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 32733857416,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "acf3508160cddb9098604cbb20c870a7ba5955b5635ec55b4379773066de7688",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 81759750764,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263795665,
+      "input": "bf004423731aea434f7481281c8b6edaf1e18338f9f825291fad41e41a701c96",
+      "radius": 6442169423,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 5,
+        "leaves": 83,
+        "margin": 9432927931,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "residual": 26807496
+    },
+    {
+      "dynamics": 1263795665,
+      "input": "c762ad9cd49f00f6b66bada19ebbaf0b213a38a156ef6d73b60f57c188317c48",
+      "radius": 6442169423,
+      "rectangle": {
+        "coarse": -1,
+        "count": 6,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 19388669412,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "residual": 26807496
+    },
+    {
+      "dynamics": 1263725117,
+      "input": "22bed28609ace744b3ac39afca312be4bf3a401c97fcd2bf11d41837b9bad7b3",
+      "radius": 6439005703,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 63,
+        "margin": 2489179769,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 63
+      },
+      "residual": 23714324
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "23c82d9bbd2aecbc07278db1841b7c9351f689d1298a8436989d39144ba67d3b",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 7,
+        "depth": 3,
+        "leaves": 89,
+        "margin": 1190104923,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 89
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "1a057e3ff3c2f02e5ba4f22de631bbc00d1dee4feb2bbf0fe2d3815854aee9d9",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 67,
+        "margin": 82722864201,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 67
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "394ec00823bb95e89338865e8cbea3b9fb87929d5a75afcf177fabe55b0b0bde",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 193200711208,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263889728,
+      "input": "9cd1d4f1fbb3a58d950cd19b551d577d5ed719a2ce677bb52b41e58855326a84",
+      "radius": 6446387716,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 74,
+        "margin": 8133333160,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "residual": 30931726
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "ca2ad6afd5d9b5203257113171e88d5ef2376d7b82c17687432c304202919134",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 14513665069,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "e9dba883409107e01cfe31a9d5a0081faa0792a1733706ae712e29527069a84a",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 65,
+        "margin": 328129844987,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 65
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "89bf2b68a85ee21939b73a7a4138aa6a67e87c60d98c6714efd166d5db0508dd",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 213994349430,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "c1286fa26bff44fa1bbeb8ce3f04f0e07a9d8da47cf11daf156e12a00e2fd231",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 95625339817,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "369dfbc6f5526c2950a6257f3fa77a5e113b68b5c79d2a6f89be496cdd91a116",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 78,
+        "margin": 1610297225,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "3af8b50c68a28660ba832b798e830dd72659709588bee025248832f820b13f95",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 6190391118,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263748633,
+      "input": "4c89d61c03aedf9e20dd6a45f2c269e94a2714f97100ec0ed2113ae9d68e36a1",
+      "radius": 6440060276,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 31051441621,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "residual": 24745381
+    },
+    {
+      "dynamics": 1263866212,
+      "input": "667e5705e398f4c84398494b9ca1a4225d179f5df6cb42b8a37f0553496c4f6f",
+      "radius": 6445333143,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 51929008839,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 29900669
+    },
+    {
+      "dynamics": 1263725117,
+      "input": "727a9893dcdb46b680045c1134b8c588a5948faf5d5253469a67cbb9c7bd8d73",
+      "radius": 6439005703,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 63,
+        "margin": 42586720731,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 63
+      },
+      "residual": 23714324
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "20b79d683c1bf40073420f8818d0c868fe244e6be0f5d5ec824f380a66f8d2e5",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 4,
+        "leaves": 78,
+        "margin": 19776377569,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "d583ad7a93afa09f98a806faa2fffe9ff0202e4e56c4cde925da30279cd59766",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 4,
+        "leaves": 90,
+        "margin": 17119868371,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 90
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "57700590ec64e609fced01f3422ceea4be65d48cb88e2e5076750e05fb3605a3",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 166086837151,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "179460653a5adb3676667317dd0a4edf0715b9b7088747fe357a4a1738e22344",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 3,
+        "leaves": 87,
+        "margin": 64917623946,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 87
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "8d6ce8d0b2d8ca9a5cccdef9cbc423a05544e5e5d54454f7de5ba3a559b55d44",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 70,
+        "margin": 9515439254,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "142ea0679ea3de11fccee65367798d4f1924f339a9dc46db386098719c7fb2f4",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 68,
+        "margin": 3505246800,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 68
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "8e482f62f0d0c8e75ff540f0768f2528f1637523e68206888fbb574cfcaf8e9e",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 68,
+        "margin": 48140594719,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 68
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "c626d0b090c26b2c8b850b62f3764bf4b5e33f13e61c9c93eb684c242af243f5",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 26587312104,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "92d341cc7d81a1f6e263e2ab9eba13d5e154bf9f08af60e7859f182909ed68b1",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 69281763429,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "7eda5739a4e71ce16e9dc30ec3d6d8ec940af4d32a794c3e140e173068b9b6d8",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 3,
+        "leaves": 85,
+        "margin": 10096936390,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 85
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "b5a8724922b017476f1bd7fd5c67e10a119a22a47a2735e6c47d0b75011f6b94",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 72013908214,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "26fcaf171e152c8481edf7064c8b7e7b14db10f9e378036460333dd17d594bae",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 72,
+        "margin": 126008293797,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 72
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "0202c8e94decdb6e86c4b841f31243e7445f99e9ca19e0bcb4e64561694965a8",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 77174438780,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "4befd29a735111b843e394d5e18c879630b56b776457f37e20e024cab8481364",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 8249116362,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "ff09ed159b840c2544b058e998c9399ee9c75e537ee8f7b1ee01c97a0020ae8e",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 1,
+        "count": 4,
+        "depth": 4,
+        "leaves": 80,
+        "margin": 7100530494,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "51fd9efe3b25ab18dc5be9dcb984057f19b22512d33288d338a628587ac3da15",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 18228879804,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "8b225c68eec4ac3d96b45b71b0e9bfdfcdcdbe47099ee784b2c8cdba50cf09da",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 3,
+        "depth": 2,
+        "leaves": 56,
+        "margin": 34549087249,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 56
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263725117,
+      "input": "c132a723679c4c277b525b6b005ba6454f747712d1fcd9d0f899bb1b07863453",
+      "radius": 6439005703,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 70,
+        "margin": 102908010328,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "residual": 23714324
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "ee10342ad7616e2b3b22b733b77dfdd4e49cede19dd9801b6e63d92f880a9433",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 78,
+        "margin": 204399010861,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "94502d6f95d9303a07b664fe3897544a35df04627e5572f033a070124f22dbd9",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 82,
+        "margin": 1772621968,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263748633,
+      "input": "c083e6531e69c4ffac2b3129b1caee65485b64c3e821cdd846667435f742910d",
+      "radius": 6440060276,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 80,
+        "margin": 238935425135,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "residual": 24745381
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "441ede9edac9dfa66ae03ba8866d2fea32900c9161b7bfa26e33bedaf88f3b4c",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 74,
+        "margin": 6701340792,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "86f1406ce758f8ae2b15b537f834ce3f0aadba3aea998243e787fac7a11d7172",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 7525092820,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "9127cae59f925868de154cd785dc254974862fee3700a949e1abe841610de0e9",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 69,
+        "margin": 81045922997,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 69
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "946ecc8426d0d80f9cae579ce385ea752ac738c164aa9afea48c643d58a385c3",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 58,
+        "margin": 57891781484,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 58
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "948ec1edfe087361eacd4f6e5fb32cf3372fa5b4f69d2ac5b803f208704480cb",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 66,
+        "margin": 502773276130,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 66
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "06ef81e4de3d519213b6b6d214723ccbf1d1f456fdccd30b6c0c56ac7fdbd233",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 4,
+        "leaves": 89,
+        "margin": 11845603409,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 89
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "82535450613af7761616894ac874ba03fe64ee22194aa092e7091ca95f865634",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 80,
+        "margin": 29623619727,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "1b4ae342dde75333ed9bf7b414d45d8532be565926342cfdb6d555cdd595631d",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 62208534780,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263748633,
+      "input": "2dfac82b1929a4f213d48939ec5a194f2417a8a2159c1ef78df366ef1a385064",
+      "radius": 6440060276,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 82,
+        "margin": 272013127176,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "residual": 24745381
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "1dd56b9a8c08dc463e99e928fc3305488ffcbfa51ee640c39d072f6282496d5b",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 74,
+        "margin": 109214212260,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "7dcda08bdc76551ef7cace5133c92da47878baacd141f63dd0d77ecc96153b0c",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 77,
+        "margin": 7522400763,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 77
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263866212,
+      "input": "579095790b0afa63a52e93fc0bb5a581d22633227e37521ab5939de7e6ba87d5",
+      "radius": 6445333143,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 77,
+        "margin": 64849112362,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 77
+      },
+      "residual": 29900669
+    },
+    {
+      "dynamics": 1263748633,
+      "input": "189e9b58ffa996ff7145907dea7852f2d308a1f69f0aa36b459192431c49bf7c",
+      "radius": 6440060276,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 71,
+        "margin": 1085022845,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 71
+      },
+      "residual": 24745381
+    },
+    {
+      "dynamics": 1263819181,
+      "input": "d73093efce402facb30cff04f3aeee1d7d0b9bae5c63be5fb7289066eb2e7276",
+      "radius": 6443223997,
+      "rectangle": {
+        "coarse": -1,
+        "count": null,
+        "depth": 7,
+        "leaves": 33,
+        "margin": null,
+        "panels": 26,
+        "reason": "disk_contains_origin",
+        "vertices": 39
+      },
+      "residual": 27838554
+    },
+    {
+      "dynamics": 1264030823,
+      "input": "70a9688168b757eea6447f09c5036692a83f8138d6bc1dfacef44bba38823a88",
+      "radius": 6452715156,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 7,
+        "leaves": 79,
+        "margin": 242400177,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 37118071
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "1554f490c8b4a9aea5625531c5d4a44bdae44bf253e3aff972b6d54390f82b48",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 62,
+        "margin": 43533390926,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 62
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263795665,
+      "input": "afa15471a14bb3e213c19c9a64ff86a0d577d2687a594e7cdfaa4c87424055db",
+      "radius": 6442169423,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 76655664460,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 26807496
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "7300dcd089745a071eb5f1588363205b4da38bc8a57da59ac4eecba4fe69c20e",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": -1,
+        "count": 6,
+        "depth": 3,
+        "leaves": 88,
+        "margin": 92887627986,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 88
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "d190fb7dfdc0c49f4e6a02d7a53a76f1f765d5a1232e5e118b9e73282fb10fbd",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 72,
+        "margin": 43056488551,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 72
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "cb9d7dac0a1f03ac8347c23fc70aa6d68fa601c1d738ba0ce2665884463eb11e",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 82,
+        "margin": 53596208576,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "7769efda4b1c28979fec7d7e2455a59fd2d88f4a455d11046c040fe138fcf8c4",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 59,
+        "margin": 15307831295,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 59
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "f74822bd551606d013ef038827af389f21c1ff7e0a0f9f9524c99eb54c27b09b",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 80,
+        "margin": 90532524304,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263678086,
+      "input": "d595e920bf9a63169aa9d8232d03462230f900fe9b978e6294455a922e820d7b",
+      "radius": 6436896557,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 83,
+        "margin": 84853677595,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "residual": 21652209
+    },
+    {
+      "dynamics": 1263748633,
+      "input": "7c27d6b4558cfd38309a290c72791c039b30f3639fec6e53f67176885a04cc5f",
+      "radius": 6440060276,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 79,
+        "margin": 49571950070,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 24745381
+    },
+    {
+      "dynamics": 1263866212,
+      "input": "35b16ca4cc15e2f8aa37dc9175a16b9dd5b4871a967d7f832bb86220438ee6c3",
+      "radius": 6445333143,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 67553672085,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "residual": 29900669
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "233fbd7fe74996b1cad884558d3ebcd10f4ad17ab980790ae6a5bb118578d2e2",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 47419302186,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263913244,
+      "input": "1bcf1597dd5345d5e518583763c6099cbe5b0f71433068db397914a81ae526db",
+      "radius": 6447442290,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 191368323648,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "residual": 31962784
+    },
+    {
+      "dynamics": 1263842696,
+      "input": "cb7dbeb6d73ef27ec4f0f31005235a71451511d40511b6d9832e17a61f280378",
+      "radius": 6444278569,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 291523530575,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "residual": 28869611
+    },
+    {
+      "dynamics": 1263795665,
+      "input": "fb54c99978f456fd0ae383f8a32ca12ca0b1c2f66e6dc6f6483d9e4459dde161",
+      "radius": 6442169423,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 61,
+        "margin": 260158122807,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 61
+      },
+      "residual": 26807496
+    },
+    {
+      "dynamics": 1263772149,
+      "input": "0cf4c52bf456eb9c34aa8b0b05515613166785c27244706d8d48fdb86688547f",
+      "radius": 6441114850,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 313678179796,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 25776439
+    },
+    {
+      "dynamics": 1263701602,
+      "input": "44f71cd9945e9b67f2b5b0f0dec4eafef7076133caad51741f19135ea38d3947",
+      "radius": 6437951130,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 66056110711,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "residual": 22683266
+    },
+    {
+      "dynamics": 1263654570,
+      "input": "51f4aff1e3bb2e266dadad37a96e80764046baa4652eb413c4e469f89b9afb2a",
+      "radius": 6435841983,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 86,
+        "margin": 443167139289,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 86
+      },
+      "residual": 20621151
+    },
+    {
+      "dynamics": 1263913244,
+      "input": "a4b69f84ff26206751c71465d21bc6fbd019a4315165cc4491f272e7bb4811ac",
+      "radius": 6447442290,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 82,
+        "margin": 16233403167,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "residual": 31962784
+    },
+    {
+      "dynamics": 1263866212,
+      "input": "d7d6a9d1c21ba402f27878b935b18cfdbaf7eca8e538b4b9e79a5528884e0c04",
+      "radius": 6445333143,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 4,
+        "leaves": 79,
+        "margin": 26359423975,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "residual": 29900669
+    }
+  ],
+  "unit": 1000000000000
+}
