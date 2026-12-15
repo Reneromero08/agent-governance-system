@@ -110,22 +110,34 @@ def run():
     caps = axis_caps(v)
     budget = Budget(caps)
     rows = []
+    rejected = []
     shared = ceil(rate["projection"]*EFFECTIVE/E)
     labels = [500000,625000,750000,1000000,1500000,2000000,4000000,6000000]
     for r in data["rows"]:
         t = F(r["projected"],U)
         gamma = EFFECTIVE+t/(1-F(d["rate"]))
         need(gamma<=GAMMA,"Free-coordinate cap")
-        joint = shared+ceil(gamma*F(rate["dynamics"]))+ceil(t*F(rate["residual"]))
+        # Retain the first failed scale calculation as a negative
+        # control. Never pass it to the search, even as a proposal.
+        a,b = gamma*F(rate["dynamics"]),t*F(rate["residual"])
+        old = shared+ceil(a)+ceil(b)
+        joint = shared+ceil(PRICE*a)+ceil(PRICE*b)
+        exact = F(shared,PRICE)+a+b
+        need(old<PRICE*exact<=joint<PRICE*exact+2,"Charge units")
+        rejected.append(old)
+        # Earlier public widened envelope. This test has no wave labels.
+        need(7111723239<=joint+direct(0)<=7128596412,"Original envelope")
         rows.append(dict(input=r["input"],joint=joint,split=NS[bisect_left(budget.sums,joint)],
                          gamma=str(gamma),limits=[budget.limits(x,joint) for x in labels]))
     need(len({r["input"] for r in rows})==76,"Distinct anonymous inputs")
     print("Price caps",[(x,rows[0]["limits"][k]) for k,x in enumerate(labels)])
+    need(rejected==[v["joint"] for v in load("prices261.json")["rows"]],"Negative control")
     return dict(unit=PRICE,bins=BINS,factor=FACTOR,rows=rows,axis=caps,
+                rejected_file=digest(lock("prices261.json")),
                 shared=shared,correction=direct(0),rate=rate,slice=labels)
 
 
 if __name__=="__main__":
     write = mode()
     src = {f:digest(lock(f)) for f in SRC}
-    save("prices261.json",encoded(dict(inputs=src,**run())),write)
+    save("budget261.json",encoded(dict(inputs=src,**run())),write)
