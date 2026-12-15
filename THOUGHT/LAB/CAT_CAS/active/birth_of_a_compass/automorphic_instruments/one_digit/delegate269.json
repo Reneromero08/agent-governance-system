@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "254538a8ce9de5cd8eeded2245a43134",
+  "reports": [
+    {
+      "job": "boundary",
+      "session": "ses_d85e12225ffeu96AHQVtaayX6I",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "08580e1ad2266f6ca4230cd50d4aa9866dd338de184dac12db6cfbe45aa619c0",
+      "answer_sha256": "c6784fd3aedc35f5bc097f57b3c83846c5c5181730ccfbca3d6e0283dcfc4fbe",
+      "review": "Kept the positive height restriction. Used the bilateral integral shifted below pi/2 and counted whole octant shells. Averaging over spectral parameters would not exclude an individual parameter."
+    },
+    {
+      "job": "nonlinear",
+      "session": "ses_d85e1222bffebLLSQ6xuew4LDc",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "cf825ed614a065bd5d3f6fa489a3a1d7e15cbe52161788d76edd1a52b4f64cbf",
+      "answer_sha256": "e8168ec44cf4c6bfb912d0a081c2e0e7f43236eb6f3df3eecd405bd063363432",
+      "review": "Eliminated common gain by a log contrast. Avoided a nonlinear truncation by projecting two complex values first, then taking modulus intervals."
+    },
+    {
+      "job": "modes",
+      "session": "ses_d85e1222bffeTeKs9NFbypvoKB",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "b164f86bf814a7d6c8ccf4fd6d1d2b57766ae8ae5084583a13a9baa2e5c1b958",
+      "answer_sha256": "d0f8e1c9c6559a21a3ce79e457e777be678a8d9ed3bcec98d7425c75fedd0f17",
+      "review": "Verified normalization and odd inversion separately from the angular reflection, using equations 29-32 and 76. The proposed seven-mode count confused the spectral parameter r with a norm and was rejected."
+    },
+    {
+      "job": "infinite",
+      "session": "ses_d85e12211ffeousAV3Tx7kdXxs",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "2c47106043a70172695565158b0555c8ef433979e3cb4d9ef8a53416164ccf49",
+      "answer_sha256": "970c53c52841c3f8a4e41caf6bede803c401cf338d274954155df22092d7a060",
+      "review": "Retained the Gaussian divisor product bound. Replaced the zeta tail split (which would also need to account for associates) by d(z) <= 1.5 |z| and explicit shell counts."
+    }
+  ]
+}
