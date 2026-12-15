@@ -23,7 +23,7 @@
 
 ## Offline checks
 
-From the Lab root, run `python3 -B PLATONIC_IDEALISM/test_inventory.py`. This checks placement, links, aliases and the saved evidence without importing the experiments. The [shared vocabulary test](../_lib/tests/test_formula_anchors.py) checks the 27 FORMULA readers separately.
+From the Lab root, run `python3 -B PLATONIC_IDEALISM/test_inventory.py`. This checks the Git file list against the inventory, follows both pre-split and recent aliases, and checks links and saved evidence without importing the experiments. The [shared vocabulary test](../_lib/tests/test_formula_anchors.py) checks the 27 FORMULA readers separately.
 
 Historical scripts can load models, contact configured services or overwrite results. The symbol script writes beside itself. The invariant and alignment demos write relative to the current directory. Preserve the recorded JSON. Use an explicit fresh output when available and isolate writers before replay. Automatic pytest discovery skips the historical experiment tree.
 

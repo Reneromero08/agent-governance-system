@@ -16,6 +16,15 @@ Start at the [study guide](README.md). Use the [inventory](INVENTORY.tsv) for a 
 | Where do the other geometry programs meet? | [Q43](../FORMULA/baselines/v1/questions/high_q43_1530/q43_quantum_geometric_tensor.md) · [Q51](../FORMULA/baselines/v1/questions/critical_q51_1940/q51_complex_plane.md) · [HOLO](../EIGEN_HOLO/holo/README.md) · [MERA](../CAT_CAS/4_holographic/33_mera_compression/) | Weight spectra, embedding distances and phase information are separate measurements. See the [shared dimension check](../_refactor/handoffs/GRAPH-20261214035205.md). |
 | Which applications use the work? | [Eigen Buddy tokenizer](../EIGEN_HOLO/eigen_buddy/eigen_buddy_tokenizer.py) · [27B experiments](../CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/) · [Feral design](../AGENTS/feral_resident/reports/VECTOR_COMMUNICATION_INTEGRATION.md) · [FormalGen registry](../FORMALGEN/corpus/lab_mechanisms.py) | An import establishes code reuse. Check the actual run before inferring transfer or catalytic necessity. |
 
+## Related implementations outside the migration inventory
+
+| Follow this question | Read here | What it measures |
+|---|---|---|
+| How does HOLO fit two coordinate systems? | [Wormhole alignment key](../EIGEN_HOLO/holo/weights/pipeline/02_wormhole/24_wormhole_alignment_key.py) | The Procrustes residual measures how well the paired spaces fit. Check held-out retrieval separately. |
+| Where else is a rotation fitted? | [FORMULA Q41 categorical equivalence](../FORMULA/baselines/v1/questions/high_q41_1500/tests/tier1/categorical_equivalence.py) | The test centers both inputs before fitting an orthogonal map. Check centering before comparing scores. |
+| What does Compass call eigenalignment? | [Protocol](../CAT_CAS/active/birth_of_a_compass/PROTOCOL.md) · [Policy](../CAT_CAS/active/birth_of_a_compass/compass_policy.py) | The score projects a question axis onto the top eigenspace of a response statistic. It does not fit a cross-model rotation. |
+| Where did the Vector ELO rank rules go? | [CAT Chat observer](../AGENTS/cat_chat/catalytic_chat/elo_observer.py) | The observer assigns rank-dependent outcomes for retrieval. This is a scoring rule, separate from embedding alignment. |
+
 ## Geometry of Knowability and catalysis
 
 Follow the [reversible measurement world](../CAT_CAS/active/birth_of_a_distinction/world.py) through [the measurement panels](../CAT_CAS/active/birth_of_a_compass/discovery_law/panels.py) to [Geometry of Knowability](../CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/README.md). The confidence tetrahedron and the four-dimensional state space answer different questions.
@@ -26,7 +35,7 @@ Related Shizzle notes live under `AGI/AGS/CAT_CAS/Architecture/Eigen/` and `AGI/
 
 ## Migration record · 2026-12-15
 
-The January studies entered Vector ELO in `ba1de9d07`. The May split in `6144a2689` separated EIGEN_ALIGNMENT, COMPRESSION and VECTOR_ELO. The December absorption in `af863ab88` gave them new homes. The [Lab ledger](../_refactor/path_aliases.json) resolves earlier file locations. The inventory records the original Vector ELO path, the immediate pre-move location and the current repository path. Read historical path strings in context.
+The January studies entered Vector ELO in `ba1de9d07`. The May split in `6144a2689` separated EIGEN_ALIGNMENT, COMPRESSION and VECTOR_ELO. The December absorption in `af863ab88` gave them new homes. The [Lab ledger](../_refactor/path_aliases.json) resolves earlier file locations. All 175 live pre-split Vector ELO filenames resolve through the Lab resolver. The inventory records the original Vector ELO path, the immediate pre-move location and the current repository path. Read historical path strings in context.
 
 - The inventory covers the 180 priority files and all 177 files in the original pre-split tree. They overlap by 136, giving 221 distinct records. The 39 additional live records include the two symbol-resolution files. Search leads and keyword-only matches were excluded.
 - 61 research files moved here. 50 kept identical bytes, seven changed import setup and four changed Markdown links. All 11 files of the original study set kept their bytes. Another 158 files remain with their owners. Checksums record the migration baseline, not an instruction to freeze future research.

@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import unquote
 
@@ -22,7 +23,8 @@ def test_inventory():
         rows = list(csv.DictReader(f, delimiter="\t"))
     assert len(rows) == len({r["id"] for r in rows}) == len({r["location"] for r in rows}) == 221
     assert {str(i) for i in range(1, 181)} <= {r["id"] for r in rows}
-    assert sum(r["vector_elo_origin"] != "-" for r in rows) == 177
+    origins = [r["vector_elo_origin"] for r in rows if r["vector_elo_origin"] != "-"]
+    assert len(origins) == len(set(origins)) == 177
     moved = set()
     for row in rows:
         if row["action"] == "archive":
@@ -30,6 +32,9 @@ def test_inventory():
             continue
         path = ROOT / row["location"]
         assert path.is_file() and path.resolve().is_relative_to(ROOT), path
+        origin = row["vector_elo_origin"]
+        if origin != "-":
+            assert resolve_path(origin, must_exist=True) == path, origin
         if row["action"] == "reference":
             assert not path.is_relative_to(HERE), path
             continue
@@ -43,6 +48,15 @@ def test_inventory():
         if path.suffix in (".json", ".txt"):
             assert sha256(path.read_bytes()).hexdigest() == row["source_sha256"], path
     assert len(moved) == 61
+    # Reverse check catches new tracked studies that no ledger row mentions.
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "."], cwd=HERE
+    ).decode().split("\0")
+    support = {"README.md", "WHERE_TO_FIND.md", "INVENTORY.tsv",
+               "PROJECT_CARD.json", "conftest.py", "test_inventory.py"}
+    expected = {p.relative_to(HERE).as_posix() for p in moved} | support
+    actual = set(tracked) - {""}
+    assert actual == expected, (actual - expected, expected - actual)
     assert sum(r["action"] == "archive" for r in rows) == 2
 
 
