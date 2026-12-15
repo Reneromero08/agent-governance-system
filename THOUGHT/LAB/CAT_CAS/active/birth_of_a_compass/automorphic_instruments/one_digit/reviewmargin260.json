@@ -1,0 +1,32 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "scope": "Text review of the preliminary two-direction estimate before the stronger local single-prime derivation.",
+  "receipt": "de58fa7c51c92de6d1a1b1fcf3b103d5",
+  "workers": [
+    {
+      "job": "loweredge",
+      "session": "ses_d873617b2ffeA8QihSpaPryCep",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "535b6159cc2bae08ef7c7ffa2de4429bcef891066aa11e6b21bcc7656ce09bff",
+      "answer_sha256": "61f0fd5a84bb92c82080845f44f4bb710f88e18796e384e57806c12ec0dd90a0",
+      "review": "The vertical estimate is a conservative lower bound. Its non-sharpness is harmless. Keep integer rounding separate. The new perturbation uses one direction with a lateral component and a separately verified bound."
+    },
+    {
+      "job": "sufficient",
+      "session": "ses_d8736155fffesBU7u7L0sKI3b7",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "8205713426f05a5858ed02a87d6071434a00ec5aec1e10816734ec479f6f5991",
+      "answer_sha256": "73669e59f52b72fa68304052e4941de56b78fa507db56c8bce85996b15575b0f",
+      "review": "Accepted the strict-threshold warning. Measure the gap from the first depth escaping the lower wall, never from an arbitrary insufficient depth. Rechecked the 16-step bound locally."
+    },
+    {
+      "job": "limits",
+      "session": "ses_d873617c0ffe7fcxTabwe1fcWc",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "96cbc119bb57f3a17fa9390f59eb19484a9ec981f2169b2aabb673178df37e48",
+      "answer_sha256": "996518ba4d098449bb4741c26e9389d3127642958c716e65635cb7cc4959a9c8",
+      "review": "Keep the maximum depth distinct from arithmetic and query count. The bracket is uniform in width for each positive promise. No single depth covers all promises. Use separate constants for the promised and self-checking cases."
+    }
+  ]
+}

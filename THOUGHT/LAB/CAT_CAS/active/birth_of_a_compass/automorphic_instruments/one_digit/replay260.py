@@ -19,7 +19,7 @@ from peel227 import HERE,need,mode
 # One worker at a time. All subprocesses inherit the launcher's disk
 # allocation, reduced priority, single-thread BLAS and CPU affinity.
 STAGES = ("stimulus","posterior","contour","tight","local","truth","grade",
-          "boundary","robust","test","plot","verify")
+          "boundary","robust","test","plot","verify","margin","price")
 
 
 def run():
