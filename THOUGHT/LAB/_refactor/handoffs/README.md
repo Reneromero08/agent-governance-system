@@ -348,6 +348,14 @@ versions and the Requires line specifies what unlocks the work.
   a local card. Only cite a parent
   if you actually depend on its evidence. Never commit others' local cards
   without authorization.
+- `board audit --local` is an opt-in read-only backlog view for authors. It
+  shows bounded local counts, including local cards with local upstream links
+  and distinct (child, parent) card pairs, plus up to three starting cards
+  ranked by the number of distinct transitive local dependents they reach with
+  ID as tie break. Add one local ID for its compact upstream chain. It follows
+  only explicit reply, Depends on and Requires links (including stale pins,
+  never prose mentions), and reports artifact pins separately from RECHECK.
+  Advisory only. Sharing requires approval, and pins do not grant it.
 - `board preflight` runs automatically for staged Lab payloads. The gate
   compares staged paths, including deletions and both sides of renames,
   with active file leases and checks changed handoffs for missing links.

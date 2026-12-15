@@ -767,6 +767,9 @@ def main(argv):
             group.add_argument("--agent-id", action="store_true", help="Print only the verified ID for a launcher")
             group.add_argument("--bind", metavar="ID", help="Confirm your registered AGS_AGENT_ID for this From name")
             group.add_argument("--unbind", metavar="ID", help="Detach the matching ID and pause automatic enrollment")
+        if action == "audit":
+            cmd.add_argument("--local", nargs="?", const="", metavar="ID",
+                             help="Advisory local backlog triage, optionally for one local card ID")
         if action in ("tasks", "discover", "identity"):
             cmd.add_argument("--lane", action="append", default=[], help="Restrict to these lanes")
         if action == "require":
@@ -821,6 +824,9 @@ def main(argv):
         if args.action in ("verify", "decisions", "audit"):
             posts = messages()
             if args.action == "audit":
+                if args.local is not None:
+                    return research.local_audit(posts, ops.local_only(posts),
+                                                corrections(posts), args.local or None)
                 return ops.audit(posts, corrections(posts))
             if args.tag not in posts:
                 raise ValueError("Unknown card")

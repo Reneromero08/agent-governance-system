@@ -1,5 +1,5 @@
 """Research views computed from the board. Only discover invokes the local encoder."""
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from datetime import datetime
 from statistics import median
 import json
@@ -8,9 +8,10 @@ import re
 import subprocess
 
 if __package__:
-    from . import board
+    from . import board, board_verify
 else:
     import board
+    import board_verify
 
 
 def passages(msg):
@@ -167,6 +168,111 @@ def verdict(receipts):
     if "Reproduced" in states:
         return "Reproduced"
     return "Inconclusive" if states else "Unverified"
+
+
+def local_explicit_links(posts, local):
+    """Explicit edges between local cards only. Mentions are never links."""
+    edges = {}
+    for tag in local:
+        msg = posts[tag]
+        links = []
+        if msg.parent and msg.parent in local:
+            links.append(("reply", msg.parent, False))
+        for source, version in board.dependencies(tag, msg.body).items():
+            if source in local:
+                stale = source not in posts or posts[source].version != version
+                links.append(("depends", source, stale))
+        for source, mode in msg.requires.items():
+            if source in local:
+                links.append((f"requires:{mode}", source, False))
+        edges[tag] = sorted(links, key=lambda item: (
+            0 if item[0] == "reply" else 1 if item[0] == "depends" else 2,
+            item[1], item[0]))
+    return edges
+
+
+AUTHOR_WIDTH = 24
+ALERT_WIDTH = 80
+SUMMARY_WIDTH = 180
+
+
+def local_author(msg):
+    return board.compact(msg.author or "archive", AUTHOR_WIDTH)
+
+
+def local_alert(tag, changes):
+    if tag not in changes:
+        return "no alerts"
+    return board.compact("RECHECK (" + " / ".join(changes[tag]) + ")", ALERT_WIDTH)
+
+
+def local_evidence_flags(msg, tag, changes):
+    pins = len(board_verify.artifacts(msg.body))
+    evidence = board.field_value(msg.body, "Evidence:") or board.field_value(msg.body, "Evidence")
+    flags = [f"pins:{pins}", "Evidence field present" if evidence else "Evidence field absent"]
+    flags.append(local_alert(tag, changes))
+    return flags
+
+
+def local_audit(posts, local, changes, tag=None):
+    """Compact local backlog triage. Advisory only, never sharing approval."""
+    edges = local_explicit_links(posts, local)
+    if tag is not None:
+        if tag not in posts:
+            raise ValueError(f"Unknown card {tag}")
+        if tag not in local:
+            raise ValueError(f"Card {tag} is not local relative to HEAD")
+        print(board.compact("Advisory only. Sharing requires approval."))
+        queue, enqueued = deque([tag]), {tag}
+        while queue:
+            current = queue.popleft()
+            msg = posts[current]
+            links = edges.get(current, [])
+            rendered = ", ".join(
+                f"{kind}:{target}" + ("(stale)" if stale else "")
+                for kind, target, stale in links) or "none"
+            flags = " · ".join(local_evidence_flags(msg, current, changes))
+            print(board.compact(f"{current} · author {local_author(msg)} · "
+                                f"links:{' ' + rendered if links else 'none'} · {flags}"))
+            for target in sorted({item[1] for item in links}):
+                if target not in enqueued:
+                    enqueued.add(target)
+                    queue.append(target)
+        return
+    pinned = sum(bool(board_verify.artifacts(posts[tag].body)) for tag in local)
+    children = sum(bool(edges[tag]) for tag in local)
+    pairs = len({(tag, item[1]) for tag in local for item in edges[tag]})
+    rechecks = sum(tag in changes for tag in local)
+    print(board.compact("Advisory only. Sharing requires approval."))
+    print(board.compact(
+        f"Local cards {len(local)} · local cards with local upstream links {children} · "
+        f"distinct local card pairs {pairs} · artifact-pinned {pinned} · "
+        f"no artifact pins {len(local) - pinned} · "
+        f"RECHECK {rechecks} local / {len(changes)} board", SUMMARY_WIDTH))
+    downstream = defaultdict(set)
+    for child, items in edges.items():
+        for _, target, _ in items:
+            downstream[target].add(child)
+
+    def reach(start):
+        seen, pending = set(), list(downstream.get(start, ()))
+        while pending:
+            node = pending.pop()
+            if node in seen:
+                continue
+            seen.add(node)
+            pending.extend(downstream.get(node, ()))
+        seen.discard(start)
+        return len(seen)
+
+    reaches = {tag: reach(tag) for tag in local if not edges.get(tag)}
+    starts = sorted(reaches, key=lambda item: (-reaches[item], item))
+    if not starts:
+        print("No local starting cards.")
+        return
+    for tag in starts[:3]:
+        print(board.compact(f"START {tag} · author {local_author(posts[tag])} · "
+                            f"reach {reaches[tag]} · {local_alert(tag, changes)}", SUMMARY_WIDTH))
 
 
 def review_lines(posts, changes, tag):

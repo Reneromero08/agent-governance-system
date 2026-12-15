@@ -1,5 +1,5 @@
 """Local coordination regressions with no edits to the live board or index."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 import io
 import sqlite3
@@ -155,6 +155,151 @@ class Operations(unittest.TestCase):
         self.assertIn("CITATION", next(ops.guidance({msg.tag: msg}, {msg.tag}, {})))
         with patch.object(f.board, "previous", return_value={msg.body}):
             self.assertEqual(ops.local_only({msg.tag: msg, self.ask.tag: self.ask}), {"ASK-01"})
+
+    def audit_local(self, *args, committed=(), inventory=None):
+        with patch.object(f.board, "previous", return_value=set(committed)), \
+             patch.object(verify, "inventory", return_value=inventory or {}), \
+             patch.object(f, "database", side_effect=AssertionError), \
+             redirect_stdout(io.StringIO()) as out:
+            f.main(["audit", "--local", *args])
+        return out.getvalue()
+
+    def test_local_audit_overview_is_bounded_and_ranks_starts(self):
+        self.posts.clear()
+        a1 = note("A-01", author="Sage")
+        a2 = relying(note("A-02", author="Ada"), a1)
+        a3 = note("A-03", author="Ben", reply=a2.tag)
+        b1 = note("B-01", author="Cy")
+        b2 = note("B-02", author="Dee", reply=b1.tag)
+        c1 = note("C-01", author="Eve")
+        blob = "a" * 40
+        c2 = append(relying(note("C-02", author="Fay"), c1), f"**Artifact** {blob} foo/evidence.py")
+        d1 = note("D-01", author="Gus")
+        self.posts.update({m.tag: m for m in (a1, a2, a3, b1, b2, c1, c2, d1)})
+        out = self.audit_local(inventory={"foo/evidence.py": blob})
+        self.assertIn("Advisory only. Sharing requires approval.", out)
+        self.assertIn("Local cards 8", out)
+        self.assertIn("local cards with local upstream links 4", out)
+        self.assertIn("distinct local card pairs 4", out)
+        self.assertIn("artifact-pinned 1", out)
+        self.assertIn("no artifact pins 7", out)
+        self.assertIn("RECHECK 0 local", out)
+        starts = [line for line in out.splitlines() if line.startswith("START ")]
+        self.assertEqual([line.split()[1] for line in starts], ["A-01", "B-01", "C-01"])
+        self.assertIn("author sage", starts[0])
+        self.assertIn("reach 2", starts[0])
+        self.assertIn("reach 1", starts[1])
+        self.assertIn("no alerts", starts[0])
+        self.assertNotIn("D-01", out)
+
+    def test_local_audit_focused_chain_diamond_links_and_evidence_flags(self):
+        self.posts.clear()
+        a = note("A-01", author="Sage")
+        blob = "b" * 40
+        b = append(relying(finding("B-01", author="Ada"), a), f"**Artifact** {blob} foo/b.py")
+        c = relying(note("C-01", author="Ben"), a)
+        d = append(relying(note("D-01", author="Cy", state="Request"), b, c), "**Requires** done:B-01")
+        e = note("E-01", author="Dee", reply=d.tag)
+        self.posts.update({m.tag: m for m in (a, b, c, d, e)})
+        out = self.audit_local("D-01", inventory={"foo/b.py": blob})
+        nodes = [line.split()[0] for line in out.splitlines() if line.split() and line.split()[0] in self.posts]
+        self.assertEqual(nodes, ["D-01", "B-01", "C-01", "A-01"])
+        d_line = next(line for line in out.splitlines() if line.startswith("D-01 "))
+        b_line = next(line for line in out.splitlines() if line.startswith("B-01 "))
+        a_line = next(line for line in out.splitlines() if line.startswith("A-01 "))
+        self.assertIn("author cy", d_line)
+        self.assertIn("depends:B-01", d_line)
+        self.assertIn("depends:C-01", d_line)
+        self.assertIn("requires:done:B-01", d_line)
+        self.assertIn("Evidence field absent", d_line)
+        self.assertIn("author ada", b_line)
+        self.assertIn("pins:1", b_line)
+        self.assertIn("Evidence field present", b_line)
+        self.assertIn("links:none", a_line)
+        self.assertIn("pins:0", a_line)
+        self.assertNotIn("E-01", out)
+        summary = self.audit_local(inventory={"foo/b.py": blob})
+        self.assertIn("Local cards 5", summary)
+        self.assertIn("local cards with local upstream links 4", summary)
+        self.assertIn("distinct local card pairs 5", summary)
+        starts = [line for line in summary.splitlines() if line.startswith("START ")]
+        self.assertEqual([line.split()[1] for line in starts], ["A-01"])
+        self.assertIn("reach 4", starts[0])
+
+    def test_local_audit_stale_cycle_mentions_and_errors(self):
+        self.posts.clear()
+        root = note("R-01", author="Root")
+        stale = relying(note("S-01", author="Stal"), root)
+        self.posts.update({root.tag: append(root, "amended"), stale.tag: stale})
+        out = self.audit_local("S-01")
+        s_line = next(line for line in out.splitlines() if line.startswith("S-01 "))
+        self.assertIn("depends:R-01(stale)", s_line)
+        self.assertIn("RECHECK", s_line)
+
+        self.posts.clear()
+        x = note("X-01", author="Sage", reply="Y-01")
+        y = relying(note("Y-01", author="Ada"), x)
+        self.posts.update({x.tag: x, y.tag: y})
+        cycle = self.audit_local("X-01")
+        nodes = [line.split()[0] for line in cycle.splitlines() if line.split() and line.split()[0] in self.posts]
+        self.assertEqual(nodes, ["X-01", "Y-01"])
+        self.assertIn("reply:Y-01", cycle)
+        self.assertIn("depends:X-01", cycle)
+        self.assertIn("No local starting cards", self.audit_local())
+
+        self.posts.clear()
+        target = note("M-20261214000001", author="Root")
+        mention = append(note("M-20261214000002", author="Other"), "See M-20261214000001 for context")
+        self.posts.update({target.tag: target, mention.tag: mention})
+        mention_out = self.audit_local("M-20261214000002")
+        self.assertNotIn("M-20261214000001", mention_out)
+        self.assertIn("links:none", mention_out)
+        summary = self.audit_local()
+        self.assertIn("local cards with local upstream links 0", summary)
+        self.assertIn("distinct local card pairs 0", summary)
+
+    def test_local_audit_summary_is_bounded(self):
+        self.posts.clear()
+        long_name = "author" + "x" * 100
+        long_path = "foo/" + "deep/" * 20 + "evidence.py"
+        card = append(note("L-01", author=long_name), f"**Artifact** {'d' * 40} {long_path}")
+        self.posts.update({card.tag: card})
+        out = self.audit_local(inventory={})
+        lines = out.splitlines()
+        self.assertLessEqual(max(len(line) for line in lines), 180)
+        start = next(line for line in lines if line.startswith("START L-01 "))
+        self.assertIn("RECHECK (artifact drift", start)
+        self.assertIn("…", start)
+        self.assertNotIn(long_path, start)
+        self.assertNotIn(long_name, out)
+
+    def test_local_audit_pins_separate_nonlocal_rejection_and_ordinary_audit(self):
+        self.posts.clear()
+        blob = "c" * 40
+        good = append(note("G-01", author="Ada"), f"**Artifact** {blob} foo/good.py")
+        bad = append(note("B-02", author="Ben"), f"**Artifact** {blob} foo/bad.py")
+        committed = note("C-01", author="Cy")
+        self.posts.update({m.tag: m for m in (good, bad, committed)})
+        out = self.audit_local(inventory={"foo/good.py": blob}, committed={committed.body})
+        self.assertIn("Local cards 2", out)
+        self.assertIn("artifact-pinned 2", out)
+        self.assertIn("no artifact pins 0", out)
+        self.assertIn("RECHECK 1 local", out)
+        self.assertIn("1 board", out)
+        with patch.object(f.board, "previous", return_value={committed.body}), \
+             patch.object(verify, "inventory", return_value={"foo/good.py": blob}), \
+             patch.object(f, "database", side_effect=AssertionError), \
+             redirect_stderr(io.StringIO()) as err:
+            for tag, message in (("NOPE-01", "Unknown"), ("C-01", "not local")):
+                with self.assertRaises(SystemExit):
+                    f.main(["audit", "--local", tag])
+                self.assertIn(message, err.getvalue())
+        with patch.object(f.board, "previous", return_value=set()), \
+             patch.object(verify, "inventory", return_value={}), \
+             patch.object(f, "database", side_effect=AssertionError), \
+             redirect_stdout(io.StringIO()) as ordinary:
+            f.main(["audit"])
+        self.assertIn("cards absent or changed relative to HEAD", ordinary.getvalue())
 
 
 if __name__ == "__main__":
