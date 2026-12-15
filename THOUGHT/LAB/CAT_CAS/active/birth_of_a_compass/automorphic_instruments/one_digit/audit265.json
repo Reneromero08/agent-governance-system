@@ -1,0 +1,395 @@
+{
+  "challenge": {
+    "maximum": {
+      "direct": {
+        "lower": 721988109,
+        "pass_direct": true,
+        "reference": [
+          [
+            [
+              753347952824,
+              10022847459314
+            ],
+            [
+              747335418239,
+              9976920196092
+            ]
+          ],
+          [
+            [
+              772632724024,
+              9997103363486
+            ],
+            [
+              726683591694,
+              10003129295317
+            ]
+          ]
+        ]
+      },
+      "lower": 721988306,
+      "mask": "475a469d717874bd70b2dff300bc47eeee397f7f8da4c0a55c07411e6b261ed9",
+      "max_safe": 9999600011287126,
+      "midpoints": [
+        [
+          341685532,
+          -116172297
+        ],
+        [
+          -341842141,
+          116329402
+        ]
+      ],
+      "ok": true,
+      "passed": true,
+      "safe_sites": 15,
+      "size": 10225
+    },
+    "pick": 0,
+    "proofs": [
+      {
+        "direct": {
+          "lower": 62095481,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                750260946722,
+                9993408282161
+              ],
+              [
+                749801145476,
+                10006591273448
+              ]
+            ],
+            [
+              [
+                756560789601,
+                10000230096094
+              ],
+              [
+                743377114420,
+                9999770348955
+              ]
+            ]
+          ]
+        },
+        "lower": 62095677,
+        "mask": "4f98a8946e3c8628b174630a6ed2d3c4224dbad9a816ebae4c5c83dbf31e560c",
+        "max_safe": 9999600139554703,
+        "midpoints": [
+          [
+            31046099,
+            -222195
+          ],
+          [
+            -31047990,
+            222525
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10206,
+        "size": 34
+      },
+      {
+        "direct": {
+          "lower": 62694539,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                750512742153,
+                9993379636243
+              ],
+              [
+                749549845891,
+                10006623986580
+              ]
+            ],
+            [
+              [
+                756591226386,
+                10000479639786
+              ],
+              [
+                743346181684,
+                9999516737658
+              ]
+            ]
+          ]
+        },
+        "lower": 62694736,
+        "mask": "1791fafd8996bb5f1c770c5e53565be30ed18d58ca470f57afb56d326f95a4fc",
+        "max_safe": 9999600462578070,
+        "midpoints": [
+          [
+            31294023,
+            1811412
+          ],
+          [
+            -31295965,
+            -1811278
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10201,
+        "size": 39
+      },
+      {
+        "direct": {
+          "lower": 62647051,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                756587442075,
+                10000019182136
+              ],
+              [
+                743350034499,
+                9999984785198
+              ]
+            ],
+            [
+              [
+                750048512153,
+                9993379656848
+              ],
+              [
+                750014007493,
+                10006616376843
+              ]
+            ]
+          ]
+        },
+        "lower": 62647247,
+        "mask": "3cead420551d94782ea8229f46eb7d38226ee0c243ffcd43c3cc58818020b89f",
+        "max_safe": 9999600224236699,
+        "midpoints": [
+          [
+            -31261713,
+            1983667
+          ],
+          [
+            31259823,
+            -1983154
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10203,
+        "size": 37
+      },
+      {
+        "direct": {
+          "lower": 63517144,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                750983507691,
+                9993355869339
+              ],
+              [
+                749078974583,
+                10006655539815
+              ]
+            ],
+            [
+              [
+                756618938233,
+                10000946623122
+              ],
+              [
+                743318575592,
+                9999041967206
+              ]
+            ]
+          ]
+        },
+        "lower": 63517340,
+        "mask": "2a6923a37ab6e8b811ea420dca8a58c4e654f6a2508d73a8a0dca6124e53ecdc",
+        "max_safe": 9999600084332681,
+        "midpoints": [
+          [
+            31241138,
+            5704577
+          ],
+          [
+            -31243087,
+            -5704836
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10175,
+        "size": 65
+      },
+      {
+        "direct": {
+          "lower": 64364710,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                756670215979,
+                9999782107236
+              ],
+              [
+                743265929695,
+                10000225999861
+              ]
+            ],
+            [
+              [
+                750253784718,
+                10006697738345
+              ],
+              [
+                749810065753,
+                9993294156056
+              ]
+            ]
+          ]
+        },
+        "lower": 64364905,
+        "mask": "10f356ea56b31229c54dc6054fc2f57e10a94e2e4efe4ab2b440cdcd49575eb1",
+        "max_safe": 9999600195683625,
+        "midpoints": [
+          [
+            -31927163,
+            4053548
+          ],
+          [
+            31925235,
+            -4052800
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10201,
+        "size": 39
+      },
+      {
+        "direct": {
+          "lower": 62128439,
+          "pass_direct": true,
+          "reference": [
+            [
+              [
+                750301675324,
+                9993406752353
+              ],
+              [
+                749760451045,
+                10006593463142
+              ]
+            ],
+            [
+              [
+                756562632783,
+                10000270482529
+              ],
+              [
+                743375237053,
+                9999729302571
+              ]
+            ]
+          ]
+        },
+        "lower": 62128635,
+        "mask": "48d1b3fd2768c609f2dd9bb4d881b724d907c8eabbedac9da38850a5fb6024b3",
+        "max_safe": 9999600026426807,
+        "midpoints": [
+          [
+            31063185,
+            107747
+          ],
+          [
+            -31065082,
+            -107450
+          ]
+        ],
+        "ok": true,
+        "passed": true,
+        "safe_sites": 10206,
+        "size": 34
+      }
+    ],
+    "summary": {
+      "both": true,
+      "compact": 34,
+      "gain": 10191,
+      "old": 10225
+    }
+  },
+  "core": {
+    "lower": 7,
+    "nodes": 22460,
+    "omitted": 201,
+    "profile": {
+      "1": 346,
+      "2": 17287,
+      "3": 4220,
+      "4": 541,
+      "5": 57,
+      "6": 8,
+      "7": 1
+    },
+    "reachable": 22460,
+    "reduced": true,
+    "support": 10240,
+    "used": 362
+  },
+  "inputs": {
+    "CORE265.md": "f4a44035d137c9c535f371c1c90c5f71e8970ade9719513c2ded46a52afc14ad",
+    "PACK265.md": "da399cb8d83c55396b1a55706126b4f695c1b268516aec4b1565b31afeef0552",
+    "PLAN265.md": "8fa9035682afbc4119704e7cf6aaeabb80be2cc079ca22663fd94515e710c930",
+    "WALL264.md": "ea07d0623d95bb6f99188804ee98e4d4c63e1796356bdf879342f2a21045d30a",
+    "WHOLE265.md": "f41155be77b0865194261da6606acd42e076ed436fc9376e175e351bbbb30ca4",
+    "angle264.json": "80a7ee2166bd4864ae54df04150073a201bc3d9a8e22708ec913462d4a40d445",
+    "attack265.json": "ace71b17d20eeeb12a2daf62570d48763615c6c23bf9b8e8a7ced7dc08706240",
+    "attack265.py": "53b8b815b7a10ae6a2633e5731f6ea1afab607c2f5238ed4f89e1bed80de775c",
+    "attacks264.json": "6ebe0d1e416bce20641f26a317362516e65f5e97d38ce1319c6d3480578da624",
+    "attacks264.py": "b55e412ec715b0df6abd1d5d8d617e303228bfed77abc84edb2cc1023fa9ff86",
+    "audit265.py": "b305cfd7e30b2cac588fad40967da99664b8552ca48a5dc0873eb05d018d510e",
+    "challenge263.json": "7c0ae6a84f1b62c6d88b772416eaf2d3864b4bbf224b0785a021cfc8ef13c0f7",
+    "check265.json": "4e1faf16f9261a4925d51ea2efb9d77940bb1fd0d6f2964830bf0b80fd1371e5",
+    "check265.py": "9ef70e5e770d12cb01de5daa8c21a222ef2a908a69d53e8dd5b294dc5a2931d3",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "compact265.json": "53778819b782dd1c7e0d38b3838e00ca18294384e11c684dabc35e7d62fb8f16",
+    "compact265.py": "73d96b8d59072b64d3d0fe7c127ab3d8aaa6b8cc1d001dd8b76fb3bb0263796c",
+    "core265.json": "dad127f0470a4ddcd8aded51922d2f615d867504c6e61edd23b35f709abc8aa6",
+    "core265.py": "87df4206cf46a6b099606ab0803a8a42a3c3cd75bebf8f4f6ea6f7f7ab90b3a9",
+    "counter264.json": "2ebfa616f1763adb3f14125ae39371fe481c50f46f1f2a4f8c5056d282631c8a",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "jet263.json": "7ea4c5abf3f108126127d49cc949e7a358bd7b06604771467be9d1f8f726799f",
+    "judge265.json": "e3e94348adcb215070e4b2aa92f12772943ab008a8253a372ae512618a5b6d25",
+    "judge265.py": "9e5461378974604e55e7b1c96d28156b807d8898ee26de2bb1007e52e3e88dbd",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "pack265.json": "240873c0d8e10863085a009d4d15e570b027b314626d3ccde29d4b5a06f8280c",
+    "pack265.py": "1debb9c2c030ad68330024ebdcadc179f8c956178b32c7c9af7013ec3e485fe2",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "reuse264.json": "4fca24ad101feb4ac254a52dc6bb66c9371404fe5dad2e9451b07d48bca9b20b",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "six264.json": "49ab1f71cbc7c26efaf57cdadea4e9f06225424dc8fd29563dd3a2af8d2b5e09",
+    "tree264.json": "ace7d51675f2be29f03d8057040c651715d9e4bc7e56c24e132b2a7ef0cd5937",
+    "wall264.json": "5fcdc1390acddf06d451d7e38da04635a8d30657e55da882db3e4738e14b3a57",
+    "wall264.py": "4b4881e2fc054d0a5d868b5574c133b7668461ae0824b5bf1f568bbafe81684e",
+    "whole265.json": "ea64038b2bd8bc810e52ba3ebb5c80166220ef9464ac593d4858898382ee643d",
+    "whole265.py": "9aa1dbc0fcd80a4f9b871b2126bd170e11c2fd7933a0a6659cd8213a583f37ee",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "upper": {
+    "active": 7,
+    "initial": 6,
+    "uniform": 6
+  }
+}
