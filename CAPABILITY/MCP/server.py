@@ -45,6 +45,7 @@ from CAPABILITY.MCP.validation import (
     validate_jobspec_paths,
 )
 from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
+from NAVIGATION.CORTEX.network import resident_identity
 
 # Re-export canonical path validation hook referenced by CMP-01 / ADR-038.
 _validate_jobspec_paths = validate_jobspec_paths
@@ -1128,11 +1129,14 @@ class AGSMCPServer:
 
     def _tool_session_info(self, args: Dict[str, Any]) -> Dict[str, Any]:
         """Return ADR-021 session identity and optional tail of session audit log."""
+        identity = dict(resident_identity.current(), session_id=self.session_id)
+        if args.get("identity_only"):
+            return {"content": [{"type": "text", "text": json.dumps(identity, separators=(",", ":"))}]}
         include_audit_log = bool(args.get("include_audit_log", False))
         limit = clamp_limit(args.get("limit"), default=10)
 
         info: Dict[str, Any] = {
-            "session_id": self.session_id,
+            **identity,
             "server_name": SERVER_NAME,
             "server_version": SERVER_VERSION,
             "mcp_version": MCP_VERSION,

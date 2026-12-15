@@ -26,7 +26,7 @@
 | `governance_check` | — | `include_canon_js` (default `true`) | Read-only (preflight) |
 | `skill_discovery` | — | `query`, `limit` | Read-only |
 | `skill_run` | `skill`, `input` | `timeout` (`1-300`, default `60`) | `@governed_tool` + `GuardedWriter` |
-| `session_info` | — | `include_audit_log`, `limit` | Read-only |
+| `session_info` | — | `identity_only`, `include_audit_log`, `limit` | Read-only. Compact identity takes precedence over logs. |
 
 ---
 

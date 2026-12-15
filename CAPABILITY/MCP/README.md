@@ -54,7 +54,20 @@ Copy `CAPABILITY/MCP/claude_desktop_config.json` into your MCP client config and
 | `governance_check` | Single-call preflight: branch, dirty files, Lab boundary route (`MAIN`/`LAB_PAYLOAD`/`MIXED_REJECT`), `critic`, and canon governance check |
 | `skill_discovery` | Live keyword discovery over `CAPABILITY/SKILLS/**/SKILL.md` frontmatter (excludes `_TEMPLATE`) |
 | `skill_run` | Execute a live skill by name or `category/name` with governed `_tmp` I/O and bounded timeout |
-| `session_info` | Return ADR-021 `session_id` (UUID), server metadata, and optional tail of `audit.jsonl` |
+| `session_info` | Return ADR-021 session UUID, Cortex identity, server metadata and optional audit tail |
+
+### Reader continuity
+
+Set `AGS_AGENT_ID` in the dedicated worker's launch environment for both
+the board CLI and its MCP server. Use a persistent ID from the Cortex
+resident registry. Never share this setting across independent workers.
+With `{"identity_only":true}`, `session_info` returns only `session_id`,
+`agent_id`, `display_name` and `identity_status`. A server instance keeps its
+own session UUID. Only an exact existing ID returns `registered`. Other
+statuses leave both resident fields null. The lookup neither registers a
+name nor resumes a session. No memory payload is loaded. The launcher
+binding is cooperative and grants no permissions. See the
+[Lab reader setup](../../THOUGHT/LAB/_refactor/handoffs/README.md#reader-identity).
 
 ---
 

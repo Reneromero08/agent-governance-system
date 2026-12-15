@@ -228,7 +228,7 @@
     },
     "session_info": {
       "name": "session_info",
-      "description": "Return current MCP session identity (ADR-021 UUID), server metadata, and optional tail of session audit log entries.",
+      "description": "Return MCP session UUID and launcher-bound Cortex identity. Use identity_only for a compact read without logs.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -238,6 +238,11 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "identity_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Omit server metadata and logs, even if include_audit_log is set."
+          },
           "include_audit_log": {
             "type": "boolean",
             "default": false,
