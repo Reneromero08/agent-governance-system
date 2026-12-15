@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 50.** In [challenging agreement](challenging_consensus/REPORT.md)
+the Compass learned a repeat floor from scrambled histories and
+generated longer clocks from measured spacings. It verified 111/192
+new-period cases where Reader 49 verified none. A broad explicit
+search verified 146. The active reader fell short on five of six
+tests and missed one late switch. In 59 of 81 novel refusals it
+had promoted a multiple of the primitive period. A retrospective
+reinterpretation recovered 37 cases across the new and exposed sets
+without more purchases. Can it discover and test a smaller explanation
+before paying to fill a much larger one?
+
 **2026-12-14 at Reader 49.** In [learning a comparison](learning_to_compare_handles/REPORT.md)
 the Compass used 16,566 historical clock agreements to select a signed
 measurement on opaque handles. It passed the 40-fold purchase test,
