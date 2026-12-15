@@ -1,0 +1,23 @@
+{
+  "mode": "complementary",
+  "route": "OpenCode Go",
+  "receipt": "85617adfe7e459bd50e053eb85951cea",
+  "workers": [
+    {
+      "job": "jets",
+      "session": "ses_d86c28b2bffeWWsy0gzK5z8Ni7",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "acee908df1bc6ca7b7e7ca7860aa22c3ff45d02401479c757b315d7adab64832",
+      "answer_sha256": "d6efb5e3dd674b3f9e57825840988b2042d0ccfe5c6bcefb45ea30dee029ffcf",
+      "review": "Independent expansion of z times the log derivative confirms the degree 2n-1 coefficient, factor of two, mixed products and tail after order six."
+    },
+    {
+      "job": "moments",
+      "session": "ses_d86c28ac9ffezN2z74LYODhzyd",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "edd40e5a0f45d91c4218295b049e881566b944e7e28ce414d78b14b090f3a981",
+      "answer_sha256": "f70b25ce9ba85ffe04fdf71eebe8a1b6d58ba0ebd4d421d45c089607a8b1b1c9",
+      "review": "The tangent expansion is algebraic for complex coefficients. Use a symmetric real cube, complex alpha and beta, 64 unoriented axes and sec(pi/128). Retain the entire residual box."
+    }
+  ]
+}
