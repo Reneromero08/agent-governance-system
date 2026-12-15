@@ -5,7 +5,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HISTORICAL = (
-    HERE.parent.parent
+    HERE.parents[2]
+    / "baselines"
+    / "b08_phase_bm_reference"
+    / "phase6_construct_terminus"
     / "10_cross_core_wormhole"
     / "slot2_pdn"
     / "slot2_pdn_lockin.c"

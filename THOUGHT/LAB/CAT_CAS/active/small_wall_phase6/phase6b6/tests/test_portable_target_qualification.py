@@ -308,14 +308,14 @@ class PortableTargetQualificationTests(unittest.TestCase):
 
     def test_export_binds_exact_head_and_support_blobs(self) -> None:
         manifest = portable.load_json(self.package_root / "PORTABLE_PACKAGE_MANIFEST.json")
-        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT.parents[7], text=True).strip()
-        tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT.parents[7], text=True).strip()
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=portable_package.REPO_ROOT, text=True).strip()
+        tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=portable_package.REPO_ROOT, text=True).strip()
         self.assertEqual(manifest["portable_export_commit"], head)
         self.assertEqual(manifest["portable_export_tree"], tree)
         support = manifest["portable_support_blob_bindings"]
         self.assertEqual([item["role"] for item in support], ["c_reference_emitter", "portable_target_runner"])
         for item in support:
-            blob = subprocess.check_output(["git", "rev-parse", f"HEAD:{item['source_path']}"], cwd=ROOT.parents[7], text=True).strip()
+            blob = subprocess.check_output(["git", "rev-parse", f"HEAD:{item['source_path']}"], cwd=portable_package.REPO_ROOT, text=True).strip()
             self.assertEqual(item["source_blob_sha1"], blob)
             self.assertEqual(item["source_commit"], head)
             self.assertEqual(item["source_tree"], tree)

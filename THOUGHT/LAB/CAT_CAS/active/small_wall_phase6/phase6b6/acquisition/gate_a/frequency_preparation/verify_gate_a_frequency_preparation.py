@@ -17,7 +17,12 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[10]
+LAB_ROOT = next(p for p in HERE.parents if p.name == "LAB" and p.parent.name == "THOUGHT")
+if str(LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(LAB_ROOT))
+from _lib.env_paths import repo_root  # noqa: E402
+
+REPO_ROOT = repo_root()
 MODULE = HERE / "gate_a_frequency_preparation.py"
 README = HERE / "README.md"
 OBSERVATION_MAIN = "8726b3d92e80fe4c3047f0b9708248d0da0c92ea"

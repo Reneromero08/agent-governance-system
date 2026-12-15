@@ -23,7 +23,13 @@ except ImportError:  # pragma: no cover - older distro jsonschema used by local 
 QUALIFICATION_ROOT = Path(__file__).resolve().parent
 PHASE6B6_ROOT = QUALIFICATION_ROOT.parent
 FRONTIER_ROOT = PHASE6B6_ROOT.parent
-REPO_ROOT = PHASE6B6_ROOT.parents[7]
+# The current harness moved. The snapshot paths below belong to the original Git tree.
+LAB_ROOT = next(p for p in PHASE6B6_ROOT.parents if p.name == "LAB" and p.parent.name == "THOUGHT")
+if str(LAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(LAB_ROOT))
+from _lib.env_paths import repo_root  # noqa: E402
+
+REPO_ROOT = repo_root()
 if str(PHASE6B6_ROOT) not in sys.path:
     sys.path.insert(0, str(PHASE6B6_ROOT))
 

@@ -78,8 +78,11 @@ CAPTURE_QUALITY_HEADER_RELATIVE_SOURCE = (
     "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/"
     "14_noncollapse_frontier/holo_runtime_v2/capture_quality_contract.h"
 )
-PORTABLE_TARGET_RUNNER_SOURCE = f"{PHASE6B6_RELATIVE_ROOT}/qualification/portable_target_qualification.py"
-C_REFERENCE_EMITTER_SOURCE = f"{PHASE6B6_RELATIVE_ROOT}/qualification/emit_v2_reference_table.c"
+# Only the runner and emitter come from the current export commit.
+# The original subject paths and support headers above remain frozen.
+EXPORT_SOURCE_ROOT = "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/qualification"
+PORTABLE_TARGET_RUNNER_SOURCE = f"{EXPORT_SOURCE_ROOT}/portable_target_qualification.py"
+C_REFERENCE_EMITTER_SOURCE = f"{EXPORT_SOURCE_ROOT}/emit_v2_reference_table.c"
 SNAPSHOT_SCOPE = [PHASE6B6_RELATIVE_ROOT, V2_RELATIVE_SOURCE]
 REQUIRED_SNAPSHOT_PATHS = {
     V2_RELATIVE_SOURCE,
