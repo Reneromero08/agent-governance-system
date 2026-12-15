@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "axes": [
+      0,
+      3,
+      6,
+      8,
+      9
+    ],
+    "bytes": 7521,
+    "center": [
+      "3/4",
+      "10"
+    ],
+    "diameter": 61940583,
+    "forbidden": [],
+    "radius_denominator": 2000000000000,
+    "sites": 384,
+    "unit": 1000000000000
+  },
+  "inputs": {
+    "cut262.py": "efd21465a1aa454ba4144d46b784b9d0d0e25380e65dbd9a49db8d887fae1a27",
+    "fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "read262.py": "2a61aee183dfaaacd26a91fc790cbe44a8d898cece19419ec01f7e2fa640441a",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "wire262.json": "60bba3d8395770a18b62eb8074c6eaf4d4c21f6f08d9937bea0c7c92a23a874e",
+    "wire262.py": "124f49d7e60609d46924b82b8cdd6a83a5890b7988f22e9fb232c5beec1c493c"
+  },
+  "sha256": "45383375adc9ab60c84b055734ea225d524bc131a171d48718a3a99fe3dad7ae"
+}
