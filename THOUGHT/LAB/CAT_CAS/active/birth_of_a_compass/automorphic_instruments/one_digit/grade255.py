@@ -157,7 +157,8 @@ def certify(x,ref,r):
         y = [u-tape[0] for u in tape]
         need(point(y,P,r.method)==w["pair"],"Attack mismatch")
         if b==0 and v["state"]=="miss":
-            v["reprice"] = decide(y,r.method)
+            need(all(t.denominator==1 for t in y),"Nonintegral depth-zero witness")
+            v["reprice"] = decide(list(map(int,y)),r.method)
         tests.append(v)
         if v["state"]=="pass":
             break
