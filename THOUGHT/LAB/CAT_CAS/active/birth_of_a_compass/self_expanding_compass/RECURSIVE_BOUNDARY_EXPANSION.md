@@ -33,6 +33,25 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 60.** In [inventing a reference](inventing_a_reference/REPORT.md)
+the Compass located eight hidden weight symmetries from anonymous
+derivatives and chose an intervention to read each. All 128 test
+messages passed with exact retention on 138,240 readings and
+byte restoration. A timing rule learned from 48 synthetic
+exercises traveled through this channel. Reopening early answers
+gained 138 forecasts and avoided 217 mistakes in 3,072 cases.
+Taking any positive gain still beat the learned rule at equal
+error count. Only two of eleven promotion tests passed.
+
+After grading, Lean verified when a shared history forces the
+same forecast across two clocks. Given perfect readings, a
+construction fit the remaining budget at 151 of 318 early
+surprises. In 138 of these a pair of clocks could still agree
+on every planned answer. In 24 of the 318 even all remaining
+pre-audit dates cannot guarantee a forecast. Can the Compass
+invent reliable questions for just the distinctions its next
+decision needs, recover from erasures and know when to abstain?
+
 **2026-12-15 at Reader 59.** In [learning to question agreement](learning_to_question_agreement/REPORT.md)
 the Compass generated 34 tiny games and learned a rule that solved
 all 256 menus. Lean verified its recursion and its extension to
