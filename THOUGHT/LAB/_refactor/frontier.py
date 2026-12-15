@@ -612,7 +612,7 @@ def events(db, reader, lanes, now):
         yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "")
 
 
-def deliver(db, reader, candidates, preview, explain, show_all=False):
+def deliver(db, reader, candidates, preview, explain, show_all=False, *, launcher_id=None):
     """Serialize only local delivery. Never turn a notice into an acknowledgment."""
     if explain:
         for item in candidates:
@@ -622,6 +622,8 @@ def deliver(db, reader, candidates, preview, explain, show_all=False):
         raise ValueError("No current graph alert for this card and scope")
     if not preview:
         db.execute("BEGIN IMMEDIATE")
+        if launcher_id:
+            identity.bind_launcher(db, reader, launcher_id)
     known = dict(db.execute("SELECT event,version FROM delivered WHERE reader=?", (reader,)))
     if not preview:
         db.executemany("DELETE FROM delivered WHERE reader=? AND event=?",
@@ -665,16 +667,28 @@ def bound_review_errors(staged):
         return
     with closing(database(True)) as db:
         canonical = identity.bindings(db).get(agent)
+    if canonical:
+        # Message.author strips parenthetical details, including on historical cards.
+        canonical = canonical.split(" (", 1)[0].strip()
     for report in reports:
         if canonical and report.author != canonical:
             yield f"{report.tag} verification must use the bound From name {canonical}"
 
 
 def identity_command(db, args, now):
-    profile = identity.resident()
+    profile = identity.reader_profile(db, args.reader)
     canonical = identity.configure(db, args.reader, profile, args.bind, args.unbind)
-    print(f"Cortex {profile['identity_status']} · From {canonical or args.reader} · "
-          f"{'bound' if canonical else 'unbound'}")
+    if args.agent_id:
+        if not canonical or canonical != args.reader:
+            raise ValueError("No verified Cortex binding for this exact reader")
+        print(profile["agent_id"])
+        return
+    state = "bound" if canonical else "unbound"
+    if not canonical and identity.paused(db, args.reader):
+        state = "automatic enrollment paused"
+    elif not canonical and identity.bound_id(db, args.reader):
+        state = "saved binding unavailable to this launcher"
+    print(f"Cortex {profile['identity_status']} · From {canonical or args.reader} · {state}")
     if args.bind is not None or args.unbind is not None:
         return
     for reader in dict.fromkeys((args.reader, canonical)):
@@ -713,8 +727,9 @@ def main(argv):
             cmd.add_argument("--lexical", action="store_true", help="Word overlap only, without starting MiniLM")
         if action == "identity":
             group = cmd.add_mutually_exclusive_group()
+            group.add_argument("--agent-id", action="store_true", help="Print only the verified ID for a launcher")
             group.add_argument("--bind", metavar="ID", help="Confirm your registered AGS_AGENT_ID for this From name")
-            group.add_argument("--unbind", metavar="ID", help="Detach the matching ID and keep all reader state")
+            group.add_argument("--unbind", metavar="ID", help="Detach the matching ID and pause automatic enrollment")
         if action in ("tasks", "discover", "identity"):
             cmd.add_argument("--lane", action="append", default=[], help="Restrict to these lanes")
         if action == "require":
@@ -732,6 +747,7 @@ def main(argv):
         if action in ("watch", "unwatch"):
             cmd.add_argument("topic", help="Quoted terms to match together across lanes at checkpoints")
         if action == "checkpoint":
+            cmd.add_argument("--no-enroll", action="store_true", help="Skip new Cortex enrollment this time")
             cmd.add_argument("--lane", action="append", default=[], help="Specific folder first, optional parent next")
             cmd.add_argument("--preview", action="store_true", help="Do not record delivery")
             cmd.add_argument("--plan", metavar="QUESTION", help="Discover relevant evidence before a new trial")
@@ -825,7 +841,9 @@ def main(argv):
             if args.action == "identity":
                 return identity_command(db, args, now)
             if hasattr(args, "reader"):
-                args.reader = identity.resolve(db, args.reader, identity.resident())
+                enrolling = args.action == "checkpoint" and not preview and not args.no_enroll
+                profile = identity.resident()
+                args.reader = identity.resolve(db, args.reader, profile, enrolling=enrolling)
             if args.action == "close":
                 return closure(messages(), args.reader, args.accepted, args.done)
             if args.action in ("take", "extend", "drop"):
@@ -861,7 +879,11 @@ def main(argv):
                 items = list(events(db, args.reader, args.lane, int(time.time())))
                 if not args.explain:
                     identity.first_use(db, args.reader, items)
-                deliver(db, args.reader, items, preview, args.explain, args.all)
+                deliver(db, args.reader, items, preview, args.explain, args.all,
+                        launcher_id=profile["agent_id"] if enrolling else None)
+                if enrolling and profile["identity_status"] == "unconfigured":
+                    db.commit()
+                    identity.enroll(db, args.reader)
             else:
                 for line in manage(db, args, now):
                     print(line)
