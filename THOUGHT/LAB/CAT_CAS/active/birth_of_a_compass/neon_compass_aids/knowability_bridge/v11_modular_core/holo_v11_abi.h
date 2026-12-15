@@ -32,6 +32,10 @@
 #define HOLO_OP_AI_STEER_BRIDGE   46U
 #define HOLO_OP_WALL1_4REG_EXP    47U
 #define HOLO_OP_WALL4_P140        48U
+#define HOLO_OP_RESONATOR         49U
+#define HOLO_OP_TORUS_FFT         50U
+#define HOLO_OP_HDC_16K_SEQ       51U
+#define HOLO_OP_CODEBOOK_H2H      52U
 #define HOLO_OP_NEO_UART_RESERVED 0x4E454F0BU
 
 /* Return & admission policies (fail-closed before Stage 0!) */
@@ -131,6 +135,10 @@ void v11_register_plugin_kuramoto_substrate_lab(void);
 void v11_register_plugin_ai_steer_bridge(void);
 void v11_register_plugin_wall1_4reg_expander(void);
 void v11_register_plugin_wall4_p140_strike(void);
+void v11_register_plugin_resonator_cleanup(void);
+void v11_register_plugin_torus_fft_cavity_sieve(void);
+void v11_register_plugin_hdc_16k_sequence(void);
+void v11_register_plugin_codebook_head2head(void);
 void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,

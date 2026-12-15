@@ -286,6 +286,10 @@ __attribute__((weak)) void v11_register_plugin_kuramoto_substrate_lab(void) {}
 __attribute__((weak)) void v11_register_plugin_ai_steer_bridge(void) {}
 __attribute__((weak)) void v11_register_plugin_wall1_4reg_expander(void) {}
 __attribute__((weak)) void v11_register_plugin_wall4_p140_strike(void) {}
+__attribute__((weak)) void v11_register_plugin_resonator_cleanup(void) {}
+__attribute__((weak)) void v11_register_plugin_torus_fft_cavity_sieve(void) {}
+__attribute__((weak)) void v11_register_plugin_hdc_16k_sequence(void) {}
+__attribute__((weak)) void v11_register_plugin_codebook_head2head(void) {}
 __attribute__((weak)) void run_op_catalytic_ir_router_v12(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
     const uint8_t *pay, uint32_t pay_len,
@@ -313,6 +317,10 @@ static void v11_init_all_modules(void) {
     v11_register_plugin_ai_steer_bridge();
     v11_register_plugin_wall1_4reg_expander();
     v11_register_plugin_wall4_p140_strike();
+    v11_register_plugin_resonator_cleanup();
+    v11_register_plugin_torus_fft_cavity_sieve();
+    v11_register_plugin_hdc_16k_sequence();
+    v11_register_plugin_codebook_head2head();
     HoloModuleDesc info_d = {
         HOLO_OP_REGISTRY_INFO, "HOLO_REGISTRY_INTROSPECT",
         0U, 0U, 0U, 0x00U, 0x00U, HOLO_RET_EXACT_SHA256, HOLO_CAP_POLICY_NONE, 0U, 0U,
