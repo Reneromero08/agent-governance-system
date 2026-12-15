@@ -24,9 +24,12 @@ MODES = ((2,1),(4,3),(7,2),(12,11),(16,3))
 
 def grid(seed):
     r = float(seed)
-    h = max(480,min(598,int(1000*r/81)))
+    # Initial height .480 violated y/(y^2+x^2+z^2)<2 in both groups
+    # before the first coefficient. Keep the Study 254 safe floor.
+    h = max(505,min(598,int(1000*r/81)))
     m = ceil((pi*r/2+(44 if r<28 else 40))/(2*pi*h/1000))
     need(m>=17,"Product radius")
+    need(h>500 and 674**2 + 500000<10**6,"Inversion range")
     return m,m+1,(h,674)
 
 
