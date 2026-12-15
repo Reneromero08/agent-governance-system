@@ -1,0 +1,17 @@
+{
+  "bytes": 6225920,
+  "coarse": "03b758ac6075d7629775f1cd8f0c30c7646765c9cd43d0f4cb955a99b209e649",
+  "depth": 24,
+  "index_bits": 43,
+  "inputs": {
+    "PLAN262.md": "817611257cb5d4a072c5a9ae771d8bb9741d1f5dd51dc05a1d45bbda3243cdcd",
+    "pack262.py": "e42b0e6e76dc399a7c588fd90b1a6f9403e95c8e868bff64b38b53b4794073f4",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "stimulus260.json": "bcca05762e61c4e768f90031051272daea21df4607f18c1af6efaa4542e5195c",
+    "stimulus260.py": "477b9a953721768055f5c4decefd9bf68b960d7d4fd4fee91d3fa8b59b58042a"
+  },
+  "levels": 76,
+  "residue_bits": 20,
+  "sites": 10240,
+  "width": 990926
+}
