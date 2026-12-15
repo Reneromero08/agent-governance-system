@@ -232,7 +232,7 @@ static void run_op_codebook_head2head(
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
     v11_serial_puts(",\"dirty_cells_used\":64,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"jspace_blind\":{\"jproj_pred_mask\":"); v11_serial_put_u32(jproj_pred_mask);
     v11_serial_puts(",\"jlin_pred_mask\":"); v11_serial_put_u32(jlin_pred_mask);
     v11_serial_puts("},\"arms\":[");
@@ -248,6 +248,7 @@ static void run_op_codebook_head2head(
     }
     v11_serial_puts("]}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_codebook_head2head(void) {

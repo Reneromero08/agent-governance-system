@@ -1,0 +1,87 @@
+{
+  "records": [
+    {
+      "decimal_calls": 36,
+      "hash_calls": 33,
+      "packet_sha256": "6fc640340bea13c977ca76815114e14b8d85bacfd37ade6d51d8ba3b50e9beac",
+      "raw_bytes": 3812,
+      "serial_sha256": "87b38ae4f727ba84139b8d7e470a1a11725195a5180838e8b827408f26f55393",
+      "wire_bytes": 85,
+      "wire_sha256": "e59d75bd3ecb2c784e5d6969a70ada1195206ecd1a573fee111ce88ed08617ef"
+    },
+    {
+      "decimal_calls": 36,
+      "hash_calls": 33,
+      "packet_sha256": "b22af4717a5f2b2b070d4bf4fea09c7fb41e4508b1efeb11c73791bee00e5721",
+      "raw_bytes": 3806,
+      "serial_sha256": "cde7ac8b5654336c9231ee77ca190d26d3c8862b823048f13de65b8a9669f36f",
+      "wire_bytes": 85,
+      "wire_sha256": "eb40622ebe3be6b342e84c681b58e3831fdedd4f8774026ab86df5b704d51077"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "cf0a834e8ac73b42f70770154f07cdc79474a5a47537b9709a3d77a657ab17d3",
+      "raw_bytes": 62480,
+      "serial_sha256": "96d0d8100192be4491b974d7ce46c7e81077b03448f6f8f9a6703744b42918d8",
+      "wire_bytes": 820,
+      "wire_sha256": "c52b76c6f8d3b56bbab6774dc1636579db0d9fe49a832bf9d0c0d92df4f3f623"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "c6b927b8f08e6e4adf53b355786b6011a3fa0b5634e4ba1a3759198d8b0b6a16",
+      "raw_bytes": 62477,
+      "serial_sha256": "507effff8dfbeebc5fb44328f14e0e286884912cb69e3629a288cab842cf5705",
+      "wire_bytes": 820,
+      "wire_sha256": "c5db0d901a71e45c2c3738bc4daf89f97f0426b8aa35eff9deb3a9133fc3af0a"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "2901beac72c68c6da94ddbebf416eaf7b3c59455854648a6748c2e1815d72b21",
+      "raw_bytes": 62480,
+      "serial_sha256": "5b1a67cb188eb46835cc4dea1ca82db3dbbe0d2cdab4c46a5a07266e8dcc12d0",
+      "wire_bytes": 820,
+      "wire_sha256": "97c6e6b0bf8357a3000e01d1d1c5d911b5d2c6b1ac651bb30c329d6cbaa32ccb"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "2b2ce89bb3d256c4416ec42f39f6763c4a03c5e4bfa5d2905934eba9e55e2d52",
+      "raw_bytes": 62479,
+      "serial_sha256": "5b019869f6b94940ab41b4998a1a530cf44671c0d912c60bde9208c5c1599115",
+      "wire_bytes": 820,
+      "wire_sha256": "aee67a4f5467587e648621ebdf0f7dbcd2601d938209b28d0755a2db37fa6eda"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "004d7a205f05d6c794af7042b5dcc292f7eb0f86130f5f030922cdedb9de7d01",
+      "raw_bytes": 62480,
+      "serial_sha256": "22296f119a3bc540bd00148b3d11648e4037b1dcb551a2edb01583db2f6779e4",
+      "wire_bytes": 820,
+      "wire_sha256": "3526497d9f2c6df043be89ce4721d8fc33a4d8b8758a0dbf2667dd73ce4bc2e3"
+    },
+    {
+      "decimal_calls": 736,
+      "hash_calls": 535,
+      "packet_sha256": "9ad3177e6ac992ba642ee748190475d846014c33503aa3678ae8c412761ff959",
+      "raw_bytes": 62481,
+      "serial_sha256": "35b09372140f1a6dac3bdb91eae4f0731a1d7050e3b6e48d3951d4d08b2912ca",
+      "wire_bytes": 820,
+      "wire_sha256": "54eebbe26f523c2c5dd21c6d434243b728b3fc70e872c2457f8a7ab2b9162165"
+    }
+  ],
+  "scope": "Compiler-evaluated guest formatting, mocked UART and captured transcripts. No new boots.",
+  "sources": {
+    "check_live_seal.py": "b8b673d9feefc4eea47ef3570a4c40247cf70d27e8436aa1fff28a84a6e154a2",
+    "check_sink.py": "cb9d8baf3c64b5f85209184aeeb9dfb13e8d4a5683e5f5f4e07fcc1c82b2bdde",
+    "check_stream.py": "d75ffffe989d72e68319c69d0058809a51d0c7e4af14e9cd754a3d87dd02989d",
+    "seal.py": "95684e47f2922145be1d5703fb87716ece79931aa9c475b6001b3ac5363a9dda",
+    "seal_build.py": "70bfa894a852fca095b9ec3cb023c5159db569445507108d1425adf4bc07b586",
+    "seal_calls.h": "b19590dd9ba9cc9c7b33c1b7aab58c5c3fdd291ed269e806dc53ed80e9e9ee94",
+    "seal_guest.c": "1d25f65f41453ae3e0244fcce5b0283e0dc03421330f5414129603e123f396d7",
+    "seal_stream.h": "ad8e4ad1ca37b1a73b932aab6009ad3b77e9df463b247898324fe6732786c9a4"
+  }
+}

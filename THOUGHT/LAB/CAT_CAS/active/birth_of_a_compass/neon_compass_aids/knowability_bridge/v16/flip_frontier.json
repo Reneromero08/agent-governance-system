@@ -1,0 +1,218 @@
+{
+  "manifest": 222,
+  "parity_snapshot": {
+    "packed": 4,
+    "r2": 7920
+  },
+  "scope": "Native OP56 only. No new guest boots or changes to the default image.",
+  "selected": "packed",
+  "sign_sensitivity": {
+    "draws": 10000,
+    "drop_one_pair": [
+      106.59306481236331,
+      120.93695637330427
+    ],
+    "per_residual": {
+      "320": 104.69352886548768,
+      "656": 174.6362413060982,
+      "96": 44.87946470992395
+    },
+    "ratio": 116.93138877059894,
+    "resampled_95": [
+      90.38247095568015,
+      141.0822958680429
+    ],
+    "seeds": 18
+  },
+  "sources": {
+    "balanced_cnf.json": "26d8f65802c35f845fb9722b9defddb9b193b3950f671773fc94e76fdf590733",
+    "check_flip.json": "183551d1fa5164b6b367e457ab72e4761296c9c7244927954e5793555d1517a8",
+    "check_occupied.py": "769917be0913c0cc76088864d33cc0cbc13d706b0fd0ac07356cb06c176578bb",
+    "check_walsh.json": "5ef7346541381d4bf2e51b626262f097e570b33a7183a711820c650dc6991919",
+    "cnf_throughput.json": "dd9eecc823e00b2ecc2d396b75a5ea5bdb2e5c0a5403fb96a52ae532a148f11b",
+    "flip_frontier.py": "ad9925ad2f09311a75822a795ebb14bce10ccaed3d0a62e434ab49a2759d0d72",
+    "flip_preflight.json": "ec5aedffb0b740a7859e6a630e494f0fe475c7ceb3c5e1ecd72b1bf458353ab5",
+    "flip_search.json": "e6cb005cb67e8b631a89a5acba09d8012fb6aaf6c959610770a3a94944fd8506",
+    "occupied_preflight.json": "cfbed33db6b5bf4ba7660ceac3cb47884a63da252fd2ce3517cd795f0b8f9bc3",
+    "verified_cnf.json": "d2da5fdef8458d289b546ce9911a0e2cea9111d2ba8e21e9eb6899c967264e41",
+    "walsh_preflight.json": "307a7f5674745331f9a8298316948263eb2356f80f4d69ae513a9a51e9cdad91",
+    "walsh_search.json": "a849279116462bb830afd1e0c65b9e675db371a0c2ef5aced3f39dcc22d29e8b"
+  },
+  "status": "32-bit preflight only. Guest wall, TSC and batched tests pending.",
+  "throughput": {
+    "fresh": {
+      "including_generation": 21.869297949478018,
+      "including_generation_and_build": 5.643633018749926,
+      "jobs": 36,
+      "jobs_per_second": {
+        "packed": 1129.8271866549835,
+        "r2": 10.858536090485865
+      },
+      "median_ns": {
+        "packed": 31863280.0,
+        "r2": 3315364032.5
+      },
+      "paired": [
+        103.60475726929957,
+        103.9588008511822,
+        103.97043582158368,
+        104.14075790878478
+      ],
+      "ratio": 104.04967826601656
+    },
+    "original": {
+      "including_generation": 8.802563952378522,
+      "including_generation_and_build": 1.1762134650305547,
+      "jobs": 12,
+      "jobs_per_second": {
+        "packed": 1302.4861910685374,
+        "r2": 50.53216443537719
+      },
+      "median_ns": {
+        "packed": 9213149.5,
+        "r2": 237472511.5
+      },
+      "paired": [
+        25.679827862365013,
+        25.743854488465633,
+        25.807121384186726,
+        25.91264114891755
+      ],
+      "ratio": 25.77538891559287
+    },
+    "replication": {
+      "including_generation": 23.413972826470815,
+      "including_generation_and_build": 6.396950678943677,
+      "jobs": 36,
+      "jobs_per_second": {
+        "packed": 1089.1329955276417,
+        "r2": 9.199995500588868
+      },
+      "median_ns": {
+        "packed": 33053814.5,
+        "r2": 3913045392.0
+      },
+      "paired": [
+        117.89557947145879,
+        118.8730643073041,
+        118.18238483243404,
+        118.83319233209875
+      ],
+      "ratio": 118.38407915068319
+    }
+  },
+  "unique_inputs": 188,
+  "walsh": {
+    "exact": {
+      "attempts": 6,
+      "pareto": [
+        "wide_blocks",
+        "packed"
+      ],
+      "points": {
+        "packed": {
+          "caller": 1536,
+          "kernel_ns": 2849834.0,
+          "static": 72032,
+          "verified_ns": 3788197.0
+        },
+        "r2": {
+          "caller": 1520,
+          "kernel_ns": 95706139.0,
+          "static": 90920,
+          "verified_ns": 96703627.5
+        },
+        "wide_blocks": {
+          "caller": 1520,
+          "kernel_ns": 57265697.0,
+          "static": 72032,
+          "verified_ns": 58246554.5
+        }
+      },
+      "solved": 6
+    },
+    "matched": {
+      "attempts": 12,
+      "pareto": [
+        "wide_blocks",
+        "packed"
+      ],
+      "points": {
+        "packed": {
+          "caller": 1536,
+          "kernel_ns": 6976299.0,
+          "static": 72032,
+          "verified_ns": 9999862.0
+        },
+        "r2": {
+          "caller": 1520,
+          "kernel_ns": 350003917.0,
+          "static": 90920,
+          "verified_ns": 353512616.0
+        },
+        "wide_blocks": {
+          "caller": 1520,
+          "kernel_ns": 23671325.5,
+          "static": 72032,
+          "verified_ns": 26699233.5
+        }
+      },
+      "solved": 12
+    },
+    "regular": {
+      "attempts": 12,
+      "pareto": [
+        "wide_blocks",
+        "packed"
+      ],
+      "points": {
+        "packed": {
+          "caller": 1536,
+          "kernel_ns": 8616152.0,
+          "static": 72032,
+          "verified_ns": 10532587.5
+        },
+        "r2": {
+          "caller": 1520,
+          "kernel_ns": 731612941.5,
+          "static": 90920,
+          "verified_ns": 734050984.0
+        },
+        "wide_blocks": {
+          "caller": 1520,
+          "kernel_ns": 33144665.5,
+          "static": 72032,
+          "verified_ns": 35064179.5
+        }
+      },
+      "solved": 12
+    },
+    "stress": {
+      "attempts": 6,
+      "pareto": [
+        "wide_blocks"
+      ],
+      "points": {
+        "packed": {
+          "caller": 1536,
+          "kernel_ns": 1660402.0,
+          "static": 72032,
+          "verified_ns": 2345476.0
+        },
+        "r2": {
+          "caller": 1520,
+          "kernel_ns": 34239111.5,
+          "static": 90920,
+          "verified_ns": 34943126.5
+        },
+        "wide_blocks": {
+          "caller": 1520,
+          "kernel_ns": 1657397.0,
+          "static": 72032,
+          "verified_ns": 2339765.5
+        }
+      },
+      "solved": 4
+    }
+  }
+}

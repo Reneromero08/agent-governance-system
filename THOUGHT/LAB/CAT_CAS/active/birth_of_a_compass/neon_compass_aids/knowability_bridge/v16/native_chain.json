@@ -1,0 +1,133 @@
+{
+  "build_ns": 160524480,
+  "cases_per_build": 18,
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "flags": [
+    "-pipe",
+    "-S",
+    "-x",
+    "c",
+    "-std=c11",
+    "-m64",
+    "-O2",
+    "-fPIC",
+    "-ffreestanding",
+    "-fno-asynchronous-unwind-tables",
+    "-fno-unwind-tables",
+    "-fno-stack-protector",
+    "-mno-mmx",
+    "-mno-sse",
+    "-mno-sse2",
+    "-mno-80387",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-function",
+    "-Wno-unused-const-variable"
+  ],
+  "images": {
+    "instrumented": {
+      "assembly": "4ca39a09e57411961638f0dd977f98e3297bcdeb726112c72050b72e648c5c61",
+      "source": "f5128e6fafca85105e36b21faea9ddd8973298f4e7ba1be6107caa44242c8ae3"
+    },
+    "original": {
+      "assembly": "3c24c44a9ba698f4e681cd8cc01573b72156648d8175b4890636f56bec351aeb",
+      "source": "b5643881567ec559c87af6f4162e301925bec40ac3d15b659f1526be50f007e6"
+    }
+  },
+  "jobs": {
+    "fresh": {
+      "basis_ns": 519326333,
+      "input_sha256": "5fb8cc63b17445acf0b98af14e68665709dd33fe812d19ea258819953c4dbeea",
+      "interpreter_ns": 10800657331,
+      "median_ns": 50449599,
+      "n": 127,
+      "normal_ns": [
+        50698224,
+        51003447,
+        50449599,
+        50077727,
+        50154155
+      ],
+      "observed_ns": 167527579,
+      "result": {
+        "state": 1411735540,
+        "steps": 1000000,
+        "trace_sha256": "ca245f38d223c553108c8555a3dac9632f034083a70b2a297b53f359cdb7090a",
+        "x": 2055486369,
+        "y": 4190650509
+      },
+      "seed": 2805168153,
+      "tape_sha256": "66fea3deea1e9f89b6b58a4c8dbc42e34eeedf21360693e0bd6cb62ed5eeeb4f"
+    },
+    "known": {
+      "basis_ns": 502026897,
+      "input_sha256": "62026144ebc0f5c8256d21e279d60149c28b5e49a9860f70a7e59ffd97ef19d3",
+      "interpreter_ns": 3066838009,
+      "median_ns": 49599222,
+      "n": 32,
+      "normal_ns": [
+        49832989,
+        49596628,
+        49599222,
+        49480095,
+        49750612
+      ],
+      "observed_ns": 77452828,
+      "result": {
+        "state": 4048017814,
+        "steps": 1000000,
+        "trace_sha256": "699179f3c951b10b54aa92165f305ed8e3616d301f67ffb4adb8793262ac6834",
+        "x": 2560867580,
+        "y": 3040517101
+      },
+      "seed": 100780657,
+      "tape_sha256": "7f9cc50b250141d72f6a636f61d4654297c3abd78905d1f598a8ee10030c63c9"
+    }
+  },
+  "library": "libLLVM.so.21.1",
+  "refusals": {
+    "last": {
+      "assembly": "fb411ee9d174a3ef3d9aa25c7f04cce7e4c6bb8abc4ef8825d39872c43854dd5",
+      "steps": 1000000
+    },
+    "late": {
+      "assembly": "763a249c8c09476c62a17d80b847a1333f99a44543e0063b11b228bb2cdf3929",
+      "steps": 17
+    },
+    "no_translation": {
+      "assembly": "26787bed2c008cf2cd0d29d1e67e7a6bc3fbc6f408379a3b896cdea6f0868c80",
+      "steps": 17
+    },
+    "no_undo": {
+      "assembly": "ad9359e60897805e27f1c65f6072914f2e59eb867555bd68d5667fd2144be6eb",
+      "steps": 17
+    },
+    "omit0": {
+      "assembly": "fe438a0e0d3d30d8d5bd46960a5efe4e4b6d55d2539c5963a5d77e27d0b726a6",
+      "steps": 17
+    },
+    "omit1": {
+      "assembly": "4c2160e8a268551bd820e6f010fce2e97a5f88eae06a23c2501cd7b07d5881a6",
+      "steps": 17
+    },
+    "omit2": {
+      "assembly": "c3b20fbf6945c55a8ce693b41e45127ece003a86945112199124b216c3752817",
+      "steps": 17
+    },
+    "omit3": {
+      "assembly": "19e85ae4bb3eba5c07d9dff565315feee4f11c259029f047bb7332d641644ab2",
+      "steps": 17
+    }
+  },
+  "scope": "In-process x86-64 arithmetic only, no guest or UART",
+  "sources": {
+    "chain_callbacks.json": "ee7bb4f2f80f5c7886382514a067e5c1d78c27e23ec52ec80c8cf1b59f33392c",
+    "native_chain.py": "99da12cca814c81023ebcc82f84288d0e268902dd0605ac5b577827ce47f14f6",
+    "native_math.py": "8dc5f4130414faabede6eb58fb2dafd7053b3e310f6f00713cbd73aaa76a0d47",
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "reversible_receipt.json": "253108c1e603c2cc66b9940c1443179bdbaf63326d035e6c1107480f60afc34a",
+    "seal_stream.h": "ad8e4ad1ca37b1a73b932aab6009ad3b77e9df463b247898324fe6732786c9a4",
+    "verify_chain.py": "63b9f178e902c20caf012ba40c81b33c232a04ad8256eea904c39cf2357b779c"
+  }
+}

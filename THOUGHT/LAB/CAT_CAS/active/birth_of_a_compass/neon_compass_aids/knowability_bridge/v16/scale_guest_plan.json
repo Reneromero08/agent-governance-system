@@ -1,0 +1,17 @@
+{
+  "bad_headers": 2,
+  "core": "faa7f51210044cb5ec9e082b2f8b6a890513a9f28fbeddc57ded43764218c060",
+  "direct": 23,
+  "expected_registry_changes": 12,
+  "legacy": "8556bc0a09d013a3cb626cb0e7e1547317b0bbda1349ab8929189982a3928bc9",
+  "malformed": 16,
+  "nested": 2,
+  "reference_count": 237,
+  "sources": {
+    "check_live_phase.py": "b2fdb05f372083d9a1de718f61cdfe0176fe6ae01d5b38a5d56632e2b0f74128",
+    "check_live_scale.py": "9a38d359b1fe866438cdf54f4a93dd4ca8caeab54ac6e9b11907297b4e56c618",
+    "check_scale_guest.json": "a8bf30f9c7f1432a582f5db1e0ca8842f0d637229489e1579906eb43b0e25dbe",
+    "phase_guest_plan.json": "3b9bef6ff81b3ea1d731d4e40eec3a6488f8ede35d607854e38602164959245c",
+    "stage_search.py": "03dd8756802d3cb7047e8deee85f9a44b8b0a732e94aa3b1e783c2e36ff19bef"
+  }
+}

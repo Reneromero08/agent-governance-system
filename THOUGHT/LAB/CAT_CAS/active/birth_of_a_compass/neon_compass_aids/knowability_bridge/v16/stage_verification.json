@@ -1,0 +1,26 @@
+{
+  "guarded": 15,
+  "images": {
+    "compat": "2254abe481575ef93d5089baf7bad0b7a8c75de7e9cde762fa9adae55ca33a93",
+    "contract": "79c9df7f6997de6df7de8f19f6eacd26621e6166e66b3dd8b2d3703d1a21d372",
+    "inverse": "37904e78e18dc7feba425288d1b16064a6d2fc62f18838177587821d385c34e8",
+    "native": "5e1990fd6a94d85695408ff0e56fbc0ff4fee0794df149c496b50c805bb34a58",
+    "ne15": "434982c4c4bcdedfa34b6f6e071dc646d90d5d575d7a6e4691fd8dba00b9a98c",
+    "suppress": "1b47cb540b3514919c36444df90ace980a02a1f3b0f8a12d20aa821c603dd57b"
+  },
+  "method": "first",
+  "regression": {
+    "groups": {
+      "compat": 1,
+      "contract": 9,
+      "inverse": 16,
+      "native": 146,
+      "ne15": 34,
+      "suppress": 16
+    },
+    "matched": 222,
+    "packet_serial_sha256": "cf75868eef33011b508a75e16a2d9f1d89dc9edaa0df7af5da5b320014baef27"
+  },
+  "script_sha256": "59860659ec43f48f2142412810b5e9e52c87d5f7edb3e5091e27c99a55f23cca",
+  "stage_receipt_sha256": "b9e3939e75af5929860d8a00aac1c26aa0dcefd51eb6c12bbaf62b40ba7de0bb"
+}

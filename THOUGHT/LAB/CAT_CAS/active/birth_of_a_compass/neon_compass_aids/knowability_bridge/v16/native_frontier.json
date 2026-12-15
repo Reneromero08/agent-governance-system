@@ -1,0 +1,176 @@
+{
+  "additional_guest_boots": 0,
+  "callbacks": {
+    "control": {
+      "maximum": 2.9493604410646035,
+      "median": 2.7945187627134236,
+      "minimum": 2.669561775642062,
+      "wins": 12
+    },
+    "r2": {
+      "maximum": 2.7988058469722707,
+      "median": 2.648042458384734,
+      "minimum": 2.540631115144961,
+      "wins": 12
+    }
+  },
+  "chain": {
+    "fresh": {
+      "independent_basis_ns": 519326333,
+      "kernel_ns": 50449599,
+      "observer_build_ns": 167527579,
+      "shears": 127,
+      "slow_interpreter_ns": 10800657331,
+      "state": 1411735540,
+      "steps": 1000000,
+      "trace_sha256": "ca245f38d223c553108c8555a3dac9632f034083a70b2a297b53f359cdb7090a",
+      "x": 2055486369,
+      "y": 4190650509
+    },
+    "known": {
+      "independent_basis_ns": 502026897,
+      "kernel_ns": 49599222,
+      "observer_build_ns": 77452828,
+      "shears": 32,
+      "slow_interpreter_ns": 3066838009,
+      "state": 4048017814,
+      "steps": 1000000,
+      "trace_sha256": "699179f3c951b10b54aa92165f305ed8e3616d301f67ffb4adb8793262ac6834",
+      "x": 2560867580,
+      "y": 3040517101
+    }
+  },
+  "controls": {
+    "changed_inputs_or_frames": 26,
+    "exposed_B": [
+      790,
+      152,
+      29,
+      6
+    ],
+    "guard_masks": 16,
+    "old_direct_boot_matches": 9,
+    "positive_packets": 25,
+    "rejected_invocations": 27
+  },
+  "guest_speedup": null,
+  "guest_verified_stages": null,
+  "matched": {
+    "input_view": {
+      "kernel_ns": {
+        "maximum": 1.0245404514694354,
+        "median": 1.00839475129669,
+        "minimum": 0.9915477000498975,
+        "pairs": 16,
+        "wins": 13
+      },
+      "total_ns": {
+        "maximum": 1.0302846583971912,
+        "median": 1.0068980056198829,
+        "minimum": 0.9896087983377095,
+        "pairs": 16,
+        "wins": 12
+      }
+    },
+    "native": {
+      "control_kernel_ns": {
+        "maximum": 2.962428327718434,
+        "median": 2.8202110930155895,
+        "minimum": 2.3738912182789056,
+        "pairs": 12,
+        "wins": 12
+      },
+      "control_total_ns": {
+        "maximum": 2.1073779940918134,
+        "median": 1.8314008193032292,
+        "minimum": 1.4105015760606938,
+        "pairs": 12,
+        "wins": 12
+      },
+      "host_only": {
+        "maximum": 6.551490298069952,
+        "median": 4.221153940886277,
+        "minimum": 2.54221797676164,
+        "pairs": 12,
+        "wins": 12
+      },
+      "r2_kernel_ns": {
+        "maximum": 2.82343104410223,
+        "median": 2.6740146576200496,
+        "minimum": 2.258571804211655,
+        "pairs": 12,
+        "wins": 12
+      },
+      "r2_total_ns": {
+        "maximum": 1.9581825151257115,
+        "median": 1.6870218869676752,
+        "minimum": 1.3832763262126786,
+        "pairs": 12,
+        "wins": 12
+      }
+    },
+    "traced_memory": {
+      "peak_traced_bytes": {
+        "1": 66065,
+        "128": 2266702,
+        "256": 4480294,
+        "32": 597050,
+        "64": 1153875,
+        "8": 177673,
+        "scalar": 86575
+      },
+      "rows": 257
+    },
+    "verification_block": 128
+  },
+  "prior": "9b263c6cc6305aa8407d8cf889ff7f9ea4b67007cf6405796c0174831611abfe",
+  "production_changes": [],
+  "receipts": {
+    "check_direct": "00816673fe3f36576caceab9e39214696eece9066d5ff733218fda45b25ccc82",
+    "check_fixed": "875e797cf189027cd9dd5f5139657bf7ec769080489f389a5f53961b807da2a9",
+    "check_oracle": "0050a3b13761b8b17808f14e8d59de3afb8c25985de746915a22ca7e9c4ee322",
+    "fixed_preflight": "fef0e5bda2fb2f40d4fad0f024331da8759ab4be7a1f282df4b0d8ae9865cc35",
+    "fixed_search": "9048dff3b3568b227cc52c059322cafb3bff8a05e97168bd14a2ca934ec11d6f",
+    "native_chain": "242b620d79182abd130238c3969fc21d47a144576feba9cc12bdffc665502be9",
+    "native_op57": "bc7d9802c7a6f0eb6d4009ae7df88294be12a9a089bb36842d9d0687908cd448"
+  },
+  "scale": {
+    "costs": {
+      "both": {
+        "callback_with_checks_ns": 1199157827,
+        "kernel_ns": 1172645965,
+        "prepare_ns": 15840633,
+        "total_ns": 2023813239,
+        "verify_ns": 808813076
+      },
+      "control": {
+        "callback_with_checks_ns": 3494893522,
+        "kernel_ns": 3473957130,
+        "prepare_ns": 11530162,
+        "total_ns": 4290176372,
+        "verify_ns": 783750745
+      },
+      "r2": {
+        "callback_with_checks_ns": 3326813758,
+        "kernel_ns": 3303302072,
+        "prepare_ns": 11378312,
+        "total_ns": 3980663466,
+        "verify_ns": 642468720
+      }
+    },
+    "generation_ns": 220750282,
+    "input_bytes": 17765228,
+    "jobs": 16384,
+    "mask": 15,
+    "output_bytes": 802852,
+    "single_model": true,
+    "wire_sha256": "0ff79972e141c4225de21343715f1a329ae1d6bb882b3f56b5e7b7e41c76af00"
+  },
+  "schema": 1,
+  "static_plus_main_frames_bytes": {
+    "copy": 17196,
+    "view": 5364
+  },
+  "unique_tuning_and_held_packets": 51,
+  "whole_guest_clean_bytes": null
+}

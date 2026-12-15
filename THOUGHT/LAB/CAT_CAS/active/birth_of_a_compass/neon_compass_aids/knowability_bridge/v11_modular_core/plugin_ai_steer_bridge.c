@@ -221,6 +221,7 @@ static void run_op_ai_steer_bridge(
     v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"dirty_cells_used\":64}");
     v11_emit_json_end();
+    if (ok) v11_leaf_complete();
 }
 
 void v11_register_plugin_ai_steer_bridge(void) {

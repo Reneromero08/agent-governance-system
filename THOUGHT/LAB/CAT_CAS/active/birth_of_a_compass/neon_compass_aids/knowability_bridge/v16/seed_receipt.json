@@ -1,0 +1,57 @@
+{
+  "controls": [
+    "unchanged",
+    "declared bus",
+    "undeclared bus",
+    "work first",
+    "work last",
+    "tail first",
+    "tail last",
+    "metadata",
+    "no commit",
+    "duplicate commit",
+    "lost pipeline",
+    "foreign work",
+    "foreign tail",
+    "all words",
+    "declared bus plus failed commit",
+    "legacy",
+    "work and tail",
+    "declared bus plus dirty tail",
+    "multiple declared slots",
+    "unapproved second slot"
+  ],
+  "evaluated_sha256": {
+    "0": "0a27c019dd678b52a0b227f56c716e516d12a42cc517ca8e64a4615f71c5fe6e",
+    "17": "ccdc4d1cd9038591235616b3d02e2da41c4854cb74773e86ed94c994c6f0c1e5",
+    "2320817683": "83b91f36bb3eea55686353e1c04a9de930356d4c75487be71245953592942b58",
+    "4294967295": "5a1d511b9c809b0acc88bb6c38c7f52f1d878a5ba762454af65dd7b8b8036a8f"
+  },
+  "scope": "Freestanding x86 GCC assembly and C++20 stage expressions, no guest run",
+  "seeded": {
+    "registry_input_sha256": "17141ffc6fc81a8ffcde1da8baff856a34e6d9fce0ca579fc8c547b8138eb7f2",
+    "rollback_objects": {
+      "v16_tape_seed": 4
+    },
+    "stage_stack_bytes": 224
+  },
+  "sources": {
+    "check_reversible.py": "1221c6caab078d7781ad9aaa9c31187ff6d0dc6a0e1387b780f7ab772c760dce",
+    "check_seed.py": "c80c4e0769a873f85d97bfc3fb3530afb1749e3cabba23241374704990428b9c",
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "seal_build.py": "70bfa894a852fca095b9ec3cb023c5159db569445507108d1425adf4bc07b586",
+    "seed_build.py": "5060e03715d940e1300fbf7252f8a94e30b25dd9fa9c0a0bb1b2841f2e85b123",
+    "seed_restore.h": "bff79b4e9d30a6caea89a731a904a98ccf284afd3c0a0e72e2e7741973788ee1",
+    "verify_chain.py": "63b9f178e902c20caf012ba40c81b33c232a04ad8256eea904c39cf2357b779c"
+  },
+  "stage_cases": 156,
+  "stock": {
+    "registry_input_sha256": "8b48d65dd01875d559aef2e46520dd0c1288a82aa8570187bb1c8af4b05f8840",
+    "rollback_objects": {
+      "g_v11_stage_snapshot": 16384
+    },
+    "stage_stack_bytes": 176
+  },
+  "suppressed_repair_checks": 4,
+  "tools": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}

@@ -8,8 +8,8 @@
  *       Canonicalizes every clause by sorted variable triple (v0 < v1 < v2) and automatically
  *       detects complete 4-clause parity gadgets (4 clauses over the same triple whose falsifying
  *       assignments share parity p) -> recovers exact GF(2) equations x_a ^ x_b ^ x_c = 1 - p!
- *   - Bit-Parallel 256-Bit (uint32_t w[8]) Catalytic RREF directly on occupied dirty RAM
- *     tape[0..2047] (up to 220 extracted XOR rows x 9 words = 1,980 dirty cells < 4000!).
+ *   - Up to 220 parity rows pass through the occupied tape. RREF and proof
+ *     provenance use separate ordinary buffers after readback.
  *   - Direct Head-to-Head on the EXACT SAME RAW 3-CNF:
  *       Arm A: Pure ProbSAT (no GF(2) extraction, max_flips up to 6,000)
  *       Arm B: Blind GF(2) Auto-Extract + 256-Bit RREF + Free-Variable ProbSAT (with restarts!)
@@ -125,7 +125,11 @@ static void p56_extract_parity_from_cnf(uint32_t n_cl, uint32_t *out_n_xor, uint
         /* Even-parity falsifiers = {0,3,5,6} -> bitmask 0x69 -> enforces x0^x1^x2 = 1!
            Odd-parity  falsifiers = {1,2,4,7} -> bitmask 0x96 -> enforces x0^x1^x2 = 0! */
         int extracted = 0;
-        if (nx < P56_MAX_XOR && ((seen & 0x69U) == 0x69U || (seen & 0x96U) == 0x96U)) {
+        /* Four independent falsifying assignments are required. Repeated
+         * variables alias positions, so keep their clauses in the raw CNF. */
+        int distinct = (k & 255U) != ((k >> 8) & 255U) &&
+                       ((k >> 8) & 255U) != ((k >> 16) & 255U);
+        if (distinct && nx < P56_MAX_XOR && ((seen & 0x69U) == 0x69U || (seen & 0x96U) == 0x96U)) {
             uint32_t v0 = k & 255U, v1 = (k >> 8) & 255U, v2 = (k >> 16) & 255U;
             if ((seen & 0x69U) == 0x69U && nx < P56_MAX_XOR) {
                 for (uint32_t w = 0U; w < P56_WORDS; w++) g_p56_xor_raw[nx][w] = 0U;
@@ -224,6 +228,11 @@ static P56Res p56_run_pure_probsat(uint32_t n_vars, uint32_t n_cl, uint32_t max_
     return res;
 }
 
+/* Track row operations on an identity matrix to give the host a
+ * checkable subset of the original parity equations for 0 = 1. */
+_Static_assert(P56_MAX_XOR <= P56_WORDS * 32U, "Parity certificate must cover every extracted row");
+static uint32_t g_p56_origin[P56_MAX_XOR][P56_WORDS];
+
 static P56Res p56_run_catalytic_hybrid(
     volatile uint32_t *tape, uint32_t n_vars, uint32_t n_xor, uint32_t n_res_cl, uint32_t max_flips, uint32_t seed
 ) {
@@ -231,6 +240,7 @@ static P56Res p56_run_catalytic_hybrid(
     for (uint32_t r = 0U; r < n_xor; r++) {
         uint32_t idx = r * 9U;
         for (uint32_t w = 0U; w < P56_WORDS; w++) {
+            g_p56_origin[r][w] = (r>>5)==w ? 1U<<(r&31U) : 0U;
             g_p56_base_t[idx + w] = tape[idx + w];
             tape[idx + w] ^= g_p56_xor_raw[r][w];
         }
@@ -255,13 +265,19 @@ static P56Res p56_run_catalytic_hybrid(
         if (found == P56_MAX_XOR) continue;
         if (found != rank) {
             for (uint32_t w = 0U; w < P56_WORDS; w++) {
+                uint32_t origin=g_p56_origin[rank][w];
+                g_p56_origin[rank][w]=g_p56_origin[found][w];
+                g_p56_origin[found][w]=origin;
                 uint32_t t = g_p56_mat[rank][w]; g_p56_mat[rank][w] = g_p56_mat[found][w]; g_p56_mat[found][w] = t;
             }
             uint8_t tr = g_p56_rhs[rank]; g_p56_rhs[rank] = g_p56_rhs[found]; g_p56_rhs[found] = tr;
         }
         for (uint32_t r = 0U; r < n_xor; r++) {
             if (r == rank || !p56_get_bit(g_p56_mat[r], col)) continue;
-            for (uint32_t w = 0U; w < P56_WORDS; w++) g_p56_mat[r][w] ^= g_p56_mat[rank][w];
+            for (uint32_t w = 0U; w < P56_WORDS; w++) {
+                g_p56_mat[r][w] ^= g_p56_mat[rank][w];
+                g_p56_origin[r][w] ^= g_p56_origin[rank][w];
+            }
             g_p56_rhs[r] ^= g_p56_rhs[rank];
         }
         piv_col[rank] = (uint8_t)col;
@@ -478,7 +494,23 @@ static void run_op_wall4_gf2_probsat(
 
     /* Arm B: Blind GF(2) Auto-Extract + 256-Bit Catalytic RREF + Free-Var ProbSAT */
     P56Res hyb  = p56_run_catalytic_hybrid(tape, n_vars, n_xor_ext, n_res_cl, max_flips, seed);
+    if (n_vars & 31U) hyb.sol_x[n_vars >> 5] &= (1U << (n_vars & 31U)) - 1U;
     uint32_t hyb_full_cnf_unsat = hyb.inconsistent ? n_cl : p56_eval_clauses(g_p56_cl, n_cl, hyb.sol_x);
+
+    if (hyb.inconsistent) {
+        uint32_t check[P56_WORDS]={0}, rhs=0;
+        for (unsigned r=0; r<n_xor_ext; ++r) {
+            if (!p56_get_bit(g_p56_origin[hyb.contra_row], r)) continue;
+            for (unsigned j=0; j<P56_WORDS; ++j) check[j]^=g_p56_xor_raw[r][j];
+            rhs ^= g_p56_xor_rhs[r];
+        }
+        uint32_t diff=rhs^1U;
+        for (unsigned j=0; j<P56_WORDS; ++j) diff|=check[j];
+        if (diff || pure.best_unsat==0U) {
+            p56_emit_reject("inconsistent_parity_evidence", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+            return;
+        }
+    }
 
     /* Bind full payload digest + verdicts into semantic_sha256 */
     uint8_t pay_sha[32], sem_sha[32];
@@ -514,7 +546,7 @@ static void run_op_wall4_gf2_probsat(
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
     v11_serial_puts(",\"dirty_cells_used\":"); v11_serial_put_u32(n_xor_ext * 9U);
     v11_serial_puts(",\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"n_vars\":"); v11_serial_put_u32(n_vars);
     v11_serial_puts(",\"n_clauses\":"); v11_serial_put_u32(n_cl);
     v11_serial_puts(",\"xor_auto_extracted\":"); v11_serial_put_u32(n_xor_ext);
@@ -524,11 +556,35 @@ static void run_op_wall4_gf2_probsat(
     v11_serial_puts("},\"hybrid_gf2_probsat\":{\"rank\":"); v11_serial_put_u32(hyb.rank);
     v11_serial_puts(",\"parity_unsat\":"); v11_serial_puts(hyb.inconsistent ? "true" : "false");
     v11_serial_puts(",\"contra_row\":"); v11_serial_put_u32(hyb.contra_row);
-    v11_serial_puts(",\"full_cnf_unsat\":"); v11_serial_put_u32(hyb_full_cnf_unsat);
+    v11_serial_puts(",\"full_cnf_unsat\":");
+    if (hyb.inconsistent) v11_serial_puts("null"); else v11_serial_put_u32(hyb_full_cnf_unsat);
+    v11_serial_puts(",\"verdict\":");
+    v11_serial_puts(hyb.inconsistent ? "\"UNSAT\"" : (hyb_full_cnf_unsat ? "\"UNKNOWN\"" : "\"SAT\""));
+    v11_serial_puts(",\"witness_words\":[");
+    if (!hyb.inconsistent && !hyb_full_cnf_unsat) {
+        for (unsigned j=0; j<(n_vars+31U)/32U; ++j) {
+            if (j) v11_serial_putc(',');
+            v11_serial_put_u32(hyb.sol_x[j]);
+        }
+    }
+    v11_serial_puts("],\"contradiction_rows\":[");
+    unsigned emitted=0;
+    if (hyb.inconsistent) for (unsigned r=0; r<n_xor_ext; ++r) {
+        if (!p56_get_bit(g_p56_origin[hyb.contra_row],r)) continue;
+        if (emitted++) v11_serial_putc(',');
+        unsigned count=0;
+        for (unsigned v=0; v<n_vars; ++v) if (p56_get_bit(g_p56_xor_raw[r],v)) {
+            v11_serial_putc(count++ ? ',' : '[');
+            v11_serial_put_u32(v);
+        }
+        v11_serial_putc(','); v11_serial_put_u32(g_p56_xor_rhs[r]); v11_serial_putc(']');
+    }
+    v11_serial_putc(']');
     v11_serial_puts(",\"flips\":"); v11_serial_put_u32(hyb.flips_used);
     v11_serial_puts(",\"sol_w0\":"); v11_serial_put_u32(hyb.sol_x[0]);
     v11_serial_puts("}}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_wall4_gf2_probsat(void) {

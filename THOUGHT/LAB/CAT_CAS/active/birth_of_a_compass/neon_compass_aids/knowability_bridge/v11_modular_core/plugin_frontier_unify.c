@@ -127,8 +127,20 @@ static void run_op_frontier_unify(
         const uint8_t *p = pay + 12U;
         for (uint32_t ci = 0U; ci < nc; ci++) {
             P59B16 o;
-            for (uint32_t i = 0U; i < 16U; i++) o.perm[i]  = p[i];
-            for (uint32_t i = 0U; i < 16U; i++) o.signs[i] = p[16U + i] & 1U;
+            uint32_t used=0;
+            for (unsigned i=0; i<16; ++i) {
+                if (p[i]>=16U || (used & (1U<<p[i])) || p[16U+i]>1U) {
+                    p59_emit_reject("invalid_b16_world", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+                    return;
+                }
+                used |= 1U << p[i];
+                o.perm[i]=p[i]; o.signs[i]=p[16U+i];
+            }
+            if ((p[32]!=1U && p[32]!=255U) || p[35] ||
+                (p[33]==255U ? p[34]!=0U : (p[33]>37U || !p[34] || p[34]>3U))) {
+                p59_emit_reject("invalid_b16_fault", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+                return;
+            }
             o.h = (p[32] == 1U) ? 1 : -1;
             o.fault_idx = (int32_t)(int8_t)p[33];
             o.fault_add = (int32_t)p[34];
@@ -166,13 +178,17 @@ static void run_op_frontier_unify(
                 s_rel[susp] = s_rel[ref_c] ^ mt ^ C_true;
             }
             /* Check exact relative sign-graph recovery on dirty RAM */
-            uint32_t sig = (uint32_t)da;
+            uint32_t sig = 0U;
             int s_ok = 1;
             for (uint32_t j = 0U; j < 16U; j++) {
-                sig ^= ((uint32_t)(s_rel[j] & 1) << j);
-                if ((s_rel[j] ^ (int32_t)o.signs[0]) != (int32_t)o.signs[j]) s_ok = 0;
+                sig |= (uint32_t)(s_rel[j] & 1) << j;
             }
+            uint32_t initial = tape[ci];
             tape[ci] ^= sig;
+            uint32_t recovered = tape[ci] ^ initial;
+            for (uint32_t j=0; j<16U; ++j) {
+                if ((((recovered >> j) & 1U) ^ o.signs[0]) != o.signs[j]) s_ok = 0;
+            }
             if (s_ok) sign_graphs_exact++;
             if (o.fault_idx == 0) {
                 anchor_cases++;
@@ -195,7 +211,7 @@ static void run_op_frontier_unify(
         v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
         v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
         v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(v11_sha_eq(sha_before, sha_after) ? "true" : "false");
-        v11_serial_puts(",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+        v11_serial_puts(",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
         v11_serial_puts(",\"n_cases\":"); v11_serial_put_u32(nc);
         v11_serial_puts(",\"sign_graphs_exact\":"); v11_serial_put_u32(sign_graphs_exact);
         v11_serial_puts(",\"anchor_k0_cases\":"); v11_serial_put_u32(anchor_cases);
@@ -203,6 +219,7 @@ static void run_op_frontier_unify(
         v11_serial_puts(",\"total_contacts\":"); v11_serial_put_u32(total_contacts);
         v11_serial_puts("}");
         v11_emit_json_end();
+        v11_leaf_complete();
         return;
     }
 
@@ -220,11 +237,19 @@ static void run_op_frontier_unify(
             p59_emit_reject("bad_primon_len", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
             return;
         }
+        /* floor(sqrt(UINT64_MAX / 3)) */
+        if (R_val > 2479700524U) {
+            p59_emit_reject("radius_overflow", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+            return;
+        }
         const uint8_t *p = pay + 24U;
         uint32_t zero_mass_ok = 0U, trans_inv_ok = 0U, cheb_mid_ok = 0U;
         for (uint32_t r = 0U; r < n_rows; r++) {
             int64_t sw = 0;
-            for (uint32_t j = 0U; j < n_sites; j++) { g_p59_w[r][j] = p59_i64(p); p += 8U; sw += g_p59_w[r][j]; }
+            for (uint32_t j=0; j<n_sites; ++j) {
+                g_p59_w[r][j] = p59_i64(p); p += 8U;
+                if (__builtin_add_overflow(sw, g_p59_w[r][j], &sw)) goto overflow;
+            }
             if (sw == 0) zero_mass_ok++;
         }
         for (uint32_t v = 0U; v < 4U; v++)
@@ -233,15 +258,25 @@ static void run_op_frontier_unify(
             int64_t dot[4] = { 0, 0, 0, 0 };
             for (uint32_t v = 0U; v < 4U; v++) {
                 int64_t acc = 0;
-                for (uint32_t j = 0U; j < n_sites; j++) acc += g_p59_w[r][j] * g_p59_y[v][j];
+                for (uint32_t j=0; j<n_sites; ++j) {
+                    int64_t product;
+                    if (__builtin_mul_overflow(g_p59_w[r][j], g_p59_y[v][j], &product) ||
+                        __builtin_add_overflow(acc, product, &acc)) goto overflow;
+                }
                 dot[v] = acc;
             }
-            uint32_t lo = (uint32_t)((uint64_t)dot[0] & 0xFFFFFFFFULL);
-            uint32_t hi = (uint32_t)((uint64_t)dot[0] >> 32);
-            tape[2U * r] ^= lo; tape[2U * r + 1U] ^= hi;
-            if (dot[0] == dot[1]) trans_inv_ok++;
-            if (((dot[2] + dot[3]) >> 1) == dot[0]) cheb_mid_ok++;
-            tape[2U * r] ^= lo; tape[2U * r + 1U] ^= hi;
+            uint32_t lo = (uint32_t)dot[0], hi = (uint32_t)((uint64_t)dot[0] >> 32);
+            uint32_t i = 2U*r;
+            uint32_t before_lo = tape[i], before_hi = tape[i+1];
+            tape[i] ^= lo; tape[i+1] ^= hi;
+            int64_t base = (int64_t)(((uint64_t)(tape[i+1] ^ before_hi) << 32) |
+                                    (tape[i] ^ before_lo));
+            tape[i] ^= lo; tape[i+1] ^= hi;
+            if (base == dot[1]) trans_inv_ok++;
+            /* Matching parity excludes half ticks. Halve before adding to
+             * handle signed extremes without overflowing the endpoint sum. */
+            if (((dot[2] ^ dot[3]) & 1) == 0 &&
+                (dot[2] >> 1) + (dot[3] >> 1) + (dot[2] & 1) == base) cheb_mid_ok++;
         }
         /* Exact integer Planar Jung Theorem verification from PRIMONSWARM-20261215124215:
            3 * (R - 1)^2 < D^2 < 3 * R^2 (exact 64-bit multiply, zero floats, zero 64-bit divide!) */
@@ -263,7 +298,7 @@ static void run_op_frontier_unify(
         v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
         v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
         v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(v11_sha_eq(sha_before, sha_after) ? "true" : "false");
-        v11_serial_puts(",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+        v11_serial_puts(",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
         v11_serial_puts(",\"n_sites\":"); v11_serial_put_u32(n_sites);
         v11_serial_puts(",\"n_rows\":"); v11_serial_put_u32(n_rows);
         v11_serial_puts(",\"zero_mass_ok\":"); v11_serial_put_u32(zero_mass_ok);
@@ -272,6 +307,10 @@ static void run_op_frontier_unify(
         v11_serial_puts(",\"jung_radius_tight_certified\":"); v11_serial_puts(jung_tight ? "true" : "false");
         v11_serial_puts("}");
         v11_emit_json_end();
+        v11_leaf_complete();
+        return;
+overflow:
+        p59_emit_reject("primon_arithmetic_overflow", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
         return;
     }
 
@@ -328,12 +367,13 @@ static void run_op_frontier_unify(
         v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
         v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
         v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(v11_sha_eq(sha_before, sha_after) ? "true" : "false");
-        v11_serial_puts(",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+        v11_serial_puts(",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
         v11_serial_puts(",\"states_total\":32768,\"states_exact\":"); v11_serial_put_u32(states_ok);
         v11_serial_puts(",\"states_restored\":"); v11_serial_put_u32(rest_ok);
         v11_serial_puts(",\"nk1_omit_f0_errs\":"); v11_serial_put_u32(nk1_errs);
         v11_serial_puts("}");
         v11_emit_json_end();
+        v11_leaf_complete();
         return;
     }
 

@@ -1,0 +1,33 @@
+{
+  "comparison_bytes": 62480,
+  "packet_shapes": true,
+  "packing": true,
+  "padding_lengths": [
+    0,
+    1,
+    54,
+    55,
+    56,
+    57,
+    63,
+    64,
+    65,
+    119,
+    120,
+    127,
+    128,
+    129,
+    255,
+    256,
+    257,
+    1024,
+    4095
+  ],
+  "scope": "Compile-time evaluation of C expressions with C++20 constexpr. No VM timing.",
+  "serial_sha256": "96d0d8100192be4491b974d7ce46c7e81077b03448f6f8f9a6703744b42918d8",
+  "sources": {
+    "check_stream.py": "d75ffffe989d72e68319c69d0058809a51d0c7e4af14e9cd754a3d87dd02989d",
+    "holo_qemu_unified_4pillar_vm_v10.c": "b6717206614077cbc2c3a525331286d839fda68f3e7bdc67878e8c220549db5f",
+    "seal_stream.h": "ad8e4ad1ca37b1a73b932aab6009ad3b77e9df463b247898324fe6732786c9a4"
+  }
+}

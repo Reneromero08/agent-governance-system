@@ -1,0 +1,73 @@
+{
+  "normal": {
+    "start": 4125095398,
+    "steps": [
+      {
+        "cell": 4125095398,
+        "closed": true,
+        "i": 3450,
+        "j": 1668,
+        "output": [
+          1,
+          0
+        ],
+        "program": 11
+      },
+      {
+        "cell": 4125095398,
+        "closed": true,
+        "i": 3450,
+        "j": 2217,
+        "output": [
+          4294967295,
+          0
+        ],
+        "program": 9
+      }
+    ],
+    "tape_sha256": "606ccdb8671dcb06c50547d22da17e0ea3e2f78de68932a0286039844f4c0e54",
+    "trace": "3652bc9e6301958f22b66b48529d578801ee3b365971b2d94589f52108de5200"
+  },
+  "payload_sha256": "9bfb134e236a589712c510023bd34a6455aaff1d5b8ecc03bb30a2da68263453",
+  "seeds": [
+    0,
+    1,
+    17,
+    4294967295,
+    100780657
+  ],
+  "sources": {
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "shadow_control.py": "6c5b13efa80f69bccac4be60c126ea33535f4bb29d5230ffffdc29b5fe0401bc",
+    "verify_chain.py": "63b9f178e902c20caf012ba40c81b33c232a04ad8256eea904c39cf2357b779c"
+  },
+  "suppressed": {
+    "start": 4125095398,
+    "steps": [
+      {
+        "cell": 4125095397,
+        "closed": false,
+        "i": 3450,
+        "j": 1668,
+        "output": [
+          1,
+          0
+        ],
+        "program": 11
+      },
+      {
+        "cell": 4125095398,
+        "closed": true,
+        "i": 3450,
+        "j": 2217,
+        "output": [
+          4294967295,
+          0
+        ],
+        "program": 9
+      }
+    ],
+    "tape_sha256": "606ccdb8671dcb06c50547d22da17e0ea3e2f78de68932a0286039844f4c0e54",
+    "trace": "3652bc9e6301958f22b66b48529d578801ee3b365971b2d94589f52108de5200"
+  }
+}

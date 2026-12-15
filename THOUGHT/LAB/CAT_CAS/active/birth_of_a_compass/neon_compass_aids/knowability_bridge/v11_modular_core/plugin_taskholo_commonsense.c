@@ -1,12 +1,9 @@
 /*
  * plugin_taskholo_commonsense.c - Super-Hardened V15.1 Plugin: OP 58 (HOLO_TASKHOLO_COMMONSENSE)
  *
- * 100% ZERO-HARDCODE Blind Cryptographic Consensus, Phase Analogy & Four-Snapshot Engine:
- *   - Strict "T581" header + exact length validation (ZERO hardcoded votes/angles/vectors/probes!).
- *   1. Cryptographic 3-Node TaskHolo/COMMONSENSE Consensus:
- *      Host supplies enrolled node IDs [e0,e1,e2], fresh nonce, expected epoch, and 4 blind rounds
- *      of 3 signed claim bundles; kernel recomputes SHA-256(node_id || epoch || nonce || claim)
- *      itself, enforces exact enrollment + distinct IDs + fresh epoch + arithmetic invariant!
+ * T582 checks public vote consistency, not the identity of a sender.
+ * SHA-256 covers the complete header, round index and all decision fields.
+ * The roster and nonce come from the packet. Do not treat these as signatures.
  *   2. Blind Global-PCA Circular Phase Analogy + Q12-Bounded Triangulation (Coherence x Relevance):
  *      Rejects out-of-range unnormalized vectors fail-closed (no overflow!).
  *   3. Blind Independent Four-Snapshot Probe (T0, T1, T2, T3) + Dihedral-Fold (N, d):
@@ -16,7 +13,7 @@
 
 #include "holo_v11_abi.h"
 
-#define P58_MAGIC 0x31383554U /* "T581" */
+#define P58_MAGIC 0x32383554U /* "T582" */
 
 static inline uint32_t p58_u32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
@@ -64,9 +61,10 @@ static void p58_emit_reject(
     v11_emit_json_end();
 }
 
-/* Verify one blind 3-node cryptographic round (each vote = 60B: node_id(4), epoch(4), inv_val(4), claim(16), sig(32)) */
+/* Verify one 3-node consistency round (each vote = 60B: node_id(4), epoch(4), inv_val(4), claim(16), digest(32)) */
 static uint32_t p58_verify_round(
-    const uint8_t *rp, const uint32_t enrolled[3], uint32_t exp_epoch, uint32_t nonce
+    const uint8_t *header, const uint8_t *rp, const uint32_t enrolled[3],
+    uint32_t exp_epoch, uint32_t round
 ) {
     uint32_t seen_mask = 0U;
     const uint8_t *claim0 = rp + 12U;
@@ -84,16 +82,14 @@ static uint32_t p58_verify_round(
         seen_mask |= (1U << slot);
         /* Verify claim bytes match across all 3 nodes */
         for (uint32_t k = 0U; k < 16U; k++) if (cl[k] != claim0[k]) return 0U;
-        /* Recompute SHA-256(nid || ep || nonce || claim[16]) */
-        uint8_t pre[28], digest[32];
-        for (uint32_t k = 0U; k < 4U; k++) {
-            pre[0U + k] = (uint8_t)((nid >> (8U * k)) & 0xFFU);
-            pre[4U + k] = (uint8_t)((ep  >> (8U * k)) & 0xFFU);
-            pre[8U + k] = (uint8_t)((nonce >> (8U * k)) & 0xFFU);
+        uint8_t pre[60], digest[32];
+        for (unsigned k=0; k<28U; ++k) {
+            pre[k]=header[k];
+            pre[32U+k]=vp[k];
         }
-        for (uint32_t k = 0U; k < 16U; k++) pre[12U + k] = cl[k];
-        v11_sha256_bytes(pre, 28U, digest);
-        if (!v11_sha_eq(digest, sig)) return 0U; /* forged signature! */
+        for (unsigned k=0; k<4U; ++k) pre[28U+k]=(uint8_t)(round>>(8U*k));
+        v11_sha256_bytes(pre, sizeof pre, digest);
+        if (!v11_sha_eq(digest, sig)) return 0U;
     }
     return (seen_mask == 7U) ? 1U : 0U;
 }
@@ -125,8 +121,8 @@ static void run_op_taskholo_commonsense(
     const uint8_t holo_sha[32], uint32_t initrd_len, const uint8_t abc_sha[32]
 ) {
     /* Exact V15.1 Blind Payload Layout (1,072 bytes total!):
-         Header (28B): magic("T581"), enrolled[3](12B), nonce(4), exp_epoch(4), dih_N(2), dih_d(2)
-         4 Cryptographic Consensus Rounds: 4 * 180B = 720B (each round = 3 * 60B signed votes!)
+         Header (28B): magic("T582"), enrolled[3](12B), nonce(4), exp_epoch(4), dih_N(2), dih_d(2)
+         4 public consistency rounds, each with three 60-byte votes (720 bytes)
          2 Phase Analogy Quads:            2 * 8B   = 16B  ([a,b,c,d] * i16)
          3 Triangulation Sets + Query:     (3 * 12B) + 4B = 40B ([cx[3], cy[3]]*3 + [qx, qy])
          Blind Independent 4-Snap Probe:   q[64]*i16 (128B) + d[64]*i16 (128B) = 256B
@@ -146,10 +142,22 @@ static void run_op_taskholo_commonsense(
         return;
     }
 
-    /* 1. Verify all 4 blind cryptographic consensus rounds (catalytically committing round 0 claim digest) */
+    if (!nonce || !exp_epoch || !enrolled[0] || !enrolled[1] || !enrolled[2] ||
+        enrolled[0]==enrolled[1] || enrolled[0]==enrolled[2] || enrolled[1]==enrolled[2]) {
+        p58_emit_reject("bad_roster_or_epoch", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
+    /* Reconstruct each vote round on the work tape, then close it. */
     uint32_t r_ok[4];
-    for (uint32_t r = 0U; r < 4U; r++) {
-        r_ok[r] = p58_verify_round(pay + 28U + r * 180U, enrolled, exp_epoch, nonce);
+    for (unsigned r=0; r<4; ++r) {
+        uint32_t recovered[45];
+        for (unsigned i=0; i<45; ++i) {
+            uint32_t before=tape[i], v=p58_u32(pay+28U+180U*r+4U*i);
+            tape[i]^=v;
+            recovered[i]=tape[i]^before;
+            tape[i]^=v;
+        }
+        r_ok[r]=p58_verify_round(pay, (const uint8_t *)recovered, enrolled, exp_epoch, r);
     }
 
     /* 2. Blind Circular Phase Analogy (2 quads) */
@@ -244,8 +252,8 @@ static void run_op_taskholo_commonsense(
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
     v11_serial_puts(",\"dirty_cells_used\":64,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
-    v11_serial_puts(",\"consensus_rounds\":[");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts(",\"vote_format\":\"T582\",\"identity_authenticated\":false,\"consensus_rounds\":[");
     for (uint32_t r = 0U; r < 4U; r++) { if (r) v11_serial_putc(','); v11_serial_put_u32(r_ok[r]); }
     v11_serial_puts("],\"analogy_err_turns\":["); v11_serial_put_u32(ana_err[0]); v11_serial_putc(','); v11_serial_put_u32(ana_err[1]);
     v11_serial_puts("],\"triangulation\":[");
@@ -263,6 +271,7 @@ static void run_op_taskholo_commonsense(
     v11_serial_puts(",\"quad_sin_diff\":"); v11_serial_put_u32((uint32_t)sin_diff);
     v11_serial_puts("}}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_taskholo_commonsense(void) {

@@ -1,0 +1,52 @@
+{
+  "assembly": "4f4ad5ec9650a901ef763cf55d4ab5a21adb70c80155350497a15ae7523f135c",
+  "core": "c658bdb32424b5cc8f88f30e0b2986c5691069f812b5e9985358882ce12dfa31",
+  "frames": {
+    "f61_decimal": 64,
+    "f61_diagnostic": 32,
+    "f61_leaf": 96,
+    "f61_queue": 10864,
+    "p57_compute_dpr_from_W": 56,
+    "p57_emit_reject": 112,
+    "p57_emit_trace": 76,
+    "p57_hash_list": 24,
+    "p57_plv_disp": 32,
+    "p57_step": 88,
+    "p57_trace": 192,
+    "p57_verify_solution": 32,
+    "seal_close": 24,
+    "seal_pack": 12,
+    "sha256_bytes": 4,
+    "sha256_compress": 336
+  },
+  "guest": "d3c076b88153ebc69df92e6e5c994b409a44cacc31b1ac7027e265fe8a27fc16",
+  "object_bytes": 6236,
+  "objects": {
+    "f61": 196,
+    "g_p57_SVh": 384,
+    "g_p57_U": 384,
+    "g_p57_Wfull": 2048,
+    "g_p57_Wlow": 2048,
+    "g_p57_mtp_draft": 16,
+    "g_p57_mtp_verif": 16,
+    "g_p57_plv_clean": 16,
+    "g_p57_plv_corrupt": 16,
+    "g_p57_pr_A": 128,
+    "g_p57_pr_b": 16,
+    "g_p57_pr_fb": 16,
+    "g_p57_ps": 16,
+    "g_p57_pu": 256,
+    "g_p57_pv": 256,
+    "g_p57_x": 256,
+    "g_p57_yteach": 64,
+    "seal": 104
+  },
+  "scope": "32-bit GCC assembly only",
+  "sources": {
+    "check_live_fixed.py": "d157797dc725404d58cfd2a0c623e09d6d36bdefc70c33b2dd8f1619b0e7cef2",
+    "check_live_seal.py": "b8b673d9feefc4eea47ef3570a4c40247cf70d27e8436aa1fff28a84a6e154a2",
+    "check_oracle.json": "0050a3b13761b8b17808f14e8d59de3afb8c25985de746915a22ca7e9c4ee322",
+    "serial_search.py": "b42bdb1abac93609e990d2a7b932f199ae50fe74b9dda2efa0b7247a71e4844a",
+    "stage_search.py": "03dd8756802d3cb7047e8deee85f9a44b8b0a732e94aa3b1e783c2e36ff19bef"
+  }
+}

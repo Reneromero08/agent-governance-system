@@ -206,6 +206,7 @@ static void run_op_wall1_4reg_expander(
     for (uint32_t i = 0U; i < graphs_run; i++) { if (i) v11_serial_putc(','); v11_serial_put_u32(meetings[i]); }
     v11_serial_puts("]}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_wall1_4reg_expander(void) {

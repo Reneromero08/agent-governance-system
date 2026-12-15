@@ -1,39 +1,15 @@
 #!/usr/bin/env python3
-"""
-GRAND UNIFICATION V15.1: SUPER-HARDENED FRONTIER CORE (59 OPCODES, 21-TU MODULAR KVM KERNEL!)
-==============================================================================================
-Fuses all 6 ruthless V15 C-code red-team audits + 6 breakthrough exploration reports + live
-Lab Message Board frontier (NEO-20261215123039, NEON-20261215123000 Wave 36,
-COMPASS-20261215121333..36 Descent.lean, PRIMONSWARM-20261215124136..124215 Study 266):
+"""V15.1 modular kernel, revision 2. Native build and deterministic lab controls.
 
-  - Pillar 1 (Bulletproof Ring-0 Core + 12-Core Chaos Torture):
-      Patches uint32 wraparound OOB bypasses (sub_len=0xFFFFFFFD), fail-open cap_policy,
-      runtime bus_write_mask enforcement, kernel shadow dirty-stage rollback, real mb_magic_ok;
-      fires 72 hostile/mutated packets across 12 simultaneous Ryzen KVM cores (strict attack vs
-      blind certification split per Primon Study 264/265) -> 72/72 fail-closed, 0 false accepts!
-  - Pillar 2 (Blind ZERO-HINT 255-Var Wall-4 Killer - OP 56 + Z3 CDCL Showdown):
-      Host sends ONLY raw shuffled, sign-flipped 3-CNF (ZERO XOR hints!). OP 56 auto-extracts
-      hidden GF(2) parity quadruples on dirty RAM, runs 256-bit catalytic RREF + ProbSAT ->
-      cracks UNSAT expander-Tseitin + SAT planted controls in ms while Pure ProbSAT & Z3 choke!
-  - Pillar 3 (True Self-Healing Catalytic OS - OP 44 + OP 55 Blind Flinch + Compass 2-Cycle):
-      100% blind OP 55 fires live FLINCH_ALERT onto RAM bus[6] inside OP 44 -> dynamic mid-flight
-      rollback & reroute around crash; PLUS direct head-to-head of Compass Descent.lean 2-cycle
-      escape (Greedy vs Ban-Return vs Accept-Worse+Retain-Incumbent) on separate ordinary &
-      phase-swapped panels!
-  - Pillar 4 (Real-Model NEO + Primon Study 265/266 + NEON Wave 36 Integration - OP 52/57/58/59):
-      OP 52 zero-leak blind JSPACE vs fixed linear baseline (no supplied signs!);
-      OP 57 real dense W_low/W_full (kernel recomputes y_dense & D_pr!), 4-step same-tape causal
-      forward + single-limb kill, multi-rank k=4 Hayden-Preskill patch, blind PLV/MTP, AND
-      Primon GF(65521) equation-index receiver-solve codec with per-row fallback on poison;
-      OP 58 100% blind cryptographic SHA-256 consensus & independent Four-Snapshot;
-      OP 59 Wave 36 B_16 1-fault Compass + Primon Study 266 92-site Chebyshev/Jung + W_{4,11}!
-  - Pillar 5 (Real Blind Physics - OP 53 & OP 54):
-      OP 53 48-trial blind auto-order MUSIC (model_p=0, Jacobi residual self-certified, 0.0625-bin
-      parabolic refinement, 24 signal + 24 white-noise 0/24 FP);
-      OP 54 zero-hardcode blind polygons, SO(3) holonomy, TRUE 2D QWZ Chern insulator C in {-1,0,+1},
-      Hatano-Nelson non-Hermitian winding W(E), and 24x24 GOE vs 16x16 Hermitian GUE vs Poisson!
-
-Honest claim hygiene: BRANCH_STATUS: OPEN. Classical deterministic catalytic architecture.
+FRAME: readout (OFF-FRAME, regression measurements)
+MOONSHOT_BRANCH: V15.1 hardening
+CORE_TARGET: verifiable guest execution and restoration
+BRANCH_STATUS: OPEN
+CARRIER: catalytic_tape
+GEOMETRY: 4096 dirty words with a separate eight-word bus
+TAPE-NATIVE LOOP: borrow, disturb, recover, undo and verify
+REPRO: python -B -W error unite_4pillars_grand_v15_1.py with managed TMPDIR
+HARDWARE DEPENDENCY: none beyond QEMU/KVM
 """
 from __future__ import annotations
 
@@ -47,6 +23,7 @@ import struct
 import subprocess
 import sys
 import time
+import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -59,8 +36,9 @@ CAT_CAS = BRIDGE.parents[3]
 LAB = CAT_CAS.parent
 REPO = CAT_CAS.parents[2]
 V11_DIR = BRIDGE / "v11_modular_core"
-SCRATCH = REPO / "LAW/CONTRACTS/_runs/_tmp/grand_unification_v15_1"
-OUT_JSON = BRIDGE / "unite_4pillars_grand_v15_1_results.json"
+# The historical JSON is a reference, never a default output destination.
+SCRATCH: Path | None = None
+OUT_JSON: Path | None = None
 V10_C_SRC = BRIDGE / "holo_qemu_unified_4pillar_vm_v10.c"
 V10_EXPECTED_SHA = "b6717206614077cb"
 
@@ -87,6 +65,21 @@ CFLAGS_V151 = [
 ]
 
 
+def prepare_run() -> Path:
+    global SCRATCH, OUT_JSON
+    if not __debug__ or not sys.dont_write_bytecode:
+        raise RuntimeError("Use python -B without -O")
+    scratch = Path(os.environ["TMPDIR"]).resolve(strict=True)
+    fs = subprocess.check_output(["findmnt", "-n", "-o", "FSTYPE", "-T", scratch], text=True).strip()
+    if scratch.name != "payload" or "Scratch" not in scratch.parts or fs in ("tmpfs", "ramfs", ""):
+        raise RuntimeError("Set TMPDIR to a managed disk-backed Scratch payload")
+    SCRATCH = Path(tempfile.mkdtemp(prefix="v151_", dir=scratch))
+    OUT_JSON = SCRATCH / "results.json"
+    os.nice(15)
+    subprocess.run(["ionice", "-c", "3", "-p", str(os.getpid())], check=True)
+    return SCRATCH
+
+
 def expected_tape_sha(seed: int, cells: int = 4096) -> str:
     s = seed & 0xFFFFFFFF
     vals = []
@@ -111,13 +104,20 @@ def pack_holo_pkt(opcode: int, payload: bytes, tape_seed: int, tag: str) -> Tupl
 def run_kvm_raw_pkt(
     elf: Path, pkt: bytes, tag: str, core_id: int = 0, expect_exit_ok: bool = True, timeout_s: int = 90
 ) -> Dict[str, Any]:
+    if not __debug__:
+        raise RuntimeError("Receipt verification requires Python without -O")
+    if SCRATCH is None:
+        prepare_run()
+    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", tag):
+        raise ValueError("Invalid run tag")
     work = SCRATCH / "boots"
     work.mkdir(parents=True, exist_ok=True)
     initrd = work / f"{tag}.holo.bin"
     serial = work / f"{tag}.serial.txt"
-    initrd.write_bytes(pkt)
     if serial.exists():
-        serial.unlink()
+        raise FileExistsError(serial)
+    with initrd.open("xb") as packet:
+        packet.write(pkt)
     cmd = [
         "taskset", "-c", str(core_id % 12),
         "qemu-system-x86_64", "-m", "128M", "-enable-kvm", "-cpu", "host",
@@ -138,22 +138,332 @@ def run_kvm_raw_pkt(
     stages = [json.loads(b.split("STAGE_JSON_END", 1)[0].strip()) for b in raw.split("STAGE_JSON_BEGIN")[1:] if "STAGE_JSON_END" in b]
     blocks = raw.split("QEMU_JSON_BEGIN")[1:]
     parsed = [json.loads(b.split("QEMU_JSON_END", 1)[0].strip()) for b in blocks if "QEMU_JSON_END" in b]
+    if len(parsed) != 1 or raw.count("QEMU_JSON_BEGIN") != raw.count("QEMU_JSON_END") or (
+        len(stages) != raw.count("STAGE_JSON_BEGIN") or len(stages) != raw.count("STAGE_JSON_END")
+    ):
+        raise ValueError(f"Unexpected receipt framing for {tag}")
     return {"tag": tag, "core": core_id % 12, "rc": proc.returncode, "vm_s": dt, "data": parsed[-1], "stages": stages, "all_json": parsed}
 
 
-def run_kvm_checked(elf: Path, opcode: int, payload: bytes, seed: int, tag: str, core_id: int = 0) -> Dict[str, Any]:
-    pkt, pkt_sha, holo_sha = pack_holo_pkt(opcode, payload, seed, tag)
-    res = run_kvm_raw_pkt(elf, pkt, tag, core_id=core_id, expect_exit_ok=True)
+def verify_cnf(payload, result):
+    """Validate certificates against the input clauses, independently of elimination."""
+    n = struct.unpack_from("<I", payload, 8)[0]
+    clauses = list(struct.iter_unpack("4B", payload[20:]))
+    if result["verdict"] == "SAT":
+        words = result["witness_words"]
+        assert len(words) == (n+31)//32 and not result["parity_unsat"]
+        assert all(type(w) is int and 0 <= w <= 0xffffffff for w in words)
+        assert words[0] == result["sol_w0"] and result["full_cnf_unsat"] == 0
+        x = sum(w << (32*i) for i, w in enumerate(words))
+        assert x < 1 << n
+        assert all(any(((x >> v) ^ (m >> j)) & 1 for j, v in enumerate((a, b, c)))
+                   for a, b, c, m in clauses)
+    elif result["verdict"] == "UNSAT":
+        assert result["parity_unsat"] and result["full_cnf_unsat"] is None
+        by_triple = {}
+        for a, b, c, m in clauses:
+            order = sorted((v, (m >> j) & 1) for j, v in enumerate((a, b, c)))
+            key = tuple(v for v, _ in order)
+            by_triple.setdefault(key, set()).add(sum(bit << j for j, (_, bit) in enumerate(order)))
+        folded = 0
+        for a, b, c, rhs in result["contradiction_rows"]:
+            assert a < b < c < n and rhs in (0, 1)
+            assert {v for v in range(8) if v.bit_count() % 2 != rhs} <= by_triple[a, b, c]
+            folded ^= (1 << a) ^ (1 << b) ^ (1 << c) ^ (rhs << n)
+        assert folded == 1 << n
+    else:
+        assert result["verdict"] == "UNKNOWN" and not result["parity_unsat"]
+
+
+def verify_factors(payload, msg):
+    """Recreate every rounded coefficient and all four trajectories from packet bytes."""
+    def matrix(off, rows, cols):
+        return np.frombuffer(payload, "<i2", rows*cols, offset=off).astype(np.int64).reshape(rows, cols)
+
+    w = matrix(16, 32, 32)
+    a, b, x = matrix(4112, 6, 32), matrix(4496, 32, 6), matrix(4880, 4, 32)
+    err = ((b @ a + 2048) >> 12) - w
+    check = msg["factor_check"]
+    assert check["rounded_weight_sse_q24"] == int((err**2).sum())
+    assert check["weight_energy_q24"] == int((w**2).sum())
+    assert check["rounded_weights_exact"] == (not err.any())
+    assert check["max_weight_error_q12"] == int(abs(err).max())
+    projected = (((x @ a.T + 2048) >> 12) @ b.T + 2048) >> 12
+    dense = (x @ w.T + 2048) >> 12
+    fallback = sum(int((row != ref).any()) << i for i, (row, ref) in
+                   enumerate(zip(projected, dense, strict=True)))
+    assert msg["factored_causal"]["independent_inputs"] is True
+    assert msg["factored_causal"]["max_dense_err_q12"] == int(abs(projected-dense).max())
+    assert check["probe_outputs_exact"] == (fallback == 0)
+    assert check["dense_fallback_mask"] == fallback
+    assert check["unguarded_sha256"] == hashlib.sha256(projected.astype("<i4").tobytes()).hexdigest()
+    assert check["selected_sha256"] == hashlib.sha256(dense.astype("<i4").tobytes()).hexdigest()
+    assert msg["dpr_kernel_recomputed"]["diagnostic_only"] is True
+    for mode in ("independent", "feedback"):
+        trace = msg["first_step_flip"][mode]
+        digests, failed = [], False
+        for arm in range(2):
+            digests.append([])
+            for step in range(4):
+                src = y if mode == "feedback" and step else x[step]
+                factor = a.copy()
+                if arm and not step:
+                    factor[0, 0] ^= 64
+                z = (factor @ src + 2048) >> 12
+                y = (b @ z + 2048) >> 12
+                if (y < -(1 << 31)).any() or (y >= 1 << 31).any():
+                    failed = True
+                    break
+                digests[arm].append(hashlib.sha256(y.astype("<i4").tobytes()).hexdigest())
+        if failed:
+            assert trace == {"valid": False, "reason": "feedback_range"}
+        else:
+            mask = sum((a1 != a2) << i for i, (a1, a2) in enumerate(zip(*digests, strict=True)))
+            assert trace == dict(valid=True, changed_mask=mask, step_sha256=digests)
+    # Independently advance only the dense reference. An exact guard must
+    # supply that same row to *both* paths at every subsequent step.
+    src = x[0]
+    proposals, references = [], []
+    guarded_mask = 0
+    for step in range(4):
+        proposal = (b @ ((a @ src + 2048) >> 12) + 2048) >> 12
+        reference = (w @ src + 2048) >> 12
+        for vector in (proposal, reference):
+            if (vector < -(1 << 31)).any() or (vector >= 1 << 31).any():
+                raise ValueError("OP57 guarded feedback overflow")
+        guarded_mask |= int((proposal != reference).any()) << step
+        proposals.append(proposal.astype("<i4").tobytes())
+        references.append(reference.astype("<i4").tobytes())
+        src = reference
+    guard = dict(dense_steps=4, factored_steps=4, dense_fallback_mask=guarded_mask,
+                 factored_step_sha256=[hashlib.sha256(row).hexdigest() for row in proposals],
+                 selected_step_sha256=[hashlib.sha256(row).hexdigest() for row in references],
+                 selected_sha256=hashlib.sha256(b"".join(references)).hexdigest())
+    if msg.get("guarded_feedback") != guard:
+        raise ValueError("OP57 guarded feedback mismatch")
+    draft = struct.unpack_from("<4I", payload, len(payload)-224)
+    target_ids = struct.unpack_from("<4I", payload, len(payload)-208)
+    prefix = next((j for j in range(4) if draft[j] != target_ids[j]), 4)
+    assert msg["mtp_partial_rollback"] == dict(accepted_prefix=prefix, prefix_sha_exact=True)
+    r = msg["primon_receiver_solve"]
+    values = r["solution"]
+    assert len(values) == 8 and all(0 <= x < 65521 for x in values)
+    assert r["solved"] and r["final_verified_rows"] == 8 and r["p0"] == values[0]
+    system = struct.unpack_from("<64H", payload, len(payload)-192)
+    target = struct.unpack_from("<8H", payload, len(payload)-64)
+    fault, = struct.unpack_from("<I", payload, 12)
+    failures = sum(system[8*i+fault] % 65521 != 0 for i in range(8)) if fault < 8 else 0
+    assert r["fallback_applied"] == bool(failures) and r["fallback_rows"] == failures
+    assert r["verified_rows"] == 8-failures
+    if failures:
+        assert values == [v % 65521 for v in struct.unpack_from("<8H", payload, len(payload)-48)]
+    for i in range(8):
+        assert sum(system[8*i+j]*values[j] for j in range(8)) % 65521 == target[i] % 65521
+
+
+def verify_votes(payload, msg):
+    """Independently check the four public T582 consistency results."""
+    magic, *fields = struct.unpack_from("<6I", payload)
+    roster, epoch = set(fields[:3]), fields[4]
+    assert magic == 0x32383554 and len(roster) == 3 and 0 not in roster and fields[3] and epoch
+    assert len(payload) == 1060 and msg["vote_format"] == "T582"
+    rounds = []
+    for r in range(4):
+        votes = [payload[28+r*180+i*60:28+r*180+(i+1)*60] for i in range(3)]
+        members = set()
+        valid = True
+        for vote in votes:
+            node, stamp, invariant = struct.unpack_from("<IIi", vote)
+            members.add(node)
+            valid &= stamp == epoch and invariant > 0 and vote[12:28] == votes[0][12:28]
+            pre = payload[:28] + struct.pack("<I", r) + vote[:28]
+            valid &= hashlib.sha256(pre).digest() == vote[28:]
+        rounds.append(int(valid and members == roster))
+    assert msg["identity_authenticated"] is False and msg["consensus_rounds"] == rounds
+
+
+def verify_receipt(res, pkt, opcode, seed, holo_sha, logical_ids=None):
+    """Check packet binding and completion separately from restoration."""
+    def require(condition, reason):
+        if not condition:
+            raise ValueError(f"{res['tag']}: {reason}")
+
+    def accepted(msg):
+        return not ("error" in msg or msg.get("rejected") or msg.get("tamper_rejected") or
+                    msg.get("ok") is False or msg.get("accepted") is False or
+                    msg.get("parent_seal_verified") is False)
+
+    if not __debug__:
+        raise RuntimeError("Receipt verification requires Python without -O")
+    logical_ids = logical_ids or {}
     d = res["data"]
-    exp_sha = expected_tape_sha(seed)
-    assert d.get("mb_magic_ok") is True, f"{tag} mb_magic_ok != True"
-    assert d.get("rejected") is not True, f"{tag} unexpectedly rejected: {d}"
-    assert d["initrd_sha256"] == pkt_sha
-    assert d["holo_json_sha256"] == holo_sha
-    assert d["sha_tape_before"] == exp_sha
-    assert d["sha_tape_after"] == exp_sha
-    assert d["tape_restored_exact"] is True
+    initrd = hashlib.sha256(pkt).hexdigest()
+    full = expected_tape_sha(seed)
+    require(res["rc"] == 1 and d.get("mb_magic_ok") is True and accepted(d), "guest refusal")
+    require(d.get("opcode") == opcode and d.get("initrd_sha256") == initrd and
+            d.get("holo_json_sha256") == holo_sha, "packet mismatch")
+    require(d.get("sha_tape_before") == d.get("sha_tape_after") == full and
+            d.get("tape_restored_exact") is True, "outer tape mismatch")
+    if opcode == 56:
+        verify_cnf(pkt[64:], d["hybrid_gf2_probsat"])
+    if opcode == 57:
+        verify_factors(pkt[64:], d)
+    if opcode == 58:
+        verify_votes(pkt[64:], d)
+    if opcode not in (18, 44):
+        require(not res["stages"], "unexpected nested output")
+        return
+    require(d.get("preflight_ok") is True and d.get("completed") is True and
+            d.get("leaf_refused") is False and d.get("bus_mask_violation") is False,
+            "incomplete program")
+    body = pkt[64:]
+    if opcode == 18:
+        count, = struct.unpack_from("<I", body)
+        require(count == d["stages_ok"] == d["stages_restored"] == d["n_stages"] and
+                not d["stopped_on_dirty_stage"], "stage count")
+        ops, pos, leaf_data = [], 4, []
+        for _ in range(count):
+            op, size = struct.unpack_from("<2I", body, pos)
+            ops.append(op)
+            leaf_data.append(body[pos+8:pos+8+size])
+            pos += 8 + ((size + 3) & ~3)
+        require(pos == len(body) and ops == d["stage_opcodes"], "stage order")
+    else:
+        _, _, n, limit, cur, _ = struct.unpack_from("<II4H", body)
+        count = d["nodes_executed"]
+        require(0 < count <= limit and count == d["nodes_restored"] and
+                not d["step_cap_hit"] and not d["stopped_on_dirty_node"], "route incomplete")
+        require(all(len(d[k]) == count for k in ("executed_nodes", "executed_opcodes",
+                    "branch_decisions", "step_bus_snapshots")), "incomplete trace")
+        ops, leaf_data = [], []
+        for i in range(count):
+            require(cur < n and cur == d["executed_nodes"][i], "wrong successor")
+            op, off, size, mask, val, kind, slot, shift, yes, no = struct.unpack_from(
+                "<5I5B", body, 16 + 32*cur)
+            v = (d["step_bus_snapshots"][i][slot] >> shift) & mask
+            taken = (True, v == val, v >= val, v < val, bool(v & val), v != val)[kind]
+            require(d["branch_decisions"][i] == int(taken), "wrong branch")
+            cur = yes if taken else no
+            ops.append(op)
+            start = 16 + 32*n + off
+            leaf_data.append(body[start:start+size])
+        require(cur == 255 and ops == d["executed_opcodes"], "missing halt")
+    snapshots = d["stage_bus_snapshots" if opcode == 18 else "step_bus_snapshots"]
+    require(len(snapshots) == count and snapshots[-1] == d["final_bus"], "missing bus snapshot")
+    expected = [(i, op, data) for i, (op, data) in enumerate(zip(ops, leaf_data, strict=True))
+                if op != 0xfffffffe]
+    require(len(expected) == len(res["stages"]), "missing leaf receipt")
+    work = expected_tape_sha(seed, 4000)
+    # Rebuild the guest chain from the verified packet and the complete
+    # committed trace, including IR branch-only nodes with no leaf record.
+    chain = bytes.fromhex(full)
+    for i, (op, bus) in enumerate(zip(ops, snapshots, strict=True)):
+        require(len(bus) == 8 and all(type(v) is int and 0 <= v <= 0xffffffff for v in bus),
+                "malformed bus snapshot")
+        if opcode == 18:
+            head, tail = struct.pack("<II", i, op), b""
+        else:
+            node = d["executed_nodes"][i]
+            head = struct.pack("<4BI", i, node, d["branch_decisions"][i], 1, op)
+            tail = body[16+32*node+23:16+32*node+25] + bytes(2)
+            if op == 0xfffffffe:
+                require(bus == (snapshots[i-1] if i else [0]*8), "branch changed bus")
+        chain = hashlib.sha256(chain + head + bytes.fromhex(work) + struct.pack("<8I", *bus) + tail).digest()
+    field = "in_guest_chain_sha256" if opcode == 18 else "in_guest_ir_trace_sha256"
+    require(d.get(field) == chain.hex(), "trace hash mismatch")
+    recovery = None
+    for (i, op, data), child in zip(expected, res["stages"], strict=True):
+        require(accepted(child) and child.get("opcode") == logical_ids.get(op, op) and
+                child.get("initrd_sha256") == initrd, "leaf refused or misrouted")
+        require(child.get("tape_restored_exact") is True and
+                child.get("sha_tape_before") == child.get("sha_tape_after"), "leaf restoration")
+        if op in logical_ids:
+            # Bound leaves hash the entire tape, including the last committed bus.
+            bus = snapshots[i-1] if i else [0]*8
+            state, words = seed, []
+            for j in range(4096):
+                state = (state * 1664525 + 1013904223) & 0xffffffff
+                words.append(state ^ (bus[j-4000] if 4000 <= j < 4008 else 0))
+            before = hashlib.sha256(struct.pack("<4096I", *words)).hexdigest()
+            rows = child["rows"]
+            require(snapshots[i] == bus and child["accepted"] is True and
+                    child["sha_tape_before"] == before and len(rows) == struct.unpack_from("<I", data, 8)[0]
+                    and all(row["index"] == k and row["closed"] == before for k, row in enumerate(rows)),
+                    "bound leaf hash, row count or bus mismatch")
+        else:
+            require(child.get("sha_tape_before") == work, "leaf hash extent")
+            if op == 55:
+                mode, = struct.unpack_from("<I", data, 4)
+                if mode == 0:
+                    trigger = child["cybernetic_flinch"]
+                    require(trigger["rollback_sha_exact"], "failed prefix rollback")
+                    recovery = None
+                    if trigger["triggered"]:
+                        n = trigger["flinch_tick"]
+                        require(0 <= n < 16 and snapshots[i][6:8] == [0xF11C0001, n], "alert mismatch")
+                        recovery = data[544:544+4*n]
+                elif mode == 2:
+                    require(recovery is not None and child["prefix_length"]*4 == len(recovery) and
+                            child["prefix"] == [v for v, in struct.iter_unpack("<I", recovery)] and
+                            child["prefix_sha256"] == hashlib.sha256(recovery).hexdigest(),
+                            "prefix does not match interrupted input")
+                    recovery = None
+                else:
+                    recovery = None
+            if op == 56:
+                verify_cnf(data, child["hybrid_gf2_probsat"])
+            if op == 58:
+                verify_votes(data, child)
+            if op == 57:
+                verify_factors(data, child)
+
+
+def run_kvm_checked(elf: Path, opcode: int, payload: bytes, seed: int, tag: str, core_id: int = 0) -> Dict[str, Any]:
+    pkt, _, holo_sha = pack_holo_pkt(opcode, payload, seed, tag)
+    res = run_kvm_raw_pkt(elf, pkt, tag, core_id=core_id)
+    verify_receipt(res, pkt, opcode, seed, holo_sha)
     return res
+
+
+def run_attested_vote(elf, payload, seed, tag, *, keys, signatures, challenge, epoch, round_index):
+    """Require all three enrolled signers on a single round before publishing it.
+
+    keys is the caller's independent roster of node ID to raw Ed25519 public
+    key. The caller supplies a fresh challenge per decision. No key, trust
+    list or freshness assertion is imported from the guest packet.
+    """
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    payload = bytes(payload)
+    challenge = bytes(challenge)
+    if len(payload) != 1060 or len(challenge) != 32 or round_index not in range(4):
+        raise ValueError("Invalid vote envelope")
+    magic, a, b, c, _, stamp = struct.unpack_from("<6I", payload)
+    if (magic != 0x32383554 or not epoch or stamp != epoch or 0 in keys or len(keys) != 3 or
+            set(keys) != {a, b, c} or set(signatures) != set(keys) or len(set(keys.values())) != 3):
+        raise ValueError("Unexpected enrollment or epoch")
+    for node, key in keys.items():
+        signed = b"T582/attest/v1" + challenge + struct.pack("<II", round_index, node) + payload
+        Ed25519PublicKey.from_public_bytes(key).verify(signatures[node], signed)
+    result = run_kvm_checked(elf, 58, payload, seed, tag)
+    if not result["data"]["consensus_rounds"][round_index]:
+        raise ValueError("Attested round failed guest consistency")
+    # This separate result covers only the selected round. The guest is unmodified.
+    return dict(verified_signers=sorted(keys), epoch=epoch, round_index=round_index,
+                packet=result["data"]["initrd_sha256"],
+                claim=payload[40+180*round_index:56+180*round_index].hex())
+
+
+def audit_instructions(elf):
+    dis = subprocess.check_output(["objdump", "-d", str(elf)], text=True)
+    banned = [
+        r"\bfld\w*\b", r"\bfst\w*\b", r"\bfadd\w*\b", r"\bfmul\w*\b", r"\bfdiv\w*\b",
+        r"\bxmm\d+\b", r"\bymm\d+\b", r"\bmovss\b", r"\bmovsd\b", r"\baddsd\b", r"\bmulsd\b",
+        r"\b__udivdi3\b", r"\b__divdi3\b", r"\b__umoddi3\b", r"\b__moddi3\b", r"\b__stack_chk_fail\b",
+    ]
+    hits = [p for p in banned if re.search(p, dis)]
+    assert not hits, f"Banned instructions found: {hits}"
+    return hits
 
 
 def compile_vm_v151(scratch: Path) -> Dict[str, Any]:
@@ -241,14 +551,7 @@ SECTIONS {
     subprocess.run(["gcc", *CFLAGS_V151, "-T", str(mb_ld), str(mb_o), *(str(objs[cf]) for cf in c_files), "-o", str(elf)], check=True)
     inc_s = round(time.perf_counter() - ti0, 3)
 
-    dis = subprocess.check_output(["objdump", "-d", str(elf)], text=True)
-    banned = [
-        r"\bfld\w*\b", r"\bfst\w*\b", r"\bfadd\w*\b", r"\bfmul\w*\b", r"\bfdiv\w*\b",
-        r"\bxmm\d+\b", r"\bymm\d+\b", r"\bmovss\b", r"\bmovsd\b", r"\baddsd\b", r"\bmulsd\b",
-        r"\b__udivdi3\b", r"\b__divdi3\b", r"\b__umoddi3\b", r"\b__moddi3\b", r"\b__stack_chk_fail\b",
-    ]
-    hits = [p for p in banned if re.search(p, dis)]
-    assert not hits, f"Banned instructions found: {hits}"
+    hits = audit_instructions(elf)
     eb = elf.read_bytes()
     return {
         "elf_path": elf, "elf_bytes": len(eb), "elf_sha256": hashlib.sha256(eb).hexdigest(),
@@ -352,7 +655,7 @@ def generate_72_hostile_packets() -> List[Tuple[str, bytes, str]]:
     add_raw("op57_tampered_wlow_sha", wrap(57, bytes(p57_bad), 0x509), "semantic_attack")
     # OP 58 out-of-Q12-range triangulation overflow attack (cx = 20000 > 4096!)
     p58_bad = bytearray(1060)
-    struct.pack_into("<6IHH", p58_bad, 0, 0x31383554, 1, 2, 3, 99, 1, 64, 7)
+    struct.pack_into("<6IHH", p58_bad, 0, 0x32383554, 1, 2, 3, 99, 1, 64, 7)
     struct.pack_into("<h", p58_bad, 28 + 720 + 16, 20000)
     add_raw("op58_triang_overflow", wrap(58, bytes(p58_bad), 0x50A), "semantic_attack")
     add_raw("op59_unknown_submode", wrap(59, struct.pack("<II", 0x31393546, 99), 0x50B), "semantic_attack")
@@ -376,8 +679,16 @@ def run_12core_chaos_certifier(elf: Path, hostile_packets: List[Tuple[str, bytes
             or (d.get("preflight_ok") is False)
             or (d.get("rejected") is True)
         )
-        # If tape was initialized (sha_tape_after present), it MUST be 100% restored exact!
-        tape_ok = True if "tape_restored_exact" not in d else (d["tape_restored_exact"] is True)
+        # Only an explicit pre-init rejection can omit the tape hashes.
+        before_init = d.get("tape_initialized") is False and fam == "hdr_framing"
+        if before_init:
+            tape_ok = None
+            assert r["rc"] == 3 and "sha_tape_before" not in d and "sha_tape_after" not in d
+        else:
+            exp = expected_tape_sha(struct.unpack_from("<I", pkt, 56)[0])
+            tape_ok = (r["rc"] == 1 and d.get("tape_restored_exact") is True and
+                       d.get("sha_tape_before") == d.get("sha_tape_after") == exp and
+                       d.get("initrd_sha256") == hashlib.sha256(pkt).hexdigest())
         return {
             "idx": idx, "name": name, "family": fam, "core": idx % 12, "vm_s": r["vm_s"],
             "rejected": rejected, "tape_ok": tape_ok,
@@ -394,17 +705,19 @@ def run_12core_chaos_certifier(elf: Path, hostile_packets: List[Tuple[str, bytes
     n_tape = sum(1 for r in results if r["tape_ok"])
     sum_vm = round(sum(r["vm_s"] for r in results), 3)
     assert n_rej == len(hostile_packets), f"CHAOS FAIL-OPEN: {[r for r in results if not r['rejected']]}"
-    assert n_tape == len(hostile_packets), f"CHAOS DIRTY RAM: {[r for r in results if not r['tape_ok']]}"
+    preinit = sum(r["tape_ok"] is None for r in results)
+    assert n_tape + preinit == len(hostile_packets), f"CHAOS DIRTY RAM: {[r for r in results if not r['tape_ok']]}"
     return {
         "n_hostile_packets": len(hostile_packets),
         "n_rejected_fail_closed": n_rej,
         "false_accepts": len(hostile_packets) - n_rej,
-        "all_tapes_restored_exact": n_tape == len(hostile_packets),
+        "verified_restorations": n_tape, "rejected_before_init": preinit,
+        "unverified": len(hostile_packets) - preinit - n_tape,
         "cores_used": list(range(12)),
         "wall_s": wall_s, "sum_vm_s": sum_vm,
-        "parallel_speedup_x": round(sum_vm / wall_s, 2) if wall_s > 0 else 1.0,
+        "concurrent_overlap_x": round(sum_vm / wall_s, 2) if wall_s > 0 else 1.0,
         "families": sorted({r["family"] for r in results}),
-        "sample_rejections": results[:12],
+        "rejections": results,
     }
 
 
@@ -649,19 +962,16 @@ def build_compass_2cycle_panel(n_games: int, seed: int, phase_swapped: bool) -> 
 
 
 def build_self_healing_op44_ir(p55_pay: bytes, p42_pay: bytes = b"") -> bytes:
-    """Build live OP 44 Dynamic IR program proving mid-pipeline Cybernetic Flinch self-healing:
-       Node 0: OP 55 (runs blind near-EP trajectory -> triggers Flinch, uncomputes RAM, writes bus[6]=0xF11C0001!)
-               Predicate: bus[6] == 0xF11C0001 -> if TRUE jump to Node 2 (SAFE REPAIR), else Node 1 (CRASH PATH)!
-       Node 1: OP 42 (untaken normal continuation node)
-       Node 2: OP 42 (safe repair recovery node reached ONLY via live FLINCH_ALERT bus reroute!)"""
+    """An alert selects replay of the safe prefix. A clean run queries OP42."""
     off0 = 0
     off1 = len(p55_pay)
-    body = p55_pay + p42_pay
+    recovery = struct.pack("<4I", 0x31353546, 2, 0, 0) + p55_pay[544:608]
+    body = p55_pay + p42_pay + recovery
     hdr = struct.pack("<IIHHHH", 0x52493434, 1, 3, 8, 0, 0)
     # P44IrNode: opcode, pay_off, pay_len, pred_mask, pred_val, pred_kind(1=EQ), pred_slot(6), pred_shift(0), nt(2), nf(1)
     n0 = struct.pack("<IIIII5B7s", 55, off0, len(p55_pay), 0xFFFFFFFF, 0xF11C0001, 1, 6, 0, 2, 1, b"\x00" * 7)
     n1 = struct.pack("<IIIII5B7s", 42, off1, len(p42_pay), 0xFFFFFFFF, 0, 0, 0, 0, 0xFF, 0xFF, b"\x00" * 7)
-    n2 = struct.pack("<IIIII5B7s", 42, off1, len(p42_pay), 0xFFFFFFFF, 0, 0, 0, 0, 0xFF, 0xFF, b"\x00" * 7)
+    n2 = struct.pack("<IIIII5B7s", 55, off1 + len(p42_pay), len(recovery), 0xFFFFFFFF, 0, 0, 0, 0, 0xFF, 0xFF, b"\x00" * 7)
     return hdr + n0 + n1 + n2 + body
 
 
@@ -708,10 +1018,16 @@ def build_op52_blind_payload(eb_weights: List[int]) -> Tuple[bytes, Dict[str, An
         if lbl > 0:
             j_truth |= (1 << b)
         jx[b] = lbl * 0.55 * true_w + rng.normal(0.0, 0.35, size=32)
+    # Both readers fit the same independent training draws. Neither receives
+    # the latent generator, test labels or differential coefficient noise.
+    labels = rng.choice([-1, 1], size=256)
+    train = labels[:, None] * 0.55 * true_w + rng.normal(0, 0.35, (256, 32))
     jproj = np.zeros((32, 32), dtype=np.float64)
-    jproj[0] = true_w + rng.normal(0.0, 0.08, size=32)  # trained J-space transfer direction
-    jlin = np.zeros((32, 32), dtype=np.float64)
-    jlin[0] = true_w + rng.normal(0.0, 0.45, size=32)   # noisier fixed linear baseline
+    jlin = np.zeros_like(jproj)
+    jproj[0] = np.linalg.solve(train.T @ train + np.eye(32), train.T @ labels)
+    jlin[0] = (train.T @ labels) / len(labels)
+    for weights in (jproj, jlin):
+        weights[0] /= np.linalg.norm(weights[0])
 
     buf = bytearray(struct.pack("<II", 0x4E353231, 0x52151521))
     for cb in cbs:
@@ -728,7 +1044,7 @@ def build_op52_blind_payload(eb_weights: List[int]) -> Tuple[bytes, Dict[str, An
 
 
 def build_op57_blind_payload(eb_weights: List[int], poison_primon_row: int = 255) -> Tuple[bytes, Dict[str, Any]]:
-    """100% blind OP 57 payload with real W_low, W_full, 4 causal steps, rank-4 Hayden-Preskill,
+    """Synthetic OP 57 payload with W_low, W_full, 4 independent inputs, rank-4 Hayden-Preskill,
     blind PLV/MTP, AND Primon GF(65521) equation-index linear system!"""
     rng = np.random.default_rng(202612157)
     w_arr = np.array(eb_weights, dtype=np.float64) / 4096.0
@@ -753,7 +1069,7 @@ def build_op57_blind_payload(eb_weights: List[int], poison_primon_row: int = 255
     SVh_q = q12(SVh6)
     U_q = q12(U6)
     xs = rng.normal(0.0, 0.35, size=(4, 32))
-    # Guarantee x[s][0] != 0 so single-limb corruption on SVh[0][0] hits ALL 4 causal steps!
+    # Guarantee x[s][0] != 0 so single-limb corruption on SVh[0][0] hits ALL 4 independent inputs!
     for s in range(4):
         if abs(xs[s, 0]) < 0.25:
             xs[s, 0] = 0.45 * (1.0 if s % 2 == 0 else -1.0)
@@ -775,7 +1091,7 @@ def build_op57_blind_payload(eb_weights: List[int], poison_primon_row: int = 255
     mtp_draft = [0x11223344, 0x55667788, 0x99AABBCC, 0xDDEEFF00]
     mtp_verif = [0x11223344, 0x55667788, 0x55555555, 0x66666666]  # accepts prefix 2, rejects 2..3!
 
-    # Primon GF(65521) invertible 8x8 linear price system (strictly diagonally dominant -> invertible mod 65521!)
+    # Primon GF(65521) fixture. The guest verifies invertibility and all eight residuals.
     P = 65521
     pr_p_true = [rng.integers(100, 50000) for _ in range(8)]
     pr_A = np.zeros((8, 8), dtype=np.uint16)
@@ -814,28 +1130,22 @@ def build_op57_blind_payload(eb_weights: List[int], poison_primon_row: int = 255
 
 
 def build_op58_blind_payload() -> Tuple[bytes, Dict[str, Any]]:
-    """100% blind OP 58 cryptographic consensus + analogy + triangulation + independent (q, d) 4-snapshot."""
+    """T582 public consistency fixture. The digests do not authenticate senders."""
     rng = random.Random(202612158)
     enrolled = [101, 202, 303]
-    nonce, epoch = 0xC0FFEE15, 7
+    header = struct.pack("<6IHH", 0x32383554, *enrolled, 0xC0FFEE15, 7, 64, 11)
 
-    def mk_vote(nid: int, ep: int, inv: int, claim: bytes, forge: bool = False) -> bytes:
-        assert len(claim) == 16
-        pre = struct.pack("<III", nid, ep, nonce) + claim
-        sig = bytearray(hashlib.sha256(pre).digest())
-        if forge:
-            sig[0] ^= 0xFF
-        return struct.pack("<IIi", nid, ep, inv) + claim + bytes(sig)
+    def vote(r, node, invariant=1, damage=False):
+        record = struct.pack("<IIi", node, 7, invariant) + b"VALID_CLAIM_151!"
+        digest = bytearray(hashlib.sha256(header + struct.pack("<I", r) + record).digest())
+        if damage:
+            digest[0] ^= 0xff
+        return record + digest
 
-    c_good = b"VALID_CLAIM_151!"
-    # Round 0: 3/3 valid -> 1
-    r0 = b"".join(mk_vote(n, epoch, 1, c_good) for n in enrolled)
-    # Round 1: Node 1 fails invariant (inv=0) -> 0
-    r1 = mk_vote(101, epoch, 0, c_good) + mk_vote(202, epoch, 1, c_good) + mk_vote(303, epoch, 1, c_good)
-    # Round 2: Duplicate node 101 -> 0
-    r2 = mk_vote(101, epoch, 1, c_good) + mk_vote(101, epoch, 1, c_good) + mk_vote(303, epoch, 1, c_good)
-    # Round 3: Forged SHA-256 signature on node 303 -> 0
-    r3 = mk_vote(101, epoch, 1, c_good) + mk_vote(202, epoch, 1, c_good) + mk_vote(303, epoch, 1, c_good, forge=True)
+    r0 = b"".join(vote(0, n) for n in enrolled)
+    r1 = b"".join(vote(1, n, invariant=int(n != 101)) for n in enrolled)
+    r2 = b"".join(vote(2, n) for n in [101, 101, 303])
+    r3 = b"".join(vote(3, n, damage=n == 303) for n in enrolled)
 
     # Analogy quads (valid delta ~ +640, invalid delta scrambled)
     ana = struct.pack("<8h", 310, 955, 1800, 2450, 310, 955, 1800, 3700)
@@ -852,7 +1162,7 @@ def build_op58_blind_payload() -> Tuple[bytes, Dict[str, Any]]:
     dv = [rng.randint(-15, 15) for _ in range(64)]
     exp_t2 = sum(q * d for q, d in zip(qv, dv))
 
-    buf = bytearray(struct.pack("<6IHH", 0x31383554, *enrolled, nonce, epoch, 64, 11))
+    buf = bytearray(header)
     buf.extend(r0 + r1 + r2 + r3 + ana + tri)
     buf.extend(struct.pack("<64h", *qv))
     buf.extend(struct.pack("<64h", *dv))
@@ -1010,14 +1320,19 @@ def build_op54_blind_physics_payload() -> Tuple[bytes, Dict[str, Any]]:
     return bytes(buf), {"expected_qwz_chern": [1, -1, 0, 0], "expected_hn_w": [1, -1, 0]}
 
 
-def main() -> int:
+def main(build=None) -> int:
+    if SCRATCH is None or OUT_JSON is None:
+        prepare_run()
+    if not __debug__:
+        raise RuntimeError("Checks require Python assertions")
     t_all0 = time.perf_counter()
     print("=" * 92)
-    print("GRAND UNIFICATION V15.1: SUPER-HARDENED FRONTIER CORE (59 OPCODES, 21-TU KVM KERNEL)")
+    print("GRAND UNIFICATION V15.1: MODULAR CORE REVISION 2 (59 OPCODES, 21-TU KVM KERNEL)")
     print("=" * 92)
 
     # 0. Compile & Objdump Audit
-    build = compile_vm_v151(SCRATCH)
+    if build is None:
+        build = compile_vm_v151(SCRATCH)
     elf = build["elf_path"]
     print(
         f"[BUILD] 21-TU ELF={build['elf_bytes']:,}B sha={build['elf_sha256'][:16]} "
@@ -1028,6 +1343,7 @@ def main() -> int:
     # 1. OP 42 Registry Introspect
     b_reg = run_kvm_checked(elf, 42, b"", 0x15100042, "v151_op42_registry", core_id=0)
     n_mods = b_reg["data"]["n_registered_modules"]
+    assert b_reg["data"]["stage_commit_version"] == 1
     assert n_mods == 57 and b_reg["data"]["hardening_version"] == 151, f"Unexpected registry: {b_reg['data']}"
     print(f"[REG  ] OP 42: {n_mods} leaf modules + OP 18 + OP 44 = {n_mods + 2} opcodes (hardening_v=151, RAM=EXACT)")
 
@@ -1036,11 +1352,11 @@ def main() -> int:
     chaos = run_12core_chaos_certifier(elf, hostile)
     print(
         f"[CHAOS] 12-Core KVM Torture: {chaos['n_rejected_fail_closed']}/{chaos['n_hostile_packets']} "
-        f"fail-closed rejected (0 false accepts, 100% RAM restored) in {chaos['wall_s']}s "
-        f"({chaos['parallel_speedup_x']}x speedup across 12 cores!)"
+        f"rejected ({chaos['verified_restorations']} tape hashes verified, {chaos['rejected_before_init']} pre-init) in {chaos['wall_s']}s "
+        f"({chaos['concurrent_overlap_x']}x measured overlap across 12 cores)"
     )
 
-    # 3. Pillar 2: Blind ZERO-HINT 255-Var UNSAT & 200-Var SAT Wall-4 Killer (OP 56) + Z3 CDCL Showdown
+    # 3. Pillar 2: SAT and UNSAT controls with Z3 timings
     p56_unsat_pay, cnf_unsat, meta_u = build_blind_expander_tseitin_3cnf(170, seed=20261215, unsat=True, n_mask_clauses=510)
     p56_sat_pay, cnf_sat, meta_s = build_blind_highrank_sat_3cnf(200, n_xor=188, n_mask_clauses=256, seed=20261216)
     z3_unsat = benchmark_z3_cdcl(meta_u["n_vars"], cnf_unsat, timeout_ms=5000)
@@ -1054,12 +1370,12 @@ def main() -> int:
     assert d56_s["xor_auto_extracted"] == 188 and d56_s["hybrid_gf2_probsat"]["full_cnf_unsat"] == 0
     assert d56_s["pure_probsat"]["best_unsat"] > 0
     print(
-        f"[OP 56] Blind ZERO-HINT Wall-4 Killer:\n"
+        f"[OP 56] Checked parity certificate and SAT witness:\n"
         f"        UNSAT n=255 (1,190 raw clauses): Z3 CDCL={z3_unsat['z3_status']} ({z3_unsat['z3_ms']}ms), "
-        f"Pure ProbSAT={d56_u['pure_probsat']['best_unsat']} UNSAT vs OP 56 KVM={b56_u_a['vm_s']}s "
+        f"Pure ProbSAT={d56_u['pure_probsat']['best_unsat']} unsatisfied clauses vs OP 56 KVM={b56_u_a['vm_s']}s "
         f"(auto-extracted 170/170 XOR -> PARITY_UNSAT row {d56_u['hybrid_gf2_probsat']['contra_row']}!)\n"
         f"        SAT   n=200 (1,008 raw clauses): Z3 CDCL={z3_sat['z3_status']} ({z3_sat['z3_ms']}ms), "
-        f"Pure ProbSAT={d56_s['pure_probsat']['best_unsat']} UNSAT vs OP 56 KVM={b56_s['vm_s']}s "
+        f"Pure ProbSAT={d56_s['pure_probsat']['best_unsat']} unsatisfied clauses vs OP 56 KVM={b56_s['vm_s']}s "
         f"(auto-extracted 188/188 XOR, 0 UNSAT across ALL 1,008 clauses!)"
     )
 
@@ -1074,7 +1390,11 @@ def main() -> int:
     assert d55_inner["anti_crystallization"]["max_norm_drift"] == 0
     assert d55_inner["cybernetic_flinch"]["flinch_tick"] == 11 and d55_inner["cybernetic_flinch"]["bus_alert_emitted"] is True
     assert d44["executed_nodes"] == [0, 2] and d44["branch_decisions"] == [1, 1] and d44["final_bus"][6] == 0xF11C0001
-    assert d44["bus_mask_violation"] is False
+    assert d44["bus_mask_violation"] is False and d44["executed_opcodes"] == [55, 55]
+    recovered = b44_heal["stages"][1]
+    assert recovered["prefix_length"] == 11 and recovered["mode"] == "recover_prefix"
+    assert recovered["prefix"] == list(struct.unpack_from("<11I", p55_m0, 544))
+    assert recovered["prefix_sha256"] == hashlib.sha256(p55_m0[544:588]).hexdigest()
 
     p55_ord = build_compass_2cycle_panel(24, seed=20261215, phase_swapped=False)
     p55_swp = build_compass_2cycle_panel(24, seed=20261299, phase_swapped=True)
@@ -1084,7 +1404,7 @@ def main() -> int:
     assert co["greedy_2cycles"] == 24 and co["greedy_solved"] == 0
     assert co["accept_worse_incumbent_solved"] == 24 and cs["accept_worse_incumbent_solved"] == 24
     print(
-        f"[OP 44+55] Self-Healing Flinch IR: nodes={d44['executed_nodes']} (skipped crash node 1! "
+        f"[OP 44+55] Prefix recovery IR: nodes={d44['executed_nodes']} (recovered 11 deltas, "
         f"bus[6]=0x{d44['final_bus'][6]:08X}, bnd={d55_inner['boundary_detector']['indices']}, 0 drift, RAM=EXACT)\n"
         f"           Compass 2-Cycle Escape (24 Ordinary / 24 Swapped):\n"
         f"             Greedy={co['greedy_solved']}/24 ({co['greedy_2cycles']} 2-cycles) | "
@@ -1092,7 +1412,7 @@ def main() -> int:
         f"Accept-Worse+Incumbent={co['accept_worse_incumbent_solved']}/24 ({cs['accept_worse_incumbent_solved']}/24 swp)!"
     )
 
-    # 5. Pillar 4: Real-Model NEO (OP 52, OP 57) + Primon Codec + Blind OP 58 + Frontier OP 59
+    # 5. Synthetic neural projections, GF(65521), vote consistency and geometry.
     eb_w, _ = u3.train_eigen_buddy_log1p()
     p52_pay, m52 = build_op52_blind_payload(eb_w)
     b52 = run_kvm_checked(elf, 52, p52_pay, 0x52150001, "v151_op52_blind", core_id=7)
@@ -1112,12 +1432,16 @@ def main() -> int:
     jproj_acc = 32 - pop32(d52["jspace_blind"]["jproj_pred_mask"] ^ j_truth)
     jlin_acc  = 32 - pop32(d52["jspace_blind"]["jlin_pred_mask"] ^ j_truth)
     assert arm_accs["qr_orthonormal_svh"]["acc_0pct"] == 16
-    assert jproj_acc > jlin_acc
+    # Test the integer operation without requiring either estimator to win.
+    coeffs = np.frombuffer(p52_pay[-6144:], "<i2").astype(np.int64).reshape(3, 32, 32)
+    for i, name in enumerate(("jproj_pred_mask", "jlin_pred_mask")):
+        mask = sum(int(v >= -2048) << j for j, v in enumerate(coeffs[2] @ coeffs[i, 0]))
+        assert mask == d52["jspace_blind"][name]
     print(
-        f"[OP 52] NEO Zero-Leak Blind Codebook + JSPACE: QR={arm_accs['qr_orthonormal_svh']['acc_0pct']}/16 "
+        f"[OP 52] Codebook and matched readers: QR={arm_accs['qr_orthonormal_svh']['acc_0pct']}/16 "
         f"(25%={arm_accs['qr_orthonormal_svh']['acc_25pct']}/16), Kanerva={arm_accs['kanerva_random_bipolar']['acc_0pct']}/16, "
         f"Unrel={arm_accs['unrelated_negative_ctrl']['acc_0pct']}/16 | "
-        f"Blind JSPACE={jproj_acc}/32 vs Fixed-Linear={jlin_acc}/32"
+        f"Synthetic held-out ridge={jproj_acc}/32 vs centroid={jlin_acc}/32"
     )
 
     p57_clean, m57c = build_op57_blind_payload(eb_w, poison_primon_row=255)
@@ -1129,15 +1453,25 @@ def main() -> int:
     assert d57c["factored_causal"]["single_limb_kill_steps_changed"] == 4
     assert d57c["hayden_preskill_patch"]["l1_after"] < d57c["hayden_preskill_patch"]["l1_before"] // 20
     assert d57c["hayden_preskill_patch"]["base_weights_unchanged"] is True
-    assert d57c["dpr_kernel_recomputed"]["low_accepted"] is True and d57c["dpr_kernel_recomputed"]["full_rejected"] is True
+    assert d57c["dpr_kernel_recomputed"]["low_at_or_below_cutoff"] is True and d57c["dpr_kernel_recomputed"]["full_above_cutoff"] is True
     assert d57c["plv_sentinel"]["clean_kept_compressed"] is True and d57c["plv_sentinel"]["corrupt_triggered_fallback"] is True
     assert d57c["mtp_partial_rollback"]["accepted_prefix"] == 2 and d57c["mtp_partial_rollback"]["prefix_sha_exact"] is True
     assert d57c["primon_receiver_solve"]["verified_rows"] == 8 and d57c["primon_receiver_solve"]["fallback_rows"] == 0
     assert d57c["primon_receiver_solve"]["p0"] == m57c["true_p0"]
+    assert d57c["dpr_kernel_recomputed"]["diagnostic_only"] is True
+    assert d57c["first_step_flip"]["independent"]["changed_mask"] == 1
+    assert d57c["first_step_flip"]["feedback"]["valid"]
+    assert d57c["first_step_flip"]["feedback"]["changed_mask"] & 0b1110
+    for d, payload in [(d57c, p57_clean), (d57p, p57_pois)]:
+        solution = d["primon_receiver_solve"]
+        assert solution["solution"] == list(struct.unpack_from("<8H", payload, len(payload)-48))
+        assert solution["p0"] == m57c["true_p0"] and solution["final_verified_rows"] == 8
+    assert d57p["primon_receiver_solve"]["fallback_applied"] is True
     assert d57p["primon_receiver_solve"]["fallback_rows"] >= 1 and d57p["primon_receiver_solve"]["verified_rows"] < 8
     print(
-        f"[OP 57] Blind Real-W + NEO Causal + Primon Codec: 4-step max_err={d57c['factored_causal']['max_dense_err_q12']} Q12, "
-        f"limb_kill={d57c['factored_causal']['single_limb_kill_steps_changed']}/4, "
+        f"[OP 57] Synthetic spectrum and GF(65521) solve: 4-step max_err={d57c['factored_causal']['max_dense_err_q12']} Q12, "
+        f"independent probe changes={d57c['factored_causal']['single_limb_kill_steps_changed']}/4, "
+        f"dense fallback mask={d57c['factor_check']['dense_fallback_mask']:#06b}, "
         f"Rank-4 Patch L1 {d57c['hayden_preskill_patch']['l1_before']}->{d57c['hayden_preskill_patch']['l1_after']}, "
         f"Kernel D_pr={d57c['dpr_kernel_recomputed']['low_rank_dpr_q8']/256:.2f} vs {d57c['dpr_kernel_recomputed']['full_rank_dpr_q8']/256:.2f}, "
         f"Primon clean={d57c['primon_receiver_solve']['verified_rows']}/8 vs poison_fb={d57p['primon_receiver_solve']['fallback_rows']}/8"
@@ -1146,13 +1480,14 @@ def main() -> int:
     p58_pay, m58 = build_op58_blind_payload()
     b58 = run_kvm_checked(elf, 58, p58_pay, 0x58150001, "v151_op58_blind", core_id=10)
     d58 = b58["data"]
+    assert d58["identity_authenticated"] is False and d58["vote_format"] == "T582"
     assert d58["consensus_rounds"] == m58["expected_rounds"]
     assert d58["four_snapshot"]["t2_clean_score"] == m58["expected_t2_dot"]
     assert d58["four_snapshot"]["t2_skip_sub_corrupted"] is True
     assert d58["triangulation"][0]["score"] > 3800 and d58["triangulation"][1]["score"] <= 20 and d58["triangulation"][2]["score"] <= 20
     assert d58["dihedral_fold"]["cos_diff"] <= 2 and d58["dihedral_fold"]["quad_sin_diff"] > 2000
     print(
-        f"[OP 58] Blind SHA-256 Consensus={d58['consensus_rounds']}, "
+        f"[OP 58] Public vote consistency={d58['consensus_rounds']}, "
         f"Triang=[{d58['triangulation'][0]['score']},{d58['triangulation'][1]['score']},{d58['triangulation'][2]['score']}], "
         f"4-Snap T2={d58['four_snapshot']['t2_clean_score']} (exact!), Dihedral cos={d58['dihedral_fold']['cos_diff']} vs sin={d58['dihedral_fold']['quad_sin_diff']}"
     )
@@ -1166,13 +1501,13 @@ def main() -> int:
     assert d59_1["zero_mass_ok"] == 4 and d59_1["trans_inv_ok"] == 4 and d59_1["cheb_mid_ok"] == 4 and d59_1["jung_radius_tight_certified"] is True
     assert d59_2["states_exact"] == 32768 and d59_2["states_restored"] == 32768 and d59_2["nk1_omit_f0_errs"] == 15104
     print(
-        f"[OP 59] Live Frontier Unification:\n"
+        f"[OP 59] Generated geometry controls:\n"
         f"        Wave 36A1 B_16 1-Fault Compass: {d59_0['sign_graphs_exact']}/16 sign graphs, {d59_0['anchor_k0_healed']}/6 anchor k=0 healed!\n"
-        f"        Primon 266 92-Site Chebyshev + Jung: 4/4 zero-mass, 4/4 gain-inv, 4/4 midpoint, Jung 3*R^2>D^2=CERTIFIED!\n"
+        f"        Synthetic 92-site Chebyshev + Jung: 4/4 zero-mass, 4/4 gain-inv, 4/4 midpoint, Jung 3*R^2>D^2=CERTIFIED!\n"
         f"        Wave 36C1 W_{{4,11}} Bijective AND_4: {d59_2['states_exact']}/32768 exact, {d59_2['states_restored']}/32768 restored, NK1={d59_2['nk1_omit_f0_errs']} errs!"
     )
 
-    # 6. Pillar 5: Real Blind Physics (OP 53 48-Trial Auto-Order MUSIC + OP 54 2D QWZ Chern/HN/24x24 RMT)
+    # Pillar 5 measures generated MUSIC, QWZ and random-matrix fixtures.
     p53_sig, p53_noise, truth_53 = build_op53_blind_48trials()
     b53_s = run_kvm_checked(elf, 53, p53_sig,   0x53010001, "v151_op53_24sig",   core_id=2)
     b53_n = run_kvm_checked(elf, 53, p53_noise, 0x53020002, "v151_op53_24noise", core_id=3)
@@ -1180,6 +1515,7 @@ def main() -> int:
     assert d53s["all_jacobi_certified"] is True and d53n["all_jacobi_certified"] is True
     sig_2peak_ok = 0
     errs_bins: List[float] = []
+    peak_errors: List[float] = []
     dft_blurred_rayleigh = 0
     for idx, c in enumerate(d53s["cases"]):
         if idx < 12 and c["dft_peaks"] == 1:
@@ -1189,16 +1525,18 @@ def main() -> int:
             tr = truth_53[idx]
             e_max = max(abs(pks[0] - tr[0]), abs(pks[1] - tr[1]))
             errs_bins.append(e_max)
+            peak_errors.extend(pks[i] - tr[i] for i in range(2))
             if e_max <= 0.25:
                 sig_2peak_ok += 1
     noise_fp = sum(1 for c in d53n["cases"] if c["n_peaks"] > 0)
     assert noise_fp == 0, f"OP 53 white noise FP: {noise_fp}/24"
     assert sig_2peak_ok >= 22, f"OP 53 blind auto-order resolved only {sig_2peak_ok}/24"
+    peak_rmse = round(math.sqrt(sum(e*e for e in peak_errors) / len(peak_errors)), 4)
     rmse_bins = round(math.sqrt(sum(e * e for e in errs_bins) / max(1, len(errs_bins))), 4)
     print(
         f"[OP 53] Blind Auto-Order MUSIC (48 Trials, model_p=0, 0.0625-bin parabolic): "
         f"{sig_2peak_ok}/24 two-tone resolved (DFT blurred {dft_blurred_rayleigh}/12 Rayleigh pairs into 1 peak!), "
-        f"RMSE={rmse_bins} bins, White-Noise FP={noise_fp}/24, Jacobi Certified=48/48!"
+        f"per-peak RMSE={peak_rmse} bins, RMS worst={rmse_bins}, white-noise FP={noise_fp}/24"
     )
 
     p54_pay, m54 = build_op54_blind_physics_payload()
@@ -1207,7 +1545,9 @@ def main() -> int:
     got_w = [(x["W"], x["ok"]) for x in d54["winding"]]
     got_qwz = [x["C"] for x in d54["qwz_chern"]]
     got_hn  = [x["W"] for x in d54["hatano_nelson"]]
-    rmt = d54["rmt_24x24"]
+    rmt = d54["rmt"]
+    assert (rmt["goe_n"], rmt["gue_n"], rmt["poisson_n"]) == (24, 16, 24)
+    assert all(x["valid"] for x in d54["qwz_chern"])
     r_poi = round(rmt["poisson_r_q12"] / 4096.0, 3)
     r_goe = round(rmt["goe_r_q12"] / 4096.0, 3)
     r_gue = round(rmt["gue_r_q12"] / 4096.0, 3)
@@ -1220,13 +1560,14 @@ def main() -> int:
         f"[OP 54] Blind 2D Physics + RMT: Winding={got_w} (near-zero rejected!), "
         f"SO(3) Holonomy={[round(x/10.0,1) for x in d54['holonomy_ddeg']]} deg, "
         f"2D QWZ Chern={got_qwz}, Hatano-Nelson={got_hn}, "
-        f"24x24 <r> Poisson={r_poi} < GOE={r_goe} < GUE={r_gue}!"
+        f"<r> Poisson(24)={r_poi} < GOE(24)={r_goe} < GUE(16)={r_gue}"
     )
 
     total_s = round(time.perf_counter() - t_all0, 2)
     doc = {
         "schema_version": "1.4.0",
-        "title": "Grand Unification V15.1: Super-Hardened Frontier Core (59 Opcodes, 21-TU Modular KVM Kernel)",
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "title": "V15.1 modular kernel revision 2 (59 opcodes, 20 C units and Multiboot)",
         "branch_status": "OPEN",
         "total_wall_s": total_s,
         "build": {k: (str(v) if isinstance(v, Path) else v) for k, v in build.items()},
@@ -1239,7 +1580,7 @@ def main() -> int:
         },
         "pillar3_self_healing_compass": {
             "op44_self_heal_flinch": d44,
-            "op55_inner_flinch": d55_inner,
+            "op55_inner_flinch": d55_inner, "recovery": recovered,
             "compass_ordinary_24": co,
             "compass_swapped_24": cs,
         },
@@ -1247,6 +1588,8 @@ def main() -> int:
             "op52_blind_arms": arm_accs,
             "op52_blind_jspace_acc": jproj_acc,
             "op52_fixed_linear_acc": jlin_acc,
+            "op52_matched_readers": {"synthetic": True, "train": 256, "test": 32,
+                                     "ridge_correct": jproj_acc, "centroid_correct": jlin_acc},
             "op57_clean": d57c, "op57_poison": d57p,
             "op58_blind": d58,
             "op59_wave36_b16": d59_0,
@@ -1256,18 +1599,22 @@ def main() -> int:
         "pillar5_blind_physics": {
             "op53_auto_order_24sig_ok": sig_2peak_ok,
             "op53_dft_blurred_rayleigh": dft_blurred_rayleigh,
-            "op53_rmse_bins": rmse_bins,
+            "op53_rms_worst_peak_bins": rmse_bins,
+            "op53_rmse_bins": peak_rmse, "op53_matched_peaks": len(peak_errors),
             "op53_white_noise_fp": noise_fp,
             "op54_winding": got_w,
             "op54_holonomy_ddeg": d54["holonomy_ddeg"],
             "op54_qwz_chern": got_qwz,
             "op54_hatano_nelson": got_hn,
+            "op54_dimensions": {"poisson": 24, "goe": 24, "gue": 16},
             "op54_rmt_r": {"poisson": r_poi, "goe": r_goe, "gue": r_gue},
         },
     }
-    OUT_JSON.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="ascii")
+    with OUT_JSON.open("x", encoding="ascii") as output:
+        json.dump(doc, output, indent=2, sort_keys=True)
+        output.write("\n")
     print("=" * 92)
-    print(f"ALL V15.1 PILLARS PASSED LIVE ON BARE-METAL KVM IN {total_s}s! Saved: {OUT_JSON.name}")
+    print(f"V15.1 native tests passed under QEMU/KVM in {total_s}s. Saved {OUT_JSON}")
     print("=" * 92)
     return 0
 

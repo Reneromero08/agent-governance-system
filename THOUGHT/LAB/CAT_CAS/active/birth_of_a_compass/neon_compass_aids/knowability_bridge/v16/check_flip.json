@@ -1,0 +1,125 @@
+{
+  "controls": {
+    "double_at_cap": {
+      "hybrid": 11,
+      "index": 1,
+      "pure": 11,
+      "rank": 220,
+      "rows": 220,
+      "status": "UNKNOWN",
+      "steps": 22,
+      "trace": "a583f7af71393eaa1395e39b9e474ac6f8e64e42739079e7b50f2cfd3f47935f"
+    },
+    "exact4096": {
+      "hybrid": 1,
+      "index": 1,
+      "pure": 1,
+      "rank": 0,
+      "rows": 0,
+      "status": "UNKNOWN",
+      "steps": 4098,
+      "trace": "234e99262c9d7e8f24569662f4853c5007c23e922f2555d2c78cbb99d238837b"
+    },
+    "forced23": {
+      "hybrid": 31,
+      "index": 1,
+      "pure": 31,
+      "rank": 4,
+      "rows": 4,
+      "status": "UNKNOWN",
+      "steps": 62,
+      "trace": "17b7c3af95527275aefdf64cf2e4a19fd0398e7ecf788ab6e3f00725995b7680"
+    },
+    "index_overflow": {
+      "hybrid": 64,
+      "index": 2,
+      "pure": 64,
+      "rank": 180,
+      "rows": 180,
+      "status": "UNKNOWN",
+      "steps": 128,
+      "trace": "e983fadd53a7862faa8e513981d1dea0705b2f03d9dd33050405d634c05335a5"
+    },
+    "over220": {
+      "hybrid": 2,
+      "index": 1,
+      "pure": 14,
+      "rank": 25,
+      "rows": 220,
+      "status": "SAT",
+      "steps": 16,
+      "trace": "77eb2162ad6a3762a57dec7d5d4ee202752070faa64293ab4f8861f518288adb"
+    },
+    "restart6000": {
+      "hybrid": 6000,
+      "index": 1,
+      "pure": 1500,
+      "rank": 0,
+      "rows": 0,
+      "status": "UNKNOWN",
+      "steps": 7500,
+      "trace": "8fc24954852e23679860b48e7a5334aff8110c45ee34a1efdc1f045fa8e4717a"
+    },
+    "saturated": {
+      "hybrid": 65,
+      "index": 1,
+      "pure": 65,
+      "rank": 0,
+      "rows": 0,
+      "status": "UNKNOWN",
+      "steps": 130,
+      "trace": "366ba8ee042578457d12992d75ef3ea569b440827aa32d706115f750e749fab1"
+    }
+  },
+  "faults": {
+    "inject": {
+      "assembly": "e719f2d5a1c2ad0d4e681ac7c79a830bd5977770ca621f4581d5d8d2ad9a0666",
+      "source": "5d62765f749063a54815d96acf9cde53a8844da521282ff4828c5f0e8edb6675"
+    },
+    "inverse": {
+      "assembly": "0c63794c4f109a8cf03187245272fc40aa90fb96929f07411296ae47ae3dd804",
+      "source": "7fda01be9a0efff6bebec0c8c325e50b1120b642d58d083db9b2ac6f28421568"
+    },
+    "read": {
+      "assembly": "ae1c069ca288e5094f68b1593dc0bdc358bbccf2ee59b7d179960de784c1be71",
+      "source": "84d5e8c445c8350f5f33f127888722171a3ba3e2274c69768cd4faf350ebb50f"
+    }
+  },
+  "malformed": 18,
+  "positive": 397,
+  "scope": "Native only. Counterexample and finite equivalence tests.",
+  "sources": {
+    "check_flip.py": "ffac0fa5eadfb97320a4bf2577ed37cd58ee4b5eca2ca3bce532d28999d48980",
+    "flip_search.json": "e6cb005cb67e8b631a89a5acba09d8012fb6aaf6c959610770a3a94944fd8506"
+  },
+  "statuses": {
+    "SAT": 266,
+    "UNKNOWN": 50,
+    "UNSAT": 81
+  },
+  "tampered": {
+    "v151_op56_sat_digest": "Semantic digest",
+    "v151_op56_sat_header": "Wrong binding",
+    "v151_op56_sat_proof": "False SAT witness",
+    "v151_op56_sat_proof_append": "Witness shape",
+    "v151_op56_sat_proof_empty": "Witness shape",
+    "v151_op56_sat_rank": "Elimination disagrees",
+    "v151_op56_sat_restored": "Wrong binding",
+    "v151_op56_sat_verdict": "Undecided shape",
+    "v151_op56_unsat_A_digest": "Semantic digest",
+    "v151_op56_unsat_A_header": "Wrong binding",
+    "v151_op56_unsat_A_proof": "Fabricated or repeated proof row",
+    "v151_op56_unsat_A_proof_append": "Missing contradiction",
+    "v151_op56_unsat_A_proof_empty": "Missing contradiction",
+    "v151_op56_unsat_A_rank": "Elimination disagrees",
+    "v151_op56_unsat_A_restored": "Wrong binding",
+    "v151_op56_unsat_A_verdict": "Undecided shape"
+  },
+  "trace_and_reply_aggregate": "12ca925c9cad8ca217783350170c95818014d481fff2fa5f551201634b69ed7d",
+  "transitions": 21248,
+  "truth_tables": {
+    "sat": 256,
+    "skipped": 86,
+    "unsat": 55
+  }
+}

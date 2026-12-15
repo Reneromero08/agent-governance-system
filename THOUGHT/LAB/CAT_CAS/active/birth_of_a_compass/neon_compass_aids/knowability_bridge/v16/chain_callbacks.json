@@ -1,0 +1,58 @@
+{
+  "callbacks": {
+    "bad0": "8c8724d12b9cb34f32186e85d6e62a1b9fc2820528fa4c16f8d6b9db212bed54",
+    "bad1": "09d323f3b646ff5f455af73d1fb09412ca920635b0a51369ababa92118895b91",
+    "bad10": "7974aa635b6c2d1f030fa1829a019ddda80707117b90681c9f4d3a9ad06a24cd",
+    "bad11": "082ad868aa6026b5d39c340e859cada7068aa42f0011dddaa04fa8a5ded374c6",
+    "bad2": "a095f23439357b4e4e181ee2585222da5501b3398bfa1fa8c84c43a6a8d5398f",
+    "bad3": "b10cedb6c608fa1048ef83808e071c1402b5e294731704031ba84ff6d87fb791",
+    "bad4": "e7d14791d90c4410396e80fd2d874c56614701c0d9e94112c49a29d85dfa1c20",
+    "bad5": "6c7c49f5c52ba2441fde0c4633798e0e664ad4c1dda889fd105b1d7fcc846941",
+    "bad6": "226f135f24b4f8c9593fc1e90ef08b11893a8fad72dad0a2ae98ca6dd3aa83de",
+    "bad7": "38e8fe3a12112e3777eff4a2e8a9ab56652b52a4ccd39f89a8bd85a0275a755a",
+    "bad8": "96fca10932a029916694c38c5fc03710ee21de273b314181c88f070d5a98ed7a",
+    "bad9": "0d6d57db4beb3d16236edf6146c87ff174dec1ce98b3c21a8fb3b7009b6ce8d7",
+    "good0": "80297486044c6ef1feff5754f026d804a19d4bc656580d0cfdca8d6c855a2927",
+    "good1": "4bf38a56e74b5a294b007f79898d8610e76a802501c1956ac7246726600b6f7f",
+    "good2": "e2340554db94f1a972383cae0f131325f7094e9b4205e61d5424e042362a1344",
+    "good3": "c3e1a7b71dc086b579a9813717b52374cee674a3aedc48808529a896a7591030",
+    "good4": "09779f69439bcba737cfc4d478c9f4ec273752f6cdd5eb1971d590ded641fe41",
+    "good5": "c4ec5b94d90fdbc37be32d2b6ceb0eb9c5b7d3f637d99cfc9cdeb1c94bd2d3c0",
+    "late": "3c833fad70305b936a992f68fc36bc7cb121b465d005df8d8673ff2cea865672",
+    "no_translation": "b616bc1ebcb232e57479260f3c29a8e511be3913c0a68e4a321f480e76c63538",
+    "no_undo": "d138af3ecfa0079aecdbca924d339b7736d6eefe17482807ae8d23a6832224d0"
+  },
+  "mutations_rejected": 594,
+  "scope": "32-bit GCC assembly and C++20 callback expressions with mock I/O, no VM",
+  "sources": {
+    "check_chain.py": "5a8810fc37070ce2269bd2e2e4dd6eebd886faba1a3ee35d8144fe9794a6fcf5",
+    "check_reversible.py": "1221c6caab078d7781ad9aaa9c31187ff6d0dc6a0e1387b780f7ab772c760dce",
+    "check_stream.py": "d75ffffe989d72e68319c69d0058809a51d0c7e4af14e9cd754a3d87dd02989d",
+    "reversible.h": "fafee9df7fabc4f3c878c9d17a9ad08f06c99d70329a6ec2a77eae7100a46f56",
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "reversible_chain.h": "9c226495da2ecc25a9ed777918b40ff6821688f6e34ab3e3d9592840e4cb5341",
+    "reversible_guest.c": "104aa550e00280641e3b6d45d741424a6ded0945b7bdc138bb7bd995f43947ad",
+    "seal_build.py": "70bfa894a852fca095b9ec3cb023c5159db569445507108d1425adf4bc07b586",
+    "seal_stream.h": "ad8e4ad1ca37b1a73b932aab6009ad3b77e9df463b247898324fe6732786c9a4",
+    "serial_guest.c": "0c4428ee42ec02456b3758646b2c4a82a69cd5f5bcf787d260965fef084a7f98",
+    "verify_chain.py": "63b9f178e902c20caf012ba40c81b33c232a04ad8256eea904c39cf2357b779c"
+  },
+  "variants": {
+    "late": {
+      "assembly_sha256": "98e6678cb184008f60370e3712f8695af976ec0216e71ce7328c40ab155b22f9",
+      "source_sha256": "e747f7962560e067410c432cdc0dedb6aa9c4241a0c21522755bd4eb6486e9b2"
+    },
+    "no_translation": {
+      "assembly_sha256": "2ee5cc6c7d9caf0bedef9497aad6a5d8b98ebc7b14d9e17ba215340677f9ff7b",
+      "source_sha256": "6609755aeffbd65844eda5193809f898d66a091c3e588fe48a20c0c7eeebf665"
+    },
+    "no_undo": {
+      "assembly_sha256": "6c407fd3f18e94d44ae11fb74a6aa6613078e0c1430cdd8c2ecc449dd6e24023",
+      "source_sha256": "7e5af53787b98c7530004d0f43238e60a3c4d61d29de91b8b8330e5da605617b"
+    },
+    "normal": {
+      "assembly_sha256": "bb5626c1a8b236969e08786c27bfdfd14630031baab376caee0e695f8e8eb19f",
+      "source_sha256": "eba61094a64071a70ad9b102fc4053b355e6a2f002e3fc1287971cb80d58d71b"
+    }
+  }
+}

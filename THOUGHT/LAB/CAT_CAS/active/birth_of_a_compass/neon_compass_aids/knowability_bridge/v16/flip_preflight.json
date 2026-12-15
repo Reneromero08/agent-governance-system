@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "inject": "06f8726c49172d59fb1f8cff9ce917e339618c4f9c77cfa9a3cfedb41c9a8183",
+    "inverse": "57e19ce610c323138fb4731ae7b34e669c261410fb9dc1314931084335fd362e",
+    "read": "636ce62a698546a28f6d0471e0a0b3ccd633085538d25f53f665834091b76c28",
+    "timed_r2": "3b9fcf5375430d29594593ea2be9636d84da6396037d7336e5ab5ecd8a59b7ac",
+    "timed_wide_blocks": "289d265909715ff8ddd9a1c9a437bf2eacbdc69759b5b2731b1bca43760f4e62"
+  },
+  "scope": "32-bit assembly and syntax only",
+  "selected": "wide_blocks",
+  "sources": {
+    "check_flip.json": "183551d1fa5164b6b367e457ab72e4761296c9c7244927954e5793555d1517a8",
+    "check_live_flip.py": "57112ab57a4a070ebb7415c7566cefbf89390635ad7277581d03341fb566fdb3",
+    "check_stage.py": "59860659ec43f48f2142412810b5e9e52c87d5f7edb3e5091e27c99a55f23cca",
+    "compare_revision.py": "effc34bd185beabf37a3923277b848489d3a4bbf9e46ee6b808ad9d2669687e2",
+    "meter.h": "cace34e5a285b78cc5123c5ba624ae28c1a09dd832854fca83be4221a7623c69",
+    "stage_search.py": "03dd8756802d3cb7047e8deee85f9a44b8b0a732e94aa3b1e783c2e36ff19bef"
+  }
+}

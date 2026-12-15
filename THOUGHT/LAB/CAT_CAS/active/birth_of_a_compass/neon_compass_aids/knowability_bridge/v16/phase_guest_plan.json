@@ -1,0 +1,125 @@
+{
+  "groups": [
+    "native",
+    "ne15",
+    "compat",
+    "inverse",
+    "suppress",
+    "contract"
+  ],
+  "inputs": [
+    [
+      14,
+      "514c393fca53cd30e517a75872ce27abaef88f6e62d57060e1a5351a4c82e6af",
+      1
+    ],
+    [
+      10,
+      "d7abaac8156409fdc4a18f9e34a834d25aba1e809e185ab7ccdd7b06dd86ad04",
+      1
+    ],
+    [
+      22,
+      "1843ecab0ed974258707187c46da07f9d651601e5b20c99aecb9c4879ad11f0f",
+      1
+    ],
+    [
+      35,
+      "12fc00853471e6f45a73b112248f66e5a8a32844ac79f313ed9d09ae1644ed26",
+      1
+    ],
+    [
+      24,
+      "a7d917dbf1ca360c344f40753998ec0ba81e98a3503ed98b08af9557b634a9cd",
+      1
+    ],
+    [
+      12,
+      "8fbeea64a47dd9ed4c7f774f20db30fa20b5f6b07d17c7b8082ceef2c470f018",
+      1
+    ],
+    [
+      11,
+      "3cbf13f57c86714216c75b6ff6e2c60db0e11003b335f32d7e8df91096ec3ce5",
+      1
+    ],
+    [
+      40,
+      "764a03c4f5b1def5583f2d611724914f3faa09d1601f1b720280133a8e25cae6",
+      1
+    ],
+    [
+      29,
+      "1eaa728de12ada94ddcf36a91f26b2b65d8c95301526ddf432b7e720a5fa40a6",
+      1
+    ],
+    [
+      22,
+      "107df5d77d944d9dc0342dbecff2720989b1c88075f6e056df217dc82475fc06",
+      1
+    ],
+    [
+      14,
+      "0988f6c39fba29948be7ce4253868f65926fb769e39d30fd8385497893dcf04f",
+      1
+    ],
+    [
+      11,
+      "bf9907b1147de9da01926027b69edd7745baaa90a2cf43edea89f02f12ed82a2",
+      1
+    ],
+    [
+      14,
+      "d7002770f53041e9b7abe1dc9ead9b8360d975821fab238a796a8d7aacf0590f",
+      1
+    ],
+    [
+      22,
+      "a4637587d49977c84c3f4614800260f43ebe8f0743122db4350122ae9df65788",
+      1
+    ],
+    [
+      24,
+      "8a91a5b729b4a8221da8ff9f1d7de79dd65fa182e6efc568d93ada3c54b19e8d",
+      1
+    ],
+    [
+      29,
+      "b86762cb16ed92c840b4e50aabdb21be3b2b48ae4a99e8ad8cdd892202ec53b4",
+      1
+    ],
+    [
+      40,
+      "e5ec25f91bdc3f0c37d02044af2dec80e90c29db044d6a2c442b01bc7abe7c7e",
+      1
+    ],
+    [
+      11,
+      "04bafac0e9b8b010881dc8fabbf21c8441ba59a8fc65b01c2a5fa822adc0adad",
+      1
+    ],
+    [
+      22,
+      "ed7ef5ce38fd093f106f6189e32f289071611668e5510b944711b0f82e931fe5",
+      1
+    ],
+    [
+      18,
+      "1bb0bbc44eb3e78424b05522b47ae6e7037912e4e9525659b188341b08621869",
+      11
+    ],
+    [
+      44,
+      "7b257bf09d2c7728abf63d01d5bcdec9d17828d0e22c5a1b0e2f9d44cb7e19df",
+      11
+    ]
+  ],
+  "malformed": 94,
+  "sources": {
+    "check_live_phase.py": "b2fdb05f372083d9a1de718f61cdfe0176fe6ae01d5b38a5d56632e2b0f74128",
+    "check_phase.json": "28971f89da66cca11219dc49597afcb5024df29fbdeddab5920c5f1a2f20c65f",
+    "check_stage.py": "59860659ec43f48f2142412810b5e9e52c87d5f7edb3e5091e27c99a55f23cca",
+    "stage_search.py": "03dd8756802d3cb7047e8deee85f9a44b8b0a732e94aa3b1e783c2e36ff19bef"
+  },
+  "variant": "offsets"
+}

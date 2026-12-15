@@ -1,0 +1,218 @@
+{
+  "bounds": {
+    "clauses_vs_r2": 163.8396875,
+    "degree": 16,
+    "escapes": 2734,
+    "m": 524287,
+    "max_abs_raw": 147457440,
+    "max_active": 7864317,
+    "max_terms": 9437184,
+    "n": 524287,
+    "norm_lt": 133877,
+    "normalized_bytes": 9123556,
+    "pair_dimension": 137438167041,
+    "prior_dimension": 134940,
+    "raw_norm_lt": 3235399200,
+    "row": 1440,
+    "stream_bytes": 10485760,
+    "variables_vs_r2": 1008.2442307692307,
+    "weight": 36000
+  },
+  "cases": [
+    {
+      "after": 0,
+      "before": 2,
+      "components": 1,
+      "dimension": 137437642755,
+      "escapes": 0,
+      "flips": 2,
+      "m": 524286,
+      "n": 524286,
+      "name": "triple",
+      "ns": [
+        {
+          "callback": 21795684717,
+          "receiver": 122569646,
+          "verified": 21923701633
+        },
+        {
+          "callback": 23580642803,
+          "receiver": 123226232,
+          "verified": 23709093098
+        }
+      ],
+      "passes": 13,
+      "shape": [
+        9437064,
+        7864077,
+        9437148
+      ],
+      "status": "SAT",
+      "stream": 8879255
+    },
+    {
+      "after": 0,
+      "before": 6,
+      "components": 1,
+      "dimension": 137437642755,
+      "escapes": 0,
+      "flips": 6,
+      "m": 480595,
+      "n": 524286,
+      "name": "mixed",
+      "ns": [
+        {
+          "callback": 20372532417,
+          "receiver": 114892721,
+          "verified": 20492032101
+        },
+        {
+          "callback": 21445140874,
+          "receiver": 114238460,
+          "verified": 21564705462
+        }
+      ],
+      "passes": 13,
+      "shape": [
+        8256570,
+        6946060,
+        8256606
+      ],
+      "status": "SAT",
+      "stream": 7619024
+    },
+    {
+      "after": 0,
+      "before": 5,
+      "components": 1,
+      "dimension": 137438167041,
+      "escapes": 0,
+      "flips": 5,
+      "m": 524287,
+      "n": 524287,
+      "name": "limit",
+      "ns": [
+        {
+          "callback": 20895220088,
+          "receiver": 124473008,
+          "verified": 21024722327
+        },
+        {
+          "callback": 23716545484,
+          "receiver": 125910347,
+          "verified": 23847645549
+        }
+      ],
+      "passes": 13,
+      "shape": [
+        9437064,
+        7864015,
+        9437184
+      ],
+      "status": "SAT",
+      "stream": 8878941
+    },
+    {
+      "after": 1,
+      "before": 1,
+      "components": 2,
+      "dimension": 137437642755,
+      "escapes": 8,
+      "flips": 0,
+      "m": 349530,
+      "n": 524286,
+      "name": "high_cube",
+      "ns": [
+        {
+          "callback": 10518683432,
+          "receiver": 80683781,
+          "verified": 10602825860
+        },
+        {
+          "callback": 11049586428,
+          "receiver": 80816565,
+          "verified": 11133847944
+        }
+      ],
+      "passes": 12,
+      "shape": [
+        3145662,
+        3145653,
+        3146202
+      ],
+      "status": "UNSAT",
+      "stream": 8932857
+    }
+  ],
+  "checks": {
+    "combined_static": 53689346,
+    "expected_registry": 12,
+    "faults": 16,
+    "guest_answers": 23,
+    "guest_controls": 237,
+    "host_bank": 52548800,
+    "i386_bank": 52548796,
+    "invalid": 17,
+    "jobs": 12,
+    "legacy_calls": 39,
+    "legacy_invalid": 94,
+    "mutated": 22,
+    "pointer": 4,
+    "ranks": [
+      {
+        "high": 7618303,
+        "kept": 2999918,
+        "last": 137438160691
+      },
+      {
+        "high": 3047347,
+        "kept": 2701442,
+        "last": 137437636369
+      }
+    ],
+    "span_ns": 2460363493,
+    "span_over_wide": 0.6707360174558962,
+    "wide_ns": 3668154727
+  },
+  "scope": "Native S641 only. No linked image or guest measurement.",
+  "selected": {
+    "scores": [
+      3314780411.5,
+      2251241599.5,
+      2203332544.0
+    ],
+    "winner": 2
+  },
+  "sources": {
+    "check_wide.json": "e6bddf6432564f3d68e3b5357304c3c20c325d7095aa6fdd3bfbc450d5d723d3",
+    "run_wide.py": "e128d3e2d5662ad6c2c2b37596800ba558a887ebad892c3794d9cffa2edaeb34",
+    "wide_confirm.json": "7075ed4d6bc4d4d36cf8e4cc0b0e7e845ee68d2c56cca0b03795b04be49faa42",
+    "wide_frontier.py": "2cad47766eadbef9c157e6d95a74e33c92a6c126d664952e0e2cda3a44a78470",
+    "wide_guest_plan.json": "3260cfaf29d2fff1f7fce136aafa2c3c24f6e0add27fbb6b222305c154048f13",
+    "wide_oracle.json": "85b2a72dcd5e709c5c8524d3e8813b67c6e48c6231e734e4a52a2cab1872b465",
+    "wide_search.json": "96e496fe61c181719720de4bd2bed6b0050fb80ca5be720355b815d2dfde75f2"
+  },
+  "timing": {
+    "median": 1.3414740882561806,
+    "per_batch": [
+      1.3682280306144454,
+      1.3147201458979159
+    ],
+    "statuses": [
+      "SAT",
+      "SAT",
+      "SAT",
+      "UNSAT"
+    ],
+    "totals": {
+      "recompute": [
+        101308093803,
+        105513249277
+      ],
+      "selected": [
+        74043281921,
+        80255292053
+      ]
+    }
+  }
+}

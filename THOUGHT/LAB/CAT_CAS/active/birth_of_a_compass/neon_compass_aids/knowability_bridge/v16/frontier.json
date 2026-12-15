@@ -1,0 +1,199 @@
+{
+  "arithmetic_image": "7507fff2b081e21516bc3558d9acfdab7eb6d353043f3d793ea372bcf3f992f3",
+  "arithmetic_vs_serial": {
+    "dense": {
+      "before_json_ticks": {
+        "maximum": 1.0280223755492421,
+        "median": 0.9940480402982683,
+        "minimum": 0.8372634469583905,
+        "pairs": 6,
+        "wins": 2
+      },
+      "diagnostic_ticks": {
+        "maximum": 1.0135103105001184,
+        "median": 0.9815996097211325,
+        "minimum": 0.8840965861781849,
+        "pairs": 6,
+        "wins": 1
+      },
+      "packet_wall": {
+        "maximum": 1.0520295906493755,
+        "median": 0.9906770085652301,
+        "minimum": 0.9623577268172345,
+        "pairs": 6,
+        "wins": 2
+      }
+    },
+    "sparse": {
+      "before_json_ticks": {
+        "maximum": 1.7941555651052858,
+        "median": 1.1461636493640972,
+        "minimum": 0.7367468526664818,
+        "pairs": 6,
+        "wins": 4
+      },
+      "diagnostic_ticks": {
+        "maximum": 4.035,
+        "median": 3.1734728337482188,
+        "minimum": 2.2544,
+        "pairs": 6,
+        "wins": 6
+      },
+      "packet_wall": {
+        "maximum": 1.1014496507309235,
+        "median": 1.0159739209974075,
+        "minimum": 0.7750544085859618,
+        "pairs": 6,
+        "wins": 4
+      }
+    }
+  },
+  "batch_vs_guarded_single": {
+    "maximum": 4.525091935120028,
+    "median": 3.6740254348953947,
+    "minimum": 3.322019533228761,
+    "pairs": 6,
+    "wins": 6
+  },
+  "inventory": {
+    "diagnostic_tape_bytes": 16384,
+    "guest_ram_bytes": 134217728,
+    "host_peak_bytes": null,
+    "peak_live_clean_bytes": null,
+    "primary_dirty_bytes": 16384,
+    "reserved_stack_in_bss_bytes": 262144,
+    "snapshot_in_bss_bytes": 16384,
+    "work_bytes_per_stage": 16000
+  },
+  "native_moment_comparisons": 60681,
+  "performance_targets_met": false,
+  "receipts": {
+    "audit_v15_1/guarded_feedback_receipt.json": "0b635432deb61fe3c91aab10e0ce8cf5aa3030f1603fba6168484bab618dce11",
+    "audit_v15_1/guarded_regression_receipt.json": "0ef1fe6766f0863b42e5c6dcfb3f131fdce13a69dd079aab44608d9a0170a5a2",
+    "audit_v15_1/hardening_receipt.json": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84",
+    "v16/batch_receipt.json": "3b2aed38315e4a0567a4fdb7905db5160b12f0b84df6c467df828fd38c8eb3cf",
+    "v16/dispatch_receipt.json": "f105f67efe3944bb91659d4fc17de954093785022793c6f00a901a1ac195f4cc",
+    "v16/dispatch_verification.json": "91021bb4c41fcfcd9b081e00ec3d18eb2733682e9c31835acd2ffe9dc6d7b81b",
+    "v16/gram_rejected.json": "8c9ef6a035eb61b602fd6a43b5aa14f70b9c22f4dc86226053ddd07cd18ae6a6",
+    "v16/moments.json": "f692aa04679a824e3d697b97a69a7f83c0b323d63541bb39720dace53bf41da6",
+    "v16/revision_comparison.json": "2e347930bc8d738261b1d5f496713f6345ef099c3798ae2c0dc43c667fa59f88",
+    "v16/serial_receipt.json": "829110a2688317d5df2f476c4859f8073de099f2c5c9d320a1ec7db5a6b2de30",
+    "v16/serial_verification.json": "eb820b918ff68ff06c131f80d4319fd0745ccee168cdf7ae8f7f235f7c824430",
+    "v16/stage_receipt.json": "b9e3939e75af5929860d8a00aac1c26aa0dcefd51eb6c12bbaf62b40ba7de0bb",
+    "v16/stage_verification.json": "11e2335c831a10ceeb6102d75de6f28b284bfb4fe8ffa0f22b1f05244d9c0db9"
+  },
+  "schema": 1,
+  "scope": "Compare within a guard contract. Minimize median ns, ELF BSS and text, input and serial bytes. BSS is a reservation, not live clean space.",
+  "serial_vs_controls_wall": {
+    "guarded": {
+      "maximum": 1.388328638293011,
+      "median": 1.1818491488912994,
+      "minimum": 1.1217454736876598,
+      "pairs": 6,
+      "wins": 6
+    },
+    "r2_batch": {
+      "maximum": 1.1504148576504838,
+      "median": 0.9721531044666119,
+      "minimum": 0.9356946701588831,
+      "pairs": 6,
+      "wins": 1
+    },
+    "r2_single": {
+      "maximum": 4.829272428322598,
+      "median": 3.9151715426196736,
+      "minimum": 3.894361253611949,
+      "pairs": 6,
+      "wins": 6
+    }
+  },
+  "stage_ticks": {
+    "boundary": 17.55278682457439,
+    "stage_including_uart": 0.9986709614586811,
+    "work": 35.45855639097744
+  },
+  "suite_per_candidate": {
+    "feedback": 15,
+    "regression": 222
+  },
+  "tape_rollback": "exact work comparison using full snapshot, outer tape hashes retained",
+  "throughput": {
+    "guarded": {
+      "boots": 1,
+      "dominated_by": [],
+      "elf": {
+        "bss": 19503264,
+        "data": 16,
+        "sha256": "6e54bb182223fe59d649698416279e00aa8824dc3d9d1e0134e38a6d4909ae66",
+        "text": 532343
+      },
+      "guarded": true,
+      "jobs_per_s_at_median": 14.403720547274476,
+      "median_input_bytes": 95940.0,
+      "median_ns": 1110824106.0,
+      "median_serial_bytes": 62480.0
+    },
+    "r2_batch": {
+      "boots": 1,
+      "dominated_by": [],
+      "elf": {
+        "bss": 19503264,
+        "data": 16,
+        "sha256": "435d17f76b2fd0442f49ff57d26c194f1ec971908a2318dba9446016bf3f7c9b",
+        "text": 531043
+      },
+      "guarded": false,
+      "jobs_per_s_at_median": 17.363242761909518,
+      "median_input_bytes": 95940.0,
+      "median_ns": 921486857.0,
+      "median_serial_bytes": 50449.0
+    },
+    "r2_single": {
+      "boots": 16,
+      "dominated_by": [],
+      "elf": {
+        "bss": 19503264,
+        "data": 16,
+        "sha256": "435d17f76b2fd0442f49ff57d26c194f1ec971908a2318dba9446016bf3f7c9b",
+        "text": 531043
+      },
+      "guarded": false,
+      "jobs_per_s_at_median": 4.282902828071485,
+      "median_input_bytes": 96768.0,
+      "median_ns": 3735784033.0,
+      "median_serial_bytes": 48976.0
+    },
+    "v16": {
+      "boots": 1,
+      "dominated_by": [],
+      "elf": {
+        "bss": 19503296,
+        "data": 16,
+        "sha256": "10dca53670ad7a162c5270efc8a411685278b1fb9c4a764f04cf797d549b5bf2",
+        "text": 533099
+      },
+      "guarded": true,
+      "jobs_per_s_at_median": 16.787293151806686,
+      "median_input_bytes": 95940.0,
+      "median_ns": 953101840.5,
+      "median_serial_bytes": 62480.0
+    }
+  },
+  "uart_vs_byte_wall": {
+    "maximum": 1.3003338539883562,
+    "median": 1.2077364953129748,
+    "minimum": 1.060801736735979,
+    "pairs": 6,
+    "wins": 6
+  },
+  "universal_correctness_proved": false,
+  "work": {
+    "dimension": 32,
+    "extra_guarded_dense_per_job": 4,
+    "extra_guarded_factor_per_job": 4,
+    "inputs": 4,
+    "jobs_per_trial": 16,
+    "op": 57,
+    "rank": 6
+  }
+}

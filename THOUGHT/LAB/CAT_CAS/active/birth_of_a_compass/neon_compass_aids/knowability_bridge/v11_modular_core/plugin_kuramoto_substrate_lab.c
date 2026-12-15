@@ -362,6 +362,7 @@ static void run_op_kuramoto_substrate_lab(
     v11_serial_puts(",\"stride_4KB\":"); v11_serial_put_u32(cyc_page);
     v11_serial_puts("}}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_kuramoto_substrate_lab(void) {

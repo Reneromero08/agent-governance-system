@@ -1,0 +1,458 @@
+{
+  "fresh": {
+    "SAT": 4,
+    "UNKNOWN": 2,
+    "UNSAT": 1
+  },
+  "fresh_prior": {
+    "SAT": 3,
+    "UNKNOWN": 4,
+    "UNSAT": 0
+  },
+  "full_arithmetic_trace_values": 11986704,
+  "guest_extension_static": 40941799,
+  "large": [
+    {
+      "active": 249392,
+      "bytes": 5096,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 0,
+      "held": false,
+      "host_ns": {
+        "callback": 282872906,
+        "control": 288774355,
+        "total": 291065059,
+        "verify": 6817248
+      },
+      "kind": "regular",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 0,
+      "pair_ratio": 1026.0346820809248,
+      "score": 0,
+      "seed": 1397705739,
+      "status": "SAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 346747,
+      "bytes": 5070,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 1,
+      "held": false,
+      "host_ns": {
+        "callback": 400045553,
+        "control": 403489469,
+        "total": 507251029,
+        "verify": 6774426
+      },
+      "kind": "random",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 1,
+      "pair_ratio": 1026.0346820809248,
+      "score": 0,
+      "seed": 1397705740,
+      "status": "SAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 1093999,
+      "bytes": 5084,
+      "clause_ratio": 10.400625,
+      "dimension": 138453120,
+      "flips": 6,
+      "held": false,
+      "host_ns": {
+        "callback": 980049792,
+        "control": 1048961186,
+        "total": 996840053,
+        "verify": 13484138
+      },
+      "kind": "regular",
+      "m": 33282,
+      "n": 16641,
+      "original_score": 6,
+      "pair_ratio": 1026.0346820809248,
+      "score": 0,
+      "seed": 1397705741,
+      "status": "SAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 346763,
+      "bytes": 5070,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 0,
+      "held": false,
+      "host_ns": {
+        "callback": 398042179,
+        "control": 408538931,
+        "total": 504858771,
+        "verify": 6935733
+      },
+      "kind": "cube",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 1,
+      "pair_ratio": 1026.0346820809248,
+      "score": 1,
+      "seed": 1397705742,
+      "status": "UNSAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 491246,
+      "bytes": 9101,
+      "clause_ratio": 10.239375,
+      "dimension": 536788995,
+      "flips": 1,
+      "held": false,
+      "host_ns": {
+        "callback": 734390043,
+        "control": 733981112,
+        "total": 749420092,
+        "verify": 12932785
+      },
+      "kind": "regular",
+      "m": 32766,
+      "n": 32766,
+      "original_score": 1,
+      "pair_ratio": 3977.9827701200534,
+      "score": 0,
+      "seed": 1397705743,
+      "status": "SAT",
+      "variable_ratio": 63.011538461538464
+    },
+    {
+      "active": 249384,
+      "bytes": 5096,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 0,
+      "held": true,
+      "host_ns": {
+        "callback": 282861614,
+        "control": 285231189,
+        "total": 291127037,
+        "verify": 6925033
+      },
+      "kind": "regular",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 0,
+      "pair_ratio": 1026.0346820809248,
+      "score": 0,
+      "seed": 1380274177,
+      "status": "SAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 347042,
+      "bytes": 5078,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 1,
+      "held": true,
+      "host_ns": {
+        "callback": 401825652,
+        "control": 403508517,
+        "total": 510844680,
+        "verify": 6977523
+      },
+      "kind": "random",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 1,
+      "pair_ratio": 1026.0346820809248,
+      "score": 0,
+      "seed": 1380274178,
+      "status": "SAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 1094270,
+      "bytes": 5092,
+      "clause_ratio": 10.400625,
+      "dimension": 138453120,
+      "flips": 0,
+      "held": true,
+      "host_ns": {
+        "callback": 1005561415,
+        "control": 1010795520,
+        "total": 1021152636,
+        "verify": 13609076
+      },
+      "kind": "regular",
+      "m": 33282,
+      "n": 16641,
+      "original_score": 15,
+      "pair_ratio": 1026.0346820809248,
+      "score": 15,
+      "seed": 1380274179,
+      "status": "UNKNOWN",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 347306,
+      "bytes": 5070,
+      "clause_ratio": 5.2003125,
+      "dimension": 138453120,
+      "flips": 0,
+      "held": true,
+      "host_ns": {
+        "callback": 402938979,
+        "control": 409888418,
+        "total": 511914283,
+        "verify": 7065071
+      },
+      "kind": "cube",
+      "m": 16641,
+      "n": 16641,
+      "original_score": 1,
+      "pair_ratio": 1026.0346820809248,
+      "score": 1,
+      "seed": 1380274180,
+      "status": "UNSAT",
+      "variable_ratio": 32.00192307692308
+    },
+    {
+      "active": 491330,
+      "bytes": 9126,
+      "clause_ratio": 10.239375,
+      "dimension": 536788995,
+      "flips": 0,
+      "held": true,
+      "host_ns": {
+        "callback": 578966978,
+        "control": 585551711,
+        "total": 594111295,
+        "verify": 12968783
+      },
+      "kind": "regular",
+      "m": 32766,
+      "n": 32766,
+      "original_score": 0,
+      "pair_ratio": 3977.9827701200534,
+      "score": 0,
+      "seed": 1380274181,
+      "status": "SAT",
+      "variable_ratio": 63.011538461538464
+    },
+    {
+      "active": 679692,
+      "bytes": 9118,
+      "clause_ratio": 10.239375,
+      "dimension": 536788995,
+      "flips": 0,
+      "held": true,
+      "host_ns": {
+        "callback": 676367421,
+        "control": 686725920,
+        "total": 891479220,
+        "verify": 13042324
+      },
+      "kind": "random",
+      "m": 32766,
+      "n": 32766,
+      "original_score": 0,
+      "pair_ratio": 3977.9827701200534,
+      "score": 0,
+      "seed": 1380274182,
+      "status": "SAT",
+      "variable_ratio": 63.011538461538464
+    }
+  ],
+  "planned": {
+    "expected": "ead171ad95d39df264bb942be3e3b85935dde58d9b16ccb0e1765d16371f6632",
+    "registry": [
+      "boots/v151_op42_registry",
+      "legacy/boots/legacy26",
+      "legacy/boots/legacy27",
+      "legacy/boots/legacy28",
+      "legacy/boots/legacy31",
+      "legacy/boots/legacy32",
+      "legacy/boots/pipeline32",
+      "regression/boots/no_alert",
+      "regression/boots/pure_branch",
+      "regression/boots/step_limit",
+      "focused/guard_18",
+      "focused/guard_44"
+    ],
+    "unchanged": 225
+  },
+  "power": {
+    "active_rows": 29814744,
+    "coordinates": 11857643544,
+    "forward_terms": 43282440,
+    "matched": [
+      {
+        "kernel_ratio": 1.4001740380613674,
+        "m": 0,
+        "n": 3,
+        "setup_and_rounds_ratio": 1.128210092359553
+      },
+      {
+        "kernel_ratio": 0.9205696915109209,
+        "m": 12,
+        "n": 16,
+        "setup_and_rounds_ratio": 0.8194886440908473
+      },
+      {
+        "kernel_ratio": 0.5380166838848672,
+        "m": 122,
+        "n": 23,
+        "setup_and_rounds_ratio": 0.13500927458709214
+      },
+      {
+        "kernel_ratio": 0.9494650236823732,
+        "m": 45,
+        "n": 45,
+        "setup_and_rounds_ratio": 0.5144136563082287
+      },
+      {
+        "kernel_ratio": 0.5149446810003464,
+        "m": 192,
+        "n": 96,
+        "setup_and_rounds_ratio": 0.20339776027513742
+      },
+      {
+        "kernel_ratio": 1.1252094533602588,
+        "m": 611,
+        "n": 337,
+        "setup_and_rounds_ratio": 0.3806427943738532
+      },
+      {
+        "kernel_ratio": 7.212952980168093,
+        "m": 519,
+        "n": 519,
+        "setup_and_rounds_ratio": 2.3724563429066245
+      },
+      {
+        "kernel_ratio": 0.4103091015340113,
+        "m": 3200,
+        "n": 520,
+        "setup_and_rounds_ratio": 0.09791387322789645
+      }
+    ],
+    "rounds": 168,
+    "scaled": [
+      {
+        "active": 30530,
+        "all_ns": 19891933,
+        "capacity": 36882,
+        "compact_arrays": 987646,
+        "dimension": 2098176,
+        "expanded_xy_only": 16785408,
+        "factor": 15.548955091151623,
+        "kind": "regular",
+        "m": 2049,
+        "n": 2049,
+        "prepare_ns": 5698790,
+        "rounds_ns": 2375400,
+        "verification_ns": 11350218
+      },
+      {
+        "active": 122692,
+        "all_ns": 108292621,
+        "capacity": 147474,
+        "compact_arrays": 3949054,
+        "dimension": 33558528,
+        "expanded_xy_only": 268468224,
+        "factor": 248.69221876389506,
+        "kind": "regular",
+        "m": 8193,
+        "n": 8193,
+        "prepare_ns": 27110256,
+        "rounds_ns": 10937713,
+        "verification_ns": 69004050
+      },
+      {
+        "active": 249443,
+        "all_ns": 291787048,
+        "capacity": 299538,
+        "compact_arrays": 8020990,
+        "dimension": 138453120,
+        "expanded_xy_only": 1107624960,
+        "factor": 1026.0346820809248,
+        "kind": "regular",
+        "m": 16641,
+        "n": 16641,
+        "prepare_ns": 60097102,
+        "rounds_ns": 22722922,
+        "verification_ns": 206640850
+      },
+      {
+        "active": 345586,
+        "all_ns": 475923393,
+        "capacity": 448230,
+        "compact_arrays": 11589598,
+        "dimension": 138453120,
+        "expanded_xy_only": 1107624960,
+        "factor": 1026.0346820809248,
+        "kind": "random",
+        "m": 16641,
+        "n": 16641,
+        "prepare_ns": 90783533,
+        "rounds_ns": 33633164,
+        "verification_ns": 253020485
+      },
+      {
+        "active": 1094037,
+        "all_ns": 1214944141,
+        "capacity": 1497690,
+        "compact_arrays": 37475560,
+        "dimension": 138453120,
+        "expanded_xy_only": 1107624960,
+        "factor": 1026.0346820809248,
+        "kind": "regular",
+        "m": 33282,
+        "n": 16641,
+        "prepare_ns": 339334028,
+        "rounds_ns": 128388185,
+        "verification_ns": 738251307
+      },
+      {
+        "active": 491319,
+        "all_ns": 798654945,
+        "capacity": 589788,
+        "compact_arrays": 15793240,
+        "dimension": 536788995,
+        "expanded_xy_only": 4294311960,
+        "factor": 3977.9827701200534,
+        "kind": "regular",
+        "m": 32766,
+        "n": 32766,
+        "prepare_ns": 126592722,
+        "rounds_ns": 47726363,
+        "verification_ns": 619927357
+      }
+    ]
+  },
+  "prior": {
+    "SAT": 10,
+    "UNKNOWN": 6,
+    "UNSAT": 0
+  },
+  "scope": "x86-64 host and unlinked 32-bit compiler outputs. OP63 live verification pending.",
+  "solved": {
+    "SAT": 13,
+    "UNKNOWN": 1,
+    "UNSAT": 2
+  },
+  "sources": {
+    "check_power.json": "0af45b80d2ec77057348b19f3f56655e854979282111eda8e7f2e0db277f67bd",
+    "check_repair.json": "8d24dae5f8a51037b7975fa2e8461d466e86b23ff2a94953fa5674135cdfb786",
+    "check_scale_guest.json": "a8bf30f9c7f1432a582f5db1e0ca8842f0d637229489e1579906eb43b0e25dbe",
+    "check_sparse_solver.json": "277e8a9795df2d28975e77a835c67169f642e5d0398c120e007cecd47d2e9a05",
+    "phase_frontier.json": "bf135cb06df6b25e44f68024130758f8c3cad64a89eec44288b8d6ced60614b8",
+    "scale_archive.json": "32db0072d2ed37ab272695b7bf92da0324c52db24ee67cabc767936dcdfdaf41",
+    "scale_frontier.py": "4a6d95d545f7098287bc3f2d6361ecce041004c6f7ce240deeef999d7454f5c4",
+    "scale_guest_plan.json": "bd6c791d4d20e67eca72cb6a95b76640665f18f3bb8dc6ea3fdbafb89cc45219"
+  },
+  "status": "opt-in, no guest measurements",
+  "verified_input_packets": 23
+}

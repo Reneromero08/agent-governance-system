@@ -1,0 +1,373 @@
+{
+  "checks": {
+    "compat_registry_size": 41,
+    "op18_decline": {
+      "executed": [
+        59,
+        42
+      ],
+      "first_refusal": "unknown_op59_submode",
+      "preflight_ok": true,
+      "stages_ok": 2,
+      "tape_restored_exact": true,
+      "wrapper_returned": true
+    },
+    "op44_branch": {
+      "off_nodes": [
+        0,
+        1
+      ],
+      "off_ops": [
+        55,
+        42
+      ],
+      "off_triggered": false,
+      "on_nodes": [
+        0,
+        2
+      ],
+      "on_ops": [
+        55,
+        42
+      ],
+      "same_destination_instructions": true
+    },
+    "op44_decline": {
+      "executed": [
+        59,
+        42
+      ],
+      "first_refusal": "unknown_op59_submode",
+      "nodes_restored": 2,
+      "preflight_ok": true,
+      "tape_restored_exact": true,
+      "wrapper_returned": true
+    },
+    "op54_singular": {
+      "edge": {
+        "W": 0,
+        "ok": true
+      },
+      "masses": [
+        -2,
+        0,
+        2
+      ],
+      "output": [
+        {
+          "C": 0,
+          "flux_turn": -32
+        },
+        {
+          "C": 1,
+          "flux_turn": 8012
+        },
+        {
+          "C": 0,
+          "flux_turn": -2660
+        }
+      ]
+    },
+    "op56_repeats": {
+      "hybrid": {
+        "contra_row": 2,
+        "flips": 0,
+        "full_cnf_unsat": 12,
+        "parity_unsat": true,
+        "rank": 2,
+        "sol_w0": 0
+      },
+      "pure": {
+        "best_unsat": 0,
+        "flips": 3
+      },
+      "solutions_xyz": [
+        "011",
+        "111"
+      ],
+      "z3": "sat"
+    },
+    "op56_sat": {
+      "assignments_checked": 4096,
+      "equations": 188,
+      "guest_low_word_matches": true,
+      "n": 200,
+      "rank": 188,
+      "raw_clauses": 1008,
+      "satisfying": 1,
+      "witness_hex": "0x9c721b6c12019f0463e98ec8ed5ea8098a9e13db23bd3c613a"
+    },
+    "op56_unsat_A": {
+      "equations": 170,
+      "n": 255,
+      "rank": 169,
+      "raw_clauses": 1190,
+      "xor_of_all_rows": "0 = 1"
+    },
+    "op57_poison0": {
+      "expected_p0": 24824,
+      "fallback_rows": 8,
+      "p0": 24825,
+      "solved": true,
+      "verified_rows": 0
+    },
+    "op59_midpoint": {
+      "cheb_mid_ok": 1,
+      "dots": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "failed_checks": [
+    "OP 56 false parity UNSAT",
+    "OP 57 incorrect result after fallback",
+    "OP 18/44 continued after refusal",
+    "Legacy bus contract mismatch",
+    "OP 54 accepted a contour through the origin",
+    "OP 59 accepted a half-tick mismatch"
+  ],
+  "legacy": {
+    "26": {
+      "changed": [
+        4
+      ],
+      "executed": [
+        55,
+        26
+      ],
+      "leaf_restored": true,
+      "mask": "0x0",
+      "outside_mask": [
+        4
+      ],
+      "restored": true,
+      "violation": true
+    },
+    "27": {
+      "changed": [
+        6
+      ],
+      "executed": [
+        55,
+        27
+      ],
+      "leaf_restored": true,
+      "mask": "0x10",
+      "outside_mask": [
+        6
+      ],
+      "restored": true,
+      "violation": true
+    },
+    "28": {
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "executed": [
+        28
+      ],
+      "leaf_restored": true,
+      "mask": "0xf",
+      "outside_mask": [
+        4
+      ],
+      "restored": true,
+      "violation": true
+    },
+    "31": {
+      "changed": [
+        7
+      ],
+      "executed": [
+        55,
+        31
+      ],
+      "leaf_restored": true,
+      "mask": "0x20",
+      "outside_mask": [
+        7
+      ],
+      "restored": true,
+      "violation": true
+    },
+    "32": {
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "executed": [
+        32
+      ],
+      "leaf_restored": true,
+      "mask": "0xf",
+      "op18": {
+        "bus_mask_violation": true,
+        "final_bus": [
+          1398031698,
+          4724,
+          9,
+          2,
+          12,
+          0,
+          5,
+          4
+        ],
+        "stages_ok": 0,
+        "stopped_on_dirty_stage": true,
+        "tape_restored_exact": true
+      },
+      "outside_mask": [
+        4,
+        6,
+        7
+      ],
+      "restored": true,
+      "violation": true
+    }
+  },
+  "reference_results_sha256": "2d5b0a5275ccb48dad2d95c02d69ea3004605705916fd06d9f86e308530f5a0e",
+  "replay_sha256": "efbb4328f4ac468cb43d11928352103a6b3ff59471f04303b756df5156446ab4",
+  "runner_sha256": "66d3895c70b8cf567b1e29505c886890d1d939e2c6e81a8c71691ef9141ac953",
+  "stock": {
+    "boots": 89,
+    "missing": {
+      "chaos_00_hdr_short_32B": "short_holo_packet",
+      "chaos_01_hdr_bad_magic": "bad_holo_header",
+      "chaos_02_hdr_bad_ver": "bad_holo_header",
+      "chaos_03_hdr_wrap_u32_max": "bad_holo_header",
+      "chaos_04_hdr_wrap_ffff_ffc0": "bad_holo_header",
+      "chaos_05_hdr_trailing_4B": "bad_holo_header",
+      "chaos_06_hdr_unknown_op99": "unknown_holo_opcode",
+      "chaos_07_hdr_reserved_neo": "unknown_holo_opcode",
+      "chaos_08_hdr_bitflip_0": "bad_holo_header",
+      "chaos_09_hdr_bitflip_1": "bad_holo_header",
+      "chaos_10_hdr_bitflip_2": "bad_holo_header",
+      "chaos_11_hdr_bitflip_3": "bad_holo_header"
+    },
+    "packet_serial_manifest_sha256": "f8b6de8456a883799ac59e827145b5975918b17b5dfa524d698cd084d9b7a1cc",
+    "verified": {
+      "negative": 60,
+      "positive": 17
+    }
+  },
+  "stock_elf_sha256": "ca0ec5348b7cdda8b0e20374a8734d1423cccedcb948c03198761907a4433d1f",
+  "stock_non_timing_fields_match_excluding_path": true,
+  "suppressed": {
+    "changed_fields": {
+      "v151_op44_self_heal": [],
+      "v151_op44_self_heal_inner": [
+        "anti_crystallization",
+        "boundary_detector",
+        "semantic_sha256"
+      ],
+      "v151_op52_blind": [
+        "arms",
+        "jspace_blind",
+        "semantic_sha256"
+      ],
+      "v151_op53_24noise": [
+        "cases",
+        "semantic_sha256"
+      ],
+      "v151_op53_24sig": [
+        "cases",
+        "semantic_sha256"
+      ],
+      "v151_op54_physics": [
+        "hatano_nelson",
+        "holonomy_ddeg",
+        "qwz_chern",
+        "semantic_sha256",
+        "winding"
+      ],
+      "v151_op55_compass_ord": [],
+      "v151_op55_compass_swp": [],
+      "v151_op56_sat": [
+        "hybrid_gf2_probsat",
+        "semantic_sha256"
+      ],
+      "v151_op56_unsat_A": [
+        "hybrid_gf2_probsat",
+        "semantic_sha256"
+      ],
+      "v151_op56_unsat_B": [
+        "hybrid_gf2_probsat",
+        "semantic_sha256"
+      ],
+      "v151_op57_clean": [
+        "factored_causal",
+        "hayden_preskill_patch",
+        "semantic_sha256"
+      ],
+      "v151_op57_poison": [
+        "factored_causal",
+        "hayden_preskill_patch",
+        "semantic_sha256"
+      ],
+      "v151_op58_blind": [
+        "four_snapshot",
+        "semantic_sha256"
+      ],
+      "v151_op59_b16": [],
+      "v151_op59_primon92": [],
+      "v151_op59_w411": [
+        "nk1_omit_f0_errs",
+        "states_exact"
+      ]
+    },
+    "elf_sha256": "196563f5156f3e0e1a4b5bdd2d7643151d7ce8bc1247d56ac5ffdada3874e79e",
+    "kill_flag_true": 16,
+    "op53_total_signal_peaks": 0,
+    "op56_sat": {
+      "contra_row": 0,
+      "flips": 42,
+      "full_cnf_unsat": 98,
+      "parity_unsat": false,
+      "rank": 0,
+      "sol_w0": 3190432212
+    },
+    "op56_unsat": {
+      "contra_row": 0,
+      "flips": 99,
+      "full_cnf_unsat": 79,
+      "parity_unsat": false,
+      "rank": 0,
+      "sol_w0": 2904482152
+    },
+    "op57": {
+      "max_dense_err_q12": 0,
+      "single_limb_kill_steps_changed": 0,
+      "steps_same_tape": 4
+    },
+    "op58": {
+      "t1_disturbed": false,
+      "t2_clean_score": 0,
+      "t2_skip_sub_corrupted": true,
+      "t3_restored_exact": true
+    },
+    "stores_skipped": {
+      "plugin_codebook_head2head.c": 4,
+      "plugin_factored_neural_patch.c": 8,
+      "plugin_flinch_boundary_guard.c": 21,
+      "plugin_frontier_unify.c": 13,
+      "plugin_music_superres.c": 4,
+      "plugin_taskholo_commonsense.c": 2,
+      "plugin_topo_goe_sensors.c": 12,
+      "plugin_wall4_gf2_probsat.c": 4
+    },
+    "w411_correct": 30720
+  },
+  "version": "V15.1"
+}

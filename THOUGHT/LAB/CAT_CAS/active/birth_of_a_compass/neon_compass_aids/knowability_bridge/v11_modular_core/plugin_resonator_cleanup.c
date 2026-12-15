@@ -294,6 +294,7 @@ static void run_op_resonator_cleanup(
     }
     v11_serial_puts("]}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_resonator_cleanup(void) {

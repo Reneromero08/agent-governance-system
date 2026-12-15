@@ -477,7 +477,7 @@ static void run_op_music_superres(
     v11_serial_puts(",\"dirty_cells_used\":128,\"all_jacobi_certified\":");
     v11_serial_puts(all_cert ? "true" : "false");
     v11_serial_puts(",\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"n_cases\":"); v11_serial_put_u32(n_cases);
     v11_serial_puts(",\"cases\":[");
     for (uint32_t c = 0U; c < n_cases; c++) {
@@ -498,6 +498,7 @@ static void run_op_music_superres(
     }
     v11_serial_puts("]}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_music_superres(void) {

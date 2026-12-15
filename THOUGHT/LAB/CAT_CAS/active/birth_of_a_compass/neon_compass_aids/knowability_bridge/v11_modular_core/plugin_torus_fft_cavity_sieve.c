@@ -303,6 +303,7 @@ static void run_op_torus_fft_cavity_sieve(
     v11_serial_puts(",\"white_unstructured_negative\":"); p50_emit_m(&whiteB);
     v11_serial_putc('}');
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_torus_fft_cavity_sieve(void) {

@@ -1,0 +1,171 @@
+{
+  "direct_bytes": 3837,
+  "direct_frame_bytes": 85,
+  "faults": {
+    "batch_edits": 6,
+    "extended_frames": 1,
+    "packet_edits": 12,
+    "recomputed_seal_edits": 12,
+    "single_bit_flips": 680,
+    "truncated_frames": 85
+  },
+  "inspected": 237,
+  "median_byte_ratio": 76.1951219512195,
+  "median_decode_ns": 5712756.0,
+  "negative": [
+    "boots/chaos_68_op57_tampered_wlow_sha",
+    "contract/boots/prefix_only",
+    "regression/boots/invalid_fallback",
+    "regression/boots/nonunique",
+    "suppress/boots/suppressed_57_clean",
+    "suppress/boots/suppressed_57_poison",
+    "boots/guarded_dense_range",
+    "boots/guarded_factor_range"
+  ],
+  "paired": [
+    {
+      "decode_ns": [
+        6247895,
+        6067961,
+        5910630,
+        6102807,
+        5732027,
+        5690688,
+        5725455
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "cf0a834e8ac73b42f70770154f07cdc79474a5a47537b9709a3d77a657ab17d3",
+      "ratio": 76.1951219512195,
+      "raw_bytes": 62480,
+      "seed": 382074880,
+      "serial_sha256": "96d0d8100192be4491b974d7ce46c7e81077b03448f6f8f9a6703744b42918d8",
+      "wire_sha256": "c52b76c6f8d3b56bbab6774dc1636579db0d9fe49a832bf9d0c0d92df4f3f623"
+    },
+    {
+      "decode_ns": [
+        5821169,
+        5711188,
+        5675800,
+        5678104,
+        5781823,
+        5746585,
+        5678224
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "c6b927b8f08e6e4adf53b355786b6011a3fa0b5634e4ba1a3759198d8b0b6a16",
+      "ratio": 76.19146341463414,
+      "raw_bytes": 62477,
+      "seed": 382074881,
+      "serial_sha256": "507effff8dfbeebc5fb44328f14e0e286884912cb69e3629a288cab842cf5705",
+      "wire_sha256": "c5db0d901a71e45c2c3738bc4daf89f97f0426b8aa35eff9deb3a9133fc3af0a"
+    },
+    {
+      "decode_ns": [
+        5750543,
+        5684907,
+        5708352,
+        5756244,
+        5694997,
+        5742357,
+        5746435
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "2901beac72c68c6da94ddbebf416eaf7b3c59455854648a6748c2e1815d72b21",
+      "ratio": 76.1951219512195,
+      "raw_bytes": 62480,
+      "seed": 382074882,
+      "serial_sha256": "5b1a67cb188eb46835cc4dea1ca82db3dbbe0d2cdab4c46a5a07266e8dcc12d0",
+      "wire_sha256": "97c6e6b0bf8357a3000e01d1d1c5d911b5d2c6b1ac651bb30c329d6cbaa32ccb"
+    },
+    {
+      "decode_ns": [
+        5724283,
+        5700367,
+        5686581,
+        5686620,
+        5704986,
+        5681080,
+        5669849
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "2b2ce89bb3d256c4416ec42f39f6763c4a03c5e4bfa5d2905934eba9e55e2d52",
+      "ratio": 76.19390243902438,
+      "raw_bytes": 62479,
+      "seed": 382074883,
+      "serial_sha256": "5b019869f6b94940ab41b4998a1a530cf44671c0d912c60bde9208c5c1599115",
+      "wire_sha256": "aee67a4f5467587e648621ebdf0f7dbcd2601d938209b28d0755a2db37fa6eda"
+    },
+    {
+      "decode_ns": [
+        5758067,
+        5804246,
+        5714324,
+        5672293,
+        5673545,
+        5642296,
+        5767405
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "004d7a205f05d6c794af7042b5dcc292f7eb0f86130f5f030922cdedb9de7d01",
+      "ratio": 76.1951219512195,
+      "raw_bytes": 62480,
+      "seed": 382074884,
+      "serial_sha256": "22296f119a3bc540bd00148b3d11648e4037b1dcb551a2edb01583db2f6779e4",
+      "wire_sha256": "3526497d9f2c6df043be89ce4721d8fc33a4d8b8758a0dbf2667dd73ce4bc2e3"
+    },
+    {
+      "decode_ns": [
+        5845424,
+        5749090,
+        5743179,
+        5700026,
+        5687593,
+        5617889,
+        5622508
+      ],
+      "frame_bytes": 820,
+      "packet_sha256": "9ad3177e6ac992ba642ee748190475d846014c33503aa3678ae8c412761ff959",
+      "ratio": 76.19634146341464,
+      "raw_bytes": 62481,
+      "seed": 382074885,
+      "serial_sha256": "35b09372140f1a6dac3bdb91eae4f0731a1d7050e3b6e48d3951d4d08b2912ca",
+      "wire_sha256": "54eebbe26f523c2c5dd21c6d434243b728b3fc70e872c2457f8a7ab2b9162165"
+    }
+  ],
+  "scope": "Offline reconstruction from original QEMU records. No guest execution timed.",
+  "sources": {
+    "check_seal.py": "32dc7ba62766f719bb1d011fa1f918c70941352dbc139af76f75c5da46ae5a5b",
+    "guarded_feedback_receipt.json": "0b635432deb61fe3c91aab10e0ce8cf5aa3030f1603fba6168484bab618dce11",
+    "guarded_regression_receipt.json": "0ef1fe6766f0863b42e5c6dcfb3f131fdce13a69dd079aab44608d9a0170a5a2",
+    "revision_comparison.json": "2e347930bc8d738261b1d5f496713f6345ef099c3798ae2c0dc43c667fa59f88",
+    "seal.py": "95684e47f2922145be1d5703fb87716ece79931aa9c475b6001b3ac5363a9dda"
+  },
+  "successful": [
+    "boots/v151_op57_clean",
+    "boots/v151_op57_poison",
+    "ne15/boots/paired_v151_op57_clean",
+    "ne15/boots/paired_v151_op57_poison",
+    "regression/boots/coordinate0",
+    "regression/boots/coordinate1",
+    "regression/boots/coordinate2",
+    "regression/boots/coordinate3",
+    "regression/boots/coordinate4",
+    "regression/boots/coordinate5",
+    "regression/boots/coordinate6",
+    "regression/boots/coordinate7",
+    "regression/boots/fixture_A_False",
+    "regression/boots/fixture_A_True",
+    "regression/boots/fixture_B_False",
+    "regression/boots/fixture_B_True",
+    "regression/boots/fixture_C_False",
+    "regression/boots/fixture_C_True",
+    "boots/A_False",
+    "boots/A_True",
+    "boots/B_False",
+    "boots/B_True",
+    "boots/C_False",
+    "boots/C_True",
+    "boots/coupled"
+  ],
+  "unrelated": 204
+}

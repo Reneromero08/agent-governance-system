@@ -77,6 +77,53 @@ void v11_emit_cap11_hex(const HoloCapV11 *cap) {
         (void)v11_register_module(&d); \
     } while (0)
 
+/* Frozen V10 callbacks return void, including early exits. Mirror their
+ * admission conditions before calling them. Never infer success from UART. */
+int v11_legacy_admit(uint32_t op, const uint8_t *pay, uint32_t len) {
+    static const uint16_t minimum[41] = {
+        [1]=8, [2]=8, [3]=8, [4]=16, [10]=136,
+        [5]=328, [6]=12, [7]=1716, [8]=1716, [9]=8, [11]=24, [12]=160,
+        [13]=8, [14]=24, [15]=12, [16]=12, [17]=4, [19]=4264, [20]=16,
+        [21]=8, [22]=24, [23]=1716, [24]=24, [25]=4100, [26]=4, [27]=12,
+        [28]=20, [29]=24, [30]=1716, [31]=64, [32]=16, [33]=4, [34]=12,
+        [35]=20, [36]=12, [37]=1716, [38]=16+HOLO_CAP9_BYTES,
+        [39]=16+HOLO_CAP10_BYTES, [40]=24+HOLO_CAP10_BYTES
+    };
+    if (op == 0U || op > 40U || op == 18U || len < minimum[op]) return 0;
+    if (op <= 4U) {
+        uint32_t a = rd_u32(pay), b = rd_u32(pay + 4);
+        if (op == 1U) return 8ULL + 4ULL*a + 8ULL*b <= len;
+        if (op == 2U) return 8ULL + 8ULL*a + 44ULL*b <= len;
+        if (op == 3U) return a <= Z2_MAX_VARS && b <= Z2_MAX_CLAUSES && 8ULL+6ULL*b <= len;
+        return a <= CAV_MAX_VARS && b <= CAV_MAX_CLAUSES &&
+               16ULL + 2ULL*(a + (a&1U)) + 6ULL*b <= len;
+    }
+    if (op == 7U)
+        return rd_u32(pay+4) == EB_S && rd_u32(pay+8) == EB_D && rd_u32(pay+12) == EB_H;
+    if (op == 10U || op == 12U) {
+        uint32_t header = op == 10U ? 136U : 160U;
+        uint32_t n = rd_u32(pay + header - 4U);
+        if (n > 4096U) return 0;
+        uint32_t pos = header + ((2U*n + 3U) & ~3U) + 32U;
+        if (pos + 4U > len) return 0;
+        uint32_t count = rd_u32(pay+pos);
+        uint32_t tail = op == 10U ? 13U*23U*4U : 16U*715U*2U;
+        return count <= 160U && pos + 4U + ((count + 3U) & ~3U) + tail <= len;
+    }
+    if (op == 38U) {
+        HoloCapV9 cap;
+        uint8_t digest[32];
+        memcpy(&cap, pay+16, sizeof(cap));
+        for (uint32_t i=0; i<8U; ++i)
+            if (cap.magic[i] != (uint8_t)"HOLOCAP9"[i]) return 0;
+        sha256_bytes((const uint8_t *)&cap, HOLO_CAP9_SEAL_OFF, digest);
+        if (sha_eq(digest, cap.seal_sha)) return 1;
+        for (uint32_t i=8; i<HOLO_CAP9_BYTES; ++i)
+            if (pay[16U+i]) return 0;
+    }
+    return 1;
+}
+
 void v11_register_legacy_ops(void) {
     REG_OP( 1U, "WALL3_H5_H6",             0U,  511U,  512U, 0x00U, 0x00U, 0U,  0U, run_op_wall3_h5_h6);
     REG_OP( 2U, "WALL3_H3_TREE",           0U,  511U,  512U, 0x00U, 0x00U, 0U,  0U, run_op_wall3_h3_tree);
@@ -102,13 +149,13 @@ void v11_register_legacy_ops(void) {
     REG_OP(23U, "EB_COMPASS_BIRTHDAY",     0U,  399U,  400U, 0x09U, 0x20U, 0U,  0U, run_op_eb_compass_birthday);
     REG_OP(24U, "WALL4_SOFTSIGN_YLAN",     0U,  599U,  600U, 0x09U, 0xA0U, 0U,  0U, run_op_wall4_softsign_ylan);
     REG_OP(25U, "PRIMON249_6CHECK",        0U,  511U,  512U, 0x01U, 0x10U, 0U,  0U, run_op_primon249_6check);
-    REG_OP(26U, "COMPASS_MDL_EM_GUARD",    0U, 1023U, 1024U, 0x00U, 0x00U, 0U,  0U, run_op_compass_mdl_em_guard);
-    REG_OP(27U, "PRIMON248_BITPLANE5",     0U,  511U,  512U, 0x01U, 0x10U, 0U,  0U, run_op_primon248_bitplane5);
-    REG_OP(28U, "COMPASS_VOI_JITTER",      0U,  511U,  512U, 0x00U, 0x0FU, 0U,  0U, run_op_compass_voi_jitter);
+    REG_OP(26U, "COMPASS_MDL_EM_GUARD",    0U, 1023U, 1024U, 0x11U, 0x10U, 0U,  0U, run_op_compass_mdl_em_guard);
+    REG_OP(27U, "PRIMON248_BITPLANE5",     0U,  511U,  512U, 0x01U, 0x40U, 0U,  0U, run_op_primon248_bitplane5);
+    REG_OP(28U, "COMPASS_VOI_JITTER",      0U,  511U,  512U, 0x00U, 0x1FU, 0U,  0U, run_op_compass_voi_jitter);
     REG_OP(29U, "WALL4_SKY_SOFTSIGN",      0U,  599U,  600U, 0x09U, 0xA0U, 0U,  0U, run_op_wall4_sky_softsign);
     REG_OP(30U, "EB_COMPASS_PACKED4096",   0U,  399U,  400U, 0x09U, 0x20U, 0U,  0U, run_op_eb_compass_packed4096);
-    REG_OP(31U, "WALL2_TWOTAPE_BOUNCE", 2048U, 2399U,  352U, 0x09U, 0x20U, 0U,  0U, run_op_wall2_twotape_bounce);
-    REG_OP(32U, "WAVE34A_COLD48_BUS",      0U,  511U,  512U, 0x00U, 0x0FU, 0U,  0U, run_op_wave34a_cold48_bus);
+    REG_OP(31U, "WALL2_TWOTAPE_BOUNCE", 2048U, 2399U,  352U, 0x29U, 0xA0U, 0U,  0U, run_op_wall2_twotape_bounce);
+    REG_OP(32U, "WAVE34A_COLD48_BUS",      0U,  511U,  512U, 0x00U, 0xFFU, 0U,  0U, run_op_wave34a_cold48_bus);
     REG_OP(33U, "WAVE34B_GF2053",          0U,  511U,  512U, 0x01U, 0x10U, 0U,  0U, run_op_wave34b_gf2053);
     REG_OP(34U, "WAVE33B_CA3_128",         0U,  511U,  512U, 0x01U, 0x10U, 0U,  0U, run_op_wave33b_ca3_128);
     REG_OP(35U, "WALL3_SLM2_SUB120",       0U,  511U,  512U, 0x09U, 0x60U, 0U,  0U, run_op_wall3_slm2_sub120);

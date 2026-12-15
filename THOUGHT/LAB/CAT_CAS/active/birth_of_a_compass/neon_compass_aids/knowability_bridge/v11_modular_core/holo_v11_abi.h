@@ -108,6 +108,25 @@ typedef struct {
 int                   v11_register_module(const HoloModuleDesc *desc);
 const HoloModuleDesc *v11_find_module(uint32_t opcode);
 uint32_t              v11_module_count(void);
+
+/* The V11 callback layout stays frozen. Composable leaves explicitly commit
+ * once after successful execution. Returning without a commit is a refusal.
+ * Stages run synchronously, never recursively, on one guest CPU. */
+void v11_leaf_complete(void);
+/* An opt-in external wire format can report a different logical operation.
+ * It uses a leaf payload digest and full-tape SHA, also when composed. */
+int v11_register_payload_module(const HoloModuleDesc *desc, uint32_t logical_opcode);
+int v11_legacy_admit(uint32_t op, const uint8_t *pay, uint32_t len);
+const char *v11_leaf_admission(const HoloModuleDesc *m, const uint8_t *pay, uint32_t len);
+typedef struct {
+    int refused, dirty, bus_violation;
+    uint8_t work_sha[32];
+} HoloStageResult;
+int v11_execute_stage(const HoloModuleDesc *m, volatile uint32_t *tape,
+    volatile uint32_t *kill_tape, const uint8_t *pay, uint32_t len,
+    const uint8_t work_sha[32], const uint8_t initrd_sha[32], const uint8_t holo_sha[32],
+    uint32_t initrd_len, const uint8_t abc_sha[32], HoloStageResult *result);
+
 const HoloModuleDesc *v11_module_at(uint32_t idx);
 
 /* Core hardware & crypto services (exported by v11_legacy_ops.c) */

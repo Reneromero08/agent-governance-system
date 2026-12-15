@@ -259,6 +259,7 @@ static void run_op_wall4_p140_strike(
     for (uint32_t v = 0U; v < n_vars; v++) v11_serial_putc((char)wit_ascii[v]);
     v11_serial_puts("\"}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_wall4_p140_strike(void) {

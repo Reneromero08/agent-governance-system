@@ -792,6 +792,7 @@ static void run_op_holo_turbo_512x(
     v11_serial_puts("\",\"minted_capsule_hex\":\""); v11_emit_cap11_hex(&out_cap);
     v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_skip ? "true" : "false");
     v11_serial_puts("}"); v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_wall1_turbo_512x(void) {

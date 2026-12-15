@@ -1,0 +1,31 @@
+{
+  "faults": [
+    "inject",
+    "read",
+    "inverse",
+    "coefficient",
+    "switch"
+  ],
+  "jobs": 48,
+  "panels": [
+    "original",
+    "fresh"
+  ],
+  "scope": "Compiler preflight and native controls only",
+  "sources": {
+    "check_live_flip.py": "57112ab57a4a070ebb7415c7566cefbf89390635ad7277581d03341fb566fdb3",
+    "check_live_walsh.py": "ae7ef724e9d54cd47a5b8ba6304e6f438f34d773da37527c3bdc59d2efe2cba9",
+    "check_walsh.json": "5ef7346541381d4bf2e51b626262f097e570b33a7183a711820c650dc6991919",
+    "cnf_throughput.json": "dd9eecc823e00b2ecc2d396b75a5ea5bdb2e5c0a5403fb96a52ae532a148f11b"
+  },
+  "units": {
+    "coefficient": "c63524f83cb85ccfbf095d4fa6a5e833c7930486a96d85a43cb51c661a3d56be",
+    "inject": "a2cb28d62405007d925de76c454bf7722e1e33d64732125823c722e5f701aa6c",
+    "inverse": "5ba9c1af898dc4b9339442156193bff906bfa12974990eee373781d804fd1808",
+    "read": "b216c0b1f2d0f80bf5897805ab3ac0dd3c5246133d4c30200033940b0e8adab7",
+    "selected": "0a2f4d3bbafd3cfee3478fc530873c2dbe834b98b3a001ff552e5afe0aada52f",
+    "switch": "67647631a61a48699f920216f6af5583ac70730cebe466980f4f72b76a0be076",
+    "timed_r2": "3b9fcf5375430d29594593ea2be9636d84da6396037d7336e5ab5ecd8a59b7ac",
+    "timed_selected": "f4f0eaa0b72b2ee64cd2d8dbf21de671a2be76e1c21fe9bf123e99168f90b0d6"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "admission_cases": 40,
+  "admission_sha256": "9d5c3d99c12b90ceebb4ed5ae751b80211dbc8a8d995de82886e5ec9a93d0f86",
+  "candidate": {
+    "arrays": {
+      "g_k2_Q": 9715680
+    },
+    "source_sha256": "db989e180cbdc11d957bf9ad8e16349fb846e00f10ccd2639ee15c0ca9126ff8",
+    "stack_estimates": {
+      "holo_cross_wall_sat": 17376,
+      "v16_extract": 48,
+      "v16_project": 80,
+      "wall4_sky_softsign": 16528,
+      "wall4_softsign_ylan": 16528,
+      "wall4_thick_lanczos": 16536
+    }
+  },
+  "cases": [
+    {
+      "cols": 1,
+      "mode": 0,
+      "source": "eaa19238e0335921ff03f455e13d9400335799a6337a1ae39363d2cc80b7d4db"
+    },
+    {
+      "cols": 1,
+      "mode": 1,
+      "source": "538249130f5b872d87231798c4e2b677074270f2c9048040a269da3c3a23d634"
+    },
+    {
+      "cols": 3,
+      "mode": 2,
+      "source": "ad7133586cf4aaf934605a6e6ef9051e7bbe8cee85d7bc5550773f4592744032"
+    },
+    {
+      "cols": 17,
+      "mode": 1,
+      "source": "489c96ce39e79224e1a9125e38ca8381eff47a6c343ad4e6990701b64158b44a"
+    },
+    {
+      "cols": 36,
+      "mode": 3,
+      "source": "0b5b14f790c3062dec20a1483472c2e142f52a91b8fe6a83a6f84351d64a916b"
+    },
+    {
+      "cols": 105,
+      "mode": 2,
+      "source": "41b4ed76ff2bb51e707a403b7e934aaecdde793497221d25e9828d52de792cf2"
+    },
+    {
+      "cols": 253,
+      "mode": 2,
+      "source": "d4dfa2149f57821cbe09c675f6cb495c71c2a3d53ff7b9f13123aba9588dad47"
+    },
+    {
+      "cols": 511,
+      "mode": 2,
+      "source": "10a43fb4dbc12c9a443048ff5ca955f58243b6ebf9569d4deabdf675fd1eb609"
+    },
+    {
+      "cols": 1024,
+      "mode": 2,
+      "source": "1a8341e1f983d8d040bf5a65cd4960bb8c2bd60ac1f0a52553994f54f7d59733"
+    }
+  ],
+  "compiler_rank_words": 15608,
+  "host": [
+    {
+      "n": 17,
+      "pairs": 136,
+      "retained_words": 1088,
+      "seed": 1372211,
+      "sha256": "78b4e42d9b5536935b842ab531430e0ada95b26a79d4529aa753b4829384a904"
+    },
+    {
+      "n": 144,
+      "pairs": 10296,
+      "retained_words": 82368,
+      "seed": 1372338,
+      "sha256": "91799f7f1303d0dcfa148ff62fbbbb0ed9cd9b095a71bf8cc396af3c35c0738c"
+    },
+    {
+      "n": 520,
+      "pairs": 134940,
+      "retained_words": 1079520,
+      "seed": 1372714,
+      "sha256": "714c7571776311dc9ba004de1bfeb014b0edc5528a9f704329b9490cdbc4969e"
+    }
+  ],
+  "original": {
+    "arrays": {
+      "g_k2_Q": 9715680,
+      "g_k2_evecs": 2159040
+    },
+    "source_sha256": "8fef965e14f557010ec55edc552aabaebb9ed670eb8bb9ab875efa31c53b2489",
+    "stack_estimates": {
+      "holo_cross_wall_sat": 17384,
+      "wall4_sky_softsign": 16504,
+      "wall4_softsign_ylan": 16504,
+      "wall4_thick_lanczos": 16504
+    }
+  },
+  "scope": "32-bit assembly, C++20 expression checks and NumPy model only",
+  "sources": {
+    "check_reversible.py": "1221c6caab078d7781ad9aaa9c31187ff6d0dc6a0e1387b780f7ab772c760dce",
+    "check_ritz.py": "596eaada065c31ec334659a1887a4576fd3754228bc5109febd805ff097b33d7",
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "ritz.h": "438ced185cecb2dd083275bf7c2d8afe2c1441a16854d73f907a60a4ec5468ef",
+    "ritz_build.py": "84c475c7de5629c8c8d084e9d381a22d97d2a4fe7bd59e28e5fdd38c4874bb6c",
+    "seal_build.py": "70bfa894a852fca095b9ec3cb023c5159db569445507108d1425adf4bc07b586",
+    "verify_chain.py": "63b9f178e902c20caf012ba40c81b33c232a04ad8256eea904c39cf2357b779c"
+  }
+}

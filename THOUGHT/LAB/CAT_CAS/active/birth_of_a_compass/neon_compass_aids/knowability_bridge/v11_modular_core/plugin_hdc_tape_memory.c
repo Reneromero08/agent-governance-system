@@ -184,6 +184,7 @@ static void p43_run_persistent_hdc_cap(
     v11_serial_puts("\",\"minted_hdc_cap_hex\":\""); p43_emit_hex((const uint8_t *)&cap, P43_HDC_CAP_SZ);
     v11_serial_puts("\"}");
     v11_emit_json_end();
+    if (!tamper_rejected) v11_leaf_complete();
 }
 
 static inline uint32_t p43_rd_u32(const uint8_t *p) {
@@ -547,6 +548,7 @@ static void run_op_hdc_tape_memory(
     v11_serial_puts("},\"nk1_skip_sub\":"); p43_emit_metrics(&nk1_skip_sub);
     v11_serial_putc('}');
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_hdc_tape_memory(void) {

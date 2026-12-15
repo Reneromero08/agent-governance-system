@@ -1,0 +1,104 @@
+{
+  "callbacks": {
+    "cases": 6,
+    "median": 0.9988866494916346,
+    "ratios": {
+      "11": 0.9745847715652054,
+      "14": 1.000547157430835,
+      "22": 0.9953702231809765,
+      "24": 0.9982778827291594,
+      "29": 1.0001782356244018,
+      "40": 0.9994954162541099
+    },
+    "wins": 2
+  },
+  "cases": 39,
+  "controls": {
+    "aggregate": "ed06189645f1eb9da721455711e4e104a2895227825118a03c342c1b1b5c7fa3",
+    "cases": 148,
+    "words": 50950
+  },
+  "guest_pairs": 21,
+  "guest_status": "pending",
+  "legacy_fraction": 0.4118198137101303,
+  "malformed": 94,
+  "original_bss_fraction": 0.38907097806808133,
+  "original_image_bss": 19503264,
+  "products": {
+    "exact": {
+      "cases": 8,
+      "largest": 1.3400282361401379,
+      "maximum": 1.4936250430288014,
+      "median": 1.2545371078089276,
+      "minimum": 0.6373380883826587,
+      "wins": 5
+    },
+    "plain": {
+      "cases": 8,
+      "largest": 1.1551495202322388,
+      "maximum": 1.2462779659310586,
+      "median": 1.1005110288031026,
+      "minimum": 0.7513410168770261,
+      "wins": 5
+    }
+  },
+  "removed_bytes": 7588154,
+  "scope": "Legacy static symbols and native arithmetic. No boot or whole-kernel peak measurement.",
+  "sources": {
+    "check_phase.json": "28971f89da66cca11219dc49597afcb5024df29fbdeddab5920c5f1a2f20c65f",
+    "flip_frontier.json": "ac74426625f2cc33c3df33a3a0d4e1507d71b9bb6c457021bf6aa669949adac9",
+    "phase_frontier.py": "a5eaf405e57a0e64b6c05ca1a3ecb6f3e37e504a6079eef58a745031b081e4db",
+    "phase_guest_plan.json": "3b9bef6ff81b3ea1d731d4e40eec3a6488f8ede35d607854e38602164959245c",
+    "phase_preflight.json": "fe2abe64c35ccaa263df255cb76fd1e098523abbea2dbfcbce6885956622f221",
+    "phase_search.json": "d4dd07acd04f41a6731828e83ff8ffdd308e0bf08ba3d77098a9288dfe192859"
+  },
+  "static": {
+    "dense_plain": 10835674,
+    "direct": 10835674,
+    "mixed": 10837754,
+    "offsets": 10837754,
+    "r2": 18425908,
+    "ritz": 16266868
+  },
+  "variants": {
+    "nondominated": [
+      "direct",
+      "offsets",
+      "dense_plain",
+      "mixed"
+    ],
+    "tuning_costs": {
+      "dense_plain": {
+        "caller": 16504,
+        "exact": 847795.1310763889,
+        "plain": 1065530.447048611,
+        "static": 10835674
+      },
+      "direct": {
+        "caller": 16504,
+        "exact": 862729.21875,
+        "plain": 1053340.4140625,
+        "static": 10835674
+      },
+      "mixed": {
+        "caller": 16504,
+        "exact": 689555.8307291666,
+        "plain": 1112351.904513889,
+        "static": 10837754
+      },
+      "offsets": {
+        "caller": 16504,
+        "exact": 692780.4409722222,
+        "plain": 855456.0659722222,
+        "static": 10837754
+      },
+      "r2": {
+        "caller": 16504,
+        "exact": 1089017.177951389,
+        "plain": 1109711.46875,
+        "static": 18425908
+      }
+    }
+  },
+  "winner": "offsets"
+}

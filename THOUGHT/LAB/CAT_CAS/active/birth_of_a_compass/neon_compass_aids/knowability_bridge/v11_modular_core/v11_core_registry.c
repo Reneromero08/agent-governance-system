@@ -39,10 +39,11 @@ _Static_assert(sizeof(v11_pkt_hdr_t) == 64U, "v11_pkt_hdr_t must match V10/NEO 6
 
 static HoloModuleDesc g_v11_mods[V11_MAX_MODULES];
 static uint32_t       g_v11_nmods = 0U;
+static uint32_t       g_payload_op[V11_MAX_MODULES];
 static int            g_v11_mb_magic_ok = 0;
 
 /* Kernel-private shadow copy for fail-closed dirty-stage rollback (16 KB BSS) */
-static uint32_t g_v11_shadow_work[HOLO_V11_BUS_BASE];
+static uint32_t g_v11_stage_snapshot[HOLO_V11_TAPE_CELLS];
 static uint32_t g_v11_shadow_bus[HOLO_V11_BUS_WORDS];
 
 static inline uint32_t c_rd_u32(const uint8_t *p) {
@@ -70,7 +71,7 @@ int v11_register_module(const HoloModuleDesc *desc) {
         desc->opcode == HOLO_OP_PIPELINE ||
         desc->opcode == HOLO_OP_IR_ROUTER ||
         desc->opcode == HOLO_OP_NEO_UART_RESERVED) return 0;
-    if (!c_valid_ascii_name(desc->name)) return 0;
+    if (!c_valid_ascii_name(desc->name) || desc->opcode == 0xFFFFFFFEU || desc->reserved) return 0;
     if (desc->range_hi >= HOLO_V11_BUS_BASE || desc->range_lo > desc->range_hi) return 0;
     uint32_t span = (uint32_t)desc->range_hi - (uint32_t)desc->range_lo + 1U;
     if (desc->scratch_bound > span) return 0;
@@ -81,7 +82,15 @@ int v11_register_module(const HoloModuleDesc *desc) {
         if (g_v11_mods[i].opcode == desc->opcode) return 0;
     }
     if (g_v11_nmods >= V11_MAX_MODULES) return 0;
+    g_payload_op[g_v11_nmods] = 0U;
     g_v11_mods[g_v11_nmods++] = *desc;
+    return 1;
+}
+
+int v11_register_payload_module(const HoloModuleDesc *desc, uint32_t logical_opcode) {
+    if (!desc || !logical_opcode || desc->opcode <= HOLO_OP_FRONTIER_UNIFY ||
+        desc->bus_write_mask || desc->bus_read_mask || !v11_register_module(desc)) return 0;
+    g_payload_op[g_v11_nmods-1U] = logical_opcode;
     return 1;
 }
 
@@ -94,6 +103,70 @@ const HoloModuleDesc *v11_find_module(uint32_t opcode) {
 
 uint32_t v11_module_count(void) { return g_v11_nmods; }
 const HoloModuleDesc *v11_module_at(uint32_t idx) { return (idx < g_v11_nmods) ? &g_v11_mods[idx] : 0; }
+
+/* Avoid two implementations of capsule admission and of the commit rule.
+ * No plugin can recursively dispatch a container. The one active callback
+ * must finish explicitly. A clean tape alone says nothing about its answer. */
+static unsigned stage_commits;
+void v11_leaf_complete(void) {
+    if (v11_get_in_pipeline() && stage_commits < 2U) ++stage_commits;
+}
+
+const char *v11_leaf_admission(const HoloModuleDesc *m, const uint8_t *pay, uint32_t len) {
+    if (!m || !m->fn) return "unregistered_opcode";
+    if (m->range_hi >= HOLO_V11_BUS_BASE || m->return_policy != HOLO_RET_EXACT_SHA256)
+        return "invalid_module_policy";
+    if (!v11_external_route_ok(m->opcode, pay, len)) return "external_route_rejected";
+    if (m->cap_policy == HOLO_CAP_POLICY_CAP10) {
+        uint32_t off = m->cap_payload_off;
+        if (off > len || HOLO_V11_CAP10_BYTES > len - off) return "short_capsule_payload";
+        HoloCapV11 cap;
+        uint8_t check[32];
+        c_memcpy(&cap, pay + off, sizeof cap);
+        if (!v11_verify_cap11(&cap, check)) return "tampered_parent_capsule_preflight";
+    } else if (m->cap_policy != HOLO_CAP_POLICY_NONE) return "unknown_cap_policy";
+    if (m->opcode <= 40U && !v11_legacy_admit(m->opcode, pay, len)) return "invalid_legacy_payload";
+    return 0;
+}
+
+int v11_execute_stage(const HoloModuleDesc *m, volatile uint32_t *tape,
+    volatile uint32_t *kill_tape, const uint8_t *pay, uint32_t len,
+    const uint8_t work_sha[32], const uint8_t initrd_sha[32], const uint8_t holo_sha[32],
+    uint32_t initrd_len, const uint8_t abc_sha[32], HoloStageResult *result) {
+    uint32_t base[HOLO_V11_BUS_WORDS];
+    for (uint32_t i=0; i<HOLO_V11_TAPE_CELLS; ++i) g_v11_stage_snapshot[i] = tape[i];
+    for (uint32_t b=0; b<HOLO_V11_BUS_WORDS; ++b) base[b] = v11_get_bus_base(b);
+    stage_commits = 0U;
+    uint8_t stage_tag[32], full_before[32];
+    const int payload_bound = g_payload_op[m - g_v11_mods] != 0U;
+    if (payload_bound) {
+        v11_sha256_bytes(pay, len, stage_tag);
+        v11_sha256_bytes((const uint8_t *)tape, HOLO_V11_TAPE_BYTES, full_before);
+    }
+    m->fn(tape, kill_tape, pay, len, payload_bound ? full_before : work_sha,
+          initrd_sha, payload_bound ? stage_tag : holo_sha, initrd_len, abc_sha);
+    /* Frozen callbacks have no completion API. Their refusal branches were
+     * checked by v11_legacy_admit and the shared capsule verifier. */
+    if (m->opcode <= 40U) v11_leaf_complete();
+    result->refused = stage_commits != 1U || !v11_get_in_pipeline();
+    v11_set_in_pipeline(1);
+    v11_sha256_bytes((const uint8_t *)tape, HOLO_V11_WORK_BYTES, result->work_sha);
+    result->dirty = !v11_sha_eq(work_sha, result->work_sha);
+    result->bus_violation = 0;
+    for (uint32_t b=0; b<HOLO_V11_BUS_WORDS; ++b) {
+        uint32_t idx = HOLO_V11_BUS_BASE + b;
+        if (base[b] != v11_get_bus_base(b) ||
+            (tape[idx] != g_v11_stage_snapshot[idx] && !(m->bus_write_mask & (1U << b))))
+            result->bus_violation = 1;
+        v11_set_bus_base(b, base[b]);
+    }
+    /* The 88 words above the bus are neither scratch nor communication. */
+    for (uint32_t i=HOLO_V11_BUS_BASE+HOLO_V11_BUS_WORDS; i<HOLO_V11_TAPE_CELLS; ++i)
+        if (tape[i] != g_v11_stage_snapshot[i]) result->dirty = 1;
+    if (!result->refused && !result->dirty && !result->bus_violation) return 1;
+    for (uint32_t i=0; i<HOLO_V11_TAPE_CELLS; ++i) tape[i] = g_v11_stage_snapshot[i];
+    return 0;
+}
 
 /* OP 42: Introspect live modular registry (NEO & host self-check!) */
 static void run_op_registry_introspect(
@@ -110,7 +183,7 @@ static void run_op_registry_introspect(
     v11_serial_puts("{\"opcode\":42,\"op_name\":\"HOLO_REGISTRY_INTROSPECT\",\"mb_magic_ok\":");
     v11_serial_puts(g_v11_mb_magic_ok ? "true" : "false");
     v11_serial_puts(",\"abi_version\":"); v11_serial_put_u32(HOLO_V11_ABI_VERSION);
-    v11_serial_puts(",\"hardening_version\":151");
+    v11_serial_puts(",\"hardening_version\":151,\"stage_commit_version\":1");
     v11_serial_puts(",\"tape_addr\":"); v11_serial_put_u32(HOLO_V11_TAPE_ADDR);
     v11_serial_puts(",\"bus_base\":"); v11_serial_put_u32(HOLO_V11_BUS_BASE);
     v11_serial_puts(",\"sha_abc\":\""); v11_serial_put_sha(abc_sha);
@@ -134,10 +207,15 @@ static void run_op_registry_introspect(
         v11_serial_puts(",\"br\":"); v11_serial_put_u32(m->bus_read_mask);
         v11_serial_puts(",\"bw\":"); v11_serial_put_u32(m->bus_write_mask);
         v11_serial_puts(",\"cp\":"); v11_serial_put_u32(m->cap_policy);
+        if (g_payload_op[i]) {
+            v11_serial_puts(",\"receipt_op\":"); v11_serial_put_u32(g_payload_op[i]);
+            v11_serial_puts(",\"payload_sha256\":true,\"full_tape\":true");
+        }
         v11_serial_putc('}');
     }
     v11_serial_puts("]}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 /* Hardened overflow-free pre-Stage-0 admission check across ALL stages in OP 18 */
@@ -164,26 +242,8 @@ static int v11_preflight_validate_pipeline(
             if (pay[pos + z] != 0U) { *out_fail_stage = s; *out_reason = "non_zero_stage_padding"; return 0; }
         }
         const HoloModuleDesc *m = v11_find_module(sub_op);
-        if (!m || !m->fn) { *out_fail_stage = s; *out_reason = "unregistered_opcode"; return 0; }
-        if (m->range_hi >= HOLO_V11_BUS_BASE || m->return_policy != HOLO_RET_EXACT_SHA256) {
-            *out_fail_stage = s; *out_reason = "invalid_module_policy"; return 0;
-        }
-        if (m->cap_policy != HOLO_CAP_POLICY_NONE && m->cap_policy != HOLO_CAP_POLICY_CAP10) {
-            *out_fail_stage = s; *out_reason = "unknown_cap_policy"; return 0;
-        }
-        if (m->cap_policy == HOLO_CAP_POLICY_CAP10) {
-            uint32_t cap_off = (uint32_t)m->cap_payload_off;
-            if (sub_len < HOLO_V11_CAP10_BYTES || cap_off > sub_len - HOLO_V11_CAP10_BYTES) {
-                *out_fail_stage = s; *out_reason = "short_capsule_payload"; return 0;
-            }
-            HoloCapV11 cap;
-            uint8_t chk[32];
-            c_memcpy(&cap, pay + pos + cap_off, HOLO_V11_CAP10_BYTES);
-            /* Strict flags allowlist (bits 0..2 only) + FIPS 180-4 seal verification */
-            if ((cap.flags & ~7U) != 0U || !v11_verify_cap11(&cap, chk)) {
-                *out_fail_stage = s; *out_reason = "tampered_parent_capsule_preflight"; return 0;
-            }
-        }
+        const char *reason = v11_leaf_admission(m, pay + pos, sub_len);
+        if (reason) { *out_fail_stage = s; *out_reason = reason; return 0; }
         pos += padded;
     }
     if (pos != pay_len) { *out_fail_stage = n_stages; *out_reason = "trailing_pipeline_bytes"; return 0; }
@@ -224,7 +284,6 @@ static void run_op_holo_pipeline_v11(
     uint32_t pos = 4U;
     uint8_t sha_work_before[32];
     v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_WORK_BYTES, sha_work_before);
-    for (uint32_t i = 0U; i < HOLO_V11_BUS_BASE; i++) g_v11_shadow_work[i] = tape[i];
     for (uint32_t i = 0U; i < 8U; i++) {
         g_v11_shadow_bus[i] = tape[HOLO_V11_BUS_BASE + i];
         v11_set_bus_base(i, g_v11_shadow_bus[i]);
@@ -235,6 +294,7 @@ static void run_op_holo_pipeline_v11(
     uint32_t stage_ops[16], stage_bus_snaps[16][8];
     uint32_t stages_ok = 0U, stages_restored = 0U;
     int bus_live_in_ram = 0;
+    int leaf_refused = 0;
     int stopped_on_dirty = 0;
     int bus_mask_violation = 0;
 
@@ -242,36 +302,17 @@ static void run_op_holo_pipeline_v11(
     for (uint32_t s = 0U; s < n_stages; s++) {
         uint32_t sub_op  = c_rd_u32(pay + pos); pos += 4U;
         uint32_t sub_len = c_rd_u32(pay + pos); pos += 4U;
-        uint32_t bus_before[8];
-        for (uint32_t b = 0U; b < 8U; b++) bus_before[b] = v11_bus_read(tape, b);
-
         const HoloModuleDesc *m = v11_find_module(sub_op);
-        if (m && m->fn) {
-            m->fn(tape, kill_tape, pay + pos, sub_len, sha_work_before, initrd_sha, holo_sha, initrd_len, abc_sha);
-        }
-        pos += (sub_len + 3U) & ~3U;
-
-        uint8_t sha_work_mid[32];
-        v11_sha256_bytes((const uint8_t *)HOLO_V11_TAPE_ADDR, HOLO_V11_WORK_BYTES, sha_work_mid);
-        int stage_clean = v11_sha_eq(sha_work_before, sha_work_mid);
-
-        /* Enforce runtime bus_write_mask! */
-        uint8_t bus_changed = 0U;
-        for (uint32_t b = 0U; b < 8U; b++) {
-            if (v11_bus_read(tape, b) != bus_before[b]) bus_changed |= (uint8_t)(1U << b);
-        }
-        if (m && ((bus_changed & (uint8_t)(~m->bus_write_mask)) != 0U)) {
-            bus_mask_violation = 1;
-            stage_clean = 0;
-        }
-
-        if (!stage_clean) {
-            /* Fail-closed rollback of dirty work cells from kernel shadow copy */
-            for (uint32_t i = 0U; i < HOLO_V11_BUS_BASE; i++) tape[i] = g_v11_shadow_work[i];
-            stopped_on_dirty = 1;
+        HoloStageResult result;
+        if (!v11_execute_stage(m, tape, kill_tape, pay + pos, sub_len, sha_work_before,
+                               initrd_sha, holo_sha, initrd_len, abc_sha, &result)) {
+            leaf_refused = result.refused;
+            bus_mask_violation = result.bus_violation;
+            stopped_on_dirty = result.dirty;
             break;
         }
-
+        pos += (sub_len + 3U) & ~3U;
+        const uint8_t *sha_work_mid = result.work_sha;
         stage_ops[stages_ok] = sub_op;
         stages_restored++;
 
@@ -327,6 +368,12 @@ static void run_op_holo_pipeline_v11(
     v11_serial_puts(",\"n_stages\":"); v11_serial_put_u32(n_stages);
     v11_serial_puts(",\"stages_ok\":"); v11_serial_put_u32(stages_ok);
     v11_serial_puts(",\"stages_restored\":"); v11_serial_put_u32(stages_restored);
+    v11_serial_puts(",\"leaf_refused\":"); v11_serial_puts(leaf_refused ? "true" : "false");
+    v11_serial_puts(",\"completed\":"); v11_serial_puts(stages_ok == n_stages && restored_exact ? "true" : "false");
+    if (stages_ok < n_stages) {
+        v11_serial_puts(",\"failed_stage\":"); v11_serial_put_u32(stages_ok);
+        v11_serial_puts(",\"failed_opcode\":"); v11_serial_put_u32(c_rd_u32(pay + pos - 8U));
+    }
     v11_serial_puts(",\"stopped_on_dirty_stage\":"); v11_serial_puts(stopped_on_dirty ? "true" : "false");
     v11_serial_puts(",\"bus_mask_violation\":"); v11_serial_puts(bus_mask_violation ? "true" : "false");
     v11_serial_puts(",\"bus_physically_live_in_ram\":"); v11_serial_puts(bus_live_in_ram ? "true" : "false");
@@ -371,7 +418,11 @@ __attribute__((weak)) void run_op_catalytic_ir_router_v12(
 ) {
     (void)tape; (void)kill_tape; (void)pay; (void)pay_len;
     (void)sha_before; (void)initrd_sha; (void)holo_sha; (void)initrd_len; (void)abc_sha;
-    v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"op44_plugin_not_linked\"}\nQEMU_JSON_END\n");
+    v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"op44_plugin_not_linked\",\"tape_initialized\":true,\"sha_tape_before\":\"");
+    v11_serial_put_sha(sha_before);
+    v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_before);
+    v11_serial_puts("\",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
+    v11_serial_puts("\",\"tape_restored_exact\":true}\nQEMU_JSON_END\n");
 }
 
 __attribute__((weak)) void v11_register_external_modules(void) {}
@@ -419,23 +470,23 @@ void kmain(uint32_t mb_magic, uint32_t mbi_addr) {
     v11_sha256_bytes(abc, 3U, abc_sha);
 
     if (!g_v11_mb_magic_ok) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"bad_multiboot_magic\",\"mb_magic_ok\":false}\nQEMU_JSON_END\n");
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"bad_multiboot_magic\",\"mb_magic_ok\":false}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
     const v11_mb_info_t *mbi = (const v11_mb_info_t *)mbi_addr;
     if ((mbi->flags & 8U) == 0U || mbi->mods_count < 1U) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"missing_initrd_holo_module\"}\nQEMU_JSON_END\n");
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"missing_initrd_holo_module\"}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
     const v11_mb_mod_t *mod = (const v11_mb_mod_t *)mbi->mods_addr;
     if (mod->mod_end <= mod->mod_start || !(mod->mod_end <= HOLO_V11_TAPE_ADDR || mod->mod_start >= HOLO_V11_KILL_ADDR + 0x100000U)) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"invalid_initrd_bounds\"}\nQEMU_JSON_END\n");
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"invalid_initrd_bounds\"}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
     const uint8_t *pkt = (const uint8_t *)mod->mod_start;
     uint32_t pkt_len = mod->mod_end - mod->mod_start;
     if (pkt_len < 64U) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"short_holo_packet\"}\nQEMU_JSON_END\n");
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"short_holo_packet\"}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
     uint8_t initrd_sha[32];
@@ -446,14 +497,21 @@ void kmain(uint32_t mb_magic, uint32_t mbi_addr) {
     /* Overflow-safe header length check (prevents 64U + payload_bytes wraparound!) */
     if (hdr.magic[0] != 'H' || hdr.magic[1] != 'O' || hdr.magic[2] != 'L' || hdr.magic[3] != 'O' ||
         hdr.magic[4] != '1' || hdr.magic[5] != '4' || hdr.magic[6] != '0' || hdr.magic[7] != 0 ||
-        hdr.version != 1U || hdr.payload_bytes > pkt_len - 64U || hdr.payload_bytes != pkt_len - 64U) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"bad_holo_header\"}\nQEMU_JSON_END\n");
+        hdr.version != 1U || hdr.flags > 1U || hdr.reserved || hdr.payload_bytes != pkt_len - 64U) {
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"bad_holo_header\"}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
 
     const uint8_t *pay = pkt + 64U;
-    if (!v11_external_route_ok(hdr.opcode, pay, hdr.payload_bytes)) {
-        v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"external_route_rejected\"}\nQEMU_JSON_END\n");
+    const HoloModuleDesc *leaf = v11_find_module(hdr.opcode);
+    int container = hdr.opcode == HOLO_OP_PIPELINE || hdr.opcode == HOLO_OP_IR_ROUTER;
+    const char *reason = 0;
+    if (!container) reason = leaf ? v11_leaf_admission(leaf, pay, hdr.payload_bytes) : "unknown_holo_opcode";
+    else if (!v11_external_route_ok(hdr.opcode, pay, hdr.payload_bytes)) reason = "external_route_rejected";
+    if (reason) {
+        v11_serial_puts("QEMU_JSON_BEGIN\n{\"tape_initialized\":false,\"error\":\"");
+        v11_serial_puts(reason);
+        v11_serial_puts("\"}\nQEMU_JSON_END\n");
         v11_outb(0xF4, 0x01); return;
     }
 
@@ -473,12 +531,7 @@ void kmain(uint32_t mb_magic, uint32_t mbi_addr) {
     } else if (hdr.opcode == HOLO_OP_IR_ROUTER) {
         run_op_catalytic_ir_router_v12(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
     } else {
-        const HoloModuleDesc *m = v11_find_module(hdr.opcode);
-        if (!m || !m->fn) {
-            v11_serial_puts("QEMU_JSON_BEGIN\n{\"error\":\"unknown_holo_opcode\"}\nQEMU_JSON_END\n");
-            v11_outb(0xF4, 0x01); return;
-        }
-        m->fn(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
+        leaf->fn(tape, kill_tape, pay, hdr.payload_bytes, sha_before, initrd_sha, hdr.holo_json_sha, pkt_len, abc_sha);
     }
 
     while ((v11_inb(0x3F8 + 5) & 0x40U) == 0U) {}

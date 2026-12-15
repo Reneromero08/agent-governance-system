@@ -1,0 +1,35 @@
+{
+  "comparisons": 60681,
+  "sources": {
+    "check_moments.py": "97d1acf44ec013cd1a730a54e98f75b3290e9fa106e71f8892111093941f56fb",
+    "gram.h": "4901d8435be0e1792b16b22d852ce1039247e590d9ba354093a7e1b132dae325",
+    "gram_search.py": "e6253d7187ca09e1e5f5be72eef48a9f35e9c5c7519131500890515984ff5796"
+  },
+  "tests": {
+    "1": {
+      "count": 52,
+      "inputs_and_moments_sha256": "3a2fb16e73c8dd2b674d57ef5a415466f1524f9ae7be18d570037762c83cf313"
+    },
+    "3": {
+      "count": 19683,
+      "inputs_and_moments_sha256": "a65b75caf49ab3d20bc133a171a590157b17c2b872de44f04e28ddb57cd3f1ef"
+    },
+    "7": {
+      "count": 148,
+      "inputs_and_moments_sha256": "73e5556b600db21d28f0ceeb17917b0adc33921db90d88409a312c3bfe63e804"
+    },
+    "32": {
+      "count": 172,
+      "inputs_and_moments_sha256": "5ecc9edbbb70275519753a92629dee5dde913dbbfb90c427a376e8d7934c5a9d"
+    },
+    "64": {
+      "count": 172,
+      "inputs_and_moments_sha256": "d3a1971913bd1a6cdbf1d9916ce67a2240b1d75765bba591880428d1468cae29"
+    }
+  },
+  "variants": [
+    "row",
+    "list",
+    "adaptive"
+  ]
+}

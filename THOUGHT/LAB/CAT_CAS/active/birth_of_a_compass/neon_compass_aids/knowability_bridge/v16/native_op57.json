@@ -1,0 +1,62 @@
+{
+  "compiler_output": {
+    "guarded": "63fd068d6d8d9bf08b1c8bcb60bea3c48f29d05c62af4ad3bd77c844292a6a1f",
+    "revision2": "bf7c216f3d326b0cc67612c7ade25b6473eff914f53272d30e88fe6e2a6c1d0c"
+  },
+  "focused": {
+    "A_False": {
+      "accepted": true,
+      "packet": "a83191a59a702e1fae2623dd4fa4db91c00d928a4241d56251b3211817947058",
+      "serial": "711488e321f554e11e21b777f7df2255a4c86cf7c9d6c06736678c356a639bd3"
+    },
+    "A_True": {
+      "accepted": true,
+      "packet": "353db58a382f8cd12f5b10f294e329e1f9f01b2ccd453cc7ddd53bb1c22d9295",
+      "serial": "e3febd3ae8cdf08424174543cc4380a013eaefb8b4150b98bdd8e9b1c8a51da9"
+    },
+    "B_False": {
+      "accepted": true,
+      "packet": "54e2ddf48a9d44155741236ab48bdd7b993fd90914e811f2227aa0dcc5404848",
+      "serial": "af6a775bb8e6bd8dccb17b66557b66f96499bc73902177906895a6686ed57eae"
+    },
+    "B_True": {
+      "accepted": true,
+      "packet": "6fc640340bea13c977ca76815114e14b8d85bacfd37ade6d51d8ba3b50e9beac",
+      "serial": "87b38ae4f727ba84139b8d7e470a1a11725195a5180838e8b827408f26f55393"
+    },
+    "C_False": {
+      "accepted": true,
+      "packet": "da82e1ab9580eff99595de334943e8352dfcc065d24dda0d7c92e13d726335bc",
+      "serial": "5c185a55a3ef1b174c06cd851549a24cc09d1f7d3fe230bd5f55d25ae636279c"
+    },
+    "C_True": {
+      "accepted": true,
+      "packet": "2cf6d04303525f29cf0e63cc9741eb4a96add7484e9de107e3e2f26a661470e5",
+      "serial": "9fcadb057516dc4bb931afeb61465373bfd6bbf9cf5675ec6986455eda486409"
+    },
+    "coupled": {
+      "accepted": true,
+      "packet": "b22af4717a5f2b2b070d4bf4fea09c7fb41e4508b1efeb11c73791bee00e5721",
+      "serial": "cde7ac8b5654336c9231ee77ca190d26d3c8862b823048f13de65b8a9669f36f"
+    },
+    "guarded_dense_range": {
+      "accepted": false,
+      "packet": "7b58b3eff915bfffd148e8b90e35f0ce7281938ebc6bd2f5e1626defa7ee4a67",
+      "serial": "177cd25912741d00c8b85822a07e4c0e3c2b2b3b545953e3bf955e2e2babe11a"
+    },
+    "guarded_factor_range": {
+      "accepted": false,
+      "packet": "11c714f31056e936879184fdbd62d489a34766252895a5da81665c28fc86245d",
+      "serial": "f11d59bccfc258d6061e7cc7740e5d36ccee778597f53efbbaa3fd4d49b544e4"
+    }
+  },
+  "scope": "Native callback, per-byte receiver, signed and range inputs",
+  "sources": {
+    "guarded_feedback_receipt.json": "0b635432deb61fe3c91aab10e0ce8cf5aa3030f1603fba6168484bab618dce11",
+    "guarded_regression_receipt.json": "0ef1fe6766f0863b42e5c6dcfb3f131fdce13a69dd079aab44608d9a0170a5a2",
+    "hardening_receipt.json": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84",
+    "native_math.py": "8dc5f4130414faabede6eb58fb2dafd7053b3e310f6f00713cbd73aaa76a0d47",
+    "native_op57.py": "f7d9509a4a732d0508d4598deb80ae558c478cfa9720f1dfe490e5b63dedeffc",
+    "seal.py": "95684e47f2922145be1d5703fb87716ece79931aa9c475b6001b3ac5363a9dda"
+  }
+}

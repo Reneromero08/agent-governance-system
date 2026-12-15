@@ -1,0 +1,45 @@
+{
+  "assertions": [
+    "length 0",
+    "length 129",
+    "alias",
+    "singular",
+    "suppress undo",
+    "suppress translation",
+    "successful recovery"
+  ],
+  "blocks": 20,
+  "checkpoint_stride": 50000,
+  "controls_sha256": "63d966185d4a159fe4b5f774377855b263000a57ab82fc01349743e24556072e",
+  "inputs_sha256": [
+    "a7def734b28f9785468cec95156955126f071cdaf09b37457b5d33d33a95b1b1",
+    "88ba3e279b2b8c8196d31812cd921bd8537ca88cafc8b4aa05bc8a2ff9c25915",
+    "5a94f7cbb3490ac32e27fa041ad37150bb6cc4ad354dfc4c9dcdb5528e92f0ee",
+    "8a7b67cca5d26c9683ad2331bee224aecb178c813f5d7078db87c3e2a2517c5d",
+    "147900e519c8239521a05eac914451a8b13550b8a7e7ada4c5ffb1497dc4ad3e",
+    "2256cb33c12ea3fb25fb954654c96f1a66e19fd9ff1c473dd1c408bcce677a43",
+    "d117e9629266a832bafac1aa4648979caf3c8e13f2c456e8905ee17f2538767b",
+    "8f8836766853b33281511890a5fec57da584caf39b58c86579acae8dcb567982",
+    "928a086c8be03636baa8e798dc59b3690ca5ef71f8f88d06c2d9e6fe9e55249c",
+    "520ffbb084661082220b5728b784ef50a4f4efc4ff14ae540abe3f51446e7e72",
+    "1b439781f2be078cb3976cf0cab7114d3461bba84940c40e3ed07887720f5559",
+    "6d779f813c546aaea6c1fb4f2dae1e248b438c8f170cd18176f13dedb2174e9a",
+    "7aeddf44852cf73a19fc2e436d002077b9b593d31df9c953c2891ee79fa526c6",
+    "075a1029b8c9891a92ceb83a37a7c79af889ec3e4208c486590c24b4fb3b5c66",
+    "8cd0eb7f294fdaf871c3181c2f5280467730234bf57884d080f336c57c95c4cc",
+    "db80ed189d09cc1272dc70f5876ef042f9aab21c490b35c1df7f79c6a43cad76",
+    "cd415fd01dbc206c80c994eae273c8baff361d0afe557819ee0b2fa73d146ab0",
+    "b0183ccece6e19a01ee18973076264d2b0598fa0f0da0f6a30d7122dbeb70a86",
+    "05f30a3b58b43322e921ad3d78f90ba99e4d657594dd3ea82ad00589c8fe3394",
+    "ec63f7a327ece18891b70910b5fd0e69be6e26375f1f65c76bd10fd8b09253fa"
+  ],
+  "scope": "G++ C++20 constant evaluation of C expressions without volatile. No executable.",
+  "sources": {
+    "check_reversible.py": "1221c6caab078d7781ad9aaa9c31187ff6d0dc6a0e1387b780f7ab772c760dce",
+    "reversible.h": "fafee9df7fabc4f3c878c9d17a9ad08f06c99d70329a6ec2a77eae7100a46f56",
+    "reversible.py": "efd8db8d00e378251b27b9e884a7378721d8ee2441fd6f2135267c0620abe563",
+    "reversible_receipt.json": "253108c1e603c2cc66b9940c1443179bdbaf63326d035e6c1107480f60afc34a"
+  },
+  "steps_per_block": 50000,
+  "tool": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}

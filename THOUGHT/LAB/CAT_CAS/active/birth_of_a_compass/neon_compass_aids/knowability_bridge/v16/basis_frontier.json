@@ -1,0 +1,255 @@
+{
+  "controls": {
+    "answer_checks": 12,
+    "bad_answers": 144,
+    "changed": [
+      [
+        22,
+        2768,
+        346,
+        346
+      ],
+      [
+        24,
+        2768,
+        346,
+        346
+      ],
+      [
+        29,
+        2768,
+        346,
+        346
+      ],
+      [
+        22,
+        3200,
+        400,
+        400
+      ],
+      [
+        24,
+        3006,
+        376,
+        372
+      ],
+      [
+        24,
+        3033,
+        381,
+        372
+      ],
+      [
+        29,
+        3030,
+        376,
+        369
+      ]
+    ],
+    "cubes": 12,
+    "refusals": 100,
+    "reruns": 116,
+    "rollbacks": 116,
+    "unchanged": 39
+  },
+  "diagnostic": 16384,
+  "guest": "pending",
+  "host_rss_kib": 507316,
+  "jobs": 7,
+  "limits": [
+    {
+      "cap": 17160,
+      "divisor": 130,
+      "plain": 17160,
+      "shifted": 17044,
+      "threshold": 126
+    },
+    {
+      "cap": 1088,
+      "divisor": 32,
+      "plain": 1088,
+      "shifted": 1034,
+      "threshold": 510
+    },
+    {
+      "cap": 16640,
+      "divisor": 128,
+      "plain": 16640,
+      "shifted": 16513,
+      "threshold": 128
+    }
+  ],
+  "memory": {
+    "bitmap_patch": {
+      "bank": 6334296,
+      "fraction_saved": 0.5953322897303079,
+      "max_single_frame": 17392,
+      "projection_frame": 4640,
+      "saved": 10969538,
+      "static": 7456370
+    },
+    "prefix": {
+      "bank": 5813528,
+      "fraction_saved": 0.6235951031558391,
+      "max_single_frame": 17392,
+      "projection_frame": 4632,
+      "saved": 11490306,
+      "static": 6935602
+    }
+  },
+  "orders": 4,
+  "original_bss": 19503264,
+  "previous": 10837754,
+  "prior_ratios": {
+    "bitmap_patch": 0.9811705977029633,
+    "offsets": 1.0026791715747132,
+    "prefix": 0.9285486442227506,
+    "r2": 1.0
+  },
+  "reference": 18425908,
+  "registry_bytes": 18476,
+  "rollback": 16384,
+  "scope": "Native checked calls and 32-bit freestanding compiler output. No new boots.",
+  "selection": {
+    "by_format": {
+      "bitmap": "bitmap_patch",
+      "prefix": "prefix"
+    },
+    "method": "bitmap_patch",
+    "scores": {
+      "bitmap": 5547879250.5,
+      "bitmap_pair": 6022955248.0,
+      "bitmap_patch": 5349317175.5,
+      "bitmap_tiles": 5725394809.5,
+      "offsets": 5188968436.0,
+      "prefix": 5719613599.0,
+      "prefix_pair": 6247574444.5,
+      "prefix_tiles": 5896206388.0
+    }
+  },
+  "sources": {
+    "basis_answers.json": "766ae8390ecb1ce11baef8ae1fbaeba7479ffe85e45574161c369e812685ba98",
+    "basis_confirm.json": "f8534e2996b2cbb6a324ac9a23c7ec0ace1e1de74cfba3740640e1f60ed8d2b0",
+    "basis_frontier.py": "2031e42cd0cc2170de4a5076eaaa0c9b97eb90c90c7bc25f085ce6fee29e565f",
+    "basis_guest_plan.json": "fa9c6b0303613bca12695003ffe10ba887f724a2f949d07008e9aed63eebc111",
+    "basis_limits.json": "c479481d57c0d9e4a195cf64755a760771727ea886e283519468b2e4fa7bd31c",
+    "basis_search.json": "0b8447098afeb6c11b36c78f62b091accef032b815c2f7acc956e54e4d79d4b5",
+    "basis_stage.json": "b6f2fec6340239527b7c791c63e1c75542627f940c9ac75e539ce412dcf1b30b",
+    "basis_time.json": "d31382a0488aedaaa80171ea9512fe33200697f1f4f62a50f0c81400771451d0",
+    "check_basis.json": "3b4ba59b02639dddd5dda3e6e0170d4e9f28d261cb1826a19402e116f6385f58",
+    "phase_frontier.json": "bf135cb06df6b25e44f68024130758f8c3cad64a89eec44288b8d6ced60614b8"
+  },
+  "stack": 262144,
+  "tape": 16384,
+  "verified": {
+    "bitmap_patch": {
+      "callback_ratio": 0.9825667335184392,
+      "ns": 9940002517.0,
+      "reader_ns": 5586465.5,
+      "time_overhead": 0.018835973625313418,
+      "vs_r2": {
+        "batches": [
+          0.9778041344592722,
+          0.9848067558917636,
+          0.9818726242622112,
+          0.9811521620392396
+        ],
+        "compressed": 0.9718796717857161,
+        "median": 0.9815123931507255,
+        "per_case": [
+          1.0033439911613216,
+          1.0029672782232595,
+          0.9424089516412409,
+          0.9716816605893989,
+          0.9143946257735507,
+          0.9878741074226015,
+          0.917304271909353
+        ],
+        "small": 1.0025525438732963
+      },
+      "vs_shared": 0.9797680049867556
+    },
+    "offsets": {
+      "callback_ratio": 1.0020108512668797,
+      "ns": 9748214403.0,
+      "reader_ns": 5638019.0,
+      "time_overhead": -0.0019557771569225224,
+      "vs_r2": {
+        "batches": [
+          0.998305637042879,
+          1.002917747989632,
+          1.0028188806453648,
+          1.0011018100697824
+        ],
+        "compressed": 1.0004242862309516,
+        "median": 1.0019603453575736,
+        "per_case": [
+          0.9951284851742584,
+          1.0069032646917877,
+          0.9972974272806714,
+          1.0057640713763778,
+          0.9135264459780967,
+          1.0001279381505985,
+          0.9940971054790977
+        ],
+        "small": 1.0037263749389127
+      },
+      "vs_shared": 1.0
+    },
+    "prefix": {
+      "callback_ratio": 0.9319265452950081,
+      "ns": 10475609164.5,
+      "reader_ns": 5561071.0,
+      "time_overhead": 0.07301131246646553,
+      "vs_r2": {
+        "batches": [
+          0.9309496011258099,
+          0.9318800508737841,
+          0.933152275063763,
+          0.9320332091892803
+        ],
+        "compressed": 0.9133757806870189,
+        "median": 0.9319566300315323,
+        "per_case": [
+          0.9889829609587509,
+          0.992442569298414,
+          0.8716555706734721,
+          0.9359406542485407,
+          0.6082614367454634,
+          0.9532673278285277,
+          0.7655660578444161
+        ],
+        "small": 0.9919071349585793
+      },
+      "vs_shared": 0.930768320043529
+    },
+    "r2": {
+      "callback_ratio": 1.0,
+      "ns": 9766012614.0,
+      "reader_ns": 5547178.5,
+      "time_overhead": 0.0,
+      "vs_r2": {
+        "batches": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "compressed": 1.0,
+        "median": 1.0,
+        "per_case": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "small": 1.0
+      },
+      "vs_shared": 0.9980442228430776
+    }
+  },
+  "wraps": 16279
+}

@@ -140,7 +140,7 @@ static void p55_run_compass_escape(
                 if (score[cand] < best_s) { best_s = score[cand]; best_n = cand; }
             }
             tape[0] ^= (uint32_t)best_n;
-            prev2 = prev; prev = cur; cur = best_n;
+            prev2 = prev; prev = cur; cur = (uint8_t)(tape[0]^b0);
             tape[0] ^= (uint32_t)best_n;
             if (cur == prev2) { hit_2cyc = 1U; break; }
         }
@@ -160,7 +160,7 @@ static void p55_run_compass_escape(
             }
             if (best_n == 255U) break;
             tape[1] ^= (uint32_t)best_n;
-            prev = cur; cur = best_n; st1++;
+            prev = cur; cur = (uint8_t)(tape[1]^b1); st1++;
             tape[1] ^= (uint32_t)best_n;
         }
         if (cur == target) { banret_solved++; banret_steps += st1; }
@@ -178,7 +178,11 @@ static void p55_run_compass_escape(
         uint32_t w_used = 0U, st2 = 0U;
         uint32_t inc_tag = ((uint32_t)best_inc << 16) | (uint32_t)(uint16_t)best_inc_sc;
         tape[2] ^= inc_tag;
-        for (uint32_t s = 0U; s < max_st && best_inc != target; s++) {
+        for (uint32_t s = 0U; s < max_st; s++) {
+            uint32_t saved=tape[2]^b2;
+            best_inc=(uint8_t)(saved>>16);
+            best_inc_sc=(int16_t)saved;
+            if (best_inc == target) break;
             /* Find best unvisited improving move, and also best unvisited uphill escape move */
             uint8_t imp_n = 255U; int16_t imp_s = score[cur];
             uint8_t esc_n = 255U; int16_t esc_s = 32767; uint8_t esc_v = 255U;
@@ -208,10 +212,10 @@ static void p55_run_compass_escape(
                 tape[2] ^= inc_tag;
             }
         }
-        if (score[best_inc] < score[cur]) accw_incumbent_saved++;
+        best_inc=(uint8_t)((tape[2]^b2)>>16);
+        if (best_inc < nn && score[best_inc] < score[cur]) accw_incumbent_saved++;
         tape[2] ^= inc_tag;
         if (best_inc == target) { accw_solved++; accw_steps += st2; }
-        (void)b0; (void)b1; (void)b2;
     }
 
     /* Publish live FLINCH_ALERT onto RAM bus when inside OP 44 and greedy trapped in 2-cycles! */
@@ -254,7 +258,7 @@ static void p55_run_compass_escape(
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
     v11_serial_puts(",\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"compass_escape\":{\"n_games\":"); v11_serial_put_u32(n_games);
     v11_serial_puts(",\"greedy_solved\":"); v11_serial_put_u32(greedy_solved);
     v11_serial_puts(",\"greedy_2cycles\":"); v11_serial_put_u32(greedy_2cycles);
@@ -265,7 +269,14 @@ static void p55_run_compass_escape(
     v11_serial_puts(",\"incumbent_preserved_count\":"); v11_serial_put_u32(accw_incumbent_saved);
     v11_serial_puts("}}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
+
+/* One program per boot. Only a successful mode-0 rollback authorizes
+ * a single recovery in that program. Keep the commitment, never the data.
+ * The actual alert and prefix length must still arrive on the routing bus. */
+static uint8_t p55_rollback_sha[32];
+static int p55_recovery_pending;
 
 static void run_op_flinch_boundary_guard(
     volatile uint32_t *tape, volatile uint32_t *kill_tape,
@@ -281,8 +292,52 @@ static void run_op_flinch_boundary_guard(
     uint32_t mode  = p55_u32(pay + 4U);
     uint32_t seed  = p55_u32(pay + 8U);
     uint32_t flags = p55_u32(pay + 12U);
+    int pending = p55_recovery_pending;
+    p55_recovery_pending = 0;
     if (mode == 1U) {
         p55_run_compass_escape(tape, kill_tape, pay, pay_len, flags, sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+        return;
+    }
+    /* Recovery reads only the committed prefix preceding the alert tick.
+     * It has no standalone meaning and never consumes the failed delta. */
+    if (mode == 2U) {
+        uint32_t n = v11_bus_read(tape, 7U);
+        if (!pending || !v11_get_in_pipeline() || pay_len != 80U || seed || flags ||
+            v11_bus_read(tape, 0U) != HOLO_V11_BUS_MAGIC ||
+            v11_bus_read(tape, 6U) != P55_ALERT_EP || n >= P55_TICKS) {
+            p55_emit_reject("missing_recovery_context", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+            return;
+        }
+        uint32_t prefix[P55_TICKS];
+        uint8_t digest[32], after[32];
+        for (uint32_t i=0; i<n; ++i) {
+            uint32_t before=tape[128U+i], delta=p55_u32(pay+16U+4U*i);
+            tape[128U+i]+=delta;
+            prefix[i]=tape[128U+i]-before;
+            tape[128U+i]-=delta;
+        }
+        v11_sha256_bytes((const uint8_t *)prefix, 4U*n, digest);
+        if (!v11_sha_eq(digest, p55_rollback_sha)) {
+            p55_emit_reject("recovery_prefix_mismatch", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
+            return;
+        }
+        v11_sha256_bytes((const uint8_t *)tape, HOLO_V11_WORK_BYTES, after);
+        int exact=v11_sha_eq(sha_before, after);
+        v11_emit_json_begin();
+        v11_serial_puts("{\"opcode\":55,\"mode\":\"recover_prefix\",\"prefix_length\":"); v11_serial_put_u32(n);
+        v11_serial_puts(",\"prefix_sha256\":\""); v11_serial_put_sha(digest);
+        v11_serial_puts("\",\"initrd_sha256\":\""); v11_serial_put_sha(initrd_sha);
+        v11_serial_puts("\",\"sha_tape_before\":\""); v11_serial_put_sha(sha_before);
+        v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(after);
+        v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(exact ? "true" : "false");
+        v11_serial_puts(",\"prefix\":[");
+        for (uint32_t i=0; i<n; ++i) {
+            if (i) v11_serial_putc(',');
+            v11_serial_put_u32(prefix[i]);
+        }
+        v11_serial_puts("]}");
+        v11_emit_json_end();
+        if (exact) v11_leaf_complete();
         return;
     }
     if (mode != 0U) {
@@ -310,7 +365,7 @@ static void run_op_flinch_boundary_guard(
     uint32_t rad_R   = p55_u32(pay + 20U);
     uint32_t rho_th  = p55_u32(pay + 24U);
     uint32_t tau     = p55_u32(pay + 28U);
-    if (rad_R < 5U || rad_R > 10000U || (rad_R % 5U) != 0U || rho_th > 4096U || tau == 0U) {
+    if (rad_R < 5U || rad_R > 10000U || (rad_R % 5U) != 0U || rho_th > 4096U || tau == 0U || tau > 65535U) {
         p55_emit_reject("invalid_op55_params", sha_before, initrd_sha, holo_sha, initrd_len, abc_sha);
         return;
     }
@@ -419,6 +474,17 @@ static void run_op_flinch_boundary_guard(
         int32_t c = (int32_t)p55_i16(pay + 416U + 8U * t + 4U);
         int32_t d = (int32_t)p55_i16(pay + 416U + 8U * t + 6U);
         uint32_t step_delta = p55_u32(pay + 544U + 4U * t);
+        /* Evaluate the recovered 2x2 matrix, not the host-side copy. */
+        uint32_t packed[2] = {(uint16_t)a | ((uint32_t)(uint16_t)b << 16),
+                              (uint16_t)c | ((uint32_t)(uint16_t)d << 16)};
+        for (unsigned j=0; j<2; ++j) {
+            uint32_t idx=144U+2U*(t%8U)+j, orig=tape[idx], value=packed[j];
+            tape[idx]^=value;
+            packed[j]=tape[idx]^orig;
+            tape[idx]^=value;
+        }
+        a=(int16_t)packed[0]; b=(int16_t)(packed[0]>>16);
+        c=(int16_t)packed[1]; d=(int16_t)(packed[1]>>16);
         int64_t D = (int64_t)(a - d) * (a - d) + 4LL * (int64_t)b * (int64_t)c;
         uint64_t G = (D < 0) ? (uint64_t)(-D) : (uint64_t)D;
         uint64_t F = (uint64_t)((int64_t)a * a + (int64_t)b * b + (int64_t)c * c + (int64_t)d * d);
@@ -451,6 +517,10 @@ static void run_op_flinch_boundary_guard(
         v11_bus_write(tape, 0U, HOLO_V11_BUS_MAGIC);
         v11_bus_write(tape, 6U, flinch_triggered ? P55_ALERT_EP : P55_ALERT_CLEAR);
         v11_bus_write(tape, 7U, flinch_tick);
+        if (flinch_triggered && flinch_rollback_exact) {
+            v11_sha256_bytes(pay + 544U, 4U * flinch_tick, p55_rollback_sha);
+            p55_recovery_pending = 1;
+        }
     }
 
     uint32_t svec[8] = { n_bnd_sig, n_bnd_ctrl, anti_cryst_fired, max_norm_drift, r_after_q12, flinch_triggered, flinch_tick, (uint32_t)flinch_rollback_exact };
@@ -481,7 +551,7 @@ static void run_op_flinch_boundary_guard(
     v11_serial_puts("\",\"sha_tape_after\":\""); v11_serial_put_sha(sha_after);
     v11_serial_puts("\",\"tape_restored_exact\":"); v11_serial_puts(restored ? "true" : "false");
     v11_serial_puts(",\"dirty_cells_used\":160,\"semantic_sha256\":\""); v11_serial_put_sha(sem_sha);
-    v11_serial_puts("\",\"nk_skip_uncompute_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
+    v11_serial_puts("\",\"diagnostic_tape_change_detected\":"); v11_serial_puts(nk_det ? "true" : "false");
     v11_serial_puts(",\"boundary_detector\":{\"n_detected\":"); v11_serial_put_u32(n_bnd_sig);
     v11_serial_puts(",\"indices\":[");
     for (uint32_t i = 0U; i < n_bnd_sig && i < 8U; i++) { if (i) v11_serial_putc(','); v11_serial_put_u32(bnd_idx[i]); }
@@ -496,6 +566,7 @@ static void run_op_flinch_boundary_guard(
     v11_serial_puts(",\"bus_alert_emitted\":"); v11_serial_puts((v11_get_in_pipeline() && flinch_triggered) ? "true" : "false");
     v11_serial_puts("}}");
     v11_emit_json_end();
+    if (flinch_rollback_exact && restored) v11_leaf_complete();
 }
 
 void v11_register_plugin_flinch_boundary_guard(void) {
@@ -503,7 +574,7 @@ void v11_register_plugin_flinch_boundary_guard(void) {
         HOLO_OP_FLINCH_GUARD,
         "HOLO_FLINCH_BOUNDARY_GUARD",
         0U, 255U, 160U,
-        0x01U, 0xC1U, /* Authorized to publish bus[0] MAGIC + bus[6..7] FLINCH_ALERT into OP 44! */
+        0xC1U, 0xC1U, /* Authorized to publish bus[0] MAGIC + bus[6..7] FLINCH_ALERT into OP 44! */
         HOLO_RET_EXACT_SHA256,
         HOLO_CAP_POLICY_NONE,
         0U, 0U,

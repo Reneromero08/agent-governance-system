@@ -1,0 +1,53 @@
+{
+  "answer_refusals": 10,
+  "backend": "Host only",
+  "examples": {
+    "cube": {
+      "answer": "cfe3f54eeff03790c279e9076a685c8c6f75be38f59bcef84026c0a4709285e0",
+      "assignment_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "dimension": 3,
+      "input": "4e850757b8016d92291f976db539e42df3a7afb01cefd827780c59608c1fcaf8",
+      "m": 8,
+      "n": 3,
+      "status": "UNSAT",
+      "violations": 1
+    },
+    "large": {
+      "answer": "7c2c2bf14c9390b61edec35709eb6c23544af2de79aa4e082fa1819a7bb9b067",
+      "assignment_sha256": "2089719f99e5e2c0ae338897b6c1e780be6c5a3fa2d14fc7cb2922bee8db2a35",
+      "dimension": 536788995,
+      "input": "5a46b3a5f9afd4d8dc4e0165edf4efbd2bec32e0858ef75759105fbed47e7343",
+      "m": 32766,
+      "n": 32766,
+      "status": "SAT",
+      "violations": 0
+    },
+    "sat": {
+      "answer": "1cee050855e5a345d9dedafc29b6e8b61dee63a6e4be3cf22b3eeade7dc31bff",
+      "assignment_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "dimension": 3,
+      "input": "4386e8a0d705157a99e2e571a419404e0332a24d2564da1cce8d1ca235b1764a",
+      "m": 7,
+      "n": 3,
+      "status": "SAT",
+      "violations": 0
+    },
+    "unknown": {
+      "answer": "a67f2d0f4798a4974d07933ac215269434d6ef6b9ded48a710b36cfd1f4ec7eb",
+      "assignment_sha256": "060715e709118a38b09b76c418e2e005239ec055349f1b5b22a5ed49e0080e2a",
+      "dimension": 134940,
+      "input": "716fed26c9496636367f8bee8e2a6fde41410cdc46267c4322287947ce22570a",
+      "m": 3200,
+      "n": 520,
+      "status": "UNKNOWN",
+      "violations": 55
+    }
+  },
+  "formula_refusals": 15,
+  "signed_triples": "0bbf377310337e3b28478c51dc786f0c9447f5a913bc5741bb346333c77746fa",
+  "sources": {
+    "check_run_scale.py": "32c91323435d607ae8b8577965a4cf9597980fe692a4eed83ee2405e8245a526",
+    "run_scale.py": "795055a140bffa8121ae588598deb1a9ee9c3f64fa6f63760aa654136bfbafc2",
+    "scale_frontier.json": "2c2fbc5f545792c537d36d2cd8203200825e1064eabf6759dd968c12fb2ff90e"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "assembly": "4947fda2bfbb1135e2fb7030ac460aa6f6fc62ad13c31ae0dab7702f4fd27540",
+  "controls": [
+    {
+      "assembly": "b77ead75ac6a35022e2ee8169f0150f2c2390348c5805b20d582ff1ad83621c8",
+      "frames": {
+        "r60_absorb": 24,
+        "r60_leaf": 688,
+        "r62_build": 16,
+        "r62_select": 16
+      },
+      "method": "scan",
+      "source": "8db13cb847f1683cdf8495be9b63bfd3293aee12e53a91f7bada49524fc5c14b"
+    },
+    {
+      "assembly": "b9c28f3ff7f5230e5fcb3dca5e913663c7228cda7cd8f2ba0e5fd3cd27090eee",
+      "frames": {
+        "r60_absorb": 24,
+        "r60_leaf": 1184,
+        "r62_build": 16,
+        "r62_select": 20
+      },
+      "method": "prefix",
+      "source": "8f9909df4c5adf677184527f86e91904c59d8f58520ef269973b58f8ce493652"
+    },
+    {
+      "assembly": "d7276d36e7f0bb0bec4e2df18e144f90d38bd9a813a394c929e3aa48fb0a794b",
+      "frames": {
+        "r60_absorb": 24,
+        "r60_leaf": 208,
+        "r60_run": 1616,
+        "r62_build": 24,
+        "r62_select": 16
+      },
+      "method": "sample",
+      "source": "1a0e5d643219cd4c1b32a314c28a596f1db4c3fc34979c93106aa815dadf61c3"
+    },
+    {
+      "assembly": "c2fdd6a11239a9f8f5a40d1d613dbc97314bd909bdb9b3740f9bd01dab57b0c8",
+      "frames": {
+        "r60_absorb": 24,
+        "r60_leaf": 208,
+        "r60_run": 16624,
+        "r62_build": 20
+      },
+      "method": "table",
+      "source": "e45e72b96f04234a2404ebc10b14e3ca4dee1ef678225c7989aa5d5b40974928"
+    }
+  ],
+  "frames": {
+    "r60_absorb": 24,
+    "r60_leaf": 208,
+    "r60_run": 1616,
+    "r62_build": 44,
+    "r62_select": 20
+  },
+  "scope": "Native callback, offline transcript checks and 32-bit compilation. No QEMU.",
+  "selection": "rank250",
+  "source": "0db0f1f5cd1906af2980773c9291bc497bc21bf871d7022cac801e0bdc9ede6a",
+  "sources": {
+    "adaptive_routes.json": "84b58d8dc2eadb6a0258061d77d933d3421c1875943b9a49c626aac225175afd",
+    "check_occupied.py": "769917be0913c0cc76088864d33cc0cbc13d706b0fd0ac07356cb06c176578bb",
+    "native_frontier.py": "f0d7d35e3bec8bd874709cb95314e6372194cffd98ee71922863d1def1d9a918"
+  },
+  "transport": {
+    "frames": {
+      "asymmetric": "881cb2e2682170d6b5274f2e509569083bea3c1c7932ecc676e15dab10ce4bdb",
+      "crowded": "ad3cb7823bf25f5722d3511b66629e5d62c290a19bc510d74f6e84cc124b2bc8",
+      "disjoint": "0ff352b327db650234a7b1e38daf27107578c1ace1bf63e9ccadc581485c2aa1",
+      "empty": "7ed442453a1ccfccfbdf05f85ebd3bbbcbd5d00b98ec4c4590fedf3aa255f2be",
+      "fragments": "5c27bf5e560cb0a382d6b99abfd141af8ab8b3d04d623755a2a9eb290300969e",
+      "full": "3ac88ee0b7b880544de39f2f83817bc4bb181574fc20ef735d4542b10a32bb9b",
+      "gap": "ef43b84575fb8281360238b79ef77d019c2dd358596e9839f1701580611248e9",
+      "islands": "fc9d78761de3936f5d5c3a2abfea9b1a197e8012931feb52661c5fc1ed86523a",
+      "overlong": "a16a5f6c7c01a3808448317b6fa318fa2224f04eba880bb24bf8d63f8fce6479",
+      "single": "aa37989603d27f3b90cd399f9d2037b3013309b30a7f9b8267a11b4d20cd350d",
+      "sparse": "799795e488f1b7f332abba930bae6bd090cccf9061bb429f77029221a4dbd174",
+      "truncated": "544688f2202584c91ccd19b256fb7b62fa2568b370ea012e583adc26c6da4804",
+      "two": "41f5273581761553ae87bc3812ceb0004434aac9fc4003004e45b2c412ddb4ed"
+    },
+    "mutations": 428
+  }
+}

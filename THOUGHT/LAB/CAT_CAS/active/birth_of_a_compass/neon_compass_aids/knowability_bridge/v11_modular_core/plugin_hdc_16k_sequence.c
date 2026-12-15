@@ -246,6 +246,7 @@ static void run_op_hdc_16k_sequence(
     v11_serial_puts(",\"random_null\":"); v11_serial_put_u32(m_rnd);
     v11_serial_puts("}}");
     v11_emit_json_end();
+    v11_leaf_complete();
 }
 
 void v11_register_plugin_hdc_16k_sequence(void) {
