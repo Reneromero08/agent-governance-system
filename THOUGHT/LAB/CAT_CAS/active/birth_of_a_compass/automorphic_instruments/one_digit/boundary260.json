@@ -1,0 +1,92 @@
+{
+  "base": "19/2000000",
+  "center": [
+    "1/2",
+    "1"
+  ],
+  "counts": {
+    "minus": [
+      6,
+      1
+    ],
+    "plus": [
+      5,
+      0
+    ]
+  },
+  "indent": {
+    "common": 5,
+    "leaves": 561,
+    "margin": 1709622007,
+    "variation": [
+      26813138,
+      26813139
+    ]
+  },
+  "inputs": {
+    "PLAN260.md": "8bc100df2b54086f7697718e2e3d2f5d9443efd00ece9abd64852f88d754d74f",
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "boundary260.py": "c40782f01f3bbdc486d4cce02470171e7234c2cc422d2aa8fdafe261fce9cabb",
+    "bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "limits257.py": "648705000a0c60a8322721c11581c1ad763324694fa7ffbe2dad5aae19dcc0fb",
+    "stimulus260.json": "bcca05762e61c4e768f90031051272daea21df4607f18c1af6efaa4542e5195c",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "primes": [
+    2357,
+    4549
+  ],
+  "radius": "1/100",
+  "rounded_through": 44,
+  "stats": {
+    "curvature": [
+      64943041804141,
+      64943041804142
+    ],
+    "debit": [
+      649523498791,
+      649523498792
+    ],
+    "determinant": [
+      -1298405081989,
+      -1298405081988
+    ],
+    "motion": [
+      9797973680319,
+      9797973680320
+    ],
+    "nonconstant": [
+      7909712953,
+      7909712954
+    ],
+    "sensor": [
+      3076,
+      3077
+    ],
+    "slope": [
+      2784532804758,
+      2784532804759
+    ],
+    "support": 17,
+    "u": [
+      -608787895291,
+      -608787895290
+    ],
+    "v": [
+      -810419176100,
+      -810419176099
+    ],
+    "x": [
+      377430332049,
+      377430332050
+    ],
+    "y": [
+      -480004737560,
+      -480004737559
+    ]
+  },
+  "unit": 1000000000000
+}
