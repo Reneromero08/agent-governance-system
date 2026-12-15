@@ -235,6 +235,35 @@ def confirmed(db, valid, record):
     return True
 
 
+def _under_folder(path, root):
+    path = Path(path)
+    if ".." in path.parts:
+        return False
+    try:
+        return bool(path.relative_to(root).parts)
+    except ValueError:
+        return False
+
+
+def _folder_pointers(db, valid, root, entries):
+    pointers = []
+    seen = set()
+    for item in entries:
+        key = item["brief"]["key"]
+        if key.casefold() in seen:
+            continue
+        if not any(_under_folder(path, root) for path in (*item["pair"], *item["receipt"])):
+            continue
+        seen.add(key.casefold())
+        if confirmed(db, valid, item):
+            pointers.append(f"Reviewed | ags-graph brief {key}")
+        else:
+            pointers.append(f"Recheck {key} | ags-graph brief {key}")
+        if len(pointers) == 2:
+            break
+    return pointers
+
+
 def brief(db, term, valid, overlay=None):
     """Five short answers, followed by the exact source pair and reproduction entry."""
     if __package__:
@@ -263,7 +292,14 @@ def brief(db, term, valid, overlay=None):
             for note in overlay.search(info["vault"], 1):
                 yield "Vault lead | " + note
         return
-    yield from experiment_map.brief(db, term, valid)
+    folders = []
+    lines = list(experiment_map.brief(db, term, valid, on_folder=folders.append))
+    if folders and folders[0] != LAB:
+        pointers = _folder_pointers(db, valid, folders[0], entries)
+        if pointers:
+            at = len(lines) - 1 if lines and lines[-1].startswith("Map | ") else len(lines)
+            lines[at:at] = pointers
+    yield from lines
 
 
 def connections_for_lanes(db, valid, sources):

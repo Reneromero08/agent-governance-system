@@ -34,7 +34,16 @@ run the four local CPU checks with
 `../../.venv-linux/bin/python -B -m unittest _refactor.test_research_bridges`.
 The optional `--vault` adds one related note title as a lead. An ordinary
 folder such as `brief one_digit` shows labeled guide excerpts and indexed
-dependencies where available. Treat these as navigation hints.
+dependencies where available. A folder brief also shows a SHA-checked
+`PROJECT_CARD.json` status scoped to that owning project, its verified
+`front_door`, and short caveats. Unreviewed `Result`/`Finding`/`Verdict`
+headers appear as `Claim`; suggested reuse stays separate from an indexed
+`Dependency`, and an explicit superseded status suppresses only that
+document's claims, reuse, replay and next steps. A Markdown path inspects only
+that document and flags unavailable stale, draft or missing evidence. Folder
+fallbacks also list up to two nearby reviewed keys whose pair or receipt paths
+sit under that folder (`Reviewed | ags-graph brief KEY`); changed pins show
+only a `Recheck KEY` pointer. Treat these as navigation hints.
 
 At a [board checkpoint](handoffs/README.md#checkpoint-reads), a primary
 lane or subscription covering a reviewed source can receive a short

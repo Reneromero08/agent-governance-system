@@ -1,6 +1,8 @@
 """Map a changing research directory without loading any of its code."""
 from pathlib import Path
 import hashlib
+import io
+import json
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -31,7 +33,9 @@ class ExperimentMapTests(unittest.TestCase):
             self.db.execute("INSERT INTO edges VALUES(?,?,?,?,3,'')",
                             (str(self.folder / src), str(self.folder / dst), kind, basis))
         for mock in (patch.object(nav.graph, "regular", return_value=True),
-                     patch.object(Path, "read_bytes", lambda p: self.data[p.relative_to(nav.graph.ROOT)])):
+                     patch.object(Path, "read_bytes", lambda p: self.data[p.relative_to(nav.graph.ROOT)]),
+                     patch.object(Path, "open", lambda p, *a, **k: io.BytesIO(
+                         self.data[p.relative_to(nav.graph.ROOT)]))):
             mock.start()
             self.addCleanup(mock.stop)
 
@@ -207,3 +211,158 @@ class ExperimentMapTests(unittest.TestCase):
         self.assertEqual(view(".")["files"], len(self.data))
         self.assertEqual(view("_research/README.md")["files"], 1)
         self.assertEqual(view("_tools/README.md")["files"], 1)
+
+    def test_folder_brief_shows_scoped_verified_project_card_caveats(self):
+        self.add("README.md", "# Demo\nCORE_TARGET: scoped work\n")
+        self.add("child/PROJECT_CARD.json", json.dumps({
+            "status": "CHILD_STATUS", "path": "CAT_CAS/active/example/child"}))
+        card = self.add("PROJECT_CARD.json", json.dumps({
+            "path": "CAT_CAS/active/example",
+            "status": "ACTIVE_FRONTIER",
+            "front_door": "README.md",
+            "honest_limitations": "Small sample only; no general claim.",
+            "do_not_cite": ["sealed status", "raw distance"]}))
+        lines = list(nav.brief(self.db, "example", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Project status | ACTIVE_FRONTIER", text)
+        self.assertIn("owning project", text)
+        self.assertIn("CAT_CAS/active/example", text)
+        self.assertIn("Front door | README.md · verified", text)
+        self.assertIn("Project limit | Small sample only; no general claim.", text)
+        self.assertIn("Do not cite | sealed status; raw distance", text)
+        self.assertNotIn("CHILD_STATUS", text)
+
+        # Invalid front-door paths invalidate the card; stale bytes are ignored.
+        self.data[card] = json.dumps({
+            "path": "CAT_CAS/active/example", "status": "ACTIVE_FRONTIER",
+            "front_door": "../../outside/README.md"}).encode()
+        self.db.execute("UPDATE files SET sha=? WHERE path=?",
+                        (hashlib.sha256(self.data[card]).hexdigest(), str(card)))
+        self.assertNotIn("Project status", "\n".join(
+            nav.brief(self.db, "example", lambda *_: True)))
+        self.add_relative("CAT_CAS/active/bad/PROJECT_CARD.json", "{not json")
+        self.add_relative("CAT_CAS/active/bad/README.md", "CORE_TARGET: bad\n")
+        self.assertNotIn("Project status", "\n".join(
+            nav.brief(self.db, "bad", lambda *_: True)))
+        self.add_relative("CAT_CAS/active/missing/PROJECT_CARD.json", json.dumps({
+            "path": "CAT_CAS/active/missing", "status": "ACTIVE",
+            "front_door": "../outside/README.md"}))
+        self.add_relative("CAT_CAS/active/missing/README.md", "CORE_TARGET: missing\n")
+        self.assertNotIn("Project status", "\n".join(
+            nav.brief(self.db, "missing", lambda *_: True)))
+        stale = self.add_relative("CAT_CAS/active/stale/PROJECT_CARD.json", json.dumps({
+            "path": "CAT_CAS/active/stale", "status": "STALE_STATUS"}))
+        self.add_relative("CAT_CAS/active/stale/README.md", "CORE_TARGET: stale\n")
+        self.data[stale] = b'{"status":"CHANGED"}'
+        self.assertNotIn("Project status", "\n".join(
+            nav.brief(self.db, "stale", lambda *_: True)))
+
+    def test_brief_labels_claims_and_separates_reuse_from_dependencies(self):
+        self.add("README.md",
+                 "# Demo\nStatus: ACTIVE_LOCAL\nResult: unreviewed __win__\n"
+                 "Reuse: helper.py\nNext: compare again\n")
+        self.db.execute("INSERT INTO edges VALUES(?,?,'loads','inferred',4,'')",
+                        (str(self.folder / "BAND222.md"),
+                         str(self.folder / "t222_results.json")))
+        self.add("RESULTS.md",
+                 "```\nResult: fenced fake\nStatus: FAKE_STATUS\n```\n"
+                 "    Result: indented fake\n")
+        lines = list(nav.brief(self.db, "example", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Status | ACTIVE_LOCAL · README.md:2", text)
+        self.assertIn("Claim | unreviewed __win__ · README.md:3", text)
+        self.assertIn("Suggested reuse | helper.py · README.md:4", text)
+        self.assertIn("Dependency | t222_results.json · 1 indexed caller", text)
+        self.assertIn("Next | compare again · README.md:5", text)
+        self.assertNotIn("Result |", text)
+        self.assertNotIn("fenced fake", text)
+        self.assertNotIn("indented fake", text)
+        self.assertNotIn("FAKE_STATUS", text)
+
+    def test_supersession_is_scoped_to_each_document_and_preserves_siblings(self):
+        self.add("README.md",
+                 "# Old\nResult: old win\nReuse: old.py\nNext: old check\n"
+                 "REPRO: old_replay.py\n"
+                 "Status: SUPERSEDED_BY_PHASE5_8R_FINAL_AND_REVERIFY\n")
+        self.add("RESULTS.md",
+                 "# Current\nStatus: ACTIVE_CURRENT\nResult: current finding\n"
+                 "Reuse: current_helper.py\nNext: current check\n")
+        lines = list(nav.brief(self.db, "example", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Status | SUPERSEDED_BY_PHASE5_8R_FINAL_AND_REVERIFY · README.md:6", text)
+        self.assertIn("Status | ACTIVE_CURRENT · RESULTS.md:2", text)
+        self.assertIn("Claim | current finding · RESULTS.md:3", text)
+        self.assertIn("Suggested reuse | current_helper.py · RESULTS.md:4", text)
+        self.assertIn("Next | current check · RESULTS.md:5", text)
+        for old in ("old win", "old.py", "old check", "old_replay.py"):
+            self.assertNotIn(old, text)
+        self.folder = nav.graph.LAB / "CAT_CAS/active/example2"
+        self.add("README.md", "# Old\nSuperseded by: NEW_FINAL.md\nResult: old win\n")
+        self.add("RESULTS.md", "Result: current win\n")
+        lines = list(nav.brief(self.db, "example2", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Superseded | NEW_FINAL.md · README.md:2", text)
+        self.assertIn("Claim | current win · RESULTS.md:1", text)
+        self.assertNotIn("old win", text)
+
+    def test_specific_markdown_brief_is_isolated_and_flags_unavailable_evidence(self):
+        self.add("README.md", "# Folder\nResult: sibling claim\n")
+        doc = self.add("RESULTS.md", "# Exact\nQuestion: exact question\nResult: exact claim\n")
+        lines = list(nav.brief(self.db, str(doc.relative_to(nav.graph.LAB)), lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Document | RESULTS.md", text)
+        self.assertIn("Question | exact question · RESULTS.md:2", text)
+        self.assertIn("Claim | exact claim · RESULTS.md:3", text)
+        self.assertNotIn("sibling claim", text)
+        self.assertNotIn("README.md", text)
+
+        draft = self.add("DRAFT.md", "# Draft\nResult: draft claim\n", tracked=False)
+        lines = list(nav.brief(self.db, str(draft.relative_to(nav.graph.LAB)), lambda *_: True))
+        self.assertIn("Evidence | DRAFT.md · draft", "\n".join(lines))
+        self.assertNotIn("draft claim", "\n".join(lines))
+        stale = self.add("STALE.md", "# Stale\nResult: stale claim\n")
+        self.data[stale] = b"changed bytes"
+        lines = list(nav.brief(self.db, str(stale.relative_to(nav.graph.LAB)), lambda *_: True))
+        self.assertIn("Evidence | STALE.md · stale", "\n".join(lines))
+        self.assertNotIn("stale claim", "\n".join(lines))
+        missing = self.add("MISSING.md", "# Missing\nResult: missing claim\n")
+        self.data.pop(missing)
+        lines = list(nav.brief(self.db, str(missing.relative_to(nav.graph.LAB)), lambda *_: True))
+        self.assertIn("Evidence | MISSING.md · missing", "\n".join(lines))
+        self.assertNotIn("missing claim", "\n".join(lines))
+        self.assertNotIn("sibling claim", "\n".join(lines))
+        titled = self.add("TITLE.md", "# Only Title\n")
+        lines = list(nav.brief(self.db, str(titled.relative_to(nav.graph.LAB)), lambda *_: True))
+        self.assertIn("Title | Only Title · TITLE.md:1", "\n".join(lines))
+        self.assertFalse(any(line.startswith("Question |") for line in lines))
+
+    def test_brief_dedupes_statuses_prioritizes_superseded_and_reads_dated_markers(self):
+        self.add("README.md", "# Work\nStatus: DUP\nStatus: DUP\nResult: live claim\n")
+        self.add("RESULTS.md",
+                 "Status: ONE\nStatus: TWO\nStatus: THREE\n"
+                 "Status: SUPERSEDED_BY_NEW\nResult: old leak\n")
+        lines = list(nav.brief(self.db, "example", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertEqual(text.count("Status | DUP · README.md:2"), 1)
+        self.assertNotIn("README.md:3", text)
+        statuses = [line for line in lines if line.startswith("Status |")]
+        self.assertLessEqual(len(statuses), 3)
+        self.assertIn("Status | SUPERSEDED_BY_NEW · RESULTS.md:4", statuses)
+        self.assertIn("Claim | live claim · README.md:4", text)
+        self.assertNotIn("old leak", text)
+        self.folder = nav.graph.LAB / "CAT_CAS/active/dated"
+        self.add("README.md", "# Old\n**SUPERSEDED (2026-12-02):** use newer protocol\n"
+                              "Result: dated claim\nReuse: old.py\n")
+        lines = list(nav.brief(self.db, "dated", lambda *_: True))
+        text = "\n".join(lines)
+        self.assertIn("Superseded | use newer protocol · README.md:2", text)
+        self.assertNotIn("dated claim", text)
+        self.assertNotIn("old.py", text)
+
+    def test_state_bounds_reads_and_handles_null_size(self):
+        grown = self.add("GROWN.md", "x")
+        self.data[grown] = b"x" * (262144 + 1)
+        self.assertEqual(nav._state(self.db, grown, lambda *_: True), (None, "unavailable"))
+        null_size = self.add("NULLSIZE.md", "y")
+        self.db.execute("UPDATE files SET bytes=NULL WHERE path=?", (str(null_size),))
+        self.assertEqual(nav._state(self.db, null_size, lambda *_: True), (b"y", None))

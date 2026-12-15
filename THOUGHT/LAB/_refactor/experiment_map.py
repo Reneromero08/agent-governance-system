@@ -1,6 +1,7 @@
 """On-demand Lab navigation. Keep filename groups separate from linked evidence."""
 from collections import Counter, defaultdict
 import hashlib
+import json
 from pathlib import Path
 import re
 
@@ -236,39 +237,212 @@ def indexed(db, root, only=None):
         (prefix, str(root) + "0")) if only is None or p == str(only)}
 
 
-def brief(db, term, valid):
+def _short(value, limit=180):
+    text = " ".join(str(value).split())
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
+def _state(db, path, valid, limit=262144):
+    """Return current tracked bytes, or a short unavailable reason."""
+    path = Path(path)
+    if not path.is_relative_to(graph.LAB):
+        return None, "missing"
+    row = db.execute("SELECT sha,tracked,bytes FROM files WHERE path=?",
+                     (str(path),)).fetchone()
+    if not row:
+        return None, "missing"
+    sha, tracked, size = row
+    if not tracked:
+        return None, "draft"
+    if size is not None and size > limit:
+        return None, "unavailable"
+    try:
+        if not graph.regular(path):
+            return None, "missing"
+        with (graph.ROOT / path).open("rb") as stream:
+            data = stream.read(limit + 1)
+    except (OSError, KeyError):
+        return None, "missing"
+    if len(data) > limit:
+        return None, "unavailable"
+    if hashlib.sha256(data).hexdigest() != sha:
+        return None, "stale"
+    if not valid(db, str(path), sha):
+        return None, "unavailable"
+    return data, None
+
+
+def _current(db, path, valid, limit=262144):
+    return _state(db, path, valid, limit)[0]
+
+
+def _safe_target(root, value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    relative = Path(value.strip())
+    if relative.is_absolute() or ".." in relative.parts:
+        return None
+    target = root / relative
+    return target if target.is_relative_to(root) else None
+
+
+def _project_card(db, root, valid):
+    """Read only a current tracked card owned by this exact project folder."""
+    data = _current(db, root / "PROJECT_CARD.json", valid)
+    if data is None:
+        return {}
+    try:
+        card = json.loads(data.decode("utf-8"))
+    except (UnicodeError, json.JSONDecodeError):
+        return {}
+    if not isinstance(card, dict):
+        return {}
+    expected = root.relative_to(graph.LAB).as_posix()
+    declared = card.get("path")
+    if declared is not None:
+        if not isinstance(declared, str):
+            return {}
+        path = Path(declared)
+        if (path.is_absolute() or ".." in path.parts
+                or path.as_posix().strip("/") != expected):
+            return {}
+    result = {}
+    status = card.get("status")
+    if status is not None:
+        if not isinstance(status, str) or not status.strip():
+            return {}
+        result["status"] = _short(status, 120)
+    limit = card.get("honest_limitations")
+    if limit is not None:
+        if not isinstance(limit, str):
+            return {}
+        if limit.strip():
+            result["limit"] = _short(limit)
+    dont = card.get("do_not_cite")
+    if dont is not None:
+        if not isinstance(dont, list) or any(not isinstance(item, str) for item in dont):
+            return {}
+        values = [item.strip() for item in dont if item.strip()]
+        if values:
+            result["do_not_cite"] = _short("; ".join(values), 200)
+    front = card.get("front_door")
+    if front is not None:
+        target = _safe_target(root, front)
+        if target is None:
+            return {}
+        if _current(db, target, valid) is not None:
+            result["front_door"] = target.relative_to(root).as_posix()
+    if not result:
+        return {}
+    return {"scope": expected, "source": "PROJECT_CARD.json", **result}
+
+
+def _guide_lines(data):
+    """Yield plausible header fields, skipping fenced and indented examples."""
+    fence = None
+    for number, raw in enumerate(data.decode(errors="replace").splitlines(), 1):
+        if raw.startswith(("    ", "\t")):
+            continue
+        line = raw.lstrip()
+        marker = re.match(r"(`{3,}|~{3,})", line)
+        if marker:
+            run = marker.group(1)
+            if fence is None:
+                fence = (run[0], len(run))
+            elif run[0] == fence[0] and len(run) >= fence[1]:
+                fence = None
+            continue
+        if fence is not None or line.startswith(">"):
+            continue
+        if line.startswith("# "):
+            yield number, "title", line[2:].strip()
+            continue
+        line = line.replace("**", "")
+        line = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line)
+        name, sep, value = line.partition(":")
+        if sep and value.strip():
+            yield number, name.strip().strip("*_").casefold(), value.strip()
+
+
+def _document_fields(data, source, labels):
+    """Parse one document and suppress only that document's superseded claims."""
+    fields = {}
+    statuses = []
+    seen_statuses = set()
+    superseded = False
+    for number, name, value in _guide_lines(data):
+        location = f"{source}:{number}"
+        if name == "title":
+            fields.setdefault("title", f"{_short(value, 160)} · {location}")
+            continue
+        key = labels.get(name)
+        if not key and re.fullmatch(r"(?i)superseded(?:\s*\([^)]*\))?", name):
+            key = "superseded"
+        if not key:
+            continue
+        text = f"{_short(value, 160)} · {location}"
+        if key == "status":
+            marker = bool(re.match(r"(?i)^superseded(?:_|[- ]|$)", value))
+            normalized = " ".join(value.split()).casefold()
+            if normalized not in seen_statuses:
+                seen_statuses.add(normalized)
+                statuses.append((text, marker))
+            if marker:
+                superseded = True
+        elif key == "superseded":
+            fields.setdefault("superseded", text)
+            superseded = True
+        else:
+            fields.setdefault(key, text)
+    if superseded:
+        for key in ("claim", "suggested_reuse", "next", "replay"):
+            fields.pop(key, None)
+    if statuses:
+        fields["status"] = statuses
+    return fields
+
+
+def brief(db, term, valid, on_folder=None):
     """Show explicit guidance and dependencies when there is no reviewed synthesis."""
-    root = resolve(db, term)
-    if db.execute("SELECT 1 FROM files WHERE path=?", (str(root),)).fetchone():
-        root = root.parent
+    path = resolve(db, term)
+    single = bool(db.execute("SELECT 1 FROM files WHERE path=?", (str(path),)).fetchone())
+    root = path.parent if single else path
+    single_markdown = single and path.suffix.lower() == ".md"
+    if not single and on_folder is not None:
+        on_folder(root)
     prefix = str(root) + "/"
-    docs = [root / name for name in ENTRY if name.endswith(".md")]
-    docs.extend(Path(p) for p, in db.execute(
-        "SELECT path FROM files WHERE path>=? AND path<? AND tracked=1 AND path LIKE '%.md' "
-        "AND instr(substr(path,?),'/')=0 ORDER BY length(path),path LIMIT 3",
-        (prefix, str(root) + "0", len(prefix)+1)))
+    if single_markdown:
+        docs = [path]
+    else:
+        docs = [root / name for name in ENTRY if name.endswith(".md")]
+        docs.extend(Path(p) for p, in db.execute(
+            "SELECT path FROM files WHERE path>=? AND path<? AND tracked=1 AND path LIKE '%.md' "
+            "AND instr(substr(path,?),'/')=0 ORDER BY length(path),path LIMIT 3",
+            (prefix, str(root) + "0", len(prefix)+1)))
+    labels = {"question": "question", "core_target": "question",
+              "finding": "claim", "result": "claim", "verdict": "claim", "claim": "claim",
+              "limitation": "limit", "limits": "limit", "failure": "limit",
+              "off-frame": "off-frame", "reuse": "suggested_reuse",
+              "next": "next", "next step": "next", "repro": "replay",
+              "branch_status": "status", "status": "status",
+              "superseded by": "superseded", "superseded-by": "superseded"}
     info = {}
-    for path in dict.fromkeys(docs):
-        row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1 AND bytes<=262144",
-                         (str(path),)).fetchone()
-        if not row or not valid(db, str(path), row[0]):
+    statuses = []
+    unavailable = None
+    for doc in dict.fromkeys(docs):
+        data, reason = _state(db, doc, valid)
+        if data is None:
+            if single_markdown:
+                unavailable = reason
             continue
-        data = (graph.ROOT / path).read_bytes()
-        if hashlib.sha256(data).hexdigest() != row[0]:
-            continue
-        labels = {"question": "question", "core_target": "question", "finding": "result",
-                  "result": "result", "verdict": "result", "limitation": "limit", "limits": "limit",
-                  "failure": "limit", "off-frame": "off-frame", "reuse": "reuse", "next": "next", "next step": "next",
-                  "repro": "replay", "branch_status": "status", "status": "status"}
-        for n, line in enumerate(data.decode(errors="replace").splitlines(), 1):
-            name, sep, value = line.replace("**", "").partition(":")
-            key = labels.get(name.strip().casefold())
-            if sep and key and value.strip():
-                info.setdefault(key, f"{value.strip()[:160]} · {path.relative_to(root)}:{n}")
-            if line.startswith("# "):
-                info.setdefault("title", f"{line[2:162]} · {path.relative_to(root)}:{n}")
+        for key, value in _document_fields(data, doc.relative_to(root), labels).items():
+            if key == "status":
+                statuses.extend(value)
+            else:
+                info.setdefault(key, value)
     scope = root.relative_to(graph.LAB)
-    if "reuse" not in info:
+    card = {} if single_markdown else _project_card(db, root, valid)
+    if not single_markdown:
         for dst, count in db.execute("""
                 SELECT e.dst,count(DISTINCT e.src) FROM edges e
                 JOIN files s ON s.path=e.src JOIN files d ON d.path=e.dst
@@ -276,14 +450,46 @@ def brief(db, term, valid):
                 AND e.kind IN ('imports','loads','invokes') AND e.basis!='ambiguous'
                 GROUP BY e.dst ORDER BY 2 DESC,e.dst LIMIT 3""", (prefix, str(root) + "0")):
             if valid(db, dst):
-                info["dependency"] = f"{Path(dst).relative_to(root)} · {count} indexed callers"
+                word = "caller" if count == 1 else "callers"
+                info["dependency"] = f"{Path(dst).relative_to(root)} · {count} indexed {word}"
                 break
     yield f"{scope} | Tracked guides and dependencies"
-    for key, backup in (("question", "title"), ("result", "status"), ("limit", "off-frame"),
-                        ("reuse", "dependency"), ("next", "replay")):
-        label = key if key in info or backup not in info else backup
-        if label in info:
-            yield f"{label.title()} | {info[label]}"
+    if single_markdown:
+        relative = path.relative_to(root).as_posix()
+        yield f"Document | {relative}"
+        if unavailable:
+            yield f"Evidence | {relative} · {unavailable}"
+    rows = []
+    if "question" in info:
+        rows.append(("Question", info["question"]))
+    elif "title" in info:
+        rows.append(("Title", info["title"]))
+    if card.get("status"):
+        rows.append(("Project status", f"{card['status']} · owning project {card['scope']} only"
+                                        f" · {card['source']}"))
+    if card.get("front_door"):
+        rows.append(("Front door", f"{card['front_door']} · verified"))
+    picked = [i for i, (_, marked) in enumerate(statuses) if marked][:3]
+    picked += [i for i, (_, marked) in enumerate(statuses)
+               if not marked][:3 - len(picked)]
+    rows.extend(("Status", statuses[index][0]) for index in sorted(picked[:3]))
+    for key, label in (("superseded", "Superseded"), ("claim", "Claim"), ("limit", "Limit"),
+                       ("off-frame", "Off-Frame")):
+        if key in info:
+            rows.append((label, info[key]))
+    if card.get("limit"):
+        rows.append(("Project limit", f"{card['limit']} · {card['source']}"))
+    if card.get("do_not_cite"):
+        rows.append(("Do not cite", f"{card['do_not_cite']} · {card['source']}"))
+    for key, label in (("suggested_reuse", "Suggested reuse"), ("dependency", "Dependency")):
+        if key in info:
+            rows.append((label, info[key]))
+    if "next" in info:
+        rows.append(("Next", info["next"]))
+    elif "replay" in info:
+        rows.append(("Replay", info["replay"]))
+    for label, value in rows:
+        yield f"{label} | {value}"
     yield f"Map | ags-graph map {scope}"
 
 

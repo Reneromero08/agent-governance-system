@@ -1,6 +1,7 @@
 """Offline contracts for the bounded Lab research map and review history."""
 from contextlib import ExitStack
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import sqlite3
@@ -50,6 +51,8 @@ class ResearchTests(unittest.TestCase):
             patch.object(r.graph, "regular", lambda p: p in self.files),
             patch.object(r.graph, "digest", lambda p: digest(self.files[p])),
             patch.object(Path, "read_bytes", lambda p: self.files[p.relative_to(r.graph.ROOT)]),
+            patch.object(Path, "open", lambda p, *a, **k: io.BytesIO(
+                self.files[p.relative_to(r.graph.ROOT)])),
             patch.object(Path, "read_text", lambda p: p.read_bytes().decode()),
         ):
             mock.start()
@@ -99,6 +102,35 @@ class ResearchTests(unittest.TestCase):
         self.put(test, "changed")
         self.assertEqual(alerts(), [])
         self.assertIn("Recheck cuts", next(r.brief(self.db, "cuts", cli.valid)))
+
+    def test_folder_fallback_points_to_matching_reviewed_keys_without_leaking(self):
+        folder = r.LAB / "EIGEN_HOLO/eigen_buddy"
+        left, right = folder / "README.md", r.LAB / "CAT_CAS/b/tape.json"
+        control = folder / "controls/run.json"
+        pair = {str(p): self.put(p, p.name) for p in (left, right)}
+        receipt = {str(control): self.put(control, "run")}
+        info = dict(key="phase", names=["Phase Alias"], question="secret question",
+                    result="secret result", limit="secret limit", reuse="secret reuse",
+                    next="secret next", test="test_phase")
+        other = r.LAB / "FORMULA/other/README.md"
+        noise_pair = {str(p): self.put(p, p.name) for p in (other, r.LAB / "OTHER/x.md")}
+        noise = dict(info, key="otherkey", names=["Other Alias"])
+        self.put(r.LAB / "_refactor/reviewed_connections.json", json.dumps([
+            dict(pair=pair, receipt=receipt, brief=info),
+            dict(pair=noise_pair, receipt={str(other): self.put(other, "noise")}, brief=noise)]))
+        lines = list(r.brief(self.db, "EIGEN_HOLO/eigen_buddy", cli.valid))
+        text = "\n".join(lines)
+        self.assertIn("Reviewed | ags-graph brief phase", text)
+        self.assertNotIn("otherkey", text)
+        for secret in ("secret question", "secret result", "secret limit", "secret reuse", "secret next"):
+            self.assertNotIn(secret, text)
+        self.assertNotIn("Reviewed |", "\n".join(r.brief(self.db, ".", cli.valid)))
+        self.put(control, "drift")
+        lines = list(r.brief(self.db, "EIGEN_HOLO/eigen_buddy", cli.valid))
+        text = "\n".join(lines)
+        self.assertIn("Recheck phase | ags-graph brief phase", text)
+        self.assertNotIn("Reviewed |", text)
+        self.assertNotIn("secret result", text)
 
     def test_question_groups_current_tracked_targets_and_keeps_authority(self):
         folder = r.COMPASS / "worlds"
