@@ -1,0 +1,233 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "702aa1c47f7e95d8dda1543e7142fc35425fa37103205886cede1cb1a691e2ab",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_branch265.mechanism.json",
+    "mechanism_id": "primon_branch265",
+    "mechanism_receipt_hash": "65a2b60ed03872ddc8ef9088a5f3c013b2c8cf6e377e7318e978bcb18ddc857b",
+    "numerical_results": [
+      {
+        "actual": 3.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 8.0,
+        "description": "Replay depth",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "depth"
+      },
+      {
+        "actual": 541.0,
+        "description": "Replay witnesses",
+        "error": null,
+        "passed": true,
+        "predicted": 541.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "witnesses"
+      },
+      {
+        "actual": 182756.0,
+        "description": "Replay nodes",
+        "error": null,
+        "passed": true,
+        "predicted": 182756.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "nodes"
+      },
+      {
+        "actual": 10240.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 10240.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 504.0,
+        "description": "Replay charge",
+        "error": null,
+        "passed": true,
+        "predicted": 504.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "charge"
+      }
+    ],
+    "record_sha256": "61d910297857914178decd8f0448cfc6f40de2ccb357b19ff7f15705249a8701",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "support": {
+      "dependencies": {
+        "branch": [
+          "propext"
+        ],
+        "charge": [
+          "propext",
+          "Quot.sound"
+        ],
+        "combine": [
+          "propext",
+          "Quot.sound"
+        ],
+        "exchange": [
+          "propext",
+          "Quot.sound"
+        ],
+        "flat": [
+          "propext"
+        ],
+        "leaf": [
+          "propext",
+          "Quot.sound"
+        ],
+        "mono": [
+          "propext"
+        ],
+        "necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "packing": [
+          "propext",
+          "Quot.sound"
+        ],
+        "perSite": [
+          "propext",
+          "Quot.sound"
+        ],
+        "strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "743eba4b402c5c3d2b81728dd0bf694d9206fe03feab3dd3b883bb5d6df32b05",
+      "sha256": "f5a7af35bb409bf1a9de7639db8ad2600912381115393c73d0753b85536da797",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "702aa1c47f7e95d8dda1543e7142fc35425fa37103205886cede1cb1a691e2ab",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_branch265.mechanism.json",
+      "mechanism_id": "primon_branch265",
+      "mechanism_receipt_hash": "65a2b60ed03872ddc8ef9088a5f3c013b2c8cf6e377e7318e978bcb18ddc857b",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "61d910297857914178decd8f0448cfc6f40de2ccb357b19ff7f15705249a8701"
+    },
+    "operation": "evidence_primon_branch265",
+    "parent_receipt_hash": "65a2b60ed03872ddc8ef9088a5f3c013b2c8cf6e377e7318e978bcb18ddc857b",
+    "post_sha256": "d9d220a769466d5441aacdae6124e32eeb694ef11ee907adcc4e1bdd9252d28f",
+    "pre_sha256": "61d910297857914178decd8f0448cfc6f40de2ccb357b19ff7f15705249a8701",
+    "pure_catalytic": false,
+    "receipt_hash": "8729188c38df39d16e28b08a17c3874b84f250d18e791b2d58005c09b1c43740",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Conditional support rule in Lean. The public finite model, analytic bounds and specific wave pairs are independently replayed outside the kernel.",
+  "sources": {
+    "../one_digit/BASIS264.md": "078ce2bc2d047fd42ee8612cb322ec3597de5e4bfe824775e4f66cb9e6395834",
+    "../one_digit/CORE265.md": "f4a44035d137c9c535f371c1c90c5f71e8970ade9719513c2ded46a52afc14ad",
+    "../one_digit/CompassCover.lean": "6cf8ce04538895b38004d0cd7ef14a9d600a8378419aa0fbdd0f65cc3878d236",
+    "../one_digit/CompassMask.lean": "f5a7af35bb409bf1a9de7639db8ad2600912381115393c73d0753b85536da797",
+    "../one_digit/DELIVERY265.md": "dd71cdccb2ce9106abe5d18745623c77d209ce80b1fa17c7b5d89a61dd3f8966",
+    "../one_digit/DUAL263.md": "59fee4c3e5f00d63ad2c5cc370eb3bd61e05ba8be5dd76abe3d85d14f06f057d",
+    "../one_digit/LIVE265.md": "1e5e9064313b50c694141548d0214d40814ff4a13c06bb3d6c7c9084f32d8dcb",
+    "../one_digit/MAP265.md": "d8525db4ef9f363464459b7cdf200b2e7283c93c2ad1bd37634e498e04845659",
+    "../one_digit/MEET265.md": "128cc38912196bab5640008f8698d69d7accd9adadf2464e9d03bdb10a3eaab1",
+    "../one_digit/PACK265.md": "da399cb8d83c55396b1a55706126b4f695c1b268516aec4b1565b31afeef0552",
+    "../one_digit/PLAN265.md": "8fa9035682afbc4119704e7cf6aaeabb80be2cc079ca22663fd94515e710c930",
+    "../one_digit/SWAP265.md": "63100c0c58d00b845342ea35d2cf71de797d191d0a49b0cdf57b2ae0c5507358",
+    "../one_digit/WHOLE265.md": "f41155be77b0865194261da6606acd42e076ed436fc9376e175e351bbbb30ca4",
+    "../one_digit/angle264.json": "80a7ee2166bd4864ae54df04150073a201bc3d9a8e22708ec913462d4a40d445",
+    "../one_digit/angle264.py": "7452d77333ad6bc312de9b66241ad0bc03b21b4278438cd4f2276d5b123bde4a",
+    "../one_digit/atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "../one_digit/attack265.json": "ace71b17d20eeeb12a2daf62570d48763615c6c23bf9b8e8a7ced7dc08706240",
+    "../one_digit/attack265.py": "53b8b815b7a10ae6a2633e5731f6ea1afab607c2f5238ed4f89e1bed80de775c",
+    "../one_digit/attacks264.json": "6ebe0d1e416bce20641f26a317362516e65f5e97d38ce1319c6d3480578da624",
+    "../one_digit/attacks264.py": "b55e412ec715b0df6abd1d5d8d617e303228bfed77abc84edb2cc1023fa9ff86",
+    "../one_digit/audit265.json": "9701fff9d7bc0fef67b3506750cad28801f4531e7ab3a14b4af4c8fd6427bd4b",
+    "../one_digit/audit265.py": "b305cfd7e30b2cac588fad40967da99664b8552ca48a5dc0873eb05d018d510e",
+    "../one_digit/bare265.json": "f9e15081411e9ead641da63536bfc1d2e5abcd39ad47f8c834b6ee79cbe69889",
+    "../one_digit/bare265.py": "2f98386c80605d9c7c03cfc796b52798fef81b290177158d27108ebced8849b5",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/challenge263.json": "7c0ae6a84f1b62c6d88b772416eaf2d3864b4bbf224b0785a021cfc8ef13c0f7",
+    "../one_digit/check265.json": "4e1faf16f9261a4925d51ea2efb9d77940bb1fd0d6f2964830bf0b80fd1371e5",
+    "../one_digit/check265.py": "9ef70e5e770d12cb01de5daa8c21a222ef2a908a69d53e8dd5b294dc5a2931d3",
+    "../one_digit/coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "../one_digit/compact265.json": "53778819b782dd1c7e0d38b3838e00ca18294384e11c684dabc35e7d62fb8f16",
+    "../one_digit/compact265.py": "73d96b8d59072b64d3d0fe7c127ab3d8aaa6b8cc1d001dd8b76fb3bb0263796c",
+    "../one_digit/confirm265.json": "ab1b8be971d54b29ca61cdeab68eaeb18a20e6ce5efa1efeaea5128159895da9",
+    "../one_digit/confirm265.py": "110bed554f4cf65b6e86c01175521d29d13688bf2b43493920941754c9e479a1",
+    "../one_digit/core265.json": "dad127f0470a4ddcd8aded51922d2f615d867504c6e61edd23b35f709abc8aa6",
+    "../one_digit/core265.py": "87df4206cf46a6b099606ab0803a8a42a3c3cd75bebf8f4f6ea6f7f7ab90b3a9",
+    "../one_digit/cut262.py": "efd21465a1aa454ba4144d46b784b9d0d0e25380e65dbd9a49db8d887fae1a27",
+    "../one_digit/delegate265.json": "eac3d794d860b9e71c60389a7e62b85fe0482f09cee72f5cd5fa57f811bb848e",
+    "../one_digit/direct265.json": "3f81457812b05e1d2f4fffa8c14dbe8d14dd49087c6d6cc381fc3f5f3b70eb2c",
+    "../one_digit/direct265.py": "a4e2f99ee4cffe440a75c5736b58ab0f6d8f82ed7a635e3844747626bcacbe18",
+    "../one_digit/double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "../one_digit/double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "../one_digit/fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "../one_digit/frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "../one_digit/jet263.json": "7ea4c5abf3f108126127d49cc949e7a358bd7b06604771467be9d1f8f726799f",
+    "../one_digit/judge265.json": "e3e94348adcb215070e4b2aa92f12772943ab008a8253a372ae512618a5b6d25",
+    "../one_digit/judge265.py": "9e5461378974604e55e7b1c96d28156b807d8898ee26de2bb1007e52e3e88dbd",
+    "../one_digit/live265.json": "06453895e9e8f58fca90fab0d160ed767a8618bae792456aba3dd2f94ea14f2c",
+    "../one_digit/live265.py": "e266591e931bb36ec5d9a331fb9937b6a91357511c1f9e0ae8b1ea245478e409",
+    "../one_digit/map265.json": "2f4c8afef5881fecb8e88b076bb1994a01ae908589b277ef434d55b40c9f43e7",
+    "../one_digit/map265.py": "0ab68be1958a7c565214873b2464cba5f5747c526ad2a2c3e4a8fe839b41172e",
+    "../one_digit/meet265.json": "990ca42e5fe3c19c4354335954838c2c1907659a46199f6f698e9c97e9fadd2c",
+    "../one_digit/meet265.py": "bb9dece27d7e5fe8ba0383d4f9f3147db885dd6ea35a8918181262741232e490",
+    "../one_digit/off265.json": "869f784929b07d0eeb94f5e4d6eaefbe98342a29c703608d2db4d638079f4ce8",
+    "../one_digit/off265.py": "30427ff3ea8f4784113445ca62a522d910fa9d7e11ecfe33f7167c2a6e878ca8",
+    "../one_digit/offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "../one_digit/pack265.json": "240873c0d8e10863085a009d4d15e570b027b314626d3ccde29d4b5a06f8280c",
+    "../one_digit/pack265.py": "1debb9c2c030ad68330024ebdcadc179f8c956178b32c7c9af7013ec3e485fe2",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "../one_digit/pick264.py": "ea0d712b47b8358a5e76bfb6ce107d9f7609316b09e7442ea94623a2e4799355",
+    "../one_digit/pick265.json": "f42d6e9d19876ae5fc858e7e1765b4ac6132cc2d4315f2f382270cff544ca05b",
+    "../one_digit/pick265.py": "aa9f14b7453d8f483ae10d72dfd84ad65ee51997820bfc72a592c417a58272f9",
+    "../one_digit/prices264.py": "fddbbe05664c9e46550580f0ba1e9bee070430df8163712002ac9fc6bfd2fe19",
+    "../one_digit/replay265.py": "dc0e75a89014c42d868a5dd437d941e599d66fc322928334606f905f090a6a38",
+    "../one_digit/reuse264.json": "4fca24ad101feb4ac254a52dc6bb66c9371404fe5dad2e9451b07d48bca9b20b",
+    "../one_digit/search265.py": "a45b135f3be3097a18c12e640d8972d625fe61f2466a4e19e7d53e2652b3d563",
+    "../one_digit/settle265.json": "8bb466e6ddf1addd018b8f850cda276071b91be33bcb58a081ac47c94e39d86f",
+    "../one_digit/settle265.py": "1c5f5ea9e31a270784dc9513c2bb3650668b1b6e9adc9701bb8433988ddc1a09",
+    "../one_digit/sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "../one_digit/swap265.json": "7747352553d6ad33ee921e56e70b6f80611ea326330bb63485932264e409b03a",
+    "../one_digit/swap265.py": "2d07399502520cd15fc81bd7ba9a8e1d7e448e4dd293a60553c7d14d862b2ba2",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/tree264.json": "ace7d51675f2be29f03d8057040c651715d9e4bc7e56c24e132b2a7ef0cd5937",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify265.py": "cf5fc5fe97432abc3cf32900b73526e292ca4c7f8a02a441c9b596ccfa26c02d",
+    "../one_digit/wall264.json": "5fcdc1390acddf06d451d7e38da04635a8d30657e55da882db3e4738e14b3a57",
+    "../one_digit/wall264.py": "4b4881e2fc054d0a5d868b5574c133b7668461ae0824b5bf1f568bbafe81684e",
+    "../one_digit/whole265.json": "ea64038b2bd8bc810e52ba3ebb5c80166220ef9464ac593d4858898382ee643d",
+    "../one_digit/whole265.py": "9aa1dbc0fcd80a4f9b871b2126bd170e11c2fd7933a0a6659cd8213a583f37ee",
+    "../one_digit/worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  }
+}

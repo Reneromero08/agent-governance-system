@@ -1,0 +1,158 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "9f734c8373fa12fc70b2469bf01c23d9576505424eda3f96792ff80506c9a7f7",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_charge265.mechanism.json",
+    "mechanism_id": "primon_charge265",
+    "mechanism_receipt_hash": "77fd063c161ac19187f603f584ac2760e0527ffe46fca537e1261436e9fee839",
+    "numerical_results": [
+      {
+        "actual": 35256.0,
+        "description": "Replay first",
+        "error": null,
+        "passed": true,
+        "predicted": 35256.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first"
+      },
+      {
+        "actual": 6520.0,
+        "description": "Replay next_call",
+        "error": null,
+        "passed": true,
+        "predicted": 6520.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "next_call"
+      },
+      {
+        "actual": 81.0,
+        "description": "Replay bits",
+        "error": null,
+        "passed": true,
+        "predicted": 81.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "bits"
+      },
+      {
+        "actual": 3.0,
+        "description": "Replay answers",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "answers"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay gain",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gain"
+      },
+      {
+        "actual": 62019928.0,
+        "description": "Replay diameter",
+        "error": null,
+        "passed": true,
+        "predicted": 62019928.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "diameter"
+      },
+      {
+        "actual": 15222027.0,
+        "description": "Replay worst",
+        "error": null,
+        "passed": true,
+        "predicted": 15222027.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "worst"
+      },
+      {
+        "actual": 6426.0,
+        "description": "Replay sensor",
+        "error": null,
+        "passed": true,
+        "predicted": 6426.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sensor"
+      }
+    ],
+    "record_sha256": "be8f392f07a2bd65e8b739565cef4c2c3ab84bde406faf29943845d646f16b2a",
+    "upstream_receipt_hash": "8729188c38df39d16e28b08a17c3874b84f250d18e791b2d58005c09b1c43740"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "9f734c8373fa12fc70b2469bf01c23d9576505424eda3f96792ff80506c9a7f7",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_charge265.mechanism.json",
+      "mechanism_id": "primon_charge265",
+      "mechanism_receipt_hash": "77fd063c161ac19187f603f584ac2760e0527ffe46fca537e1261436e9fee839",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "be8f392f07a2bd65e8b739565cef4c2c3ab84bde406faf29943845d646f16b2a"
+    },
+    "operation": "evidence_primon_charge265",
+    "parent_receipt_hash": "77fd063c161ac19187f603f584ac2760e0527ffe46fca537e1261436e9fee839",
+    "post_sha256": "8239f710346e0f94b6bd724715da60ab9695c9a8403ac17a548cbd5834adaece",
+    "pre_sha256": "be8f392f07a2bd65e8b739565cef4c2c3ab84bde406faf29943845d646f16b2a",
+    "pure_catalytic": false,
+    "receipt_hash": "3df4b4777a06cf6f348979668f381709a5a9c52efea176be1cf0638a266d9ec7",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "The chain prices the lower bound for readings only in the specified code. The separate tests cover actual response and setup costs for the sufficient design.",
+  "transfers": [
+    {
+      "final": {
+        "sensor": 126
+      },
+      "initial": {
+        "child": 1
+      },
+      "lock": "ed3d57192684456b7cd9163a56fe5951323f76cb55298b2d9466c486a41a667e",
+      "mid": {
+        "sites": 2
+      },
+      "point": "e85e29ad92543b8b90630c742e7a084843f0685a1ac77ee20004d91fa2d66e64"
+    },
+    {
+      "final": {
+        "sensor": 441
+      },
+      "initial": {
+        "child": 6
+      },
+      "lock": "a77c41cf483c8194e02033a998a09088718ca722ad4a8bf592fa2d8e6ff75555",
+      "mid": {
+        "sites": 7
+      },
+      "point": "b3a38e862be015259d6ce613d776ae8218e1618205597cecb48b0a44e648a308"
+    },
+    {
+      "final": {
+        "sensor": 504
+      },
+      "initial": {
+        "child": 7
+      },
+      "lock": "85f36586020f84a169d79083d1fb35bf50fc4d209ed56c059cb9a9ff4e1f5478",
+      "mid": {
+        "sites": 8
+      },
+      "point": "965465f20ef3c15b3384aeb1aa000510baa8d7e78f4b9a76d04f43e64ee8d14c"
+    }
+  ]
+}
