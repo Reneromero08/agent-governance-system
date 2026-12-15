@@ -1,0 +1,37 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "recovery": "Prior interrupted brief c34faf101844d02ae42cd978dd5f764e had no saved job receipts and no matching stored worker prompts. A changed brief reviewed the explicit two-line proposal and witness design.",
+  "receipt": "766018b0d27d26aa47ae37628455e0d3",
+  "reports": [
+    {
+      "job": "algebra",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "f6b781435bce37aeed1ad9993e76aa9d62aa27c0dac9f91d6dc0543d5859106d",
+      "answer_sha256": "db65d4408d70c09b5a6ee1712eb3212c752c17e8729a42f5eee51c77bdb821de",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "uncertainty",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "7cbca0e3e1baa85ac141d67ad68f4f252196d7e0599391a81734eddaf93b043d",
+      "answer_sha256": "5b038e510363888bf03159d23a5fe619dc0a39a8b155fe43eefba2a4553ce4e2",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "reference",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "4ddeb2c511182b005256e2c8536778f6f26bdc8cf63748f541a4876d336847fb",
+      "answer_sha256": "678cc37773cf5e6494dbcd394efe5aa046eb38b5a9d7697fc1c664a6725c9e8d",
+      "reused": false,
+      "helpers": 0
+    }
+  ],
+  "reconciliation": {
+    "algebra": "The proposed sign objection holds for a raw amplitude. The log also subtracts the product of the 5 and p/5 lines. Check SplitTransfer.connected and transfer252.discover.",
+    "uncertainty": "Retain the zero-sum and L1 checks separately. Propagate the entire 9.5 ppm box. Linearization alone does not certify this reader.",
+    "reference": "Rejected identifying the weights with integer Gaussian coordinates. Keep the mixed norm 145 measurement and grade unsorted pairs with cosine intervals."
+  }
+}
