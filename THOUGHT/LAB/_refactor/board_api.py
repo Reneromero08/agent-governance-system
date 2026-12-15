@@ -1,15 +1,15 @@
 """Structured views of the live board for local callers. Never parse CLI output."""
 from contextlib import closing, contextmanager
-import hashlib
 import json
 import time
 from types import SimpleNamespace
 
 if __package__:
     from . import board, board_identity as identity, board_ops as ops, board_research as research
-    from . import board_verify, frontier
+    from . import board_checkpoint, board_verify, frontier
 else:
     import board
+    import board_checkpoint
     import board_identity as identity
     import board_ops as ops
     import board_research as research
@@ -63,10 +63,10 @@ def discover(query, lanes=(), *, semantic=False, related=False, all=False):
         raise ValueError("Provide a research question with at least one word or number")
     warnings = []
     posts = frontier.messages(warn=warnings.append)
-    ranking = research.rankings(posts, [query], _scope(lanes),
-                                lambda: frontier.messages(warn=warnings.append),
-                                semantic=semantic, show_all=all, warn=warnings.append)
-    _, total, scores = next(ranking, (query, 0, {}))
+    posts, rows = research.live_rankings(posts, [query], _scope(lanes),
+                                         lambda: frontier.messages(warn=warnings.append),
+                                         semantic=semantic, show_all=all, warn=warnings.append)
+    _, total, scores = next(rows, (query, 0, {}))
     data = {"scope": total, "matches": []}
     if scores:
         changes = frontier.corrections(posts)
@@ -129,6 +129,7 @@ def _reader(write):
         if not write:
             yield db, reader, agent
             return
+        identity.require_reader(reader)
     with closing(frontier.database(False)) as db, db:
         yield db, reader, agent
 
@@ -147,20 +148,19 @@ def checkpoint(lanes, *, all=False, ack=None):
             if identity.bound_id(db, reader) != agent:
                 raise ValueError("Reader binding changed before acknowledgment")
         page, pending, cleared = frontier.delivery_page(db, reader, items, all)
-        # Do not include time-left text in the digest. The lease version encodes expiry.
-        digest = [agent, reader, lanes, all, [(e.key, e.version) for e in page], cleared]
-        receipt = hashlib.sha256(json.dumps(digest, separators=(",", ":")).encode()).hexdigest()
         alerts = [{"key": e.key, "text": board.compact(e.line)} for e in page]
         data = _result({"reader": reader, "alerts": alerts, "pending": pending}, warnings)
         if page or cleared:
-            data["receipt"] = receipt
+            scope = ["mcp-v1", agent, lanes, all]
+            data["receipt"] = board_checkpoint.receipt(db, reader, scope, page, cleared, [alerts, pending])
         if ack is None:
             return data
-        if "receipt" not in data or ack != receipt:
+        if ack != data.get("receipt"):
             raise ValueError("Page changed or already recorded. Preview again. No receipts advanced.")
         size = len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
         frontier.record_delivery(db, reader, page, cleared, size)
-        return _result({"recorded": len(page), "pending": pending}, warnings)
+    frontier.usage(mcp_acks=1)
+    return _result({"recorded": len(page), "pending": pending}, warnings)
 
 
 def tasks(action="list", *, lanes=(), id=None, claim=None, minutes=None):

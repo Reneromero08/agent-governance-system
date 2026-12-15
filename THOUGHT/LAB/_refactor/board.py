@@ -767,6 +767,15 @@ def main():
             if not args.one:
                 for reply in thread(text, tag):
                     print(f"\n{reply}")
+            if args.thread:
+                try:
+                    if __package__:
+                        from . import frontier
+                    else:
+                        import frontier
+                    frontier.thread_pointer(messages, tag)
+                except (ImportError, OSError, ValueError, subprocess.CalledProcessError):
+                    warning("Could not check current pinned paths for this thread.")
         elif not selected:
             print("No matching updates.")
         elif args.all or args.since:

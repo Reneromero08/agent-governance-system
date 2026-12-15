@@ -4,6 +4,7 @@ from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import os
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from uuid import uuid4
@@ -14,6 +15,28 @@ CREATE TABLE IF NOT EXISTS reader_bindings(
     agent_id TEXT PRIMARY KEY, reader TEXT NOT NULL UNIQUE) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS enrollment_paused(reader TEXT PRIMARY KEY) WITHOUT ROWID;
 """
+
+
+def require_reader(reader):
+    """Reject whole launcher placeholders before creating state. Preserve legitimate qualified names."""
+    name = reader.strip().casefold()
+    if (not name or name in {"undefined", "null", "none"} or
+            re.fullmatch(r"\$\w+|\$\{[^{}]+\}|\{\{[^{}]+\}\}", name)):
+        raise ValueError("Unresolved reader name. Supply your stable From name or use checkpoint --preview "
+                         "to inspect without enrollment or delivery.")
+
+
+def shared_deliveries(db, reader):
+    """Compare exact historical versions with the author's parsed label, without transferring ownership."""
+    base = reader.split(" (", 1)[0].strip()
+    if not base or base == reader:
+        return
+    count, = db.execute("""SELECT count(*) FROM delivered a JOIN delivered b
+                           ON a.event=b.event AND a.version=b.version
+                           WHERE a.reader=? AND b.reader=? AND a.event LIKE 'card:%'""",
+                        (reader, base)).fetchone()
+    if count:
+        return f'Card versions also delivered to "{base}" · {count}. Histories stay separate.'
 
 
 def cortex():
@@ -77,6 +100,7 @@ def reader_profile(db, reader):
 
 def bind_launcher(db, reader, agent):
     """Serialize an already verified launcher's first binding with its first delivery."""
+    require_reader(reader)
     if paused(db, reader):
         return
     mapping = bindings(db)
@@ -103,6 +127,7 @@ def enrollment_connection(frontier):
 
 def enroll(frontier, reader):
     """After delivery, commit a new resident and exact binding together or neither."""
+    require_reader(reader)
     try:
         if bound_id(frontier, reader) or paused(frontier, reader):
             return
@@ -155,6 +180,8 @@ def configure(db, reader, profile, bind=None, unbind=None):
     agent = profile["agent_id"]
     if bind is None and unbind is None:
         return bindings(db).get(agent)
+    if bind is not None:
+        require_reader(reader)
     if not agent or agent != (bind if bind is not None else unbind):
         raise ValueError("Confirm the exact registered AGS_AGENT_ID of this worker")
     # A paused legacy reader can resume its exact key, including an old qualifier.

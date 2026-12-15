@@ -15,6 +15,7 @@ import time
 
 if __package__:
     from . import board, board_research as research, board_ops as ops, board_verify, board_identity as identity
+    from . import board_checkpoint
     from .board_trails import Trails, cited_sources
     from .lab_routes import folders
 else:
@@ -23,6 +24,7 @@ else:
     import board_ops as ops
     import board_verify
     import board_identity as identity
+    import board_checkpoint
     from board_trails import Trails, cited_sources
     from lab_routes import folders
 
@@ -33,7 +35,7 @@ COMMANDS = {"identity", "checkpoint", "claim", "renew", "release", "leases", "su
             "take", "extend", "drop", "decisions", "audit", "verify", "artifact", "preflight",
             "cite", "impact", "related", "trail", "close", "discover", "require", "tasks", "reviews", "metrics",
             "unsubscribe", "pin", "unpin", "status"}
-SCHEMA = ops.SCHEMA + identity.SCHEMA + """
+SCHEMA = ops.SCHEMA + identity.SCHEMA + board_checkpoint.SCHEMA + """
 CREATE TABLE IF NOT EXISTS checkpoint_totals(
     id INTEGER PRIMARY KEY CHECK(id=1), runs INTEGER, empty INTEGER, alerts INTEGER, output_bytes INTEGER);
 CREATE TABLE IF NOT EXISTS delivered(
@@ -166,7 +168,25 @@ def corrections(posts, links=None, drift=None, staged=False):
     return result
 
 
-def trail_hints(posts, changes, seeds, *, with_related=False, citing=False):
+def usage(*, hints=0, trails=0, cli_acks=0, mcp_acks=0):
+    """Optional local totals. Never wait on a writer or create a reader database for a hint."""
+    if os.environ.get("LAB_BOARD_USAGE") != "1":
+        return
+    try:
+        uri = identity.existing(STATE, "rw")
+        with closing(sqlite3.connect(uri, uri=True, timeout=0)) as db, db:
+            db.execute("""CREATE TABLE IF NOT EXISTS usage_totals(
+                id INTEGER PRIMARY KEY CHECK(id=1), hints INTEGER, trails INTEGER,
+                cli_acks INTEGER, mcp_acks INTEGER)""")
+            db.execute("""INSERT INTO usage_totals VALUES(1,?,?,?,?)
+                          ON CONFLICT(id) DO UPDATE SET hints=hints+excluded.hints,
+                          trails=trails+excluded.trails, cli_acks=cli_acks+excluded.cli_acks,
+                          mcp_acks=mcp_acks+excluded.mcp_acks""", (hints, trails, cli_acks, mcp_acks))
+    except (OSError, RuntimeError, ValueError, sqlite3.Error):
+        pass
+
+
+def trail_hints(posts, changes, seeds, *, with_related=False, citing=False, count=True):
     if not seeds:
         return
     shown = set(seeds)
@@ -175,8 +195,11 @@ def trail_hints(posts, changes, seeds, *, with_related=False, citing=False):
             if child in seeds or source in seeds:
                 shown.update((child, source))
     trails = Trails(posts, changes, evidence_links(posts))
-    for line in trails.hints(seeds, shown, citing=citing):
+    hints = list(trails.hints(seeds, shown, citing=citing))
+    for line in hints:
         print(line, file=sys.stderr if citing else sys.stdout)
+    if count and hints:
+        usage(hints=len(hints))
 
 
 def cite(posts, tags):
@@ -185,7 +208,13 @@ def cite(posts, tags):
         if tag not in posts:
             raise ValueError(f"Unknown card {tag}")
         if tag in changes or posts[tag].state == "Superseded":
-            raise ValueError(f"Review {tag} with impact before citing it")
+            reason = " / ".join(changes.get(tag, ["Superseded"]))
+            raise ValueError(f"Review {tag} before citing it ({reason}) · board.py impact {tag}")
+    try:
+        for tag in sorted(set(tags) & ops.local_only(posts)):
+            board.warning(f"LOCAL {tag} differs from HEAD. Check publication before sharing · board.py audit --local {tag}")
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        board.warning("Could not compare citations with HEAD. Check publication before sharing.")
     for msg in posts.values():
         if msg.outcome not in ("Mixed", "Refuted") or msg.tag in changes:
             continue
@@ -219,6 +248,26 @@ def closure(posts, reader, accepted, done):
                                       board.field_value(posts[done].body, "Evidence")))
 
 
+def trail_pointer(posts, seeds, links, changes):
+    """Two consecutive current pins suffice, even when there's also a shortcut."""
+    trails = Trails(posts, changes, links)
+    for seed in seeds:
+        if any(trails.children.get(child) for child in trails.children.get(seed, ())):
+            board.warning(f"Current pinned paths · board.py trail {seed}")
+            usage(hints=1)
+            return
+
+
+def thread_pointer(posts, root):
+    """Suggest one path contained in the reply tree, including one starting at a nested reply."""
+    members = {t for t in posts if board.root_id(posts, t) == root}
+    if len(members) < 3:
+        return
+    links = evidence_links(posts)
+    branch = {t: {p: v for p, v in links[t].items() if p in members} for t in members}
+    trail_pointer(posts, [root, *sorted(members - {root})], branch, corrections(posts, links))
+
+
 def impact(posts, tag):
     links = evidence_links(posts)
     changes = corrections(posts, links)
@@ -234,6 +283,7 @@ def impact(posts, tag):
             affected.add(child)
             print(f"  VIA {', '.join(sorted(sources))} -> {board.compact(summary(posts[child], changes))}")
     print(f"{len(affected) - 1} downstream")
+    trail_pointer(posts, [tag], links, changes)
 
 
 def summary(msg, changes):
@@ -244,6 +294,14 @@ def summary(msg, changes):
         return (f"{msg.outcome.upper()} {msg.tag}{badge} {msg.headline} {board.field_value(msg.body, 'Finding')} "
                 f"[{board.field_value(msg.body, 'Conditions')}]")
     return f"{msg.state or 'Archive'} {msg.tag}{badge} {msg.headline}"
+
+
+def discover_live(posts, args):
+    posts, rows = research.live_rankings(posts, args.queries, args.lane, messages,
+                                         semantic=not getattr(args, "lexical", False), show_all=args.all)
+    changes = corrections(posts)
+    shown = research.show_rankings(posts, rows, changes, summary)
+    return posts, changes, shown
 
 
 def recall(posts, args):
@@ -434,6 +492,7 @@ class Event:
     why: str = ""
     thread: str = ""
     pin: str = ""
+    brief: str = ""
 
 
 def pin_events(db, reader, posts, tracked):
@@ -506,9 +565,32 @@ def origin(msg):
     return route[1] if route else None
 
 
+def completion_events(db, reader, posts, pending, changes):
+    """Offer the accepting author one review per set of current evidence, never infer closure."""
+    previous = {key for key, in db.execute(
+        "SELECT event FROM delivered WHERE reader=? AND event LIKE 'completion:%'", (reader,))}
+    for tag in sorted(pending):
+        task = posts[tag]
+        if task.author != reader or task.state != "Accepted":
+            continue
+        matches = sorted(ops.siblings(posts, task, changes), key=lambda m: m.tag)
+        if not matches:
+            continue
+        key = f"completion:{tag}"
+        previous.discard(key)
+        version = hashlib.sha256("".join(m.version for m in [task, *matches]).encode()).hexdigest()
+        ids = ", ".join(m.tag for m in matches)
+        yield Event(2, key, version, f"CHECK {tag} possible completion {ids} · board.py decisions {tag}")
+    for key in sorted(previous):
+        yield Event(2, key, "", "")
+
+
 def events(db, reader, lanes, now, *, posts=None):
     if posts is None:
         posts = messages()
+    comparison = identity.shared_deliveries(db, reader)
+    if comparison and any(board.field_value(m.body, "From").casefold() == reader for m in posts.values()):
+        yield Event(3, "reader:qualifier", "1", f"FROM {comparison} See board.py identity --help")
     tracked = inventory()
     routes = set(lanes)
     saved = {path for path, in db.execute("SELECT path FROM subscriptions WHERE reader=?", (reader,))}
@@ -556,6 +638,7 @@ def events(db, reader, lanes, now, *, posts=None):
                                (reader,))) if followed and changes else {}
     waiting = research.gates(posts, changes, addressed)
     pending = set(outstanding(posts, waiting, changes))
+    yield from completion_events(db, reader, posts, pending, changes)
     stale = set(escalations(posts, now, pending))
     reservations = ops.claims(db, posts)
     if linked:
@@ -594,13 +677,14 @@ def events(db, reader, lanes, now, *, posts=None):
               and (mine or direct or local or watched or reservations[msg.tag][1] == reader)):
             number, owner, end = reservations[msg.tag]
             state = f"HELD #{number} {owner}" if end > now else f"AVAILABLE after #{number}"
-            yield Event(2, f"task:{msg.tag}", msg.version + state, f"{state} {msg.tag} {msg.headline}")
+            yield Event(2, f"task:{msg.tag}", msg.version + state, f"{state} {msg.tag} {msg.headline}",
+                        brief=f"{state} {msg.tag}")
             continue
         elif msg.tag in waiting and msg.tag in pending and (local or direct or mine or watched):
             unmet = waiting[msg.tag]
             status = "WAIT " + " ".join(unmet) if unmet else "READY"
             yield Event(2, f"task:{msg.tag}", msg.version + status,
-                        f"{status} {msg.tag} {msg.headline}")
+                        f"{status} {msg.tag} {msg.headline}", brief=f"{status} {msg.tag}")
             continue
         elif waiting.get(msg.tag):
             continue
@@ -641,9 +725,17 @@ def events(db, reader, lanes, now, *, posts=None):
             line = (label + " " if label != "REPLAYED" else "") + summary(msg, changes)
         else:
             line = f"{label} {msg.tag} {msg.headline}"
+        if msg.tag in changes or label == "RECHECK":
+            brief = f"RECHECK {msg.tag} · board.py impact {msg.tag}"
+        else:
+            status = msg.outcome or (msg.state if msg.state.upper() != label else "")
+            brief = " ".join(filter(None, (label, status, msg.verification, msg.tag)))
         if uses and msg.tag not in changes:
-            line += " · cites " + ", ".join(uses)
-        yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "")
+            citations = " · cites " + ", ".join(uses)
+            line += citations
+            brief += citations
+        yield Event(priority, f"{prefix}:{msg.tag}", version, line, why, root if priority >= 4 else "",
+                    brief=brief)
 
 
 def delivery_page(db, reader, candidates, show_all):
@@ -665,6 +757,8 @@ def delivery_page(db, reader, candidates, show_all):
 
 def record_delivery(db, reader, page, cleared, size):
     """Caller holds the delivery lock and has confirmed output of this exact page."""
+    if page or cleared:
+        db.execute("INSERT OR REPLACE INTO delivery_generation VALUES(?,hex(randomblob(16)))", (reader,))
     db.executemany("DELETE FROM delivered WHERE reader=? AND event=? AND version=?",
                    [(reader, key, version) for key, version in cleared])
     db.execute("""INSERT INTO checkpoint_totals VALUES(1,1,?,?,?)
@@ -673,6 +767,17 @@ def record_delivery(db, reader, page, cleared, size):
                (int(not page), len(page), size))
     db.executemany("INSERT OR REPLACE INTO delivered VALUES(?,?,?)",
                    [(reader, e.key, e.version) for e in page])
+
+
+def compact_delivery(db, args, profile, candidates):
+    if args.ack:
+        db.execute("BEGIN IMMEDIATE")
+    page, pending, cleared = delivery_page(db, args.reader, candidates, args.all)
+    confirmed = board_checkpoint.present(db, args, profile, page, pending, cleared)
+    if confirmed:
+        page, pending, size = confirmed
+        record_delivery(db, args.reader, page, cleared, size)
+        print(f"Recorded {len(page)} · {pending} pending", flush=True)
 
 
 def deliver(db, reader, candidates, preview, explain, show_all=False, *, launcher_id=None):
@@ -721,6 +826,8 @@ def bound_review_errors(staged):
 
 
 def identity_command(db, args, now):
+    if args.agent_id:
+        identity.require_reader(args.reader)
     profile = identity.reader_profile(db, args.reader)
     canonical = identity.configure(db, args.reader, profile, args.bind, args.unbind)
     if args.agent_id:
@@ -744,6 +851,9 @@ def identity_command(db, args, now):
             leases = db.execute("SELECT count(*) FROM leases WHERE owner=? AND expires>?",
                                 (reader, now)).fetchone()[0]
             print(f"{reader} · {unseen} unseen card versions before grouping · {pins} pins · {leases} active leases")
+            comparison = identity.shared_deliveries(db, reader)
+            if comparison:
+                print(f"  History · {comparison}")
             for name, count in overlap:
                 print(f"  {count} also delivered to {name}")
 
@@ -825,6 +935,7 @@ def main(argv):
         if action in ("watch", "unwatch"):
             cmd.add_argument("topic", help="Quoted terms to match together across lanes at checkpoints")
         if action == "checkpoint":
+            board_checkpoint.options(cmd)
             cmd.add_argument("--no-enroll", action="store_true", help="Skip new Cortex enrollment this time")
             cmd.add_argument("--lane", action="append", default=[], help="Specific folder first, optional parent next")
             cmd.add_argument("--preview", action="store_true", help="Do not record delivery")
@@ -850,8 +961,12 @@ def main(argv):
         cli.error("Lease duration must be 1 to 1440 minutes")
     preview = (args.action in ("status", "leases", "metrics", "close") or
                (args.action == "identity" and args.bind is None and args.unbind is None) or
-               (args.action == "checkpoint" and (args.preview or args.explain)))
+               (args.action == "checkpoint" and (args.preview or args.explain or (args.compact and not args.ack))))
     try:
+        if args.action == "checkpoint":
+            board_checkpoint.validate(args)
+        if hasattr(args, "reader") and not preview and not (args.action == "identity" and args.unbind is not None):
+            identity.require_reader(args.reader)
         if args.action == "preflight":
             with closing(database(True)) as db:
                 reader = os.environ.get("FRONTIER_READER", "").strip().casefold()
@@ -880,18 +995,18 @@ def main(argv):
             trails = Trails(posts, corrections(posts, links), links)
             for line in trails.lines(args.tag, ops.local_only(posts), target=args.to, show_all=args.all):
                 print(line)
+            usage(trails=1)
             return
         if args.action in ("discover", "require", "tasks", "reviews", "metrics", "related"):
             posts = messages()
-            changes = corrections(posts)
             if args.action == "discover":
-                shown = research.discover(posts, args, changes, summary, messages)
+                posts, changes, shown = discover_live(posts, args)
                 if args.related:
                     related(posts, shown, changes)
                 trail_hints(posts, changes, shown, with_related=args.related)
                 return
             if args.action == "related":
-                return related(posts, [args.tag], changes)
+                return related(posts, [args.tag], corrections(posts))
             if args.action == "require":
                 required = board.requirements(args.items)
                 for tag, mode in required.items():
@@ -900,6 +1015,7 @@ def main(argv):
                 cite(posts, required)
                 print("**Requires**", *args.items)
                 return
+            changes = corrections(posts)
             if args.action == "reviews":
                 return research.review_lines(posts, changes, args.tag)
             waiting = research.gates(posts, changes, addressed)
@@ -930,6 +1046,8 @@ def main(argv):
                 enrolling = args.action == "checkpoint" and not preview and not args.no_enroll
                 profile = identity.resident()
                 args.reader = identity.resolve(db, args.reader, profile, enrolling=enrolling)
+                if not preview:
+                    identity.require_reader(args.reader)
             if args.action == "close":
                 return closure(messages(), args.reader, args.accepted, args.done)
             if args.action in ("take", "extend", "drop"):
@@ -939,13 +1057,11 @@ def main(argv):
                     print(board.compact("PRIOR " + summary(msg, {})))
                 sys.stdout.flush()
             elif args.action == "checkpoint":
-                if args.plan:
-                    posts = messages()
-                    changes = corrections(posts)
+                if args.plan and not args.ack:
                     scope = argparse.Namespace(queries=[args.plan], lane=[], all=args.all)
                     shown = set()
                     try:
-                        shown = research.discover(posts, scope, changes, summary, messages)
+                        posts, changes, shown = discover_live(messages(), scope)
                     except (OSError, ValueError) as exc:
                         print(f"Discovery skipped: {exc}", file=sys.stderr)
                         posts = messages()
@@ -954,17 +1070,22 @@ def main(argv):
                         if msg.tag not in shown:
                             print(board.compact("PRIOR " + summary(msg, changes)))
                             shown.add(msg.tag)
-                    trail_hints(posts, changes, shown)
+                    trail_hints(posts, changes, shown, count=not preview)
                 items = list(events(db, args.reader, args.lane, int(time.time())))
-                if not args.explain:
+                if not args.explain and not args.ack:
                     identity.first_use(db, args.reader, items)
-                deliver(db, args.reader, items, preview, args.explain, args.all,
-                        launcher_id=profile["agent_id"] if enrolling else None)
+                if args.compact:
+                    compact_delivery(db, args, profile, items)
+                else:
+                    deliver(db, args.reader, items, preview, args.explain, args.all,
+                            launcher_id=profile["agent_id"] if enrolling else None)
                 if enrolling and profile["identity_status"] == "unconfigured":
                     db.commit()
                     identity.enroll(db, args.reader)
             else:
                 for line in manage(db, args, now):
                     print(line)
+        if args.action == "checkpoint" and args.ack:
+            usage(cli_acks=1)
     except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
         cli.error(str(exc))

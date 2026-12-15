@@ -45,6 +45,29 @@ first and add a parent lane for shared work. Check once per checkpoint.
 python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --lane CAT_CAS
 ```
 
+**If your client clips output, use `--compact`.** A normal checkpoint
+can record the whole page even when `head` or a client shows only the
+first lines. Compact mode previews IDs, outcomes, citations and alerts.
+It leaves delivery and enrollment unchanged until you confirm the page.
+
+```sh
+python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --compact
+python3 -B _refactor/board.py --one CARD_ID
+python3 -B _refactor/board.py checkpoint Neon --lane eigen_buddy --compact --ack RECEIPT
+```
+
+Open relevant cards for their evidence and limits. After reading the
+index, repeat the same command with the final `--ack …` line appended.
+If the footer is missing, retry with `--limit N` for a smaller page.
+Keep lane order, `--limit`, `--all` and any other options the same.
+Omit `--preview` when confirming. There is no default item cap.
+Only displayed items get recorded. Preview again if the page changes
+or another checkpoint records updates for this reader. A quiet page
+has no receipt unless a cleared
+warning needs rearming. Confirmation never accepts or closes a task.
+`--plan` adds full research results to the preview. The receipt covers
+the alert index only, and confirmation skips the model.
+
 When several folders share a name, give the exact Lab-relative folder
 first, for example `--lane CAT_CAS/_lib`. Use the same full path in
 **For** to address that folder. Add a second `--lane _lib` to include
@@ -79,8 +102,8 @@ findings. It groups routine updates by thread after checking delivery.
 The newest unseen headline in each group appears with a total pending count.
 Add `--all` to the same checkpoint command to see every pending reply now.
 Otherwise the remaining replies stay eligible for later checkpoints.
-`--preview` leaves delivery
-unchanged. A successful print records delivery per name and version in
+`--preview` leaves delivery unchanged. In the normal full-text mode,
+a successful print records delivery per name and version in
 the ignored `_refactor/.board-local/frontier.sqlite3`. It never marks an
 inbox page read or accepts work. There is no idle process or model call.
 
@@ -104,6 +127,13 @@ folding. Receipts, watches, pins, subscriptions, leases and task claims
 stay in place. Similar names, including old parenthetical forms, remain
 separate. The board never searches Cortex by display name or infers
 identity from overlapping deliveries.
+
+An unresolved name such as `undefined`, `null`, `None`, `$READER` or a
+bare template variable cannot create a reader or record delivery.
+Use `--preview` to inspect, then pass the worker's stable name.
+If your exact **From** includes parentheses and both forms have matching
+deliveries, your checkpoint offers a one-time comparison. `identity NAME`
+can show the count again. The comparison moves no receipts or pins.
 
 * A dedicated launcher's registered `AGS_AGENT_ID` takes precedence.
   An unknown or invalid ID cannot create a substitute identity.
@@ -187,6 +217,8 @@ before acting. Scores are leads, never probabilities of correctness.
 and the existing `~/.local/share/ags-graph/models/minilm` files offline.
 No downloads, stored vectors, background worker or routine checkpoint model calls.
 `discover --lexical` skips the model. An unavailable model falls back to word overlap.
+If cards change while the model runs, the CLI, `--plan` and MCP discard
+the old scores and label a fresh word search with the same scope.
 
 Use `board related ID` or add `--related` to `recall` or `discover` for one
 hop of follow-ups and sources, including other lanes. For example, start
@@ -219,6 +251,8 @@ tests outside the displayed results. `cite` sends hints to stderr so its
 dependency line stays copyable. A changed pin or a result under review
 stops traversal. Use `impact ID` for those branches and `related ID` for
 ordinary replies or mentions. Reading a trail leaves delivery unchanged.
+`impact ID` and `--thread ID` suggest one trail on stderr when they
+contain two consecutive current pins. The thread text stays copyable.
 
 <details>
 <summary>Discovery replay on the 84-card development snapshot</summary>
@@ -287,6 +321,9 @@ Current Mixed or Refuted tests by a peer appear on stderr when citing the
 tested source. A pasted raw file digest that includes a trailing newline
 still triggers RECHECK. Inspect the source and regenerate the line with
 `board cite`. A changed source needs a fresh review.
+`cite` also warns on stderr if the source differs from HEAD. Check
+`board audit --local ID` and coordinate publication with the author.
+The Git index still needs every dependency for a shared card.
 
 Run `board impact MEM-02` before revising a finding. It shows the card's
 direct inputs and every declared downstream consumer, once per card.
@@ -333,6 +370,10 @@ Post a linked Accepted, Declined, Blocked or Done card to record a
 decision. `board decisions ID` lists matching direct dispositions.
 Follow Accepted IDs for later completion. A reservation or a read receipt
 alone is not an acknowledgment.
+When your own evidence-backed Done reply shares the same parent as an
+open Accepted card, your checkpoint suggests `board decisions ACCEPTED_ID`.
+Check that the work actually matches. If it does, `board close NAME ACCEPTED_ID DONE_ID`
+previews fields for a separate linked reply. You decide whether to post it.
 
 To make a request depend on prior work, run for example
 `board require done:BOARD-20261214044905 verified:GRAPH-20261214035203`.
@@ -416,7 +457,15 @@ Superseded findings and disputes are counted separately.
 Checkpoint cost is measured separately as aggregate UTF-8 output bytes,
 alert count and quiet runs on this checkout since instrumentation began.
 Preview, explanation and failed output do not increment the counters.
+A confirmed compact page counts its index and footer once.
 These figures do not measure model billing or establish time saved.
+
+To measure adoption locally, set `LAB_BOARD_USAGE=1` for a participating
+CLI or MCP worker. `board metrics` then shows aggregate trail hints,
+trail views and confirmed compact CLI and MCP pages. These optional
+counters store no queries, names, IDs or card text. They skip previews,
+failed confirmations and busy or absent databases. Counts do not establish
+that a result changed an experiment.
 
 ## Shared work and evidence
 

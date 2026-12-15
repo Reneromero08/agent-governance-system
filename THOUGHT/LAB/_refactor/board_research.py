@@ -1,6 +1,7 @@
 """Research views computed from the board. Only discover invokes the local encoder."""
 from collections import Counter, defaultdict, deque
 from datetime import datetime
+from itertools import chain
 from statistics import median
 import json
 import math
@@ -62,6 +63,14 @@ def leads(scores, cards, show_all):
     return ranked[:max(gaps)[1]] if gaps else ranked
 
 
+class BoardChanged(ValueError):
+    """Callers must replace both the ranking and any evidence derived from the earlier posts."""
+
+    def __init__(self, current):
+        super().__init__("Board changed during discovery. Using word overlap on the updated board.")
+        self.current = current
+
+
 def rankings(posts, queries, lanes, read_current, *, semantic=True, show_all=False, warn=board.warning):
     """Yield independent score components. Selection never mixes their scales."""
     cards = [m for m in posts.values() if not lanes or m.lanes.intersection(lanes)]
@@ -80,7 +89,7 @@ def rankings(posts, queries, lanes, read_current, *, semantic=True, show_all=Fal
     if semantic:
         current = read_current()
         if {k: m.version for k, m in posts.items()} != {k: m.version for k, m in current.items()}:
-            raise ValueError("Board changed during discovery. Rerun for current results.")
+            raise BoardChanged(current)
     for i, (query, weights) in enumerate(zip(queries, lexical(queries, cards), strict=True)):
         # Keep every prior semantic lead. Union the independently selected lexical
         # cluster, with scores labelled separately rather than mixing unlike scales.
@@ -92,12 +101,29 @@ def rankings(posts, queries, lanes, read_current, *, semantic=True, show_all=Fal
         yield query, len(cards), matches
 
 
+def live_rankings(posts, queries, lanes, read_current, *, semantic, show_all, warn=board.warning):
+    """Return the exact snapshot behind the rows, before resolving links or checking file pins."""
+    rows = rankings(posts, queries, lanes, read_current, semantic=semantic, show_all=show_all, warn=warn)
+    try:
+        # The model and freshness check run once, before the first query yields anything.
+        first = next(rows, None)
+    except BoardChanged as exc:
+        warn(str(exc))
+        return exc.current, rankings(exc.current, queries, lanes, read_current, semantic=False, show_all=show_all)
+    return posts, chain([first], rows) if first else iter(())
+
+
 def discover(posts, args, changes, summarize, read_current):
+    """Strict snapshot interface for callers supplying their own precomputed corrections."""
+    rows = rankings(posts, args.queries, args.lane, read_current, semantic=not getattr(args, "lexical", False),
+                    show_all=getattr(args, "all", False))
+    return show_rankings(posts, rows, changes, summarize)
+
+
+def show_rankings(posts, rows, changes, summarize):
     shown = set()
     scope = 0
-    for query, scope, matches in rankings(posts, args.queries, args.lane, read_current,
-                                          semantic=not getattr(args, "lexical", False),
-                                          show_all=getattr(args, "all", False)):
+    for query, scope, matches in rows:
         print(f"Leads for {board.compact(query)} ({len(matches)}/{scope})")
         for tag, scores in matches.items():
             msg = posts[tag]
@@ -399,3 +425,9 @@ def metrics(db, posts, changes, pending, waiting):
         totals = None
     runs, empty, alerts, size = totals or (0, 0, 0, 0)
     print(f"Local checkpoints since instrumentation · {runs} runs · {empty} quiet · {alerts} alerts · {size} UTF-8 bytes")
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='usage_totals'").fetchone():
+        usage = db.execute("SELECT hints,trails,cli_acks,mcp_acks FROM usage_totals").fetchone()
+        if usage:
+            hints, trails, cli, mcp = usage
+            print(f"Opt-in totals · trail hints {hints} · trail views {trails} · "
+                  f"compact CLI acknowledgments {cli} · MCP acknowledgments {mcp}")
