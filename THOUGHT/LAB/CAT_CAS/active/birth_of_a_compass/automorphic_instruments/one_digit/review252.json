@@ -1,0 +1,24 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "receipt": "532f1164291be3918afb6aad25a62546",
+  "reports": [
+    {
+      "job": "attack",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "70b0848e4f452af92847013f07c24e326b8a9c811b0ae07e0192df6b8954ef63",
+      "answer_sha256": "ee26779b1cb9623aa697c52f4c165e53cc4175a79cfa289ed470c7eedb24c2c9",
+      "reused": false,
+      "helpers": 0
+    },
+    {
+      "job": "repair",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "07854b9796d7782c6863fa6afdc047e3bcc396abc3f38a5c5ab58a6d38e6b435",
+      "answer_sha256": "ea41ec24fd956a2582f410789750169bb15a92688c43f456e0c50f76df0c1871",
+      "reused": false,
+      "helpers": 0
+    }
+  ],
+  "reconciliation": "Both reviews identified the joint variation dQ - S dS. Use the exact square residual with an L1 bound on the common linear term. A signed first variation proposes an attack, then the rational reader decides. Retain the angular-channel comparison and measure the effect of keeping the target lines fixed."
+}

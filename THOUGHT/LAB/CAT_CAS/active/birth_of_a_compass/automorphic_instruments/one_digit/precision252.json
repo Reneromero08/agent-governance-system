@@ -1,0 +1,4636 @@
+{
+  "bits": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "inputs": {
+    "curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "grade252.py": "87990943957312b52c5c69994e53f4e17d5b23e41d04ede96c6a2b5c24ac440a",
+    "grades252.json": "f9935e19b082bddf4b2b5aa0991a41e24f03020d659b643f1d5801952302585d",
+    "precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "quiet251.py": "b6398af158663e912d4d2996b934eaf6c9e5e9188bdd7b76ac1ab47b91d5bc89",
+    "sealed252.json": "b33dc9676814e321ae4d1c772f8e0d40231776609a408997389a1704985ca9a9",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "rows": [
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2239435471
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2239435471
+          },
+          "x": 3415085309328
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8144036203
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8144036203
+          },
+          "x": 3415085309328
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14090737602
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14090737602
+          },
+          "x": 3415085309328
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3858633128
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3858633128
+          },
+          "x": 1960212460569
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6955381191
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6955381191
+          },
+          "x": 1960212460569
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14489107951
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14489107951
+          },
+          "x": 1960212460569
+        }
+      }
+    },
+    {
+      "bits": 3,
+      "results": {
+        "13": {
+          "attacks": {
+            "anchor-1": {
+              "best": 92163554910,
+              "pair": [
+                -1371545093596,
+                1264212629834
+              ],
+              "state": "miss",
+              "worst": 92298585944
+            },
+            "anchor1": {
+              "best": 86478780133,
+              "pair": [
+                -1550322459673,
+                1442941766346
+              ],
+              "state": "miss",
+              "worst": 86613811167
+            },
+            "first-1": {
+              "best": 86496405263,
+              "pair": [
+                -1550340084803,
+                1442900741458
+              ],
+              "state": "miss",
+              "worst": 86631436297
+            },
+            "first1": {
+              "best": 92179144507,
+              "pair": [
+                -1371529503999,
+                1264255690246
+              ],
+              "state": "miss",
+              "worst": 92314175541
+            },
+            "second-1": {
+              "best": 92138317207,
+              "pair": [
+                -1371571509686,
+                1264213620407
+              ],
+              "state": "miss",
+              "worst": 92273348241
+            },
+            "second1": {
+              "best": 86456181654,
+              "pair": [
+                -1550298418129,
+                1442943150302
+              ],
+              "state": "miss",
+              "worst": 86591212688
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11272459835
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 92335693486
+          },
+          "x": 441861826843
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 89066991681,
+              "pair": [
+                -1068172783441,
+                1477300744400
+              ],
+              "state": "miss",
+              "worst": 89208802217
+            },
+            "anchor1": {
+              "best": 83562882972,
+              "pair": [
+                -1240944468630,
+                1649890439123
+              ],
+              "state": "miss",
+              "worst": 83704693508
+            },
+            "first-1": {
+              "best": 83574010687,
+              "pair": [
+                -1240955596345,
+                1649871332594
+              ],
+              "state": "miss",
+              "worst": 83715821223
+            },
+            "first1": {
+              "best": 89075633846,
+              "pair": [
+                -1068164141276,
+                1477322336467
+              ],
+              "state": "miss",
+              "worst": 89217444382
+            },
+            "second-1": {
+              "best": 89005417225,
+              "pair": [
+                -1068234357897,
+                1477278570847
+              ],
+              "state": "miss",
+              "worst": 89147227761
+            },
+            "second1": {
+              "best": 83517106035,
+              "pair": [
+                -1240888877623,
+                1649918596096
+              ],
+              "state": "miss",
+              "worst": 83658916571
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10907918496
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 89291119207
+          },
+          "x": 441861826843
+        },
+        "29": {
+          "attacks": {
+            "anchor-1": {
+              "best": 61746108431,
+              "pair": [
+                1286863287073,
+                -484295367254
+              ],
+              "state": "miss",
+              "worst": 63950454029
+            },
+            "anchor1": {
+              "best": 57868984195,
+              "pair": [
+                1407034285230,
+                -604352754030
+              ],
+              "state": "miss",
+              "worst": 60073329793
+            },
+            "first-1": {
+              "best": 62670963483,
+              "pair": [
+                1285938432021,
+                -487920043444
+              ],
+              "state": "miss",
+              "worst": 64875309081
+            },
+            "first1": {
+              "best": 57306423357,
+              "pair": [
+                1408120164459,
+                -600889101444
+              ],
+              "state": "miss",
+              "worst": 59510768955
+            },
+            "second-1": {
+              "best": 58962165020,
+              "pair": [
+                1403892492452,
+                -605445934855
+              ],
+              "state": "miss",
+              "worst": 61166510618
+            },
+            "second1": {
+              "best": 60939314570,
+              "pair": [
+                1290143003188,
+                -483340109667
+              ],
+              "state": "miss",
+              "worst": 63143660168
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9611773196
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 64973565210
+          },
+          "x": 441861826843
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1830359721
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1830359721
+          },
+          "x": 2378519252972
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6036708750
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6036708750
+          },
+          "x": 2378519252972
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14013501535
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14013501535
+          },
+          "x": 2378519252972
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1583183519
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1583183519
+          },
+          "x": 2274666075028
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5564165858
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5564165858
+          },
+          "x": 2274666075028
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14346237407
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14346237407
+          },
+          "x": 2274666075028
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10230764505
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10230764505
+          },
+          "x": 1237021620725
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10990174743
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10990174743
+          },
+          "x": 1237021620725
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15255811794
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15255811794
+          },
+          "x": 1237021620725
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2154943567
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2154943567
+          },
+          "x": 2531162376732
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6268356350
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6268356350
+          },
+          "x": 2531162376732
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14215112743
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14215112743
+          },
+          "x": 2531162376732
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2563332951
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2563332951
+          },
+          "x": 3159165091818
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7594704036
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7594704036
+          },
+          "x": 3159165091818
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13937178541
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13937178541
+          },
+          "x": 3159165091818
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15157434881
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15157434881
+          },
+          "x": 1036016751887
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13202075185
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13202075185
+          },
+          "x": 1036016751887
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14046485345
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14046485345
+          },
+          "x": 1036016751887
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1953437058
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1953437058
+          },
+          "x": 2841316370110
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6958728259
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6958728259
+          },
+          "x": 2841316370110
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13819788902
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13819788902
+          },
+          "x": 2841316370110
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1751558721
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1751558721
+          },
+          "x": 2344322231447
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5958528701
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5958528701
+          },
+          "x": 2344322231447
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13919263940
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13919263940
+          },
+          "x": 2344322231447
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4885912861
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4885912861
+          },
+          "x": 1762341545543
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6189122003
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6189122003
+          },
+          "x": 1762341545543
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14230154653
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14230154653
+          },
+          "x": 1762341545543
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 17762606118
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 17762606118
+          },
+          "x": 964825777655
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6834506337
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6834506337
+          },
+          "x": 964825777655
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 17762862686
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 17762862686
+          },
+          "x": 964825777655
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2121566155
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2121566155
+          },
+          "x": 2342560191772
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5831932974
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5831932974
+          },
+          "x": 2342560191772
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14265378426
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14265378426
+          },
+          "x": 2342560191772
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5219290802
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5219290802
+          },
+          "x": 1997629400547
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5119205845
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5119205845
+          },
+          "x": 1997629400547
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13975947768
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13975947768
+          },
+          "x": 1997629400547
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1888090064
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1888090064
+          },
+          "x": 2468469089413
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6061676203
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6061676203
+          },
+          "x": 2468469089413
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14229399954
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14229399954
+          },
+          "x": 2468469089413
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2909987273
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2909987273
+          },
+          "x": 2017275535242
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5847359099
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5847359099
+          },
+          "x": 2017275535242
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14104774726
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14104774726
+          },
+          "x": 2017275535242
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6006849719
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11996057578
+          },
+          "x": 1106343748293
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4493572265
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8937665678
+          },
+          "x": 1106343748293
+        },
+        "29": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9370672733
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 18642872859
+          },
+          "x": 1106343748293
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4449447560
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4449447560
+          },
+          "x": 1917828723936
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5664872805
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5664872805
+          },
+          "x": 1917828723936
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14442676416
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14442676416
+          },
+          "x": 1917828723936
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3914633003
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3914633003
+          },
+          "x": 1961509021074
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5244154408
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5244154408
+          },
+          "x": 1961509021074
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13905069699
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13905069699
+          },
+          "x": 1961509021074
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2337458317
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2337458317
+          },
+          "x": 3634427062036
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8706523339
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8706523339
+          },
+          "x": 3634427062036
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13800273909
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13800273909
+          },
+          "x": 3634427062036
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3315427351
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3315427351
+          },
+          "x": 1636299327706
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6739312469
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6739312469
+          },
+          "x": 1636299327706
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14699162548
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14699162548
+          },
+          "x": 1636299327706
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2005310318
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2005310318
+          },
+          "x": 2238411438154
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6017672259
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6017672259
+          },
+          "x": 2238411438154
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14202078181
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14202078181
+          },
+          "x": 2238411438154
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11160318145
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21950339843
+          },
+          "x": 946070723155
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4993038854
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9750701993
+          },
+          "x": 946070723155
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7124635960
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14094086416
+          },
+          "x": 946070723155
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1877479065
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1877479065
+          },
+          "x": 2127703165489
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5314082994
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5314082994
+          },
+          "x": 2127703165489
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13985686920
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13985686920
+          },
+          "x": 2127703165489
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3646051691
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3646051691
+          },
+          "x": 1451123960384
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10469129527
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10469129527
+          },
+          "x": 1451123960384
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14099788207
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14099788207
+          },
+          "x": 1451123960384
+        }
+      }
+    },
+    {
+      "bits": 3,
+      "results": {
+        "13": {
+          "attacks": {
+            "anchor-1": {
+              "best": 86783459829,
+              "pair": [
+                -1754716806258,
+                1704203666463
+              ],
+              "state": "miss",
+              "worst": 87284757572
+            },
+            "anchor1": {
+              "best": 82811742232,
+              "pair": [
+                -1924813306062,
+                1874240716561
+              ],
+              "state": "miss",
+              "worst": 83313039975
+            },
+            "first-1": {
+              "best": 82819106949,
+              "pair": [
+                -1924820670779,
+                1874222111379
+              ],
+              "state": "miss",
+              "worst": 83320404692
+            },
+            "first1": {
+              "best": 86790140259,
+              "pair": [
+                -1754710125828,
+                1704222955927
+              ],
+              "state": "miss",
+              "worst": 87291438002
+            },
+            "second-1": {
+              "best": 86779891811,
+              "pair": [
+                -1754720374276,
+                1704202374797
+              ],
+              "state": "miss",
+              "worst": 87281189554
+            },
+            "second1": {
+              "best": 82808663850,
+              "pair": [
+                -1924810227680,
+                1874242497848
+              ],
+              "state": "miss",
+              "worst": 83309961593
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10907581820
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 87320025538
+          },
+          "x": 515420794441
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 38943867822,
+              "pair": [
+                -237893284609,
+                -1791680919494
+              ],
+              "state": "miss",
+              "worst": 39307404140
+            },
+            "anchor1": {
+              "best": 37149275272,
+              "pair": [
+                -161436605197,
+                -1868047954898
+              ],
+              "state": "miss",
+              "worst": 37512811590
+            },
+            "first-1": {
+              "best": 38988429373,
+              "pair": [
+                -237937846160,
+                -1791710394197
+              ],
+              "state": "miss",
+              "worst": 39351965691
+            },
+            "first1": {
+              "best": 37198976136,
+              "pair": [
+                -161386904333,
+                -1868023619363
+              ],
+              "state": "miss",
+              "worst": 37562512454
+            },
+            "second-1": {
+              "best": 37169567388,
+              "pair": [
+                -161578492064,
+                -1868102112551
+              ],
+              "state": "miss",
+              "worst": 37533103706
+            },
+            "second1": {
+              "best": 38932528265,
+              "pair": [
+                -237741678896,
+                -1791636480580
+              ],
+              "state": "miss",
+              "worst": 39296064583
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4979149035
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 39414354424
+          },
+          "x": 515420794441
+        },
+        "29": {
+          "attacks": {
+            "anchor-1": {
+              "best": 71831440645,
+              "pair": [
+                -1212030008349,
+                1646820669183
+              ],
+              "state": "miss",
+              "worst": 72338004197
+            },
+            "anchor1": {
+              "best": 68473178959,
+              "pair": [
+                -1352661598263,
+                1787301972568
+              ],
+              "state": "miss",
+              "worst": 68979742511
+            },
+            "first-1": {
+              "best": 69229901412,
+              "pair": [
+                -1353597913958,
+                1784787856500
+              ],
+              "state": "miss",
+              "worst": 69736464964
+            },
+            "first1": {
+              "best": 72690129768,
+              "pair": [
+                -1211171319226,
+                1649412411438
+              ],
+              "state": "miss",
+              "worst": 73196693320
+            },
+            "second-1": {
+              "best": 72419923152,
+              "pair": [
+                -1214634159706,
+                1645902306905
+              ],
+              "state": "miss",
+              "worst": 72926486704
+            },
+            "second1": {
+              "best": 69465813495,
+              "pair": [
+                -1350131718528,
+                1788294607104
+              ],
+              "state": "miss",
+              "worst": 69972377047
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9301016237
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 73247592387
+          },
+          "x": 515420794441
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3104144256
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3104144256
+          },
+          "x": 2035583410491
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5794031170
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5794031170
+          },
+          "x": 2035583410491
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14702720997
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14702720997
+          },
+          "x": 2035583410491
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3701370088
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3701370088
+          },
+          "x": 1690718880964
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6567461842
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6567461842
+          },
+          "x": 1690718880964
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14316170785
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14316170785
+          },
+          "x": 1690718880964
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2745774600
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2745774600
+          },
+          "x": 1606355851340
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5781914333
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5781914333
+          },
+          "x": 1606355851340
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15629847523
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15629847523
+          },
+          "x": 1606355851340
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5997121006
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11953468834
+          },
+          "x": 1090660230286
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5573113175
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11107643914
+          },
+          "x": 1090660230286
+        },
+        "29": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10256784459
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 20427514736
+          },
+          "x": 1090660230286
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3499651505
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3499651505
+          },
+          "x": 2475189896927
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7613437752
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7613437752
+          },
+          "x": 2475189896927
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13965726696
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13965726696
+          },
+          "x": 2475189896927
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11176727574
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11176727574
+          },
+          "x": 1008929463312
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14766392044
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14766392044
+          },
+          "x": 1008929463312
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14276554727
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14276554727
+          },
+          "x": 1008929463312
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2848731346
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2848731346
+          },
+          "x": 2737984012296
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6601827782
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6601827782
+          },
+          "x": 2737984012296
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13786143898
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13786143898
+          },
+          "x": 2737984012296
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14268572233
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14268572233
+          },
+          "x": 1023947046266
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7603582241
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7603582241
+          },
+          "x": 1023947046266
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15852948603
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15852948603
+          },
+          "x": 1023947046266
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3218569936
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3218569936
+          },
+          "x": 1221786215414
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14132222346
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14132222346
+          },
+          "x": 1221786215414
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14523586358
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14523586358
+          },
+          "x": 1221786215414
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2400075538
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2400075538
+          },
+          "x": 3202151025379
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7680299298
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7680299298
+          },
+          "x": 3202151025379
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13851002456
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13851002456
+          },
+          "x": 3202151025379
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2066663179
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2066663179
+          },
+          "x": 3024196810266
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7360718906
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7360718906
+          },
+          "x": 3024196810266
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13859088858
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13859088858
+          },
+          "x": 3024196810266
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2587103304
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2587103304
+          },
+          "x": 2093087555229
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5578190848
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5578190848
+          },
+          "x": 2093087555229
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14015410743
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14015410743
+          },
+          "x": 2093087555229
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7713961803
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7713961803
+          },
+          "x": 1509093528380
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3846154040
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3846154040
+          },
+          "x": 1509093528380
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14428736934
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14428736934
+          },
+          "x": 1509093528380
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2387618595
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2387618595
+          },
+          "x": 1377004099760
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4383877800
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4383877800
+          },
+          "x": 1377004099760
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16163805652
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16163805652
+          },
+          "x": 1377004099760
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1816767255
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1816767255
+          },
+          "x": 1953913761221
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6773024556
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6773024556
+          },
+          "x": 1953913761221
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14265880115
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14265880115
+          },
+          "x": 1953913761221
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4170755196
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4170755196
+          },
+          "x": 1456873093261
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7179984412
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7179984412
+          },
+          "x": 1456873093261
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15640995541
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15640995541
+          },
+          "x": 1456873093261
+        }
+      }
+    },
+    {
+      "bits": 2,
+      "results": {
+        "13": {
+          "attacks": {
+            "anchor-1": {
+              "best": 62052432057,
+              "pair": [
+                1535096654571,
+                -1476923813001
+              ],
+              "state": "miss",
+              "worst": 62489779082
+            },
+            "anchor1": {
+              "best": 59679868578,
+              "pair": [
+                1657209877563,
+                -1599093460661
+              ],
+              "state": "miss",
+              "worst": 60117215603
+            },
+            "first-1": {
+              "best": 62032702446,
+              "pair": [
+                1535095996332,
+                -1476943542612
+              ],
+              "state": "miss",
+              "worst": 62470049471
+            },
+            "first1": {
+              "best": 59661200264,
+              "pair": [
+                1657211597124,
+                -1599074792347
+              ],
+              "state": "miss",
+              "worst": 60098547289
+            },
+            "second-1": {
+              "best": 59682713087,
+              "pair": [
+                1657194167045,
+                -1599096305170
+              ],
+              "state": "miss",
+              "worst": 60120060112
+            },
+            "second1": {
+              "best": 62054399765,
+              "pair": [
+                1535113241913,
+                -1476921845293
+              ],
+              "state": "miss",
+              "worst": 62491746790
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15558388320
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 62514723369
+          },
+          "x": 565708979309
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 51376911693,
+              "pair": [
+                1664031482117,
+                -828695508343
+              ],
+              "state": "miss",
+              "worst": 51871679802
+            },
+            "anchor1": {
+              "best": 49359790832,
+              "pair": [
+                1765262952751,
+                -929775819090
+              ],
+              "state": "miss",
+              "worst": 49854558941
+            },
+            "first-1": {
+              "best": 51384663855,
+              "pair": [
+                1664023729955,
+                -828708960366
+              ],
+              "state": "miss",
+              "worst": 51879431964
+            },
+            "first1": {
+              "best": 49368546708,
+              "pair": [
+                1765271708627,
+                -929763370758
+              ],
+              "state": "miss",
+              "worst": 49863314817
+            },
+            "second-1": {
+              "best": 49370487383,
+              "pair": [
+                1765157976499,
+                -929805853870
+              ],
+              "state": "miss",
+              "worst": 49865255492
+            },
+            "second1": {
+              "best": 51271251223,
+              "pair": [
+                1664140331982,
+                -828669347155
+              ],
+              "state": "miss",
+              "worst": 51766019332
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12984348640
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 51935613786
+          },
+          "x": 565708979309
+        },
+        "29": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6010384893
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 23404046418
+          },
+          "x": 565708979309
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2363060005
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2363060005
+          },
+          "x": 2939168058040
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7197638231
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7197638231
+          },
+          "x": 2939168058040
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13873591617
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13873591617
+          },
+          "x": 2939168058040
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4400571383
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4400571383
+          },
+          "x": 1759030625394
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5105363409
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5105363409
+          },
+          "x": 1759030625394
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14082625195
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14082625195
+          },
+          "x": 1759030625394
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2241995639
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2241995639
+          },
+          "x": 2956936052891
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7105121440
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7105121440
+          },
+          "x": 2956936052891
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13853855929
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13853855929
+          },
+          "x": 2956936052891
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8856765117
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8856765117
+          },
+          "x": 1283208834333
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7769984498
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7769984498
+          },
+          "x": 1283208834333
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14292712101
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14292712101
+          },
+          "x": 1283208834333
+        }
+      }
+    },
+    {
+      "bits": 4,
+      "results": {
+        "13": {
+          "attacks": {
+            "anchor-1": {
+              "best": 121133687728,
+              "pair": [
+                -1085465653186,
+                -14775040138
+              ],
+              "state": "miss",
+              "worst": 124806021438
+            },
+            "anchor1": {
+              "best": 101309410238,
+              "pair": [
+                -1311581084862,
+                211262399566
+              ],
+              "state": "miss",
+              "worst": 104981743948
+            },
+            "first-1": {
+              "best": 101311628080,
+              "pair": [
+                -1311583302704,
+                211250188573
+              ],
+              "state": "miss",
+              "worst": 104983961790
+            },
+            "first1": {
+              "best": 121134440826,
+              "pair": [
+                -1085464900088,
+                -14761364392
+              ],
+              "state": "miss",
+              "worst": 124806774536
+            },
+            "second-1": {
+              "best": 121105676334,
+              "pair": [
+                -1085493664580,
+                -14782496662
+              ],
+              "state": "miss",
+              "worst": 124778010044
+            },
+            "second1": {
+              "best": 101290848996,
+              "pair": [
+                -1311556092974,
+                211272875597
+              ],
+              "state": "miss",
+              "worst": 104963182706
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8967560929
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 124842651415
+          },
+          "x": 270371802414
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 294109595946,
+              "pair": [
+                1040278809774,
+                -1557514930859
+              ],
+              "state": "miss",
+              "worst": 302452503731
+            },
+            "anchor1": {
+              "best": 246105696212,
+              "pair": [
+                1588700849198,
+                -2106053235443
+              ],
+              "state": "miss",
+              "worst": 254448603997
+            },
+            "first-1": {
+              "best": 294123243476,
+              "pair": [
+                1040265162244,
+                -1557528141339
+              ],
+              "state": "miss",
+              "worst": 302466151261
+            },
+            "first1": {
+              "best": 246096373101,
+              "pair": [
+                1588718384127,
+                -2106043912332
+              ],
+              "state": "miss",
+              "worst": 254439280886
+            },
+            "second-1": {
+              "best": 246112499928,
+              "pair": [
+                1588684241775,
+                -2106060039159
+              ],
+              "state": "miss",
+              "worst": 254455407713
+            },
+            "second1": {
+              "best": 294091313640,
+              "pair": [
+                1040300607881,
+                -1557513317806
+              ],
+              "state": "miss",
+              "worst": 302434221425
+            }
+          },
+          "bits": 4,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21486345871
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 302594387370
+          },
+          "x": 270371802414
+        },
+        "29": {
+          "attacks": {
+            "anchor-1": {
+              "best": 85999416195,
+              "pair": [
+                -375532001027,
+                376469846037
+              ],
+              "state": "miss",
+              "worst": 88933051331
+            },
+            "anchor1": {
+              "best": 72102968626,
+              "pair": [
+                -534294698439,
+                535275646753
+              ],
+              "state": "miss",
+              "worst": 75036603762
+            },
+            "first-1": {
+              "best": 70746135563,
+              "pair": [
+                -535211187921,
+                532854609100
+              ],
+              "state": "miss",
+              "worst": 73679770699
+            },
+            "first1": {
+              "best": 86600007018,
+              "pair": [
+                -374931410204,
+                379206782264
+              ],
+              "state": "miss",
+              "worst": 89533642154
+            },
+            "second-1": {
+              "best": 84409292948,
+              "pair": [
+                -377576781001,
+                375829750043
+              ],
+              "state": "miss",
+              "worst": 87342928084
+            },
+            "second1": {
+              "best": 72950515909,
+              "pair": [
+                -532457369642,
+                536123194036
+              ],
+              "state": "miss",
+              "worst": 75884151045
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7646840823
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 89749462268
+          },
+          "x": 270371802414
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6692303818
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6692303818
+          },
+          "x": 2444090435350
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9718504438
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9718504438
+          },
+          "x": 2444090435350
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16692135115
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16692135115
+          },
+          "x": 2444090435350
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2574097457
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2574097457
+          },
+          "x": 2451710874946
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6166532015
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6166532015
+          },
+          "x": 2451710874946
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14046812344
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14046812344
+          },
+          "x": 2451710874946
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1746245497
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1746245497
+          },
+          "x": 2196956189998
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5596106790
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5596106790
+          },
+          "x": 2196956189998
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13935522040
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13935522040
+          },
+          "x": 2196956189998
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11771250198
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11771250198
+          },
+          "x": 1120490153085
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6637593261
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6637593261
+          },
+          "x": 1120490153085
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16555699303
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16555699303
+          },
+          "x": 1120490153085
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3656620137
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3656620137
+          },
+          "x": 2018766008195
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5102414531
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5102414531
+          },
+          "x": 2018766008195
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14111664212
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14111664212
+          },
+          "x": 2018766008195
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4028861888
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4028861888
+          },
+          "x": 1864587796265
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5831212219
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5831212219
+          },
+          "x": 1864587796265
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14351593460
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14351593460
+          },
+          "x": 1864587796265
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6825737675
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13372625995
+          },
+          "x": 899602446961
+        },
+        "17": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13105900179
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 25655576441
+          },
+          "x": 899602446961
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7724045322
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14600181217
+          },
+          "x": 899602446961
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2023713467
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2023713467
+          },
+          "x": 2743788456174
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6650406846
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6650406846
+          },
+          "x": 2743788456174
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14016451835
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14016451835
+          },
+          "x": 2743788456174
+        }
+      }
+    },
+    {
+      "bits": 5,
+      "results": {
+        "13": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1352876607
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 19038538707
+          },
+          "x": 253142638061
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 203262312764,
+              "pair": [
+                426753754500,
+                -1085741397949
+              ],
+              "state": "miss",
+              "worst": 205888099838
+            },
+            "anchor1": {
+              "best": 174951393487,
+              "pair": [
+                807281572546,
+                -1466353437064
+              ],
+              "state": "miss",
+              "worst": 177577180561
+            },
+            "first-1": {
+              "best": 203275634051,
+              "pair": [
+                426740433213,
+                -1085785320703
+              ],
+              "state": "miss",
+              "worst": 205901421125
+            },
+            "first1": {
+              "best": 174918252070,
+              "pair": [
+                807305675216,
+                -1466320295647
+              ],
+              "state": "miss",
+              "worst": 177544039144
+            },
+            "second-1": {
+              "best": 174951393487,
+              "pair": [
+                807281572546,
+                -1466353437064
+              ],
+              "state": "miss",
+              "worst": 177577180561
+            },
+            "second1": {
+              "best": 203262312764,
+              "pair": [
+                426753754500,
+                -1085741397949
+              ],
+              "state": "miss",
+              "worst": 205888099838
+            }
+          },
+          "bits": 4,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12061150669
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 215594656096
+          },
+          "x": 253142638061
+        },
+        "29": {
+          "attacks": {
+            "anchor-1": {
+              "best": 348792800478,
+              "pair": [
+                -1263426415482,
+                1323501585763
+              ],
+              "state": "miss",
+              "worst": 352629094495
+            },
+            "anchor1": {
+              "best": 300577858058,
+              "pair": [
+                -1914375578070,
+                1974474130481
+              ],
+              "state": "miss",
+              "worst": 304414152075
+            },
+            "first-1": {
+              "best": 300850371432,
+              "pair": [
+                -1914648091444,
+                1973952136496
+              ],
+              "state": "miss",
+              "worst": 304686665449
+            },
+            "first1": {
+              "best": 348207296210,
+              "pair": [
+                -1263217412561,
+                1324087090031
+              ],
+              "state": "miss",
+              "worst": 352043590227
+            },
+            "second-1": {
+              "best": 348960141704,
+              "pair": [
+                -1264017860319,
+                1323334244537
+              ],
+              "state": "miss",
+              "worst": 352796435721
+            },
+            "second1": {
+              "best": 300057024452,
+              "pair": [
+                -1913854744464,
+                1974712083040
+              ],
+              "state": "miss",
+              "worst": 303893318469
+            }
+          },
+          "bits": 5,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21343299712
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 369480815072
+          },
+          "x": 253142638061
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3012104488
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3012104488
+          },
+          "x": 2776062158349
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6771719823
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6771719823
+          },
+          "x": 2776062158349
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13833932981
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13833932981
+          },
+          "x": 2776062158349
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4649146164
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4649146164
+          },
+          "x": 1786145668215
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4869098207
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4869098207
+          },
+          "x": 1786145668215
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14204701638
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14204701638
+          },
+          "x": 1786145668215
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8215717297
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8215717297
+          },
+          "x": 1465199173171
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5226766363
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5226766363
+          },
+          "x": 1465199173171
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13907488568
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13907488568
+          },
+          "x": 1465199173171
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2641682868
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2641682868
+          },
+          "x": 1673281622571
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6201936322
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6201936322
+          },
+          "x": 1673281622571
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14218612095
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14218612095
+          },
+          "x": 1673281622571
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2108167725
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2108167725
+          },
+          "x": 2509399998969
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6443045115
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6443045115
+          },
+          "x": 2509399998969
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14022718421
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14022718421
+          },
+          "x": 2509399998969
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2515733645
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2515733645
+          },
+          "x": 1694386832189
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5442083473
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5442083473
+          },
+          "x": 1694386832189
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13971518351
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13971518351
+          },
+          "x": 1694386832189
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8053994444
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8053994444
+          },
+          "x": 1162994814916
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4566267384
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4566267384
+          },
+          "x": 1162994814916
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15593996655
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15593996655
+          },
+          "x": 1162994814916
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3149019891
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3149019891
+          },
+          "x": 1988020849141
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5647303216
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5647303216
+          },
+          "x": 1988020849141
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13880204962
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13880204962
+          },
+          "x": 1988020849141
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4855036049
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9378547145
+          },
+          "x": 1092700959653
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7041025050
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13363940555
+          },
+          "x": 1092700959653
+        },
+        "29": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10331394815
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 19636752898
+          },
+          "x": 1092700959653
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2281636691
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2281636691
+          },
+          "x": 2860462603874
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6911884568
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6911884568
+          },
+          "x": 2860462603874
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13910377638
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13910377638
+          },
+          "x": 2860462603874
+        }
+      }
+    },
+    {
+      "bits": 3,
+      "results": {
+        "13": {
+          "attacks": {
+            "anchor-1": {
+              "best": 103378307568,
+              "pair": [
+                889007324927,
+                -1761540937953
+              ],
+              "state": "miss",
+              "worst": 104208282313
+            },
+            "anchor1": {
+              "best": 96330461199,
+              "pair": [
+                1089520114471,
+                -1962079681465
+              ],
+              "state": "miss",
+              "worst": 97160435944
+            },
+            "first-1": {
+              "best": 103367580655,
+              "pair": [
+                889007119147,
+                -1761551664866
+              ],
+              "state": "miss",
+              "worst": 104197555400
+            },
+            "first1": {
+              "best": 96320365350,
+              "pair": [
+                1089520951315,
+                -1962069585616
+              ],
+              "state": "miss",
+              "worst": 97150340095
+            },
+            "second-1": {
+              "best": 96334316933,
+              "pair": [
+                1089512786529,
+                -1962083537199
+              ],
+              "state": "miss",
+              "worst": 97164291678
+            },
+            "second1": {
+              "best": 103381461336,
+              "pair": [
+                889015354832,
+                -1761537784185
+              ],
+              "state": "miss",
+              "worst": 104211436081
+            }
+          },
+          "bits": 3,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12975862779
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 104233500940
+          },
+          "x": 419917430189
+        },
+        "17": {
+          "attacks": {
+            "anchor-1": {
+              "best": 41342294471,
+              "pair": [
+                242282086108,
+                -817366863128
+              ],
+              "state": "miss",
+              "worst": 41755750295
+            },
+            "anchor1": {
+              "best": 38481921036,
+              "pair": [
+                322423262445,
+                -897595476999
+              ],
+              "state": "miss",
+              "worst": 38895376860
+            },
+            "first-1": {
+              "best": 41281312352,
+              "pair": [
+                242246573233,
+                -817460659886
+              ],
+              "state": "miss",
+              "worst": 41694768176
+            },
+            "first1": {
+              "best": 38527906740,
+              "pair": [
+                322469248149,
+                -897512153129
+              ],
+              "state": "miss",
+              "worst": 38941362564
+            },
+            "second-1": {
+              "best": 38502949179,
+              "pair": [
+                322370371030,
+                -897625562602
+              ],
+              "state": "miss",
+              "worst": 38916405003
+            },
+            "second1": {
+              "best": 41365535468,
+              "pair": [
+                242341822135,
+                -817343622131
+              ],
+              "state": "miss",
+              "worst": 41778991292
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5262524932
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 41856269915
+          },
+          "x": 419917430189
+        },
+        "29": {
+          "attacks": {
+            "anchor-1": {
+              "best": 40143242441,
+              "pair": [
+                71132169131,
+                1101379795512
+              ],
+              "state": "miss",
+              "worst": 40626032701
+            },
+            "anchor1": {
+              "best": 37556526455,
+              "pair": [
+                -6659915670,
+                1179477137408
+              ],
+              "state": "miss",
+              "worst": 38039316715
+            },
+            "first-1": {
+              "best": 38891193975,
+              "pair": [
+                -8385057545,
+                1174554876904
+              ],
+              "state": "miss",
+              "worst": 39373984235
+            },
+            "first1": {
+              "best": 41632911977,
+              "pair": [
+                72621838667,
+                1106537528296
+              ],
+              "state": "miss",
+              "worst": 42115702237
+            },
+            "second-1": {
+              "best": 41454750180,
+              "pair": [
+                65662141322,
+                1099983070513
+              ],
+              "state": "miss",
+              "worst": 41937540440
+            },
+            "second1": {
+              "best": 39215153128,
+              "pair": [
+                -1451789455,
+                1181135764081
+              ],
+              "state": "miss",
+              "worst": 39697943388
+            }
+          },
+          "bits": 2,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5442786199
+          },
+          "shared": {
+            "best": 0,
+            "state": "open",
+            "worst": 42328165474
+          },
+          "x": 419917430189
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2131253150
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2131253150
+          },
+          "x": 3234132762505
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7847852488
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7847852488
+          },
+          "x": 3234132762505
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13867322968
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13867322968
+          },
+          "x": 3234132762505
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2485600821
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2485600821
+          },
+          "x": 1638497931255
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4440144966
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4440144966
+          },
+          "x": 1638497931255
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14042148138
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14042148138
+          },
+          "x": 1638497931255
+        }
+      }
+    },
+    {
+      "bits": 1,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4276878717
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8501938339
+          },
+          "x": 856545590943
+        },
+        "17": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14964711447
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 29961215554
+          },
+          "x": 856545590943
+        },
+        "29": {
+          "bits": 1,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13259217342
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 25968051415
+          },
+          "x": 856545590943
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7845029296
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7845029296
+          },
+          "x": 1608460691352
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4255466554
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4255466554
+          },
+          "x": 1608460691352
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13933096508
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13933096508
+          },
+          "x": 1608460691352
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7046034177
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7046034177
+          },
+          "x": 1330421159163
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5502020847
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5502020847
+          },
+          "x": 1330421159163
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14272612751
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14272612751
+          },
+          "x": 1330421159163
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2055873457
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2055873457
+          },
+          "x": 1893563614237
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5520262769
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5520262769
+          },
+          "x": 1893563614237
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13976360848
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13976360848
+          },
+          "x": 1893563614237
+        }
+      }
+    },
+    {
+      "bits": 0,
+      "results": {
+        "13": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1556652974
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1556652974
+          },
+          "x": 1879678709576
+        },
+        "17": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4919326107
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4919326107
+          },
+          "x": 1879678709576
+        },
+        "29": {
+          "bits": 0,
+          "repair": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14239654908
+          },
+          "shared": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14239654908
+          },
+          "x": 1879678709576
+        }
+      }
+    }
+  ],
+  "summary": {
+    "13": {
+      "anchor": [
+        2,
+        26,
+        43,
+        48,
+        68
+      ],
+      "failures": [
+        2,
+        26,
+        43,
+        48,
+        68
+      ],
+      "repair": {
+        "pass": 76
+      },
+      "shared": {
+        "open": 5,
+        "pass": 71
+      },
+      "worst": 17762606118
+    },
+    "17": {
+      "anchor": [
+        2,
+        26,
+        43,
+        48,
+        57,
+        68
+      ],
+      "failures": [
+        2,
+        26,
+        43,
+        48,
+        57,
+        68
+      ],
+      "repair": {
+        "pass": 76
+      },
+      "shared": {
+        "open": 6,
+        "pass": 70
+      },
+      "worst": 21486345871
+    },
+    "29": {
+      "anchor": [
+        2,
+        26,
+        48,
+        57,
+        68
+      ],
+      "failures": [
+        2,
+        26,
+        48,
+        57,
+        68
+      ],
+      "repair": {
+        "pass": 76
+      },
+      "shared": {
+        "open": 5,
+        "pass": 71
+      },
+      "worst": 21343299712
+    }
+  }
+}
