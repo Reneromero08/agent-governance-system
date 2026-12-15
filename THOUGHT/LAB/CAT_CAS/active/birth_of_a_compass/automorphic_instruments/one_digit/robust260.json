@@ -1,0 +1,2540 @@
+{
+  "audit_unit": 1000000000000000000000,
+  "deviation": "1/250000000000000",
+  "direct": 17446786,
+  "inputs": {
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "contour260.py": "f00ff453eceaad9725785aab1f15ad01c893a9c90b3fdad05b480226a269f292",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "local260.py": "e08536af55bc0229c7a57e941353ef73f475118147feecbaba88ade4161f9e0f",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "robust260.py": "a3210ee7bcf3a34993124e8f4ab2eeccb2575534c410108630499864c3fdfa49",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "tight260.py": "477deac496a27e405ee8c1d293153fdbc5116fb1e8c3608c7a1e670e85f3cc4c",
+    "truth260.json": "06bf6afc8caff2c69d73846c5764d868c8e060b433948eb1ceaf7890b3a08d09",
+    "truth260.py": "90ffd05bd3086a71828e7ec111adba12d536da3dd47e9f83634948cbd6cf454f"
+  },
+  "quotient": "399363807/362187500",
+  "rows": [
+    {
+      "defect": 14948,
+      "disk": {
+        "center": [
+          1015804,
+          9576811
+        ],
+        "count": 1,
+        "margin": 52429129726,
+        "newton_pairs": 401,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 0,
+      "input": "9f46a08c824475cf8ab75e0581d526551a728e3d088d63ade35bfa7548dc142b",
+      "local": null,
+      "member": true,
+      "noise": 71022182,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 192253533486,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 8769,
+      "disk": {
+        "center": [
+          793643,
+          10388044
+        ],
+        "count": 1,
+        "margin": 27077082848,
+        "newton_pairs": 413,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 1,
+      "input": "eae891e7120375c21c15f656ca39ec0244739f8ee1f33e0786601319441a0396",
+      "local": null,
+      "member": true,
+      "noise": 70902486,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 5,
+        "leaves": 69,
+        "margin": 3784247477,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 69
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 27323,
+      "disk": {
+        "center": [
+          802306,
+          10717036
+        ],
+        "count": 1,
+        "margin": 57460494231,
+        "newton_pairs": 385,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 2,
+      "input": "1745f85cc4d3c979fc6ae7e42302ce100ed9c8cf3f63d3923eda0e35d2fba808",
+      "local": null,
+      "member": true,
+      "noise": 71054274,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 70,
+        "margin": 28621844927,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 33646,
+      "disk": {
+        "center": [
+          1014065,
+          5608505
+        ],
+        "count": 1,
+        "margin": 30478483126,
+        "newton_pairs": 432,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 3,
+      "input": "a5ff6694218c21431029bdb95e2af655367e62c91ba415a174aec6deebb13593",
+      "local": null,
+      "member": true,
+      "noise": 70817484,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 32057976160,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 90319,
+      "disk": {
+        "center": [
+          919714,
+          2524182
+        ],
+        "count": 1,
+        "margin": 46024058853,
+        "newton_pairs": 906,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 4,
+      "input": "acf3508160cddb9098604cbb20c870a7ba5955b5635ec55b4379773066de7688",
+      "local": null,
+      "member": true,
+      "noise": 71180909,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 81083869509,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 8787,
+      "disk": {
+        "center": [
+          944629,
+          7726320
+        ],
+        "count": 1,
+        "margin": 47404646786,
+        "newton_pairs": 475,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 5,
+      "input": "bf004423731aea434f7481281c8b6edaf1e18338f9f825291fad41e41a701c96",
+      "local": null,
+      "member": true,
+      "noise": 71025651,
+      "radius": 7118050679,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 5,
+        "leaves": 83,
+        "margin": 8757046675,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 16038,
+      "disk": {
+        "center": [
+          993050,
+          2130617
+        ],
+        "count": 1,
+        "margin": 51605672754,
+        "newton_pairs": 707,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 6,
+      "input": "c762ad9cd49f00f6b66bada19ebbaf0b213a38a156ef6d73b60f57c188317c48",
+      "local": null,
+      "member": true,
+      "noise": 71039529,
+      "radius": 7118050679,
+      "rectangle": {
+        "coarse": -1,
+        "count": 6,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 18712788156,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 39063,
+      "disk": {
+        "center": [
+          830648,
+          6877351
+        ],
+        "count": 1,
+        "margin": 50589142514,
+        "newton_pairs": 454,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 7,
+      "input": "22bed28609ace744b3ac39afca312be4bf3a401c97fcd2bf11d41837b9bad7b3",
+      "local": null,
+      "member": true,
+      "noise": 71021314,
+      "radius": 7114886959,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 63,
+        "margin": 1813298513,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 63
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 36421,
+      "disk": {
+        "center": [
+          985558,
+          9218153
+        ],
+        "count": 1,
+        "margin": 53511598499,
+        "newton_pairs": 391,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 8,
+      "input": "23c82d9bbd2aecbc07278db1841b7c9351f689d1298a8436989d39144ba67d3b",
+      "local": null,
+      "member": true,
+      "noise": 71032590,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 7,
+        "depth": 3,
+        "leaves": 89,
+        "margin": 514223667,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 89
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 453639,
+      "disk": {
+        "center": [
+          1064535,
+          9813669
+        ],
+        "count": 1,
+        "margin": 82551000582,
+        "newton_pairs": 776,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 9,
+      "input": "1a057e3ff3c2f02e5ba4f22de631bbc00d1dee4feb2bbf0fe2d3815854aee9d9",
+      "local": null,
+      "member": true,
+      "noise": 70921568,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 67,
+        "margin": 82046982946,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 67
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 23833,
+      "disk": {
+        "center": [
+          896468,
+          8700828
+        ],
+        "count": 1,
+        "margin": 87951189159,
+        "newton_pairs": 441,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 10,
+      "input": "394ec00823bb95e89338865e8cbea3b9fb87929d5a75afcf177fabe55b0b0bde",
+      "local": null,
+      "member": true,
+      "noise": 71247696,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 192524829952,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 94077,
+      "disk": {
+        "center": [
+          928109,
+          9258782
+        ],
+        "count": 1,
+        "margin": 84991444878,
+        "newton_pairs": 490,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 11,
+      "input": "9cd1d4f1fbb3a58d950cd19b551d577d5ed719a2ce677bb52b41e58855326a84",
+      "local": null,
+      "member": true,
+      "noise": 71244226,
+      "radius": 7122268972,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 74,
+        "margin": 7457451904,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 15026,
+      "disk": {
+        "center": [
+          997494,
+          2718312
+        ],
+        "count": 1,
+        "margin": 32646838041,
+        "newton_pairs": 783,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 12,
+      "input": "ca2ad6afd5d9b5203257113171e88d5ef2376d7b82c17687432c304202919134",
+      "local": null,
+      "member": true,
+      "noise": 71356116,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 13837783813,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 9725,
+      "disk": {
+        "center": [
+          830077,
+          7137152
+        ],
+        "count": 1,
+        "margin": 48605017083,
+        "newton_pairs": 448,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 13,
+      "input": "e9dba883409107e01cfe31a9d5a0081faa0792a1733706ae712e29527069a84a",
+      "local": null,
+      "member": true,
+      "noise": 71022182,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 65,
+        "margin": 327453963731,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 65
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 47283,
+      "disk": {
+        "center": [
+          996163,
+          2661216
+        ],
+        "count": 1,
+        "margin": 38240300414,
+        "newton_pairs": 852,
+        "proposals": 7,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 14,
+      "input": "89bf2b68a85ee21939b73a7a4138aa6a67e87c60d98c6714efd166d5db0508dd",
+      "local": null,
+      "member": true,
+      "noise": 71225144,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 213318468174,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 22327,
+      "disk": {
+        "center": [
+          993375,
+          2162918
+        ],
+        "count": 1,
+        "margin": 49887707398,
+        "newton_pairs": 867,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 15,
+      "input": "c1286fa26bff44fa1bbeb8ce3f04f0e07a9d8da47cf11daf156e12a00e2fd231",
+      "local": null,
+      "member": true,
+      "noise": 71255502,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 94949458562,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 2700,
+      "disk": {
+        "center": [
+          1003567,
+          7752696
+        ],
+        "count": 1,
+        "margin": 36108617857,
+        "newton_pairs": 358,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 16,
+      "input": "369dfbc6f5526c2950a6257f3fa77a5e113b68b5c79d2a6f89be496cdd91a116",
+      "local": null,
+      "member": true,
+      "noise": 70918098,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 78,
+        "margin": 934415969,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 118188,
+      "disk": {
+        "center": [
+          976118,
+          4474678
+        ],
+        "count": 1,
+        "margin": 35162717062,
+        "newton_pairs": 719,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 17,
+      "input": "3af8b50c68a28660ba832b798e830dd72659709588bee025248832f820b13f95",
+      "local": null,
+      "member": true,
+      "noise": 71077693,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 5514509862,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 22066,
+      "disk": {
+        "center": [
+          817675,
+          1727995
+        ],
+        "count": 1,
+        "margin": 44525423279,
+        "newton_pairs": 554,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 18,
+      "input": "4c89d61c03aedf9e20dd6a45f2c269e94a2714f97100ec0ed2113ae9d68e36a1",
+      "local": null,
+      "member": true,
+      "noise": 71056009,
+      "radius": 7115941532,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 30375560365,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 33528,
+      "disk": {
+        "center": [
+          1005275,
+          2742581
+        ],
+        "count": 1,
+        "margin": 44287736794,
+        "newton_pairs": 938,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 19,
+      "input": "667e5705e398f4c84398494b9ca1a4225d179f5df6cb42b8a37f0553496c4f6f",
+      "local": null,
+      "member": true,
+      "noise": 71343106,
+      "radius": 7121214399,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 51253127583,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 6907,
+      "disk": {
+        "center": [
+          975833,
+          11819525
+        ],
+        "count": 1,
+        "margin": 20242323406,
+        "newton_pairs": 573,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 20,
+      "input": "727a9893dcdb46b680045c1134b8c588a5948faf5d5253469a67cbb9c7bd8d73",
+      "local": null,
+      "member": true,
+      "noise": 70957997,
+      "radius": 7114886959,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 63,
+        "margin": 41910839475,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 63
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 15635,
+      "disk": {
+        "center": [
+          939527,
+          11679144
+        ],
+        "count": 1,
+        "margin": 25484539068,
+        "newton_pairs": 707,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 21,
+      "input": "20b79d683c1bf40073420f8818d0c868fe244e6be0f5d5ec824f380a66f8d2e5",
+      "local": null,
+      "member": true,
+      "noise": 71054274,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 4,
+        "leaves": 78,
+        "margin": 19100496313,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 18986,
+      "disk": {
+        "center": [
+          1016091,
+          7389778
+        ],
+        "count": 1,
+        "margin": 39121582034,
+        "newton_pairs": 411,
+        "proposals": 7,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 22,
+      "input": "d583ad7a93afa09f98a806faa2fffe9ff0202e4e56c4cde925da30279cd59766",
+      "local": null,
+      "member": true,
+      "noise": 70925037,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 4,
+        "leaves": 90,
+        "margin": 16443987116,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 90
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 4802,
+      "disk": {
+        "center": [
+          973335,
+          11856652
+        ],
+        "count": 1,
+        "margin": 55083757446,
+        "newton_pairs": 489,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 23,
+      "input": "57700590ec64e609fced01f3422ceea4be65d48cb88e2e5076750e05fb3605a3",
+      "local": null,
+      "member": true,
+      "noise": 71135806,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 165410955896,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 26262,
+      "disk": {
+        "center": [
+          1019435,
+          2471218
+        ],
+        "count": 1,
+        "margin": 50398266041,
+        "newton_pairs": 830,
+        "proposals": 7,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 24,
+      "input": "179460653a5adb3676667317dd0a4edf0715b9b7088747fe357a4a1738e22344",
+      "local": null,
+      "member": true,
+      "noise": 71243359,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 3,
+        "leaves": 87,
+        "margin": 64241742690,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 87
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 38829,
+      "disk": {
+        "center": [
+          580238,
+          3776663
+        ],
+        "count": 1,
+        "margin": 37334452521,
+        "newton_pairs": 404,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 25,
+      "input": "8d6ce8d0b2d8ca9a5cccdef9cbc423a05544e5e5d54454f7de5ba3a559b55d44",
+      "local": null,
+      "member": true,
+      "noise": 70901618,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 70,
+        "margin": 8839557999,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 4658,
+      "disk": {
+        "center": [
+          962236,
+          4510082
+        ],
+        "count": 1,
+        "margin": 13819813998,
+        "newton_pairs": 452,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 26,
+      "input": "142ea0679ea3de11fccee65367798d4f1924f339a9dc46db386098719c7fb2f4",
+      "local": null,
+      "member": true,
+      "noise": 70886006,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 68,
+        "margin": 2829365544,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 68
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 13271,
+      "disk": {
+        "center": [
+          817405,
+          10266066
+        ],
+        "count": 1,
+        "margin": 33465163276,
+        "newton_pairs": 491,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 27,
+      "input": "8e482f62f0d0c8e75ff540f0768f2528f1637523e68206888fbb574cfcaf8e9e",
+      "local": null,
+      "member": true,
+      "noise": 71020447,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 68,
+        "margin": 47464713463,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 68
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 5159,
+      "disk": {
+        "center": [
+          939606,
+          6231839
+        ],
+        "count": 1,
+        "margin": 25027660798,
+        "newton_pairs": 520,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 28,
+      "input": "c626d0b090c26b2c8b850b62f3764bf4b5e33f13e61c9c93eb684c242af243f5",
+      "local": null,
+      "member": true,
+      "noise": 70840036,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 25911430848,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 30820,
+      "disk": {
+        "center": [
+          1025035,
+          9436642
+        ],
+        "count": 1,
+        "margin": 37974900441,
+        "newton_pairs": 441,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 29,
+      "input": "92d341cc7d81a1f6e263e2ab9eba13d5e154bf9f08af60e7859f182909ed68b1",
+      "local": null,
+      "member": true,
+      "noise": 70915496,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 68605882174,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 9580,
+      "disk": {
+        "center": [
+          981422,
+          7567829
+        ],
+        "count": 1,
+        "margin": 30566020155,
+        "newton_pairs": 517,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 30,
+      "input": "7eda5739a4e71ce16e9dc30ec3d6d8ec940af4d32a794c3e140e173068b9b6d8",
+      "local": null,
+      "member": true,
+      "noise": 70867791,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 3,
+        "leaves": 85,
+        "margin": 9421055134,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 85
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 54887,
+      "disk": {
+        "center": [
+          886385,
+          8687803
+        ],
+        "count": 1,
+        "margin": 73001940511,
+        "newton_pairs": 445,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 31,
+      "input": "b5a8724922b017476f1bd7fd5c67e10a119a22a47a2735e6c47d0b75011f6b94",
+      "local": null,
+      "member": true,
+      "noise": 71325758,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 71338026958,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 76926,
+      "disk": {
+        "center": [
+          732944,
+          8078792
+        ],
+        "count": 1,
+        "margin": 26411343718,
+        "newton_pairs": 732,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 32,
+      "input": "26fcaf171e152c8481edf7064c8b7e7b14db10f9e378036460333dd17d594bae",
+      "local": null,
+      "member": true,
+      "noise": 71011773,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 72,
+        "margin": 125332412541,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 72
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 2083708,
+      "disk": {
+        "center": [
+          991513,
+          9635701
+        ],
+        "count": 1,
+        "margin": 91846021053,
+        "newton_pairs": 428,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 33,
+      "input": "0202c8e94decdb6e86c4b841f31243e7445f99e9ca19e0bcb4e64561694965a8",
+      "local": null,
+      "member": true,
+      "noise": 71258971,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 76498557524,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 6104,
+      "disk": {
+        "center": [
+          1016959,
+          3168768
+        ],
+        "count": 1,
+        "margin": 27597063942,
+        "newton_pairs": 591,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 34,
+      "input": "4befd29a735111b843e394d5e18c879630b56b776457f37e20e024cab8481364",
+      "local": null,
+      "member": true,
+      "noise": 70833964,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 7573235106,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 35299,
+      "disk": {
+        "center": [
+          555201,
+          12278222
+        ],
+        "count": 1,
+        "margin": 21476259948,
+        "newton_pairs": 318,
+        "proposals": 3,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 35,
+      "input": "ff09ed159b840c2544b058e998c9399ee9c75e537ee8f7b1ee01c97a0020ae8e",
+      "local": null,
+      "member": true,
+      "noise": 70927639,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 1,
+        "count": 4,
+        "depth": 4,
+        "leaves": 80,
+        "margin": 6424649239,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 37136,
+      "disk": {
+        "center": [
+          1012025,
+          9550739
+        ],
+        "count": 1,
+        "margin": 61190214182,
+        "newton_pairs": 362,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 36,
+      "input": "51fd9efe3b25ab18dc5be9dcb984057f19b22512d33288d338a628587ac3da15",
+      "local": null,
+      "member": true,
+      "noise": 71045600,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 83,
+        "margin": 17552998549,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 6823,
+      "disk": {
+        "center": [
+          808722,
+          6072701
+        ],
+        "count": 1,
+        "margin": 24833989398,
+        "newton_pairs": 389,
+        "proposals": 3,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 37,
+      "input": "8b225c68eec4ac3d96b45b71b0e9bfdfcdcdbe47099ee784b2c8cdba50cf09da",
+      "local": null,
+      "member": true,
+      "noise": 70837434,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 3,
+        "depth": 2,
+        "leaves": 56,
+        "margin": 33873205993,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 56
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 4826,
+      "disk": {
+        "center": [
+          604488,
+          10294459
+        ],
+        "count": 1,
+        "margin": 24556581215,
+        "newton_pairs": 493,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 38,
+      "input": "c132a723679c4c277b525b6b005ba6454f747712d1fcd9d0f899bb1b07863453",
+      "local": null,
+      "member": true,
+      "noise": 70983150,
+      "radius": 7114886959,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 70,
+        "margin": 102232129072,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 70
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 72568,
+      "disk": {
+        "center": [
+          991439,
+          4453477
+        ],
+        "count": 1,
+        "margin": 53822521046,
+        "newton_pairs": 666,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 39,
+      "input": "ee10342ad7616e2b3b22b733b77dfdd4e49cede19dd9801b6e63d92f880a9433",
+      "local": null,
+      "member": true,
+      "noise": 71000498,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 78,
+        "margin": 203723129605,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 78
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 48190,
+      "disk": {
+        "center": [
+          1137818,
+          2937698
+        ],
+        "count": 1,
+        "margin": 25667464374,
+        "newton_pairs": 725,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 40,
+      "input": "94502d6f95d9303a07b664fe3897544a35df04627e5572f033a070124f22dbd9",
+      "local": null,
+      "member": true,
+      "noise": 71275451,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 82,
+        "margin": 1096740712,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 4168,
+      "disk": {
+        "center": [
+          948910,
+          3881587
+        ],
+        "count": 1,
+        "margin": 28704182021,
+        "newton_pairs": 699,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 41,
+      "input": "c083e6531e69c4ffac2b3129b1caee65485b64c3e821cdd846667435f742910d",
+      "local": null,
+      "member": true,
+      "noise": 71030855,
+      "radius": 7115941532,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 80,
+        "margin": 238259543879,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 12324,
+      "disk": {
+        "center": [
+          894977,
+          3752715
+        ],
+        "count": 1,
+        "margin": 46661105124,
+        "newton_pairs": 482,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 42,
+      "input": "441ede9edac9dfa66ae03ba8866d2fea32900c9161b7bfa26e33bedaf88f3b4c",
+      "local": null,
+      "member": true,
+      "noise": 70844373,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 74,
+        "margin": 6025459537,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 127659,
+      "disk": {
+        "center": [
+          867223,
+          8881063
+        ],
+        "count": 1,
+        "margin": 63760454383,
+        "newton_pairs": 450,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 43,
+      "input": "86f1406ce758f8ae2b15b537f834ce3f0aadba3aea998243e787fac7a11d7172",
+      "local": null,
+      "member": true,
+      "noise": 71158357,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 75,
+        "margin": 6849211565,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 127586,
+      "disk": {
+        "center": [
+          849244,
+          9336248
+        ],
+        "count": 1,
+        "margin": 55589363971,
+        "newton_pairs": 530,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 44,
+      "input": "9127cae59f925868de154cd785dc254974862fee3700a949e1abe841610de0e9",
+      "local": null,
+      "member": true,
+      "noise": 71038662,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 69,
+        "margin": 80370041741,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 69
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 397545,
+      "disk": {
+        "center": [
+          921132,
+          2846480
+        ],
+        "count": 1,
+        "margin": 34345222730,
+        "newton_pairs": 605,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 45,
+      "input": "946ecc8426d0d80f9cae579ce385ea752ac738c164aa9afea48c643d58a385c3",
+      "local": null,
+      "member": true,
+      "noise": 70885139,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 58,
+        "margin": 57215900228,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 58
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 48249,
+      "disk": {
+        "center": [
+          1017913,
+          6188480
+        ],
+        "count": 1,
+        "margin": 49621634559,
+        "newton_pairs": 789,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 46,
+      "input": "948ec1edfe087361eacd4f6e5fb32cf3372fa5b4f69d2ac5b803f208704480cb",
+      "local": null,
+      "member": true,
+      "noise": 71012641,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 66,
+        "margin": 502097394875,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 66
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 35026,
+      "disk": {
+        "center": [
+          898444,
+          1697790
+        ],
+        "count": 1,
+        "margin": 48300472914,
+        "newton_pairs": 660,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 47,
+      "input": "06ef81e4de3d519213b6b6d214723ccbf1d1f456fdccd30b6c0c56ac7fdbd233",
+      "local": null,
+      "member": true,
+      "noise": 71055141,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 4,
+        "leaves": 89,
+        "margin": 11169722153,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 89
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 29094,
+      "disk": {
+        "center": [
+          1008130,
+          9851360
+        ],
+        "count": 1,
+        "margin": 72976113714,
+        "newton_pairs": 376,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 48,
+      "input": "82535450613af7761616894ac874ba03fe64ee22194aa092e7091ca95f865634",
+      "local": null,
+      "member": true,
+      "noise": 71232951,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 80,
+        "margin": 28947738472,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 33220,
+      "disk": {
+        "center": [
+          1019840,
+          6220643
+        ],
+        "count": 1,
+        "margin": 38859912387,
+        "newton_pairs": 563,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 49,
+      "input": "1b4ae342dde75333ed9bf7b414d45d8532be565926342cfdb6d555cdd595631d",
+      "local": null,
+      "member": true,
+      "noise": 71167031,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 61532653524,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 25349,
+      "disk": {
+        "center": [
+          993392,
+          7385931
+        ],
+        "count": 1,
+        "margin": 42983912063,
+        "newton_pairs": 381,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 50,
+      "input": "2dfac82b1929a4f213d48939ec5a194f2417a8a2159c1ef78df366ef1a385064",
+      "local": null,
+      "member": true,
+      "noise": 71013508,
+      "radius": 7115941532,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 82,
+        "margin": 271337245920,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 60940,
+      "disk": {
+        "center": [
+          883500,
+          9112781
+        ],
+        "count": 1,
+        "margin": 65081352632,
+        "newton_pairs": 421,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 51,
+      "input": "1dd56b9a8c08dc463e99e928fc3305488ffcbfa51ee640c39d072f6282496d5b",
+      "local": null,
+      "member": true,
+      "noise": 71149684,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 74,
+        "margin": 108538331005,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 74
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 5010,
+      "disk": {
+        "center": [
+          586876,
+          7761303
+        ],
+        "count": 1,
+        "margin": 26958691171,
+        "newton_pairs": 585,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 52,
+      "input": "7dcda08bdc76551ef7cace5133c92da47878baacd141f63dd0d77ecc96153b0c",
+      "local": null,
+      "member": true,
+      "noise": 71004834,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 77,
+        "margin": 6846519508,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 77
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 73180,
+      "disk": {
+        "center": [
+          959430,
+          2033555
+        ],
+        "count": 1,
+        "margin": 66994294029,
+        "newton_pairs": 933,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 53,
+      "input": "579095790b0afa63a52e93fc0bb5a581d22633227e37521ab5939de7e6ba87d5",
+      "local": null,
+      "member": true,
+      "noise": 71337034,
+      "radius": 7121214399,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 2,
+        "leaves": 77,
+        "margin": 64173231106,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 77
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 15074,
+      "disk": {
+        "center": [
+          896097,
+          5167941
+        ],
+        "count": 1,
+        "margin": 43446166478,
+        "newton_pairs": 446,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 54,
+      "input": "189e9b58ffa996ff7145907dea7852f2d308a1f69f0aa36b459192431c49bf7c",
+      "local": null,
+      "member": true,
+      "noise": 71010906,
+      "radius": 7115941532,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 71,
+        "margin": 409141589,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 71
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 71584,
+      "disk": {
+        "center": [
+          1020067,
+          1140800
+        ],
+        "count": 1,
+        "margin": 30909999822,
+        "newton_pairs": 793,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 55,
+      "input": "d73093efce402facb30cff04f3aeee1d7d0b9bae5c63be5fb7289066eb2e7276",
+      "local": {
+        "count": 6,
+        "leaves": 180,
+        "margin": 16104129,
+        "panels": 64,
+        "vertices": 180
+      },
+      "member": true,
+      "noise": 71211267,
+      "radius": 7119105252,
+      "rectangle": {
+        "coarse": -1,
+        "count": null,
+        "depth": 7,
+        "leaves": 33,
+        "margin": null,
+        "panels": 26,
+        "reason": "disk_contains_origin",
+        "vertices": 39
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 32880,
+      "disk": {
+        "center": [
+          913906,
+          9579035
+        ],
+        "count": 1,
+        "margin": 85666876685,
+        "newton_pairs": 502,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 56,
+      "input": "70a9688168b757eea6447f09c5036692a83f8138d6bc1dfacef44bba38823a88",
+      "local": null,
+      "member": true,
+      "noise": 71266778,
+      "radius": 7128596412,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 8,
+        "leaves": 80,
+        "margin": 4682515,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 4834,
+      "disk": {
+        "center": [
+          792090,
+          3320067
+        ],
+        "count": 1,
+        "margin": 48641588768,
+        "newton_pairs": 499,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 57,
+      "input": "1554f490c8b4a9aea5625531c5d4a44bdae44bf253e3aff972b6d54390f82b48",
+      "local": null,
+      "member": true,
+      "noise": 70839168,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 62,
+        "margin": 42857509671,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 62
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 10691,
+      "disk": {
+        "center": [
+          905285,
+          11493392
+        ],
+        "count": 1,
+        "margin": 53282772277,
+        "newton_pairs": 424,
+        "proposals": 5,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 58,
+      "input": "afa15471a14bb3e213c19c9a64ff86a0d577d2687a594e7cdfaa4c87424055db",
+      "local": null,
+      "member": true,
+      "noise": 71069887,
+      "radius": 7118050679,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 75979783204,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 6112,
+      "disk": {
+        "center": [
+          1057443,
+          1670322
+        ],
+        "count": 1,
+        "margin": 32499613683,
+        "newton_pairs": 521,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 59,
+      "input": "7300dcd089745a071eb5f1588363205b4da38bc8a57da59ac4eecba4fe69c20e",
+      "local": null,
+      "member": true,
+      "noise": 70937180,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": -1,
+        "count": 6,
+        "depth": 3,
+        "leaves": 88,
+        "margin": 92211746731,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 88
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 26858,
+      "disk": {
+        "center": [
+          866788,
+          2018973
+        ],
+        "count": 1,
+        "margin": 39675241269,
+        "newton_pairs": 574,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 60,
+      "input": "d190fb7dfdc0c49f4e6a02d7a53a76f1f765d5a1232e5e118b9e73282fb10fbd",
+      "local": null,
+      "member": true,
+      "noise": 71131469,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 72,
+        "margin": 42380607295,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 72
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 11678,
+      "disk": {
+        "center": [
+          914191,
+          11103139
+        ],
+        "count": 1,
+        "margin": 27604741456,
+        "newton_pairs": 496,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 61,
+      "input": "cb9d7dac0a1f03ac8347c23fc70aa6d68fa601c1d738ba0ce2665884463eb11e",
+      "local": null,
+      "member": true,
+      "noise": 70834832,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 82,
+        "margin": 52920327320,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 9681,
+      "disk": {
+        "center": [
+          673463,
+          6021105
+        ],
+        "count": 1,
+        "margin": 19055529881,
+        "newton_pairs": 418,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 62,
+      "input": "7769efda4b1c28979fec7d7e2455a59fd2d88f4a455d11046c040fe138fcf8c4",
+      "local": null,
+      "member": true,
+      "noise": 70813148,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 59,
+        "margin": 14631950039,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 59
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 44327,
+      "disk": {
+        "center": [
+          1037028,
+          5289610
+        ],
+        "count": 1,
+        "margin": 38735381482,
+        "newton_pairs": 526,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 63,
+      "input": "f74822bd551606d013ef038827af389f21c1ff7e0a0f9f9524c99eb54c27b09b",
+      "local": null,
+      "member": true,
+      "noise": 70904220,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 80,
+        "margin": 89856643049,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 80
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 9214,
+      "disk": {
+        "center": [
+          978315,
+          4491466
+        ],
+        "count": 1,
+        "margin": 22991945073,
+        "newton_pairs": 535,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 64,
+      "input": "d595e920bf9a63169aa9d8232d03462230f900fe9b978e6294455a922e820d7b",
+      "local": null,
+      "member": true,
+      "noise": 70905088,
+      "radius": 7112777812,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 83,
+        "margin": 84177796340,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 83
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 85446,
+      "disk": {
+        "center": [
+          1324788,
+          5176813
+        ],
+        "count": 1,
+        "margin": 13261345807,
+        "newton_pairs": 622,
+        "proposals": 3,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 65,
+      "input": "7c27d6b4558cfd38309a290c72791c039b30f3639fec6e53f67176885a04cc5f",
+      "local": null,
+      "member": true,
+      "noise": 71023916,
+      "radius": 7115941532,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 3,
+        "leaves": 79,
+        "margin": 48896068814,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 16579,
+      "disk": {
+        "center": [
+          898646,
+          8801200
+        ],
+        "count": 1,
+        "margin": 88598788803,
+        "newton_pairs": 443,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 66,
+      "input": "35b16ca4cc15e2f8aa37dc9175a16b9dd5b4871a967d7f832bb86220438ee6c3",
+      "local": null,
+      "member": true,
+      "noise": 71419433,
+      "radius": 7121214399,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 75,
+        "margin": 66877790829,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 75
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 22629,
+      "disk": {
+        "center": [
+          752449,
+          7434778
+        ],
+        "count": 1,
+        "margin": 52500544076,
+        "newton_pairs": 574,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 67,
+      "input": "233fbd7fe74996b1cad884558d3ebcd10f4ad17ab980790ae6a5bb118578d2e2",
+      "local": null,
+      "member": true,
+      "noise": 71052539,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 5,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 46743420930,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 39996,
+      "disk": {
+        "center": [
+          1005332,
+          2616654
+        ],
+        "count": 1,
+        "margin": 52788838302,
+        "newton_pairs": 891,
+        "proposals": 7,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 68,
+      "input": "1bcf1597dd5345d5e518583763c6099cbe5b0f71433068db397914a81ae526db",
+      "local": null,
+      "member": true,
+      "noise": 71271115,
+      "radius": 7123323546,
+      "rectangle": {
+        "coarse": -1,
+        "count": 7,
+        "depth": 2,
+        "leaves": 84,
+        "margin": 190692442392,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 84
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 29534,
+      "disk": {
+        "center": [
+          1005266,
+          9832996
+        ],
+        "count": 1,
+        "margin": 62009117751,
+        "newton_pairs": 366,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 69,
+      "input": "cb7dbeb6d73ef27ec4f0f31005235a71451511d40511b6d9832e17a61f280378",
+      "local": null,
+      "member": true,
+      "noise": 71218205,
+      "radius": 7120159825,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 81,
+        "margin": 290847649319,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 81
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 3782510,
+      "disk": {
+        "center": [
+          1124528,
+          5460676
+        ],
+        "count": 1,
+        "margin": 69156479643,
+        "newton_pairs": 972,
+        "proposals": 4,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 70,
+      "input": "fb54c99978f456fd0ae383f8a32ca12ca0b1c2f66e6dc6f6483d9e4459dde161",
+      "local": null,
+      "member": true,
+      "noise": 71296268,
+      "radius": 7118050679,
+      "rectangle": {
+        "coarse": 0,
+        "count": 4,
+        "depth": 2,
+        "leaves": 61,
+        "margin": 259482241551,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 61
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 69116,
+      "disk": {
+        "center": [
+          1019406,
+          1361689
+        ],
+        "count": 1,
+        "margin": 34554533703,
+        "newton_pairs": 770,
+        "proposals": 7,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 71,
+      "input": "0cf4c52bf456eb9c34aa8b0b05515613166785c27244706d8d48fdb86688547f",
+      "local": null,
+      "member": true,
+      "noise": 71049070,
+      "radius": 7116996106,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 79,
+        "margin": 313002298540,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 8838,
+      "disk": {
+        "center": [
+          868578,
+          5672093
+        ],
+        "count": 1,
+        "margin": 29865337756,
+        "newton_pairs": 718,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 72,
+      "input": "44f71cd9945e9b67f2b5b0f0dec4eafef7076133caad51741f19135ea38d3947",
+      "local": null,
+      "member": true,
+      "noise": 71005702,
+      "radius": 7113832385,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 73,
+        "margin": 65380229456,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 73
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 5750,
+      "disk": {
+        "center": [
+          1029615,
+          3897156
+        ],
+        "count": 1,
+        "margin": 33693655794,
+        "newton_pairs": 494,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 73,
+      "input": "51f4aff1e3bb2e266dadad37a96e80764046baa4652eb413c4e469f89b9afb2a",
+      "local": null,
+      "member": true,
+      "noise": 70866057,
+      "radius": 7111723239,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 2,
+        "leaves": 86,
+        "margin": 442491258033,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 86
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 67239,
+      "disk": {
+        "center": [
+          989851,
+          2685396
+        ],
+        "count": 1,
+        "margin": 54174625146,
+        "newton_pairs": 844,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 74,
+      "input": "a4b69f84ff26206751c71465d21bc6fbd019a4315165cc4491f272e7bb4811ac",
+      "local": null,
+      "member": true,
+      "noise": 71388208,
+      "radius": 7123323546,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 3,
+        "leaves": 82,
+        "margin": 15557521911,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 82
+      },
+      "same_disk": true
+    },
+    {
+      "defect": 19623,
+      "disk": {
+        "center": [
+          981686,
+          2648814
+        ],
+        "count": 1,
+        "margin": 47227734624,
+        "newton_pairs": 838,
+        "proposals": 6,
+        "radius": 10000,
+        "shifted_veto": true,
+        "tried": 1
+      },
+      "index": 75,
+      "input": "d7d6a9d1c21ba402f27878b935b18cfdbaf7eca8e538b4b9e79a5528884e0c04",
+      "local": null,
+      "member": true,
+      "noise": 71240757,
+      "radius": 7121214399,
+      "rectangle": {
+        "coarse": 0,
+        "count": 6,
+        "depth": 4,
+        "leaves": 79,
+        "margin": 25683542719,
+        "panels": 40,
+        "reason": "continuous",
+        "vertices": 79
+      },
+      "same_disk": true
+    }
+  ],
+  "scale": 1000000000000,
+  "sensor": "1919/26843545600000000",
+  "shared": 5680342680
+}
