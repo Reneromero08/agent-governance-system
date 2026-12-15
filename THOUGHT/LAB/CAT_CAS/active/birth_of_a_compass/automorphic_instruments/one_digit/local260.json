@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "LOCALPLAN260.md": "6f3ca7db4b97bd946c00e50826d32de18f726a03110f09182259077c0df92fc7",
+    "contour260.json": "3ee56a72e2c531ed573884e8863df1c29196a5cc55da9d1863172019f000b14a",
+    "contour260.py": "f00ff453eceaad9725785aab1f15ad01c893a9c90b3fdad05b480226a269f292",
+    "local260.py": "e08536af55bc0229c7a57e941353ef73f475118147feecbaba88ade4161f9e0f",
+    "observer258.py": "b8c43988dd3b827c1cbedf4df690f4d05e6546197b3c6e2c6cafcee1d5673f49",
+    "posterior260.json": "76e990a45adef861a2749e62d95b0d399135c10c857d74c15fd9692478f9e311",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "tight260.py": "477deac496a27e405ee8c1d293153fdbc5116fb1e8c3608c7a1e670e85f3cc4c"
+  },
+  "rows": [
+    {
+      "index": 55,
+      "input": "d73093efce402facb30cff04f3aeee1d7d0b9bae5c63be5fb7289066eb2e7276",
+      "rectangle": {
+        "count": 6,
+        "leaves": 148,
+        "margin": 430271451,
+        "panels": 64,
+        "vertices": 148
+      }
+    }
+  ],
+  "unit": 1000000000000
+}
