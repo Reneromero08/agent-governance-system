@@ -1,0 +1,6510 @@
+{
+  "counts": {
+    "0": 68,
+    "1": 6,
+    "5": 2
+  },
+  "extra": 24560,
+  "inputs": {
+    "collect255.py": "963fd199536aaecb74c4299f335f7b336ad3a7cf000a3fab346a105ec7046c09",
+    "cool255.json": "5e18d8f4173208990051c9696835c0aaa21d2f741b8a84a247416401f37b2a04",
+    "cube254.py": "9063ffa903133bc8e95d66e3236ca91492e4e542ddbd6990ce879d5bd41af89f",
+    "grade255.py": "d745938f9ccba0fe2c0d2c1a6f097a79d55211a2b29032aba5ab9db16e864d13",
+    "gradecool255.py": "f19c7947c6905137ff7c19d4568df2ed14e22caa867359721c2e09d463cbfba0",
+    "grades255.json": "1d71f58cefe520f3cd2c5ce962a1b1a2ff094a596499a27b64ab4b4bba5c9f66",
+    "menu255.py": "be344e2bc7f3ad0e42648ac12be615d5eca697098f494eac68fd4b23774ebe43",
+    "observer255.py": "3c45ddd5ad2eb11132b8ecbde5dc4eb048ca4055bc81329158caa9c7caff6436",
+    "route255.py": "6921a1085169b9c2c05ce5f5f12b4eecb9c34780c4532bc9cfdce4e2003eb2e2",
+    "selected255.txt": "9e35c6fc9a960cfaa7dfdd06eee88555a83e4f37dc67ee9554b424b627a4860f",
+    "six255.json": "86baad4eff040866c16366ac94cefdd609fe85e5ddb7c9b3fcb3ecb0b81e2f69",
+    "six255.py": "9787a5efc02dc29c4a3f3b17f9cf17acb6ad40b0c3363978cce49543c7bd9c90",
+    "window255.json": "5db64fd3a8583b5588d4341e2dd273b3ce4ce671f903bf7076b0958b0875ce73",
+    "window255.py": "8b67ed64c31fc336f9323127edf6ebff08ba046d9c59a4878a8cb358742bf7f6"
+  },
+  "obstruction": {
+    "coefficients": [
+      "11442308242359494288380507567449930255587898969755114574768743941754412973457334120113843483480996559911112319885542923156438778727834860369212765461623599450037752554397950619/227996582614699714679803030850356567391592192662699736096126671044553212313147695619095082845068615230776792644748088458847704042021020008596982997178950884665242959198314952677909717130640535",
+      "-490693381754493403711988762330848644185822769522150643920907949298877408957874115814136830573426319227077876888972529059800263897722337742983653960775517042869238601922483178/227996582614699714679803030850356567391592192662699736096126671044553212313147695619095082845068615230776792644748088458847704042021020008596982997178950884665242959198314952677909717130640535",
+      "1803820440897919239448144666778557137035960147120517104220518747229961152548874352945128694152506905516022128598069128449174181289333562364794805145654017471778816300280433497/45599316522939942935960606170071313478318438532539947219225334208910642462629539123819016569013723046155358528949617691769540808404204001719396599435790176933048591839662990535581943426128107",
+      "-9817370287423465665876801313156867746562778827399209754111676799470536195304104131715155455155609804639111297740374017652560043169111941919336789810374501863743886009859858226/227996582614699714679803030850356567391592192662699736096126671044553212313147695619095082845068615230776792644748088458847704042021020008596982997178950884665242959198314952677909717130640535",
+      "102846374269750898886334727650072471370281587989856513853856130616684775543441915190650113070334889756525787536317205335907965447142289053588051116689103961521902774844969741/227996582614699714679803030850356567391592192662699736096126671044553212313147695619095082845068615230776792644748088458847704042021020008596982997178950884665242959198314952677909717130640535",
+      "-9154165880714068746850847265220395982940023432409475581735004028771831384881879972098975544060030730276803369641214498801247910339649554471990449182414668121286752150973379338/227996582614699714679803030850356567391592192662699736096126671044553212313147695619095082845068615230776792644748088458847704042021020008596982997178950884665242959198314952677909717130640535"
+    ],
+    "divisor": "234888854425049809338897807645219329545079650990061660104710864777460721852360521423460718587081083954989186797609912740556198089008013127642787768516536830226786743935211502011277435762090342",
+    "mask": "364189642017860877b704a884f9e83768f750b32b46db03962d0bcd6bce0783",
+    "move_ticks": [
+      193306355634,
+      230801263121
+    ]
+  },
+  "readings": 128940,
+  "rows": [
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 0,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -713600524633,
+            -1402474660271
+          ],
+          "pattern": "random",
+          "pilot": "d4736639e1825baa65b35b072be9d2c9295773a882cc4601af088db405a0bde1",
+          "restored": "d4736639e1825baa65b35b072be9d2c9295773a882cc4601af088db405a0bde1",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1858828065
+          }
+        },
+        {
+          "pair": [
+            -713665475783,
+            -1403144211392
+          ],
+          "pattern": "plusQ",
+          "pilot": "1b1f52454123b96284a823f0f55069afae1c2ab638b507b0d3a2621fb75c967d",
+          "restored": "1b1f52454123b96284a823f0f55069afae1c2ab638b507b0d3a2621fb75c967d",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1793876915
+          }
+        },
+        {
+          "pair": [
+            -714346999484,
+            -1402563823741
+          ],
+          "pattern": "minusQ",
+          "pilot": "103b3f30ce24d77131a9a39d8c51d3a3b0d5201447a2c50be6b8ebdd24b90fab",
+          "restored": "103b3f30ce24d77131a9a39d8c51d3a3b0d5201447a2c50be6b8ebdd24b90fab",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1776405187
+          }
+        },
+        {
+          "pair": [
+            -686661396720,
+            -1375488123916
+          ],
+          "pattern": "plusG",
+          "pilot": "cc997ea5c9bbab37882ee3be670fa0ecd77cec3b40b9190d49a5a259ee91e7af",
+          "restored": "cc997ea5c9bbab37882ee3be670fa0ecd77cec3b40b9190d49a5a259ee91e7af",
+          "verdict": {
+            "best": 25930118361,
+            "state": "pass",
+            "worst": 28818876762
+          }
+        },
+        {
+          "pair": [
+            -741351006665,
+            -1430219983329
+          ],
+          "pattern": "minusG",
+          "pilot": "95b93537fb2204c4250e33c949ffa4d4d8b4bf756952dd17b2ccc4d129d35a30",
+          "restored": "95b93537fb2204c4250e33c949ffa4d4d8b4bf756952dd17b2ccc4d129d35a30",
+          "verdict": {
+            "best": 25912982651,
+            "state": "pass",
+            "worst": 28801741052
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 1,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -298053933974,
+            -949120857232
+          ],
+          "pattern": "random",
+          "pilot": "8609b6318d677b30fe8b25786dad9ca5af3e7b2efb2777a67972575036766b2e",
+          "restored": "8609b6318d677b30fe8b25786dad9ca5af3e7b2efb2777a67972575036766b2e",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2490773882
+          }
+        },
+        {
+          "pair": [
+            -297893146328,
+            -950461094542
+          ],
+          "pattern": "plusQ",
+          "pilot": "3e898c8588eb6d30c6b09d9a14cb7e0b8e31296dd44f7324d188d931e7bda854",
+          "restored": "3e898c8588eb6d30c6b09d9a14cb7e0b8e31296dd44f7324d188d931e7bda854",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2645148169
+          }
+        },
+        {
+          "pair": [
+            -299421479106,
+            -949022454952
+          ],
+          "pattern": "minusQ",
+          "pilot": "11e0d6aa035d7a3ab1f60112e674984b90f9dbafeb84aa6ad1ec9da7cf895534",
+          "restored": "11e0d6aa035d7a3ab1f60112e674984b90f9dbafeb84aa6ad1ec9da7cf895534",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2691187938
+          }
+        },
+        {
+          "pair": [
+            -271311126282,
+            -922376490800
+          ],
+          "pattern": "plusG",
+          "pilot": "48e002051835cffd3d8bbeb0af6ccd03c5122550a6cbf4a3e44729221fa9f085",
+          "restored": "48e002051835cffd3d8bbeb0af6ccd03c5122550a6cbf4a3e44729221fa9f085",
+          "verdict": {
+            "best": 25439455573,
+            "state": "pass",
+            "worst": 29235140314
+          }
+        },
+        {
+          "pair": [
+            -326002166889,
+            -977108391189
+          ],
+          "pattern": "minusG",
+          "pilot": "292a548fdb98102efc88e76677e7fc6069daebca5c0ea09988a643d1c8397cd3",
+          "restored": "292a548fdb98102efc88e76677e7fc6069daebca5c0ea09988a643d1c8397cd3",
+          "verdict": {
+            "best": 25496760075,
+            "state": "pass",
+            "worst": 29292444816
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 32514402979,
+            "state": "miss",
+            "worst": 41301351140
+          },
+          {
+            "best": 33158624081,
+            "state": "miss",
+            "worst": 41945572242
+          }
+        ],
+        "depth": 0,
+        "index": 5,
+        "loss": 32514402979,
+        "mask": "832d1a0dac83a1757c49e7f3b12f18bc7bdef40b9ce67069c9401d8f598f6c9e",
+        "sign": -1
+      },
+      "id": 2,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            1173155178382,
+            344275118166
+          ],
+          "pattern": "random",
+          "pilot": "23ede3551910216eb8d1eb506a1743f13b389a59f29d453295173df36f5fcdf5",
+          "restored": "b07146c6a7ba79f43b6876638df5bccd641aff62dff6ecafee71057d69e1878b",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8756768471
+          }
+        },
+        {
+          "pair": [
+            1173395045054,
+            345478826749
+          ],
+          "pattern": "plusQ",
+          "pilot": "0021ec10d03e8be7578121611764b502af97e39591a4a53e349e1d6eb935a7e1",
+          "restored": "3a84a8b478ef127036ce1715b6db26966822dbc588fe606e991714b61add19d1",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8184051084
+          }
+        },
+        {
+          "pair": [
+            1174919076894,
+            346229888124
+          ],
+          "pattern": "minusQ",
+          "pilot": "bddb9e2122b688d14b63c6b27691357af04428a2857bdfad56ce222417bdf334",
+          "restored": "7bb874184edd26ca59c8a34e028c94c98b85e27f74160bf0ed5a57880cd7a841",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6801998513
+          }
+        },
+        {
+          "pair": [
+            1174233928563,
+            345715584493
+          ],
+          "pattern": "plusG",
+          "pilot": "c47c300aba98497b98589395101bacadcff80811713887b426174057fa21e88e",
+          "restored": "5cf3ccbb35c993b3f7fc13e4dd22e68a18e3a63dc889cfe8e3fdfd4c72d2dc8d",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7345167575
+          }
+        },
+        {
+          "pair": [
+            1173603399044,
+            346365810840
+          ],
+          "pattern": "minusG",
+          "pilot": "6491493ad3081c2e09c449c3f6eb666249b765016f587dd9d8ebeb2d768aab24",
+          "restored": "be804197f95c0c8a9128dc480970f53c41000ddce1c8fb964399bc8ef8059364",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7975697094
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 3,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -913402287079,
+            40239650454
+          ],
+          "pattern": "random",
+          "pilot": "814a0f72963c5da449c0497856271739ca0c5fb6412ce0e75254573e9193a269",
+          "restored": "814a0f72963c5da449c0497856271739ca0c5fb6412ce0e75254573e9193a269",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 841709210
+          }
+        },
+        {
+          "pair": [
+            -913658015176,
+            41428831078
+          ],
+          "pattern": "plusQ",
+          "pilot": "3247a87305db2ac2a2ade098b3dc3ab7e36df6c015d57bf0b5864deca51aee40",
+          "restored": "3247a87305db2ac2a2ade098b3dc3ab7e36df6c015d57bf0b5864deca51aee40",
+          "verdict": {
+            "best": 347471414,
+            "state": "pass",
+            "worst": 1573082491
+          }
+        },
+        {
+          "pair": [
+            -912416479168,
+            40082551282
+          ],
+          "pattern": "minusQ",
+          "pilot": "2542ec043d8a94abc8a7c8f3f83e34ef6db26c3ffa7ad98102fa0181d8963c3c",
+          "restored": "2542ec043d8a94abc8a7c8f3f83e34ef6db26c3ffa7ad98102fa0181d8963c3c",
+          "verdict": {
+            "best": 287315671,
+            "state": "pass",
+            "worst": 1512926748
+          }
+        },
+        {
+          "pair": [
+            -885683606141,
+            68112408798
+          ],
+          "pattern": "plusG",
+          "pilot": "ff9e57e70146ecdb17542781c7cb8d84d8f85b98411d2807cbf78b7c5ad3c856",
+          "restored": "ff9e57e70146ecdb17542781c7cb8d84d8f85b98411d2807cbf78b7c5ad3c856",
+          "verdict": {
+            "best": 27031049134,
+            "state": "pass",
+            "worst": 28256660211
+          }
+        },
+        {
+          "pair": [
+            -940392050947,
+            13400136074
+          ],
+          "pattern": "minusG",
+          "pilot": "121550c368d3deee501a4793724b579c38f8b68192012104c5b418d49472fc26",
+          "restored": "121550c368d3deee501a4793724b579c38f8b68192012104c5b418d49472fc26",
+          "verdict": {
+            "best": 26462645031,
+            "state": "pass",
+            "worst": 27688256108
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 4,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1712580737467,
+            -848586560616
+          ],
+          "pattern": "random",
+          "pilot": "9250d58cccc5e68024ef16b315b4eac6efe6d778d00ae4842df91b923edaf570",
+          "restored": "9250d58cccc5e68024ef16b315b4eac6efe6d778d00ae4842df91b923edaf570",
+          "verdict": {
+            "best": 407132081,
+            "state": "pass",
+            "worst": 1126088783
+          }
+        },
+        {
+          "pair": [
+            1715405177916,
+            -850020112127
+          ],
+          "pattern": "plusQ",
+          "pilot": "aab2b934c083bfde59e118ac92162eead8da9e36bf5ed2475f8ff654be86663a",
+          "restored": "aab2b934c083bfde59e118ac92162eead8da9e36bf5ed2475f8ff654be86663a",
+          "verdict": {
+            "best": 1767249005,
+            "state": "pass",
+            "worst": 2486205707
+          }
+        },
+        {
+          "pair": [
+            1711168837242,
+            -845877024517
+          ],
+          "pattern": "minusQ",
+          "pilot": "d4894a8e38de29da8b9535ed4a7cd44e2e017e95d7e11e65932ddb44232d7024",
+          "restored": "d4894a8e38de29da8b9535ed4a7cd44e2e017e95d7e11e65932ddb44232d7024",
+          "verdict": {
+            "best": 1819032306,
+            "state": "pass",
+            "worst": 2537989008
+          }
+        },
+        {
+          "pair": [
+            1740623304359,
+            -820573409788
+          ],
+          "pattern": "plusG",
+          "pilot": "5b682b56c1cbf0aa79d7f3ca24a593fac5ac27b6c1ca1201dd813c8c0ffbc463",
+          "restored": "5b682b56c1cbf0aa79d7f3ca24a593fac5ac27b6c1ca1201dd813c8c0ffbc463",
+          "verdict": {
+            "best": 26960496632,
+            "state": "pass",
+            "worst": 27679453334
+          }
+        },
+        {
+          "pair": [
+            1685953831833,
+            -875326848121
+          ],
+          "pattern": "minusG",
+          "pilot": "3ea09b9cf057cf844fa19c818cf5a631fe99f181c251dc5f07ec41d9b8f81663",
+          "restored": "3ea09b9cf057cf844fa19c818cf5a631fe99f181c251dc5f07ec41d9b8f81663",
+          "verdict": {
+            "best": 27073984999,
+            "state": "pass",
+            "worst": 27792941701
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 5,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -462770483115,
+            -1945136465274
+          ],
+          "pattern": "random",
+          "pilot": "e8048f0f6d8bdacb372fe14205115d0d77d1178286b99e000dbac23d42e5ee3c",
+          "restored": "e8048f0f6d8bdacb372fe14205115d0d77d1178286b99e000dbac23d42e5ee3c",
+          "verdict": {
+            "best": 1472237448,
+            "state": "pass",
+            "worst": 2536153463
+          }
+        },
+        {
+          "pair": [
+            -460542942921,
+            -1950752565776
+          ],
+          "pattern": "plusQ",
+          "pilot": "9e567e1cc948503d93aa8603635c40b9af10b907e2a685d555012750644fbcde",
+          "restored": "9e567e1cc948503d93aa8603635c40b9af10b907e2a685d555012750644fbcde",
+          "verdict": {
+            "best": 3699777642,
+            "state": "pass",
+            "worst": 4763693657
+          }
+        },
+        {
+          "pair": [
+            -468658080032,
+            -1942766233643
+          ],
+          "pattern": "minusQ",
+          "pilot": "04569b3a3aca008b32807b93e672ae18f180619665e1d2ccea9bc317711e15e2",
+          "restored": "04569b3a3aca008b32807b93e672ae18f180619665e1d2ccea9bc317711e15e2",
+          "verdict": {
+            "best": 3642305954,
+            "state": "pass",
+            "worst": 4706221969
+          }
+        },
+        {
+          "pair": [
+            -437267846803,
+            -1919382772824
+          ],
+          "pattern": "plusG",
+          "pilot": "ebbdae6a0a07e00bbe50a97d707540e5e683be6f536ce707d9350fd63d77cc6b",
+          "restored": "ebbdae6a0a07e00bbe50a97d707540e5e683be6f536ce707d9350fd63d77cc6b",
+          "verdict": {
+            "best": 27025766773,
+            "state": "pass",
+            "worst": 28089682788
+          }
+        },
+        {
+          "pair": [
+            -491911871212,
+            -1974157331762
+          ],
+          "pattern": "minusG",
+          "pilot": "fdc8021987146021f8676241245dfd30a9be03e6a695fc658c0431701f619da1",
+          "restored": "fdc8021987146021f8676241245dfd30a9be03e6a695fc658c0431701f619da1",
+          "verdict": {
+            "best": 26684876150,
+            "state": "pass",
+            "worst": 27748792165
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 6,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1572622333511,
+            88521841024
+          ],
+          "pattern": "random",
+          "pilot": "34cba90dc16c496be592f8a81aa3026e5bb5bcda051c4c71188571f36cd4c5ba",
+          "restored": "34cba90dc16c496be592f8a81aa3026e5bb5bcda051c4c71188571f36cd4c5ba",
+          "verdict": {
+            "best": 900323411,
+            "state": "pass",
+            "worst": 1268371420
+          }
+        },
+        {
+          "pair": [
+            -1572470724630,
+            90665151729
+          ],
+          "pattern": "plusQ",
+          "pilot": "d20ee1d401b20e9f2d27337faa8c90c6bde4a2787c4645ebc546ef647c7aabe9",
+          "restored": "d20ee1d401b20e9f2d27337faa8c90c6bde4a2787c4645ebc546ef647c7aabe9",
+          "verdict": {
+            "best": 923454571,
+            "state": "pass",
+            "worst": 1291502581
+          }
+        },
+        {
+          "pair": [
+            -1570471141525,
+            88586138603
+          ],
+          "pattern": "minusQ",
+          "pilot": "76884f7bfc69700ac9700edd3abd84962c26f303d85d04c8fd19eec325fa8fe9",
+          "restored": "76884f7bfc69700ac9700edd3abd84962c26f303d85d04c8fd19eec325fa8fe9",
+          "verdict": {
+            "best": 882820566,
+            "state": "pass",
+            "worst": 1250868575
+          }
+        },
+        {
+          "pair": [
+            -1544114316430,
+            116980875566
+          ],
+          "pattern": "plusG",
+          "pilot": "dc0566228dfaefcc07e68c07d86bd174823c64b6721573e44ee5b60053e2a9bb",
+          "restored": "dc0566228dfaefcc07e68c07d86bd174823c64b6721573e44ee5b60053e2a9bb",
+          "verdict": {
+            "best": 27239645661,
+            "state": "pass",
+            "worst": 27607693670
+          }
+        },
+        {
+          "pair": [
+            -1598829071217,
+            62271936027
+          ],
+          "pattern": "minusG",
+          "pilot": "2f440d4a34460f6d20f074d812ff10ad50b4c17e91e5a74ca874a94d4804fdee",
+          "restored": "2f440d4a34460f6d20f074d812ff10ad50b4c17e91e5a74ca874a94d4804fdee",
+          "verdict": {
+            "best": 27107061117,
+            "state": "pass",
+            "worst": 27475109126
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 7,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -509768715630,
+            1451073049898
+          ],
+          "pattern": "random",
+          "pilot": "46808e87c11f8b3835fb989ccd110edf4c8ac6fc6fcbbeaf33b3493a8fe58881",
+          "restored": "46808e87c11f8b3835fb989ccd110edf4c8ac6fc6fcbbeaf33b3493a8fe58881",
+          "verdict": {
+            "best": 223346764,
+            "state": "pass",
+            "worst": 399417289
+          }
+        },
+        {
+          "pair": [
+            -510377565498,
+            1451852255502
+          ],
+          "pattern": "plusQ",
+          "pilot": "d7421b20629713868dbca016a9dd77f003003a143d03b96925bf6672abd4f8b4",
+          "restored": "d7421b20629713868dbca016a9dd77f003003a143d03b96925bf6672abd4f8b4",
+          "verdict": {
+            "best": 832196632,
+            "state": "pass",
+            "worst": 1008267157
+          }
+        },
+        {
+          "pair": [
+            -508938486809,
+            1450308321070
+          ],
+          "pattern": "minusQ",
+          "pilot": "3d334ca748b4f56abed7ac86ab615d9b73a668ce0565830e610b5f8b1598a151",
+          "restored": "3d334ca748b4f56abed7ac86ab615d9b73a668ce0565830e610b5f8b1598a151",
+          "verdict": {
+            "best": 891955751,
+            "state": "pass",
+            "worst": 1068026276
+          }
+        },
+        {
+          "pair": [
+            -482305379393,
+            1478437937010
+          ],
+          "pattern": "plusG",
+          "pilot": "b0cbd3ae4551aacc2a9dcc78a0bae5638d1c3165d9b9112ecc07dc2ccdafa1e7",
+          "restored": "b0cbd3ae4551aacc2a9dcc78a0bae5638d1c3165d9b9112ecc07dc2ccdafa1e7",
+          "verdict": {
+            "best": 27063918948,
+            "state": "pass",
+            "worst": 27239989473
+          }
+        },
+        {
+          "pair": [
+            -537011454322,
+            1423723420738
+          ],
+          "pattern": "minusG",
+          "pilot": "bcde0a40a7bcaca87a29499d823ff452fe2b737a8cc0aebe9ef30f219e2bb0af",
+          "restored": "bcde0a40a7bcaca87a29499d823ff452fe2b737a8cc0aebe9ef30f219e2bb0af",
+          "verdict": {
+            "best": 27476856083,
+            "state": "pass",
+            "worst": 27652926608
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 8,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -667211323751,
+            957471537016
+          ],
+          "pattern": "random",
+          "pilot": "6d012725635061e4abe701acfb368dba39ef35e34bcb5604cbb28eefb9111afb",
+          "restored": "6d012725635061e4abe701acfb368dba39ef35e34bcb5604cbb28eefb9111afb",
+          "verdict": {
+            "best": 926443005,
+            "state": "pass",
+            "worst": 1353871432
+          }
+        },
+        {
+          "pair": [
+            -674493713298,
+            962666503227
+          ],
+          "pattern": "plusQ",
+          "pilot": "b489c34d8725b211327d81d5a912e8f3cb047944a03470c404565c7a1501421f",
+          "restored": "b489c34d8725b211327d81d5a912e8f3cb047944a03470c404565c7a1501421f",
+          "verdict": {
+            "best": 6069048717,
+            "state": "pass",
+            "worst": 6496477144
+          }
+        },
+        {
+          "pair": [
+            -662050615574,
+            950148521391
+          ],
+          "pattern": "minusQ",
+          "pilot": "e51124fc0ad18e17166f47528379c23bd97616ed8bf8f37956e571830ed0304c",
+          "restored": "e51124fc0ad18e17166f47528379c23bd97616ed8bf8f37956e571830ed0304c",
+          "verdict": {
+            "best": 6087151182,
+            "state": "pass",
+            "worst": 6514579609
+          }
+        },
+        {
+          "pair": [
+            -640896792252,
+            983744032483
+          ],
+          "pattern": "plusG",
+          "pilot": "550af5a675c6d31384feb7cafe7e47d8247fc4edea5afdce8e6b8e07f3eb590f",
+          "restored": "550af5a675c6d31384feb7cafe7e47d8247fc4edea5afdce8e6b8e07f3eb590f",
+          "verdict": {
+            "best": 27240974504,
+            "state": "pass",
+            "worst": 27668402931
+          }
+        },
+        {
+          "pair": [
+            -695696136646,
+            929119591929
+          ],
+          "pattern": "minusG",
+          "pilot": "b9d9bf9984a9c09f88cc858261789e1d1c9f4d5e2af7b83543181ceb7762078d",
+          "restored": "b9d9bf9984a9c09f88cc858261789e1d1c9f4d5e2af7b83543181ceb7762078d",
+          "verdict": {
+            "best": 27130941463,
+            "state": "pass",
+            "worst": 27558369890
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 9,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -394285619317,
+            -1350026934949
+          ],
+          "pattern": "random",
+          "pilot": "261175be6d49cda296a67165d22e848a046c9ab3c09576beeaec812fb2633586",
+          "restored": "261175be6d49cda296a67165d22e848a046c9ab3c09576beeaec812fb2633586",
+          "verdict": {
+            "best": 497936239,
+            "state": "pass",
+            "worst": 607343432
+          }
+        },
+        {
+          "pair": [
+            -394478271539,
+            -1351244142029
+          ],
+          "pattern": "plusQ",
+          "pilot": "d7c60421233d333927b448e07972cb6e9a36ca0b52e3c70d00762049e0629e70",
+          "restored": "d7c60421233d333927b448e07972cb6e9a36ca0b52e3c70d00762049e0629e70",
+          "verdict": {
+            "best": 683216028,
+            "state": "pass",
+            "worst": 792623221
+          }
+        },
+        {
+          "pair": [
+            -395631477547,
+            -1350203681425
+          ],
+          "pattern": "minusQ",
+          "pilot": "8bf0143484cb82aba7e346c1eaa27120efc3faf8f06ed8253f76aa67f69a75af",
+          "restored": "8bf0143484cb82aba7e346c1eaa27120efc3faf8f06ed8253f76aa67f69a75af",
+          "verdict": {
+            "best": 738514798,
+            "state": "pass",
+            "worst": 847921991
+          }
+        },
+        {
+          "pair": [
+            -367710551930,
+            -1323358177879
+          ],
+          "pattern": "plusG",
+          "pilot": "8ed9d99c86ca13063f5c2d5558573cdd8548d910e01af7db508932e003440a8a",
+          "restored": "8ed9d99c86ca13063f5c2d5558573cdd8548d910e01af7db508932e003440a8a",
+          "verdict": {
+            "best": 27093340929,
+            "state": "pass",
+            "worst": 27202748122
+          }
+        },
+        {
+          "pair": [
+            -422398818132,
+            -1378090024830
+          ],
+          "pattern": "minusG",
+          "pilot": "488f3540571651b7b7efa4b40940c18b55dea268beb74cd0eb10e23ca32a6d9d",
+          "restored": "488f3540571651b7b7efa4b40940c18b55dea268beb74cd0eb10e23ca32a6d9d",
+          "verdict": {
+            "best": 27529098829,
+            "state": "pass",
+            "worst": 27638506022
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 10,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1843567224519,
+            -610887184040
+          ],
+          "pattern": "random",
+          "pilot": "e98f8ff8cd2dbfabc800e7e96a48887ccdace6b1bc4387a4ee5b77f60e5f6f9d",
+          "restored": "e98f8ff8cd2dbfabc800e7e96a48887ccdace6b1bc4387a4ee5b77f60e5f6f9d",
+          "verdict": {
+            "best": 592166676,
+            "state": "pass",
+            "worst": 687666981
+          }
+        },
+        {
+          "pair": [
+            1844609966681,
+            -613727927834
+          ],
+          "pattern": "plusQ",
+          "pilot": "16a9bc639b04bb809b0dbbc694a6e2e1071fd603d7d2999eec3b541d3af4984c",
+          "restored": "16a9bc639b04bb809b0dbbc694a6e2e1071fd603d7d2999eec3b541d3af4984c",
+          "verdict": {
+            "best": 2153076813,
+            "state": "pass",
+            "worst": 2248577118
+          }
+        },
+        {
+          "pair": [
+            1840759886052,
+            -610005050133
+          ],
+          "pattern": "minusQ",
+          "pilot": "64c4f34a6294e8e4c8412de7be8bad754be24368db626dce08ac5810c7246421",
+          "restored": "64c4f34a6294e8e4c8412de7be8bad754be24368db626dce08ac5810c7246421",
+          "verdict": {
+            "best": 2226740454,
+            "state": "pass",
+            "worst": 2322240759
+          }
+        },
+        {
+          "pair": [
+            1870021315062,
+            -584493526520
+          ],
+          "pattern": "plusG",
+          "pilot": "20a2342359e944e3904d2c390b132df16c3198009dcf31dc9aef1c2417753a39",
+          "restored": "20a2342359e944e3904d2c390b132df16c3198009dcf31dc9aef1c2417753a39",
+          "verdict": {
+            "best": 26985824196,
+            "state": "pass",
+            "worst": 27081324501
+          }
+        },
+        {
+          "pair": [
+            1815351161809,
+            -639242075816
+          ],
+          "pattern": "minusG",
+          "pilot": "931096d54667432d2532321777fb05e27314b574e18f375afb4d67fd23fa4e9e",
+          "restored": "931096d54667432d2532321777fb05e27314b574e18f375afb4d67fd23fa4e9e",
+          "verdict": {
+            "best": 27667224795,
+            "state": "pass",
+            "worst": 27762725100
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 11,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            475156844146,
+            -270214456622
+          ],
+          "pattern": "random",
+          "pilot": "41560ad281d353a25acb4f32217956edcbd5b896456b985714a73e547e759781",
+          "restored": "41560ad281d353a25acb4f32217956edcbd5b896456b985714a73e547e759781",
+          "verdict": {
+            "best": 245519671,
+            "state": "pass",
+            "worst": 336630298
+          }
+        },
+        {
+          "pair": [
+            476119103278,
+            -271386540534
+          ],
+          "pattern": "plusQ",
+          "pilot": "d48482a1922baf6839b9840d1bf9b62041af940e7c79fac231f506824f8ed746",
+          "restored": "d48482a1922baf6839b9840d1bf9b62041af940e7c79fac231f506824f8ed746",
+          "verdict": {
+            "best": 1134399007,
+            "state": "pass",
+            "worst": 1225509634
+          }
+        },
+        {
+          "pair": [
+            474027254624,
+            -269355106128
+          ],
+          "pattern": "minusQ",
+          "pilot": "e2b21d71078dfc5c6eb0be6f5ec879634b53a1153c92ffe62170c44b43f531b9",
+          "restored": "e2b21d71078dfc5c6eb0be6f5ec879634b53a1153c92ffe62170c44b43f531b9",
+          "verdict": {
+            "best": 1104870165,
+            "state": "pass",
+            "worst": 1195980792
+          }
+        },
+        {
+          "pair": [
+            502419142122,
+            -243003495634
+          ],
+          "pattern": "plusG",
+          "pilot": "0e3efde5502c8bb2506a52536e4417f6e23283a5ca6613f3688b74a39ab8be25",
+          "restored": "0e3efde5502c8bb2506a52536e4417f6e23283a5ca6613f3688b74a39ab8be25",
+          "verdict": {
+            "best": 27456480659,
+            "state": "pass",
+            "worst": 27547591286
+          }
+        },
+        {
+          "pair": [
+            447729670230,
+            -297740605710
+          ],
+          "pattern": "minusG",
+          "pilot": "2f334cedf6961f78bfd6f076c682a294cfe5a1d6535c65affad4cf23080a4d79",
+          "restored": "2f334cedf6961f78bfd6f076c682a294cfe5a1d6535c65affad4cf23080a4d79",
+          "verdict": {
+            "best": 27189518790,
+            "state": "pass",
+            "worst": 27280629417
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 12,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -469130354343,
+            77043365460
+          ],
+          "pattern": "random",
+          "pilot": "eba5d3130a889635d71f2c44c10150f655564834d20e00a015ea630f948a1714",
+          "restored": "eba5d3130a889635d71f2c44c10150f655564834d20e00a015ea630f948a1714",
+          "verdict": {
+            "best": 439330167,
+            "state": "pass",
+            "worst": 567301985
+          }
+        },
+        {
+          "pair": [
+            -471671970352,
+            79112284441
+          ],
+          "pattern": "plusQ",
+          "pilot": "f919b40387aeb1f10c9f4894035a0a6e1796920549777a73dfe3a24904c88f80",
+          "restored": "f919b40387aeb1f10c9f4894035a0a6e1796920549777a73dfe3a24904c88f80",
+          "verdict": {
+            "best": 2508249148,
+            "state": "pass",
+            "worst": 2636220966
+          }
+        },
+        {
+          "pair": [
+            -466912780036,
+            74255009583
+          ],
+          "pattern": "minusQ",
+          "pilot": "493800d266d2bdba761c8b7e1b4c53d5f1c1949bc82c173c04d5b39ad87f15eb",
+          "restored": "493800d266d2bdba761c8b7e1b4c53d5f1c1949bc82c173c04d5b39ad87f15eb",
+          "verdict": {
+            "best": 2468830751,
+            "state": "pass",
+            "worst": 2596802570
+          }
+        },
+        {
+          "pair": [
+            -441932518194,
+            104034515162
+          ],
+          "pattern": "plusG",
+          "pilot": "057e5f8390004c6d112fe6e14f727c44270eedf2da09891a176978f385a8071b",
+          "restored": "057e5f8390004c6d112fe6e14f727c44270eedf2da09891a176978f385a8071b",
+          "verdict": {
+            "best": 27449092593,
+            "state": "pass",
+            "worst": 27577064412
+          }
+        },
+        {
+          "pair": [
+            -496674117122,
+            49354663558
+          ],
+          "pattern": "minusG",
+          "pilot": "f4dd9ab5e08dc81be6c0f9b4183e7d7ebc84a709966ec655b3ce215d96786311",
+          "restored": "f4dd9ab5e08dc81be6c0f9b4183e7d7ebc84a709966ec655b3ce215d96786311",
+          "verdict": {
+            "best": 27164534516,
+            "state": "pass",
+            "worst": 27292506335
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 13,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -801858001110,
+            704761959434
+          ],
+          "pattern": "random",
+          "pilot": "ab6ef7c7927d6c8ea2350c0c16e5432bb9b65be8d931e49c21a3eccd5e207363",
+          "restored": "ab6ef7c7927d6c8ea2350c0c16e5432bb9b65be8d931e49c21a3eccd5e207363",
+          "verdict": {
+            "best": 1273811919,
+            "state": "pass",
+            "worst": 1321231627
+          }
+        },
+        {
+          "pair": [
+            -803888611029,
+            704809811208
+          ],
+          "pattern": "plusQ",
+          "pilot": "da40760ef2175e75aaa38a426bb6041066302f41f4457be214194c4722a9660d",
+          "restored": "da40760ef2175e75aaa38a426bb6041066302f41f4457be214194c4722a9660d",
+          "verdict": {
+            "best": 1321663693,
+            "state": "pass",
+            "worst": 1369083401
+          }
+        },
+        {
+          "pair": [
+            -801781031328,
+            702579590012
+          ],
+          "pattern": "minusQ",
+          "pilot": "8b8533048dc1007c9cbfe15d6589bb29dd2f6e48a6173e0c7b6362218cab3f36",
+          "restored": "8b8533048dc1007c9cbfe15d6589bb29dd2f6e48a6173e0c7b6362218cab3f36",
+          "verdict": {
+            "best": 1253189796,
+            "state": "pass",
+            "worst": 1300609505
+          }
+        },
+        {
+          "pair": [
+            -775478812128,
+            731047889559
+          ],
+          "pattern": "plusG",
+          "pilot": "589059d79c832132498282d9a481aab12cf9ffb5dde1851a243fa9dbcc39664e",
+          "restored": "589059d79c832132498282d9a481aab12cf9ffb5dde1851a243fa9dbcc39664e",
+          "verdict": {
+            "best": 27559742044,
+            "state": "pass",
+            "worst": 27607161752
+          }
+        },
+        {
+          "pair": [
+            -830192682724,
+            676343363925
+          ],
+          "pattern": "minusG",
+          "pilot": "8c4bf9f39dc867d5739fef3c716637d6f49f1817878c08862cc16f4e877d92f9",
+          "restored": "8c4bf9f39dc867d5739fef3c716637d6f49f1817878c08862cc16f4e877d92f9",
+          "verdict": {
+            "best": 27111041891,
+            "state": "pass",
+            "worst": 27158461600
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 14,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1390730576848,
+            180388078152
+          ],
+          "pattern": "random",
+          "pilot": "82ea2662ff2e4ac9d790a9d2a6246f83bff3c86d8430c468613c1076169ac55d",
+          "restored": "82ea2662ff2e4ac9d790a9d2a6246f83bff3c86d8430c468613c1076169ac55d",
+          "verdict": {
+            "best": 345494701,
+            "state": "pass",
+            "worst": 381923615
+          }
+        },
+        {
+          "pair": [
+            -1391893581867,
+            182150785797
+          ],
+          "pattern": "plusQ",
+          "pilot": "439c9e986e1ab7a704e88244179b52528c4a4cd4a7a11e7360f82c5652c3bf16",
+          "restored": "439c9e986e1ab7a704e88244179b52528c4a4cd4a7a11e7360f82c5652c3bf16",
+          "verdict": {
+            "best": 1630305222,
+            "state": "pass",
+            "worst": 1666734137
+          }
+        },
+        {
+          "pair": [
+            -1388750989668,
+            178942682238
+          ],
+          "pattern": "minusQ",
+          "pilot": "276bde82fa3a0770212e00c8f3b756422a94805f67d2a3a5189997e61159ac94",
+          "restored": "276bde82fa3a0770212e00c8f3b756422a94805f67d2a3a5189997e61159ac94",
+          "verdict": {
+            "best": 1597663565,
+            "state": "pass",
+            "worst": 1634092479
+          }
+        },
+        {
+          "pair": [
+            -1362960758027,
+            207897874339
+          ],
+          "pattern": "plusG",
+          "pilot": "1c8da55567e96c02cd910abc5636fde4dfe17066183a3fba8c1808501b0fa61c",
+          "restored": "1c8da55567e96c02cd910abc5636fde4dfe17066183a3fba8c1808501b0fa61c",
+          "verdict": {
+            "best": 27387895206,
+            "state": "pass",
+            "worst": 27424324120
+          }
+        },
+        {
+          "pair": [
+            -1417687366679,
+            153199146636
+          ],
+          "pattern": "minusG",
+          "pilot": "88e0a713b0bb6fea551a6127948e892610bd679a28c94fca087f96778bde4f6f",
+          "restored": "88e0a713b0bb6fea551a6127948e892610bd679a28c94fca087f96778bde4f6f",
+          "verdict": {
+            "best": 27302284532,
+            "state": "pass",
+            "worst": 27338713446
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 15,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            463785923158,
+            1166561683809
+          ],
+          "pattern": "random",
+          "pilot": "783ae74fb289479ad76c0bfce6b21ec253e60536f631709790e683ce6d80e6cb",
+          "restored": "783ae74fb289479ad76c0bfce6b21ec253e60536f631709790e683ce6d80e6cb",
+          "verdict": {
+            "best": 1356544972,
+            "state": "pass",
+            "worst": 1380285361
+          }
+        },
+        {
+          "pair": [
+            464592258879,
+            1168161679161
+          ],
+          "pattern": "plusQ",
+          "pilot": "49a30ac103fbcd19aaf30ca920ceb331b98c793d32d5fb1c325649f21443cff5",
+          "restored": "49a30ac103fbcd19aaf30ca920ceb331b98c793d32d5fb1c325649f21443cff5",
+          "verdict": {
+            "best": 550209251,
+            "state": "pass",
+            "worst": 573949640
+          }
+        },
+        {
+          "pair": [
+            465403086335,
+            1167270399622
+          ],
+          "pattern": "minusQ",
+          "pilot": "e4da65bf758b336411bd0909894f7dcec6f37ee0ffa00fd9d281d6110e9cbb24",
+          "restored": "e4da65bf758b336411bd0909894f7dcec6f37ee0ffa00fd9d281d6110e9cbb24",
+          "verdict": {
+            "best": 597524139,
+            "state": "pass",
+            "worst": 621264528
+          }
+        },
+        {
+          "pair": [
+            492350422768,
+            1195075168771
+          ],
+          "pattern": "plusG",
+          "pilot": "b847586c3cd08e8f50af056c1c072a0cb9f6dfe8140691a9ecbeb7fab323ba0d",
+          "restored": "b847586c3cd08e8f50af056c1c072a0cb9f6dfe8140691a9ecbeb7fab323ba0d",
+          "verdict": {
+            "best": 27184214249,
+            "state": "pass",
+            "worst": 27207954638
+          }
+        },
+        {
+          "pair": [
+            437644134628,
+            1140357697599
+          ],
+          "pattern": "minusG",
+          "pilot": "ed4b3cb11235fa52cb87f2bc620b2f64166a5ab8cbc70f58062cefe850e76d2b",
+          "restored": "ed4b3cb11235fa52cb87f2bc620b2f64166a5ab8cbc70f58062cefe850e76d2b",
+          "verdict": {
+            "best": 27510226162,
+            "state": "pass",
+            "worst": 27533966551
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 16,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            310833651930,
+            -685851627792
+          ],
+          "pattern": "random",
+          "pilot": "27a8ad2ba21dde98093568bf27840cdc1121b4acbc72134245937d696c9a8bb8",
+          "restored": "27a8ad2ba21dde98093568bf27840cdc1121b4acbc72134245937d696c9a8bb8",
+          "verdict": {
+            "best": 885562124,
+            "state": "pass",
+            "worst": 903038664
+          }
+        },
+        {
+          "pair": [
+            311075150095,
+            -687716108766
+          ],
+          "pattern": "plusQ",
+          "pilot": "882ea283888e487cae15ac79437c59b3e827753278f6d5727bd1995f26b93778",
+          "restored": "882ea283888e487cae15ac79437c59b3e827753278f6d5727bd1995f26b93778",
+          "verdict": {
+            "best": 1127060289,
+            "state": "pass",
+            "worst": 1144536829
+          }
+        },
+        {
+          "pair": [
+            308922070816,
+            -685647780994
+          ],
+          "pattern": "minusQ",
+          "pilot": "6056278f3d741990938cf141e999d77bc8afabc3e1f5caeb7be91f4472efc18a",
+          "restored": "6056278f3d741990938cf141e999d77bc8afabc3e1f5caeb7be91f4472efc18a",
+          "verdict": {
+            "best": 1085701604,
+            "state": "pass",
+            "worst": 1103178144
+          }
+        },
+        {
+          "pair": [
+            337342782065,
+            -659314301278
+          ],
+          "pattern": "plusG",
+          "pilot": "a0bd1da52ea002e390c65cf882d84a8d16ba353ff0c642186c6308004f5eecd5",
+          "restored": "a0bd1da52ea002e390c65cf882d84a8d16ba353ff0c642186c6308004f5eecd5",
+          "verdict": {
+            "best": 27419181320,
+            "state": "pass",
+            "worst": 27436657860
+          }
+        },
+        {
+          "pair": [
+            282656327451,
+            -714051477318
+          ],
+          "pattern": "minusG",
+          "pilot": "624e4f2f8a4c3ea31b7004faba678de6043ddc1bfe97de2bdde822e7d9fd789e",
+          "restored": "624e4f2f8a4c3ea31b7004faba678de6043ddc1bfe97de2bdde822e7d9fd789e",
+          "verdict": {
+            "best": 27300518180,
+            "state": "pass",
+            "worst": 27317994720
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 17,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            905218582200,
+            -1031323939389
+          ],
+          "pattern": "random",
+          "pilot": "e09feb020521a895e5f4d9d54df667d8503288c8c06142f5e177e72c26f2e1ff",
+          "restored": "e09feb020521a895e5f4d9d54df667d8503288c8c06142f5e177e72c26f2e1ff",
+          "verdict": {
+            "best": 1329592639,
+            "state": "pass",
+            "worst": 1357691705
+          }
+        },
+        {
+          "pair": [
+            913107866823,
+            -1036666780900
+          ],
+          "pattern": "plusQ",
+          "pilot": "bca4c2d6968d1605da2c75e06ee101e1cfb01733413e7dcf490265a729be0a92",
+          "restored": "bca4c2d6968d1605da2c75e06ee101e1cfb01733413e7dcf490265a729be0a92",
+          "verdict": {
+            "best": 6531592918,
+            "state": "pass",
+            "worst": 6559691984
+          }
+        },
+        {
+          "pair": [
+            899924608673,
+            -1023579190415
+          ],
+          "pattern": "minusQ",
+          "pilot": "66ff67cdac0c8f86ef00a11a0ab45f7a685c0b75d2c3f24512f7c7605267f83c",
+          "restored": "66ff67cdac0c8f86ef00a11a0ab45f7a685c0b75d2c3f24512f7c7605267f83c",
+          "verdict": {
+            "best": 6623566166,
+            "state": "pass",
+            "worst": 6651665232
+          }
+        },
+        {
+          "pair": [
+            933842632488,
+            -1002737913238
+          ],
+          "pattern": "plusG",
+          "pilot": "0049e4f73706d7c3c47de020d7ccacbae88fb5df9bbb101bbf26c2fa53373b1b",
+          "restored": "0049e4f73706d7c3c47de020d7ccacbae88fb5df9bbb101bbf26c2fa53373b1b",
+          "verdict": {
+            "best": 27370609444,
+            "state": "pass",
+            "worst": 27398708510
+          }
+        },
+        {
+          "pair": [
+            879233761044,
+            -1057551976344
+          ],
+          "pattern": "minusG",
+          "pilot": "50e0715f9346a6ae1033c1000a2cef1e19fd53a989a9365f633b8bc7bae001c1",
+          "restored": "50e0715f9346a6ae1033c1000a2cef1e19fd53a989a9365f633b8bc7bae001c1",
+          "verdict": {
+            "best": 27415354596,
+            "state": "pass",
+            "worst": 27443453662
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 18,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            290599129201,
+            173658563443
+          ],
+          "pattern": "random",
+          "pilot": "59f273334c97f653fcdef2cb38bd719a60d4f37e0f7edad1bfacdeddceef5652",
+          "restored": "59f273334c97f653fcdef2cb38bd719a60d4f37e0f7edad1bfacdeddceef5652",
+          "verdict": {
+            "best": 240899260,
+            "state": "pass",
+            "worst": 256059456
+          }
+        },
+        {
+          "pair": [
+            290588904195,
+            173255768452
+          ],
+          "pattern": "plusQ",
+          "pilot": "0afa802a4f05e917f9283baa155b151f9119b1a0b2692ad1df6ab4ffa78d2b16",
+          "restored": "0afa802a4f05e917f9283baa155b151f9119b1a0b2692ad1df6ab4ffa78d2b16",
+          "verdict": {
+            "best": 179812867,
+            "state": "pass",
+            "worst": 194973063
+          }
+        },
+        {
+          "pair": [
+            290176064890,
+            173528105993
+          ],
+          "pattern": "minusQ",
+          "pilot": "d43569f525a4b0e7feab92559be7753cc2619a94682d5d438b6321bbdb91647b",
+          "restored": "d43569f525a4b0e7feab92559be7753cc2619a94682d5d438b6321bbdb91647b",
+          "verdict": {
+            "best": 217866242,
+            "state": "pass",
+            "worst": 233026438
+          }
+        },
+        {
+          "pair": [
+            317730800447,
+            200751903466
+          ],
+          "pattern": "plusG",
+          "pilot": "34bb07c67c07ee3c74719e2ec6da22866b6c3309bf408dc80f468685fca3b288",
+          "restored": "34bb07c67c07ee3c74719e2ec6da22866b6c3309bf408dc80f468685fca3b288",
+          "verdict": {
+            "best": 27334239283,
+            "state": "pass",
+            "worst": 27349399479
+          }
+        },
+        {
+          "pair": [
+            263034283317,
+            146031856070
+          ],
+          "pattern": "minusG",
+          "pilot": "5c433ba77ab9893c3786830ae84e0872ae3beac3b1a41a177e6d8316448a6ac7",
+          "restored": "5c433ba77ab9893c3786830ae84e0872ae3beac3b1a41a177e6d8316448a6ac7",
+          "verdict": {
+            "best": 27370647917,
+            "state": "pass",
+            "worst": 27385808113
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 19,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1210018251451,
+            -602819035898
+          ],
+          "pattern": "random",
+          "pilot": "45e6da34b5247dafc182bfd72c0f9fede87b3a780a3fa15d31ec51146178f63e",
+          "restored": "45e6da34b5247dafc182bfd72c0f9fede87b3a780a3fa15d31ec51146178f63e",
+          "verdict": {
+            "best": 1353225536,
+            "state": "pass",
+            "worst": 1366482240
+          }
+        },
+        {
+          "pair": [
+            -1209366672652,
+            -600888546129
+          ],
+          "pattern": "plusQ",
+          "pilot": "ac1b0d189018a478ce7a708ed89547a660126a489c03ecd0f5dc4330ae4b5646",
+          "restored": "ac1b0d189018a478ce7a708ed89547a660126a489c03ecd0f5dc4330ae4b5646",
+          "verdict": {
+            "best": 641278165,
+            "state": "pass",
+            "worst": 654534869
+          }
+        },
+        {
+          "pair": [
+            -1208219297630,
+            -602181143108
+          ],
+          "pattern": "minusQ",
+          "pilot": "28c0ab299a18b9c6450a050464c109dff72daf723dbb54e436c8356f1c73145b",
+          "restored": "28c0ab299a18b9c6450a050464c109dff72daf723dbb54e436c8356f1c73145b",
+          "verdict": {
+            "best": 715332746,
+            "state": "pass",
+            "worst": 728589450
+          }
+        },
+        {
+          "pair": [
+            -1181440074450,
+            -574179857873
+          ],
+          "pattern": "plusG",
+          "pilot": "b470b31eaf777d677d2c139371a80df23773b469aeb084160301e28bce4bb49f",
+          "restored": "b470b31eaf777d677d2c139371a80df23773b469aeb084160301e28bce4bb49f",
+          "verdict": {
+            "best": 27272695785,
+            "state": "pass",
+            "worst": 27285952489
+          }
+        },
+        {
+          "pair": [
+            -1236147467075,
+            -628888260352
+          ],
+          "pattern": "minusG",
+          "pilot": "2cf3e347880ccc435819c19da682f0c87efc8b8223acc46987cc33525bcf3b2f",
+          "restored": "2cf3e347880ccc435819c19da682f0c87efc8b8223acc46987cc33525bcf3b2f",
+          "verdict": {
+            "best": 27422449990,
+            "state": "pass",
+            "worst": 27435706694
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 20,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            810310480561,
+            1237894972872
+          ],
+          "pattern": "random",
+          "pilot": "71029fc3d2e5c1f31a2c17fa9a492acf0f37bbcf33e2295bf69f84dfcb9bae47",
+          "restored": "71029fc3d2e5c1f31a2c17fa9a492acf0f37bbcf33e2295bf69f84dfcb9bae47",
+          "verdict": {
+            "best": 1665638233,
+            "state": "pass",
+            "worst": 1671635508
+          }
+        },
+        {
+          "pair": [
+            811971446704,
+            1239790082225
+          ],
+          "pattern": "plusQ",
+          "pilot": "a3fef41f29e643dfe9996aea8786286131a68d8aaedfa0486daec591394e5742",
+          "restored": "a3fef41f29e643dfe9996aea8786286131a68d8aaedfa0486daec591394e5742",
+          "verdict": {
+            "best": 223473845,
+            "state": "pass",
+            "worst": 229471120
+          }
+        },
+        {
+          "pair": [
+            812041803563,
+            1239628576595
+          ],
+          "pattern": "minusQ",
+          "pilot": "bf7d23cae3946f8f9bcae129b1a05dcfaaec77fa587b2a552e8c3a1d24372fb5",
+          "restored": "bf7d23cae3946f8f9bcae129b1a05dcfaaec77fa587b2a552e8c3a1d24372fb5",
+          "verdict": {
+            "best": 173577592,
+            "state": "pass",
+            "worst": 179574867
+          }
+        },
+        {
+          "pair": [
+            839353838444,
+            1267073381851
+          ],
+          "pattern": "plusG",
+          "pilot": "c6849c34eaab7bc7a1d2b686f79044bb89281e2ae1f5e95aa1447c87af638aa5",
+          "restored": "c6849c34eaab7bc7a1d2b686f79044bb89281e2ae1f5e95aa1447c87af638aa5",
+          "verdict": {
+            "best": 27506773471,
+            "state": "pass",
+            "worst": 27512770746
+          }
+        },
+        {
+          "pair": [
+            784659232900,
+            1212345455660
+          ],
+          "pattern": "minusG",
+          "pilot": "cf82a972f075c3d20c2ac9a972f1b39962b5db9a83027e67369bad64386d2a1d",
+          "restored": "cf82a972f075c3d20c2ac9a972f1b39962b5db9a83027e67369bad64386d2a1d",
+          "verdict": {
+            "best": 27215155445,
+            "state": "pass",
+            "worst": 27221152720
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 21,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1684546623323,
+            1215080644175
+          ],
+          "pattern": "random",
+          "pilot": "4303c3df75ab0e95e20cd3030b64569ead0db332afca4bf696942331234088f8",
+          "restored": "4303c3df75ab0e95e20cd3030b64569ead0db332afca4bf696942331234088f8",
+          "verdict": {
+            "best": 112960183,
+            "state": "pass",
+            "worst": 124363530
+          }
+        },
+        {
+          "pair": [
+            -1688805820112,
+            1219673861306
+          ],
+          "pattern": "plusQ",
+          "pilot": "aa6eb66d62c3e32c4829110a7b93524484da474f2f20dfbe78e98b0da45b7899",
+          "restored": "aa6eb66d62c3e32c4829110a7b93524484da474f2f20dfbe78e98b0da45b7899",
+          "verdict": {
+            "best": 4503427204,
+            "state": "pass",
+            "worst": 4514830551
+          }
+        },
+        {
+          "pair": [
+            -1679942034741,
+            1210746703119
+          ],
+          "pattern": "minusQ",
+          "pilot": "c3f8f592fcdb67373e80a98aaab57b1797facdc8219734e2598306d645ce83d9",
+          "restored": "c3f8f592fcdb67373e80a98aaab57b1797facdc8219734e2598306d645ce83d9",
+          "verdict": {
+            "best": 4480225052,
+            "state": "pass",
+            "worst": 4491628399
+          }
+        },
+        {
+          "pair": [
+            -1656995634937,
+            1242544536443
+          ],
+          "pattern": "plusG",
+          "pilot": "180c47a0fa2aa1d5f363864be28c2981a489d07f16ef8c8613ce67000d979b52",
+          "restored": "180c47a0fa2aa1d5f363864be28c2981a489d07f16ef8c8613ce67000d979b52",
+          "verdict": {
+            "best": 27426624856,
+            "state": "pass",
+            "worst": 27438028203
+          }
+        },
+        {
+          "pair": [
+            -1711766285934,
+            1187890093768
+          ],
+          "pattern": "minusG",
+          "pilot": "4b1563b37257d694cf1875536a365acb88047f5004fe7d3992049daf95fab63f",
+          "restored": "4b1563b37257d694cf1875536a365acb88047f5004fe7d3992049daf95fab63f",
+          "verdict": {
+            "best": 27332622794,
+            "state": "pass",
+            "worst": 27344026141
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 22,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -956441686162,
+            -331780668759
+          ],
+          "pattern": "random",
+          "pilot": "61f7d31d81c7c8344c0ef8add3731a674081b9280cdc805a6614e7ae2368066c",
+          "restored": "61f7d31d81c7c8344c0ef8add3731a674081b9280cdc805a6614e7ae2368066c",
+          "verdict": {
+            "best": 2400038408,
+            "state": "pass",
+            "worst": 2407189100
+          }
+        },
+        {
+          "pair": [
+            -959267907115,
+            -333639447105
+          ],
+          "pattern": "plusQ",
+          "pilot": "5521d90f6274786d4940d4b89751c5026a205c06247942cd5084577cc58aea9e",
+          "restored": "5521d90f6274786d4940d4b89751c5026a205c06247942cd5084577cc58aea9e",
+          "verdict": {
+            "best": 512352003,
+            "state": "pass",
+            "worst": 519502695
+          }
+        },
+        {
+          "pair": [
+            -958374777183,
+            -334621557212
+          ],
+          "pattern": "minusQ",
+          "pilot": "afa58dc51a79357a66f2c54c186054dfc1f937c24ff516a1913f822d337aad0c",
+          "restored": "afa58dc51a79357a66f2c54c186054dfc1f937c24ff516a1913f822d337aad0c",
+          "verdict": {
+            "best": 466947387,
+            "state": "pass",
+            "worst": 474098079
+          }
+        },
+        {
+          "pair": [
+            -931468091370,
+            -306772395435
+          ],
+          "pattern": "plusG",
+          "pilot": "b6885e9c676dd7e1e99aca5b663c5de4971aa59c487e8216308dbaf3d6dbea15",
+          "restored": "b6885e9c676dd7e1e99aca5b663c5de4971aa59c487e8216308dbaf3d6dbea15",
+          "verdict": {
+            "best": 27379403673,
+            "state": "pass",
+            "worst": 27386554365
+          }
+        },
+        {
+          "pair": [
+            -986175598254,
+            -361487603786
+          ],
+          "pattern": "minusG",
+          "pilot": "12975ad78c46d18668e61d61c12f6bf121b7d023c92636f734d6007c18aef9f7",
+          "restored": "12975ad78c46d18668e61d61c12f6bf121b7d023c92636f734d6007c18aef9f7",
+          "verdict": {
+            "best": 27328653986,
+            "state": "pass",
+            "worst": 27335804678
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 34046916726,
+            "state": "miss",
+            "worst": 34064905801
+          },
+          {
+            "best": 34036613581,
+            "state": "miss",
+            "worst": 34054602656
+          }
+        ],
+        "depth": 0,
+        "index": 2,
+        "loss": 34036613581,
+        "mask": "5823fdb3b5a60d5b404ecca2b23e0e8f03535af0d6ecd349a1c88f9c0268cbcb",
+        "sign": 1
+      },
+      "id": 23,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            1498975042702,
+            -1413479470427
+          ],
+          "pattern": "random",
+          "pilot": "75fe5ba34ed1f92088baadd27f76965813b9b39a38f434b0db78598950b135e9",
+          "restored": "ed301a7f971dca6ad82857ae39033e2946299bd7f9f26c7c24d55f10da0a992a",
+          "verdict": {
+            "best": 1200791003,
+            "state": "pass",
+            "worst": 1218780078
+          }
+        },
+        {
+          "pair": [
+            1498079318029,
+            -1414292711703
+          ],
+          "pattern": "plusQ",
+          "pilot": "0efa042f691ac1ed4367b3d4a3b210abaa7564061b114ded1ce7eb14b05b1283",
+          "restored": "c0dccd8c1ca582af2ad6eec963d0593ed4560f922eb1f3ef3138de73b356bd77",
+          "verdict": {
+            "best": 305066330,
+            "state": "pass",
+            "worst": 323055405
+          }
+        },
+        {
+          "pair": [
+            1498722476105,
+            -1413071784085
+          ],
+          "pattern": "minusQ",
+          "pilot": "c7da9f45a92405c0ffc54151018bb5d06616200587591768039e5e00f66ec99b",
+          "restored": "221a58cbce30497177b85564dfd9ecf19a10431ae240b06a0f0b6a4bf2e2db12",
+          "verdict": {
+            "best": 989671940,
+            "state": "pass",
+            "worst": 1007661015
+          }
+        },
+        {
+          "pair": [
+            1498601738189,
+            -1413562265405
+          ],
+          "pattern": "plusG",
+          "pilot": "97b4409bfee573060e9f8cdc8c52d2f170b225f60d70ee9dfd0cdcef5ceed255",
+          "restored": "fefc9ebd2859c77e5870936b82294c2829509b84bddb8b311a16013ef3b86007",
+          "verdict": {
+            "best": 827486490,
+            "state": "pass",
+            "worst": 845475565
+          }
+        },
+        {
+          "pair": [
+            1498529646373,
+            -1413138545504
+          ],
+          "pattern": "minusG",
+          "pilot": "a343e9532404d4e7122d521ccb41d918c90304049f18c314edcb4b5488eb234d",
+          "restored": "f209f9575f2d3a3b3dee9707bb5d947f49cb61b4525e538198678dff4781361e",
+          "verdict": {
+            "best": 922910521,
+            "state": "pass",
+            "worst": 940899596
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 24,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -514062039299,
+            -1139281083175
+          ],
+          "pattern": "random",
+          "pilot": "3d4c6ada0b1e5ed11ef09ce09e52f6dcd0eee031327ec2f69e85ff55509c2ea9",
+          "restored": "3d4c6ada0b1e5ed11ef09ce09e52f6dcd0eee031327ec2f69e85ff55509c2ea9",
+          "verdict": {
+            "best": 720055920,
+            "state": "pass",
+            "worst": 726084560
+          }
+        },
+        {
+          "pair": [
+            -513806626368,
+            -1140534023645
+          ],
+          "pattern": "plusQ",
+          "pilot": "b857d8c411fa246db427206645e47ed647019d31119e35fd751f87a8154a1668",
+          "restored": "b857d8c411fa246db427206645e47ed647019d31119e35fd751f87a8154a1668",
+          "verdict": {
+            "best": 695368065,
+            "state": "pass",
+            "worst": 701396704
+          }
+        },
+        {
+          "pair": [
+            -515096357566,
+            -1139363389640
+          ],
+          "pattern": "minusQ",
+          "pilot": "9b12b2eb36efe0c89f15541a0ea47d738e931d9fb8defd7a578a1ed69b6b21de",
+          "restored": "9b12b2eb36efe0c89f15541a0ea47d738e931d9fb8defd7a578a1ed69b6b21de",
+          "verdict": {
+            "best": 637749455,
+            "state": "pass",
+            "worst": 643778095
+          }
+        },
+        {
+          "pair": [
+            -487105887574,
+            -1112584655320
+          ],
+          "pattern": "plusG",
+          "pilot": "2c0c58c2abeffd7e33b5760b58b64dfab2663aba0f80b1fb533a42ca0381edde",
+          "restored": "2c0c58c2abeffd7e33b5760b58b64dfab2663aba0f80b1fb533a42ca0381edde",
+          "verdict": {
+            "best": 27416483775,
+            "state": "pass",
+            "worst": 27422512415
+          }
+        },
+        {
+          "pair": [
+            -541796217380,
+            -1167313637175
+          ],
+          "pattern": "minusG",
+          "pilot": "6f1b598bc582df19cfc3e2caeead95d5ed86471c94dd7b6dd06a7d5762741d67",
+          "restored": "6f1b598bc582df19cfc3e2caeead95d5ed86471c94dd7b6dd06a7d5762741d67",
+          "verdict": {
+            "best": 27306469440,
+            "state": "pass",
+            "worst": 27312498080
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 25,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1827826985384,
+            1257358682581
+          ],
+          "pattern": "random",
+          "pilot": "4026bb4cfc235d7ff6860298c539f1a4447762600d1ebacc880e2480dac6e585",
+          "restored": "4026bb4cfc235d7ff6860298c539f1a4447762600d1ebacc880e2480dac6e585",
+          "verdict": {
+            "best": 813529031,
+            "state": "pass",
+            "worst": 822465794
+          }
+        },
+        {
+          "pair": [
+            1829824356590,
+            1256976633819
+          ],
+          "pattern": "plusQ",
+          "pilot": "f4cb6c4a9adce10e929a0042ea3b218c6a1fef1da0aa675c7ec6887eaac830d6",
+          "restored": "f4cb6c4a9adce10e929a0042ea3b218c6a1fef1da0aa675c7ec6887eaac830d6",
+          "verdict": {
+            "best": 1174905412,
+            "state": "pass",
+            "worst": 1183842175
+          }
+        },
+        {
+          "pair": [
+            1827492150715,
+            1259255698595
+          ],
+          "pattern": "minusQ",
+          "pilot": "83a2763359de7012b98a85b8254c06c85d9fb6cfa58f036f001a46c89abdcba9",
+          "restored": "83a2763359de7012b98a85b8254c06c85d9fb6cfa58f036f001a46c89abdcba9",
+          "verdict": {
+            "best": 1154742229,
+            "state": "pass",
+            "worst": 1163678992
+          }
+        },
+        {
+          "pair": [
+            1856005132539,
+            1285483016992
+          ],
+          "pattern": "plusG",
+          "pilot": "622b24dda3adc509da0f28bb054b1df881ed3cfcb272ada394c07949c6be86e0",
+          "restored": "622b24dda3adc509da0f28bb054b1df881ed3cfcb272ada394c07949c6be86e0",
+          "verdict": {
+            "best": 27382060626,
+            "state": "pass",
+            "worst": 27390997389
+          }
+        },
+        {
+          "pair": [
+            1801315552963,
+            1230745136994
+          ],
+          "pattern": "minusG",
+          "pilot": "f3c53e7e522551e7e9eada7fe0c6b16324559fffe5624bb923bb02853653ae8d",
+          "restored": "f3c53e7e522551e7e9eada7fe0c6b16324559fffe5624bb923bb02853653ae8d",
+          "verdict": {
+            "best": 27346882609,
+            "state": "pass",
+            "worst": 27355819372
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 31052516239,
+            "state": "miss",
+            "worst": 31073674415
+          },
+          {
+            "best": 31479768821,
+            "state": "miss",
+            "worst": 31500926997
+          }
+        ],
+        "depth": 0,
+        "index": 2,
+        "loss": 31052516239,
+        "mask": "ae9ff743f2431961428804fe8b8a452f4e5699ceaa7cf7aab3462001c667aee8",
+        "sign": 1
+      },
+      "id": 26,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            -570362840086,
+            -52727075987
+          ],
+          "pattern": "random",
+          "pilot": "31841a1efed80a299335af4d59dea8df79d993140d89d2722501d6f8f4a49986",
+          "restored": "3b39162335f7d2796ef71a51e5a7611b29333251a109eea3d424524e63cdec6c",
+          "verdict": {
+            "best": 1193932112,
+            "state": "pass",
+            "worst": 1215090288
+          }
+        },
+        {
+          "pair": [
+            -571938791505,
+            -54215196853
+          ],
+          "pattern": "plusQ",
+          "pilot": "53ede3b702489d6fdd9f9803a1cbcea31c7a9ee9922f1078b31f654074564bce",
+          "restored": "a9a198e9c2789c7a5839645c581d4b7c8a43f3aafed4c5afc2f98f64f4c45ee7",
+          "verdict": {
+            "best": 414530933,
+            "state": "pass",
+            "worst": 435689109
+          }
+        },
+        {
+          "pair": [
+            -571529789541,
+            -53677260221
+          ],
+          "pattern": "minusQ",
+          "pilot": "193bc66ec8b6e09f6822e7ff03bbe713630dfd6cd74ffbcc8e58f12c9ea8c010",
+          "restored": "ff2086a08a4aa189095c4b6468717502244dc5cad1dc134a3e5c5dc24d8b17a5",
+          "verdict": {
+            "best": 243747878,
+            "state": "pass",
+            "worst": 264906054
+          }
+        },
+        {
+          "pair": [
+            -571687741096,
+            -53902489058
+          ],
+          "pattern": "plusG",
+          "pilot": "f4c13ffa398d571e83fffe3d9252c82c072d0d309afdca0ad5f6352d8e8a89d5",
+          "restored": "42b952efa1208198870e4f55bf2f53901c356d640271a5848abe3134d6fc7cb7",
+          "verdict": {
+            "best": 163480524,
+            "state": "pass",
+            "worst": 184638700
+          }
+        },
+        {
+          "pair": [
+            -571161773344,
+            -53439717539
+          ],
+          "pattern": "minusG",
+          "pilot": "1d67598f06ce94302c0b5d0e26ffd48aa3d0fdbb8ae5ecdd787c8596903c0f46",
+          "restored": "935791bd059e89d65caf10b9f57273053cbe2dc642dbfed1b5dda236eafc6679",
+          "verdict": {
+            "best": 481290560,
+            "state": "pass",
+            "worst": 502448736
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 27,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -220128708546,
+            1735287865606
+          ],
+          "pattern": "random",
+          "pilot": "e4e1647a7ac8ccb45fe175850154a37922ae595c7e8d0fe8f997b20d2345dae7",
+          "restored": "e4e1647a7ac8ccb45fe175850154a37922ae595c7e8d0fe8f997b20d2345dae7",
+          "verdict": {
+            "best": 554176805,
+            "state": "pass",
+            "worst": 575151726
+          }
+        },
+        {
+          "pair": [
+            -221482586498,
+            1737505944381
+          ],
+          "pattern": "plusQ",
+          "pilot": "dcc6615a5256d08853e07b7464ecc534e2fb05e2af212b18a703e51fdbbb1781",
+          "restored": "dcc6615a5256d08853e07b7464ecc534e2fb05e2af212b18a703e51fdbbb1781",
+          "verdict": {
+            "best": 1908054757,
+            "state": "pass",
+            "worst": 1929029678
+          }
+        },
+        {
+          "pair": [
+            -217727859490,
+            1733636452880
+          ],
+          "pattern": "minusQ",
+          "pilot": "f55a94f36775094036225d04b39c92ca243025b002423273dd79d639e3886ca8",
+          "restored": "f55a94f36775094036225d04b39c92ca243025b002423273dd79d639e3886ca8",
+          "verdict": {
+            "best": 1971035001,
+            "state": "pass",
+            "worst": 1992009921
+          }
+        },
+        {
+          "pair": [
+            -192243311872,
+            1762918887675
+          ],
+          "pattern": "plusG",
+          "pilot": "bda59bc8a7879c51a1553e502d890d06529f9dc49b12e16c40ad96d353387409",
+          "restored": "bda59bc8a7879c51a1553e502d890d06529f9dc49b12e16c40ad96d353387409",
+          "verdict": {
+            "best": 27310244948,
+            "state": "pass",
+            "worst": 27331219869
+          }
+        },
+        {
+          "pair": [
+            -246971187408,
+            1708227562648
+          ],
+          "pattern": "minusG",
+          "pilot": "a887b5cb89e05ed24b645da52bb45f325290be77f571d9deca94a2b44d02878b",
+          "restored": "a887b5cb89e05ed24b645da52bb45f325290be77f571d9deca94a2b44d02878b",
+          "verdict": {
+            "best": 27396655667,
+            "state": "pass",
+            "worst": 27417630588
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 28,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1103840168650,
+            -1641604622079
+          ],
+          "pattern": "random",
+          "pilot": "f6a76d6383395aba106d6af890361b4417177a74a0b337446a023bf11d3bca86",
+          "restored": "f6a76d6383395aba106d6af890361b4417177a74a0b337446a023bf11d3bca86",
+          "verdict": {
+            "best": 550272614,
+            "state": "pass",
+            "worst": 558736933
+          }
+        },
+        {
+          "pair": [
+            -1103483254347,
+            -1642937260080
+          ],
+          "pattern": "plusQ",
+          "pilot": "b94b82730bd8a42ed1082f41872526808bbbbcffe2e18ef6ff05ad3e30c5e8c5",
+          "restored": "b94b82730bd8a42ed1082f41872526808bbbbcffe2e18ef6ff05ad3e30c5e8c5",
+          "verdict": {
+            "best": 842997006,
+            "state": "pass",
+            "worst": 851461325
+          }
+        },
+        {
+          "pair": [
+            -1105149309178,
+            -1641347540622
+          ],
+          "pattern": "minusQ",
+          "pilot": "af34b80d97cb9d8c47ba6f8ff8ff823be26213fe1265b17a846a70464a626a85",
+          "restored": "af34b80d97cb9d8c47ba6f8ff8ff823be26213fe1265b17a846a70464a626a85",
+          "verdict": {
+            "best": 814593506,
+            "state": "pass",
+            "worst": 823057825
+          }
+        },
+        {
+          "pair": [
+            -1076969224353,
+            -1614777171044
+          ],
+          "pattern": "plusG",
+          "pilot": "b9a0be7dfbc986ce141d74688056d534c1ef76585ae8825b493c71f54d350b3d",
+          "restored": "b9a0be7dfbc986ce141d74688056d534c1ef76585ae8825b493c71f54d350b3d",
+          "verdict": {
+            "best": 27377723649,
+            "state": "pass",
+            "worst": 27386187968
+          }
+        },
+        {
+          "pair": [
+            -1131661289282,
+            -1669509679778
+          ],
+          "pattern": "minusG",
+          "pilot": "8def976a2cbb8f2d7620bc99e136c1c002af432cc86d9db589e02383056beb94",
+          "restored": "8def976a2cbb8f2d7620bc99e136c1c002af432cc86d9db589e02383056beb94",
+          "verdict": {
+            "best": 27346320766,
+            "state": "pass",
+            "worst": 27354785085
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 29,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -873589160741,
+            1616598570159
+          ],
+          "pattern": "random",
+          "pilot": "87d6c14a78f8b130f12aac2828be4970f71c518bd569883ba59862872890cc01",
+          "restored": "87d6c14a78f8b130f12aac2828be4970f71c518bd569883ba59862872890cc01",
+          "verdict": {
+            "best": 487170989,
+            "state": "pass",
+            "worst": 496773775
+          }
+        },
+        {
+          "pair": [
+            -877634689017,
+            1620744704924
+          ],
+          "pattern": "plusQ",
+          "pilot": "37cb7d447826055205a76d8d8358362815a87ab2358ec09869899df757054091",
+          "restored": "37cb7d447826055205a76d8d8358362815a87ab2358ec09869899df757054091",
+          "verdict": {
+            "best": 4191559791,
+            "state": "pass",
+            "worst": 4201162577
+          }
+        },
+        {
+          "pair": [
+            -869807396400,
+            1612781138302
+          ],
+          "pattern": "minusQ",
+          "pilot": "c119e2219660c8d03719b84469cb2e9a6b8442ef8de44c0b47ef2be7d61ec2ba",
+          "restored": "c119e2219660c8d03719b84469cb2e9a6b8442ef8de44c0b47ef2be7d61ec2ba",
+          "verdict": {
+            "best": 4304602846,
+            "state": "pass",
+            "worst": 4314205632
+          }
+        },
+        {
+          "pair": [
+            -846348338863,
+            1644098346447
+          ],
+          "pattern": "plusG",
+          "pilot": "cf9f5012ef1d829487ecadb00d34dd425da7de8cfdd41c231d2d13e753b2abe7",
+          "restored": "cf9f5012ef1d829487ecadb00d34dd425da7de8cfdd41c231d2d13e753b2abe7",
+          "verdict": {
+            "best": 27085187577,
+            "state": "pass",
+            "worst": 27094790363
+          }
+        },
+        {
+          "pair": [
+            -901106689240,
+            1589440439234
+          ],
+          "pattern": "minusG",
+          "pilot": "98349ddae46badd5eafb1418e2bf8eae00f9f79dcd23503082ad93c8658d9b70",
+          "restored": "98349ddae46badd5eafb1418e2bf8eae00f9f79dcd23503082ad93c8658d9b70",
+          "verdict": {
+            "best": 27663560014,
+            "state": "pass",
+            "worst": 27673162800
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 30,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -20035345019,
+            211473161662
+          ],
+          "pattern": "random",
+          "pilot": "f4acc7cca680d48ed6d9e434084b8ae1107380f45b6195714fd73383ca1676d6",
+          "restored": "f4acc7cca680d48ed6d9e434084b8ae1107380f45b6195714fd73383ca1676d6",
+          "verdict": {
+            "best": 1263695123,
+            "state": "pass",
+            "worst": 1277375172
+          }
+        },
+        {
+          "pair": [
+            -21554800466,
+            211526827403
+          ],
+          "pattern": "plusQ",
+          "pilot": "34ade00569db3dd641a67ee7d5aec53243543b70fa1d4d22799feb0faeae19fc",
+          "restored": "34ade00569db3dd641a67ee7d5aec53243543b70fa1d4d22799feb0faeae19fc",
+          "verdict": {
+            "best": 1309812481,
+            "state": "pass",
+            "worst": 1323492530
+          }
+        },
+        {
+          "pair": [
+            -20050228915,
+            209907035549
+          ],
+          "pattern": "minusQ",
+          "pilot": "a4aba31841a9cdea9dba57cc8878f128b9d0fe55d2047ac27ade8cbfd3ff900b",
+          "restored": "a4aba31841a9cdea9dba57cc8878f128b9d0fe55d2047ac27ade8cbfd3ff900b",
+          "verdict": {
+            "best": 1248811227,
+            "state": "pass",
+            "worst": 1262491276
+          }
+        },
+        {
+          "pair": [
+            6552547406,
+            238071633324
+          ],
+          "pattern": "plusG",
+          "pilot": "e6aa3f15f880d10d0c1c0a834d1e38129bc615251c4ba079471fa10f5ac25b40",
+          "restored": "e6aa3f15f880d10d0c1c0a834d1e38129bc615251c4ba079471fa10f5ac25b40",
+          "verdict": {
+            "best": 27854618402,
+            "state": "pass",
+            "worst": 27868298451
+          }
+        },
+        {
+          "pair": [
+            -48163475070,
+            183368127679
+          ],
+          "pattern": "minusG",
+          "pilot": "6c9114d919007481e92a8080ac6398c4f876aab159851c939ca1102fb8f8deab",
+          "restored": "6c9114d919007481e92a8080ac6398c4f876aab159851c939ca1102fb8f8deab",
+          "verdict": {
+            "best": 26850754879,
+            "state": "pass",
+            "worst": 26864434928
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 31,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            34027268970,
+            47173813229
+          ],
+          "pattern": "random",
+          "pilot": "2e277d49476cb9a18c52f0eb6ef54ed7e019922bcc2d91eed9d4bb1fb63d920e",
+          "restored": "2e277d49476cb9a18c52f0eb6ef54ed7e019922bcc2d91eed9d4bb1fb63d920e",
+          "verdict": {
+            "best": 592493095,
+            "state": "pass",
+            "worst": 619476725
+          }
+        },
+        {
+          "pair": [
+            34604046808,
+            47680466974
+          ],
+          "pattern": "plusQ",
+          "pilot": "cb3209e755393dd5623f8cebd7c839f48d84b25bc18699daacc205ad25f6d1a8",
+          "restored": "cb3209e755393dd5623f8cebd7c839f48d84b25bc18699daacc205ad25f6d1a8",
+          "verdict": {
+            "best": 85839350,
+            "state": "pass",
+            "worst": 112822980
+          }
+        },
+        {
+          "pair": [
+            34481666784,
+            47729350527
+          ],
+          "pattern": "minusQ",
+          "pilot": "352f5fc8c3b262a8a5786eb1a05eba9c0212ae5038153b3ac44d21d1fc7ef755",
+          "restored": "352f5fc8c3b262a8a5786eb1a05eba9c0212ae5038153b3ac44d21d1fc7ef755",
+          "verdict": {
+            "best": 120720248,
+            "state": "pass",
+            "worst": 147703879
+          }
+        },
+        {
+          "pair": [
+            61892688200,
+            75067455433
+          ],
+          "pattern": "plusG",
+          "pilot": "2fb61b2e160a35f446279dfd25cb268089c189b835a88fc47786ddbd821cd5f1",
+          "restored": "2fb61b2e160a35f446279dfd25cb268089c189b835a88fc47786ddbd821cd5f1",
+          "verdict": {
+            "best": 27274165479,
+            "state": "pass",
+            "worst": 27301149109
+          }
+        },
+        {
+          "pair": [
+            7192873678,
+            20342513551
+          ],
+          "pattern": "minusG",
+          "pilot": "f6410553b9fa3307b952d646ea57fb386c5eaedba051052e09bdb415ac61dc8b",
+          "restored": "f6410553b9fa3307b952d646ea57fb386c5eaedba051052e09bdb415ac61dc8b",
+          "verdict": {
+            "best": 27423792773,
+            "state": "pass",
+            "worst": 27450776403
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 32,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -500468840409,
+            835554357501
+          ],
+          "pattern": "random",
+          "pilot": "40017441d8132938b8dd9500717279111b6c5941438c68582b1da57f1dc8fc1b",
+          "restored": "40017441d8132938b8dd9500717279111b6c5941438c68582b1da57f1dc8fc1b",
+          "verdict": {
+            "best": 389552460,
+            "state": "pass",
+            "worst": 407569213
+          }
+        },
+        {
+          "pair": [
+            -505948151653,
+            841110313527
+          ],
+          "pattern": "plusQ",
+          "pilot": "cbc44f6f88e7b9bc2cf0282e0eae4e2a34d1ec090e571a5cb341c640e39f4095",
+          "restored": "cbc44f6f88e7b9bc2cf0282e0eae4e2a34d1ec090e571a5cb341c640e39f4095",
+          "verdict": {
+            "best": 5601676040,
+            "state": "pass",
+            "worst": 5619692793
+          }
+        },
+        {
+          "pair": [
+            -495183373264,
+            830253485479
+          ],
+          "pattern": "minusQ",
+          "pilot": "6615cb2a6e9a97674d13874383226fe99f0695bb9481040e4ba334350080364a",
+          "restored": "6615cb2a6e9a97674d13874383226fe99f0695bb9481040e4ba334350080364a",
+          "verdict": {
+            "best": 5690424482,
+            "state": "pass",
+            "worst": 5708441235
+          }
+        },
+        {
+          "pair": [
+            -473195002389,
+            863022040610
+          ],
+          "pattern": "plusG",
+          "pilot": "f2b5c4df388c4d19aef5fd6b3da45c8f85971a444b9adb11fb83cb72664a2245",
+          "restored": "f2b5c4df388c4d19aef5fd6b3da45c8f85971a444b9adb11fb83cb72664a2245",
+          "verdict": {
+            "best": 27133456471,
+            "state": "pass",
+            "worst": 27151473224
+          }
+        },
+        {
+          "pair": [
+            -527980935258,
+            808386170895
+          ],
+          "pattern": "minusG",
+          "pilot": "83c965a7c47d9f633da2b46a4900055d392b8a7c794e1ab952b556740af504b2",
+          "restored": "83c965a7c47d9f633da2b46a4900055d392b8a7c794e1ab952b556740af504b2",
+          "verdict": {
+            "best": 27634459645,
+            "state": "pass",
+            "worst": 27652476398
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 33,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1162370782255,
+            -575506169382
+          ],
+          "pattern": "random",
+          "pilot": "8f2cefe93834c52b26bf606c5f0a95993908237ab5c55e9ae43bd6ad98338dd2",
+          "restored": "8f2cefe93834c52b26bf606c5f0a95993908237ab5c55e9ae43bd6ad98338dd2",
+          "verdict": {
+            "best": 474121846,
+            "state": "pass",
+            "worst": 481574362
+          }
+        },
+        {
+          "pair": [
+            1163001155012,
+            -576981560494
+          ],
+          "pattern": "plusQ",
+          "pilot": "4164db447067fa096ad793897e107a5bcbc420b09adb4f178371da5dd01ea3e9",
+          "restored": "4164db447067fa096ad793897e107a5bcbc420b09adb4f178371da5dd01ea3e9",
+          "verdict": {
+            "best": 1027678129,
+            "state": "pass",
+            "worst": 1035130645
+          }
+        },
+        {
+          "pair": [
+            1160914389624,
+            -575008208299
+          ],
+          "pattern": "minusQ",
+          "pilot": "0fdce26553aa266d23f2d5930de7abd3c4e29083e5520aea9c9e531f5eb06b3f",
+          "restored": "0fdce26553aa266d23f2d5930de7abd3c4e29083e5520aea9c9e531f5eb06b3f",
+          "verdict": {
+            "best": 1051634743,
+            "state": "pass",
+            "worst": 1059087259
+          }
+        },
+        {
+          "pair": [
+            1189299193229,
+            -548626213360
+          ],
+          "pattern": "plusG",
+          "pilot": "4703dad726e0ff8c413789458ae54f02559005ff5edf979bf22b2b96b848283c",
+          "restored": "4703dad726e0ff8c413789458ae54f02559005ff5edf979bf22b2b96b848283c",
+          "verdict": {
+            "best": 27354077868,
+            "state": "pass",
+            "worst": 27361530384
+          }
+        },
+        {
+          "pair": [
+            1134617281042,
+            -603364485298
+          ],
+          "pattern": "minusG",
+          "pilot": "b53565375fc9d977548c26b1468409a3f9e2267ee769ca0c33ba9dfcd000ac5d",
+          "restored": "b53565375fc9d977548c26b1468409a3f9e2267ee769ca0c33ba9dfcd000ac5d",
+          "verdict": {
+            "best": 27376741554,
+            "state": "pass",
+            "worst": 27384194070
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 34,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            49252495178,
+            -580518675562
+          ],
+          "pattern": "random",
+          "pilot": "4cc5bd8234495f10d26d8e73c1acbcf7c38e29789735391fac032f94f9df734d",
+          "restored": "4cc5bd8234495f10d26d8e73c1acbcf7c38e29789735391fac032f94f9df734d",
+          "verdict": {
+            "best": 2144857629,
+            "state": "pass",
+            "worst": 2168405268
+          }
+        },
+        {
+          "pair": [
+            53920599474,
+            -580757969195
+          ],
+          "pattern": "plusQ",
+          "pilot": "7bdc866d7c5120d426830650d043e5b34dbe6cbcab575fc0ef195032f5b7b899",
+          "restored": "7bdc866d7c5120d426830650d043e5b34dbe6cbcab575fc0ef195032f5b7b899",
+          "verdict": {
+            "best": 2580406579,
+            "state": "pass",
+            "worst": 2603954218
+          }
+        },
+        {
+          "pair": [
+            48852991539,
+            -575823787198
+          ],
+          "pattern": "minusQ",
+          "pilot": "dbbbd146ce1b78b27942f3c301b30db39270902fb642e4f08a6429fd60e6a05d",
+          "restored": "dbbbd146ce1b78b27942f3c301b30db39270902fb642e4f08a6429fd60e6a05d",
+          "verdict": {
+            "best": 2526483096,
+            "state": "pass",
+            "worst": 2550030735
+          }
+        },
+        {
+          "pair": [
+            78729949837,
+            -550925174079
+          ],
+          "pattern": "plusG",
+          "pilot": "de7c1058294d06f978fbe7c7727d7e6319ba02a98d0207d9830d9bfc537379b0",
+          "restored": "de7c1058294d06f978fbe7c7727d7e6319ba02a98d0207d9830d9bfc537379b0",
+          "verdict": {
+            "best": 27425096215,
+            "state": "pass",
+            "worst": 27448643854
+          }
+        },
+        {
+          "pair": [
+            24062823418,
+            -605675764786
+          ],
+          "pattern": "minusG",
+          "pilot": "8acc218bd8c5a8f6433a143fa81da55b7d1daf6b015c1b121704f9572d8aad2f",
+          "restored": "8acc218bd8c5a8f6433a143fa81da55b7d1daf6b015c1b121704f9572d8aad2f",
+          "verdict": {
+            "best": 27301946853,
+            "state": "pass",
+            "worst": 27325494492
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 35,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -599651764062,
+            1692623024225
+          ],
+          "pattern": "random",
+          "pilot": "d4299b25d6ceb17c032b59ffdd92be00843613513f0d7043fdab547ade93612e",
+          "restored": "d4299b25d6ceb17c032b59ffdd92be00843613513f0d7043fdab547ade93612e",
+          "verdict": {
+            "best": 1625984180,
+            "state": "pass",
+            "worst": 1647186773
+          }
+        },
+        {
+          "pair": [
+            -606608947903,
+            1697664968001
+          ],
+          "pattern": "plusQ",
+          "pilot": "28b9455682a8b26e052afd46dcad43a46fbcebf8d52ca73725f9cb282b801838",
+          "restored": "28b9455682a8b26e052afd46dcad43a46fbcebf8d52ca73725f9cb282b801838",
+          "verdict": {
+            "best": 6667927956,
+            "state": "pass",
+            "worst": 6689130549
+          }
+        },
+        {
+          "pair": [
+            -594037216130,
+            1684982221512
+          ],
+          "pattern": "minusQ",
+          "pilot": "59bf12232f61d0f6eb70c4dd5a2159301f58b3d66d4496e641c1f2e0c5250bc5",
+          "restored": "59bf12232f61d0f6eb70c4dd5a2159301f58b3d66d4496e641c1f2e0c5250bc5",
+          "verdict": {
+            "best": 6590438888,
+            "state": "pass",
+            "worst": 6611641481
+          }
+        },
+        {
+          "pair": [
+            -572942392744,
+            1718652501287
+          ],
+          "pattern": "plusG",
+          "pilot": "3741e3b171ac5c2c05dd75fdf3b7eb10e4d894dd8aaaa5a5c3cd42d139b4e023",
+          "restored": "3741e3b171ac5c2c05dd75fdf3b7eb10e4d894dd8aaaa5a5c3cd42d139b4e023",
+          "verdict": {
+            "best": 27685262274,
+            "state": "pass",
+            "worst": 27706464867
+          }
+        },
+        {
+          "pair": [
+            -627739122074,
+            1664030038779
+          ],
+          "pattern": "minusG",
+          "pilot": "818084331f6d902376ad769f56513db1e63de76ad7d195e4b6760361e0c78f26",
+          "restored": "818084331f6d902376ad769f56513db1e63de76ad7d195e4b6760361e0c78f26",
+          "verdict": {
+            "best": 27090264463,
+            "state": "pass",
+            "worst": 27111467056
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 36,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1348965665234,
+            -526508900232
+          ],
+          "pattern": "random",
+          "pilot": "413fd314a4d16179d1fc3d23212d99e33e9a08950bcc065edd50f4927626020e",
+          "restored": "413fd314a4d16179d1fc3d23212d99e33e9a08950bcc065edd50f4927626020e",
+          "verdict": {
+            "best": 1353424549,
+            "state": "pass",
+            "worst": 1360868865
+          }
+        },
+        {
+          "pair": [
+            1348592825292,
+            -528645695534
+          ],
+          "pattern": "plusQ",
+          "pilot": "b71406cda11144759bec90ab6e0e5553370a7a669be9e7e666f3bd7a3f8441cb",
+          "restored": "b71406cda11144759bec90ab6e0e5553370a7a669be9e7e666f3bd7a3f8441cb",
+          "verdict": {
+            "best": 861917151,
+            "state": "pass",
+            "worst": 869361466
+          }
+        },
+        {
+          "pair": [
+            1346896489664,
+            -527049737861
+          ],
+          "pattern": "minusQ",
+          "pilot": "155b4b0e23b9f693fba85a425cb4ec188889a7a919ee70a47497dbd5720687ae",
+          "restored": "155b4b0e23b9f693fba85a425cb4ec188889a7a919ee70a47497dbd5720687ae",
+          "verdict": {
+            "best": 826974162,
+            "state": "pass",
+            "worst": 834418477
+          }
+        },
+        {
+          "pair": [
+            1375086545656,
+            -500478725360
+          ],
+          "pattern": "plusG",
+          "pilot": "ea5f129282a58aeed16a38255f2f5b8adf2baf943725214dd699d83881ac13a4",
+          "restored": "ea5f129282a58aeed16a38255f2f5b8adf2baf943725214dd699d83881ac13a4",
+          "verdict": {
+            "best": 27383599421,
+            "state": "pass",
+            "worst": 27391043737
+          }
+        },
+        {
+          "pair": [
+            1320403271116,
+            -555217210081
+          ],
+          "pattern": "minusG",
+          "pilot": "d87d88364126e27b64bbf44a5ee15f04916dbd5d6265037336a62201a67932e5",
+          "restored": "d87d88364126e27b64bbf44a5ee15f04916dbd5d6265037336a62201a67932e5",
+          "verdict": {
+            "best": 27347440984,
+            "state": "pass",
+            "worst": 27354885300
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 37,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1332554954515,
+            306027343366
+          ],
+          "pattern": "random",
+          "pilot": "ccb8e67fbf69bf15561d6fb89c9ae52c5a2c6db750014adc00c1f4a1468f067b",
+          "restored": "ccb8e67fbf69bf15561d6fb89c9ae52c5a2c6db750014adc00c1f4a1468f067b",
+          "verdict": {
+            "best": 1556128694,
+            "state": "pass",
+            "worst": 1567190171
+          }
+        },
+        {
+          "pair": [
+            -1331597305055,
+            308391460518
+          ],
+          "pattern": "plusQ",
+          "pilot": "541f2adb060ceb499553f8716bf845275a5542b881bedeec5cd114fd160cdd7d",
+          "restored": "541f2adb060ceb499553f8716bf845275a5542b881bedeec5cd114fd160cdd7d",
+          "verdict": {
+            "best": 796926981,
+            "state": "pass",
+            "worst": 807988458
+          }
+        },
+        {
+          "pair": [
+            -1330283107408,
+            306994129439
+          ],
+          "pattern": "minusQ",
+          "pilot": "b45ba60bd67cf45ded8ae20d56f0ee4b3647c167cf1caa7918e9555389a2d097",
+          "restored": "b45ba60bd67cf45ded8ae20d56f0ee4b3647c167cf1caa7918e9555389a2d097",
+          "verdict": {
+            "best": 753853771,
+            "state": "pass",
+            "worst": 764915248
+          }
+        },
+        {
+          "pair": [
+            -1303587042425,
+            335051280219
+          ],
+          "pattern": "plusG",
+          "pilot": "ae9ceea6b216ecdf977c69b7727e159ecd41c172bbb7d4bc7acf7c53816f64e2",
+          "restored": "ae9ceea6b216ecdf977c69b7727e159ecd41c172bbb7d4bc7acf7c53816f64e2",
+          "verdict": {
+            "best": 27456746682,
+            "state": "pass",
+            "worst": 27467808159
+          }
+        },
+        {
+          "pair": [
+            -1358294154579,
+            280335094047
+          ],
+          "pattern": "minusG",
+          "pilot": "129518834520f34d0dbc1415ba0b2f16b7255d67c1d0318350f13fb4e1d66c5f",
+          "restored": "129518834520f34d0dbc1415ba0b2f16b7255d67c1d0318350f13fb4e1d66c5f",
+          "verdict": {
+            "best": 27248378013,
+            "state": "pass",
+            "worst": 27259439490
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 38,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1925737622707,
+            -826238872455
+          ],
+          "pattern": "random",
+          "pilot": "4f527f772db1653e2511849f0e66274cf2cbd24753d14fab287dbed127fe5498",
+          "restored": "4f527f772db1653e2511849f0e66274cf2cbd24753d14fab287dbed127fe5498",
+          "verdict": {
+            "best": 1519978437,
+            "state": "pass",
+            "worst": 1539140930
+          }
+        },
+        {
+          "pair": [
+            -1928353464385,
+            -826789218887
+          ],
+          "pattern": "plusQ",
+          "pilot": "d9f0c633554cd28012f3fca714fac13d3f7f74fef980293b281cdbc6f0d676e5",
+          "restored": "d9f0c633554cd28012f3fca714fac13d3f7f74fef980293b281cdbc6f0d676e5",
+          "verdict": {
+            "best": 1076700748,
+            "state": "pass",
+            "worst": 1095863241
+          }
+        },
+        {
+          "pair": [
+            -1926389614614,
+            -828808299953
+          ],
+          "pattern": "minusQ",
+          "pilot": "4b4f598fb2d34c4b87d6718308382a78ffc755992eaff8b53622a4543b9911a2",
+          "restored": "4b4f598fb2d34c4b87d6718308382a78ffc755992eaff8b53622a4543b9911a2",
+          "verdict": {
+            "best": 1110209336,
+            "state": "pass",
+            "worst": 1129371829
+          }
+        },
+        {
+          "pair": [
+            -1900013561835,
+            -800443371112
+          ],
+          "pattern": "plusG",
+          "pilot": "abc1432a92acdf50507aa6bb6451de0be816a0decabf6b2e23a9e0b5782e3537",
+          "restored": "abc1432a92acdf50507aa6bb6451de0be816a0decabf6b2e23a9e0b5782e3537",
+          "verdict": {
+            "best": 27244039309,
+            "state": "pass",
+            "worst": 27263201802
+          }
+        },
+        {
+          "pair": [
+            -1954731647624,
+            -855152017500
+          ],
+          "pattern": "minusG",
+          "pilot": "6f711792f8f05902ec3fdfcefdb2190e02ebfc51edd27a1885db97e7f7cabad5",
+          "restored": "6f711792f8f05902ec3fdfcefdb2190e02ebfc51edd27a1885db97e7f7cabad5",
+          "verdict": {
+            "best": 27454883987,
+            "state": "pass",
+            "worst": 27474046480
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 39,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1306355643686,
+            1738683417716
+          ],
+          "pattern": "random",
+          "pilot": "889f00c46e63648155a2efcf699386ae330d4d8ae97867e42f1ca1ad4ee2e0c0",
+          "restored": "889f00c46e63648155a2efcf699386ae330d4d8ae97867e42f1ca1ad4ee2e0c0",
+          "verdict": {
+            "best": 135599739,
+            "state": "pass",
+            "worst": 161762974
+          }
+        },
+        {
+          "pair": [
+            1305541706095,
+            1739371707680
+          ],
+          "pattern": "plusQ",
+          "pilot": "5e691c673b664c1fbf94b97f27b420dc2255d83f8cadf7f3014759eb99686652",
+          "restored": "5e691c673b664c1fbf94b97f27b420dc2255d83f8cadf7f3014759eb99686652",
+          "verdict": {
+            "best": 945306474,
+            "state": "pass",
+            "worst": 971469708
+          }
+        },
+        {
+          "pair": [
+            1306999431141,
+            1737816597636
+          ],
+          "pattern": "minusQ",
+          "pilot": "0d03b380142279844bc25c27cc1717de15d06c1daaed1bf5074607ac298d5cf4",
+          "restored": "0d03b380142279844bc25c27cc1717de15d06c1daaed1bf5074607ac298d5cf4",
+          "verdict": {
+            "best": 1002419819,
+            "state": "pass",
+            "worst": 1028583054
+          }
+        },
+        {
+          "pair": [
+            1333626379563,
+            1765949181410
+          ],
+          "pattern": "plusG",
+          "pilot": "a074b3be45137d72ca97c0a67d2d55d0bf725e081c1af693fd993ef50fe8c145",
+          "restored": "a074b3be45137d72ca97c0a67d2d55d0bf725e081c1af693fd993ef50fe8c145",
+          "verdict": {
+            "best": 27113203760,
+            "state": "pass",
+            "worst": 27139366994
+          }
+        },
+        {
+          "pair": [
+            1278911680211,
+            1711242201136
+          ],
+          "pattern": "minusG",
+          "pilot": "929d04c0a39546c00e533404965b8cb5915f5a5f061ec9ecca7f3f41b4a5140e",
+          "restored": "929d04c0a39546c00e533404965b8cb5915f5a5f061ec9ecca7f3f41b4a5140e",
+          "verdict": {
+            "best": 27576816319,
+            "state": "pass",
+            "worst": 27602979554
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 40,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            804836990523,
+            -297931720611
+          ],
+          "pattern": "random",
+          "pilot": "55cc743bac43f0ee21ad12a0f7756a1cf8f6b04c37e9f7e5b2d3d95bf14ef8fd",
+          "restored": "55cc743bac43f0ee21ad12a0f7756a1cf8f6b04c37e9f7e5b2d3d95bf14ef8fd",
+          "verdict": {
+            "best": 172988951,
+            "state": "pass",
+            "worst": 200298499
+          }
+        },
+        {
+          "pair": [
+            807303847936,
+            -300091247320
+          ],
+          "pattern": "plusQ",
+          "pilot": "5bc0c587ca1f7208420ec8918a78ee2e88bffa2c2a2386d8d969c86498d3f4ca",
+          "restored": "5bc0c587ca1f7208420ec8918a78ee2e88bffa2c2a2386d8d969c86498d3f4ca",
+          "verdict": {
+            "best": 2639846364,
+            "state": "pass",
+            "worst": 2667155912
+          }
+        },
+        {
+          "pair": [
+            802384421286,
+            -295286334629
+          ],
+          "pattern": "minusQ",
+          "pilot": "eee4e759b144fe42b643c8927a1251a69ed978ff5f2b18466efc2deafcd6ada6",
+          "restored": "eee4e759b144fe42b643c8927a1251a69ed978ff5f2b18466efc2deafcd6ada6",
+          "verdict": {
+            "best": 2585648278,
+            "state": "pass",
+            "worst": 2612957826
+          }
+        },
+        {
+          "pair": [
+            832183018567,
+            -270317608028
+          ],
+          "pattern": "plusG",
+          "pilot": "95740639224e9b4a3e4e146b1987845e6d6cbcbdf54d572a10fd886d6f5b7b38",
+          "restored": "95740639224e9b4a3e4e146b1987845e6d6cbcbdf54d572a10fd886d6f5b7b38",
+          "verdict": {
+            "best": 27554374879,
+            "state": "pass",
+            "worst": 27581684427
+          }
+        },
+        {
+          "pair": [
+            777515468332,
+            -325070191829
+          ],
+          "pattern": "minusG",
+          "pilot": "d3cb8d6e414abe26a93bc1023ad810752ab43d9100f0ea14ec1b7a0eae8c3007",
+          "restored": "d3cb8d6e414abe26a93bc1023ad810752ab43d9100f0ea14ec1b7a0eae8c3007",
+          "verdict": {
+            "best": 27170899374,
+            "state": "pass",
+            "worst": 27198208922
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 41,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            782890272276,
+            -266319960914
+          ],
+          "pattern": "random",
+          "pilot": "ecb6a6633937804b7483a1ffe6f61319c11a36f9d4ef550bd5f301d0756a5a6a",
+          "restored": "ecb6a6633937804b7483a1ffe6f61319c11a36f9d4ef550bd5f301d0756a5a6a",
+          "verdict": {
+            "best": 1605361315,
+            "state": "pass",
+            "worst": 1629077900
+          }
+        },
+        {
+          "pair": [
+            785463881356,
+            -266220979127
+          ],
+          "pattern": "plusQ",
+          "pilot": "ed30b4af628234357f2ec4a8f63f3ebd1f5881505145922c6e516043c83ff0f0",
+          "restored": "ed30b4af628234357f2ec4a8f63f3ebd1f5881505145922c6e516043c83ff0f0",
+          "verdict": {
+            "best": 1376238882,
+            "state": "pass",
+            "worst": 1399955467
+          }
+        },
+        {
+          "pair": [
+            783040901324,
+            -263945646346
+          ],
+          "pattern": "minusQ",
+          "pilot": "c70c297453b897fb6ec1a53695ec3f5d3fa89fc27afaeb2fc2f393ee2726645e",
+          "restored": "c70c297453b897fb6ec1a53695ec3f5d3fa89fc27afaeb2fc2f393ee2726645e",
+          "verdict": {
+            "best": 1454732267,
+            "state": "pass",
+            "worst": 1478448852
+          }
+        },
+        {
+          "pair": [
+            811594175669,
+            -237717131522
+          ],
+          "pattern": "plusG",
+          "pilot": "018986da92075f77ea3cb4d7b91b69ece803f0ba64215c0d4fcbc4093dbaf9e3",
+          "restored": "018986da92075f77ea3cb4d7b91b69ece803f0ba64215c0d4fcbc4093dbaf9e3",
+          "verdict": {
+            "best": 27103892138,
+            "state": "pass",
+            "worst": 27127608723
+          }
+        },
+        {
+          "pair": [
+            756912880485,
+            -292451767655
+          ],
+          "pattern": "minusG",
+          "pilot": "a06e9dbd56f8ef89f58128a0b21515a819c37fca92b987cba6d4804025691893",
+          "restored": "a06e9dbd56f8ef89f58128a0b21515a819c37fca92b987cba6d4804025691893",
+          "verdict": {
+            "best": 27607027410,
+            "state": "pass",
+            "worst": 27630743995
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 42,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            669921011637,
+            863030213793
+          ],
+          "pattern": "random",
+          "pilot": "404e116f690aeefaa6707c77ca065f0b6225e3f6feabb467cde80c37b8e8683c",
+          "restored": "404e116f690aeefaa6707c77ca065f0b6225e3f6feabb467cde80c37b8e8683c",
+          "verdict": {
+            "best": 154470868,
+            "state": "pass",
+            "worst": 185752196
+          }
+        },
+        {
+          "pair": [
+            669088857521,
+            862917810003
+          ],
+          "pattern": "plusQ",
+          "pilot": "e61ea15ee956848492d3862fb7388931dca8afeed7d299764fb096bc109080d5",
+          "restored": "e61ea15ee956848492d3862fb7388931dca8afeed7d299764fb096bc109080d5",
+          "verdict": {
+            "best": 949095901,
+            "state": "pass",
+            "worst": 980377230
+          }
+        },
+        {
+          "pair": [
+            669747233682,
+            862191166186
+          ],
+          "pattern": "minusQ",
+          "pilot": "3401778d94323216da74242760e9f47c8e15da8f37e2b263b3127987a964d947",
+          "restored": "3401778d94323216da74242760e9f47c8e15da8f37e2b263b3127987a964d947",
+          "verdict": {
+            "best": 993518475,
+            "state": "pass",
+            "worst": 1024799803
+          }
+        },
+        {
+          "pair": [
+            696772585478,
+            889912614647
+          ],
+          "pattern": "plusG",
+          "pilot": "9d14e0b335995fa995973c60cc6dda218fb58eecd0567f24c483da3f512c14d4",
+          "restored": "9d14e0b335995fa995973c60cc6dda218fb58eecd0567f24c483da3f512c14d4",
+          "verdict": {
+            "best": 26703350727,
+            "state": "pass",
+            "worst": 26734632056
+          }
+        },
+        {
+          "pair": [
+            642061799116,
+            835198067919
+          ],
+          "pattern": "minusG",
+          "pilot": "278fd3506d7eb7052bd34004c75e1e192b77f17b3d93849d1c381322fbee179f",
+          "restored": "278fd3506d7eb7052bd34004c75e1e192b77f17b3d93849d1c381322fbee179f",
+          "verdict": {
+            "best": 27986616742,
+            "state": "pass",
+            "worst": 28017898070
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 43,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -637797668700,
+            -704358644234
+          ],
+          "pattern": "random",
+          "pilot": "79247a0bea58886f0e150caccbd3595ce025fa2c6f4036f4b854a672cb14c0a6",
+          "restored": "79247a0bea58886f0e150caccbd3595ce025fa2c6f4036f4b854a672cb14c0a6",
+          "verdict": {
+            "best": 1292943898,
+            "state": "pass",
+            "worst": 1378966845
+          }
+        },
+        {
+          "pair": [
+            -638946694293,
+            -707206982108
+          ],
+          "pattern": "plusQ",
+          "pilot": "c77abf5cadb540889fd78cefaa76cbf8786f2c240eb2658872404e4d72e55685",
+          "restored": "c77abf5cadb540889fd78cefaa76cbf8786f2c240eb2658872404e4d72e55685",
+          "verdict": {
+            "best": 1488926267,
+            "state": "pass",
+            "worst": 1574949214
+          }
+        },
+        {
+          "pair": [
+            -640718889860,
+            -705484597911
+          ],
+          "pattern": "minusQ",
+          "pilot": "478b9a322696ee080f6cb173b4a6c5e902255a9ffba0b8605580e8d9942c4ac8",
+          "restored": "478b9a322696ee080f6cb173b4a6c5e902255a9ffba0b8605580e8d9942c4ac8",
+          "verdict": {
+            "best": 1542254315,
+            "state": "pass",
+            "worst": 1628277262
+          }
+        },
+        {
+          "pair": [
+            -612472865443,
+            -678991853204
+          ],
+          "pattern": "plusG",
+          "pilot": "3599bdb5ac6f32c6d29135c726dcb4b4be31bf584c16d558c73c0c2ebbff801b",
+          "restored": "3599bdb5ac6f32c6d29135c726dcb4b4be31bf584c16d558c73c0c2ebbff801b",
+          "verdict": {
+            "best": 26640179690,
+            "state": "pass",
+            "worst": 26726202637
+          }
+        },
+        {
+          "pair": [
+            -667171001162,
+            -733721444594
+          ],
+          "pattern": "minusG",
+          "pilot": "c8c4cba8496d316701c35e0e682bc25691ac3cde7d9025ad4e23a5333a381e4b",
+          "restored": "c8c4cba8496d316701c35e0e682bc25691ac3cde7d9025ad4e23a5333a381e4b",
+          "verdict": {
+            "best": 28003388753,
+            "state": "pass",
+            "worst": 28089411700
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 44,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -271617587291,
+            1339132248461
+          ],
+          "pattern": "random",
+          "pilot": "b14498da8f1801f9d1c8c85a5ba99eddc8c56204f5f72a57aba563945facd5d1",
+          "restored": "b14498da8f1801f9d1c8c85a5ba99eddc8c56204f5f72a57aba563945facd5d1",
+          "verdict": {
+            "best": 596303233,
+            "state": "pass",
+            "worst": 614566352
+          }
+        },
+        {
+          "pair": [
+            -271868624007,
+            1340461429849
+          ],
+          "pattern": "plusQ",
+          "pilot": "5df283dd1a1ccc13da7767feddc7e338a012e0fe3b1eb68af99731220fb0874f",
+          "restored": "5df283dd1a1ccc13da7767feddc7e338a012e0fe3b1eb68af99731220fb0874f",
+          "verdict": {
+            "best": 714615036,
+            "state": "pass",
+            "worst": 732878155
+          }
+        },
+        {
+          "pair": [
+            -270502230359,
+            1338991245311
+          ],
+          "pattern": "minusQ",
+          "pilot": "beda81ba2c8d78a324c3150c822e609be8deaba0e39da09cdfddebe7514f5442",
+          "restored": "beda81ba2c8d78a324c3150c822e609be8deaba0e39da09cdfddebe7514f5442",
+          "verdict": {
+            "best": 737306383,
+            "state": "pass",
+            "worst": 755569502
+          }
+        },
+        {
+          "pair": [
+            -243832513782,
+            1367083803624
+          ],
+          "pattern": "plusG",
+          "pilot": "1bbb3c2ebbd80f03f74ebac1d6f8893085cc2ecd9730c2f2d1e97fff5f4065f5",
+          "restored": "1bbb3c2ebbd80f03f74ebac1d6f8893085cc2ecd9730c2f2d1e97fff5f4065f5",
+          "verdict": {
+            "best": 27336988811,
+            "state": "pass",
+            "worst": 27355251930
+          }
+        },
+        {
+          "pair": [
+            -298539195184,
+            1312369725904
+          ],
+          "pattern": "minusG",
+          "pilot": "dc9bc61950cd3f8984e3bca66dd71cad6bd0d276310bbe11df8ea4a89960c7b8",
+          "restored": "dc9bc61950cd3f8984e3bca66dd71cad6bd0d276310bbe11df8ea4a89960c7b8",
+          "verdict": {
+            "best": 27358825790,
+            "state": "pass",
+            "worst": 27377088909
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 45,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -453195485724,
+            -326948649003
+          ],
+          "pattern": "random",
+          "pilot": "4b172037ee22186affa27c873d1c3280e1006a6333221cdb9a3f398635e51996",
+          "restored": "4b172037ee22186affa27c873d1c3280e1006a6333221cdb9a3f398635e51996",
+          "verdict": {
+            "best": 71042888,
+            "state": "pass",
+            "worst": 102094495
+          }
+        },
+        {
+          "pair": [
+            -453405150107,
+            -326818461218
+          ],
+          "pattern": "plusQ",
+          "pilot": "4063e317f9ff49ea20f92cb650887b5be4d1df389a076e3c8b8dbc0153e9f711",
+          "restored": "4063e317f9ff49ea20f92cb650887b5be4d1df389a076e3c8b8dbc0153e9f711",
+          "verdict": {
+            "best": 125185959,
+            "state": "pass",
+            "worst": 156237566
+          }
+        },
+        {
+          "pair": [
+            -453195823737,
+            -327136863046
+          ],
+          "pattern": "minusQ",
+          "pilot": "69c5a74bad1c0ddf5605eae2c165aad4041d31dfe6f29548dd803aedad11ee85",
+          "restored": "69c5a74bad1c0ddf5605eae2c165aad4041d31dfe6f29548dd803aedad11ee85",
+          "verdict": {
+            "best": 162164262,
+            "state": "pass",
+            "worst": 193215869
+          }
+        },
+        {
+          "pair": [
+            -425948987984,
+            -299618983945
+          ],
+          "pattern": "plusG",
+          "pilot": "023a3e6a3836912b504aff916f969e0c7ada8f74f363f0e96e58d37d877bc2f7",
+          "restored": "023a3e6a3836912b504aff916f969e0c7ada8f74f363f0e96e58d37d877bc2f7",
+          "verdict": {
+            "best": 27324663232,
+            "state": "pass",
+            "worst": 27355714839
+          }
+        },
+        {
+          "pair": [
+            -480652632515,
+            -354335693897
+          ],
+          "pattern": "minusG",
+          "pilot": "9688ecbcf46d3f28adfc27418fa07778e76cc6a4d1e75a22f663a74aa8ce9d52",
+          "restored": "9688ecbcf46d3f28adfc27418fa07778e76cc6a4d1e75a22f663a74aa8ce9d52",
+          "verdict": {
+            "best": 27360995113,
+            "state": "pass",
+            "worst": 27392046720
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 46,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            673745276205,
+            357344955581
+          ],
+          "pattern": "random",
+          "pilot": "f8a217f44fbf9a1dc5564b1869d99281c0a27ab792541b5817eadbbe2b8445f4",
+          "restored": "f8a217f44fbf9a1dc5564b1869d99281c0a27ab792541b5817eadbbe2b8445f4",
+          "verdict": {
+            "best": 2127603985,
+            "state": "pass",
+            "worst": 2146986389
+          }
+        },
+        {
+          "pair": [
+            672309114655,
+            355370261071
+          ],
+          "pattern": "plusQ",
+          "pilot": "272474f134fa97b824e0d7ff10e1bceb89671756797c3d4881b763c1fb53f1dd",
+          "restored": "272474f134fa97b824e0d7ff10e1bceb89671756797c3d4881b763c1fb53f1dd",
+          "verdict": {
+            "best": 567842780,
+            "state": "pass",
+            "worst": 587225184
+          }
+        },
+        {
+          "pair": [
+            671840856290,
+            355747885593
+          ],
+          "pattern": "minusQ",
+          "pilot": "331515ae9183efa212dd6b67ee38791ce9cdacb39a52acda5811fc5ae9c546f0",
+          "restored": "331515ae9183efa212dd6b67ee38791ce9cdacb39a52acda5811fc5ae9c546f0",
+          "verdict": {
+            "best": 530533997,
+            "state": "pass",
+            "worst": 549916401
+          }
+        },
+        {
+          "pair": [
+            699421984209,
+            382923429547
+          ],
+          "pattern": "plusG",
+          "pilot": "5c413d989f611c2960b575325fe0b7eedf79827a91c131ad0ab01d3b96f07ed9",
+          "restored": "5c413d989f611c2960b575325fe0b7eedf79827a91c131ad0ab01d3b96f07ed9",
+          "verdict": {
+            "best": 27706077951,
+            "state": "pass",
+            "worst": 27725460355
+          }
+        },
+        {
+          "pair": [
+            644728011463,
+            328194692159
+          ],
+          "pattern": "minusG",
+          "pilot": "5de7ed89ffc08bc3d96bdece9d39a82ffb339982ca1d03c7e09f895dd864f10f",
+          "restored": "5de7ed89ffc08bc3d96bdece9d39a82ffb339982ca1d03c7e09f895dd864f10f",
+          "verdict": {
+            "best": 27003277033,
+            "state": "pass",
+            "worst": 27022659437
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 47,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1443181670783,
+            -263579140935
+          ],
+          "pattern": "random",
+          "pilot": "c9c368f7e2c08c3810aab9c04e261a39588f2d4d59cfefe14f0af1923525d1fe",
+          "restored": "c9c368f7e2c08c3810aab9c04e261a39588f2d4d59cfefe14f0af1923525d1fe",
+          "verdict": {
+            "best": 936993098,
+            "state": "pass",
+            "worst": 989911720
+          }
+        },
+        {
+          "pair": [
+            -1447094353800,
+            -261673031528
+          ],
+          "pattern": "plusQ",
+          "pilot": "659673f825c62ed7a9644ee7fbcb121a2e93ad1bf6a89e5dcb622a30b927b00a",
+          "restored": "659673f825c62ed7a9644ee7fbcb121a2e93ad1bf6a89e5dcb622a30b927b00a",
+          "verdict": {
+            "best": 2937876413,
+            "state": "pass",
+            "worst": 2990795034
+          }
+        },
+        {
+          "pair": [
+            -1441314965625,
+            -267601244100
+          ],
+          "pattern": "minusQ",
+          "pilot": "fa48c7c843c5a9534ea8b28ce1ec6b12c09bf91dadcb9a566e27ff42c8e859a1",
+          "restored": "fa48c7c843c5a9534ea8b28ce1ec6b12c09bf91dadcb9a566e27ff42c8e859a1",
+          "verdict": {
+            "best": 3032191445,
+            "state": "pass",
+            "worst": 3085110067
+          }
+        },
+        {
+          "pair": [
+            -1416840063245,
+            -237294214217
+          ],
+          "pattern": "plusG",
+          "pilot": "3c769c147016b4161715b4a8f6f76b4ba1a6229f62e96216410cca86c73c041c",
+          "restored": "3c769c147016b4161715b4a8f6f76b4ba1a6229f62e96216410cca86c73c041c",
+          "verdict": {
+            "best": 27263495521,
+            "state": "pass",
+            "worst": 27316414142
+          }
+        },
+        {
+          "pair": [
+            -1471584316197,
+            -291965001626
+          ],
+          "pattern": "minusG",
+          "pilot": "5c60062c59a6a4cebca65d79abeaab5664e1228053f4ae5b35e9fd31e0245218",
+          "restored": "5c60062c59a6a4cebca65d79abeaab5664e1228053f4ae5b35e9fd31e0245218",
+          "verdict": {
+            "best": 27427838810,
+            "state": "pass",
+            "worst": 27480757431
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 50278545041,
+            "state": "miss",
+            "worst": 50924253651
+          },
+          {
+            "best": 52510438909,
+            "state": "miss",
+            "worst": 53156147519
+          }
+        ],
+        "depth": 4,
+        "index": 2,
+        "loss": 50278545041,
+        "mask": "49e50a69a8a02fb912adb16e8e4c536467fbeff82bb98c459c5366a1b2aed492",
+        "sign": -1
+      },
+      "cold": {
+        "clean": {
+          "best": 997417824,
+          "state": "pass",
+          "worst": 1643126434
+        },
+        "lower": 5,
+        "tiers": [
+          {
+            "state": "open"
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 465562093039,
+            "square": 467189374976,
+            "state": "miss",
+            "upper": 465562093039,
+            "witness": {
+              "direction": "second",
+              "lower": 461160988202,
+              "pair": [
+                -823538707876,
+                963586910547
+              ],
+              "sign": -1,
+              "upper": 461806696812
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 210810562932,
+            "square": 211195528151,
+            "state": "miss",
+            "upper": 210810562932,
+            "witness": {
+              "direction": "second",
+              "lower": 209596000600,
+              "pair": [
+                -1054460340836,
+                1215151898149
+              ],
+              "sign": -1,
+              "upper": 210241709210
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "second"
+            ],
+            "secant": 102081559713,
+            "square": 102175936663,
+            "state": "miss",
+            "upper": 102081559713,
+            "witness": {
+              "direction": "second",
+              "lower": 101320336200,
+              "pair": [
+                -1152414327829,
+                1323427562549
+              ],
+              "sign": -1,
+              "upper": 101966044810
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "second"
+            ],
+            "secant": 50950672816,
+            "square": 50973831252,
+            "state": "miss",
+            "upper": 50950672816,
+            "witness": {
+              "direction": "second",
+              "lower": 50278545041,
+              "pair": [
+                -1198295280262,
+                1374469353708
+              ],
+              "sign": -1,
+              "upper": 50924253651
+            }
+          },
+          {
+            "failed": [],
+            "secant": 26081807091,
+            "square": 26087607900,
+            "state": "pass",
+            "upper": 26081807091,
+            "witness": {
+              "direction": "second",
+              "lower": 25429834047,
+              "pair": [
+                -1220563571887,
+                1399318064702
+              ],
+              "sign": -1,
+              "upper": 26075542657
+            }
+          }
+        ],
+        "upper": 5
+      },
+      "id": 48,
+      "quote": 3,
+      "trials": [
+        {
+          "pair": [
+            -1241517455146,
+            1422896016560
+          ],
+          "pattern": "random",
+          "pilot": "b7dca2d4a25e507edc3f1b9ed1d4858748ffc5f5d77eb0835349028cb509ac9a",
+          "restored": "67c37ab79bf1b210f5c955e5d24cfe463afb94cab2d97dd060929fdae2635e84",
+          "verdict": {
+            "best": 1851882189,
+            "state": "pass",
+            "worst": 2497590799
+          }
+        },
+        {
+          "pair": [
+            -1244026042151,
+            1425268927263
+          ],
+          "pattern": "plusQ",
+          "pilot": "bcc92abaf841d47dff15434e5de3c08816288df1544f9651e357383a586b2af1",
+          "restored": "edce5ba1cb4f21deae6c6722cac3c47ee795d3a42cb916251ea95d391f5dc0c2",
+          "verdict": {
+            "best": 1438508878,
+            "state": "pass",
+            "worst": 2084217488
+          }
+        },
+        {
+          "pair": [
+            -1240918060431,
+            1422071822065
+          ],
+          "pattern": "minusQ",
+          "pilot": "8ab61b68b396bae76b962b4ddcf0e81253e47f198a57b3529649ae21b61e0008",
+          "restored": "de84967532e2134b8190078efd6127a196e959b40fdb7d85668160914208b493",
+          "verdict": {
+            "best": 2676076684,
+            "state": "pass",
+            "worst": 3321785294
+          }
+        },
+        {
+          "pair": [
+            -1241556486404,
+            1423478110729
+          ],
+          "pattern": "plusG",
+          "pilot": "62aab2914981a0c36fd70823c2186dc65a9b475c0c9ae239f8c11eb9a27b4a1a",
+          "restored": "73f419a6573f0f54acab8d4c571300992cfbc2a771fd160dbeb7c71a08b22734",
+          "verdict": {
+            "best": 1269788020,
+            "state": "pass",
+            "worst": 1915496630
+          }
+        },
+        {
+          "pair": [
+            -1243342639869,
+            1423958635382
+          ],
+          "pattern": "minusG",
+          "pilot": "3a2943b8c8d7a8dbb4d9668801b16de5f0f9bc4cf66253ebaad9d6fd468a3763",
+          "restored": "ada3408f4db8898852da4e4f5a6d6fe01c897417aa47757c747db8eda63dac21",
+          "verdict": {
+            "best": 789263367,
+            "state": "pass",
+            "worst": 1434971977
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 49,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            629932494179,
+            -872388088908
+          ],
+          "pattern": "random",
+          "pilot": "11a04f58ed1fce4c14836e86b31434907494ce17f7cc891f3bf33c35eff0225a",
+          "restored": "11a04f58ed1fce4c14836e86b31434907494ce17f7cc891f3bf33c35eff0225a",
+          "verdict": {
+            "best": 0,
+            "state": "pass",
+            "worst": 328379880
+          }
+        },
+        {
+          "pair": [
+            631128481620,
+            -873291281385
+          ],
+          "pattern": "plusQ",
+          "pilot": "0f7176e60189b7d58bc50d683139b5f893bafaa106ac1d201a117b973abc8309",
+          "restored": "0f7176e60189b7d58bc50d683139b5f893bafaa106ac1d201a117b973abc8309",
+          "verdict": {
+            "best": 951267445,
+            "state": "pass",
+            "worst": 1308435986
+          }
+        },
+        {
+          "pair": [
+            628904894317,
+            -871148317950
+          ],
+          "pattern": "minusQ",
+          "pilot": "58ea5ecd5cbf8acca2a4c858e313c219394dbd23a668a005b03ad76d9237bc95",
+          "restored": "58ea5ecd5cbf8acca2a4c858e313c219394dbd23a668a005b03ad76d9237bc95",
+          "verdict": {
+            "best": 915151317,
+            "state": "pass",
+            "worst": 1272319858
+          }
+        },
+        {
+          "pair": [
+            657359404761,
+            -844850416985
+          ],
+          "pattern": "plusG",
+          "pilot": "3ee5a13bc7b3176b6c591ceadd88f3667b4e5fe75d30b2aaf576662268bc5520",
+          "restored": "3ee5a13bc7b3176b6c591ceadd88f3667b4e5fe75d30b2aaf576662268bc5520",
+          "verdict": {
+            "best": 27209292043,
+            "state": "pass",
+            "worst": 27566460584
+          }
+        },
+        {
+          "pair": [
+            602675271247,
+            -899590482652
+          ],
+          "pattern": "minusG",
+          "pilot": "37da02fe62c32e3b06f60e6795705f80a3558dce633417b02c93375bf13ecd7a",
+          "restored": "37da02fe62c32e3b06f60e6795705f80a3558dce633417b02c93375bf13ecd7a",
+          "verdict": {
+            "best": 27173605083,
+            "state": "pass",
+            "worst": 27530773624
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 50,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -776429626571,
+            -842917866539
+          ],
+          "pattern": "random",
+          "pilot": "5721146cf2acf9dc2ead33e89e0bea3e811eaeb80ef1727083e882ad33db914e",
+          "restored": "5721146cf2acf9dc2ead33e89e0bea3e811eaeb80ef1727083e882ad33db914e",
+          "verdict": {
+            "best": 1473261585,
+            "state": "pass",
+            "worst": 1504118003
+          }
+        },
+        {
+          "pair": [
+            -777772530072,
+            -844440339767
+          ],
+          "pattern": "plusQ",
+          "pilot": "5b1fe168ea393bbe840950a87a69edd966a2b030b387cde9bc5e1606e39d2bf0",
+          "restored": "5b1fe168ea393bbe840950a87a69edd966a2b030b387cde9bc5e1606e39d2bf0",
+          "verdict": {
+            "best": 130358084,
+            "state": "pass",
+            "worst": 161214502
+          }
+        },
+        {
+          "pair": [
+            -778013310192,
+            -844293353955
+          ],
+          "pattern": "minusQ",
+          "pilot": "da253ad0bcd8dbfb54937cab92d94cae2e68511199e1afa9f92e71110f277d07",
+          "restored": "da253ad0bcd8dbfb54937cab92d94cae2e68511199e1afa9f92e71110f277d07",
+          "verdict": {
+            "best": 83424355,
+            "state": "pass",
+            "worst": 114280774
+          }
+        },
+        {
+          "pair": [
+            -750544014647,
+            -817004611875
+          ],
+          "pattern": "plusG",
+          "pilot": "c11f3bf9a630d61dc823d8fe5f66d5d2e6a661cc9e7162eb9cc7dd40acf6a817",
+          "restored": "c11f3bf9a630d61dc823d8fe5f66d5d2e6a661cc9e7162eb9cc7dd40acf6a817",
+          "verdict": {
+            "best": 27372166435,
+            "state": "pass",
+            "worst": 27403022854
+          }
+        },
+        {
+          "pair": [
+            -805241903623,
+            -871729004072
+          ],
+          "pattern": "minusG",
+          "pilot": "b8b56415ea7ea242f45f1f2c0b70c0e34d5581d9cbf1c104c19ffb9ac41819f2",
+          "restored": "b8b56415ea7ea242f45f1f2c0b70c0e34d5581d9cbf1c104c19ffb9ac41819f2",
+          "verdict": {
+            "best": 27321369343,
+            "state": "pass",
+            "worst": 27352225762
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 51,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            444308244030,
+            -1768020588199
+          ],
+          "pattern": "random",
+          "pilot": "9fb8cf182ef8c3bbd454c15bcf01a7397d5f11a1dbef9ff0893157bd9a77f8fc",
+          "restored": "9fb8cf182ef8c3bbd454c15bcf01a7397d5f11a1dbef9ff0893157bd9a77f8fc",
+          "verdict": {
+            "best": 2081330746,
+            "state": "pass",
+            "worst": 2118887822
+          }
+        },
+        {
+          "pair": [
+            444065491570,
+            -1771847129879
+          ],
+          "pattern": "plusQ",
+          "pilot": "567fffa746cdc1256cad820ae64f589a6e808d0983ad8fe16802f95bf8c3f38e",
+          "restored": "567fffa746cdc1256cad820ae64f589a6e808d0983ad8fe16802f95bf8c3f38e",
+          "verdict": {
+            "best": 1999991921,
+            "state": "pass",
+            "worst": 2037548998
+          }
+        },
+        {
+          "pair": [
+            440133323752,
+            -1768017040687
+          ],
+          "pattern": "minusQ",
+          "pilot": "e104f3610dd609096560f3d1259ffecd33a5dbafb8ab455dc27d2dccbd182cf9",
+          "restored": "e104f3610dd609096560f3d1259ffecd33a5dbafb8ab455dc27d2dccbd182cf9",
+          "verdict": {
+            "best": 2056032456,
+            "state": "pass",
+            "worst": 2093589532
+          }
+        },
+        {
+          "pair": [
+            469436750691,
+            -1742558545260
+          ],
+          "pattern": "plusG",
+          "pilot": "cf25495d4c0490f82236991ce49faacbd24c08c0821722afc3f4d6a6a889a7e5",
+          "restored": "cf25495d4c0490f82236991ce49faacbd24c08c0821722afc3f4d6a6a889a7e5",
+          "verdict": {
+            "best": 27251035621,
+            "state": "pass",
+            "worst": 27288592698
+          }
+        },
+        {
+          "pair": [
+            414765152938,
+            -1797308713844
+          ],
+          "pattern": "minusG",
+          "pilot": "184411d38411b9ebeed304cb94db1f016a4b2a9e015e457b12f644c01fe42691",
+          "restored": "184411d38411b9ebeed304cb94db1f016a4b2a9e015e457b12f644c01fe42691",
+          "verdict": {
+            "best": 27461575886,
+            "state": "pass",
+            "worst": 27499132963
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 52,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -610654223459,
+            -627016160496
+          ],
+          "pattern": "random",
+          "pilot": "f57433ada303701fe0b2e0b58e87b8d6385925dca9edb6391da6a67c06d35855",
+          "restored": "f57433ada303701fe0b2e0b58e87b8d6385925dca9edb6391da6a67c06d35855",
+          "verdict": {
+            "best": 1141516164,
+            "state": "pass",
+            "worst": 1237656461
+          }
+        },
+        {
+          "pair": [
+            -612047314701,
+            -628499192957
+          ],
+          "pattern": "plusQ",
+          "pilot": "f2e599b3d25920edc2f1c62d4c5c01179124932912fcf070325c2edfd58bac30",
+          "restored": "f2e599b3d25920edc2f1c62d4c5c01179124932912fcf070325c2edfd58bac30",
+          "verdict": {
+            "best": 311415146,
+            "state": "pass",
+            "worst": 407555443
+          }
+        },
+        {
+          "pair": [
+            -612257833390,
+            -628401571502
+          ],
+          "pattern": "minusQ",
+          "pilot": "2c6f5f8cfb2c587e58c0e3f8fdcfc0ebcfca8efacb6dc1464532e78fe556d4e9",
+          "restored": "2c6f5f8cfb2c587e58c0e3f8fdcfc0ebcfca8efacb6dc1464532e78fe556d4e9",
+          "verdict": {
+            "best": 365953470,
+            "state": "pass",
+            "worst": 462093767
+          }
+        },
+        {
+          "pair": [
+            -584800838230,
+            -601092153375
+          ],
+          "pattern": "plusG",
+          "pilot": "be528e165fd488752e8dec21893f2297e179de2d297904dbfca845e283fe733e",
+          "restored": "be528e165fd488752e8dec21893f2297e179de2d297904dbfca845e283fe733e",
+          "verdict": {
+            "best": 26999484139,
+            "state": "pass",
+            "worst": 27095624436
+          }
+        },
+        {
+          "pair": [
+            -639504264858,
+            -655808656318
+          ],
+          "pattern": "minusG",
+          "pilot": "80090651bcac4803dc62ef95206e76929f2da33ee0fa0ea5eb18bd7896ead742",
+          "restored": "80090651bcac4803dc62ef95206e76929f2da33ee0fa0ea5eb18bd7896ead742",
+          "verdict": {
+            "best": 27620878507,
+            "state": "pass",
+            "worst": 27717018804
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 53,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            792986213235,
+            1704979167017
+          ],
+          "pattern": "random",
+          "pilot": "90bdfee4ba85546e753aea8b093e52910640f359065859f8168ae66f39887b25",
+          "restored": "90bdfee4ba85546e753aea8b093e52910640f359065859f8168ae66f39887b25",
+          "verdict": {
+            "best": 1736246739,
+            "state": "pass",
+            "worst": 1796021950
+          }
+        },
+        {
+          "pair": [
+            793343783157,
+            1706916445815
+          ],
+          "pattern": "plusQ",
+          "pilot": "f203180ed25d5e849638097f3aeaae733748d15818ec9c4455518d52d3d35335",
+          "restored": "f203180ed25d5e849638097f3aeaae733748d15818ec9c4455518d52d3d35335",
+          "verdict": {
+            "best": 1378676817,
+            "state": "pass",
+            "worst": 1438452028
+          }
+        },
+        {
+          "pair": [
+            795040131017,
+            1705088126101
+          ],
+          "pattern": "minusQ",
+          "pilot": "506112ba528d629b9e64cbc93c1210d4fbcd3d2d8dc590f6664426007dcd4e01",
+          "restored": "506112ba528d629b9e64cbc93c1210d4fbcd3d2d8dc590f6664426007dcd4e01",
+          "verdict": {
+            "best": 1463528858,
+            "state": "pass",
+            "worst": 1523304070
+          }
+        },
+        {
+          "pair": [
+            821546886148,
+            1733356031240
+          ],
+          "pattern": "plusG",
+          "pilot": "bc394795bd192c6b96f5cf2e824f9c1d3bf5fd0d645eae4f07c9a55d13980765",
+          "restored": "bc394795bd192c6b96f5cf2e824f9c1d3bf5fd0d645eae4f07c9a55d13980765",
+          "verdict": {
+            "best": 26764650963,
+            "state": "pass",
+            "worst": 26824426174
+          }
+        },
+        {
+          "pair": [
+            766834987312,
+            1678650581159
+          ],
+          "pattern": "minusG",
+          "pilot": "666a46b4a12c850bb577d1b6bb0522918d92bc350985ab2aea0c8fc9bb68647d",
+          "restored": "666a46b4a12c850bb577d1b6bb0522918d92bc350985ab2aea0c8fc9bb68647d",
+          "verdict": {
+            "best": 27901073800,
+            "state": "pass",
+            "worst": 27960849012
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 54,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -453685048874,
+            1437455161319
+          ],
+          "pattern": "random",
+          "pilot": "30aa1d497d0e260c67977113244e94de84f9a34e2f9db2f7f0155b5c3d0f3a6e",
+          "restored": "30aa1d497d0e260c67977113244e94de84f9a34e2f9db2f7f0155b5c3d0f3a6e",
+          "verdict": {
+            "best": 653831592,
+            "state": "pass",
+            "worst": 732979594
+          }
+        },
+        {
+          "pair": [
+            -455135424000,
+            1440304748951
+          ],
+          "pattern": "plusQ",
+          "pilot": "c426fbbe54e656262f86594d3c8cf37d794c9bc214e3918a5773a4ea3582eb28",
+          "restored": "c426fbbe54e656262f86594d3c8cf37d794c9bc214e3918a5773a4ea3582eb28",
+          "verdict": {
+            "best": 2247073975,
+            "state": "pass",
+            "worst": 2326221976
+          }
+        },
+        {
+          "pair": [
+            -450727113570,
+            1435854212799
+          ],
+          "pattern": "minusQ",
+          "pilot": "589d0ef8ea1b2c8650340c826bcb49eb8e5503a94209188b4aca97f1eb776438",
+          "restored": "589d0ef8ea1b2c8650340c826bcb49eb8e5503a94209188b4aca97f1eb776438",
+          "verdict": {
+            "best": 2224955710,
+            "state": "pass",
+            "worst": 2304103712
+          }
+        },
+        {
+          "pair": [
+            -425565030501,
+            1465427281596
+          ],
+          "pattern": "plusG",
+          "pilot": "2ae9bfd9821084fb39efe798ab73f1a072ad70a5890f6880c758a3fde110de78",
+          "restored": "2ae9bfd9821084fb39efe798ab73f1a072ad70a5890f6880c758a3fde110de78",
+          "verdict": {
+            "best": 27387038779,
+            "state": "pass",
+            "worst": 27466186781
+          }
+        },
+        {
+          "pair": [
+            -480303064148,
+            1410737237002
+          ],
+          "pattern": "minusG",
+          "pilot": "4bae2a548c9484effd4cc6573225a16873d9e2afec12576f3bc1253592062f9e",
+          "restored": "4bae2a548c9484effd4cc6573225a16873d9e2afec12576f3bc1253592062f9e",
+          "verdict": {
+            "best": 27271846866,
+            "state": "pass",
+            "worst": 27350994868
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 55,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -410639033245,
+            838899737307
+          ],
+          "pattern": "random",
+          "pilot": "eb79d475c52b90a616e3731b36a5c67b991a3a3c4fb68e2775cac2ffd7ab5a9c",
+          "restored": "eb79d475c52b90a616e3731b36a5c67b991a3a3c4fb68e2775cac2ffd7ab5a9c",
+          "verdict": {
+            "best": 427940307,
+            "state": "pass",
+            "worst": 584535002
+          }
+        },
+        {
+          "pair": [
+            -417348735902,
+            844839931004
+          ],
+          "pattern": "plusQ",
+          "pilot": "88cac32d3a03ca17fe698b27a6ccd4483943ba85e71fdb1c2cdb95c8f839768f",
+          "restored": "88cac32d3a03ca17fe698b27a6ccd4483943ba85e71fdb1c2cdb95c8f839768f",
+          "verdict": {
+            "best": 6349072300,
+            "state": "pass",
+            "worst": 6505666995
+          }
+        },
+        {
+          "pair": [
+            -404712274840,
+            832070090768
+          ],
+          "pattern": "minusQ",
+          "pilot": "1d2e74dc2387668ddb4228db1adfcdc1247333adee85cc15c49f1f101a3ec5cf",
+          "restored": "1d2e74dc2387668ddb4228db1adfcdc1247333adee85cc15c49f1f101a3ec5cf",
+          "verdict": {
+            "best": 6354698712,
+            "state": "pass",
+            "worst": 6511293407
+          }
+        },
+        {
+          "pair": [
+            -383664511438,
+            865797364689
+          ],
+          "pattern": "plusG",
+          "pilot": "7afa5e93a964f97b4f39e0d442831f052efbf38c014bdcf4eb9fab732e32a227",
+          "restored": "7afa5e93a964f97b4f39e0d442831f052efbf38c014bdcf4eb9fab732e32a227",
+          "verdict": {
+            "best": 27402462114,
+            "state": "pass",
+            "worst": 27559056809
+          }
+        },
+        {
+          "pair": [
+            -438461834419,
+            811177991967
+          ],
+          "pattern": "minusG",
+          "pilot": "ac3576faca0933d7baf2ae53a00243d8f3b03000a39c58f7470750d1152b0eec",
+          "restored": "ac3576faca0933d7baf2ae53a00243d8f3b03000a39c58f7470750d1152b0eec",
+          "verdict": {
+            "best": 27238266172,
+            "state": "pass",
+            "worst": 27394860867
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 56,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1152803699312,
+            -1224300437965
+          ],
+          "pattern": "random",
+          "pilot": "873c53ccbb02333ced9917791da73171a44bc85b2bfc86de95f397b858e5c372",
+          "restored": "873c53ccbb02333ced9917791da73171a44bc85b2bfc86de95f397b858e5c372",
+          "verdict": {
+            "best": 814157939,
+            "state": "pass",
+            "worst": 861846602
+          }
+        },
+        {
+          "pair": [
+            1153384443552,
+            -1226533489011
+          ],
+          "pattern": "plusQ",
+          "pilot": "1830013f81d8a5efcd0dde5a49f9ae2270c39c1864a99b7e86fa7807ec468418",
+          "restored": "1830013f81d8a5efcd0dde5a49f9ae2270c39c1864a99b7e86fa7807ec468418",
+          "verdict": {
+            "best": 1371204444,
+            "state": "pass",
+            "worst": 1418893107
+          }
+        },
+        {
+          "pair": [
+            1150597300706,
+            -1223876762068
+          ],
+          "pattern": "minusQ",
+          "pilot": "c5c1de1d256d61e2744f9bdccb0f0099fe4866f89d6873b9ddaee3d22e95ea1d",
+          "restored": "c5c1de1d256d61e2744f9bdccb0f0099fe4866f89d6873b9ddaee3d22e95ea1d",
+          "verdict": {
+            "best": 1438231695,
+            "state": "pass",
+            "worst": 1485920358
+          }
+        },
+        {
+          "pair": [
+            1179329443163,
+            -1197834588927
+          ],
+          "pattern": "plusG",
+          "pilot": "0f851ebed7a657015eb6195c2a538e333ecbb7c011fa1fec542cd5af36ca3815",
+          "restored": "0f851ebed7a657015eb6195c2a538e333ecbb7c011fa1fec542cd5af36ca3815",
+          "verdict": {
+            "best": 27280006977,
+            "state": "pass",
+            "worst": 27327695640
+          }
+        },
+        {
+          "pair": [
+            1124653605134,
+            -1252576966422
+          ],
+          "pattern": "minusG",
+          "pilot": "08c3c04bbad8c23267a4bd11e8aec5a3adea8ac1e19f801d3c2ffc4b3e237b3c",
+          "restored": "08c3c04bbad8c23267a4bd11e8aec5a3adea8ac1e19f801d3c2ffc4b3e237b3c",
+          "verdict": {
+            "best": 27414681855,
+            "state": "pass",
+            "worst": 27462370518
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        5,
+        5
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 46297256595,
+            "state": "miss",
+            "worst": 46989728591
+          },
+          {
+            "best": 46483574975,
+            "state": "miss",
+            "worst": 47176046971
+          }
+        ],
+        "depth": 4,
+        "index": 1,
+        "loss": 46297256595,
+        "mask": "33f982e3681eb1e1335d3f62697a2966ff7157ebf88169750c8d027552cd8f4c",
+        "sign": 1
+      },
+      "cold": {
+        "clean": {
+          "best": 3635811631,
+          "state": "pass",
+          "worst": 4328283627
+        },
+        "lower": 5,
+        "tiers": [
+          {
+            "state": "open"
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 437991646033,
+            "square": 440485379638,
+            "state": "miss",
+            "upper": 437991646033,
+            "witness": {
+              "direction": "first",
+              "lower": 425065622700,
+              "pair": [
+                -28520894121,
+                -1303114299516
+              ],
+              "sign": -1,
+              "upper": 425758094696
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 195120403520,
+            "square": 195725359088,
+            "state": "miss",
+            "upper": 195120403520,
+            "witness": {
+              "direction": "first",
+              "lower": 186212562074,
+              "pair": [
+                210332166505,
+                -1520066960801
+              ],
+              "sign": -1,
+              "upper": 186905034070
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "second"
+            ],
+            "secant": 95363046883,
+            "square": 95504145989,
+            "state": "miss",
+            "upper": 95363046883,
+            "witness": {
+              "direction": "second",
+              "lower": 88131350806,
+              "pair": [
+                472867561258,
+                -1772920911390
+              ],
+              "sign": -1,
+              "upper": 88823822802
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "second"
+            ],
+            "secant": 48906776218,
+            "square": 48940696107,
+            "state": "miss",
+            "upper": 48906776218,
+            "witness": {
+              "direction": "second",
+              "lower": 46592060081,
+              "pair": [
+                437437748230,
+                -1731381620665
+              ],
+              "sign": -1,
+              "upper": 47284532077
+            }
+          },
+          {
+            "failed": [],
+            "secant": 26397939722,
+            "square": 26406293883,
+            "state": "pass",
+            "upper": 26397939722,
+            "witness": {
+              "direction": "second",
+              "lower": 25300880336,
+              "pair": [
+                419201307335,
+                -1710090440920
+              ],
+              "sign": -1,
+              "upper": 25993352332
+            }
+          }
+        ],
+        "upper": 5
+      },
+      "id": 57,
+      "quote": 2,
+      "trials": [
+        {
+          "pair": [
+            400188259849,
+            -1687474329472
+          ],
+          "pattern": "random",
+          "pilot": "955c094841d17a9c699b7825e01a3a31b21321b302ed4a9807ac6cfd4f03daf5",
+          "restored": "ae02e88d9955a42b736ece1c588cfc8338543b12c6c236f4f56404ffd461cc03",
+          "verdict": {
+            "best": 2951059274,
+            "state": "pass",
+            "worst": 3643531270
+          }
+        },
+        {
+          "pair": [
+            400078682395,
+            -1687723631985
+          ],
+          "pattern": "plusQ",
+          "pilot": "e441c30563b575696e6880e4abc12804fd582bed1f43c06f4812023e5765e56c",
+          "restored": "a1f8b1c9af3f0db2f8187712b11e5e4cc2b1640128f64d18b27fa4a60d08b1d2",
+          "verdict": {
+            "best": 2934071401,
+            "state": "pass",
+            "worst": 3626543397
+          }
+        },
+        {
+          "pair": [
+            400503429081,
+            -1688400679899
+          ],
+          "pattern": "minusQ",
+          "pilot": "53b84cf567cc48d5477d4115d62bcd503b8464903f008ba37dfe2a463e95e443",
+          "restored": "9baee1ef565fa1d2d731625f35acfe148d1e030f8aa2b7c371c6cccc0f323fff",
+          "verdict": {
+            "best": 3611119315,
+            "state": "pass",
+            "worst": 4303591311
+          }
+        },
+        {
+          "pair": [
+            399473664507,
+            -1687219783631
+          ],
+          "pattern": "plusG",
+          "pilot": "30b7d83826116dc83d68ae6cdbcde2937f7c864085e5272125104a333ca4d225",
+          "restored": "3015821ad8a7adbc352241ed0a32b487c63431ea6b4e443112aabab3ff1f8e0a",
+          "verdict": {
+            "best": 2430223047,
+            "state": "pass",
+            "worst": 3122695043
+          }
+        },
+        {
+          "pair": [
+            400305534186,
+            -1688619350490
+          ],
+          "pattern": "minusG",
+          "pilot": "3a838047cebc3fad674d493a2df52d2166c764fbca3a144b485d052ddf4e8428",
+          "restored": "9b0ef2b89faaff9fd7f54eccb3f10536e56a0944adff39a9ff4c82278e7a9aa8",
+          "verdict": {
+            "best": 3829789906,
+            "state": "pass",
+            "worst": 4522261902
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 58,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1005426083758,
+            -410661208466
+          ],
+          "pattern": "random",
+          "pilot": "ac1f197c76e1afeca1663f4057cd9efee7fdc0f69d4092a7132711ca9f9c5926",
+          "restored": "ac1f197c76e1afeca1663f4057cd9efee7fdc0f69d4092a7132711ca9f9c5926",
+          "verdict": {
+            "best": 989196471,
+            "state": "pass",
+            "worst": 1037631640
+          }
+        },
+        {
+          "pair": [
+            -1004864008538,
+            -409434622771
+          ],
+          "pattern": "plusQ",
+          "pilot": "4ca5ce4e5d5d5a8b61fa6077e240dbfb731929a18fac60fbdbe3a9302b9bdb69",
+          "restored": "4ca5ce4e5d5d5a8b61fa6077e240dbfb731929a18fac60fbdbe3a9302b9bdb69",
+          "verdict": {
+            "best": 282602383,
+            "state": "pass",
+            "worst": 331037552
+          }
+        },
+        {
+          "pair": [
+            -1004379222373,
+            -409995542285
+          ],
+          "pattern": "minusQ",
+          "pilot": "492e1c911f371bea3780517d06e114c42dc5ece20aef548c4b742b42461f7133",
+          "restored": "492e1c911f371bea3780517d06e114c42dc5ece20aef548c4b742b42461f7133",
+          "verdict": {
+            "best": 323530290,
+            "state": "pass",
+            "worst": 371965459
+          }
+        },
+        {
+          "pair": [
+            -977270519060,
+            -382354016252
+          ],
+          "pattern": "plusG",
+          "pilot": "a86e9b457b3a24c97c3de35d138251e431f11c9fae89fd5da5a632d326cfc06f",
+          "restored": "a86e9b457b3a24c97c3de35d138251e431f11c9fae89fd5da5a632d326cfc06f",
+          "verdict": {
+            "best": 27269560574,
+            "state": "pass",
+            "worst": 27317995743
+          }
+        },
+        {
+          "pair": [
+            -1031973179393,
+            -437075681493
+          ],
+          "pattern": "minusG",
+          "pilot": "4a046de80ff7c3283906c9d2ba0b6924ae29a3edec1ac8c7507cb954cb100438",
+          "restored": "4a046de80ff7c3283906c9d2ba0b6924ae29a3edec1ac8c7507cb954cb100438",
+          "verdict": {
+            "best": 27403669498,
+            "state": "pass",
+            "worst": 27452104667
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 59,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1643540046801,
+            -157360401468
+          ],
+          "pattern": "random",
+          "pilot": "0a16a08604b0c91567941ed2bd9301c4e9493d4605c0d3e1fdd9b165b4dfeba1",
+          "restored": "0a16a08604b0c91567941ed2bd9301c4e9493d4605c0d3e1fdd9b165b4dfeba1",
+          "verdict": {
+            "best": 1271803703,
+            "state": "pass",
+            "worst": 1351268157
+          }
+        },
+        {
+          "pair": [
+            -1646161965281,
+            -156653889521
+          ],
+          "pattern": "plusQ",
+          "pilot": "945c2d1e2fe600ae9f671072528e4a2381267a3ca397b3c31ece3c8eefe6616c",
+          "restored": "945c2d1e2fe600ae9f671072528e4a2381267a3ca397b3c31ece3c8eefe6616c",
+          "verdict": {
+            "best": 1978315650,
+            "state": "pass",
+            "worst": 2057780104
+          }
+        },
+        {
+          "pair": [
+            -1642435169656,
+            -160477239618
+          ],
+          "pattern": "minusQ",
+          "pilot": "611e4b619057312d312132f639380efa6a63930497ba1819b8823b4e576d42aa",
+          "restored": "611e4b619057312d312132f639380efa6a63930497ba1819b8823b4e576d42aa",
+          "verdict": {
+            "best": 1931798139,
+            "state": "pass",
+            "worst": 2011262593
+          }
+        },
+        {
+          "pair": [
+            -1616936140940,
+            -131217240178
+          ],
+          "pattern": "plusG",
+          "pilot": "d3d8c6b17258da797789cf44ed1623b58086acc7705ed56c884f42fd05fdf6a8",
+          "restored": "d3d8c6b17258da797789cf44ed1623b58086acc7705ed56c884f42fd05fdf6a8",
+          "verdict": {
+            "best": 27430826855,
+            "state": "pass",
+            "worst": 27510291309
+          }
+        },
+        {
+          "pair": [
+            -1671666174537,
+            -185908708651
+          ],
+          "pattern": "minusG",
+          "pilot": "bbec10f252bb6bc77a56e13aa196d6bb8e91576f5affa13d1765d1b50b43c1f6",
+          "restored": "bbec10f252bb6bc77a56e13aa196d6bb8e91576f5affa13d1765d1b50b43c1f6",
+          "verdict": {
+            "best": 27219742288,
+            "state": "pass",
+            "worst": 27299206742
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 60,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -981532320401,
+            1912165192719
+          ],
+          "pattern": "random",
+          "pilot": "d1909a8aea743f19f601208cf5f78f21866b6659ec08c403e81bfc4807a96311",
+          "restored": "d1909a8aea743f19f601208cf5f78f21866b6659ec08c403e81bfc4807a96311",
+          "verdict": {
+            "best": 577222879,
+            "state": "pass",
+            "worst": 687408679
+          }
+        },
+        {
+          "pair": [
+            -986510002820,
+            1917854924517
+          ],
+          "pattern": "plusQ",
+          "pilot": "09d5e1f0c0062564b859e61dd993a9e26224980cfdd8d125c36914cf001f1a49",
+          "restored": "09d5e1f0c0062564b859e61dd993a9e26224980cfdd8d125c36914cf001f1a49",
+          "verdict": {
+            "best": 5554905298,
+            "state": "pass",
+            "worst": 5665091098
+          }
+        },
+        {
+          "pair": [
+            -975453237410,
+            1906729657675
+          ],
+          "pattern": "minusQ",
+          "pilot": "3b6deea91fe932249f49df8f806c2542c3ff70f3248143d8843b98c6c48a056e",
+          "restored": "3b6deea91fe932249f49df8f806c2542c3ff70f3248143d8843b98c6c48a056e",
+          "verdict": {
+            "best": 5622919480,
+            "state": "pass",
+            "worst": 5733105279
+          }
+        },
+        {
+          "pair": [
+            -953598823171,
+            1939621674132
+          ],
+          "pattern": "plusG",
+          "pilot": "24d2115c1f3d0d5e6f14c6b0919c0d524c714b9497e219746fb72c744629d954",
+          "restored": "24d2115c1f3d0d5e6f14c6b0919c0d524c714b9497e219746fb72c744629d954",
+          "verdict": {
+            "best": 27246088551,
+            "state": "pass",
+            "worst": 27356274351
+          }
+        },
+        {
+          "pair": [
+            -1008386145063,
+            1884984635832
+          ],
+          "pattern": "minusG",
+          "pilot": "8fbf21d0ce6fee0b62deec3adceaf17bfa7ed841a8e29aada885e5d21db24e47",
+          "restored": "8fbf21d0ce6fee0b62deec3adceaf17bfa7ed841a8e29aada885e5d21db24e47",
+          "verdict": {
+            "best": 27431047541,
+            "state": "pass",
+            "worst": 27541233341
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 61,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            561889269641,
+            -897624781540
+          ],
+          "pattern": "random",
+          "pilot": "46b9bb3682b22fe0ffa68c505346632105c6fa239f657cb6ec39d33c71660765",
+          "restored": "46b9bb3682b22fe0ffa68c505346632105c6fa239f657cb6ec39d33c71660765",
+          "verdict": {
+            "best": 151020165,
+            "state": "pass",
+            "worst": 254523063
+          }
+        },
+        {
+          "pair": [
+            563772387550,
+            -900248476259
+          ],
+          "pattern": "plusQ",
+          "pilot": "68801644c4db49364b7d10054c20ee44513fbe19e582fab9a38d16e29fd2994d",
+          "restored": "68801644c4db49364b7d10054c20ee44513fbe19e582fab9a38d16e29fd2994d",
+          "verdict": {
+            "best": 2369171656,
+            "state": "pass",
+            "worst": 2472674554
+          }
+        },
+        {
+          "pair": [
+            559344383417,
+            -895911466237
+          ],
+          "pattern": "minusQ",
+          "pilot": "749ceb3a595fe3f93d05fc25f34eac7abd6b0d93b0d5e701b8808d8a46cbff1d",
+          "restored": "749ceb3a595fe3f93d05fc25f34eac7abd6b0d93b0d5e701b8808d8a46cbff1d",
+          "verdict": {
+            "best": 2430806168,
+            "state": "pass",
+            "worst": 2534309066
+          }
+        },
+        {
+          "pair": [
+            588896974339,
+            -870707031136
+          ],
+          "pattern": "plusG",
+          "pilot": "71d5abfadc3db2cd3f9e076bf9f14a2b6db61b564f13a7225c263e8e46d0ec97",
+          "restored": "71d5abfadc3db2cd3f9e076bf9f14a2b6db61b564f13a7225c263e8e46d0ec97",
+          "verdict": {
+            "best": 27068770569,
+            "state": "pass",
+            "worst": 27172273467
+          }
+        },
+        {
+          "pair": [
+            534225960736,
+            -925459075699
+          ],
+          "pattern": "minusG",
+          "pilot": "9bc852117e9f78384e97b2cbf986fd5c02420b44b23770643bb0b905ae61283b",
+          "restored": "9bc852117e9f78384e97b2cbf986fd5c02420b44b23770643bb0b905ae61283b",
+          "verdict": {
+            "best": 27579771096,
+            "state": "pass",
+            "worst": 27683273994
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 62,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1346862506663,
+            1104491657058
+          ],
+          "pattern": "random",
+          "pilot": "24e79bcebc2f871e4b4b0613cfc940320fb416d5f2ad116d607af4910777120e",
+          "restored": "24e79bcebc2f871e4b4b0613cfc940320fb416d5f2ad116d607af4910777120e",
+          "verdict": {
+            "best": 1158428953,
+            "state": "pass",
+            "worst": 1234229788
+          }
+        },
+        {
+          "pair": [
+            1348386251284,
+            1105516540198
+          ],
+          "pattern": "plusQ",
+          "pilot": "172055b54b461f3257699e7070154ac255dde537b30a7d4df3f4df3715614c65",
+          "restored": "172055b54b461f3257699e7070154ac255dde537b30a7d4df3f4df3715614c65",
+          "verdict": {
+            "best": 289514833,
+            "state": "pass",
+            "worst": 365315668
+          }
+        },
+        {
+          "pair": [
+            1347906296506,
+            1105882447016
+          ],
+          "pattern": "minusQ",
+          "pilot": "c549202ef9e9002f47c9f6f753694cb463bab4fc2846f74412ebab32d556922a",
+          "restored": "c549202ef9e9002f47c9f6f753694cb463bab4fc2846f74412ebab32d556922a",
+          "verdict": {
+            "best": 234075066,
+            "state": "pass",
+            "worst": 309875901
+          }
+        },
+        {
+          "pair": [
+            1375493658473,
+            1133062024097
+          ],
+          "pattern": "plusG",
+          "pilot": "772f7e99a1714941792ad533525dcb51f8b4f8251354798b4df43914cc25d973",
+          "restored": "772f7e99a1714941792ad533525dcb51f8b4f8251354798b4df43914cc25d973",
+          "verdict": {
+            "best": 27413652147,
+            "state": "pass",
+            "worst": 27489452982
+          }
+        },
+        {
+          "pair": [
+            1320798960426,
+            1078336891777
+          ],
+          "pattern": "minusG",
+          "pilot": "c027555821c5951f5fb4b31c9f805b2ddf77e608f192c1a9b77d6041ee0468d8",
+          "restored": "c027555821c5951f5fb4b31c9f805b2ddf77e608f192c1a9b77d6041ee0468d8",
+          "verdict": {
+            "best": 27235679338,
+            "state": "pass",
+            "worst": 27311480173
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 63,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            810200200342,
+            118615193059
+          ],
+          "pattern": "random",
+          "pilot": "8d60c73c9bd642c174e311f47dcd8d0e4c59ec90faec73373588ce0838d0e2d9",
+          "restored": "8d60c73c9bd642c174e311f47dcd8d0e4c59ec90faec73373588ce0838d0e2d9",
+          "verdict": {
+            "best": 365282379,
+            "state": "pass",
+            "worst": 441854560
+          }
+        },
+        {
+          "pair": [
+            811475875417,
+            117779616451
+          ],
+          "pattern": "plusQ",
+          "pilot": "fe782e0d9ec22e75c5332591b60444ada9589285dcf9e25450b97c0e843b2279",
+          "restored": "fe782e0d9ec22e75c5332591b60444ada9589285dcf9e25450b97c0e843b2279",
+          "verdict": {
+            "best": 1143078497,
+            "state": "pass",
+            "worst": 1219650678
+          }
+        },
+        {
+          "pair": [
+            809344736649,
+            119765321730
+          ],
+          "pattern": "minusQ",
+          "pilot": "81915974cf34f2e8cab06a33fa83279c12ab8c0019a6d3ee031dbb5b3dd99eaf",
+          "restored": "81915974cf34f2e8cab06a33fa83279c12ab8c0019a6d3ee031dbb5b3dd99eaf",
+          "verdict": {
+            "best": 1220746072,
+            "state": "pass",
+            "worst": 1297318253
+          }
+        },
+        {
+          "pair": [
+            837754022826,
+            146136820705
+          ],
+          "pattern": "plusG",
+          "pilot": "e9efdf1b9ae164177d4a0562b3ed186b8c8296d2ee66975aa854f6fe43781ca4",
+          "restored": "e9efdf1b9ae164177d4a0562b3ed186b8c8296d2ee66975aa854f6fe43781ca4",
+          "verdict": {
+            "best": 27137553576,
+            "state": "pass",
+            "worst": 27214125757
+          }
+        },
+        {
+          "pair": [
+            783069241749,
+            91405464736
+          ],
+          "pattern": "minusG",
+          "pilot": "3a0f956c055340024d7b9fcf5400ac6552eff4665c73a2b345a80121870412e5",
+          "restored": "3a0f956c055340024d7b9fcf5400ac6552eff4665c73a2b345a80121870412e5",
+          "verdict": {
+            "best": 27517230212,
+            "state": "pass",
+            "worst": 27593802393
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 64,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            631259871420,
+            142331344450
+          ],
+          "pattern": "random",
+          "pilot": "bf7d46a7673005968ba79567df2b9e98cceb1decbe4f1e205fd0cb0cfd00983e",
+          "restored": "bf7d46a7673005968ba79567df2b9e98cceb1decbe4f1e205fd0cb0cfd00983e",
+          "verdict": {
+            "best": 2618489217,
+            "state": "pass",
+            "worst": 2724552447
+          }
+        },
+        {
+          "pair": [
+            629990989693,
+            138010132944
+          ],
+          "pattern": "plusQ",
+          "pilot": "cabb6f6352a40b34618dbce8b4a323bac6aa7a9e370271e9bf2c7905ea930401",
+          "restored": "cabb6f6352a40b34618dbce8b4a323bac6aa7a9e370271e9bf2c7905ea930401",
+          "verdict": {
+            "best": 1596659059,
+            "state": "pass",
+            "worst": 1702722289
+          }
+        },
+        {
+          "pair": [
+            626911074454,
+            141010960896
+          ],
+          "pattern": "minusQ",
+          "pilot": "afc0871413e58ff4e4932f30b890a929f301314b361a1fca0347d73297e53bad",
+          "restored": "afc0871413e58ff4e4932f30b890a929f301314b361a1fca0347d73297e53bad",
+          "verdict": {
+            "best": 1647211535,
+            "state": "pass",
+            "worst": 1753274765
+          }
+        },
+        {
+          "pair": [
+            655797458056,
+            166876264957
+          ],
+          "pattern": "plusG",
+          "pilot": "82f011f14733b008d6499a588c00cae52cea643d771699462ae64e9a39940bb2",
+          "restored": "82f011f14733b008d6499a588c00cae52cea643d771699462ae64e9a39940bb2",
+          "verdict": {
+            "best": 27163409724,
+            "state": "pass",
+            "worst": 27269472954
+          }
+        },
+        {
+          "pair": [
+            601113461588,
+            112135973155
+          ],
+          "pattern": "minusG",
+          "pilot": "709a01991aa022110806a7099729948030739d754090f40335284f5365101680",
+          "restored": "709a01991aa022110806a7099729948030739d754090f40335284f5365101680",
+          "verdict": {
+            "best": 27470818848,
+            "state": "pass",
+            "worst": 27576882078
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 65,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -570222416523,
+            -858799320999
+          ],
+          "pattern": "random",
+          "pilot": "b43710bda93214a51ecba49952848c881c601eaa55cff0be3e80e4206b5c9371",
+          "restored": "b43710bda93214a51ecba49952848c881c601eaa55cff0be3e80e4206b5c9371",
+          "verdict": {
+            "best": 114825062,
+            "state": "pass",
+            "worst": 174381201
+          }
+        },
+        {
+          "pair": [
+            -569840751933,
+            -858933722249
+          ],
+          "pattern": "plusQ",
+          "pilot": "19ccb2744e93bb507efd9506a6cb4d7c832c59d2aaa3d7d89a187563b12e64fd",
+          "restored": "19ccb2744e93bb507efd9506a6cb4d7c832c59d2aaa3d7d89a187563b12e64fd",
+          "verdict": {
+            "best": 378171094,
+            "state": "pass",
+            "worst": 437727233
+          }
+        },
+        {
+          "pair": [
+            -570559456066,
+            -858277650347
+          ],
+          "pattern": "minusQ",
+          "pilot": "e9c917b1a2d3236365f69e9664a337c8cbc5d89c781f2ae23a4d15e0ede7d0fd",
+          "restored": "e9c917b1a2d3236365f69e9664a337c8cbc5d89c781f2ae23a4d15e0ede7d0fd",
+          "verdict": {
+            "best": 347289451,
+            "state": "pass",
+            "worst": 406845590
+          }
+        },
+        {
+          "pair": [
+            -542850676274,
+            -831242030524
+          ],
+          "pattern": "plusG",
+          "pilot": "7484728a0fbadef235e8c19ded585bbe90965fe2cb7bfe3d5cd1208bd5d29f18",
+          "restored": "7484728a0fbadef235e8c19ded585bbe90965fe2cb7bfe3d5cd1208bd5d29f18",
+          "verdict": {
+            "best": 27382909274,
+            "state": "pass",
+            "worst": 27442465413
+          }
+        },
+        {
+          "pair": [
+            -597549072602,
+            -885969801427
+          ],
+          "pattern": "minusG",
+          "pilot": "376baea0038d8e534df26e450927eedf1980316b340d564c1d5fa136e1ed022f",
+          "restored": "376baea0038d8e534df26e450927eedf1980316b340d564c1d5fa136e1ed022f",
+          "verdict": {
+            "best": 27285305490,
+            "state": "pass",
+            "worst": 27344861629
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 31436029881,
+            "state": "miss",
+            "worst": 31604215004
+          },
+          {
+            "best": 31758324519,
+            "state": "miss",
+            "worst": 31926509642
+          }
+        ],
+        "depth": 0,
+        "index": 2,
+        "loss": 31436029881,
+        "mask": "5488b63ff7b6dac59e1247d42b4ad356832ebd8f43dd961cbd1d5dcd8afb63c3",
+        "sign": -1
+      },
+      "id": 66,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            -895850710707,
+            1787569866090
+          ],
+          "pattern": "random",
+          "pilot": "f37332977da88825d4b8160aa9e38b11397fd4e8659ca2d845441e6fbba9ddf2",
+          "restored": "d85477b23d863234c0ffb99fa0d5e8f3cd7cb13893871daadc22623baafd949d",
+          "verdict": {
+            "best": 192960377,
+            "state": "pass",
+            "worst": 361145500
+          }
+        },
+        {
+          "pair": [
+            -897306231132,
+            1786642094243
+          ],
+          "pattern": "plusQ",
+          "pilot": "612b8faa7a5749927dc799bb7546c3a6c600f401b39f34464f7f48c03a44d7bc",
+          "restored": "89900981c367f14a3b3ef74a30767892787dce15778ac6773cfe31d7527a424d",
+          "verdict": {
+            "best": 1094374925,
+            "state": "pass",
+            "worst": 1262560048
+          }
+        },
+        {
+          "pair": [
+            -896971587527,
+            1786304927778
+          ],
+          "pattern": "minusQ",
+          "pilot": "57143ce80e0e1f662df95820c66960716cf8f42a3e4db1b5a175e8af16e4afa4",
+          "restored": "eac7fa9a007ca792ea4bfb11439ff28966328145b8cc54ee5fa0cdeb5878ac43",
+          "verdict": {
+            "best": 1036248592,
+            "state": "pass",
+            "worst": 1204433715
+          }
+        },
+        {
+          "pair": [
+            -896659628356,
+            1786735158329
+          ],
+          "pattern": "plusG",
+          "pilot": "7412168a86e3f4e731b57c78bdca66f96daeb97410bab2e37cea51be06795e31",
+          "restored": "a3c83b3f7a5ff58c8572e9515456d1f8dce527bc0a272207feb191c36a63695f",
+          "verdict": {
+            "best": 606018041,
+            "state": "pass",
+            "worst": 774203164
+          }
+        },
+        {
+          "pair": [
+            -895717353043,
+            1788000558907
+          ],
+          "pattern": "minusG",
+          "pilot": "5e184176bde68bab6d3f01c5b9a6dc18e81b013cf3ca1d49a499f9e5a97c33c9",
+          "restored": "5d45e620ea8820ee665e0f0275d210d6976db2e834fd4806a9e625e15a5c1bba",
+          "verdict": {
+            "best": 491197414,
+            "state": "pass",
+            "worst": 659382537
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 67,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            298416284650,
+            -1244797184099
+          ],
+          "pattern": "random",
+          "pilot": "081e9daefc3e5ca6a1c431702916682900a0309f3ba7005180c9100e413b90f3",
+          "restored": "081e9daefc3e5ca6a1c431702916682900a0309f3ba7005180c9100e413b90f3",
+          "verdict": {
+            "best": 1737886811,
+            "state": "pass",
+            "worst": 1776964589
+          }
+        },
+        {
+          "pair": [
+            300791938565,
+            -1244005701974
+          ],
+          "pattern": "plusQ",
+          "pilot": "45473450b5cf738bb2a2cde5a975dc5fe5ffe465f7547f7f880eec2adf6ced85",
+          "restored": "45473450b5cf738bb2a2cde5a975dc5fe5ffe465f7547f7f880eec2adf6ced85",
+          "verdict": {
+            "best": 946404686,
+            "state": "pass",
+            "worst": 985482464
+          }
+        },
+        {
+          "pair": [
+            299069305495,
+            -1242368613202
+          ],
+          "pattern": "minusQ",
+          "pilot": "09a083f3b07ffa975fd67e50bbcc46e9f84af8bc06df7d8ba7f0f6b8cd01307e",
+          "restored": "09a083f3b07ffa975fd67e50bbcc46e9f84af8bc06df7d8ba7f0f6b8cd01307e",
+          "verdict": {
+            "best": 988298287,
+            "state": "pass",
+            "worst": 1027376065
+          }
+        },
+        {
+          "pair": [
+            327273729440,
+            -1215818486815
+          ],
+          "pattern": "plusG",
+          "pilot": "b67a6694f7f039b171c480951cbeea75e9ee14c6296fdea1e61f1fa6194fd2f9",
+          "restored": "b67a6694f7f039b171c480951cbeea75e9ee14c6296fdea1e61f1fa6194fd2f9",
+          "verdict": {
+            "best": 27201732695,
+            "state": "pass",
+            "worst": 27240810473
+          }
+        },
+        {
+          "pair": [
+            272588182622,
+            -1270556496593
+          ],
+          "pattern": "minusG",
+          "pilot": "4fda6e34142b829963ba25674793c02424632a7a7fca4b93c0fe38c7704af673",
+          "restored": "4fda6e34142b829963ba25674793c02424632a7a7fca4b93c0fe38c7704af673",
+          "verdict": {
+            "best": 27497199305,
+            "state": "pass",
+            "worst": 27536277083
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 50660874159,
+            "state": "miss",
+            "worst": 50912023511
+          },
+          {
+            "best": 49244870478,
+            "state": "miss",
+            "worst": 49496019830
+          }
+        ],
+        "depth": 0,
+        "index": 1,
+        "loss": 49244870478,
+        "mask": "4f32fd1fe70063f57dbe5056f55b1532cb9db00f8c166d1190dbdda5051b41ce",
+        "sign": 1
+      },
+      "id": 68,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            1078764923901,
+            -665752810687
+          ],
+          "pattern": "random",
+          "pilot": "88074adef483fef6851ca5dc10bdc2ef4a8ea4d1ea52cb3e4d985db94615b11c",
+          "restored": "78e9ae1b8e8e243d83a881131329801ca44171fa2f59f249c20173031decaee5",
+          "verdict": {
+            "best": 2016708952,
+            "state": "pass",
+            "worst": 2267858304
+          }
+        },
+        {
+          "pair": [
+            1078895419653,
+            -665561192322
+          ],
+          "pattern": "plusQ",
+          "pilot": "3d9456ac95f68385bd4a1cd63732611bdd4748d777ce1c0ea2db5802eb03bd62",
+          "restored": "42186ef4843cf6cecfd43582042818ae8794230af30141ef34d337d37fb28d97",
+          "verdict": {
+            "best": 2147204704,
+            "state": "pass",
+            "worst": 2398354056
+          }
+        },
+        {
+          "pair": [
+            1079347941841,
+            -665579527641
+          ],
+          "pattern": "minusQ",
+          "pilot": "6c6a0dc7a2a72be9f54ad0146687b661956fb2d150be85491f949909ba83b807",
+          "restored": "551020418fe98d20bf012bd2fd6dd558f961356518e0e22ae6c2c9a536c2bd45",
+          "verdict": {
+            "best": 2599726892,
+            "state": "pass",
+            "worst": 2850876244
+          }
+        },
+        {
+          "pair": [
+            1079163332793,
+            -666180930602
+          ],
+          "pattern": "plusG",
+          "pilot": "5992c960f2f7d63d36c512c8a3b4a799553ca969e0f2d167914e007960a79f21",
+          "restored": "e9ec324be1eac99e61e3ee97028aba5b00c17ca7964cfffdcbb174eebc813ce2",
+          "verdict": {
+            "best": 2415117844,
+            "state": "pass",
+            "worst": 2666267196
+          }
+        },
+        {
+          "pair": [
+            1081106755769,
+            -666549776597
+          ],
+          "pattern": "minusG",
+          "pilot": "c6da3d3ce8f0bbe4f9dc60e899ec84f6841e03dda96bcec333c7f77c17a5ab86",
+          "restored": "ab95e925bbf4a8efb06399320db1ed5e26a0c0dd6cc4047c6bc90214d4bcb4a6",
+          "verdict": {
+            "best": 4358540820,
+            "state": "pass",
+            "worst": 4609690172
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 69,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -613892068101,
+            -140012425972
+          ],
+          "pattern": "random",
+          "pilot": "c04bef7dea7c4253362de4a6f1fa1e06c3351a5c60c10407ab736296271ddba7",
+          "restored": "c04bef7dea7c4253362de4a6f1fa1e06c3351a5c60c10407ab736296271ddba7",
+          "verdict": {
+            "best": 346824416,
+            "state": "pass",
+            "worst": 374828455
+          }
+        },
+        {
+          "pair": [
+            -613391754683,
+            -139330268491
+          ],
+          "pattern": "plusQ",
+          "pilot": "3cf9f37caf44da98ec981325a469b53568dfa81ba67321b43e794d9af66327e8",
+          "restored": "3cf9f37caf44da98ec981325a469b53568dfa81ba67321b43e794d9af66327e8",
+          "verdict": {
+            "best": 368863181,
+            "state": "pass",
+            "worst": 396867220
+          }
+        },
+        {
+          "pair": [
+            -613210677179,
+            -139627341791
+          ],
+          "pattern": "minusQ",
+          "pilot": "df58fc31f4ac9d7abb4eeafaa87e3a1d37408c4c3ece78e5a4fce5f05a783a0a",
+          "restored": "df58fc31f4ac9d7abb4eeafaa87e3a1d37408c4c3ece78e5a4fce5f05a783a0a",
+          "verdict": {
+            "best": 306562467,
+            "state": "pass",
+            "worst": 334566506
+          }
+        },
+        {
+          "pair": [
+            -585953391405,
+            -112116896469
+          ],
+          "pattern": "plusG",
+          "pilot": "b5b4b33f4081b55644e6d1d34459bef7221fe0c4181f7cee7ed751ac63a0350c",
+          "restored": "b5b4b33f4081b55644e6d1d34459bef7221fe0c4181f7cee7ed751ac63a0350c",
+          "verdict": {
+            "best": 27582235203,
+            "state": "pass",
+            "worst": 27610239242
+          }
+        },
+        {
+          "pair": [
+            -640649294944,
+            -166840459557
+          ],
+          "pattern": "minusG",
+          "pilot": "ca20df620277277e9b6945a438f7452ab7df8574b5551af74a994facbaa892a3",
+          "restored": "ca20df620277277e9b6945a438f7452ab7df8574b5551af74a994facbaa892a3",
+          "verdict": {
+            "best": 27113323846,
+            "state": "pass",
+            "worst": 27141327885
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 70,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1263105657621,
+            1615895587605
+          ],
+          "pattern": "random",
+          "pilot": "5991f3e0515859fccfd56847f02dbcde5239777a47bf851b5a12b54e41964a07",
+          "restored": "5991f3e0515859fccfd56847f02dbcde5239777a47bf851b5a12b54e41964a07",
+          "verdict": {
+            "best": 1637896332,
+            "state": "pass",
+            "worst": 1695420117
+          }
+        },
+        {
+          "pair": [
+            -1266502813180,
+            1621515879983
+          ],
+          "pattern": "plusQ",
+          "pilot": "def407d8c3c97315f725c1803faec5f29918c63c7511c3e7fe3b74d7ffcfffe9",
+          "restored": "def407d8c3c97315f725c1803faec5f29918c63c7511c3e7fe3b74d7ffcfffe9",
+          "verdict": {
+            "best": 4786083614,
+            "state": "pass",
+            "worst": 4843607398
+          }
+        },
+        {
+          "pair": [
+            -1257715412676,
+            1612676451031
+          ],
+          "pattern": "minusQ",
+          "pilot": "01498d073501e29b9b95acbeb7119ed05e231018387e852c575c90b1374a0a30",
+          "restored": "01498d073501e29b9b95acbeb7119ed05e231018387e852c575c90b1374a0a30",
+          "verdict": {
+            "best": 4857032906,
+            "state": "pass",
+            "worst": 4914556691
+          }
+        },
+        {
+          "pair": [
+            -1234730648051,
+            1644430947484
+          ],
+          "pattern": "plusG",
+          "pilot": "ac61605f0fc2316e2999f2f7bdb79e00cfdc722f4e275831285812a962d02257",
+          "restored": "ac61605f0fc2316e2999f2f7bdb79e00cfdc722f4e275831285812a962d02257",
+          "verdict": {
+            "best": 26928557731,
+            "state": "pass",
+            "worst": 26986081515
+          }
+        },
+        {
+          "pair": [
+            -1289501487710,
+            1589775293203
+          ],
+          "pattern": "minusG",
+          "pilot": "1346218e7fdb84d37815e4f190e78a8e1f3fc50e33909890c8cce201ed7f51d3",
+          "restored": "1346218e7fdb84d37815e4f190e78a8e1f3fc50e33909890c8cce201ed7f51d3",
+          "verdict": {
+            "best": 27784758144,
+            "state": "pass",
+            "worst": 27842281928
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        1
+      ],
+      "attack": {
+        "both": [
+          {
+            "best": 30160729845,
+            "state": "miss",
+            "worst": 30246746035
+          },
+          {
+            "best": 31033003109,
+            "state": "miss",
+            "worst": 31119019299
+          }
+        ],
+        "depth": 0,
+        "index": 1,
+        "loss": 30160729845,
+        "mask": "387d6f2ab6e84b4d087fa4ae004611da2328af6cc44522677cd405981f49bf8e",
+        "sign": 1
+      },
+      "id": 71,
+      "quote": 1,
+      "trials": [
+        {
+          "pair": [
+            848032734537,
+            -478989299225
+          ],
+          "pattern": "random",
+          "pilot": "63aea18c833a742fa8f151df9007d6766b3e18fe7f9efbbcc3dda3e5675579a5",
+          "restored": "484b8a2933a8574309decdb61f2fc1ecb12505e51a180841d44ad3ad5e04e51a",
+          "verdict": {
+            "best": 198845021,
+            "state": "pass",
+            "worst": 284861210
+          }
+        },
+        {
+          "pair": [
+            848787050390,
+            -478216981592
+          ],
+          "pattern": "plusQ",
+          "pilot": "0a2d44a5db699b79f265aff1dccf7da95248adc56366c986de575dc409c0839b",
+          "restored": "a040006e3d2823820ab525c73cb5f5df2d1d2208d35a5b6600e058670517e452",
+          "verdict": {
+            "best": 487456423,
+            "state": "pass",
+            "worst": 573472612
+          }
+        },
+        {
+          "pair": [
+            848095819031,
+            -478656603112
+          ],
+          "pattern": "minusQ",
+          "pilot": "649a81b7d6a0ecc818fffd43156d433d802673a2ff51912f6010dccc8b5c7c91",
+          "restored": "4f4f255411c78aae8cb33005598b92e6ed0fb72dab9abe48e25c727299418884",
+          "verdict": {
+            "best": 124688014,
+            "state": "pass",
+            "worst": 210704204
+          }
+        },
+        {
+          "pair": [
+            848621454089,
+            -478199973892
+          ],
+          "pattern": "plusG",
+          "pilot": "b749e76453b609fbf86a3bd974ae81ea92b9a32cef1de3e28bedf74ec3fa7ebb",
+          "restored": "da29d8ba0b31666c81d4a3858cc5f4300f44e4605f04c9176ceb6258f6df08e2",
+          "verdict": {
+            "best": 504464123,
+            "state": "pass",
+            "worst": 590480312
+          }
+        },
+        {
+          "pair": [
+            847935454917,
+            -479461751001
+          ],
+          "pattern": "minusG",
+          "pilot": "1d77368d02ab8f2e1671838bbaa48ec6ddc35c104ccd64b5675c4204ced2435c",
+          "restored": "4af8468ec9483d31fec8664a97a3b48d625b7c86ab843176b9779a54a4ae6e6d",
+          "verdict": {
+            "best": 671296797,
+            "state": "pass",
+            "worst": 757312986
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 72,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            1562206475015,
+            -97725797549
+          ],
+          "pattern": "random",
+          "pilot": "abb420ff278db0a6743a1167e36a7f1b8112d81d6aa1f5188b0cb6f73ba63fc3",
+          "restored": "abb420ff278db0a6743a1167e36a7f1b8112d81d6aa1f5188b0cb6f73ba63fc3",
+          "verdict": {
+            "best": 482189085,
+            "state": "pass",
+            "worst": 526245455
+          }
+        },
+        {
+          "pair": [
+            1564938262343,
+            -100165766061
+          ],
+          "pattern": "plusQ",
+          "pilot": "ecd882591207fb90d63f771b2dcfc08f5e778090a25de167018d04e7672e77dd",
+          "restored": "ecd882591207fb90d63f771b2dcfc08f5e778090a25de167018d04e7672e77dd",
+          "verdict": {
+            "best": 3213976413,
+            "state": "pass",
+            "worst": 3258032783
+          }
+        },
+        {
+          "pair": [
+            1559514967426,
+            -94847715249
+          ],
+          "pattern": "minusQ",
+          "pilot": "c1ddd40c59f5ec53a67f6e362705726498ec2f25ac4b9b2c8f8e46e8f8900420",
+          "restored": "c1ddd40c59f5ec53a67f6e362705726498ec2f25ac4b9b2c8f8e46e8f8900420",
+          "verdict": {
+            "best": 3148703712,
+            "state": "pass",
+            "worst": 3192760082
+          }
+        },
+        {
+          "pair": [
+            1589562369233,
+            -70131799847
+          ],
+          "pattern": "plusG",
+          "pilot": "d7e70605c98ab34c4dee8789aac71e38724f95a9a6d3d02fab5c02db523271d3",
+          "restored": "d7e70605c98ab34c4dee8789aac71e38724f95a9a6d3d02fab5c02db523271d3",
+          "verdict": {
+            "best": 27864619114,
+            "state": "pass",
+            "worst": 27908675484
+          }
+        },
+        {
+          "pair": [
+            1534899118710,
+            -124889939867
+          ],
+          "pattern": "minusG",
+          "pilot": "c6c812a39d24f1174008afdae1a512fcf3f0618bd82262afc78b5d343607782e",
+          "restored": "c6c812a39d24f1174008afdae1a512fcf3f0618bd82262afc78b5d343607782e",
+          "verdict": {
+            "best": 26849464536,
+            "state": "pass",
+            "worst": 26893520906
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 73,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -165868395812,
+            -837527026064
+          ],
+          "pattern": "random",
+          "pilot": "fc930d9c73ed1a4d90a3dff31522953acb4071d5a347229699e4530ed50384c8",
+          "restored": "fc930d9c73ed1a4d90a3dff31522953acb4071d5a347229699e4530ed50384c8",
+          "verdict": {
+            "best": 1577731274,
+            "state": "pass",
+            "worst": 1630176775
+          }
+        },
+        {
+          "pair": [
+            -163187946911,
+            -838093003217
+          ],
+          "pattern": "plusQ",
+          "pilot": "0f3f6822fcba4e766a1809de1690ed5d7babb725afafb15ba21d37799213e5fd",
+          "restored": "0f3f6822fcba4e766a1809de1690ed5d7babb725afafb15ba21d37799213e5fd",
+          "verdict": {
+            "best": 2068697147,
+            "state": "pass",
+            "worst": 2121142649
+          }
+        },
+        {
+          "pair": [
+            -166444145265,
+            -834972791419
+          ],
+          "pattern": "minusQ",
+          "pilot": "2ecc3122b6d81dc63090e447a204b1fc9b0d498413d3b5839c9a9779de1f5cde",
+          "restored": "2ecc3122b6d81dc63090e447a204b1fc9b0d498413d3b5839c9a9779de1f5cde",
+          "verdict": {
+            "best": 2153480727,
+            "state": "pass",
+            "worst": 2205926228
+          }
+        },
+        {
+          "pair": [
+            -137473118126,
+            -809167152215
+          ],
+          "pattern": "plusG",
+          "pilot": "37775032346186c5e6da0b28bfe29fa66208763da69e268ca4bef00c917e1696",
+          "restored": "37775032346186c5e6da0b28bfe29fa66208763da69e268ca4bef00c917e1696",
+          "verdict": {
+            "best": 26804708353,
+            "state": "pass",
+            "worst": 26857153855
+          }
+        },
+        {
+          "pair": [
+            -192151928915,
+            -863905687787
+          ],
+          "pattern": "minusG",
+          "pilot": "02ce718c7bd295b5d8d14287250f7f80a526e28395aee13d2c48db93aeddd688",
+          "restored": "02ce718c7bd295b5d8d14287250f7f80a526e28395aee13d2c48db93aeddd688",
+          "verdict": {
+            "best": 27881381717,
+            "state": "pass",
+            "worst": 27933827219
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 74,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            751285776860,
+            -855066254472
+          ],
+          "pattern": "random",
+          "pilot": "46c7b6c32562620306a98e432e9516f0e341e321f1dcd48f03fa5f7e4ff766fd",
+          "restored": "46c7b6c32562620306a98e432e9516f0e341e321f1dcd48f03fa5f7e4ff766fd",
+          "verdict": {
+            "best": 1046849383,
+            "state": "pass",
+            "worst": 1083397811
+          }
+        },
+        {
+          "pair": [
+            751729369137,
+            -858037649684
+          ],
+          "pattern": "plusQ",
+          "pilot": "60b42862b0c3fd8c121e3a7017c3da1ea3c2052aff0cfcca6e95955b2b66501b",
+          "restored": "60b42862b0c3fd8c121e3a7017c3da1ea3c2052aff0cfcca6e95955b2b66501b",
+          "verdict": {
+            "best": 2246691735,
+            "state": "pass",
+            "worst": 2283240163
+          }
+        },
+        {
+          "pair": [
+            747908478172,
+            -854280701454
+          ],
+          "pattern": "minusQ",
+          "pilot": "6ce13cbc30991ddda327c67bd8560aca9ba057d27a20bbfbf11a3b5ec808d566",
+          "restored": "6ce13cbc30991ddda327c67bd8560aca9ba057d27a20bbfbf11a3b5ec808d566",
+          "verdict": {
+            "best": 2293900877,
+            "state": "pass",
+            "worst": 2330449305
+          }
+        },
+        {
+          "pair": [
+            777158922269,
+            -828785990944
+          ],
+          "pattern": "plusG",
+          "pilot": "74b124b9b2e9b69eff578fa61aef90cfc2a985e8ae7709efb067ed0d2cd7ef37",
+          "restored": "74b124b9b2e9b69eff578fa61aef90cfc2a985e8ae7709efb067ed0d2cd7ef37",
+          "verdict": {
+            "best": 26968418577,
+            "state": "pass",
+            "worst": 27004967005
+          }
+        },
+        {
+          "pair": [
+            722483026942,
+            -883536462328
+          ],
+          "pattern": "minusG",
+          "pilot": "0e9f7aa353bb3ee074f79cda08810620cf4646bc9294e55431b767d53281b0ee",
+          "restored": "0e9f7aa353bb3ee074f79cda08810620cf4646bc9294e55431b767d53281b0ee",
+          "verdict": {
+            "best": 27745504379,
+            "state": "pass",
+            "worst": 27782052807
+          }
+        }
+      ]
+    },
+    {
+      "action": [
+        4,
+        0
+      ],
+      "id": 75,
+      "quote": 0,
+      "trials": [
+        {
+          "pair": [
+            -1096143793779,
+            811324961513
+          ],
+          "pattern": "random",
+          "pilot": "dc1359bac7ca66df562046448972d415f9074b98609356d5ff7d3a7a41dcf375",
+          "restored": "dc1359bac7ca66df562046448972d415f9074b98609356d5ff7d3a7a41dcf375",
+          "verdict": {
+            "best": 958228465,
+            "state": "pass",
+            "worst": 1000760323
+          }
+        },
+        {
+          "pair": [
+            -1099472869809,
+            812135737945
+          ],
+          "pattern": "plusQ",
+          "pilot": "11bb6f7fd9cea3e5d7a320d0be0090fc6f7e673dd75fc19fc2dff72d732417de",
+          "restored": "11bb6f7fd9cea3e5d7a320d0be0090fc6f7e673dd75fc19fc2dff72d732417de",
+          "verdict": {
+            "best": 2538201850,
+            "state": "pass",
+            "worst": 2580733708
+          }
+        },
+        {
+          "pair": [
+            -1095151845854,
+            807697900383
+          ],
+          "pattern": "minusQ",
+          "pilot": "83c362f7f2255586567e74888503f71554e9aabb9b6fa5b8be9bf12208fe9426",
+          "restored": "83c362f7f2255586567e74888503f71554e9aabb9b6fa5b8be9bf12208fe9426",
+          "verdict": {
+            "best": 2626300807,
+            "state": "pass",
+            "worst": 2668832665
+          }
+        },
+        {
+          "pair": [
+            -1069948726118,
+            837262647955
+          ],
+          "pattern": "plusG",
+          "pilot": "b405b8f0cdd9b69b8256a299afde41050613d3397e97df365993957983d06549",
+          "restored": "b405b8f0cdd9b69b8256a299afde41050613d3397e97df365993957983d06549",
+          "verdict": {
+            "best": 26943409983,
+            "state": "pass",
+            "worst": 26985941841
+          }
+        },
+        {
+          "pair": [
+            -1124681382820,
+            782576383416
+          ],
+          "pattern": "minusG",
+          "pilot": "3c391c04937112b892351bccd5335cdeb42191a385dfc06eff30ff078a010f4e",
+          "restored": "3c391c04937112b892351bccd5335cdeb42191a385dfc06eff30ff078a010f4e",
+          "verdict": {
+            "best": 27747817774,
+            "state": "pass",
+            "worst": 27790349632
+          }
+        }
+      ]
+    }
+  ],
+  "scale": 1000000000000
+}
