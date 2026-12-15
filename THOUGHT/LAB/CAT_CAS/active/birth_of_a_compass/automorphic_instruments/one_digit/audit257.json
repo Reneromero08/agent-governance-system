@@ -1,0 +1,31 @@
+{
+  "atoms": 3510,
+  "bracket": {
+    "0": 9,
+    "1": 54,
+    "2": 189,
+    "3": 54
+  },
+  "contrasts": 233,
+  "counts": {
+    "contrast": 233,
+    "pairs": 219
+  },
+  "inputs": {
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "audit257.py": "76bdf96f45f033ea2f88b73d1f59a2eb931318b94d641617c3c7be7c5a891cc4",
+    "bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "frame257.json": "4df4f45c14378432eb68f7f2508eec31b9590b68a124b9b0914767473a8a336b",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "instrument257.py": "8395151ea2e39a732809bbb8cafae4d857a14de3814fb6b7cfba77ac6212a3a9",
+    "joint257.json": "d2766d23cae8b159c5e4c85d0d2ea0a4817e22d200ab5c254081bab832733435",
+    "joint257.py": "635ce7572b66fed61067f29f0710e2e7399263c234a733d6364ed2f7f51e10bd",
+    "limits257.json": "55ba4cbb376bdf92a8bf53f422f200ce68e4bee551d00d2b9801202682826d58",
+    "limits257.py": "648705000a0c60a8322721c11581c1ad763324694fa7ffbe2dad5aae19dcc0fb",
+    "outer257.json": "4a4fe448cad8af679b3f795ac3ab615454f332903cf075de760e257192dfd1e4",
+    "outer257.py": "a25af7550a3422c08d77b00857c9df371f43833493be4f75034b94bb8fe5d731",
+    "residual257.json": "33190b57a37f6a4ad7eeecd612ebac9de33c3970dd0f56a4d75a267b6dcd241f",
+    "residual257.py": "8e6761f2e8a8d969781c139c758d2d6ccd691e280c9887981ce96f16039badf4"
+  },
+  "pairs": 73
+}
