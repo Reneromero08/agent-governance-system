@@ -1,4 +1,4 @@
-<!-- CONTENT_HASH: 0ef5677d28ed13d674662b20a23062999ea39d84ae007bb16f0f523968ce44e0 -->
+<!-- CONTENT_HASH: a4da1e52cf8da999c264e747bad4e8655ca4741a09346069b5d9f82f9924f8ad -->
 
 # Agent Governance System (AGS)
 
@@ -99,35 +99,58 @@ In a separate [recovery test](NAVIGATION/PROOFS/CATALYTIC/PROOF_CATALYTIC_REPORT
 
 ## Research gallery
 
-**How much meaning survives compression?** The Living Formula proposes $R = (E / \nabla S)\cdot\sigma(f)^{D_f}$. It describes resonance ($R$) in terms of essence ($E$), an entropy gradient ($\nabla S$), symbolic compression ($\sigma(f)$) and effective dimension ($D_f$). The [Formula Lab](THOUGHT/LAB/FORMULA/FORMULA_MAP.md) defines the quantities for each test and compares predictions with baselines. Whether the same geometry emerges across models is [still open](THOUGHT/LAB/FORMULA/active/v2_3/INDEX.md).
+### The Geometry of Knowability
 
-| [NEO Relay · Can eight numbers carry a digit?](THOUGHT/LAB/PLATONIC_IDEALISM/RELAY.md#final-confirmation--all-six-criteria-passed) | [HOLO · Which layers should you compress?](THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation) |
-| :--- | :--- |
-| [![Correct out of 261. Writes disabled 34, native pair 74, recovered Qwen to MiniLM 120, encoders bypassed 202, pixel PCA with five neighbors 250.](.github/readme/relay-digits.svg)](.github/readme/relay-digits.svg) | [![GPT-2 perplexity. Original 145.55, last six layers compressed 201.64, first six compressed 337.74. Lower is better.](.github/readme/gpt2-cache.svg)](.github/readme/gpt2-cache.svg) |
-| Qwen and MiniLM using recovered sensor coordinates identified **120 of 261** digits. Bypassing both encoders scored **202**. A full replay needs private CatCAS data. | Compressing either half of GPT-2 at rank 9 saved **49.4%** of persistent key/value cache bytes. Perplexity rose less for the last six layers than for the first six. Peak memory and speed remain unmeasured. |
-
-<details>
-<summary><strong>The Geometry of Knowability</strong> · Interlocking tetrahedra and a five-minute Python demo</summary>
+**Can you map an entire world and still have no way to tell which corner you’re in?**
 
 <p align="center">
   <a href="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md">
-    <img src="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/figures/knowability/pair-readings.png" width="600" alt="Opposite vertices of a four-dimensional cube give identical pair readings. The eight distinct readings form two interlocking tetrahedra.">
+    <img src="THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/figures/knowability/pair-readings.png" width="720" alt="Two circled, opposite corners of a tesseract map to the same orange diamond. The eight possible readings form two interlocking tetrahedra inside a cube.">
   </a>
 </p>
 
-Flip all four switches. Every sign changes, yet the first switch still agrees with the same neighbors. Comparing it with the other three collapses sixteen states to eight readings. Group the readings by whether the number of disagreements is even or odd. Each group forms one tetrahedron in [The Geometry of Knowability](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md).
+Flip all four switches and you move between the circled corners of the tesseract. Compare the first switch with each of the others and you get the same answers at both corners — *agree, disagree, agree*. That’s why **16 states produce only 8 readings**. Even numbers of disagreements give the blue tetrahedron, odd numbers the orange one. Together they form the *stella octangula*.
 
-**How much can one measurement tell you?** Hide the wiring and ask whether the first two outputs agree when all inputs are on. The [demo](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py) checks all 384 probes against all 384 possible wirings. Each wiring consistent with a reading gets a vote. Confidence is the winning share. Coverage is how often you meet your confidence requirement.
+[Read the illustrated essay](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md) · [Follow the geometry into Platonic Idealism](THOUGHT/LAB/PLATONIC_IDEALISM/CATALYTIC_COMPUTING.md)
+
+**How often can you answer?** In the [four-port experiment](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/README.md), two plans average 75% confidence with the same variance. At a 75% confidence threshold, Plan A qualifies **25%** of the time and Plan B **83⅓%**. Require unanimity and A wins by **1/12**, the largest possible gap for plans with equal mean and variance in this model. [![Formally proved](.github/readme/lean-proof.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/Knowability.lean#L160-L185)
+
+<details>
+<summary>Replay the five-minute experiment with Python alone</summary>
+
+Hide the wiring. With all inputs on, do the first two outputs agree? The [demo](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py) checks all 384 probes against all 384 possible wirings. Each wiring consistent with a reading gets a vote. Confidence is the winning share. Coverage is how often a plan meets the threshold.
 
 ```sh
 python3 -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/demo.py
 ```
 
-Both plans average 75% confidence with identical variance. Require at least 75% and Plan B qualifies **83⅓%** of the time against A’s **25%**. Require unanimity and A wins by **1/12**, the largest possible gap at equal mean and variance in this model. [![Formally proved](.github/readme/lean-proof.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/geometry_of_knowability/Knowability.lean#L160-L185)
-
-In a [related test](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/README.md), pairs of readings settled **181 of 190** questions where a single reading left the answers equally likely. A second implementation in this repository checked the result. [![Independent replay](.github/readme/independent-replay.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/verify.py#L58-L111)
+Add `--threshold 4/5` to see why Plan A already wins at 80%. In a [related test](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/README.md), pairs of readings settled **181 of 190** questions where a single reading left the answers equally likely. A second implementation in this repository checked that result. [![Independent replay](.github/readme/independent-replay.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/verification/verify.py#L58-L111)
 
 </details>
+
+### Platonic Idealism Lab
+
+**Do different models learn the same map of meaning?** The [Platonic Idealism lab](THOUGHT/LAB/PLATONIC_IDEALISM/README.md) tests whether a relationship learned in one model can help another recover the same concept.
+
+In [one experiment](THOUGHT/LAB/PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_proof.py), eight words including *king* and *water* served as landmarks to align MiniLM and E5. On eight other words, including *queen* and *fire*, [mean cosine similarity](THOUGHT/LAB/PLATONIC_IDEALISM/experiments/eigen_alignment/eigen_alignment_results.json) between the reconstructed coordinates rose from **−0.0053 to 0.8377**.
+
+A [synthetic control](THOUGHT/LAB/_refactor/handoffs/BOARD-20261214050510.md) shows why we also test retrieval. Two alignments preserved every point’s ten nearest neighbors. The one trained on correct pairs recovered **218 of 218** matches across maps. The one trained on shuffled pairs recovered **2 of 218**. The broader [question of shared geometry](THOUGHT/LAB/FORMULA/active/v2_3/INDEX.md) remains open.
+
+### NEO3000 · Catalytic inference
+
+**Can a model borrow memory for a calculation and return every byte intact?** [Neo3000](https://github.com/Reneromero08/Neo3000) is our local inference engine, developed in a separate repository. It brings [CAT_CAS](THOUGHT/LAB/CAT_CAS/MISSION.md) experiments into a runtime built on `llama.cpp`.
+
+- **Qwen lookup.** In a [four-item test](https://github.com/Reneromero08/Neo3000/blob/c5af8d59eceb59175a283fcf90dde39cec01c590/lab/CHECKPOINT.md#catcas-startup-and-route-order), native and projected inputs produced identical output scores in **27 of 32** comparisons on a cold start and **32 of 32** after an unrelated warm-up. Reversing the execution order gave the same counts.
+- **Inside Qwen.** In the [V15 experiment documented in AGS](THOUGHT/LAB/PLATONIC_IDEALISM/NEO_V15.md#4-the-complete-beta-matrix-inside-qwen), replacing one matrix multiplication in Qwen3.5-0.8B preserved all **512 gate values** and **32 final hidden vectors** byte for byte. The exact method required more arithmetic. The only variant that met the size target lost precision.
+
+### How much meaning survives compression?
+
+The Living Formula proposes $R = (E / \nabla S)\cdot\sigma(f)^{D_f}$. It describes resonance ($R$) in terms of essence ($E$), an entropy gradient ($\nabla S$), symbolic compression ($\sigma(f)$) and effective dimension ($D_f$). The [Formula Lab](THOUGHT/LAB/FORMULA/FORMULA_MAP.md) defines the quantities for each test and compares predictions with baselines.
+
+| [NEO Relay · Can eight numbers carry a digit?](THOUGHT/LAB/PLATONIC_IDEALISM/RELAY.md#final-confirmation--all-six-criteria-passed) | [HOLO · Which layers should you compress?](THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation) |
+| :--- | :--- |
+| [![Correct out of 261. Writes disabled 34, native pair 74, recovered Qwen to MiniLM 120, encoders bypassed 202, pixel PCA with five neighbors 250.](.github/readme/relay-digits.svg)](.github/readme/relay-digits.svg) | [![GPT-2 perplexity. Original 145.55, last six layers compressed 201.64, first six compressed 337.74. Lower is better.](.github/readme/gpt2-cache.svg)](.github/readme/gpt2-cache.svg) |
+| Qwen and MiniLM using recovered sensor coordinates identified **120 of 261** digits. Bypassing both encoders scored **202**. A full replay needs private CatCAS data. | Compressing either half of GPT-2 at rank 9 saved **49.4%** of persistent key/value cache bytes. Perplexity rose less for the last six layers than for the first six. Peak memory and speed remain unmeasured. |
 
 ## Explore the Lab
 
