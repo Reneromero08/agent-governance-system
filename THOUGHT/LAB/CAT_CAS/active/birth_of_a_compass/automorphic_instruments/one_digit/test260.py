@@ -67,7 +67,21 @@ def collision():
                 log_ticks=largest,unit=10**24)
 
 
+def transform(n,a,b,y):
+    # The frozen T(0) shortcut only handled a=b. Distinct frequencies
+    # never call that branch. Include the middle ramp in general.
+    if y is not None or a==b:
+        return product(n,a,b,y)
+    a,b = sorted((a,b))
+    flat = a*b*(2*n-2*b+1)
+    ramp = a*(b-a)*(b+a-1)
+    edge = a*(a-1)*(2*a-1)//3
+    return (flat+ramp+edge)/arb(a*b*(2*n-a)*(2*n-b))
+
+
 def gram():
+    need(product(2,1,2)==arb(1)/4 and
+         (transform(2,1,2,None)-arb(1)/3).contains(0),"Lost unused-branch failure")
     # Small exact-shape checks include coinciding corners at zero.
     small = 0
     for n in range(1,10):
@@ -77,7 +91,10 @@ def gram():
                     value = sum(min(a,n-abs(j))*min(b,n-abs(j))*
                                 ((j*y).cos() if y is not None else arb(1))
                                 for j in range(1-n,n))/(a*b*(2*n-a)*(2*n-b))
-                    need((product(n,a,b,y)-value).contains(0),"Small trapezoid")
+                    actual = transform(n,a,b,y)
+                    need((actual-value).contains(0),"Small trapezoid")
+                    if y is not None or a==b:
+                        need((product(n,a,b,y)-value).contains(0),"Used branch")
                     small += 1
     # Floating diagnostic against direct sampled inner products.
     # All mathematical upper bounds still use interval arithmetic.
@@ -94,7 +111,8 @@ def gram():
         for j in range(i+1):
             b = h[j]
             x,y = phase[i],phase[j]
-            g = (product(n,a,b,x-y if i!=j else None)+product(n,a,b,x+y))/2
+            need(x+y>0 and (i==j or x-y>0),"Diagonal dispatch")
+            g = (transform(n,a,b,x-y if i!=j else None)+transform(n,a,b,x+y))/2
             need(abs(float(g)-direct[i,j])<1e-14,"Full trapezoid")
             checked += 1
     return dict(toy=small,full=checked,absolute_tolerance="1e-14")
