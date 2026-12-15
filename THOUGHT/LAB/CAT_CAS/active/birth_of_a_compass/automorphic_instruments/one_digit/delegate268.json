@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "dfd63d00c0b8df0e204283cead7c74fe",
+  "reports": [
+    {
+      "job": "reflection",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d85fbf6c9ffeSabvDi3hZ0b3qL",
+      "input_sha256": "9e3ed83c5385f4f089b776c5654f68bde8bc1ddead8b46713b6733220fad7465",
+      "answer_sha256": "86d39156b881a1d281ac026d87feb67ea42f63f3ed003282e5ad84dca1a2bf63",
+      "review": "Accepted reflection as a diagnostic and the two-contour Rouche implication. Direct prime-tail bounds in the critical strip would not follow."
+    },
+    {
+      "job": "tail",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d85fbf2cdffeqRuspj1AVU6k5g",
+      "input_sha256": "45c74bbc8e29020607ff9bec8f441c2695812090160c882c9e190679c7d81e81",
+      "answer_sha256": "c0ae51f257874fa8fa60d4def5276fac55ccf5c8bfe15f86d62b10a6c50036e3",
+      "review": "Used the integral representation and angular limit. Replaced the decaying-coefficient assumption with polynomial growth and exponential Bessel decay. Did not infer convergence of small-radius power sums."
+    },
+    {
+      "job": "extension",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d85fbf6adffe9MjTL1dYD0OFUY",
+      "input_sha256": "df7dd2bd1c55701d060514abb68f2401e42ae3845e6a953646c06450a069cc09",
+      "answer_sha256": "ae23acd78197d1a68ebeeadaa5e0b7e9b58a47cee965dd8f8b4588cdbe4e17f4",
+      "review": "Rejected the proposed equality of conjugate-prime traces. Equation 5.11 and the signed anchor allow distinct real traces. A double zero of the finite angular sum is not a repeated local Euler root."
+    },
+    {
+      "job": "bound",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "session": "ses_d85fbf688ffe21Eg1Eu2Jja5v7",
+      "input_sha256": "bf83f334f5beb262e87c2924024e552de631df18724107f92eedb2ab878a3862",
+      "answer_sha256": "39374a9306eabee211f8aacb814d0516a908b20d585b929cdbeb4b0416c67a9b",
+      "review": "Used a bounded spectral interval and even Mellin tests. Derived the explicit inversion weights and independent kernel bounds instead of treating a strip integral estimate as a certificate."
+    }
+  ]
+}
