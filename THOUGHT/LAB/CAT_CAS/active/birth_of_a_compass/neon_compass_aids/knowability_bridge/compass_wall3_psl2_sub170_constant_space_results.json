@@ -1,0 +1,315 @@
+{
+  "wave": "33C",
+  "exponents": {
+    "barrington_1989_a5": {
+      "ks": [
+        2,
+        2
+      ],
+      "bits": 6,
+      "asym": 2.0,
+      "sym": 2.0,
+      "split": [
+        0.5,
+        0.5
+      ]
+    },
+    "wave31c_w8_a5": {
+      "ks": [
+        2,
+        3,
+        3
+      ],
+      "bits": 7,
+      "asym": 1.856686,
+      "sym": 1.892789,
+      "split": [
+        0.445257,
+        0.277371,
+        0.277371
+      ]
+    },
+    "wave33c_tier1_psl27_w12": {
+      "ks": [
+        2,
+        4,
+        4,
+        2
+      ],
+      "bits": 8,
+      "asym": 1.689663,
+      "sym": 1.792481,
+      "split": [
+        0.366025,
+        0.133975,
+        0.133975,
+        0.366025
+      ]
+    },
+    "wave33c_tier2_psl217_w16": {
+      "ks": [
+        2,
+        4,
+        4,
+        4,
+        2
+      ],
+      "bits": 12,
+      "asym": 1.63093,
+      "sym": 1.722706,
+      "split": [
+        0.333333,
+        0.111111,
+        0.111111,
+        0.111111,
+        0.333333
+      ]
+    }
+  },
+  "impossibility_ceilings": {
+    "m3_L7_every_group": "PROVEN IMPOSSIBLE (centralizer reduction: 0 solutions in EVERY group G)",
+    "m4_U5_a5": "0 solutions across all conjugacy classes of A_5 (all centralizers abelian)",
+    "m5_L16_psl27": "0 solutions even allowing arbitrary non-involution elements in PSL(2,7) (Sylow-2 D_4 ceiling)",
+    "m6_L20_psl231": "0 solutions in uncapped PSL(2,31) involution search"
+  },
+  "tier1_psl27_8bit": {
+    "generators": {
+      "a": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "b": [
+        1,
+        2,
+        6,
+        6
+      ],
+      "c": [
+        1,
+        4,
+        3,
+        6
+      ],
+      "out": [
+        3,
+        4,
+        1,
+        4
+      ],
+      "sols": 32,
+      "pok": 1
+    },
+    "sym_benchmarks": [
+      {
+        "N": 16,
+        "depth": 2,
+        "bits": 8,
+        "ops": 576,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0
+      },
+      {
+        "N": 256,
+        "depth": 4,
+        "bits": 8,
+        "ops": 82944,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0003
+      },
+      {
+        "N": 4096,
+        "depth": 6,
+        "bits": 8,
+        "ops": 11943936,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0425
+      },
+      {
+        "N": 16384,
+        "depth": 7,
+        "bits": 8,
+        "ops": 143327232,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.4853
+      },
+      {
+        "N": 65536,
+        "depth": 8,
+        "bits": 8,
+        "ops": 1719926784,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 5.7804
+      }
+    ],
+    "asym_benchmarks": [
+      {
+        "N": 1000,
+        "bits": 8,
+        "ops_per_eval": 333312,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0051
+      },
+      {
+        "N": 10000,
+        "bits": 8,
+        "ops_per_eval": 17111040,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.2536
+      },
+      {
+        "N": 16384,
+        "bits": 8,
+        "ops_per_eval": 46104576,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.6829
+      }
+    ],
+    "nc1_1024": {
+      "N": 1024,
+      "depth": 5,
+      "bits": 8,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest_errs": 0,
+      "nk3": 1,
+      "sec": 0.0216
+    }
+  },
+  "tier2_psl217_12bit": {
+    "generators": {
+      "a": [
+        0,
+        1,
+        16,
+        0
+      ],
+      "b": [
+        0,
+        2,
+        8,
+        0
+      ],
+      "c": [
+        1,
+        7,
+        7,
+        16
+      ],
+      "out": [
+        0,
+        4,
+        4,
+        0
+      ],
+      "sols": 256,
+      "pok": 1
+    },
+    "sym_benchmarks": [
+      {
+        "N": 25,
+        "depth": 2,
+        "bits": 12,
+        "ops": 1024,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0
+      },
+      {
+        "N": 625,
+        "depth": 4,
+        "bits": 12,
+        "ops": 262144,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0085
+      },
+      {
+        "N": 3125,
+        "depth": 5,
+        "bits": 12,
+        "ops": 4194304,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.1358
+      },
+      {
+        "N": 15625,
+        "depth": 6,
+        "bits": 12,
+        "ops": 67108864,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 2.1663
+      },
+      {
+        "N": 78125,
+        "depth": 7,
+        "bits": 12,
+        "ops": 1073741824,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 35.4583
+      }
+    ],
+    "asym_benchmarks": [
+      {
+        "N": 1000,
+        "bits": 12,
+        "ops_per_eval": 171136,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 0.0296
+      },
+      {
+        "N": 10000,
+        "bits": 12,
+        "ops_per_eval": 8674816,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 1.4356
+      },
+      {
+        "N": 15625,
+        "bits": 12,
+        "ops_per_eval": 24334336,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 3.7621
+      },
+      {
+        "N": 20000,
+        "bits": 12,
+        "ops_per_eval": 24318976,
+        "errs": 0,
+        "rest_errs": 0,
+        "sec": 3.7885
+      }
+    ],
+    "nc1_625": {
+      "N": 625,
+      "depth": 4,
+      "bits": 12,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest_errs": 0,
+      "nk3": 1,
+      "sec": 0.0625
+    }
+  },
+  "tape_sha256_before": "b16fe1bc1650a0259b2c8a3f32fe0d748f4a842dec4701a9afe90379049a0528",
+  "tape_sha256_after": "b16fe1bc1650a0259b2c8a3f32fe0d748f4a842dec4701a9afe90379049a0528",
+  "tape_restored": true,
+  "elapsed_s": 55.09
+}
