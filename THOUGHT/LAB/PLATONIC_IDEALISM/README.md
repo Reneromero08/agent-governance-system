@@ -1,6 +1,6 @@
 # Platonic Idealism
 
-[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · A 64-input beta replication, the six-step arithmetic failure and the prospective three-receiver trial. Includes the CatCAS recovery boundary.
+[**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · The eight-position Qwen intervention passed all 56 checks. Both blinded panels verified exact tape recovery. Only 13/42 transfer comparisons passed and MPNet changed 16 signs against dense reconstruction. Neo3000 eb2d212.
 
 [**NEO on V15 dirty tape**](NEO_V15.md) · A byte-exact Qwen gate substitution and a separate shared J test with two receivers. Includes rollback, abstentions and the failed compact factors.
 
