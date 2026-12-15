@@ -1,0 +1,172 @@
+{
+  "high": 92000000000,
+  "inputs": {
+    "CompassMargin.lean": "6978600f8d8328d8a82ea1db8224cba679f0eaf55ec6deda1f32c66f5ee072b0",
+    "boundary260.json": "dfa630cfabf5ca16a141d7f1fc8021affdbe0e973542957f6775bbdd44066df5",
+    "boundary260.py": "c40782f01f3bbdc486d4cce02470171e7234c2cc422d2aa8fdafe261fce9cabb",
+    "frame257.py": "e39605b283c4fe89889cfa20d82710a20e85c608d7515c87f99573fc1224e9a2",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "margin260.py": "36dc94bb9e1e6ec26e521bfb82765dcfc1ab56df8e1f24b366dba47a4425e305",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "test260.json": "00b561b3fa2e1d1afa83f9d6f3ba7f26a47d74c80067d54e61c1ca0d6ca584c5",
+    "theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "tight260.py": "477deac496a27e405ee8c1d293153fdbc5116fb1e8c3608c7a1e670e85f3cc4c",
+    "verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576"
+  },
+  "lean": {
+    "dependencies": {
+      "automatic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "growth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "linear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "offset": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "overlap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "perp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "price": []
+    },
+    "lock_sha256": "8ca1306cabb4057bcbae86d9203227e8d6a10ca32ab02b8ded04aabeaf590b97",
+    "sha256": "6978600f8d8328d8a82ea1db8224cba679f0eaf55ec6deda1f32c66f5ee072b0",
+    "status": "lean_kernel_verified"
+  },
+  "low": 3696000000,
+  "max_margin": "1/100000",
+  "necessary": {
+    "derivative": [
+      2784532804758,
+      2784532804759
+    ],
+    "lateral": [
+      101946316339,
+      101946316340
+    ],
+    "max_shift": "1/168000",
+    "motion": [
+      6738780997313,
+      6738780997314
+    ],
+    "prime": 4549,
+    "real": [
+      655738583709,
+      655738583710
+    ],
+    "sensor_at_scale_24": [
+      446781189449301,
+      446781189449302
+    ]
+  },
+  "prices": {
+    "1/100000": {
+      "communication": 0,
+      "iterations": 62,
+      "lower": 32,
+      "precision_units": 378880,
+      "sites": 10240,
+      "unpromised": 38,
+      "upper": 37
+    },
+    "1/1000000": {
+      "communication": 0,
+      "iterations": 64,
+      "lower": 36,
+      "precision_units": 409600,
+      "sites": 10240,
+      "unpromised": 41,
+      "upper": 40
+    },
+    "1/10000000": {
+      "communication": 0,
+      "iterations": 66,
+      "lower": 39,
+      "precision_units": 440320,
+      "sites": 10240,
+      "unpromised": 44,
+      "upper": 43
+    },
+    "1/100000000": {
+      "communication": 0,
+      "iterations": 68,
+      "lower": 42,
+      "precision_units": 481280,
+      "sites": 10240,
+      "unpromised": 48,
+      "upper": 47
+    },
+    "1/10000000000": {
+      "communication": 0,
+      "iterations": 72,
+      "lower": 49,
+      "precision_units": 542720,
+      "sites": 10240,
+      "unpromised": 54,
+      "upper": 53
+    },
+    "1/1000000000000": {
+      "communication": 0,
+      "iterations": 77,
+      "lower": 55,
+      "precision_units": 614400,
+      "sites": 10240,
+      "unpromised": 61,
+      "upper": 60
+    },
+    "1/10000000000000000": {
+      "communication": 0,
+      "iterations": 85,
+      "lower": 69,
+      "precision_units": 747520,
+      "sites": 10240,
+      "unpromised": 74,
+      "upper": 73
+    },
+    "1/1000000000000000000000000": {
+      "communication": 0,
+      "iterations": 103,
+      "lower": 95,
+      "precision_units": 1024000,
+      "sites": 10240,
+      "unpromised": 101,
+      "upper": 100
+    }
+  },
+  "sufficient": {
+    "exact_upper": "21524330996226860993115432718697/237500000000000000000",
+    "numerical_room": 1000000000
+  },
+  "unit": 1000000000000
+}
