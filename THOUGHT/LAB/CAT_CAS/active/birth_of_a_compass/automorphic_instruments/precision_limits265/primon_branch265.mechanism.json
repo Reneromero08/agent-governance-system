@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_branch265",
+  "title": "Add the hit excluded by a child support",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassMask.lean",
+  "entry_object": "primon_265_child",
+  "exit_object": "primon_265_sites",
+  "objects": [
+    {
+      "object_id": "primon_265_child",
+      "description": "Minimum demand proved by each child in a valid support certificate.",
+      "fields": [
+        {
+          "name": "child",
+          "label": "primon265_child",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 10239
+        }
+      ],
+      "witness": {
+        "child": 7
+      }
+    },
+    {
+      "object_id": "primon_265_sites",
+      "description": "Lower bound on distinct visits on a successful path.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "primon265_sites",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 10240
+        }
+      ],
+      "witness": {
+        "sites": 8
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_branch265",
+      "src": "primon_265_child",
+      "dst": "primon_265_sites",
+      "law_expr": "sites = child + 1",
+      "provenance": "derived",
+      "domain_proof_id": "CompassMask.branch",
+      "assumptions": [
+        "Every solution hits the pivot and every pivot member lies outside at least one child support. All child demands hold on the same path."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

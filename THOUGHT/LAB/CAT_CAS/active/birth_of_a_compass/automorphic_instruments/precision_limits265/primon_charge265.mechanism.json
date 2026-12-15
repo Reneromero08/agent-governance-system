@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_charge265",
+  "title": "Price the forced visits in the fixed sensor code",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassMask.lean",
+  "entry_object": "primon_265_sites",
+  "exit_object": "primon_265_sensor",
+  "objects": [
+    {
+      "object_id": "primon_265_sites",
+      "description": "Lower bound on distinct visits on a successful path.",
+      "fields": [
+        {
+          "name": "sites",
+          "label": "primon265_sites",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 10240
+        }
+      ],
+      "witness": {
+        "sites": 8
+      }
+    },
+    {
+      "object_id": "primon_265_sensor",
+      "description": "Minimum sensor bits implied by the visit bound under the fixed code.",
+      "fields": [
+        {
+          "name": "sensor",
+          "label": "primon265_sensor",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 645120
+        }
+      ],
+      "witness": {
+        "sensor": 504
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_charge265",
+      "src": "primon_265_sites",
+      "dst": "primon_265_sensor",
+      "law_expr": "sensor = 63 * sites",
+      "provenance": "derived",
+      "domain_proof_id": "CompassMask.charge",
+      "assumptions": [
+        "Each distinct hit uses a separate signed 63-bit reading. This prices a lower bound under the given wire format."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
