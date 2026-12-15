@@ -1,0 +1,63 @@
+{
+  "skill": "delegate",
+  "mode": "complementary",
+  "batches": [
+    {
+      "receipt": "5554b3cdeb6de1535ea114c8baeacb35",
+      "reports": [
+        {
+          "job": "pilot",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "c54cdc2ba0f1be4bd3f94f415d7abf5a0bb0b1ea088bb1ba36aeedcb070ea2bf",
+          "answer_sha256": "e30cc5f59f24e6a64b1ba8a39264d3650a5a687334784c2b10df6c0a46937a98",
+          "reused": false,
+          "helpers": 0
+        },
+        {
+          "job": "attack",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "2283f381097bdc10bf517886894dd43dd1c2218c1023487a4fafc28634ea19c0",
+          "answer_sha256": "dc66933843e81f9d0a3c1843fcd457c9357f060e3a345695367aedcc664e508e",
+          "reused": false,
+          "helpers": 0
+        },
+        {
+          "job": "reference",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "e2fbfaf4daf930c930d2180509a742ddaee87a356f041b1e964bbd5cdfc3b93e",
+          "answer_sha256": "130cf2030231103d7519c00e870e992bf20695c8c4c66db62ca6176beea5d582",
+          "reused": false,
+          "helpers": 0
+        }
+      ]
+    },
+    {
+      "receipt": "8978b96aab4a7963cd2b9fc5ca31d429",
+      "reports": [
+        {
+          "job": "envelope",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "589fc00fd7fb3a802153df2c0f14bc1c27a46404b4fbce1fde2835aec79c850a",
+          "answer_sha256": "c14101d841993a17cdaf7d71f2fcc952b1523a3694dd8724d3aa05a93b170512",
+          "reused": false,
+          "helpers": 0
+        },
+        {
+          "job": "minimum",
+          "model": "opencode-go/deepseek-v4.1-flash",
+          "input_sha256": "ad84a8d089f7b96f3dd5d535cf794b125f3e2fbbad4f3d8521b6f9a0fcbb7077",
+          "answer_sha256": "40e93aa791fa6deca8363d8aeaa2abd8c0975ac802656df61e2355da85bab2ec",
+          "reused": false,
+          "helpers": 0
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "pilot": "Sealed independent pilot and fresh perturbations. Distinguish individual pilots from the later all-pilot bound.",
+    "attack": "Rejected the claim that separately maximizing F,G while holding S,Q fixed certifies a failure. Replay signs on all four rows of the same tape.",
+    "reference": "The brief had no answer hashes. The automatically generated job identifier was not an answer. Retain inclusive .03 comparisons and conditional cosine inversion.",
+    "envelope": "Keep both cross terms, the positive-root guard and the .012 bias check. Verify interval transport independently.",
+    "minimum": "Test all admissible errors at the chosen tier. To justify a minimum for a fixed estimator replay a concrete failing input at the preceding tier."
+  }
+}
