@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_margin262",
+  "title": "Recover the uniform error at a fixed boundary margin",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassDisk.lean",
+  "entry_object": "primon_diskratio",
+  "exit_object": "primon_diskerror",
+  "objects": [
+    {
+      "object_id": "primon_diskratio",
+      "description": "Perturbation to margin ratio at the double-zero equality case.",
+      "fields": [
+        {
+          "name": "ratio",
+          "label": "primon262_ratio",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "ratio": "9/25"
+      }
+    },
+    {
+      "object_id": "primon_diskerror",
+      "description": "Absolute uniform perturbation for a boundary margin of one half.",
+      "fields": [
+        {
+          "name": "error",
+          "label": "primon262_error",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "error": "9/50"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_margin262",
+      "src": "primon_diskratio",
+      "dst": "primon_diskerror",
+      "law_expr": "error = ratio / 2",
+      "provenance": "derived",
+      "domain_proof_id": "CompassDisk.half",
+      "assumptions": [
+        "Use margin one half and a ratio below one. The analytic justification is separate."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

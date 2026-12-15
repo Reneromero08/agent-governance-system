@@ -1,0 +1,141 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "4e9d568516017a45c6dc87b287b1fd9309233982c7f56f2d4470192cb5bf01e1",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_margin262.mechanism.json",
+    "mechanism_id": "primon_margin262",
+    "mechanism_receipt_hash": "d4df538cf4ca56a337039e53cdcfe30ef5e9288325e467b991d1f4d4137136df",
+    "numerical_results": [
+      {
+        "actual": 139.0,
+        "description": "Replay primes",
+        "error": null,
+        "passed": true,
+        "predicted": 139.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "primes"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay miss",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "miss"
+      },
+      {
+        "actual": 60275071.0,
+        "description": "Replay witness",
+        "error": null,
+        "passed": true,
+        "predicted": 60275071.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "witness"
+      },
+      {
+        "actual": 62025793.0,
+        "description": "Replay diameter",
+        "error": null,
+        "passed": true,
+        "predicted": 62025793.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "diameter"
+      },
+      {
+        "actual": 1750722.0,
+        "description": "Replay gap",
+        "error": null,
+        "passed": true,
+        "predicted": 1750722.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "gap"
+      },
+      {
+        "actual": 1000000000000.0,
+        "description": "Replay unit",
+        "error": null,
+        "passed": true,
+        "predicted": 1000000000000.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "unit"
+      }
+    ],
+    "record_sha256": "b2f6c67a2801cc61f462356b0f13045541a7431eb4ff3146fd99845b2734a258",
+    "upstream_receipt_hash": "17ded29d1899b9d68435837d7c0f69e0bc07f6d7110d5ae7fbc36cb28f6d587a"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "4e9d568516017a45c6dc87b287b1fd9309233982c7f56f2d4470192cb5bf01e1",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_margin262.mechanism.json",
+      "mechanism_id": "primon_margin262",
+      "mechanism_receipt_hash": "d4df538cf4ca56a337039e53cdcfe30ef5e9288325e467b991d1f4d4137136df",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "b2f6c67a2801cc61f462356b0f13045541a7431eb4ff3146fd99845b2734a258"
+    },
+    "operation": "evidence_primon_margin262",
+    "parent_receipt_hash": "d4df538cf4ca56a337039e53cdcfe30ef5e9288325e467b991d1f4d4137136df",
+    "post_sha256": "6b7a03aece6794fe8271abb39994a99d54f06e28aa8088348f2da112743b3010",
+    "pre_sha256": "b2f6c67a2801cc61f462356b0f13045541a7431eb4ff3146fd99845b2734a258",
+    "pure_catalytic": false,
+    "receipt_hash": "132cd4b15fe2429fb08329aaf5a0587c2f020a511b214249370ce0514d998865",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Prices at margin one half. The shared-tape obstruction uses separate interval bounds.",
+  "transfers": [
+    {
+      "distance": "3/5",
+      "error": {
+        "error": "9/50"
+      },
+      "initial": {
+        "distance": "3/5"
+      },
+      "lock": "78b04068f5d196a6505ea11f9b04daaa769fad47407202f3bdf0b4a20e651bd2",
+      "mid": {
+        "ratio": "9/25"
+      },
+      "point": "3bdce805a6344cf20a8900c924577b5bb09e3de7e3c1f239ac90cd16bbf12ab0"
+    },
+    {
+      "distance": "4/5",
+      "error": {
+        "error": "8/25"
+      },
+      "initial": {
+        "distance": "4/5"
+      },
+      "lock": "22df24bc914523acc07e5f29af9b63f55baf78902bdece844e0b43630fe43438",
+      "mid": {
+        "ratio": "16/25"
+      },
+      "point": "680ce8d9be2d19455eb960087b83ae35f9b47168fcbb2ae25e7456f2cf3df076"
+    },
+    {
+      "distance": "5/13",
+      "error": {
+        "error": "25/338"
+      },
+      "initial": {
+        "distance": "5/13"
+      },
+      "lock": "7a2c57c9b45d301205d4a4ab6debec99524e244496726f2a6a0fa167e98dfb50",
+      "mid": {
+        "ratio": "25/169"
+      },
+      "point": "bbd340eed79dc61de0e39cca9f20d5e7fa6d0e408a27b7b16ff70028f203d3aa"
+    }
+  ]
+}

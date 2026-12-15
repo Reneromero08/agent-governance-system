@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_ratio262",
+  "title": "Square a target distance for an analytic pair",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassDisk.lean",
+  "entry_object": "primon_diskdistance",
+  "exit_object": "primon_diskratio",
+  "objects": [
+    {
+      "object_id": "primon_diskdistance",
+      "description": "Target pseudohyperbolic distance in the normalized disk.",
+      "fields": [
+        {
+          "name": "distance",
+          "label": "primon262_distance",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "distance": "3/5"
+      }
+    },
+    {
+      "object_id": "primon_diskratio",
+      "description": "Perturbation to margin ratio at the double-zero equality case.",
+      "fields": [
+        {
+          "name": "ratio",
+          "label": "primon262_ratio",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 1
+        }
+      ],
+      "witness": {
+        "ratio": "9/25"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_ratio262",
+      "src": "primon_diskdistance",
+      "dst": "primon_diskratio",
+      "law_expr": "ratio = distance * distance",
+      "provenance": "derived",
+      "domain_proof_id": "CompassDisk.square",
+      "assumptions": [
+        "Use the equality construction for two zeros in the open unit disk."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
