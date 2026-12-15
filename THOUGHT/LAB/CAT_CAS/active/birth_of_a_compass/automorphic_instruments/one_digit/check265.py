@@ -75,7 +75,7 @@ def run():
         g = rows(A,t,base,arm)
         refs = b["refs"]
         p = bill(g,refs,b["final"])
-        arms[arm] = dict(total=len(g),terms=len(b["final"]["y"]),**p)
+        arms[arm] = dict(groups=len(g),terms=len(b["final"]["y"]),**p)
         if arm=="active":
             initial = bill(base,refs,b["before"])
             for r in t["trace"]:
