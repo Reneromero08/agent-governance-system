@@ -1,0 +1,94 @@
+{
+  "K": 47000000000,
+  "bin": 58,
+  "inputs": {
+    "MARGIN260.md": "adde20a6844bd59c77dac7c781adbfd7e508a3e7a6ae07c963021387f39ca453",
+    "budget261.json": "aaa15783d28942b5500239a69159960d1df8b1d016fa556b842a861981c359fb",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "margin260.py": "36dc94bb9e1e6ec26e521bfb82765dcfc1ab56df8e1f24b366dba47a4425e305",
+    "posterior260.py": "27f0fbdada4dea40c4ce7a481f13ab3f461124b2b2d808044a56aaa3ef531495",
+    "prices261.py": "b810529c90f8e0f4ef34e386b66c0a180e739579d0e0aad6847324f3a7349866",
+    "resolution261.py": "6c603c7cd28336e23b4befe1996375d6da65ffda4b4ed2015c60428a8ceb213c",
+    "thin258.json": "adfede0001f30d54ac51612b187c56755183f161627ffb80acd3e7cea10cfd7d",
+    "thin258.py": "8a2f15b4e6b9853adde47d5ce91fec297789ad6d02c7b8d7075fd13e1e6344ab",
+    "tight260.json": "ca2516f43be31adea1f50459b423e181674a93407fc92e975e5a7a6e386856e7",
+    "worlds261.json": "54af0026a7720e0d40c806f9c9a186021f166377af724e3af1009182b3deefcf"
+  },
+  "joint": "21524330996226860993115432718697/237500000000000000000",
+  "lower": 210000000,
+  "packed": "46016657750",
+  "prices": [
+    {
+      "channel": 1,
+      "delta": "3/35000",
+      "h": "3/1000",
+      "iterations": 61,
+      "lower": 28,
+      "precision_units": 368640,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 36
+    },
+    {
+      "channel": 1,
+      "delta": "1/26250",
+      "h": "1/500",
+      "iterations": 62,
+      "lower": 29,
+      "precision_units": 378880,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 37
+    },
+    {
+      "channel": 1,
+      "delta": "1/105000",
+      "h": "1/1000",
+      "iterations": 63,
+      "lower": 31,
+      "precision_units": 399360,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 39
+    },
+    {
+      "channel": 1,
+      "delta": "1/10500000",
+      "h": "1/10000",
+      "iterations": 68,
+      "lower": 38,
+      "precision_units": 471040,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 46
+    },
+    {
+      "channel": 1,
+      "delta": "1/105000000000",
+      "h": "1/1000000",
+      "iterations": 76,
+      "lower": 51,
+      "precision_units": 604160,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 59
+    },
+    {
+      "channel": 1,
+      "delta": "1/105000000000000000",
+      "h": "1/1000000000",
+      "iterations": 89,
+      "lower": 71,
+      "precision_units": 808960,
+      "side_bits": 0,
+      "sites": 10240,
+      "upper": 79
+    }
+  ],
+  "ratio": "27/20",
+  "reserve": "983342250",
+  "scaled_ticks": 7280000000,
+  "upper": 42828750000
+}
