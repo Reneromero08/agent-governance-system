@@ -74,8 +74,11 @@ def _git_stdout(args: Sequence[str]) -> str:
 def resolve_pushed_commit(ref: PushRef) -> str | None:
     if ref.is_deletion:
         return None
-    if ref.local_ref.startswith("refs/tags/"):
-        return _git_stdout(["git", "rev-parse", "--verify", f"{ref.local_ref}^{{commit}}"] ) or None
+    if ref.local_ref.startswith("refs/tags/") or ref.remote_ref.startswith("refs/tags/"):
+        # Pin the same object as the seal check, even if the ref has moved.
+        return _git_stdout([
+            "git", "--no-replace-objects", "rev-parse", "--verify", f"{ref.local_sha}^{{commit}}"
+        ]) or None
     return ref.local_sha
 
 

@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from CAPABILITY.TOOLS.utilities import pre_push_guard as guard
 from CAPABILITY.TOOLS.utilities.pre_push_guard import (
     ZERO_SHA,
     PushRef,
@@ -146,6 +147,21 @@ def test_annotated_tag_uses_resolved_commit():
         resolver=lambda _: tagged_commit,
     )
     assert decision.allowed
+
+
+@pytest.mark.parametrize("source", ["refs/tags/moved", "HEAD"])
+def test_tag_receipt_peels_the_outgoing_object_even_if_the_name_moves(monkeypatch, source):
+    tag_object, original, moved = "d" * 40, "e" * 40, "f" * 40
+    tag = ref(source, tag_object, "refs/tags/vNext")
+
+    def rev_parse(args):
+        return original if args[-1] == tag_object + "^{commit}" else moved
+
+    monkeypatch.setattr(guard, "_git_stdout", rev_parse)
+    assert validate_push((tag,), valid_receipt(head=original, base_sha=None)).allowed
+    assert not validate_push((tag,), valid_receipt(head=moved, base_sha=None)).allowed
+    monkeypatch.setattr(guard, "_git_stdout", lambda args: "")
+    assert not validate_push((tag,), valid_receipt(head=original, base_sha=None)).allowed
 
 
 def test_load_receipt_head_rejects_legacy_and_accepts_complete_json(tmp_path: Path):

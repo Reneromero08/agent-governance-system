@@ -25,20 +25,20 @@ LAB_ACCEPTANCE="CAPABILITY/TOOLS/utilities/lab_isolation_acceptance.py"
 REMOTE_NAME="$1"
 REF_UPDATES=$(cat)
 
-while read local_ref local_sha remote_ref remote_sha; do
-    if [ "$local_sha" != "$ZERO_SHA" ] && echo "$remote_ref" | grep -qE '^refs/tags/v[0-9]'; then
-        TAG_NAME=$(echo "$remote_ref" | sed 's|refs/tags/||')
-        SEAL_DIR="NAVIGATION/PROOFS/RELEASES/$TAG_NAME"
-        echo "[PRE-PUSH] Release tag detected: $TAG_NAME"
-        if [ ! -f "$SEAL_DIR/RELEASE_MANIFEST.json" ]; then
-            echo "[PRE-PUSH] ERROR: release tag has no seal at $SEAL_DIR"
-            exit 1
-        fi
-        if ! "$PYTHON_CMD" -m CAPABILITY.TOOLS.catalytic.verify_release --repo-dir . --version "$TAG_NAME"; then
-            echo "[PRE-PUSH] ERROR: release seal verification failed"
-            exit 1
-        fi
-    fi
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [ "$local_sha" != "$ZERO_SHA" ] || continue
+    case "$remote_ref" in
+        refs/tags/v*)
+            TAG_NAME=${remote_ref#refs/tags/}
+            echo "[PRE-PUSH] Verifying release $TAG_NAME at $local_sha"
+            if ! "$PYTHON_CMD" -m CAPABILITY.TOOLS.catalytic.verify_release \
+                --repo-dir . --version "$TAG_NAME" --git-object "$local_sha" \
+                --require-complete --pubkey LAW/CONTRACTS/_keys/release.pub; then
+                echo "[PRE-PUSH] ERROR: release seal verification failed"
+                exit 1
+            fi
+            ;;
+    esac
 done <<EOF
 $REF_UPDATES
 EOF

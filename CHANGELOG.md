@@ -4,6 +4,11 @@
 
 ## 2026-12-15 — Release preparation
 
+- Verify each outgoing version tag against its exact Git object, trusted
+  key and complete signed inventory. Bind the push receipt to that same
+  commit even if the local tag name moves.
+- Trigger Phase 6 regression checks on pull requests that change only
+  the root requirements or the Lab's shared path resolver.
 - Correct CAT_CAS critic matches on filenames, circuit counts, verification
   diagnostics and software versions. Test that hardening gates still require
   a baseline and measured results still require statistics in the same files.

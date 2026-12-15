@@ -75,6 +75,8 @@ def main() -> int:
     )
     parser.add_argument("--require-complete", action="store_true",
                         help="Require a v2 Git inventory seal with no excluded prefixes")
+    parser.add_argument("--git-object", metavar="OID",
+                        help="Verify the exact commit or annotated tag object, requiring a complete seal")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose output")
 
@@ -83,7 +85,7 @@ def main() -> int:
     repo_dir = Path(args.repo_dir).resolve()
     if args.pubkey:
         public_key_path = Path(args.pubkey).resolve()
-    elif DEFAULT_PUBLIC_KEY.exists() or args.require_complete:
+    elif DEFAULT_PUBLIC_KEY.exists() or args.require_complete or args.git_object is not None:
         public_key_path = DEFAULT_PUBLIC_KEY
     else:
         public_key_path = None
@@ -99,7 +101,7 @@ def main() -> int:
     # Verify
     try:
         result = verify_seal(repo_dir, args.version, public_key_path,
-                             require_complete=args.require_complete)
+                             require_complete=args.require_complete, git_object=args.git_object)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

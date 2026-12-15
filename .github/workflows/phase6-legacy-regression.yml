@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/phase6-legacy-regression.yml"
+      - "requirements.txt"
+      - "THOUGHT/LAB/_lib/env_paths.py"
       - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/carrier_witness_closure/**"
       - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/frontier_core/l4b_orbitstate/**"
       - "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/gate_r/**"

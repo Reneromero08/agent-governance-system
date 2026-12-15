@@ -42,6 +42,15 @@ def test_research_workflow_paths(name):
                             assert (directory / item).exists(), (directory, item)
 
 
+@pytest.mark.parametrize("dependency", ["requirements.txt", "THOUGHT/LAB/_lib/env_paths.py"])
+def test_phase6_shared_input_alone_triggers_workflow(dependency):
+    workflow = WORKFLOWS / "phase6-legacy-regression.yml"
+    events = yaml.load(workflow.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)["on"]
+    # These inputs live outside the watched experiment directories.
+    assert "main" in events["pull_request"]["branches"]
+    assert dependency in events["pull_request"]["paths"]
+
+
 def test_qualification_subject_is_pinned_to_the_recorded_tree():
     path = "THOUGHT/LAB/CAT_CAS/active/small_wall_phase6/phase6b6/qualification"
     schema = yaml.safe_load((ROOT / path / "schemas/trusted_snapshot_binding.schema.json").read_text())

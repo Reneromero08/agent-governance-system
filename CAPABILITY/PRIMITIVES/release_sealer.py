@@ -30,7 +30,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -114,17 +116,61 @@ def _inventory(repo_dir: Path, version: str, prefixes: list[str]) -> dict[str, t
             if path not in outputs and not path.startswith(tuple(prefixes))}
 
 
+def _commit_tree(repo_dir: Path, oid: str) -> dict[str, tuple[str, str]]:
+    """Peel the exact object supplied by Git, including annotated tags."""
+    if not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", oid):
+        raise ValueError("Expected a full Git object ID")
+    raw = subprocess.check_output(
+        ["git", "--no-replace-objects", "ls-tree", "--full-tree", "-rz", oid + "^{commit}"],
+        cwd=repo_dir,
+    )
+    tree = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        metadata, name = record.split(b"\t", 1)
+        mode, kind, entry_oid = metadata.decode("ascii").split()
+        path = name.decode("utf-8")
+        if path in tree or kind != ("commit" if mode == "160000" else "blob"):
+            raise ValueError(f"Invalid Git tree entry: {path}")
+        tree[path] = mode, entry_oid
+    return tree
+
+
+def _blob_entry(batch: subprocess.Popen, path: str, mode: str, oid: str) -> FileEntry:
+    """Stream one blob from a persistent cat-file process, including raw link targets."""
+    batch.stdin.write(oid.encode("ascii") + b"\n")
+    batch.stdin.flush()
+    header = batch.stdout.readline().split()
+    if len(header) != 3 or header[:2] != [oid.encode("ascii"), b"blob"]:
+        raise ValueError(f"Missing Git blob for {path}")
+    remaining = size = int(header[2])
+    digest = hashlib.sha256()
+    while remaining > 0:
+        block = batch.stdout.read(min(remaining, 1024 * 1024))
+        if not block:
+            raise ValueError(f"Truncated Git blob for {path}")
+        digest.update(block)
+        remaining -= len(block)
+    if batch.stdout.read(1) != b"\n":
+        raise ValueError(f"Invalid Git blob terminator for {path}")
+    return FileEntry(path, digest.hexdigest(), size, mode)
+
+
 class _Modified(ValueError):
     def __init__(self, path: str, digest: str):
         super().__init__(f"working tree differs from index: {path}")
         self.digest = digest
 
 
-def _entry(repo_dir: Path, path: str, mode: str, oid: str) -> FileEntry:
-    """Bind the indexed object and check the local bytes without following links."""
+def _entry(repo_dir: Path, path: str, mode: str, oid: str, *,
+           batch: Optional[subprocess.Popen] = None) -> FileEntry:
+    """Hash the committed blob or check the working file against its index entry."""
     if mode == "160000":
         # A submodule checkout is optional. Its contents have a separate trust boundary.
         return FileEntry(path, hashlib.sha256(oid.encode("ascii")).hexdigest(), 0, mode, oid)
+    if batch is not None:
+        return _blob_entry(batch, path, mode, oid)
 
     target = repo_dir / path
     if target.parent.resolve() != target.parent:
@@ -354,6 +400,7 @@ def verify_seal(
     public_key_path: Optional[Path] = None,
     *,
     require_complete: bool = False,
+    git_object: Optional[str] = None,
 ) -> VerificationReceipt:
     """
     Verify a sealed repository.
@@ -367,8 +414,11 @@ def verify_seal(
     Args:
         repo_dir: Path to the git repository root
         version: Release version to verify (e.g., "v3.9.0")
-        public_key_path: Path to Ed25519 public key file (hex encoded).
-                        If None, uses the public key from the signature.
+        public_key_path: Path to the hex-encoded Ed25519 public key. Only
+                         checkout verification may use the embedded key.
+        require_complete: Reject legacy seals and all prefix exclusions.
+        git_object: Full commit or tag object ID. Requires a trusted key and
+                    a complete v2 seal. Reads the seal and inventory from Git.
 
     Returns:
         VerificationReceipt with verification result
@@ -378,24 +428,52 @@ def verify_seal(
     manifest_path = get_manifest_path(repo_dir, version)
     signature_path = get_signature_path(repo_dir, version)
 
-    # Check manifest exists
-    if not manifest_path.is_file():
-        return VerificationReceipt(
-            status=VerificationStatus.MANIFEST_NOT_FOUND,
-            message=f"Manifest not found: {manifest_path}",
+    tree = None
+    if git_object is not None:
+        if public_key_path is None:
+            return VerificationReceipt(VerificationStatus.INVALID_SIGNATURE,
+                                       "Git object verification requires a trusted public key")
+        require_complete = True
+
+    def read_seal_file(path: Path) -> Optional[bytes]:
+        if tree is None:
+            return path.read_bytes() if path.is_file() else None
+        # Only these two files are outside their own signed inventory.
+        item = tree.pop(path.relative_to(repo_dir).as_posix(), None)
+        if item is None:
+            return None
+        mode, oid = item
+        if mode not in ("100644", "100755"):
+            raise ValueError(f"Expected a regular file for {path.name}")
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", "cat-file", "blob", oid], cwd=repo_dir,
         )
 
-    # Check signature exists
-    if not signature_path.is_file():
+    try:
+        if git_object is not None:
+            tree = _commit_tree(repo_dir, git_object)
+        manifest_data = read_seal_file(manifest_path)
+        signature_data = read_seal_file(signature_path)
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        return VerificationReceipt(VerificationStatus.MANIFEST_CORRUPTED,
+                                   f"Cannot read the release seal: {exc}")
+
+    if manifest_data is None:
+        return VerificationReceipt(
+            status=VerificationStatus.MANIFEST_NOT_FOUND,
+            message=f"Manifest not found for {version}",
+        )
+
+    if signature_data is None:
         return VerificationReceipt(
             status=VerificationStatus.SIGNATURE_NOT_FOUND,
-            message=f"Signature not found: {signature_path}",
+            message=f"Signature not found for {version}",
         )
 
     # Load manifest
     try:
-        manifest_dict = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
+        manifest_dict = json.loads(manifest_data.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
         return VerificationReceipt(
             status=VerificationStatus.MANIFEST_CORRUPTED,
             message=f"Invalid JSON in manifest: {e}",
@@ -406,7 +484,7 @@ def verify_seal(
 
     # Load signature
     try:
-        signature_dict = json.loads(signature_path.read_text(encoding="utf-8"))
+        signature_dict = json.loads(signature_data.decode("utf-8"))
         signature_bundle = SignatureBundle.from_dict(signature_dict)
     except (json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
         return VerificationReceipt(
@@ -455,7 +533,7 @@ def verify_seal(
         if manifest.release_version != version:
             return VerificationReceipt(VerificationStatus.MANIFEST_CORRUPTED,
                                        "Signed release name does not match the requested version")
-        return _verify_inventory(repo_dir, version, manifest)
+        return _verify_inventory(repo_dir, version, manifest, tree=tree)
 
     # Legacy v1 seals only attest to the listed files.
     verified_count = 0
@@ -501,7 +579,8 @@ def verify_seal(
     )
 
 
-def _verify_inventory(repo_dir: Path, version: str, manifest: ReleaseManifest) -> VerificationReceipt:
+def _verify_inventory(repo_dir: Path, version: str, manifest: ReleaseManifest, *,
+                      tree: Optional[dict[str, tuple[str, str]]] = None) -> VerificationReceipt:
     """Verify coverage before hashing, including missing and unexpected tracked paths."""
     count = 0
     path = None
@@ -510,24 +589,31 @@ def _verify_inventory(repo_dir: Path, version: str, manifest: ReleaseManifest) -
         return VerificationReceipt(status, message, manifest.manifest_hash, count, path)
 
     try:
-        tracked = _inventory(repo_dir, version, manifest.excluded_prefixes)
+        tracked = tree if tree is not None else _inventory(repo_dir, version, manifest.excluded_prefixes)
         signed = {entry.path for entry in manifest.files}
         if signed - tracked.keys():
             path = min(signed - tracked.keys())
-            return fail(VerificationStatus.MISSING_FILE, f"Missing index entry: {path}")
+            return fail(VerificationStatus.MISSING_FILE, f"Missing tracked entry: {path}")
         if tracked.keys() - signed:
             path = min(tracked.keys() - signed)
-            return fail(VerificationStatus.EXTRA_FILE, f"Unexpected index entry: {path}")
-        for expected in manifest.files:
-            path = expected.path
-            actual = _entry(repo_dir, path, *tracked[path])
-            if actual != expected:
-                return VerificationReceipt(VerificationStatus.TAMPERED_FILE,
-                                           f"Tracked entry changed: {path}", manifest.manifest_hash,
-                                           count, path, expected.sha256, actual.sha256)
-            count += 1
+            return fail(VerificationStatus.EXTRA_FILE, f"Unexpected tracked entry: {path}")
+        reader = nullcontext() if tree is None else subprocess.Popen(
+            ["git", "--no-replace-objects", "cat-file", "--batch"],
+            cwd=repo_dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        )
+        with reader as batch:
+            for expected in manifest.files:
+                path = expected.path
+                actual = _entry(repo_dir, path, *tracked[path], batch=batch)
+                if actual != expected:
+                    return VerificationReceipt(VerificationStatus.TAMPERED_FILE,
+                                               f"Tracked entry changed: {path}", manifest.manifest_hash,
+                                               count, path, expected.sha256, actual.sha256)
+                count += 1
         path = None
-        if tracked != _inventory(repo_dir, version, manifest.excluded_prefixes):
+        if batch is not None and batch.returncode:
+            return fail(VerificationStatus.TAMPERED_FILE, "Git failed to read the complete inventory")
+        if tree is None and tracked != _inventory(repo_dir, version, manifest.excluded_prefixes):
             return fail(VerificationStatus.TAMPERED_FILE, "Git index changed during verification")
     except _Modified as exc:
         return VerificationReceipt(VerificationStatus.TAMPERED_FILE, str(exc), manifest.manifest_hash,

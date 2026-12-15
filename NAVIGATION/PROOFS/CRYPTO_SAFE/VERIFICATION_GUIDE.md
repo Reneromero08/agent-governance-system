@@ -15,6 +15,19 @@ python -m CAPABILITY.TOOLS.catalytic.verify_release \
 
 Use the intended tag explicitly if several tags point to the same commit. The CLI takes a version directory name. It does not switch revisions. An untagged development checkout may have no matching seal. A source ZIP lacks the Git index required for complete verification.
 
+## Check a tag from another revision
+
+To inspect a tag without switching checkouts, set `VERSION` to its name and use its full object ID. This is how the [pre-push hook](../../../.githooks/pre-push) checks each outgoing `v*` tag. Git supplies the object ID and the destination tag name directly to the hook.
+
+```sh
+OID=$(git rev-parse --verify "refs/tags/$VERSION") &&
+python -m CAPABILITY.TOOLS.catalytic.verify_release \
+  --repo-dir . --version "$VERSION" --git-object "$OID" --require-complete \
+  --pubkey LAW/CONTRACTS/_keys/release.pub --json
+```
+
+The verifier follows annotated tags to their commit and reads the manifest, signature and tracked contents from that commit. Local edits and staged files do not affect this comparison. Object verification always requires a trusted public key and a complete format 2 seal matching the destination version. The receipt guard checks the same outgoing commit.
+
 The command should exit with code `0` and report `"passed": true`. Code `1` means verification failed. Code `2` indicates a command or file error. Resolve a failure before releasing. Keep the original signature and manifest intact.
 
 ## What verification checks
