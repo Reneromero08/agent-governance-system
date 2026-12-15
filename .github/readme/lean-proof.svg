@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="137" height="22" viewBox="0 0 137 22" role="img" aria-labelledby="label">
+  <title id="label">Formally proved</title>
+  <rect width="137" height="22" rx="5" fill="#10161e"/>
+  <g fill="#5de0c1">
+    <path fill="none" stroke="#5de0c1" stroke-width="1.8" d="m7.5 11 3.5 3.5 7-7"/>
+    <text x="24" y="15" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold">Formally proved</text>
+  </g>
+</svg>
