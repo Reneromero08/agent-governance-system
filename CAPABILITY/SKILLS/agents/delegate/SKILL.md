@@ -7,7 +7,7 @@ metadata:
 
 # /delegate
 
-**Version:** 1.4.0
+**Version:** 1.5.0
 
 **Status:** Active
 
@@ -46,6 +46,7 @@ Report the actual route, what ran, what you verified, material corrections, limi
 
 - [Managed](references/managed.md) for supervision-only work, a persistent Flash lead or direct Flash edits and tests.
 - [Complementary](references/complementary.md) for a requested Compass swarm or independent perspectives that need separate evidence.
+- [Token management](references/tokens.md) when prompts overlap, a session grows long or the user wants to limit usage. Use judgment in any mode.
 - [Feedback loop](references/feedback.md) when a user corrects the workflow, repeated friction is observed, or a previous improvement needs checking. Apply it within the chosen mode.
 
 State any mode change briefly. Never switch modes or create a new session to escape a failed check. Feedback alone never grants new access or starts another delegation.

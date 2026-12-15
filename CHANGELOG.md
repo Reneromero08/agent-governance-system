@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 2026-12-14 — Optional token guidance for /delegate (v1.5.0)
+
+- Keep shared context concise and send focused follow-ups to the same
+  managed lead. Token counts inform judgment without imposing a quota
+  or triggering session changes.
+
 ## 2026-12-14 — Regular delegation and optional feedback (v1.4.0)
 
 - A bare `/delegate` uses the directed workflow. Managed sessions, independent
