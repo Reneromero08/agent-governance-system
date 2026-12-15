@@ -1,0 +1,91 @@
+{
+  "inputs": {
+    "PICK263.md": "f923b459ee7371c886969024f5057b348dacd5fb1cc91d790e0b5d7670d1a484",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "direct263.py": "0df7412e3db9115658cd938feb47ff637e8ee7c09e6fe0db5fe50397e75cdb8e",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "jet263.json": "7ea4c5abf3f108126127d49cc949e7a358bd7b06604771467be9d1f8f726799f",
+    "off263.json": "480550365b105f0ff16c910cd3377356f7fb2e966fb9c01ab3589c6d8fe9cb8a",
+    "off263.py": "998d38e3004778c7d21287f04b25e8a7724f4f83385ddfa28cab196d895e7568",
+    "opt263.json": "0079bf6f7d645ed765dccd11d267abff68151f4a6a69bfc7af4e960b62a18cad",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "pick263.json": "384e726efd10a3dce60e951c86eff8f9195d63e11ab6cce5a403a1db06c10db4",
+    "pick263.py": "a282d65482af09fc6611f253c95d76f2d800e023fffe61d5b341ee7b87653939",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "scores": [
+    {
+      "error": 207,
+      "gain": "3/8",
+      "ok": true,
+      "pass_target": true,
+      "price": 61192097,
+      "roots": [
+        [
+          756143157636,
+          9989880575907
+        ],
+        [
+          743960517147,
+          10010268983890
+        ]
+      ],
+      "seed": 263017
+    },
+    {
+      "error": 207,
+      "gain": "7/8",
+      "ok": true,
+      "pass_target": true,
+      "price": 61192097,
+      "roots": [
+        [
+          756143157636,
+          9989880575907
+        ],
+        [
+          743960517147,
+          10010268983890
+        ]
+      ],
+      "seed": 263017
+    },
+    {
+      "error": 157,
+      "gain": "-5/8",
+      "ok": true,
+      "pass_target": true,
+      "price": 61192097,
+      "roots": [
+        [
+          765675766807,
+          10001493938919
+        ],
+        [
+          733964994424,
+          9998469826730
+        ]
+      ],
+      "seed": 263033
+    }
+  ],
+  "summary": {
+    "correct": 3,
+    "depth_units": 24948,
+    "distinct": 616,
+    "errors": [
+      207,
+      207,
+      157
+    ],
+    "measurements": 924,
+    "readings_bits": 58212,
+    "replies_bits": 243,
+    "returned": 3,
+    "same": true
+  },
+  "unit": 1000000000000
+}
