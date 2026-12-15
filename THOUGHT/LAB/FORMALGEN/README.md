@@ -135,9 +135,11 @@ counts paths using a measured table. These checks neither rerun the
 original simulations nor extrapolate to other inputs. Use the experiment's
 `python3 -B verify.py` for an independent replay. The
 [pin list](formalgen/compass_pins.json) fixes each reviewed Lean file,
-record and evidence envelope. Changes to the pinned artifacts
-invalidate the corresponding checks. The v2 witness binds each observation
-while the v1 diagram IDs remain reproducible.
+record and evidence envelope. A full `check` validates every active pin
+against the study directory, record ID and content hashes. If a pinned
+mechanism and its evidence disappear together, the check reports both
+omissions even when the entire study is gone. The v2 witness binds
+each observation while the v1 diagram IDs remain reproducible.
 
 `check --changed` reads Compass proofs, evidence and supporting files from
 Git's index. A local copy cannot satisfy a missing staged input. Changing
@@ -621,10 +623,16 @@ custody receipts (tape/holo/chat) inside the payload while verifying them
 structurally, and reject extra fields inside `formalgen_certification`. Put
 experiment-specific fields in the payload so the receipt covers them.
 
-A directory audit reports external upstream links separately. The full Lab
-check resolves them across studies. When a mechanism or its evidence changes,
-`check --changed` checks sibling and `results/evidence_*.json` files using
-Git index blobs and resolves upstream links across active Lab studies.
+A directory audit reports external upstream links separately. Both full
+and staged checks resolve links across active Lab studies. Each
+`evidence_*.json` file belongs to the nearest enclosing directory with
+a mechanism, including files in run folders such as
+`results/run_1/evidence_measurement.json`. Archive and cache directories
+are excluded. A child study supplies its own mechanisms.
+
+`check --changed` uses the Git index to identify the owning study and
+validate staged evidence. A mechanism change also rechecks the study's
+evidence, including seals left behind after its last mechanism is removed.
 Replacing, renaming or removing a parent can break an unchanged child's
 link. The check reports that child's path with `FG-REC-005`. If a parent's
 receipt hash changes, reseal and stage its dependents with the new hash.

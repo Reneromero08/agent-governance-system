@@ -298,6 +298,33 @@ def test_last_compass_record_cannot_disappear_without_retiring_the_group(monkeyp
     assert cli.run_check([], changed=True, skip_corpus=True)[0] == 0
 
 
+@LIVE
+def test_full_check_missing_compass_pair_requires_retiring_its_pin(monkeypatch):
+    source = "active_inquiry/Inquiry.lean"
+    study = (cli.repo_root() / cli.COMPASS_ROOT / source).parent
+    group = deepcopy(cli._PINS[source])
+    missing = study / "evidence_separates.json"
+    visible = study / "inquiry_span.mechanism.json"
+    original_open, is_file = Path.open, Path.is_file
+
+    def open_visible(path, *args, **kwargs):
+        if path == missing:
+            raise FileNotFoundError(path)
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(cli, "_PINS", {source: group})
+    monkeypatch.setattr(cli, "discover_mechanism_files", lambda _: [visible])
+    monkeypatch.setattr(Path, "open", open_visible)
+    monkeypatch.setattr(Path, "is_file", lambda p: p != missing and is_file(p))
+    code, report = cli.run_check([], changed=False, skip_corpus=True, require_equations=True)
+    assert code == 1 and report["record_equations"]["verified"] == 1
+    assert "Missing or mismatched Compass record: inquiry_separates" in report["failures"]
+    assert any("Missing Compass artifact" in msg and missing.name in msg for msg in report["failures"])
+    group["models"].pop("inquiry_separates")
+    code, report = cli.run_check([], changed=False, skip_corpus=True, require_equations=True)
+    assert code == 0 and report["evidence_custody"]["verified_seals"] == 1
+
+
 def test_archive_cannot_supply_a_missing_parent(staged_pair):
     files, check = staged_pair
     archive = Q25.parent / "_archive"
@@ -315,6 +342,61 @@ def test_removed_record_cannot_leave_an_orphaned_seal(staged_pair):
     assert code == 1 and any(CHILD.name in error for error in report["failures"])
     files.pop(CHILD)
     assert check(Q07, CHILD)[0] == 0
+
+
+@LIVE
+def test_nested_seals_resolve_upstream_and_recheck_after_record_removal(staged_pair):
+    files, check = staged_pair
+    nested = PARENT.parent / "run_1" / PARENT.name
+    files[nested] = files.pop(PARENT)
+    code, report = check(PARENT, nested)
+    assert code == 0, report["failures"]
+    assert report["evidence_custody"]["verified_seals"] == 2
+    assert report["evidence_custody"]["resolved_upstream"] == 1
+    files.pop(Q25)
+    code, report = check(Q25)
+    assert code == 1
+    assert any(PARENT.name in err for err in report["failures"])
+    assert report["evidence_custody"]["external_upstream"] == [str(CHILD)]
+
+
+@LIVE
+def test_nested_evidence_belongs_to_the_nearest_indexed_study(staged_pair):
+    files, check = staged_pair
+    inner = Q25.parent / "child_study"
+    files[inner / Q07.name] = files.pop(Q07)
+    extra = inner / "runs/run_1/evidence_extra.json"
+    files[extra] = files[PARENT]
+    # The child's seal cannot borrow a mechanism from its parent directory.
+    code, report = check(extra)
+    assert code == 1 and any(Q25.name in err for err in report["failures"])
+    # A change to the parent only rechecks evidence owned by the parent.
+    code, report = check(Q25)
+    assert code == 0, report["failures"]
+    assert [Path(row["path"]).name for row in report["staged_evidence"]] == [PARENT.name]
+
+
+@LIVE
+def test_full_check_counts_nested_seals_and_resolves_their_links(tmp_path, monkeypatch):
+    records = []
+    for mechanism, evidence in ((Q25, PARENT), (Q07, CHILD)):
+        study = tmp_path / mechanism.stem
+        run = study / "results/run_1"
+        run.mkdir(parents=True)
+        record = study / mechanism.name
+        record.write_bytes(mechanism.read_bytes())
+        records.append(record)
+        (run / evidence.name).write_bytes(evidence.read_bytes())
+    archive = run / "_archive"
+    archive.mkdir()
+    (archive / "evidence_ignored.json").write_text("{}")
+    monkeypatch.setattr(cli, "_PINS", {})
+    monkeypatch.setattr(cli, "discover_mechanism_files", lambda _: records)
+    code, report = cli.run_check([], changed=False, skip_corpus=True, require_equations=True)
+    assert code == 0, report["failures"]
+    assert report["evidence_custody"]["files_scanned"] == 2
+    assert report["evidence_custody"]["verified_seals"] == 2
+    assert report["evidence_custody"]["resolved_upstream"] == 1
 
 
 @LIVE

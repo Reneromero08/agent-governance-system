@@ -246,6 +246,31 @@ def test_fast_changed_triggers_when_only_receipt_lib_staged(stage_blob):
     assert code == 0
 
 
+def test_fast_changed_checks_run_folders_but_excludes_archives(stage_blob, monkeypatch):
+    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
+    extra = study / "results/run_1/evidence_extra.json"
+    stage_blob(study / "results/_archive/run_1/evidence_extra.json", b"{}")
+    assert cli.run_check([], changed=True, skip_corpus=True)[1]["skipped"]
+    rel = stage_blob(extra, b"{}")
+    monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [extra])
+    code, report = cli.run_check([], changed=True, skip_corpus=True)
+    assert code == 1 and report["staged_evidence_paths"] == [rel]
+    assert any("FG-REC-002" in msg and extra.name in msg for msg in report["failures"])
+
+
+def test_fast_full_check_enforces_pins_even_without_a_discovered_study(monkeypatch):
+    source = "active_inquiry/Inquiry.lean"
+    group = json.loads((cli.repo_root() / cli.COMPASS_MANIFEST).read_bytes())[source]
+    monkeypatch.setattr(cli, "_PINS", {source: group})
+    monkeypatch.setattr(cli, "discover_mechanism_files", lambda _: [])
+    code, report = cli.run_check([], changed=False, skip_corpus=True)
+    assert code == 1
+    for mid in group["models"]:
+        assert f"Missing or mismatched Compass record: {mid}" in report["failures"]
+    monkeypatch.setattr(cli, "_PINS", {})
+    assert cli.run_check([], changed=False, skip_corpus=True)[0] == 0
+
+
 def test_fast_changed_rejects_id_conflicting_with_unchanged_record(stage_blob, monkeypatch):
     original = LAB_ROOT / "FORMULA/active/v2_3/q25_sigma/q25_sigma.mechanism.json"
     model = mechanism_from_json(original)

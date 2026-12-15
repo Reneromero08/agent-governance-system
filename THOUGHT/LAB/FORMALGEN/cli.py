@@ -61,7 +61,12 @@ from corpus.lab_mechanisms import (  # noqa: E402  (path bootstrap must come fir
 )
 from formalgen.compass import _PINS, use_index_reader  # noqa: E402
 from formalgen.compositional_graph import CompositionalGraph  # noqa: E402
-from formalgen.diagnostics import audit_evidence_file, audit_evidence_paths, audit_theory_directory  # noqa: E402
+from formalgen.diagnostics import (  # noqa: E402
+    audit_evidence_file,
+    audit_evidence_paths,
+    audit_theory_directory,
+    evidence_owner,
+)
 from formalgen.equations import record_obligations  # noqa: E402
 from formalgen.lean_certifier import (  # noqa: E402
     find_lean_binary,
@@ -149,39 +154,48 @@ def _committed_compass_pins(root: Path) -> dict:
 
 
 def _manifest_failures(
-    root: Path, read_bytes, previous: Optional[dict], pins: dict, rows: Sequence[dict],
-    checked_dirs: Collection[Path],
+    root: Path, pins: dict, records: Dict[Tuple[Path, str], str], *,
+    read_bytes=None, previous: Optional[dict] = None,
+    checked_dirs: Optional[Collection[Path]] = None,
 ) -> Iterable[str]:
-    """A pin is still binding when its record and evidence disappear together."""
-    if previous is None:
+    """Check all active pins in full mode, even for studies with no records left."""
+    label = "staged Compass" if checked_dirs is not None else "Compass"
+    if checked_dirs is not None and previous is None:
         # An unchanged manifest only needs the studies affected by this commit.
         pins = {source: group for source, group in pins.items()
                 if (root / COMPASS_ROOT / source).parent in checked_dirs}
     for rel, digest in _compass_hashes(pins).items():
+        path = root / rel
         try:
-            raw = read_bytes(root / rel)
-        except FileNotFoundError:
-            yield f"Missing staged Compass artifact: {rel}"
+            if read_bytes is None:
+                if not path.is_relative_to(root / COMPASS_ROOT) or path.resolve() != path:
+                    yield f"Unexpected Compass path: {rel}"
+                    continue
+                raw = path.read_bytes()
+            else:
+                raw = read_bytes(path)
+        except OSError:
+            yield f"Missing {label} artifact: {rel}"
             continue
         if hashlib.sha256(raw).hexdigest() != digest:
-            yield f"Changed staged Compass artifact: {rel}"
+            yield f"Changed {label} artifact: {rel}"
 
-    records = {(Path(row["path"]).parent, row["mechanism_id"]): row["record_sha256"]
-               for row in rows if row.get("record_sha256")}
     owners = set()
     for source, group in pins.items():
-        folder = (Path(COMPASS_ROOT) / source).parent
+        folder = (root / COMPASS_ROOT / source).parent
         if not group["models"]:
-            yield f"No models for staged Compass proof: {source}"
+            yield f"No models for {label} proof: {source}"
         for mid, pin in group["models"].items():
             if mid in owners:
-                yield f"Duplicate staged Compass model: {mid}"
+                yield f"Duplicate {label} model: {mid}"
             owners.add(mid)
+            if checked_dirs is not None and folder not in checked_dirs:
+                continue
             key = (folder, mid)
-            if (root / folder) in checked_dirs and (key not in records or records[key] != pin["record_sha256"]):
-                yield f"Missing or mismatched staged Compass record: {mid}"
+            if key not in records or records[key] != pin["record_sha256"]:
+                yield f"Missing or mismatched {label} record: {mid}"
     for source, group in (previous or {}).items():
-        folder = (Path(COMPASS_ROOT) / source).parent
+        folder = (root / COMPASS_ROOT / source).parent
         for mid in group["models"]:
             if mid not in owners and (folder, mid) in records:
                 yield f"Removed Compass pin for an existing staged record: {mid}"
@@ -321,21 +335,6 @@ def _index_snapshot(root: Path):
     return blobs, read
 
 
-def _evidence_dirs(p: Path) -> Tuple[Path, ...]:
-    return (p.parent, p.parent.parent) if p.parent.name == "results" else (p.parent,)
-
-
-def is_formalgen_backed_evidence(rel_path: str, root: Path, files=None) -> bool:
-    """Recognize evidence paths in a mechanism directory, including staged removals."""
-    p = root / rel_path
-    if not (p.name.startswith("evidence_") and p.suffix == ".json"):
-        return False
-    dirs = _evidence_dirs(p)
-    if files is not None:
-        return any(f.parent in dirs and f.name.endswith(MECHANISM_SUFFIX) for f in files)
-    return p.is_file() and any(list(d.glob(f"*{MECHANISM_SUFFIX}")) for d in dirs)
-
-
 def _indexed_lab_mechanisms(root: Path, files: Collection[Path]) -> set[Path]:
     """Match full Lab discovery without consulting the working tree."""
     lab = root / "THOUGHT" / "LAB"
@@ -343,9 +342,20 @@ def _indexed_lab_mechanisms(root: Path, files: Collection[Path]) -> set[Path]:
             and p.is_relative_to(lab) and SKIP_DIR_NAMES.isdisjoint(p.relative_to(lab).parts)}
 
 
+def is_formalgen_backed_evidence(rel_path: str, root: Path, files=None, *, study_dirs=None) -> bool:
+    """Include nested evidence and staged removals, without consulting local files for an index."""
+    path = root / rel_path
+    if not path.match("evidence_*.json") or (files is None and not path.is_file()):
+        return False
+    if files is not None and study_dirs is None:
+        study_dirs = {p.parent for p in _indexed_lab_mechanisms(root, files)}
+    return evidence_owner(path, root / "THOUGHT" / "LAB", study_dirs) is not None
+
+
 def _indexed_lab_evidence(root: Path, files: Collection[Path]) -> List[Path]:
     dirs = {p.parent for p in _indexed_lab_mechanisms(root, files)}
-    return sorted(p for p in files if p.match("evidence_*.json") and not dirs.isdisjoint(_evidence_dirs(p)))
+    lab = root / "THOUGHT" / "LAB"
+    return sorted(p for p in files if p.match("evidence_*.json") and evidence_owner(p, lab, dirs) is not None)
 
 
 # --------------------------------------------------------------------------- #
@@ -796,11 +806,20 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
                 previous = _committed_compass_pins(root)
     hashes = _compass_hashes(_PINS if pins is None else pins)
     relevant = [rel for rel in staged if is_science_path(rel, pinned=hashes)]
-    staged_evidence = [rel for rel in candidates if is_formalgen_backed_evidence(rel, root, files)]
+    changed_dirs = {(root / rel).parent for rel in records}
+    study_dirs = None
+    if files is not None:
+        # Keep a removed study as a boundary while checking for orphaned seals.
+        study_dirs = {p.parent for p in _indexed_lab_mechanisms(root, files)} | changed_dirs
+
+    def owner_for(path: Path) -> Optional[Path]:
+        return evidence_owner(path, root / "THOUGHT" / "LAB", study_dirs)
+
+    staged_evidence = [rel for rel in candidates
+                       if is_formalgen_backed_evidence(rel, root, files, study_dirs=study_dirs)]
     # A changed pin or input can invalidate unchanged Compass records.
     affected = {rel for rel in staged_evidence if files is None or root / rel in files}
     if files is not None:
-        changed_dirs = {(root / rel).parent for rel in records}
         pinned_dirs = {(root / rel).parent for rel in staged if rel in hashes}
         if pins is not None:
             for source in (previous or {}).keys() | pins.keys():
@@ -823,7 +842,7 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
                 rel = path.relative_to(root).as_posix()
                 if rel not in records:
                     records.append(rel)
-            if path.match("evidence_*.json") and not changed_dirs.isdisjoint(_evidence_dirs(path)):
+            if changed_dirs and path.match("evidence_*.json") and owner_for(path) in changed_dirs:
                 affected.add(path.relative_to(root).as_posix())
 
     payload: Dict[str, Any] = {
@@ -860,21 +879,25 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         if pins is None and (COMPASS_MANIFEST in staged or pinned_dirs):
             failures.append(f"Missing staged Compass manifest: {COMPASS_MANIFEST}")
         elif pins is not None and (previous is not None or pinned_dirs):
+            staged_hashes = {((root / row["path"]).parent, row["mechanism_id"]): row["record_sha256"]
+                             for row in staged_rows if row.get("record_sha256")}
             failures.extend(_manifest_failures(
-                root, index_bytes_reader, previous, pins, staged_rows, pinned_dirs,
+                root, pins, staged_hashes, read_bytes=index_bytes_reader,
+                previous=previous, checked_dirs=pinned_dirs,
             ))
 
         # An unchanged child in another study can lose its only verified parent.
         # Resolve all active links against this index, including after deletions.
         unresolved = set()
         if files is not None and (records or staged_evidence):
-            custody = audit_evidence_paths(_indexed_lab_evidence(root, files), read=read)
+            custody = audit_evidence_paths(_indexed_lab_evidence(root, files), read=read, owner_for=owner_for)
             payload["evidence_custody"] = custody
             unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
 
         evidence_rows: List[Dict[str, Any]] = []
         for rel in sorted(affected | unresolved):
-            ev_errs = audit_evidence_file(root / rel, read=read, verify_lean=(rel in affected))
+            ev_errs = audit_evidence_file(root / rel, read=read, study_dir=owner_for(root / rel),
+                                          verify_lean=(rel in affected))
             if rel in unresolved:
                 ev_errs.append(f"FG-REC-005: {rel}: unresolved upstream receipt in Git index")
             evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
@@ -969,13 +992,16 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     payload["discovered"] = discovered_rows
     payload["discovered_accepted"] = sum(1 for row in discovered_rows if row.get("accepted"))
     failures.extend(_failure_rows(discovered_rows))
+    discovered_hashes = {(folder, mech.mechanism_id): mech.sha256()
+                         for folder, mechs in discovered_by_dir.items() for mech in mechs}
+    failures.extend(_manifest_failures(_DEFAULT_REPO_ROOT, _PINS, discovered_hashes))
 
     # Resolve upstream links across sibling studies, including single-record
     # directories. Individual directory audits only see their local subtree.
-    evidence_paths = sorted({path for directory in discovered_by_dir
-                             for base in (directory, directory / "results")
-                             for path in base.glob("evidence_*.json") if path.is_file()})
-    custody = audit_evidence_paths(evidence_paths)
+    owners = {path: directory for directory in discovered_by_dir
+              for path in directory.rglob("evidence_*.json")
+              if path.is_file() and evidence_owner(path, directory, discovered_by_dir) == directory}
+    custody = audit_evidence_paths(sorted(owners), owner_for=owners.__getitem__)
     payload["evidence_custody"] = custody
     if custody["external_upstream"]:
         failures.append(f"Unresolved upstream links in Lab evidence: {custody['external_upstream']}")

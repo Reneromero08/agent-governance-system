@@ -12,7 +12,7 @@ import json
 import re
 from decimal import Decimal
 from pathlib import Path
-from typing import Any, Dict, List, Sequence
+from typing import Any, Callable, Collection, Dict, List, Sequence
 
 from .compositional_graph import CompositionalGraph
 from .equations import record_obligations
@@ -57,7 +57,23 @@ def _read_local(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[str, None] | None = None):
+def evidence_owner(path: Path, root: Path, study_dirs: Collection[Path] | None = None) -> Path | None:
+    """Find the nearest active study, using only the supplied snapshot when given."""
+    if not path.is_relative_to(root) or not SKIP_DIR_NAMES.isdisjoint(path.relative_to(root).parts):
+        return None
+    for folder in path.parents:
+        if study_dirs is None:
+            if any(folder.glob("*.mechanism.json")):
+                return folder
+        elif folder in study_dirs:
+            return folder
+        if folder == root:
+            break
+    return None
+
+
+def _check_seal(ef, data, read, *, study_dir: Path | None = None, verify_lean: bool = False,
+                lean_cache: Dict[str, None] | None = None):
     """Replay the two v1 commitments, optionally re-verifying Lean live."""
     cert, receipt = data["formalgen_certification"], data["receipt"]
     if not isinstance(cert, dict) or not isinstance(receipt, dict):
@@ -71,11 +87,11 @@ def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[s
     name = cert["mechanism_file"]
     if not isinstance(name, str) or Path(name).name != name or not name.endswith(".mechanism.json"):
         raise ValueError("invalid mechanism filename")
-    path = ef.parent / name
+    path = (study_dir or ef.parent) / name
     try:
         text = read(path)
     except FileNotFoundError:
-        if ef.parent.name != "results":
+        if study_dir is not None or ef.parent.name != "results":
             raise
         path = ef.parent.parent / name
         text = read(path)
@@ -151,7 +167,8 @@ def _check_seal(ef, data, read, *, verify_lean: bool = False, lean_cache: Dict[s
     return receipt["receipt_hash"], parent, mech.mechanism_id, mech.sha256()
 
 
-def _inspect_evidence(ef, read, summary, *, verify_lean: bool = False, lean_cache: Dict[str, None] | None = None):
+def _inspect_evidence(ef, read, summary, *, study_dir: Path | None = None, verify_lean: bool = False,
+                      lean_cache: Dict[str, None] | None = None):
     """One validator for single files, Git blobs and directory audits."""
     errors = []
 
@@ -191,7 +208,7 @@ def _inspect_evidence(ef, read, summary, *, verify_lean: bool = False, lean_cach
             else:
                 try:
                     return errors, _check_seal(
-                        ef, data, read, verify_lean=verify_lean, lean_cache=lean_cache
+                        ef, data, read, study_dir=study_dir, verify_lean=verify_lean, lean_cache=lean_cache
                     )
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
                     summary["valid_receipts"] = valid_before
@@ -207,9 +224,11 @@ def _summary():
                 resolved_upstream=0, external_upstream=[])
 
 
-def audit_evidence_file(evidence_path: Path, *, read=_read_local, verify_lean: bool = False) -> List[str]:
+def audit_evidence_file(evidence_path: Path, *, read=_read_local, verify_lean: bool = False,
+                        study_dir: Path | None = None) -> List[str]:
     """Check the complete envelope against its mechanism, lock and registration."""
-    return _inspect_evidence(Path(evidence_path), read, _summary(), verify_lean=verify_lean)[0]
+    return _inspect_evidence(Path(evidence_path), read, _summary(), study_dir=study_dir,
+                             verify_lean=verify_lean)[0]
 
 
 def entropy_stage_ledger(directory: Path, *, read=_read_local) -> dict:
@@ -231,6 +250,7 @@ def entropy_stage_ledger(directory: Path, *, read=_read_local) -> dict:
 
 def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local,
                          records: Dict[str, str] | None = None,
+                         owner_for: Callable[[Path], Path | None] | None = None,
                          verify_lean: bool = False) -> Dict[str, Any]:
     """Validate the whole tree, counting seals for the requested records separately."""
     ev_summary = _summary()
@@ -242,7 +262,8 @@ def audit_evidence_paths(evidence_files: Sequence[Path], *, read=_read_local,
     for ef in evidence_files:
         before = ev_summary["valid_receipts"]
         _, link = _inspect_evidence(
-            ef, read, ev_summary, verify_lean=verify_lean, lean_cache=lean_cache
+            ef, read, ev_summary, study_dir=owner_for(ef) if owner_for else None,
+            verify_lean=verify_lean, lean_cache=lean_cache,
         )
         if link is not None:
             digest, parent, mid, record_hash = link
@@ -355,6 +376,7 @@ def audit_theory_directory(
     ev_summary = audit_evidence_paths(
         evidence_files,
         records={m.mechanism_id: m.sha256() for m in mech_list},
+        owner_for=lambda path: evidence_owner(path, dir_path),
         verify_lean=verify_lean,
     )
 
