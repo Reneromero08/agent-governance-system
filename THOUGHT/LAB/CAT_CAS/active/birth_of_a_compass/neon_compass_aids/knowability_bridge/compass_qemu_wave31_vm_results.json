@@ -1,0 +1,126 @@
+{
+  "wave": "31D",
+  "kernel_c": "qemu_wave31_constant_space_vm.c",
+  "elf_bytes": 34292,
+  "elf_sha256": "224ba183ccbb9321a22760b30fac078fdcbcff4060ea0dfea7443c4a9fc5010b",
+  "boot1_op1_a5_w8_const_space": {
+    "meta": {
+      "packet_bytes": 4288,
+      "table_bytes": 4264,
+      "tape_seed": 822161665
+    },
+    "boot": {
+      "elapsed_s": 1.374,
+      "initrd_bytes": 4288,
+      "initrd_sha256": "54516ffa353b5c80c4a13c97585a08e6bcba69404feb2258bd4a90bd92d6bf54",
+      "tape_sha256": "6712b65cf71ca07e3bb0c11fc6e3e3eb6acee1adb5a6f9cdfd0bff549c93d0a5",
+      "tape_restored": true,
+      "op_lines": [
+        "OP1_AND81 bits=7 tests=4 errs=0 ops=73728 nk3=1",
+        "OP1_AND729 bits=7 tests=4 errs=0 ops=4194304",
+        "OP1_AND4374 bits=7 tests=2 errs=0 ops=33554432",
+        "OP1_AND6561 bits=6 tests=2 errs=0 ops=67108864",
+        "OP1_NC1_729 bits=7 tests=16 ones=8 zeros=8 errs=0 ops=16777216"
+      ]
+    },
+    "parsed": {
+      "OP1_AND81": {
+        "bits": 7,
+        "tests": 4,
+        "errs": 0,
+        "ops": 73728,
+        "nk3": 1
+      },
+      "OP1_AND729": {
+        "bits": 7,
+        "tests": 4,
+        "errs": 0,
+        "ops": 4194304
+      },
+      "OP1_AND4374": {
+        "bits": 7,
+        "tests": 2,
+        "errs": 0,
+        "ops": 33554432
+      },
+      "OP1_AND6561": {
+        "bits": 6,
+        "tests": 2,
+        "errs": 0,
+        "ops": 67108864
+      },
+      "OP1_NC1_729": {
+        "bits": 7,
+        "tests": 16,
+        "ones": 8,
+        "zeros": 8,
+        "errs": 0,
+        "ops": 16777216
+      }
+    }
+  },
+  "boot2_op2_rewire128_2spare": {
+    "meta": {
+      "packet_bytes": 216,
+      "n_cases": 16,
+      "tape_seed": 822227202
+    },
+    "boot": {
+      "elapsed_s": 0.117,
+      "initrd_bytes": 216,
+      "initrd_sha256": "9f57dfce30e7b999774424292f5069639a2973e41461a9ed2b7a5b2a62ae782c",
+      "tape_sha256": "054eec99bd074b5abc01018647979ad9ee506a5ac673b2cf2cda0e1eec0b67cb",
+      "tape_restored": true,
+      "op_lines": [
+        "OP2_REWIRE128 cases=16 exact=16 q_match=16 sum_q=305 single_spare_hits=0 nk3=1"
+      ]
+    },
+    "parsed": {
+      "cases": 16,
+      "exact": 16,
+      "q_match": 16,
+      "sum_q": 305,
+      "single_spare_hits": 0,
+      "nk3": 1
+    }
+  },
+  "boot3_op3_voi_ring_18streams": {
+    "meta": {
+      "packet_bytes": 83848,
+      "n_streams": 18,
+      "total_jobs": 13824,
+      "tau_alt": 14,
+      "tau_lock": 14,
+      "tau_join": 2,
+      "tape_seed": 822292739
+    },
+    "boot": {
+      "elapsed_s": 0.122,
+      "initrd_bytes": 83848,
+      "initrd_sha256": "2a9b2ef22609cc1a4492b25c1d179f659d136fb301ee285ac5e73c2adee7e832",
+      "tape_sha256": "416bfccc154232bbcfb3b438c81eda715294c436dce04e1d3d70797a253409f1",
+      "tape_restored": true,
+      "op_lines": [
+        "OP3_VOI31 streams=18 jobs=13824 host_exact=18 skipped=0 shifts=0 sum_v31=1040393 sum_strict=1041384 sum_ex=614 sum_voiu=12 sum_join=1101631 sum_v30=1051642 sum_r42=926185 sum_fix=1551674 nk3=1"
+      ]
+    },
+    "parsed": {
+      "streams": 18,
+      "jobs": 13824,
+      "host_exact": 18,
+      "skipped": 0,
+      "shifts": 0,
+      "sum_v31": 1040393,
+      "sum_strict": 1041384,
+      "sum_ex": 614,
+      "sum_voiu": 12,
+      "sum_join": 1101631,
+      "sum_v30": 1051642,
+      "sum_r42": 926185,
+      "sum_fix": 1551674,
+      "nk3": 1
+    }
+  },
+  "all_3_boots_sha256_restored": true,
+  "elapsed_s": 2.199
+}
