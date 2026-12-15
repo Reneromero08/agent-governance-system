@@ -60,7 +60,7 @@ def run():
     old = load("wire266.json")
     check(old["inputs"])
     m = Search()
-    H = kernel(m.m)
+    H = kernel(m.m.f)
     def test(p,j):
         return dict(packet=p,removed=j,check=grade(m.m,H,p["time"],p["proof"]))
     first = test(old["packets"][-1],None)
