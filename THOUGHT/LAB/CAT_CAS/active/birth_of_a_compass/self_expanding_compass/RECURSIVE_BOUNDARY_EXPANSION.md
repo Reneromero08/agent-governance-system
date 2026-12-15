@@ -33,6 +33,20 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 66.** In [learning which change to make](learning_which_change_to_make/REPORT.md)
+the reader inferred a separation rule from tiny games. Reordering
+existing inputs recovered 43 menus at the minimum number of edits.
+Forty-one of these gains came from deliberately impaired menus.
+Failure weights alone missed all 33 search retries. Spending them
+on a new reference instead recovered six of 39 fresh retries.
+A simpler absolute-count rule tied it.
+
+On 81 eligible policies an exact change of origin preserved all
+95,224 events. On 11 of those policies searching again at that
+same new origin failed. Can the Compass turn its own verified
+solutions into hard training cases through these symmetries,
+then succeed on new worlds with the source solutions removed?
+
 **2026-12-15 at Reader 65.** In [learning to correct the reading](learning_to_correct_the_reading/REPORT.md)
 the Compass identified the map, polarity, fault and displacement
 in all 286,974 cases across sixteen fresh four-port menus. Nine
