@@ -47,7 +47,8 @@ def basis(v):
             cache.append((x,cells))
         sources = [(m,(arb(m)/5).log(),ball(v[m]),*cache[k]) for m,k in zip(COORD,kind,strict=True)]
         gap = min(y[1]-x[1] for x,y in zip(sources,sources[1:]))
-        need(sources[-1][1]-sources[0][1]<6 and gap>arb(1)/1200,"Spacing")
+        # log(4624/10) < 7. Both periods in log units exceed 10.
+        need(sources[-1][1]-sources[0][1]<7 and gap>arb(1)/1200,"Spacing")
         yield sources,ball(total),ball(tail+sum(dropped.values())),gap
 
 
