@@ -1,0 +1,141 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "c97f4ff98ba60db9f6b3967238cd5e3c68ca11de1fd6db50adda15d77c6cd2b6",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_eighth260.mechanism.json",
+    "mechanism_id": "primon_eighth260",
+    "mechanism_receipt_hash": "a3911f665af64a1490c61b192915c6055e352c495f4ae3cd243fff56e1fcfe59",
+    "numerical_results": [
+      {
+        "actual": 76.0,
+        "description": "Replay disks",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "disks"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay all_rectangles",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "all_rectangles"
+      },
+      {
+        "actual": 417.0,
+        "description": "Replay roots",
+        "error": null,
+        "passed": true,
+        "predicted": 417.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "roots"
+      },
+      {
+        "actual": 10240.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 10240.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 5.0,
+        "description": "Replay left",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "left"
+      },
+      {
+        "actual": 6.0,
+        "description": "Replay right",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "right"
+      }
+    ],
+    "record_sha256": "ec9565da35be7ea5300871344c78c45df4b8a1a8a16c2b6dbb99b2a61917800d",
+    "upstream_receipt_hash": "69a4154795ada16cca75ccc5de1289f0aad7062ce2e56f8c647346b46c122916"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "c97f4ff98ba60db9f6b3967238cd5e3c68ca11de1fd6db50adda15d77c6cd2b6",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_eighth260.mechanism.json",
+      "mechanism_id": "primon_eighth260",
+      "mechanism_receipt_hash": "a3911f665af64a1490c61b192915c6055e352c495f4ae3cd243fff56e1fcfe59",
+      "numerical_tests_passed": 6,
+      "numerical_tests_run": 6,
+      "producer": "formalgen_evidence",
+      "record_sha256": "ec9565da35be7ea5300871344c78c45df4b8a1a8a16c2b6dbb99b2a61917800d"
+    },
+    "operation": "evidence_primon_eighth260",
+    "parent_receipt_hash": "a3911f665af64a1490c61b192915c6055e352c495f4ae3cd243fff56e1fcfe59",
+    "post_sha256": "6987ebe4fda8d452a8743470430a2961379547274f1967c14cca1732c7fafba0",
+    "pre_sha256": "ec9565da35be7ea5300871344c78c45df4b8a1a8a16c2b6dbb99b2a61917800d",
+    "pure_catalytic": false,
+    "receipt_hash": "1d3786eca9af9a813a85fd7171f6dc0a876fd0f2c17b8fa8c1dd2e5b410d957c",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Factor multiplying curvature only. The argument principle and interval bounds are separate.",
+  "transfers": [
+    {
+      "initial": {
+        "span": "11/12"
+      },
+      "lock": "ac2b9ad067bd63c2596847825f80d1e2497f85ec48b9156379696b2ff3139757",
+      "mid": {
+        "square": "121/144"
+      },
+      "point": "31cd6544767a227975dc002b31df70d1a32ff218f389b9005a2502f1c09cb71f",
+      "price": {
+        "price": "121/1152"
+      },
+      "span": "11/12"
+    },
+    {
+      "initial": {
+        "span": "87/100"
+      },
+      "lock": "b16bebeef091a0bfadc1318d808f96f8257a0a779634bfa03f3ea5daad753ed7",
+      "mid": {
+        "square": "7569/10000"
+      },
+      "point": "1bc11cf9136e27c003df31c514f65f88734fd7d8030c5058859b437dd8900a23",
+      "price": {
+        "price": "7569/80000"
+      },
+      "span": "87/100"
+    },
+    {
+      "initial": {
+        "span": "11/32"
+      },
+      "lock": "318f7edbe7c44af571583346d491f1a39cbb6227f29f379187e0ad07c30b1283",
+      "mid": {
+        "square": "121/1024"
+      },
+      "point": "283de47d1854bce7610e27b5c7abaccf1a5d7f04e9cfdfe5f46c9fea8345b5ed",
+      "price": {
+        "price": "121/8192"
+      },
+      "span": "11/32"
+    }
+  ]
+}

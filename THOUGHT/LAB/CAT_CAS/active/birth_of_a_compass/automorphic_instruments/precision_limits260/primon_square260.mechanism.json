@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_square260",
+  "title": "Square the span of a complex contour segment",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassContour.lean",
+  "entry_object": "primon_panel",
+  "exit_object": "primon_area",
+  "objects": [
+    {
+      "object_id": "primon_panel",
+      "description": "Length of one straight contour segment.",
+      "fields": [
+        {
+          "name": "span",
+          "label": "primon260_span",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "span": "11/12"
+      }
+    },
+    {
+      "object_id": "primon_area",
+      "description": "Squared length of that segment.",
+      "fields": [
+        {
+          "name": "square",
+          "label": "primon260_square",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "square": "121/144"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_square260",
+      "src": "primon_panel",
+      "dst": "primon_area",
+      "law_expr": "square = span * span",
+      "provenance": "derived",
+      "domain_proof_id": "CompassContour.square",
+      "assumptions": [
+        "Use the nonnegative length of a straight subsegment of an axis-aligned panel of length at most one."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

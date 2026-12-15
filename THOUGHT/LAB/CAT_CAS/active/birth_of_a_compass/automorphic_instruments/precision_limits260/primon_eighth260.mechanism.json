@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_eighth260",
+  "title": "Compute the linear interpolation price per unit curvature",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassContour.lean",
+  "entry_object": "primon_area",
+  "exit_object": "primon_curvature",
+  "objects": [
+    {
+      "object_id": "primon_area",
+      "description": "Squared length of that segment.",
+      "fields": [
+        {
+          "name": "square",
+          "label": "primon260_square",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "square": "121/144"
+      }
+    },
+    {
+      "object_id": "primon_curvature",
+      "description": "Factor multiplying the second derivative bound.",
+      "fields": [
+        {
+          "name": "price",
+          "label": "primon260_price",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "normalized"
+          },
+          "lower": 0,
+          "upper": 2
+        }
+      ],
+      "witness": {
+        "price": "121/1152"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_eighth260",
+      "src": "primon_area",
+      "dst": "primon_curvature",
+      "law_expr": "price = square / 8",
+      "provenance": "derived",
+      "domain_proof_id": "CompassContour.eighth",
+      "assumptions": [
+        "The bound on the second derivative over the entire straight panel is established separately."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
