@@ -2,10 +2,12 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 42.** The [latest checkpoint](learning_to_revise_strategy/REPORT.md)
-can replace the inherited learning rule after testing its own proposals.
-Editing saved work against a veto, but the editor still cost 9.64% more
-than Reader 41. Keep Reader 41 as the comparison parent.
+**2026-12-14 at Reader 43b.** In the [latest retest](learning_to_audit/REPORT.md)
+the Compass replayed reflected practice records to distinguish four
+procedures with identical histories. The selected amendment improved
+verified follow-ups from 25 to 63 of 144 on the same fresh tasks.
+Enabling sign reversal alone tied the 63 and cost less. Keep Reader 41
+as the comparison parent and retain the one-bit edit as a control.
 
 ## What must keep growing
 
@@ -1681,6 +1683,31 @@ disagreements before the deadline. Of 158 with a full local audit,
 score failure rejected many harmful rules. Can the Compass learn
 when one more comparison is worth paying for, including the cost
 of searching for a proposal that might never be used?
+
+## Readers 43 and 43b · what can a tie hide?
+
+[Learning to audit](learning_to_audit/REPORT.md). The original
+fourth-view procedure saved 14.80% over Reader 41 on the new primary
+prefixes, then produced only 21 verified continuations against 51
+with its discovery procedure reset. Four exactly tied procedures
+survived practice. The lexicographic winner could express 60 of the
+144 targets. One other minimizer could express all 144.
+
+I supplied a second test that reflects paid records. When the Compass
+compared the ties on these generated trials, it chose the fourth
+procedure and kept it in a fifth EIGEN_BUDDY view. On fresh bags
+this repaired the failure relative to the original. The amended
+reader installed clocks on zero of 48 noise streams versus five for
+the one-bit edit. It did not establish better discovery than the
+one-bit edit or reset. A diagnostic arm that forced both the learned
+filter and sign reversal verified 93 of 144 but installed on nine
+noise streams.
+
+Both ends can agree while pointing away from the underlying
+orientation. Can the reader discover when agreement is misleading,
+buy a different observation and retain the extra coverage without
+false installations? The two experiments shared a solver family.
+Testing on a genuinely independent domain remains open.
 
 ## Experiment history
 
