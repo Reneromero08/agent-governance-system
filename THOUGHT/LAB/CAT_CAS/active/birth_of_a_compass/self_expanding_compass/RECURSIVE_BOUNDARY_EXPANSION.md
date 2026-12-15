@@ -33,6 +33,19 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-14 at Reader 53.** In [generating challengers](generating_challengers/REPORT.md)
+37 anonymous histories favored the same refinement after masking.
+It removed 20 errors and raised fully solved near-double pairs
+from 27 to 38 out of 64. Pooled near coverage fell by two.
+Across all schedules it lost 55 verified answers and made 65
+errors on two unfamiliar multiplicities. Keep Reader 52 available.
+The writer chose 64 independent responses across four rotations
+when one supplied only 40. A short format also fit a single view.
+For 182 early proposals that allowed three competing repetitions,
+the full calendar offered shared dates for all targets. Only 13
+retained that option by promotion. Can the Compass learn which
+measurements to place before a law has been identified?
+
 **2026-12-14 at Reader 52.** In [learning from silence](buying_only_what_matters/REPORT.md)
 the Compass used counterfeit histories to choose teachers, learned
 two readings and inherited Reader 51's dependency procedure. The
