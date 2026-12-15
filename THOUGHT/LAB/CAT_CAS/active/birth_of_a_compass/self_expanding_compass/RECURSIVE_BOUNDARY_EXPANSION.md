@@ -33,6 +33,22 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-15 at Reader 64.** In [learning to question the instrument](learning_to_question_the_instrument/REPORT.md)
+the Compass learned one recurrence for three limits on identification.
+It found both the map and effective pulse polarity for all 46,080
+six-port maps in ten contacts. It missed one of twelve four-port
+menus. A single edit at the second contact worked on every menu
+of the signed permutation tests at lower planning cost.
+
+One arbitrary later reading could forge every accepted four-port
+history. Reopening Reader 22's discrepancy rule with Reader 64's
+two gains let the planner choose one or two follow-up questions.
+On 16 new menus it kept 12,288/12,288 clean decisions and withheld
+on all 233,190 single-error runs. The first reference was reliable.
+Can the Compass learn to recover the truth after an error instead
+of withholding? Nine contacts are necessary for guaranteed
+correction on four ports. Is that enough under the actual rules?
+
 **2026-12-15 at Reader 63.** In [learning to choose instruments](learning_to_choose_instruments/REPORT.md)
 the Compass searched 170 programs and gave its first contact a
 sixteenth-turn pulse. A second change balanced the four residues.
