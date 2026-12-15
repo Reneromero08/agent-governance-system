@@ -1,4 +1,4 @@
 interface:
   display_name: "/delegate"
-  short_description: "Direct Flash workers or supervise one OpenCode Go lead"
-  default_prompt: "Use $delegate for this task. Choose directed or managed mode from my instructions, supervise DeepSeek Flash and verify the result."
+  short_description: "Delegate work through OpenCode Go and verify the result"
+  default_prompt: "Use $delegate for this task. Choose how to divide the work, then verify the result."

@@ -1,32 +1,33 @@
 ---
 name: delegate
-description: Use for /delegate, $delegate, or an explicit request to delegate through OpenCode Go. The main Codex agent chooses between directed text-only Flash workers and one supervised Flash lead for graph discovery, implementation and testing.
+description: Use for /delegate, $delegate, or an explicit request to delegate through OpenCode Go. The main agent chooses how to divide the work and verifies the result.
 metadata:
   opencode/autoinvoke: false
 ---
 
 # /delegate
 
-**Version:** 1.1.0
+**Version:** 1.3.0
 
 **Status:** Active
 
 **required_canon_version:** >=3.0.0
 
-You are the main Codex agent in the user's current conversation. Keep the goal, scope, review, release decision and final answer here. Choose a mode yourself for the current task. Honor an explicit mode or division of labor. A bare `/delegate` uses the active task. The user need not learn another command.
+You are the main coordinating agent in the user's current conversation. A bare `/delegate` delegates the active task. Choose the mode, roles and evidence appropriate to that task without asking the user to pick a workflow. Honor the user's explicit choices. Keep responsibility for scope, review, release and the final answer.
 
 | Choose | When | Who does the work |
 | --- | --- | --- |
 | **Directed** | A sensitive decision, tightly specified deliverable or review using selected excerpts. Prefer this when repository access is unnecessary. | You frame the questions, reconcile findings, choose the design, apply authorized changes and run checks. Flash supplies evidence and proposed patches. |
+| [**Complementary**](references/complementary.md) | The user asks for a Compass swarm or different observations could reveal something each worker would miss alone. | You choose the questions and decide what each worker sees. Independent text-only workers return evidence for you to combine and check. |
 | **Managed** | The user wants you to supervise, wants one OpenCode session, or wants Flash to investigate, implement and test. | One Flash lead chooses tactics and can propose the next graph-backed cleanup. You approve scope, inspect evidence and return corrections to that lead. |
 
 State the choice briefly. When the user says supervision only, delegate investigation, edits, tests and corrections. Personally inspect the diff and actual results. Never silently take over implementation, change modes on failure or create a replacement session to escape a blocker.
 
 ## Shared rules
 
-- This skill runs in Codex only. Use the bundled [dispatcher](scripts/dispatch.py) and **`opencode-go/deepseek-v4.1-flash`** for all workers, helpers and retries. Never forward the slash command, use Codex subagents, a provider alias or another coordinator. Report any failed route check.
+- This skill works for any supported coordinating agent (Codex, Antigravity, Gemini CLI, etc.). Use the bundled [dispatcher](scripts/dispatch.py) and **`opencode-go/deepseek-v4.1-flash`** for all workers, helpers and retries. Never forward the slash command, substitute a provider alias, or bypass the dispatcher with another coordinator. Report any failed route check.
 - Use the assigned checkout, working directory and applicable AGS rules. Check active ownership before edits. Never delegate destructive actions, extra worktrees or clones, RAM scratch, desktop, device or VM operations. Keep secrets, unrelated user data and held-out answers out of prompts.
-- Start from the assigned directory. Use launcher-managed disk Scratch in `AGS_LAB_SCRATCH` or pass `--scratch` with the exact payload from `codex-scratch allocate delegate --kind temp --reason "OpenCode Go delegation receipts"`. Keep the same directory and payload for a task. Close out your allocations under the usual Scratch rules. Keep recovery records separate from disposable logs.
+- Start from the assigned directory. Inside a Codex turn, use launcher-managed disk Scratch in `AGS_LAB_SCRATCH` or pass `--scratch` with the exact payload from `codex-scratch allocate delegate --kind temp --reason "OpenCode Go delegation receipts"` and close out allocations under the usual Scratch rules. For non-Codex coordinators (Antigravity, Gemini CLI, etc.), pass a disk-backed `--scratch` / `AGS_LAB_SCRATCH` directory (never `/tmp` `tmpfs`, `/dev/shm`, or `/run/shm`) or omit `--scratch` to use the gitignored disk-backed `LAW/CONTRACTS/_runs/_tmp/delegate` root. Keep the same directory and payload for a task. Keep recovery records separate from disposable logs.
 
 ```bash
 dispatch="$(git rev-parse --show-toplevel)/CAPABILITY/SKILLS/agents/delegate/scripts/dispatch.py"

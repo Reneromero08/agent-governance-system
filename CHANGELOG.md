@@ -2,6 +2,22 @@
 
 # Changelog
 
+## 2026-12-15 — Multi-agent support and complementary mode for `/delegate` (v1.2.0)
+
+- Removed the Codex-only gate from `CAPABILITY/SKILLS/agents/delegate/` (`SKILL.md`,
+  `agents/openai.yaml`, `scripts/dispatch.py`, `scripts/managed.py`, `references/managed.md`)
+  so Antigravity, Gemini CLI, and other coordinating agents can run directed, managed, and
+  complementary OpenCode Go Flash delegation without a Codex `UserPromptSubmit` scratch hook.
+- Preserved strict `codex-scratch` ownership enforcement inside active Codex turns
+  (`CODEX_THREAD_ID` set), while adding fail-closed disk-backed Scratch validation
+  (rejecting `/dev/shm`, `/run/shm`, `tmpfs`/`ramfs` mounts, symlinks, and tracked
+  repository directories) with a default gitignored disk root at
+  `LAW/CONTRACTS/_runs/_tmp/delegate` and five new regression tests in `test_dispatch.py`.
+- Added optional `complementary` mode (`scripts/complementary.py`,
+  `references/complementary.md`, `scripts/test_complementary.py`) enabling independent
+  text-only Flash workers with private disjoint evidence briefs and resumable receipt
+  verification.
+
 ## 2026-12-14 — Codex delegation through OpenCode Go
 
 - The shared `delegate` skill now lets Codex choose between directed,

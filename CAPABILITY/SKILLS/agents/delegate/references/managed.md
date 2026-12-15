@@ -8,7 +8,7 @@ Run `python3 -B "$dispatch" managed` with one JSON object on stdin. Start in the
 {"goal":"Find a shared path-resolution bug and propose a minimal fix.","read":["CAT_CAS/_lib/paths.py"],"commands":["ags-graph overview","ags-graph trace CAT_CAS/_lib/paths.py --limit 3"]}
 ```
 
-The first call cannot grant edits. The dispatcher pins the lead and checks completed descendants. It uses Linux Bubblewrap with a read-only checkout, writable OpenCode runtime data and explicit per-file mounts. It needs the installed OpenCode Go CLI, its local session database and managed Scratch. Treat allowed tests as code execution and inspect them first.
+The first call cannot grant edits. The dispatcher pins the lead and checks completed descendants. It uses Linux Bubblewrap with a read-only checkout, writable OpenCode runtime data and explicit per-file mounts. It needs the installed OpenCode Go CLI, its local session database and disk-backed Scratch (Codex-managed inside Codex turns, or a non-RAM disk-backed directory / default `LAW/CONTRACTS/_runs/_tmp/delegate` for Antigravity, Gemini CLI, and other coordinators). Treat allowed tests as code execution and inspect them first.
 
 ### Resume, implement or correct
 

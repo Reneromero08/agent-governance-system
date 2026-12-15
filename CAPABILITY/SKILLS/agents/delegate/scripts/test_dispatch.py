@@ -1,9 +1,12 @@
 """Offline tests. No network, provider, checkout changes or actual Git writes."""
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import sqlite3
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -181,6 +184,62 @@ class PermissionTests(unittest.TestCase):
                 managed.commit(api, receipt, req)
             git.assert_any_call("add", "--", "one.py")
             self.assertNotIn("commit", [call.args[0] for call in git.call_args_list])
+
+
+class ScratchResolutionTests(unittest.TestCase):
+    def _disk_tmpdir(self):
+        base = api.ROOT / "LAW/CONTRACTS/_runs/_tmp"
+        base.mkdir(parents=True, exist_ok=True)
+        path = Path(tempfile.mkdtemp(prefix="delegate_test_", dir=str(base)))
+        self.addCleanup(shutil.rmtree, path, True)
+        return path
+
+    def test_codex_turn_enforces_strict_codex_scratch(self):
+        with patch.dict(os.environ, {"CODEX_THREAD_ID": "codex-thread-123"}, clear=False), \
+                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("strict codex check")) as call:
+            with self.assertRaisesRegex(RuntimeError, "strict codex check"):
+                api.resolve_scratch(None)
+            call.assert_called_once_with(None)
+
+    def test_non_codex_uses_explicit_disk_backed_scratch(self):
+        disk_dir = self._disk_tmpdir()
+        env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
+        with patch.dict(os.environ, env, clear=True), \
+                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):
+            self.assertEqual(api.resolve_scratch(disk_dir), disk_dir.resolve())
+
+    def test_non_codex_defaults_to_gitignored_disk_scratch(self):
+        env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
+        with patch.dict(os.environ, env, clear=True), \
+                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):
+            resolved = api.resolve_scratch(None)
+            self.assertEqual(resolved, (api.ROOT / api.DEFAULT_SCRATCH_SUBPATH).resolve())
+            self.assertTrue(resolved.is_dir())
+            self.assertFalse(api._is_ram_backed(resolved))
+
+    def test_non_codex_rejects_ram_backed_scratch(self):
+        env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
+        disk_dir = self._disk_tmpdir()
+        with patch.dict(os.environ, env, clear=True), \
+                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):
+            if Path("/dev/shm").is_dir():
+                with self.assertRaisesRegex(ValueError, "RAM-backed"):
+                    api.resolve_scratch(Path("/dev/shm"))
+            with patch.object(api, "_mount_fstype", return_value="tmpfs"):
+                with self.assertRaisesRegex(ValueError, "RAM-backed"):
+                    api.resolve_scratch(disk_dir)
+
+    def test_non_codex_rejects_symlink_and_tracked_repo_dirs(self):
+        env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
+        disk_dir = self._disk_tmpdir()
+        link = disk_dir / "link"
+        link.symlink_to(disk_dir)
+        with patch.dict(os.environ, env, clear=True), \
+                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                api.resolve_scratch(link)
+            with self.assertRaisesRegex(ValueError, "approved scratch root"):
+                api.resolve_scratch(api.ROOT / "CAPABILITY")
 
 
 if __name__ == "__main__":
