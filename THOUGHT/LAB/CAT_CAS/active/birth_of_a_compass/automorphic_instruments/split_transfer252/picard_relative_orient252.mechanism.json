@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "picard_relative_orient252",
+  "title": "Preserve the relative order of a second split prime",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/SplitTransfer.lean",
+  "entry_object": "relative",
+  "exit_object": "ordered",
+  "objects": [
+    {
+      "object_id": "relative",
+      "description": "Total and difference oriented by the larger anchor weight.",
+      "fields": [
+        {
+          "name": "target_total",
+          "label": "picard_relative_target_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "target_gap",
+          "label": "picard_relative_target_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "target_total": 1,
+        "target_gap": 2
+      }
+    },
+    {
+      "object_id": "ordered",
+      "description": "Ordered pair relative to the anchor convention.",
+      "fields": [
+        {
+          "name": "target_forward",
+          "label": "picard_relative_target_forward",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "target_reverse",
+          "label": "picard_relative_target_reverse",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "target_forward": "3/2",
+        "target_reverse": "-1/2"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_relative_orient252",
+      "src": "relative",
+      "dst": "ordered",
+      "law_expr": "target_forward = (target_total + target_gap) / 2; target_reverse = (target_total - target_gap) / 2",
+      "provenance": "derived",
+      "domain_proof_id": "SplitTransfer.decode",
+      "assumptions": [
+        "Nonzero positive anchor gap. Real normalized Hecke coefficients, ideal rescaled lines and the specified angular convention. No finite window or existence guarantee."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

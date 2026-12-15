@@ -1,0 +1,215 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "36b7cc4e70d4eafb85f27c2f607aa86d8e59ca97d86001d355240f72b76c1588",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "picard_relative_orient252.mechanism.json",
+    "mechanism_id": "picard_relative_orient252",
+    "mechanism_receipt_hash": "51295cd75ca6963860571b9d4e5ab147b1654fba3e2ffcc4a2b27215fc402fad",
+    "numerical_results": [
+      {
+        "actual": 11.0,
+        "description": "Replay failures",
+        "error": null,
+        "passed": true,
+        "predicted": 11.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "failures"
+      },
+      {
+        "actual": 6.0,
+        "description": "Replay affected",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "affected"
+      },
+      {
+        "actual": 14.0,
+        "description": "Replay floor",
+        "error": null,
+        "passed": true,
+        "predicted": 14.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "floor"
+      },
+      {
+        "actual": 23.0,
+        "description": "Replay policy",
+        "error": null,
+        "passed": true,
+        "predicted": 23.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "policy"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay covered",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "covered"
+      }
+    ],
+    "record_sha256": "c99df86d38f589adc546fc295b547431263b1d6991250b45b0143df2eeccd481",
+    "upstream_receipt_hash": "8e639dc787dbdf9f63371b0719701da85a174f0e681e12d8e4a316c40aa4b0b4"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "36b7cc4e70d4eafb85f27c2f607aa86d8e59ca97d86001d355240f72b76c1588",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "picard_relative_orient252.mechanism.json",
+      "mechanism_id": "picard_relative_orient252",
+      "mechanism_receipt_hash": "51295cd75ca6963860571b9d4e5ab147b1654fba3e2ffcc4a2b27215fc402fad",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "c99df86d38f589adc546fc295b547431263b1d6991250b45b0143df2eeccd481"
+    },
+    "operation": "evidence_picard_relative_orient252",
+    "parent_receipt_hash": "51295cd75ca6963860571b9d4e5ab147b1654fba3e2ffcc4a2b27215fc402fad",
+    "post_sha256": "47043664ec0253bdb86694af65bec87ac51547faecf5b5c82c388753000c9649",
+    "pre_sha256": "c99df86d38f589adc546fc295b547431263b1d6991250b45b0143df2eeccd481",
+    "pure_catalytic": false,
+    "receipt_hash": "f8f00223da4d6bcb44145ad2969bd4d94d22bde5aa145f02b1dc58001b583524",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Rational transfers. Noise and precision claims are retrospective numerical checks.",
+  "transfers": {
+    "24.13": {
+      "inputs": {
+        "anchor_cos": "32125393/244140625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "-13620238118995097/132659296687406814",
+        "relative_line": "2519537357177734375/2785845230435543094",
+        "sine_ratio": "-22296790771484375/22109882781234469",
+        "target_cos": "584824319281/23298085122481"
+      },
+      "lock": "6eea5db11b8a22bea15e028954b5aa32cf92aa97a41229e2332802a62d0b314d",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "45904e56cc9f387ea6a669f9a3f3165086efa0236c3f1821b7f1ab3c1efe0dfb"
+    },
+    "24.17": {
+      "inputs": {
+        "anchor_cos": "32125393/244140625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "192101631033586262/297719963224407871",
+        "relative_line": "-952239219970703125/2679479669019670839",
+        "sine_ratio": "16853791503906250/42531423317772553",
+        "target_cos": "535788072480961/582622237229761"
+      },
+      "lock": "e0a2279ce368bd09ec0ec5f435124bbababf6b7fa53845f528aec2ca8476ea25",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "a51a1231465d60697d4dab755f96224ca1147f8c6f3c5eedf07050f8a0d3981c"
+    },
+    "24.29": {
+      "inputs": {
+        "anchor_cos": "32125393/244140625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "-2139658600174011113779/3254388375923904239118",
+        "relative_line": "849308580587158203125/3254388375923904239118",
+        "sine_ratio": "-7516005137939453125/25828479173999239993",
+        "target_cos": "-338774108377919759/353814783205469041"
+      },
+      "lock": "6e7f47577899d7d9ee5474a20aeb6314b048a4940e1c474c3a137ca7864b236e",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "4f8efa5e790d7e5c5e94211df9f79cf9b87b247fed7469928fe2afbeaad5685d"
+    },
+    "64.13": {
+      "inputs": {
+        "anchor_cos": "-3977703802948722503807/23283064365386962890625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "27489218347833084065899577077120877147091949208971397/43023590172939265394484128264626813706308905401308986",
+        "relative_line": "-55012462034064421437631489008548669517040252685546875/903495393631724573284166693557163087832487013427488706",
+        "sine_ratio": "486835947204109924226827336358837783336639404296875/7170598362156544232414021377437802284384817566884831",
+        "target_cos": "441787440788506167165125322024958081/442779263776840698304313192148785281"
+      },
+      "lock": "6961b5da93f6290bbf8d3d50afe6e61655e276187157565a26bc9fd8259245d6",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "bb9e2f34b0ee79abb3895a4281eb7ab59d796769354a502c2a586a3bd2b110bc"
+    },
+    "64.17": {
+      "inputs": {
+        "anchor_cos": "-3977703802948722503807/23283064365386962890625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "-15273012198526096606923084958213299329565682299557980614/23644125739124310672171699775358353210261554379270206313",
+        "relative_line": "5679868039483156450702137661873479373753070831298828125/212797131652118796049545297978225178892353989413431856817",
+        "sine_ratio": "-100528637866958521251365268351742997765541076660156250/3377732248446330096024528539336907601465936339895743759",
+        "target_cos": "-2366893252494341072408823278519176957439/2367911594760467245844106297320951247361"
+      },
+      "lock": "00ac45b92b25b8608eca4e95bbddff7260a9d05c619d9ceee97bb9be873b4dd0",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "e370d3c795a4ab78382760eb454f37e2bcae0422e59466d96240736f54f33321"
+    },
+    "64.29": {
+      "inputs": {
+        "anchor_cos": "-3977703802948722503807/23283064365386962890625",
+        "anchor_gap": "2",
+        "anchor_sum": "1",
+        "mixed_line": "236237663505268547678388294181609029546811340471666842528837397/669023286513047885059406525564758269280875766232379778670260926",
+        "relative_line": "-428405816670375049949394813461774467256735078990459442138671875/669023286513047885059406525564758269280875766232379778670260926",
+        "sine_ratio": "3791201917436947344684909853644021834130398929119110107421875/5309708623119427659201639091783795787943458462161744275160801",
+        "target_cos": "44505077584507542411320395154349441044733440641/62623297589448778360828428329074752308805325441"
+      },
+      "lock": "0e1099dcc967e2462dc5fc1682ec9620376d1ae57468f1cd8feee36869c3ce50",
+      "mid": {
+        "target_gap": "-113/63",
+        "target_total": "41/63"
+      },
+      "output": {
+        "target_forward": "-4/7",
+        "target_reverse": "11/9"
+      },
+      "point": "8cfe8af7679bff99b1e9f012c6ad18f3d8d6374ac938d5d23327186ed7bb4d3e"
+    }
+  }
+}

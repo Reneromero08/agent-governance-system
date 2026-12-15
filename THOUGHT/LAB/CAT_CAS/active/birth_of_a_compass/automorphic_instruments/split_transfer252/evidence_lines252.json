@@ -1,0 +1,200 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "0f7d87ecfc5b56324e762d6e325cbb356bf96b1c5ecb67370ce2cbf476ef4238",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "picard_relative_lines252.mechanism.json",
+    "mechanism_id": "picard_relative_lines252",
+    "mechanism_receipt_hash": "f525406d78bb0b114d526e9e162f788974bc429367bf8dac9f6b00802d474fdf",
+    "numerical_results": [
+      {
+        "actual": 152.0,
+        "description": "Replay clean",
+        "error": null,
+        "passed": true,
+        "predicted": 152.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "clean"
+      },
+      {
+        "actual": 6.0,
+        "description": "Replay chains",
+        "error": null,
+        "passed": true,
+        "predicted": 6.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "chains"
+      },
+      {
+        "actual": 17.0,
+        "description": "Replay raw_open",
+        "error": null,
+        "passed": true,
+        "predicted": 17.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "raw_open"
+      },
+      {
+        "actual": 152.0,
+        "description": "Replay shifted",
+        "error": null,
+        "passed": true,
+        "predicted": 152.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shifted"
+      }
+    ],
+    "record_sha256": "634a1ef725fe0747ec6b66b6596af99ee720d2a8febe75c2826b9cb5ac4d48a2",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "RelativeError": {
+      "dependencies": {
+        "common": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nested": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "secant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "variation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "126e004e6636c4fbc5eaa55110e8eb379f4709ccfa23d7d8bb82c376cd0a500d",
+      "sha256": "88e984a4db439d8449c308078bc80a88fda7f3a6b09931dfbc6c45ae10d49bf2",
+      "status": "lean_kernel_verified"
+    },
+    "SplitTransfer": {
+      "dependencies": {
+        "alias": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "companion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "conjugate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "connected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "decode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "depth": [
+          "propext",
+          "Quot.sound"
+        ],
+        "mixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "single": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "lock_sha256": "6bd0df45bf8e36fe056ff3356ff107dbc63730ca372bd247d1daa326916737ad",
+      "sha256": "cf7f33ab5cb1093b854a5c3541ce9a7b465710c3787902b106dd9ae88e358328",
+      "status": "lean_kernel_verified"
+    }
+  },
+  "ratios": 58,
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "0f7d87ecfc5b56324e762d6e325cbb356bf96b1c5ecb67370ce2cbf476ef4238",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "picard_relative_lines252.mechanism.json",
+      "mechanism_id": "picard_relative_lines252",
+      "mechanism_receipt_hash": "f525406d78bb0b114d526e9e162f788974bc429367bf8dac9f6b00802d474fdf",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "634a1ef725fe0747ec6b66b6596af99ee720d2a8febe75c2826b9cb5ac4d48a2"
+    },
+    "operation": "evidence_picard_relative_lines252",
+    "parent_receipt_hash": "f525406d78bb0b114d526e9e162f788974bc429367bf8dac9f6b00802d474fdf",
+    "post_sha256": "6d08aff03076c21a62ee7334b425cac15c3363e1dddb574d96a6577aa6e1a738",
+    "pre_sha256": "634a1ef725fe0747ec6b66b6596af99ee720d2a8febe75c2826b9cb5ac4d48a2",
+    "pure_catalytic": false,
+    "receipt_hash": "8e639dc787dbdf9f63371b0719701da85a174f0e681e12d8e4a316c40aa4b0b4",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Conditional log identities and a prospective test of new targets on old levels.",
+  "sources": {
+    "../one_digit/PLAN252.md": "38f9aa2ec7729114d67119c471ebf73afec3bda32abbfbf0d548d35c58219ea9",
+    "../one_digit/RelativeError.lean": "88e984a4db439d8449c308078bc80a88fda7f3a6b09931dfbc6c45ae10d49bf2",
+    "../one_digit/SplitTransfer.lean": "cf7f33ab5cb1093b854a5c3541ce9a7b465710c3787902b106dd9ae88e358328",
+    "../one_digit/audit252.json": "04f9a5ba123096024acdf5228dd6e7ee7aebb0f4d92921c611ef5b30ff440c6f",
+    "../one_digit/audit252.py": "8e22adc4efb9efcad4c1a892bd97d73fb6415fba1e7039695e22c101bfb84dac",
+    "../one_digit/companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "../one_digit/companion241.json": "5754bcb3796034b62ebfd1052bcf01f50dab901c2f7e13ba82c68530eb002d79",
+    "../one_digit/companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "../one_digit/cosine252.py": "3738b9af96fe955700d969e4ddce4b61670ab740f72a58265c8c14dcdbadb9b6",
+    "../one_digit/curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "../one_digit/delegate252.json": "4401d3c044fa1c785f31ebd6e01b97b388691c1ca07d8f56b16d8627b2737c40",
+    "../one_digit/dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "../one_digit/earlier_cosine252.json": "7b4706764b3869b5ca350f89000bd3030cbf5b3b5228c641713fbae0847f04fb",
+    "../one_digit/even230.py": "dd5b4e3119b0fb1dcd3de182d25d9b7de75aeaa18ce2a1c7a931e6594a8ef40f",
+    "../one_digit/grade251.py": "79d908f5a19caf198e4342767130c0bf90dab833711382e29a66514815806423",
+    "../one_digit/grade252.py": "87990943957312b52c5c69994e53f4e17d5b23e41d04ede96c6a2b5c24ac440a",
+    "../one_digit/grades252.json": "f9935e19b082bddf4b2b5aa0991a41e24f03020d659b643f1d5801952302585d",
+    "../one_digit/high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "../one_digit/later_cosine252.json": "454de196999d118b4e920b1a9ef31b8f3796a338d15ffd756939bfd0b1f4ff80",
+    "../one_digit/low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/policy252.json": "819da52f4359d38bfa069338b3bb82298c767ad9add81fc86febb896f69db000",
+    "../one_digit/policy252.py": "77152fca5969b36d433c39e66571666e9db1948b7e6689bdc89d70f1169e0008",
+    "../one_digit/precision252.json": "f209b335c39b656d1a7f518e0b5e4b464dcc3d3e1723986b87bfafe3a3de4682",
+    "../one_digit/precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "../one_digit/quiet251.py": "b6398af158663e912d4d2996b934eaf6c9e5e9188bdd7b76ac1ab47b91d5bc89",
+    "../one_digit/refine252.json": "37c2a2b82bad7f392f4c1de361485d6d1c7a9fc8a39ec0625631578bb32f5f33",
+    "../one_digit/refine252.py": "4f3b0f59129d88d7eb1291d2477439985c423b993e30972c5979fa376b9e0908",
+    "../one_digit/review252.json": "10ecbebbe9111a732b6118273c57c8ad3a865d0ee9a38cfd8ff4b715649bf871",
+    "../one_digit/sample242.py": "f3416b01086bcabe3d5f0625a61ea5e9234663f3fca68b7a8ddf640132c5de2b",
+    "../one_digit/sealed252.json": "b33dc9676814e321ae4d1c772f8e0d40231776609a408997389a1704985ca9a9",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify252.py": "3f27b4e0aec90f324b3e12979bc8a94c69dac01964013bc590019b59c38b7d26",
+    "../one_digit/waves251.json": "0c9d13d81d6259e65b810f5869b23345821054d7a745fd09aea3700ac86f4760"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "mechanism_id": "picard_relative_lines252",
+  "title": "Extract a relative gap and a total from two formal logarithm coefficients",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/SplitTransfer.lean",
+  "entry_object": "lines",
+  "exit_object": "relative",
+  "objects": [
+    {
+      "object_id": "lines",
+      "description": "Rescaled ideal log lines and geometric factors for a synthetic norm 13 target in angular channel 4.",
+      "fields": [
+        {
+          "name": "relative_line",
+          "label": "picard_relative_relative_line",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "mixed_line",
+          "label": "picard_relative_mixed_line",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "anchor_sum",
+          "label": "picard_relative_anchor_sum",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "anchor_gap",
+          "label": "picard_relative_anchor_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "anchor_cos",
+          "label": "picard_relative_anchor_cos",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "target_cos",
+          "label": "picard_relative_target_cos",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "sine_ratio",
+          "label": "picard_relative_sine_ratio",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "relative_line": "125/169",
+        "mixed_line": "-84/169",
+        "anchor_sum": 1,
+        "anchor_gap": 2,
+        "anchor_cos": "-7/25",
+        "target_cos": "-119/169",
+        "sine_ratio": "125/169"
+      }
+    },
+    {
+      "object_id": "relative",
+      "description": "Total and difference oriented by the larger anchor weight.",
+      "fields": [
+        {
+          "name": "target_total",
+          "label": "picard_relative_target_total",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "target_gap",
+          "label": "picard_relative_target_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "target_total": 1,
+        "target_gap": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_relative_lines252",
+      "src": "lines",
+      "dst": "relative",
+      "law_expr": "target_total = (mixed_line + anchor_cos*anchor_sum*relative_line) / target_cos; target_gap = anchor_gap*relative_line / sine_ratio",
+      "provenance": "derived",
+      "domain_proof_id": "SplitTransfer.connected",
+      "assumptions": [
+        "Nonzero positive anchor gap. Real normalized Hecke coefficients, ideal rescaled lines and the specified angular convention. No finite window or existence guarantee."
+      ],
+      "nonzero_guards": [
+        "target_cos",
+        "sine_ratio"
+      ]
+    }
+  ]
+}
