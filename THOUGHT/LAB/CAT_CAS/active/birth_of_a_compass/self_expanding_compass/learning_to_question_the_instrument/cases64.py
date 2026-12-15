@@ -11,7 +11,7 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: simulated phase probes of bit triples with shared angle and fixed but unknown pulse ordering
 """
 from importlib.util import module_from_spec,spec_from_file_location
-from itertools import combinations
+from itertools import combinations,permutations
 from math import factorial
 from random import Random
 import json
@@ -30,11 +30,17 @@ def inputs():
 
 def grouping():
     # Only the partition is used. Discard all prior experiment decisions.
-    worlds = set()
+    groups = set()
     with GROUPS.open() as stream:
         for line in stream:
-            g = json.loads(line)["groups"]
-            worlds.add(sum(1<<p for p,(i,j) in enumerate(combinations(range(6),2)) if g[i]==g[j]))
+            groups.add(tuple(json.loads(line)["groups"]))
+    # bench.one names each partition after a random handle permutation.
+    # Close the same observed shapes under all six-handle relabelings.
+    def equality(g):
+        return sum(1<<p for p,(i,j) in enumerate(combinations(range(6),2)) if g[i]==g[j])
+    visible = {equality(g) for g in groups}
+    worlds = {equality(g) for g in groups for g in permutations(g)}
+    require(len(visible)==199 and visible<=worlds,"recorded partitions")
     require(0 in worlds and len(worlds)==203,"partition family")
     return sorted(worlds)
 
