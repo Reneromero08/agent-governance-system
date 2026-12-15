@@ -2,7 +2,18 @@
 
 **Long-term moonshot · Starting point 36fffae5**
 
-**2026-12-14 at Reader 43b.** In the [latest retest](learning_to_audit/REPORT.md)
+**2026-12-14 at Reader 44.** In the [observation study](learning_from_failures/REPORT.md)
+the Compass fitted a new filter and support requirement from 51 old paid
+histories. At 640 jobs it recovered one of 17 exposed sets and three of
+39 fresh sets missed by all six controls. With 10,240 jobs it verified
+all 51 later continuations on the original sets. The earlier procedures
+still scored zero. The [independent repeat](learning_from_failures/repeat44.holo)
+verified 141/144 versus 33/144 for the parent at that longer horizon,
+at 4.61% more deployment work. All three misses already had full slot
+coverage somewhere in the paid history. Can the Compass discover
+when to recover old observations and when to buy more?
+
+**2026-12-14 at Reader 43b.** In the [earlier retest](learning_to_audit/REPORT.md)
 the Compass replayed reflected practice records to distinguish four
 procedures with identical histories. The selected amendment improved
 verified follow-ups from 25 to 63 of 144 on the same fresh tasks.
