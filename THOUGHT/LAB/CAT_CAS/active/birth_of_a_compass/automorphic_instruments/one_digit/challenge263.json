@@ -1,0 +1,286 @@
+{
+  "arms": [
+    {
+      "certificate": {
+        "excess": 335143,
+        "inner": 23962103468,
+        "outer": 2585637965,
+        "speed": 30283870,
+        "upper": 61238025,
+        "vertices": 6
+      },
+      "cost": {
+        "certificate": {
+          "bits": 35000,
+          "sha256": "5051386a34e2f80765bc85faedccde5e561ac36bc2e110173e072a7eb1216901",
+          "stored": 35000
+        },
+        "depth": 8316,
+        "readings": {
+          "bits": 19404,
+          "sha256": "36b5c091d4e574cd244d996951072c8a8db8145514bf84de9f6bbd7581191a6a",
+          "stored": 19408
+        },
+        "schedule": {
+          "bits": 4329,
+          "sha256": "11fa4bb9b70063ca50fbae0d580021fe3913f3a3f2114a35d39cb1e3ec9b65fa",
+          "stored": 4336
+        },
+        "sites": 308,
+        "stored": 58744
+      },
+      "summary": {
+        "blocked": false,
+        "ceiling": 61238025,
+        "close": true,
+        "floor": 60359893,
+        "grid": 384,
+        "hit": true,
+        "individual": 9143320291,
+        "sites": 308,
+        "ten": true,
+        "uniform": 114807184
+      },
+      "uniform": {
+        "diameter": 114807184,
+        "extra": 54239444,
+        "margin": 87822187473,
+        "ratio": 94929248619
+      },
+      "witness": {
+        "cross": 9143320291,
+        "errors": [
+          70779599594,
+          70779599932
+        ],
+        "gain": [
+          457472187,
+          457472188
+        ],
+        "lower": 60359893,
+        "sites": 384,
+        "tolerance": [
+          70780515670,
+          70780515671
+        ],
+        "worlds": [
+          {
+            "arcs": 648,
+            "circles": 128,
+            "midpoint_upper": 81754584,
+            "outer": {
+              "attempts": 502,
+              "count": 7,
+              "depth": 7,
+              "leaves": 275,
+              "margin": 4812285629,
+              "panels": 48,
+              "reverse": -7
+            },
+            "reference": [
+              [
+                750488002155,
+                9993521801337
+              ],
+              [
+                749572281177,
+                10006481205600
+              ]
+            ],
+            "sign": 1,
+            "total": [
+              1500060283332,
+              20000003006937
+            ]
+          },
+          {
+            "arcs": 649,
+            "circles": 128,
+            "midpoint_upper": 25723679,
+            "outer": {
+              "attempts": 502,
+              "count": 7,
+              "depth": 7,
+              "leaves": 275,
+              "margin": 4394258563,
+              "panels": 48,
+              "reverse": -7
+            },
+            "reference": [
+              [
+                756449888580,
+                10000456354894
+              ],
+              [
+                743489824437,
+                9999540638509
+              ]
+            ],
+            "sign": -1,
+            "total": [
+              1499939713017,
+              19999996993403
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "certificate": {
+        "excess": 332338,
+        "inner": 23803311441,
+        "outer": 2574809058,
+        "speed": 30674756,
+        "upper": 62014188,
+        "vertices": 6
+      },
+      "cost": {
+        "certificate": {
+          "bits": 35000,
+          "sha256": "ad29283871b8a7198d356055afd2ff81ce501610528c9b66ccca707b4063dafb",
+          "stored": 35000
+        },
+        "depth": 11583,
+        "readings": {
+          "bits": 27027,
+          "sha256": "158b8d743d37820a61b29b867c5d9467697f8d01b693d48f42ffd9afcd2ec939",
+          "stored": 27032
+        },
+        "schedule": {
+          "bits": 6023,
+          "sha256": "9c46f078899273e9ee08fed8fdaebd047dc0cd1ed27c7a117aae053e255b16d0",
+          "stored": 6024
+        },
+        "sites": 429,
+        "stored": 68056
+      },
+      "summary": {
+        "blocked": false,
+        "ceiling": 62014188,
+        "close": true,
+        "floor": 60333248,
+        "grid": 10240,
+        "hit": true,
+        "individual": 9142147775,
+        "sites": 429,
+        "ten": true,
+        "uniform": 115361796
+      },
+      "uniform": {
+        "diameter": 115361796,
+        "extra": 54012284,
+        "margin": 87822187473,
+        "ratio": 94929248619
+      },
+      "witness": {
+        "cross": 9142147775,
+        "errors": [
+          70779599593,
+          70779599932
+        ],
+        "gain": [
+          318407555,
+          318407556
+        ],
+        "lower": 60333248,
+        "sites": 10240,
+        "tolerance": [
+          70780515670,
+          70780515671
+        ],
+        "worlds": [
+          {
+            "arcs": 648,
+            "circles": 128,
+            "midpoint_upper": 81752111,
+            "outer": {
+              "attempts": 502,
+              "count": 7,
+              "depth": 7,
+              "leaves": 275,
+              "margin": 4812599621,
+              "panels": 48,
+              "reverse": -7
+            },
+            "reference": [
+              [
+                750494249834,
+                9993523165755
+              ],
+              [
+                749566001574,
+                10006479944545
+              ]
+            ],
+            "sign": 1,
+            "total": [
+              1500060251408,
+              20000003110300
+            ]
+          },
+          {
+            "arcs": 649,
+            "circles": 128,
+            "midpoint_upper": 25700270,
+            "outer": {
+              "attempts": 502,
+              "count": 7,
+              "depth": 7,
+              "leaves": 275,
+              "margin": 4393944070,
+              "panels": 48,
+              "reverse": -7
+            },
+            "reference": [
+              [
+                756448591549,
+                10000462567638
+              ],
+              [
+                743491153394,
+                9999534322392
+              ]
+            ],
+            "sign": -1,
+            "total": [
+              1499939744943,
+              19999996890030
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "error_unit": 1000000000000000000000000,
+  "inputs": {
+    "GAIN263.md": "87f261641e0045db12b29187a8afa7690cbeeb143b83f68792b0c345449c7b26",
+    "centroid262.json": "a64638c591e94bf01f578a6a9e3e09d8f745bfed2bc33a2d7ec47d49dd8659bb",
+    "challenge263.py": "a3bd3d039ae936e212064167405efabd75c5bfa14fe84d2407ea8111bec267f0",
+    "coherent262.py": "8be0b0df4d1a4c034c127d7afceb6d5c7d83980cc8561831bebf4b1eeaf44728",
+    "cut262.json": "25c35e15c8441a750cba29bcb8d5319471d97d029e9d3149a442ad09d0b152fd",
+    "cut262.py": "efd21465a1aa454ba4144d46b784b9d0d0e25380e65dbd9a49db8d887fae1a27",
+    "double261.json": "4c6f0203aef2bf33a5a19a1dd80b197e5283dd5f41b8f87dcadcd572dca2c16b",
+    "double261.py": "85b13befd0bbb790ae8cca4b34c80a2dc7275226ae256fbc4fd0db48e2f3b168",
+    "fan262.py": "74a1e0b393a3ea2d724a9a07bc5714302759dd261ed4a51926369b8d4e37004a",
+    "gain263.json": "07f1706e17855890f737c87eeafb2b4b0259686c717e41079bd77e4fb2866e98",
+    "gain263.py": "12e84f1e2d0276d6ebfc9c670cb9aff6f73c8e2b5742e68b7bc5e6904142f659",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grade260.py": "70bfd8d16e02067271fd3cea31f890a9513e397b2ad24f48bcaf855258980e34",
+    "grade261.py": "ddd7ef7e5530c4c098efc4460a21a1ceb20de222e402aa1f8283bc77dd847901",
+    "offer262.py": "3f3a6ef9f53f5f4c05f7255138ecefa8585ec9fffdc2945e10adb2842da952ec",
+    "opt263.json": "0079bf6f7d645ed765dccd11d267abff68151f4a6a69bfc7af4e960b62a18cad",
+    "opt263.py": "34d3ff73d051f14eec953a97b2327804905b2be698d5873dd32c9dcf5c69b45e",
+    "peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "scout262.json": "d8364111298c80a6a489b5446766340cae4f99eeedca5babdef67cd6d5531bf1",
+    "sites262.py": "5b75d309375de6bd65951030ace55d3af5ee6ceb527b467022cc8a3f8b639034",
+    "worlds261.py": "98bc3b69229619dd07b16a942fd408e6fa3de11e656c037b8a16bdbde6644599"
+  },
+  "predictions": {
+    "diameter": true,
+    "exact": true,
+    "old_impossible": false,
+    "old_refuted": true,
+    "ratio": true
+  },
+  "unit": 1000000000000
+}
