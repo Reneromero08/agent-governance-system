@@ -51,3 +51,6 @@ htmlcov/
 *.bin
 *.pt
 *.safetensors
+
+# Keep THINGS-EEG stimulus images local, including after experiment moves.
+**/things_eeg_data/Image_set/
