@@ -1,0 +1,76 @@
+{
+  "mechanism_id": "primon_distance255",
+  "title": "Separate the two alternatives with identical measurements",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/PeakGrid.lean",
+  "entry_object": "error_radius",
+  "exit_object": "two_worlds",
+  "objects": [
+    {
+      "object_id": "error_radius",
+      "description": "Common limiting error radius for the two oriented weights.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon_peak_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "radius": "3/100"
+      }
+    },
+    {
+      "object_id": "two_worlds",
+      "description": "Separation of equal and opposite endpoint shifts.",
+      "fields": [
+        {
+          "name": "separation",
+          "label": "primon_peak_separation",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "separation": "3/50"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_distance255",
+      "src": "error_radius",
+      "dst": "two_worlds",
+      "law_expr": "separation = 2*radius",
+      "provenance": "derived",
+      "domain_proof_id": "PeakGrid.spread",
+      "assumptions": [
+        "For the lower bound require an independently certified admissible pair sharing one transcript. This equation alone cannot prove feasibility."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

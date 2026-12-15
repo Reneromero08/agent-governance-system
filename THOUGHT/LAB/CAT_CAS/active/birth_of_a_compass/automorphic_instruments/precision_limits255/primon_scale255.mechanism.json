@@ -1,0 +1,94 @@
+{
+  "mechanism_id": "primon_scale255",
+  "title": "Price the transfer from coefficient uncertainty to an ordered weight",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/PeakGrid.lean",
+  "entry_object": "input_charges",
+  "exit_object": "error_radius",
+  "objects": [
+    {
+      "object_id": "input_charges",
+      "description": "Undamped error of the sum line and absolute angular conversion factor.",
+      "fields": [
+        {
+          "name": "coefficient",
+          "label": "primon_peak_coefficient",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_line"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "conversion",
+          "label": "primon_peak_conversion",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "angular_scale"
+          },
+          "lower": -32,
+          "upper": 65536
+        }
+      ],
+      "witness": {
+        "coefficient": "1/50",
+        "conversion": "3/2"
+      }
+    },
+    {
+      "object_id": "error_radius",
+      "description": "Common limiting error radius for the two oriented weights.",
+      "fields": [
+        {
+          "name": "radius",
+          "label": "primon_peak_radius",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "ordered_weight"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "radius": "3/100"
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_scale255",
+      "src": "input_charges",
+      "dst": "error_radius",
+      "law_expr": "radius = coefficient * conversion",
+      "provenance": "derived",
+      "domain_proof_id": "PeakGrid.scaled",
+      "assumptions": [
+        "The coefficient charge equals the per-reading noise cap times the squared target prime. Conversion is 1/(2 abs(d)) at nonzero angular cosine d. The finite model grants the three anchor lines and uses exact arithmetic."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}
