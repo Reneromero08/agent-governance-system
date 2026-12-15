@@ -1,0 +1,4417 @@
+{
+  "inputs": {
+    "cube254.py": "9063ffa903133bc8e95d66e3236ca91492e4e542ddbd6990ce879d5bd41af89f",
+    "grade255.py": "d745938f9ccba0fe2c0d2c1a6f097a79d55211a2b29032aba5ab9db16e864d13",
+    "grades255.json": "1d71f58cefe520f3cd2c5ce962a1b1a2ff094a596499a27b64ab4b4bba5c9f66",
+    "observer255.py": "3c45ddd5ad2eb11132b8ecbde5dc4eb048ca4055bc81329158caa9c7caff6436",
+    "selected255.txt": "9e35c6fc9a960cfaa7dfdd06eee88555a83e4f37dc67ee9554b424b627a4860f",
+    "six255.py": "9787a5efc02dc29c4a3f3b17f9cf17acb6ad40b0c3363978cce49543c7bd9c90",
+    "window255.json": "5db64fd3a8583b5588d4341e2dd273b3ce4ce671f903bf7076b0958b0875ce73",
+    "window255.py": "8b67ed64c31fc336f9323127edf6ebff08ba046d9c59a4878a8cb358742bf7f6"
+  },
+  "rows": [
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 1453150964
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29315617239,
+            "square": 29315702134,
+            "state": "pass",
+            "upper": 29315617239,
+            "witness": {
+              "direction": "first",
+              "lower": 26424775269,
+              "pair": [
+                -686145819028,
+                -1377131292699
+              ],
+              "sign": 1,
+              "upper": 29313533670
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 0,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 1926494583
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29489401592,
+            "square": 29490070781,
+            "state": "pass",
+            "upper": 29489401592,
+            "witness": {
+              "direction": "second",
+              "lower": 25690190478,
+              "pair": [
+                -325311940284,
+                -977301821592
+              ],
+              "sign": -1,
+              "upper": 29485875219
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 1,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 7491324560
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "d16fd55f4c4c49cb81c62033385c6147ed69f86ecce710cb97132978f57df225",
+              "transport": 2
+            },
+            "secant": 42820566329,
+            "square": 43016108812,
+            "state": "miss",
+            "upper": 42820566329,
+            "witness": {
+              "direction": "first",
+              "lower": 33917941746,
+              "pair": [
+                1138874206231,
+                328374365321
+              ],
+              "sign": -1,
+              "upper": 42704889907
+            }
+          },
+          {
+            "failed": [],
+            "secant": 25102210853,
+            "square": 25150027013,
+            "state": "pass",
+            "upper": 25102210853,
+            "witness": {
+              "direction": "first",
+              "lower": 16287215499,
+              "pair": [
+                1156504932478,
+                337100866818
+              ],
+              "sign": -1,
+              "upper": 25074163660
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 2,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          2,
+          2
+        ],
+        "transport": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 900523942
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28526103766,
+            "square": 28526562204,
+            "state": "pass",
+            "upper": 28526103766,
+            "witness": {
+              "direction": "first",
+              "lower": 27297430493,
+              "pair": [
+                -885406364346,
+                67214082818
+              ],
+              "sign": 1,
+              "upper": 28523041570
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 3,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 418258134
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28309774390,
+            "square": 28310942517,
+            "state": "pass",
+            "upper": 28309774390,
+            "witness": {
+              "direction": "second",
+              "lower": 27587281484,
+              "pair": [
+                1687461824558,
+                -875840144606
+              ],
+              "sign": -1,
+              "upper": 28306238186
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 4,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 716778030
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29219662603,
+            "square": 29225740214,
+            "state": "pass",
+            "upper": 29219662603,
+            "witness": {
+              "direction": "first",
+              "lower": 28143347690,
+              "pair": [
+                -436099372873,
+                -1922015363040
+              ],
+              "sign": 1,
+              "upper": 29207263705
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 5,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 252756748
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27995634199,
+            "square": 27996221463,
+            "state": "pass",
+            "upper": 27995634199,
+            "witness": {
+              "direction": "second",
+              "lower": 27624779189,
+              "pair": [
+                -1545233107204,
+                117366476347
+              ],
+              "sign": 1,
+              "upper": 27992827199
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 6,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 119597879,
+        "state": "pass",
+        "worst": 295668404
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28133684571,
+            "square": 28133987012,
+            "state": "pass",
+            "upper": 28133684571,
+            "witness": {
+              "direction": "first",
+              "lower": 27955373722,
+              "pair": [
+                -537500742588,
+                1425203994369
+              ],
+              "sign": -1,
+              "upper": 28131444247
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 7,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 268729258
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29818982111,
+            "square": 29831616188,
+            "state": "pass",
+            "upper": 29818982111,
+            "witness": {
+              "direction": "first",
+              "lower": 29378637956,
+              "pair": [
+                -638759128800,
+                979883713656
+              ],
+              "sign": 1,
+              "upper": 29806066383
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 8,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 163175312,
+        "state": "pass",
+        "worst": 272582505
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28011833096,
+            "square": 28012069860,
+            "state": "pass",
+            "upper": 28011833096,
+            "witness": {
+              "direction": "first",
+              "lower": 27899878334,
+              "pair": [
+                -422792841083,
+                -1376846260924
+              ],
+              "sign": -1,
+              "upper": 28009285527
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 9,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 300388062,
+        "state": "pass",
+        "worst": 395888367
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28267805525,
+            "square": 28268845285,
+            "state": "pass",
+            "upper": 28267805525,
+            "witness": {
+              "direction": "first",
+              "lower": 28168807863,
+              "pair": [
+                1814817818643,
+                -637781973861
+              ],
+              "sign": -1,
+              "upper": 28264308168
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 10,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 89701889,
+        "state": "pass",
+        "worst": 180812516
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27814797670,
+            "square": 27815925821,
+            "state": "pass",
+            "upper": 27814797670,
+            "witness": {
+              "direction": "second",
+              "lower": 27719421083,
+              "pair": [
+                501678382067,
+                -242740555210
+              ],
+              "sign": 1,
+              "upper": 27810531710
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 11,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 90554817,
+        "state": "pass",
+        "worst": 218526635
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28018039136,
+            "square": 28024910704,
+            "state": "pass",
+            "upper": 28018039136,
+            "witness": {
+              "direction": "second",
+              "lower": 27877893707,
+              "pair": [
+                -443459542067,
+                104481929000
+              ],
+              "sign": 1,
+              "upper": 28005865525
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 12,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 207479340,
+        "state": "pass",
+        "worst": 254899048
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27983718031,
+            "square": 27984441632,
+            "state": "pass",
+            "upper": 27983718031,
+            "witness": {
+              "direction": "first",
+              "lower": 27933038202,
+              "pair": [
+                -775101182922,
+                729945687383
+              ],
+              "sign": 1,
+              "upper": 27980457911
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 13,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 28030084,
+        "state": "pass",
+        "worst": 64458999
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27841921537,
+            "square": 27843211219,
+            "state": "pass",
+            "upper": 27841921537,
+            "witness": {
+              "direction": "second",
+              "lower": 27801663214,
+              "pair": [
+                -1364137390723,
+                208322143789
+              ],
+              "sign": 1,
+              "upper": 27838092129
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 14,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 151490495,
+        "state": "pass",
+        "worst": 175230884
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27839570992,
+            "square": 27839869928,
+            "state": "pass",
+            "upper": 27839570992,
+            "witness": {
+              "direction": "second",
+              "lower": 27812908766,
+              "pair": [
+                438601927660,
+                1140055014995
+              ],
+              "sign": -1,
+              "upper": 27836649155
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 15,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 51464930,
+        "state": "pass",
+        "worst": 68941470
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27695270153,
+            "square": 27696155082,
+            "state": "pass",
+            "upper": 27695270153,
+            "witness": {
+              "direction": "second",
+              "lower": 27674110727,
+              "pair": [
+                336565486088,
+                -659059371871
+              ],
+              "sign": 1,
+              "upper": 27691587267
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 16,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 9977003,
+        "state": "pass",
+        "worst": 38076069
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29724622464,
+            "square": 29736124861,
+            "state": "pass",
+            "upper": 29724622464,
+            "witness": {
+              "direction": "first",
+              "lower": 29684526847,
+              "pair": [
+                876863647992,
+                -1053431389354
+              ],
+              "sign": -1,
+              "upper": 29712625913
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 17,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 11389323,
+        "state": "pass",
+        "worst": 26549519
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27604675706,
+            "square": 27604820588,
+            "state": "pass",
+            "upper": 27604675706,
+            "witness": {
+              "direction": "first",
+              "lower": 27585882644,
+              "pair": [
+                262808048488,
+                146700010266
+              ],
+              "sign": -1,
+              "upper": 27601042840
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 18,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 68376392,
+        "state": "pass",
+        "worst": 81633096
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27727308454,
+            "square": 27727950697,
+            "state": "pass",
+            "upper": 27727308454,
+            "witness": {
+              "direction": "first",
+              "lower": 27710519028,
+              "pair": [
+                -1236435913515,
+                -628159791770
+              ],
+              "sign": -1,
+              "upper": 27723775732
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 19,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 142810421,
+        "state": "pass",
+        "worst": 148807696
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28109375974,
+            "square": 28109417800,
+            "state": "pass",
+            "upper": 28109375974,
+            "witness": {
+              "direction": "second",
+              "lower": 28101402990,
+              "pair": [
+                837591605730,
+                1267668011370
+              ],
+              "sign": 1,
+              "upper": 28107400265
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 20,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 46881481,
+        "state": "pass",
+        "worst": 58284828
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28805399494,
+            "square": 28809238197,
+            "state": "pass",
+            "upper": 28805399494,
+            "witness": {
+              "direction": "second",
+              "lower": 28785274007,
+              "pair": [
+                -1659926921585,
+                1243955708109
+              ],
+              "sign": 1,
+              "upper": 28796677354
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 21,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 21799591,
+        "state": "pass",
+        "worst": 28950283
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27622026826,
+            "square": 27622415680,
+            "state": "pass",
+            "upper": 27622026826,
+            "witness": {
+              "direction": "second",
+              "lower": 27611803586,
+              "pair": [
+                -932286731066,
+                -306539995522
+              ],
+              "sign": 1,
+              "upper": 27618954278
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 22,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 1159662207,
+        "state": "pass",
+        "worst": 1177651282
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "af4a2704edbcc2474929ee3353bc7f75a6e661113f2fb8b97d923126e282711e",
+              "transport": 2
+            },
+            "secant": 34324602666,
+            "square": 34356691037,
+            "state": "miss",
+            "upper": 34324602666,
+            "witness": {
+              "direction": "first",
+              "lower": 34251870896,
+              "pair": [
+                1532026122595,
+                -1393529392334
+              ],
+              "sign": 1,
+              "upper": 34269859971
+            }
+          },
+          {
+            "failed": [],
+            "secant": 17741249693,
+            "square": 17749234213,
+            "state": "pass",
+            "upper": 17741249693,
+            "witness": {
+              "direction": "first",
+              "lower": 17709608079,
+              "pair": [
+                1515483859778,
+                -1403350304600
+              ],
+              "sign": 1,
+              "upper": 17727597154
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 23,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          2,
+          2
+        ],
+        "transport": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 51992892,
+        "state": "pass",
+        "worst": 58021532
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27652904887,
+            "square": 27653378235,
+            "state": "pass",
+            "upper": 27652904887,
+            "witness": {
+              "direction": "first",
+              "lower": 27643643472,
+              "pair": [
+                -486858350961,
+                -1113367031564
+              ],
+              "sign": 1,
+              "upper": 27649672111
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 24,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 13120614,
+        "state": "pass",
+        "worst": 22057377
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27640957635,
+            "square": 27642797122,
+            "state": "pass",
+            "upper": 27640957635,
+            "witness": {
+              "direction": "second",
+              "lower": 27626739428,
+              "pair": [
+                1855322192611,
+                1285727695794
+              ],
+              "sign": 1,
+              "upper": 27635676191
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 25,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 652120142,
+        "state": "pass",
+        "worst": 673278318
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "f7b08b4bc4694b520d0a0a63249ac6d7d374f80c19ca47620e63e28411712ea5",
+              "transport": 2
+            },
+            "secant": 31181069312,
+            "square": 31248574479,
+            "state": "miss",
+            "upper": 31181069312,
+            "witness": {
+              "direction": "second",
+              "lower": 31052516239,
+              "pair": [
+                -548572260843,
+                -22868491860
+              ],
+              "sign": 1,
+              "upper": 31073674415
+            }
+          },
+          {
+            "failed": [],
+            "secant": 15907473916,
+            "square": 15924079005,
+            "state": "pass",
+            "upper": 15907473916,
+            "witness": {
+              "direction": "second",
+              "lower": 15859698910,
+              "pair": [
+                -559835985955,
+                -38061309189
+              ],
+              "sign": 1,
+              "upper": 15880857086
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 26,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          2,
+          2
+        ],
+        "transport": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 34262538,
+        "state": "pass",
+        "worst": 55237458
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27889218509,
+            "square": 27890639000,
+            "state": "pass",
+            "upper": 27889218509,
+            "witness": {
+              "direction": "first",
+              "lower": 27864303259,
+              "pair": [
+                -247438835000,
+                1709571278736
+              ],
+              "sign": -1,
+              "upper": 27885278180
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 27,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 11469313,
+        "state": "pass",
+        "worst": 19933632
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27573944354,
+            "square": 27574935195,
+            "state": "pass",
+            "upper": 27573944354,
+            "witness": {
+              "direction": "second",
+              "lower": 27561193015,
+              "pair": [
+                -1077545112559,
+                -1614593701678
+              ],
+              "sign": 1,
+              "upper": 27569657334
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 28,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 316347868,
+        "state": "pass",
+        "worst": 325950654
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28854220067,
+            "square": 28857978638,
+            "state": "pass",
+            "upper": 28854220067,
+            "witness": {
+              "direction": "first",
+              "lower": 28836455346,
+              "pair": [
+                -902279584572,
+                1591990237538
+              ],
+              "sign": -1,
+              "upper": 28846058132
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 29,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 502865874,
+        "state": "pass",
+        "worst": 516545923
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27960641359,
+            "square": 27963144414,
+            "state": "pass",
+            "upper": 27960641359,
+            "witness": {
+              "direction": "first",
+              "lower": 27940423292,
+              "pair": [
+                6641383150,
+                237747579545
+              ],
+              "sign": 1,
+              "upper": 27954103341
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 30,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 61321769,
+        "state": "pass",
+        "worst": 88305399
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27762985112,
+            "square": 27762991089,
+            "state": "pass",
+            "upper": 27762985112,
+            "witness": {
+              "direction": "second",
+              "lower": 27733202029,
+              "pair": [
+                8246028490,
+                20033104295
+              ],
+              "sign": -1,
+              "upper": 27760185659
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 31,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 241494570,
+        "state": "pass",
+        "worst": 259511323
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29404741118,
+            "square": 29416386235,
+            "state": "pass",
+            "upper": 29404741118,
+            "witness": {
+              "direction": "second",
+              "lower": 29371181518,
+              "pair": [
+                -524476297808,
+                806572728443
+              ],
+              "sign": -1,
+              "upper": 29389198271
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 32,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 7787260,
+        "state": "pass",
+        "worst": 15239776
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27771217953,
+            "square": 27771674633,
+            "state": "pass",
+            "upper": 27771217953,
+            "witness": {
+              "direction": "first",
+              "lower": 27761007999,
+              "pair": [
+                1134205016368,
+                -602163938513
+              ],
+              "sign": -1,
+              "upper": 27768460515
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 33,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 56194108,
+        "state": "pass",
+        "worst": 79741747
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27951657613,
+            "square": 27958117408,
+            "state": "pass",
+            "upper": 27951657613,
+            "witness": {
+              "direction": "first",
+              "lower": 27917076268,
+              "pair": [
+                79257269163,
+                -552434985445
+              ],
+              "sign": 1,
+              "upper": 27940623907
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 34,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 344231067,
+        "state": "pass",
+        "worst": 365433660
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29960807188,
+            "square": 29969974445,
+            "state": "pass",
+            "upper": 29960807188,
+            "witness": {
+              "direction": "second",
+              "lower": 29921172387,
+              "pair": [
+                -576960930589,
+                1720918212432
+              ],
+              "sign": 1,
+              "upper": 29942374980
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 35,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 14357093,
+        "state": "pass",
+        "worst": 21801409
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27851952898,
+            "square": 27852230728,
+            "state": "pass",
+            "upper": 27851952898,
+            "witness": {
+              "direction": "second",
+              "lower": 27842174248,
+              "pair": [
+                1373638120565,
+                -500020150533
+              ],
+              "sign": 1,
+              "upper": 27849618564
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 36,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 98653666,
+        "state": "pass",
+        "worst": 109715143
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27927699334,
+            "square": 27928003606,
+            "state": "pass",
+            "upper": 27927699334,
+            "witness": {
+              "direction": "second",
+              "lower": 27914308166,
+              "pair": [
+                -1304971330990,
+                335508841703
+              ],
+              "sign": 1,
+              "upper": 27925369643
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 37,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 99603559,
+        "state": "pass",
+        "worst": 118766052
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27832014333,
+            "square": 27832848256,
+            "state": "pass",
+            "upper": 27832014333,
+            "witness": {
+              "direction": "second",
+              "lower": 27809220880,
+              "pair": [
+                -1953800307825,
+                -855507311497
+              ],
+              "sign": -1,
+              "upper": 27828383373
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 38,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 223326000,
+        "state": "pass",
+        "worst": 249489235
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27728833586,
+            "square": 27730103216,
+            "state": "pass",
+            "upper": 27728833586,
+            "witness": {
+              "direction": "second",
+              "lower": 27697944185,
+              "pair": [
+                1279362314120,
+                1711121073270
+              ],
+              "sign": -1,
+              "upper": 27724107420
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 39,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 185242048,
+        "state": "pass",
+        "worst": 212551596
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28061195172,
+            "square": 28064692852,
+            "state": "pass",
+            "upper": 28061195172,
+            "witness": {
+              "direction": "first",
+              "lower": 28026806154,
+              "pair": [
+                832690807726,
+                -271844053507
+              ],
+              "sign": 1,
+              "upper": 28054115702
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 40,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 242105528,
+        "state": "pass",
+        "worst": 265822113
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27972807790,
+            "square": 27973836011,
+            "state": "pass",
+            "upper": 27972807790,
+            "witness": {
+              "direction": "first",
+              "lower": 27945150658,
+              "pair": [
+                756550482933,
+                -291482526698
+              ],
+              "sign": -1,
+              "upper": 27968867243
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 41,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 629343230,
+        "state": "pass",
+        "worst": 660624558
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28149168464,
+            "square": 28149865917,
+            "state": "pass",
+            "upper": 28149168464,
+            "witness": {
+              "direction": "second",
+              "lower": 28113137469,
+              "pair": [
+                642399299425,
+                835071547192
+              ],
+              "sign": -1,
+              "upper": 28144418797
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 42,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 645297419,
+        "state": "pass",
+        "worst": 731320366
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28187694502,
+            "square": 28197997337,
+            "state": "pass",
+            "upper": 28187694502,
+            "witness": {
+              "direction": "second",
+              "lower": 28088389061,
+              "pair": [
+                -666942652078,
+                -733806444902
+              ],
+              "sign": -1,
+              "upper": 28174412008
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 43,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 1813169,
+        "state": "pass",
+        "worst": 20076288
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27795722385,
+            "square": 27796054896,
+            "state": "pass",
+            "upper": 27795722385,
+            "witness": {
+              "direction": "first",
+              "lower": 27775066159,
+              "pair": [
+                -298959107547,
+                1313682591410
+              ],
+              "sign": -1,
+              "upper": 27793329278
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 44,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 3230132,
+        "state": "pass",
+        "worst": 34281739
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27516522403,
+            "square": 27516742006,
+            "state": "pass",
+            "upper": 27516522403,
+            "witness": {
+              "direction": "first",
+              "lower": 27481614028,
+              "pair": [
+                -480779194247,
+                -353954750036
+              ],
+              "sign": -1,
+              "upper": 27512665635
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 45,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 341709306,
+        "state": "pass",
+        "worst": 361091710
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28117909364,
+            "square": 28117979516,
+            "state": "pass",
+            "upper": 28117909364,
+            "witness": {
+              "direction": "second",
+              "lower": 28096132498,
+              "pair": [
+                698079512031,
+                383313484094
+              ],
+              "sign": 1,
+              "upper": 28115514902
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 46,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 60554748,
+        "state": "pass",
+        "worst": 113473370
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28242421726,
+            "square": 28247265449,
+            "state": "pass",
+            "upper": 28242421726,
+            "witness": {
+              "direction": "first",
+              "lower": 28180516913,
+              "pair": [
+                -1472336994300,
+                -290160193319
+              ],
+              "sign": -1,
+              "upper": 28233435534
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 47,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 70703070601,
+        "state": "miss",
+        "worst": 71348779211
+      },
+      "cost": {
+        "lower": 12,
+        "tiers": [
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "reprice": {
+              "margin": 3,
+              "method": "selected",
+              "raw": 3,
+              "switch": 4,
+              "tape": "cd07cfd72935b28745c9dd85ce6a98cb31e4c49bd0a98dba85f5f1851fe57d02",
+              "transport": 4
+            },
+            "secant": 243779885988,
+            "square": 243864736408,
+            "state": "miss",
+            "upper": 243779885988,
+            "witness": {
+              "direction": "first",
+              "lower": 242979016542,
+              "pair": [
+                -998962808121,
+                1198955775360
+              ],
+              "sign": 1,
+              "upper": 243624725152
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 154505089787,
+            "square": 154525279660,
+            "state": "miss",
+            "upper": 154505089787,
+            "witness": {
+              "direction": "first",
+              "lower": 153825454030,
+              "pair": [
+                -1088116370633,
+                1284912584276
+              ],
+              "sign": 1,
+              "upper": 154471162640
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 112241255276,
+            "square": 112246146067,
+            "state": "miss",
+            "upper": 112241255276,
+            "witness": {
+              "direction": "first",
+              "lower": 111587522390,
+              "pair": [
+                -1130354302273,
+                1325552139122
+              ],
+              "sign": 1,
+              "upper": 112233231000
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 91632023185,
+            "square": 91633231593,
+            "state": "miss",
+            "upper": 91632023185,
+            "witness": {
+              "direction": "first",
+              "lower": 90984364893,
+              "pair": [
+                -1150957459770,
+                1345356108223
+              ],
+              "sign": 1,
+              "upper": 91630073503
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 81450631553,
+            "square": 81450933952,
+            "state": "miss",
+            "upper": 81450631553,
+            "witness": {
+              "direction": "first",
+              "lower": 80804444307,
+              "pair": [
+                -1161137380356,
+                1355136434611
+              ],
+              "sign": 1,
+              "upper": 81450152917
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 76389881074,
+            "square": 76389957721,
+            "state": "miss",
+            "upper": 76389881074,
+            "witness": {
+              "direction": "first",
+              "lower": 75744054887,
+              "pair": [
+                -1166197769776,
+                1359997026932
+              ],
+              "sign": 1,
+              "upper": 76389763497
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 73866888575,
+            "square": 73866908371,
+            "state": "miss",
+            "upper": 73866888575,
+            "witness": {
+              "direction": "first",
+              "lower": 73221151328,
+              "pair": [
+                -1168720673335,
+                1362420031942
+              ],
+              "sign": 1,
+              "upper": 73866859938
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 72607225516,
+            "square": 72607230582,
+            "state": "miss",
+            "upper": 72607225516,
+            "witness": {
+              "direction": "first",
+              "lower": 71961509877,
+              "pair": [
+                -1169980314786,
+                1363629724118
+              ],
+              "sign": 1,
+              "upper": 72607218487
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 71977850555,
+            "square": 71977851822,
+            "state": "miss",
+            "upper": 71977850555,
+            "witness": {
+              "direction": "first",
+              "lower": 71332140186,
+              "pair": [
+                -1170609684477,
+                1364234119171
+              ],
+              "sign": 1,
+              "upper": 71977848796
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 71663276961,
+            "square": 71663277279,
+            "state": "miss",
+            "upper": 71663276961,
+            "witness": {
+              "direction": "first",
+              "lower": 71017567909,
+              "pair": [
+                -1170924256754,
+                1364536204130
+              ],
+              "sign": 1,
+              "upper": 71663276519
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 71506018611,
+            "square": 71506018692,
+            "state": "miss",
+            "upper": 71506018611,
+            "witness": {
+              "direction": "first",
+              "lower": 70860309886,
+              "pair": [
+                -1171081514777,
+                1364687218493
+              ],
+              "sign": 1,
+              "upper": 71506018496
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 71427396545,
+            "square": 71427396566,
+            "state": "miss",
+            "upper": 71427396545,
+            "witness": {
+              "direction": "first",
+              "lower": 70781687900,
+              "pair": [
+                -1171160136763,
+                1364762718649
+              ],
+              "sign": 1,
+              "upper": 71427396510
+            }
+          }
+        ],
+        "upper": null
+      },
+      "id": 48,
+      "pilot": {
+        "margin": [
+          3,
+          3
+        ],
+        "raw": [
+          3,
+          3
+        ],
+        "switch": [
+          4,
+          4
+        ],
+        "transport": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 0,
+        "state": "pass",
+        "worst": 197292345
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27932620834,
+            "square": 27933230687,
+            "state": "pass",
+            "upper": 27932620834,
+            "witness": {
+              "direction": "second",
+              "lower": 27572346398,
+              "pair": [
+                656294180546,
+                -844487362630
+              ],
+              "sign": 1,
+              "upper": 27929514939
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 49,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 9970398,
+        "state": "pass",
+        "worst": 40826817
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27647975129,
+            "square": 27648006167,
+            "state": "pass",
+            "upper": 27647975129,
+            "witness": {
+              "direction": "second",
+              "lower": 27614278288,
+              "pair": [
+                -751472662389,
+                -816762500022
+              ],
+              "sign": 1,
+              "upper": 27645134707
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 50,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 88404377,
+        "state": "pass",
+        "worst": 125961453
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27935799809,
+            "square": 27936982071,
+            "state": "pass",
+            "upper": 27935799809,
+            "witness": {
+              "direction": "second",
+              "lower": 27894652332,
+              "pair": [
+                416160553650,
+                -1797741790290
+              ],
+              "sign": -1,
+              "upper": 27932209409
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 51,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 262626905,
+        "state": "pass",
+        "worst": 358767202
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27774228416,
+            "square": 27774405993,
+            "state": "pass",
+            "upper": 27774228416,
+            "witness": {
+              "direction": "first",
+              "lower": 27672122848,
+              "pair": [
+                -639564002768,
+                -655669500299
+              ],
+              "sign": -1,
+              "upper": 27768263145
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 52,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 548348632,
+        "state": "pass",
+        "worst": 608123844
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28248251717,
+            "square": 28249063860,
+            "state": "pass",
+            "upper": 28248251717,
+            "witness": {
+              "direction": "first",
+              "lower": 28184996194,
+              "pair": [
+                766537463780,
+                1679524105934
+              ],
+              "sign": -1,
+              "upper": 28244771405
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 53,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 24584557,
+        "state": "pass",
+        "worst": 103732558
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28090622794,
+            "square": 28092547843,
+            "state": "pass",
+            "upper": 28090622794,
+            "witness": {
+              "direction": "second",
+              "lower": 28006843665,
+              "pair": [
+                -427032908179,
+                1466064518641
+              ],
+              "sign": 1,
+              "upper": 28085991666
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 54,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 3798699,
+        "state": "pass",
+        "worst": 160393394
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29804180944,
+            "square": 29821613950,
+            "state": "pass",
+            "upper": 29804180944,
+            "witness": {
+              "direction": "first",
+              "lower": 29631284544,
+              "pair": [
+                -381435689008,
+                861864098234
+              ],
+              "sign": 1,
+              "upper": 29787879239
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 55,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 44008271,
+        "state": "pass",
+        "worst": 91696934
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27953043149,
+            "square": 27953636662,
+            "state": "pass",
+            "upper": 27953043149,
+            "witness": {
+              "direction": "first",
+              "lower": 27902502223,
+              "pair": [
+                1124133030178,
+                -1251227990508
+              ],
+              "sign": -1,
+              "upper": 27950190886
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 56,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 355742897257,
+        "state": "miss",
+        "worst": 356435369253
+      },
+      "cost": {
+        "lower": 12,
+        "tiers": [
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "reprice": {
+              "margin": 2,
+              "method": "selected",
+              "raw": 2,
+              "switch": 3,
+              "tape": "758f80d7dcbed1dbf644c312fb6645606c8f84a50aa8c38a1d4f66e9e58cd26c",
+              "transport": 3
+            },
+            "secant": 465316008850,
+            "square": 465408071178,
+            "state": "miss",
+            "upper": 465316008850,
+            "witness": {
+              "direction": "first",
+              "lower": 457339765875,
+              "pair": [
+                854576966450,
+                -2123538240631
+              ],
+              "sign": 1,
+              "upper": 458032237871
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 409846458549,
+            "square": 409868907844,
+            "state": "miss",
+            "upper": 409846458549,
+            "witness": {
+              "direction": "first",
+              "lower": 407344065741,
+              "pair": [
+                804581266316,
+                -2078927745231
+              ],
+              "sign": 1,
+              "upper": 408036537737
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 382898612444,
+            "square": 382904118636,
+            "state": "miss",
+            "upper": 382898612444,
+            "witness": {
+              "direction": "first",
+              "lower": 381754423541,
+              "pair": [
+                778991624116,
+                -2056030705363
+              ],
+              "sign": 1,
+              "upper": 382446895537
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 369608116162,
+            "square": 369609479911,
+            "state": "miss",
+            "upper": 369608116162,
+            "witness": {
+              "direction": "first",
+              "lower": 368802775459,
+              "pair": [
+                766039976034,
+                -2044425358438
+              ],
+              "sign": 1,
+              "upper": 369495247455
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 363007227980,
+            "square": 363007567347,
+            "state": "miss",
+            "upper": 363007227980,
+            "witness": {
+              "direction": "first",
+              "lower": 362286544201,
+              "pair": [
+                759523744776,
+                -2038582277757
+              ],
+              "sign": 1,
+              "upper": 362979016197
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 359717694915,
+            "square": 359717779565,
+            "state": "miss",
+            "upper": 359717694915,
+            "witness": {
+              "direction": "first",
+              "lower": 359018170511,
+              "pair": [
+                756255371086,
+                -2035650479354
+              ],
+              "sign": 1,
+              "upper": 359710642507
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 358075634252,
+            "square": 358075655392,
+            "state": "miss",
+            "upper": 358075634252,
+            "witness": {
+              "direction": "first",
+              "lower": 357381399208,
+              "pair": [
+                754618599783,
+                -2034181995695
+              ],
+              "sign": 1,
+              "upper": 358073871204
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 357255277681,
+            "square": 357255282965,
+            "state": "miss",
+            "upper": 357255277681,
+            "witness": {
+              "direction": "first",
+              "lower": 356562364928,
+              "pair": [
+                753799565503,
+                -2033447105237
+              ],
+              "sign": 1,
+              "upper": 357254836924
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 356845267499,
+            "square": 356845268822,
+            "state": "miss",
+            "upper": 356845267499,
+            "witness": {
+              "direction": "first",
+              "lower": 356152685310,
+              "pair": [
+                753389885885,
+                -2033079497529
+              ],
+              "sign": 1,
+              "upper": 356845157306
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 356640304392,
+            "square": 356640304725,
+            "state": "miss",
+            "upper": 356640304392,
+            "witness": {
+              "direction": "first",
+              "lower": 355947804846,
+              "pair": [
+                753185005421,
+                -2032895653021
+              ],
+              "sign": 1,
+              "upper": 356640276842
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 356537833329,
+            "square": 356537833415,
+            "state": "miss",
+            "upper": 356537833329,
+            "witness": {
+              "direction": "first",
+              "lower": 355845354441,
+              "pair": [
+                753082555016,
+                -2032803720594
+              ],
+              "sign": 1,
+              "upper": 356537826437
+            }
+          },
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "mixed",
+              "second"
+            ],
+            "secant": 356486600422,
+            "square": 356486600444,
+            "state": "miss",
+            "upper": 356486600422,
+            "witness": {
+              "direction": "first",
+              "lower": 355794126700,
+              "pair": [
+                753031327275,
+                -2032757751842
+              ],
+              "sign": 1,
+              "upper": 356486598696
+            }
+          }
+        ],
+        "upper": null
+      },
+      "id": 57,
+      "pilot": {
+        "margin": [
+          2,
+          3
+        ],
+        "raw": [
+          2,
+          2
+        ],
+        "switch": [
+          3,
+          4
+        ],
+        "transport": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 42836811,
+        "state": "pass",
+        "worst": 91271980
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27843407205,
+            "square": 27843573151,
+            "state": "pass",
+            "upper": 27843407205,
+            "witness": {
+              "direction": "second",
+              "lower": 27792397193,
+              "pair": [
+                -1030755071991,
+                -437464409188
+              ],
+              "sign": -1,
+              "upper": 27840832362
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 58,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 69230980,
+        "state": "pass",
+        "worst": 148695434
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27888254431,
+            "square": 27890059772,
+            "state": "pass",
+            "upper": 27888254431,
+            "witness": {
+              "direction": "second",
+              "lower": 27804215391,
+              "pair": [
+                -1618213847175,
+                -130827989780
+              ],
+              "sign": 1,
+              "upper": 27883679845
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 59,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 49421476,
+        "state": "pass",
+        "worst": 159607275
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29398489791,
+            "square": 29404164179,
+            "state": "pass",
+            "upper": 29398489791,
+            "witness": {
+              "direction": "second",
+              "lower": 29280607085,
+              "pair": [
+                -1004775321694,
+                1883071970070
+              ],
+              "sign": -1,
+              "upper": 29390792884
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 60,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 213721967,
+        "state": "pass",
+        "worst": 317224865
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28129764891,
+            "square": 28131970155,
+            "state": "pass",
+            "upper": 28129764891,
+            "witness": {
+              "direction": "second",
+              "lower": 28021057537,
+              "pair": [
+                535634331731,
+                -925900362140
+              ],
+              "sign": -1,
+              "upper": 28124560435
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 61,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 51086043,
+        "state": "pass",
+        "worst": 126886878
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27771668601,
+            "square": 27771771143,
+            "state": "pass",
+            "upper": 27771668601,
+            "witness": {
+              "direction": "first",
+              "lower": 27693110235,
+              "pair": [
+                1375789846686,
+                1131990658030
+              ],
+              "sign": 1,
+              "upper": 27768911070
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 62,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 153850449,
+        "state": "pass",
+        "worst": 230422630
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27854479869,
+            "square": 27855713658,
+            "state": "pass",
+            "upper": 27854479869,
+            "witness": {
+              "direction": "first",
+              "lower": 27773473768,
+              "pair": [
+                782792008953,
+                92164938897
+              ],
+              "sign": -1,
+              "upper": 27850045949
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 63,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 102826051,
+        "state": "pass",
+        "worst": 208889281
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27797922486,
+            "square": 27801522167,
+            "state": "pass",
+            "upper": 27797922486,
+            "witness": {
+              "direction": "second",
+              "lower": 27685001917,
+              "pair": [
+                601850720066,
+                111921790086
+              ],
+              "sign": -1,
+              "upper": 27791065147
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 64,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 19048527,
+        "state": "pass",
+        "worst": 78604666
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27676629724,
+            "square": 27676929255,
+            "state": "pass",
+            "upper": 27676629724,
+            "witness": {
+              "direction": "second",
+              "lower": 27613515895,
+              "pair": [
+                -543564235963,
+                -831011423903
+              ],
+              "sign": 1,
+              "upper": 27673072034
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 65,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 378067880,
+        "state": "pass",
+        "worst": 546253003
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "2d628395efed75bdff6276ffda2665d0d2831a46c48bc0e517c4c03887744416",
+              "transport": 2
+            },
+            "secant": 31619107286,
+            "square": 31635790546,
+            "state": "miss",
+            "upper": 31619107286,
+            "witness": {
+              "direction": "second",
+              "lower": 31436029881,
+              "pair": [
+                -918314976750,
+                1755905146489
+              ],
+              "sign": -1,
+              "upper": 31604215004
+            }
+          },
+          {
+            "failed": [],
+            "secant": 16076937961,
+            "square": 16081097425,
+            "state": "pass",
+            "upper": 16076937961,
+            "witness": {
+              "direction": "second",
+              "lower": 15905046969,
+              "pair": [
+                -907423499320,
+                1771436129401
+              ],
+              "sign": -1,
+              "upper": 16073232092
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 66,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          2,
+          2
+        ],
+        "transport": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 128194383,
+        "state": "pass",
+        "worst": 167272161
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 27955342277,
+            "square": 27955696530,
+            "state": "pass",
+            "upper": 27955342277,
+            "witness": {
+              "direction": "second",
+              "lower": 27913807056,
+              "pair": [
+                273831916434,
+                -1270973104344
+              ],
+              "sign": -1,
+              "upper": 27952884834
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 67,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 2629032612,
+        "state": "pass",
+        "worst": 2880181964
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "anchor",
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "ad1ecb4d433a131de6144fb0ccef4e383ab7d42482ae24d564feee190632ef69",
+              "transport": 2
+            },
+            "secant": 52204510309,
+            "square": 52447041958,
+            "state": "miss",
+            "upper": 52204510309,
+            "witness": {
+              "direction": "first",
+              "lower": 50660874159,
+              "pair": [
+                1127409089108,
+                -678089811551
+              ],
+              "sign": 1,
+              "upper": 50912023511
+            }
+          },
+          {
+            "failed": [],
+            "secant": 27343196468,
+            "square": 27403355365,
+            "state": "pass",
+            "upper": 27343196468,
+            "witness": {
+              "direction": "first",
+              "lower": 26772385471,
+              "pair": [
+                1103520600420,
+                -672147536864
+              ],
+              "sign": 1,
+              "upper": 27023534823
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 68,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          2,
+          3
+        ],
+        "transport": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 220453711,
+        "state": "pass",
+        "worst": 248457750
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28112712922,
+            "square": 28112785859,
+            "state": "pass",
+            "upper": 28112712922,
+            "witness": {
+              "direction": "first",
+              "lower": 28082492062,
+              "pair": [
+                -585434747584,
+                -113635135129
+              ],
+              "sign": 1,
+              "upper": 28110496101
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 69,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 430363119,
+        "state": "pass",
+        "worst": 487886904
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 29233071233,
+            "square": 29236893618,
+            "state": "pass",
+            "upper": 29233071233,
+            "witness": {
+              "direction": "second",
+              "lower": 29169271923,
+              "pair": [
+                -1286569010156,
+                1588364212014
+              ],
+              "sign": -1,
+              "upper": 29226795708
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 70,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 41194405,
+        "state": "pass",
+        "worst": 127210595
+      },
+      "cost": {
+        "lower": 1,
+        "tiers": [
+          {
+            "failed": [
+              "first",
+              "second"
+            ],
+            "reprice": {
+              "margin": 1,
+              "method": "selected",
+              "raw": 1,
+              "switch": 2,
+              "tape": "1c286744451d9f08afdee77fad4d82d0da9d0b66093745690d520c61fcdc48f9",
+              "transport": 2
+            },
+            "secant": 30285819364,
+            "square": 30307730020,
+            "state": "miss",
+            "upper": 30285819364,
+            "witness": {
+              "direction": "first",
+              "lower": 30160729845,
+              "pair": [
+                878467253080,
+                -455893966687
+              ],
+              "sign": 1,
+              "upper": 30246746035
+            }
+          },
+          {
+            "failed": [],
+            "secant": 15199213609,
+            "square": 15204659884,
+            "state": "pass",
+            "upper": 15199213609,
+            "witness": {
+              "direction": "first",
+              "lower": 15103457893,
+              "pair": [
+                863409981128,
+                -467293334490
+              ],
+              "sign": 1,
+              "upper": 15189474083
+            }
+          }
+        ],
+        "upper": 1
+      },
+      "id": 71,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "switch": [
+          1,
+          2
+        ],
+        "transport": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 506458175,
+        "state": "pass",
+        "worst": 550514545
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28498112850,
+            "square": 28500833744,
+            "state": "pass",
+            "upper": 28498112850,
+            "witness": {
+              "direction": "first",
+              "lower": 28447896549,
+              "pair": [
+                1590172182479,
+                -71898811785
+              ],
+              "sign": 1,
+              "upper": 28491952919
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 72,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 521858902,
+        "state": "pass",
+        "worst": 574304403
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28224010610,
+            "square": 28226850092,
+            "state": "pass",
+            "upper": 28224010610,
+            "witness": {
+              "direction": "first",
+              "lower": 28165505113,
+              "pair": [
+                -192456169651,
+                -862996383790
+              ],
+              "sign": -1,
+              "upper": 28217950614
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 73,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 381404409,
+        "state": "pass",
+        "worst": 417952837
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28252729716,
+            "square": 28254322007,
+            "state": "pass",
+            "upper": 28252729716,
+            "witness": {
+              "direction": "second",
+              "lower": 28211955968,
+              "pair": [
+                723722377629,
+                -884002913917
+              ],
+              "sign": -1,
+              "upper": 28248504396
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 74,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "clean": {
+        "best": 404685280,
+        "state": "pass",
+        "worst": 447217138
+      },
+      "cost": {
+        "lower": 0,
+        "tiers": [
+          {
+            "failed": [],
+            "secant": 28319585284,
+            "square": 28321401745,
+            "state": "pass",
+            "upper": 28319585284,
+            "witness": {
+              "direction": "first",
+              "lower": 28272488369,
+              "pair": [
+                -1125207156328,
+                784080841037
+              ],
+              "sign": -1,
+              "upper": 28315020227
+            }
+          }
+        ],
+        "upper": 0
+      },
+      "id": 75,
+      "pilot": {
+        "margin": [
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0
+        ],
+        "switch": [
+          0,
+          0
+        ],
+        "transport": [
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
