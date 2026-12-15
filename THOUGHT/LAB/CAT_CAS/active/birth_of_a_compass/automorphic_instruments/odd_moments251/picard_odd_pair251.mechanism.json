@@ -1,0 +1,112 @@
+{
+  "mechanism_id": "picard_odd_pair251",
+  "title": "Recover the missing symmetric coordinates of a split pair",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/OddMoments.lean",
+  "entry_object": "moments",
+  "exit_object": "pair",
+  "objects": [
+    {
+      "object_id": "moments",
+      "description": "Sum and sum of squares of the unordered pair.",
+      "fields": [
+        {
+          "name": "first_moment",
+          "label": "picard_odd_first_moment",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "second_moment",
+          "label": "picard_odd_second_moment",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "first_moment": 1,
+        "second_moment": 1
+      }
+    },
+    {
+      "object_id": "pair",
+      "description": "Symmetric product and squared separation.",
+      "fields": [
+        {
+          "name": "pair_product",
+          "label": "picard_odd_pair_product",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "gap_squared",
+          "label": "picard_odd_gap_squared",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "pair_product": 0,
+        "gap_squared": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_odd_pair251",
+      "src": "moments",
+      "dst": "pair",
+      "law_expr": "pair_product = (first_moment*first_moment - second_moment) / 2; gap_squared = 2*second_moment - first_moment*first_moment",
+      "provenance": "derived",
+      "domain_proof_id": "OddMoments.discriminant",
+      "assumptions": [
+        "Ideal rescaled log lines for a normalized odd wave with distinct split weights. The noisy finite projection needs an independent error analysis."
+      ],
+      "nonzero_guards": []
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "decisions": {
+    "clean": {
+      "abstain": [
+        48
+      ],
+      "far": 146687133138,
+      "miss": [
+        57
+      ],
+      "outside": [
+        2,
+        26,
+        43,
+        48,
+        55,
+        57,
+        68
+      ],
+      "overlap": [
+        27,
+        31,
+        49
+      ],
+      "pair": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw_far": 147029645738,
+      "reserve": 139559796016,
+      "status": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      }
+    },
+    "minus": {
+      "abstain": [
+        48
+      ],
+      "far": 134955024338,
+      "miss": [
+        57
+      ],
+      "outside": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "overlap": [],
+      "pair": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw_far": 135346476838,
+      "reserve": 151893511116,
+      "status": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      }
+    },
+    "plus": {
+      "abstain": [
+        48
+      ],
+      "far": 157923936938,
+      "miss": [
+        57
+      ],
+      "outside": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "overlap": [],
+      "pair": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      },
+      "raw_far": 158226933338,
+      "reserve": 127226081016,
+      "status": {
+        "abstain": 1,
+        "miss": 1,
+        "pass": 74
+      }
+    }
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "0afd74fc8ea59ea551179b0148be9b7a56d30bf291163c3b063857d86022cad3",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "picard_odd_pair251.mechanism.json",
+    "mechanism_id": "picard_odd_pair251",
+    "mechanism_receipt_hash": "e9a24651d5f68c14f22ddc8c2c067cceccae815754b6109caaa991afb78674e4",
+    "numerical_results": [
+      {
+        "actual": 2.0,
+        "description": "Exact replay of angles",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "angles"
+      },
+      {
+        "actual": 152.0,
+        "description": "Exact replay of signs",
+        "error": null,
+        "passed": true,
+        "predicted": 152.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "signs"
+      },
+      {
+        "actual": 8.0,
+        "description": "Exact replay of panels",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "panels"
+      },
+      {
+        "actual": 76.0,
+        "description": "Exact replay of rows",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "rows"
+      }
+    ],
+    "record_sha256": "7b1e2ae7f45b5bdb6a885dc0e9873fd273c89573ba8fbcd281fa89cfb971a7eb",
+    "upstream_receipt_hash": "57a341ce355f478236a06dc6dd697c4bb411afeeae470d055f78177c83ab4798"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "0afd74fc8ea59ea551179b0148be9b7a56d30bf291163c3b063857d86022cad3",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "picard_odd_pair251.mechanism.json",
+      "mechanism_id": "picard_odd_pair251",
+      "mechanism_receipt_hash": "e9a24651d5f68c14f22ddc8c2c067cceccae815754b6109caaa991afb78674e4",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "7b1e2ae7f45b5bdb6a885dc0e9873fd273c89573ba8fbcd281fa89cfb971a7eb"
+    },
+    "operation": "evidence_picard_odd_pair251",
+    "parent_receipt_hash": "e9a24651d5f68c14f22ddc8c2c067cceccae815754b6109caaa991afb78674e4",
+    "post_sha256": "7ccca4ff0dce728500a08aea5a748fbc52e93577aac9135c509104979e572148",
+    "pre_sha256": "7b1e2ae7f45b5bdb6a885dc0e9873fd273c89573ba8fbcd281fa89cfb971a7eb",
+    "pure_catalytic": false,
+    "receipt_hash": "6a05cc6e27a0c76b3b4f51ca1eabc8c7ce8a957af6f670676ec34127b0037fda",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Exact transfers on rational inputs and finite scores only. No infinite error bound.",
+  "transfers": {
+    "24": {
+      "inputs": {
+        "cosine": "32125393/244140625",
+        "linear": "64250786/244140625",
+        "quadratic": "53412399522963931/119209289550781250"
+      },
+      "lock": "07bd18a316a3653579b055a41ec9e37a3ca2d87d54e6822f2d8d868619a766f1",
+      "mid": {
+        "first_moment": "1",
+        "second_moment": "5/2"
+      },
+      "output": {
+        "gap_squared": "4",
+        "pair_product": "-3/4"
+      },
+      "point": "dc6cb2d1e860fdb7271464874d6f0bbe3ea8dc50901773d4c9689544a979fe1c"
+    },
+    "64": {
+      "inputs": {
+        "cosine": "-3977703802948722503807/23283064365386962890625",
+        "linear": "-7955407605897445007614/23283064365386962890625",
+        "quadratic": "447168320978795840449093193609023916935931131/1084202172485504434007452800869941711425781250"
+      },
+      "lock": "9c6c9303d354cbb6194f5d5439c9e0a83ecb720e6fbfbdf52f3c754c2f6ea964",
+      "mid": {
+        "first_moment": "1",
+        "second_moment": "5/2"
+      },
+      "output": {
+        "gap_squared": "4",
+        "pair_product": "-3/4"
+      },
+      "point": "46a1152918ddb1278fcc71994210919192b6f794ac8a73c003fc8efc1abd0245"
+    }
+  }
+}

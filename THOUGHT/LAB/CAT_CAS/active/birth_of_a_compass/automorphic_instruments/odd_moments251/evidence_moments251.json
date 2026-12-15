@@ -1,0 +1,154 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "b24cae125d398561da106b7ee0a6d72cb43f91d3545b123fd6fea17c2329a8f1",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "picard_odd_moments251.mechanism.json",
+    "mechanism_id": "picard_odd_moments251",
+    "mechanism_receipt_hash": "276729134c46fc52b414d9ac87e95300ff48212a31d11e8e1dec40efcaba6dd2",
+    "numerical_results": [
+      {
+        "actual": 96.0,
+        "description": "Exact replay of exact_pairs",
+        "error": null,
+        "passed": true,
+        "predicted": 96.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exact_pairs"
+      },
+      {
+        "actual": 70.0,
+        "description": "Exact replay of initial_pass",
+        "error": null,
+        "passed": true,
+        "predicted": 70.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "initial_pass"
+      },
+      {
+        "actual": 2.0,
+        "description": "Exact replay of initial_wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "initial_wrong"
+      },
+      {
+        "actual": 4.0,
+        "description": "Exact replay of initial_open",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "initial_open"
+      }
+    ],
+    "record_sha256": "993cd312012db048be7a323dfb70df8a7f1e6f2ac3fc9dececc13eb43da3c0ee",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "bit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "connected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "discriminant": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "first": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "numerator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "second": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "swap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "a8f7dc693b0519b70563d9ea3f05e53e89025d2566090c50decc5e2a0bc2cd09",
+    "sha256": "019dca82ec59f5ca85230e51c7946f739e28d458efda9d7c234ae6feb482a0e4",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "b24cae125d398561da106b7ee0a6d72cb43f91d3545b123fd6fea17c2329a8f1",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "picard_odd_moments251.mechanism.json",
+      "mechanism_id": "picard_odd_moments251",
+      "mechanism_receipt_hash": "276729134c46fc52b414d9ac87e95300ff48212a31d11e8e1dec40efcaba6dd2",
+      "numerical_tests_passed": 4,
+      "numerical_tests_run": 4,
+      "producer": "formalgen_evidence",
+      "record_sha256": "993cd312012db048be7a323dfb70df8a7f1e6f2ac3fc9dececc13eb43da3c0ee"
+    },
+    "operation": "evidence_picard_odd_moments251",
+    "parent_receipt_hash": "276729134c46fc52b414d9ac87e95300ff48212a31d11e8e1dec40efcaba6dd2",
+    "post_sha256": "c32ad14abac936435c1e2154c0fb749ce87b519442cc361651ba6fc981f72c7e",
+    "pre_sha256": "993cd312012db048be7a323dfb70df8a7f1e6f2ac3fc9dececc13eb43da3c0ee",
+    "pure_catalytic": false,
+    "receipt_hash": "57a341ce355f478236a06dc6dd697c4bb411afeeae470d055f78177c83ab4798",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Formal local identities. The initial reserve was falsified.",
+  "sources": {
+    "../one_digit/OddMoments.lean": "019dca82ec59f5ca85230e51c7946f739e28d458efda9d7c234ae6feb482a0e4",
+    "../one_digit/PLAN251.md": "4e656b71724e9b50e9da6e2a7590c1f27848f8ddacdafe23e3f62aac740cd9f4",
+    "../one_digit/QUIET_PLAN251.md": "63de3e24a5f3c31c8d00579ef0a7deea7e1f9db263c7da661b1826a5dc537a8e",
+    "../one_digit/companion240.json": "f2e12dd7ec52f2580b07b2d2a68c7e2f2217b7f5e1aac6dc76e0bbd0ef59abb9",
+    "../one_digit/companion241.json": "5754bcb3796034b62ebfd1052bcf01f50dab901c2f7e13ba82c68530eb002d79",
+    "../one_digit/companion242.json": "cb376b7c59a6ca3fe249bebdca141241dced660a1a54ebe1d4f92c1d92247fa0",
+    "../one_digit/contrast251.json": "279744b29fc0d29dd1cc289259682dc7ba91ed43d07b89e12d73445a7fd49dcf",
+    "../one_digit/contrast251.py": "5c63405ed09c248b81f34dc8dc9a03d21d9673c5341aa9253ad3f0e04fbcdbd7",
+    "../one_digit/curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "../one_digit/grade251.json": "57116fc160a417b2d4a3ac7f58aee4021e8afad34e6005d71a7ea473cea8fd1e",
+    "../one_digit/grade251.py": "79d908f5a19caf198e4342767130c0bf90dab833711382e29a66514815806423",
+    "../one_digit/high_cosine239.json": "014369cb389039a10dbea3984420c9a760f00b8bc43785a82a3129e84796bd17",
+    "../one_digit/low_cosine239.json": "5d807575889dc27beff41ac378576b9b9b78b410cfd40c4998377f0623d16cd8",
+    "../one_digit/observe251.json": "b8ae91a7c7479394c06f842d3921f7d8fea3952db6fd250b7298320b419853ab",
+    "../one_digit/observe251.py": "41ce7c96e96b703d18124c019550033695311f46a654f56eacb2d540412fc41c",
+    "../one_digit/quiet251.py": "b6398af158663e912d4d2996b934eaf6c9e5e9188bdd7b76ac1ab47b91d5bc89",
+    "../one_digit/rerender251.json": "b1a042c57c6c81660ce8fe005a4ba6898f9efd1dcdc4cc291fb930b51fdee3cb",
+    "../one_digit/rerender251.py": "d6c337604b93a149f8e0fe94c7bc50bcfe4b56ded1bc71e00d88b7cbf8c9a3b8",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify251.py": "3463d90b43ac2940df81de2de9db62f721ae2feb19fa93430f7f716efdd0cb81",
+    "../one_digit/waves251.json": "0c9d13d81d6259e65b810f5869b23345821054d7a745fd09aea3700ac86f4760",
+    "../one_digit/waves251.py": "8ce688ae2a7f6ef070be1059962c82583d4cdc8e5bd4819ce85b026917b0bc9f"
+  }
+}

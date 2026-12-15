@@ -1,0 +1,133 @@
+{
+  "mechanism_id": "picard_odd_moments251",
+  "title": "Convert ideal odd log harmonics into the first two power sums",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/OddMoments.lean",
+  "entry_object": "lines",
+  "exit_object": "moments",
+  "objects": [
+    {
+      "object_id": "lines",
+      "description": "Ideal rescaled log coefficients for a=1 and b=0 in channel 4. The symbol cosine denotes cos(n arg(2+i)).",
+      "fields": [
+        {
+          "name": "linear",
+          "label": "picard_odd_linear",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "quadratic",
+          "label": "picard_odd_quadratic",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "cosine",
+          "label": "picard_odd_cosine",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "angular_cosine"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "linear": "-14/25",
+        "quadratic": "956/625",
+        "cosine": "-7/25"
+      }
+    },
+    {
+      "object_id": "moments",
+      "description": "Sum and sum of squares of the unordered pair.",
+      "fields": [
+        {
+          "name": "first_moment",
+          "label": "picard_odd_first_moment",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        },
+        {
+          "name": "second_moment",
+          "label": "picard_odd_second_moment",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "mass": 0,
+            "time": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "hecke_moment"
+          },
+          "lower": -32,
+          "upper": 32
+        }
+      ],
+      "witness": {
+        "first_moment": 1,
+        "second_moment": 1
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "picard_odd_moments251",
+      "src": "lines",
+      "dst": "moments",
+      "law_expr": "first_moment = linear / (2*cosine); second_moment = 4 + (quadratic + 1) / (2*cosine*cosine - 1)",
+      "provenance": "derived",
+      "domain_proof_id": "OddMoments.connected",
+      "assumptions": [
+        "Ideal rescaled log lines for a normalized odd wave with distinct split weights. The noisy finite projection needs an independent error analysis."
+      ],
+      "nonzero_guards": [
+        "2*cosine",
+        "2*cosine*cosine - 1"
+      ]
+    }
+  ]
+}
