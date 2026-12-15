@@ -1,0 +1,146 @@
+{
+  "covered": 23,
+  "least": 2210,
+  "rows": [
+    {
+      "cost": 64293,
+      "credit": 1511188039,
+      "remaining": 1511123745,
+      "start": 28
+    },
+    {
+      "cost": 49817,
+      "credit": 975515029,
+      "remaining": 975465211,
+      "start": 29
+    },
+    {
+      "cost": 38248,
+      "credit": 620226158,
+      "remaining": 620187909,
+      "start": 30
+    },
+    {
+      "cost": 29098,
+      "credit": 388342969,
+      "remaining": 388313870,
+      "start": 31
+    },
+    {
+      "cost": 21934,
+      "credit": 239426918,
+      "remaining": 239404983,
+      "start": 32
+    },
+    {
+      "cost": 16382,
+      "credit": 145331533,
+      "remaining": 145315150,
+      "start": 33
+    },
+    {
+      "cost": 12123,
+      "credit": 86837547,
+      "remaining": 86825423,
+      "start": 34
+    },
+    {
+      "cost": 8888,
+      "credit": 51067167,
+      "remaining": 51058278,
+      "start": 35
+    },
+    {
+      "cost": 6456,
+      "credit": 29551699,
+      "remaining": 29545242,
+      "start": 36
+    },
+    {
+      "cost": 4646,
+      "credit": 16824560,
+      "remaining": 16819913,
+      "start": 37
+    },
+    {
+      "cost": 3313,
+      "credit": 9421797,
+      "remaining": 9418483,
+      "start": 38
+    },
+    {
+      "cost": 2340,
+      "credit": 5188653,
+      "remaining": 5186312,
+      "start": 39
+    },
+    {
+      "cost": 1637,
+      "credit": 2809326,
+      "remaining": 2807688,
+      "start": 40
+    },
+    {
+      "cost": 1135,
+      "credit": 1495084,
+      "remaining": 1493948,
+      "start": 41
+    },
+    {
+      "cost": 779,
+      "credit": 781856,
+      "remaining": 781076,
+      "start": 42
+    },
+    {
+      "cost": 530,
+      "credit": 401662,
+      "remaining": 401131,
+      "start": 43
+    },
+    {
+      "cost": 357,
+      "credit": 202644,
+      "remaining": 202286,
+      "start": 44
+    },
+    {
+      "cost": 238,
+      "credit": 100369,
+      "remaining": 100130,
+      "start": 45
+    },
+    {
+      "cost": 158,
+      "credit": 48788,
+      "remaining": 48629,
+      "start": 46
+    },
+    {
+      "cost": 103,
+      "credit": 23264,
+      "remaining": 23160,
+      "start": 47
+    },
+    {
+      "cost": 67,
+      "credit": 10879,
+      "remaining": 10811,
+      "start": 48
+    },
+    {
+      "cost": 43,
+      "credit": 4986,
+      "remaining": 4942,
+      "start": 49
+    },
+    {
+      "cost": 28,
+      "credit": 2239,
+      "remaining": 2210,
+      "start": 50
+    }
+  ],
+  "tail": 1,
+  "unit": 10000000000000000000000000000000000000000000
+}
