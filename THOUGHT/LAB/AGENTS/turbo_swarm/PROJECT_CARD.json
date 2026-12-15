@@ -2,7 +2,7 @@
   "id": "turbo_swarm",
   "pillar": "P4_AGENTS",
   "status": "ACTIVE_FRONTIER",
-  "front_door": "PHASE_9_SWARM_ROADMAP.md",
+  "front_door": "README.md",
   "absorbed_from": [
     "TURBO_SWARM"
   ],

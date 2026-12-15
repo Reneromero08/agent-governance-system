@@ -34,7 +34,7 @@
         "FERAL_RESIDENT"
       ],
       "one_line_purpose": "Vector-native resident runtime: geometric memory, E-graph relationships, catalytic closure receipts and a multi-resident swarm dashboard.",
-      "cat_cas_bridge": "imports NativeEigenReasoner from EIGEN_BUDDY; consumes TURBO_SWARM swarm primitives"
+      "cat_cas_bridge": "Imports NativeEigenReasoner from EIGEN_BUDDY. Turbo Swarm integration is deferred (unwired)."
     },
     {
       "name": "AGENTS/market_bot",
@@ -63,12 +63,12 @@
       "name": "AGENTS/turbo_swarm",
       "pillar": "P4_AGENTS",
       "status": "ACTIVE_FRONTIER",
-      "front_door": "AGENTS/turbo_swarm/PHASE_9_SWARM_ROADMAP.md",
+      "front_door": "AGENTS/turbo_swarm/README.md",
       "absorbed_from": [
         "TURBO_SWARM"
       ],
       "one_line_purpose": "Parallel worker and governor orchestration: swarm manifests, event logging, failure dispatch, provenance ledger and a TUI dashboard.",
-      "cat_cas_bridge": "supplies swarm primitives consumed by FERAL_RESIDENT collective; carries the MCP_EXPERIMENTAL deferred task-queue backlog"
+      "cat_cas_bridge": "Feral Resident integration is deferred (unwired). The MCP_EXPERIMENTAL task queue remains on the backlog."
     },
     {
       "name": "EIGEN_HOLO/eigen_buddy",
