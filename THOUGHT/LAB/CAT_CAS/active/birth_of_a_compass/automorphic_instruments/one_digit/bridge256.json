@@ -1,0 +1,30 @@
+{
+  "anchor": [
+    "7/5",
+    "3/5"
+  ],
+  "differences": 233,
+  "extra_bits": 1332,
+  "final_error": "3/100",
+  "grouped_operations": {
+    "double": 19,
+    "products": 10539,
+    "single": 2496
+  },
+  "inputs": {
+    "atlas256.json": "b8c9ab41048582187343e2f6ec0ae2ba901e99e732e32525efe5468c9c9fc358",
+    "atlas256.py": "3324dedf083ccc1c62a61479aa587714ac9e9cb1b1e42aeb0ae952a7764a402d",
+    "bridge256.py": "14e016d27ba169948d6a40849c3fc7b14bf942ffedb8b9069b1db00f93a1ae74",
+    "curiosity251.py": "a3669cebbd917db501c30bdeb423a13fa7d40594a3bad6fd51ef945df9d830fd",
+    "phase256.json": "945d7b36ee85c2a0a78657e00b4249856a79458e5238f1bf350b74f50ba177e6",
+    "phase256.py": "85edc9cb143bad720f229e4d1a8b8467edda22c2e10299704e77eb7257db182e",
+    "thin256.py": "66049e8cbb15c67cfe4d0ebca9e5af1dedcac3fd4aff2742d0d8e84dcbf33fbf",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "nonzero": 1214,
+  "pairs": 73,
+  "seed": 256,
+  "shift": "2/25",
+  "signed": "f3ed033d10d120678ea4e50b0ad461fb4e7950e7a08c05300256fc2c39b2b30f",
+  "top": 4624
+}
