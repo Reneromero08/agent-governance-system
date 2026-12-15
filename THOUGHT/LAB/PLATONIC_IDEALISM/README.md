@@ -6,7 +6,7 @@
 
 ## Platonic Idealism ↔ Catalytic Computing
 
-[Follow the eight research connections](WHERE_TO_FIND.md#platonic-idealism-and-catalytic-computing) from four hidden signs to a recovered tesseract. The guide separates what observers can learn, which implementations they share and how to test whether a reusable workspace helps.
+[Follow the eight research connections](CATALYTIC_COMPUTING.md) from four hidden signs to a recovered tesseract. The guide separates what observers can learn, which implementations they share and how to test whether a reusable workspace helps.
 
 ## Pick a study
 
