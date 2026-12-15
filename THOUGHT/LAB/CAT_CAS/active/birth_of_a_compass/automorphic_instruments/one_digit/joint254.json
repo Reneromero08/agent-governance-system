@@ -1,0 +1,6903 @@
+{
+  "design": {
+    "13": {
+      "beta": 17,
+      "end": 96,
+      "hash": "b954bdbf8eb433172c7c730955d6779f98a4a0c9f72bff3a6864cf089e97fdaa",
+      "peak": 64.46377038231702,
+      "rank": 173,
+      "ticks": [
+        2780,
+        99,
+        2044194498,
+        2044206389
+      ]
+    },
+    "17": {
+      "beta": 17,
+      "end": 96,
+      "hash": "4414a13e19e9a75500d2e216c4c8fa8c5d411453e8aa19ca46d2966415a3fd9f",
+      "peak": 67.07523660066477,
+      "rank": 171,
+      "ticks": [
+        7888,
+        193,
+        3495857961,
+        3495886068
+      ]
+    },
+    "29": {
+      "beta": 8,
+      "end": 96,
+      "hash": "77b63d3b25600642f72a41190aedd0ede0373bbf3e6f4714404b1dbd2ef1a7dd",
+      "peak": 99.41672453022112,
+      "rank": 203,
+      "ticks": [
+        2571,
+        38780206,
+        12852286736,
+        15334225087
+      ]
+    },
+    "37": {
+      "beta": 12,
+      "end": 76,
+      "hash": "cdb539255491d48f09fdf744513eec63eb68d70fb08c7f9966a457f882020332",
+      "peak": 76.3845171144531,
+      "rank": 161,
+      "ticks": [
+        38918834,
+        2156548,
+        16766877905,
+        16982734618
+      ]
+    },
+    "41": {
+      "beta": 8,
+      "end": 96,
+      "hash": "8da3a30e2ef3150df85b30d806f49df84d68c0fe0b3ef660d69812a4059e6703",
+      "peak": 96.76102632502513,
+      "rank": 193,
+      "ticks": [
+        459547793,
+        30997544,
+        21428437502,
+        24331375934
+      ]
+    }
+  },
+  "inputs": {
+    "audit252.py": "8e22adc4efb9efcad4c1a892bd97d73fb6415fba1e7039695e22c101bfb84dac",
+    "coverage253.py": "ca6486f9105313eb6fb80b9a16e3a38ad7617b5277de358dd8b35a5307c8d0b0",
+    "cube254.py": "9063ffa903133bc8e95d66e3236ca91492e4e542ddbd6990ce879d5bd41af89f",
+    "dense251.txt": "5af41e952df2476da601501723c3ccc66b5b86ca0305f720f28a39873cc7de11",
+    "envelope253.py": "ffaac7bb6436cf27e2f484a75a6b528bf7da45e453b25191001918bcbc74377d",
+    "grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "grades252.json": "f9935e19b082bddf4b2b5aa0991a41e24f03020d659b643f1d5801952302585d",
+    "grades253.json": "e3b4e0be2181af1cf64f0e195fb6ffd0822e2825c954f7a1e10601ea56acd71d",
+    "grades254.json": "13960c321cfea34a9f6606e1442bcac02f1ef7d573dcd7f1dd27b0aebc41773d",
+    "guard254.json": "daac3eeb388df33b87d5b4fcf693295475f6a9cfb33f8656f3073ecc01f53acc",
+    "guard254.py": "62a818de7cc2ad943802bcfcee88e4743dc4c2ca0a6b38b509a2133ba1b61f0b",
+    "joint254.py": "e65c2ec640b8a1b71c67e1dc22c30c399d2a5547c840206f1597118516eff8f8",
+    "observer254.py": "fc4aaaf538a3566400fb7fb4c2f6c5c1f620c44f5714f29fc62f38b632197c30",
+    "precision252.py": "60db0648006ff65d81b55d326114fc6cdf3293f963137b3b7f0b1c487a826b96",
+    "refine252.json": "37c2a2b82bad7f392f4c1de361485d6d1c7a9fc8a39ec0625631578bb32f5f33",
+    "transfer252.py": "519584ecc756c8be189873a69dc6175412c9c45d66c2c4a7605c23d47298411c"
+  },
+  "rows": [
+    {
+      "level": 0,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8261735
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2239195519,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5871477
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8132840782,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 316766279
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9407052919,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 158512,
+            "state": "pass",
+            "worst": 4600235
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20345719871,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 5254277,
+            "state": "pass",
+            "worst": 22805905
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15483483393,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 1,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 30188559
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3858210410,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21959991
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6927299611,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 386807249
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9725470770,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4099912,
+            "state": "pass",
+            "worst": 10335193
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20428036791,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 110926414,
+            "state": "pass",
+            "worst": 134940655
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15530200683,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 2,
+      "lower": 2,
+      "prices": [
+        3,
+        3
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 74459118
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 45280516111,
+            "pair": [
+              -1418428132395,
+              1311112832655
+            ],
+            "sign": 1,
+            "upper": 45415547145
+          },
+          "safe_error": 22561252602,
+          "upper": 2
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 77629235
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 43749845161,
+            "pair": [
+              -1113489929961,
+              1522570475271
+            ],
+            "sign": 1,
+            "upper": 43891655697
+          },
+          "safe_error": 21810508880,
+          "upper": 2
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1159039333
+          },
+          "lower": 1,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 61859676013,
+            "pair": [
+              1286749719491,
+              -485629966187
+            ],
+            "sign": -1,
+            "upper": 64064021611
+          },
+          "safe_error": 16508659407,
+          "upper": 2
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11337373
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 24411911733,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 79760970,
+            "state": "pass",
+            "worst": 144214703
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 42546847528,
+            "pair": [
+              661250868764,
+              -1839467347610
+            ],
+            "sign": 1,
+            "upper": 42611301261
+          },
+          "safe_error": 21218591453,
+          "upper": 2
+        }
+      },
+      "upper": 2
+    },
+    {
+      "level": 3,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5757704
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1829898048,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7623114
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6024002914,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 144643420
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9294988868,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1952547
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20353000771,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 20293036,
+            "state": "pass",
+            "worst": 29815710
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15484274248,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 4,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6094435
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1583094475,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5397241
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5536761720,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 79194782
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9322854303,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1496261,
+            "state": "pass",
+            "worst": 3538803
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20316785124,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 12229998,
+            "state": "pass",
+            "worst": 18547662
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15568125391,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 5,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 23844764
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 10230436898,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15769873
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 10960933852,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 126164307
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11492201313,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 2699574,
+            "state": "pass",
+            "worst": 6007723
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21585133513,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 16988670,
+            "state": "pass",
+            "worst": 26527414
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 17338733788,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 6,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 259159846
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2154577562,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 144398706
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6241549824,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 302743397
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9443221917,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1926933,
+            "state": "pass",
+            "worst": 3557436
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20420825733,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 50929520,
+            "state": "pass",
+            "worst": 54667940
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15556478655,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 7,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 64802010
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2563009421,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 33514470
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7571490791,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 82758714
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9178049083,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 2707120,
+            "state": "pass",
+            "worst": 3609714
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20310508421,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 64512933,
+            "state": "pass",
+            "worst": 66581258
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15521384464,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 8,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 29453658
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15157145926,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 16527300
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 13186844459,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 88789280
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9146754062,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 13846131,
+            "state": "pass",
+            "worst": 16299104
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 23476573368,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 157302605,
+            "state": "pass",
+            "worst": 162733105
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16801522440,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 9,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7349101
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1953205062,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12420067
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6944765999,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 24113103
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9195349350,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 3066087,
+            "state": "pass",
+            "worst": 3885347
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20327413426,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 60200122,
+            "state": "pass",
+            "worst": 61783504
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15556095736,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 10,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 135408484
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1751486588,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 101243235
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5931765552,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 107411179
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9180152716,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 3005000,
+            "state": "pass",
+            "worst": 4283432
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20315731801,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 59441952,
+            "state": "pass",
+            "worst": 61177325
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15578058211,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 11,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11123605
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4885487180,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11583428
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6171692417,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 1429753,
+            "state": "pass",
+            "worst": 51563417
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9561862885,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 3677898,
+            "state": "pass",
+            "worst": 4853932
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20434991639,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 90420893,
+            "state": "pass",
+            "worst": 92278177
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15970933723,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 12,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 25546955
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 17762282073,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 18215899
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6803691947,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 1930069,
+            "state": "pass",
+            "worst": 79202642
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 14957042996,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 3450800,
+            "state": "pass",
+            "worst": 5530642
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 27157955777,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 115405929,
+            "state": "pass",
+            "worst": 118449235
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16280765214,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 13,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 27371709
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2121060799,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 26400651
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5818834192,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 38324829
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9160425589,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 2595769,
+            "state": "pass",
+            "worst": 3543003
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20324278815,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 87533975,
+            "state": "pass",
+            "worst": 88780431
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15535847786,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 14,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 247321036
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5218887667,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 175061586
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5092220619,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 81046886
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9144978339,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 486906,
+            "state": "pass",
+            "worst": 1730447
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20351523089,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 31927446,
+            "state": "pass",
+            "worst": 33286427
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15433807302,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 15,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 93631616
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1887679721,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 69599169
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6037121719,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 114545010
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9616626659,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 313398,
+            "state": "pass",
+            "worst": 1199337
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20309900963,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 30058784,
+            "state": "pass",
+            "worst": 31143288
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15454911976,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 16,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11083146
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2909445180,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12266928
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5819357866,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 22791756
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9346875044,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 7082899,
+            "state": "pass",
+            "worst": 8225431
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20303678553,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 16676626,
+            "state": "pass",
+            "worst": 17932180
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15414018632,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 17,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 51387583
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11995669753,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 71945200
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8922602586,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 88777409
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16387889922,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4662374,
+            "state": "pass",
+            "worst": 7113535
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20362069941,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 202387153,
+            "state": "pass",
+            "worst": 204830670
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16131196341,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 18,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15805805
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4449044442,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21535428
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5643417059,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 39322893
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9979296250,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4546587,
+            "state": "pass",
+            "worst": 5845331
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20338481384,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 48079570,
+            "state": "pass",
+            "worst": 49495237
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15471009662,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 19,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15492134
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3914159406,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 13942078
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5215660123,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 22553697,
+            "state": "pass",
+            "worst": 68630266
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9217626663,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 575660,
+            "state": "pass",
+            "worst": 1878732
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20515213220,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 44616842,
+            "state": "pass",
+            "worst": 46067023
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15459051097,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 20,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11240666
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2337300163,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15880412
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8677696996,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 19651527,
+            "state": "pass",
+            "worst": 45932520
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9136574472,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 2613285,
+            "state": "pass",
+            "worst": 3366296
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20316997686,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 45432575,
+            "state": "pass",
+            "worst": 46337882
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15526364811,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 21,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 28706004
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3314825966,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 32002345
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6711477880,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 55348616
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 10226776512,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 990739
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20323198223,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 3989056,
+            "state": "pass",
+            "worst": 6009782
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15629468277,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 22,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11028297
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2004743043,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 10209635
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5989373610,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 28538112,
+            "state": "pass",
+            "worst": 52158856
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9185740877,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1405405,
+            "state": "pass",
+            "worst": 2687718
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20327274745,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 104208032,
+            "state": "pass",
+            "worst": 105746984
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15585256194,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 23,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 450088088
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21950191535,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 262629675
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9727501260,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 187696465
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9536656972,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 6691803,
+            "state": "pass",
+            "worst": 11170596
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21992124003,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 179723700,
+            "state": "pass",
+            "worst": 184259431
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15852837639,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 24,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 19111947
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1876944912,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 53510463
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5285452323,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 85061499
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9336113260,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1511175
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20301860030,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 54158915,
+            "state": "pass",
+            "worst": 56125997
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15480122566,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 25,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 50556118
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3645276831,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 180702141
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 10458781122,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 110906796
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9460497257,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1317270,
+            "state": "pass",
+            "worst": 4523623
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20921951892,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 2527217,
+            "state": "pass",
+            "worst": 5883525
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16442205113,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 26,
+      "lower": 2,
+      "prices": [
+        3,
+        3
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 255792856
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 42733520495,
+            "pair": [
+              -1798766745592,
+              1748251824616
+            ],
+            "sign": 1,
+            "upper": 43234818238
+          },
+          "safe_error": 21622969261,
+          "upper": 2
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 184007204
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 38982850705,
+            "pair": [
+              -237932267492,
+              -1791704815528
+            ],
+            "sign": -1,
+            "upper": 39346387023
+          },
+          "safe_error": 19543695461,
+          "upper": 1
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 470374828
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 35892728521,
+            "pair": [
+              -1249797505399,
+              1682429501536
+            ],
+            "sign": -1,
+            "upper": 36399292073
+          },
+          "safe_error": 18345608813,
+          "upper": 2
+        },
+        "37": {
+          "clean": {
+            "best": 5938965,
+            "state": "pass",
+            "worst": 13374813
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20862869440,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 59253949,
+            "state": "pass",
+            "worst": 68108291
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 19831557041,
+          "upper": 0
+        }
+      },
+      "upper": 2
+    },
+    {
+      "level": 27,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 646789184
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3103511605,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 803039687
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5778947875,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 655294246
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9730151179,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8086668
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20614655918,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 104483417,
+            "state": "pass",
+            "worst": 108820886
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15526822858,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 28,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 131755747
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3700858633,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 111586381
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6545829467,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 103476212
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9379315547,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 3899942,
+            "state": "pass",
+            "worst": 6987799
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20688845687,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 20074807,
+            "state": "pass",
+            "worst": 23627789
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15456118786,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 29,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 38536010
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2745043591,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 45617132
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5771965451,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 72244960
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11747746497,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 8221186,
+            "state": "pass",
+            "worst": 11251752
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20677238977,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 143837699,
+            "state": "pass",
+            "worst": 147385082
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15543507053,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 30,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 75275106
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11952995868,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 62477953
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11087680360,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 106490870
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 18550016812,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2992833
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21782777385,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 137838997,
+            "state": "pass",
+            "worst": 143416619
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16918810270,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 31,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1582812007
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3499235503,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1617965615
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7593697200,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 181633707
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9254114234,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11280253
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20471904489,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 71012728,
+            "state": "pass",
+            "worst": 77910809
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15511953984,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 32,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 26456961
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11176277571,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 28571705
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 14740504321,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 7731606,
+            "state": "pass",
+            "worst": 46824631
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9686231993,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4219553
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20328962250,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 63379113,
+            "state": "pass",
+            "worst": 70303255
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 18890737830,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 33,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 20306850
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2848332430,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14105861
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6596419021,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 17510001,
+            "state": "pass",
+            "worst": 48709819
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9121265765,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1450176
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20308128569,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 21915273,
+            "state": "pass",
+            "worst": 24686443
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15461432905,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 34,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 188059964
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 14268277378,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 151111883
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7574693167,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 182292489
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 12016775096,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 6074793,
+            "state": "pass",
+            "worst": 13427808
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21810933098,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 215334057,
+            "state": "pass",
+            "worst": 225012416
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 24354895052,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 35,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 62382280
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3217651263,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 107018632
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 14128543391,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 85863016
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9861469254,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4136264,
+            "state": "pass",
+            "worst": 10328121
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 22274577171,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 234800427,
+            "state": "pass",
+            "worst": 241921354
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16904221791,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 36,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14064096
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2399796937,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14839625
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7656501502,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 1247271,
+            "state": "pass",
+            "worst": 24662020
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9121311950,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1240187,
+            "state": "pass",
+            "worst": 3172360
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20316958115,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 24300970,
+            "state": "pass",
+            "worst": 27033375
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15506834851,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 37,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 62606027
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2066406529,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 39292381
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7356860213,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 37278685
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9116461443,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1656628,
+            "state": "pass",
+            "worst": 3931408
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20321379121,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 72953241,
+            "state": "pass",
+            "worst": 76640929
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15541382306,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 38,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 96330910
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2586564226,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 31907658
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5549362798,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 43177699
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9130491402,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2100189
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20620466694,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 54962616,
+            "state": "pass",
+            "worst": 60011956
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15533792069,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 39,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 68250113
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7713601994,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 28033232
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3828763571,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 40637093
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 10033807071,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2345055
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20524961918,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 25022481,
+            "state": "pass",
+            "worst": 32429520
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16906391562,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 40,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 54893304
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2386677836,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 18773133
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4379029047,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 33733887
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 12766155288,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3065337
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20664503884,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 45992056,
+            "state": "pass",
+            "worst": 54218612
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16404493199,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 41,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 112951254
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1816178691,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 33024872
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6747896496,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 13439283,
+            "state": "pass",
+            "worst": 71554646
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9710068012,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4152617,
+            "state": "pass",
+            "worst": 6894166
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20307472754,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 40469047,
+            "state": "pass",
+            "worst": 46870094
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15657578992,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 42,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 186962800
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4170097277,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 46688451
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7154118127,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 48825385
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11452131556,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4286832,
+            "state": "pass",
+            "worst": 7722431
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20547609726,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 202421798,
+            "state": "pass",
+            "worst": 212986454
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16052794598,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 43,
+      "lower": 2,
+      "prices": [
+        2,
+        2
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 222162604
+          },
+          "lower": 2,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 30601007976,
+            "pair": [
+              1566543444011,
+              -1508375237082
+            ],
+            "sign": 1,
+            "upper": 31038355001
+          },
+          "safe_error": 15558280191,
+          "upper": 2
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 250340962
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 51356474511,
+            "pair": [
+              1664051919299,
+              -828680771021
+            ],
+            "sign": -1,
+            "upper": 51851242620
+          },
+          "safe_error": 25807153355,
+          "upper": 1
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 248323929
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21905835355,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 2119934,
+            "state": "pass",
+            "worst": 12804680
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 33783466435,
+            "pair": [
+              -1205211627625,
+              180882704427
+            ],
+            "sign": -1,
+            "upper": 33794151181
+          },
+          "safe_error": 16831649080,
+          "upper": 1
+        },
+        "41": {
+          "clean": {
+            "best": 58767990,
+            "state": "pass",
+            "worst": 85609631
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 23137744827,
+          "upper": 0
+        }
+      },
+      "upper": 2
+    },
+    {
+      "level": 44,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 25349445
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2362720148,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 27983776
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7171665381,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 35091351
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9117105216,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 275942,
+            "state": "pass",
+            "worst": 2180840
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20308071285,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 38741050,
+            "state": "pass",
+            "worst": 43791568
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15492759111,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 45,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 43572643
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4400024564,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 59293218
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5087466965,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 102794673
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9214817185,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 75029,
+            "state": "pass",
+            "worst": 4019076
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20301002302,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 113412938,
+            "state": "pass",
+            "worst": 121379114
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15603500010,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 46,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 23451304
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2241629121,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 29944699
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7102587528,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 36943653
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9134907686,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 856354,
+            "state": "pass",
+            "worst": 3452676
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20312597435,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 56160946,
+            "state": "pass",
+            "worst": 60889814
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15507386330,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 47,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 54725635
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8856380084,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 46694167
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7761602000,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 68068398
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9751759921,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4640613
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 22527692109,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 67698675,
+            "state": "pass",
+            "worst": 79765238
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 17613800702,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 48,
+      "lower": 4,
+      "prices": [
+        4,
+        5
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1969113916
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            4
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 56564748426,
+            "pair": [
+              -1150034592488,
+              49781831856
+            ],
+            "sign": 1,
+            "upper": 60237082136
+          },
+          "safe_error": 16042471994,
+          "upper": 3
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4485109290
+          },
+          "lower": 4,
+          "prices": [
+            4,
+            5
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 30276051029,
+            "pair": [
+              1304112354691,
+              -1821350559866
+            ],
+            "sign": -1,
+            "upper": 38618958814
+          },
+          "safe_error": 21460275507,
+          "upper": 4
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 1720549782
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            4
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 40083689524,
+            "pair": [
+              -423051991164,
+              420155353467
+            ],
+            "sign": -1,
+            "upper": 43017324660
+          },
+          "safe_error": 21905303191,
+          "upper": 2
+        },
+        "37": {
+          "clean": {
+            "best": 176587351,
+            "state": "pass",
+            "worst": 322733685
+          },
+          "lower": 3,
+          "prices": [
+            4,
+            5
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 51940052471,
+            "pair": [
+              -1873576278144,
+              410608854158
+            ],
+            "sign": 1,
+            "upper": 52086198805
+          },
+          "safe_error": 25922504639,
+          "upper": 3
+        },
+        "41": {
+          "clean": {
+            "best": 587843092,
+            "state": "pass",
+            "worst": 705550388
+          },
+          "lower": 3,
+          "prices": [
+            4,
+            4
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 34504182921,
+            "pair": [
+              -1031820429479,
+              455484174073
+            ],
+            "sign": -1,
+            "upper": 34621890217
+          },
+          "safe_error": 17482940030,
+          "upper": 3
+        }
+      },
+      "upper": 4
+    },
+    {
+      "level": 49,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 4332960357
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6691870786,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 3793092605
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9704755076,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2707799266
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11887815966,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 58072082
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20359505484,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 137021225
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15652857576,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 50,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 31950385
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2573730607,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 39540751
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6158238549,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 66955645
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9290960061,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2449654
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20323203270,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 4438776,
+            "state": "pass",
+            "worst": 9700362
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15531934145,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 51,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 14342791
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1745712286,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 20233743
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5582668515,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 18188466
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9084604304,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1342215,
+            "state": "pass",
+            "worst": 3774625
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20311019085,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 91486739,
+            "state": "pass",
+            "worst": 96861337
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15754324701,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 52,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 127800653
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11770855000,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 59944737
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6630173257,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 96393064
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 13450517479,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7254558
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 23338569773,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 116702580,
+            "state": "pass",
+            "worst": 129925251
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21938919723,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 53,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 72961795
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3656155681,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 21073714
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5073715424,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 51552187
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9267149406,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 2213820
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20322145082,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 15375306,
+            "state": "pass",
+            "worst": 20964721
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15497118127,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 54,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 169981445
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4028428466,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 225490767
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5805643293,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 223512649
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9529492084,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 5074665
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20308448790,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7947575
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15469651543,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 55,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 333720871
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 13372077926,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 653046348
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 25637412753,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 317172427
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9374700800,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 26264527
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 24424809181,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 293519271,
+            "state": "pass",
+            "worst": 320844460
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 19625358719,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 56,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 76746588
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2023441205,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 39567827
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6628018778,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 73820327
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9230230591,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1139767,
+            "state": "pass",
+            "worst": 5036912
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20316939883,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 84685339,
+            "state": "pass",
+            "worst": 91299971
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15533780062,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 57,
+      "lower": 5,
+      "prices": [
+        5,
+        6
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 439037873,
+            "state": "pass",
+            "worst": 845183340
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 19036653506,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 4871067136,
+            "state": "pass",
+            "worst": 4978302343
+          },
+          "lower": 3,
+          "prices": [
+            4,
+            5
+          ],
+          "prior_failure": {
+            "direction": "anchor",
+            "lower": 50438894081,
+            "pair": [
+              681494176490,
+              -1340579568754
+            ],
+            "sign": 1,
+            "upper": 50546129288
+          },
+          "safe_error": 28590469534,
+          "upper": 3
+        },
+        "29": {
+          "clean": {
+            "best": 8610396395,
+            "state": "pass",
+            "worst": 8778393309
+          },
+          "lower": 4,
+          "prices": [
+            5,
+            6
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 48071998257,
+            "pair": [
+              -1660032345996,
+              1721410624648
+            ],
+            "sign": -1,
+            "upper": 48239995171
+          },
+          "safe_error": 28865906257,
+          "upper": 4
+        },
+        "37": {
+          "clean": {
+            "best": 20908936235,
+            "state": "pass",
+            "worst": 21047555662
+          },
+          "lower": 5,
+          "prices": [
+            5,
+            6
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 37845563592,
+            "pair": [
+              966514609071,
+              -1885384989831
+            ],
+            "sign": 1,
+            "upper": 37984183019
+          },
+          "safe_error": 29592205254,
+          "upper": 5
+        },
+        "41": {
+          "clean": {
+            "best": 3337760853,
+            "state": "pass",
+            "worst": 3409511981
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            4
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 48463859429,
+            "pair": [
+              -642513724938,
+              400154180767
+            ],
+            "sign": -1,
+            "upper": 48535610557
+          },
+          "safe_error": 27543559137,
+          "upper": 2
+        }
+      },
+      "upper": 5
+    },
+    {
+      "level": 58,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 30734726
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3011753696,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 27085695
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6767237677,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 20358216
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9099514777,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1492271,
+            "state": "pass",
+            "worst": 3916520
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20312831977,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 75192300,
+            "state": "pass",
+            "worst": 79225605
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15514855513,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 59,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 20936588
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4648638723,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15407663
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4840794261,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 34154263
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9432672657,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4604843,
+            "state": "pass",
+            "worst": 7732780
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20359191905,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 114120848,
+            "state": "pass",
+            "worst": 119212366
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15692744329,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 60,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 63471505
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8215406524,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 46310819
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5196161096,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 75342271
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9131155199,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 4175495,
+            "state": "pass",
+            "worst": 10154956
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20346242031,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 157395151,
+            "state": "pass",
+            "worst": 165470193
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16090655411,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 61,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 105452682
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2640989899,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 241050924
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6183872284,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 110617829
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9687921965,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 9722854
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20448765037,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 5823194,
+            "state": "pass",
+            "worst": 24359488
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15735032345,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 62,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 110408812
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2107705678,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 266590557
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6414083988,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 87781997
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9224329449,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15677889
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20423969751,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 88921917,
+            "state": "pass",
+            "worst": 107821024
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15575878500,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 63,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 55967263
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2514969213,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 60972111
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5416103323,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 74413343
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9294862003,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 1755798,
+            "state": "pass",
+            "worst": 8440813
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20345838131,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 119825383,
+            "state": "pass",
+            "worst": 129516263
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16264691687,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 64,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 82747889
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8053463342,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 57380035
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4556372749,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 102685882
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 11811739203,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 652097,
+            "state": "pass",
+            "worst": 14671278
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21562754765,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 60677620,
+            "state": "pass",
+            "worst": 73187966
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 17340137157,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 65,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 91815547
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 3148601130,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 125111981
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5630344734,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 95395337
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9177995530,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11307618
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20358156197,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 9159001,
+            "state": "pass",
+            "worst": 24110225
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15607080604,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 66,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 358582477
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9377888404,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 740442021
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 13338483821,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 696624015
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 17134964328,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 35810978
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20391890706,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 69267349,
+            "state": "pass",
+            "worst": 156852431
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16325426289,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 67,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 58244822
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2281291628,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 29096917
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 6898656297,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 75883740
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9253474801,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6222573
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20383816096,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 45822728,
+            "state": "pass",
+            "worst": 49232443
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15474190741,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 68,
+      "lower": 2,
+      "prices": [
+        3,
+        3
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 417176987
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 50506958948,
+            "pair": [
+              941877616789,
+              -1814412286573
+            ],
+            "sign": 1,
+            "upper": 51336933693
+          },
+          "safe_error": 25647485362,
+          "upper": 2
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 207674885
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 41339175647,
+            "pair": [
+              242315462314,
+              -817369981952
+            ],
+            "sign": 1,
+            "upper": 41752631471
+          },
+          "safe_error": 20609158647,
+          "upper": 1
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 269710400
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 41309886192,
+            "pair": [
+              67892906149,
+              1100127934501
+            ],
+            "sign": -1,
+            "upper": 41792676452
+          },
+          "safe_error": 20681609864,
+          "upper": 1
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 53210846
+          },
+          "lower": 2,
+          "prices": [
+            3,
+            3
+          ],
+          "prior_failure": {
+            "direction": "first",
+            "lower": 37040710218,
+            "pair": [
+              -756422049463,
+              1197258065002
+            ],
+            "sign": 1,
+            "upper": 37103559583
+          },
+          "safe_error": 18431580717,
+          "upper": 2
+        },
+        "41": {
+          "clean": {
+            "best": 444719360,
+            "state": "pass",
+            "worst": 482478444
+          },
+          "lower": 1,
+          "prices": [
+            2,
+            2
+          ],
+          "prior_failure": {
+            "direction": "second",
+            "lower": 40561588576,
+            "pair": [
+              542626674083,
+              -399740011449
+            ],
+            "sign": 1,
+            "upper": 40599347660
+          },
+          "safe_error": 20272777946,
+          "upper": 1
+        }
+      },
+      "upper": 2
+    },
+    {
+      "level": 69,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 17772754
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2131090249,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 31865171
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7843728374,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 72559920
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9238591133,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 8380346
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20319933620,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 58913661,
+            "state": "pass",
+            "worst": 64318818
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15518535920,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 70,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 31790761
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2484948910,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 59914751
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4411338310,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 77731461
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9416684899,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 6059279
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20312125337,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 17972027,
+            "state": "pass",
+            "worst": 32601359
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 16834140120,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 71,
+      "lower": 0,
+      "prices": [
+        0,
+        1
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 92065176
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 8501308552,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 92096011
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            1
+          ],
+          "prior_failure": null,
+          "safe_error": 29939520949,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 111744388
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 24273478184,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 851029,
+            "state": "pass",
+            "worst": 13779723
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20512347986,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 138187422,
+            "state": "pass",
+            "worst": 150585857
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 18907763989,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 72,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 36446311
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7844823961,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 46262472
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4244942909,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 24750276,
+            "state": "pass",
+            "worst": 53652888
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9131445277,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 557667,
+            "state": "pass",
+            "worst": 7703755
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20667844620,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 60035755,
+            "state": "pass",
+            "worst": 65273958
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15454440818,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 73,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 79885569
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 7045528592,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 66466260
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5474853140,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 58689382
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9476680795,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 11842015
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 21140362314,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 12678192
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 18825203868,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 74,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 34306895
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 2055294730,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 44613230
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 5507006423,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 32910714
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9161870029,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 7431872
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20458190150,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 76572352,
+            "state": "pass",
+            "worst": 84813400
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15745765042,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    },
+    {
+      "level": 75,
+      "lower": 0,
+      "prices": [
+        0,
+        0
+      ],
+      "tests": {
+        "13": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 134208561
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 1556267506,
+          "upper": 0
+        },
+        "17": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 155627051
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 4912854435,
+          "upper": 0
+        },
+        "29": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 148620726
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 9706538939,
+          "upper": 0
+        },
+        "37": {
+          "clean": {
+            "best": 0,
+            "state": "pass",
+            "worst": 15885827
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 20472674615,
+          "upper": 0
+        },
+        "41": {
+          "clean": {
+            "best": 115796405,
+            "state": "pass",
+            "worst": 142509110
+          },
+          "lower": 0,
+          "prices": [
+            0,
+            0
+          ],
+          "prior_failure": null,
+          "safe_error": 15681027563,
+          "upper": 0
+        }
+      },
+      "upper": 0
+    }
+  ],
+  "summary": {
+    "13": {
+      "covered": 76,
+      "lower": 10,
+      "minus_one": 74,
+      "price": [
+        14,
+        15
+      ],
+      "upper": 11
+    },
+    "17": {
+      "covered": 76,
+      "lower": 12,
+      "minus_one": 75,
+      "price": [
+        17,
+        20
+      ],
+      "upper": 12
+    },
+    "29": {
+      "covered": 76,
+      "lower": 10,
+      "minus_one": 76,
+      "price": [
+        16,
+        18
+      ],
+      "upper": 11
+    },
+    "37": {
+      "covered": 76,
+      "lower": 11,
+      "minus_one": 75,
+      "price": [
+        14,
+        16
+      ],
+      "upper": 11
+    },
+    "41": {
+      "covered": 76,
+      "lower": 8,
+      "minus_one": 76,
+      "price": [
+        12,
+        13
+      ],
+      "upper": 8
+    },
+    "joint": {
+      "covered": 76,
+      "lower": 17,
+      "minus_one": 73,
+      "price": [
+        20,
+        23
+      ],
+      "upper": 17
+    }
+  }
+}
