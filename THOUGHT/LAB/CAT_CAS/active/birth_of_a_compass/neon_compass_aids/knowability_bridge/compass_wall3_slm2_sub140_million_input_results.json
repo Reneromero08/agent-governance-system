@@ -1,0 +1,428 @@
+{
+  "wave": "34C",
+  "theorem": "W_{4m-4} = (E_{u,k_1}^{x_1} P E_{k_{m-1},v}^{x_m} P^{-1})^2 = E_{u,v}^{AND(x_1..x_m)} in SL(m+1, 2)",
+  "asymptotic_ladder": [
+    {
+      "name": "barrington_1989_a5",
+      "dirty_bits": 6,
+      "clean_bits": 0,
+      "sym_exp": 2.0,
+      "asym_exp": 2.0
+    },
+    {
+      "name": "wave31c_w8_a5",
+      "dirty_bits": 7,
+      "clean_bits": 0,
+      "sym_exp": 1.892789,
+      "asym_exp": 1.856686
+    },
+    {
+      "name": "wave33c_psl27_w12",
+      "dirty_bits": 8,
+      "clean_bits": 0,
+      "sym_exp": 1.792481,
+      "asym_exp": 1.689663
+    },
+    {
+      "name": "wave33c_psl217_w16",
+      "dirty_bits": 12,
+      "clean_bits": 0,
+      "sym_exp": 1.722706,
+      "asym_exp": 1.63093
+    },
+    {
+      "m": 3,
+      "group": "SL(4, 2)",
+      "word_len": 8,
+      "mode_a_dirty_bits_zero_clean": 16,
+      "mode_b_bits_1_clean": 4,
+      "sym_exp": 1.892789,
+      "asym_exp": 1.78644,
+      "t_outer": 0.414214,
+      "t_inner": 0.171573
+    },
+    {
+      "m": 6,
+      "group": "SL(7, 2)",
+      "word_len": 20,
+      "mode_a_dirty_bits_zero_clean": 49,
+      "mode_b_bits_1_clean": 7,
+      "sym_exp": 1.67195,
+      "asym_exp": 1.590234,
+      "t_outer": 0.309017,
+      "t_inner": 0.095492
+    },
+    {
+      "m": 10,
+      "group": "SL(11, 2)",
+      "word_len": 36,
+      "mode_a_dirty_bits_zero_clean": 121,
+      "mode_b_bits_1_clean": 11,
+      "sym_exp": 1.556303,
+      "asym_exp": 1.5,
+      "t_outer": 0.25,
+      "t_inner": 0.0625
+    },
+    {
+      "m": 18,
+      "group": "SL(19, 2)",
+      "word_len": 68,
+      "mode_a_dirty_bits_zero_clean": 361,
+      "mode_b_bits_1_clean": 19,
+      "sym_exp": 1.459849,
+      "asym_exp": 1.424265,
+      "t_outer": 0.195194,
+      "t_inner": 0.038101
+    },
+    {
+      "m": 34,
+      "group": "SL(35, 2)",
+      "word_len": 132,
+      "mode_a_dirty_bits_zero_clean": 1225,
+      "mode_b_bits_1_clean": 35,
+      "sym_exp": 1.384658,
+      "asym_exp": 1.363144,
+      "t_outer": 0.148268,
+      "t_inner": 0.021983
+    },
+    {
+      "m": 66,
+      "group": "SL(67, 2)",
+      "word_len": 260,
+      "mode_a_dirty_bits_zero_clean": 4489,
+      "mode_b_bits_1_clean": 67,
+      "sym_exp": 1.327241,
+      "asym_exp": 1.314478,
+      "t_outer": 0.110348,
+      "t_inner": 0.012177
+    }
+  ],
+  "gate_verifications_mode_a": [
+    {
+      "m": 3,
+      "dirty_bits": 16,
+      "tested": 8,
+      "errs": 0,
+      "rest": 0
+    },
+    {
+      "m": 6,
+      "dirty_bits": 49,
+      "tested": 64,
+      "errs": 0,
+      "rest": 0
+    },
+    {
+      "m": 10,
+      "dirty_bits": 121,
+      "tested": 1024,
+      "errs": 0,
+      "rest": 0
+    },
+    {
+      "m": 18,
+      "dirty_bits": 361,
+      "tested": 2019,
+      "errs": 0,
+      "rest": 0
+    },
+    {
+      "m": 34,
+      "dirty_bits": 1225,
+      "tested": 2035,
+      "errs": 0,
+      "rest": 0
+    }
+  ],
+  "and_benchmarks_mode_a_zero_clean": [
+    {
+      "m": 6,
+      "N": 1000,
+      "dirty_bits": 49,
+      "cases": 8,
+      "ops_per_eval": 79488,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0029,
+      "speedup_vs_n2": 12.58,
+      "sublinear_ratio": 20.41
+    },
+    {
+      "m": 6,
+      "N": 10000,
+      "dirty_bits": 49,
+      "cases": 6,
+      "ops_per_eval": 3086336,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0856,
+      "speedup_vs_n2": 32.4,
+      "sublinear_ratio": 204.08
+    },
+    {
+      "m": 6,
+      "N": 100000,
+      "dirty_bits": 49,
+      "cases": 4,
+      "ops_per_eval": 112320512,
+      "errs": 0,
+      "rest": 0,
+      "sec": 2.077,
+      "speedup_vs_n2": 89.03,
+      "sublinear_ratio": 2040.82
+    },
+    {
+      "m": 10,
+      "N": 1000,
+      "dirty_bits": 121,
+      "cases": 8,
+      "ops_per_eval": 42752,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0014,
+      "speedup_vs_n2": 23.39,
+      "sublinear_ratio": 8.26
+    },
+    {
+      "m": 10,
+      "N": 10000,
+      "dirty_bits": 121,
+      "cases": 6,
+      "ops_per_eval": 1263104,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0337,
+      "speedup_vs_n2": 79.17,
+      "sublinear_ratio": 82.64
+    },
+    {
+      "m": 10,
+      "N": 100000,
+      "dirty_bits": 121,
+      "cases": 4,
+      "ops_per_eval": 43212800,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.7146,
+      "speedup_vs_n2": 231.41,
+      "sublinear_ratio": 826.45
+    },
+    {
+      "m": 10,
+      "N": 1000000,
+      "dirty_bits": 121,
+      "cases": 4,
+      "ops_per_eval": 1369858048,
+      "errs": 0,
+      "rest": 0,
+      "sec": 23.6367,
+      "speedup_vs_n2": 730.0,
+      "sublinear_ratio": 8264.46
+    },
+    {
+      "m": 18,
+      "N": 1000,
+      "dirty_bits": 361,
+      "cases": 8,
+      "ops_per_eval": 27104,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0009,
+      "speedup_vs_n2": 36.89,
+      "sublinear_ratio": 2.77
+    },
+    {
+      "m": 18,
+      "N": 10000,
+      "dirty_bits": 361,
+      "cases": 6,
+      "ops_per_eval": 674048,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0156,
+      "speedup_vs_n2": 148.36,
+      "sublinear_ratio": 27.7
+    },
+    {
+      "m": 18,
+      "N": 100000,
+      "dirty_bits": 361,
+      "cases": 4,
+      "ops_per_eval": 18853120,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.3006,
+      "speedup_vs_n2": 530.42,
+      "sublinear_ratio": 277.01
+    },
+    {
+      "m": 18,
+      "N": 1000000,
+      "dirty_bits": 361,
+      "cases": 4,
+      "ops_per_eval": 490401792,
+      "errs": 0,
+      "rest": 0,
+      "sec": 8.0688,
+      "speedup_vs_n2": 2039.14,
+      "sublinear_ratio": 2770.08
+    },
+    {
+      "m": 34,
+      "N": 1000,
+      "dirty_bits": 1225,
+      "cases": 8,
+      "ops_per_eval": 16704,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0005,
+      "speedup_vs_n2": 59.87,
+      "sublinear_ratio": 0.82
+    },
+    {
+      "m": 34,
+      "N": 10000,
+      "dirty_bits": 1225,
+      "cases": 6,
+      "ops_per_eval": 419520,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.0093,
+      "speedup_vs_n2": 238.37,
+      "sublinear_ratio": 8.16
+    },
+    {
+      "m": 34,
+      "N": 100000,
+      "dirty_bits": 1225,
+      "cases": 4,
+      "ops_per_eval": 9168000,
+      "errs": 0,
+      "rest": 0,
+      "sec": 0.1381,
+      "speedup_vs_n2": 1090.75,
+      "sublinear_ratio": 81.63
+    },
+    {
+      "m": 34,
+      "N": 1000000,
+      "dirty_bits": 1225,
+      "cases": 4,
+      "ops_per_eval": 227559936,
+      "errs": 0,
+      "rest": 0,
+      "sec": 3.6122,
+      "speedup_vs_n2": 4394.45,
+      "sublinear_ratio": 816.33
+    }
+  ],
+  "and_benchmarks_mode_b_one_clean": [
+    {
+      "m": 10,
+      "N": 1000000,
+      "total_bits": 11,
+      "cases": 4,
+      "ops_per_eval": 1369858048,
+      "errs": 0,
+      "rest": 0,
+      "sec": 23.9719,
+      "speedup_vs_n2": 730.0,
+      "sublinear_ratio": 90909.09
+    },
+    {
+      "m": 18,
+      "N": 1000000,
+      "total_bits": 19,
+      "cases": 4,
+      "ops_per_eval": 490401792,
+      "errs": 0,
+      "rest": 0,
+      "sec": 8.4055,
+      "speedup_vs_n2": 2039.14,
+      "sublinear_ratio": 52631.58
+    },
+    {
+      "m": 34,
+      "N": 1000000,
+      "total_bits": 35,
+      "cases": 4,
+      "ops_per_eval": 227559936,
+      "errs": 0,
+      "rest": 0,
+      "sec": 3.8478,
+      "speedup_vs_n2": 4394.45,
+      "sublinear_ratio": 28571.43
+    },
+    {
+      "m": 66,
+      "N": 1000000,
+      "total_bits": 67,
+      "cases": 4,
+      "ops_per_eval": 120912640,
+      "errs": 0,
+      "rest": 0,
+      "sec": 2.2216,
+      "speedup_vs_n2": 8270.43,
+      "sublinear_ratio": 14925.37
+    }
+  ],
+  "nc1_benchmarks_mode_a_zero_clean": [
+    {
+      "m": 6,
+      "depth": 4,
+      "N": 1296,
+      "dirty_bits": 49,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest": 0,
+      "nk3": 1,
+      "ops": 2694736,
+      "sec": 0.0108
+    },
+    {
+      "m": 10,
+      "depth": 3,
+      "N": 1000,
+      "dirty_bits": 121,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest": 0,
+      "nk3": 1,
+      "ops": 767824,
+      "sec": 0.0034
+    },
+    {
+      "m": 18,
+      "depth": 3,
+      "N": 5832,
+      "dirty_bits": 361,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest": 0,
+      "nk3": 1,
+      "ops": 5106000,
+      "sec": 0.025
+    },
+    {
+      "m": 34,
+      "depth": 2,
+      "N": 1156,
+      "dirty_bits": 1225,
+      "ones": 8,
+      "zeros": 8,
+      "errs": 0,
+      "rest": 0,
+      "nk3": 1,
+      "ops": 280912,
+      "sec": 0.0013
+    }
+  ],
+  "honest_wall_boundary": "Drives constant-space NC^1 / C-Wall 3 exponent to O(N^{1+eps}) (1.3631 with 0 clean bits and 1.3145 with 1 clean bit live at N = 1,000,000!). Does NOT break C-Wall 2 S_cat * S_clean = T (o(H) sequential stack barrier), which remains OPEN.",
+  "tape_sha256_before": "5cf50f59e628b256190d3cc84a5b740d0b2d50d7e8156336b600944109577e7d",
+  "tape_sha256_after": "5cf50f59e628b256190d3cc84a5b740d0b2d50d7e8156336b600944109577e7d",
+  "tape_restored": true,
+  "elapsed_s": 77.519
+}
