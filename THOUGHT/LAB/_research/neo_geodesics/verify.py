@@ -2,12 +2,42 @@
 from pathlib import Path
 from hashlib import sha256
 import re
+from statistics import median
+from xml.etree import ElementTree
+from bs4 import BeautifulSoup
+from platos_key import edition
 from markdown_it import MarkdownIt
 import pymupdf
 from PIL import Image
 from workspace import render
 
 HERE = Path(__file__).resolve().parent
+
+
+def check_plato():
+    outputs = edition()
+    for name,data in outputs.items():
+        assert (HERE/name).read_bytes()==data,name
+    with Image.open(HERE/'figures/platos-key-cover.png') as cover:
+        assert cover.size==(2048,673)
+        cover.verify()
+    text = outputs['PLATOS_KEY_PAPER.md'].decode()
+    doc = BeautifulSoup(MarkdownIt('commonmark',{'html':True}).render(text),'html.parser')
+    assert len(doc.select('img'))==5 and len(doc.select('a[href]'))==45
+    assert len(doc.select('blockquote ol li'))==12
+    assert len(doc.select('a[id]'))==11
+    assert text.count('**Figure ')==6
+    def labels(panel):
+        chart = ElementTree.fromstring(outputs[f'figures/platos-key-{panel}.svg'])
+        return [t.text for t in chart.findall('.//{http://www.w3.org/2000/svg}title')]
+    assert [len(labels(p)) for p in ('2a','2b','4a','4b')]==[41,16,47,7]
+    for method,expected in [('self-swap',55.5),('rotated key',40.5)]:
+        values = [int(re.search(method+r': ([0-9]+)%',t)[1]) for t in labels('2a') if method in t]
+        assert len(values)==20 and median(values)==expected
+    ratios = [float(re.search(r'keeps ([0-9.]+)%',t)[1]) for t in labels('4a')]
+    assert median(ratios)==99 and sum(v>=95 for v in ratios)==40
+    assert labels('4b')[1].startswith('top 32 components: median 13%')
+    print('OK · Plato’s Key original, Markdown, six figures, 12 animation steps and 111 chart labels')
 
 
 def verify():
@@ -33,7 +63,7 @@ def verify():
     for path in HERE.glob('*.md'):
         text = path.read_text()
         for target in re.findall(r'\]\(([^)]+)\)',text):
-            if target.startswith(('http:','https:')):
+            if target.startswith(('http:','https:','mailto:')):
                 continue
             file,_,fragment = target.partition('#')
             ref = path.parent/file if file else path
@@ -44,6 +74,7 @@ def verify():
                 for title in re.findall('^#+ (.*)$',doc,re.M):
                     ids.append(re.sub(r'[^\w -]','',title.lower()).replace(' ','-'))
                 assert fragment in ids,(path,target)
+    check_plato()
     chapters = render()
     text = '\n'.join(chapters.values())
     assert (HERE/'WORKSPACE_PAPER.md').read_text()=='\n\n'.join(chapters.values())+'\n'

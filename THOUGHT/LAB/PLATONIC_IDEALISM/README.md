@@ -2,6 +2,8 @@
 
 [**Geodesic inertia and shared computation**](../_research/neo_geodesics/README.md) · [Q38 findings](../_research/neo_geodesics/Q38.md) · [Goodfire paper](../_research/neo_geodesics/GOODFIRE_PAPER.md) · [Anthropic workspace and J32](../_research/neo_geodesics/WORKSPACE.md). Includes the frozen receiver direction audit and original sources.
 
+[**Plato’s Key and NEO**](../_research/neo_geodesics/PLATOS_KEY.md) · [Full Stanford article with chart data](../_research/neo_geodesics/PLATOS_KEY_PAPER.md) · [Original HTML](../_research/neo_geodesics/sources/platos-key.html.gz)
+
 [**Guarded Qwen and shared J-space**](NEO_GUARDED.md) · [Frozen receiver transfer](NEO_GUARDED.md#12-transfer-results-and-limits) reached 81.41% with aligned MPNet, 50.45% without alignment and 86.57% with Qwen. A [separate direct probe](NEO_GUARDED.md#13-where-the-lost-accuracy-went) preserved all 32,768 signs after inversion. Includes the [earlier blind test](NEO_GUARDED.md#10-blind-reconstruction-results) and [MPNet diagnosis](NEO_GUARDED.md#8-why-mpnet-changed-16-signs). Neo3000 f6eb2b6.
 
 [**NEO on V15 dirty tape**](NEO_V15.md) · A byte-exact Qwen gate substitution and a separate shared J test with two receivers. Includes rollback, abstentions and the failed compact factors.

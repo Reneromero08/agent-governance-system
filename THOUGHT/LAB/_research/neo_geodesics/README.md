@@ -9,6 +9,7 @@
 | Does a concept resist being pushed off its path? | [Q38 derivation, intervention results and GR correction](Q38.md) | [January report](../../FORMULA/baselines/v1/questions/high_q38_1520/reports/Q38_NOETHER_CONSERVATION_REPORT.md) · [replication output](REPLAY.txt) |
 | Which neurons implement a reusable operation? | [Goodfire full Markdown paper](GOODFIRE_PAPER.md) | [Original 24-page PDF](sources/Goodfire.pdf) · [publisher overview](https://www.goodfire.com/research/neuron-communities) |
 | Can different tasks actually use a shared representation? | [Anthropic study guide and NEO comparison](WORKSPACE.md) | [Original article](https://transformer-circuits.pub/2026/workspace/index.html) · [Full Markdown text](WORKSPACE_PAPER.md) · [archived HTML](sources/workspace.html.gz) · [read any chapter in Markdown](workspace.py) |
+| Can a recipient use another model’s hidden state? | [Plato’s Key and NEO](PLATOS_KEY.md) | [Full Markdown article and chart data](PLATOS_KEY_PAPER.md) · [original HTML](sources/platos-key.html.gz) · [Stanford](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) |
 | What did the receiver recover? | [Direction and magnitude](#receiver-source) | [Original blind transfer](../../PLATONIC_IDEALISM/NEO_GUARDED.md#12-transfer-results-and-limits) |
 
 **The strongest result is directional retention.** Qwen retained about
