@@ -23,41 +23,24 @@ VERSION = "13"  # Re-evaluate script invocations and packet members.
 
 
 def boundary():
-    if (ROOT / graph.LAB / ".agent-root").read_text().strip() != "ags-lab-root-v1" or (
-            graph.git("rev-parse", "--show-toplevel").decode().strip() != str(ROOT)):
+    root, head = graph.git("rev-parse", "--show-toplevel", "HEAD").decode().splitlines()
+    if root != str(ROOT) or (ROOT / graph.LAB / ".agent-root").read_text().strip() != "ags-lab-root-v1":
         raise ValueError("Unexpected AGS checkout")
-
-
-def _real_directory(parent, checked):
-    """Check every ancestor once per poll, without following directory links."""
-    missing = []
-    path = parent
-    while path not in checked:
-        if path == path.parent or path.name == "..":
-            return False
-        missing.append(path)
-        path = path.parent
-    valid = checked[path]
-    for path in reversed(missing):
-        valid = valid and stat.S_ISDIR(path.lstat().st_mode)
-        checked[path] = valid
-    return checked[parent]
+    return head
 
 
 def inventory():
     """Collect only Git-visible files. Never follow a linked file or folder."""
-    boundary()
-    head = graph.git("rev-parse", "HEAD").decode().strip()
-    tracked = graph.inventory("--cached")
+    head = boundary()
+    tracked, pins = graph.tracked_inventory()
     paths = tracked | graph.inventory("--others", "--exclude-standard")
-    pins = graph.gitlinks()
     stamps, parents = {}, {ROOT: ROOT.resolve(strict=True) == ROOT}
     for p in paths:
         if p == graph.PROTECTED or str(p) in pins:
             continue
         path = ROOT / p
         try:
-            if not _real_directory(path.parent, parents):
+            if not graph.impact.real_directory(path.parent, parents):
                 continue
             st = path.lstat()
         except FileNotFoundError:

@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import sqlite3
-import stat
 import subprocess
 import sys
 import time
@@ -166,25 +165,28 @@ def call_index(pins, rules):
     return {k: result[k] for k in ("files_indexed", "nodes", "edges")}
 
 
-def semantic_paths(files, suffixes):
-    """Resolve shared parents once per walk, and reject links at the leaf."""
-    parents = set()
-    for name in sorted(files):
-        path = ROOT / name
-        if (name == "AGENTS.md" or path.suffix.lower() not in suffixes
-                or not path.is_relative_to(ROOT) or ".." in path.parts):
-            continue
-        parent = path.parent
-        if parent not in parents:
-            if parent.resolve(strict=True) != parent:
-                raise ValueError("Linked semantic input directory")
-            parents.add(parent)
-        if not stat.S_ISREG(path.lstat().st_mode):
-            raise ValueError("Unexpected semantic input type")
+def document_paths(paths):
+    """Validate only the requested leaves and recheck their shared parents."""
+    # The isolated XERJ subprocess has no checkout or sibling modules.
+    if __package__:
+        from . import impact
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import impact
+    scan = None
+    for path in paths:
+        if scan is None:
+            scan = impact.InputScan(ROOT)
+        scan.regular_stat(path)
         yield path
-    # Fail the publication if a directory changed into a link during the walk.
-    if any(p.resolve(strict=True) != p for p in parents):
-        raise ValueError("Semantic input directory changed")
+    if scan is not None:
+        scan.verify()
+
+
+def semantic_paths(files, suffixes):
+    paths = (Path(name) for name in sorted(files) if name != "AGENTS.md")
+    for relative in document_paths(p for p in paths if p.suffix.lower() in suffixes):
+        yield ROOT / relative
 
 
 def semantic(request):
@@ -475,11 +477,10 @@ def refresh(name):
                 indexed = dict(db.execute("SELECT * FROM documents"))
                 cached = dict(db.execute("SELECT path,sha FROM excerpts"))
                 changed = []
-                for path, sha in keep.items():
-                    if indexed.get(path) == cached.get(path) == sha:
-                        continue
-                    if not live_graph.graph.regular(Path(path)):
-                        raise ValueError("Document disappeared during scan")
+                pending = (Path(p) for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h)
+                for relative in document_paths(pending):
+                    path = str(relative)
+                    sha = keep[path]
                     data = (ROOT / path).read_bytes()
                     if hashlib.sha256(data).hexdigest() != sha:
                         raise ValueError("Document changed during scan")

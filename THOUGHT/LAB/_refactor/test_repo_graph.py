@@ -182,11 +182,12 @@ def invalid():
     def test_tracked_snapshot_ignores_only_untracked_changes(self):
         self.db.execute("INSERT INTO meta VALUES('tracked_only','1')")
         self.db.execute("INSERT INTO files VALUES(?, 'today', 1, 1, 0)", (str(self.target),))
-        with patch.object(rg, "inventory", return_value={self.source, self.target}) as inventory, \
-             patch.object(rg, "gitlinks", return_value={}), patch.object(rg, "regular", return_value=True), \
+        with patch.object(rg, "tracked_inventory", return_value=({self.source, self.target}, {})) as tracked, \
+             patch.object(rg, "inventory") as inventory, patch.object(rg, "regular", return_value=True), \
              patch.object(rg, "digest", return_value="changed"):
             self.assertCountEqual(list(rg.changes(self.db)), [self.source, self.target])
-            inventory.assert_called_once_with("--cached")
+            tracked.assert_called_once_with()
+            inventory.assert_not_called()
 
     def test_queries_filter_and_reject_changed_intermediates(self):
         for p in self.graph.paths:

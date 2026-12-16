@@ -28,11 +28,11 @@ class DirectoryChecks(unittest.TestCase):
 
         with patch.object(Path, "lstat", inspect):
             checked = {root: True}
-            self.assertTrue(live._real_directory(branch / "a", checked))
-            self.assertTrue(live._real_directory(branch / "b", checked))
+            self.assertTrue(live.graph.impact.real_directory(branch / "a", checked))
+            self.assertTrue(live.graph.impact.real_directory(branch / "b", checked))
             self.assertEqual(seen, [branch, branch / "a", branch / "b"])
         with patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFLNK)) as check:
-            self.assertFalse(live._real_directory(branch / "a", {root: True}))
+            self.assertFalse(live.graph.impact.real_directory(branch / "a", {root: True}))
             check.assert_called_once_with()
 
 
@@ -85,17 +85,38 @@ class SymbolPolicyTests(unittest.TestCase):
 
     def test_semantic_walk_rechecks_shared_parents_and_rejects_links(self):
         parent = engines.ROOT / "mod"
-        names = ["mod/a.py", "mod/b.PY", "skip.bin", "../outside.py"]
-        with patch.object(Path, "resolve", side_effect=[parent, parent, parent, Path("/outside")]), \
-             patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFREG)):
+        names = ["mod/a.py", "mod/b.PY", "skip.bin"]
+        checks = []
+        def inspect(path):
+            checks.append(path)
+            mode = stat.S_IFDIR if path in (parent, engines.ROOT) else stat.S_IFREG
+            return SimpleNamespace(st_mode=mode)
+
+        with patch.object(Path, "resolve", return_value=engines.ROOT), patch.object(Path, "lstat", inspect):
             self.assertEqual(list(engines.semantic_paths(names, {".py"})),
                              [parent / "a.py", parent / "b.PY"])
-            with self.assertRaisesRegex(ValueError, "directory changed"):
-                list(engines.semantic_paths(names, {".py"}))
-        with patch.object(Path, "resolve", return_value=parent), \
-             patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFLNK)):
-            with self.assertRaisesRegex(ValueError, "input type"):
-                list(engines.semantic_paths(names, {".py"}))
+            self.assertEqual(checks.count(parent), 2)
+            with self.assertRaises(ValueError):
+                list(engines.semantic_paths(["../outside.py"], {".py"}))
+            with self.assertRaises(ValueError):
+                list(engines.document_paths([Path("AGENTS.md")]))
+            walk = engines.document_paths([Path("mod/report.md")])
+            self.assertEqual(next(walk), Path("mod/report.md"))
+            with patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFLNK)):
+                with self.assertRaisesRegex(ValueError, "directory changed"):
+                    next(walk)
+                with self.assertRaisesRegex(ValueError, "input type"):
+                    list(engines.semantic_paths(["linked.py"], {".py"}))
+
+    def test_tracked_inventory_keeps_raw_names_and_gitlinks(self):
+        entries = (b"100644 abc 0\twith space\tand tab.py\0"
+                   b"100644 def 2\tconflict.py\0" b"100644 abc 3\tconflict.py\0"
+                   b"160000 fed 0\tvendor/sub module\0")
+        with patch.object(live.graph, "git", return_value=entries) as run:
+            paths, pins = live.graph.tracked_inventory()
+        run.assert_called_once_with("ls-files", "-sz", "--", ".", ":(top,exclude)AGENTS.md")
+        self.assertEqual(paths, {Path("with space\tand tab.py"), Path("conflict.py"), Path("vendor/sub module")})
+        self.assertEqual(pins, {"vendor/sub module": "fed"})
 
     def test_frontier_names_are_stable_until_next_pass(self):
         root = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"

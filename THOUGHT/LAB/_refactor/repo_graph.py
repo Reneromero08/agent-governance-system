@@ -190,11 +190,18 @@ def inventory(*flags):
     return {Path(os.fsdecode(s)) for s in output.split(b"\0") if s}
 
 
-def gitlinks():
-    """Record submodule pins without entering another repository."""
-    entries = git("ls-files", "-sz", "--", ".", ":(top,exclude)AGENTS.md").split(b"\0")
-    return {os.fsdecode(item.split(b"\t", 1)[1]): item.split()[1].decode()
-            for item in entries if item.startswith(b"160000 ")}
+def tracked_inventory():
+    """Read tracked paths and submodule pins from the same Git index pass."""
+    tracked, pins = set(), {}
+    for entry in git("ls-files", "-sz", "--", ".", ":(top,exclude)AGENTS.md").split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        path = os.fsdecode(name)
+        tracked.add(Path(path))
+        if header.startswith(b"160000 "):
+            pins[path] = header.split()[1].decode()
+    return tracked, pins
 
 
 def regular(path):
@@ -662,11 +669,11 @@ class Graph:
         self.schedules()
         self.audio_freeze()
 
-    def _external_bases(self, src, sha, local_names):
+    def _external_bases(self, src, sha, local_names, scan):
         """Only disprove an indexed base using the exact indexed Python source."""
         path = ROOT / src
         try:
-            if not regular(src) or path.stat().st_size > 4 * 1024 * 1024:
+            if scan.regular_stat(src).st_size > 4 * 1024 * 1024:
                 return set()
             data = path.read_bytes()
             if hashlib.sha256(data).hexdigest() != sha:
@@ -700,12 +707,13 @@ class Graph:
         reviewed = impact.reviewed_calls()
         local_names = self.resolver.names | {part for p in self.python for part in p.parts[:-1]}
         external = {}
+        scan = impact.InputScan(ROOT)
         for a, b, kind, n, strategy, src, dst, line, child, parent in rows:
             if a not in valid or b not in valid:
                 continue
             if kind == "INHERITS" and a.endswith((".py", ".pyi")):
                 if a not in external:
-                    external[a] = self._external_bases(Path(a), hashes[a], local_names)
+                    external[a] = self._external_bases(Path(a), hashes[a], local_names, scan)
                 if (line, child, parent) in external[a]:
                     continue
             # Header suffixes and standard library names (h, vector, std)
@@ -723,12 +731,13 @@ class Graph:
             if kind == "CALLS" and uncertain and (
                     (a, b, parent, hashes[a], hashes[b]) in reviewed
                     or (parent in impact.BUILTIN_CALLS
-                        and impact.builtin_collision(ROOT, Path(a), hashes[a], parent, builtins))):
+                        and impact.builtin_collision(ROOT, Path(a), hashes[a], parent, builtins, scan))):
                 collisions.add((src, dst))
                 continue
             if kind == "CALLS" and not uncertain:
                 calls.add((src, dst))
             links[a, b, kind.lower(), "ambiguous" if uncertain else "indexed"] += 1
+        scan.verify()
         # CBM drops resolution details on derived TESTS edges. Only the same
         # symbol pair can support one, even if another call in this file is sound.
         for a, b, src, dst in tests:
@@ -741,9 +750,8 @@ class Graph:
 
 def build(db, memory=None, tracked_only=False):
     head = git("rev-parse", "HEAD").decode().strip()
-    tracked = inventory("--cached")
+    tracked, pins = tracked_inventory()
     untracked = set() if tracked_only else inventory("--others", "--exclude-standard")
-    pins = gitlinks()
     graph = Graph(db, (tracked | untracked) - set(map(Path, pins)))
     db.executemany("INSERT INTO gitlinks VALUES(?,?)", pins.items())
     graph.scan(tracked)
@@ -762,11 +770,10 @@ def build(db, memory=None, tracked_only=False):
 
 
 def changes(db):
-    tracked = inventory("--cached")
+    tracked, pins = tracked_inventory()
     live = tracked.copy()
     if dict(db.execute("SELECT * FROM meta")).get("tracked_only") != "1":
         live.update(inventory("--others", "--exclude-standard"))
-    pins = gitlinks()
     for path, oid in db.execute("SELECT path,oid FROM gitlinks"):
         if pins.get(path) != oid:
             yield Path(path)

@@ -17,6 +17,7 @@ import hashlib
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import warnings as diagnostic
 
@@ -735,7 +736,51 @@ def bare_builtins(tree):
     return candidates - bound
 
 
-def builtin_collision(root, path, sha, symbol, cache):
+def real_directory(parent, checked):
+    """Check every ancestor once per scan, without following directory links."""
+    missing = []
+    path = parent
+    while path not in checked:
+        if path == path.parent or path.name == "..":
+            return False
+        missing.append(path)
+        path = path.parent
+    valid = checked[path]
+    for path in reversed(missing):
+        valid = valid and stat.S_ISDIR(path.lstat().st_mode)
+        checked[path] = valid
+    return checked[parent]
+
+
+class InputScan:
+    """Cache directory checks for one pass. Never cache leaf metadata."""
+
+    def __init__(self, root):
+        if root.resolve(strict=True) != root:
+            raise ValueError("Linked input root")
+        self.root = root
+        self.checked = {root: True}
+
+    def regular_stat(self, relative):
+        if relative.is_absolute() or ".." in relative.parts or relative == Path("AGENTS.md"):
+            raise ValueError("Unexpected graph input")
+        path = self.root / relative
+        if not real_directory(path.parent, self.checked):
+            raise ValueError("Linked input directory")
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError("Unexpected input type")
+        return info
+
+    def verify(self):
+        if self.root.resolve(strict=True) != self.root:
+            raise ValueError("Input root changed")
+        for path in self.checked:
+            if not stat.S_ISDIR(path.lstat().st_mode):
+                raise ValueError("Input directory changed")
+
+
+def builtin_collision(root, path, sha, symbol, cache, scan=None):
     """Inspect only hash-matched Python callers with uncertain matches."""
     if symbol not in BUILTIN_CALLS or path.suffix != ".py":
         return False
@@ -743,8 +788,7 @@ def builtin_collision(root, path, sha, symbol, cache):
         cache[path] = set()
         file = root / path
         try:
-            if (path.is_absolute() or ".." in path.parts or file.resolve() != file
-                    or not file.is_file() or file.stat().st_size > 4 * 1024 * 1024):
+            if (scan or InputScan(root)).regular_stat(path).st_size > 4 * 1024 * 1024:
                 return False
             data = file.read_bytes()
             if hashlib.sha256(data).hexdigest() == sha:
