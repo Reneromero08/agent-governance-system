@@ -1,4 +1,4 @@
-<!-- CONTENT_HASH: a4da1e52cf8da999c264e747bad4e8655ca4741a09346069b5d9f82f9924f8ad -->
+<!-- CONTENT_HASH: 5543a9e7b78b57a3f179f7f23cccb409d9b6d83b3fe653d905a82d6a518dfd27 -->
 
 # Agent Governance System (AGS)
 
@@ -10,7 +10,7 @@ This repository contains Python tools for checking proposed changes, a server th
 
 Our ambition is to make **truth cheaper to carry forward than error**.
 
-[Try AGS](#try-ags) · [Research highlights](#research-highlights) · [Connect an agent](#connect-an-agent) · [Research gallery](#research-gallery) · [Architecture](NAVIGATION/maps/SYSTEM_MAP.md) · [Roadmap](AGS_ROADMAP_V4.md)
+[Try AGS](#try-ags) · [Research highlights](#research-highlights) · [Connect an agent](#connect-an-agent) · [Research gallery](#research-gallery) · [Meaning and truth](#meaning-and-truth) · [Architecture](NAVIGATION/maps/SYSTEM_MAP.md) · [Roadmap](AGS_ROADMAP_V4.md)
 
 ## What guides an agent?
 
@@ -51,10 +51,11 @@ The [admission check](CAPABILITY/TOOLS/governance/admission.py) judges the decla
 
 **A correction that survived the handoff.** On the Lab board, Neon shared a [method for finding symmetries](THOUGHT/LAB/_refactor/handoffs/NEON-20261214222856.md). [Primon tried three harder cases](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/LANGUAGE245.md#L227-L233). The method found **4 of 8** symmetries in each. [Neon changed the method](THOUGHT/LAB/_refactor/handoffs/NEON-20261214231100.md) to include double swaps and recovered **8 of 8** on all three. The [field audit](INBOX/12-14-2026-17-27_LAB_MESSAGE_BOARD_FIELD_AUDIT_AND_CORTEX_IDENTITY.md) replayed both outcomes. A future agent can recover the counterexample alongside the fix.
 
-Across AGS, we test what survives when we compress instructions, borrow storage or combine results.
+Across AGS, we test what survives when we change the wording of a message, compress instructions, borrow storage or combine results.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
+| Can shared wording look like consensus? | Adding *“The committee determined that”* to each post raised [Formula Q5’s agreement score](THOUGHT/LAB/FORMULA/baselines/v2/q05_agreement_truth/VERDICT_v4.md) in all 20 groups of 50 posts on each of three text encoders. The average multiplier ranged from **1.85× to 2.49×**. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/FORMULA/data/v2/q05_agreement_truth/results/test_v4_q05_results.json#L665-L675) |
 | Can agents share a rule without resending it? | In [five examples](NAVIGATION/PROOFS/COMPRESSION/SCL_PROOF_REPORT.md), **334 tokens** of prose became **12 tokens** of references. The reader needs the shared definitions. This counts the messages alone. | [![Measured](.github/readme/measured.svg)](NAVIGATION/PROOFS/COMPRESSION/SCL_PROOF_RECEIPT.json) |
 | Can a program borrow storage and give it back? | A [40 × 40 maze solver](THOUGHT/LAB/CAT_CAS/1_foundations/03_visual_bmp/run_image_cat.py) used pixels for scratch space. The file hash changed during the search and matched the original afterward. The solver could regenerate this particular gradient. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/CAT_CAS/1_foundations/03_visual_bmp/REPORT.md) |
 | When can you predict a whole from its parts? | In [Formula Q7](THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/VERDICT.md#summary-of-findings), multiplying two byte survival rates predicted joint survival to within **0.07 percentage points** across 12 independent Feistel pairs. With shared keys, the largest error was nearly **25 points**. | [![Measured](.github/readme/measured.svg)](THOUGHT/LAB/FORMULA/active/v2_3/q07_multiscale/results/q07_metrics.json) |
@@ -142,6 +143,28 @@ A [synthetic control](THOUGHT/LAB/_refactor/handoffs/BOARD-20261214050510.md) sh
 
 - **Qwen lookup.** In a [four-item test](https://github.com/Reneromero08/Neo3000/blob/c5af8d59eceb59175a283fcf90dde39cec01c590/lab/CHECKPOINT.md#catcas-startup-and-route-order), native and projected inputs produced identical output scores in **27 of 32** comparisons on a cold start and **32 of 32** after an unrelated warm-up. Reversing the execution order gave the same counts.
 - **Inside Qwen.** In the [V15 experiment documented in AGS](THOUGHT/LAB/PLATONIC_IDEALISM/NEO_V15.md#4-the-complete-beta-matrix-inside-qwen), replacing one matrix multiplication in Qwen3.5-0.8B preserved all **512 gate values** and **32 final hidden vectors** byte for byte. The exact method required more arithmetic. The only variant that met the size target lost precision.
+
+### Meaning and truth
+
+**Ten agents agree after reading the same report. How many independent sources do they have?**
+
+The early essay [*The Semiotic Foundation of Truth*](LAW/CANON/archive/THE_SEMIOTIC_FOUNDATION_OF_TRUTH.md#L39-L45) uses **道** to illustrate the problem of meaning. Every agent can copy the character. Did the writer mean a *path*, a *method* or a *principle*? [*Semiotic Mechanics*](THOUGHT/LAB/FORMULA/baselines/v4/SEMIOTIC_LIGHT_CONE_1_1/02_THE_SEMIOTIC_AXIOMS_2_2.md) models how context shapes that choice.
+
+Even a perfect handoff can preserve a mistake. The ten agents still have [**one source**](THOUGHT/LAB/FORMULA/baselines/v4/TRUTH_ATTRACTOR/INVARIANTS.md#L15-L30). [*Cybernetic Truth*](THOUGHT/LAB/FORMULA/baselines/v4/SEMIOTIC_LIGHT_CONE_1_1/07_CYBERNETIC_TRUTH.md) asks what feedback could make them revise a claim they all accept.
+
+In a [Compass simulation](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coherent_substitution/README.md#one-example), an instrument reports **17 + 5,103 = 5,120**. Every agent can verify the addition. But the hidden inputs were **17 and 63**.
+
+The Compass chooses a question the report predicts will get a **yes**. *If you add twice the first number to the second, is the result divisible by 11?* The report gives 5,137 (11 × 467). The original inputs give 97, so the answer is **no**.
+
+| Where the answer comes from | How the multiplier is chosen | False reports caught in one question |
+| :--- | :--- | ---: |
+| A copy of the report | To test the report’s prediction | 0 of 3,200 |
+| Original inputs | At random | 240 of 3,200 |
+| Original inputs | To test the report’s prediction | **2,969 of 3,200** |
+
+The [32,000 trials](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coherent_substitution/results.json) reused six pairs of equations. Each check accepted all 28,800 genuine reports. A [follow-up](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/coherent_substitution/README.md#scope-counterexamples-and-calibration) showed how a miscalibrated instrument could make an honest report look false.
+
+If two worlds give the same answer to every available question, no sequence of those questions can distinguish them, even when the agent adapts as it goes. [![Formally proved](.github/readme/lean-proof.svg)](THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/selective_resolution/Resolution.lean#L740-L762)
 
 ### How much meaning survives compression?
 
