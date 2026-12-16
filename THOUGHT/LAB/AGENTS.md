@@ -30,6 +30,23 @@ OpenCode loads `LAB_CONTRACT.md`.
 - If project root, prompt input, marker, or Git root cannot be verified, fail
   closed and do not begin work.
 
+## Research decisions across the Lab
+
+Before starting or resuming optimization in any lane, read the board and
+run `python -B -m _tools.research_gate --status` from the Lab root. Follow
+[_tools/RESEARCH_GATE.md](_tools/RESEARCH_GATE.md). State the user-visible
+objective, strongest simple alternative, full costs, causal intervention,
+negative control, fresh holdouts, minimum useful effect and stopping budget.
+Freeze a plan and pass `--before LANE/NNN` before tuning. A bounded pilot
+can falsify a premise. It cannot justify another tuning round.
+
+Record losses and inconclusive runs. Stop on a dead mechanism, failed
+control, exhausted budget or missing external benefit, even after a large
+internal gain. Reopen only with a changed mechanism, a testable prediction
+and fresh cases. Bind progress reports and board cards to checked evidence.
+Maintenance, negative observations and pure theory need no benchmark.
+For theory, seek a counterexample and state what the result generalizes.
+
 ## Frontier handoffs
 
 - Plain Markdown is the stable Lab board for all four clients. At start,
