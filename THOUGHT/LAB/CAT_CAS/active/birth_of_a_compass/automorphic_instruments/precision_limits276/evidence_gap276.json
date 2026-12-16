@@ -1,0 +1,175 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ed2e0560cfde776643c926f57eba28e70b4363a9596687aedcb67f3dba1a7292",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_gap276.mechanism.json",
+    "mechanism_id": "primon_gap276",
+    "mechanism_receipt_hash": "b1a961ec8fa8158e8548c4f32aa34e1dd229363929d70f62fd030b605d9c6d22",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 216600.0,
+        "description": "Replay edges",
+        "error": null,
+        "passed": true,
+        "predicted": 216600.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "edges"
+      },
+      {
+        "actual": 2842.0,
+        "description": "Replay passive",
+        "error": null,
+        "passed": true,
+        "predicted": 2842.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "passive"
+      },
+      {
+        "actual": 2848.0,
+        "description": "Replay two",
+        "error": null,
+        "passed": true,
+        "predicted": 2848.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "two"
+      },
+      {
+        "actual": 2850.0,
+        "description": "Replay calibrated",
+        "error": null,
+        "passed": true,
+        "predicted": 2850.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "calibrated"
+      },
+      {
+        "actual": 3.0,
+        "description": "Replay exceptions",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "exceptions"
+      },
+      {
+        "actual": 4.0,
+        "description": "Replay first_lie",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "first_lie"
+      },
+      {
+        "actual": 7.0,
+        "description": "Replay second_lie",
+        "error": null,
+        "passed": true,
+        "predicted": 7.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "second_lie"
+      }
+    ],
+    "record_sha256": "d05c1cbfc2cfff915433b0e013449e46ab6a7bfa47803797fc00b16896d74673",
+    "upstream_receipt_hash": "52a4008756a15ea95882a99cf1f1ef1cbe3cfa2cacbd73df36cd55593bb04128"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ed2e0560cfde776643c926f57eba28e70b4363a9596687aedcb67f3dba1a7292",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_gap276.mechanism.json",
+      "mechanism_id": "primon_gap276",
+      "mechanism_receipt_hash": "b1a961ec8fa8158e8548c4f32aa34e1dd229363929d70f62fd030b605d9c6d22",
+      "numerical_tests_passed": 8,
+      "numerical_tests_run": 8,
+      "producer": "formalgen_evidence",
+      "record_sha256": "d05c1cbfc2cfff915433b0e013449e46ab6a7bfa47803797fc00b16896d74673"
+    },
+    "operation": "evidence_primon_gap276",
+    "parent_receipt_hash": "b1a961ec8fa8158e8548c4f32aa34e1dd229363929d70f62fd030b605d9c6d22",
+    "post_sha256": "d24d2e222b376a2da16c48ca0111eb4eb1a0493a599d87c3d1d43859209e75b2",
+    "pre_sha256": "d05c1cbfc2cfff915433b0e013449e46ab6a7bfa47803797fc00b16896d74673",
+    "pure_catalytic": false,
+    "receipt_hash": "f84eab436a61e268b2b5cc3271aed155beba61c881cfbf9465e5bfd847ad1790",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Common log gain budget. Continuous interval calculations replay separately.",
+  "transfers": [
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 4
+      },
+      "initial": {
+        "per": 1
+      },
+      "lock": "5c3ab4b9ef55dd9c38225e05111ffc7b05fd90e72def77b31e027db43d7a5ce8",
+      "mid": {
+        "cell": 2
+      },
+      "point": "c8f2930154e908a29b58e1b5c6825f1baa1ce359422a9fd2bf96c150f6c99f56"
+    },
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 48000000000
+      },
+      "initial": {
+        "per": 12000000000
+      },
+      "lock": "5331478f42422a0517dd8128d2a29a71975d60f6297e4267661a9e76df92187a",
+      "mid": {
+        "cell": 24000000000
+      },
+      "point": "3333510b162cc0aeb863f564f6287fddede6b0f5aebe8b8cb1a91ac3c0536bd9"
+    },
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 131821397164
+      },
+      "initial": {
+        "per": 32955349291
+      },
+      "lock": "60caf2480005a01224d048e1e942f9428f80f4a1420eb27f7ff4f1f6591e3f3d",
+      "mid": {
+        "cell": 65910698582
+      },
+      "point": "5b6d58fafc1dc60a3a6514baea8b64673f32dbb25d5941582de2c54cacb959d7"
+    },
+    {
+      "clears_stored_bound": false,
+      "final": {
+        "gap": 131821397168
+      },
+      "initial": {
+        "per": 32955349292
+      },
+      "lock": "37623a4d6c6986e8e0deca805075960891a7e7618b100fdcaf22842a3a5b477a",
+      "mid": {
+        "cell": 65910698584
+      },
+      "point": "e416271c7d607e14a001d803ef0c988a2f05a882719762a144b9429950487e4f"
+    }
+  ]
+}

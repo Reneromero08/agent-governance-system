@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_gap276",
+  "title": "Width of the common interval for two relative gain explanations",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassGauge276.lean",
+  "entry_object": "primon_276_cell",
+  "exit_object": "primon_276_gap",
+  "objects": [
+    {
+      "object_id": "primon_276_cell",
+      "description": "Worst error per valid paired contrast, in the same units.",
+      "fields": [
+        {
+          "name": "cell",
+          "label": "primon276_cell",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 2000000000000
+        }
+      ],
+      "witness": {
+        "cell": 2
+      }
+    },
+    {
+      "object_id": "primon_276_gap",
+      "description": "Diameter in log ticks of a reference reading shared by two gain explanations.",
+      "fields": [
+        {
+          "name": "gap",
+          "label": "primon276_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 4000000000000
+        }
+      ],
+      "witness": {
+        "gap": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_gap276",
+      "src": "primon_276_cell",
+      "dst": "primon_276_gap",
+      "law_expr": "gap = cell + cell",
+      "provenance": "derived",
+      "domain_proof_id": "CompassGauge276.nearby",
+      "assumptions": [
+        "A shared clean control comes from one signal split after its input error and passed through the same stable path gains as science."
+      ]
+    }
+  ]
+}

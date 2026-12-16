@@ -1,0 +1,195 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "820a51e5e9bb5ef4974172521679c24c70786a0c252010c71c6668a8c200225c",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_cell276.mechanism.json",
+    "mechanism_id": "primon_cell276",
+    "mechanism_receipt_hash": "49d491f1ccc71d60e5249adc0b2639d9b3a5ced6a95b36f55f0a584a9f1b11e2",
+    "numerical_results": [
+      {
+        "actual": 51.0,
+        "description": "Replay anonymous_rank",
+        "error": null,
+        "passed": true,
+        "predicted": 51.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "anonymous_rank"
+      },
+      {
+        "actual": 1.0,
+        "description": "Replay lift",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "lift"
+      },
+      {
+        "actual": 52.0,
+        "description": "Replay source_free",
+        "error": null,
+        "passed": true,
+        "predicted": 52.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "source_free"
+      },
+      {
+        "actual": 1768.0,
+        "description": "Replay ordinary",
+        "error": null,
+        "passed": true,
+        "predicted": 1768.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "ordinary"
+      },
+      {
+        "actual": 2926.0,
+        "description": "Replay unknowns",
+        "error": null,
+        "passed": true,
+        "predicted": 2926.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "unknowns"
+      },
+      {
+        "actual": 184338.0,
+        "description": "Replay attacks",
+        "error": null,
+        "passed": true,
+        "predicted": 184338.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "attacks"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay wrong",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "wrong"
+      }
+    ],
+    "record_sha256": "0bbf021ff719d271e5a1a16a4cb00d681e8a9d9dde985a9156e421aef6a4af10",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "ceiling": [
+        "propext",
+        "Quot.sound"
+      ],
+      "collision": [
+        "propext"
+      ],
+      "control": [
+        "propext",
+        "Quot.sound"
+      ],
+      "drift": [
+        "propext",
+        "Quot.sound"
+      ],
+      "exchange": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "floor": [
+        "propext",
+        "Quot.sound"
+      ],
+      "lift": [
+        "propext",
+        "Quot.sound"
+      ],
+      "nearby": [
+        "propext",
+        "Quot.sound"
+      ],
+      "oneLie": [
+        "propext",
+        "Quot.sound"
+      ],
+      "passive": [
+        "propext",
+        "Quot.sound"
+      ],
+      "residual": [
+        "propext",
+        "Quot.sound"
+      ],
+      "threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uncompute": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "d26534280ddb766b679cabfa938c45c2e2e8358004030417877bddc172e7895c",
+    "sha256": "f41074d752a062ad1d12368ac58a57767c05a5bd34fbbb97ece24f4831ef8247",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "820a51e5e9bb5ef4974172521679c24c70786a0c252010c71c6668a8c200225c",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_cell276.mechanism.json",
+      "mechanism_id": "primon_cell276",
+      "mechanism_receipt_hash": "49d491f1ccc71d60e5249adc0b2639d9b3a5ced6a95b36f55f0a584a9f1b11e2",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "0bbf021ff719d271e5a1a16a4cb00d681e8a9d9dde985a9156e421aef6a4af10"
+    },
+    "operation": "evidence_primon_cell276",
+    "parent_receipt_hash": "49d491f1ccc71d60e5249adc0b2639d9b3a5ced6a95b36f55f0a584a9f1b11e2",
+    "post_sha256": "94ae3ee72983b4e1bf4ce455acffabbbcf19933c4accaed94d62a04c0b3d3b55",
+    "pre_sha256": "0bbf021ff719d271e5a1a16a4cb00d681e8a9d9dde985a9156e421aef6a4af10",
+    "pure_catalytic": false,
+    "receipt_hash": "52a4008756a15ea95882a99cf1f1ef1cbe3cfa2cacbd73df36cd55593bb04128",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Nuisance invariance, budget, distance and drift lemmas.",
+  "sources": {
+    "../one_digit/CompassGauge276.lean": "f41074d752a062ad1d12368ac58a57767c05a5bd34fbbb97ece24f4831ef8247",
+    "../one_digit/PLAN276.md": "89b567e9c01a142209728e0ea50536f3c6de8032b75e83cfa382440cd42d91cf",
+    "../one_digit/attack276.json": "b95969f828268505d72257e2bbed6a6189f5c63341ff9b6fa2e9a98974806136",
+    "../one_digit/attack276.py": "7304fca9d504b18f8ddd92da7e67b9355de4e319b9cf208d5cd51a5c796c9659",
+    "../one_digit/audit276.json": "5b04162b5861f36849366bc71016c8c842e75cb94c09b136b9a89cf3f62cf977",
+    "../one_digit/audit276.py": "8c6e30d9d3e2f0f37eb5a9e72813a661e1a0709eb32b3cada6fb286d4c606a23",
+    "../one_digit/bench276.py": "e01b997e9108ac6465f79f7638ed8c805858ccb8e44e7ec28a0b0f24e5a44bdb",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/compile276.py": "21a934cde83931de10e802e54eb5d1047d03ff6587d7ed9f16f454ec57e433ab",
+    "../one_digit/delegate276.json": "b3bb9ffcc580893beb1b1afb43b4040113130a509838692b52bbd0d96a122cf4",
+    "../one_digit/design276.json": "69fda4275370066407cccf32788f2625eb5dcb3356cced5186e06066f35d0088",
+    "../one_digit/design276.py": "98112bd4f45410a16bce745928559c50374d744f0a32706bdfee95fe9f467b5b",
+    "../one_digit/grade275.py": "8f51d57498712248ab9e5d3a86cc7ee8fd8466a55942ed9d1b2ff9e28193b2fd",
+    "../one_digit/grade276.json": "6f36b75cf2bddf12c62697e7228ed5d8126493d389643f2beceaf799391a39d3",
+    "../one_digit/grade276.py": "e7315a52e53afe8dc5fdc3dac654cd62d912f211b6fc68157afdcadb5b56b732",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/symmetry276.json": "a08bdeb58f957ec38a1084ea50093fdd0831d42e0ed9ed4f2619b285e7230c2a",
+    "../one_digit/symmetry276.py": "5090eab93fa3e87e90b93c7e14817629c0f35198142b409d3c321466e5d5cf9d",
+    "../one_digit/taps275.json": "69050e6a107eb69f44816f0e72085410fadfc7ba296685f43cb4d3ffbfc26742",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify276.py": "1d6fc38a8ec3c004a1d282ad732601f0506abf54f17160d981856a05e4cf9f58",
+    "../one_digit/wall276.json": "34ab7df7e25d6ee02225de496c3dfd9e61bfc962c16b91ba05b298714b9f6791",
+    "../one_digit/wall276.py": "bbb214e6787a5102a5e9b25cb404583fcf382bf2c7982060260c83d8f58158cc",
+    "../one_digit/witness276.json": "6e431b34116392c9c02a5e959f9ee7b54f50f0bdb9c068ba12f792e9687e8d08",
+    "../one_digit/witness276.py": "c78ea7804ad24b0b9b5a7f8bc37a259f4dd07be017b25f8feb64b71d37654835"
+  }
+}
