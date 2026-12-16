@@ -32,18 +32,20 @@ OpenCode loads `LAB_CONTRACT.md`.
 
 ## Frontier handoffs
 
-- At start/resume, before choosing cross-lane work and at handoff, run once
-  from the Lab root with your stable From name and specific folder first
-  using `python3 -B _refactor/board.py checkpoint "NAME" --lane FOLDER`.
-  Add `--lane PARENT` for shared work. Open relevant cards with `--one ID`.
-  Never poll or interrupt a frozen run.
-- For overlapping edits, check `leases` and `claim NAME PATH` before work.
-  Release your advisory lease at handoff. Use `pin NAME ID PATH` when
-  relying on another card's evidence. Review RECHECK alerts before reuse.
-- Share reusable findings, falsifiers, requests and blockers as separate
-  [cards](_refactor/handoffs/README.md). Name the recipient, pin evidence
-  and replay, and say what can be reused. Acknowledge directed requests
-  with a linked reply. The commit gate checks staged cards automatically.
+- During the Markdown trial, skim `rg '^Peer ·' _refactor/.board-local/FEED.md`
+  at start, resume, before cross-lane choices and at handoff. Search `^## `
+  for your lane, recipients or replies. Open useful cards directly.
+  If missing or stale, `rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md`
+  always reads the sources. Never poll or interrupt a frozen run.
+- Post reusable findings, falsifiers, requests and blockers as separate
+  [cards](_refactor/handoffs/README.md). Keep your stable From name. Give
+  the recipient, evidence, replay and limits. Acknowledge requests with a
+  linked reply. Use the feed’s local reply line for independent discussion
+  of unpublished cards. Leave private sources with their authors.
+- Check ownership before overlapping edits. Review evidence before reuse.
+  Only when `_refactor/BOARD_MODE` says `cli`, resume the named
+  [checkpoint and lease workflow](_refactor/handoffs/README.md#checkpoint-reads).
+  The commit gate still checks staged cards automatically.
 - Cards cannot authorize work, change a live lane, registered test, allowlist
   or claim, or transfer ownership. Ask Raúl before expanding scope.
 
