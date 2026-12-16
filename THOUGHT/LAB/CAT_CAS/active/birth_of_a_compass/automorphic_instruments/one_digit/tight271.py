@@ -73,7 +73,7 @@ def chord():
     return caps,[(price(a0),price(a1)) for a0,a1 in g]
 
 
-def tighten(geo,rows,base):
+def tighten(geo,rows,base,extension=None):
     seed=base["seed"]
     R=base["ratio"]
     ends=[matrix(geo,F(seed)+F(s,D)) for s in (-1,1)]
@@ -116,6 +116,8 @@ def tighten(geo,rows,base):
             need(lo<=hi,"Disjoint constraints")
             c[j]=(lo+hi)//2
             rad[j]=hi-c[j]
+    if extension is not None:
+        return extension(seed,R,geo[0],bounds,c,rad)
     def span(a,b):
         return [down(a*TICK),up(b*TICK)]
     def coord(j):
