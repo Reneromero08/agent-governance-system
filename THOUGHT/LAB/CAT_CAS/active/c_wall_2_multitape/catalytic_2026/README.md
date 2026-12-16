@@ -118,6 +118,20 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
     include a six-slot delta-matroid/Fano parity test and delta-matroid
     sieving; abstract scan only, no new experiment run, all walls OPEN.
 
+11. `catalytic_2026/m5_plane_law/` -- deterministic blind held-out m=5 plane
+    law census and chunk-pencil rank-saturation obstruction probe. Frozen
+    64-class `GL(5,2)xS6` held-out manifest and pre-scored candidate laws;
+    exact C99 homogeneous-D5 solves with independent certificate verification
+    for all 64 classes (30 UNSAT / 34 SAT); primary rank-saturation law
+    `normal_rank(sU+tV) == 5 - z` scores TP=30, FN=0, FP=0, TN=34 while the
+    naive six-slot equal-pair parity carryover scores 30 errors; m=3 exact
+    back-check 1,036/1,036 SAT; m=4 157 orbit and 961 Ten/B_4*/W_{4,11}
+    control back-checks exact-re-solved with 0 errors/false positives;
+    6-plane non-blind supplemental branch validation separates candidate laws;
+    mutated-proof/witness, symmetry/basis, and inadmissible-gate controls pass.
+    Report: `catalytic_2026/m5_plane_law/REPORT.md`. Finite homogeneous
+    D=5 linear layer only; all walls remain OPEN.
+
 ## Limits
 
 All finite prototypes verify finite execution, restoration and negative controls

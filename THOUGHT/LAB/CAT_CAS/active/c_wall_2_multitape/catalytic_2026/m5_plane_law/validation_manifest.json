@@ -1,0 +1,63 @@
+{
+  "classes_distinct": true,
+  "entries": [
+    {
+      "description": "z=1, normal_rank=4, det(sU+tV)=0, reduced 5-slot parity constant, homogeneous D5 UNSAT",
+      "expected_status": "UNSAT",
+      "gl5_s6_canonical_key_hex": "0x42221808815b0",
+      "id": "val_zcol_rank5_10",
+      "source": "scratch_zero_slot_validation_v1",
+      "u": 14815774,
+      "v": 27524325
+    },
+    {
+      "description": "z=1, normal_rank=4, det=0, reduced 5-slot parity constant, homogeneous D5 UNSAT",
+      "expected_status": "UNSAT",
+      "gl5_s6_canonical_key_hex": "0x42221808821bd",
+      "id": "val_zcol_rank5_44",
+      "source": "scratch_zero_slot_validation_v1",
+      "u": 13328782,
+      "v": 28491099
+    },
+    {
+      "description": "z=1, normal_rank=3, det=0, homogeneous D5 SAT",
+      "expected_status": "SAT",
+      "gl5_s6_canonical_key_hex": "0x21108044212d",
+      "id": "val_zcol_rank5_00",
+      "source": "scratch_zero_slot_validation_v1",
+      "u": 19472425,
+      "v": 20568768
+    },
+    {
+      "description": "z=1, normal_rank=4, det=0, reduced 5-slot parity nonconstant, homogeneous D5 UNSAT",
+      "expected_status": "UNSAT",
+      "gl5_s6_canonical_key_hex": "0x42221802420a7",
+      "id": "val_dev2_sparse_24",
+      "source": "dev2_deterministic_draw",
+      "u": 19163648,
+      "v": 2886272
+    },
+    {
+      "description": "z=1, normal_rank=3, det=0, homogeneous D5 SAT",
+      "expected_status": "SAT",
+      "gl5_s6_canonical_key_hex": "0x21108044210c",
+      "id": "val_dev2_sparse_45",
+      "source": "dev2_deterministic_draw",
+      "u": 25166880,
+      "v": 16794012
+    },
+    {
+      "description": "z=2, normal_rank=2, det=0, homogeneous D5 SAT",
+      "expected_status": "SAT",
+      "gl5_s6_canonical_key_hex": "0x211080021108",
+      "id": "val_z2_000",
+      "source": "scratch_zero_slot_rank2_validation_v1",
+      "u": 163812,
+      "v": 647955
+    }
+  ],
+  "not_part_of_heldout_manifest": true,
+  "note": "Supplemental non-blind branch-validation set created after the frozen held-out census; used only to exercise zero-slot rank-4 and rank-2 branches and to separate candidate laws. Not part of the blind held-out manifest.",
+  "schema": "cat_cas.m5_plane_law.validation_manifest.v1",
+  "total": 6
+}

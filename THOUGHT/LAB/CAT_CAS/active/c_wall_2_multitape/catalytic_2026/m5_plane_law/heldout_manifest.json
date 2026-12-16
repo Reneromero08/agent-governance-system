@@ -1,0 +1,462 @@
+{
+  "classes_distinct": true,
+  "dense_count": 32,
+  "dense_draw_attempts": 137,
+  "entries": [
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x422218685c073",
+      "id": "heldout_dense_d2_00",
+      "u": 10444450,
+      "v": 19062568
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438474c177",
+      "id": "heldout_dense_d2_01",
+      "u": 17810072,
+      "v": 18747441
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x84432151042933",
+      "id": "heldout_dense_d2_02",
+      "u": 32027953,
+      "v": 15902891
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x844443850bc13c",
+      "id": "heldout_dense_d2_03",
+      "u": 8836284,
+      "v": 28844680
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x844443850ad8d7",
+      "id": "heldout_dense_d2_04",
+      "u": 15084741,
+      "v": 29002798
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x84432144833a12",
+      "id": "heldout_dense_d2_05",
+      "u": 28045004,
+      "v": 16686964
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438503955a",
+      "id": "heldout_dense_d2_06",
+      "u": 19504868,
+      "v": 28126846
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x844443850ae85f",
+      "id": "heldout_dense_d2_07",
+      "u": 25979414,
+      "v": 11733103
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x42221900815b0",
+      "id": "heldout_dense_d2_08",
+      "u": 1000272,
+      "v": 20696069
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x842221d08853fb",
+      "id": "heldout_dense_d2_09",
+      "u": 28565947,
+      "v": 16203087
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x84444384724072",
+      "id": "heldout_dense_d2_10",
+      "u": 21030271,
+      "v": 30670631
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438503dab6",
+      "id": "heldout_dense_d2_11",
+      "u": 29487521,
+      "v": 3761911
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x422219109a423",
+      "id": "heldout_dense_d2_12",
+      "u": 307609,
+      "v": 27661084
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x84444384284e97",
+      "id": "heldout_dense_d2_13",
+      "u": 6379587,
+      "v": 2692681
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438474405f",
+      "id": "heldout_dense_d2_14",
+      "u": 13025745,
+      "v": 21274843
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8443215100ef3b",
+      "id": "heldout_dense_d2_15",
+      "u": 32157362,
+      "v": 12348514
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x4222184444154",
+      "id": "heldout_dense_d2_16",
+      "u": 25826101,
+      "v": 15422912
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x84432151026799",
+      "id": "heldout_dense_d2_17",
+      "u": 28718239,
+      "v": 23543609
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x842221d10d28ce",
+      "id": "heldout_dense_d2_18",
+      "u": 6888369,
+      "v": 19368453
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x42221848815b2",
+      "id": "heldout_dense_d2_19",
+      "u": 11882081,
+      "v": 30636985
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x842221c486a0c9",
+      "id": "heldout_dense_d2_20",
+      "u": 4302957,
+      "v": 12729417
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x422219022b548",
+      "id": "heldout_dense_d2_21",
+      "u": 10806220,
+      "v": 5828559
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438ca84ed9",
+      "id": "heldout_dense_d2_22",
+      "u": 4985321,
+      "v": 17646977
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x4222190a85617",
+      "id": "heldout_dense_d2_23",
+      "u": 274818,
+      "v": 23508741
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8421108874409f",
+      "id": "heldout_dense_d2_24",
+      "u": 27846325,
+      "v": 33157872
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438d05fe96",
+      "id": "heldout_dense_d2_25",
+      "u": 13305680,
+      "v": 26546137
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438475c05c",
+      "id": "heldout_dense_d2_26",
+      "u": 2521535,
+      "v": 26556900
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x42221910c85ad",
+      "id": "heldout_dense_d2_27",
+      "u": 247460,
+      "v": 25018949
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x842221c485c138",
+      "id": "heldout_dense_d2_28",
+      "u": 20843390,
+      "v": 2529871
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8443214c80c20f",
+      "id": "heldout_dense_d2_29",
+      "u": 5765684,
+      "v": 17904354
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x8444438438437a",
+      "id": "heldout_dense_d2_30",
+      "u": 22574707,
+      "v": 16168086
+    },
+    {
+      "family": "dense",
+      "gl5_s6_canonical_key_hex": "0x4222190a62d4f",
+      "id": "heldout_dense_d2_31",
+      "u": 10646116,
+      "v": 1531350
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222190850468",
+      "id": "heldout_sparse_d2_00",
+      "u": 8425896,
+      "v": 22549632
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221902440d4",
+      "id": "heldout_sparse_d2_01",
+      "u": 1337409,
+      "v": 526996
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x21108881188c",
+      "id": "heldout_sparse_d2_02",
+      "u": 2433162,
+      "v": 4804
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x21108841221a",
+      "id": "heldout_sparse_d2_03",
+      "u": 17433088,
+      "v": 11273345
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221910d918b",
+      "id": "heldout_sparse_d2_04",
+      "u": 12854144,
+      "v": 16877605
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222184854010",
+      "id": "heldout_sparse_d2_05",
+      "u": 50723,
+      "v": 9578592
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222184028c25",
+      "id": "heldout_sparse_d2_06",
+      "u": 16929088,
+      "v": 11030672
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x422218601910c",
+      "id": "heldout_sparse_d2_07",
+      "u": 4490757,
+      "v": 4755488
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x422218644084f",
+      "id": "heldout_sparse_d2_08",
+      "u": 70693,
+      "v": 7422017
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221910812b9",
+      "id": "heldout_sparse_d2_09",
+      "u": 17596994,
+      "v": 12865808
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221902634ae",
+      "id": "heldout_sparse_d2_10",
+      "u": 3449360,
+      "v": 9176586
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222184443884",
+      "id": "heldout_sparse_d2_11",
+      "u": 8430280,
+      "v": 1100160
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x84432151009134",
+      "id": "heldout_sparse_d2_12",
+      "u": 1327875,
+      "v": 10657864
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x842221d095102e",
+      "id": "heldout_sparse_d2_13",
+      "u": 8671490,
+      "v": 4983176
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222184444116",
+      "id": "heldout_sparse_d2_14",
+      "u": 13764648,
+      "v": 4196037
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222180210d0b",
+      "id": "heldout_sparse_d2_15",
+      "u": 8399368,
+      "v": 10488106
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222190a8418e",
+      "id": "heldout_sparse_d2_16",
+      "u": 13108376,
+      "v": 29362818
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222184221d0b",
+      "id": "heldout_sparse_d2_17",
+      "u": 8783041,
+      "v": 2195493
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x842221c4244110",
+      "id": "heldout_sparse_d2_18",
+      "u": 2269448,
+      "v": 25954372
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222190850c6a",
+      "id": "heldout_sparse_d2_19",
+      "u": 303210,
+      "v": 13668481
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x842221c4441468",
+      "id": "heldout_sparse_d2_20",
+      "u": 1121313,
+      "v": 4374608
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x422218204256b",
+      "id": "heldout_sparse_d2_21",
+      "u": 1313041,
+      "v": 17042440
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x844443845439cf",
+      "id": "heldout_sparse_d2_22",
+      "u": 12618884,
+      "v": 2166824
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221910916ba",
+      "id": "heldout_sparse_d2_23",
+      "u": 16847009,
+      "v": 8398101
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x211088803063",
+      "id": "heldout_sparse_d2_24",
+      "u": 17567876,
+      "v": 4197507
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x842221d10d22bf",
+      "id": "heldout_sparse_d2_25",
+      "u": 4794500,
+      "v": 9995312
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221860415a3",
+      "id": "heldout_sparse_d2_26",
+      "u": 5933120,
+      "v": 9193480
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222190052a18",
+      "id": "heldout_sparse_d2_27",
+      "u": 25952592,
+      "v": 9064736
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x422218221a008",
+      "id": "heldout_sparse_d2_28",
+      "u": 2670721,
+      "v": 2621552
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222190a82973",
+      "id": "heldout_sparse_d2_29",
+      "u": 8423482,
+      "v": 2134172
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x42221902115c3",
+      "id": "heldout_sparse_d2_30",
+      "u": 9980168,
+      "v": 20201538
+    },
+    {
+      "family": "sparse",
+      "gl5_s6_canonical_key_hex": "0x4222182040849",
+      "id": "heldout_sparse_d2_31",
+      "u": 17219592,
+      "v": 6570240
+    }
+  ],
+  "frozen_before_solver_or_rule_scoring": true,
+  "generator": "deterministic SHA-256 counter RNG; dense uniform admissible draws and sparse weight<=7 admissible draws; distinct GL(5,2)xS6 plane classes; published 12 planes and K* excluded",
+  "published_training_classes_excluded": 13,
+  "schema": "cat_cas.m5_plane_heldout_manifest.v1",
+  "sparse_count": 32,
+  "sparse_draw_attempts": 552381,
+  "total": 64
+}

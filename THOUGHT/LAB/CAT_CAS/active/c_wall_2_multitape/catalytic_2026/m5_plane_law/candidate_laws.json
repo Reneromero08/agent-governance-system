@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "description": "Naive carryover of the m=4 compact rule to six slots: for each pair of distinct nonzero plane words, count equal unordered slot pairs among the twelve labeled slots; predict UNSAT iff the sorted triple of pair parities is not constant.",
+      "id": "m5_naive_6slot_equal_pair_parity"
+    },
+    {
+      "description": "Zero-slot reduction plus determinant: compute det(sU+tV) of the 5x5 chunk word-matrix pencil; if nonzero predict UNSAT; else if there is a slot position where all three plane words have zero slot vector, delete that slot and predict UNSAT iff the five-slot equal-pair parity triple is not constant; else predict SAT.",
+      "id": "m5_zero_slot_reduced_5slot_parity_or_det"
+    },
+    {
+      "description": "Pencil determinant only: view the two plane basis words as 5x5 matrices U,V whose rows are the five 5-bit chunks; predict UNSAT iff det(sU+tV) is not the zero polynomial over F2.",
+      "id": "m5_pencil_det_nonzero"
+    },
+    {
+      "description": "Pencil rank saturation (primary): let z be the number of slot positions i in {0..5} where the slot vectors of all three plane words vanish; let normal_rank(U+sV) be the generic rank over F2(s,t) of the 5x5 chunk-matrix pencil, computed exactly as the maximum rank at six distinct GF(256) parameter values; predict UNSAT iff normal_rank == 5 - z.",
+      "id": "m5_pencil_rank_saturation"
+    }
+  ],
+  "frozen_before_heldout_scoring": true,
+  "m4_backcheck_laws": [
+    {
+      "description": "Compact five-slot equal-pair parity rule: predict excluded/UNSAT iff the sorted triple of equal-pair parities on the ten labeled slots of each pair of nonzero words is not constant.",
+      "id": "m4_compact_equal_pair_parity"
+    },
+    {
+      "description": "Pencil rank saturation at m=4: rows of 4x4 word matrices are the four 4-bit chunks; predict excluded/UNSAT iff normal_rank(sU+tV) == 4 - z with z the number of common zero slot positions among the five slots.",
+      "id": "m4_pencil_rank_saturation"
+    }
+  ],
+  "positive_label": "homogeneous_D5_UNSAT",
+  "schema": "cat_cas.m5_plane_law.candidate_laws.v1",
+  "scope_note": "Finite homogeneous linear-layer candidate laws only; no unrestricted Boolean solvability or wall claim."
+}
