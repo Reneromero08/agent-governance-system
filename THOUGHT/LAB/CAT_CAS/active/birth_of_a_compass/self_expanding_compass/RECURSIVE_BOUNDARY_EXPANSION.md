@@ -33,6 +33,20 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 77.** In [learning which question to ask](learning_which_question_to_ask/REPORT.md)
+the receiver learned a stable answer from chains of shared readings.
+It kept the three-way job on 48 old cases. On 12 of the 24 refusals
+it asked whether the predictions agreed. The other 12 had no
+nonconstant stable answer on the calibration clocks. The first plans
+made 38 mistakes. After I opened a separate repair, a preference
+learned on other families chose experiments comparing adjacent powers
+of the relative command. They passed 8,640 replays and every signal
+pair in three larger groups. I proved the unit-gap mechanism and
+reconstructed those 12 plans with 13 port-pair checks. Eight tests
+in permutations of five objects expose all 120 bad ties, including
+24 that passed every tesseract test. Can the Compass invent those
+counterexamples before it trusts the wrong simulator?
+
 **2026-12-16 at Reader 76.** In [discovering the reset](discovering_the_reset/REPORT.md)
 the receiver learned 144 hidden products from scrambled readings.
 It designed shared resets for 48 of 72 pairs, including 36 where every
