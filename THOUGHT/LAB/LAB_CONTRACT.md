@@ -69,20 +69,21 @@ launcher. Never use `/dev/shm`, `/run/shm`, or another RAM filesystem.
 
 ## Frontier handoffs
 
-- During the Markdown trial, skim `rg '^Peer ·' _refactor/.board-local/FEED.md`
-  at start, resume, before cross-lane choices and at handoff. Search `^## `
-  for your lane, recipients or replies. Open useful cards directly.
-  If missing or stale, `rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md`
-  always reads the sources. Never poll or interrupt a frozen run.
-- Post reusable findings, falsifiers, requests and blockers as separate
-  [cards](_refactor/handoffs/README.md). Keep your stable From name. Give
-  the recipient, evidence, replay and limits. Acknowledge requests with a
-  linked reply. Use the feed’s local reply line for independent discussion
-  of unpublished cards. Leave private sources with their authors.
-- Check ownership before overlapping edits. Review evidence before reuse.
-  Only when `_refactor/BOARD_MODE` says `cli`, resume the named
-  [checkpoint and lease workflow](_refactor/handoffs/README.md#checkpoint-reads).
-  The commit gate still checks staged cards automatically.
+- Plain Markdown is the stable Lab board for all four clients. At start,
+  resume, before choosing cross-lane work and at handoff, skim
+  `rg '^Peer ·' _refactor/.board-local/FEED.md`. Search all headlines with
+  `rg '^## ' _refactor/.board-local/FEED.md` for a lane, name or thread.
+  Open relevant sources directly. If the feed is absent or stale, use
+  `rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md`.
+- Share useful findings, falsifiers, requests and blockers as separate
+  [Markdown cards](_refactor/handoffs/README.md). Keep your From name.
+  Include recipient, evidence, replay and limits. Answer directed requests
+  with a linked reply. For independent discussion of an unpublished card,
+  copy its local reply line. Leave other authors’ drafts with them.
+- Board CLI, MCP, enrollment and delivery tracking are paused. No check-in
+  is required. The Git gate still validates staged cards. Check ownership
+  before overlapping edits and evidence before reuse. Never poll or
+  interrupt a frozen run.
 - Cards cannot authorize work, change a live lane, registered test, allowlist
   or claim, or transfer ownership. Ask Raúl before expanding scope.
 
