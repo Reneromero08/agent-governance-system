@@ -93,3 +93,18 @@ def test_index_reader_uses_object_ids_and_rejects_links():
     view.blobs[path] = None
     with pytest.raises(ValueError, match="regular files"):
         view.text(path)
+
+
+def test_board_shortcut_still_validates_cards_and_rejects_mixed_payload(monkeypatch):
+    board = "THOUGHT/LAB/_refactor/handoffs/ABC.md"
+    monkeypatch.setattr(lab_gate.sys, "argv", ["lab_gate.py", "--changed"])
+    monkeypatch.setattr(lab_gate, "staged_names", lambda: {board})
+    with patch.object(lab_gate, "frontier_check", return_value=True) as check, patch.object(lab_gate, "run") as run:
+        assert lab_gate.main() == 0
+        check.assert_called_once()
+        run.assert_not_called()
+    assert "formalgen" in lab_gate.routes({board, "THOUGHT/LAB/FORMULA/evidence_x.json"})
+    assert "compass_freeze" in lab_gate.routes({board, board + ".py"})
+    assert "frame" in lab_gate.routes({board, "THOUGHT/LAB/CAT_CAS/tools/lab_gate.py"})
+    assert "moonshot" in lab_gate.routes({"THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/new/run.py"})
+    assert "frame" not in lab_gate.routes({"THOUGHT/LAB/EIGEN_HOLO/notes.md"})

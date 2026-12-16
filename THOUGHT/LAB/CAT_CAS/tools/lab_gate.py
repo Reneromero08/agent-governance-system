@@ -66,25 +66,43 @@ def staged_lab_files() -> list[Path]:
     return paths
 
 
-def staged_touches_formalgen() -> bool:
-    """Return True if any staged path touches FormalGen or its pinned dependencies."""
-    proc = subprocess.run(
-        ["git", "-C", str(ROOT), "diff", "--cached", "--name-only", "--no-renames", "-z"],
-        capture_output=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return True  # fail closed
-    staged = [os.fsdecode(p).replace("\\", "/") for p in proc.stdout.split(b"\0") if p]
-    if not staged:
-        return False
+def staged_names():
+    # No rename folding: both sides, including removals, affect routing.
+    raw = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--cached",
+                                   "--name-only", "--no-renames", "-z"])
+    return {os.fsdecode(p) for p in raw.split(b"\0") if p}
+
+
+def routes(names):
+    """Only pure Markdown handoffs can finish at the board gate."""
+    prefix = "THOUGHT/LAB/"
+    if names and all(n == prefix + "HORMIGUA_MESSAGE_BOARD.md" or
+                     (n.startswith(prefix + "_refactor/handoffs/") and n.endswith(".md"))
+                     for n in names):
+        return set()
+    checks = {"formalgen", "root_check", "compass_freeze"}
+    cat = {p.removeprefix(prefix + "CAT_CAS/") for p in names if p.startswith(prefix + "CAT_CAS/")}
+    if cat or not names:
+        checks.update(("encoding", "lab_map"))
+        if not names or any(p.startswith("tools/") or p in {"AGENTS.md", "DIRECTION_LOCK.md"} for p in cat):
+            checks.update(("frame", "canon", "moonshot", "provenance"))
+        if any(p.startswith(("active/c_wall_0_dihedral/", "9_claim_audit/")) for p in cat):
+            checks.update(("frame", "canon"))
+        if any(p.startswith("active/c_wall_2_multitape/") for p in cat):
+            checks.add("moonshot")
+    return checks
+
+
+def staged_touches_formalgen(staged):
     exact = {
         "THOUGHT/LAB/_lib/receipt.py",
         "THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py",
     }
-    pins_file = LAB.parent / "FORMALGEN" / "formalgen" / "compass_pins.json"
-    if pins_file.is_file():
-        pins = json.loads(pins_file.read_text(encoding="utf-8"))
+    manifest = "THOUGHT/LAB/FORMALGEN/formalgen/compass_pins.json"
+    if manifest in staged:
+        return True
+    if staged:
+        pins = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", ":" + manifest]))
         base = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
         for rel_lean, group in pins.items():
             lean_rel = rel_lean.replace("\\", "/")
@@ -173,24 +191,21 @@ def main() -> int:
     changed = "--changed" in sys.argv
     if changed and not frontier_check():
         return 1
+    names = staged_names() if changed else set()
+    checks = routes(names)
+    if not checks:
+        print("[lab_gate] Board-only Markdown validated")
+        return 0
     ok = True
-    frame = [sys.executable, str(TOOLS / "frame_lint.py")]
-    ok &= run("frame", frame + (["--changed"] if changed else []))
-    canon = [sys.executable, str(TOOLS / "canon_lint.py")]
-    if changed:
-        canon.append("--changed")
-    ok &= run("canon", canon)
-    moonshot = [sys.executable, str(TOOLS / "moonshot_lint.py")]
-    if changed:
-        moonshot.append("--changed")
-    ok &= run("moonshot", moonshot)
-    ok &= run("provenance", [sys.executable, str(TOOLS / "provenance_check.py"),
-                             "--self-test"])
-    if (TOOLS / "build_lab_map.py").is_file():
+    for name in ("frame", "canon", "moonshot"):
+        if name in checks:
+            cmd = [sys.executable, str(TOOLS / f"{name}_lint.py")]
+            ok &= run(name, cmd + (["--changed"] if changed else []))
+    if "provenance" in checks:
+        ok &= run("provenance", [sys.executable, str(TOOLS / "provenance_check.py"), "--self-test"])
+    if "lab_map" in checks:
         map_cmd = [sys.executable, str(TOOLS / "build_lab_map.py"), "--check"]
-        if changed:
-            map_cmd.append("--staged")
-        ok &= run("lab_map", map_cmd)
+        ok &= run("lab_map", map_cmd + (["--staged"] if changed else []))
     formalgen_cli = LAB.parent / "FORMALGEN" / "cli.py"
     if formalgen_cli.is_file():
         fg_cmd = [sys.executable, str(formalgen_cli), "check", "--require-equations"]
@@ -198,7 +213,7 @@ def main() -> int:
             fg_cmd.append("--changed")
         ok &= run("formalgen", fg_cmd)
         fast_gate = LAB.parent / "FORMALGEN" / "tests" / "test_formalgen_fast_gate.py"
-        if fast_gate.is_file() and (not changed or staged_touches_formalgen()):
+        if fast_gate.is_file() and (not changed or staged_touches_formalgen(names)):
             ok &= run(
                 "formalgen_fast_gate",
                 [
@@ -219,7 +234,8 @@ def main() -> int:
                   cwd=LAB.parent)
         ok &= run("compass_freeze", [sys.executable, "-B", "-m", "_refactor.compass_freeze", "--staged"],
                   cwd=LAB.parent)
-        ok &= ascii_check()
+        if "encoding" in checks:
+            ok &= ascii_check()
     print("[lab_gate] OK" if ok else "[lab_gate] FAILED")
     return 0 if ok else 1
 

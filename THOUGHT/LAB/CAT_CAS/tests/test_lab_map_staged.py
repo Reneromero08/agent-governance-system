@@ -67,7 +67,8 @@ def test_staged_inventory_skips_cache_and_unrelated_prefix():
 
 
 def test_changed_gate_checks_index():
-    with patch.object(lab_gate, "run", return_value=True) as run, \
+    with patch.object(lab_gate, "staged_names", return_value={"THOUGHT/LAB/CAT_CAS/README.md"}), \
+         patch.object(lab_gate, "run", return_value=True) as run, \
          patch.object(lab_gate, "ascii_check", return_value=True), \
          patch.object(lab_gate.sys, "argv", ["lab_gate.py", "--changed"]):
         assert lab_gate.main() == 0

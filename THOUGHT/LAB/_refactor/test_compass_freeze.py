@@ -107,6 +107,7 @@ def test_changed_lab_gate_propagates_freeze_failure(monkeypatch):
         return True
 
     monkeypatch.setattr(lab_gate.sys, "argv", ["lab_gate.py", "--changed"])
+    monkeypatch.setattr(lab_gate, "staged_names", lambda: {"THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/x.json"})
     monkeypatch.setattr(lab_gate, "run", run)
     monkeypatch.setattr(lab_gate, "ascii_check", lambda: True)
     assert lab_gate.main() == 1
