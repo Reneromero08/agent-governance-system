@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "1f65135274615f53916f48129a37e9c5",
+  "reports": [
+    {
+      "job": "distance",
+      "session": "ses_d832ecbe5ffeA4tRte2ISvJZJm",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "18595cbb18a5fe58d3de68e822978c645dcb8140cc891a5e02ddcd635e0f78c1",
+      "answer_sha256": "87f6b1beb557078945dc273155fbb90f8bb6e135f1e3d1cc44c554efddc3b0c1",
+      "review": "Require three disjoint witnesses because each explanation can lose its own setting. Prohibit repeated input taps."
+    },
+    {
+      "job": "geometry",
+      "session": "ses_d832ecf14ffeXdnytkbG1y1a66",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "14d09f6b9c950288c90f1971cf0e30460d899217b3bbd515921b5564ca326718",
+      "answer_sha256": "fd1afa26114e887c95b1ca456768fa6f33991bb239cf5bea8e656e513ec9b334",
+      "review": "A determinant alone misses reciprocal aliases of the unsigned ratio. Check both factors in Lean and compare against all singles."
+    },
+    {
+      "job": "conditioning",
+      "session": "ses_d832ecf3affeY3tcOGiyE4IoTp",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "75c2ef816f128c3e827be6cd4ccedb16519309f7e1752c72f05b59fd8ed6fdcf",
+      "answer_sha256": "cd94a9b3e0ff9b5b0aea3d366572e20c244440d9faf5e34b6936d7600885bf25",
+      "review": "Bound both ports away from zero. Evaluate the four signed corners and use outward ball enclosures of their log extrema."
+    },
+    {
+      "job": "probe",
+      "session": "ses_d832ecb9fffeaVlLR28IeT7Nr6",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "eee2bafeb99d3c4141c3475c702d690df3ad49b17a27607f18e9040fe4ebcbef",
+      "answer_sha256": "25119b0d88e3a386a8a1fc1219d6d62dd4dd812bd948a61b5afb9727c92129cf",
+      "review": "Freeze the generated bank before grading. The 719 design cases and 2131 within-archive transfer cases have separate scores."
+    }
+  ]
+}
