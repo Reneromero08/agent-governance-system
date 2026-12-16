@@ -29,7 +29,7 @@ Where meaning is measurable, truth is detectable, and reality wins on cost.
 
 **Why it matters**: R = √(Likelihood Precision). It's intensive (like temperature), not extensive (like heat). You cannot make a noisy channel clear by listening longer. This prevents "confident on garbage" failure modes.
 
-See: [LAW/CANON/CONSTITUTION/FORMULA.md](LAW/CANON/CONSTITUTION/FORMULA.md)
+See: [LAW/CANON/archive/FORMULA.md](LAW/CANON/archive/FORMULA.md)
 
 ## Key Results
 
@@ -42,7 +42,7 @@ See: [LAW/CANON/CONSTITUTION/FORMULA.md](LAW/CANON/CONSTITUTION/FORMULA.md)
 | LLM activation compression | 85x | E.X.4.3 |
 | Symbol compression | 99.4% reduction | Cassette Network |
 
-Research program: [THOUGHT/LAB/FORMULA/research/questions/INDEX.md](THOUGHT/LAB/FORMULA/research/questions/INDEX.md) (43 tracked questions)
+Research program: [THOUGHT/LAB/FORMULA/baselines/v1/INDEX.md](THOUGHT/LAB/FORMULA/baselines/v1/INDEX.md) (43 tracked questions)
 
 ## Technical Stack
 
@@ -92,7 +92,7 @@ Research program: [THOUGHT/LAB/FORMULA/research/questions/INDEX.md](THOUGHT/LAB/
 
 Every agent session **must** begin with the Genesis Prompt:
 
-1. Read `LAW/CANON/META/GENESIS.md`
+1. Read `LAW/CANON/archive/GENESIS.md`
 2. Prepend as system message or pack header
 3. Agents remind you if missing
 
@@ -111,22 +111,22 @@ Every agent session **must** begin with the Genesis Prompt:
 |--------|---------|--------------|
 | **LAW/** | Constitution, decisions, contracts | CANON/, CONTEXT/, CONTRACTS/ |
 | **CAPABILITY/** | Skills, tools, adapters | SKILLS/, MCP/, TOOLS/, CAS/ |
-| **NAVIGATION/** | Maps, indices, invariants | CORTEX/, MAPS/, INVARIANTS/ |
-| **THOUGHT/** | Research, labs, experiments | LAB/FORMULA/, LAB/VECTOR_ELO/ |
-| **MEMORY/** | Archives, packs, durable state | LLM_PACKER/, ARCHIVE/ |
+| **NAVIGATION/** | Maps, indices, invariants | CORTEX/, maps/, INVARIANTS/ |
+| **THOUGHT/** | Research, labs, experiments | LAB/FORMULA/, LAB/PLATONIC_IDEALISM/ |
+| **MEMORY/** | Archives, packs, durable state | MEMORY_STORE.md, ARCHIVE/ |
 
 ### Key Systems
 
 | System | Location | Purpose |
 |--------|----------|---------|
-| Living Formula | LAW/CANON/CONSTITUTION/FORMULA.md | The driver |
+| Living Formula | LAW/CANON/archive/FORMULA.md | The driver |
 | Catalytic Computing | LAW/CANON/CATALYTIC/ | Borrowed memory with proof |
 | CAS | CAPABILITY/CAS/ | Content-addressable verification |
 | SPECTRUM | SPECTRUM specs | Durable execution artifacts |
 | CRYPTO_SAFE | CAPABILITY/PRIMITIVES/ | Protected artifact enforcement |
 | Cassette Network | NAVIGATION/CORTEX/network/ | Federated semantic databases |
-| Eigen-Alignment | THOUGHT/LAB/VECTOR_ELO/eigen-alignment/ | Cross-model alignment |
-| Research Questions | THOUGHT/LAB/FORMULA/research/questions/ | 43 tracked questions |
+| Eigen-Alignment | THOUGHT/LAB/PLATONIC_IDEALISM/experiments/eigen_alignment/ | Cross-model alignment |
+| Research Questions | THOUGHT/LAB/FORMULA/baselines/v1/INDEX.md | 43 tracked questions |
 
 ## Catalytic Computing
 
@@ -185,7 +185,7 @@ AGS exposes an MCP server for IDEs and desktop clients:
 python LAW/CONTRACTS/ags_mcp_entrypoint.py
 
 # Verify
-python -m CAPABILITY.MCP.mcp_smoke_test
+python LAW/CONTRACTS/ags_mcp_entrypoint.py --test
 ```
 
 Config: `CAPABILITY/MCP/README.md`
@@ -193,11 +193,11 @@ Config: `CAPABILITY/MCP/README.md`
 ## Quick Start
 
 ```bash
-# Rebuild semantic index
-python NAVIGATION/CORTEX/semantic/vector_indexer.py --rebuild
+# Fingerprint tracked skill documents with CORTEX
+python -m NAVIGATION.CORTEX.semantic.indexer --dir CAPABILITY/SKILLS
 
-# Search codebase
-python CAPABILITY/MCP/semantic_adapter.py search --query "how to add a skill"
+# Find the sections in the skill template
+git grep -n "^#" -- CAPABILITY/SKILLS/_TEMPLATE/SKILL.md
 
 # Run tests
 pytest CAPABILITY/TESTBENCH/ -v
@@ -207,18 +207,18 @@ pytest CAPABILITY/TESTBENCH/ -v
 
 - **Add a skill**: `CAPABILITY/SKILLS/<name>/` with `SKILL.md`, run script, fixtures
 - **Add ADR**: `LAW/CONTEXT/decisions/ADR-xxx-*.md`
-- **Add research question**: `THOUGHT/LAB/FORMULA/research/questions/`
-- **Artifacts go to**: `LAW/CONTRACTS/_runs/`, `NAVIGATION/CORTEX/_generated/`, `MEMORY/LLM_PACKER/_packs/`
+- **Add research question**: `THOUGHT/LAB/FORMULA/active/v2_3/_meta/RUNBOOK.md`
+- **Artifacts go to**: `LAW/CONTRACTS/_runs/`, `NAVIGATION/CORTEX/_generated/`
 
 ## Documentation
 
 | Document | Purpose |
 |----------|---------|
-| [FORMULA.md](LAW/CANON/CONSTITUTION/FORMULA.md) | The Living Formula |
-| [GENESIS.md](LAW/CANON/META/GENESIS.md) | Bootstrap prompt |
+| [FORMULA.md](LAW/CANON/archive/FORMULA.md) | The Living Formula |
+| [GENESIS.md](LAW/CANON/archive/GENESIS.md) | Bootstrap prompt |
 | [CATALYTIC_COMPUTING.md](LAW/CANON/CATALYTIC/CATALYTIC_COMPUTING.md) | Memory model |
-| [INDEX.md](THOUGHT/LAB/FORMULA/research/questions/INDEX.md) | Research questions |
-| [CLAUDE_SYNTHESIS_REPORT.md](THOUGHT/LAB/FORMULA/research/questions/reports/CLAUDE_SYNTHESIS_REPORT.md) | Complete system synthesis |
+| [INDEX.md](THOUGHT/LAB/FORMULA/baselines/v1/INDEX.md) | Research questions |
+| [CLAUDE_SYNTHESIS_REPORT.md](THOUGHT/LAB/FORMULA/baselines/v1/reports/CLAUDE_SYNTHESIS_REPORT.md) | Complete system synthesis |
 | [LICENSE](LICENSE) | CCL v1.4 |
 
 ## The Purpose
