@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "04218038cd9280800e29759278b3f522",
+  "reports": [
+    {
+      "job": "control",
+      "session": "ses_d83538902ffeyD2PtztY94wkRZ",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "aca99c9ce2c4094fb3e526a9f76141db02c86c59e4256b21fa482035850a9d77",
+      "answer_sha256": "fb485c8b03ea8c4b298ff588c77a5f4fffb1eff5b93f2a5f5e68e138b7e73016",
+      "review": "Used the full four-setting bias cancellation and the independent contrast radius 0.024. A measured 0.048 cutoff requires true drift above 0.096 to separate under both error budgets. A second linear form diagnoses differential bias drift."
+    },
+    {
+      "job": "adversary",
+      "session": "ses_d8353892fffeSwOrX1tmCIXEoD",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "f0fae2426db31d122f73847c240c42a38d90ff656593663e6436a8a2f93b444d",
+      "answer_sha256": "bc24a9b0785006020d40b000b41c274c27842824fe670f7e21d7ca6954d2214c",
+      "review": "Confirmed a pre-switch relative gain can mimic a spatial change. Applying the known port swap before the suspect gains is essential. Explicit reciprocal example in attack274.py."
+    },
+    {
+      "job": "coding",
+      "session": "ses_d835388fdffeT71tHcIpvrg0bY",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "a8bf5107dae419dc19bafb5e125ad7ae46f6436c1d4e5e50b0a12c3b187ff2fb",
+      "answer_sha256": "816dbedc61adcafdeda1c6e63ad79e75c12e841dba81ec99fe79cff2824da4ac",
+      "review": "Independently obtained twelve fixed versus nine adaptive comparisons. Corrected the log versus contrast units. Used the full one-deletion hull and largest-disagreement proof in place of a median heuristic."
+    },
+    {
+      "job": "geometry",
+      "session": "ses_d83538618ffejAH1ctGImxerf7",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "82bed708af61fca2211b7aaeef3ec33fc7f54c8f57f760886098871afb70de11",
+      "answer_sha256": "328bd97e3f30f37df70e1a185375f1cde0653fd1b406cff9a49b49e36b43c1d3",
+      "review": "Proved the reciprocal ambiguity identity in Lean and charged the second scale separately. Conclusions use real signed responses. Complex unknown phase requires further measurements."
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "arms": [
+    {
+      "challenged": 8626,
+      "forward_clones": 2850,
+      "gain": 1,
+      "guaranteed": [
+        1659,
+        1659,
+        1659
+      ],
+      "largest": [
+        8077405880116,
+        [
+          45,
+          71
+        ]
+      ],
+      "median": 161195316819,
+      "noiseless": 1884,
+      "pair45": [
+        106726489891,
+        106726489892
+      ],
+      "pure_max": 1,
+      "tests": {
+        "cancel_00": 497,
+        "cancel_01": 128,
+        "cancel_10": 136,
+        "cancel_11": 2089,
+        "mimic_00": 630,
+        "mimic_01": 2220,
+        "single_00": 76,
+        "sum_00": 625,
+        "sum_10": 2225
+      }
+    },
+    {
+      "challenged": 8626,
+      "forward_clones": 2850,
+      "gain": 2,
+      "guaranteed": [
+        1592,
+        1592,
+        1592
+      ],
+      "largest": [
+        9153397792068,
+        [
+          23,
+          70
+        ]
+      ],
+      "median": 138856074016,
+      "noiseless": 1830,
+      "pair45": [
+        18275759682,
+        18275759683
+      ],
+      "pure_max": 1,
+      "tests": {
+        "cancel_00": 523,
+        "cancel_01": 142,
+        "cancel_10": 146,
+        "cancel_11": 2039,
+        "mimic_00": 648,
+        "mimic_01": 2202,
+        "single_00": 76,
+        "sum_00": 665,
+        "sum_10": 2185
+      }
+    }
+  ],
+  "contrast_error": 24000000000,
+  "intersection": 1377,
+  "pure_tolerance": 100,
+  "scale": 1000000000000,
+  "union": [
+    1874,
+    1874,
+    1874
+  ],
+  "window_hits": [
+    13,
+    10
+  ],
+  "window_union": 16,
+  "windows": [
+    [
+      {
+        "drift_lower": 106136890373,
+        "guaranteed": true,
+        "pair": [
+          4,
+          5
+        ]
+      },
+      {
+        "drift_lower": 16549979802,
+        "guaranteed": false,
+        "pair": [
+          4,
+          6
+        ]
+      },
+      {
+        "drift_lower": 69531344057,
+        "guaranteed": false,
+        "pair": [
+          4,
+          7
+        ]
+      },
+      {
+        "drift_lower": 43342779258,
+        "guaranteed": false,
+        "pair": [
+          4,
+          8
+        ]
+      },
+      {
+        "drift_lower": 13478955620,
+        "guaranteed": false,
+        "pair": [
+          4,
+          9
+        ]
+      },
+      {
+        "drift_lower": 0,
+        "guaranteed": false,
+        "pair": [
+          4,
+          10
+        ]
+      },
+      {
+        "drift_lower": 93640657220,
+        "guaranteed": false,
+        "pair": [
+          4,
+          11
+        ]
+      },
+      {
+        "drift_lower": 105792711070,
+        "guaranteed": true,
+        "pair": [
+          5,
+          6
+        ]
+      },
+      {
+        "drift_lower": 163096387336,
+        "guaranteed": true,
+        "pair": [
+          5,
+          7
+        ]
+      },
+      {
+        "drift_lower": 6594110101,
+        "guaranteed": false,
+        "pair": [
+          5,
+          8
+        ]
+      },
+      {
+        "drift_lower": 146935516570,
+        "guaranteed": true,
+        "pair": [
+          5,
+          9
+        ]
+      },
+      {
+        "drift_lower": 118164049155,
+        "guaranteed": true,
+        "pair": [
+          5,
+          10
+        ]
+      },
+      {
+        "drift_lower": 718029474941,
+        "guaranteed": true,
+        "pair": [
+          5,
+          11
+        ]
+      },
+      {
+        "drift_lower": 26237513855,
+        "guaranteed": false,
+        "pair": [
+          6,
+          7
+        ]
+      },
+      {
+        "drift_lower": 81165595362,
+        "guaranteed": false,
+        "pair": [
+          6,
+          8
+        ]
+      },
+      {
+        "drift_lower": 39506637323,
+        "guaranteed": false,
+        "pair": [
+          6,
+          9
+        ]
+      },
+      {
+        "drift_lower": 23610261758,
+        "guaranteed": false,
+        "pair": [
+          6,
+          10
+        ]
+      },
+      {
+        "drift_lower": 123593019500,
+        "guaranteed": true,
+        "pair": [
+          6,
+          11
+        ]
+      },
+      {
+        "drift_lower": 248212614303,
+        "guaranteed": true,
+        "pair": [
+          7,
+          8
+        ]
+      },
+      {
+        "drift_lower": 50717006368,
+        "guaranteed": false,
+        "pair": [
+          7,
+          9
+        ]
+      },
+      {
+        "drift_lower": 52811349677,
+        "guaranteed": false,
+        "pair": [
+          7,
+          10
+        ]
+      },
+      {
+        "drift_lower": 93702140254,
+        "guaranteed": false,
+        "pair": [
+          7,
+          11
+        ]
+      },
+      {
+        "drift_lower": 316257032472,
+        "guaranteed": true,
+        "pair": [
+          8,
+          9
+        ]
+      },
+      {
+        "drift_lower": 346445181482,
+        "guaranteed": true,
+        "pair": [
+          8,
+          10
+        ]
+      },
+      {
+        "drift_lower": 395639717082,
+        "guaranteed": true,
+        "pair": [
+          8,
+          11
+        ]
+      },
+      {
+        "drift_lower": 7191855064,
+        "guaranteed": false,
+        "pair": [
+          9,
+          10
+        ]
+      },
+      {
+        "drift_lower": 369538089630,
+        "guaranteed": true,
+        "pair": [
+          9,
+          11
+        ]
+      },
+      {
+        "drift_lower": 129806418450,
+        "guaranteed": true,
+        "pair": [
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      {
+        "drift_lower": 18176891730,
+        "guaranteed": false,
+        "pair": [
+          4,
+          5
+        ]
+      },
+      {
+        "drift_lower": 38763342324,
+        "guaranteed": false,
+        "pair": [
+          4,
+          6
+        ]
+      },
+      {
+        "drift_lower": 277017981920,
+        "guaranteed": true,
+        "pair": [
+          4,
+          7
+        ]
+      },
+      {
+        "drift_lower": 17937549314,
+        "guaranteed": false,
+        "pair": [
+          4,
+          8
+        ]
+      },
+      {
+        "drift_lower": 32090877197,
+        "guaranteed": false,
+        "pair": [
+          4,
+          9
+        ]
+      },
+      {
+        "drift_lower": 0,
+        "guaranteed": false,
+        "pair": [
+          4,
+          10
+        ]
+      },
+      {
+        "drift_lower": 20033577673,
+        "guaranteed": false,
+        "pair": [
+          4,
+          11
+        ]
+      },
+      {
+        "drift_lower": 411687735737,
+        "guaranteed": true,
+        "pair": [
+          5,
+          6
+        ]
+      },
+      {
+        "drift_lower": 329512276009,
+        "guaranteed": true,
+        "pair": [
+          5,
+          7
+        ]
+      },
+      {
+        "drift_lower": 2855077175,
+        "guaranteed": false,
+        "pair": [
+          5,
+          8
+        ]
+      },
+      {
+        "drift_lower": 2026417905541,
+        "guaranteed": true,
+        "pair": [
+          5,
+          9
+        ]
+      },
+      {
+        "drift_lower": 275137009911,
+        "guaranteed": true,
+        "pair": [
+          5,
+          10
+        ]
+      },
+      {
+        "drift_lower": 81512302332,
+        "guaranteed": false,
+        "pair": [
+          5,
+          11
+        ]
+      },
+      {
+        "drift_lower": 93839217530,
+        "guaranteed": false,
+        "pair": [
+          6,
+          7
+        ]
+      },
+      {
+        "drift_lower": 29526366627,
+        "guaranteed": false,
+        "pair": [
+          6,
+          8
+        ]
+      },
+      {
+        "drift_lower": 83849003549,
+        "guaranteed": false,
+        "pair": [
+          6,
+          9
+        ]
+      },
+      {
+        "drift_lower": 47244393261,
+        "guaranteed": false,
+        "pair": [
+          6,
+          10
+        ]
+      },
+      {
+        "drift_lower": 24260290637,
+        "guaranteed": false,
+        "pair": [
+          6,
+          11
+        ]
+      },
+      {
+        "drift_lower": 34672226796,
+        "guaranteed": false,
+        "pair": [
+          7,
+          8
+        ]
+      },
+      {
+        "drift_lower": 102551384337,
+        "guaranteed": true,
+        "pair": [
+          7,
+          9
+        ]
+      },
+      {
+        "drift_lower": 112210552330,
+        "guaranteed": true,
+        "pair": [
+          7,
+          10
+        ]
+      },
+      {
+        "drift_lower": 18027194562,
+        "guaranteed": false,
+        "pair": [
+          7,
+          11
+        ]
+      },
+      {
+        "drift_lower": 39966109585,
+        "guaranteed": false,
+        "pair": [
+          8,
+          9
+        ]
+      },
+      {
+        "drift_lower": 249514771153,
+        "guaranteed": true,
+        "pair": [
+          8,
+          10
+        ]
+      },
+      {
+        "drift_lower": 417288533865,
+        "guaranteed": true,
+        "pair": [
+          8,
+          11
+        ]
+      },
+      {
+        "drift_lower": 15020101194,
+        "guaranteed": false,
+        "pair": [
+          9,
+          10
+        ]
+      },
+      {
+        "drift_lower": 104308307391,
+        "guaranteed": true,
+        "pair": [
+          9,
+          11
+        ]
+      },
+      {
+        "drift_lower": 69764442543,
+        "guaranteed": false,
+        "pair": [
+          10,
+          11
+        ]
+      }
+    ]
+  ]
+}
