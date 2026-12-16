@@ -5,6 +5,11 @@ Default mode runs the lightweight critic used for frequent commits.
 ``--full`` runs the mandatory risk-complete push gate and mints a receipt bound
 to both the tested commit and its resolved remote base. ``--exhaustive`` runs
 every TESTBENCH test and implies ``--full``.
+
+On POSIX mounts that cannot preserve mode 0700, pytest uses a private
+subdirectory of the managed AGS_LAB_SCRATCH payload or the current
+codex-scratch allocation. Outside a managed turn, set AGS_LAB_SCRATCH to
+an allocated payload before running the full gate. No remount is required.
 """
 from __future__ import annotations
 
@@ -22,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from CAPABILITY.TOOLS.utilities import ags_lab
 from CAPABILITY.TOOLS.utilities.guarded_writer import GuardedWriter
 from CAPABILITY.TOOLS.utilities.push_test_plan import (
     PlanError,
@@ -171,6 +177,36 @@ def _write_receipt(*, head: str, base_ref: str | None, base_sha: str | None, pay
     )
 
 
+def _private_directory(path: Path) -> bool:
+    info = path.stat()
+    return (path.is_dir() and path.resolve() == path and info.st_uid == os.getuid()
+            and info.st_mode & 0o777 == 0o700)
+
+
+def _test_environment() -> dict[str, str]:
+    """Prefer the checkout when it honors private directory modes."""
+    root = PROJECT_ROOT / "LAW/CONTRACTS/_runs/_tmp/pytest/private"
+    writer.mkdir_auto(root, mode=0o700)
+    if os.name == "posix" and not _private_directory(root):
+        supplied = os.environ.get("AGS_LAB_SCRATCH")
+        try:
+            payload = ags_lab.resolve_scratch(Path(supplied) if supplied else None)
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise RuntimeError(
+                f"Checkout cannot provide mode 0700. Set AGS_LAB_SCRATCH to a verified "
+                f"disk-backed codex-scratch payload ({exc})"
+            ) from exc
+        root = payload / "ags-gate-pytest"
+        scratch_writer = GuardedWriter.for_directory(payload)
+        scratch_writer.mkdir_auto(root, mode=0o700)
+        if not _private_directory(root):
+            raise RuntimeError("Managed Scratch cannot enforce private directory permissions")
+        print("[ci-local-gate] Checkout lacks private modes. Using managed Scratch for tests.")
+    return dict.fromkeys(("TMPDIR", "TMP", "TEMP", "PYTEST_DEBUG_TEMPROOT"), str(root)) | {
+        "CUDA_VISIBLE_DEVICES": "",
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ci_local_gate.py")
     parser.add_argument("--full", action="store_true", help="Run mandatory risk-complete push verification")
@@ -191,15 +227,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     writer.open_commit_gate()
-    tmp_root = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp" / "pytest"
-    writer.mkdir_tmp(str(tmp_root.relative_to(PROJECT_ROOT)), parents=True, exist_ok=True)
-    test_env = {
-        "TMPDIR": str(tmp_root),
-        "TMP": str(tmp_root),
-        "TEMP": str(tmp_root),
-        "CUDA_VISIBLE_DEVICES": "",
-    }
-
     total_start = time.perf_counter()
     if not is_full:
         rc = _run_stage("critic", [repo_python(), "CAPABILITY/TOOLS/governance/critic.py"])
@@ -210,6 +237,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     try:
+        test_env = _test_environment()
         base_ref, base_sha, frozen_base = _freeze_base(args.base_ref)
         paths, _, forced_fallback = changed_paths(frozen_base)
         payload = plan_payload(
@@ -219,7 +247,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             workers=max(args.workers, 0),
             forced_fallback=forced_fallback,
         )
-    except (PlanError, RuntimeError) as exc:
+    except (PlanError, RuntimeError, OSError, ValueError) as exc:
         sys.stderr.write(f"[ci-local-gate] FAIL: test planning failed: {exc}\n")
         return 2
 

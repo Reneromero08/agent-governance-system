@@ -1,3 +1,7 @@
+import os
+
+import pytest
+
 import CAPABILITY.TOOLS.utilities.ci_local_gate as ci_local_gate
 
 
@@ -175,3 +179,38 @@ def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch):
     rc = ci_local_gate.main(["--full", "--no-token"])
     assert rc == 0
     assert "formalgen-science" in stages
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX directory modes")
+def test_checkout_with_private_modes_needs_no_scratch(monkeypatch):
+    monkeypatch.setattr(ci_local_gate, "_private_directory", lambda path: True)
+    monkeypatch.setattr(ci_local_gate.ags_lab, "resolve_scratch", lambda path: pytest.fail("unexpected"))
+    env = ci_local_gate._test_environment()
+    assert env["TMPDIR"] == env["PYTEST_DEBUG_TEMPROOT"]
+    assert env["TMPDIR"].endswith("/_runs/_tmp/pytest/private")
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX directory modes")
+def test_gate_redirects_all_test_temp_to_validated_scratch(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGS_LAB_SCRATCH", str(tmp_path))
+
+    def resolve(path):
+        assert path == tmp_path
+        return path
+
+    monkeypatch.setattr(ci_local_gate.ags_lab, "resolve_scratch", resolve)
+    monkeypatch.setattr(ci_local_gate, "_private_directory", lambda p: p.parent == tmp_path)
+    env = ci_local_gate._test_environment()
+    assert {env[k] for k in ("TMPDIR", "TMP", "TEMP", "PYTEST_DEBUG_TEMPROOT")} == {
+        str(tmp_path / "ags-gate-pytest")
+    }
+    monkeypatch.setattr(ci_local_gate, "_private_directory", lambda p: False)
+    with pytest.raises(RuntimeError, match="cannot enforce"):
+        ci_local_gate._test_environment()
+
+    def unavailable(path):
+        raise RuntimeError("no allocation")
+
+    monkeypatch.setattr(ci_local_gate.ags_lab, "resolve_scratch", unavailable)
+    with pytest.raises(RuntimeError, match="AGS_LAB_SCRATCH"):
+        ci_local_gate._test_environment()

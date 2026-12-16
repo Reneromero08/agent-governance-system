@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-16 — Release verification storage
+
+- Check owner-only directory permissions before running pytest. If the checkout
+  cannot provide them, use verified managed Scratch and keep all checks enabled.
+
 ## 2026-12-16 — Delegation receipts
 
 - Save verified OpenCode session IDs in `LAW/CONTRACTS/_runs/delegate/`.
