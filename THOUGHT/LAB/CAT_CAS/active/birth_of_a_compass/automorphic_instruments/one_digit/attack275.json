@@ -1,0 +1,30 @@
+{
+  "after_repair": {
+    "by_position": [
+      23408,
+      23408,
+      23408,
+      23408,
+      23408,
+      23408
+    ],
+    "clean": 2926,
+    "extra_huge_or_missing": 32,
+    "false_verdicts": 0,
+    "substitutions": 140448
+  },
+  "primary": {
+    "by_position": [
+      4770,
+      4770,
+      4770,
+      4770,
+      4770,
+      4770
+    ],
+    "clean": 795,
+    "extra_huge_or_missing": 24,
+    "false_verdicts": 0,
+    "substitutions": 28620
+  }
+}
