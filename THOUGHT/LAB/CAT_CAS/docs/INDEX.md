@@ -4,6 +4,7 @@ Every experiment to its track path and primary report. See [MAP.md](MAP.md) and 
 
 ## Evidence updates
 
+- [Primon 252 zero-bit replay](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/ZERO252.md) · both levels fail the shared 9.5 ppm test
 - [Primon 252 local minimum](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/PRIMON252_L1_AUDIT.md) · corrected bounds and replay
 - [Performance qualifications](PERFORMANCE_QUALIFICATIONS.md) · Gemma, Eigenmode and V13
 

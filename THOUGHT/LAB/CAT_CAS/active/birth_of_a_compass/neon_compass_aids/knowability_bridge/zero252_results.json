@@ -1,0 +1,495 @@
+{
+  "frozen_sha256": "67664e203000512558461a470628898a8abd4e47ae31f594c8a95ab834b4c14d",
+  "inputs": {
+    "grade_zero252.py": "40a492632a812618927b4b26a9a10d62dd6bcbc9e9f4fbc8d78faee87ae21110",
+    "grades252.json": "f9935e19b082bddf4b2b5aa0991a41e24f03020d659b643f1d5801952302585d",
+    "refine252.json": "37c2a2b82bad7f392f4c1de361485d6d1c7a9fc8a39ec0625631578bb32f5f33",
+    "sealed252.json": "b33dc9676814e321ae4d1c772f8e0d40231776609a408997389a1704985ca9a9"
+  },
+  "results": {
+    "concentrated": {
+      "48/17": {
+        "-1": {
+          "far": 691473591333,
+          "near": 683130683548,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 964468608230,
+          "near": 956125700445,
+          "verdict": "miss"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "first_certified_bits": null,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577692,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 281782495881,
+          "span_lower_ticks": 518204502012
+        },
+        "span_ticks": null
+      },
+      "48/29": {
+        "-1": {
+          "far": 217722331405,
+          "near": 214788696269,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 298631601729,
+          "near": 295697966593,
+          "verdict": "miss"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "first_certified_bits": null,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577692,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 287801989367,
+          "span_lower_ticks": 150371304191
+        },
+        "span_ticks": null
+      },
+      "57/17": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577692,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 297563207813,
+          "span_lower_ticks": 282224769312
+        },
+        "span_ticks": null
+      },
+      "57/29": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577692,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 252076915837,
+          "span_lower_ticks": 664121564151
+        },
+        "span_ticks": null
+      }
+    },
+    "local_only": {
+      "48/17": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577780,
+          "excludes": true,
+          "family_floor_ticks": null,
+          "gap_cap_ticks": 276208981469,
+          "span_lower_ticks": 539335130997
+        },
+        "span_ticks": null
+      },
+      "48/29": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577780,
+          "excludes": true,
+          "family_floor_ticks": null,
+          "gap_cap_ticks": 288828974624,
+          "span_lower_ticks": 149305611575
+        },
+        "span_ticks": null
+      },
+      "57/17": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577780,
+          "excludes": true,
+          "family_floor_ticks": null,
+          "gap_cap_ticks": 259754131572,
+          "span_lower_ticks": 370365339156
+        },
+        "span_ticks": null
+      },
+      "57/29": {
+        "-1": {
+          "verdict": "abstain"
+        },
+        "0": {
+          "verdict": "abstain"
+        },
+        "1": {
+          "verdict": "abstain"
+        },
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577780,
+          "excludes": true,
+          "family_floor_ticks": null,
+          "gap_cap_ticks": 256479906059,
+          "span_lower_ticks": 641517809053
+        },
+        "span_ticks": null
+      }
+    },
+    "original": {
+      "48/17": {
+        "-1": {
+          "far": 136175519429,
+          "near": 127832611644,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 4511177575,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 148770752515,
+          "near": 140427844730,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 4,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577679,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 276208418413,
+          "span_lower_ticks": 539330997582
+        },
+        "span_ticks": 553050672516
+      },
+      "48/29": {
+        "-1": {
+          "far": 40790621913,
+          "near": 37856986777,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 2683121289,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 44443424071,
+          "near": 41509788935,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 2,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577679,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 288829286633,
+          "span_lower_ticks": 149303536023
+        },
+        "span_ticks": 160097279841
+      },
+      "57/17": {
+        "-1": {
+          "far": 95694274327,
+          "near": 95587039120,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 4955739662,
+          "near": 4848504455,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 95623321380,
+          "near": 95516086173,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 3,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577679,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 259772575993,
+          "span_lower_ticks": 370311319479
+        },
+        "span_ticks": 381881597871
+      },
+      "57/29": {
+        "-1": {
+          "far": 164701054464,
+          "near": 164533057550,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 9502692801,
+          "near": 9334695887,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 164296447974,
+          "near": 164128451060,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 4,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577679,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 256482692966,
+          "span_lower_ticks": 641501393987
+        },
+        "span_ticks": 653166815316
+      }
+    },
+    "planck": {
+      "48/17": {
+        "-1": {
+          "far": 134764669269,
+          "near": 126421761484,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 5963008989,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 150369903544,
+          "near": 142026995759,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 3,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577686,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 276208981469,
+          "span_lower_ticks": 539328799317
+        },
+        "span_ticks": 553572110512
+      },
+      "48/29": {
+        "-1": {
+          "far": 40024804317,
+          "near": 37091169181,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 2742997052,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 44546079954,
+          "near": 41612444818,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 2,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577686,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 288828974624,
+          "span_lower_ticks": 149303858759
+        },
+        "span_ticks": 160248725650
+      },
+      "57/17": {
+        "-1": {
+          "far": 93787115102,
+          "near": 93679879895,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 2864065552,
+          "near": 2756830345,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 97779649156,
+          "near": 97672413949,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 3,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577686,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 259754131572,
+          "span_lower_ticks": 370363911316
+        },
+        "span_ticks": 382745248783
+      },
+      "57/29": {
+        "-1": {
+          "far": 161631726848,
+          "near": 161463729934,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 6127121137,
+          "near": 5959124223,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 168374485992,
+          "near": 168206489078,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 4,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577686,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 256479906059,
+          "span_lower_ticks": 641515335861
+        },
+        "span_ticks": 654604627678
+      }
+    },
+    "smooth": {
+      "48/17": {
+        "-1": {
+          "far": 135968321564,
+          "near": 127625413779,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 4667337212,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 148945551762,
+          "near": 140602643977,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 4,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577681,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 276208526134,
+          "span_lower_ticks": 539330577130
+        },
+        "span_ticks": 553116648102
+      },
+      "48/29": {
+        "-1": {
+          "far": 39809035143,
+          "near": 36875400007,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 1806111977,
+          "near": 0,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 43571840678,
+          "near": 40638205542,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 2,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577681,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 288829215966,
+          "span_lower_ticks": 149303609143
+        },
+        "span_ticks": 160116480094
+      },
+      "57/17": {
+        "-1": {
+          "far": 102451536437,
+          "near": 102344301230,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 12340382521,
+          "near": 12233147314,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 87356102794,
+          "near": 87248867587,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 4,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577681,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 259765903620,
+          "span_lower_ticks": 370330343590
+        },
+        "span_ticks": 378938221428
+      },
+      "57/29": {
+        "-1": {
+          "far": 175429184285,
+          "near": 175261187371,
+          "verdict": "miss"
+        },
+        "0": {
+          "far": 21307404509,
+          "near": 21139407595,
+          "verdict": "pass"
+        },
+        "1": {
+          "far": 149402462868,
+          "near": 149234465954,
+          "verdict": "miss"
+        },
+        "first_certified_bits": 6,
+        "necessary_condition": {
+          "abs_q_response_ticks": 6305577681,
+          "excludes": true,
+          "family_floor_ticks": 125413333328,
+          "gap_cap_ticks": 256481961378,
+          "span_lower_ticks": 641505053903
+        },
+        "span_ticks": 648117692105
+      }
+    }
+  }
+}
