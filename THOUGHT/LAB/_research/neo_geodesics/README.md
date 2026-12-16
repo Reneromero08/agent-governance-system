@@ -2,6 +2,8 @@
 
 **Lab evidence review · 16 December 2026** · [FORMULA](../../FORMULA/FORMULA_MAP.md) · [Platonic Idealism](../../PLATONIC_IDEALISM/README.md)
 
+**[Seven-question NEO review and two new offline tests](NEO_REVIEW.md)** · MPNet scalar limits and a host arithmetic control for J32.
+
 | Research question | Start here | Original evidence |
 |---|---|---|
 | Does a concept resist being pushed off its path? | [Q38 derivation, intervention results and GR correction](Q38.md) | [January report](../../FORMULA/baselines/v1/questions/high_q38_1520/reports/Q38_NOETHER_CONSERVATION_REPORT.md) · [replication output](REPLAY.txt) |
