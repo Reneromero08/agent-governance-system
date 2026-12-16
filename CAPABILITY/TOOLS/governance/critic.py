@@ -957,6 +957,77 @@ def _control_comparison(content: str) -> bool:
     return False
 
 
+def _ambiguous_decision(content: str) -> bool:
+    """Escalate decision language, not passive summaries or circuit notation."""
+    numbered = re.compile(r"(?i)(?<![a-z])gate(?:[\s_-]+|\s*#\s*)\d+\b")
+    status = re.compile(
+        r"(?i)(?<![a-z])gates?(?:[_ :.-]+(?:\w+[_ :.-]+){0,2})"
+        r"(?:pass|fail)(?:ed|es|ing)?(?![a-z])")
+    for line in content.splitlines():
+        # Distinguish a counted status from a decision. 'Compass' is not 'pass'.
+        for match in status.finditer(line):
+            if re.match(r"(?i)\bgate_pass=\{[^}]+\}/\d+", line[match.start():]):
+                continue
+            if re.match(r"\s*(?:raise AssertionError|print\([\"']\[)", line):
+                if re.search(r"(?i)\b(?:control failed|gate\] fail)\b", line):
+                    continue
+            if re.search(r"(?i)\b(?:\w+_status|result)\b.*[:=]", line[:match.start()]):
+                continue
+            return True
+        for match in numbered.finditer(line):
+            if line.lstrip().startswith("#") and not re.search(
+                    r"(?i)\b(?:pass|fail|score|threshold)\w*\b", line):
+                if re.search(r"(?i)\b(?:change-point|margin) gate\b|->", line):
+                    continue
+                if re.search(r"(?i)\b(?:circuit|bijecti\w*)\b", content) and not line[match.end():].strip():
+                    continue
+            if line[:match.start()].endswith("[") and line[match.end():].startswith("]"):
+                continue
+            return True
+    return False
+
+
+def _decimal_review(content: str) -> str:
+    """Classify ambiguous output only. Never exempt a blocking finding."""
+    try:
+        tree = ast.parse(content)
+    except SyntaxError:
+        return "inspect numeric output in unparseable source"
+    # Read literal text separately from f-string expressions and format specs.
+    messages = []
+    timed_ratio = False
+    for call in ast.walk(tree):
+        if not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name):
+            continue
+        if call.func.id not in {"print", "log_and_print"}:
+            continue
+        if any(isinstance(x, ast.Constant) and isinstance(x.value, str)
+               and "speedup" in x.value.lower() for x in ast.walk(call)):
+            timed_ratio |= bool(re.search(r"(?i)\b(?:time\d*|wall_s|parallel_speedup_x)\b",
+                                          ast.unparse(call)))
+        for arg in call.args:
+            parts = arg.values if isinstance(arg, ast.JoinedStr) else [arg]
+            messages.append("".join(str(x.value) if isinstance(x, ast.Constant) else "{}"
+                                    for x in parts))
+    text = "\n".join(messages)
+    if re.search(r"(?i)\b(?:floor|lower bound)\b", text) and re.search(r"(?i)\b(?:irls|pinv)\b", content):
+        return "lower bound from numerical optimization needs a feasibility and optimality certificate"
+    if re.search(r"(?i)\btok(?:ens)?/(?:s|sec)\b", text):
+        return "throughput needs synchronized, repeated, quality-matched measurements"
+    if timed_ratio:
+        return "speedup needs matched baseline timings and repeated runs"
+    # Remove only the metadata tokens. A second decimal on the same
+    # line may be an empirical result and must remain visible.
+    metadata = re.compile(
+        r"(?ix)(?<!\d)\d+(?:\.\d+){2,}"
+        r"|(?:section\s+|(?:\bp_?\d+|\bt|exact|S_global)=|contrast_|S\([+-])\d+\.\d+"
+        r"|\d+\.\d+(?:M\s+leaves\b|x\s+sub-linear\b)"
+        r"|O\(N\^\d+\.\d+\)|log_\d+\(\d+\)\s*=\s*\{\}\s*<\s*\d+\.\d+")
+    if any(re.search(r"\d+\.\d+", metadata.sub("", msg)) for msg in messages):
+        return "check whether decimal output needs uncertainty"
+    return ""
+
+
 def _missing_null_model_check(content: str, relpath: str) -> List[str]:
     """M-5 distinguishes explicit hardening decisions from ambiguous gate labels."""
     violations = []
@@ -986,6 +1057,8 @@ def _missing_null_model_check(content: str, relpath: str) -> List[str]:
     # Preserve existing blockers. Circuit steps, routing and score summaries
     # with only indirect control evidence warrant review, never certification.
     if not explicit and re.search(r"null|baseline|shuffle|permut|randomiz", content, re.I):
+        if not _ambiguous_decision(content):
+            return violations
         print(f"[REVIEW] {relpath}: M-5 ambiguous gate, no direct control comparison detected",
               file=sys.stderr)
     else:
@@ -1023,8 +1096,9 @@ def _missing_statistics_check(content: str, relpath: str) -> List[str]:
         measurement = re.search(
             r'(?i)\bprint\([^\n]*\b(?:accuracy|score|effect|mean|precision|recall|loss|rate)\b[ :=]*\d+\.\d+', output)
         if legacy and not measurement:
-            print(f"[REVIEW] {relpath}: M-6 check whether decimal output needs uncertainty",
-                  file=sys.stderr)
+            reason = _decimal_review(content)
+            if reason:
+                print(f"[REVIEW] {relpath}: M-6 {reason}", file=sys.stderr)
             return violations
         violations.append(
             f"{relpath}: M-6 MISSING STATISTICS — "

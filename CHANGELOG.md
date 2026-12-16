@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Review CAT_CAS gate and measurement advisories
+
+- Replayed the 33 reviewed scripts as static regression cases. Distinguish passive gate summaries and numerical metadata from decisions. Ask for evidence specific to timing comparisons and numerical lower bounds. Blocking checks remain active.
+
 ## 2026-12-16 — Clarify Lab checkpoint and publication scope
 
 - ADR-049 reconciles ADR-034 and ADR-047 with ADR-040. One explicit batch approval covers the listed local commits. Publication remains separate.

@@ -366,3 +366,82 @@ def test_unresolvable_range_cannot_pass_as_empty(monkeypatch):
     monkeypatch.setenv("CRITIC_DIFF_RANGE", "deadbeef" * 5 + ".." + "a" * 40)
     with pytest.raises(ValueError):
         critic.get_changed_files()
+
+
+# Active sources from the 33-advisory review of 3d3d4794f. Exercise the
+# detectors without importing experiments, requiring Git history or running VMs.
+REVIEW_CASES = [
+    ("2_substrate_expansion/10_catalytic_kv_cache/run_gemma_experiment.py", "M-6", "throughput"),
+    ("2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py", "M-6", "speedup"),
+    ("active/birth_of_a_compass/adaptive_memory/audit_memory.py", "M-5", ""),
+    ("active/birth_of_a_compass/adaptive_memory/forget.py", "M-5", ""),
+    ("active/birth_of_a_compass/adaptive_memory/scorecard.py", "M-5", ""),
+    ("active/birth_of_a_compass/geometry_of_knowability/demo.py", "M-6", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/blind_bridge_suite_v5/eigen_buddy_4law_capacity_bridge.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/band231_232_mpmath_audit.py", "M-6", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/band235_236_zero_flint_and_fault_audit.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_primon250_3junta_and_or_cavity_audit.py", "M-6", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_primon252_planck_l1_stencil_and_norm37_transfer.py", "M-6", "lower bound"),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_reader41_multilag_q8_adaptive.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_reader45_popper_observability_and_cp_em.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wall3_a5_constant_space_subquadratic.py", "M-6", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wall3_m5_scaling.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_closed_loop_v2.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v13.py", "M-6", "speedup"),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v14.py", "M-5", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v4.py", "M-6", ""),
+    ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v9.py", "M-6", ""),
+    ("active/birth_of_a_compass/rule_recall/audit_recall.py", "M-5", ""),
+    ("active/birth_of_a_compass/rule_recall/scores.py", "M-5", ""),
+    ("active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/induct52.py", "M-5", ""),
+    ("active/birth_of_a_compass/self_expanding_compass/learning_which_change_to_make/control66.py", "M-5", ""),
+    ("active/c_wall_2_multitape/catalytic_2026/algebraic_plane_probe.py", "M-5", ""),
+    ("active/entropy_hardening/eh12_lieb_robinson_light_cone.py", "M-6", ""),
+    ("active/entropy_hardening/eh14_critical_cft_and_lorentz_boost.py", "M-6", ""),
+    ("active/entropy_hardening/eh15_memory_arrow_and_cost_dominance.py", "M-5", ""),
+    ("active/small_wall_phase6/frontier_core/carrier_witness_closure/theory_gate_audit/verify_authority_stack.py", "M-5", ""),
+    ("tools/lab_gate.py", "M-5", ""),
+    ("tools/moonshot_lint.py", "M-6", ""),
+    ("tools/replay_adaptive_memory.py", "M-5", ""),
+    ("tools/replay_rule_recall.py", "M-5", ""),
+]
+
+
+@pytest.mark.parametrize("path,rule,reason", REVIEW_CASES)
+def test_advisory_review(path, rule, reason, capsys):
+    source = (REPO_ROOT / "THOUGHT/LAB/CAT_CAS" / path).read_text(encoding="utf-8")
+    assert not critic._missing_null_model_check(source, path)
+    assert not critic._missing_statistics_check(source, path)
+    notices = capsys.readouterr().err.splitlines()
+    if reason:
+        assert len(notices) == 1 and rule in notices[0] and reason in notices[0]
+    else:
+        assert not notices
+    # Each example must still expose a new unsupported decision.
+    assert critic._missing_null_model_check(source + '\nprint("HARDENING GATE 9: PASS")', path)
+
+
+@pytest.mark.parametrize("decision", [
+    'print("Gate 2 failed")', 'gate_passed = score > limit',
+    'print("gate_pass={count}/10, gate failed")',
+])
+def test_indirect_control_notice_survives_context(decision, capsys):
+    source = '# shuffled circuit\n# Gate 1\n' + decision
+    assert not critic._missing_null_model_check(source, "unseen.py")
+    assert "[REVIEW]" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("label", [
+    "section 0.4", "p_0=0.145", "exact=1.0", "v1.4.0", "O(N^1.5)",
+])
+def test_decimal_review_is_token_scoped(label, capsys):
+    source = f'step = 1\nprint("{label} observed 0.78")'
+    assert not critic._missing_statistics_check(source, "unseen.py")
+    assert "[REVIEW]" in capsys.readouterr().err
+    assert critic._missing_statistics_check(source + '\nprint("score 0.78")', "unseen.py")
+
+
+def test_formatting_and_circuit_counts_are_not_measurements(capsys):
+    source = 'step = 1\nprint(f"{fraction:9.2%}  v4.35.0")'
+    assert not critic._missing_statistics_check(source, "unseen.py")
+    assert not capsys.readouterr().err
