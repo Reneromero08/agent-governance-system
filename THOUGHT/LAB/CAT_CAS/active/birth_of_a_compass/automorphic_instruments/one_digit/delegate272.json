@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "c8acf7b6316d729ca16d5fb5ae362dd5",
+  "reports": [
+    {
+      "job": "bound",
+      "session": "ses_d83a858a7ffeAv0ngvoLlGaYKs",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "e70e915f9406fc3e71bfcbf34b06332f7dca2a77aef49065e461beb6e3acb377",
+      "answer_sha256": "ad5bb0d526fd06f3fa02ae73e975155cf66691619b46d9ae39f2d6f65a1a4f19",
+      "review": "Expanded the signed squared difference for both orientations and bounded the log test via tanh. A tie at twice the noise can lose the decision."
+    },
+    {
+      "job": "infinite",
+      "session": "ses_d83a85933ffeYIUT5EmD2kUHr6",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "4e8b9fcaee30faf880dea33f3545c4fbfbf977fc11d0f14206a67987b90a76ac",
+      "answer_sha256": "e03bf650a3b1c038e23a3b60a9e1b1a4e32ea90d09d06e7d8a70b2a22871f895",
+      "review": "Summed the box tail by first coordinate, retaining both representations of 65 in the audit. A ray saturating the hypothetical growth law illustrates why cancellation cannot be presumed."
+    },
+    {
+      "job": "discovery",
+      "session": "ses_d83a858b9ffeDqAgz8uE0aJ5SY",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "977dfe6c9722681a6c6ada26c40fce614e708e02f4793ec75e09e57120797133",
+      "answer_sha256": "ae9f109aa955dca93561e64e862574934efe4eeeb9c780876c785afdaebba7a1",
+      "review": "Verified angular parity and full turns. Corrected two suggestions: the sine at norm 13 and order 16 is positive (0.016736), and the normalized factor can change sign on a step of four, e.g. orders 8 to 12."
+    },
+    {
+      "job": "identifiability",
+      "session": "ses_d83a85badffeYJnZqu08pDId3a",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "0f1742617c41872ded3a08a658162c0295729b63fffe4249548e46ec7c2a4277",
+      "answer_sha256": "c0a9dc69ba19f9a54a56b64242cf5b4e0f72cb562413cb2feff4721608cb5da7",
+      "review": "Verified a common midpoint log trace for all imaginary times up to the isolated target threshold, and separation by two opposite phases above it for a fixed isolated pair in the small-signal regime."
+    }
+  ]
+}
