@@ -78,6 +78,18 @@ _GATE_COUNT = 'summary = dict(gate=sum(row["passed"] for row in rows))'
 _CIRCUIT_CHECK = 'assert run["errs"] == 0 and run["rest"] == 0, f"Gate failed: {run}"'
 
 
+_ROUTING_NOTE = "# gate 1 sends the complement, 2 the current state, 3 all."
+
+
+def test_m5_routing_comment_only() -> None:
+    check = critic._missing_null_model_check
+    assert not check(_ROUTING_NOTE, "exp.py")
+    assert check(repr(_ROUTING_NOTE), "exp.py")
+    assert check(_ROUTING_NOTE + " Gate 3 failed", "exp.py")
+    assert check('print("Gate 2")  ' + _ROUTING_NOTE, "exp.py")
+    assert check("# Gate 1 sends the score to the next stage", "exp.py")
+
+
 @pytest.mark.parametrize("source", [
     '"delegate262.json verify.py CompassDisk.lean"',
     '"conjugate 2-i"',
@@ -85,6 +97,7 @@ _CIRCUIT_CHECK = 'assert run["errs"] == 0 and run["rest"] == 0, f"Gate failed: {
     '"8-gate 7-query reversible circuit"',
     'first_sample = n_gate - 100_000',
     _GATE_COUNT,
+    'report = dict(live_gates_passed=[], active_candidates_promoted=[])',
     'label = "δ"; ' + _GATE_COUNT,
     _CIRCUIT_CHECK,
 ])
@@ -99,6 +112,11 @@ def test_m5_distinguishes_reporting_from_hardening(source: str) -> None:
     'print("HARDENING GATE")',
     'print("8-gate 7-query circuit, GATE 2")',
     'gate_passed = score > 0.9',
+    'dict(live_gates_passed=[score > 0.9])',
+    'dict(live_gates_passed=[] if score < 0.9 else [1])',
+    'dict(live_gates_passed=[], gate_failed=True)',
+    'live_gates_passed = []',
+    'dict(live_gates_passed=[]',
     'qualityGatePassed = score > 0.9',
     'print("GATE_3")',
     'gate = sum(row["passed"] for row in rows) > 5',

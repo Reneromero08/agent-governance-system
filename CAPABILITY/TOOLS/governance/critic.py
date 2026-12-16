@@ -20,11 +20,13 @@ Exit codes:
 import ast
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tokenize
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 try:
@@ -866,19 +868,37 @@ def _is_status_tally(field: ast.keyword) -> bool:
     return False
 
 
+def _without_routing_notes(content: str) -> str:
+    """Ignore only comment tokens defining a numbered signal-routing table."""
+    if "sends" not in content:
+        return content
+    signal = r"(?:the complement|the current state|all)"
+    table = re.compile(rf"#\s*gate \d+ sends {signal}(?:, \d+ {signal})+\.?\s*", re.I)
+    lines = content.split("\n")
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(content).readline):
+            if token.type == tokenize.COMMENT and table.fullmatch(token.string):
+                row, col = token.start
+                lines[row - 1] = lines[row - 1][:col]
+    except (tokenize.TokenError, SyntaxError):
+        return content
+    return "\n".join(lines)
+
+
 def _has_hardening_gate(content: str) -> bool:
     # Preserve standalone, snake_case and camelCase labels without treating
     # word endings like "delegate" and "conjugate" as gates.
     gate = r'(?:(?<![a-zA-Z])(?i:gate)|(?<=[a-z])(?:Gate|GATE))'
     # Distinguish numbered gates from circuit resource counts ("8-gate 7-query").
     numbered = re.compile(r'(?i:hardening[\s_-]*gate)|' + gate + r'(?:\s+|[_-]|\s*#\s*)\d')
-    if numbered.search(re.sub(r'\b\d+-gate(?=\s+\d+-query\b)', '', content, flags=re.I)):
+    numbered_source = _without_routing_notes(content) if numbered.search(content) else content
+    if numbered.search(re.sub(r'\b\d+-gate(?=\s+\d+-query\b)', '', numbered_source, flags=re.I)):
         return True
     status = re.compile(gate + r'.*(?i:pass|fail)')
     if not status.search(content):
         return False
 
-    # A count of existing decisions and an exact circuit invariant are not
+    # Empty report slots, status counts and exact circuit invariants are not
     # empirical decisions. Only mask the recognized expression, never its line.
     try:
         tree = ast.parse(content)
@@ -889,7 +909,12 @@ def _has_hardening_gate(content: str) -> bool:
         match node:
             case ast.Call(func=ast.Name(id="dict"), keywords=fields):
                 for field in fields:
-                    if _is_status_tally(field):
+                    if (field.arg == "live_gates_passed" and isinstance(field.value, ast.List)
+                            and not field.value.elts):
+                        i, start = field.lineno - 1, field.col_offset
+                        end = start + len(field.arg)
+                        lines[i] = lines[i][:start] + b" " * len(field.arg) + lines[i][end:]
+                    elif _is_status_tally(field):
                         i, start = field.lineno - 1, field.col_offset
                         lines[i] = lines[i][:start] + b"    " + lines[i][start + 4:]
             case ast.Assert(test=test, msg=ast.JoinedStr(values=[

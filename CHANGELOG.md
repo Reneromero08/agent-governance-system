@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-16 — Governance critic
+
+- Distinguish numbered signal-routing comments and empty live gate reports
+  from empirical hardening gates in the M-5 null model check.
+
 ## 2026-12-15 — Release preparation
 
 - Correct the root license digest without changing the CCL v1.4 terms.
