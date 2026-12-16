@@ -1,5 +1,9 @@
 # Cross-project studies
 
+[**Geodesic inertia, Goodfire and the Jacobian lens**](neo_geodesics/README.md)
+connects FORMULA Q38, Platonic Idealism and NEO. It includes the original
+papers, Markdown reading tools, intervention results and an offline replay.
+
 Use `ags-graph map _research --limit 9` to pair each study with its drivers.
 Open [the results and limitations](../_refactor/CONNECTIONS.md) for the
 finding you need. Use `--json` for the associated evidence and tests.

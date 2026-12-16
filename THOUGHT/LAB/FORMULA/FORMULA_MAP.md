@@ -32,6 +32,11 @@ The separate [machine learning program](baselines/ml_program/) is a baseline.
 
 ## 4. Question Crosswalk
 
+[Q38 semantic inertia and geodesic deviation](../_research/neo_geodesics/Q38.md)
+traces the original Noether proposal through the Qwen intervention and
+the v4 screening sensitivity check. The current Q38 truth comparison
+remains a separate open question.
+
 Use [Q_CROSSWALK.json](Q_CROSSWALK.json) for changes in meaning across versions. Its status fields are a historical snapshot. Check the [generated index](active/v2_3/INDEX.md) for today's status or run `ags-graph find Q34` to locate the current row and prior evidence for a question.
 
 Key drifts that must not be smoothed over:
