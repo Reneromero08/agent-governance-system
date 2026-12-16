@@ -132,7 +132,7 @@ def write_call_policy(rules):
 def call_command(pins):
     # No network or writable checkout. Mask the root instructions and all gitlinks.
     cmd = isolated(BASE / "cbm")
-    for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="3",
+    for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="6",
                      CBM_LSP_DISABLED="1", XDG_CONFIG_HOME="/cbm-config").items():
         cmd.extend(["--setenv", k, v])
     cmd.extend(["--ro-bind", str(call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"])

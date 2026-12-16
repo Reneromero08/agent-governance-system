@@ -41,6 +41,19 @@ CPU use alone never defers a build. The watcher, searches and running jobs
 continue normally. This admission check cannot predict a sudden allocation
 after a worker starts.
 
+The native calls indexer uses six workers in fast mode. On the 12-core
+Ryzen 9 5900X, a December 16, 2026 comparison with Codebase Memory 0.13.0
+took 110.5 seconds with six workers and 143.8 seconds with three. Sampled
+worker CPU time rose from 206 to 218 seconds. Peak worker RSS stayed near
+2.1 GiB. These are single runs under varying background load.
+
+Both disposable indexes excluded one actively edited script
+(`i6_gluing_strike.py`) to keep inputs stable. Production includes it.
+All 9,727 manifest entries, 180,928 stored nodes and 1,080,004 stored
+edges matched, including properties, coverage and unresolved candidates.
+When retuning, compare by qualified name and relationship endpoints across
+the same inputs. Database row IDs can depend on parallel insertion order.
+
 Only the native calls worker overlays its read-only view of the root
 `.gitignore` with additional exclusions for `.md`, `.json` and `.jsonl`.
 This avoids interpreting result keys as calls. Native symbol counts and

@@ -147,6 +147,8 @@ class SymbolPolicyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 engines.write_call_policy(b"")
         command = engines.call_command(())
+        self.assertEqual(command[command.index("CBM_WORKERS") + 1], "6")
+        self.assertEqual(command[command.index("--mode") + 1], "fast")
         mounts = [tuple(command[i+1:i+3]) for i, arg in enumerate(command) if arg == "--ro-bind"]
         self.assertIn(("/dev/null", str(engines.ROOT / "AGENTS.md")), mounts)
         self.assertIn((str(engines.call_ignore_file()), str(engines.ROOT / ".gitignore")), mounts)
