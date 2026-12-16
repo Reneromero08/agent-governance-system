@@ -59,6 +59,19 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
    experiment for Wall 3 over Z6 decoder search; records that s=10 is already
    solved by Ten.lean and the `quad=30` witness is not a gauge wall.
 
+6. `catalytic_2026/i6_gluing_strike.py` and `i6_exact_solver.c` -- deterministic
+   frozen-split exact GF(2) census of fresh gauge-fixed I5-free tuples at s=10
+   (32/32 SAT) vs s=11 (9/64 SAT, 55/64 UNSAT), anchor audit, raw dual-proof
+   extraction and core minimization, train-core-selected Hamming-ball motif
+   candidates plus a human-supplied fixed homogeneous degree-4 gluing template
+   evaluated without fitting, with 0 false kills on all verified SAT
+   controls/splits, and local-only/corrupted-proof/verifier-boundary negative
+   controls. Results: `catalytic_2026/i6_gluing_results.json`; report:
+   `catalytic_2026/I6_GLUING_STRIKE.md`. Run from repo root with
+   `.venv-linux/bin/python -B -W error
+   THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i6_gluing_strike.py`
+   (and `-O`). Finite calibration only; all walls remain OPEN.
+
 ## Limits
 
 All finite prototypes verify finite execution, restoration and negative controls
