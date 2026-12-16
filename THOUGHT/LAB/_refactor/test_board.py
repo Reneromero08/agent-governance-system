@@ -21,6 +21,7 @@ def note(tag, state="Replayed", parent="", lanes="A", recipient="Atlas"):
 
 class Checkpoints(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(board, "markdown_mode", return_value=False))
         self.text = (note("C-03", "Done", "B-02", "AB") +
                      note("B-02", "Request", "A-01") + note("A-01", lanes="AB"))
         # A keeper connection lets separate CLI calls share only this test's database.

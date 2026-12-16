@@ -300,7 +300,8 @@ Original text.
         import io
         head = "## 2026-12-13 | FRONTA-01 · Frozen card\n**For** `task_equivalence`\n"
         local = "## 2026-12-13 | FRONTB-02 · Local reply\n**For** `task_equivalence`\n"
-        with patch.object(board, "read", return_value=board.merge(self.SAMPLE, [local, head])), \
+        with patch.object(board, "markdown_mode", return_value=False), \
+                patch.object(board, "read", return_value=board.merge(self.SAMPLE, [local, head])), \
                 patch.object(board, "previous_cards", return_value=[head]), \
                 patch.object(board.subprocess, "run", return_value=unittest.mock.Mock(returncode=0, stdout=self.SAMPLE)), \
                 patch("sys.argv", ["board.py", "--since", "abcdef0", "--lane", "task_equivalence"]), \
@@ -311,7 +312,8 @@ Original text.
     def test_since_includes_replies_and_ignores_unchanged_posts(self):
         import io
         changed = self.SAMPLE.replace("Test the pair score.", "Test the pair score.\nReply with evidence.")
-        with patch.object(board, "read", return_value=changed), \
+        with patch.object(board, "markdown_mode", return_value=False), \
+                patch.object(board, "read", return_value=changed), \
                 patch.object(board, "previous_cards", return_value=[]), \
                 patch.object(board.subprocess, "run", return_value=unittest.mock.Mock(returncode=0, stdout=self.SAMPLE)), \
                 patch("sys.argv", ["board.py", "--since", "abcdef0"]), patch("sys.stdout", new_callable=io.StringIO) as out:

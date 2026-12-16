@@ -1,4 +1,4 @@
-"""Markdown trial contracts. No live receipts, agent launches or real card edits."""
+"""Stable Markdown contracts. No live receipts, agent launches or real card edits."""
 from datetime import timedelta
 import sys
 import unittest
@@ -89,6 +89,31 @@ class Markdown(unittest.TestCase):
         self.assertIn("From Ben → Ada · sample · LOCAL", heads[0])
         self.assertIn("SHARED", heads[-1])
         self.assertIn("Unpublished evidence", view)
+        self.assertNotIn("Activity ·", view)
+
+    def test_short_read_never_consumes_a_later_headline(self):
+        with patch.object(b, "read", return_value=self.both), \
+                patch.object(b, "previous", return_value=set()), \
+                patch.object(b.subprocess, "check_output", return_value="sha"), \
+                patch.object(b, "receipt_db", side_effect=AssertionError), \
+                patch.object(board_worker.board_api.frontier, "database", side_effect=AssertionError):
+            first = feed.snapshot()
+            headlines = [s for s in first.splitlines() if s.startswith("## ")]
+            self.assertNotIn(self.parent.tag + " · Does", headlines[0])
+            self.assertIn(self.parent.title, headlines[1])
+            self.assertEqual(first, feed.snapshot())
+            self.assertIn(self.link, first)
+
+    def test_markdown_is_default_even_if_switch_is_lost_or_malformed(self):
+        with patch.object(b, "MODE") as mode:
+            for data in ("markdown\n", "", "CLI", "broken", "cli\nmarkdown"):
+                mode.read_text.return_value = data
+                self.assertTrue(b.markdown_mode())
+            mode.read_text.return_value = "cli\n"
+            self.assertFalse(b.markdown_mode())
+            for exc in (FileNotFoundError, PermissionError, UnicodeError):
+                mode.read_text.side_effect = exc
+                self.assertTrue(b.markdown_mode())
 
     def test_activity_counts_only_resolved_cross_author_replies(self):
         now = trial.ORIGIN + timedelta(hours=66)
@@ -102,27 +127,47 @@ class Markdown(unittest.TestCase):
         self.assertIn("1/4 peer replies (25.0%)", row)
         self.assertIn("2 posting names · 1 unresolved", row)
 
-    def test_no_acks_leases_or_registration_through_trial_commands(self):
-        with patch.object(b, "markdown_mode", return_value=True), patch.object(b, "main") as dispatch:
+    def test_markdown_allows_only_validation_and_preflight(self):
+        with patch.object(b, "markdown_mode", return_value=True), patch.object(b, "_dispatch") as dispatch:
             for args in ([], ["--one", "ID-01"], ["name","Ada","Ada"], ["checkpoint","Ada","--ack","abc"],
+                         ["renew", "Ada", "1"], ["release", "Ada", "1"], ["extend"], ["drop"],
                          ["--inbox","Ada"], ["claim","Ada","sample"], ["--check-staged","--one","ID-01"]):
                 with patch.object(sys, "argv", ["board.py", *args]), self.assertRaisesRegex(SystemExit, "FEED.md"):
                     b.run_cli()
+            with patch.object(sys, "argv", ["board.py", "checkpoint", "Ada"]), self.assertRaises(SystemExit):
+                b.main()
             dispatch.assert_not_called()
-            for command in ("--check-staged", "--check", "preflight", "renew", "release", "extend", "drop"):
+            for command in ("--check-staged", "--check", "preflight"):
                 with patch.object(sys, "argv", ["board.py", command]):
                     b.run_cli()
-            self.assertEqual(dispatch.call_count, 7)
+            self.assertEqual(dispatch.call_count, 3)
             self.assertIn(b.FEED, b.pointer(self.both, lambda msg: 1))
-        with patch.object(b, "markdown_mode", return_value=False), patch.object(b, "main") as dispatch:
+        with patch.object(b, "markdown_mode", return_value=False), patch.object(b, "_dispatch") as dispatch:
             b.run_cli()
             dispatch.assert_called_once()
+
+    def test_paused_python_api_never_opens_a_reader_or_the_board(self):
+        api = board_worker.board_api
+        with patch.object(api.board, "markdown_mode", return_value=True), \
+                patch.object(api, "_reader", side_effect=AssertionError), \
+                patch.object(api.frontier, "messages", side_effect=AssertionError), \
+                patch.object(api.frontier, "database", side_effect=AssertionError):
+            for operation, arguments in (("checkpoint", {"lanes":["study"], "ack":"old"}),
+                                         ("discover", {"query":"x"}), ("evidence", {"id":"X-01"}),
+                                         *(("tasks", {"action":a}) for a in ("list","take","extend","drop"))):
+                with self.subTest(operation=operation, arguments=arguments):
+                    with self.assertRaisesRegex(ValueError, "FEED.md"):
+                        getattr(api, operation)(**arguments)
+                    result = board_worker.respond({"operation":operation, "arguments":arguments})
+                    self.assertIn("FEED.md", result["error"])
 
     def test_worker_pause_is_reversible(self):
         request = b'{"operation":"checkpoint","arguments":{}}'
         with patch.object(board_worker, "respond", return_value={"result":{}}) as handler:
             with patch.object(board_worker.board_api.board, "markdown_mode", return_value=True):
                 self.assertIn("FEED.md", board_worker.handle_input(request)["error"])
+                request2 = b'{"operation":"tasks","arguments":{"action":"extend"}}'
+                self.assertIn("FEED.md", board_worker.handle_input(request2)["error"])
                 handler.assert_not_called()
             with patch.object(board_worker.board_api.board, "markdown_mode", return_value=False):
                 self.assertIn("result", board_worker.handle_input(request))

@@ -40,10 +40,10 @@ def handle_input(data):
         operation = request.get("operation") if isinstance(request, dict) else None
         args = request.get("arguments") if isinstance(request, dict) else None
         action = args.get("action") if operation == "tasks" and isinstance(args, dict) else None
+        notice = board_api.board.PAUSED
         if (operation == "checkpoint" or action == "take") and not os.environ.get("AGS_AGENT_ID"):
-            return {"error": "Personal operations require a registered AGS_AGENT_ID. " + board_api.board.PAUSED}
-        if action not in ("extend", "drop"):
-            return {"error": board_api.board.PAUSED}
+            notice += " No AGS_AGENT_ID is needed for Markdown."
+        return {"error": notice}
     return respond(request)
 
 

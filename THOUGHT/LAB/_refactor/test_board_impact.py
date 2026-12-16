@@ -21,6 +21,7 @@ def pinned(msg, files):
 
 class ImpactFollowUps(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(api.board, "markdown_mode", return_value=False))
         self.old = {"a/model.py": "a"*40, "b/model.py": "b"*40, "constant": "c"*40}
         self.current = {"a/model.py": "d"*40, "b/model.py": "e"*40}
         self.source = pinned(note("SRC-01"), self.old)

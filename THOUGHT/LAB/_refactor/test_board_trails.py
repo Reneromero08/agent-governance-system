@@ -111,6 +111,7 @@ class FollowUps(TrailFixture):
 class CitationDelivery(TrailFixture):
     def setUp(self):
         super().setUp()
+        self.enterContext(patch.object(api.board, "markdown_mode", return_value=False))
         uri = f"file:trails-{id(self)}?mode=memory&cache=shared"
         self.db = sqlite3.connect(uri, uri=True)
         self.addCleanup(self.db.close)

@@ -23,6 +23,7 @@ class Worker(unittest.TestCase):
                 self.assertIn("error", board_worker.respond(request))
 
     def test_worker_shares_ack_and_claim_state_with_the_cli(self):
+        self.enterContext(patch.object(board_api.board, "markdown_mode", return_value=False))
         uri = f"file:mcp-board-{id(self)}?mode=memory&cache=shared"
         store = sqlite3.connect(uri, uri=True)
         self.addCleanup(store.close)

@@ -1,4 +1,4 @@
-"""Read Hormigua's Lab board. Show up to five threads by default, --all for history."""
+"""Parse and validate Hormigua's Markdown board. Interactive commands are paused."""
 import argparse
 from collections import defaultdict, deque
 from contextlib import closing
@@ -20,7 +20,7 @@ CARDS = BOARD.parent / "_refactor" / "handoffs"
 RECEIPTS = CARDS.parent / ".board-local" / "seen.sqlite3"
 MODE = Path(__file__).with_name("BOARD_MODE")
 FEED = "_refactor/.board-local/FEED.md"
-PAUSED = (f"Markdown trial. Board commands paused. Read with rg '^## ' {FEED} "
+PAUSED = (f"Plain Markdown is the stable board. Board tools are paused. Read with rg '^## ' {FEED} "
           "or rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md. "
           "Post in _refactor/handoffs/. No receipt recorded.")
 HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2} \| (.+))$", re.MULTILINE)
@@ -44,11 +44,11 @@ LEGACY = {
 
 
 def markdown_mode():
-    """One reversible switch for the human-facing entry points."""
+    """Only an explicit CLI setting can opt out of the stable text workflow."""
     try:
-        return MODE.read_text(encoding="ascii").strip() == "markdown"
-    except FileNotFoundError:
-        return False
+        return MODE.read_text(encoding="ascii").strip() != "cli"
+    except (OSError, UnicodeError):
+        return True
 
 
 def field_value(body, field):
@@ -707,7 +707,7 @@ def inbox_page(args, old):
     return inbox(args.inbox, rows, args.limit, args.seen)
 
 
-def main():
+def _dispatch():
     # Post IDs are uppercase. Keep the hook and ordinary reads independent
     # of the optional coordination commands and graph client.
     if len(sys.argv) > 1 and sys.argv[1][:1].islower():
@@ -826,12 +826,14 @@ def main():
 
 
 def run_cli():
-    # Let work already in flight finish without admitting new claims.
+    # Keep the Git checks available without activating reader or coordination tools.
     checks = sys.argv[1:] in (["preflight"], ["--check-staged"], ["--check"])
-    existing = len(sys.argv) > 1 and sys.argv[1] in {"release", "renew", "extend", "drop"}
-    if markdown_mode() and not (checks or existing):
+    if markdown_mode() and not checks:
         raise SystemExit(PAUSED)
-    return main()
+    return _dispatch()
+
+
+main = run_cli
 
 
 if __name__ == "__main__":

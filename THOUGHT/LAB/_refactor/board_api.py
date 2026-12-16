@@ -17,6 +17,11 @@ else:
     import frontier
 
 
+def _require_active():
+    if board.markdown_mode():
+        raise ValueError(board.PAUSED)
+
+
 def _scope(lanes):
     if isinstance(lanes, str) or any(not board_verify.valid_path(lane) for lane in lanes):
         raise ValueError("Use Lab folder names or Lab-relative folders")
@@ -59,6 +64,7 @@ def _links(data, posts, targets, changes, local):
 
 def discover(query, lanes=(), *, semantic=False, related=False, all=False):
     """Keep the compact lexical path offline. Semantic ranking is explicit."""
+    _require_active()
     if not research.terms(query):
         raise ValueError("Provide a research question with at least one word or number")
     warnings = []
@@ -82,6 +88,7 @@ def discover(query, lanes=(), *, semantic=False, related=False, all=False):
 
 def evidence(id, *, expand=()):
     """Inspect a card by ID. Only registered controls and blob checks can be verified."""
+    _require_active()
     if not set(expand) <= {"card", "related", "impact", "verify"}:
         raise ValueError("Unknown evidence expansion")
     warnings = []
@@ -138,6 +145,7 @@ def _reader(write):
 
 def checkpoint(lanes, *, all=False, ack=None):
     """Preview first. An acknowledgment commits only versions the client has already received."""
+    _require_active()
     lanes = _scope(lanes)
     if not lanes:
         raise ValueError("Give the specific lane first")
@@ -167,6 +175,7 @@ def checkpoint(lanes, *, all=False, ack=None):
 
 def tasks(action="list", *, lanes=(), id=None, claim=None, minutes=None):
     """Public open work and owner-bound, expiring reservations. Never publish or close cards."""
+    _require_active()
     warnings = []
     if action == "list":
         if id is not None or claim is not None or minutes is not None:

@@ -23,6 +23,7 @@ else:
 
 class BoardAPI(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(api.board, "markdown_mode", return_value=False))
         self.uri = f"file:board-api-{id(self)}?mode=memory&cache=shared"
         self.db = sqlite3.connect(self.uri, uri=True)
         self.addCleanup(self.db.close)

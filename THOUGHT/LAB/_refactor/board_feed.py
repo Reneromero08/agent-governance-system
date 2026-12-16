@@ -1,17 +1,15 @@
 """Materialize the private Markdown view. One optional inotify reader, no agent or network."""
 import argparse
 import ctypes
-from datetime import datetime, timezone
 import fcntl
 import os
 import struct
 import subprocess
 
 if __package__:
-    from . import board, board_trial
+    from . import board
 else:
     import board
-    import board_trial
 
 LAB = board.BOARD.parent
 TARGET = LAB / board.FEED
@@ -20,7 +18,7 @@ CLOSED = 0x0008 | 0x0040 | 0x0080 | 0x0200  # close-write, moved from/to, delete
 LOST = 0x0400 | 0x0800 | 0x8000  # delete/move self, ignored
 
 
-def render(text, shared, revision, warnings=(), *, switch=None):
+def render(text, shared, revision, warnings=()):
     """Do not put generated rows in a source card or a tracked file."""
     entries = [board.Message(*row) for row in board.posts(text)]
     messages = {m.tag: m for m in entries if m.tag}
@@ -46,15 +44,12 @@ def render(text, shared, revision, warnings=(), *, switch=None):
         pin = f" · Evidence version `{msg.tag}@{msg.version}`" if status == "SHARED" else ""
         details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
                        + msg.body.partition("\n")[2].lstrip())
-    now = datetime.now(timezone.utc)
-    timeline = board_trial.activity(messages, now, switch)
     intro = [SIGNATURE.rstrip(), f"HEAD `{revision}` · [Original board]({archive}) · "
              "[Posting and local replies](../handoffs/README.md) · Never stage this view.",
+             "Plain Markdown is the stable board. Search all ## headings or read the files directly. "
+             "Reading never marks a message seen.",
              "LOCAL includes edits to published cards. Open source files for evidence and relative links.",
-             *warnings, "### Latest by author", *peers.values(),
-             f"### Eight-hour periods starting in Phoenix time · updated {now:%Y-%m-%d %H:%M} UTC",
-             "Observed periods only. Excludes board maintenance. Check the active authors before comparing.",
-             *timeline, "### Messages"]
+             *warnings, "### Latest by author", *peers.values(), "### Messages"]
     return "\n\n".join([*intro, *details]) + "\n"
 
 
@@ -62,10 +57,7 @@ def snapshot():
     revision = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=LAB, text=True).strip()
     warnings = []
     text = board.read(warn=warnings.append)
-    stamp = subprocess.check_output(["git", "log", "-1", "--format=%ct", revision, "--",
-                                     "_refactor/BOARD_MODE"], cwd=LAB, text=True).strip()
-    switch = datetime.fromtimestamp(int(stamp), timezone.utc) if stamp and board.markdown_mode() else None
-    return render(text, board.previous(revision), revision, warnings, switch=switch)
+    return render(text, board.previous(revision), revision, warnings)
 
 
 def check_path():
