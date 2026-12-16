@@ -959,21 +959,31 @@ def homog_core(As, m: int, s: int, rng: DetRNG, trials: int):
         order = list(range(n))
         rng.shuffle(order)
         ok2, _, ids2 = linear_echelon_solve(rows, rhs_list, order)
-        if not ok2 and verify_homog_proof(rows, rhs_list, ids2) and len(ids2) < len(best):
-            best = ids2
+        if not ok2:
+            if not verify_homog_proof(rows, rhs_list, ids2):
+                raise AssertionError("invalid shuffled homogeneous proof")
+            if len(ids2) < len(best):
+                best = ids2
     minfo = proof_minimality_generic([rows[i] for i in sorted(best)])
     if not minfo["inclusion_minimal"]:
         raise AssertionError("homogeneous proof is not an inclusion-minimal circuit")
+    core_rank = minfo["rank"]
+    nullity = minfo["nullity"]
+    size = len(best)
+    selected_rank = rank_vecs([rows[i] for i in sorted(best)])
+    if core_rank != selected_rank or core_rank + nullity != size:
+        raise AssertionError("homogeneous core rank + nullity != size")
     return {
         "ids": sorted(best),
-        "size": len(best),
-        "nullity": minfo["nullity"],
+        "size": size,
+        "nullity": nullity,
+        "core_rank": core_rank,
+        "full_system_rank": rank,
         "inclusion_minimal": minfo["inclusion_minimal"],
         "l_degree_histogram": dict(sorted(Counter(len(meta[i][1]) for i in sorted(best)).items())),
         "raw_natural_size": len(ids),
         "n_rows": len(rows),
         "n_vars": nvars,
-        "rank": rank,
     }
 
 
@@ -1153,7 +1163,7 @@ def main():
             "state_errors": ten["state_errors"],
             "kernel": ten_kernel,
             "exact_full_sat": ten_solve["sat"],
-            "exact_full_rank": ten_solve["rank"],
+            "exact_solver_pivot_rank": ten_solve["rank"],
             "exact_solution_verified_by_python": ten_tab_errors == 0,
         }
     }
@@ -1168,26 +1178,42 @@ def main():
         kb = kernel_basis_from_tuple(As)
         ksum = kernel_word_summary(kb, FORBIDDEN, 4)
         local = audit_local_m4(As)
-        solres = run_c_solver(exe, "full", s, As, sol=expected_sat)
+        solres = run_c_solver(
+            exe, "full", s, As,
+            sol=expected_sat, proof=not expected_sat,
+        )
         sat = solres["sat"]
         if sat != expected_sat:
             raise AssertionError(f"{name} solver mismatch")
         tab_ok = True
         tab_errors = None
+        proof_ok = None
+        proof_n = None
+        proof_hash = None
         if sat:
             tab_errors = verify_sat_tables(As, s, solres["tables"])
             tab_ok = tab_errors == 0
             if not tab_ok:
                 raise AssertionError(f"{name} SAT table verification failed")
+        else:
+            pts = solres["proof_points"]
+            if pts is None or not verify_reduced_proof(As, s, pts):
+                raise AssertionError(f"{name} UNSAT proof verification failed")
+            proof_ok = True
+            proof_n = len(pts)
+            proof_hash = proof_digest(pts)
         entry = {
             "s": s,
             "columns": As,
             "kernel": ksum,
             "local_m4_audit": local,
             "exact_full_sat": sat,
-            "exact_full_rank": solres["rank"],
+            "exact_solver_pivot_rank": solres["rank"],
             "sat_tables_verified_by_python": tab_ok if sat else None,
             "sat_state_errors": tab_errors,
+            "full_unsat_proof_verified_by_python": proof_ok,
+            "full_unsat_proof_equations": proof_n,
+            "full_unsat_proof_digest": proof_hash,
             "i5_free": ksum["i5_free"],
         }
         if name == "A10_QUAD30_FLOOR":
@@ -1373,7 +1399,7 @@ def main():
             "verified_unsat": census[tid]["verified_unsat"],
             "unsat_proof_size": census[tid].get("unsat_proof_size"),
             "unsat_proof_digest": census[tid].get("unsat_proof_digest"),
-            "exact_rank": census[tid]["rank"],
+            "solver_pivot_rank": census[tid]["rank"],
             "A": census[tid]["A"],
         }
         for tid in sorted(census)
@@ -1448,7 +1474,8 @@ def main():
                 "\n".join(str(i) for i in homog["ids"]) + "\n"
             ),
             "homogeneous_D4_L_degree_histogram": None if homog is None else homog["l_degree_histogram"],
-            "homogeneous_D4_core_rank": None if homog is None else homog["rank"],
+            "homogeneous_D4_core_rank": None if homog is None else homog["core_rank"],
+            "homogeneous_D4_full_system_rank": None if homog is None else homog["full_system_rank"],
         })
     r_star = max(minimal_radii)
     observed_radii = sorted(set(minimal_radii))
@@ -1794,8 +1821,20 @@ def main():
         rng_sym.shuffle(perm)
         K2 = [transform_kernel_word(w, gl4, perm) for w in K]
         As2 = tuple_from_kernel(K2, s)
-        res2 = run_c_solver(exe, "full", s, As2)
+        res2 = run_c_solver(
+            exe, "full", s, As2,
+            sol=expect_sat, proof=not expect_sat,
+        )
         sat2 = res2["sat"]
+        if sat2 != expect_sat:
+            raise AssertionError("transformed full SAT label mismatch")
+        if expect_sat:
+            if verify_sat_tables(As2, s, res2["tables"]) != 0:
+                raise AssertionError("transformed full SAT table failed verification")
+        else:
+            pts = res2["proof_points"]
+            if pts is None or not verify_reduced_proof(As2, s, pts):
+                raise AssertionError("transformed full UNSAT proof failed verification")
         br = run_c_solver(exe, "ball", s, As2, R=r_star)
         pred_ball = not br["sat"]
         if pred_ball:
@@ -1812,6 +1851,7 @@ def main():
             "check": f"slot_GL4_gauge_{name}", "s": s, "sat_after": sat2,
             "expected_sat": expect_sat, "pred_ball": pred_ball,
             "pred_hom": pred_hom, "motif_labels_match": ok,
+            "full_status_certificate_verified": True,
         })
     # Residual high-bit GL(d) target change on s=11 anchor (preserves first 8 bits gauge).
     for name, As, expect_sat in (("A11", A11_I6, False), ("W4_11", W4_11, True)):
@@ -1830,7 +1870,19 @@ def main():
             return (v & 255) | (out << 8)
 
         As2 = [[hi_act(c) for c in A] for A in As]
-        res2 = run_c_solver(exe, "full", 11, As2)
+        res2 = run_c_solver(
+            exe, "full", 11, As2,
+            sol=expect_sat, proof=not expect_sat,
+        )
+        if res2["sat"] != expect_sat:
+            raise AssertionError("residual transformed full SAT label mismatch")
+        if expect_sat:
+            if verify_sat_tables(As2, 11, res2["tables"]) != 0:
+                raise AssertionError("residual transformed SAT table failed verification")
+        else:
+            pts = res2["proof_points"]
+            if pts is None or not verify_reduced_proof(As2, 11, pts):
+                raise AssertionError("residual transformed UNSAT proof failed verification")
         pred_ball = not run_c_solver(exe, "ball", 11, As2, R=r_star)["sat"]
         pred_hom, _ = homog_check_unsat(As2, 4, 11)
         ok = (res2["sat"] == expect_sat) and (pred_ball == (not expect_sat)) and (
@@ -1840,6 +1892,7 @@ def main():
             "check": f"residual_highbit_GL3_{name}", "sat_after": res2["sat"],
             "expected_sat": expect_sat, "pred_ball": pred_ball,
             "pred_hom": pred_hom, "motif_labels_match": ok,
+            "full_status_certificate_verified": True,
         })
         sym_total += 1
         sym_pass += 1 if ok else 0
@@ -1896,11 +1949,14 @@ def main():
                 "exact GF(2) solver, split-freeze rule, sample sizes/seeds, scoring metrics, negative controls",
                 "symmetry group used for lifting (r-translation ball centers, slot permutations, input GL(4), gauge re-fix, residual high-bit GL)",
                 "candidate motif template families: translation-lifted Hamming-ball dual shell and homogeneous total-degree-m ANF gluing layer (template schemas only; no fixed radius, witness, or forbidden pattern)",
+                "hard-coded audited peer anchor matrices A10_QUAD30_FLOOR, A11, PURE_I6, B4_STAR, W4_11, Ten, and I7 columns; A11 and PURE_I6 are the two hard-coded anomaly train-core anchors",
             ],
             "automatically_extracted_from_train_cores_only": [
                 "raw dual proofs and inclusion-minimal circuit certificates for every train UNSAT tuple",
                 "per-core minimal Hamming-ball radii, observed radius set and selected R* = max train-core radius",
                 "per-core homogeneous degree-4 compact cores, core nullities and L-degree histograms",
+            ],
+            "evaluated_without_refitting_on_held_out": [
                 "held-out motif labels and scores computed without refitting on held-out data",
             ],
             "homogeneous_motif_note": (
@@ -1909,12 +1965,15 @@ def main():
                 "candidates M_ball_R3 and M_ball_R4 use train-core-derived radii."
             ),
             "not_claimed": (
-                "no hand-coded I6 witness, fixed radius, or fixed forbidden pattern was supplied, "
-                "but the two motif template families are human-supplied. The ball radii and all cores "
-                "are learned from train cores; the homogeneous degree-m candidate has no fitted "
-                "parameter. Loop-2 autonomy outside supplied schema remains OPEN, so a strict reading "
-                "that treats the template family itself as the motif would fail the autonomy criterion. "
-                "No wall crossing is claimed."
+                "No newly authored hand-coded I6 witness, fixed radius, or fixed forbidden pattern was "
+                "injected into the motif compiler or radius selection: fresh witnesses, raw proofs, "
+                "minimal cores and radii are extracted from train cores, and fresh train cores alone "
+                "give observed radii [3,4] and R*=4. The hard-coded A11 and PURE_I6 anomaly anchors are "
+                "human-supplied audited peer inputs included among the 29 train cores, not authored I6 "
+                "witnesses. Both motif template families are human-supplied. The homogeneous degree-m "
+                "candidate has no fitted parameter. Loop-2 autonomy outside the supplied schema remains "
+                "OPEN, so a strict reading that treats the template family itself as the motif would "
+                "fail the autonomy criterion. No wall crossing is claimed."
             ),
         },
         "limits": [

@@ -29,44 +29,54 @@ summary. The replay takes about 3 minutes. Both `-B -W error` and `-B -O -W erro
 produce byte-identical stdout and JSON.
 
 Final digests (normal and `-O` replay identical):
-- stdout SHA-256: `e0b7868f5ef5eda2a2ef407a13d116ce08b6f012b0d8fde23e5cec88cf20cf6f`
+- stdout SHA-256: `5f64efba3e375e36c84f5d37eaf322a3319f10b410050b8bb9fc0a6d9f7830af`
 - `i6_gluing_results.json` SHA-256:
-  `27a080e361d73cebaac1a29433804d4c50e05be1f56a4f0bf660c7ff73adf5ba`
+  `6605ccaaba54bc544bee702414d3ad1846555f2f3cf588f64a2dfea2fb52f60a`
 
 All new source, documentation, and data artifacts are 7-bit ASCII: this report,
 the Python driver, the C solver, and the JSON result.
 
 ## 2. Anchor audit and s=10 / 2-block-gauge reconciliation
 
-The driver independently audits the read-only peer anchors before generating
-fresh tuples:
+All full-system anchor SAT/UNSAT labels are independently checked in Python:
+SAT tables are replayed over every state, and every UNSAT anchor/census reduced
+dual proof is checked bit-exact. In the table below, `exact_solver_pivot_rank`
+is the C solver's pivot count at stop: for SAT systems the solver completes the
+whole system (full pivot rank), while for UNSAT systems it stops at the first
+contradiction, so the field is a solver prefix pivot count rather than a proved
+full coefficient-matrix rank.
 
 | Anchor | Scope | Verified facts |
 | --- | --- | --- |
-| `Ten.lean` | parsed directly from source | 4 readout blocks `[1,2,4,8]`, `[16,32,64,128]`, `[17,34,72,140]`, `[256,512,132,200]`; readout terms `[15,20,16,26,17]`, max ANF degree 4; all 16,384 states exact 0 errors; kernel dim 6, 0 forbidden words, I1..I5 clear; exact full-system SAT rank 3454; SAT tables independently replayed over all 16,384 states by Python. |
-| `A10_QUAD30_FLOOR` | direct exact check | s=10, kernel dim 6 (63 nonzero words), 6 forbidden words all of 5-slot support; I1..I4 clear, I5 fails; quad kills per gauge `[6,6,6,6,6]` (total 30); exact full-system UNSAT rank 3466. |
-| `A11` | direct exact check | s=11, kernel dim 5 (31 nonzero words), 0 forbidden words, I1..I5 pass; exact full-system UNSAT rank 6968; reduced-system raw dual proof 2485 equations verified bit-exact and inclusion-minimal; full 5-slot raw proof 3202 equations verified bit-exact with x=15 multiplicity 1; minimal Hamming-ball radius 4 with 1503-equation core. |
-| `PURE_I6` (`s11_pure_i6_all9_zero_s11`) | direct exact check | s=11, kernel dim 5, 0 forbidden words; all local B1..B4/A2..A4/C1/C2 counts 0 on this audit; exact full-system UNSAT rank 6968; reduced raw proof 2671 equations verified/inclusion-minimal; minimal Hamming-ball radius 3 with a 35-equation core. |
-| `B4_STAR` | direct exact check | s=11, I1..I5 clear; exact full-system SAT rank 6968; SAT tables independently replayed over all 32,768 states by Python. |
-| `W4_11` (`W_{4,11}`) | direct exact check | s=11, I1..I5 clear and local B1..B4/A2..A4/C1/C2 counts 0; exact full-system SAT rank 6968; SAT tables independently replayed over all 32,768 states by Python. |
-| `I7` (`M5_S14_I7_COLS`) | direct homogeneous-layer check | m=5, s=14, kernel dim 11 with 2047/2047 nonzero words obstruction-free; homogeneous D=5 system 10,010 variables, 9,626 equations, rank 8100, inconsistent; raw dual proof 2959 equations verified bit-exact and inclusion-minimal (nullity 1); L-degree histogram `{1:1719, 2:1153, 3:83, 4:3, 5:1}`. |
+| `Ten.lean` | parsed directly from source | 4 readout blocks `[1,2,4,8]`, `[16,32,64,128]`, `[17,34,72,140]`, `[256,512,132,200]`; readout terms `[15,20,16,26,17]`, max ANF degree 4; all 16,384 states exact 0 errors; kernel dim 6, 0 forbidden words, I1..I5 clear; solver full SAT rank 3454; SAT tables independently replayed over all 16,384 states by Python. |
+| `A10_QUAD30_FLOOR` | direct exact check | s=10, kernel dim 6 (63 nonzero words), 6 forbidden words all of 5-slot support; I1..I4 clear, I5 fails; quad kills per gauge `[6,6,6,6,6]` (total 30); solver pivot rank 3466; reduced UNSAT proof 1327 equations extracted and verified bit-exact. |
+| `A11` | direct exact check | s=11, kernel dim 5 (31 nonzero words), 0 forbidden words, I1..I5 pass; solver pivot rank 6968; reduced-system raw dual proof 2485 equations verified bit-exact and inclusion-minimal; full 5-slot raw proof 3202 equations verified bit-exact with x=15 multiplicity 1; minimal Hamming-ball radius 4 with 1503-equation core. |
+| `PURE_I6` (`s11_pure_i6_all9_zero_s11`) | direct exact check | s=11, kernel dim 5, 0 forbidden words; all local B1..B4/A2..A4/C1/C2 counts 0 on this audit; solver pivot rank 6968; reduced raw proof 2671 equations verified/inclusion-minimal; minimal Hamming-ball radius 3 with a 35-equation core. |
+| `B4_STAR` | direct exact check | s=11, I1..I5 clear; solver pivot rank 6968 (full SAT rank); SAT tables independently replayed over all 32,768 states by Python. |
+| `W4_11` (`W_{4,11}`) | direct exact check | s=11, I1..I5 clear and local B1..B4/A2..A4/C1/C2 counts 0; solver pivot rank 6968 (full SAT rank); SAT tables independently replayed over all 32,768 states by Python. |
+| `I7` (`M5_S14_I7_COLS`) | direct homogeneous-layer check | m=5, s=14, kernel dim 11 with 2047/2047 nonzero words locally admissible (0 forbidden local words); homogeneous D=5 system 10,010 variables, 9,626 equations, full-system rank 8100, core rank 2958, inconsistent; raw dual proof 2959 equations verified bit-exact and inclusion-minimal (nullity 1); L-degree histogram `{1:1719, 2:1153, 3:83, 4:3, 5:1}`. |
 
 **s=10 / 2-block gauge reconciliation.** `Ten.lean` already supplies an exact
 SAT s=10 map in the same 2-identity-block normalization
-`A1=[1,2,4,8]`, `A2=[16,32,64,128]` and passes I1..I5 with 0 quad kills.
-`A10_QUAD30_FLOOR` fails I5 with its 6 forbidden 5-slot kernel words and has
-6 quad kills per gauge (30 total) across all five gauges, but those kills are
-properties of that single witness, not a wall of the 2-block gauge. Under I3,
-the 2-block gauge is WLOG for s >= 8. The earlier wording in
-`moonshot_core/TREE_LEDGER.md` that called s=10 a 2-block boundary or claimed
-escaping s=10 requires breaking the gauge was therefore inaccurate and has
-been corrected in place; the bounded Z3 probe recorded in the lab only returned
-`unknown`, not a wall proof. The real gap is the global dual-gluing obstruction
-visible when I1..I5 pass. Note that the `local_m4_audit` JSON counters are
-Wave-36C1 `B1..B4/A2..A4/C1/C2` classes, not the Compass I1..I5 labels: for
-A10 those counters show `B4=6`, while the I1..I4 clear / I5 failure statement
-comes from the kernel forbidden-word check (6 support-5 words, no support<=4
-words).
+`A1=[1,2,4,8]`, `A2=[16,32,64,128]` and passes I1..I5; the prior 0-quad-kill
+check is recorded in `COMPASS_BRIDGE_MEMO.md` (the current anchor JSON does not
+include a quad-kill field for Ten). `A10_QUAD30_FLOOR` fails I5 with its 6
+forbidden 5-slot kernel words and has 6 quad kills per gauge (30 total) across
+all five gauges, but those kills are properties of that single witness, not a
+wall of the 2-block gauge. Under I3, the 2-block gauge is WLOG for s >= 8. The
+earlier wording in `moonshot_core/TREE_LEDGER.md` that called s=10 a 2-block
+boundary or claimed escaping s=10 requires breaking the gauge was therefore
+inaccurate and has been corrected in place; the bounded Z3 probe recorded in
+the lab only returned `unknown`, not a wall proof. The real gap is the global
+dual-gluing obstruction visible when I1..I5 pass.
+
+**local_m4_audit counters are separate Wave-36C1 classes.** The JSON
+`local_m4_audit` counters are not Compass I1..I5 labels: A10 has `B4=6`,
+`C1_3eq=2`, `C2_pair22=1`; A11 has `C1_3eq=4`, `C2_pair22=1`; B4* has
+`C1_3eq=2`, `C2_pair22=1`; PURE_I6 and W_{4,11} have all zero counters; Ten
+does not carry this counter block in the current JSON. For A10 those counters
+show `B4=6`, while the I1..I4 clear / I5 failure statement comes from the
+kernel forbidden-word check (6 support-5 words, no support<=4 words).
 
 ## 3. Frozen deterministic census (s=10 vs s=11)
 
@@ -127,13 +137,16 @@ Every train UNSAT tuple plus the two m=4 anomaly anchors gives 29 train cores
   with 1503 equations; PURE_I6 needs radius 3 with 35 equations.
 - Homogeneous degree-4 layer cores: the natural raw proof on the homogeneous
   D=4 system has 162 equations for A11 and 219 for PURE_I6; deterministic
-  seeded order search compresses them to 82 and 40-equation circuits (nullity
-  1). Fresh train cores compress to sizes 22..192 (natural raw sizes 113..340).
-  A11 L-degree histogram `{1:39, 2:38, 3:4, 4:1}`; PURE_I6
-  `{1:16, 2:19, 3:4, 4:1}`. For I7 m=5 the 2959-equation raw D=5 proof is
-  already an inclusion-minimal circuit and passes the input GL(5) homogeneous
-  symmetry-lift check. I7 is anchor-audit/core-minimality/symmetry-lift scope,
-  not part of the m=4 held-out motif scoring.
+  seeded order search compresses them to A11: 82-equation core with selected-row
+  core rank 81 and nullity 1 (full homogeneous system rank 970) and PURE_I6:
+  40-equation core with core rank 39 and nullity 1 (full homogeneous rank 970).
+  Fresh train cores compress to sizes 22..192 (natural raw sizes 113..340), each
+  satisfying core_rank + nullity == size. A11 L-degree histogram
+  `{1:39, 2:38, 3:4, 4:1}`; PURE_I6 `{1:16, 2:19, 3:4, 4:1}`. For I7 m=5 the
+  2959-equation raw D=5 proof has selected-row core rank 2958, nullity 1 against
+  full-system rank 8100, is already an inclusion-minimal circuit and passes the
+  input GL(5) homogeneous symmetry-lift check. I7 is anchor-audit/core-minimality/
+  symmetry-lift scope, not part of the m=4 held-out motif scoring.
 
 The target constraint in the homogeneous layer is the degree-m coefficient
 of AND_m(x), so m=4 is forced by the model; the extracted cores are
@@ -190,12 +203,19 @@ equivalence for arbitrary readout degree.
 - Verifier boundary control: valid baselines accepted 2/2; duplicates,
   out-of-range x/r points, over-radius restriction, shuffled r labels and
   transplanted A11 proof on PURE_I6 are all rejected (13/13 bogus inputs).
-- Symmetry-lift audit: 9/9 checks pass, covering translation of the r ball
-  center (counted), slot permutation + GL(4,2) input basis + gauge re-fix on
-  A11, PURE_I6, B4*, W_4_11 and Ten with both motif predictors evaluated
-  unconditionally, residual high-bit GL(3) target changes on A11 and W_4_11
-  with both predictors evaluated, and I7 homogeneous D5 under input GL(5).
-  SAT/UNSAT labels and motif labels are invariant in all tested transforms.
+- Symmetry-lift audit: 9/9 checks pass and are narrower than a universal
+  all-motif invariance statement. The translation row verifies that translating
+  the A11 radius-4 ball proof keeps its bit-exact proof validity and radius
+  bound. The slot-permutation + GL(4) input + gauge-refix rows for A11, PURE_I6,
+  B4*, W_4_11 and Ten verify with independent certificates the full SAT table
+  (for SAT) or full reduced dual proof (for UNSAT), the homogeneous degree-4
+  predictor, and the `M_ball_R4` (R*=4) predictor, not `M_ball_R3`. Positive
+  ball proofs are also verified. The residual high-bit GL(3) rows on A11 and
+  W_4_11 likewise independently verify full SAT/UNSAT certificates and those
+  same two predictors, not `M_ball_R3`. The I7 homogeneous D5 row verifies the
+  UNSAT proof after input GL(5) and records `pred_hom` (no separate
+  post-transform full-system status field for I7). No `M_ball_R3` invariance
+  claim and no universal all-motif theorem follows from these rows.
 
 ## 7. Autonomy accounting
 
@@ -205,18 +225,24 @@ Human-supplied:
   controls, and symmetry group;
 - the two candidate **motif template families**: translation-lifted
   Hamming-ball dual shells and the homogeneous total-degree-m ANF gluing layer.
-  The degree m=4 is forced by the target AND_4 polynomial degree.
+  The degree m=4 is forced by the target AND_4 polynomial degree;
+- the hard-coded audited peer anchor matrices (`A10_QUAD30_FLOOR`, `A11`,
+  `PURE_I6`, `B_4*`, `W_{4,11}`, Ten, and I7); in particular `A11` and
+  `PURE_I6` are the two hard-coded anomaly anchors included among the 29
+  train cores, not newly authored I6 witnesses.
 
 Automatically extracted from train cores only:
-- raw dual proofs, inclusion-minimal circuit certificates, minimal ball radii
-  and the selected radius R*=4, homogeneous compact cores and L-degree
-  histograms;
+- raw dual proofs, inclusion-minimal circuit certificates, per-core minimal
+  ball radii and selected R*=4, homogeneous compact cores, core nullities, and
+  L-degree histograms;
 - the ball-radius candidates consume train-core-derived radii only; the
   homogeneous D=4 candidate is a fixed human-supplied template with no fitted
   parameter, evaluated on train/held-out without refitting;
-- fresh tuple labels and extracted proofs are deterministic verifier outputs;
-  held-out labels are never used for motif fitting. No hand-coded I6 witness,
-  fixed radius, forbidden pattern, or held-out label was supplied.
+- held-out motif labels and scores are computed without refitting on held-out
+  data and are recorded as evaluation outputs, not as train-core extractions;
+  fresh tuple labels and extracted proofs are deterministic verifier outputs.
+  No newly authored I6 witness, fixed radius, or forbidden pattern was injected
+  into the motif compiler or radius selection.
 
 Honest limit: both motif template families are human-supplied; only the ball
 radii, cores, and verifier outputs are extracted. If a strict reading counts

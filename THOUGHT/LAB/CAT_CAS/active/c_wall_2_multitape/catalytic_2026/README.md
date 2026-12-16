@@ -66,7 +66,10 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
    candidates plus a human-supplied fixed homogeneous degree-4 gluing template
    evaluated without fitting, with 0 false kills on all verified SAT
    controls/splits, and local-only/corrupted-proof/verifier-boundary negative
-   controls. Results: `catalytic_2026/i6_gluing_results.json`; report:
+   controls. Homogeneous core ranks are exported separately from full-system
+   ranks (A11 core rank 81 vs 970, PURE_I6 39 vs 970; I7 D5 core rank 2958 vs
+   full-system rank 8100; core_rank + nullity == core size verified). Results:
+   `catalytic_2026/i6_gluing_results.json`; report:
    `catalytic_2026/I6_GLUING_STRIKE.md`. Run from repo root with
    `.venv-linux/bin/python -B -W error
    THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i6_gluing_strike.py`
@@ -81,6 +84,26 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
    linear LDC context, and ranked next experiments for the I6 global-gluing
    obstruction. Includes the withdrawn ECCC TR26-044 quarantine. No new
    experiment or wall status change.
+
+8. `catalytic_2026/algebraic_plane_probe.py` and
+   `catalytic_2026/algebraic_plane_results.json` -- algebraic invariants on the
+   157 admissible 2D plane orbits and 961 concrete Ten/B_4*/W_{4,11} control
+   planes, plus a compact slot-pair parity condition separating all 21 excluded
+   orbit classes from all 136 SAT orbits (confusion TP=21, FN=0, FP=0, TN=136;
+   0 control false positives). Report: `catalytic_2026/ALGEBRAIC_PLANE_PROBE.md`.
+   Deterministic `-B -W error` and `-O` replay byte-identical; finite m=4 plane
+   algebra only; all walls remain OPEN.
+
+9. `catalytic_2026/i7_dimension_strike/` -- deterministic pure-stdlib Python
+   plus C99 sparse GF(2) probe for the m=5 homogeneous total-degree-5 layer:
+   I7 anchor audit (kernel dim 11, 2,047/2,047 locally admissible, D5 UNSAT
+   with verified proof), deterministic discovery of inclusion-minimal 2D K* =
+   span{0x73802, 0x889811} inside I7 with a verified 303-equation dual proof,
+   all four proper subspaces (zero + three lines) D5 SAT with verified
+   witnesses, 14 fresh deterministic m=5 locally admissible kernels (3 SAT,
+   11 UNSAT), symmetry and corrupted-certificate controls. Report:
+   `catalytic_2026/i7_dimension_strike/REPORT.md`. All labels are homogeneous
+   D5 layer only; no unrestricted Boolean claim; all walls remain OPEN.
 
 ## Limits
 
