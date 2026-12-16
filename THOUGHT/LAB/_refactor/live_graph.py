@@ -268,12 +268,25 @@ def refresh(live, full=False):
         due = (time.time() - int(meta.get("full", 0)) >= 21600 and
                meta.get("full_generation") != meta.get("generation"))
         if meta.get("root") == str(ROOT) and meta.get("live") == VERSION and not due:
-            before = {Path(p): tuple(row) for p, *row in live.execute("SELECT * FROM stamps")}
+            # Reuse inventory paths. Only deleted files need a new Path object.
+            paths = {str(p): p for p in snapshot[2]}
+            before = {paths.get(row[0]) or Path(row[0]): row[1:]
+                      for row in live.execute("SELECT * FROM stamps")}
     if before:
-        if (meta.get("cbm", "") == token and snapshot[0] == meta["head"]
+        if (meta.get("cbm", "") == token
                 and snapshot[1] == dict(live.execute("SELECT * FROM gitlinks")) and snapshot[2] == before):
-            return False
-        n = write_snapshot(live, snapshot, before, token, bool(token and meta.get("cbm") != token))
+            if snapshot[0] == meta["head"]:
+                return False
+            # The watcher already indexed the working files before the commit.
+            # Keep the content generation and full-scan deadline intact.
+            with live:
+                live.execute("BEGIN IMMEDIATE")
+                live.executemany("INSERT OR REPLACE INTO meta VALUES(?,?)",
+                                 [("head", snapshot[0]), ("updated", str(int(time.time())))])
+                boundary()
+            n = 0
+        else:
+            n = write_snapshot(live, snapshot, before, token, bool(token and meta.get("cbm") != token))
     else:
         with closing(sqlite3.connect(":memory:")) as db:
             db.execute("PRAGMA temp_store=MEMORY")

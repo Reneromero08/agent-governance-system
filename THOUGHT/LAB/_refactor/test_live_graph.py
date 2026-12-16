@@ -401,12 +401,41 @@ class LiveTests(unittest.TestCase):
 
     def test_refresh_skips_unchanged_and_sees_new_head(self):
         self.db.commit()
-        with patch.object(live, "boundary"), patch.object(live, "db_token", return_value=""), \
+        original = dict(self.db.execute("SELECT * FROM meta"))
+        with patch.object(live, "boundary") as check, patch.object(live, "db_token", return_value=""), \
+             patch.object(live, "index", side_effect=AssertionError("redundant scan")), \
              patch.object(live, "inventory", return_value=("abc", {}, self.old)) as inventory:
             self.assertFalse(live.refresh(self.db))
             inventory.return_value = ("def", {}, self.old)
+            check.side_effect = ValueError("wrong checkout")
+            with self.assertRaisesRegex(ValueError, "wrong checkout"):
+                live.refresh(self.db)
+            self.assertEqual(dict(self.db.execute("SELECT * FROM meta")), original)
+            check.side_effect = None
             self.assertTrue(live.refresh(self.db))
-            self.assertEqual(dict(self.db.execute("SELECT * FROM meta"))["head"], "def")
+            result = dict(self.db.execute("SELECT * FROM meta"))
+            self.assertEqual(result, dict(original, head="def", updated=result["updated"]))
+
+    def test_head_change_cannot_hide_invalidations(self):
+        self.db.commit()
+        removed = {self.source: self.old[self.source]}
+        for token, links, stamps in [("new", {}, self.old), ("", {"module": "rev"}, self.old),
+                                     ("", {}, removed)]:
+            with self.subTest(token=token, links=links, size=len(stamps)), \
+                 patch.object(live, "inventory", return_value=("def", links, stamps)), \
+                 patch.object(live, "db_token", return_value=token), \
+                 patch.object(live, "write_snapshot", return_value=0) as write:
+                live.refresh(self.db)
+                write.assert_called_once_with(self.db, ("def", links, stamps), self.old, token, bool(token))
+
+    def test_head_change_cannot_postpone_due_rebuild(self):
+        self.db.execute("UPDATE meta SET value='0' WHERE key IN ('full','full_generation')")
+        self.db.commit()
+        with patch.object(live, "inventory", return_value=("def", {}, self.old)), \
+             patch.object(live, "db_token", return_value=""), patch.object(live, "boundary"), \
+             patch.object(live, "index", wraps=live.index) as scan:
+            live.refresh(self.db)
+            self.assertEqual(scan.call_args.args[2], {})
 
     def add_guides(self, files):
         """Use the real index and digest checks with in-memory file contents."""
