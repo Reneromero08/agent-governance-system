@@ -33,7 +33,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .staged_view import View
+else:
+    from staged_view import View
+
 LAB = Path(__file__).resolve().parent.parent
+view = View(LAB.parents[2])
 ROOT = LAB.parents[2]
 BASELINE = LAB / "tools" / "canon_baseline.json"
 
@@ -80,6 +86,10 @@ BLOCK_EXEMPT = (
 
 
 def audit_dirs() -> list[Path]:
+    if view.blobs is not None:
+        legacy = LAB / "9_claim_audit"
+        return sorted({LAB / "active/c_wall_0_dihedral/wall_and_dynamics_audit"} |
+                      {legacy / p.relative_to(legacy).parts[0] for p in view.blobs if p.is_relative_to(legacy)})
     return [p for p in [LAB / "active/c_wall_0_dihedral/wall_and_dynamics_audit", *sorted(LAB.glob("9_claim_audit/*"))] if (p / "experiments").exists()]
 
 
@@ -93,14 +103,14 @@ def rel(p: Path) -> str:
 def experiment_files() -> list[Path]:
     out: list[Path] = []
     for a in audit_dirs():
-        out.extend(sorted((a / "experiments").glob("*.py")))
+        out.extend(sorted(view.files(a / "experiments", "*.py")))
     return [p for p in out if not p.name.startswith(("_", "tmp_"))]
 
 
 def prereg_files() -> list[Path]:
     out: list[Path] = []
     for a in audit_dirs():
-        out.extend(sorted((a / "goals").glob("PREREG_*.md")))
+        out.extend(sorted(view.files(a / "goals", "PREREG_*.md")))
     return out
 
 
@@ -108,7 +118,7 @@ def note_files() -> list[Path]:
     out: list[Path] = []
     for a in audit_dirs():
         for sub in ("reports", "goals"):
-            out.extend(sorted((a / sub).glob("*.md")))
+            out.extend(sorted(view.files(a / sub, "*.md")))
     return out
 
 
@@ -122,7 +132,7 @@ def baseline() -> set[str]:
 
 
 def docstring_of(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = view.text(path)
     m = re.search(r'^\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S | re.M)
     return m.group(1) if m else ""
 
@@ -147,7 +157,7 @@ def check_experiment(p: Path) -> list[str]:
     else:
         paths = re.findall(r"[\w./-]+\.py", repro)
         roots = (p.parent, p.parent.parent, LAB)
-        if paths and not any((root / q).exists() for q in paths for root in roots):
+        if paths and not any(view.exists(root / q) for q in paths for root in roots):
             errs.append(f"C2 {r}: REPRO names {paths} but no such path exists")
     if carrier and carrier.lower() == "hardware_probe":
         if field(doc, "TAPE_NATIVE") is None:
@@ -159,7 +169,7 @@ def check_experiment(p: Path) -> list[str]:
 
 def check_prereg(p: Path) -> list[str]:
     errs: list[str] = []
-    text = p.read_text(encoding="utf-8", errors="replace")
+    text = view.text(p)
     r = rel(p)
     for name in ("Carrier", "Geometry", "Repro", "Hardware dependency"):
         if not re.search(rf"\*\*{re.escape(name)}:\*\*", text):
@@ -174,7 +184,7 @@ def check_prereg(p: Path) -> list[str]:
 
 def check_note(p: Path) -> list[str]:
     errs: list[str] = []
-    text = p.read_text(encoding="utf-8", errors="replace")
+    text = view.text(p)
     low = text.lower()
     hits = [ph for ph in BLOCK_PHRASES if ph in low]
     if hits:
@@ -190,7 +200,7 @@ def check_note(p: Path) -> list[str]:
 def check_report_contract(p: Path) -> list[str]:
     """C7: every report closes with the next-step contract."""
     errs: list[str] = []
-    text = p.read_text(encoding="utf-8", errors="replace")
+    text = view.text(p)
     m = re.search(r"^##\s+Next step\s*$", text, re.M | re.I)
     if not m:
         return [f"C7 {rel(p)}: missing '## Next step' section"]
@@ -214,25 +224,24 @@ def check_direction() -> list[str]:
     """C10: the direction lock is present and loaded."""
     errs: list[str] = []
     lock = LAB / "DIRECTION_LOCK.md"
-    if not lock.exists():
+    if not view.exists(lock):
         errs.append("C10 DIRECTION_LOCK.md missing")
     else:
-        text = lock.read_text(encoding="utf-8", errors="replace").lower()
+        text = view.text(lock).lower()
         for word in ("catalytic", "entropic", "pi", "dirty tape", "qemu"):
             if word not in text:
                 errs.append(f"C10 DIRECTION_LOCK.md missing '{word}'")
     agents = LAB / "AGENTS.md"
-    if not agents.exists() or DIRECTION not in agents.read_text(
-            encoding="utf-8", errors="replace"):
+    if not view.exists(agents) or DIRECTION not in view.text(agents):
         errs.append("C10 AGENTS.md missing the direction lock string")
     return errs
 
 
 def check_agents() -> list[str]:
     p = LAB / "AGENTS.md"
-    if not p.exists():
+    if not view.exists(p):
         return ["C5 AGENTS.md missing"]
-    text = p.read_text(encoding="utf-8", errors="replace")
+    text = view.text(p)
     if "The substrate is the catalytic tape" not in text:
         return ["C5 AGENTS.md: missing the carrier rule "
                 "('The substrate is the catalytic tape')"]
@@ -253,15 +262,7 @@ def _parse_non_r100(out: str) -> set[str]:
 
 
 def staged_lab_files() -> set[str]:
-    try:
-        out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--cached", "--name-status", "-M",
-             "--diff-filter=ACMR"],
-            capture_output=True, text=True, check=True,
-        ).stdout
-    except Exception:
-        return set()
-    return _parse_non_r100(out)
+    return {rel(p) for p in view.changed(LAB)}
 
 
 def diff_lab_files(ref: str) -> set[str]:
@@ -297,7 +298,7 @@ def main() -> int:
         print(f"[canon_lint] wrote {BASELINE.relative_to(LAB)} with {len(files)} files")
         return 0
 
-    base = baseline()
+    base = baseline() if "--changed" not in args else set()
     staged = staged_lab_files() if "--changed" in args else None
     diff = None
     if "--diff" in args:
@@ -342,4 +343,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--changed" in sys.argv:
+        view = View(LAB.parents[2], staged=True)
     raise SystemExit(main())

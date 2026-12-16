@@ -35,7 +35,13 @@ import tempfile
 from pathlib import Path
 from typing import Iterable, List, Sequence
 
+if __package__:
+    from .staged_view import View
+else:
+    from staged_view import View
+
 LAB = Path(__file__).resolve().parent.parent
+view = View(LAB.parents[2])
 ROOT = LAB.parents[2]
 FRONTIER = LAB / "active/c_wall_2_multitape"
 
@@ -66,7 +72,7 @@ def is_archived_stage(path: Path, frontier_root: Path = FRONTIER) -> bool:
 
 
 def _header_text(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = view.text(path)
     if path.suffix == ".py":
         try:
             tree = ast.parse(text)
@@ -83,7 +89,7 @@ def _is_off_moonshot(text: str) -> bool:
 
 def _check_python_ast(path: Path, rel_label: str) -> List[str]:
     errs: List[str] = []
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = view.text(path)
     try:
         tree = ast.parse(text, filename=str(path))
     except SyntaxError as exc:
@@ -119,10 +125,10 @@ def _check_python_ast(path: Path, rel_label: str) -> List[str]:
 
 
 def _has_crossing_or_override(stage_dir: Path) -> bool:
-    for p in stage_dir.glob("*"):
-        if not p.is_file() or p.suffix not in (".md", ".py", ".txt"):
+    for p in view.files(stage_dir, "*"):
+        if not view.exists(p) or p.suffix not in (".md", ".py", ".txt"):
             continue
-        txt = p.read_text(encoding="utf-8", errors="replace")
+        txt = view.text(p)
         if re.search(r"BRANCH_STATUS\s*:\s*CROSSED\b", txt):
             return True
         if re.search(r"LEAN_OVERRIDE\s*:\s*user_requested\b", txt):
@@ -139,7 +145,7 @@ def check_paths(
     seen_lean_stages = set()
 
     for p in sorted(set(paths)):
-        if not p.exists() or not p.is_file():
+        if view.blobs is None and not p.is_file():
             continue
         if is_archived_stage(p, frontier_root):
             continue
@@ -166,7 +172,7 @@ def check_paths(
         if p.suffix not in (".py", ".md"):
             continue
 
-        full_text = p.read_text(encoding="utf-8", errors="replace")
+        full_text = view.text(p)
         hdr = _header_text(p)
         off_moonshot = _is_off_moonshot(hdr)
 
@@ -204,10 +210,10 @@ def check_paths(
     # M5: Guards the guard
     if check_agents_guard:
         agents = LAB / "AGENTS.md"
-        if not agents.exists():
+        if not view.exists(agents):
             errs.append("M5 THOUGHT/LAB/CAT_CAS/AGENTS.md is missing")
         else:
-            atext = agents.read_text(encoding="utf-8", errors="replace")
+            atext = view.text(agents)
             for token in ("MOONSHOT_BRANCH", "TREE_LEDGER.md", "core_wall2_harness.py", "LEAN_OVERRIDE"):
                 if token not in atext:
                     errs.append(
@@ -218,17 +224,7 @@ def check_paths(
 
 
 def staged_frontier_files() -> List[Path]:
-    try:
-        out = subprocess.run(
-            ["git", "-C", str(ROOT), "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout
-    except Exception:
-        return []
-    prefix = str(FRONTIER.relative_to(ROOT)) + "/"
-    return [ROOT / line for line in out.splitlines() if line.startswith(prefix)]
+    return view.changed(FRONTIER)
 
 
 def all_frontier_files() -> List[Path]:
@@ -324,4 +320,6 @@ def main(argv: Sequence[str]) -> int:
 
 
 if __name__ == "__main__":
+    if "--changed" in sys.argv:
+        view = View(LAB.parents[2], staged=True)
     raise SystemExit(main(sys.argv[1:]))

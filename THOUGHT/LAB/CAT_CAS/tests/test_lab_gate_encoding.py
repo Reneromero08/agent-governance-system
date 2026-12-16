@@ -56,3 +56,40 @@ def test_check_rename_destination_and_skip_unchanged_rename():
               b"M\0THOUGHT/LAB/ORACLE/other.py\0")
     with patch.object(lab_gate.subprocess, "check_output", return_value=staged):
         assert lab_gate.staged_lab_files() == [lab_gate.LAB / "new.md"]
+
+
+def test_lints_use_staged_only_experiments_and_siblings(monkeypatch):
+    from tools import canon_lint, frame_lint, moonshot_lint, staged_view
+
+    view = staged_view.View(lab_gate.ROOT)
+    exp = frame_lint.AUDIT / "experiments" / "only staged.py"
+    stage = moonshot_lint.FRONTIER / "n200_example"
+    candidate = stage / "candidate.py"
+    proof = stage / "lean_proofs" / "sample.lean"
+    report = stage / "STATUS.md"
+    view.blobs = {p: b"oid" for p in (exp, candidate, proof, report)}
+    view.texts = {exp: '"""FRAME: bridge"""', candidate: "import numpy", report: "BRANCH_STATUS: OPEN"}
+    for module in (canon_lint, frame_lint, moonshot_lint):
+        monkeypatch.setattr(module, "view", view)
+    assert exp in frame_lint.experiment_files() and exp in canon_lint.experiment_files()
+    assert any(e.startswith("F3") for e in frame_lint.check())
+    assert any(e.startswith("C1") for e in canon_lint.check_experiment(exp))
+    errors = moonshot_lint.check_paths([candidate, proof], check_agents_guard=False)
+    assert {e[:2] for e in errors} >= {"M1", "M2", "M4"}
+    view.texts[report] = "BRANCH_STATUS: CROSSED"
+    assert not moonshot_lint.check_paths([proof], check_agents_guard=False)
+
+
+def test_index_reader_uses_object_ids_and_rejects_links():
+    from tools.staged_view import View
+
+    view = View(lab_gate.ROOT)
+    path = lab_gate.LAB / "AGENTS.md"
+    view.blobs = {path: b"abc"}
+    with patch.object(view, "git", return_value=b"abc blob 6\nstaged\n") as git:
+        assert view.text(path) == "staged"
+        git.assert_called_once_with("cat-file", "--batch", data=b"abc\n")
+    view.texts.clear()
+    view.blobs[path] = None
+    with pytest.raises(ValueError, match="regular files"):
+        view.text(path)

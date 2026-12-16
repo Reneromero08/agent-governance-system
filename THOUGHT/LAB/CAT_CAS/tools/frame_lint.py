@@ -27,7 +27,13 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from .staged_view import View
+else:
+    from staged_view import View
+
 LAB = Path(__file__).resolve().parent.parent
+view = View(LAB.parents[2])
 AUDIT = LAB / "active/c_wall_0_dihedral/wall_and_dynamics_audit"
 FRAMES = ("bridge", "readout", "calibration")
 FRONTIER_FRAMES = ("bridge", "readout", "calibration", "exploration")
@@ -47,7 +53,7 @@ WITHDRAWAL_MARKS = (
 
 
 def docstring_of(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = view.text(path)
     m = re.search(r'^\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S | re.M)
     return m.group(1) if m else ""
 
@@ -89,7 +95,7 @@ def check_target_paths(targets: list[Path]) -> list[str]:
                         if need not in doc.upper():
                             errs.append(f"F3 {rel}: FRAME is bridge but docstring lacks '{need}'")
             elif p.suffix == ".md":
-                text = p.read_text(encoding="utf-8", errors="replace")
+                text = view.text(p)
                 hit = None
                 for claim in CROSSING_CLAIMS:
                     for m in re.finditer(re.escape(claim), text):
@@ -107,9 +113,9 @@ def check_target_paths(targets: list[Path]) -> list[str]:
 
 def experiment_files():
     out = []
-    if not AUDIT.exists():
+    if view.blobs is None and not AUDIT.exists():
         return out
-    for p in sorted(AUDIT.rglob("experiments/*.py")):
+    for p in sorted(view.files(AUDIT, "experiments/*.py", recursive=True)):
         if p.name == "__init__.py":
             continue
         # scratch files are exempt: a probe that starts with _ is not a result
@@ -123,7 +129,10 @@ def check() -> list[str]:
     errs: list[str] = []
 
     # F1, F2, F3
-    for p in experiment_files():
+    experiments = experiment_files()
+    notes = view.files(AUDIT, "*.md", recursive=True)
+    view.preload(experiments + notes)
+    for p in experiments:
         doc = docstring_of(p)
         rel = p.relative_to(LAB)
         fr = declared_frame(doc)
@@ -142,8 +151,8 @@ def check() -> list[str]:
                                 f"does not declare '{need}'")
 
     # F4. A negation is not a claim: SMALL_WALL_NOT_CROSSED is a token.
-    for p in sorted(AUDIT.rglob("*.md")):
-        text = p.read_text(encoding="utf-8", errors="replace")
+    for p in sorted(notes):
+        text = view.text(p)
         hit = None
         for claim in CROSSING_CLAIMS:
             for m in re.finditer(re.escape(claim), text):
@@ -160,10 +169,10 @@ def check() -> list[str]:
 
     # F5
     agents = LAB / "AGENTS.md"
-    if not agents.exists():
+    if not view.exists(agents):
         errs.append("F5 AGENTS.md is missing")
     else:
-        a = agents.read_text(encoding="utf-8", errors="replace")
+        a = view.text(agents)
         for need in ("FRAME", "bridge", "phase_lock"):
             if need not in a:
                 errs.append(f"F5 THOUGHT/LAB/CAT_CAS/AGENTS.md no longer mentions "
@@ -209,4 +218,6 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if "--changed" in sys.argv:
+        view = View(LAB.parents[2], staged=True)
     raise SystemExit(main(sys.argv[1:]))

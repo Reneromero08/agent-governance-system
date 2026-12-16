@@ -174,7 +174,8 @@ def main() -> int:
     if changed and not frontier_check():
         return 1
     ok = True
-    ok &= run("frame", [sys.executable, str(TOOLS / "frame_lint.py")])
+    frame = [sys.executable, str(TOOLS / "frame_lint.py")]
+    ok &= run("frame", frame + (["--changed"] if changed else []))
     canon = [sys.executable, str(TOOLS / "canon_lint.py")]
     if changed:
         canon.append("--changed")
