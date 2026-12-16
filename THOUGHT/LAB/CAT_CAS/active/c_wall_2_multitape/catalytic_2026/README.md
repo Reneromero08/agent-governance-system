@@ -72,6 +72,16 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
    THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i6_gluing_strike.py`
    (and `-O`). Finite calibration only; all walls remain OPEN.
 
+7. `catalytic_2026/RESEARCH_HORIZON_2026.md` -- broadened abstract-level
+   2025-2026 research scan around C-Wall 3: catalytic TreeEval matching-vector
+   decoders, catalytic time-space lower-bound breakers, sublinear catalytic
+   space algorithms, catalytic class collapses/lossy/robust models, linear
+   matroid/matching in CLP, determinantal sieving, linear delta-matroids,
+   lifted/affine-invariant local-to-global codes, Tseitin proof complexity,
+   linear LDC context, and ranked next experiments for the I6 global-gluing
+   obstruction. Includes the withdrawn ECCC TR26-044 quarantine. No new
+   experiment or wall status change.
+
 ## Limits
 
 All finite prototypes verify finite execution, restoration and negative controls
