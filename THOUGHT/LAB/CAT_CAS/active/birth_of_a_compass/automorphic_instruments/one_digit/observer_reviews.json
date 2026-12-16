@@ -1,0 +1,70 @@
+{
+  "mode": "complementary",
+  "receipt": "53acebef989127867ea6b1abc376960d",
+  "reports": [
+    {
+      "job": "closure",
+      "session": "ses_d82dc1479ffeEXq6ly23JhmFzY",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "79843520cfebe1416f87b38de99696a8f4ddedb4ad110e8667d44cd3a177094f",
+      "answer_sha256": "1321898917aca1a06090df31205d15922a75c92ed73881eaedc7210d5dce3549",
+      "review": "The residual factors through the unseen subspace. We used a full matrix counterexample with simple spectra as well as an eight-generator family."
+    },
+    {
+      "job": "gauge",
+      "session": "ses_d82dc0e92ffeN57LjPDdyB5Lmy",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "c5152100fd47cd7d926ce2774a92e1dc2231d4012d853c727f24c1baa1556cde",
+      "answer_sha256": "ea9a8639e3c135f095bc463f6d288d6000408d6b6ca2150a2d1d1dbedcd17e7e",
+      "review": "Matching spectra does not match branches. We used a commuting local swap and a mixed trace to avoid relying on Euclidean eigenvector angles."
+    },
+    {
+      "job": "hecke",
+      "session": "ses_d82dc0e00ffegQ7jiNxPWKpJqk",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "bb4128215d7aa538e82300e68f3aedcae96b869760fb747adbbf06c9a84ff9c6",
+      "answer_sha256": "4c559356d934a9c0ae0498efee9a65591e6f540a0811d6238794d669245c4f47",
+      "review": "Keep the even partner. A two-branch Hecke representation does not give the odd wave its own scalar Euler product."
+    },
+    {
+      "job": "observability",
+      "session": "ses_d82dc0e29ffeo1zIOVhNRszDZM",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "f3cd17875169efc6f525fa0f63a732c8afd08b1f21e787a002ebfd5735b058ea",
+      "answer_sha256": "93b9ade704e3ea63c57cf62e795486365ebbe55a9c073c51cf0b8eb11b583dbd",
+      "review": "Require an explicit coherent sign experiment. Pre-mix gains need separate justification, and proposed sign changes must respect shared readings."
+    },
+    {
+      "job": "transfer",
+      "session": "ses_d82dc1430ffeo6ZPu85Ni0XWti",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "908a30a11e90c7f37599f539ff02aef4494a8b0c26a4ac6a58ad2455c17e7f34",
+      "answer_sha256": "1e882f4c49b36a64281cf6730cc2cbd939e328ab29e8801541f9dcede188574a",
+      "review": "Isolate both observers and the target. Withhold branch information even from the gas input, then compare against each observer alone and mismatched references."
+    },
+    {
+      "job": "robustness",
+      "session": "ses_d82dc140effeZBL2t29xcYi29L",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "87081a632ec945687415871475ef45e2d634629dcb23cec57a92cc2c2b501604",
+      "answer_sha256": "5097190f319bdd7d3aa031e0a08254509effad5fb7e905168374d3e0f441dbba",
+      "review": "Track the full feasible set with one shared bad-reading location per explanation. A singular reference can make inverse or adjugate checks uninformative."
+    },
+    {
+      "job": "alternative",
+      "session": "ses_d82dc14c4ffeL4qMPKNtMfmxLf",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "54870538ee11a7fbfe3a2e7c07f4b29dbf4dcb155c8fe28ff9dee029be3aa5eb",
+      "answer_sha256": "64ac49f827f30e677097b6587b4459ca57d4319dd8a96106a60c78b61e2b3eba",
+      "review": "Ask which quantities agree across all admissible infinite completions. First show the set is nonempty."
+    },
+    {
+      "job": "adversary",
+      "session": "ses_d82dc13fcffeeZLuVHBRJRXbln",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "4b57f55ae84d8c516920082e66802376dfe8149f3716caa8a7cfb5c3799400aa",
+      "answer_sha256": "fb5c4ec7ba95bf01a6e826bd570623cd47155a4ab98c6f1b215c5477e66f750d",
+      "review": "Synthetic commuting operators can match the proposed products. A separate interference experiment addresses pairing and leaves physical realization open."
+    }
+  ]
+}
