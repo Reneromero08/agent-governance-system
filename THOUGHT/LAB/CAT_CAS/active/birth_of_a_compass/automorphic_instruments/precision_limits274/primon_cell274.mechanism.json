@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_cell274",
+  "title": "Bound the valid contrast error from the two port logs",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSwitch274.lean",
+  "entry_object": "primon_274_per",
+  "exit_object": "primon_274_cell",
+  "objects": [
+    {
+      "object_id": "primon_274_per",
+      "description": "Worst absolute error in one uncorrupted detector log, in units of 1e-12.",
+      "fields": [
+        {
+          "name": "per",
+          "label": "primon274_per",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 1000000000000
+        }
+      ],
+      "witness": {
+        "per": 1
+      }
+    },
+    {
+      "object_id": "primon_274_cell",
+      "description": "Worst error per valid paired contrast, in the same units.",
+      "fields": [
+        {
+          "name": "cell",
+          "label": "primon274_cell",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 2000000000000
+        }
+      ],
+      "witness": {
+        "cell": 2
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_cell274",
+      "src": "primon_274_per",
+      "dst": "primon_274_cell",
+      "law_expr": "cell = per + per",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSwitch274.threshold",
+      "assumptions": [
+        "A normal observation subtracts two logs each within the same error bound."
+      ]
+    }
+  ]
+}

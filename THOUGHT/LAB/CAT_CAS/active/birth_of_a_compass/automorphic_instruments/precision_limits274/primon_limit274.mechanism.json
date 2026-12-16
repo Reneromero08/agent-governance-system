@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_limit274",
+  "title": "Bound the remaining drift when zero is still possible",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassSwitch274.lean",
+  "entry_object": "primon_274_cell",
+  "exit_object": "primon_274_limit",
+  "objects": [
+    {
+      "object_id": "primon_274_cell",
+      "description": "Worst error per valid paired contrast, in the same units.",
+      "fields": [
+        {
+          "name": "cell",
+          "label": "primon274_cell",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 2000000000000
+        }
+      ],
+      "witness": {
+        "cell": 2
+      }
+    },
+    {
+      "object_id": "primon_274_limit",
+      "description": "Largest latent drift consistent with the width bound when zero is feasible.",
+      "fields": [
+        {
+          "name": "limit",
+          "label": "primon274_limit",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 8000000000000
+        }
+      ],
+      "witness": {
+        "limit": 8
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_limit274",
+      "src": "primon_274_cell",
+      "dst": "primon_274_limit",
+      "law_expr": "limit = 4 * cell",
+      "provenance": "derived",
+      "domain_proof_id": "CompassSwitch274.nearby",
+      "assumptions": [
+        "Largest-disagreement adaptive comparison. At most one arbitrary contrast. The signed sum has diameter at most eight times the contrast error and equals twice the drift."
+      ]
+    }
+  ]
+}

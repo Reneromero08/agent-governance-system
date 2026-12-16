@@ -1,0 +1,165 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "5b245cfceae4c8556da7161fb6812bbebfc6e45329c27cce1f0fb79150a16e36",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_limit274.mechanism.json",
+    "mechanism_id": "primon_limit274",
+    "mechanism_receipt_hash": "ba3cfbcb894ca91187280a35be140af06c7e00a76da0f37caaf9f909be878d59",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 1874.0,
+        "description": "Replay drift",
+        "error": null,
+        "passed": true,
+        "predicted": 1874.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "drift"
+      },
+      {
+        "actual": 16.0,
+        "description": "Replay windows",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "windows"
+      },
+      {
+        "actual": 2131.0,
+        "description": "Replay catalogue",
+        "error": null,
+        "passed": true,
+        "predicted": 2131.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "catalogue"
+      },
+      {
+        "actual": 719.0,
+        "description": "Replay blocked",
+        "error": null,
+        "passed": true,
+        "predicted": 719.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "blocked"
+      },
+      {
+        "actual": 672.0,
+        "description": "Replay ingredient",
+        "error": null,
+        "passed": true,
+        "predicted": 672.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "ingredient"
+      },
+      {
+        "actual": 47.0,
+        "description": "Replay unrelated",
+        "error": null,
+        "passed": true,
+        "predicted": 47.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "unrelated"
+      }
+    ],
+    "record_sha256": "9803f90bcc65c6ac210b616214d3ff11f86483585761cca15600ade7b377033b",
+    "upstream_receipt_hash": "55dd9f80f2371e6752eb25a0969f2b88fb132fe57af86813049e53ce066daaf7"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "5b245cfceae4c8556da7161fb6812bbebfc6e45329c27cce1f0fb79150a16e36",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_limit274.mechanism.json",
+      "mechanism_id": "primon_limit274",
+      "mechanism_receipt_hash": "ba3cfbcb894ca91187280a35be140af06c7e00a76da0f37caaf9f909be878d59",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9803f90bcc65c6ac210b616214d3ff11f86483585761cca15600ade7b377033b"
+    },
+    "operation": "evidence_primon_limit274",
+    "parent_receipt_hash": "ba3cfbcb894ca91187280a35be140af06c7e00a76da0f37caaf9f909be878d59",
+    "post_sha256": "6e6c1b8de141b514fa6e13dcf37a87be4afa4bd2f1d024487d1a640225397123",
+    "pre_sha256": "9803f90bcc65c6ac210b616214d3ff11f86483585761cca15600ade7b377033b",
+    "pure_catalytic": false,
+    "receipt_hash": "9b6415a604e0c4a616360e4a497f07297a2b4572d53097a52a454f7799865ff0",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Integer drift bound. Real analysis and numerical enclosures separate.",
+  "transfers": [
+    {
+      "detectable": true,
+      "final": {
+        "limit": 8
+      },
+      "initial": {
+        "per": 1
+      },
+      "lock": "5e2ca856e9480bb1e53482ea99ee137ec12460d51481f053be8b23db4e3b21dc",
+      "mid": {
+        "cell": 2
+      },
+      "point": "aa8503fe1b15346e547de21c5bc0b25d4721ea7a966d73854f84a0eef1a1e34c"
+    },
+    {
+      "detectable": true,
+      "final": {
+        "limit": 96000000000
+      },
+      "initial": {
+        "per": 12000000000
+      },
+      "lock": "b107386cee2bce302c60ee78db33ef18520c2c7984dd0eb97a6fb41dd4229278",
+      "mid": {
+        "cell": 24000000000
+      },
+      "point": "b5b83dab546be7905dd50d2e7dad6901e9c72ae824eea2b1610c5eebebc76e4b"
+    },
+    {
+      "detectable": true,
+      "final": {
+        "limit": 106136890376
+      },
+      "initial": {
+        "per": 13267111297
+      },
+      "lock": "5f632ee1cdecde2a7098020ec212c16fb1708a882efda01956c3c659e14183b0",
+      "mid": {
+        "cell": 26534222594
+      },
+      "point": "7b0f593c5596b8ee71f2662ce78106cbd8b63c0a8ec10c208236ede87f9c7fc8"
+    },
+    {
+      "detectable": false,
+      "final": {
+        "limit": 106136890384
+      },
+      "initial": {
+        "per": 13267111298
+      },
+      "lock": "5b4aeb7f2ef0b23c3672a89262af0bbed6bccca9620c32c6c7fc40a32bc7ecd3",
+      "mid": {
+        "cell": 26534222596
+      },
+      "point": "b6fccf4f43e6627c294421d9278125b2bf618096882b0346f3c402a2f4cfe654"
+    }
+  ]
+}
