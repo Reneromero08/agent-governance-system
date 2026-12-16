@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sqlite3
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -45,6 +46,9 @@ class ComplementaryTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("AGS_LAB_SCRATCH"), "Set AGS_LAB_SCRATCH for receipt tests")
     def test_partial_resume_and_live_revalidation(self):
         scratch = api.resolve_scratch(Path(os.environ["AGS_LAB_SCRATCH"]))
+        store = Path(tempfile.mkdtemp(dir=scratch)) / "delegate"
+        self.enterContext(patch.object(api, "STORE", store))
+        self.enterContext(patch.object(api, "check_ignored"))
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
         db.executescript("""
@@ -82,6 +86,9 @@ class ComplementaryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "simulated interruption"):
                 complementary.execute(api, scratch, self.request)
             key = json.loads(events.getvalue().splitlines()[0])["receipt"]
+            self.assertTrue((store / f"delegate-{key}.json").is_file())
+            self.assertFalse((scratch / f"delegate-{key}.json").exists())
+            scratch = Path(tempfile.mkdtemp(dir=scratch))
             resume = dict(self.request, receipt=key)
             for sid in ("source", "boundary"):
                 persist(sid)

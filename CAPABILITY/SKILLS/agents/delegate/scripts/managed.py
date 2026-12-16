@@ -137,14 +137,16 @@ def evidence(db, sid, commands):
 
 def resume(api, env, scratch, key):
     previous = api.load_receipt(scratch, key)
+    check(previous.get("mode", "managed") == "managed", "Expected a managed receipt")
     sid = previous["session"]
     with api.database(env) as db:
         api.verify(db, sid, True)
         text = api.session_input(db, sid, "managed")
         message = json.loads(text.rsplit("\n\n", 1)[-1])
-        check(text.startswith(RULES) and message["turn"] == key and message["goal"] == previous["goal"]
+        check(text.startswith(RULES) and message["turn"] == key and ("goal" not in previous or message["goal"] == previous["goal"])
               and hashlib.sha256(text.encode()).hexdigest() == previous["prompt_sha256"],
               "Stale or mismatched managed receipt")
+        previous["goal"] = message["goal"]  # Bound by the verified prompt digest.
         granted = set()
         for raw, in db.execute("SELECT data FROM session_message WHERE session_id=? AND type='user'",
                                (sid,)):
@@ -193,8 +195,8 @@ def commit(api, previous, request):
 def execute(api, scratch, request, phase):
     check(isinstance(request, dict), "Expected a JSON object")
     # Serialize resumes. A second writer must see the first turn's updated session.
-    writer = api.GuardedWriter.for_directory(scratch)
-    with writer.open_auto(scratch / "delegate-managed.lock", "a") as lock:
+    store, writer = api.session_store()
+    with writer.open_auto(store / "delegate-managed.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         previous = resume(api, os.environ, scratch, request["receipt"]) if "receipt" in request else {}
         if phase == "commit":
@@ -228,10 +230,8 @@ def execute(api, scratch, request, phase):
         check(all(current[p] == known[p] for p in known.keys() - files.keys()),
               "Another editor changed a previously reviewed file")
         with api.database(env) as db:
-            edits, checks, passed = evidence(db, report["session"], request.get("commands", []))
-        api.save_receipt(scratch, key, goal=goal, session=report["session"], hashes=current,
+            _, checks, passed = evidence(db, report["session"], request.get("commands", []))
+        api.save_receipt(key, mode="managed", session=report["session"], hashes=current,
                          prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
-                         passed=passed, checks=checks, edits=edits, children=report["children"],
-                         last_step_input=report["last_step_input"],
-                         review=request.get("review"), previous=request.get("receipt"))
+                         children=report["children"], previous=request.get("receipt"))
         return dict(report, receipt=key, hashes=current, checks=checks, passed=passed)

@@ -35,6 +35,6 @@ Use the reports as proposals. Independently check any changes or conclusions. Wh
 
 ## Recover a partial batch
 
-Progress on stderr includes the batch `receipt` and each verified job. The final JSON on stdout includes answers, session IDs, input and answer hashes, and `reused` per job. The dispatcher stores session references and hashes in Scratch. It has no fixed research deadline.
+Progress on stderr includes the batch `receipt` and each verified job. The final JSON on stdout includes answers, worker references, input and answer hashes, and `reused` per job. The dispatcher stores session IDs and hashes under `LAW/CONTRACTS/_runs/delegate/`. It has no fixed research deadline.
 
-If a worker fails, diagnose the failure and repeat the same request with the batch token in a top-level `receipt` field. Keep the same workspace, Scratch and OpenCode session store. Completed jobs are reverified and read from their original sessions. Only jobs without a verified record run again. An incomplete batch does not produce a combined result. A failed route or receipt check must be reported and resolved. Changed evidence or assignments require a new batch.
+If a worker fails, diagnose the failure and repeat the same request with the batch token in a top-level `receipt` field. Keep the same workspace and OpenCode session store. Completed jobs are reverified and read from their original sessions. Only jobs without a verified record run again. An incomplete batch does not produce a combined result. A failed route or receipt check must be reported and resolved. Changed evidence or assignments require a new batch.

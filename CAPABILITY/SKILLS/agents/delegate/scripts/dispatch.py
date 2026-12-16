@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import json
@@ -130,13 +131,13 @@ def verify(db, session, work):
     for sid, parent, agent, outcome in sessions:
         expected = (agent == "build" and parent is None if sid == session else
                     work and parent == session and agent == "general")
-        require(expected and outcome == "succeeded", f"Unverified agent or completion in {sid}")
+        require(expected and outcome == "succeeded", f"Unverified agent or completion in worker {text_digest(sid)[:20]}")
         messages = [json.loads(row[0]) for row in db.execute(
             "SELECT data FROM session_message WHERE session_id=? AND type='assistant' ORDER BY seq",
             (sid,))]
         require(messages and all(pinned(m.get("model")) for m in messages),
-                f"Missing or wrong provider/model in {sid}")
-        require(messages[-1].get("finish") == "stop", f"Incomplete response in {sid}")
+                f"Missing or wrong provider/model in worker {text_digest(sid)[:20]}")
+        require(messages[-1].get("finish") == "stop", f"Incomplete response in worker {text_digest(sid)[:20]}")
     return sorted(s[0] for s in sessions if s[0] != session)
 
 
@@ -183,36 +184,89 @@ def dispatch(env, contract, job, brief, work):
     return dict(report, job=job)
 
 
-def load_receipt(scratch, key):
+STORE = ROOT / "LAW/CONTRACTS/_runs/delegate"
+
+
+def session_store():
+    """One ignored, durable store shared across turns and Scratch allocations."""
+    require(STORE.resolve() == STORE and not _is_ram_backed(STORE),
+            "Delegate records need a real disk directory without symlinks")
+    check_ignored()
+    writer = GuardedWriter.for_directory(STORE, durable=True)
+    writer.open_commit_gate()
+    writer.mkdir_auto(STORE, mode=0o700)
+    return STORE, writer
+
+
+def check_ignored():
+    probe = STORE / "delegate-probe.json"
+    ignored = subprocess.run(["git", "check-ignore", "-q", "--", str(probe)], cwd=ROOT)
+    tracked = subprocess.check_output(["git", "ls-files", "--", str(STORE)], cwd=ROOT)
+    require(ignored.returncode == 0 and not tracked, "Delegate store must be ignored and untracked")
+
+
+def receipt_path(scratch, key):
     require(isinstance(key, str) and re.fullmatch("[0-9a-f]{32}", key),
             "Use the receipt from the previous phase")
-    path = scratch/f"delegate-{key}.json"
-    require(path.is_file() and not path.is_symlink(), "Missing receipt in this Scratch")
-    receipt = json.loads(path.read_text())
+    name = f"delegate-{key}.json"
+    path = STORE / name
+    require(STORE.resolve() == STORE, "Invalid delegate directory")
+    if not path.exists() and not path.is_symlink():
+        path = scratch / name  # Pre-migration receipts remain usable in place.
+    require(path.is_file() and not path.is_symlink(), "Missing or invalid delegate receipt")
+    return path
+
+
+def load_receipt(scratch, key):
+    receipt = json.loads(receipt_path(scratch, key).read_text())
     require(receipt["cwd"] == str(Path.cwd()) and receipt["model"] == MODEL,
             "Wrong workspace or model")
     return receipt
 
 
-def save_receipt(scratch, key, **fields):
-    writer = GuardedWriter.for_directory(scratch)
-    with writer.open_auto(scratch / f"delegate-{key}.json", "x") as out:
+def save_receipt(key, **fields):
+    store, writer = session_store()
+    require(re.fullmatch("[0-9a-f]{32}", key), "Invalid delegate receipt")
+    target = store / f"delegate-{key}.json"
+    require(not target.exists() and not target.is_symlink(), "Duplicate receipt")
+    pending = store / f"{secrets.token_hex(16)}.pending"
+    with writer.open_auto(pending, "x") as out:
         json.dump(dict(model=MODEL, cwd=str(Path.cwd()), **fields), out)
+    writer.safe_rename(pending, target)
+
+
+def text_digest(goal):
+    return hashlib.sha256(goal.encode()).hexdigest()
+
+
+def public_result(result):
+    """Return local lookup handles in place of provider session metadata."""
+    result = dict(result)
+    if "reports" in result:
+        result["reports"] = [public_result(r) for r in result["reports"]]
+    if "session" in result:
+        result["worker_ref"] = text_digest(result.pop("session"))[:20]
+    if "children" in result:
+        result["helper_count"] = len(result.pop("children"))
+    return result
 
 
 def verify_exploration(db, receipt):
+    require(receipt.get("mode", "explore") == "explore", "Expected exploration receipt")
     sessions = receipt["sessions"]
     require(isinstance(sessions, list) and all(map(nonempty, sessions))
             and len(sessions) == len(set(sessions)) >= 2, "Invalid exploration sessions")
+    expected = (text_digest(receipt["goal"]) if "goal" in receipt else receipt["goal_sha256"])
     assignments = set()
     for sid in sessions:
         verify(db, sid, False)
         text = session_input(db, sid, "explore")
         brief = json.loads(text.rsplit("\n\n", 1)[-1])
-        require(text.startswith(RULES) and brief["goal"] == receipt["goal"] and
+        require(text.startswith(RULES) and text_digest(brief["goal"]) == expected and
                 nonempty(brief["assignment"]), "Exploration goal or input mismatch")
         assignments.add(brief["assignment"])
     require(len(assignments) == len(sessions), "Repeated assignment")
+    return brief["goal"]
 
 
 def prepare(request, work, scratch):
@@ -229,8 +283,8 @@ def prepare(request, work, scratch):
     require(nonempty(request.get("synthesis")), "Coordinator synthesis is required")
     receipt = load_receipt(scratch, request.get("receipt"))
     with database(os.environ) as db:
-        verify_exploration(db, receipt)
-    return jobs, dict(goal=receipt["goal"], context=context, synthesis=request["synthesis"])
+        goal = verify_exploration(db, receipt)
+    return jobs, dict(goal=goal, context=context, synthesis=request["synthesis"])
 
 
 RAM_FSTYPES = frozenset({"tmpfs", "ramfs"})
@@ -308,15 +362,16 @@ def main():
     work = args.phase == "work"
     scratch = resolve_scratch(args.scratch)
     request = json.load(sys.stdin)
+    session_store()  # Check storage before starting paid work.
     if args.phase == "complementary":
         import complementary
         result = complementary.execute(sys.modules[__name__], scratch, request)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
         return
     if args.phase in ("managed", "commit"):
         import managed
         result = managed.execute(sys.modules[__name__], scratch, request, args.phase)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
         return
     jobs, brief = prepare(request, work, scratch)
     env, contract = environment(scratch, work)
@@ -329,9 +384,13 @@ def main():
         key = secrets.token_hex(16)
         sessions = [r["session"] for r in reports]
         require(len(set(sessions)) == len(jobs), "Repeated exploration session")
-        save_receipt(scratch, key, goal=brief["goal"], sessions=sessions)
-        result["receipt"] = key
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+        save_receipt(key, mode="explore", goal_sha256=text_digest(brief["goal"]), sessions=sessions)
+    else:
+        key = secrets.token_hex(16)
+        save_receipt(key, mode="work", previous=request["receipt"],
+                     workers=[dict(session=r["session"], children=r["children"]) for r in reports])
+    result["receipt"] = key
+    print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

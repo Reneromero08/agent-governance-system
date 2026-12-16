@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-16 — Delegation receipts
+
+- Save verified OpenCode session IDs in `LAW/CONTRACTS/_runs/delegate/`.
+  Return worker references for reports and keep older Scratch receipts readable.
+
 ## 2026-12-16 — Governance critic
 
 - Distinguish numbered signal-routing comments and empty live gate reports

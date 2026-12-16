@@ -55,6 +55,51 @@ class SessionTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 api.verify_exploration(self.db, dict(receipt, **change))
 
+    @unittest.skipUnless(os.environ.get("AGS_LAB_SCRATCH"), "Needs disk Scratch")
+    def test_resume_without_original_scratch(self):
+        root = Path(tempfile.mkdtemp(dir=os.environ["AGS_LAB_SCRATCH"]))
+        self.enterContext(patch.object(api, "STORE", root / "delegate"))
+        self.enterContext(patch.object(api, "check_ignored"))
+        for sid in ("one", "two"):
+            self.session(sid, "explore")
+        api.save_receipt(KEY, mode="explore", goal_sha256=api.text_digest("fix"),
+                         sessions=["one", "two"])
+        receipt = api.load_receipt(root / "new", KEY)
+        self.assertNotIn("goal", receipt)
+        self.assertEqual(api.verify_exploration(self.db, receipt), "fix")
+        with self.assertRaises(ValueError):
+            api.save_receipt(KEY, mode="work")
+        with self.assertRaises(ValueError):
+            api.receipt_path(root, "../unsafe")
+        text = self.session("lead")
+        # The prompt commits to the original KEY, so a new turn key cannot resume it.
+        self.db.commit()
+        fields = dict(mode="managed", session="lead", hashes={}, prompt_sha256=api.text_digest(text))
+        api.save_receipt("2" * 32, **fields)
+        with patch.object(api, "database", return_value=self.db):
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                managed.resume(api, {}, root, "2" * 32)
+        with patch.object(api, "load_receipt", return_value=fields), patch.object(api, "database", return_value=self.db):
+            self.assertEqual(managed.resume(api, {}, root, KEY)["goal"], "fix")
+
+    def test_existing_legacy_receipt_and_ignored_store(self):
+        api.check_ignored()
+        with patch.object(api.subprocess, "check_output", return_value=b"tracked.json"):
+            with self.assertRaisesRegex(ValueError, "untracked"):
+                api.check_ignored()
+        with patch.object(api, "STORE", api.ROOT / "never-written"), patch.object(
+                Path, "is_file", return_value=True), patch.object(Path, "is_symlink", return_value=False):
+            self.assertEqual(api.receipt_path(Path("scratch"), KEY), Path("scratch") / f"delegate-{KEY}.json")
+
+    def test_public_result_keeps_answers_and_handles(self):
+        raw = dict(receipt=KEY, reports=[dict(session="ses_example", children=["ses_child"], answer="ok")])
+        safe = api.public_result(raw)
+        self.assertNotIn("ses_", json.dumps(safe))
+        self.assertEqual(safe["reports"][0]["helper_count"], 1)
+        self.assertEqual(safe["reports"][0]["answer"], "ok")
+        self.assertEqual(safe["receipt"], KEY)
+        self.assertEqual(raw["reports"][0]["session"], "ses_example")
+
     def test_one_level_only(self):
         self.session("lead")
         self.session("helper", parent="lead")

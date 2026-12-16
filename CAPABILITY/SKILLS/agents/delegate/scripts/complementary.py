@@ -55,7 +55,7 @@ def recover(api, env, path, prompt):
     with api.database(env) as db:
         api.verify(db, sid, False)
         api.require(api.session_input(db, sid, MODE) == prompt.strip(), "Changed worker input")
-        # Fetch only final assistant text. Scratch holds pointers and digests.
+        # Fetch only final assistant text. The run store holds pointers and digests.
         rows = db.execute("""
             SELECT data FROM session_part WHERE session_id=? AND type='text'
               AND message_id=(SELECT id FROM session_message WHERE session_id=?
@@ -84,7 +84,7 @@ def execute(api, scratch, request):
     if "receipt" in request:
         api.require(receipt["inputs"] == manifest, "Changed brief or jobs. Start a fresh batch.")
     else:
-        api.save_receipt(scratch, key, mode=MODE, inputs=manifest)
+        api.save_receipt(key, mode=MODE, inputs=manifest)
 
     def progress(**status):
         print(json.dumps(dict(receipt=key, **status)), file=sys.stderr, flush=True)
@@ -92,12 +92,17 @@ def execute(api, scratch, request):
     progress(status="started")
     started = monotonic()
     results = {}
-    writer = api.GuardedWriter.for_directory(scratch)
-    with (scratch / f"delegate-{key}.json").open("r") as lock:
+    store, writer = api.session_store()
+    receipt_path = api.receipt_path(scratch, key)
+    with receipt_path.open("r") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         pending = {}
         for job, text in prompts.items():
-            path = scratch / f"result-{manifest[job]}.json"
+            path = store / f"result-{manifest[job]}.json"
+            if receipt_path.parent == scratch and not (path.exists() or path.is_symlink()):
+                legacy = scratch / path.name
+                if legacy.exists() or legacy.is_symlink():
+                    path = legacy
             if path.exists() or path.is_symlink():
                 results[job] = dict(recover(api, env, path, text), reused=True)
                 progress(job=job, status="reused")
