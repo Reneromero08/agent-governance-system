@@ -1,0 +1,1469 @@
+{
+  "checks": {
+    "agreement_signature_exact": true,
+    "agreement_signature_zero_collisions": true,
+    "all_base_tables_valid": true,
+    "all_clock_groups_noncyclic": true,
+    "all_explicit_counterexamples_verified": true,
+    "all_group_axioms_verified": true,
+    "all_passed": true,
+    "five_models_present": true,
+    "pair_invariant_precision_one": true,
+    "pair_invariant_recall_one": true,
+    "pair_invariant_zero_collisions": true,
+    "pair_invariant_zero_false_negatives": true,
+    "pair_invariant_zero_false_positives": true,
+    "scalar_H_refuted_on_all_models": true,
+    "tape_negative_corruption_detected": true,
+    "tape_negative_omission_detected": true,
+    "tape_restored_and_sha256_matched": true
+  },
+  "contract": {
+    "qualification": "For homomorphic rates, K_ij is the stabilizer subgroup, D_ij is the image subgroup, and any nonempty agreement set is a coset of K_ij. For nonlinear rates, K_ij and D_ij are the corresponding coincidence and difference orbit sets.",
+    "replacement_agreement_signature": "For every i<j, the full phase agreement set {g: A_i(g)=A_j(g)} must be empty.",
+    "replacement_pair_invariant": "Index pairs by (K_ij, D_ij), where K_ij={g: rho_i(g)=rho_j(g)} and D_ij={rho_i(g)-rho_j(g): g in G}; accept iff a_j-a_i is not in D_ij for every i<j.",
+    "scalar_H_definition": "H(i,j)=|{g in G: rho_i(g)=rho_j(g)}|",
+    "scalar_H_verdict": "Insufficient on non-cyclic clocks and nonlinear rate actions; full scalar-H symmetry can hide collisions."
+  },
+  "models": [
+    {
+      "base_intercepts": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "base_valid": true,
+      "clock_group": "Z2xZ2",
+      "exhaustive_permutations": {
+        "accepted_by_agreement_signature": 8,
+        "accepted_by_pair_invariant": 8,
+        "accepted_with_collision": 0,
+        "agreement_accepted_with_collision": 0,
+        "agreement_false_negatives": 0,
+        "agreement_false_positives": 0,
+        "agreement_precision": 1.0,
+        "agreement_recall": 1.0,
+        "agreement_signature_exact": true,
+        "all_candidates_preserve_scalar_H": true,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "invalid_bruteforce": 16,
+        "pair_invariant_exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total": 24,
+        "valid_bruteforce": 8
+      },
+      "explicit_counterexample": {
+        "agreement_signature_rejects": true,
+        "base_intercepts": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "collision_witness": {
+          "i": 0,
+          "j": 3,
+          "phase": "(1,0)",
+          "phase_index": 2,
+          "value": 2
+        },
+        "edited_intercepts": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "nonempty_agreement_sets": [
+          {
+            "coset_of_K": true,
+            "pair": [
+              0,
+              3
+            ],
+            "phases": [
+              "(1,0)",
+              "(1,1)"
+            ],
+            "size": 2
+          },
+          {
+            "coset_of_K": true,
+            "pair": [
+              1,
+              2
+            ],
+            "phases": [
+              "(1,0)",
+              "(1,1)"
+            ],
+            "size": 2
+          }
+        ],
+        "pair_invariant_rejects": true,
+        "scalar_H_after_edit": [
+          [
+            4,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            4,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            4
+          ]
+        ],
+        "scalar_H_preserved_every_pair": true,
+        "table_valid_after_edit": false,
+        "tau": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "group_axioms_verified": true,
+      "group_is_cyclic": false,
+      "group_order": 4,
+      "model": "Z2xZ2_order4",
+      "note": "Non-cyclic clock with homomorphic rates rho_i(g)=chi(g)*u_i into F2^2; every off-diagonal H(i,j) equals |ker chi|.",
+      "pair_invariant": {
+        "0,1": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        },
+        "0,2": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        },
+        "0,3": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        },
+        "1,2": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        },
+        "1,3": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        },
+        "2,3": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 2
+        }
+      },
+      "rate_homomorphism_flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates_homomorphic": true,
+      "scalar_H_diagonal": 4,
+      "scalar_H_matrix": [
+        [
+          4,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          4
+        ]
+      ],
+      "scalar_H_offdiag_uniform": 2,
+      "symbol_count": 4,
+      "symbols": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "base_intercepts": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "base_valid": true,
+      "clock_group": "Z2xZ4",
+      "exhaustive_permutations": {
+        "accepted_by_agreement_signature": 8,
+        "accepted_by_pair_invariant": 8,
+        "accepted_with_collision": 0,
+        "agreement_accepted_with_collision": 0,
+        "agreement_false_negatives": 0,
+        "agreement_false_positives": 0,
+        "agreement_precision": 1.0,
+        "agreement_recall": 1.0,
+        "agreement_signature_exact": true,
+        "all_candidates_preserve_scalar_H": true,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "invalid_bruteforce": 16,
+        "pair_invariant_exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total": 24,
+        "valid_bruteforce": 8
+      },
+      "explicit_counterexample": {
+        "agreement_signature_rejects": true,
+        "base_intercepts": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "collision_witness": {
+          "i": 0,
+          "j": 3,
+          "phase": "(1,0)",
+          "phase_index": 4,
+          "value": 2
+        },
+        "edited_intercepts": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "nonempty_agreement_sets": [
+          {
+            "coset_of_K": true,
+            "pair": [
+              0,
+              3
+            ],
+            "phases": [
+              "(1,0)",
+              "(1,1)",
+              "(1,2)",
+              "(1,3)"
+            ],
+            "size": 4
+          },
+          {
+            "coset_of_K": true,
+            "pair": [
+              1,
+              2
+            ],
+            "phases": [
+              "(1,0)",
+              "(1,1)",
+              "(1,2)",
+              "(1,3)"
+            ],
+            "size": 4
+          }
+        ],
+        "pair_invariant_rejects": true,
+        "scalar_H_after_edit": [
+          [
+            8,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            8,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            8,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            8
+          ]
+        ],
+        "scalar_H_preserved_every_pair": true,
+        "table_valid_after_edit": false,
+        "tau": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "group_axioms_verified": true,
+      "group_is_cyclic": false,
+      "group_order": 8,
+      "model": "Z2xZ4_order8",
+      "note": "Non-cyclic clock with homomorphic rates rho_i(g)=chi(g)*u_i into F2^2; every off-diagonal H(i,j) equals |ker chi|.",
+      "pair_invariant": {
+        "0,1": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "0,2": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "0,3": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "1,2": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "1,3": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "2,3": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(0,2)",
+            "(0,3)"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        }
+      },
+      "rate_homomorphism_flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates_homomorphic": true,
+      "scalar_H_diagonal": 8,
+      "scalar_H_matrix": [
+        [
+          8,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          8,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          8
+        ]
+      ],
+      "scalar_H_offdiag_uniform": 4,
+      "symbol_count": 4,
+      "symbols": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "base_intercepts": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "base_valid": true,
+      "clock_group": "D4",
+      "exhaustive_permutations": {
+        "accepted_by_agreement_signature": 8,
+        "accepted_by_pair_invariant": 8,
+        "accepted_with_collision": 0,
+        "agreement_accepted_with_collision": 0,
+        "agreement_false_negatives": 0,
+        "agreement_false_positives": 0,
+        "agreement_precision": 1.0,
+        "agreement_recall": 1.0,
+        "agreement_signature_exact": true,
+        "all_candidates_preserve_scalar_H": true,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "invalid_bruteforce": 16,
+        "pair_invariant_exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total": 24,
+        "valid_bruteforce": 8
+      },
+      "explicit_counterexample": {
+        "agreement_signature_rejects": true,
+        "base_intercepts": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "collision_witness": {
+          "i": 0,
+          "j": 3,
+          "phase": "r0s1",
+          "phase_index": 1,
+          "value": 2
+        },
+        "edited_intercepts": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "nonempty_agreement_sets": [
+          {
+            "coset_of_K": true,
+            "pair": [
+              0,
+              3
+            ],
+            "phases": [
+              "r0s1",
+              "r1s1",
+              "r2s1",
+              "r3s1"
+            ],
+            "size": 4
+          },
+          {
+            "coset_of_K": true,
+            "pair": [
+              1,
+              2
+            ],
+            "phases": [
+              "r0s1",
+              "r1s1",
+              "r2s1",
+              "r3s1"
+            ],
+            "size": 4
+          }
+        ],
+        "pair_invariant_rejects": true,
+        "scalar_H_after_edit": [
+          [
+            8,
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            8,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            8,
+            4
+          ],
+          [
+            4,
+            4,
+            4,
+            8
+          ]
+        ],
+        "scalar_H_preserved_every_pair": true,
+        "table_valid_after_edit": false,
+        "tau": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "group_axioms_verified": true,
+      "group_is_cyclic": false,
+      "group_order": 8,
+      "model": "D4_order8",
+      "note": "Non-cyclic clock with homomorphic rates rho_i(g)=chi(g)*u_i into F2^2; every off-diagonal H(i,j) equals |ker chi|.",
+      "pair_invariant": {
+        "0,1": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "0,2": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "0,3": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "1,2": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "1,3": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        },
+        "2,3": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "r0s0",
+            "r1s0",
+            "r2s0",
+            "r3s0"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 4
+        }
+      },
+      "rate_homomorphism_flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates_homomorphic": true,
+      "scalar_H_diagonal": 8,
+      "scalar_H_matrix": [
+        [
+          8,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          8,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          8
+        ]
+      ],
+      "scalar_H_offdiag_uniform": 4,
+      "symbol_count": 4,
+      "symbols": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "base_intercepts": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "base_valid": true,
+      "clock_group": "S3",
+      "exhaustive_permutations": {
+        "accepted_by_agreement_signature": 8,
+        "accepted_by_pair_invariant": 8,
+        "accepted_with_collision": 0,
+        "agreement_accepted_with_collision": 0,
+        "agreement_false_negatives": 0,
+        "agreement_false_positives": 0,
+        "agreement_precision": 1.0,
+        "agreement_recall": 1.0,
+        "agreement_signature_exact": true,
+        "all_candidates_preserve_scalar_H": true,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "invalid_bruteforce": 16,
+        "pair_invariant_exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total": 24,
+        "valid_bruteforce": 8
+      },
+      "explicit_counterexample": {
+        "agreement_signature_rejects": true,
+        "base_intercepts": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "collision_witness": {
+          "i": 0,
+          "j": 3,
+          "phase": "021",
+          "phase_index": 1,
+          "value": 2
+        },
+        "edited_intercepts": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "nonempty_agreement_sets": [
+          {
+            "coset_of_K": true,
+            "pair": [
+              0,
+              3
+            ],
+            "phases": [
+              "021",
+              "102",
+              "210"
+            ],
+            "size": 3
+          },
+          {
+            "coset_of_K": true,
+            "pair": [
+              1,
+              2
+            ],
+            "phases": [
+              "021",
+              "102",
+              "210"
+            ],
+            "size": 3
+          }
+        ],
+        "pair_invariant_rejects": true,
+        "scalar_H_after_edit": [
+          [
+            6,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            6,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            6,
+            3
+          ],
+          [
+            3,
+            3,
+            3,
+            6
+          ]
+        ],
+        "scalar_H_preserved_every_pair": true,
+        "table_valid_after_edit": false,
+        "tau": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "group_axioms_verified": true,
+      "group_is_cyclic": false,
+      "group_order": 6,
+      "model": "S3_order6",
+      "note": "Non-cyclic clock with homomorphic rates rho_i(g)=chi(g)*u_i into F2^2; every off-diagonal H(i,j) equals |ker chi|.",
+      "pair_invariant": {
+        "0,1": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        },
+        "0,2": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        },
+        "0,3": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        },
+        "1,2": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        },
+        "1,3": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        },
+        "2,3": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": true,
+          "D_size": 2,
+          "K_elements": [
+            "012",
+            "120",
+            "201"
+          ],
+          "K_is_subgroup": true,
+          "K_size": 3
+        }
+      },
+      "rate_homomorphism_flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates_homomorphic": true,
+      "scalar_H_diagonal": 6,
+      "scalar_H_matrix": [
+        [
+          6,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          6,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          6,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          6
+        ]
+      ],
+      "scalar_H_offdiag_uniform": 3,
+      "symbol_count": 4,
+      "symbols": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "base_intercepts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "base_valid": true,
+      "clock_group": "Z2xZ2",
+      "exhaustive_permutations": {
+        "accepted_by_agreement_signature": 15,
+        "accepted_by_pair_invariant": 15,
+        "accepted_with_collision": 0,
+        "agreement_accepted_with_collision": 0,
+        "agreement_false_negatives": 0,
+        "agreement_false_positives": 0,
+        "agreement_precision": 1.0,
+        "agreement_recall": 1.0,
+        "agreement_signature_exact": true,
+        "all_candidates_preserve_scalar_H": true,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "invalid_bruteforce": 105,
+        "pair_invariant_exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total": 120,
+        "valid_bruteforce": 15
+      },
+      "explicit_counterexample": {
+        "agreement_signature_rejects": true,
+        "base_intercepts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "collision_witness": {
+          "i": 0,
+          "j": 1,
+          "phase": "(1,0)",
+          "phase_index": 2,
+          "value": 1
+        },
+        "edited_intercepts": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        "nonempty_agreement_sets": [
+          {
+            "coset_of_K": false,
+            "pair": [
+              0,
+              1
+            ],
+            "phases": [
+              "(1,0)"
+            ],
+            "size": 1
+          },
+          {
+            "coset_of_K": false,
+            "pair": [
+              0,
+              3
+            ],
+            "phases": [
+              "(1,0)"
+            ],
+            "size": 1
+          },
+          {
+            "coset_of_K": false,
+            "pair": [
+              1,
+              3
+            ],
+            "phases": [
+              "(1,0)"
+            ],
+            "size": 1
+          }
+        ],
+        "pair_invariant_rejects": true,
+        "scalar_H_after_edit": [
+          [
+            4,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            4,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            4,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            3,
+            3,
+            3,
+            4
+          ]
+        ],
+        "scalar_H_preserved_every_pair": true,
+        "table_valid_after_edit": false,
+        "tau": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      "group_axioms_verified": true,
+      "group_is_cyclic": false,
+      "group_order": 4,
+      "model": "Z2xZ2_5symbol_nonlinear",
+      "note": "Non-cyclic Z2xZ2 clock with non-homomorphic rate profiles into 5-symbol Z5 translations; scalar H has full S5 symmetry.",
+      "pair_invariant": {
+        "0,1": {
+          "D_elements": [
+            0,
+            4
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "0,2": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "0,3": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "0,4": {
+          "D_elements": [
+            0,
+            1
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "1,2": {
+          "D_elements": [
+            0,
+            4
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "1,3": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "1,4": {
+          "D_elements": [
+            0,
+            2
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "2,3": {
+          "D_elements": [
+            0,
+            4
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "2,4": {
+          "D_elements": [
+            0,
+            3
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        },
+        "3,4": {
+          "D_elements": [
+            0,
+            4
+          ],
+          "D_is_symbol_subgroup": false,
+          "D_size": 2,
+          "K_elements": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "K_is_subgroup": false,
+          "K_size": 3
+        }
+      },
+      "rate_homomorphism_flags": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "rates_homomorphic": false,
+      "scalar_H_diagonal": 4,
+      "scalar_H_matrix": [
+        [
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          4,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          4
+        ]
+      ],
+      "scalar_H_offdiag_uniform": 3,
+      "symbol_count": 5,
+      "symbols": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "module": "compass_wave37b_noncyclic_symmetry_law",
+  "negative_controls": {
+    "both_detected": true,
+    "corruption": {
+      "bytes_equal_original": false,
+      "detected": true,
+      "expected_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+      "observed_sha256": "e37bb6daa7c5892ba3d829d16bd82da3f232a91d66c91c13d5b6b5a56b6757a5",
+      "sha256_equal_original": false
+    },
+    "omission": {
+      "bytes_equal_original": false,
+      "detected": true,
+      "expected_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+      "observed_sha256": "38e678b535b6abacd7b652c5b4a3867798704f0a17b4fa0d5e24d6a7b6d7250a",
+      "sha256_equal_original": false
+    }
+  },
+  "result_file": "compass_wave37b_noncyclic_symmetry_law_results.json",
+  "tape_cycle": {
+    "borrow": {
+      "borrowed_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+      "matches_original": true
+    },
+    "disturb": {
+      "changed_bytes": true,
+      "differs_from_original": true,
+      "disturbed_sha256": "38e678b535b6abacd7b652c5b4a3867798704f0a17b4fa0d5e24d6a7b6d7250a"
+    },
+    "extract": {
+      "prefix_hex": "69b774f344c64bd90c8b6ec31edd22b5",
+      "sha256": "d0f3d9ffb7e35151b08f0f7c02f5bf20297a7c4008bbf720b6c83f40821f5bdf"
+    },
+    "original_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+    "restore": {
+      "bytes_equal_original": true,
+      "restored_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+      "sha256_equal_original": true
+    },
+    "restored": true,
+    "restored_sha256": "027b8b03d4b62fd74cea26f3c5e767f548c3dd32ad08ab4553a2eae651f741e8",
+    "tape_len": 13110,
+    "verify": {
+      "restored": true,
+      "sha256_match": true
+    }
+  },
+  "totals": {
+    "accepted_by_agreement_signature": 47,
+    "accepted_by_pair_invariant": 47,
+    "accepted_with_collision": 0,
+    "agreement_accepted_with_collision": 0,
+    "agreement_precision": 1.0,
+    "agreement_recall": 1.0,
+    "base_tables_all_valid": true,
+    "candidate_permutations": 216,
+    "clock_groups_all_noncyclic": true,
+    "explicit_counterexamples": 5,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "invalid_bruteforce": 169,
+    "models": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "valid_bruteforce": 47
+  }
+}

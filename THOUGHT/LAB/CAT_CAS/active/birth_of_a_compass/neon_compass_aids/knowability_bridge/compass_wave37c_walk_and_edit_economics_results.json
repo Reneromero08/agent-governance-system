@@ -1,0 +1,5627 @@
+{
+  "edit_vs_search": {
+    "capacity_lower_bound": "2*m <= 3*d + 2",
+    "crossover_examples": [
+      {
+        "P_edit": 2,
+        "P_search": 3,
+        "crossover_edit_price": 3,
+        "d_min": 1,
+        "edit_cost": 2,
+        "m": 2,
+        "note": "depth 1; edit strictly cheaper",
+        "regret": 0,
+        "route": "edit",
+        "search_cost": 3,
+        "strictly_edit_better": true,
+        "tie": false
+      },
+      {
+        "P_edit": 6,
+        "P_search": 2,
+        "crossover_edit_price": 8,
+        "d_min": 4,
+        "edit_cost": 6,
+        "m": 7,
+        "note": "depth 4; edit strictly cheaper",
+        "regret": 0,
+        "route": "edit",
+        "search_cost": 8,
+        "strictly_edit_better": true,
+        "tie": false
+      },
+      {
+        "P_edit": 8,
+        "P_search": 2,
+        "crossover_edit_price": 8,
+        "d_min": 4,
+        "edit_cost": 8,
+        "m": 7,
+        "note": "depth 4; equality routes to search",
+        "regret": 0,
+        "route": "search",
+        "search_cost": 8,
+        "strictly_edit_better": false,
+        "tie": true
+      },
+      {
+        "P_edit": 10,
+        "P_search": 2,
+        "crossover_edit_price": 8,
+        "d_min": 4,
+        "edit_cost": 10,
+        "m": 7,
+        "note": "depth 4; search strictly cheaper",
+        "regret": 0,
+        "route": "search",
+        "search_cost": 8,
+        "strictly_edit_better": false,
+        "tie": false
+      },
+      {
+        "P_edit": 12,
+        "P_search": 2,
+        "crossover_edit_price": 14,
+        "d_min": 7,
+        "edit_cost": 12,
+        "m": 11,
+        "note": "depth 7; edit strictly cheaper",
+        "regret": 0,
+        "route": "edit",
+        "search_cost": 14,
+        "strictly_edit_better": true,
+        "tie": false
+      }
+    ],
+    "grid_verification": {
+      "cases_per_grid_cell": 13,
+      "cells": [
+        {
+          "P_edit": 2,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 2,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 2,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 2,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 2,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 2,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 4,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 5,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 8,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 4,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 4,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 4,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 4,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 4,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 11,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 2,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 6,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 2,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 11,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 6,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 7,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 6,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 6,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 6,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 6,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 6,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 8,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 0,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 13,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 8,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 5,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 8,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 8,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 8,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 8,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 8,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 10,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 0,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 13,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 10,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 4,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 9,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 10,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 7,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 6,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 10,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 10,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 10,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 10,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 3,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 12,
+          "P_search": 1,
+          "cases": 13,
+          "edit_routes": 0,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 13,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 12,
+          "P_search": 2,
+          "cases": 13,
+          "edit_routes": 2,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 11,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 12,
+          "P_search": 3,
+          "cases": 13,
+          "edit_routes": 5,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 8,
+          "ties_routed_to_search": 2
+        },
+        {
+          "P_edit": 12,
+          "P_search": 4,
+          "cases": 13,
+          "edit_routes": 7,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 6,
+          "ties_routed_to_search": 1
+        },
+        {
+          "P_edit": 12,
+          "P_search": 5,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 0
+        },
+        {
+          "P_edit": 12,
+          "P_search": 6,
+          "cases": 13,
+          "edit_routes": 8,
+          "max_regret": 0,
+          "regret_free_cases": 13,
+          "search_routes": 5,
+          "ties_routed_to_search": 2
+        }
+      ],
+      "decision_counts": {
+        "edit": 272,
+        "search": 196,
+        "ties_routed_to_search": 29
+      },
+      "grid_shape": [
+        6,
+        6
+      ],
+      "max_regret": 0,
+      "regret_free_cases": 468,
+      "regret_free_fraction": 1.0,
+      "total_cases": 468
+    },
+    "m_values_tested": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "normalized_crossover_rule": "edit iff P_edit / P_search < d_min(m)",
+    "optimality_verified_100_percent": true,
+    "price_grid": {
+      "P_edit": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "P_search": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "shape": [
+        6,
+        6
+      ]
+    },
+    "regret_definition": "chosen_cost - min(P_edit, d_min(m) * P_search)",
+    "representative_routing": {
+      "P_search_columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "d_min": 4,
+      "m": 7,
+      "rows": [
+        {
+          "P_edit": 2,
+          "routes_by_P_search": [
+            "edit",
+            "edit",
+            "edit",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "P_edit": 4,
+          "routes_by_P_search": [
+            "search",
+            "edit",
+            "edit",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "P_edit": 6,
+          "routes_by_P_search": [
+            "search",
+            "edit",
+            "edit",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "P_edit": 8,
+          "routes_by_P_search": [
+            "search",
+            "search",
+            "edit",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "P_edit": 10,
+          "routes_by_P_search": [
+            "search",
+            "search",
+            "edit",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        },
+        {
+          "P_edit": 12,
+          "routes_by_P_search": [
+            "search",
+            "search",
+            "search",
+            "edit",
+            "edit",
+            "edit"
+          ]
+        }
+      ]
+    },
+    "required_depth_formula": "d_min(m) = ceil((2*m - 2) / 3) = floor(2*m / 3) for nonnegative integer m",
+    "strict_crossover_rule": "Alter the instrument with a pin-swap iff P_edit < d_min(m) * P_search; at equality route to deeper search so the incumbent is preserved.",
+    "thresholds_by_m": [
+      {
+        "capacity_2m": 0,
+        "capacity_bound_rhs_3d_plus_2": 2,
+        "capacity_max_m_at_depth": 1,
+        "capacity_slack": 2,
+        "d_min": 0,
+        "edit_break_even_price_by_P_search": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "m": 0,
+        "normalized_edit_price_threshold_ratio": 0,
+        "rule": "edit never strictly wins at nonnegative prices because d_min = 0",
+        "search_break_even_price_by_P_edit": {
+          "10": "infinity",
+          "12": "infinity",
+          "2": "infinity",
+          "4": "infinity",
+          "6": "infinity",
+          "8": "infinity"
+        }
+      },
+      {
+        "capacity_2m": 2,
+        "capacity_bound_rhs_3d_plus_2": 2,
+        "capacity_max_m_at_depth": 1,
+        "capacity_slack": 0,
+        "d_min": 0,
+        "edit_break_even_price_by_P_search": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "m": 1,
+        "normalized_edit_price_threshold_ratio": 0,
+        "rule": "edit never strictly wins at nonnegative prices because d_min = 0",
+        "search_break_even_price_by_P_edit": {
+          "10": "infinity",
+          "12": "infinity",
+          "2": "infinity",
+          "4": "infinity",
+          "6": "infinity",
+          "8": "infinity"
+        }
+      },
+      {
+        "capacity_2m": 4,
+        "capacity_bound_rhs_3d_plus_2": 5,
+        "capacity_max_m_at_depth": 2,
+        "capacity_slack": 1,
+        "d_min": 1,
+        "edit_break_even_price_by_P_search": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6
+        },
+        "m": 2,
+        "normalized_edit_price_threshold_ratio": 1,
+        "rule": "edit strictly wins iff P_edit < 1 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "10",
+          "12": "12",
+          "2": "2",
+          "4": "4",
+          "6": "6",
+          "8": "8"
+        }
+      },
+      {
+        "capacity_2m": 6,
+        "capacity_bound_rhs_3d_plus_2": 8,
+        "capacity_max_m_at_depth": 4,
+        "capacity_slack": 2,
+        "d_min": 2,
+        "edit_break_even_price_by_P_search": {
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 8,
+          "5": 10,
+          "6": 12
+        },
+        "m": 3,
+        "normalized_edit_price_threshold_ratio": 2,
+        "rule": "edit strictly wins iff P_edit < 2 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5",
+          "12": "6",
+          "2": "1",
+          "4": "2",
+          "6": "3",
+          "8": "4"
+        }
+      },
+      {
+        "capacity_2m": 8,
+        "capacity_bound_rhs_3d_plus_2": 8,
+        "capacity_max_m_at_depth": 4,
+        "capacity_slack": 0,
+        "d_min": 2,
+        "edit_break_even_price_by_P_search": {
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 8,
+          "5": 10,
+          "6": 12
+        },
+        "m": 4,
+        "normalized_edit_price_threshold_ratio": 2,
+        "rule": "edit strictly wins iff P_edit < 2 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5",
+          "12": "6",
+          "2": "1",
+          "4": "2",
+          "6": "3",
+          "8": "4"
+        }
+      },
+      {
+        "capacity_2m": 10,
+        "capacity_bound_rhs_3d_plus_2": 11,
+        "capacity_max_m_at_depth": 5,
+        "capacity_slack": 1,
+        "d_min": 3,
+        "edit_break_even_price_by_P_search": {
+          "1": 3,
+          "2": 6,
+          "3": 9,
+          "4": 12,
+          "5": 15,
+          "6": 18
+        },
+        "m": 5,
+        "normalized_edit_price_threshold_ratio": 3,
+        "rule": "edit strictly wins iff P_edit < 3 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "10/3",
+          "12": "4",
+          "2": "2/3",
+          "4": "4/3",
+          "6": "2",
+          "8": "8/3"
+        }
+      },
+      {
+        "capacity_2m": 12,
+        "capacity_bound_rhs_3d_plus_2": 14,
+        "capacity_max_m_at_depth": 7,
+        "capacity_slack": 2,
+        "d_min": 4,
+        "edit_break_even_price_by_P_search": {
+          "1": 4,
+          "2": 8,
+          "3": 12,
+          "4": 16,
+          "5": 20,
+          "6": 24
+        },
+        "m": 6,
+        "normalized_edit_price_threshold_ratio": 4,
+        "rule": "edit strictly wins iff P_edit < 4 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5/2",
+          "12": "3",
+          "2": "1/2",
+          "4": "1",
+          "6": "3/2",
+          "8": "2"
+        }
+      },
+      {
+        "capacity_2m": 14,
+        "capacity_bound_rhs_3d_plus_2": 14,
+        "capacity_max_m_at_depth": 7,
+        "capacity_slack": 0,
+        "d_min": 4,
+        "edit_break_even_price_by_P_search": {
+          "1": 4,
+          "2": 8,
+          "3": 12,
+          "4": 16,
+          "5": 20,
+          "6": 24
+        },
+        "m": 7,
+        "normalized_edit_price_threshold_ratio": 4,
+        "rule": "edit strictly wins iff P_edit < 4 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5/2",
+          "12": "3",
+          "2": "1/2",
+          "4": "1",
+          "6": "3/2",
+          "8": "2"
+        }
+      },
+      {
+        "capacity_2m": 16,
+        "capacity_bound_rhs_3d_plus_2": 17,
+        "capacity_max_m_at_depth": 8,
+        "capacity_slack": 1,
+        "d_min": 5,
+        "edit_break_even_price_by_P_search": {
+          "1": 5,
+          "2": 10,
+          "3": 15,
+          "4": 20,
+          "5": 25,
+          "6": 30
+        },
+        "m": 8,
+        "normalized_edit_price_threshold_ratio": 5,
+        "rule": "edit strictly wins iff P_edit < 5 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "2",
+          "12": "12/5",
+          "2": "2/5",
+          "4": "4/5",
+          "6": "6/5",
+          "8": "8/5"
+        }
+      },
+      {
+        "capacity_2m": 18,
+        "capacity_bound_rhs_3d_plus_2": 20,
+        "capacity_max_m_at_depth": 10,
+        "capacity_slack": 2,
+        "d_min": 6,
+        "edit_break_even_price_by_P_search": {
+          "1": 6,
+          "2": 12,
+          "3": 18,
+          "4": 24,
+          "5": 30,
+          "6": 36
+        },
+        "m": 9,
+        "normalized_edit_price_threshold_ratio": 6,
+        "rule": "edit strictly wins iff P_edit < 6 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5/3",
+          "12": "2",
+          "2": "1/3",
+          "4": "2/3",
+          "6": "1",
+          "8": "4/3"
+        }
+      },
+      {
+        "capacity_2m": 20,
+        "capacity_bound_rhs_3d_plus_2": 20,
+        "capacity_max_m_at_depth": 10,
+        "capacity_slack": 0,
+        "d_min": 6,
+        "edit_break_even_price_by_P_search": {
+          "1": 6,
+          "2": 12,
+          "3": 18,
+          "4": 24,
+          "5": 30,
+          "6": 36
+        },
+        "m": 10,
+        "normalized_edit_price_threshold_ratio": 6,
+        "rule": "edit strictly wins iff P_edit < 6 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5/3",
+          "12": "2",
+          "2": "1/3",
+          "4": "2/3",
+          "6": "1",
+          "8": "4/3"
+        }
+      },
+      {
+        "capacity_2m": 22,
+        "capacity_bound_rhs_3d_plus_2": 23,
+        "capacity_max_m_at_depth": 11,
+        "capacity_slack": 1,
+        "d_min": 7,
+        "edit_break_even_price_by_P_search": {
+          "1": 7,
+          "2": 14,
+          "3": 21,
+          "4": 28,
+          "5": 35,
+          "6": 42
+        },
+        "m": 11,
+        "normalized_edit_price_threshold_ratio": 7,
+        "rule": "edit strictly wins iff P_edit < 7 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "10/7",
+          "12": "12/7",
+          "2": "2/7",
+          "4": "4/7",
+          "6": "6/7",
+          "8": "8/7"
+        }
+      },
+      {
+        "capacity_2m": 24,
+        "capacity_bound_rhs_3d_plus_2": 26,
+        "capacity_max_m_at_depth": 13,
+        "capacity_slack": 2,
+        "d_min": 8,
+        "edit_break_even_price_by_P_search": {
+          "1": 8,
+          "2": 16,
+          "3": 24,
+          "4": 32,
+          "5": 40,
+          "6": 48
+        },
+        "m": 12,
+        "normalized_edit_price_threshold_ratio": 8,
+        "rule": "edit strictly wins iff P_edit < 8 * P_search; equality routes to search",
+        "search_break_even_price_by_P_edit": {
+          "10": "5/4",
+          "12": "3/2",
+          "2": "1/4",
+          "4": "1/2",
+          "6": "3/4",
+          "8": "1"
+        }
+      }
+    ]
+  },
+  "module": "compass_wave37c_walk_and_edit_economics",
+  "status": "PASS",
+  "tape_cycle": {
+    "borrow_sha256": "1c2473ad7a0694f1a94641d816c18a2854742873bb81dae10c2ba9d378ce3cd2",
+    "changed_byte_count": 306,
+    "disturbed_sha256": "a87c99921859a32c454c36717070c8198a2ae36cb529c22458106e5a0d958d84",
+    "extracted_probe_sha256": "07b880db9b142e9191ec99234f7a67ec42f367a696dcae15029a7662666d2173",
+    "extracted_sha256": "a87c99921859a32c454c36717070c8198a2ae36cb529c22458106e5a0d958d84",
+    "loop": "borrow -> disturb -> extract -> restore -> verify",
+    "negative_control_corrupted_sha256": "fbf97379ba7c68256aa1ffc7f674291f827789b70a117642c2b45501da516a1b",
+    "negative_control_corruption_detected": true,
+    "negative_control_omission_detected": true,
+    "negative_control_omitted_sha256": "a87c99921859a32c454c36717070c8198a2ae36cb529c22458106e5a0d958d84",
+    "original_sha256": "1c2473ad7a0694f1a94641d816c18a2854742873bb81dae10c2ba9d378ce3cd2",
+    "payload_bytes": 306,
+    "restored_equals_original": true,
+    "restored_sha256": "1c2473ad7a0694f1a94641d816c18a2854742873bb81dae10c2ba9d378ce3cd2",
+    "sha256_restored_matches_original": true
+  },
+  "verification": {
+    "catalytic_tape_restored_with_negative_controls": true,
+    "cyclic_60_non_cyclic_60": true,
+    "edit_search_grid_100_percent_regret_free": true,
+    "expected_policy_solved_counts": true,
+    "fair_unit_step_cost_and_shared_incumbent": true,
+    "landscape_count_is_120": true,
+    "two_cycle_60_multi_valley_60": true
+  },
+  "walk_showdown": {
+    "fairness": {
+      "all_transitions_charged_equally": true,
+      "budget_values_used": [
+        48,
+        52,
+        56,
+        60,
+        64
+      ],
+      "charged_transitions": "descent, lateral, uphill, backtrack, and revisit moves each cost 1",
+      "incumbent_update_rule": "strictly lower witness defect replaces incumbent; equal defect keeps the existing incumbent",
+      "same_budget_per_landscape_for_every_policy": true,
+      "same_incumbent_preservation_register": true,
+      "same_local_neighbor_cost_access": true,
+      "stop_rule": "stop immediately when the preserved incumbent reaches defect 0; otherwise stop at the shared budget or when the policy has no legal move",
+      "unit_excursion_cost": 1
+    },
+    "incumbent_register": {
+      "initial": "landscape start state",
+      "return_on_stop": "preserved incumbent state; solved iff defect == 0",
+      "shared_by_all_policies": true,
+      "update": "if candidate defect < incumbent defect: replace (defect, state); otherwise keep existing incumbent"
+    },
+    "pairwise_win_loss_splits": [
+      {
+        "a": "greedy_descent",
+        "b": "tabu_last_1",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 30,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 30
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 30,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 30
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 0,
+            "b_wins": 0,
+            "both_fail": 60,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 60
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 60,
+          "b_wins": 60,
+          "both_fail": 60,
+          "both_solve": 0,
+          "cost_ties_when_both_solve": 0,
+          "landscapes": 120,
+          "ties": 60
+        }
+      },
+      {
+        "a": "greedy_descent",
+        "b": "exclude_all_visited",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 45,
+            "b_wins": 45,
+            "both_fail": 15,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 15
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 45,
+            "b_wins": 45,
+            "both_fail": 15,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 15
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 30,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 30
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 90,
+          "b_wins": 90,
+          "both_fail": 30,
+          "both_solve": 0,
+          "cost_ties_when_both_solve": 0,
+          "landscapes": 120,
+          "ties": 30
+        }
+      },
+      {
+        "a": "greedy_descent",
+        "b": "accept_uphill_incumbent",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 120,
+          "b_wins": 120,
+          "both_fail": 0,
+          "both_solve": 0,
+          "cost_ties_when_both_solve": 0,
+          "landscapes": 120,
+          "ties": 0
+        }
+      },
+      {
+        "a": "tabu_last_1",
+        "b": "exclude_all_visited",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 15,
+            "b_wins": 15,
+            "both_fail": 15,
+            "both_solve": 30,
+            "cost_ties_when_both_solve": 30,
+            "landscapes": 60,
+            "ties": 45
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 15,
+            "b_wins": 15,
+            "both_fail": 15,
+            "both_solve": 30,
+            "cost_ties_when_both_solve": 30,
+            "landscapes": 60,
+            "ties": 45
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 30,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 30
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 0,
+            "b_wins": 0,
+            "both_fail": 0,
+            "both_solve": 60,
+            "cost_ties_when_both_solve": 60,
+            "landscapes": 60,
+            "ties": 60
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 30,
+          "b_wins": 30,
+          "both_fail": 30,
+          "both_solve": 60,
+          "cost_ties_when_both_solve": 60,
+          "landscapes": 120,
+          "ties": 90
+        }
+      },
+      {
+        "a": "tabu_last_1",
+        "b": "accept_uphill_incumbent",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 0,
+            "both_solve": 30,
+            "cost_ties_when_both_solve": 30,
+            "landscapes": 60,
+            "ties": 30
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 0,
+            "both_solve": 30,
+            "cost_ties_when_both_solve": 30,
+            "landscapes": 60,
+            "ties": 30
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 60,
+            "b_wins": 60,
+            "both_fail": 0,
+            "both_solve": 0,
+            "cost_ties_when_both_solve": 0,
+            "landscapes": 60,
+            "ties": 0
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 0,
+            "b_wins": 0,
+            "both_fail": 0,
+            "both_solve": 60,
+            "cost_ties_when_both_solve": 60,
+            "landscapes": 60,
+            "ties": 60
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 60,
+          "b_wins": 60,
+          "both_fail": 0,
+          "both_solve": 60,
+          "cost_ties_when_both_solve": 60,
+          "landscapes": 120,
+          "ties": 60
+        }
+      },
+      {
+        "a": "exclude_all_visited",
+        "b": "accept_uphill_incumbent",
+        "by_clock": {
+          "cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 15,
+            "b_wins": 15,
+            "both_fail": 0,
+            "both_solve": 45,
+            "cost_ties_when_both_solve": 45,
+            "landscapes": 60,
+            "ties": 45
+          },
+          "non_cyclic": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 15,
+            "b_wins": 15,
+            "both_fail": 0,
+            "both_solve": 45,
+            "cost_ties_when_both_solve": 45,
+            "landscapes": 60,
+            "ties": 45
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 30,
+            "b_wins": 30,
+            "both_fail": 0,
+            "both_solve": 30,
+            "cost_ties_when_both_solve": 30,
+            "landscapes": 60,
+            "ties": 30
+          },
+          "two_cycle_trap": {
+            "a_cost_wins_when_both_solve": 0,
+            "a_solves_b_fails": 0,
+            "a_wins": 0,
+            "b_cost_wins_when_both_solve": 0,
+            "b_solves_a_fails": 0,
+            "b_wins": 0,
+            "both_fail": 0,
+            "both_solve": 60,
+            "cost_ties_when_both_solve": 60,
+            "landscapes": 60,
+            "ties": 60
+          }
+        },
+        "overall": {
+          "a_cost_wins_when_both_solve": 0,
+          "a_solves_b_fails": 0,
+          "a_wins": 0,
+          "b_cost_wins_when_both_solve": 0,
+          "b_solves_a_fails": 30,
+          "b_wins": 30,
+          "both_fail": 0,
+          "both_solve": 90,
+          "cost_ties_when_both_solve": 90,
+          "landscapes": 120,
+          "ties": 90
+        }
+      }
+    ],
+    "per_landscape": [
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 8,
+        "id": 0,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 1,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 2,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 3,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 9,
+        "id": 4,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 5,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 6,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 7,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 8,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 9,
+        "id": 9,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 10,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 11,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 8,
+        "id": 12,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 13,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 14,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 15,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 9,
+        "id": 16,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 17,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 18,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 19,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 20,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 9,
+        "id": 21,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 22,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 23,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 8,
+        "id": 24,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 25,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 26,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 27,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 9,
+        "id": 28,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 29,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 30,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 8,
+        "id": 31,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 32,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 33,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 34,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 35,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 14,
+        "id": 36,
+        "node_count": 15,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 16
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 37,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 38,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 8,
+        "id": 39,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 40,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 41,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 42,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 43,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 14,
+        "id": 44,
+        "node_count": 15,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 16
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 45,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 46,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 8,
+        "id": 47,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 48,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 49,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 50,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 51,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 14,
+        "id": 52,
+        "node_count": 15,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 16
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 53,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 54,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 8,
+        "id": 55,
+        "node_count": 9,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 8
+          },
+          "greedy_descent": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 4,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 56,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 57,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 58,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 59,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 60,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 61,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 62,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 63,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 64,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 65,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 66,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 67,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 68,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 69,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 70,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 71,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 72,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 73,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 74,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 75,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 76,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 77,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 78,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 79,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 80,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 81,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 82,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 83,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 84,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 85,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 13,
+        "id": 86,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 13
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 12,
+        "id": 87,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 10,
+        "id": 88,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "two_cycle_trap",
+        "goal": 11,
+        "id": 89,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          }
+        },
+        "uphill_cap": 8,
+        "variant": "plateau_2_cycle"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 90,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 91,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 92,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 15
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 93,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 94,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 95,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 15,
+        "id": 96,
+        "node_count": 16,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 17
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 97,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 98,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 99,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 100,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 15
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 101,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 102,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 103,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 15,
+        "id": 104,
+        "node_count": 16,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 17
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 105,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 106,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 107,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 108,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 15
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 109,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 110,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 48,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 111,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 48
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 48
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 15,
+        "id": 112,
+        "node_count": 16,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 17
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 9,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 52,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 12,
+        "id": 113,
+        "node_count": 13,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 52
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 52
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 114,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 12
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 8,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 4,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 56,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 9,
+        "id": 115,
+        "node_count": 10,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 9
+          },
+          "greedy_descent": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 56
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 5,
+            "solved": false,
+            "steps": 56
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 116,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 15
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 2
+          }
+        },
+        "uphill_cap": 5,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 60,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 10,
+        "id": 117,
+        "node_count": 11,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 10
+          },
+          "greedy_descent": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 60
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 6,
+            "solved": false,
+            "steps": 60
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 13,
+        "id": 118,
+        "node_count": 14,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 14
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "greedy_descent": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 10,
+            "solved": false,
+            "steps": 1
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "dead_end"
+      },
+      {
+        "budget": 64,
+        "clock": "non_cyclic",
+        "family": "multi_valley",
+        "goal": 11,
+        "id": 119,
+        "node_count": 12,
+        "results": {
+          "accept_uphill_incumbent": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "exclude_all_visited": {
+            "incumbent_cost": 0,
+            "solved": true,
+            "steps": 11
+          },
+          "greedy_descent": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 64
+          },
+          "tabu_last_1": {
+            "incumbent_cost": 7,
+            "solved": false,
+            "steps": 64
+          }
+        },
+        "uphill_cap": 6,
+        "variant": "triple_plateau"
+      }
+    ],
+    "policy_descriptions": {
+      "accept_uphill_incumbent": "Follow non-worsening moves first, then bounded uphill escape moves up to uphill_cap, preferring unvisited states; backtrack when a dead end leaves only the previous state, while preserving the shared incumbent register.",
+      "exclude_all_visited": "Exclude every previously visited repair state; choose the lowest (defect, state_id) unvisited neighbor.",
+      "greedy_descent": "Choose the lowest (defect, state_id) neighbor with defect <= current defect; equal-cost plateau ties follow state_id and can cycle between two plateau states.",
+      "tabu_last_1": "Ban only the immediately previous reference for one step; choose the lowest (defect, state_id) remaining neighbor."
+    },
+    "policy_summary": {
+      "accept_uphill_incumbent": {
+        "by_clock": {
+          "cyclic": {
+            "cost_per_solve": 10.9,
+            "cost_per_solve_exact": "109/10",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 654,
+            "total_excursions_on_solved": 654,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "non_cyclic": {
+            "cost_per_solve": 11.816667,
+            "cost_per_solve_exact": "709/60",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 709,
+            "total_excursions_on_solved": 709,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "cost_per_solve": 11.866667,
+            "cost_per_solve_exact": "178/15",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 712,
+            "total_excursions_on_solved": 712,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "two_cycle_trap": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "by_variant": {
+          "dead_end": {
+            "cost_per_solve": 13.833333,
+            "cost_per_solve_exact": "83/6",
+            "landscapes": 30,
+            "solved_count": 30,
+            "total_excursions": 415,
+            "total_excursions_on_solved": 415,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "plateau_2_cycle": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "triple_plateau": {
+            "cost_per_solve": 9.9,
+            "cost_per_solve_exact": "99/10",
+            "landscapes": 30,
+            "solved_count": 30,
+            "total_excursions": 297,
+            "total_excursions_on_solved": 297,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "cost_per_solve": 11.358333,
+        "cost_per_solve_exact": "1363/120",
+        "landscapes": 120,
+        "solved_count": 120,
+        "total_excursions": 1363,
+        "total_excursions_on_solved": 1363,
+        "total_excursions_on_unsolved": 0,
+        "unsolved_count": 0
+      },
+      "exclude_all_visited": {
+        "by_clock": {
+          "cyclic": {
+            "cost_per_solve": 10.577778,
+            "cost_per_solve_exact": "476/45",
+            "landscapes": 60,
+            "solved_count": 45,
+            "total_excursions": 476,
+            "total_excursions_on_solved": 454,
+            "total_excursions_on_unsolved": 22,
+            "unsolved_count": 15
+          },
+          "non_cyclic": {
+            "cost_per_solve": 11.466667,
+            "cost_per_solve_exact": "172/15",
+            "landscapes": 60,
+            "solved_count": 45,
+            "total_excursions": 516,
+            "total_excursions_on_solved": 494,
+            "total_excursions_on_unsolved": 22,
+            "unsolved_count": 15
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "cost_per_solve": 11.366667,
+            "cost_per_solve_exact": "341/30",
+            "landscapes": 60,
+            "solved_count": 30,
+            "total_excursions": 341,
+            "total_excursions_on_solved": 297,
+            "total_excursions_on_unsolved": 44,
+            "unsolved_count": 30
+          },
+          "two_cycle_trap": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "by_variant": {
+          "dead_end": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 30,
+            "solved_count": 0,
+            "total_excursions": 44,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 44,
+            "unsolved_count": 30
+          },
+          "plateau_2_cycle": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "triple_plateau": {
+            "cost_per_solve": 9.9,
+            "cost_per_solve_exact": "99/10",
+            "landscapes": 30,
+            "solved_count": 30,
+            "total_excursions": 297,
+            "total_excursions_on_solved": 297,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "cost_per_solve": 11.022222,
+        "cost_per_solve_exact": "496/45",
+        "landscapes": 120,
+        "solved_count": 90,
+        "total_excursions": 992,
+        "total_excursions_on_solved": 948,
+        "total_excursions_on_unsolved": 44,
+        "unsolved_count": 30
+      },
+      "greedy_descent": {
+        "by_clock": {
+          "cyclic": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 2542,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 2542,
+            "unsolved_count": 60
+          },
+          "non_cyclic": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 2542,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 2542,
+            "unsolved_count": 60
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 1724,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 1724,
+            "unsolved_count": 60
+          },
+          "two_cycle_trap": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 3360,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 3360,
+            "unsolved_count": 60
+          }
+        },
+        "by_variant": {
+          "dead_end": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 30,
+            "solved_count": 0,
+            "total_excursions": 44,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 44,
+            "unsolved_count": 30
+          },
+          "plateau_2_cycle": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 3360,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 3360,
+            "unsolved_count": 60
+          },
+          "triple_plateau": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 30,
+            "solved_count": 0,
+            "total_excursions": 1680,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 1680,
+            "unsolved_count": 30
+          }
+        },
+        "cost_per_solve": null,
+        "cost_per_solve_exact": null,
+        "landscapes": 120,
+        "solved_count": 0,
+        "total_excursions": 5084,
+        "total_excursions_on_solved": 0,
+        "total_excursions_on_unsolved": 5084,
+        "unsolved_count": 120
+      },
+      "tabu_last_1": {
+        "by_clock": {
+          "cyclic": {
+            "cost_per_solve": 39.166667,
+            "cost_per_solve_exact": "235/6",
+            "landscapes": 60,
+            "solved_count": 30,
+            "total_excursions": 1175,
+            "total_excursions_on_solved": 313,
+            "total_excursions_on_unsolved": 862,
+            "unsolved_count": 30
+          },
+          "non_cyclic": {
+            "cost_per_solve": 40.0,
+            "cost_per_solve_exact": "40",
+            "landscapes": 60,
+            "solved_count": 30,
+            "total_excursions": 1200,
+            "total_excursions_on_solved": 338,
+            "total_excursions_on_unsolved": 862,
+            "unsolved_count": 30
+          }
+        },
+        "by_family": {
+          "multi_valley": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 60,
+            "solved_count": 0,
+            "total_excursions": 1724,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 1724,
+            "unsolved_count": 60
+          },
+          "two_cycle_trap": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          }
+        },
+        "by_variant": {
+          "dead_end": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 30,
+            "solved_count": 0,
+            "total_excursions": 44,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 44,
+            "unsolved_count": 30
+          },
+          "plateau_2_cycle": {
+            "cost_per_solve": 10.85,
+            "cost_per_solve_exact": "217/20",
+            "landscapes": 60,
+            "solved_count": 60,
+            "total_excursions": 651,
+            "total_excursions_on_solved": 651,
+            "total_excursions_on_unsolved": 0,
+            "unsolved_count": 0
+          },
+          "triple_plateau": {
+            "cost_per_solve": null,
+            "cost_per_solve_exact": null,
+            "landscapes": 30,
+            "solved_count": 0,
+            "total_excursions": 1680,
+            "total_excursions_on_solved": 0,
+            "total_excursions_on_unsolved": 1680,
+            "unsolved_count": 30
+          }
+        },
+        "cost_per_solve": 39.583333,
+        "cost_per_solve_exact": "475/12",
+        "landscapes": 120,
+        "solved_count": 60,
+        "total_excursions": 2375,
+        "total_excursions_on_solved": 651,
+        "total_excursions_on_unsolved": 1724,
+        "unsolved_count": 60
+      }
+    },
+    "suite_composition": {
+      "by_clock": {
+        "cyclic": 60,
+        "non_cyclic": 60
+      },
+      "by_clock_and_family": {
+        "cyclic": {
+          "multi_valley": 30,
+          "two_cycle_trap": 30
+        },
+        "non_cyclic": {
+          "multi_valley": 30,
+          "two_cycle_trap": 30
+        }
+      },
+      "by_family": {
+        "multi_valley": 60,
+        "two_cycle_trap": 60
+      },
+      "total": 120
+    },
+    "total_excursions_all_policies": 9814
+  },
+  "wave": 37
+}

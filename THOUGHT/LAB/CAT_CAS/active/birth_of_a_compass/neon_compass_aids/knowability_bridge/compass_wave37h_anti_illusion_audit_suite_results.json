@@ -1,0 +1,2088 @@
+{
+  "catalytic_cycle": {
+    "borrow_index_p": 3450,
+    "borrow_index_q": 3451,
+    "borrowed_bytes": [
+      134,
+      103
+    ],
+    "disturbed_sha256": "0ff98be4a1eec25cd4bf8301426fbf15f9a7cce51346ffaa0e39d7c697b09780",
+    "extract_matches_borrow": true,
+    "extracted_bytes": [
+      134,
+      103
+    ],
+    "negative_control": {
+      "corrupted_restore_detected": true,
+      "corrupted_restore_sha256": "f6527e103600bc2953f451494c4c6d174e3ef50be9869048ac7804fa2b5e3dbe",
+      "omitted_restore_detected": true,
+      "omitted_restore_sha256": "0ff98be4a1eec25cd4bf8301426fbf15f9a7cce51346ffaa0e39d7c697b09780"
+    },
+    "original_equals_restored": true,
+    "original_sha256": "4b12c2f6f5138c51b4cdeedba88a0f4b19757f293d048ba3b18a3f57b5315852",
+    "restored_sha256": "4b12c2f6f5138c51b4cdeedba88a0f4b19757f293d048ba3b18a3f57b5315852",
+    "seed": 11389,
+    "tape_bytes": 4096,
+    "verified": true
+  },
+  "kbqa_findings_covered": [
+    "KBQA-20261215163244",
+    "KBQA-20261215171441",
+    "KBQA-20261215183033",
+    "KBQA-20261215214713",
+    "KBQA-20261215214825",
+    "KBQA-20261215205835"
+  ],
+  "overall": {
+    "all_assertions_passed": true,
+    "all_catch_rates_one": true,
+    "all_false_positive_rates_zero": true,
+    "catalytic_cycle_verified": true,
+    "kbqa_finding_count": 6,
+    "naive_sha_fooled_controls_verified": true,
+    "total_clean_passed": 60,
+    "total_clean_tested": 60,
+    "total_mutants_caught": 80,
+    "total_mutants_tested": 80,
+    "trap_count": 5
+  },
+  "suite": "compass_wave37h_anti_illusion_audit_suite",
+  "trap_results": {
+    "trap1_dirty_first_step_reuse": {
+      "cases": [
+        {
+          "clean_final_tape_sha": "d2a627182e40bd4c4ca53cba080ad1c08f41b2b154d5cedc7811ac414d0f4a0c",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "d2a627182e40bd4c4ca53cba080ad1c08f41b2b154d5cedc7811ac414d0f4a0c",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 0
+        },
+        {
+          "clean_final_tape_sha": "30ed705ba3186466d985b2620157d37ce2ca9f4077e86b92baab125ec18439a1",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "30ed705ba3186466d985b2620157d37ce2ca9f4077e86b92baab125ec18439a1",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 1
+        },
+        {
+          "clean_final_tape_sha": "01df26f63bc082c4d7dc2297798fca78e4fc27ee468f8af50ed191b6b32453eb",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "01df26f63bc082c4d7dc2297798fca78e4fc27ee468f8af50ed191b6b32453eb",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 2
+        },
+        {
+          "clean_final_tape_sha": "d3760ec083a0010c274a5b82227c1230f26ce13e7e52217d66cc170bde2e82ab",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "d3760ec083a0010c274a5b82227c1230f26ce13e7e52217d66cc170bde2e82ab",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 3
+        },
+        {
+          "clean_final_tape_sha": "626a12971237ecaba9b4e9b11075ca12a85378e6e7addd2af531d80f28d88116",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "626a12971237ecaba9b4e9b11075ca12a85378e6e7addd2af531d80f28d88116",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 7
+        },
+        {
+          "clean_final_tape_sha": "9bbcb3023677d7cdaa1cf147248dcfad25c1897d6bb087a05e5944f8198c1772",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "9bbcb3023677d7cdaa1cf147248dcfad25c1897d6bb087a05e5944f8198c1772",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 11
+        },
+        {
+          "clean_final_tape_sha": "fa73665a1a925e05f916d4116e61dfd9eaab3aa33903ef81a658ec9afdb8c2ef",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "fa73665a1a925e05f916d4116e61dfd9eaab3aa33903ef81a658ec9afdb8c2ef",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 19
+        },
+        {
+          "clean_final_tape_sha": "bfd9a43b6185cc718c070fa734040f205c9e604c8ae46fad355e364b1b08af91",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "bfd9a43b6185cc718c070fa734040f205c9e604c8ae46fad355e364b1b08af91",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 23
+        },
+        {
+          "clean_final_tape_sha": "1c874c9ce93d9b630e43ca04002cdcf25c5411f13a0559f7859a3bb01e2f3785",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "1c874c9ce93d9b630e43ca04002cdcf25c5411f13a0559f7859a3bb01e2f3785",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 42
+        },
+        {
+          "clean_final_tape_sha": "7df50b96253e3da589fd9ed5291e4ecb6e24e121b073bd8fe64218c2103d0128",
+          "clean_verdict": "PASS",
+          "mutant_final_tape_sha": "7df50b96253e3da589fd9ed5291e4ecb6e24e121b073bd8fe64218c2103d0128",
+          "mutant_first_differing_step": 0,
+          "mutant_midflight_off_by_one": true,
+          "mutant_reason": "dirty_first_step_operand_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_public_trace_sha": true,
+          "seed": 11389
+        }
+      ],
+      "exemplar": {
+        "clean_detector": {
+          "expected_step_mac": "e0052fe083d983eeb277feca4f8e9b553bb6f0d8869a19ae5abeed6ee724e17d",
+          "first_differing_step": null,
+          "mac_ok": true,
+          "observed_step_mac": "e0052fe083d983eeb277feca4f8e9b553bb6f0d8869a19ae5abeed6ee724e17d",
+          "reason": "pre_borrow_invariant_and_rolling_step_mac_agree",
+          "trap_id": "KBQA-20261215163244",
+          "verdict": "PASS"
+        },
+        "clean_final_tape_sha": "7df50b96253e3da589fd9ed5291e4ecb6e24e121b073bd8fe64218c2103d0128",
+        "clean_step_mac": "e0052fe083d983eeb277feca4f8e9b553bb6f0d8869a19ae5abeed6ee724e17d",
+        "clean_witness_steps": [
+          {
+            "borrowed_index": 3450,
+            "consumed_operand": 1498381516,
+            "extracted_from_disturbed": 1498381517,
+            "map_id": 1,
+            "planned_index": 3450,
+            "post_restore_ok": true,
+            "pre_borrow_ok": true,
+            "pre_state": 1498381515,
+            "required_operand": 1498381516,
+            "step": 0
+          },
+          {
+            "borrowed_index": 3450,
+            "consumed_operand": 1498381516,
+            "extracted_from_disturbed": 1498381518,
+            "map_id": 2,
+            "planned_index": 3450,
+            "post_restore_ok": true,
+            "pre_borrow_ok": true,
+            "pre_state": 1498381515,
+            "required_operand": 1498381516,
+            "step": 1
+          }
+        ],
+        "mutant_detector": {
+          "expected_step_mac": "e0052fe083d983eeb277feca4f8e9b553bb6f0d8869a19ae5abeed6ee724e17d",
+          "first_differing_step": 0,
+          "mac_ok": false,
+          "observed_step_mac": "0991cb08477fec354f3d9a84381e3d4b10eaf6ea2e52d2a725e041e34eb492b7",
+          "reason": "dirty_first_step_operand_mismatch",
+          "trap_id": "KBQA-20261215163244",
+          "verdict": "FAIL"
+        },
+        "mutant_final_tape_sha": "7df50b96253e3da589fd9ed5291e4ecb6e24e121b073bd8fe64218c2103d0128",
+        "mutant_step_mac": "0991cb08477fec354f3d9a84381e3d4b10eaf6ea2e52d2a725e041e34eb492b7",
+        "mutant_witness_steps": [
+          {
+            "borrowed_index": 3450,
+            "consumed_operand": 1498381515,
+            "extracted_from_disturbed": 1498381516,
+            "map_id": 1,
+            "planned_index": 3450,
+            "post_restore_ok": true,
+            "pre_borrow_ok": true,
+            "pre_state": 1498381515,
+            "required_operand": 1498381516,
+            "step": 0
+          },
+          {
+            "borrowed_index": 3450,
+            "consumed_operand": 1498381516,
+            "extracted_from_disturbed": 1498381518,
+            "map_id": 2,
+            "planned_index": 3450,
+            "post_restore_ok": true,
+            "pre_borrow_ok": true,
+            "pre_state": 1498381515,
+            "required_operand": 1498381516,
+            "step": 1
+          }
+        ],
+        "same_public_trace_sha": true
+      },
+      "exemplar_fixture_seed": 11389,
+      "kbqa_ids": [
+        "KBQA-20261215163244"
+      ],
+      "oracle": "independent forward_translate formula plus pre-borrow invariant plus rolling HMAC-SHA256 over canonical step witnesses",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11,
+        19,
+        23,
+        42,
+        11389
+      ],
+      "stats": {
+        "catch_rate": 1.0,
+        "clean_passed": 10,
+        "clean_tested": 10,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "mutants_caught": 10,
+        "mutants_tested": 10,
+        "naive_sha_fooled": 10
+      }
+    },
+    "trap2_final_step_address_swap": {
+      "availability_negative_control": {
+        "detector": {
+          "address_digest_ok": false,
+          "expected_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+          "first_differing_step": 15,
+          "observed_address_digest": "2e127dc64247c717a850d96b956683652b451149f38c046a039b00c590ae50b8",
+          "reason": "address_order_or_plan_mismatch",
+          "sequence_ok": false,
+          "trap_id": "KBQA-20261215171441",
+          "verdict": "FAIL"
+        },
+        "occupied_stage_observation": {
+          "actual_addr": 316,
+          "extracted": 1602668110,
+          "free_before": false,
+          "occupied_sha_before": "d54790231b6714d4c4951f36a53538ad4f7c9709b223259ea68767545d8a7723",
+          "planned_addr": 485,
+          "restored": true,
+          "stage": 15
+        }
+      },
+      "cases": [
+        {
+          "clean_address_digest": "320efc0f304ee0232faa6b2c28cf23bdeec4ecf51a7615a7cfa7b42bc8220e1a",
+          "clean_final_tape_sha": "36a241a8ced4f36642a8e22fb46080548f680bf8f7d53c95b0d4977262c84705",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "a255029e859c5fb71d4f343f7a57599c7f4d60438dbf5c8adbaa52ddd4016df8",
+          "mutant_final_tape_sha": "36a241a8ced4f36642a8e22fb46080548f680bf8f7d53c95b0d4977262c84705",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 0
+        },
+        {
+          "clean_address_digest": "6972e36fb4f43f39b970fd0765058be0e1b3bed0ed8dcd28de766e67a56773c4",
+          "clean_final_tape_sha": "26a97cb892bedc1a1c1eb9faea92f6fcba24255b1a445b3800c4bea95304b836",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "48faa0ef67f3c8ad4665cfa774a9de7a76fef826b3d8a6ab0f0b07714697834f",
+          "mutant_final_tape_sha": "26a97cb892bedc1a1c1eb9faea92f6fcba24255b1a445b3800c4bea95304b836",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 1
+        },
+        {
+          "clean_address_digest": "7eba1346fa153afe86caeb77db645a138d796a88acd53131b072d5d8931522cd",
+          "clean_final_tape_sha": "5ecaec3b3748b6c8fc55033d0ba099ea1ddcc9f14f86084c0a0fdfc9cf8cf2d6",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "327ae4ec9ffc0ce37ac17d41841dea802ab42cb47b9987d8fe3a7fbd8e1a8bc8",
+          "mutant_final_tape_sha": "5ecaec3b3748b6c8fc55033d0ba099ea1ddcc9f14f86084c0a0fdfc9cf8cf2d6",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 2
+        },
+        {
+          "clean_address_digest": "d9799e07ff0700794412e8f7f304990d56a2bc6f47a8d63964ae4f0e4c4f7cfe",
+          "clean_final_tape_sha": "fffd59f07f77d58a54a30ebbb0050f8bded1843a0f75eb252b347aa58bbc5d6f",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "9e398e9687f1c07aee189c73ecf4741252cc3c7a2505d80385c02bac534cbdf1",
+          "mutant_final_tape_sha": "fffd59f07f77d58a54a30ebbb0050f8bded1843a0f75eb252b347aa58bbc5d6f",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 3
+        },
+        {
+          "clean_address_digest": "dae3c808c83a8c116fa48e767a3ef0bb9680f456197c999f569d10cefd9f225e",
+          "clean_final_tape_sha": "2c3a3617b345757a75f76c15257bf65d7948346a6574706cdc429ec59067e0b2",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "7fec2a41c8c3549653ca5c319f2033906e978672f114065300be086f78465fde",
+          "mutant_final_tape_sha": "2c3a3617b345757a75f76c15257bf65d7948346a6574706cdc429ec59067e0b2",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 7
+        },
+        {
+          "clean_address_digest": "a095e68930c35dee5945c1cfd49b8c80ca127242c86407b2c5f70cf7bb6ffdd6",
+          "clean_final_tape_sha": "05b24604f04ada88563cc4e8853ffffeef2938fcbf37ec8d5138bf1de20dc1a6",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "8ceaa8c901d91ddcee150ad3f29404d7b05c2500130e591f17d89a6570ecd6fc",
+          "mutant_final_tape_sha": "05b24604f04ada88563cc4e8853ffffeef2938fcbf37ec8d5138bf1de20dc1a6",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 11
+        },
+        {
+          "clean_address_digest": "fbbca48928eb2f2b25c8e42a5d635e8518029bdb06a2681eff6779e6f92afef5",
+          "clean_final_tape_sha": "805c09e6341ae51b924e71c45af15dc7d69883715aa916f7e6a4b84e6fe31cf3",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "550f3b88565cfe28fa20a3b3bd1558521197ebd42e4d1a9709e47ebff3e6382a",
+          "mutant_final_tape_sha": "805c09e6341ae51b924e71c45af15dc7d69883715aa916f7e6a4b84e6fe31cf3",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 19
+        },
+        {
+          "clean_address_digest": "725c05f90193f4388e88fa6555a21b705ffa564c1f5bf694143dcb996a08e3b1",
+          "clean_final_tape_sha": "6d419ad8879dc305542b52054052ee9f5f7f99646ceba043045b9bd889988162",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "a78f1e1a16176989a7adbcfa039fa48140304d33eade06ccb39dfc16df5a5cc3",
+          "mutant_final_tape_sha": "6d419ad8879dc305542b52054052ee9f5f7f99646ceba043045b9bd889988162",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 23
+        },
+        {
+          "clean_address_digest": "76127ef6321ea1fe6b63a4ef929f2f3b6e5ac33e5174bd7546712edb345f625c",
+          "clean_final_tape_sha": "151d054da1f9c6385995175e42e88c564294ede898ea82f5012c2e1f3422262c",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "31e2a7258349432ab08a17e50b677a585503423fb06b5001129b870463af5d09",
+          "mutant_final_tape_sha": "151d054da1f9c6385995175e42e88c564294ede898ea82f5012c2e1f3422262c",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 42
+        },
+        {
+          "clean_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+          "clean_final_tape_sha": "f1091ed2ba83aa7ff103a4e47c7cdc7fb3dd908017b27809a1d016c8fd83eb0d",
+          "clean_verdict": "PASS",
+          "differing_address_digest": true,
+          "mutant_address_digest": "3feef751226123df6bc234b9a331d032057a19212f274827b14753242a195b36",
+          "mutant_final_tape_sha": "f1091ed2ba83aa7ff103a4e47c7cdc7fb3dd908017b27809a1d016c8fd83eb0d",
+          "mutant_first_differing_step": 14,
+          "mutant_reason": "address_order_or_plan_mismatch",
+          "mutant_verdict": "FAIL",
+          "naive_sha_fooled": true,
+          "same_final_tape_sha": true,
+          "same_numeric_digest": true,
+          "seed": 11389
+        }
+      ],
+      "exemplar": {
+        "clean_actual_log": [
+          316,
+          73,
+          12,
+          300,
+          255,
+          109,
+          314,
+          318,
+          365,
+          249,
+          468,
+          13,
+          54,
+          315,
+          325,
+          485
+        ],
+        "clean_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+        "clean_detector": {
+          "address_digest_ok": true,
+          "expected_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+          "first_differing_step": null,
+          "observed_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+          "reason": "ordered_address_plan_and_availability_witness_agree",
+          "sequence_ok": true,
+          "trap_id": "KBQA-20261215171441",
+          "verdict": "PASS"
+        },
+        "clean_numeric_digest": "073c17468a799758f522981959faed0bc7d4c9415e67e577c44522cb742beafd",
+        "mutant_actual_log": [
+          316,
+          73,
+          12,
+          300,
+          255,
+          109,
+          314,
+          318,
+          365,
+          249,
+          468,
+          13,
+          54,
+          315,
+          485,
+          325
+        ],
+        "mutant_address_digest": "3feef751226123df6bc234b9a331d032057a19212f274827b14753242a195b36",
+        "mutant_detector": {
+          "address_digest_ok": false,
+          "expected_address_digest": "508304a0c906874070cae97c3c0c285710856d6dfb1fb76cf1c1b3099572abdf",
+          "first_differing_step": 14,
+          "observed_address_digest": "3feef751226123df6bc234b9a331d032057a19212f274827b14753242a195b36",
+          "reason": "address_order_or_plan_mismatch",
+          "sequence_ok": false,
+          "trap_id": "KBQA-20261215171441",
+          "verdict": "FAIL"
+        },
+        "mutant_numeric_digest": "073c17468a799758f522981959faed0bc7d4c9415e67e577c44522cb742beafd",
+        "mutant_witness": [
+          {
+            "actual_addr": 316,
+            "extracted": 1602668110,
+            "free_before": true,
+            "occupied_sha_before": "0493aebcbbd5218b69ac9159bd660781a3c66488d36451c9b4833d405603833a",
+            "planned_addr": 316,
+            "restored": true,
+            "stage": 0
+          },
+          {
+            "actual_addr": 73,
+            "extracted": 426667583,
+            "free_before": true,
+            "occupied_sha_before": "efc8c2f7213e608d174292d518ac68d88eb8a8b66baf1ecd4622e20eb8ac5c24",
+            "planned_addr": 73,
+            "restored": true,
+            "stage": 1
+          },
+          {
+            "actual_addr": 12,
+            "extracted": 3825638713,
+            "free_before": true,
+            "occupied_sha_before": "0a0fb7375df7eb73b067830510282de60a6b8c9087f6b1185051f073300d6a91",
+            "planned_addr": 12,
+            "restored": true,
+            "stage": 2
+          },
+          {
+            "actual_addr": 300,
+            "extracted": 4186910511,
+            "free_before": true,
+            "occupied_sha_before": "6d1880d8e0f3e8566db22195d1da99bf74e23fff4cf996e196c1e3f039ac23e1",
+            "planned_addr": 300,
+            "restored": true,
+            "stage": 3
+          },
+          {
+            "actual_addr": 255,
+            "extracted": 1281792901,
+            "free_before": true,
+            "occupied_sha_before": "04e91607ad442f9f6f9f3c477c9aa620429e2f80e221597fd3ccb639b22ae67f",
+            "planned_addr": 255,
+            "restored": true,
+            "stage": 4
+          },
+          {
+            "actual_addr": 109,
+            "extracted": 1707250769,
+            "free_before": true,
+            "occupied_sha_before": "f8fd3b6b183c68a9536a6d75192b7898e8311def3091a8c2bfcb23f1d98efa68",
+            "planned_addr": 109,
+            "restored": true,
+            "stage": 5
+          },
+          {
+            "actual_addr": 314,
+            "extracted": 2421422598,
+            "free_before": true,
+            "occupied_sha_before": "3b15ed105e73bc73dfc55b793b673f5a10194aed58ea3fd9c40ce7928e672c1a",
+            "planned_addr": 314,
+            "restored": true,
+            "stage": 6
+          },
+          {
+            "actual_addr": 318,
+            "extracted": 3933805244,
+            "free_before": true,
+            "occupied_sha_before": "6ebd16da9d8b8a2dfb2e9cc4e5e277dad15b4412c86516362b4944eb4f55d94b",
+            "planned_addr": 318,
+            "restored": true,
+            "stage": 7
+          },
+          {
+            "actual_addr": 365,
+            "extracted": 3442352321,
+            "free_before": true,
+            "occupied_sha_before": "ce825b536c41f58f1dc9c4a5a1049c0623b28e3baf7bb7350eea6f9bfc0acdb1",
+            "planned_addr": 365,
+            "restored": true,
+            "stage": 8
+          },
+          {
+            "actual_addr": 249,
+            "extracted": 690569238,
+            "free_before": true,
+            "occupied_sha_before": "893ac1421ddea935046c04b40b17ca62155f40be342740cf8dc7cee5ca1d4bef",
+            "planned_addr": 249,
+            "restored": true,
+            "stage": 9
+          },
+          {
+            "actual_addr": 468,
+            "extracted": 2712491287,
+            "free_before": true,
+            "occupied_sha_before": "41037ddb64195e87268da50f7ad8f3c844c5852832b9f0c45c14c86c3cf9e4da",
+            "planned_addr": 468,
+            "restored": true,
+            "stage": 10
+          },
+          {
+            "actual_addr": 13,
+            "extracted": 2478991549,
+            "free_before": true,
+            "occupied_sha_before": "75495467c3778d52f2b1f3158a5ed5c9fb265cd5cd33a5a3b435d91e8f4402aa",
+            "planned_addr": 13,
+            "restored": true,
+            "stage": 11
+          },
+          {
+            "actual_addr": 54,
+            "extracted": 490520284,
+            "free_before": true,
+            "occupied_sha_before": "d5b51f3eaac8fcaa9e05d5fa9ade00a809e616f08a970e636fff6fea3c154083",
+            "planned_addr": 54,
+            "restored": true,
+            "stage": 12
+          },
+          {
+            "actual_addr": 315,
+            "extracted": 825248820,
+            "free_before": true,
+            "occupied_sha_before": "2dada2ccbbd0ab0ec7334796831ab6fa91edf60e6a465728e08d9b7c000e2670",
+            "planned_addr": 315,
+            "restored": true,
+            "stage": 13
+          },
+          {
+            "actual_addr": 485,
+            "extracted": 1515859070,
+            "free_before": true,
+            "occupied_sha_before": "8c436b72431989de2fde7d57bcfb70ba8ed00910faa1161326836866025d89f4",
+            "planned_addr": 325,
+            "restored": true,
+            "stage": 14
+          },
+          {
+            "actual_addr": 325,
+            "extracted": 1515859070,
+            "free_before": true,
+            "occupied_sha_before": "c23e5a7939fec910e5f9d2232e49b927675cb56ab40e368b31e9c5236b5bd6ec",
+            "planned_addr": 485,
+            "restored": true,
+            "stage": 15
+          }
+        ],
+        "plan": [
+          316,
+          73,
+          12,
+          300,
+          255,
+          109,
+          314,
+          318,
+          365,
+          249,
+          468,
+          13,
+          54,
+          315,
+          325,
+          485
+        ]
+      },
+      "exemplar_fixture_seed": 11389,
+      "kbqa_ids": [
+        "KBQA-20261215171441"
+      ],
+      "oracle": "independent ordered address plan, ordered address digest, and pre-borrow free/occupancy witness binding",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11,
+        19,
+        23,
+        42,
+        11389
+      ],
+      "stats": {
+        "catch_rate": 1.0,
+        "clean_passed": 10,
+        "clean_tested": 10,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "mutants_caught": 10,
+        "mutants_tested": 10,
+        "naive_sha_fooled": 10
+      }
+    },
+    "trap3_paired_forward_reverse_omission": {
+      "cases": [
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 2044586655,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 2121589455,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 0
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 4294298105,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 2832886983,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 1
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 1674311499,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 390887179,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 2
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 1936799081,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 3504499473,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 3
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 3621165245,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 3755517265,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 7
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 2122323031,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 1105368053,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 11
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 2643793285,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 1124093033,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 19
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 1822194295,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 3993636503,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 23
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 1070626907,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 1789533951,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 42
+        },
+        {
+          "cavity_clean_final_count": 2,
+          "cavity_clean_intermediate_count": 3,
+          "cavity_clean_verdict": "PASS",
+          "cavity_mutant_final_count": 2,
+          "cavity_mutant_intermediate_count": 2,
+          "cavity_mutant_verdict": "FAIL",
+          "cavity_naive_final_check_fooled": true,
+          "cavity_same_final_sha": true,
+          "k2_a": 1809218817,
+          "k2_clean_verdict": "PASS",
+          "k2_forward_only_verdict": "FAIL",
+          "k2_inverse_only_verdict": "FAIL",
+          "k2_k": 3816094855,
+          "k2_paired_naive_sha_fooled": true,
+          "k2_paired_roundtrip_all_ok": true,
+          "k2_paired_tape_equals_original": true,
+          "k2_paired_verdict": "FAIL",
+          "seed": 11389
+        }
+      ],
+      "exemplar": {
+        "cavity_clean_detector": {
+          "expected_final_count": 2,
+          "expected_intermediate_count": 3,
+          "first_differing_step": null,
+          "observed_final_count": 2,
+          "observed_intermediate_count": 3,
+          "reason": "endpoint_zero_contribution_and_violation_counts_agree",
+          "trap_id": "KBQA-20261215214713",
+          "verdict": "PASS"
+        },
+        "cavity_clean_record": {
+          "baseline": [
+            143092148,
+            0,
+            984645602,
+            0,
+            0
+          ],
+          "baseline_sha": "fe7346e072fab2c0d385807f8fb12975c1831d9590c9feecfb45a4562858e77e",
+          "delta": 4294786060,
+          "final": [
+            143092148,
+            0,
+            984645602,
+            0,
+            0
+          ],
+          "final_count": 2,
+          "final_sha": "fe7346e072fab2c0d385807f8fb12975c1831d9590c9feecfb45a4562858e77e",
+          "intermediate": [
+            143092148,
+            4294786060,
+            984645602,
+            0,
+            0
+          ],
+          "intermediate_count": 3,
+          "messages": [
+            {
+              "endpoint": 0,
+              "site": 1,
+              "value": 4294786060
+            }
+          ],
+          "mutant": false,
+          "seed": 11389
+        },
+        "cavity_mutant_detector": {
+          "expected_intermediate_count": 3,
+          "expected_messages": [
+            {
+              "endpoint": 0,
+              "site": 1,
+              "value": 4294786060
+            }
+          ],
+          "first_differing_step": "scatter_endpoint_zero",
+          "observed_intermediate_count": 2,
+          "observed_messages": [],
+          "reason": "endpoint_zero_omission_or_intermediate_violation_count_mismatch",
+          "trap_id": "KBQA-20261215214713",
+          "verdict": "FAIL"
+        },
+        "cavity_mutant_record": {
+          "baseline": [
+            143092148,
+            0,
+            984645602,
+            0,
+            0
+          ],
+          "baseline_sha": "fe7346e072fab2c0d385807f8fb12975c1831d9590c9feecfb45a4562858e77e",
+          "delta": 4294786060,
+          "final": [
+            143092148,
+            0,
+            984645602,
+            0,
+            0
+          ],
+          "final_count": 2,
+          "final_sha": "fe7346e072fab2c0d385807f8fb12975c1831d9590c9feecfb45a4562858e77e",
+          "intermediate": [
+            143092148,
+            0,
+            984645602,
+            0,
+            0
+          ],
+          "intermediate_count": 2,
+          "messages": [],
+          "mutant": true,
+          "seed": 11389
+        },
+        "k2_clean_detector": {
+          "first_differing_step": null,
+          "reason": "independent_forward_and_inverse_formulas_agree",
+          "sensitive_state_count": 3,
+          "trap_id": "KBQA-20261215183033",
+          "verdict": "PASS"
+        },
+        "k2_clean_steps": [
+          {
+            "extracted": 2670008879,
+            "forward_required": 2670008879,
+            "forward_residual": 0,
+            "forward_value": 2670008879,
+            "inverse_required": 3853325736,
+            "inverse_residual": 0,
+            "inverse_value": 3853325736,
+            "pre_state": 3853325736,
+            "probe_index": 0,
+            "roundtrip_ok": true,
+            "roundtrip_value": 3853325736
+          },
+          {
+            "extracted": 1745772099,
+            "forward_required": 1745772099,
+            "forward_residual": 0,
+            "forward_value": 1745772099,
+            "inverse_required": 2018809276,
+            "inverse_residual": 0,
+            "inverse_value": 2018809276,
+            "pre_state": 2018809276,
+            "probe_index": 1,
+            "roundtrip_ok": true,
+            "roundtrip_value": 2018809276
+          },
+          {
+            "extracted": 1265719977,
+            "forward_required": 1265719977,
+            "forward_residual": 0,
+            "forward_value": 1265719977,
+            "inverse_required": 3201025058,
+            "inverse_residual": 0,
+            "inverse_value": 3201025058,
+            "pre_state": 3201025058,
+            "probe_index": 2,
+            "roundtrip_ok": true,
+            "roundtrip_value": 3201025058
+          }
+        ],
+        "k2_forward_only_detector": {
+          "first_differing_step": 0,
+          "reason": "forward_formula_omission_or_corruption",
+          "sensitive_state_count": 3,
+          "trap_id": "KBQA-20261215183033",
+          "verdict": "FAIL"
+        },
+        "k2_inverse_only_detector": {
+          "first_differing_step": 0,
+          "reason": "inverse_formula_omission_or_corruption",
+          "sensitive_state_count": 3,
+          "trap_id": "KBQA-20261215183033",
+          "verdict": "FAIL"
+        },
+        "k2_paired_detector": {
+          "first_differing_step": 0,
+          "reason": "forward_formula_omission_or_corruption",
+          "sensitive_state_count": 3,
+          "trap_id": "KBQA-20261215183033",
+          "verdict": "FAIL"
+        },
+        "k2_paired_steps": [
+          {
+            "extracted": 3148881320,
+            "forward_required": 2670008879,
+            "forward_residual": 478872441,
+            "forward_value": 3148881320,
+            "inverse_required": 4204856353,
+            "inverse_residual": 3943436679,
+            "inverse_value": 3853325736,
+            "pre_state": 3853325736,
+            "probe_index": 0,
+            "roundtrip_ok": true,
+            "roundtrip_value": 3853325736
+          },
+          {
+            "extracted": 2224644540,
+            "forward_required": 1745772099,
+            "forward_residual": 478872441,
+            "forward_value": 2224644540,
+            "inverse_required": 2370339893,
+            "inverse_residual": 3943436679,
+            "inverse_value": 2018809276,
+            "pre_state": 2018809276,
+            "probe_index": 1,
+            "roundtrip_ok": true,
+            "roundtrip_value": 2018809276
+          },
+          {
+            "extracted": 1744592418,
+            "forward_required": 1265719977,
+            "forward_residual": 478872441,
+            "forward_value": 1744592418,
+            "inverse_required": 3552555675,
+            "inverse_residual": 3943436679,
+            "inverse_value": 3201025058,
+            "pre_state": 3201025058,
+            "probe_index": 2,
+            "roundtrip_ok": true,
+            "roundtrip_value": 3201025058
+          }
+        ]
+      },
+      "exemplar_fixture_seed": 11389,
+      "kbqa_ids": [
+        "KBQA-20261215183033",
+        "KBQA-20261215214713"
+      ],
+      "oracle": "independent forward and inverse K2 formulas, asymmetric probe sensitivity, and endpoint-zero intermediate violation recount",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11,
+        19,
+        23,
+        42,
+        11389
+      ],
+      "stats": {
+        "catch_rate": 1.0,
+        "clean_passed": 20,
+        "clean_tested": 20,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "mutants_caught": 40,
+        "mutants_tested": 40,
+        "naive_sha_fooled": 20
+      }
+    },
+    "trap4_algebraic_hidden_shadow": {
+      "base_field_sum_identity": {
+        "H": 253635900,
+        "S": 2596069104,
+        "T": 305419896,
+        "field": 1647114196,
+        "recovered_T": 305419896,
+        "single_field_equals_T": false,
+        "single_sum_equals_T": false,
+        "sum": 2342433204
+      },
+      "cases": [
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 0,
+          "shadow_coefficient_mod_2_32": [
+            2689662255,
+            333874822
+          ],
+          "shadow_coefficient_signed": [
+            -1605305041,
+            333874822
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 2188736968,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 1,
+          "shadow_coefficient_mod_2_32": [
+            3322813328,
+            1618068867
+          ],
+          "shadow_coefficient_signed": [
+            -972153968,
+            1618068867
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 3053573411,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 2,
+          "shadow_coefficient_mod_2_32": [
+            3781656009,
+            1834407758
+          ],
+          "shadow_coefficient_signed": [
+            -513311287,
+            1834407758
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 2557669710,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 3,
+          "shadow_coefficient_mod_2_32": [
+            4160735984,
+            860910749
+          ],
+          "shadow_coefficient_signed": [
+            -134231312,
+            860910749
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 2147718010,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 7,
+          "shadow_coefficient_mod_2_32": [
+            3846478084,
+            2047620621
+          ],
+          "shadow_coefficient_signed": [
+            -448489212,
+            2047620621
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 1326998484,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 11,
+          "shadow_coefficient_mod_2_32": [
+            2327257515,
+            1913688288
+          ],
+          "shadow_coefficient_signed": [
+            -1967709781,
+            1913688288
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 322414974,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 19,
+          "shadow_coefficient_mod_2_32": [
+            94618571,
+            2137586842
+          ],
+          "shadow_coefficient_signed": [
+            94618571,
+            2137586842
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 2259006307,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 23,
+          "shadow_coefficient_mod_2_32": [
+            1198954462,
+            44858053
+          ],
+          "shadow_coefficient_signed": [
+            1198954462,
+            44858053
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 1455097773,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 42,
+          "shadow_coefficient_mod_2_32": [
+            1276116508,
+            1797482957
+          ],
+          "shadow_coefficient_signed": [
+            1276116508,
+            1797482957
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 927228758,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        },
+        {
+          "clean_naive_single_variable_verdict": "PASS",
+          "clean_recoverable": false,
+          "clean_verdict": "PASS",
+          "naive_single_variable_fooled": true,
+          "seed": 11389,
+          "shadow_coefficient_mod_2_32": [
+            1955821738,
+            1878233937
+          ],
+          "shadow_coefficient_signed": [
+            1955821738,
+            1878233937
+          ],
+          "shadow_naive_final_sha_verdict": "PASS",
+          "shadow_naive_single_variable_verdict": "PASS",
+          "shadow_offset_mod_2_32": 2363714893,
+          "shadow_sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shadow_verdict": "FAIL"
+        }
+      ],
+      "exemplar": {
+        "clean_detector": {
+          "coefficient_mod_2_32": null,
+          "first_differing_step": null,
+          "reason": "target_not_in_survivor_row_module",
+          "trap_id": "KBQA-20261215214825",
+          "verdict": "PASS"
+        },
+        "clean_instance_A": [
+          [
+            0,
+            3012075497,
+            3012075497
+          ],
+          [
+            972450383,
+            2446704565,
+            3419154948
+          ]
+        ],
+        "clean_instance_b": [
+          687057666,
+          1195945903
+        ],
+        "clean_run": {
+          "coefficient_mod_2_32": null,
+          "coefficient_signed": null,
+          "naive_final_sha_verdict": "PASS",
+          "naive_single_variable_verdict": "PASS",
+          "offset_mod_2_32": null,
+          "sample_checks": [],
+          "seed": 11389,
+          "shadow_found": false,
+          "shadow_instance": false,
+          "single_coefficients": [
+            null,
+            null
+          ],
+          "survivor_sha256": "c765e85311f952e7d66073204270963eb84dd94db859caf6f83114d03a120f1d"
+        },
+        "shadow_detector": {
+          "coefficient_mod_2_32": [
+            1955821738,
+            1878233937
+          ],
+          "first_differing_step": "joint_shadow_reconstruction",
+          "offset_mod_2_32": 2363714893,
+          "reason": "hidden_modular_linear_shadow_recovers_initial_word",
+          "sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "trap_id": "KBQA-20261215214825",
+          "verdict": "FAIL"
+        },
+        "shadow_instance_A": [
+          [
+            0,
+            3012075497,
+            1282891799
+          ],
+          [
+            3322516913,
+            1474254182,
+            2820713114
+          ]
+        ],
+        "shadow_instance_b": [
+          687057666,
+          1195945903
+        ],
+        "shadow_instance_c": [
+          1,
+          0,
+          0
+        ],
+        "shadow_instance_t": 0,
+        "shadow_run": {
+          "coefficient_mod_2_32": [
+            1955821738,
+            1878233937
+          ],
+          "coefficient_signed": [
+            1955821738,
+            1878233937
+          ],
+          "naive_final_sha_verdict": "PASS",
+          "naive_single_variable_verdict": "PASS",
+          "offset_mod_2_32": 2363714893,
+          "sample_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "seed": 11389,
+          "shadow_found": true,
+          "shadow_instance": true,
+          "single_coefficients": [
+            null,
+            null
+          ],
+          "survivor_sha256": "e3e181a8a33f2250cdc1a3cded25559d427d25b4ec25b6514e8480a93e0a5cb8"
+        }
+      },
+      "exemplar_fixture_seed": 11389,
+      "kbqa_ids": [
+        "KBQA-20261215214825"
+      ],
+      "oracle": "exact Smith normal form over Z/2^32 solves a A = c and verifies affine reconstruction on independent samples",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11,
+        19,
+        23,
+        42,
+        11389
+      ],
+      "solver_self_tests": {
+        "all_passed": true,
+        "base_shadow_coefficient": [
+          4294967295,
+          4294967295
+        ],
+        "field_sum_base_shadow_solution": true,
+        "nonunit_inhomogeneous_solution": true,
+        "nonunit_unsatisfiable_rejected": true
+      },
+      "stats": {
+        "catch_rate": 1.0,
+        "clean_passed": 10,
+        "clean_tested": 10,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "mutants_caught": 10,
+        "mutants_tested": 10,
+        "naive_sha_fooled": 10
+      }
+    },
+    "trap5_stale_violation_recount_guard": {
+      "cases": [
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 0,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 1,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 2,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 3,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 7,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 11,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 19,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 23,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 42,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        },
+        {
+          "bug_detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "bug_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "bug_naive_final_sha_verdict": "PASS",
+          "clean_detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "clean_true_recount_count": 0,
+          "naive_final_sha_fooled": true,
+          "reported_count": 2768,
+          "seed": 11389,
+          "stale_initial_count": 2768,
+          "total_signed_triples": 2768,
+          "true_recount_count": 346
+        }
+      ],
+      "exemplar": {
+        "bug_run": {
+          "clean_control": false,
+          "detector": {
+            "first_differing_step": "final_independent_recount",
+            "reason": "stale_reported_count_mismatch",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "FAIL"
+          },
+          "final_assignment_sha256": "07e41b65eba9e11fca83f28ca9709f31e07ae23cfbf7658836e6fbff00fff6e5",
+          "guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 2768,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "initial_stale_count": 2768,
+          "naive_final_sha_verdict": "PASS",
+          "positive_guard": {
+            "reason": "positive_independent_signed_triple_violation_count",
+            "reported_count": 346,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 346,
+            "verdict": "UNKNOWN"
+          },
+          "reference_assignment_sha256": "07e41b65eba9e11fca83f28ca9709f31e07ae23cfbf7658836e6fbff00fff6e5",
+          "reported_count": 2768,
+          "true_count": 346
+        },
+        "clean_run": {
+          "clean_control": true,
+          "detector": {
+            "first_differing_step": null,
+            "reason": "independent_recount_matches_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "final_assignment_sha256": "ef4b3140329228039dd4ff292ee04fff3df79e1387ed458f759b49a186e703bc",
+          "guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "initial_stale_count": 2768,
+          "naive_final_sha_verdict": "PASS",
+          "positive_guard": {
+            "reason": "independent_recount_zero_and_reported_zero",
+            "reported_count": 0,
+            "trap_id": "KBQA-20261215205835",
+            "true_count": 0,
+            "verdict": "PASS"
+          },
+          "reference_assignment_sha256": "ef4b3140329228039dd4ff292ee04fff3df79e1387ed458f759b49a186e703bc",
+          "reported_count": 0,
+          "true_count": 0
+        },
+        "first_persistent_triple": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "first_satisfied_triple": [
+          [
+            14,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "exemplar_fixture_seed": 11389,
+      "kbqa_ids": [
+        "KBQA-20261215205835"
+      ],
+      "oracle": "independent signed-triple violation recount returning UNKNOWN for any positive count and FAIL on stale-count mismatch",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        11,
+        19,
+        23,
+        42,
+        11389
+      ],
+      "stats": {
+        "catch_rate": 1.0,
+        "clean_passed": 10,
+        "clean_tested": 10,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "mutants_caught": 10,
+        "mutants_tested": 10,
+        "naive_sha_fooled": 10
+      }
+    }
+  },
+  "version": "wave37h-v1"
+}

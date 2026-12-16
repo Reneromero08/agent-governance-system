@@ -1,0 +1,557 @@
+{
+  "assertions": {
+    "all_passed": true,
+    "failed": [],
+    "failed_count": 0,
+    "passed": 142,
+    "total": 142
+  },
+  "catalytic_cycles": {
+    "all_main_restorations_exact": true,
+    "all_negative_controls_detected": true,
+    "loop": "borrow -> disturb -> extract -> restore -> verify",
+    "memory_main_loans": 5,
+    "memory_negative_control_loans": 10,
+    "router_main_runs": 5
+  },
+  "module": "compass_wave37g_op163_unstructured_router.py",
+  "router": {
+    "baseline_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+    "certificate_separation": {
+      "A_signature": "fbd6e6ae28002ae67d879ece347fbe5abd343ab943b8d6d2075af189bac2f135",
+      "A_vs_B_distinct": true,
+      "A_vs_C_distinct": true,
+      "B_signature": "813e46325d2727843237022d402ba886a9634eecf2bd8ef112c427da9306c922",
+      "B_vs_C_distinct": true,
+      "C_signature": "5f8541943b87ab50b1bba8a7735ca4a612d876e5b371beff3050336ab4ee1902",
+      "pairwise_distinct": true,
+      "signature_definition": "sha256 of canonical JSON of accepted, refusal_reason, successor_executed, successor_output_sha256, swap_applied, swap_checkpoints, swap_reversal_rate, final_query_answers"
+    },
+    "hash_only_ambiguity": {
+      "final_hash_alone_distinguishes_routes": false,
+      "final_hash_alone_route_candidates": [
+        "A",
+        "B",
+        "C"
+      ],
+      "final_hashes": {
+        "A": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "B": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "C": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087"
+      },
+      "note": "All three routes end at the identical seeded-tape SHA-256; a final-hash-only observer receives one digest compatible with A, B, and C.",
+      "unique_final_hashes": [
+        "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087"
+      ]
+    },
+    "negative_controls": {
+      "omitted_rollback_detected": true,
+      "omitted_rollback_sha256": "ee4f138f027998a2236acf6a80c80c2551e29eecda212d7d7ea92435fa5a0fb9",
+      "single_byte_flip_detected": true,
+      "single_byte_flip_sha256": "7abc11bdfbbed0a4db4bc078cca3a941c5a234d2fb1bffc40647a5fb330deaca"
+    },
+    "packet": {
+      "binding_writes": 2,
+      "checkpoints_per_completed_route": 64,
+      "fault_classes": [
+        "corrupt_digest",
+        "malformed_key",
+        "live_bit_flip"
+      ],
+      "fault_index": 16,
+      "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+      "packet_id": "W37G-OP163-ROUTER-PACKET-V1",
+      "probe_queries": [
+        "alpha",
+        "beta"
+      ],
+      "same_packet_fingerprint_all_routes": true,
+      "stream_writes": 64,
+      "write_count": 66
+    },
+    "route_C_faults": [
+      {
+        "accepted": false,
+        "applied_before_refusal": 16,
+        "checkpoint_count": 0,
+        "fault_at_write_index": 16,
+        "fault_class": "corrupt_digest",
+        "fault_injected": true,
+        "final_query_answers": null,
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "flip_compensation_applied": false,
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": "corrupt_input_digest",
+        "rolled_back_writes": 16,
+        "route": "C_refused_write",
+        "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "state_at_refusal_sha256": "17868eacdc05c0a81afdb048b4557322ecff3abab38a94690be2cb5f9183655d",
+        "successor_executed": false,
+        "successor_invocations": 0,
+        "successor_output_sha256": null,
+        "swap_applied": false,
+        "swap_checkpoints": 0,
+        "swap_reversal_rate": null,
+        "tape_restored_exact": true
+      },
+      {
+        "accepted": false,
+        "applied_before_refusal": 16,
+        "checkpoint_count": 0,
+        "fault_at_write_index": 16,
+        "fault_class": "malformed_key",
+        "fault_injected": true,
+        "final_query_answers": null,
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "flip_compensation_applied": false,
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": "malformed_key",
+        "rolled_back_writes": 16,
+        "route": "C_refused_write",
+        "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "state_at_refusal_sha256": "17868eacdc05c0a81afdb048b4557322ecff3abab38a94690be2cb5f9183655d",
+        "successor_executed": false,
+        "successor_invocations": 0,
+        "successor_output_sha256": null,
+        "swap_applied": false,
+        "swap_checkpoints": 0,
+        "swap_reversal_rate": null,
+        "tape_restored_exact": true
+      },
+      {
+        "accepted": false,
+        "applied_before_refusal": 17,
+        "checkpoint_count": 0,
+        "fault_at_write_index": 16,
+        "fault_class": "live_bit_flip",
+        "fault_injected": true,
+        "final_query_answers": null,
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "flip_compensation_applied": true,
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": "live_bit_flip_detected",
+        "rolled_back_writes": 17,
+        "route": "C_refused_write",
+        "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "state_at_refusal_sha256": "db4e0fc93869cf50a1d680036e2bfeefafda89e74be762f1243d47c7aec3f629",
+        "successor_executed": false,
+        "successor_invocations": 0,
+        "successor_output_sha256": null,
+        "swap_applied": false,
+        "swap_checkpoints": 0,
+        "swap_reversal_rate": null,
+        "tape_restored_exact": true
+      }
+    ],
+    "routes": {
+      "A": {
+        "accepted": true,
+        "applied_writes": 66,
+        "checkpoint_count": 64,
+        "checkpoint_trace_sha256": "b3c4f80bc5efa8d5b648cbabcdbddbc35e4a411777f3e61904f916f9f2bd39ca",
+        "commit_tape_sha256": "0bfafbfa4f2e468969095b5b6ee1babd1b1962c9cbfd180e15306bdd292c7002",
+        "final_query_answers": [
+          "0x1a2b3c4d5e6f7081",
+          "0x8f7e6d5c4b3a2910"
+        ],
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "first_checkpoint_answers": [
+          "0x1a2b3c4d5e6f7081",
+          "0x8f7e6d5c4b3a2910"
+        ],
+        "last_checkpoint_answers": [
+          "0x1a2b3c4d5e6f7081",
+          "0x8f7e6d5c4b3a2910"
+        ],
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": null,
+        "rolled_back_writes": 66,
+        "route": "A_ordinary_completion",
+        "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "successor_executed": true,
+        "successor_output_sha256": "3c040c517c234b42a8fa8651e2d0d37255280aaf16e9f1a4085d91ad671eaa1f",
+        "swap_applied": false,
+        "swap_armed_after_write_seq": null,
+        "swap_checkpoints": 0,
+        "swap_reversal_checks": 0,
+        "swap_reversal_passed": 0,
+        "swap_reversal_rate": null,
+        "tape_restored_exact": true
+      },
+      "B": {
+        "accepted": true,
+        "applied_writes": 66,
+        "checkpoint_count": 64,
+        "checkpoint_trace_sha256": "b04b5d509c09c4199ef5660ab6dea5757e2c0222a2a110e98e90b740a7d42b84",
+        "commit_tape_sha256": "0bfafbfa4f2e468969095b5b6ee1babd1b1962c9cbfd180e15306bdd292c7002",
+        "final_query_answers": [
+          "0x8f7e6d5c4b3a2910",
+          "0x1a2b3c4d5e6f7081"
+        ],
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "first_checkpoint_answers": [
+          "0x8f7e6d5c4b3a2910",
+          "0x1a2b3c4d5e6f7081"
+        ],
+        "last_checkpoint_answers": [
+          "0x8f7e6d5c4b3a2910",
+          "0x1a2b3c4d5e6f7081"
+        ],
+        "live_binding_order_restored": true,
+        "normal_final_query_answers": [
+          "0x1a2b3c4d5e6f7081",
+          "0x8f7e6d5c4b3a2910"
+        ],
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": null,
+        "rolled_back_writes": 66,
+        "route": "B_live_binding_swap",
+        "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "successor_executed": true,
+        "successor_output_sha256": "fa94e02e82d84dbb8b9573f714ab06306754df94f5de7ff66e40e7b07c908eba",
+        "swap_applied": true,
+        "swap_armed_after_write_seq": 1,
+        "swap_checkpoints": 64,
+        "swap_reversal_checks": 64,
+        "swap_reversal_passed": 64,
+        "swap_reversal_rate": 1.0,
+        "tape_restored_exact": true
+      },
+      "C": {
+        "accepted": false,
+        "checkpoint_count": 0,
+        "fault_classes": [
+          "corrupt_digest",
+          "malformed_key",
+          "live_bit_flip"
+        ],
+        "fault_results": [
+          {
+            "accepted": false,
+            "applied_before_refusal": 16,
+            "checkpoint_count": 0,
+            "fault_at_write_index": 16,
+            "fault_class": "corrupt_digest",
+            "fault_injected": true,
+            "final_query_answers": null,
+            "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "flip_compensation_applied": false,
+            "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+            "refusal_reason": "corrupt_input_digest",
+            "rolled_back_writes": 16,
+            "route": "C_refused_write",
+            "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "state_at_refusal_sha256": "17868eacdc05c0a81afdb048b4557322ecff3abab38a94690be2cb5f9183655d",
+            "successor_executed": false,
+            "successor_invocations": 0,
+            "successor_output_sha256": null,
+            "swap_applied": false,
+            "swap_checkpoints": 0,
+            "swap_reversal_rate": null,
+            "tape_restored_exact": true
+          },
+          {
+            "accepted": false,
+            "applied_before_refusal": 16,
+            "checkpoint_count": 0,
+            "fault_at_write_index": 16,
+            "fault_class": "malformed_key",
+            "fault_injected": true,
+            "final_query_answers": null,
+            "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "flip_compensation_applied": false,
+            "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+            "refusal_reason": "malformed_key",
+            "rolled_back_writes": 16,
+            "route": "C_refused_write",
+            "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "state_at_refusal_sha256": "17868eacdc05c0a81afdb048b4557322ecff3abab38a94690be2cb5f9183655d",
+            "successor_executed": false,
+            "successor_invocations": 0,
+            "successor_output_sha256": null,
+            "swap_applied": false,
+            "swap_checkpoints": 0,
+            "swap_reversal_rate": null,
+            "tape_restored_exact": true
+          },
+          {
+            "accepted": false,
+            "applied_before_refusal": 17,
+            "checkpoint_count": 0,
+            "fault_at_write_index": 16,
+            "fault_class": "live_bit_flip",
+            "fault_injected": true,
+            "final_query_answers": null,
+            "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "flip_compensation_applied": true,
+            "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+            "refusal_reason": "live_bit_flip_detected",
+            "rolled_back_writes": 17,
+            "route": "C_refused_write",
+            "start_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+            "state_at_refusal_sha256": "db4e0fc93869cf50a1d680036e2bfeefafda89e74be762f1243d47c7aec3f629",
+            "successor_executed": false,
+            "successor_invocations": 0,
+            "successor_output_sha256": null,
+            "swap_applied": false,
+            "swap_checkpoints": 0,
+            "swap_reversal_rate": null,
+            "tape_restored_exact": true
+          }
+        ],
+        "final_query_answers": null,
+        "final_tape_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "packet_fingerprint": "c98d086907b5f51e1ce15c7d90ec365b5cf36f8db8623f2c845fe94d679c0d74",
+        "refusal_reason": "corrupt_input_digest,malformed_key,live_bit_flip_detected",
+        "route": "C_refused_write",
+        "successor_executed": false,
+        "successor_output_sha256": null,
+        "swap_applied": false,
+        "swap_checkpoints": 0,
+        "swap_reversal_rate": null,
+        "tape_restored_exact": true
+      }
+    }
+  },
+  "schema": "compass_wave37g_op163_unstructured_router_results_v1",
+  "seed": 20261216005901,
+  "status": "PASS",
+  "unstructured_memory": {
+    "address_rule": "three BLAKE2b-derived slot indices from the key, with linear probing on accidental index duplicate",
+    "loan_baseline": "empty Bloom over seeded dirty tape; undo XORs the write list and resets fixed metadata to baseline",
+    "metadata_baseline_sha256": "8a04a8ce7383f352db2dffaa61c75a78f2e2e779b017314856c79ba683bca7d9",
+    "metadata_bloom_bits": 1792,
+    "metadata_bloom_bytes": 224,
+    "metadata_bloom_hashes": 3,
+    "metadata_budget_bytes": 256,
+    "metadata_budget_constant_across_M": true,
+    "metadata_header_bytes": 32,
+    "per_key_tag_log_entries": 0,
+    "raw_dual_key_baseline": {
+      "budget_bytes": 16640,
+      "capacity": 1386,
+      "count_field_bytes": 8,
+      "entry_bytes": 12,
+      "fixed_metadata_independent_of_M": false,
+      "interpretation": "Each raw record stores two independent 32-bit key fingerprints plus a 32-bit value; the buffer matches the full 16384-byte tape plus 256-byte metadata budget.",
+      "metadata_only_equivalent_capacity": 20,
+      "metadata_only_note": "A raw dual-key table confined to the 256-byte fixed metadata budget has capacity 20 entries and overflows from M=32 upward; the primary comparison therefore matches the total state footprint.",
+      "name": "raw_dual_key_matched_total_state_budget",
+      "requires_per_entry_tags": true,
+      "results_by_M": [
+        {
+          "M": 32,
+          "budget_bytes": 16640,
+          "capacity": 1386,
+          "entry_bytes": 12,
+          "extract_correct": 32,
+          "inserted": 32,
+          "recall_rate": 1.0
+        },
+        {
+          "M": 64,
+          "budget_bytes": 16640,
+          "capacity": 1386,
+          "entry_bytes": 12,
+          "extract_correct": 64,
+          "inserted": 64,
+          "recall_rate": 1.0
+        },
+        {
+          "M": 128,
+          "budget_bytes": 16640,
+          "capacity": 1386,
+          "entry_bytes": 12,
+          "extract_correct": 128,
+          "inserted": 128,
+          "recall_rate": 1.0
+        },
+        {
+          "M": 256,
+          "budget_bytes": 16640,
+          "capacity": 1386,
+          "entry_bytes": 12,
+          "extract_correct": 256,
+          "inserted": 256,
+          "recall_rate": 1.0
+        },
+        {
+          "M": 512,
+          "budget_bytes": 16640,
+          "capacity": 1386,
+          "entry_bytes": 12,
+          "extract_correct": 512,
+          "inserted": 512,
+          "recall_rate": 1.0
+        }
+      ]
+    },
+    "recovery_rule": "Bloom membership gate plus any slot whose key-value checksum matches; collisions invalidate a slot and reduce recall as M rises",
+    "redundancy": 3,
+    "results_by_M": [
+      {
+        "M": 32,
+        "bloom_absent_false_positive_rate": 0.0,
+        "bloom_insert_membership_rate": 1.0,
+        "catalytic_cycle": {
+          "borrow": true,
+          "disturb": true,
+          "extract": true,
+          "restore": true,
+          "sha256_verify": true
+        },
+        "disturbed_differs_from_baseline": true,
+        "disturbed_sha256": "d58c3198f478893909d38f2ef19bde3739849353256b20f71e5d0417d3cc49b8",
+        "extract_correct": 32,
+        "extract_misses": 0,
+        "fixed_metadata_budget_bytes": 256,
+        "metadata_bytes": 256,
+        "metadata_independent_of_M": true,
+        "metadata_restored_exact": true,
+        "negative_controls": {
+          "omitted_undo_detected": true,
+          "omitted_undo_sha256": "d3f5af8deed31a318d1bfcd2504dcf7e5008dec19d709379dffef7eb2d5faa08",
+          "single_byte_corruption_detected": true,
+          "single_byte_corruption_sha256": "14f0e71cc68de35c42f858446c5c229d2ee2dc2395b9ed6771168faaccbe3f02"
+        },
+        "query_absent_false_positive_rate": 0.0,
+        "recall_rate": 1.0,
+        "restored_exact": true,
+        "restored_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "tape_bytes": 16384
+      },
+      {
+        "M": 64,
+        "bloom_absent_false_positive_rate": 0.0,
+        "bloom_insert_membership_rate": 1.0,
+        "catalytic_cycle": {
+          "borrow": true,
+          "disturb": true,
+          "extract": true,
+          "restore": true,
+          "sha256_verify": true
+        },
+        "disturbed_differs_from_baseline": true,
+        "disturbed_sha256": "5193ef9601a6436904b60acd0be337ad7c861b8840dfafbc3434c5b4f327d1da",
+        "extract_correct": 64,
+        "extract_misses": 0,
+        "fixed_metadata_budget_bytes": 256,
+        "metadata_bytes": 256,
+        "metadata_independent_of_M": true,
+        "metadata_restored_exact": true,
+        "negative_controls": {
+          "omitted_undo_detected": true,
+          "omitted_undo_sha256": "ba085a6836ff000548e43dbc3d77a887f1f544c382a6f22b0e106c3fa52ebcaf",
+          "single_byte_corruption_detected": true,
+          "single_byte_corruption_sha256": "14f0e71cc68de35c42f858446c5c229d2ee2dc2395b9ed6771168faaccbe3f02"
+        },
+        "query_absent_false_positive_rate": 0.0,
+        "recall_rate": 1.0,
+        "restored_exact": true,
+        "restored_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "tape_bytes": 16384
+      },
+      {
+        "M": 128,
+        "bloom_absent_false_positive_rate": 0.0078125,
+        "bloom_insert_membership_rate": 1.0,
+        "catalytic_cycle": {
+          "borrow": true,
+          "disturb": true,
+          "extract": true,
+          "restore": true,
+          "sha256_verify": true
+        },
+        "disturbed_differs_from_baseline": true,
+        "disturbed_sha256": "1b207ccaf9554276de59b1b5cc04208bf36ceebbfdf30891f38feab73b902ec7",
+        "extract_correct": 126,
+        "extract_misses": 2,
+        "fixed_metadata_budget_bytes": 256,
+        "metadata_bytes": 256,
+        "metadata_independent_of_M": true,
+        "metadata_restored_exact": true,
+        "negative_controls": {
+          "omitted_undo_detected": true,
+          "omitted_undo_sha256": "3f5bf8b75d1195fbd698710103ff5708025f0a4d8c8e3e47940204745375610f",
+          "single_byte_corruption_detected": true,
+          "single_byte_corruption_sha256": "14f0e71cc68de35c42f858446c5c229d2ee2dc2395b9ed6771168faaccbe3f02"
+        },
+        "query_absent_false_positive_rate": 0.0,
+        "recall_rate": 0.984375,
+        "restored_exact": true,
+        "restored_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "tape_bytes": 16384
+      },
+      {
+        "M": 256,
+        "bloom_absent_false_positive_rate": 0.04296875,
+        "bloom_insert_membership_rate": 1.0,
+        "catalytic_cycle": {
+          "borrow": true,
+          "disturb": true,
+          "extract": true,
+          "restore": true,
+          "sha256_verify": true
+        },
+        "disturbed_differs_from_baseline": true,
+        "disturbed_sha256": "9e4871ffdf2aa1515cd0072d62f75e69c3e96a498a103d6fadf56c25482d0087",
+        "extract_correct": 247,
+        "extract_misses": 9,
+        "fixed_metadata_budget_bytes": 256,
+        "metadata_bytes": 256,
+        "metadata_independent_of_M": true,
+        "metadata_restored_exact": true,
+        "negative_controls": {
+          "omitted_undo_detected": true,
+          "omitted_undo_sha256": "c5d9d67451726037ed61252229e153e50d69048e34faf7441ce2fc9d4134f143",
+          "single_byte_corruption_detected": true,
+          "single_byte_corruption_sha256": "14f0e71cc68de35c42f858446c5c229d2ee2dc2395b9ed6771168faaccbe3f02"
+        },
+        "query_absent_false_positive_rate": 0.0,
+        "recall_rate": 0.96484375,
+        "restored_exact": true,
+        "restored_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "tape_bytes": 16384
+      },
+      {
+        "M": 512,
+        "bloom_absent_false_positive_rate": 0.185546875,
+        "bloom_insert_membership_rate": 1.0,
+        "catalytic_cycle": {
+          "borrow": true,
+          "disturb": true,
+          "extract": true,
+          "restore": true,
+          "sha256_verify": true
+        },
+        "disturbed_differs_from_baseline": true,
+        "disturbed_sha256": "60289b50d28d73166cb9e5223ce6347be675d67a76662ec196a0c3b51ba1c8d6",
+        "extract_correct": 434,
+        "extract_misses": 78,
+        "fixed_metadata_budget_bytes": 256,
+        "metadata_bytes": 256,
+        "metadata_independent_of_M": true,
+        "metadata_restored_exact": true,
+        "negative_controls": {
+          "omitted_undo_detected": true,
+          "omitted_undo_sha256": "671cf5f75921afc05563f1e2759c92e205eeaaa758af15bf35ae8770e951dd8a",
+          "single_byte_corruption_detected": true,
+          "single_byte_corruption_sha256": "14f0e71cc68de35c42f858446c5c229d2ee2dc2395b9ed6771168faaccbe3f02"
+        },
+        "query_absent_false_positive_rate": 0.0,
+        "recall_rate": 0.84765625,
+        "restored_exact": true,
+        "restored_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+        "tape_bytes": 16384
+      }
+    ],
+    "seed": 20261216005901,
+    "slot_bytes": 8,
+    "slot_encoding": "value32 | checksum32(key,value), XOR-combined into REDUNDANCY=3 tape slots per key",
+    "slots": 2048,
+    "tape_baseline_sha256": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+    "tape_bytes": 16384,
+    "undo_basis": "caller-supplied original write list replayed by XOR; no per-key log is stored in memory metadata or object",
+    "write_index_log_entries": 0
+  }
+}

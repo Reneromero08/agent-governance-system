@@ -1,0 +1,7980 @@
+{
+  "active_vs_naive": {
+    "active_attempts_total": 387,
+    "active_contacts_total": 27864,
+    "active_matches_naive_on_all_panels": true,
+    "active_projections_total": 2250,
+    "attempts_delta": -1,
+    "contacts_delta": 11760,
+    "lookahead_evaluations_total": 1248,
+    "naive_attempts_total": 388,
+    "naive_contacts_total": 16104,
+    "naive_projections_total": 1315,
+    "projections_delta": 935
+  },
+  "catalytic_tape": {
+    "borrow_length": 64,
+    "borrow_sha256": "6f846f10650b2cce9bf014e50b27cd158d2bbfc62874d38a9c9b4502d316e29a",
+    "disturbed_sha256": "b87e32bcf4915cd3aba87bf1a85f2cac01ff89e2087af2e68dd670841e55ae79",
+    "extracted_u64": "271ce5a0c01ccd00",
+    "negative_control_corruption_rejected": true,
+    "negative_control_omission_rejected": true,
+    "original_sha256": "d692695ab7c27ec8ce59f80712ea237235cea766d6ce1d2e786d9f893636a783",
+    "restored_equals_original": true,
+    "restored_sha256": "d692695ab7c27ec8ce59f80712ea237235cea766d6ce1d2e786d9f893636a783",
+    "tape_length": 82979
+  },
+  "fault_tolerance": {
+    "all_claimed_winners_verified": true,
+    "claimed_winners": 280,
+    "physical_events_total": 24138684,
+    "single_substitution_rejections": 280,
+    "unique_winner_proofs": 99
+  },
+  "generator_totals": {
+    "panels": 79,
+    "pool_size_total": 6865,
+    "primary_separable_panels": 67,
+    "selected_count_total": 790,
+    "selected_primary_separated_total": 0,
+    "selected_sources": {
+      "bundle_preserving_targeted": 790
+    },
+    "separable_witness_records_total": 210,
+    "unique_failed_world_pairs_total": 242
+  },
+  "methods": {
+    "active_witness_picker": {
+      "attempts_total": 387,
+      "contacts_total": 27864,
+      "draws_total": 790,
+      "eliminated_plans_total": 44903,
+      "lookahead_evaluations_total": 1248,
+      "not_won": 10,
+      "panels": 79,
+      "projections_total": 2250,
+      "verified_winners": 69,
+      "win_rate": 0.873418,
+      "won": 69
+    },
+    "blind_uniform_groups": {
+      "attempts_total": 376,
+      "contacts_total": 12576,
+      "draws_total": 790,
+      "not_won": 7,
+      "panels": 79,
+      "projections_total": 1021,
+      "verified_winners": 72,
+      "win_rate": 0.911392,
+      "won": 72
+    },
+    "informed_uniform_bundles": {
+      "attempts_total": 438,
+      "contacts_total": 17688,
+      "draws_total": 790,
+      "not_won": 9,
+      "panels": 79,
+      "projections_total": 1447,
+      "verified_winners": 70,
+      "win_rate": 0.886076,
+      "won": 70
+    },
+    "witness_targeted": {
+      "attempts_total": 388,
+      "contacts_total": 16104,
+      "draws_total": 790,
+      "not_won": 10,
+      "panels": 79,
+      "projections_total": 1315,
+      "verified_winners": 69,
+      "win_rate": 0.873418,
+      "won": 69
+    }
+  },
+  "panel_rows": [
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 180,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        0
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 322,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 90,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        1
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 16,
+        "contacts": 1632,
+        "draws": 10,
+        "eliminated_plans": 3516,
+        "lookahead_evaluations": 64,
+        "probes": 136,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 15,
+        "contacts": 912,
+        "draws": 10,
+        "probes": 76,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          9,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 16,
+        "contacts": 852,
+        "draws": 10,
+        "probes": 71,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          7,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        3
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 16,
+        "contacts": 1056,
+        "draws": 10,
+        "probes": 88,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 240,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 138,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        0
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 434,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 36,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        14
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 7,
+        "contacts": 300,
+        "draws": 10,
+        "eliminated_plans": 505,
+        "lookahead_evaluations": 24,
+        "probes": 25,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 7,
+        "contacts": 84,
+        "draws": 10,
+        "probes": 7,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 144,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 5,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 7,
+        "contacts": 84,
+        "draws": 10,
+        "probes": 7,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        15
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 7,
+        "contacts": 84,
+        "draws": 10,
+        "probes": 7,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 6,
+        "contacts": 396,
+        "draws": 10,
+        "eliminated_plans": 644,
+        "lookahead_evaluations": 20,
+        "probes": 33,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 19,
+        "contacts": 648,
+        "draws": 10,
+        "probes": 54,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          4,
+          [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 36,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 10,
+        "contacts": 192,
+        "draws": 10,
+        "probes": 16,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            3,
+            4,
+            5,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        0
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 6,
+        "contacts": 216,
+        "draws": 10,
+        "probes": 18,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 6,
+        "contacts": 252,
+        "draws": 10,
+        "eliminated_plans": 431,
+        "lookahead_evaluations": 20,
+        "probes": 21,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            4,
+            6,
+            7,
+            8,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 6,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 6,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            4,
+            6,
+            7,
+            8,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 54,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 6,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 6,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            4,
+            6,
+            7,
+            8,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        9
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 6,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 6,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            4,
+            6,
+            7,
+            8,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        13
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 156,
+        "draws": 10,
+        "eliminated_plans": 615,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        4
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 9,
+        "contacts": 480,
+        "draws": 10,
+        "eliminated_plans": 471,
+        "lookahead_evaluations": 32,
+        "probes": 40,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            1,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 17,
+        "contacts": 612,
+        "draws": 10,
+        "probes": 51,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          3,
+          [
+            1,
+            2,
+            6,
+            7,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 174,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 23,
+        "contacts": 768,
+        "draws": 10,
+        "probes": 64,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          3,
+          [
+            1,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        14
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 9,
+        "contacts": 192,
+        "draws": 10,
+        "probes": 16,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            1,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 432,
+        "draws": 10,
+        "eliminated_plans": 1762,
+        "lookahead_evaluations": 16,
+        "probes": 36,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 8,
+        "contacts": 648,
+        "draws": 10,
+        "probes": 54,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 108,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 6,
+        "unique_failed_world_pairs": 6
+      },
+      "informed_uniform_bundles": {
+        "attempts": 9,
+        "contacts": 636,
+        "draws": 10,
+        "probes": 53,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "overlap",
+        1
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 288,
+        "draws": 10,
+        "probes": 24,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 644,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 66,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        8
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 8,
+        "contacts": 864,
+        "draws": 10,
+        "eliminated_plans": 1410,
+        "lookahead_evaluations": 32,
+        "probes": 72,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 12,
+        "contacts": 924,
+        "draws": 10,
+        "probes": 77,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 126,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 6
+      },
+      "informed_uniform_bundles": {
+        "attempts": 19,
+        "contacts": 1464,
+        "draws": 10,
+        "probes": 122,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "wide",
+        0
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 8,
+        "contacts": 576,
+        "draws": 10,
+        "probes": 48,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 95,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        8
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "overlap",
+        7
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 8,
+        "contacts": 480,
+        "draws": 10,
+        "eliminated_plans": 1540,
+        "lookahead_evaluations": 28,
+        "probes": 40,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          3,
+          [
+            0,
+            3,
+            5,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 11,
+        "contacts": 264,
+        "draws": 10,
+        "probes": 22,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          2,
+          [
+            0,
+            3,
+            5,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 186,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 9,
+        "unique_failed_world_pairs": 9
+      },
+      "informed_uniform_bundles": {
+        "attempts": 20,
+        "contacts": 1188,
+        "draws": 10,
+        "probes": 99,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          7,
+          [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        3
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 8,
+        "contacts": 228,
+        "draws": 10,
+        "probes": 19,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          3,
+          [
+            0,
+            3,
+            5,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 10,
+        "contacts": 672,
+        "draws": 10,
+        "eliminated_plans": 1011,
+        "lookahead_evaluations": 36,
+        "probes": 56,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          3,
+          [
+            0,
+            1,
+            2,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 7,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 84,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 7,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        7
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 10,
+        "contacts": 348,
+        "draws": 10,
+        "probes": 29,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          3,
+          [
+            0,
+            1,
+            2,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 91,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 0,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        4
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "overlap",
+        5
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 54,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 0,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        9
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 204,
+        "draws": 10,
+        "eliminated_plans": 202,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            7,
+            8,
+            9,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            7,
+            8,
+            9,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 138,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 5,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            7,
+            8,
+            9,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        4
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            7,
+            8,
+            9,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "singles",
+        5
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        0
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 480,
+        "draws": 10,
+        "eliminated_plans": 627,
+        "lookahead_evaluations": 12,
+        "probes": 40,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 276,
+        "draws": 10,
+        "probes": 23,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 192,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 5,
+        "unique_failed_world_pairs": 7
+      },
+      "informed_uniform_bundles": {
+        "attempts": 8,
+        "contacts": 684,
+        "draws": 10,
+        "probes": 57,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "wide",
+        2
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 372,
+        "draws": 10,
+        "probes": 31,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 204,
+        "draws": 10,
+        "eliminated_plans": 853,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            1,
+            4,
+            5,
+            7,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            1,
+            4,
+            5,
+            7,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            1,
+            4,
+            5,
+            7,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        9
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            1,
+            4,
+            5,
+            7,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        12
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 521,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        4
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 119,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        1
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 396,
+        "draws": 10,
+        "eliminated_plans": 1217,
+        "lookahead_evaluations": 16,
+        "probes": 33,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          5,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          4,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 84,
+        "draws": 10,
+        "probes": 7,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          2,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        11
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 252,
+        "draws": 10,
+        "probes": 21,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          5,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 156,
+        "draws": 10,
+        "eliminated_plans": 628,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            5,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            5,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            5,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        4
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            5,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 7,
+        "contacts": 888,
+        "draws": 10,
+        "eliminated_plans": 746,
+        "lookahead_evaluations": 28,
+        "probes": 74,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 11,
+        "contacts": 528,
+        "draws": 10,
+        "probes": 44,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          7,
+          [
+            0,
+            1,
+            3,
+            5,
+            9,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 9,
+        "contacts": 792,
+        "draws": 10,
+        "probes": 66,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        12,
+        "wide",
+        12
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 7,
+        "contacts": 636,
+        "draws": 10,
+        "probes": 53,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        15
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "overlap",
+        12
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "wide",
+        8
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "overlap",
+        6
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        11
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 0,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        13
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 125,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 144,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        11
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 299,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        12
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 0,
+        "contacts": 132,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 11,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 0,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 324,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 0,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "overlap",
+        6
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 0,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 236,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        12
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "singles",
+        1
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 162,
+        "draws": 10,
+        "eliminated_plans": 554,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        13
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 11,
+        "contacts": 492,
+        "draws": 10,
+        "eliminated_plans": 432,
+        "lookahead_evaluations": 40,
+        "probes": 41,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            3,
+            6,
+            7,
+            8,
+            10,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 11,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            3,
+            6,
+            7,
+            8,
+            10,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 72,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 5,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 11,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            3,
+            6,
+            7,
+            8,
+            10,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        14
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 11,
+        "contacts": 132,
+        "draws": 10,
+        "probes": 11,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            3,
+            6,
+            7,
+            8,
+            10,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        6
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 306,
+        "draws": 10,
+        "eliminated_plans": 628,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 96,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        7
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 234,
+        "draws": 10,
+        "eliminated_plans": 203,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        10
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 380,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 210,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 5,
+        "unique_failed_world_pairs": 6
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        10
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        1
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 6,
+        "contacts": 288,
+        "draws": 10,
+        "eliminated_plans": 373,
+        "lookahead_evaluations": 20,
+        "probes": 24,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            2,
+            3,
+            5,
+            8,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 108,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 6,
+        "contacts": 108,
+        "draws": 10,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            2,
+            3,
+            5,
+            8,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        1
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 6,
+        "contacts": 108,
+        "draws": 10,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            2,
+            3,
+            5,
+            8,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 10,
+        "contacts": 504,
+        "draws": 10,
+        "eliminated_plans": 493,
+        "lookahead_evaluations": 36,
+        "probes": 42,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 9,
+        "contacts": 276,
+        "draws": 10,
+        "probes": 23,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            2,
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 186,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 8,
+        "unique_failed_world_pairs": 8
+      },
+      "informed_uniform_bundles": {
+        "attempts": 8,
+        "contacts": 156,
+        "draws": 10,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        13
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 10,
+        "contacts": 180,
+        "draws": 10,
+        "probes": 15,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 7,
+        "contacts": 660,
+        "draws": 10,
+        "eliminated_plans": 4552,
+        "lookahead_evaluations": 24,
+        "probes": 55,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          10,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 312,
+        "draws": 10,
+        "probes": 26,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          10,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 66,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 6,
+        "unique_failed_world_pairs": 6
+      },
+      "informed_uniform_bundles": {
+        "attempts": 8,
+        "contacts": 576,
+        "draws": 10,
+        "probes": 48,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        12,
+        "wide",
+        6
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 7,
+        "contacts": 444,
+        "draws": 10,
+        "probes": 37,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          10,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "singles",
+        14
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 0,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        0
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        2
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "overlap",
+        15
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 156,
+        "draws": 10,
+        "eliminated_plans": 556,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        13
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 14,
+        "contacts": 2100,
+        "draws": 10,
+        "eliminated_plans": 539,
+        "lookahead_evaluations": 56,
+        "probes": 175,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 17,
+        "contacts": 708,
+        "draws": 10,
+        "probes": 59,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          4,
+          [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 114,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 8,
+        "contacts": 168,
+        "draws": 10,
+        "probes": 14,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          1,
+          [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        13
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 14,
+        "contacts": 1596,
+        "draws": 10,
+        "probes": 133,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 552,
+        "draws": 10,
+        "eliminated_plans": 1015,
+        "lookahead_evaluations": 20,
+        "probes": 46,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 6,
+        "contacts": 492,
+        "draws": 10,
+        "probes": 41,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 132,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 7,
+        "contacts": 516,
+        "draws": 10,
+        "probes": 43,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "wide",
+        10
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 372,
+        "draws": 10,
+        "probes": 31,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 162,
+        "draws": 10,
+        "eliminated_plans": 337,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 30,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        5
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "overlap",
+        7
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        3
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 18,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 156,
+        "draws": 10,
+        "eliminated_plans": 57,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        2
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            4,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 9,
+        "contacts": 1200,
+        "draws": 10,
+        "eliminated_plans": 1924,
+        "lookahead_evaluations": 36,
+        "probes": 100,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 8,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          1,
+          [
+            0,
+            2,
+            3,
+            6,
+            8,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 102,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 6,
+        "unique_failed_world_pairs": 6
+      },
+      "informed_uniform_bundles": {
+        "attempts": 20,
+        "contacts": 1104,
+        "draws": 10,
+        "probes": 92,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          8,
+          [
+            0,
+            2,
+            3,
+            6,
+            8,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        5
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 9,
+        "contacts": 876,
+        "draws": 10,
+        "probes": 73,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 462,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        8
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "singles",
+        11
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 594,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 96,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        11
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 204,
+        "draws": 10,
+        "eliminated_plans": 158,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 144,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        15
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 210,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        6
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 567,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        3
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 306,
+        "draws": 10,
+        "eliminated_plans": 449,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        9
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "singles",
+        4
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 156,
+        "draws": 10,
+        "eliminated_plans": 623,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            4,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            4,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 66,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            4,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        14
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 48,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            2,
+            4,
+            5,
+            6,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 162,
+        "draws": 10,
+        "eliminated_plans": 651,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        7
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 54,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 90,
+        "draws": 10,
+        "eliminated_plans": 392,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "singles",
+        2
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 309744,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 126,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 66,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        2
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "overlap",
+        9
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 12,
+        "contacts": 828,
+        "draws": 10,
+        "eliminated_plans": 1166,
+        "lookahead_evaluations": 44,
+        "probes": 69,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          5,
+          [
+            0,
+            2,
+            6,
+            8,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 21,
+        "contacts": 1572,
+        "draws": 10,
+        "probes": 131,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 96,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 7,
+        "unique_failed_world_pairs": 7
+      },
+      "informed_uniform_bundles": {
+        "attempts": 14,
+        "contacts": 504,
+        "draws": 10,
+        "probes": 42,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          4,
+          [
+            0,
+            2,
+            6,
+            8,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        7
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 13,
+        "contacts": 444,
+        "draws": 10,
+        "probes": 37,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          5,
+          [
+            0,
+            2,
+            6,
+            8,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 40,
+        "contacts": 3828,
+        "draws": 10,
+        "eliminated_plans": 1973,
+        "lookahead_evaluations": 136,
+        "probes": 319,
+        "winner": null,
+        "won": false
+      },
+      "blind_uniform_groups": {
+        "attempts": 8,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          1,
+          [
+            0,
+            2,
+            3,
+            4,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 72,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 32,
+        "contacts": 2772,
+        "draws": 10,
+        "probes": 231,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        12,
+        "wide",
+        14
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 40,
+        "contacts": 2604,
+        "draws": 10,
+        "probes": 217,
+        "winner": null,
+        "won": false
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 288,
+        "draws": 10,
+        "eliminated_plans": 400,
+        "lookahead_evaluations": 16,
+        "probes": 24,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          5,
+          [
+            0,
+            3,
+            4,
+            6,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 9,
+        "contacts": 756,
+        "draws": 10,
+        "probes": 63,
+        "winner": null,
+        "won": false
+      },
+      "failed_contacts": 48,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 8,
+        "contacts": 636,
+        "draws": 10,
+        "probes": 53,
+        "winner": null,
+        "won": false
+      },
+      "key": [
+        18,
+        "wide",
+        6
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          5,
+          [
+            0,
+            3,
+            4,
+            6,
+            9,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "overlap",
+        8
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 34,
+        "contacts": 3816,
+        "draws": 10,
+        "eliminated_plans": 2309,
+        "lookahead_evaluations": 132,
+        "probes": 318,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          9,
+          [
+            0,
+            2,
+            3,
+            5,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 8,
+        "contacts": 276,
+        "draws": 10,
+        "probes": 23,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          2,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 144,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 28,
+        "contacts": 1740,
+        "draws": 10,
+        "probes": 145,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          7,
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        5
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 34,
+        "contacts": 2628,
+        "draws": 10,
+        "probes": 219,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          9,
+          [
+            0,
+            2,
+            3,
+            5,
+            8,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "eliminated_plans": 0,
+        "lookahead_evaluations": 0,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 90,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        10
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 1,
+        "contacts": 12,
+        "draws": 10,
+        "probes": 1,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 185,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 24,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        9
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        18,
+        "singles",
+        15
+      ],
+      "q": 18,
+      "skipped": true
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "singles",
+        3
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 4,
+        "contacts": 234,
+        "draws": 10,
+        "eliminated_plans": 364,
+        "lookahead_evaluations": 12,
+        "probes": 13,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 36,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 3,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        11
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 4,
+        "contacts": 72,
+        "draws": 10,
+        "probes": 4,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 49,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 12,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 1
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        10
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 205,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 228,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "wide",
+        12
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 464616,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 2,
+        "contacts": 60,
+        "draws": 10,
+        "eliminated_plans": 5,
+        "lookahead_evaluations": 4,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 18,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "overlap",
+        5
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 2,
+        "contacts": 24,
+        "draws": 10,
+        "probes": 2,
+        "single_substitution_rejected": true,
+        "verified_events": 111600,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 7,
+        "contacts": 336,
+        "draws": 10,
+        "eliminated_plans": 1110,
+        "lookahead_evaluations": 24,
+        "probes": 28,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 13,
+        "contacts": 312,
+        "draws": 10,
+        "probes": 26,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          2,
+          [
+            0,
+            1,
+            4,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 186,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 5
+      },
+      "informed_uniform_bundles": {
+        "attempts": 9,
+        "contacts": 144,
+        "draws": 10,
+        "probes": 12,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            5,
+            6,
+            7,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        3
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 7,
+        "contacts": 120,
+        "draws": 10,
+        "probes": 10,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            11
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "failed_contacts": 0,
+      "key": [
+        12,
+        "singles",
+        10
+      ],
+      "q": 12,
+      "skipped": true
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 132,
+        "draws": 10,
+        "eliminated_plans": 268,
+        "lookahead_evaluations": 8,
+        "probes": 11,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 84,
+        "draws": 10,
+        "probes": 7,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            8
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 60,
+      "generator": {
+        "pool_size": 95,
+        "primary_separable": false,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 1,
+        "unique_failed_world_pairs": 3
+      },
+      "informed_uniform_bundles": {
+        "attempts": 6,
+        "contacts": 96,
+        "draws": 10,
+        "probes": 8,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            5,
+            8,
+            10
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        18,
+        "overlap",
+        2
+      ],
+      "q": 18,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 60,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 387180,
+        "winner": [
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 3,
+        "contacts": 108,
+        "draws": 10,
+        "eliminated_plans": 682,
+        "lookahead_evaluations": 8,
+        "probes": 9,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 84,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 4,
+        "unique_failed_world_pairs": 4
+      },
+      "informed_uniform_bundles": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "wide",
+        15
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 3,
+        "contacts": 36,
+        "draws": 10,
+        "probes": 3,
+        "single_substitution_rejected": true,
+        "verified_events": 133920,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    },
+    {
+      "active_matches_naive": true,
+      "active_witness_picker": {
+        "attempts": 5,
+        "contacts": 306,
+        "draws": 10,
+        "eliminated_plans": 608,
+        "lookahead_evaluations": 16,
+        "probes": 17,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "blind_uniform_groups": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "failed_contacts": 42,
+      "generator": {
+        "pool_size": 79,
+        "primary_separable": true,
+        "selected_count": 10,
+        "selected_primary_separated": 0,
+        "selected_sources": {
+          "bundle_preserving_targeted": 10
+        },
+        "separable_witness_records": 2,
+        "unique_failed_world_pairs": 2
+      },
+      "informed_uniform_bundles": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      },
+      "key": [
+        12,
+        "singles",
+        8
+      ],
+      "q": 12,
+      "witness_targeted": {
+        "attempts": 5,
+        "contacts": 90,
+        "draws": 10,
+        "probes": 5,
+        "single_substitution_rejected": true,
+        "verified_events": 89280,
+        "winner": [
+          0,
+          [
+            0,
+            1,
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "won": true
+      }
+    }
+  ],
+  "panels_failing": 79,
+  "panels_total": 96,
+  "payload_sha256": "d692695ab7c27ec8ce59f80712ea237235cea766d6ce1d2e786d9f893636a783",
+  "schema": "compass_wave37a_witness_targeted_repair_v1",
+  "seed": 73911500,
+  "sizes": [
+    12,
+    18
+  ]
+}
