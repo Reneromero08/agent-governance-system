@@ -21,6 +21,7 @@ import json
 # chain of readers. Importing it at the oldest frame exceeds Python's
 # default recursion limit before any model is loaded.
 import torch
+torch.use_deterministic_algorithms(True)  # Triggers the lazy Inductor import in pointer.py.
 
 HERE = Path(__file__).resolve().parent
 PARENT = HERE.parent/"discovering_the_reset"
