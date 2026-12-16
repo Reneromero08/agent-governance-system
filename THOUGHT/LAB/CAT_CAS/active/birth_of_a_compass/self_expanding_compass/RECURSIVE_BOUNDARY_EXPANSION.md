@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 72.** In [choosing which symmetry to keep](choosing_which_symmetry_to_keep/REPORT.md)
+the reader fit a rate-count rule and a low-digit ordering in a supplied
+language. It matched the analyst on 251 instruments up to 16,384
+symbols. Full wiring recovered 119 of 120 feasible cases, including
+69 where no affine phase response could work. Sixty more were
+impossible. The learned price policy beat all matched controls at
+one of three prices. After scoring, the analyst generated three
+repairs by exchanging branches of the residue tree and a separate
+repair by changing the wiring alone. Can the reader identify what
+to keep fixed when generating a repair on a new problem?
+
 **2026-12-15 at Reader 71.** In [discovering the phase law](discovering_the_phase_law/REPORT.md)
 the stable selector built doubling from anonymous gates in 24/24 frames.
 The shortest selector did so in zero, yet both solved all 224 older
