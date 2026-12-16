@@ -29,8 +29,10 @@ from pathlib import Path
 
 if __package__:
     from .staged_view import View
+    from .experiment_mode import exploratory
 else:
     from staged_view import View
+    from experiment_mode import exploratory
 
 LAB = Path(__file__).resolve().parent.parent
 view = View(LAB.parents[2])
@@ -135,7 +137,7 @@ def check() -> list[str]:
     for p in experiments:
         doc = docstring_of(p)
         rel = p.relative_to(LAB)
-        fr = declared_frame(doc)
+        fr = declared_frame(doc, allow_exploration=exploratory(view.text(p)))
         if fr is None:
             errs.append(f"F1 {rel}: missing 'FRAME: bridge|readout|calibration' "
                         f"in the module docstring")
@@ -186,7 +188,7 @@ def listing() -> int:
     print("-" * 78)
     for p in experiment_files():
         doc = docstring_of(p)
-        fr = declared_frame(doc)
+        fr = declared_frame(doc, allow_exploration=exploratory(view.text(p)))
         note = ""
         if fr == "readout":
             note = "OFF-FRAME" if any(m in doc for m in WITHDRAWAL_MARKS) else "-"

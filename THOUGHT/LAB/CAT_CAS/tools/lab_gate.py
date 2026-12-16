@@ -35,8 +35,8 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent.parent
 ROOT = LAB.parents[2]
 TOOLS = LAB / "tools"
-ASCII_SUFFIXES = {".py", ".json", ".txt", ".sh"}
-MARKDOWN_SUFFIXES = {".md", ".markdown"}
+ASCII_SUFFIXES = {".py", ".sh"}
+UTF8_SUFFIXES = {".md", ".markdown", ".json", ".txt"}
 
 
 def run(name: str, cmd: list[str], *, cwd: Path | None = None) -> bool:
@@ -141,12 +141,12 @@ def ascii_check() -> bool:
     bad: list[str] = []
     for path in staged_lab_files():
         suffix = path.suffix.lower()
-        if suffix not in ASCII_SUFFIXES and suffix not in MARKDOWN_SUFFIXES:
+        if suffix not in ASCII_SUFFIXES and suffix not in UTF8_SUFFIXES:
             continue
         # A concurrent edit or a partially staged file can differ from the index.
         rel = path.relative_to(ROOT).as_posix()
         content = subprocess.check_output(["git", "-C", str(ROOT), "cat-file", "blob", ":" + rel])
-        encoding = "utf-8" if suffix in MARKDOWN_SUFFIXES else "ascii"
+        encoding = "utf-8" if suffix in UTF8_SUFFIXES else "ascii"
         try:
             content.decode(encoding)
         except UnicodeDecodeError as exc:

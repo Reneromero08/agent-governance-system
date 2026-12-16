@@ -30,7 +30,7 @@ def test_frontier_failure_blocks_changed_gate():
         assert lab_gate.main() == 1
 
 
-@pytest.mark.parametrize("suffix", [".md", ".MD", ".markdown"])
+@pytest.mark.parametrize("suffix", [".md", ".MD", ".markdown", ".json", ".txt"])
 def test_markdown_symbols_and_unicode_filename(suffix):
     rel = f"THOUGHT/LAB/CAT_CAS/notes \u03c0{suffix}"
     staged = b"M\0" + rel.encode() + b"\0"
@@ -43,7 +43,7 @@ def test_markdown_symbols_and_unicode_filename(suffix):
 @pytest.mark.parametrize("suffix", [".py", ".sh", ".json", ".txt", ".md"])
 def test_invalid_content_is_reported_at_the_staged_line(suffix, capsys):
     rel = Path("THOUGHT/LAB/CAT_CAS") / ("example" + suffix)
-    body = b"line one\n" + (b"\xff" if suffix == ".md" else "\u03c0".encode())
+    body = b"line one\n" + (b"\xff" if suffix in (".md", ".txt", ".json") else "\u03c0".encode())
     with patch.object(lab_gate, "staged_lab_files", return_value=[lab_gate.ROOT / rel]):
         with patch.object(lab_gate.subprocess, "check_output", return_value=body):
             assert not lab_gate.ascii_check()
@@ -108,3 +108,22 @@ def test_board_shortcut_still_validates_cards_and_rejects_mixed_payload(monkeypa
     assert "frame" in lab_gate.routes({board, "THOUGHT/LAB/CAT_CAS/tools/lab_gate.py"})
     assert "moonshot" in lab_gate.routes({"THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/new/run.py"})
     assert "frame" not in lab_gate.routes({"THOUGHT/LAB/EIGEN_HOLO/notes.md"})
+
+
+def test_probe_relaxes_metadata_only(monkeypatch):
+    from tools import canon_lint, moonshot_lint, staged_view
+
+    view = staged_view.View(lab_gate.ROOT)
+    path = moonshot_lint.FRONTIER / "n200_example/probe.py"
+    view.blobs = {path: b"oid"}
+    for module in (canon_lint, moonshot_lint):
+        monkeypatch.setattr(module, "view", view)
+    source = '"""FRAME: exploration"""\nimport numpy'
+    view.texts[path] = source
+    assert not canon_lint.check_experiment(path)
+    check = lambda: moonshot_lint.check_paths([path], check_agents_guard=False)
+    assert {e[:2] for e in check()} == {"M4"}
+    for extra in ("BRANCH_STATUS: CROSSED", "VERIFIED", "FRAME: readout", "CLAIM: yes"):
+        view.texts[path] = source.replace('exploration', 'exploration\n' + extra)
+        assert {e[:2] for e in check()} == {"M1", "M4"}
+        assert {e[:2] for e in canon_lint.check_experiment(path)} == {"C1", "C2"}

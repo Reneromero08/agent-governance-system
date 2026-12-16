@@ -37,8 +37,10 @@ from typing import Iterable, List, Sequence
 
 if __package__:
     from .staged_view import View
+    from .experiment_mode import exploratory
 else:
     from staged_view import View
+    from experiment_mode import exploratory
 
 LAB = Path(__file__).resolve().parent.parent
 view = View(LAB.parents[2])
@@ -177,7 +179,8 @@ def check_paths(
         off_moonshot = _is_off_moonshot(hdr)
 
         # M1: Required moonshot header metadata
-        if not off_moonshot:
+        probe = p.suffix == ".py" and exploratory(full_text)
+        if not off_moonshot and not probe:
             missing = []
             for key in ("MOONSHOT_BRANCH", "CORE_TARGET", "BRANCH_STATUS"):
                 if not re.search(rf"(?:\*\*)?{key}\s*:(?:\*\*)?", hdr):

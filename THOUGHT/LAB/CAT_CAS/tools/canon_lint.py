@@ -35,8 +35,10 @@ from pathlib import Path
 
 if __package__:
     from .staged_view import View
+    from .experiment_mode import exploratory
 else:
     from staged_view import View
+    from experiment_mode import exploratory
 
 LAB = Path(__file__).resolve().parent.parent
 view = View(LAB.parents[2])
@@ -146,15 +148,16 @@ def check_experiment(p: Path) -> list[str]:
     errs: list[str] = []
     doc = docstring_of(p)
     r = rel(p)
+    probe = exploratory(view.text(p))
     carrier = field(doc, "CARRIER")
-    if carrier is None:
+    if carrier is None and not probe:
         errs.append(f"C1 {r}: missing 'CARRIER: <allowed>' in the module docstring")
-    elif carrier.lower() not in CARRIERS:
+    elif carrier and carrier.lower() not in CARRIERS:
         errs.append(f"C1 {r}: CARRIER '{carrier}' is not one of {sorted(CARRIERS)}")
     repro = field(doc, "REPRO")
-    if repro is None:
+    if repro is None and not probe:
         errs.append(f"C2 {r}: missing 'REPRO: <repo-local command>' in the docstring")
-    else:
+    elif repro:
         paths = re.findall(r"[\w./-]+\.py", repro)
         roots = (p.parent, p.parent.parent, LAB)
         if paths and not any(view.exists(root / q) for q in paths for root in roots):
