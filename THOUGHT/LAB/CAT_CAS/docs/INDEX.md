@@ -5,6 +5,7 @@ Every experiment to its track path and primary report. See [MAP.md](MAP.md) and 
 ## Evidence updates
 
 - [Primon 252 local minimum](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/PRIMON252_L1_AUDIT.md) · corrected bounds and replay
+- [Performance qualifications](PERFORMANCE_QUALIFICATIONS.md) · Gemma, Eigenmode and V13
 
 ## Foundations  (`1_foundations/`)
 
