@@ -1,0 +1,57 @@
+{
+  "attempts": [
+    {
+      "all_admit_overlap": false,
+      "pair": [
+        1,
+        3
+      ],
+      "same_misses": 1,
+      "shift": [
+        -325622687854,
+        -231069103465
+      ],
+      "single": 1,
+      "worst_gap": 20833727312
+    },
+    {
+      "all_admit_overlap": true,
+      "pair": [
+        1,
+        3
+      ],
+      "same_misses": 0,
+      "shift": [
+        159779918371,
+        254519912759
+      ],
+      "single": 3,
+      "worst_gap": -7314153557
+    },
+    {
+      "all_admit_overlap": false,
+      "pair": [
+        2,
+        5
+      ],
+      "same_misses": 1,
+      "shift": [
+        -954734842025,
+        -859855808203
+      ],
+      "single": 0,
+      "worst_gap": 158202479217
+    }
+  ],
+  "bank_sign_dimensions": 47,
+  "rows": {
+    "cross": 576,
+    "mix": 640,
+    "raw": 552
+  },
+  "sign_components": [
+    26,
+    26
+  ],
+  "unsafe": 208
+}

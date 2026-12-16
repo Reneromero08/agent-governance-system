@@ -1,0 +1,47 @@
+[
+  {
+    "count": 52,
+    "lift": 1,
+    "lifting": 2028,
+    "no_copy": 4,
+    "per_arm": 26,
+    "rank": 51,
+    "seed": 276
+  },
+  {
+    "count": 52,
+    "lift": 1,
+    "lifting": 2028,
+    "no_copy": 4,
+    "per_arm": 26,
+    "rank": 51,
+    "seed": 0
+  },
+  {
+    "count": 52,
+    "lift": 1,
+    "lifting": 2028,
+    "no_copy": 4,
+    "per_arm": 26,
+    "rank": 51,
+    "seed": 271
+  },
+  {
+    "count": 22,
+    "lift": 1,
+    "lifting": 363,
+    "no_copy": 4,
+    "per_arm": 11,
+    "rank": 21,
+    "seed": 17
+  },
+  {
+    "count": 10,
+    "lift": 1,
+    "lifting": 75,
+    "no_copy": 4,
+    "per_arm": 5,
+    "rank": 9,
+    "seed": 19
+  }
+]

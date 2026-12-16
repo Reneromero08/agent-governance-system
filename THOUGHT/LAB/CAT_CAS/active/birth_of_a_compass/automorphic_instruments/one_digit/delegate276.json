@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "c6ba5335c2140a5c7dc42dfacfc6930b",
+  "reports": [
+    {
+      "job": "discovery",
+      "session": "ses_d8304d8b4ffeVMka0Uo8ZsQgrs",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "188e8e85ed6ca6f322dfec12f60cf8bc49a96b27503c074cf10fe4a2b95b1fed",
+      "answer_sha256": "862f30c2f1e95d04d38ce043eb8e3def14194b9e0c231926e35af189540e9cf8",
+      "review": "Used anonymous passive response kernels. Test source cancellation by decoding the selected actions only after synthesis."
+    },
+    {
+      "job": "minimax",
+      "session": "ses_d8304d54bffe0storK2EbRgmm3",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "3aec99310ad8597675e12e277c1347b7ab59d845937deb337b3e2bb7b9e030d0",
+      "answer_sha256": "f0e133a0fb199bf4136ad751c25e87fb8ecbeffaff941a7e8a7e1dda5b1d416f",
+      "review": "Check all possible shifts by intersecting intervals, separately allowing a different discarded comparison on either side."
+    },
+    {
+      "job": "control",
+      "session": "ses_d8304d4c5ffeZ4sImF7l4hPrTV",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "ee3ca23618334849aa42c307a0dd261b6b70788b91c1ada162fee3048c09c1ec",
+      "answer_sha256": "d142fd92aad99e4bfa77c3e9a33208a261c55a2aab4dfdc3a9d0ef607730effa",
+      "review": "Pilot and science addresses are disjoint. The split follows input error. Quantify how a change in relative gain destroys the guarantee."
+    },
+    {
+      "job": "invariant",
+      "session": "ses_d8304d87cffeq5qncVRSypGim6",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "3fc85c95cecbcdc312c74edbcf116055fd7f30ed0dfcefd6b7450b0b94005355",
+      "answer_sha256": "ab729d9265a1726886dec9b6d28b9f0d9791b21fc4580282dffe6a3ceb6c087d",
+      "review": "Use changes invisible on the passive graph. A cut argument alone misses overlapping noisy intervals, so check the attainable sets."
+    }
+  ]
+}
