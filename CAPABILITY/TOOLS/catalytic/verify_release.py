@@ -2,8 +2,8 @@
 """
 Verify Release CLI (Crypto Safe - Phase 1)
 
-Verify tamper-evident seals on AGS releases to enforce CCL v1.4 license
-provisions (Sections 3.6, 3.7, 4.4).
+Verify the signature and inventory of an AGS release. This checks integrity.
+It cannot determine whether a user complied with the license.
 
 Usage:
   # Verify with embedded public key
@@ -15,7 +15,7 @@ Usage:
 
 Exit codes:
   0: Verification PASSED - all files match the sealed manifest
-  1: Verification FAILED - tampering detected or seal invalid
+  1: Verification FAILED - inspect the verification result for the cause
   2: Invalid arguments or file errors
 
 What verification checks:
@@ -25,14 +25,10 @@ What verification checks:
   4. All files in manifest exist
   5. All file hashes match manifest
 
-CCL v1.4 Reference:
-  Section 3.6: "Any modification to Protected Artifacts MUST be
-               accompanied by clear notice of modification."
-
-  If verification FAILS, the seal has been broken, indicating:
-  - File tampering (content changed)
-  - File removal (protected artifact deleted)
-  - Signature tampering (manifest or signature modified)
+CCL v1.4:
+  Section 4.1(c) requires a list of material modifications when distributing
+  a derivative. Section 3.6 concerns circumvention of access controls.
+  A failed integrity check alone establishes neither intent nor a violation.
 """
 
 from __future__ import annotations

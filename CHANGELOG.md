@@ -4,6 +4,11 @@
 
 ## 2026-12-15 — Release preparation
 
+- Correct the root license digest without changing the CCL v1.4 terms.
+  Check the working and staged license hashes during governance review.
+  Keep automatic document fixes away from license files.
+- Correct the release verifier's reference to CCL v1.4 Section 4.1(c).
+  Distinguish a failed integrity check from a license violation.
 - Verify each outgoing version tag against its exact Git object, trusted
   key and complete signed inventory. Bind the push receipt to that same
   commit even if the local tag name moves.

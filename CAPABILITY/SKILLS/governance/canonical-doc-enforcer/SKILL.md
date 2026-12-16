@@ -19,6 +19,20 @@ This skill validates and fixes:
 - Content hash placement and validity
 - Timestamp consistency
 
+The root `LICENSE` has a separate, read-only check. Its first line must
+contain exactly one SHA-256 marker for the nonempty body. Normalize line
+endings to LF and omit the marker and leading blank lines when hashing.
+No YAML frontmatter or filename change applies. Nested licenses stay exempt.
+
+To check the license from the repository root, run
+
+```bash
+python CAPABILITY/SKILLS/governance/canonical-doc-enforcer/run.py --mode validate --file LICENSE
+```
+
+The governance critic also checks staged license changes. Review the actual
+terms before updating a digest. Automatic fixes never rewrite a license.
+
 ## Exemptions
 
 The following paths are **EXEMPT** from canonical enforcement:

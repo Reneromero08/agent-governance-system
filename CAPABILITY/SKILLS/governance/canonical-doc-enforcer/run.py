@@ -65,7 +65,6 @@ EXEMPTED_FILES = {
     "AGENTS.md",
     "AGS_ROADMAP_V4.md",
     "CHANGELOG.md",
-    "LICENSE",
     "SKILL.md",
     "IMPLEMENTATION.md",
     "QUICKSTART.md",
@@ -96,6 +95,8 @@ REQUIRED_FIELDS = [
 
 def is_exempted(file_path: Path, repo_root: Path) -> bool:
     """Check if file is exempted from canonical enforcement (cross-platform POSIX check)."""
+    if file_path.name == "LICENSE":
+        return file_path.parent.resolve() != repo_root.resolve()
     if file_path.name in EXEMPTED_FILES:
         return True
     try:
@@ -176,8 +177,49 @@ def _parse_created_dt(val: Any) -> Optional[datetime]:
     return None
 
 
-def validate_file(file_path: Path, repo_root: Path) -> List[str]:
+def license_staged(repo_root: Path) -> bool:
+    """Include staged deletions and renames as well as content edits."""
+    result = subprocess.run(
+        ["git", "diff", "--cached", "--quiet", "--", "LICENSE"],
+        cwd=repo_root, capture_output=True,
+    )
+    return result.returncode != 0
+
+
+def validate_license(repo_root: Path, *, staged: bool = False) -> List[str]:
+    """Validate the root license without Markdown naming or frontmatter rules."""
+    try:
+        if staged:
+            content = subprocess.run(
+                ["git", "show", ":LICENSE"], cwd=repo_root, capture_output=True,
+                check=True, encoding="utf-8",
+            ).stdout
+        else:
+            path = repo_root / "LICENSE"
+            if path.is_symlink() or not path.is_file():
+                return ["Expected a regular license file"]
+            content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
+        return ["Missing or unreadable license file"]
+
+    first, _, body = content.partition("\n")
+    marker = HASH_LINE_RE.fullmatch(first)
+    if not marker or re.search(r"<!--\s*CONTENT_HASH:", body, re.IGNORECASE):
+        return ["Expected a single SHA-256 CONTENT_HASH on the first line"]
+    if not body.strip():
+        return ["Empty license body"]
+    expected = compute_body_hash(content)
+    if marker.group(1).lower() != expected:
+        return [f"CONTENT_HASH mismatch (expected {expected})"]
+    return []
+
+
+def validate_file(file_path: Path, repo_root: Path, *, staged: bool = False) -> List[str]:
     """Validate a single file for canonical compliance."""
+    if file_path.name == "LICENSE":
+        if is_exempted(file_path, repo_root):
+            return []
+        return validate_license(repo_root, staged=staged)
     violations: List[str] = []
 
     if not is_canonical_filename(file_path.name):
@@ -287,6 +329,9 @@ def fix_file(file_path: Path, repo_root: Path, dry_run: bool = False, writer: Op
         "success": True,
         "error": None,
     }
+    if file_path.name == "LICENSE":
+        result.update(success=False, error="License text and hashes require manual review")
+        return result
     try:
         content = file_path.read_text(encoding="utf-8")
     except OSError as exc:
@@ -341,24 +386,33 @@ def get_staged_markdown_files(repo_root: Path) -> List[Path]:
     return files
 
 
+def _target_path(path: Path) -> Path:
+    # A symlink at the root license path must fail validation, even if its
+    # destination would normally be exempt from document checks.
+    if path.name == "LICENSE":
+        return path.parent.resolve() / path.name
+    return path.resolve()
+
+
 def _run_contract_mode(input_path: Path, output_path: Path) -> int:
     payload = json.loads(input_path.read_text(encoding="utf-8"))
     mode = payload.get("mode", "validate")
     target_file = payload.get("file")
     if target_file:
-        files = [(PROJECT_ROOT / target_file).resolve()]
+        files = [_target_path(PROJECT_ROOT / target_file)]
     else:
         inbox_dir = PROJECT_ROOT / "INBOX"
         files = sorted(p for p in inbox_dir.glob("*.md") if not is_exempted(p, PROJECT_ROOT)) if inbox_dir.exists() else []
+        files.append(PROJECT_ROOT / "LICENSE")
 
     violations_by_file: Dict[str, List[str]] = {}
     for fp in files:
         if not fp.exists():
-            violations_by_file[str(target_file)] = ["File not found"]
+            violations_by_file[str(target_file or fp.name)] = ["File not found"]
             continue
         v = validate_file(fp, PROJECT_ROOT)
         if v:
-            violations_by_file[fp.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()] = v
+            violations_by_file[fp.relative_to(PROJECT_ROOT).as_posix()] = v
 
     result = {
         "mode": mode,
@@ -402,27 +456,34 @@ def main(argv: Optional[List[str]] = None) -> int:
         writer.open_commit_gate()
 
     if args.file:
-        files = [Path(args.file).resolve()]
+        files = [_target_path(Path(args.file))]
     elif args.staged_only:
         files = get_staged_markdown_files(PROJECT_ROOT)
+        if args.mode != "fix" and license_staged(PROJECT_ROOT):
+            files.append(PROJECT_ROOT / "LICENSE")
     else:
         inbox_dir = PROJECT_ROOT / "INBOX"
         files = sorted(inbox_dir.rglob("*.md")) if inbox_dir.exists() else []
+        if args.mode != "fix":
+            files.append(PROJECT_ROOT / "LICENSE")
 
     files = [f for f in files if not is_exempted(f, PROJECT_ROOT)]
 
     if args.mode == "validate":
         violations_found = False
         for file_path in files:
-            violations = validate_file(file_path, PROJECT_ROOT)
+            violations = validate_file(file_path, PROJECT_ROOT, staged=args.staged_only)
             if violations:
                 violations_found = True
-                print(f"[VIOLATION] {file_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()}")
+                print(f"[VIOLATION] {file_path.relative_to(PROJECT_ROOT).as_posix()}")
                 for v in violations:
                     print(f"  - {v}")
         return 1 if violations_found else 0
 
     if args.mode == "fix":
+        if any(f.name == "LICENSE" for f in files):
+            print("[ERROR] LICENSE is validation-only. Review its text and hash manually.")
+            return 2
         results = []
         for file_path in files:
             res = fix_file(file_path, PROJECT_ROOT, args.dry_run, writer=writer)
@@ -442,7 +503,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # report mode
     total = len(files)
-    compliant = sum(1 for f in files if not validate_file(f, PROJECT_ROOT))
+    compliant = sum(1 for f in files if not validate_file(f, PROJECT_ROOT, staged=args.staged_only))
     report = {
         "timestamp": datetime.now().isoformat(),
         "total_files": total,

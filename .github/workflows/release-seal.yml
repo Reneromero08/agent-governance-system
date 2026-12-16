@@ -65,7 +65,7 @@ jobs:
           cat seal_result.json >> $GITHUB_STEP_SUMMARY
           echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
 
-      - name: Fail summary on broken seal
+      - name: Summarize release verification failure
         if: failure()
         run: |
           echo "## Release verification failed" >> $GITHUB_STEP_SUMMARY
@@ -77,4 +77,4 @@ jobs:
           echo "- The manifest or signature was tampered with" >> $GITHUB_STEP_SUMMARY
           echo "- The inventory is incomplete, the seal uses a legacy format or paths were excluded" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Per CCL v1.4 Section 4.1, modifications require clear notice." >> $GITHUB_STEP_SUMMARY
+          echo "When distributing a derivative, list material modifications under CCL v1.4 Section 4.1(c)." >> $GITHUB_STEP_SUMMARY

@@ -487,7 +487,7 @@ def check_content_hashes(
     context_root: Path | None = None,
     inbox_root: Path | None = None,
 ) -> List[str]:
-    """Verify CONTENT_HASH integrity in LAW/CONTEXT/{decisions,preferences} and INBOX/."""
+    """Verify CONTENT_HASH integrity in context records, INBOX and the root license."""
     violations: List[str] = []
     ctx_dir = context_root if context_root is not None else CONTEXT_DIR
     inb_dir = inbox_root if inbox_root is not None else (PROJECT_ROOT / "INBOX")
@@ -542,11 +542,18 @@ def check_content_hashes(
                     f"expected={full_minus_hash[:12]}... [full] or {body_canonical[:12]}... [body])"
                 )
 
-    if inb_dir.exists():
+    check_license = context_root is None and inbox_root is None
+    if check_license or inb_dir.exists():
         enforcer = _load_canonical_doc_enforcer()
         if enforcer is None:
-            violations.append("canonical-doc-enforcer/run.py missing; cannot verify INBOX/ compliance")
+            violations.append("canonical-doc-enforcer/run.py missing; cannot verify document hashes")
         else:
+            if check_license:
+                for error in enforcer.validate_license(PROJECT_ROOT):
+                    violations.append(f"LICENSE: {error}")
+                if enforcer.license_staged(PROJECT_ROOT):
+                    for error in enforcer.validate_license(PROJECT_ROOT, staged=True):
+                        violations.append(f"staged LICENSE: {error}")
             repo_base = inb_dir.parent if inbox_root is not None else PROJECT_ROOT
             for md_path in sorted(inb_dir.rglob("*.md")):
                 if enforcer.is_exempted(md_path, repo_base):

@@ -224,6 +224,61 @@ def test_canonical_doc_enforcer_staged_only_and_hash_parity(tmp_path: Path, monk
     assert staged_list == [good_file]
 
 
+def test_root_license_hash_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    enforcer = critic._load_canonical_doc_enforcer()
+    monkeypatch.setattr(enforcer, "PROJECT_ROOT", tmp_path)
+    license_path = tmp_path / "LICENSE"
+    body = "A license with no Markdown metadata.\n"
+    digest = hashlib.sha256(body.encode()).hexdigest()
+    marker = f"<!-- CONTENT_HASH: {digest} -->"
+    valid = f"{marker}\n\n{body}"
+    license_path.write_bytes(valid.replace("\n", "\r\n").encode())
+
+    assert not enforcer.is_exempted(license_path, tmp_path)
+    assert enforcer.is_exempted(tmp_path / "vendor" / "LICENSE", tmp_path)
+    assert enforcer.validate_file(license_path, tmp_path) == []
+    assert enforcer.main(["--mode", "validate"]) == 0
+    for invalid in (valid + "edit", body, body + marker, valid + marker,
+                    valid.replace(digest, "pending"), marker + "\n\n"):
+        license_path.write_text(invalid, encoding="utf-8")
+        assert enforcer.validate_file(license_path, tmp_path)
+    original = license_path.read_bytes()
+    assert enforcer.main(["--mode", "validate", "--file", str(license_path)]) == 1
+    assert enforcer.main(["--mode", "fix", "--file", str(license_path)]) == 2
+    assert license_path.read_bytes() == original
+    assert list(tmp_path.iterdir()) == [license_path]
+
+
+def test_root_license_staged_drift_and_deletion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    enforcer = critic._load_canonical_doc_enforcer()
+    monkeypatch.setattr(enforcer, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(critic, "CONTEXT_DIR", tmp_path / "LAW" / "CONTEXT")
+    monkeypatch.setattr(critic, "_load_canonical_doc_enforcer", lambda: enforcer)
+    license_path = tmp_path / "LICENSE"
+    assert any("LICENSE" in e for e in critic.check_content_hashes())
+    body = "Local license.\n"
+    valid = f"<!-- CONTENT_HASH: {enforcer.compute_body_hash(body)} -->\n\n{body}"
+    license_path.write_text(valid, encoding="utf-8")
+    staged = valid
+
+    def fake_git(cmd, **kwargs):
+        if ":LICENSE" in cmd:
+            if staged is None:
+                raise subprocess.CalledProcessError(128, cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout=staged)
+        if "--quiet" in cmd:
+            return subprocess.CompletedProcess(cmd, 1)
+        return subprocess.CompletedProcess(cmd, 0, stdout="LICENSE\n")
+
+    monkeypatch.setattr(enforcer.subprocess, "run", fake_git)
+    assert critic.check_content_hashes() == []
+    assert enforcer.main(["--mode", "validate", "--staged-only"]) == 0
+    for staged in (valid + "staged edit", None):
+        assert enforcer.main(["--mode", "validate", "--staged-only"]) == 1
+        assert any("staged LICENSE" in e for e in critic.check_content_hashes())
+
+
 def test_preflight_require_clean_and_quarantine(tmp_path: Path) -> None:
     # Build minimal valid git repo in tmp_path
     for rel in ("LAW/CANON", "LAW/SCHEMAS", "LAW/CONTRACTS/_runs", "CAPABILITY/PRIMITIVES"):
