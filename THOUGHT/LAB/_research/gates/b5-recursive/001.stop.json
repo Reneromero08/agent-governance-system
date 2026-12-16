@@ -1,0 +1,11 @@
+{
+  "scope": "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal",
+  "mechanism": "B5 per-slot factor tables on a 17-bit register",
+  "prediction": "Changing the table layout will beat inline direct recursion on guest ticks or recursive frame bytes.",
+  "reason": "Direct won all 96 matched blocks and used 48 versus 64 frame bytes. Stop local layout tuning.",
+  "evidence": "Historical calibration KBQA-20261216232312. Local receipts results.json SHA256 6eb88ffc57a4c2f11c1976beb503189dda57a19f0f9abac80318dd7eb0cecc21 and cohort1/results.json SHA256 55c76acafff76ba587c4737938a6456ae69d058fd5be7255d090e0b90114a92d. No prospective claim.",
+  "holdouts": [
+    "seeds-65-96",
+    "seeds-97-128"
+  ]
+}

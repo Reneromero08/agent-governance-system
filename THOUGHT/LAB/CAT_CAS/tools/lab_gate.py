@@ -11,6 +11,7 @@ the two regressions the shared critic does not:
   root_check        new Python root searches across the Lab (staged only)
   compass_freeze    staged measurement inputs match the proposed Git tree
   frontier_board    staged handoff cards, routes and reply chains
+  research_gate     Lab-wide tuning decisions, including board-only claims
   ascii_check       UTF-8 Markdown and ASCII source checks on staged blobs
 
 The strict `THOUGHT/LAB/LAB_CONTRACT.md` scope layer lives on `main` (commit
@@ -190,6 +191,9 @@ def main() -> int:
         return self_test()
     changed = "--changed" in sys.argv
     if changed and not frontier_check():
+        return 1
+    if not run("research_gate", [sys.executable, "-B", "-m", "_tools.research_gate",
+                                 "--staged" if changed else "--status"], cwd=LAB.parent):
         return 1
     names = staged_names() if changed else set()
     checks = routes(names)

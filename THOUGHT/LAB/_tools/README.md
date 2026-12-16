@@ -5,6 +5,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 
 | Task | Start here |
 |---|---|
+| Plan tuning or report empirical progress | [Lab research gate](RESEARCH_GATE.md) |
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
