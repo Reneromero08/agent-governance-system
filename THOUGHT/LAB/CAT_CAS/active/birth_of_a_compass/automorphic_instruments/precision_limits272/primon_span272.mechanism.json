@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_span272",
+  "title": "Charge two candidates at two log sites",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassArithmetic272.lean",
+  "entry_object": "primon_272_per",
+  "exit_object": "primon_272_span",
+  "objects": [
+    {
+      "object_id": "primon_272_per",
+      "description": "One absolute log error in units of 1e-12.",
+      "fields": [
+        {
+          "name": "per",
+          "label": "primon272_per",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 10000000000000
+        }
+      ],
+      "witness": {
+        "per": 1
+      }
+    },
+    {
+      "object_id": "primon_272_span",
+      "description": "Maximum spread of two log differences admitting a common gain shift.",
+      "fields": [
+        {
+          "name": "span",
+          "label": "primon272_span",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 40000000000000
+        }
+      ],
+      "witness": {
+        "span": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_span272",
+      "src": "primon_272_per",
+      "dst": "primon_272_span",
+      "law_expr": "span = per + per + per + per",
+      "provenance": "derived",
+      "domain_proof_id": "CompassArithmetic272.rawSpan",
+      "assumptions": [
+        "Two readings in each world share an unknown additive log gain."
+      ]
+    }
+  ]
+}

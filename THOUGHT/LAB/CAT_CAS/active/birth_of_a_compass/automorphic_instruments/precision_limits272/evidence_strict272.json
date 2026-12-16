@@ -1,0 +1,165 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "d264177d29b825e2514d7efef6e41d88ee142cc8506d6b5039765e8b06c824f4",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_strict272.mechanism.json",
+    "mechanism_id": "primon_strict272",
+    "mechanism_receipt_hash": "9e27a901ed60c70490739b561e4dba47d3b8ec1d045003bc4d85e8c9803d1e38",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 160.0,
+        "description": "Replay corners",
+        "error": null,
+        "passed": true,
+        "predicted": 160.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "corners"
+      },
+      {
+        "actual": 47821408634.0,
+        "description": "Replay upper",
+        "error": null,
+        "passed": true,
+        "predicted": 47821408634.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "upper"
+      },
+      {
+        "actual": 5.0,
+        "description": "Replay fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 5.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 4.0,
+        "description": "Replay adaptive",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "adaptive"
+      },
+      {
+        "actual": 3.0,
+        "description": "Replay shared",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "shared"
+      },
+      {
+        "actual": 16.0,
+        "description": "Replay failures",
+        "error": null,
+        "passed": true,
+        "predicted": 16.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "failures"
+      }
+    ],
+    "record_sha256": "d0fcb724c9ff53715367c4d40d0914d245cd185aef5b0b4ae0ceb8aa3d1889a0",
+    "upstream_receipt_hash": "23979b41a698400f01b80ccaffe72bf5749ca9127f9f9ef85a787569a32bd40b"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "d264177d29b825e2514d7efef6e41d88ee142cc8506d6b5039765e8b06c824f4",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_strict272.mechanism.json",
+      "mechanism_id": "primon_strict272",
+      "mechanism_receipt_hash": "9e27a901ed60c70490739b561e4dba47d3b8ec1d045003bc4d85e8c9803d1e38",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "d0fcb724c9ff53715367c4d40d0914d245cd185aef5b0b4ae0ceb8aa3d1889a0"
+    },
+    "operation": "evidence_primon_strict272",
+    "parent_receipt_hash": "9e27a901ed60c70490739b561e4dba47d3b8ec1d045003bc4d85e8c9803d1e38",
+    "post_sha256": "291cb105c1c7963a928d3645c09b83a33c42f7292a0ba678ec7ae7549c580426",
+    "pre_sha256": "d0fcb724c9ff53715367c4d40d0914d245cd185aef5b0b4ae0ceb8aa3d1889a0",
+    "pure_catalytic": false,
+    "receipt_hash": "5a6e14a89353a0d14ba9aa931180ee95941d1781c6022f8b22602b39eece0c07",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Strict integer spread threshold in units of 1e-12 per natural log.",
+  "transfers": [
+    {
+      "covers_upper": false,
+      "final": {
+        "guard": 5
+      },
+      "initial": {
+        "per": 1
+      },
+      "lock": "86ba496d76ac82c79bbe8623201ac110f8bf1181c3a03f53bd68a73d76fe9742",
+      "mid": {
+        "span": 4
+      },
+      "point": "4c296be8812a5e292c1e56e7860c915e40e09e8cbda4c37254fd2d867ce8e49f"
+    },
+    {
+      "covers_upper": false,
+      "final": {
+        "guard": 47821408633
+      },
+      "initial": {
+        "per": 11955352158
+      },
+      "lock": "2b316388e410d244be2b0e944d0239b060a481138e33b382b0ecca51e73c0d37",
+      "mid": {
+        "span": 47821408632
+      },
+      "point": "1889b5c7f311066f265abfc95383fb8ea742840d1bcee4dd09ee8ff1c245548c"
+    },
+    {
+      "covers_upper": true,
+      "final": {
+        "guard": 47821408637
+      },
+      "initial": {
+        "per": 11955352159
+      },
+      "lock": "1ea6c1fab2e2bf20bd916318849b0ac9089dd34cc02ee41c5861e1ea26d36599",
+      "mid": {
+        "span": 47821408636
+      },
+      "point": "04be9e8be823f09000d09e06fd5c23698f7d0ce62a54e10dde6ee7eb9b04f45c"
+    },
+    {
+      "covers_upper": true,
+      "final": {
+        "guard": 48000000001
+      },
+      "initial": {
+        "per": 12000000000
+      },
+      "lock": "b523fc6a834b27a39e2b27e3f345e36f05f89413bd74b829bf1934dbc281dc51",
+      "mid": {
+        "span": 48000000000
+      },
+      "point": "69453321680401279ca01c665e66a78609ea26725af8f9d3016ca3929f4eb228"
+    }
+  ]
+}
