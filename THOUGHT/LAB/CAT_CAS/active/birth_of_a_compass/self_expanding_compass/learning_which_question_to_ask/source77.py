@@ -17,6 +17,10 @@ from types import FunctionType
 from hashlib import sha256
 import sys
 import json
+# Preload the inherited register dependency before traversing the deep
+# chain of readers. Importing it at the oldest frame exceeds Python's
+# default recursion limit before any model is loaded.
+import torch
 
 HERE = Path(__file__).resolve().parent
 PARENT = HERE.parent/"discovering_the_reset"
