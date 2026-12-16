@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 76.** In [discovering the reset](discovering_the_reset/REPORT.md)
+the receiver learned 144 hidden products from scrambled readings.
+It designed shared resets for 48 of 72 pairs, including 36 where every
+port appeared more than once. The other 24 had explicit clock
+obstructions. I proved why the three-reading task forces a reset
+when predictions agree. The resulting direct construction matched
+all 72 decisions and all 1,035 two-port profiles at minimum cost.
+After I weakened the question, the learner identified 694 of 1,152
+sources on the refused pairs without a wrong identification.
+Can it choose that weaker question itself?
+
 **2026-12-16 at Reader 75.** In [finding the reference](finding_the_reference/REPORT.md)
 the reader selected row equality from six relations and recovered
 co-moving sites on all 213 new panels. Both references worked in all
