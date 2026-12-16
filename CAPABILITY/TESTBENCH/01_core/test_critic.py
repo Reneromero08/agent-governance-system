@@ -42,14 +42,14 @@ def test_is_critic_ignored_glob_and_dir_prefix() -> None:
 
 def test_get_changed_files_rejects_unsafe_diff_range(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CRITIC_DIFF_RANGE", "HEAD~1; rm -rf /")
-    # Unsafe range triggers ValueError caught fail-safely -> returns [] rather than executing shell injection
-    assert critic.get_changed_files() == []
+    with pytest.raises(ValueError):
+        critic.get_changed_files()
 
 
 def test_cat_cas_manifesto_helpers_detect_real_violations() -> None:
     # M-5: hardening gate without null/baseline
     bad_m5 = "print('HARDENING GATE 1: PASS')\n"
-    good_m5 = "print('HARDENING GATE 1: PASS')\n# compared against shuffled null baseline\n"
+    good_m5 = "print('HARDENING GATE 1: PASS')\nassert score > shuffled_score\n"
     assert critic._missing_null_model_check(bad_m5, "exp.py")
     assert not critic._missing_null_model_check(good_m5, "exp.py")
 
@@ -339,3 +339,30 @@ def test_elo_engine_salvaged_fixes(tmp_path: Path) -> None:
         assert engine.process_search_log(str(search_log)) == 0
     finally:
         db.close()
+
+
+@pytest.mark.parametrize("mention", [
+    "# null baseline", "print('shuffle')", "baseline = 42", "subprocess.DEVNULL",
+    "assert baseline == baseline", "assert baseline > 0", "shuffle(items)",
+])
+def test_hardening_requires_comparison_even_in_validation(mention):
+    source = 'print("HARDENING GATE 1")\n' + mention
+    assert critic._missing_null_model_check(source, "validation/exp.py")
+
+
+def test_ambiguous_gate_is_reviewed(capsys):
+    assert not critic._missing_null_model_check("# Gate 2: permutation", "circuit.py")
+    assert "[REVIEW]" in capsys.readouterr().err
+    assert critic._missing_statistics_check('step = 1\nprint("score 0.81")', "exp.py")
+
+
+def test_regex_for_gate_labels_does_not_hide_adjacent_decisions():
+    source = 're.search("HARDENING GATE", text)'
+    assert not critic._missing_null_model_check(source, "lint.py")
+    assert critic._missing_null_model_check(source + '; print("HARDENING GATE")', "exp.py")
+
+
+def test_unresolvable_range_cannot_pass_as_empty(monkeypatch):
+    monkeypatch.setenv("CRITIC_DIFF_RANGE", "deadbeef" * 5 + ".." + "a" * 40)
+    with pytest.raises(ValueError):
+        critic.get_changed_files()

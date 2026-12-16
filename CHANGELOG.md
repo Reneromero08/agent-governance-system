@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Distinguish control comparisons from mentions
+
+- The critic checks explicit CAT_CAS hardening gates for a comparison to a named control. Ambiguous legacy gate labels with only keyword evidence produce review notices. M-6 flags ambiguous decimal diagnostics for review and no longer counts step assignments as p-values. Invalid explicit critic ranges fail closed.
+
 ## 2026-12-16 — Run retention
 
 - Exclude the complete run store from recursive cleanup, including aggressive mode.

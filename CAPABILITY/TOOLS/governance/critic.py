@@ -96,7 +96,7 @@ def get_changed_files() -> List[str]:
                     for item in result.stdout.split(b"\0")
                     if item
                 ]
-            return []
+            raise ValueError("Git could not resolve CRITIC_DIFF_RANGE")
         # Check staged files first
         result = subprocess.run(
             ["git", "diff", "--cached", "--name-only"],
@@ -113,7 +113,8 @@ def get_changed_files() -> List[str]:
         if result.returncode == 0:
             return result.stdout.strip().split('\n')
     except Exception:
-        pass
+        if diff_range:
+            raise
     return []
 
 
@@ -926,20 +927,68 @@ def _has_hardening_gate(content: str) -> bool:
     return bool(status.search(b"\n".join(lines).decode("utf-8")))
 
 
-def _missing_null_model_check(content: str, relpath: str) -> List[str]:
-    """
-    M-5: Flag hardening gates without null model comparison.
-    Every hardening gate should test something a shuffled/random/null
-    baseline would fail.
-    """
-    violations = []
-    has_null = bool(re.search(
-        r'null|baseline|shuffle|permut|randomiz',
-        content, re.IGNORECASE))
-    # Exempt validation scripts (they are the null models)
-    is_validation = 'validation' in relpath.lower()
+def _control_comparison(content: str) -> bool:
+    """Look for a named control in a comparison. This cannot prove validity."""
+    try:
+        tree = ast.parse(content)
+    except SyntaxError:
+        return False
+    control = re.compile(r"(?:^|_)(?:null|baseline|shuffled?|permuted|randomized|control)(?:_|$)", re.I)
 
-    if not has_null and not is_validation and _has_hardening_gate(content):
+    def uses_control(expr):
+        for node in ast.walk(expr):
+            if isinstance(node, ast.Name) and control.search(node.id):
+                return True
+            if isinstance(node, ast.Attribute) and control.search(node.attr):
+                return True
+            if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant):
+                if control.search(str(node.slice.value)):
+                    return True
+        return False
+
+    for test in ast.walk(tree):
+        if isinstance(test, ast.Compare):
+            operands = [test.left, *test.comparators]
+            for left, right in zip(operands, operands[1:]):
+                if (uses_control(left) != uses_control(right)
+                        and not isinstance(left, ast.Constant)
+                        and not isinstance(right, ast.Constant)):
+                    return True
+    return False
+
+
+def _missing_null_model_check(content: str, relpath: str) -> List[str]:
+    """M-5 distinguishes explicit hardening decisions from ambiguous gate labels."""
+    violations = []
+    # A regex that checks labels is not itself a decision. Mask only the
+    # literal pattern argument, retaining other expressions on the same line.
+    if "hardening gate" in content.lower() and "re.search" in content:
+        try:
+            nodes = ast.walk(ast.parse(content))
+            lines = content.encode().splitlines(keepends=True)
+            for node in nodes:
+                if (isinstance(node, ast.Call) and ast.unparse(node.func) == "re.search"
+                        and node.args and isinstance(node.args[0], ast.Constant)):
+                    arg = node.args[0]
+                    for line in range(arg.lineno, arg.end_lineno + 1):
+                        start = arg.col_offset if line == arg.lineno else 0
+                        end = arg.end_col_offset if line == arg.end_lineno else len(lines[line-1].rstrip(b"\r\n"))
+                        raw = lines[line-1]
+                        lines[line-1] = raw[:start] + b" " * (end-start) + raw[end:]
+            content = b"".join(lines).decode()
+        except SyntaxError:
+            pass
+    if not _has_hardening_gate(content):
+        return violations
+    if _control_comparison(content):
+        return violations
+    explicit = re.search(r"hardening[\s_-]*gate", content, re.I)
+    # Preserve existing blockers. Circuit steps, routing and score summaries
+    # with only indirect control evidence warrant review, never certification.
+    if not explicit and re.search(r"null|baseline|shuffle|permut|randomiz", content, re.I):
+        print(f"[REVIEW] {relpath}: M-5 ambiguous gate, no direct control comparison detected",
+              file=sys.stderr)
+    else:
         violations.append(
             f"{relpath}: M-5 MISSING NULL MODEL — "
             f"Hardening gates present but no null/shuffled/random baseline "
@@ -955,7 +1004,7 @@ def _missing_statistics_check(content: str, relpath: str) -> List[str]:
     """
     violations = []
     has_results = bool(re.search(
-        r'p\s*=\s*|p_value|pval|t.test|cohen|CI\s*\[|bootstrap|'
+        r'\bp\s*=(?!=)\s*|\bp_value\b|\bpval\b|\bt[._-]?test\b|cohen|CI\s*\[|bootstrap|'
         r'confidence.*interval|std\b|standard.*deviation|'
         r'exact\s+.*invariant|topological\s+integer\s+invariant|'
         r'deterministic.*(identity|computation|evaluation|topological|invariant|pass.fail|binary)|'
@@ -967,6 +1016,16 @@ def _missing_statistics_check(content: str, relpath: str) -> List[str]:
     has_numeric_output = bool(re.search(r'(?:log_and_)?print\(.*\d+\.\d+.*\)', output))
 
     if has_numeric_output and not has_results:
+        # Old substring matches (step=, setup=, etc.) hid many diagnostics.
+        # Surface newly ambiguous outputs without treating a format width,
+        # input parameter or section reference as a statistical claim.
+        legacy = re.search(r'p\s*=|p_value|pval|t.test', content, re.I)
+        measurement = re.search(
+            r'(?i)\bprint\([^\n]*\b(?:accuracy|score|effect|mean|precision|recall|loss|rate)\b[ :=]*\d+\.\d+', output)
+        if legacy and not measurement:
+            print(f"[REVIEW] {relpath}: M-6 check whether decimal output needs uncertainty",
+                  file=sys.stderr)
+            return violations
         violations.append(
             f"{relpath}: M-6 MISSING STATISTICS — "
             f"Numeric results reported without statistical measures "
@@ -1188,7 +1247,11 @@ def main() -> int:
     full_cat_cas = "--all-cat-cas" in sys.argv
 
     # Get changed files for context-aware checks
-    changed_files = get_changed_files()
+    try:
+        changed_files = get_changed_files()
+    except (ValueError, OSError) as exc:
+        print(f"[critic] Cannot inspect requested range: {exc}", file=sys.stderr)
+        return 1
 
     all_violations.extend(check_skill_fixtures())
     all_violations.extend(check_raw_fs_access())
