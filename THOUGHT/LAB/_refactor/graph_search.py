@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import sys
 import time
@@ -19,16 +20,46 @@ CONTROL = STATE / "indexes.db"
 # AGS owns document links, data provenance and hashes. JSON keys have no
 # executable call sites. The native calls worker gets a private ignore overlay.
 NON_CODE = (".md", ".json", ".jsonl")
+# Keep names in the key for additions and removals. Content changes to
+# unindexed data still update the main graph and its provenance edges.
+DATA_OUTPUTS = (".holo", ".sha256", ".tsv", ".csv", ".png", ".wav")
 
 
-def call_generation(files, pins):
+def call_generation(files, pins, exceptions=()):
     """Key symbol freshness to inputs, independent of commits and report churn."""
     digest = hashlib.sha256()
     for path, sha in sorted(files.items()):
-        if not path.endswith(NON_CODE):
+        if path in exceptions or not path.endswith(NON_CODE + DATA_OUTPUTS):
             digest.update(os.fsencode(path) + b"\0" + sha.encode() + b"\0")
+        elif path.endswith(DATA_OUTPUTS):
+            digest.update(os.fsencode(path) + b"\0data\0")
     for path in sorted(pins):
         digest.update(b"link\0" + os.fsencode(path) + b"\0")
+    return digest.hexdigest()
+
+
+def call_key(live, files, pins):
+    # Nested ignore rules can admit files even under the private overlay.
+    # Never skip a content change for a path in the native manifest.
+    exceptions = set()
+    if live.CBM.is_file():
+        with closing(live.graph.readonly(live.CBM)) as db:
+            exceptions = {p for p, in db.execute("SELECT rel_path FROM file_hashes")
+                          if p.endswith(NON_CODE + DATA_OUTPUTS)}
+    return call_generation(files, pins, exceptions)
+
+
+def semantic_generation(files, state, fallback):
+    # The pinned worker supplies the same extensions that its walker receives.
+    # Older publications keep using their full snapshot until the next build.
+    extensions = state.get("extensions")
+    if not extensions:
+        return fallback
+    suffixes = set(extensions)
+    digest = hashlib.sha256()
+    for name, sha in sorted(files.items()):
+        if name != "AGENTS.md" and Path(name).suffix.lower() in suffixes:
+            digest.update(os.fsencode(name) + b"\0" + sha.encode() + b"\0")
     return digest.hexdigest()
 
 
@@ -135,6 +166,27 @@ def call_index(pins, rules):
     return {k: result[k] for k in ("files_indexed", "nodes", "edges")}
 
 
+def semantic_paths(files, suffixes):
+    """Resolve shared parents once per walk, and reject links at the leaf."""
+    parents = set()
+    for name in sorted(files):
+        path = ROOT / name
+        if (name == "AGENTS.md" or path.suffix.lower() not in suffixes
+                or not path.is_relative_to(ROOT) or ".." in path.parts):
+            continue
+        parent = path.parent
+        if parent not in parents:
+            if parent.resolve(strict=True) != parent:
+                raise ValueError("Linked semantic input directory")
+            parents.add(parent)
+        if not stat.S_ISREG(path.lstat().st_mode):
+            raise ValueError("Unexpected semantic input type")
+        yield path
+    # Fail the publication if a directory changed into a link during the walk.
+    if any(p.resolve(strict=True) != p for p in parents):
+        raise ValueError("Semantic input directory changed")
+
+
 def semantic(request):
     # Pinned Semble 0.9.0. Replace its directory walker with the graph allowlist.
     import logging
@@ -159,13 +211,12 @@ def semantic(request):
                 for x in hits if x.chunk.file_path in hashes]
     files = request["files"]
 
+    supported = set()
+
     def walk(root, extensions):
         suffixes = set(extensions)
-        for name in sorted(files):
-            path = ROOT / name
-            if (name != "AGENTS.md" and path.suffix.lower() in suffixes and path.is_relative_to(ROOT)
-                    and path.is_file() and path.resolve() == path):
-                yield path
+        supported.update(suffixes)
+        yield from semantic_paths(files, suffixes)
 
     create.walk_files = walk
     previous = None
@@ -184,7 +235,8 @@ def semantic(request):
     new = int(slot == 0)
     result.save(paths[new])
     (paths[new] / "hashes.json").write_text(json.dumps(files))
-    return dict(slot=new, files_indexed=result.stats.indexed_files, chunks=result.stats.total_chunks)
+    return dict(slot=new, files_indexed=result.stats.indexed_files, chunks=result.stats.total_chunks,
+                extensions=sorted(supported))
 
 
 def sem_run(request):
@@ -291,7 +343,7 @@ def snapshot(live):
 
 def call_inputs(live):
     _, files, pins = snapshot(live)
-    return call_generation(files, pins), pins, source_rules(files)
+    return call_key(live, files, pins), pins, source_rules(files)
 
 
 def memory_pressure():
@@ -404,6 +456,8 @@ def refresh(name):
             return refresh_calls(live_graph, old)
         start = memory_pressure()
         generation, files, _ = snapshot(live_graph)
+        if name == "semantic":
+            generation = semantic_generation(files, old, generation)
         if index_current(name, old, generation):
             return
         worker_ran = True
@@ -411,6 +465,7 @@ def refresh(name):
             if defer_index(name, old, start):
                 return
             summary = sem_run(dict(files=files, slot=old.get("slot")))
+            generation = semantic_generation(files, summary, generation)
         elif name == "docs":
             keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
             rows = []
@@ -447,7 +502,7 @@ def refresh(name):
         else:
             raise ValueError("Unknown index")
         publish(name, summary, generation, old, worker_ran=worker_ran)
-        print(name, summary, flush=True)
+        print(name, {k: v for k, v in summary.items() if k != "extensions"}, flush=True)
 
 
 if __name__ == "__main__":

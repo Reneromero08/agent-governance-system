@@ -45,14 +45,16 @@ def status(db):
     yield f"AGS {info['head'][:8]} (checkout {current}) | {len(rows)} files, {sum(not t for _,t,_ in rows)} drafts | {links} links, {ambiguous} ambiguous"
     yield " · ".join(f"{name} {n}" for name, n in areas.most_common(10))
     indexed = engines.read_state()
+    files = dict(db.execute("SELECT path,sha FROM files"))
     for name, title in (("calls", "Codebase Memory"), ("semantic", "Semble"), ("docs", "XERJ")):
         state = indexed.get(name, {})
         generation = info["generation"]
         if name == "calls":
-            generation = engines.call_generation(dict(db.execute("SELECT path,sha FROM files")),
-                                                 dict(db.execute("SELECT * FROM gitlinks")))
+            generation = engines.call_key(live, files, dict(db.execute("SELECT * FROM gitlinks")))
             count = sum(c for _, _, c in rows)
         else:
+            if name == "semantic":
+                generation = engines.semantic_generation(files, state, generation)
             count = state.get("files_indexed", 0)
         condition = "synced" if engines.index_current(name, state, generation) else "refresh pending"
         if state.get("deferred") and condition != "synced":

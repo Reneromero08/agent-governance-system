@@ -58,6 +58,45 @@ class SymbolPolicyTests(unittest.TestCase):
         for name in ("semantic", "docs"):
             self.assertTrue(engines.index_current(name, {"format": 2, "generation": key}, key))
 
+    def test_native_manifest_overrides_data_and_report_shortcuts(self):
+        files = {"report.md": "a", "data.tsv": "b", "image.png": "c"}
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE TABLE file_hashes(rel_path)")
+            db.executemany("INSERT INTO file_hashes VALUES(?)", [("report.md",), ("data.tsv",)])
+            with patch.object(Path, "is_file", return_value=True), \
+                 patch.object(live.graph, "readonly", return_value=db), \
+                 patch.object(engines, "closing", side_effect=lambda connection: connection):
+                key = engines.call_key(live, files, {})
+                for name in ("report.md", "data.tsv"):
+                    self.assertNotEqual(key, engines.call_key(live, {**files, name: "new"}, {}))
+                self.assertEqual(key, engines.call_key(live, {**files, "image.png": "new"}, {}))
+                self.assertNotEqual(key, engines.call_key(live, {**files, "other.png": "c"}, {}))
+        db.close()
+
+    def test_semantic_key_follows_worker_extensions(self):
+        files = {"a.PY": "a", "docs.md": "b", "sample.png": "c"}
+        self.assertEqual(engines.semantic_generation(files, {}, "old"), "old")
+        def key(data):
+            return engines.semantic_generation(data, {"extensions": [".py", ".md"]}, "all")
+        self.assertEqual(key(files), key({**files, "sample.png": "new"}))
+        for name in ("a.PY", "docs.md", "new.py"):
+            self.assertNotEqual(key(files), key({**files, name: "new"}))
+        self.assertNotEqual(key(files), key({"a.PY": "a"}))
+
+    def test_semantic_walk_rechecks_shared_parents_and_rejects_links(self):
+        parent = engines.ROOT / "mod"
+        names = ["mod/a.py", "mod/b.PY", "skip.bin", "../outside.py"]
+        with patch.object(Path, "resolve", side_effect=[parent, parent, parent, Path("/outside")]), \
+             patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFREG)):
+            self.assertEqual(list(engines.semantic_paths(names, {".py"})),
+                             [parent / "a.py", parent / "b.PY"])
+            with self.assertRaisesRegex(ValueError, "directory changed"):
+                list(engines.semantic_paths(names, {".py"}))
+        with patch.object(Path, "resolve", return_value=parent), \
+             patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFLNK)):
+            with self.assertRaisesRegex(ValueError, "input type"):
+                list(engines.semantic_paths(names, {".py"}))
+
     def test_frontier_names_are_stable_until_next_pass(self):
         root = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
         known = root + "one/first.py"
