@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Release gate scheduling
+
+- Run the full FormalGen check alongside MCP governance, contracts and tests after the critic passes. Wait for both before checking HEAD, tree state and issuing a receipt. Keep pytest environment overrides local to test subprocesses. Use `--full --serial` for comparison. A missing science checker now fails a required science run.
+
 ## 2026-12-16 — Public evidence review
 
 - Keep generated ELO scores local. Permit the reviewed CORTEX configuration and five historical compression records only at their exact paths and SHA-256 digests. The benchmark retains its historical private network endpoint. Any changed bytes require new review.

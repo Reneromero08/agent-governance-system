@@ -1,4 +1,5 @@
 import os
+from threading import Event
 
 import pytest
 
@@ -135,7 +136,7 @@ def test_full_mode_runs_canon_governance_and_critic_with_frozen_range(monkeypatc
             "suites": [{"name": "core", "paths": ["CAPABILITY/TESTBENCH"]}],
         },
     )
-    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload: 0)
+    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload, *, env: 0)
 
     def fake_stage(name, args, *, env=None):
         stages.append((name, list(args), env))
@@ -149,7 +150,8 @@ def test_full_mode_runs_canon_governance_and_critic_with_frozen_range(monkeypatc
     assert stages[1][2] == {"CRITIC_DIFF_RANGE": f"{base}..{head}"}
 
 
-def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch):
+@pytest.mark.parametrize("science_rc", [0, 1])
+def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch, science_rc):
     head = "a" * 40
     base = "b" * 40
     stages = []
@@ -173,11 +175,18 @@ def test_full_mode_runs_formalgen_science_stage_on_science_changes(monkeypatch):
             "suites": [{"name": "core", "paths": ["CAPABILITY/TESTBENCH"]}],
         },
     )
-    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload: 0)
-    monkeypatch.setattr(ci_local_gate, "_run_stage", lambda name, args, *, env=None: (stages.append(name), 0)[1])
+    monkeypatch.setattr(ci_local_gate, "run_plan", lambda payload, *, env: 0)
+    receipts = []
+    monkeypatch.setattr(ci_local_gate, "_write_receipt", lambda **kw: receipts.append(kw["head"]))
 
-    rc = ci_local_gate.main(["--full", "--no-token"])
-    assert rc == 0
+    def stage(name, args, **kwargs):
+        stages.append(name)
+        return science_rc if name == "formalgen-science" else 0
+
+    monkeypatch.setattr(ci_local_gate, "_run_stage", stage)
+    rc = ci_local_gate.main(["--full"])
+    assert rc == science_rc
+    assert receipts == ([] if science_rc else [head])
     assert "formalgen-science" in stages
 
 
@@ -214,3 +223,37 @@ def test_gate_redirects_all_test_temp_to_validated_scratch(tmp_path, monkeypatch
     monkeypatch.setattr(ci_local_gate.ags_lab, "resolve_scratch", unavailable)
     with pytest.raises(RuntimeError, match="AGS_LAB_SCRATCH"):
         ci_local_gate._test_environment()
+
+
+@pytest.mark.parametrize("failure", [None, "formalgen-science", "mcp-governance", "contracts", "tests"])
+@pytest.mark.parametrize("serial", [True, False])
+def test_science_and_suites_must_both_pass(monkeypatch, failure, serial):
+    calls = []
+    started = Event()
+    tests_started = Event()
+    env = {"TMPDIR": "pytest-only"}
+
+    def run(name, args, **kwargs):
+        calls.append(name)
+        if name == "formalgen-science":
+            assert args[1:] == ["THOUGHT/LAB/FORMALGEN/cli.py", "check"]
+            started.set()
+            if not serial and failure not in ("mcp-governance", "contracts"):
+                assert tests_started.wait(5)
+        return 2 if name == failure else 0
+
+    def plan(payload, **kwargs):
+        assert kwargs["env"] == env
+        assert started.wait(5)
+        calls.append("tests")
+        tests_started.set()
+        return 2 if failure == "tests" else 0
+
+    monkeypatch.setattr(ci_local_gate, "_run_stage", run)
+    monkeypatch.setattr(ci_local_gate, "run_plan", plan)
+    rc = ci_local_gate._run_verification({}, env, science=True, serial=serial)
+    assert rc == (2 if failure else 0)
+    if failure is None:
+        assert sorted(calls) == ["contracts", "formalgen-science", "mcp-governance", "tests"]
+        if serial:
+            assert calls == ["mcp-governance", "contracts", "formalgen-science", "tests"]

@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
@@ -207,12 +208,41 @@ def _test_environment() -> dict[str, str]:
     }
 
 
+def _run_verification(payload: dict, test_env: dict[str, str], *, science: bool, serial: bool) -> int:
+    """Overlap only the independent science process. Always join before issuing a receipt."""
+    def check_science() -> int:
+        return _run_stage("formalgen-science", [repo_python(), "THOUGHT/LAB/FORMALGEN/cli.py", "check"])
+
+    def check_contracts() -> int:
+        rc = _run_stage("mcp-governance", [repo_python(), "CAPABILITY/MCP/verify_governance.py"])
+        if rc:
+            return rc
+        return _run_stage("contracts", [repo_python(), "-u", "LAW/CONTRACTS/runner.py"], env={"CI": "true"})
+
+    if not science or serial:
+        rc = check_contracts()
+        if not rc and science:
+            rc = check_science()
+        return rc or run_plan(payload, env=test_env)
+
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        pending = worker.submit(check_science)
+        rc = check_contracts()
+        if not rc and pending.done():
+            rc = pending.result()
+        if not rc:
+            rc = run_plan(payload, env=test_env)
+        science_rc = pending.result()
+        return rc or science_rc
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ci_local_gate.py")
     parser.add_argument("--full", action="store_true", help="Run mandatory risk-complete push verification")
     parser.add_argument("--exhaustive", action="store_true", help="Run every TESTBENCH test; implies --full")
     parser.add_argument("--base-ref", help="Compare BASE against HEAD when selecting conditional suites")
     parser.add_argument("--workers", type=int, default=4, help="pytest-xdist workers when available")
+    parser.add_argument("--serial", action="store_true", help="Run science separately for timing or diagnosis")
     parser.add_argument("--no-token", action="store_true", help="Run verification without writing a local receipt")
     args = parser.parse_args(argv)
 
@@ -271,10 +301,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     if rc != 0:
         return rc
 
-    rc = _run_stage("mcp-governance", [repo_python(), "CAPABILITY/MCP/verify_governance.py"])
-    if rc != 0:
-        return rc
-
     groups = ",".join(item["name"] for item in payload["risk_groups"]) or "none"
     print(
         f"[ci-local-gate] TEST PLAN mode={payload['mode']} base={base_ref or 'none'} "
@@ -289,25 +315,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             flush=True,
         )
 
-    rc = _run_stage(
-        "contracts",
-        [repo_python(), "-u", "LAW/CONTRACTS/runner.py"],
-        env={"CI": "true"},
+    rc = _run_verification(
+        payload, test_env, science=_has_science_changes(paths), serial=args.serial,
     )
-    formalgen_cli = PROJECT_ROOT / "THOUGHT" / "LAB" / "FORMALGEN" / "cli.py"
-    if rc == 0 and _has_science_changes(paths) and formalgen_cli.is_file():
-        rc = _run_stage(
-            "formalgen-science",
-            [repo_python(), "THOUGHT/LAB/FORMALGEN/cli.py", "check"],
-        )
-    if rc == 0:
-        previous_env = os.environ.copy()
-        os.environ.update(test_env)
-        try:
-            rc = run_plan(payload)
-        finally:
-            os.environ.clear()
-            os.environ.update(previous_env)
 
     head_stable = _ensure_head_unchanged(head)
     tree_clean = _ensure_clean_tree("after checks")

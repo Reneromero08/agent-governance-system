@@ -322,3 +322,22 @@ def test_force_all_flag_builds_plan_with_all_conditional_suites(monkeypatch):
     assert "core" in names
     for group in RISK_GROUPS:
         assert group.name in names
+
+
+def test_pytest_env_is_child_only(monkeypatch):
+    import os
+    from types import SimpleNamespace
+    from CAPABILITY.TOOLS.utilities import push_test_plan
+
+    monkeypatch.setenv("TMPDIR", "parent")
+    seen = []
+
+    def run(command, **kwargs):
+        seen.append(kwargs["env"]["TMPDIR"])
+        assert os.environ["TMPDIR"] == "parent"
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(push_test_plan.subprocess, "run", run)
+    suite = {"name": "sample", "command": ["pytest"]}
+    assert push_test_plan.run_plan({"suites": [suite]}, env={"TMPDIR": "pytest"}) == 0
+    assert seen == ["pytest"]

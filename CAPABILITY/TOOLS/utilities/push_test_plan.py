@@ -409,12 +409,14 @@ def plan_payload(
     return payload
 
 
-def run_plan(payload: dict) -> int:
+def run_plan(payload: dict, *, env: dict[str, str] | None = None) -> int:
+    # Keep pytest-only overrides out of concurrent verification processes.
+    suite_env = {**os.environ, **env} if env is not None else None
     started = time.perf_counter()
     for suite in payload["suites"]:
         print(f"[push-test-plan] Running {suite['name']} suite", flush=True)
         suite_start = time.perf_counter()
-        result = subprocess.run(suite["command"], cwd=str(PROJECT_ROOT), check=False)
+        result = subprocess.run(suite["command"], cwd=str(PROJECT_ROOT), check=False, env=suite_env)
         elapsed = time.perf_counter() - suite_start
         print(f"[push-test-plan] {suite['name']} finished rc={result.returncode} elapsed={elapsed:.2f}s", flush=True)
         if result.returncode != 0:
