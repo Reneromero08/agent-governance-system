@@ -36,6 +36,53 @@ class DirectoryChecks(unittest.TestCase):
             check.assert_called_once_with()
 
 
+class DocumentSyncTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript("""
+            CREATE TABLE documents(path TEXT PRIMARY KEY,sha);
+            CREATE TABLE excerpts(path,sha,text);
+            INSERT INTO documents VALUES('old.md','hash');
+            INSERT INTO excerpts VALUES('old.md','hash','old');
+        """)
+        for mock in [patch.object(engines, "defer_index", return_value=False),
+                     patch.object(engines, "record")]:
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def sync(self, keep):
+        with self.db:
+            indexed = dict(self.db.execute("SELECT * FROM documents"))
+            cached = dict(self.db.execute("SELECT path,sha FROM excerpts"))
+            rows = [(p, h, "text") for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h]
+            return engines.sync_documents(self.db, keep, indexed, cached, rows, {}, None)
+
+    def test_only_deletion_and_then_noop(self):
+        with patch.object(engines, "docs_run", return_value=0) as worker:
+            self.assertTrue(self.sync({}))
+            self.assertFalse(self.sync({}))
+            worker.assert_called_once_with(dict(rows=[], removed=["old.md"], expected=0))
+        self.assertEqual(list(self.db.execute("SELECT * FROM excerpts")), [])
+
+    def test_partial_rename_then_reverted_checkout(self):
+        with patch.object(engines, "docs_run", side_effect=OSError):
+            with self.assertRaises(OSError):
+                self.sync({"new.md": "hash"})
+        with patch.object(engines, "docs_run", return_value=1) as worker:
+            self.sync({"old.md": "hash"})
+            worker.assert_called_once_with(dict(rows=[("old.md", "hash", "text")],
+                                                removed=["new.md"], expected=1))
+        self.assertEqual(list(self.db.execute("SELECT * FROM excerpts")), [("old.md", "hash", "old")])
+
+    def test_delete_requires_matching_acknowledgments(self):
+        key = hashlib.sha256(b"old.md").hexdigest()
+        for items in ([], [{"delete": {"_id": key, "status": 429}}],
+                      [{"delete": {"_id": "wrong", "status": 200}}]):
+            with self.assertRaises(ValueError):
+                engines.prune_documents(lambda *a, **kw: {"items": items}, ["old.md"])
+
+
 class SymbolPolicyTests(unittest.TestCase):
     def setUp(self):
         sample = patch.object(engines, "memory_pressure", return_value=None)
@@ -55,8 +102,9 @@ class SymbolPolicyTests(unittest.TestCase):
         self.assertNotEqual(key, engines.call_generation(source, {"checkout": "pin"}))
         self.assertEqual(key, engines.call_generation(dict(reversed(source.items())), {}))
         self.assertFalse(engines.index_current("calls", {"format": 3, "generation": key}, key))
-        for name in ("semantic", "docs"):
-            self.assertTrue(engines.index_current(name, {"format": 2, "generation": key}, key))
+        self.assertTrue(engines.index_current("semantic", {"format": 2, "generation": key}, key))
+        self.assertFalse(engines.index_current("docs", {"format": 2, "generation": key}, key))
+        self.assertTrue(engines.index_current("docs", {"format": 3, "generation": key}, key))
 
     def test_native_manifest_overrides_data_and_report_shortcuts(self):
         files = {"report.md": "a", "data.tsv": "b", "image.png": "c"}

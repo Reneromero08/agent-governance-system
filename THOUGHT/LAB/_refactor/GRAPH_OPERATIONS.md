@@ -27,6 +27,12 @@ ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
 new JSON result does not trigger a calls rebuild. The full graph, Semble and
 XERJ keep their own inputs.
 
+XERJ sync removes obsolete path IDs, including the old side of a rename.
+It verifies bulk acknowledgments, the native document count and the local
+manifest before publishing a generation. Interrupted writes leave pending
+IDs for reconciliation on retry. Search still checks each result against
+the current file hash because the checkout can change between refreshes.
+
 Before launching an optional index worker, AGS compares available memory with
 the last peak of that worker's own service, including sandbox processes.
 Outside a dedicated service it falls back to child peak RSS. Metadata-only

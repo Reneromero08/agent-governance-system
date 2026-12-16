@@ -64,7 +64,7 @@ def semantic_generation(files, state, fallback):
 
 def index_format(name):
     # Rerun calls on the existing checkout generation when symbol discovery changes.
-    return 4 if name == "calls" else 2
+    return {"calls": 4, "docs": 3}.get(name, 2)
 
 
 def index_current(name, state, generation):
@@ -247,6 +247,19 @@ def sem_run(request):
     return json.loads(raw)
 
 
+def prune_documents(send, removed):
+    """Retire derived records by the same path IDs used for upserts."""
+    for start in range(0, len(removed), 512):
+        ids = [hashlib.sha256(p.encode()).hexdigest() for p in removed[start:start+512]]
+        data = "".join(json.dumps({"delete": {"_index": "agsdocs", "_id": key}}) + "\n"
+                       for key in ids).encode()
+        result = send("_bulk?refresh=true", data, bulk=True)
+        items = [item["delete"] for item in result["items"]]
+        if ([item["_id"] for item in items] != ids
+                or any(item.get("error") or item["status"] not in (200, 404) for item in items)):
+            raise ValueError("Incomplete document removal")
+
+
 def documents(request):
     """Short-lived XERJ inside a private network namespace. No host listener."""
     import urllib.request
@@ -301,6 +314,10 @@ def documents(request):
             data = "".join(json.dumps(x)+"\n" for x in lines).encode()
             if send("_bulk?refresh=true", data, bulk=True).get("errors"):
                 raise RuntimeError("Document index batch failed")
+        prune_documents(send, request["removed"])
+        count = send("agsdocs/_count", dict(query={"match_all": {}}))
+        if count.get("_shards", {}).get("failed") or count["count"] != request["expected"]:
+            raise ValueError("XERJ document count differs from the graph")
         return len(rows)
     finally:
         if server.poll() is None:
@@ -444,6 +461,32 @@ def refresh_calls(live, old):
     print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
 
 
+def sync_documents(db, keep, indexed, cached, rows, old, start):
+    changed = [row for row in rows if indexed.get(row[0]) != row[1]]
+    removed = sorted(indexed.keys() - keep.keys())
+    worker = bool(changed or removed)
+    if worker:
+        if defer_index("docs", old, start):
+            return None
+        # A failed batch may already have changed XERJ. Track all attempted
+        # IDs until the next success, even if the checkout reverts meanwhile.
+        record("docs", dict(old, generation=None))
+        db.executemany("INSERT OR REPLACE INTO documents VALUES(?,NULL)",
+                       [(r[0],) for r in changed] + [(p,) for p in removed])
+        db.commit()
+        if docs_run(dict(rows=changed, removed=removed, expected=len(keep))) != len(changed):
+            raise ValueError("Incomplete document update")
+    db.executemany("DELETE FROM documents WHERE path=?", [(p,) for p in removed])
+    db.executemany("DELETE FROM excerpts WHERE path=?", [(p,) for p,h in cached.items()
+                                                         if keep.get(p) != h])
+    db.executemany("INSERT INTO excerpts VALUES(?,?,?)",
+                   (row for row in rows if cached.get(row[0]) != row[1]))
+    db.executemany("INSERT OR REPLACE INTO documents VALUES(?,?)", [(p, h) for p, h, _ in rows])
+    if dict(db.execute("SELECT * FROM documents")) != keep:
+        raise ValueError("Incomplete document manifest")
+    return worker
+
+
 def refresh(name):
     import fcntl
     if name not in ("calls", "semantic", "docs"):
@@ -476,7 +519,6 @@ def refresh(name):
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS excerpts USING fts5(path,sha UNINDEXED,text)")
                 indexed = dict(db.execute("SELECT * FROM documents"))
                 cached = dict(db.execute("SELECT path,sha FROM excerpts"))
-                changed = []
                 pending = (Path(p) for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h)
                 for relative in document_paths(pending):
                     path = str(relative)
@@ -487,19 +529,10 @@ def refresh(name):
                     text = data[:3000].decode(errors="replace").strip()
                     row = (path, sha, Path(path).stem + "\n" + text)
                     rows.append(row)
-                    if indexed.get(path) != sha:
-                        changed.append(row)
-                worker_ran = bool(changed)
-                if changed and defer_index(name, old, start):
+                worker_ran = sync_documents(db, keep, indexed, cached, rows, old, start)
+                if worker_ran is None:
                     return
-                if changed and docs_run(dict(rows=changed)) != len(changed):
-                    raise ValueError("Incomplete document update")
-                db.executemany("DELETE FROM excerpts WHERE path=?", [(p,) for p,h in cached.items()
-                                                                     if keep.get(p) != h])
-                db.executemany("INSERT INTO excerpts VALUES(?,?,?)", rows)
-                db.executemany("INSERT OR REPLACE INTO documents VALUES(?,?)", [(p, h) for p, h, _ in rows])
-                summary = dict(files_indexed=sum(1 for p,h in db.execute("SELECT * FROM documents")
-                                                 if keep.get(p) == h))
+                summary = dict(files_indexed=len(keep))
         else:
             raise ValueError("Unknown index")
         publish(name, summary, generation, old, worker_ran=worker_ran)
