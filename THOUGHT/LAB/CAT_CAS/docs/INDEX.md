@@ -2,6 +2,10 @@
 
 Every experiment to its track path and primary report. See [MAP.md](MAP.md) and [CONVENTIONS.md](CONVENTIONS.md).
 
+## Evidence updates
+
+- [Primon 252 local minimum](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/PRIMON252_L1_AUDIT.md) · corrected bounds and replay
+
 ## Foundations  (`1_foundations/`)
 
 | Experiment | Path | Primary doc |
