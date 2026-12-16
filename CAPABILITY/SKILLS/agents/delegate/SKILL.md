@@ -7,7 +7,7 @@ metadata:
 
 # /delegate
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 
 **Status:** Active
 
@@ -18,6 +18,8 @@ You coordinate from the user's current conversation. A bare `/delegate` runs reg
 ## Shared rules
 
 - This skill works for any supported coordinating agent (Codex, Antigravity, Gemini CLI, etc.). Use the bundled [dispatcher](scripts/dispatch.py) and **`opencode-go/deepseek-v4.1-flash`** for all workers, helpers and retries. Never forward the slash command, substitute a provider alias, or bypass the dispatcher with another coordinator. Report any failed route check.
+- **Swarm liberally & minimize main-agent tokens:** Lean on the DeepSeek Flash swarm as heavily and often as useful — for anything uncertain, anything delegable, second opinions, retries, and post-work red-team reviews. Whenever delegation is involved, spend the least amount of main-agent tokens possible (offload heavy reading, drafting, boilerplate, and first-pass auditing to DeepSeek Flash; inspect compact digests, diffs, and test outcomes). **Never hold back on excellence when delegated work comes back lacking** — if the swarm misses the mark, step in directly, push harder, and finish the work to the highest standard.
+- **Keep each Flash worker tight so swarms stay fast and never stall:** Split large tasks into **one focused file, patch, or question per worker** with a compact, targeted context (`<15 KB` excerpt/interface rather than dumping `40–60 KB` of whole files or asking one worker to emit multiple large files in one shot). Small, well-scoped Flash jobs finish reliably in `2–4 min` in parallel; oversized single-shot prompts take `15+ min` or risk stream timeouts.
 - Use the assigned checkout, working directory and applicable AGS rules. Check active ownership before edits. Never delegate destructive actions, extra worktrees or clones, RAM scratch, desktop, device or VM operations. Keep secrets, unrelated user data and held-out answers out of prompts.
 - Start from the assigned directory. Inside a Codex turn, use launcher-managed disk Scratch in `AGS_LAB_SCRATCH` or pass `--scratch` with the exact payload from `codex-scratch allocate delegate --kind temp --reason "OpenCode Go delegation receipts"` and close out allocations under the usual Scratch rules. For non-Codex coordinators (Antigravity, Gemini CLI, etc.), pass a disk-backed `--scratch` / `AGS_LAB_SCRATCH` directory (never `/tmp` `tmpfs`, `/dev/shm`, or `/run/shm`) or omit `--scratch` to use the gitignored disk-backed `LAW/CONTRACTS/_runs/_tmp/delegate` root. Keep the same directory and payload for a task. Keep recovery records separate from disposable logs.
 
@@ -27,9 +29,13 @@ dispatch="$(git rev-parse --show-toplevel)/CAPABILITY/SKILLS/agents/delegate/scr
 
 ## Regular delegation (default)
 
-1. Frame the task and send distinct factual questions together. Supply only relevant excerpts and source locations. Workers have no file access or shell. Explorers cannot delegate.
-2. Read all reports, verify the cited evidence yourself, resolve conflicts and tell the user your conclusion. Write your own synthesis and acceptance criteria.
-3. Send concrete assignments to Flash. Split independent work and sequence dependent work. Work agents may use direct text-only Flash helpers. Review each proposal and personally integrate and verify authorized edits. Never execute generated shell text blindly.
+Pipeline: **Explore -> Main Agent Review & Manage -> Work Swarm -> Fresh DeepSeek Reviewer Batch -> Main Agent Final Review & Finish**.
+
+1. **Explore:** Frame the task and send distinct factual questions together. Supply only relevant excerpts and source locations. Workers have no file access or shell. Explorers cannot delegate.
+2. **Main agent review & manage:** Read compact summaries of all explore reports, verify the cited evidence yourself, resolve conflicts and state your conclusion. Write a crisp synthesis and concrete acceptance criteria.
+3. **Work swarm:** Send concrete assignments to Flash. Split independent work and sequence dependent work. Work agents may use direct text-only Flash helpers.
+4. **Fresh DeepSeek reviewer batch (before main-agent review):** Once workers return (and after running any safe checks/tests whose concise outputs can be passed as context), launch a fresh batch of DeepSeek Flash reviewers (via `explore` or `work` on a new review pass) to red-team the worker outputs for bugs, missing controls, edge cases, contract drift, or gaps. Send clear fixes back to Flash if warranted.
+5. **Main agent final review & finish:** Review the reviewer findings, actual diffs, and live verification outputs yourself. Integrate and verify authorized edits (never execute generated shell text blindly). If the swarm left anything lacking, do not hold back — directly finish and polish whatever delegation missed to full excellence.
 
 ```bash
 python3 -B "$dispatch" explore <<'JSON'
