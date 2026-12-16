@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Clarify Lab checkpoint and publication scope
+
+- ADR-049 reconciles ADR-034 and ADR-047 with ADR-040. One explicit batch approval covers the listed local commits. Publication remains separate.
+
 ## 2026-12-16 — Distinguish control comparisons from mentions
 
 - The critic checks explicit CAT_CAS hardening gates for a comparison to a named control. Ambiguous legacy gate labels with only keyword evidence produce review notices. M-6 flags ambiguous decimal diagnostics for review and no longer counts step assignments as p-values. Invalid explicit critic ranges fail closed.

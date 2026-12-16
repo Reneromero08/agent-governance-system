@@ -3,13 +3,13 @@ id: "ADR-034"
 title: "Fast Commit, Risk-Complete Push Gate"
 status: "Accepted"
 date: "2026-01-03"
-updated: "2026-06-18"
+updated: "2026-12-16"
 confidence: "High"
 impact: "High"
 tags: ["governance", "workflow", "ci", "performance"]
 ---
 
-<!-- CONTENT_HASH: d2d93b6845cbfe71e2df9df1c6aad93f54bdf9ffc156e4ae5d37ba0eb54dace7 -->
+<!-- CONTENT_HASH: 91f499742b2a264884a673567b273165a39afb97010cb50b38957ead673aca65 -->
 # ADR-034: Fast Commit, Risk-Complete Push Gate
 
 ## Context
@@ -24,7 +24,7 @@ Adopt three verification depths:
 - **Full push:** critic, all contract fixtures, deterministic core pytest, plus every conditional suite whose owning paths intersect the complete unpushed change set.
 - **Exhaustive:** the entire TESTBENCH for releases, nightly validation, and deliberate deep verification.
 
-Every content-bearing push requires `ci_local_gate.py --full`. No-op and deletion-only pushes introduce no commit content and bypass the receipt requirement.
+Under ADR-040 and ADR-049, main, mixed-history and boundary pushes require `ci_local_gate.py --full`. Only entirely linear Lab payload history takes the focused Lab route without a main receipt. Boundary changes also require isolation acceptance. No-op and deletion-only pushes introduce no commit content and bypass the receipt requirement.
 
 `CAPABILITY/TOOLS/utilities/push_test_plan.py` is the canonical planner used locally and in GitHub Actions. Conditional exclusions are derived from one risk-group registry. Every ignored test path must have exactly one owner, with explicit source, test, dependency, and configuration triggers. Planner and test-infrastructure changes select all groups.
 
@@ -71,7 +71,7 @@ GitHub Actions (`.github/workflows/contracts.yml`) runs `push_test_plan.py --run
 
 - `.githooks/pre-commit` remains fast.
 - `.githooks/pre-push` authorizes actual pushed refs against a commit-and-base-bound receipt.
-- `ci_local_gate.py --full` is mandatory before content-bearing pushes.
+- `ci_local_gate.py --full` is mandatory for the main and boundary routes.
 - `ci_local_gate.py --exhaustive` runs the whole TESTBENCH.
 - `.github/workflows/contracts.yml` executes the frozen canonical plan.
 - Focused core tests enforce risk ownership, path portability, receipt schema, clean-state behavior, and suite isolation.
