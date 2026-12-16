@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_pair271",
+  "title": "Pay both contrast radii before separating two candidate waves",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassContrast271.lean",
+  "entry_object": "primon_271_both",
+  "exit_object": "primon_271_width",
+  "objects": [
+    {
+      "object_id": "primon_271_both",
+      "description": "Combined log error for a difference.",
+      "fields": [
+        {
+          "name": "both",
+          "label": "primon271_both",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 20000000000000
+        }
+      ],
+      "witness": {
+        "both": 2
+      }
+    },
+    {
+      "object_id": "primon_271_width",
+      "description": "Total separation needed for the two error intervals to just touch.",
+      "fields": [
+        {
+          "name": "width",
+          "label": "primon271_width",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 40000000000000
+        }
+      ],
+      "witness": {
+        "width": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_pair271",
+      "src": "primon_271_both",
+      "dst": "primon_271_width",
+      "law_expr": "width = both + both",
+      "provenance": "derived",
+      "domain_proof_id": "CompassContrast271.pairFee",
+      "assumptions": [
+        "Two alternatives allow the same absolute per-reading errors. Strict separation requires more than this width."
+      ]
+    }
+  ]
+}
