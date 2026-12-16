@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Public evidence review
+
+- Keep generated ELO scores local. Permit the reviewed CORTEX configuration and five historical compression records only at their exact paths and SHA-256 digests. The benchmark retains its historical private network endpoint. Any changed bytes require new review.
+
 ## 2026-12-16 — Review CAT_CAS gate and measurement advisories
 
 - Replayed the 33 reviewed scripts as static regression cases. Distinguish passive gate summaries and numerical metadata from decisions. Ask for evidence specific to timing comparisons and numerical lower bounds. Blocking checks remain active.

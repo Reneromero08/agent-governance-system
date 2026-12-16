@@ -158,6 +158,26 @@ class ProtectedScanner:
         self.inventory = inventory or get_default_inventory()
         self.repo_root = repo_root or Path.cwd()
 
+    @staticmethod
+    def _record(root: Path, path: Path, patterns: List[ProtectedPattern], context: str,
+                compute_hashes: bool, matches: List[ScanMatch], violations: List[str]) -> None:
+        full = root / path
+        for pattern in patterns:
+            match = ScanMatch(path, pattern.artifact_class.value, pattern.distribution_policy.value,
+                              pattern.description, full.stat().st_size)
+            review = context == "public" and path.as_posix() in pattern.reviewed_public
+            if compute_hashes or review:
+                match.compute_hash(root)
+            if (review and full.is_file() and not full.is_symlink()
+                    and pattern.permits_public(path, match.sha256)):
+                # Keep the reviewed digest visible in the scan receipt.
+                match.distribution_policy = DistributionPolicy.PLAINTEXT_ALLOWED.value
+                match.description = "Reviewed public configuration or historical evidence"
+            elif context == "public" and pattern.distribution_policy != DistributionPolicy.PLAINTEXT_ALLOWED:
+                violations.append(f"{pattern.distribution_policy.name} artifact in public context: "
+                                  f"{path} ({pattern.artifact_class.value})")
+            matches.append(match)
+
     def scan_directory(
         self,
         directory: Optional[Path] = None,
@@ -227,38 +247,13 @@ class ProtectedScanner:
             if not matching_patterns:
                 continue
 
-            # Found a protected artifact
-            for pattern in matching_patterns:
-                match = ScanMatch(
-                    path=rel_path,
-                    artifact_class=pattern.artifact_class.value,
-                    distribution_policy=pattern.distribution_policy.value,
-                    description=pattern.description,
-                    size_bytes=file_path.stat().st_size
-                )
-
-                if compute_hashes:
-                    match.compute_hash(directory)
-
-                matches.append(match)
-
-                # Check for violations
-                if context == "public":
-                    if pattern.distribution_policy == DistributionPolicy.PLAINTEXT_NEVER:
-                        violations.append(
-                            f"PLAINTEXT_NEVER artifact in public context: {rel_path} "
-                            f"({pattern.artifact_class.value})"
-                        )
-                    elif pattern.distribution_policy == DistributionPolicy.PLAINTEXT_INTERNAL:
-                        violations.append(
-                            f"PLAINTEXT_INTERNAL artifact in public context: {rel_path} "
-                            f"({pattern.artifact_class.value})"
-                        )
+            self._record(directory, rel_path, matching_patterns, context, compute_hashes,
+                         matches, violations)
 
         # Determine verdict
         if context == "public" and violations:
             verdict = "FAIL"
-        elif matches:
+        elif any(m.distribution_policy != DistributionPolicy.PLAINTEXT_ALLOWED.value for m in matches):
             verdict = "WARN"  # Protected artifacts found, but may be acceptable
         else:
             verdict = "PASS"
@@ -313,37 +308,13 @@ class ProtectedScanner:
                 violations.append(f"File not found: {rel_path}")
                 continue
 
-            for pattern in matching_patterns:
-                match = ScanMatch(
-                    path=rel_path,
-                    artifact_class=pattern.artifact_class.value,
-                    distribution_policy=pattern.distribution_policy.value,
-                    description=pattern.description,
-                    size_bytes=full_path.stat().st_size
-                )
-
-                if compute_hashes:
-                    match.compute_hash(self.repo_root)
-
-                matches.append(match)
-
-                # Check for violations
-                if context == "public":
-                    if pattern.distribution_policy == DistributionPolicy.PLAINTEXT_NEVER:
-                        violations.append(
-                            f"PLAINTEXT_NEVER artifact in public context: {rel_path} "
-                            f"({pattern.artifact_class.value})"
-                        )
-                    elif pattern.distribution_policy == DistributionPolicy.PLAINTEXT_INTERNAL:
-                        violations.append(
-                            f"PLAINTEXT_INTERNAL artifact in public context: {rel_path} "
-                            f"({pattern.artifact_class.value})"
-                        )
+            self._record(self.repo_root, rel_path, matching_patterns, context, compute_hashes,
+                         matches, violations)
 
         # Determine verdict
         if context == "public" and violations:
             verdict = "FAIL"
-        elif matches:
+        elif any(m.distribution_policy != DistributionPolicy.PLAINTEXT_ALLOWED.value for m in matches):
             verdict = "WARN"
         else:
             verdict = "PASS"

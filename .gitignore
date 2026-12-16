@@ -21,6 +21,8 @@ ERROR_RECEIPT.json
 # Generated Cortex index
 NAVIGATION/CORTEX/_generated/cortex.json
 NAVIGATION/CORTEX/_generated/cortex.db
+/NAVIGATION/CORTEX/_generated/elo_scores.db
+/NAVIGATION/CORTEX/_generated/elo_scores.db-*
 
 # EIGEN_HOLO compression models and outputs (too large for git)
 THOUGHT/LAB/EIGEN_HOLO/holo/compression/outputs/

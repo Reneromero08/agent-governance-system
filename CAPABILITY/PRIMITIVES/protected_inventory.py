@@ -50,6 +50,11 @@ class ProtectedPattern:
     allowed_locations: List[str]  # Allowed directory patterns (sorted)
     distribution_policy: DistributionPolicy
     description: str
+    reviewed_public: Dict[str, str] = field(default_factory=dict)
+
+    def permits_public(self, path: Path, sha256: Optional[str]) -> bool:
+        """An unverified path alone never authorizes distribution."""
+        return bool(sha256 and self.reviewed_public.get(path.as_posix()) == sha256)
 
     def __post_init__(self):
         """Ensure deterministic ordering."""
@@ -90,7 +95,8 @@ class ProtectedPattern:
             "patterns": self.patterns,
             "allowed_locations": self.allowed_locations,
             "distribution_policy": self.distribution_policy.value,
-            "description": self.description
+            "description": self.description,
+            **({"reviewed_public": self.reviewed_public} if self.reviewed_public else {})
         }
 
 
@@ -137,7 +143,7 @@ class ProtectedInventory:
         """
         return len(self.find_matching_patterns(path)) > 0
 
-    def requires_sealing(self, path: Path, context: str = "public") -> bool:
+    def requires_sealing(self, path: Path, context: str = "public", *, sha256: Optional[str] = None) -> bool:
         """Check if a path requires sealing in the given context.
 
         Args:
@@ -153,6 +159,8 @@ class ProtectedInventory:
 
         # If any matching pattern requires sealing, we must seal
         for pattern in matches:
+            if context == "public" and pattern.permits_public(path, sha256):
+                continue
             if pattern.distribution_policy == DistributionPolicy.PLAINTEXT_NEVER:
                 return True
             if pattern.distribution_policy == DistributionPolicy.PLAINTEXT_INTERNAL:
@@ -186,7 +194,8 @@ class ProtectedInventory:
                 patterns=p["patterns"],
                 allowed_locations=p["allowed_locations"],
                 distribution_policy=DistributionPolicy(p["distribution_policy"]),
-                description=p["description"]
+                description=p["description"],
+                reviewed_public=p.get("reviewed_public", {})
             )
             for p in data["patterns"]
         ]
@@ -219,7 +228,7 @@ def get_default_inventory() -> ProtectedInventory:
     Returns:
         ProtectedInventory with default patterns
     """
-    inventory = ProtectedInventory(version="1.2.0")
+    inventory = ProtectedInventory(version="1.3.0")
 
     # ==========================================================================
     # VECTOR DATABASES (embeddings) - PLAINTEXT_NEVER
@@ -266,6 +275,18 @@ def get_default_inventory() -> ProtectedInventory:
     # ==========================================================================
     inventory.add_pattern(ProtectedPattern(
         artifact_class=ArtifactClass.COMPRESSION_ADVANTAGE,
+        reviewed_public={
+            "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_DATA.json":
+                "5515a173a1ed8bb564c17ca2fac008c1fd1e6a667ebb4d8864a26d57554c6956",
+            "NAVIGATION/PROOFS/COMPRESSION/COMPRESSION_PROOF_DATA_V2.json":
+                "350db164025e26a8bc3d9641960b603574b6b22fc4bc9e36685fade829fcf1f6",
+            "NAVIGATION/PROOFS/COMPRESSION/L3_L4_PROOF_DATA.json":
+                "c30ab6b37c4d699334adf5e56deef890de4e8faea830a9ee5d06011695678ca0",
+            "NAVIGATION/PROOFS/COMPRESSION/LLM_BENCHMARK_RESULTS.json":
+                "27811fdcc0583b9a61a4c5fb8d4e8c5def112789d8fb6c34555177fe36604ffa",
+            "NAVIGATION/PROOFS/COMPRESSION/SCL_PROOF_RECEIPT.json":
+                "6651a63d124c3d0c518cd0d2cd288c3ec500483bb43b4945ccb0b9fda30d4cf8",
+        },
         patterns=[
             "NAVIGATION/PROOFS/COMPRESSION/*.json",
             "LAW/CONTRACTS/_runs/_tmp/compression_proof/*.db",
@@ -328,6 +349,10 @@ def get_default_inventory() -> ProtectedInventory:
     # ==========================================================================
     inventory.add_pattern(ProtectedPattern(
         artifact_class=ArtifactClass.SEMANTIC_INDEX,
+        reviewed_public={
+            "NAVIGATION/CORTEX/network/cassettes.json":
+                "6740a6552c38bd480d2465a4b451f819c19436203b9caffff1d5380bf3838bd1",
+        },
         patterns=[
             # Databases
             "**/semantic_eval.db",
