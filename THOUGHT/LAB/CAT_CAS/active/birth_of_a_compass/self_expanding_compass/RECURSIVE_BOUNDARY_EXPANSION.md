@@ -33,6 +33,18 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 73.** In [learning what to preserve](learning_what_to_preserve/REPORT.md)
+the reader recovered a pairwise agreement invariant from anonymous
+calibration and generated 2,245 safe table edits across panels. It
+repaired 140 of 228 failures within two choices. Ten successes
+required changing the table. A separate analyst procedure reused
+the identities of failed pairs and found the same 165 repairs as
+ordered search with 1,074 complete plan checks instead of 718,191.
+One extra setting revealed ten to fifteen times as many safe tables
+on mixed clocks yet solved 70 rather than 72 of 79 failures at equal
+draw counts. Can the reader learn which failures to remember and
+how to reapply them after a change of instrument?
+
 **2026-12-16 at Reader 72.** In [choosing which symmetry to keep](choosing_which_symmetry_to_keep/REPORT.md)
 the reader fit a rate-count rule and a low-digit ordering in a supplied
 language. It matched the analyst on 251 instruments up to 16,384
