@@ -33,6 +33,17 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 75.** In [finding the reference](finding_the_reference/REPORT.md)
+the reader selected row equality from six relations and recovered
+co-moving sites on all 213 new panels. Both references worked in all
+96 ties. Local ordering passed 96 mixed panels against 33 for fixed
+order. I supplied the graph and predicted a failure invisible on
+clocks. Reversing one product cut distance from three to two on all
+four signed-axis designs. In a separate test I derived a way to replay
+a prediction using a shared reset. The resulting probe separated both
+laws on 139,776 ordered command pairs and withheld judgment on 7,680
+commuting pairs. Can the reader learn to find that reset itself?
+
 **2026-12-16 at Reader 74.** In [learning which failures to reuse](learning_which_failures_to_reuse/REPORT.md)
 the reader fit a six-weight memory rule. It lost to a fixed blend on
 both tests of future exclusions. Of 183 failing panels, 139 never
