@@ -1,0 +1,198 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "820a51e5e9bb5ef4974172521679c24c70786a0c252010c71c6668a8c200225c",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_cell275.mechanism.json",
+    "mechanism_id": "primon_cell275",
+    "mechanism_receipt_hash": "46d687449a58cc61d957ad4c1938559b55f96f2a0f0c72fe03e3d487620ab8af",
+    "numerical_results": [
+      {
+        "actual": 80.0,
+        "description": "Replay sites",
+        "error": null,
+        "passed": true,
+        "predicted": 80.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "sites"
+      },
+      {
+        "actual": 1043.0,
+        "description": "Replay old_edges",
+        "error": null,
+        "passed": true,
+        "predicted": 1043.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "old_edges"
+      },
+      {
+        "actual": 2920.0,
+        "description": "Replay candidates",
+        "error": null,
+        "passed": true,
+        "predicted": 2920.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "candidates"
+      },
+      {
+        "actual": 54644.0,
+        "description": "Replay comparisons",
+        "error": null,
+        "passed": true,
+        "predicted": 54644.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "comparisons"
+      },
+      {
+        "actual": 28620.0,
+        "description": "Replay attacks",
+        "error": null,
+        "passed": true,
+        "predicted": 28620.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "attacks"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay missed",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "missed"
+      },
+      {
+        "actual": 10395.0,
+        "description": "Replay controls",
+        "error": null,
+        "passed": true,
+        "predicted": 10395.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "controls"
+      }
+    ],
+    "record_sha256": "ac9bab2bebe8c7be19b769eed841df9bc7df8611f2ed992885627f5b9d480d98",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "alias": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "collision": [
+        "propext"
+      ],
+      "distance": [
+        "propext",
+        "Quot.sound"
+      ],
+      "exchange": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixture": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "nearby": [
+        "propext",
+        "Quot.sound"
+      ],
+      "oneLie": [
+        "propext",
+        "Quot.sound"
+      ],
+      "phase": [
+        "propext",
+        "Quot.sound"
+      ],
+      "threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uncompute": [
+        "propext",
+        "Quot.sound"
+      ],
+      "wedge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "zeroCharacter": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "b2cbdb91f7210d0bb4c30edb401760248e84a9fba5808467790814db858e2719",
+    "sha256": "ba31fe40c53ac00cf2f680f8fda41b0ea35e5b29d493e23d865e9f167c12464f",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "820a51e5e9bb5ef4974172521679c24c70786a0c252010c71c6668a8c200225c",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_cell275.mechanism.json",
+      "mechanism_id": "primon_cell275",
+      "mechanism_receipt_hash": "46d687449a58cc61d957ad4c1938559b55f96f2a0f0c72fe03e3d487620ab8af",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "ac9bab2bebe8c7be19b769eed841df9bc7df8611f2ed992885627f5b9d480d98"
+    },
+    "operation": "evidence_primon_cell275",
+    "parent_receipt_hash": "46d687449a58cc61d957ad4c1938559b55f96f2a0f0c72fe03e3d487620ab8af",
+    "post_sha256": "6cf2f6d8b963495e581be5815448ab3e333c47a8873001a485156b6bb55a2de5",
+    "pre_sha256": "ac9bab2bebe8c7be19b769eed841df9bc7df8611f2ed992885627f5b9d480d98",
+    "pure_catalytic": false,
+    "receipt_hash": "602cdf62751a9f873b47374aebdd5d535c139ee73da8003cb2a34b85f5db03cc",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Detector ticks, algebraic identities and one-fault lemmas.",
+  "sources": {
+    "../one_digit/CompassProbe275.lean": "ba31fe40c53ac00cf2f680f8fda41b0ea35e5b29d493e23d865e9f167c12464f",
+    "../one_digit/PLAN275.md": "2aa6638e8a9cd0316f96f9be558eb7a0d0f6f9677adb269ef8f8c68a7aabab57",
+    "../one_digit/attack275.json": "26c009fb1dce084eb196f39b975caa824e669c7fbbfb78ee2409d8742b3ee33b",
+    "../one_digit/attack275.py": "4976ab9f8f669289d166f549a8f444f48974a58a7cee23b91eadc4c04ddc4adc",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/catalogue274.py": "e2f93c83fb4f4dddf2012bc1c4a08fc99532e11eb98f52ce87baabfbc6b5260d",
+    "../one_digit/delegate275.json": "bf2a5793308729df22bf734bec36e5a5abfc2de40050c186a6ac2eaade200535",
+    "../one_digit/design275.json": "eaa6034ce75916dcef9ad379dcabd64002cb0b94dcf01999af75bb7c12dde64a",
+    "../one_digit/extend275.json": "6633f683226422677bdcaf03c07ba5253c1c9bf40ae588146e6142b702f26d4f",
+    "../one_digit/extend275.py": "ca3ce554b56e8d59c77f091e813a4fb30ee4107b99edb577a27b0d8e7a44a25a",
+    "../one_digit/field273.py": "d132e5240f95252681049c2d92cbbb8d8315a74b3a89972f6f207dd16815fa70",
+    "../one_digit/fields274.json": "df7b0f700ce2c40ba0d9307bd5e94024dc65ca0f44b91f57bee3d8e7c76d81de",
+    "../one_digit/first272.json": "84c253ea9849bc86d1bbbb463c20d8dc83ae1f48adb0ff97d7060dadb0bbc1f5",
+    "../one_digit/grade275.json": "c7020907000b4a8c6f5ab068efda2c8b5bbe24d20c96bcdb19f017acc7a879f8",
+    "../one_digit/grade275.py": "8f51d57498712248ab9e5d3a86cc7ee8fd8466a55942ed9d1b2ff9e28193b2fd",
+    "../one_digit/height275.json": "7449a3197ad186a08789c4e3f746193dd57bccb0740dd8ebf489653d0869d4e6",
+    "../one_digit/height275.py": "2c485b896811ab06448048b678c166bfc3ad91532d86093453e6a4ea95dc4c69",
+    "../one_digit/invent275.py": "7f4a8ae275431d8ba1fb189345c20f6170443436566b749eff72b58a3cbf4b9a",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/score274.py": "4649543286c786952db1285a68d2dbd185004c92788aba0e0d80e4737e5e5743",
+    "../one_digit/sector275.json": "4f8c55335571f69c481c03b9bedd49456cbe13474cc26f83f98a0bb09d3e0e74",
+    "../one_digit/sector275.py": "cddb7e7430712eeb3cc3f19d4ac757bc128d596621aa1e72ee9dce9761fb8930",
+    "../one_digit/switch274.py": "c54ce4ea1ec7b52f19900b5a07b307fa734ae22d2927d84e149a1efb574b1c85",
+    "../one_digit/taps275.json": "69050e6a107eb69f44816f0e72085410fadfc7ba296685f43cb4d3ffbfc26742",
+    "../one_digit/taps275.py": "bee1bd9096ee5fd147cdd04861d62dc42bc95f4ba598c76805305ef18787a434",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/trial270.json": "76a5363353eeba09b688919a7cd5eb6de6b410577bef2554fdda1fe395784781",
+    "../one_digit/trials271.json": "80defbbfaadf1d538eaf572df622e66f2c58cb9ed83125effa231334e06c3ded",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify275.py": "79de88a615a351cd3234b62f825760743f5edddc4741349e74ba8d13af7debc2"
+  }
+}

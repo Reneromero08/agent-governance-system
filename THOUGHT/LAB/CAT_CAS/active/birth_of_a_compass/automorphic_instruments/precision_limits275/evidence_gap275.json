@@ -1,0 +1,165 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "ed2e0560cfde776643c926f57eba28e70b4363a9596687aedcb67f3dba1a7292",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_gap275.mechanism.json",
+    "mechanism_id": "primon_gap275",
+    "mechanism_receipt_hash": "c3994bc5e46627e5dc810188b42e0a4e3a1c6c5f383ee5baf384e1a69f115909",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 719.0,
+        "description": "Replay primary",
+        "error": null,
+        "passed": true,
+        "predicted": 719.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "primary"
+      },
+      {
+        "actual": 2120.0,
+        "description": "Replay outside",
+        "error": null,
+        "passed": true,
+        "predicted": 2120.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "outside"
+      },
+      {
+        "actual": 682.0,
+        "description": "Replay settings",
+        "error": null,
+        "passed": true,
+        "predicted": 682.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "settings"
+      },
+      {
+        "actual": 2850.0,
+        "description": "Replay fixed",
+        "error": null,
+        "passed": true,
+        "predicted": 2850.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fixed"
+      },
+      {
+        "actual": 140448.0,
+        "description": "Replay attacks",
+        "error": null,
+        "passed": true,
+        "predicted": 140448.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "attacks"
+      },
+      {
+        "actual": 0.0,
+        "description": "Replay missed",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "missed"
+      }
+    ],
+    "record_sha256": "8ac0caf44228ec3fc7d4b5d67226343697f2b7843fecc6a67b3aac80f0631a83",
+    "upstream_receipt_hash": "602cdf62751a9f873b47374aebdd5d535c139ee73da8003cb2a34b85f5db03cc"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "ed2e0560cfde776643c926f57eba28e70b4363a9596687aedcb67f3dba1a7292",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_gap275.mechanism.json",
+      "mechanism_id": "primon_gap275",
+      "mechanism_receipt_hash": "c3994bc5e46627e5dc810188b42e0a4e3a1c6c5f383ee5baf384e1a69f115909",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "8ac0caf44228ec3fc7d4b5d67226343697f2b7843fecc6a67b3aac80f0631a83"
+    },
+    "operation": "evidence_primon_gap275",
+    "parent_receipt_hash": "c3994bc5e46627e5dc810188b42e0a4e3a1c6c5f383ee5baf384e1a69f115909",
+    "post_sha256": "e4b971df866270d10a415929609532dcc1e34974de6e7afbcb4d942a42b25590",
+    "pre_sha256": "8ac0caf44228ec3fc7d4b5d67226343697f2b7843fecc6a67b3aac80f0631a83",
+    "pure_catalytic": false,
+    "receipt_hash": "7966cb11b7e3ed26f959908f9304ce5529fb3302c4ab0ac28aa28318783ced37",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Two clean log budgets. Ball calculations and finite sweep replay separately.",
+  "transfers": [
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 4
+      },
+      "initial": {
+        "per": 1
+      },
+      "lock": "9dab5fe603662790af615fd29da8560d054fdb1b85f649a887662230ff41a467",
+      "mid": {
+        "cell": 2
+      },
+      "point": "c206208779e62b675476a8232e13041a7aa6f7162a33a8d618d49bc63af52f5d"
+    },
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 48000000000
+      },
+      "initial": {
+        "per": 12000000000
+      },
+      "lock": "d6665e0d1146ad2c170565b30996414c81a76278eb89a5ec5ed4620447445ba6",
+      "mid": {
+        "cell": 24000000000
+      },
+      "point": "53236cec785c0780c1939cff514fadf2515081dcd009408d106bb6734a77da9b"
+    },
+    {
+      "clears_stored_bound": true,
+      "final": {
+        "gap": 49759308972
+      },
+      "initial": {
+        "per": 12439827243
+      },
+      "lock": "1612c45785add0c8ffdee28f90820d460bd7bbc9d955afdcd4f895058313de2c",
+      "mid": {
+        "cell": 24879654486
+      },
+      "point": "8df0979cc49f06810e61b914b576e965096a1b5e1515977a030ccda280626acd"
+    },
+    {
+      "clears_stored_bound": false,
+      "final": {
+        "gap": 49759308976
+      },
+      "initial": {
+        "per": 12439827244
+      },
+      "lock": "91cea569d6f0ceb7e5a7d1527d0401f34e94ef9e60ce442550921a3a21598288",
+      "mid": {
+        "cell": 24879654488
+      },
+      "point": "22852764e5949b5530e76ab0bdc31ee225fcbc88a065366e7cbdd9b1ccb9a314"
+    }
+  ]
+}

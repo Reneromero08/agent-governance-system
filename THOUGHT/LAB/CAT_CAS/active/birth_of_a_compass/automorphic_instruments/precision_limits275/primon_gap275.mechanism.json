@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_gap275",
+  "title": "Bound the clean contrast separation across two compatible worlds",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassProbe275.lean",
+  "entry_object": "primon_275_cell",
+  "exit_object": "primon_275_gap",
+  "objects": [
+    {
+      "object_id": "primon_275_cell",
+      "description": "Worst error per valid paired contrast, in the same units.",
+      "fields": [
+        {
+          "name": "cell",
+          "label": "primon275_cell",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 2000000000000
+        }
+      ],
+      "witness": {
+        "cell": 2
+      }
+    },
+    {
+      "object_id": "primon_275_gap",
+      "description": "Maximum separation in log ticks compatible with the two per-contrast error budgets.",
+      "fields": [
+        {
+          "name": "gap",
+          "label": "primon275_gap",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "log_tick"
+          },
+          "lower": 0,
+          "upper": 4000000000000
+        }
+      ],
+      "witness": {
+        "gap": 4
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_gap275",
+      "src": "primon_275_cell",
+      "dst": "primon_275_gap",
+      "law_expr": "gap = cell + cell",
+      "provenance": "derived",
+      "domain_proof_id": "CompassProbe275.nearby",
+      "assumptions": [
+        "A clean exchanged record must fit both log budgets. Apply this threshold after enclosing upstream uncertainty in both worlds."
+      ]
+    }
+  ]
+}
