@@ -22,7 +22,15 @@ tags: ["governance", "hygiene", "runs", "artifacts"]
 
 1. **Default-ignore transient runs:** Root `.gitignore` (`LAW/CONTRACTS/_runs/**` with explicit exceptions for `.gitkeep` and `_demos/**`) ensures new runtime outputs, logs, `_tmp/` scratch directories, and `ALLOW_PUSH.token` receipts are never accidentally staged.
 2. **Explicit golden evidence exception:** Tracked golden fixtures and frozen verification bundles already committed under `LAW/CONTRACTS/_runs/` (e.g. `_demos/`, `phase6_*`, `frozen_artifact_*`) remain versioned; any new permanently frozen proof bundle must be added intentionally (`git add -f`) with SHA-256 verification.
-3. **Retention & cleanup:** Transient untracked outputs under `LAW/CONTRACTS/_runs/` are disposable and may be pruned (`git clean -fdx LAW/CONTRACTS/_runs`) at any time without affecting tracked fixtures.
+3. **Retention and recovery.** Git ignore status says nothing about retention.
+   Never clean the whole run store. Generic cleanup must skip it in every mode.
+   - Review temporary test data under `_tmp/` separately. Check ownership,
+     activity and unique outputs before requesting exact-path recoverable removal.
+   - Preserve `delegate/`, `birdseye/`, audit logs, verification receipts,
+     caches in use and unclassified runs until their owner reviews them.
+   - Keep frozen evidence and original receipts intact. Verify a separate
+     backup and its hashes before retiring unique local records. A Git clone
+     cannot recover ignored state.
 
 ## Alternatives considered
 

@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-16 — Run retention
+
+- Exclude the complete run store from recursive cleanup, including aggressive mode.
+
 ## 2026-12-16 — Release verification storage
 
 - Check owner-only directory permissions before running pytest. If the checkout

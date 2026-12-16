@@ -355,3 +355,19 @@ def test_cleanup_dry_run_apply_and_protections(tmp_path: Path, monkeypatch: pyte
     assert not pycache.exists()
     assert allowed_log.exists()
     assert lab_tmp.exists()
+
+
+def test_runs_are_never_generic_cleanup_candidates(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cleanup_mod, "PROJECT_ROOT", tmp_path)
+    runs = tmp_path / "LAW/CONTRACTS/_runs"
+    for folder in ("delegate", "birdseye", "pipeline-1", "test-run-1", "_tmp", "unknown"):
+        cache = runs / folder / "__pycache__"
+        cache.mkdir(parents=True)
+        record = cache.parent / "session.bak"
+        record.write_text("unique")
+        assert cleanup_mod.is_protected(record)
+        assert cleanup_mod.is_protected(cache)
+    assert cleanup_mod.is_protected(runs.parent)
+    for aggressive in (False, True):
+        cleanup_mod.cleanup(dry_run=True, aggressive=aggressive, verbose=True)
+        assert "Would delete" not in capsys.readouterr().out

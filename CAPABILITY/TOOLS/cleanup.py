@@ -8,7 +8,7 @@ Removes:
 2. Temporary files (*.tmp, *.bak, *.swp)
 3. Stray logs (*.log) outside of designated log directories
 4. Empty directories (optional)
-5. Aggressive mode: Cleans old runs from LAW/CONTRACTS/_runs/
+The entire run store is excluded, including in legacy aggressive mode.
 
 Usage:
     python CAPABILITY/TOOLS/cleanup.py [--dry-run] [--aggressive] [--verbose]
@@ -29,13 +29,18 @@ PROTECTED_PREFIXES = (
     PROJECT_ROOT / "MEMORY" / "ARCHIVE",
 )
 
-# Allowed Log Locations (Logs here are preserved unless --aggressive)
-ALLOWED_LOG_ROOTS = [
-    PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
-]
+# Retained for callers that extend the log exemptions.
+ALLOWED_LOG_ROOTS = [PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"]
+
 
 def is_protected(path: Path) -> bool:
-    """Check if path is in a protected directory."""
+    """Protect both the named run tree and aliases, including recursive parents."""
+    runs = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
+    if path.is_symlink():
+        return True
+    for target, root in ((path.absolute(), runs), (path.resolve(), runs.resolve())):
+        if target.is_relative_to(root) or root.is_relative_to(target):
+            return True
     for part in path.parts:
         if part in PROTECTED_DIRS:
             return True
@@ -110,7 +115,9 @@ def cleanup(dry_run: bool, aggressive: bool, verbose: bool):
         root_path = Path(root)
         
         # Skip protected dirs to avoid recursion overhead
-        dirs[:] = [d for d in dirs if d not in PROTECTED_DIRS]
+        dirs[:] = [d for d in dirs if d not in PROTECTED_DIRS
+                   and not (root_path / d).is_symlink()
+                   and root_path / d != PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"]
 
         # Clean Directories (__pycache__, etc)
         for d in list(dirs):
@@ -127,21 +134,8 @@ def cleanup(dry_run: bool, aggressive: bool, verbose: bool):
                 if clean_file(file_path, dry_run, verbose):
                     count_files += 1
 
-    # 2. Aggressive Cleanup (Runs)
     if aggressive:
-        runs_dir = PROJECT_ROOT / "LAW" / "CONTRACTS" / "_runs"
-        if runs_dir.exists():
-            print(f"\nScanning {runs_dir} for stale runs...")
-            patterns = ["pipeline-*", "test-run-*"]
-            
-            for pat in patterns:
-                for target in runs_dir.glob(pat):
-                    if target.is_dir():
-                        if clean_dir(target, dry_run, verbose):
-                            count_dirs += 1
-                    elif target.is_file():
-                        if clean_file(target, dry_run, verbose):
-                            count_files += 1
+        print("Run storage excluded. Review temporary data separately under ADR-045.")
 
     print(f"\nCleanup Complete.")
     print(f"  Files targeted: {count_files}")
@@ -151,7 +145,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="AGS Repository Hygiene Tool")
     parser.add_argument("--dry-run", action="store_true", help="Print what would be deleted without deleting")
     parser.add_argument("--confirm", action="store_true", help="Execute deletion (negates --dry-run)")
-    parser.add_argument("--aggressive", action="store_true", help="Clean up old run artifacts")
+    parser.add_argument("--aggressive", action="store_true", help="Legacy option. Run storage remains protected.")
     parser.add_argument("--verbose", action="store_true", help="Print details")
     
     args = parser.parse_args()
