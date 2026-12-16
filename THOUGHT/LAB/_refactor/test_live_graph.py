@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import stat
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -13,6 +14,26 @@ else:
     import live_graph as live
     import ags_graph as cli
     import graph_search as engines
+
+
+class DirectoryChecks(unittest.TestCase):
+    def test_shared_ancestors_rechecked_each_poll_and_links_never_descended(self):
+        root = Path("/example")
+        branch = root / "branch"
+        seen = []
+
+        def inspect(path):
+            seen.append(path)
+            return SimpleNamespace(st_mode=stat.S_IFDIR)
+
+        with patch.object(Path, "lstat", inspect):
+            checked = {root: True}
+            self.assertTrue(live._real_directory(branch / "a", checked))
+            self.assertTrue(live._real_directory(branch / "b", checked))
+            self.assertEqual(seen, [branch, branch / "a", branch / "b"])
+        with patch.object(Path, "lstat", return_value=SimpleNamespace(st_mode=stat.S_IFLNK)) as check:
+            self.assertFalse(live._real_directory(branch / "a", {root: True}))
+            check.assert_called_once_with()
 
 
 class SymbolPolicyTests(unittest.TestCase):
@@ -279,6 +300,17 @@ class LiveTests(unittest.TestCase):
         live.index(self.db, ("four", {}, self.old), second)
         self.assertFalse(self.db.execute("SELECT 1 FROM qualified_imports WHERE src=?",
                                          (str(src),)).fetchall())
+
+    def test_unmatched_pin_survives_until_new_target_arrives(self):
+        sha = hashlib.sha256(b"future").hexdigest()
+        future = self.source.with_name("future.md")
+        self.db.execute("INSERT INTO pins VALUES(?,?,?)", (str(self.source), sha, "/input"))
+        self.update(self.old)
+        query = "SELECT dst FROM edges WHERE kind='hash_ref' AND src=?"
+        self.assertEqual(list(self.db.execute(query, (str(self.source),))), [])
+        self.data[future] = b"future"
+        self.update({**self.old, future: (6, 2, 1, 1, 1)})
+        self.assertEqual(list(self.db.execute(query, (str(self.source),))), [(str(future),)])
 
     def test_unedited_hash_pin_expires_when_target_changes(self):
         sha = self.db.execute("SELECT sha FROM files WHERE path=?", (str(self.target),)).fetchone()[0]

@@ -28,6 +28,22 @@ def boundary():
         raise ValueError("Unexpected AGS checkout")
 
 
+def _real_directory(parent, checked):
+    """Check every ancestor once per poll, without following directory links."""
+    missing = []
+    path = parent
+    while path not in checked:
+        if path == path.parent or path.name == "..":
+            return False
+        missing.append(path)
+        path = path.parent
+    valid = checked[path]
+    for path in reversed(missing):
+        valid = valid and stat.S_ISDIR(path.lstat().st_mode)
+        checked[path] = valid
+    return checked[parent]
+
+
 def inventory():
     """Collect only Git-visible files. Never follow a linked file or folder."""
     boundary()
@@ -35,15 +51,13 @@ def inventory():
     tracked = graph.inventory("--cached")
     paths = tracked | graph.inventory("--others", "--exclude-standard")
     pins = graph.gitlinks()
-    stamps, parents = {}, {}
+    stamps, parents = {}, {ROOT: ROOT.resolve(strict=True) == ROOT}
     for p in paths:
         if p == graph.PROTECTED or str(p) in pins:
             continue
         path = ROOT / p
         try:
-            if p.parent not in parents:
-                parents[p.parent] = path.parent.resolve(strict=True) == path.parent
-            if not parents[p.parent]:
+            if not _real_directory(path.parent, parents):
                 continue
             st = path.lstat()
         except FileNotFoundError:
@@ -104,6 +118,21 @@ class DeltaGraph(LiveGraph):
         super().__init__(db, paths, resume=True)
         self.stale = set(db.execute("SELECT * FROM edges WHERE basis='sha256'"))
 
+    def link_pins(self):
+        # The affected sources' old pins have already been removed. Filter
+        # against *post-scan* hashes so newly arriving targets are visible.
+        # A bound receipt still needs its drift check when its target vanished.
+        sources = {}
+        for path, sha, ptr in self.db.execute("""
+                SELECT path,sha,ptr FROM pins
+                WHERE sha IN (SELECT sha FROM files)
+                   OR path IN (SELECT src FROM receipt_fields WHERE primary_ptr IS NOT NULL)
+                ORDER BY rowid"""):
+            if path not in sources:
+                sources[path] = Path(path)
+            self.pins.setdefault((sources[path], sha), []).append(ptr)
+        super().link_pins()
+
     def add(self, src, dst, kind, basis, line=0, detail=""):
         if basis == "sha256":
             row = (str(src), str(dst), kind, basis, line, detail)
@@ -119,6 +148,8 @@ class DeltaGraph(LiveGraph):
 
 def local_consumers(paths, added):
     """A protocol can refer to a script before the script exists."""
+    if not added:
+        return
     siblings = {}
     for p in added:
         siblings.setdefault(p.parent, set()).add((p.stem if p.suffix == ".py" else p.name).encode())
@@ -156,10 +187,6 @@ def index(db, snapshot, before=None, memory=None):
             affected.update(Path(a) for a, in db.execute(
                 """SELECT CASE WHEN kind IN ('alias','proof_source') AND detail!='' THEN detail ELSE src END
                    FROM edges WHERE dst=? AND basis NOT IN ('indexed','ambiguous','sha256')""", (str(p),)))
-        for p, sha, ptr in db.execute("SELECT * FROM pins ORDER BY rowid"):
-            src = Path(p)
-            if src not in affected:
-                g.pins.setdefault((src, sha), []).append(ptr)
         g.replays = [(Path(a), Path(b), h, k) for a, b, h, k in db.execute("SELECT * FROM replays")
                      if Path(a) not in affected]
         for p in affected:

@@ -509,6 +509,10 @@ class Graph:
         aliases = json.loads((ROOT / control).read_bytes())
         shares = json.loads((ROOT / shared).read_bytes())
         targets = set(shares.values())
+        manifests = {}
+        for path in self.paths:
+            if path.name.endswith("SCHEDULE_MANIFEST.json"):
+                manifests.setdefault(path.parent, []).append(path)
         for key, val in aliases.items():
             dest = shares.get(val, val)
             if dest not in targets:
@@ -525,8 +529,7 @@ class Graph:
                     self.gap(sidecar, 0, "receipt mismatch", logical)
                     continue
             else:
-                candidates = [p for p in self.paths if p.parent == logical.parent.parent
-                              and p.name.endswith("SCHEDULE_MANIFEST.json")]
+                candidates = manifests.get(logical.parent.parent, ())
                 if len(candidates) != 1:
                     self.gap(control, 0, "ambiguous receipt", logical)
                     continue
