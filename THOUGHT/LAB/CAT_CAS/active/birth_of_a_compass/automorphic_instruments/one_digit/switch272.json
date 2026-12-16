@@ -1,0 +1,116 @@
+{
+  "abs_coefficients": [
+    "239/5000",
+    "1/40"
+  ],
+  "adaptive": {
+    "branch_sum": 7,
+    "corners": 160,
+    "first_order": 20,
+    "first_target": 13,
+    "min_margin": 24097040126,
+    "negative_order": 40,
+    "positive_order": 20,
+    "routes": {
+      "10": {
+        "branches": [
+          [
+            20,
+            40
+          ],
+          [
+            20,
+            40
+          ]
+        ],
+        "first": []
+      },
+      "13": {
+        "branches": [
+          [
+            20
+          ],
+          [
+            40
+          ]
+        ],
+        "first": [
+          20,
+          40
+        ]
+      }
+    },
+    "worst": 4
+  },
+  "all_times_spread_upper": 47821408634,
+  "fixed": {
+    "common": [
+      [
+        4,
+        0
+      ],
+      [
+        40,
+        0
+      ],
+      [
+        40,
+        2
+      ]
+    ],
+    "common_counts": {
+      "2": 0,
+      "3": 31
+    },
+    "most_pairs_by_budget": [
+      0,
+      0,
+      4,
+      5,
+      5,
+      6
+    ],
+    "separate": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        40,
+        0
+      ],
+      [
+        40,
+        1
+      ]
+    ]
+  },
+  "noise": 12000000000,
+  "signs": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "unit": 1000000000000
+}
