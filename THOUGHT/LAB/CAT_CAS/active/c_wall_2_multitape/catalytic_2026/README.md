@@ -105,6 +105,19 @@ From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python
    `catalytic_2026/i7_dimension_strike/REPORT.md`. All labels are homogeneous
    D5 layer only; no unrestricted Boolean claim; all walls remain OPEN.
 
+10. `catalytic_2026/RESEARCH_HORIZON_2026B.md` -- second 2026 research scan
+    after the m=4 plane separator and m=5 I7 2D witness: delta-matroid
+    representability threshold (5 vs 6 elements, Noble-Williams 2026), Fano
+    circuit-parity framework for binary delta-matroids (Li-Jin-Yan 2026),
+    delta-matroid sieving and contraction representations (Koana-Wahlstrom
+    2025/2026), shortest augmenting path linear matroid parity (Hamada-Iwata
+    2026), Pfaffian pencils exact matching (Sato-Yamaguchi 2026), matrix-space
+    rank/shrunk-subspace algorithms (2026 NC results), derivation/operator
+    passive catalytic register programs (Vinciguerra 2026), and online-erasure
+    lifted-code testing (Kelman-Meir-Zheng CCC 2026). Ranked next experiments
+    include a six-slot delta-matroid/Fano parity test and delta-matroid
+    sieving; abstract scan only, no new experiment run, all walls OPEN.
+
 ## Limits
 
 All finite prototypes verify finite execution, restoration and negative controls
