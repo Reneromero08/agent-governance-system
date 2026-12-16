@@ -16,15 +16,18 @@ Never carve a restricted special case (`param < 1/2`, `Axis 16+`) unless explici
 | ID | Open Problem | Current Barrier |
 | :--- | :--- | :--- |
 | **`C-Wall 0`** | Dihedral HSP / Lattice (`sin` quadrature across `d <-> N - d`) | Kuperberg `2^{O(sqrt n)}` / Regev 1-bit-LWE |
-| **`C-Wall 1`** | Wigderson 1992 (`[BBRS98]`): directed `STCONN` in `O(n^{1-eps})` space & `poly(n)` time | `n / 2^{Theta(sqrt(log n))}` |
-| **`C-Wall 2`** | Multitape `DTIME(T) <= DSPACE(T^{1/2-eps})` (break `S_cat * S_clean = T`) | Williams STOC 2025 `O(sqrt(T log T))` |
-| **`C-Wall 3`** | Adaptive / Non-Oblivious Catalysis (`NC^2 <= CL` & `TreeEval in L`) | Fixed oblivious circuits & linear LDC rate |
-| **`C-Wall 4`** | Weak ETH (`2^{O(n^{1-eps})}` SAT) | Family 378 `2^{O(n / sqrt(log n))}` ceiling |
+| **`C-Wall 1`** | Wigderson 1992 (`[BBRS98]`): directed `STCONN` in `O(n^{1-eps})` space & `poly(n)` time | `n / 2^{Theta(sqrt(log n))}`; 2026 catalytic harness baselines in `1A` do not cross |
+| **`C-Wall 2`** | Multitape `DTIME(T) <= DSPACE(T^{1/2-eps})` (break `S_cat * S_clean = T`) | Williams STOC 2025 `O(sqrt(T log T))`; 2026 catalytic baselines in `1A` do not cross |
+| **`C-Wall 3`** | Adaptive / Non-Oblivious Catalysis (`NC^2 <= CL` & `TreeEval in L`) | Fixed oblivious circuits & linear LDC rate; HPR26 gives `2^{O(log^eps n)}` catalytic, not `TreeEval in L`; OPEN |
+| **`C-Wall 4`** | Weak ETH (`2^{O(n^{1-eps})}` SAT) | Family 378 `2^{O(n / sqrt(log n))}` ceiling; `2611.00517` is a constants critique, OPEN |
 
 **Core Bridge (`C-Wall 2` <-> `C-Wall 3`):** Cook-Mertz + Williams pay `S_cat = O(b)` dirty bits
 and `S_clean = O(H * log b)` clean stack bits with `b * H = T` (`S_cat * S_clean = T * log T`).
 Breaking `H * log b -> o(H)` in `C-Wall 2` and breaking fixed-order obliviousness in `C-Wall 3`
-attack the same core bottleneck.
+attack the same core bottleneck. HPR `arXiv:2602.14320` improves the catalytic space for
+`TreeEval` over Cook-Mertz `O(sqrt n)`, but under the Williams reduction (`h*b >= T`) the
+`O(h+b)` free-space baseline forces `>= 2*sqrt(T)` free space and `2^{O((h+b)^eps)}` catalytic
+space is superpolynomial, so it does not break `H log b -> o(H)` (`STATE_OF_KNOWLEDGE` N23).
 
 Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 1. `balanced_s5_pingpong` (`w = t = sqrt(T)` full-tape bidirectional `S_5` grid)
@@ -33,11 +36,37 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 
 ---
 
+## 1A. 2026 Literature Baseline (mapped 2026-12-16)
+
+External baselines and open leads. None changes a wall status to a crossed claim; no
+unrestricted harness crossing has been earned here.
+
+| Wall | 2026 Result | Lab Map / Check |
+| :--- | :--- | :--- |
+| `C-Wall 2` / `C-Wall 3` | `arXiv:2602.14320` (Henzinger, Pyne, Ragavan; v1 15 Feb 2026, v3 8 Nov 2026): `TreeEval` in `O(log n)` free space, `poly(n)` time, `2^{O(log^eps n)}` catalytic space for every `eps > 0`, via matching-vector families plus decoders (vector dimension sets catalytic space; decoder sparsity sets free space/runtime); improves Cook-Mertz STOC 2020 `O(sqrt n)` catalytic space and implies an improved time-by-catalytic-space simulation via Williams (STOC 2025). | Stage N12-A already verifies explicit `Z_6` `S={1,3,4}` MV witnesses (including an `N=64` witness with `h=11` upper bound, `t=4`) and records `nonlinear shear` compression `KILL`. New candidate `candidates/cand_treeeval_mv_z6_catalytic.py` implements the real `Z_6^11` node lookup on a borrowed SHA-256-restored dirty register; on `core_wall2_harness.py` it is honestly `PRUNED_LINEAR_HEIGHT_STACK` (`height_exp_top=0.7673`, `marginal_vs_H=5.0`, peak bits `133,173,253,413,733` at `H=8..128`). HPR `O(log n)` free is `O(H)` for a height-`H` tree, not sublinear in `H`; N23 baseline `>= 2*sqrt(T)` free and superpolynomial catalytic under Williams reduction confirms no `DSPACE(T^{1/2-eps})` breach; `OPEN`. |
+| `C-Wall 2` / `C-Wall 3` | `arXiv:2610.24377` (Orozco, Sheffield, Williams): unconditional uniform non-relativized catalytic logspace algorithms for sorting and DFT in `n^{1+o(1)}`, matrix multiplication in `n^{omega+o(1)}`, and low-depth threshold circuits in `tilde O(|C| 2^d)` instead of `tilde O(|C| 4^d f)`. | Cross-checked in `STAGE_N13_N14_FRONTIER_REPORT.md` and `STAGE_N11_N12_FRONTIER_REPORT.md` (N13/N14 already use the catalytic RAM model and low-depth threshold branch). It breaks non-catalytic time-space lower bounds; it does not cross the unrestricted `S_cat * S_clean = T` harness wall. Finite N=8 F_17 calibration prototype (exact DFT, dirty tape restore, omitted-inverse and wrong-involution controls) in `active/c_wall_2_multitape/catalytic_2026/catalytic_dft_control.py`; not an asymptotic claim. `OPEN`. |
+| `C-Wall 2` / `C-Wall 3` | `arXiv:2610.15554` (Bhardwaj; v2 17 Oct 2026; FSTTCS 2026 LIPIcs 11): unconditional separation `LL != CLL` via `POW2`; catalytic `O(log log n)` clean space plus `O(log n)` catalytic tape decides `POW2`, while standard deterministic space needs `Omega(log n)`. | Adopt as smallest positive catalytic-harness control (`HORMIGUA_MESSAGE_BOARD.md` 2026-12-12 POW2 card; it explicitly warns this is not an `L` vs `CL` separation). Finite prototype and wrong-involution control are in `active/c_wall_2_multitape/catalytic_2026/pow2_control.py` (this round). Does not cross C-Wall 2/3; `OPEN`. |
+| `C-Wall 1` | `arXiv:2602.21088` (Edenhofer, 24 Feb 2026): catalytic space-space tradeoff for directed `STCONN`: for any `k <= n`, `O(log n log k + log n)` regular workspace plus `O((n/k) log^2 n)` catalytic bits, interpolating classical `O(log^2 n)` Savitch to the `O(log n)` workspace / `O(n log^2 n)` catalytic endpoint; extends to counting length-`l` walks (`l <= n`). | Cross-checked in `STAGE_N13_N14_FRONTIER_REPORT.md`: N13/N14 sharpen inside the Catalytic RAM model (`O((n/k) log n)` catalytic with 3-block 4-call strided-shift; asymmetric 3-call beats `log_2(3k)` for all `k>=1`; derived `O~(m n^{2.5850+log_2 k})` time). `C-Wall 1` remains `OPEN` (`O(n^{1-eps})` non-catalytic-space poly-time `STCONN` per BBRS98/Wigderson); exact 4-regular expander controls still defeat local-space solvers. |
+
+### 1A.1 Quarantine (trap, withdrawn, or refuted; do not spend cycles)
+
+| Source | Exact reason |
+| :--- | :--- |
+| `arXiv:2604.02606` (Asadi, Cleve), *Polynomial-Time Almost Log-Space Tree Evaluation by Catalytic Pebbling* | WITHDRAWN by authors (`v2`, 2026-04-07): error in the polynomial-degree calculation for each subtree; proposed `poly(n)`-time almost-logspace `TreeEval` does not achieve polynomial time as claimed. |
+| `arXiv:2202.09697` (Moore, Young), *A Quantum Polynomial-Time Solution to The Dihedral Hidden Subgroup Problem* | WITHDRAWN (`v2`, 2022-02-23): Lemma 4.3 is incorrect and cannot be corrected by minor revision; claimed polynomial-time `DHSP` over `D_{2^n}` is invalid. |
+| `ePrint 2026/1591` (D. R. Simon), *A Polynomial-Time Quantum Algorithm for the Dihedral Coset Problem* | Refuted by `ePrint 2026/1693` (Gupte, Ragavan, Zhandry) and `arXiv:2609.40062`: after the subset-sum measurement the algorithm uses only the most-significant third of Fourier labels and falls under the `omega(log n)` information-loss no-go; Lean 4 refutation. Do not cite as a DCP crossing. |
+| `arXiv:2611.00517` (Dias, Lima, 31 Oct 2026), *Limits and Constants of OpenAI's Claimed ETH Refutation* | Critique/constants paper, not a new ETH disproof. General interpolation bound beats `2^n` only beyond `n ~ 10^32` (`C=2`), `10^126` (`C=3`), `10^3517` (`C=10`); tensor proof needs `log_2(n+m) > 10^9` (random 3-CNF threshold `log_2 n > 5e11`); cost-model limits `2^{Omega(sqrt(tw))}`, `2^{Omega(sqrt n)}` on random 3-CNF, `2^{Omega(n^{1/3})}` on path formulas. Do NOT confuse with `arXiv:2610.00577` (De, Kar, Sanyal), an elections paper, not 3-SAT. `C-Wall 4` remains `OPEN`. |
+| Anthropic *Galactic quasi-polynomial quantum algorithms for integral and module lattices* + `arXiv:2612.02416` (Riedinger) | Anthropic manuscript is not on arXiv (primary file `github.com/anthropics/formal-math`); `2612.02416` shows thermodynamic cost exceeds cosmic energy budget at `m~86` (CMB) / `m~210` (de Sitter horizon), hits a quantum speed limit at `m=246`, and only beats best classical heuristic near `m~6000`. Not a practical ML-KEM break or C-Wall 0 crossing. |
+| `arXiv:2609.40062` (Gupte, Ragavan, Zhandry), *A Fourier-Label Information-Loss Barrier for Dihedral Coset Algorithms* | Not a trap: genuine no-go constraint for DCP candidates in the Regev Fourier-sampling/subset-sum template (discarding `omega(log n)` bits from each Fourier label makes DCP unsolvable; Lean 4 code). Use as constraint, not crossing. |
+
+---
+
 ## 2. Pruned Methods (Do Not Repeat; Not Impossibility Proofs)
 
 | Wall | Pruned Method | Exact Obstruction |
 | :--- | :--- | :--- |
 | `C-Wall 2` | Classical black-box pebbling | `Omega(T / log T)` lower bound (HPV / Paul-Tarjan). |
+| `C-Wall 2` | Z6 matching-vector catalytic TreeEval candidate (`candidates/cand_treeeval_mv_z6_catalytic.py`) | `PRUNED_LINEAR_HEIGHT_STACK` on immutable `core_wall2_harness.py`: real `Z_6^11 S={1,3,4}` 4-call node lookup (all 64 rows) with borrowed SHA-256-restored dirty register; peak bits `133,173,253,413,733` (`H=8..128`), `height_exp_top=0.7673`, `marginal_vs_H=5.0`; HPR `O(log n)` free is `O(H)`, not `o(H)`; direct S5/2-tape hooks `PRUNED_NO_SUB_SQRT_SCALING`. Not a crossing. |
 | `C-Wall 2` | Balanced-grid `s >= 2` tiling | Directed 2-cycles `(R, c) <-> (R, c+1)` force `s = 1`, `4*T <= (b + h_dag)^2`. |
 | `C-Wall 2` | Redheffer `s`-sweep table tree | `S_5` hits `100%` injectivity at `s = 2` (`2^{Omega(s)}` blowup -> `O(sqrt(T) log T)`). |
 | `C-Wall 2` | Planar separators / Savitch midpoint | Min cut `Omega(sqrt(T))` in both axes; Savitch costs `O(sqrt(T) log T)`. |
@@ -124,7 +153,7 @@ Fixed unrestricted harness targets (`moonshot_core/core_wall2_harness.py`):
 
 | Branch | Target Wall(s) | Untested Assumption Being Attacked | Entry Test | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Branch 1: Sub-Exponential DAG Evaluation (`T = 2^{o(H)}` without `2^H` unwinding)** | `C-Wall 2` + `C-Wall 3` | BCKLS14 proves `S_clean >= H` for ANY `2^H`-step tree unwinding, and `CW-03` pruned naive state quotienting. Open gap: (i) removing `log b` on `TreeEval(H, b)` (`C-Wall 3`, where `S_clean = O(H)` is legal in `L`), or (ii) sub-exponential `2^{o(H)}`-step DAG folding (`C-Wall 2`). | `core_wall2_harness.py` (unrestricted `balanced_s5_pingpong`, `coupled_2tape_nonoblivious`, and honest non-wrapped `TreeEval`). | OPEN |
+| **Branch 1: Sub-Exponential DAG Evaluation (`T = 2^{o(H)}` without `2^H` unwinding)** | `C-Wall 2` + `C-Wall 3` | BCKLS14 proves `S_clean >= H` for ANY `2^H`-step tree unwinding, and `CW-03` pruned naive state quotienting. Open gap: (i) removing `log b` on `TreeEval(H, b)` (`C-Wall 3`, where `S_clean = O(H)` is legal in `L`; HPR `arXiv:2602.14320` gives `2^{O(log^eps n)}` catalytic space, not `TreeEval in L`, so this remains OPEN), or (ii) sub-exponential `2^{o(H)}`-step DAG folding (`C-Wall 2`). | `core_wall2_harness.py` (unrestricted `balanced_s5_pingpong`, `coupled_2tape_nonoblivious`, and honest non-wrapped `TreeEval`). | OPEN |
 | **Branch 2: Multi-Call (`t >= 4`) Adaptive / Non-Oblivious Catalysis & 1-Bit `CTIME`** | `C-Wall 3` -> `C-Wall 2` | `CW-06` + `wall2_3_move1_killchecks.py` closed `t=3` single-node clean compression (`k_clean*=s-1` even over arbitrary nonlinear `S_16`/`S_64`); `CW-07` killed non-adaptive CRT `ED_n`. | Test `t >= 4` multi-call nonlinear/adaptive branching (`AND_s` beyond `k*=s-1`), or adaptive/sorting deterministic `o(n^2)` linear-`S_cat` 1-bit `ED_n`. | OPEN |
 | **Branch 3: Direct `C-Wall 1` (`[BBRS98]`) or `C-Wall 4` (Weak ETH) Strike** | `C-Wall 1` / `C-Wall 4` | Immutable `active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py` built (4 hard-core families, 7 negative controls PASS). Naive `SHORT` escapes (landmark-blocking, Bloom, random walk, rank-`S` sketch) pruned. Open gap: escaping `double_broom_sink_source_trap` & `reconvergent_bbrs_comb` without `(4L)^{log2 L}` Savitch halving, OR Weak ETH (`C-Wall 4`). | `active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py` (`C-Wall 1`) or dedicated `C-Wall 4` harness. | OPEN |
 

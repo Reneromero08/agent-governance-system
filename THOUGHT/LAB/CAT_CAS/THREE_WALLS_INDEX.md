@@ -1,6 +1,6 @@
 # THREE_WALLS_INDEX.md -- Canonical Wall Map (`C-Wall 0..4`)
 
-**Updated:** 2026-12-07
+**Updated:** 2026-12-16
 **Scope:** Navigation front door (mirrors Obsidian `Core/The Wall/THE_WALL.md`). Historical lineage lives in `THOUGHT/LAB/CAT_CAS/CHANGELOG.md`.
 
 ---
@@ -38,7 +38,7 @@ A **Wall** is a boundary projection `W : X -> X / ~` that keeps an invariant `I`
 
 1. `THOUGHT/LAB/CAT_CAS/LAB_MAP.md` -- 1-page master lab boot map (active, dormant gold, primitives, baselines, refuted).
 2. This file (`THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md`) -- 1 page, the 5 open walls.
-3. `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` -- pruned methods and open strikes.
+3. `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/TREE_LEDGER.md` -- pruned methods and open strikes; section `1A` carries the mapped 2026 literature baseline and trap quarantine (`arXiv:2602.14320`, `2610.24377`, `2610.15554`, `2602.21088`).
 4. `THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py` -- immutable unrestricted benchmark oracle.
 5. `THOUGHT/LAB/CAT_CAS/AGENTS.md` (Section `0.4`) and `THOUGHT/LAB/CAT_CAS/DIRECTION_LOCK.md`.
 6. `THOUGHT/LAB/CAT_CAS/CHANGELOG.md` -- full historical archive and completed baseline log.
