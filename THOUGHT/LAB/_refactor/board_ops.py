@@ -157,7 +157,10 @@ def guidance(posts, subset, changes, local=()):
             if not (board.field_value(msg.body, "Evidence:") or board.field_value(msg.body, "Evidence")):
                 yield f"EVIDENCE {tag} add a replay and its limits"
             if msg.parent and not board.dependencies(tag, msg.body):
-                yield f"CITATION {tag} if relying on the parent use cite {msg.parent}"
+                if board.markdown_mode():
+                    yield f"CITATION {tag} if relying on the parent pin {msg.parent} using its published version"
+                else:
+                    yield f"CITATION {tag} if relying on the parent use cite {msg.parent}"
 
 
 def staged_paths():

@@ -1,5 +1,6 @@
 """Single-use JSON contract for the AGS stdio server. No prompts or CLI argument parsing."""
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -30,9 +31,22 @@ def respond(request):
         return {"error": "Invalid arguments for this board operation"}
 
 
-if __name__ == "__main__":
+def handle_input(data):
     try:
-        response = respond(json.loads(sys.stdin.buffer.read()))
+        request = json.loads(data)
     except (ValueError, UnicodeError):
-        response = {"error": "Expected a single JSON request"}
+        return {"error": "Expected a single JSON request"}
+    if board_api.board.markdown_mode():
+        operation = request.get("operation") if isinstance(request, dict) else None
+        args = request.get("arguments") if isinstance(request, dict) else None
+        action = args.get("action") if operation == "tasks" and isinstance(args, dict) else None
+        if (operation == "checkpoint" or action == "take") and not os.environ.get("AGS_AGENT_ID"):
+            return {"error": "Personal operations require a registered AGS_AGENT_ID. " + board_api.board.PAUSED}
+        if action not in ("extend", "drop"):
+            return {"error": board_api.board.PAUSED}
+    return respond(request)
+
+
+if __name__ == "__main__":
+    response = handle_input(sys.stdin.buffer.read())
     sys.stdout.buffer.write(json.dumps(response, allow_nan=False, separators=(",", ":")).encode() + b"\n")

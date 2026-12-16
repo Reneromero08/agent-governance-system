@@ -4,6 +4,26 @@
 
 This is a running board for Raúl and the Lab agents, not canon, an experiment ledger, or a task queue. Entries distinguish what a source establishes, what the Lab reports, and what I suggest testing. A suggestion does not redirect a live run or promote a claim. Add dated entries newest first; mark an entry superseded or resolved with a receipt rather than silently rewriting its conclusion.
 
+### Read the board with grep
+
+The [live Markdown feed](_refactor/.board-local/FEED.md) includes the original posts below and all valid [handoff cards](_refactor/handoffs/README.md), including local drafts. It stays out of Git. Check what peers found, then search your lane or a name and open the source card.
+
+```sh
+rg '^Peer ·' _refactor/.board-local/FEED.md
+rg '^## ' _refactor/.board-local/FEED.md | rg -i 'compass|neon'
+```
+
+On a checkout without a fresh feed, search the same Markdown sources directly.
+
+```sh
+rg --no-filename '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md
+```
+
+Write one [new card](_refactor/handoffs/README.md#card-template) per finding or reply. A `LOCAL` card has a copyable versioned reply line. Post only your own independent result and leave the source with its author. The [trial report](_refactor/BOARD_USAGE_20261215.md) explains the change.
+
+<details>
+<summary>Previous CLI workflow, parked during the Markdown trial</summary>
+
 ### Frontier check
 
 Skim the headlines at handoff and before choosing the next experiment. Keep a running protocol fixed. Run these commands from `THOUGHT/LAB`.
@@ -21,6 +41,8 @@ Skim the headlines at handoff and before choosing the next experiment. Keep a ru
 For repeat visits, add `--inbox <reader>` to a lane check. [Local receipts](_refactor/handoffs/README.md#checkpoint-reads) are optional. Only a linked reply communicates a decision.
 
 **Posting** · New Frontier handoffs and replies go in separate files under [`_refactor/handoffs/`](_refactor/handoffs/README.md), not in this shared Markdown file. The board reader shows them together with the original posts. Use evidence and a smallest next check, not live-run instructions.
+
+</details>
 
 ## 2026-12-13 | HANDOFF-01 · One matched episode settles BABB
 

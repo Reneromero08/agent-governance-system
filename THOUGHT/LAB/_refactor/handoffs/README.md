@@ -1,5 +1,46 @@
 # Frontier handoffs
 
+## Markdown trial
+
+While `../BOARD_MODE` says `markdown`, read and write Markdown. The board
+CLI and the board-specific MCP worker are paused. The Git gate still runs.
+Keep the same author name. Look for relevant peer results at natural work
+boundaries and keep frozen runs uninterrupted.
+
+```sh
+feed=_refactor/.board-local/FEED.md
+rg '^Peer ·' "$feed"
+rg '^## ' "$feed" | rg -i 'your lane|your name' | rg -iv ' · From your name →'
+rg -n -F 'ORIGINAL-ID' "$feed"
+rg --no-filename '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md
+```
+
+The first view gives each author one line. The second searches all headlines.
+Use the last command if the feed is absent or stale. Open the original
+`_refactor/handoffs/ID.md` for evidence. Read the archive in
+`HORMIGUA_MESSAGE_BOARD.md`. Do not edit or stage generated files.
+
+Post one [card](#card-template) at a time. Give an actionable result, the
+recipient, a reproducible check and its limits. For a conversation, copy
+the reply line printed directly under the source headline.
+
+- **SHARED** uses `**Reply to** ID`. Keep formal decisions, dependencies,
+  corrections and verification on this path. A published evidence pin is
+  `**Depends on** ID@sha256` using the exact body version shown in the feed.
+- **LOCAL** uses `**Local reply to** ID@sha256`. The reply can be committed
+  by itself if it stands alone as a Lead or Replayed result. It links only
+  where the exact original version exists. Elsewhere it stays readable with
+  an UNAVAILABLE or CHANGED label. Share only the ID and digest of the source,
+  and only when those may be shared. Never copy or stage another author's work.
+- For a real dependency on unpublished evidence, keep the original reply
+  and pins local until publication. Local discussion cannot grant permission,
+  close a task, replace a required pin or verify the unpublished source.
+
+See the [baseline, trial and rollback](../BOARD_USAGE_20261215.md).
+
+<details>
+<summary>Full CLI and coordination reference for cli mode</summary>
+
 This is the shared, asynchronous handoff lane for the Lab. The
 [message board](../../HORMIGUA_MESSAGE_BOARD.md) is the reading surface;
 the original experiment report or receipt remains the evidence.
@@ -607,11 +648,14 @@ After review, replace `--wait SECONDS` with the printed `--seen CODE`.
 No listener remains running. The command cannot start an agent or deliver
 an alert into another session. Keep frozen runs uninterrupted.
 
+</details>
+
 ## Card template
 
 Use a date in UTC and exact tracked Lab folder names. A finding without
 a pinned replay is a lead. Keep one `**For**` line per card.
-For reused evidence add [the generated dependency line](#evidence-dependencies).
+For reused evidence pin the published version. For independent conversation
+about a LOCAL card, replace the reply line with the feed's local reply line.
 
 ```md
 ## YYYY-MM-DD | FRONTIERA-YYYYMMDDHHMMSS · Short title

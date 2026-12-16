@@ -131,7 +131,7 @@ class Checkpoints(unittest.TestCase):
     def test_impact_prioritizes_requests_only_within_most_specific_lane(self):
         from pathlib import Path
         self.text += note("ASK-04", "Request", lanes="B") + note("GEN-05", "Blocked", lanes="A")
-        with patch.object(board, "read", return_value=self.text):
+        with patch.object(board, "read", return_value=self.text), patch.object(board, "markdown_mode", return_value=False):
             line = board.hint([Path("A/B/code.py")])
             self.assertIn("--one ASK-04", line)
             self.assertNotIn("Evidence", line)

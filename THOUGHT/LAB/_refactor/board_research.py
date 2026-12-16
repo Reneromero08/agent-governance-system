@@ -142,8 +142,8 @@ def connections(posts):
     for m in posts.values():
         sources = board.dependencies(m.tag, m.body)
         labels = defaultdict(list)
-        if m.parent:
-            labels[m.parent].append("reply")
+        if parent := m.conversation_parent(posts):
+            labels[parent].append("reply" if m.parent else "local reply")
         for source, version in sources.items():
             current = source in posts and posts[source].version == version
             labels[source].append("pinned" if current else "stale pin")

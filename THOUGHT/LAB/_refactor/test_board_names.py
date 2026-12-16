@@ -178,8 +178,14 @@ class Addresses(IsolatedBoard):
         card = note("MSG-01", to="Opal and Ruby")
         with patch.object(f.ops, "staged_paths", return_value={"_refactor/handoffs/MSG-01.md"}), \
                 patch.object(f.board, "staged_board", return_value=card.body):
-            out = self.cli("preflight")[0]
+            with patch.object(f.board, "markdown_mode", return_value=False):
+                out = self.cli("preflight")[0]
+            with patch.object(f.board, "markdown_mode", return_value=True):
+                paused = self.cli("preflight")[0]
         self.assertIn("TO MSG-01 no registered direct match for Ruby", out)
+        self.assertNotIn("no registered direct match", paused)
+        self.assertNotIn("board.py name", paused)
+        self.assertIn("EVIDENCE MSG-01", paused)
 
     def test_qualified_sender_and_two_word_address_with_conjunction(self):
         self.db.executescript("UPDATE reader_bindings SET reader='ben (red and blue)' WHERE agent_id='worker-b';")

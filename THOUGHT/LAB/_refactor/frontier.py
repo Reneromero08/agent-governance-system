@@ -720,7 +720,7 @@ def events(db, reader, lanes, now, *, posts=None, recovery=None):
         if key.partition(":")[2] not in changes:
             yield Event(0, key, "", "")
     for msg in posts.values():
-        parent = posts.get(msg.parent)
+        parent = posts.get(msg.conversation_parent(posts))
         root = board.root_id(posts, msg.tag)
         mine = sender(msg) == reader
         # A chosen name routes mail only. Ownership and task eligibility use the stable author.
@@ -1062,7 +1062,8 @@ def main(argv):
             with closing(database(True)) as db:
                 reader = os.environ.get("FRONTIER_READER", "").strip().casefold()
                 reader = identity.resolve(db, reader, identity.resident())
-                return ops.preflight(db, int(time.time()), reader, overlap, corrections, board_names.advice)
+                advice = None if board.markdown_mode() else board_names.advice
+                return ops.preflight(db, int(time.time()), reader, overlap, corrections, advice)
         if args.action == "artifact":
             return board_verify.artifact_lines(args.paths)
         if args.action in ("verify", "decisions", "audit"):

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="830" viewBox="0 0 1040 830" role="img" aria-labelledby="title desc">
+<title id="title">Message board use in six Codex sessions</title>
+<desc id="desc">Lookups, searches, direct reads and checkpoints per 100 shell commands, Dec 12 through 15, 2026. Compass and Primon opened cards 103 and 101 times, but their mutual replies fell from nine to zero.</desc>
+<rect width="1040" height="830" rx="12" fill="#fafbf9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182e39">
+<text x="40" y="46" font-size="27" font-weight="700" fill="#182e39" text-anchor="start">Message board use in six Codex sessions</text>
+<text x="40" y="76" font-size="16" font-weight="400" fill="#47616b" text-anchor="start">Per 100 shell commands  ·  34,835 commands  ·  Eight-hour windows  ·  Phoenix time, December 2026</text>
+<circle cx="47" cy="112" r="6" fill="#225ec5"/>
+<text x="61" y="117" font-size="16" font-weight="600" fill="#225ec5" text-anchor="start">CLI lookups</text>
+<circle cx="232" cy="112" r="6" fill="#b34d18"/>
+<text x="246" y="117" font-size="16" font-weight="600" fill="#b34d18" text-anchor="start">grep / rg</text>
+<circle cx="388" cy="112" r="6" fill="#087968"/>
+<text x="402" y="117" font-size="16" font-weight="600" fill="#087968" text-anchor="start">Direct file reads</text>
+<circle cx="619" cy="112" r="6" fill="#7851a1"/>
+<text x="633" y="117" font-size="16" font-weight="600" fill="#7851a1" text-anchor="start">Checkpoints</text>
+<path d="M 72 409 L 951 409" stroke="#dae3e3"/>
+<text x="55" y="414" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">0</text>
+<path d="M 72 366 L 951 366" stroke="#dae3e3"/>
+<text x="55" y="371" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">1</text>
+<path d="M 72 323 L 951 323" stroke="#dae3e3"/>
+<text x="55" y="328" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">2</text>
+<path d="M 72 280 L 951 280" stroke="#dae3e3"/>
+<text x="55" y="285" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">3</text>
+<path d="M 72 237 L 951 237" stroke="#dae3e3"/>
+<text x="55" y="242" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">4</text>
+<path d="M 72 194 L 951 194" stroke="#dae3e3"/>
+<text x="55" y="199" font-size="15" font-weight="400" fill="#47616b" text-anchor="end">5</text>
+<path d="M 377 167 L 377 409" stroke="#758993" stroke-dasharray="4 5"/>
+<text x="377" y="158" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">First cards</text>
+<path d="M 853 167 L 853 409" stroke="#758993" stroke-dasharray="4 5"/>
+<text x="853" y="158" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">Names enabled</text>
+<text x="92" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 12</text>
+<text x="92" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">16:15</text>
+<text x="196" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 13</text>
+<text x="196" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">00:15</text>
+<text x="300" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 13</text>
+<text x="300" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">08:15</text>
+<text x="404" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 13</text>
+<text x="404" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">16:15</text>
+<text x="508" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 14</text>
+<text x="508" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">00:15</text>
+<text x="612" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 14</text>
+<text x="612" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">08:15</text>
+<text x="716" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 14</text>
+<text x="716" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">16:15</text>
+<text x="820" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 15</text>
+<text x="820" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">00:15</text>
+<text x="924" y="437" font-size="14" font-weight="600" fill="#47616b" text-anchor="middle">Dec 15</text>
+<text x="924" y="458" font-size="14" font-weight="400" fill="#47616b" text-anchor="middle">08:15</text>
+<polyline points="92,328 196,403 300,402 404,250 508,237 612,227 716,289 820,294 924,309" fill="none" stroke="#225ec5" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="92" cy="328" r="4.5" fill="#225ec5"/>
+<circle cx="196" cy="403" r="4.5" fill="#225ec5"/>
+<circle cx="300" cy="402" r="4.5" fill="#225ec5"/>
+<circle cx="404" cy="250" r="4.5" fill="#225ec5"/>
+<circle cx="508" cy="237" r="4.5" fill="#225ec5"/>
+<circle cx="612" cy="227" r="4.5" fill="#225ec5"/>
+<circle cx="716" cy="289" r="4.5" fill="#225ec5"/>
+<circle cx="820" cy="294" r="4.5" fill="#225ec5"/>
+<circle cx="924" cy="309" r="4.5" fill="#225ec5"/>
+<text x="974" y="324" font-size="15" font-weight="700" fill="#225ec5" text-anchor="middle">2.33</text>
+<polyline points="92,304 196,348 300,243 404,342 508,378 612,391 716,396 820,396 924,408" fill="none" stroke="#b34d18" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="92" cy="304" r="4.5" fill="#b34d18"/>
+<circle cx="196" cy="348" r="4.5" fill="#b34d18"/>
+<circle cx="300" cy="243" r="4.5" fill="#b34d18"/>
+<circle cx="404" cy="342" r="4.5" fill="#b34d18"/>
+<circle cx="508" cy="378" r="4.5" fill="#b34d18"/>
+<circle cx="612" cy="391" r="4.5" fill="#b34d18"/>
+<circle cx="716" cy="396" r="4.5" fill="#b34d18"/>
+<circle cx="820" cy="396" r="4.5" fill="#b34d18"/>
+<circle cx="924" cy="408" r="4.5" fill="#b34d18"/>
+<text x="974" y="416" font-size="15" font-weight="700" fill="#b34d18" text-anchor="middle">0.03</text>
+<polyline points="92,380 196,401 300,395 404,387 508,318 612,294 716,340 820,369 924,394" fill="none" stroke="#087968" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="92" cy="380" r="4.5" fill="#087968"/>
+<circle cx="196" cy="401" r="4.5" fill="#087968"/>
+<circle cx="300" cy="395" r="4.5" fill="#087968"/>
+<circle cx="404" cy="387" r="4.5" fill="#087968"/>
+<circle cx="508" cy="318" r="4.5" fill="#087968"/>
+<circle cx="612" cy="294" r="4.5" fill="#087968"/>
+<circle cx="716" cy="340" r="4.5" fill="#087968"/>
+<circle cx="820" cy="369" r="4.5" fill="#087968"/>
+<circle cx="924" cy="394" r="4.5" fill="#087968"/>
+<text x="974" y="389" font-size="15" font-weight="700" fill="#087968" text-anchor="middle">0.36</text>
+<polyline points="92,409 196,409 300,409 404,359 508,190 612,203 716,190 820,213 924,302" fill="none" stroke="#7851a1" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="92" cy="409" r="4.5" fill="#7851a1"/>
+<circle cx="196" cy="409" r="4.5" fill="#7851a1"/>
+<circle cx="300" cy="409" r="4.5" fill="#7851a1"/>
+<circle cx="404" cy="359" r="4.5" fill="#7851a1"/>
+<circle cx="508" cy="190" r="4.5" fill="#7851a1"/>
+<circle cx="612" cy="203" r="4.5" fill="#7851a1"/>
+<circle cx="716" cy="190" r="4.5" fill="#7851a1"/>
+<circle cx="820" cy="213" r="4.5" fill="#7851a1"/>
+<circle cx="924" cy="302" r="4.5" fill="#7851a1"/>
+<text x="974" y="296" font-size="15" font-weight="700" fill="#7851a1" text-anchor="middle">2.49</text>
+<text x="40" y="487" font-size="14" font-weight="400" fill="#47616b" text-anchor="start">Labels show window starts. One command can use more than one method.</text>
+<path d="M 40 511 L 1000 511" stroke="#dae3e3"/>
+<text x="40" y="550" font-size="23" font-weight="700" fill="#182e39" text-anchor="start">Compass and Primon during matching hours</text>
+<text x="40" y="577" font-size="16" font-weight="400" fill="#47616b" text-anchor="start">00:15–08:15 on both days  ·  Both sessions ran commands in every hour</text>
+<circle cx="307" cy="609" r="5" fill="#225ec5"/>
+<text x="322" y="614" font-size="16" font-weight="600" fill="#225ec5" text-anchor="start">Dec 14</text>
+<circle cx="652" cy="609" r="5" fill="#087968"/>
+<text x="667" y="614" font-size="16" font-weight="600" fill="#087968" text-anchor="start">Dec 15</text>
+<text x="40" y="649" font-size="16" font-weight="400" fill="#182e39" text-anchor="start">CLI card opens</text>
+<rect x="301" y="638" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="301" y="638" width="267" height="11" rx="2" fill="#225ec5"/>
+<text x="614" y="649" font-size="16" font-weight="700" fill="#225ec5" text-anchor="end">103</text>
+<rect x="646" y="638" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="646" y="638" width="262" height="11" rx="2" fill="#087968"/>
+<text x="959" y="649" font-size="16" font-weight="700" fill="#087968" text-anchor="end">101</text>
+<text x="40" y="680" font-size="16" font-weight="400" fill="#182e39" text-anchor="start">Board grep / rg</text>
+<rect x="301" y="669" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="301" y="669" width="49" height="11" rx="2" fill="#225ec5"/>
+<text x="614" y="680" font-size="16" font-weight="700" fill="#225ec5" text-anchor="end">19</text>
+<rect x="646" y="669" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="646" y="669" width="39" height="11" rx="2" fill="#087968"/>
+<text x="959" y="680" font-size="16" font-weight="700" fill="#087968" text-anchor="end">15</text>
+<text x="40" y="711" font-size="16" font-weight="400" fill="#182e39" text-anchor="start">Cards posted</text>
+<rect x="301" y="700" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="301" y="700" width="181" height="11" rx="2" fill="#225ec5"/>
+<text x="614" y="711" font-size="16" font-weight="700" fill="#225ec5" text-anchor="end">70</text>
+<rect x="646" y="700" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="646" y="700" width="218" height="11" rx="2" fill="#087968"/>
+<text x="959" y="711" font-size="16" font-weight="700" fill="#087968" text-anchor="end">84</text>
+<text x="40" y="742" font-size="16" font-weight="400" fill="#182e39" text-anchor="start">Replies to others</text>
+<rect x="301" y="731" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="301" y="731" width="114" height="11" rx="2" fill="#225ec5"/>
+<text x="614" y="742" font-size="16" font-weight="700" fill="#225ec5" text-anchor="end">44</text>
+<rect x="646" y="731" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="646" y="731" width="10" height="11" rx="2" fill="#087968"/>
+<text x="959" y="742" font-size="16" font-weight="700" fill="#087968" text-anchor="end">4</text>
+<text x="40" y="773" font-size="16" font-weight="700" fill="#182e39" text-anchor="start">To each other</text>
+<rect x="301" y="762" width="267" height="11" rx="2" fill="#e5ebed"/>
+<rect x="301" y="762" width="23" height="11" rx="2" fill="#225ec5"/>
+<text x="614" y="773" font-size="16" font-weight="700" fill="#225ec5" text-anchor="end">9</text>
+<rect x="646" y="762" width="267" height="11" rx="2" fill="#e5ebed"/>
+<text x="959" y="773" font-size="16" font-weight="700" fill="#087968" text-anchor="end">0</text>
+<text x="40" y="808" font-size="14" font-weight="400" fill="#47616b" text-anchor="start">Replies count explicit links to another author. The last row counts only replies between these two authors.</text>
+</g>
+</svg>

@@ -232,6 +232,7 @@ class ResearchTests(unittest.TestCase):
             self.ask(r.relative(root / "two/driver.py"), **args)
 
     def test_board_and_memory_remain_distinct_and_move_with_evidence(self):
+        self.enterContext(patch.object(r.board, "markdown_mode", return_value=True))
         p = r.LAB / "EIGEN_HOLO/report.md"
         text = "A negative control."
         self.put(p, "Heading\n\n" + text)
@@ -243,6 +244,7 @@ class ResearchTests(unittest.TestCase):
         result = self.ask("shift", kind="memory")
         self.assertIn("report.md:3", result[0])
         self.assertIn("[board]", result[1])
+        self.assertIn(r.board.FEED, result[1])
         self.assertIn("Only under", self.ask("Q31", kind="memory")[0])
         self.put(p, text)
         self.assertIn("report.md:1", self.ask("shift", kind="memory")[0])
@@ -250,6 +252,7 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(self.ask("shift", kind="memory")[0].startswith("[recheck]"))
 
     def test_research_shows_one_current_tracked_handoff_inside_limit(self):
+        self.enterContext(patch.object(r.board, "markdown_mode", return_value=False))
         folder = r.LAB / "_refactor/handoffs"
         def handoff(tag, state):
             return (f"## 2026-12-14 | {tag} · Sample\n**For** `bridge_lane`\n"

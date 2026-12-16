@@ -1,0 +1,132 @@
+"""Markdown trial contracts. No live receipts, agent launches or real card edits."""
+from datetime import timedelta
+import sys
+import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import board as b, board_feed as feed, board_research as research, board_trial as trial, board_worker
+else:
+    import board as b
+    import board_feed as feed
+    import board_research as research
+    import board_trial as trial
+    import board_worker
+
+
+def note(tag, author, extra="", state="Lead"):
+    text = (f"## 2026-12-15 | {tag} · Does the signal persist?\n\n"
+            f"**For** `sample`\n**From** {author}\n**To** Ada\n**State** {state}\n{extra}\n"
+            "**Next:** Repeat the measurement.")
+    return b.Message(*next(b.posts(text)))
+
+
+class Markdown(unittest.TestCase):
+    def setUp(self):
+        self.parent = note("ADA-20261215160500", "Ada", "Unpublished evidence")
+        self.link = f"**Local reply to** {self.parent.tag}@{self.parent.version}"
+        self.child = note("BEN-20261215161000", "Ben", self.link)
+        self.messages = {m.tag: m for m in (self.child, self.parent)}
+        self.both = b.merge("", [self.child.body, self.parent.body])
+
+    def test_independent_reply_has_no_private_body_or_missing_dependency(self):
+        child = self.child
+        self.assertEqual(b.card(child.tag+".md", child.body), child.body)
+        with patch.object(b.subprocess, "check_output", return_value=b"sample/file\0"):
+            self.assertEqual(b.check_routes(child.body), [])
+        self.assertEqual(child.body, b.isolate(child.body))
+        self.assertNotIn("Unpublished evidence", child.body)
+        self.assertFalse(child.parent)
+        self.assertEqual(b.root_id({child.tag: child}, child.tag), child.tag)
+        self.assertFalse(b.dependencies(child.tag, child.body))
+        self.assertFalse(b.mentions(child))
+
+    def test_same_version_links_across_lanes_and_after_publication(self):
+        a, c = self.parent, self.child
+        self.assertEqual(b.root_id(self.messages, c.tag), a.tag)
+        self.assertEqual(b.thread(self.both, a.tag), [c.body])
+        self.assertEqual(list(b.alerts(self.messages, "Ada", set(), [])), [c])
+        self.assertEqual(list(research.connections(self.messages)), [(c.tag, a.tag, "local reply")])
+        for shared in (set(), {a.body}):
+            view = feed.render(self.both, shared, "sha")
+            self.assertIn("↳ " + a.tag, view)
+            self.assertIn(f"Reply with `**Reply to** {a.tag}`" if shared else self.link, view)
+
+    def test_missing_or_revised_source_cannot_adopt_an_old_reply(self):
+        self.assertIn("UNAVAILABLE", feed.render(self.child.body, set(), "sha"))
+        changed = self.both.replace("Unpublished evidence", "Revision")
+        self.assertIn("CHANGED", feed.render(changed, set(), "sha"))
+        self.assertFalse(b.thread(changed, self.parent.tag))
+        self.assertNotIn("↳", feed.render(changed, set(), "sha"))
+
+    def test_no_weakening_of_staged_replies_or_pins(self):
+        for extra, error in ((f"**Reply to** {self.parent.tag}", "missing post"),
+                             (f"**Depends on** {self.parent.tag}@{self.parent.version}", "depends on missing")):
+            text = note(self.child.tag, "Ben", extra).body
+            with patch.object(b.subprocess, "check_output", return_value=b"sample/file\0"):
+                self.assertIn(error, " ".join(b.check_routes(text)))
+        for state in ("Accepted", "Request", "Done", "Superseded", "Blocked", "Declined"):
+            with self.assertRaises(ValueError):
+                b.card(self.child.tag+".md", note(self.child.tag, "Ben", self.link, state).body)
+
+    def test_local_reply_rejects_ambiguous_or_authoritative_envelopes(self):
+        for extra in (self.link[:-1], self.link+"\n"+self.link,
+                      self.link.replace(self.parent.tag, self.child.tag),
+                      self.link+"\n**Reply to** ALT-01", self.link+"\n**Verification** Reproduced",
+                      self.link+"\n**Effect** Recovered", self.link+"\n"+self.link.replace("Local reply to","Depends on")):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                b.card(self.child.tag+".md", note(self.child.tag, "Ben", extra, "Replayed").body)
+
+    def test_peer_index_is_distinct_and_history_is_complete(self):
+        newest = note("LATER-20261215161100", "Ben")
+        text = b.merge(self.both, [newest.body])
+        view = feed.render(text, {self.parent.body}, "sha")
+        heads = [s for s in view.splitlines() if s.startswith("## ")]
+        peers = [s for s in view.splitlines() if s.startswith("Peer · ")]
+        self.assertEqual(len(heads), 3)
+        self.assertEqual(len(peers), 2)
+        self.assertIn(newest.tag, peers[0])
+        self.assertIn("From Ben → Ada · sample · LOCAL", heads[0])
+        self.assertIn("SHARED", heads[-1])
+        self.assertIn("Unpublished evidence", view)
+
+    def test_activity_counts_only_resolved_cross_author_replies(self):
+        now = trial.ORIGIN + timedelta(hours=66)
+        own = note("BEN-20261215161200", "Ben", "**Reply to** "+self.child.tag)
+        other = note("BEN-20261215161500", "Ben", self.link.replace("ADA-", "ABSENT-"))
+        admin = note("BOARD-20261215161300", "Lab board maintenance")
+        junk = note("INVALID-20261232999999", "Ada")
+        messages = {**self.messages, **{m.tag: m for m in (own, other, admin, junk)}}
+        row, = trial.activity(messages, now, now - timedelta(hours=1))
+        self.assertIn("transition partial", row)
+        self.assertIn("1/4 peer replies (25.0%)", row)
+        self.assertIn("2 posting names · 1 unresolved", row)
+
+    def test_no_acks_leases_or_registration_through_trial_commands(self):
+        with patch.object(b, "markdown_mode", return_value=True), patch.object(b, "main") as dispatch:
+            for args in ([], ["--one", "ID-01"], ["name","Ada","Ada"], ["checkpoint","Ada","--ack","abc"],
+                         ["--inbox","Ada"], ["claim","Ada","sample"], ["--check-staged","--one","ID-01"]):
+                with patch.object(sys, "argv", ["board.py", *args]), self.assertRaisesRegex(SystemExit, "FEED.md"):
+                    b.run_cli()
+            dispatch.assert_not_called()
+            for command in ("--check-staged", "--check", "preflight", "renew", "release", "extend", "drop"):
+                with patch.object(sys, "argv", ["board.py", command]):
+                    b.run_cli()
+            self.assertEqual(dispatch.call_count, 7)
+            self.assertIn(b.FEED, b.pointer(self.both, lambda msg: 1))
+        with patch.object(b, "markdown_mode", return_value=False), patch.object(b, "main") as dispatch:
+            b.run_cli()
+            dispatch.assert_called_once()
+
+    def test_worker_pause_is_reversible(self):
+        request = b'{"operation":"checkpoint","arguments":{}}'
+        with patch.object(board_worker, "respond", return_value={"result":{}}) as handler:
+            with patch.object(board_worker.board_api.board, "markdown_mode", return_value=True):
+                self.assertIn("FEED.md", board_worker.handle_input(request)["error"])
+                handler.assert_not_called()
+            with patch.object(board_worker.board_api.board, "markdown_mode", return_value=False):
+                self.assertIn("result", board_worker.handle_input(request))
+
+
+if __name__ == "__main__":
+    unittest.main()

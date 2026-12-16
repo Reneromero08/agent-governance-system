@@ -18,9 +18,15 @@ import sys
 BOARD = Path(__file__).resolve().parents[1] / "HORMIGUA_MESSAGE_BOARD.md"
 CARDS = BOARD.parent / "_refactor" / "handoffs"
 RECEIPTS = CARDS.parent / ".board-local" / "seen.sqlite3"
+MODE = Path(__file__).with_name("BOARD_MODE")
+FEED = "_refactor/.board-local/FEED.md"
+PAUSED = (f"Markdown trial. Board commands paused. Read with rg '^## ' {FEED} "
+          "or rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md. "
+          "Post in _refactor/handoffs/. No receipt recorded.")
 HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2} \| (.+))$", re.MULTILINE)
 IDENTIFIER = re.compile(r"[A-Z][A-Z0-9]*-\d+\b")
 REPLY = re.compile(r"^\*\*Reply to\*\* ([A-Z][A-Z0-9]*-\d+)$", re.MULTILINE)
+LOCAL_REPLY = re.compile(r"^\*\*Local reply to\*\* ([A-Z][A-Z0-9]*-\d+)@([a-f0-9]{64})$", re.MULTILINE)
 METADATA = ("From", "To", "State")
 STATES = {"Lead", "Replayed", "Request", "Accepted", "Declined", "Blocked", "Done", "Superseded"}
 DISPOSITIONS = {"Accepted", "Declined", "Blocked", "Done", "Superseded"}
@@ -35,6 +41,14 @@ LEGACY = {
     "2026-12-12 | Compass: locate the dihedral readout bottleneck",
     "2026-12-12 | Plato's Key: share transferable memory as a concrete experiment",
 }
+
+
+def markdown_mode():
+    """One reversible switch for the human-facing entry points."""
+    try:
+        return MODE.read_text(encoding="ascii").strip() == "markdown"
+    except FileNotFoundError:
+        return False
 
 
 def field_value(body, field):
@@ -56,7 +70,7 @@ def can_complete(parent, author, addressed):
 def mentions(msg):
     """Timestamped references in prose are leads only. Never trust them as versioned links."""
     text = "\n".join(line for line in msg.body.splitlines()[1:] if not line.startswith(
-        ("**Reply to**", "**Depends on**", "**Requires**", "**Artifact**")))
+        ("**Reply to**", "**Local reply to**", "**Depends on**", "**Requires**", "**Artifact**")))
     return set(re.findall(r"(?<!\w)[A-Z][A-Z0-9]*-\d{14}\b", text)) - {msg.tag}
 
 
@@ -106,6 +120,15 @@ def research_fields(msg):
         if rows and (len(rows) != 1 or not field_value(msg.body, field)):
             raise ValueError(f"{msg.tag} needs one nonempty **{field}** line")
     links = dependencies(msg.tag, msg.body)
+    rows = re.findall(r"^\*\*Local reply to:?\*\*.*$", msg.body, re.MULTILINE)
+    if rows:
+        # This link can survive on a checkout without the original. It carries
+        # no evidence, verification, acceptance or task-completion semantics.
+        match = LOCAL_REPLY.fullmatch(rows[0])
+        if len(rows) != 1 or not match or match[1] == msg.tag or msg.parent:
+            raise ValueError(f"{msg.tag} needs one distinct **Local reply to** ID@sha256 and no **Reply to**")
+        if msg.state not in {"Lead", "Replayed"} or msg.verification or msg.effect or match[1] in links:
+            raise ValueError(f"{msg.tag} local replies must be independent Lead or Replayed notes")
     if "**Artifact" in msg.body:
         if __package__:
             from . import board_verify
@@ -307,15 +330,14 @@ def check_threads(text):
 
 
 def thread(text, tag):
-    entries = list(posts(text))
+    messages = {entry[0]: Message(*entry) for entry in posts(text) if entry[0]}
     reached = {tag}
     while True:
-        more = {child for child, _, _, body in entries if child and
-                (match := REPLY.search(body)) and match[1] in reached}
+        more = {child for child, msg in messages.items() if msg.conversation_parent(messages) in reached}
         if more <= reached:
             break
         reached.update(more)
-    return [body for child, _, _, body in reversed(entries) if child != tag and child in reached]
+    return [msg.body for child, msg in reversed(messages.items()) if child != tag and child in reached]
 
 
 def check_routes(text):
@@ -354,6 +376,8 @@ def pointer(text, score):
         return None
     selected = [msg for rank, msg in ranked if rank == best]
     msg, line = next(headlines(messages, selected, grouped=False))
+    if markdown_mode():
+        return f"{line} | rg -F '{msg.tag}' {FEED}"
     return f"{line} | python3 -B _refactor/board.py --one {msg.tag}"
 
 
@@ -448,6 +472,14 @@ class Message:
         match = REPLY.search(self.body)
         return match[1] if match else ""
 
+    def conversation_parent(self, messages):
+        """Navigation only. Formal checks always use parent and explicit pins."""
+        match = LOCAL_REPLY.search(self.body)
+        if not match:
+            return self.parent
+        source = messages.get(match[1])
+        return match[1] if source and source.version == match[2] else ""
+
     @property
     def state(self):
         return field_value(self.body, "State")
@@ -487,11 +519,11 @@ class Message:
 
 def root_id(messages, tag):
     visited = set()
-    while tag in messages and messages[tag].parent:
+    while tag in messages and (parent := messages[tag].conversation_parent(messages)):
         if tag in visited:
             raise ValueError(f"Circular reply chain at {tag}")
         visited.add(tag)
-        tag = messages[tag].parent
+        tag = parent
     return tag
 
 
@@ -514,21 +546,21 @@ def alerts(messages, name, lanes, follow):
     for msg in messages.values():
         if mine(msg):
             continue
+        parent = msg.conversation_parent(messages)
         if mention and (mention.search(msg.recipient)
-                        or (msg.parent in messages and mine(messages[msg.parent]))
+                        or (parent in messages and mine(messages[parent]))
                         or (msg.state in {"Request", "Blocked"} and not msg.lanes.isdisjoint(lanes))):
             yield msg
             continue
         if not follow:
             continue
-        parent = msg.parent
         visited = set()
         while parent in messages and parent not in visited:
             if parent in follow:
                 yield msg
                 break
             visited.add(parent)
-            parent = messages[parent].parent
+            parent = messages[parent].conversation_parent(messages)
 
 
 def headlines(messages, selected, grouped, lane_preview=False):
@@ -552,7 +584,7 @@ def headlines(messages, selected, grouped, lane_preview=False):
             root = root_id(messages, msg.tag)
             if msg.tag in matching:
                 reached.add(root)
-            elif root not in reached and msg.parent:
+            elif root not in reached and msg.conversation_parent(messages):
                 newer[root] = newer.get(root, 0) + 1
     for msg in sorted(selected, key=priority):
         # Keep separate calls for help visible even within the same thread.
@@ -793,5 +825,14 @@ def main():
         cli.error(str(exc))
 
 
+def run_cli():
+    # Let work already in flight finish without admitting new claims.
+    checks = sys.argv[1:] in (["preflight"], ["--check-staged"], ["--check"])
+    existing = len(sys.argv) > 1 and sys.argv[1] in {"release", "renew", "extend", "drop"}
+    if markdown_mode() and not (checks or existing):
+        raise SystemExit(PAUSED)
+    return main()
+
+
 if __name__ == "__main__":
-    main()
+    run_cli()
