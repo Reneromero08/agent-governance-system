@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "daa0fc62cc322cdae2c42aaf9a7c1035",
+  "reports": [
+    {
+      "job": "interference",
+      "session": "ses_d83cfccbfffe1o2ZJ7vQCxjdg9",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "db00a2f291dc96f2f1dc53639664a08ca5bbc3aa3fa5b5630e36da5d95ef5a63",
+      "answer_sha256": "6466022d1a574f6f83ebe1e9b2b125ca7375a10acacf99597d4a874ef1644c10",
+      "review": "The phase return keeps the other low term in a shared real baseline. Corrected the proposed lower bound of one on a nonzero coefficient. These are arbitrary real coefficients. Compared squared magnitudes to avoid a linearization assumption."
+    },
+    {
+      "job": "angular",
+      "session": "ses_d83cfcccdffefMKm9JePDwnO3I",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "7134ea0e518d3d7a8ff15f718aaf7ab89f710714d6933d1c0fccd543ca61a041",
+      "answer_sha256": "a8375f5eebe24c4b5dcf88f4798dadd7a3eea2ac836162ec1a4c1a6d2d41f942",
+      "review": "Verified the exact angular parity of norm ten and the small order-64 weight at norm thirteen using rational Gaussian powers. An angular sum before detection would require access to relative phase, so it was not used."
+    },
+    {
+      "job": "blind",
+      "session": "ses_d83cfccc7ffeDLz4jiG9h80alc",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "ac8e1576e309feb38a9952b89d043d8eb96782b88963ee218fdfc5305b80ddb4",
+      "answer_sha256": "d342e0d2ef857950a04d3a451dd6928073f3de00153c73f8cee8975189fcbc82",
+      "review": "Used strict threshold regions and a shared reference error. Outer enclosures need not be filled. Proved overlaps by a common reading for all centers, then enumerated all 256 decoder assignments. Relabeling can improve a score but cannot split a mixed code."
+    },
+    {
+      "job": "sieve",
+      "session": "ses_d83cfcccdffeO8jfVSl3rLif1u",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "6f87c6e107f99f216f79e59fb2c763d030531fbc193319bcb566a5e16cc62378",
+      "answer_sha256": "59302b316eec1c082ab142b4c54a19e68417a97a7195c8b126fb79722bd98eda",
+      "review": "An infinite time average could isolate ratios at an additional measurement cost. I used two fixed returns instead and priced interference from all other frequencies."
+    }
+  ]
+}
