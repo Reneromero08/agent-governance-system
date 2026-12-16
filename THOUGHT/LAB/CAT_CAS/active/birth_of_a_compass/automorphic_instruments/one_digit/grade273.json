@@ -1,0 +1,3210 @@
+{
+  "counts": {
+    "cycle": 19,
+    "gains20": [
+      58,
+      55
+    ],
+    "nominal": 76,
+    "paid": 76
+  },
+  "cutoff_scale": 1000000000000000000000000,
+  "error_scale": 1000000000000000000,
+  "log_cutoff_floor": 23995393061435733906867,
+  "restored": 304,
+  "rows": [
+    {
+      "absolute_error_ceil": [
+        1276,
+        206820,
+        2544
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 0,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -953807566886,
+        251640343524
+      ],
+      "q_floor": [
+        985959146217,
+        438535449117
+      ],
+      "safe": [
+        69143082073,
+        179260591038
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        6959,
+        2552650,
+        5730
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 1,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1513541836435,
+        1101862680123
+      ],
+      "q_floor": [
+        725954344832,
+        330685339065
+      ],
+      "safe": [
+        393277439461,
+        212162636629
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        66565,
+        433554,
+        298637
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 2,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -622478618387,
+        -6382496659286
+      ],
+      "q_floor": [
+        524172975444,
+        393366130776
+      ],
+      "safe": [
+        228784476653,
+        724854294677
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        6540,
+        285987,
+        3766
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 3,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        570584784556,
+        -299770771244
+      ],
+      "q_floor": [
+        467006173758,
+        416987786802
+      ],
+      "safe": [
+        194505026614,
+        169489628738
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        7573,
+        171178,
+        497
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 4,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1401918503295,
+        22769922412
+      ],
+      "q_floor": [
+        707514277923,
+        48663651505
+      ],
+      "safe": [
+        405884010066,
+        11044359526
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        1198,
+        308149,
+        1022
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 5,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -44123178048,
+        2014557129813
+      ],
+      "q_floor": [
+        43910786935,
+        797144031782
+      ],
+      "safe": [
+        9048153683,
+        506290967176
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        534,
+        233662,
+        3655
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 6,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1549792784168,
+        -323924875083
+      ],
+      "q_floor": [
+        732331285852,
+        230444561187
+      ],
+      "safe": [
+        400735139171,
+        97777625685
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        3955,
+        1694,
+        2206
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 7,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -266598747092,
+        -717934820601
+      ],
+      "q_floor": [
+        233809823585,
+        892535284993
+      ],
+      "safe": [
+        80936425130,
+        161424246687
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        18912,
+        42826,
+        10279
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 8,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        546895251073,
+        2514102815836
+      ],
+      "q_floor": [
+        443659367228,
+        791565341918
+      ],
+      "safe": [
+        181349862732,
+        530621559452
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        55868,
+        40940,
+        2938
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 9,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1742050007402,
+        247040641021
+      ],
+      "q_floor": [
+        403882385399,
+        63122983066
+      ],
+      "safe": [
+        323607630751,
+        32139650206
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        8090,
+        17273,
+        3377
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 10,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1326912404250,
+        35258724346
+      ],
+      "q_floor": [
+        728769689825,
+        103338052637
+      ],
+      "safe": [
+        432251287679,
+        24427617830
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        1980,
+        19600,
+        16019
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 11,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        499988201182,
+        -1307920430477
+      ],
+      "q_floor": [
+        401716248637,
+        962401512674
+      ],
+      "safe": [
+        158710401715,
+        115471977955
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        19145,
+        45223,
+        19780
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 12,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1393499974255,
+        -2747137700299
+      ],
+      "q_floor": [
+        708274595780,
+        247014251298
+      ],
+      "safe": [
+        409028699830,
+        339864198618
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        142,
+        10188,
+        1585
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 13,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -534353625624,
+        479661203512
+      ],
+      "q_floor": [
+        431920416700,
+        625823132493
+      ],
+      "safe": [
+        174891083987,
+        268129746442
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        1047,
+        11103,
+        2335
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 14,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1249079584602,
+        1511904807627
+      ],
+      "q_floor": [
+        784580985205,
+        617185536708
+      ],
+      "safe": [
+        348515271371,
+        524620486815
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        38594,
+        143358,
+        31461
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 15,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1552847621219,
+        245515174739
+      ],
+      "q_floor": [
+        732441277883,
+        184232557184
+      ],
+      "safe": [
+        401651254563,
+        77261569533
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        4175,
+        4774,
+        1550
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 16,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -172122562310,
+        -791105593827
+      ],
+      "q_floor": [
+        161274875385,
+        950561807623
+      ],
+      "safe": [
+        53963099028,
+        101489334674
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        47697,
+        26057,
+        40202
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 17,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -960110747871,
+        2117451881273
+      ],
+      "q_floor": [
+        989522958230,
+        808471589397
+      ],
+      "safe": [
+        59739939255,
+        498904522303
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        10333,
+        15522,
+        4959
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 18,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        402086772839,
+        1274975107245
+      ],
+      "q_floor": [
+        327256007642,
+        960650804854
+      ],
+      "safe": [
+        121415954347,
+        115259422102
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        23624,
+        7633,
+        1961
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 19,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1537860432043,
+        -1113676464384
+      ],
+      "q_floor": [
+        731111434216,
+        300077164034
+      ],
+      "safe": [
+        397599327748,
+        198797720465
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        8495,
+        12499,
+        1246
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 20,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1436999811008,
+        145739736486
+      ],
+      "q_floor": [
+        708430367133,
+        240728290195
+      ],
+      "safe": [
+        396237558330,
+        87176667879
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        13652,
+        1628,
+        9222
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 21,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -238148787645,
+        -780215703897
+      ],
+      "q_floor": [
+        213095331823,
+        928754920055
+      ],
+      "safe": [
+        72963001136,
+        138491789856
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        3147,
+        1259,
+        9377
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 22,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1319395102547,
+        427059890065
+      ],
+      "q_floor": [
+        732713379230,
+        788429252381
+      ],
+      "safe": [
+        425015514297,
+        212218001209
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        3679,
+        26597,
+        4658
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 23,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1110441974322,
+        -3248609871065
+      ],
+      "q_floor": [
+        933856813891,
+        452257328151
+      ],
+      "safe": [
+        163567910513,
+        625417089769
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        49626,
+        23504,
+        5209
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 24,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        83218439459,
+        350282339406
+      ],
+      "q_floor": [
+        81832812916,
+        616932695275
+      ],
+      "safe": [
+        24666710609,
+        230617269123
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        53733,
+        17370,
+        22955
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 25,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        900684412028,
+        767312920425
+      ],
+      "q_floor": [
+        937197982989,
+        913114737020
+      ],
+      "safe": [
+        147552615354,
+        189798825599
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        47554,
+        39538,
+        67984
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 26,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -852564897529,
+        -7048549911065
+      ],
+      "q_floor": [
+        870676164954,
+        343234272149
+      ],
+      "safe": [
+        216581685233,
+        757667289561
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        4174017,
+        4579074,
+        3506651
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 27,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1695566812280,
+        623662341455
+      ],
+      "q_floor": [
+        539598208516,
+        152078370305
+      ],
+      "safe": [
+        449118397170,
+        94170992651
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        9215,
+        156,
+        5442
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 28,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1119233465744,
+        -888110234457
+      ],
+      "q_floor": [
+        924614340615,
+        985775102882
+      ],
+      "safe": [
+        176206497288,
+        78790558137
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        6005,
+        21942,
+        6546
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 29,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -646761154165,
+        -588974497721
+      ],
+      "q_floor": [
+        554051925358,
+        715056470537
+      ],
+      "safe": [
+        248163272337,
+        321028148871
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        218254,
+        116252,
+        398507
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 30,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1666593624602,
+        2072410487158
+      ],
+      "q_floor": [
+        615076714167,
+        136620328136
+      ],
+      "safe": [
+        479972908952,
+        167459857179
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        11581,
+        8316,
+        1285
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 31,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -415771076436,
+        352787412883
+      ],
+      "q_floor": [
+        336939450370,
+        515803975363
+      ],
+      "safe": [
+        126043941033,
+        194535342947
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        15640,
+        21913,
+        35899
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 32,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1494278863874,
+        -1799326140762
+      ],
+      "q_floor": [
+        720733902232,
+        260939477995
+      ],
+      "safe": [
+        391710296417,
+        251750854476
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        5275,
+        3455,
+        8996
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 33,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        871703214019,
+        930198092953
+      ],
+      "q_floor": [
+        899007370282,
+        962106405513
+      ],
+      "safe": [
+        189412985634,
+        135085848136
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        26237,
+        2886,
+        44321
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 34,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        199050281978,
+        -2306070267425
+      ],
+      "q_floor": [
+        183116568560,
+        745071313313
+      ],
+      "safe": [
+        61859948966,
+        627161219043
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        42756,
+        17175,
+        24444
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 35,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -820777245457,
+        567615227911
+      ],
+      "q_floor": [
+        820158588226,
+        735761078793
+      ],
+      "safe": [
+        260714838336,
+        311365740776
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        564,
+        12246,
+        21795
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 36,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1577674353377,
+        -608759329560
+      ],
+      "q_floor": [
+        729178194840,
+        267191520296
+      ],
+      "safe": [
+        410928423591,
+        134550862469
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        4262,
+        39840,
+        72
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 37,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1826569806308,
+        172867869769
+      ],
+      "q_floor": [
+        203166956772,
+        29601619230
+      ],
+      "safe": [
+        193489074459,
+        5955172790
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        7302,
+        27117,
+        6641
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 38,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -167572651816,
+        -640792193254
+      ],
+      "q_floor": [
+        157481346856,
+        881889322250
+      ],
+      "safe": [
+        52598628051,
+        174560519147
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        15287,
+        1995,
+        25666
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 39,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1050838038712,
+        1832835346209
+      ],
+      "q_floor": [
+        984154649918,
+        789519138823
+      ],
+      "safe": [
+        76056631393,
+        492368024485
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        15619,
+        8077,
+        30717
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 40,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        808100968248,
+        -425076393509
+      ],
+      "q_floor": [
+        799327080903,
+        588361613035
+      ],
+      "safe": [
+        277926505333,
+        252623064536
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        14276,
+        14741,
+        11828
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 41,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -296255698848,
+        268883367522
+      ],
+      "q_floor": [
+        254660641711,
+        440932873363
+      ],
+      "safe": [
+        89293649959,
+        155435238893
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        18125,
+        3788,
+        3494
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 42,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        313370328747,
+        873806299990
+      ],
+      "q_floor": [
+        266452447890,
+        937389882766
+      ],
+      "safe": [
+        94186261803,
+        161071210982
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        2678,
+        23476,
+        71012
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 43,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1359343492120,
+        5544443285157
+      ],
+      "q_floor": [
+        715538672026,
+        139200606015
+      ],
+      "safe": [
+        425417053295,
+        354663077701
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        2451,
+        19938,
+        36185
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 44,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1335032251612,
+        -612899259976
+      ],
+      "q_floor": [
+        724878200589,
+        768098157284
+      ],
+      "safe": [
+        439839375197,
+        263809296944
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        32155,
+        67992,
+        7588
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 45,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1027134755466,
+        -1162424720276
+      ],
+      "q_floor": [
+        995334568087,
+        978964042952
+      ],
+      "safe": [
+        40671893357,
+        111665225159
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        36227,
+        3868,
+        76390
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 46,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1811032130535,
+        508305725443
+      ],
+      "q_floor": [
+        232437106202,
+        79669563418
+      ],
+      "safe": [
+        211968379286,
+        53216524747
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        10925,
+        11363,
+        22229
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 47,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        858847111124,
+        1777321965984
+      ],
+      "q_floor": [
+        880195558675,
+        937447861576
+      ],
+      "safe": [
+        207709294487,
+        221127505809
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        274412,
+        368031,
+        5942536
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 48,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1556592906361,
+        -4868584049053
+      ],
+      "q_floor": [
+        732445130164,
+        90253860362
+      ],
+      "safe": [
+        402839332085,
+        215373964488
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        38283,
+        18357,
+        106782
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 49,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        544333633223,
+        -633508329905
+      ],
+      "q_floor": [
+        441228136285,
+        757384515156
+      ],
+      "safe": [
+        180003988368,
+        291270903805
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        33153,
+        14568,
+        19262
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 50,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -651925857865,
+        730969034389
+      ],
+      "q_floor": [
+        560677400839,
+        817349696580
+      ],
+      "safe": [
+        252625330367,
+        275120418257
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        35984,
+        55399,
+        38455
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 51,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1757081251194,
+        266049948853
+      ],
+      "q_floor": [
+        361477224696,
+        62350318811
+      ],
+      "safe": [
+        293808696506,
+        32628530982
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        151545,
+        41887,
+        238181
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 52,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -849935208428,
+        2088081373034
+      ],
+      "q_floor": [
+        866635658266,
+        880690987539
+      ],
+      "safe": [
+        220281687004,
+        344424017559
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        16132,
+        14854,
+        14768
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 53,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        112047993165,
+        -1035588241199
+      ],
+      "q_floor": [
+        108769396272,
+        993948551789
+      ],
+      "safe": [
+        34908667887,
+        53326833653
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        86974,
+        69382,
+        111176
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 54,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1190099548755,
+        -1051835039491
+      ],
+      "q_floor": [
+        845061725301,
+        871238018260
+      ],
+      "safe": [
+        274191671279,
+        278585628353
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        114571,
+        223437,
+        152947
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 55,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1042532397950,
+        1863652782201
+      ],
+      "q_floor": [
+        988767960616,
+        790533169045
+      ],
+      "safe": [
+        63681548702,
+        495477378933
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        71287,
+        43266,
+        16635
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 56,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1619867006262,
+        -296577863423
+      ],
+      "q_floor": [
+        698585408302,
+        143911992481
+      ],
+      "safe": [
+        435387162915,
+        68927397679
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        64553,
+        12965,
+        31298
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 57,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        150707074074,
+        -659929268638
+      ],
+      "q_floor": [
+        143155164914,
+        898028398492
+      ],
+      "safe": [
+        47445633951,
+        166173416664
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        13053,
+        1036,
+        8369
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 58,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        822259423160,
+        1017051719620
+      ],
+      "q_floor": [
+        822577409598,
+        969641424010
+      ],
+      "safe": [
+        258687189567,
+        126150103902
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        32091,
+        4334,
+        59322
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 59,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1480772783933,
+        -1264550862833
+      ],
+      "q_floor": [
+        717083651715,
+        347168934507
+      ],
+      "safe": [
+        391549463496,
+        242344175719
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        163100,
+        94729,
+        200521
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 60,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1497830064342,
+        1899893419473
+      ],
+      "q_floor": [
+        721714704705,
+        247400528957
+      ],
+      "safe": [
+        391879853931,
+        251593854983
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        7209,
+        12074,
+        5308
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 61,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -473122185970,
+        -565129218356
+      ],
+      "q_floor": [
+        379837698707,
+        718778958746
+      ],
+      "safe": [
+        147363882711,
+        286481676487
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        29343,
+        25118,
+        6456
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 62,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -39706748158,
+        409526049190
+      ],
+      "q_floor": [
+        39551638027,
+        699689671163
+      ],
+      "safe": [
+        7127146249,
+        272517207457
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        18541,
+        35303,
+        64810
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 63,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1577088044217,
+        541886440538
+      ],
+      "q_floor": [
+        729356726878,
+        259152507313
+      ],
+      "safe": [
+        410669757805,
+        125885236306
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        52472,
+        3095,
+        31089
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 64,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        871602055966,
+        -1471319696787
+      ],
+      "q_floor": [
+        898863244659,
+        982186391240
+      ],
+      "safe": [
+        189557651749,
+        100674326073
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        54036,
+        133747,
+        115987
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 65,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1697629844793,
+        831020170774
+      ],
+      "q_floor": [
+        533766216905,
+        162633507383
+      ],
+      "safe": [
+        442093957281,
+        111625237670
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        66533,
+        23244,
+        71540
+      ],
+      "cycle": [
+        true,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 66,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1220657787064,
+        -1564197118989
+      ],
+      "q_floor": [
+        812251201862,
+        643605670383
+      ],
+      "safe": [
+        313685634603,
+        541641971775
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        316047,
+        471653,
+        118439
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 67,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1923082957656,
+        -532265742403
+      ],
+      "q_floor": [
+        87598585486,
+        50555167917
+      ],
+      "safe": [
+        106085616163,
+        33174208149
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        192157,
+        161636,
+        341532
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 68,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -188150454391,
+        6806380035660
+      ],
+      "q_floor": [
+        174399491630,
+        297144270284
+      ],
+      "safe": [
+        58696487695,
+        752167472240
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        18503,
+        15523,
+        9538
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 69,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        706426364262,
+        -169659380784
+      ],
+      "q_floor": [
+        636382079097,
+        242921052489
+      ],
+      "safe": [
+        309087813494,
+        96383569478
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        19414,
+        2020,
+        11027
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 70,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        195280226589,
+        522958639571
+      ],
+      "q_floor": [
+        180120211989,
+        783214728055
+      ],
+      "safe": [
+        60770217071,
+        229424845082
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        7628,
+        1248,
+        6890
+      ],
+      "cycle": [
+        false,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 71,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1153138317644,
+        1143297358037
+      ],
+      "q_floor": [
+        886927641715,
+        884098376171
+      ],
+      "safe": [
+        224045544565,
+        272731821035
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        46341,
+        57320,
+        128321
+      ],
+      "cycle": [
+        true,
+        false
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 72,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        1765083234538,
+        -1995317126518
+      ],
+      "q_floor": [
+        339840543304,
+        103453862500
+      ],
+      "safe": [
+        279444893605,
+        129726321644
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        67133,
+        1993,
+        141269
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 73,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -1556993137515,
+        1459462784936
+      ],
+      "q_floor": [
+        732436530571,
+        244281998774
+      ],
+      "safe": [
+        402970572270,
+        204621971980
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        47724,
+        11631,
+        29249
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "id": 74,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -949132400007,
+        -417258456396
+      ],
+      "q_floor": [
+        982989047907,
+        664039889202
+      ],
+      "safe": [
+        76107316757,
+        272301848801
+      ]
+    },
+    {
+      "absolute_error_ceil": [
+        13102,
+        438,
+        5985
+      ],
+      "cycle": [
+        false,
+        true
+      ],
+      "gains20": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "id": 75,
+      "nominal": [
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        true
+      ],
+      "predictions": [
+        -662392054516,
+        82119596264
+      ],
+      "q_floor": [
+        574397711808,
+        118197007493
+      ],
+      "safe": [
+        262077599859,
+        40554669254
+      ]
+    }
+  ],
+  "scale": 1000000000000
+}

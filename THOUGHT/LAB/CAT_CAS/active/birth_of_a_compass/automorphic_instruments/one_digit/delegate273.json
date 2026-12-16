@@ -1,0 +1,38 @@
+{
+  "mode": "complementary",
+  "receipt": "74bfa2b8e2429b99646447cee20b07db",
+  "reports": [
+    {
+      "job": "ramified",
+      "session": "ses_d8368ff29ffeqhG1xFv2ftr3bO",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "fb174239cbd96c7f4ff5904f276ec0eec8191a24a4540797a5c9fb53f87f0401",
+      "answer_sha256": "88fbc854c1e717e4ad1fb8b3b952896980d895d309c2f2f6f7070f0b8522b5f4",
+      "review": "Agreed on the minus sign. Corrected the objection about simplicity. We assume simplicity for the odd Laplace eigenvalue. Commutation plus preservation puts the image on that line."
+    },
+    {
+      "job": "split",
+      "session": "ses_d8368ff54ffegLBFlA4wWbZwm9",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "2d55c92ce60ed1b8918a640ef224ad217806d309a1f616870a943f1d0a0b916c",
+      "answer_sha256": "aeca34ded4b4ff480ebad92e6798f95a4fb37c9800f04af726c51e87f614f24d",
+      "review": "Kept the warning on even multiplicity, smoothness and zeros. Commuting twice returns to the simple odd line. This proves proportionality without simple even spectrum. Counted both conjugates at both split primes."
+    },
+    {
+      "job": "leak",
+      "session": "ses_d8368fc80ffe0aCPCDGxSkF77J",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "4e835acb60ea605e210041849e47a880c5056e6778dd19e8e8e524c181eb7b19",
+      "answer_sha256": "f88f2b902c55de94b8de24d794e5ae8a7548c00cd0d5f4e418ab1ef66e9e172b",
+      "review": "Replaced the suggested train/test split by isolated deduction without any wave inputs. Cyclically shifted the signed coordinates to preserve torus parity and marginal energies while breaking arithmetic binding. No fresh sample claim."
+    },
+    {
+      "job": "sensor",
+      "session": "ses_d8368fc4effeWsDgSK4tdKGf6A",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "input_sha256": "b7d5047dadb393d1c5617d6a67a352513035ee38990d3a27ea6be71d1577ccb9",
+      "answer_sha256": "7cd419a78f1f87899bfc989f239824ba7f451163f78ef04d598af6bc9e1c58de",
+      "review": "Sign comparison survives a common scale. Tested independent scale, reversal and pre-mixing input errors. Four logs are not claimed to identify six arbitrary projections."
+    }
+  ]
+}
