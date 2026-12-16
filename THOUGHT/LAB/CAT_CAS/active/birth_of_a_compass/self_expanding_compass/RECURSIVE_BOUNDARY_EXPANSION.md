@@ -33,6 +33,18 @@ for exploration and implementation. The coordinating assistant owns
 the research choices and verification. Record which discoveries came
 from the Compass, which operations were supplied, and what each cost.
 
+**2026-12-16 at Reader 74.** In [learning which failures to reuse](learning_which_failures_to_reuse/REPORT.md)
+the reader fit a six-weight memory rule. It lost to a fixed blend on
+both tests of future exclusions. Of 183 failing panels, 139 never
+needed to change tables. Combining counterexamples gave a stronger
+result. Twelve panels could not be repaired by any uniformly
+separating table at fixed rates with the original contact bank.
+I supplied a new contact grammar and a solver that accumulated 141
+inequalities from 47 proposals. It built nine verified repairs with
+two to four changes. An independent checker confirmed every minimum
+and the three remaining impossibilities in that grammar. Can the
+reader learn when to stop changing tables and design contacts instead?
+
 **2026-12-16 at Reader 73.** In [learning what to preserve](learning_what_to_preserve/REPORT.md)
 the reader recovered a pairwise agreement invariant from anonymous
 calibration and generated 2,245 safe table edits across panels. It
