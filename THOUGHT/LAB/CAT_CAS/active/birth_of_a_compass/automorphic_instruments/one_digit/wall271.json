@@ -1,0 +1,103 @@
+{
+  "grid": 96,
+  "rows": [
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 53414052494,
+      "norm": 13408734949620060,
+      "offset": 199700201,
+      "r": "30.9340996628002998",
+      "sample": 7734,
+      "seed": "30.934099663",
+      "spectral_error": 989149122,
+      "wall": 1495357
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 70096827796,
+      "norm": 13321276232740579,
+      "offset": 71255701,
+      "r": "31.3148322809287443",
+      "sample": 9854,
+      "seed": "31.314832281",
+      "spectral_error": 1298089405,
+      "wall": 1902530
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 71896452237,
+      "norm": 13197962912216657,
+      "offset": 211206501,
+      "r": "31.8621373217887935",
+      "sample": 9672,
+      "seed": "31.862137322",
+      "spectral_error": 1331415784,
+      "wall": 1867528
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 19544110123,
+      "norm": 13018801344899692,
+      "offset": 293504601,
+      "r": "32.6799198287064954",
+      "sample": 2425,
+      "seed": "32.679919829",
+      "spectral_error": 361927967,
+      "wall": 476046
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 77008914550,
+      "norm": 12939784754141490,
+      "offset": 126571101,
+      "r": "33.0493830308734289",
+      "sample": 9440,
+      "seed": "33.049383031",
+      "spectral_error": 1426091012,
+      "wall": 1822947
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 95170912027,
+      "norm": 12816401762057234,
+      "offset": 436075901,
+      "r": "33.6374169895639241",
+      "sample": 11165,
+      "seed": "33.637416990",
+      "spectral_error": 1762424298,
+      "wall": 2154128
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 69141817909,
+      "norm": 12698880067676883,
+      "offset": 472262601,
+      "r": "34.2104853234722626",
+      "sample": 7753,
+      "seed": "34.210485323",
+      "spectral_error": 1280404037,
+      "wall": 1499156
+    },
+    {
+      "damaged_rejected": true,
+      "inside": true,
+      "lambda_error": 86795336281,
+      "norm": 12582313305217399,
+      "offset": 150923401,
+      "r": "34.7917965758490766",
+      "sample": 9335,
+      "seed": "34.791796576",
+      "spectral_error": 1607321044,
+      "wall": 1802913
+    }
+  ],
+  "taylor": 56,
+  "unit": 1000000000000000000
+}
