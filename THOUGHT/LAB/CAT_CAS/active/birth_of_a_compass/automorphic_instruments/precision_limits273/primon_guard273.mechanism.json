@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_guard273",
+  "title": "Find a strict integer margin for the spatial response",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassTransfer273.lean",
+  "entry_object": "primon_273_fee",
+  "exit_object": "primon_273_guard",
+  "objects": [
+    {
+      "object_id": "primon_273_fee",
+      "description": "Common conservative worst-case mixture error in the same units.",
+      "fields": [
+        {
+          "name": "fee",
+          "label": "primon273_fee",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "wave_tick"
+          },
+          "lower": 0,
+          "upper": 14000000000000
+        }
+      ],
+      "witness": {
+        "fee": 14
+      }
+    },
+    {
+      "object_id": "primon_273_guard",
+      "description": "First integer margin above the conservative error allowance.",
+      "fields": [
+        {
+          "name": "guard",
+          "label": "primon273_guard",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "wave_tick"
+          },
+          "lower": 0,
+          "upper": 15000000000000
+        }
+      ],
+      "witness": {
+        "guard": 15
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_guard273",
+      "src": "primon_273_fee",
+      "dst": "primon_273_guard",
+      "law_expr": "guard = fee + 1",
+      "provenance": "derived",
+      "domain_proof_id": "CompassTransfer273.strictBound",
+      "assumptions": [
+        "The amplitude margin already pays for independent log errors. Every quantity uses the same amplitude ticks."
+      ]
+    }
+  ]
+}

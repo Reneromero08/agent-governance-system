@@ -1,0 +1,75 @@
+{
+  "mechanism_id": "primon_fee273",
+  "title": "Budget raw error for the spatial Hecke mixtures",
+  "door": "CAT_CAS",
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/CompassTransfer273.lean",
+  "entry_object": "primon_273_raw",
+  "exit_object": "primon_273_fee",
+  "objects": [
+    {
+      "object_id": "primon_273_raw",
+      "description": "Independent signed field error in units of 1e-16 per spatial sample.",
+      "fields": [
+        {
+          "name": "raw",
+          "label": "primon273_raw",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "wave_tick"
+          },
+          "lower": 0,
+          "upper": 1000000000000
+        }
+      ],
+      "witness": {
+        "raw": 1
+      }
+    },
+    {
+      "object_id": "primon_273_fee",
+      "description": "Common conservative worst-case mixture error in the same units.",
+      "fields": [
+        {
+          "name": "fee",
+          "label": "primon273_fee",
+          "math_type": "scalar",
+          "dim": {
+            "length": 0,
+            "time": 0,
+            "mass": 0,
+            "current": 0,
+            "temperature": 0,
+            "amount": 0,
+            "luminosity": 0,
+            "domain_unit": "wave_tick"
+          },
+          "lower": 0,
+          "upper": 14000000000000
+        }
+      ],
+      "witness": {
+        "fee": 14
+      }
+    }
+  ],
+  "morphisms": [
+    {
+      "morphism_id": "primon_fee273",
+      "src": "primon_273_raw",
+      "dst": "primon_273_fee",
+      "law_expr": "fee = 14 * raw",
+      "provenance": "derived",
+      "domain_proof_id": "CompassTransfer273.rawBound",
+      "assumptions": [
+        "The norm-five and norm-thirteen differences have absolute weight sums at most six and eight. The ramified comparison costs less."
+      ]
+    }
+  ]
+}

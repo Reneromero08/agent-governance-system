@@ -1,0 +1,201 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "1b36c6ad6c5f86894f6d62916a949026ba2e7fa204770e8158323e0cfbb8c486",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_fee273.mechanism.json",
+    "mechanism_id": "primon_fee273",
+    "mechanism_receipt_hash": "c29d574a4705d3cb7fa32d492476eb91b71577c01bfb0813b283c7c0154d6b26",
+    "numerical_results": [
+      {
+        "actual": 196.0,
+        "description": "Replay grammar",
+        "error": null,
+        "passed": true,
+        "predicted": 196.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "grammar"
+      },
+      {
+        "actual": 36.0,
+        "description": "Replay plans",
+        "error": null,
+        "passed": true,
+        "predicted": 36.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "plans"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay signs",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "signs"
+      },
+      {
+        "actual": 76.0,
+        "description": "Replay guaranteed",
+        "error": null,
+        "passed": true,
+        "predicted": 76.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "guaranteed"
+      },
+      {
+        "actual": 5955172790.0,
+        "description": "Replay threshold",
+        "error": null,
+        "passed": true,
+        "predicted": 5955172790.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "threshold"
+      },
+      {
+        "actual": 19.0,
+        "description": "Replay cycle",
+        "error": null,
+        "passed": true,
+        "predicted": 19.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "cycle"
+      },
+      {
+        "actual": 304.0,
+        "description": "Replay tapes",
+        "error": null,
+        "passed": true,
+        "predicted": 304.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "tapes"
+      }
+    ],
+    "record_sha256": "9f17e263800cb4d7fde9f354e73bbfad9d5c640bfdb2fce74e51763250f0552d",
+    "upstream_receipt_hash": ""
+  },
+  "proof": {
+    "dependencies": {
+      "area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "atPoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classify": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fixedTrace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "horizontal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixture": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pivot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "rank": [],
+      "rawBound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "singular": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "spanning": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "strictBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "vertical": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lock_sha256": "8917f3102e9643be1bbcca67867578f6f8a663d79b3ea4cac2ed5e16e0f67c9f",
+    "sha256": "4f7fa3b642c4540498fb288c3902934b36a18f2cb5272a06d91ed53a52e15e04",
+    "status": "lean_kernel_verified"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "1b36c6ad6c5f86894f6d62916a949026ba2e7fa204770e8158323e0cfbb8c486",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_fee273.mechanism.json",
+      "mechanism_id": "primon_fee273",
+      "mechanism_receipt_hash": "c29d574a4705d3cb7fa32d492476eb91b71577c01bfb0813b283c7c0154d6b26",
+      "numerical_tests_passed": 7,
+      "numerical_tests_run": 7,
+      "producer": "formalgen_evidence",
+      "record_sha256": "9f17e263800cb4d7fde9f354e73bbfad9d5c640bfdb2fce74e51763250f0552d"
+    },
+    "operation": "evidence_primon_fee273",
+    "parent_receipt_hash": "c29d574a4705d3cb7fa32d492476eb91b71577c01bfb0813b283c7c0154d6b26",
+    "post_sha256": "73f7df539374c1e9f5fc3cc50c6e7cd5d75fa78a5e75c526ad4efdbb6e8ed000",
+    "pre_sha256": "9f17e263800cb4d7fde9f354e73bbfad9d5c640bfdb2fce74e51763250f0552d",
+    "pure_catalytic": false,
+    "receipt_hash": "7de64f4bc6ffae0efb158e8e114443c8e07bb98d506d82038e7825ecdace18f6",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "Algebra, integer wave fee and replay. Analytic hypotheses separate.",
+  "sources": {
+    "../one_digit/CompassTransfer273.lean": "4f7fa3b642c4540498fb288c3902934b36a18f2cb5272a06d91ed53a52e15e04",
+    "../one_digit/PLAN273.md": "5ea2e3c083583a24b15fe2dd1be3f4bec7c7c57604df0891c9f01f3bb00bc3d7",
+    "../one_digit/bound235.py": "ce9c9b814e263f63c4891a8cf28cc98490ecbcace489da01ec217ebb83a4032b",
+    "../one_digit/delegate273.json": "26f7fd2c2523ce00fc5765b02f758b952d5f16615d6ac4e53834f96bccc35700",
+    "../one_digit/derive273.py": "898966bd25014bed2fc10b978d17b28a63e3d913ea1b6e6a65abebbb70436209",
+    "../one_digit/design273.json": "5fb7ac3635c19687823abca3af573ad5761ce22383bc6807592d226e30c336b2",
+    "../one_digit/field271.json": "7abce630555b54f9be83581ab90690b377c3277448135481ece0b339a0e8483a",
+    "../one_digit/field271.py": "db42c3f7c866d431a1a854745785218f8d8d2e2e5a20a31ca101a05457a22ca5",
+    "../one_digit/field273.json": "3b6f1b63f7164e8604cfce23f702d92f29ce17564fe48b4ec0e402f1eacba1d7",
+    "../one_digit/field273.py": "d132e5240f95252681049c2d92cbbb8d8315a74b3a89972f6f207dd16815fa70",
+    "../one_digit/first272.json": "84c253ea9849bc86d1bbbb463c20d8dc83ae1f48adb0ff97d7060dadb0bbc1f5",
+    "../one_digit/grade254.py": "ff7ee4fe269dcf5822ddb628f53e8da5371e73833b752ae40cd12936ea0a3ac8",
+    "../one_digit/grade273.json": "abeea646646d67f0706dfa8c9030b2a50cde817e81be2ceb85202c80343461c5",
+    "../one_digit/grade273.py": "d3b91e0511e8e26a7feb89ccc8dbe5b398eff2df120563d9b3ad46765c0c8120",
+    "../one_digit/mixture273.json": "f9576d5c3361a496eafb2bd55ffd516cf6fde1f6cd8e5fe4be5b1a5dfc4b88c1",
+    "../one_digit/mixture273.py": "44338aab43837598afd6c4a8b9511f42fefe1989e2b5f6576d5a2fc997f5c9db",
+    "../one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca",
+    "../one_digit/theory194.py": "be160a54bf3918eb37eb10f1da18ed9892da96f7757fa3819235c479adea8cfb",
+    "../one_digit/tight271.json": "73e12f866c3f6b34e0dda97315073b96aa9c79b4ad73ff823de4216f0b423f72",
+    "../one_digit/tight271.py": "3b29f58ce207969eb265fc1824b8caec3d9dfcdd27b400c06abccb65b2befcaa",
+    "../one_digit/trials271.json": "80defbbfaadf1d538eaf572df622e66f2c58cb9ed83125effa231334e06c3ded",
+    "../one_digit/verify188.py": "abe9e60517b3aa80fd16f79215b6fbcd785fa95b734484b770f07072622f3576",
+    "../one_digit/verify273.py": "fb9c1644e5a6d3cb8dc487415e1e86e3c5f05bcfe8660e310619adbc5510abb4",
+    "../one_digit/wall271.json": "7b7e90cc69f1bc86f1782049db9f06a0897bc289d5e20e5a26d82ee6761e2cd6",
+    "../one_digit/wall271.py": "a0c0a4dc599b28301332d599f3e474fde35c57c0ddad294d35798199df8d6487"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "f4b0637e327065d6269b08a096f491b96dfa77f8b98b378f92c18ce94159f383",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "primon_guard273.mechanism.json",
+    "mechanism_id": "primon_guard273",
+    "mechanism_receipt_hash": "db3f9dec9e1f5281e9582847b0b781b16d71398beb501bbc1575d747e4642f85",
+    "numerical_results": [
+      {
+        "actual": 4.0,
+        "description": "Replay transfers",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "transfers"
+      },
+      {
+        "actual": 8.0,
+        "description": "Replay fits",
+        "error": null,
+        "passed": true,
+        "predicted": 8.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "fits"
+      },
+      {
+        "actual": 44.0,
+        "description": "Replay samples",
+        "error": null,
+        "passed": true,
+        "predicted": 44.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "samples"
+      },
+      {
+        "actual": 4.0,
+        "description": "Replay dropped",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "dropped"
+      },
+      {
+        "actual": 602523542096.0,
+        "description": "Replay mixed_lower",
+        "error": null,
+        "passed": true,
+        "predicted": 602523542096.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "mixed_lower"
+      }
+    ],
+    "record_sha256": "f66a34f8b01f2b2be9f16c47a40b525fa20c27c5a30a62eb57807ce70f01d6c7",
+    "upstream_receipt_hash": "7de64f4bc6ffae0efb158e8e114443c8e07bb98d506d82038e7825ecdace18f6"
+  },
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "f4b0637e327065d6269b08a096f491b96dfa77f8b98b378f92c18ce94159f383",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "primon_guard273.mechanism.json",
+      "mechanism_id": "primon_guard273",
+      "mechanism_receipt_hash": "db3f9dec9e1f5281e9582847b0b781b16d71398beb501bbc1575d747e4642f85",
+      "numerical_tests_passed": 5,
+      "numerical_tests_run": 5,
+      "producer": "formalgen_evidence",
+      "record_sha256": "f66a34f8b01f2b2be9f16c47a40b525fa20c27c5a30a62eb57807ce70f01d6c7"
+    },
+    "operation": "evidence_primon_guard273",
+    "parent_receipt_hash": "db3f9dec9e1f5281e9582847b0b781b16d71398beb501bbc1575d747e4642f85",
+    "post_sha256": "2d021e24abf81f87eabf3a4a0e603832774c7ddb72cf0e6f054b5fea1d8b7ed1",
+    "pre_sha256": "f66a34f8b01f2b2be9f16c47a40b525fa20c27c5a30a62eb57807ce70f01d6c7",
+    "pure_catalytic": false,
+    "receipt_hash": "af5bc7fd1d7ed62a309dc15683ad724357b2593dd30eba7d6e538865aa6130a4",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "scope": "First strict margin tick. No formal PDE or Hecke analysis.",
+  "transfers": [
+    {
+      "final": {
+        "guard": 15
+      },
+      "initial": {
+        "raw": 1
+      },
+      "lock": "25a0b8270b5a49f51159627e2fa417980db7ed292b2ec57e442e43ea35c41516",
+      "mid": {
+        "fee": 14
+      },
+      "point": "ba44463e087602d9a6afbf92ffb1f57b7ffdaff4dcbe6819f980d023053e4c67",
+      "sufficient": true
+    },
+    {
+      "final": {
+        "guard": 140000000001
+      },
+      "initial": {
+        "raw": 10000000000
+      },
+      "lock": "a5aa7634a2d0b30b4f1ff1eecee91a61de86340eb6d78ef310972d061d9fad68",
+      "mid": {
+        "fee": 140000000000
+      },
+      "point": "c4c0a4be390fc7d3b93eadf6c853f53fc1e21fe715a7c2fd59363d2037e64340",
+      "sufficient": true
+    },
+    {
+      "final": {
+        "guard": 208592818071
+      },
+      "initial": {
+        "raw": 14899487005
+      },
+      "lock": "2a99fffa6a4bca149dcc111590e6f31c54ef00078b75d6ca094327535687ef7d",
+      "mid": {
+        "fee": 208592818070
+      },
+      "point": "655602f24c9a9c15d005b8ac82898f5846c53d4b6e004b41e55a5b318713a276",
+      "sufficient": true
+    },
+    {
+      "final": {
+        "guard": 208592818085
+      },
+      "initial": {
+        "raw": 14899487006
+      },
+      "lock": "df4e9e59df80fb914b3ee33b5fcd70a1641b8d1bf8a57a70b346ad5716a830ca",
+      "mid": {
+        "fee": 208592818084
+      },
+      "point": "adf2683d82f9e94a5aa336dbe5b540c1b9d88188fc41c164e902701ba65e199f",
+      "sufficient": false
+    }
+  ]
+}
