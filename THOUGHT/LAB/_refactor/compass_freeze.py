@@ -5,6 +5,7 @@ Verify hashes from Git blobs only. Report inferred, unpinned imports separately.
 """
 import argparse
 import ast
+import json
 from functools import cache
 from hashlib import sha256
 import os
@@ -76,6 +77,52 @@ def import_warnings(pins, blobs, dirty, read):
                 pending.add(target)
 
 
+# FormalGen 2a610d8c3 replaced certification envelopes in place. These
+# exact parents still bind the original bytes. Never substitute a new digest.
+RESEALED = {
+    "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/hidden_41/corollary.json": {
+        "revision": "8e0708cc77d58213993f0fe5a815e052bbe3ff50",
+        "root_sha256": "967a97ea05f6437a8186bd048f5994f114d6f849cc3b2167c4e38f99fdbfdbd4",
+        "certified": {
+            "evidence_lower.json": "d3deab791a184499d3849076c1db04362b26d97748cac2002528bc6d7a98437f",
+            "evidence_upper.json": "d0581bb67485017591238186b9832682afef970eb6dab7afc1c784e51f59a196"
+        }
+    },
+    "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/t200_locks.json": {
+        "revision": "535994eb251a3b73c6c3247b0b8cd11f69a0565d",
+        "root_sha256": "7392d0a9945625e779ddfe0a0c7dafd7713bee3f13b799c0d260649f5d43524d",
+        "certified": {
+            "evidence_difference.json": "4df1a8bfaae2ab3e139ccf075180c61b3a19b4b64df41c6d16c63f2f1c5ed11e",
+            "evidence_inversion.json": "26d634f0473c4e8e704b4f222dae7f25941d80b6d9091efb8c02951d059660e7"
+        }
+    }
+}
+
+
+def historical_reader(root, read, restored):
+    rule = RESEALED.get(root.as_posix())
+    if not rule or sha256(read(root)).hexdigest() != rule["root_sha256"]:
+        return read
+
+    def original(path):
+        live = read(path)
+        if path.parent != root.parent or path.name not in rule["certified"]:
+            return live
+        if sha256(live).hexdigest() != rule["certified"][path.name]:
+            return live  # The ordinary pin check still applies.
+        old = graph.git("show", f'{rule["revision"]}:THOUGHT/LAB/{path}')
+        before, after = json.loads(old), json.loads(live)
+        for key in ("receipt", "formalgen_certification"):
+            before.pop(key)
+            after.pop(key)
+        if before != after:
+            raise ValueError(f"Measurement changed in reseal: {path}")
+        restored.add(path)
+        return old  # Measurements checks the original hash and nested pins.
+
+    return original
+
+
 def check(roots, revision=None):
     if not roots:
         return True
@@ -95,9 +142,12 @@ def check(roots, revision=None):
         try:
             if not is_record(root) or ".." in root.parts:
                 raise ValueError(f"Expected a Lab-relative Compass record: {root}")
-            inputs = Measurements(read)
+            restored = set()
+            inputs = Measurements(historical_reader(root, read, restored))
             inputs.record(root, sha256(read(root)).hexdigest())
             inputs.verify()
+            if restored:
+                print(f"[compass] Historical receipts verified for {root}: {len(restored)} resealed inputs")
             if len(inputs.pins) == 1:
                 print(f"[compass] SKIP {root}: no recognized file fields")
                 continue

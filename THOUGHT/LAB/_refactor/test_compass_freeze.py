@@ -116,3 +116,19 @@ def test_changed_lab_gate_propagates_freeze_failure(monkeypatch):
 def test_named_inputs_follow_sibling_and_lab_paths():
     roots = [COMPASS / name / "results.json" for name in ("selective_resolution", "discovery_law")]
     assert freeze.check(roots, "94ee5372")
+
+
+@pytest.mark.parametrize("name,rule", freeze.RESEALED.items())
+def test_exact_historical_receipts_survive_reseal(name, rule, capsys):
+    assert freeze.main(["--revision", rule["revision"], name]) == 0
+    assert freeze.main(["--revision", "2a610d8c3", name]) == 0
+    assert "2 resealed inputs" in capsys.readouterr().out
+    root = freeze.Path(name)
+    evidence = root.with_name(next(iter(rule["certified"])))
+    blobs = freeze.inventory("2a610d8c3")
+    def read(path):
+        return freeze.graph.git("cat-file", "blob", blobs[path]) + (b" " if path == evidence else b"")
+    inputs = freeze.Measurements(freeze.historical_reader(root, read, set()))
+    inputs.record(root, rule["root_sha256"])
+    with pytest.raises(ValueError, match="Evidence drift"):
+        inputs.verify()
