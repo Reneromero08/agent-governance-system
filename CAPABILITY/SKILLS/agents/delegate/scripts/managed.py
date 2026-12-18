@@ -135,23 +135,35 @@ def evidence(db, sid, commands):
     return edits, checks, passed
 
 
-def resume(api, env, scratch, key):
+def resume(api, env, scratch, key, *, shared=False):
     previous = api.load_receipt(scratch, key)
     check(previous.get("mode", "managed") == "managed", "Expected a managed receipt")
     sid = previous["session"]
     with api.database(env) as db:
         api.verify(db, sid, True)
-        text = api.session_input(db, sid, "managed")
+        latest = api.session_input(db, sid, "managed")
+        history = [json.loads(raw)["text"].strip() for raw, in db.execute(
+            "SELECT data FROM session_message WHERE session_id=? AND type='user' ORDER BY seq",
+            (sid,))]
+        check(history and history[-1] == latest, "Session changed during review")
+        managed = [body for body in history if body.startswith(RULES)]
+        manual = len(history) - len(managed)
+        check(shared or not (manual or previous.get("shared")),
+              "Direct conversation detected. Resume managed with shared=true for text-only review.")
+        check(managed, "No managed prompt in session")
+        text = managed[-1]
+        check(hashlib.sha256(text.encode()).hexdigest() == previous["prompt_sha256"],
+              "Stale or mismatched managed receipt")
         message = json.loads(text.rsplit("\n\n", 1)[-1])
-        check(text.startswith(RULES) and message["turn"] == key and ("goal" not in previous or message["goal"] == previous["goal"])
-              and hashlib.sha256(text.encode()).hexdigest() == previous["prompt_sha256"],
+        check(message["turn"] == key and ("goal" not in previous or message["goal"] == previous["goal"]),
               "Stale or mismatched managed receipt")
         previous["goal"] = message["goal"]  # Bound by the verified prompt digest.
+        if shared:
+            check(not previous["hashes"], "Shared review needs a session without edit grants")
+            previous.update(passed=False, manual_messages=manual)
+            return previous
         granted = set()
-        for raw, in db.execute("SELECT data FROM session_message WHERE session_id=? AND type='user'",
-                               (sid,)):
-            body = json.loads(raw)["text"]
-            check(body.startswith(RULES), "Unexpected external session input")
+        for body in managed:
             granted.update(json.loads(body.rsplit("\n\n", 1)[-1]).get("files", {}))
         check(granted == previous["hashes"].keys(), "Unverified file scope in receipt")
         previous["passed"] = evidence(db, sid, message.get("commands", []))[2]
@@ -192,19 +204,30 @@ def commit(api, previous, request):
     return dict(commit=rev, session=previous["session"], files=paths)
 
 
+def shared_review(request, phase):
+    if "shared" not in request:
+        return False
+    check(request["shared"] is True and phase == "managed" and "receipt" in request and
+          request.keys() <= {"receipt", "instruction", "review", "shared"},
+          "Shared review requires a receipt and text only. No grants or commits.")
+    return True
+
+
 def execute(api, scratch, request, phase):
     check(isinstance(request, dict), "Expected a JSON object")
+    shared = shared_review(request, phase)
     # Serialize resumes. A second writer must see the first turn's updated session.
     store, writer = api.session_store()
     with writer.open_auto(store / "delegate-managed.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        previous = resume(api, os.environ, scratch, request["receipt"]) if "receipt" in request else {}
+        previous = (resume(api, os.environ, scratch, request["receipt"], shared=shared)
+                    if "receipt" in request else {})
         if phase == "commit":
             check(previous and set(request) == {"receipt", "approved", "message"},
                   "Commit requires a managed receipt, approved hashes and message")
             api.environment(scratch, False)
             return commit(api, previous, request)
-        allowed = {"receipt", "instruction", "read", "files", "commands", "review"} if previous else {
+        allowed = {"receipt", "instruction", "read", "files", "commands", "review", "shared"} if previous else {
             "goal", "instruction", "read", "commands"}
         check(request.keys() <= allowed, "Unexpected fields for this managed phase")
         goal = previous.get("goal", request.get("goal"))
@@ -214,11 +237,14 @@ def execute(api, scratch, request, phase):
         key = secrets.token_hex(16)
         runtime = scratch/"delegate-runtime"
         check(runtime.resolve() == runtime, "Invalid runtime path")
-        writer.mkdir_tmp(runtime, parents=False)
-        env, contract = api.environment(runtime, True, rules)
+        # The durable receipt writer has no authority over managed Scratch.
+        api.GuardedWriter.for_directory(scratch).mkdir_tmp(runtime, parents=False, exist_ok=True)
+        env, contract = api.environment(runtime, not shared, rules, shared_review=shared)
         env.update(XDG_CONFIG_HOME=str(runtime/"config"), XDG_STATE_HOME=str(runtime/"state"),
                    GIT_OPTIONAL_LOCKS="0", PYTHONDONTWRITEBYTECODE="1")
-        api.preflight(env, True, rules)
+        api.preflight(env, not shared, rules)
+        if shared:
+            contract += "\nShared review. Prior messages are context only. No tools or helpers. Answer in text."
         files = request.get("files", {})
         prompt = "\n\n".join((RULES, contract, json.dumps(dict(request, goal=goal, turn=key))))
         prefix = sandbox(env, runtime, files)
@@ -231,7 +257,15 @@ def execute(api, scratch, request, phase):
               "Another editor changed a previously reviewed file")
         with api.database(env) as db:
             _, checks, passed = evidence(db, report["session"], request.get("commands", []))
+            if shared:
+                check(not db.execute(
+                    "SELECT 1 FROM session_part p JOIN session_message m ON m.id=p.message_id "
+                    "AND m.session_id=p.session_id WHERE p.session_id=? AND p.type='tool' "
+                    "AND m.seq>(SELECT max(seq) FROM session_message WHERE session_id=? AND type='user')",
+                    (report["session"], report["session"])).fetchone(), "Unexpected shared tool use")
+                report.update(shared=True, manual_messages=previous["manual_messages"])
         api.save_receipt(key, mode="managed", session=report["session"], hashes=current,
+                         shared=shared,
                          prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                          children=report["children"], previous=request.get("receipt"))
         return dict(report, receipt=key, hashes=current, checks=checks, passed=passed)

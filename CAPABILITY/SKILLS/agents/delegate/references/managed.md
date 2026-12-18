@@ -7,7 +7,7 @@ When the user says supervision only, delegate investigation, edits, tests and co
 1. **Discover read-only.** Ask for a ranked, evidenced candidate, affected consumers, exact paths and a check that would disprove the finding. For cross-project work start with a compact graph query. Confirm the relevant code and current ownership. A graph edge is a lead. Archived inputs, historical experiments and active lanes require particular care.
 2. **Authorize narrowly.** Resume with the latest receipt, reviewed file hashes and exact commands. Preserve live files, readers versus writers, fallback behavior and unrelated work. For a bug ask for the original failure, then passing regression and related checks. Send corrections to this same lead with fresh grants.
 3. **Review independently.** Inspect all changed hunks, test outputs and exit codes. Check negative cases and unintended consumers. Record material corrections, rejected proposals, scope drift and independent successes in the next review field. Use evidence over multiple tasks to expand responsibility. Keep a short handoff of decisions, paths and unresolved risks when context grows. Avoid repeated failed queries, broad dumps and restarting exploration.
-4. **Finish within authority.** If a local commit is authorized and review passes, use the dispatcher's separate `commit` step for the exact tested hashes. Never give the model unrestricted Git access. No automatic push. If blocked, preserve the work and report what remains.
+4. **Finish within authority.** The parent/main agent is the commit authority for work it is executing (do not stall asking the user for each commit). When review passes, authorize the dispatcher's separate `commit` step for the exact tested hashes (or commit directly with explicit paths). Never give the model unrestricted Git access. No automatic push. If blocked, preserve the work and report what remains.
 
 ## Requests
 
@@ -22,6 +22,20 @@ Run `python3 -B "$dispatch" managed` with one JSON object on stdin. Start in the
 The first call cannot grant edits. The dispatcher pins the lead and checks completed descendants. It uses Linux Bubblewrap with a read-only checkout, writable OpenCode runtime data and explicit per-file mounts. It needs the installed OpenCode Go CLI, its local session database and disk-backed Scratch (Codex-managed inside Codex turns, or a non-RAM disk-backed directory / default `LAW/CONTRACTS/_runs/_tmp/delegate` for Antigravity, Gemini CLI, and other coordinators). Treat allowed tests as code execution and inspect them first.
 
 ### Resume, implement or correct
+
+If the owner chats directly with an existing read-only lead, resume that
+same session from its original directory with the latest managed receipt.
+Use this format for each subsequent review, including a pinned reviewer in
+a sibling repository.
+
+```json
+{"receipt":"LATEST_RECEIPT","shared":true,"instruction":"Review the proposed controls in this message."}
+```
+
+Shared review preserves direct messages as context. It verifies the latest
+managed turn, directory, agent, provider, model and completion. It denies
+tools, helpers, file grants and commits. A session with edit grants cannot
+switch to shared review. Direct messages never supply test evidence.
 
 Use only the latest `receipt`. The dispatcher verifies the original working directory, session, model, last input and goal. A receipt is a reference to evidence, never permission to expand scope. Do not resume the session manually.
 

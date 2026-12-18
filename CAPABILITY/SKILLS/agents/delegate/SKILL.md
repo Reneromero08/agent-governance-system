@@ -7,7 +7,7 @@ metadata:
 
 # /delegate
 
-**Version:** 1.7.0
+**Version:** 1.8.0
 
 **Status:** Active
 
@@ -33,6 +33,17 @@ You coordinate from the user's current conversation. A bare `/delegate` runs reg
 dispatch="$(git rev-parse --show-toplevel)/CAPABILITY/SKILLS/agents/delegate/scripts/dispatch.py"
 ```
 
+For NEO, start both regular phases at the sibling `Neo3000` checkout root.
+Set the dispatcher path there with
+
+```bash
+dispatch="../agent-governance-system/CAPABILITY/SKILLS/agents/delegate/scripts/dispatch.py"
+```
+
+Keep that exact directory across phases so OpenCode and the verified receipts
+agree. Start a fresh exploration if the prior receipt belongs to AGS. This
+route allows text responses only and grants no managed file or commit access.
+
 ## Regular delegation (default)
 
 Pipeline: **Explore -> Main Agent Review & Manage -> Work Swarm -> Fresh DeepSeek Reviewer Batch -> Main Agent Final Review & Finish**.
@@ -41,7 +52,7 @@ Pipeline: **Explore -> Main Agent Review & Manage -> Work Swarm -> Fresh DeepSee
 2. **Main agent review & manage:** Read compact summaries of all explore reports, verify the cited evidence yourself, resolve conflicts and state your conclusion. Write a crisp synthesis and concrete acceptance criteria.
 3. **Work swarm:** Send concrete assignments to Flash. Split independent work and sequence dependent work. Work agents may use direct text-only Flash helpers.
 4. **Fresh DeepSeek reviewer batch (before main-agent review):** Once workers return (and after running any safe checks/tests whose concise outputs can be passed as context), launch a fresh batch of DeepSeek Flash reviewers (via `explore` or `work` on a new review pass) to red-team the worker outputs for bugs, missing controls, edge cases, contract drift, or gaps. Send clear fixes back to Flash if warranted.
-5. **Main agent final review & finish:** Review the reviewer findings, actual diffs, and live verification outputs yourself. Integrate and verify authorized edits (never execute generated shell text blindly). If the swarm left anything lacking, do not hold back — directly finish and polish whatever delegation missed to full excellence.
+5. **Main agent final review & finish:** Review the reviewer findings, actual diffs, and live verification outputs yourself. Integrate and verify authorized edits (never execute generated shell text blindly). If the swarm left anything lacking, do not hold back — directly finish and polish whatever delegation missed to full excellence. The main agent is the commit authority for work it is executing (do not stall asking the user for each commit; never push automatically).
 
 ```bash
 python3 -B "$dispatch" explore <<'JSON'
@@ -56,7 +67,7 @@ Report the actual route, what ran, what you verified, material corrections, limi
 
 ## Optional extensions
 
-- [Managed](references/managed.md) for supervision-only work, a persistent Flash lead or direct Flash edits and tests.
+- [Managed](references/managed.md) for supervision-only work, a persistent Flash lead or direct Flash edits and tests. When the owner chats with a pinned read-only lead, use `shared: true` on the same receipt for text-only reviews.
 - [Complementary](references/complementary.md) for a requested Compass swarm or independent perspectives that need separate evidence.
 - [Token management](references/tokens.md) when prompts overlap, a session grows long or the user wants to limit usage. Use judgment in any mode.
 - [Feedback loop](references/feedback.md) when a user corrects the workflow, repeated friction is observed, or a previous improvement needs checking. Apply it within the chosen mode.

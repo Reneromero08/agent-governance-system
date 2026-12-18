@@ -2,6 +2,18 @@
 
 # Changelog
 
+## 2026-12-17 — Delegate commit authority
+
+- Clarify in `CAPABILITY/SKILLS/agents/delegate/SKILL.md` and `references/managed.md` that the parent/main agent is the commit authority for work it is executing, rather than stalling on the user for each commit.
+
+## 2026-12-16 — NEO delegate bookkeeping
+
+- Allow regular text exploration and directed work at the sibling Neo3000 root. Preserve exact receipt directory checks, model verification and managed access restrictions.
+
+## 2026-12-16 — Shared DeepSeek reviews
+
+- Let a verified read-only delegate resume after direct conversation in its original workspace. Shared review denies tools, helpers, test credit and commits. Private managed edits still require an uninterrupted receipt history.
+
 ## 2026-12-16 — Release gate scheduling
 
 - Run the full FormalGen check alongside MCP governance, contracts and tests after the critic passes. Wait for both before checking HEAD, tree state and issuing a receipt. Keep pytest environment overrides local to test subprocesses. Use `--full --serial` for comparison. A missing science checker now fails a required science run.

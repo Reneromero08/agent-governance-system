@@ -64,13 +64,28 @@ def command(env, *args, prompt=None, prefix=()):
     return result.stdout
 
 
-def environment(scratch, work, grants=()):
+def neo_regular(cwd, top, phase, work, grants, shared_review):
+    """Only regular text jobs in the original sibling checkout, never managed access."""
+    neo = ROOT.parent / "Neo3000"
+    return (phase == ("work" if work else "explore") and not grants and not shared_review
+            and cwd == top == neo and not neo.is_symlink()
+            and (neo / ".git").is_dir() and not (neo / ".git").is_symlink()
+            and (neo / "lab/CAT_CHAT.md").is_file())
+
+
+def environment(scratch, work, grants=(), *, shared_review=False, regular_phase=None):
     """The interactive ags-lab wrapper puts cwd before the subcommand. Use its
     runtime and checks but pass 'run' first for noninteractive workers."""
     cwd = Path.cwd().resolve()
     top = Path(subprocess.check_output(
         ["git", "rev-parse", "--show-toplevel"], text=True).strip()).resolve()
-    require(top == ROOT == lab.REPO_ROOT.resolve(), "Use the assigned AGS checkout.")
+    # An existing pinned reviewer can live in a sibling repository. Its
+    # receipt and live session must already have matched this exact cwd.
+    require(ROOT == lab.REPO_ROOT.resolve() and
+            (top == ROOT or (shared_review and not work and not grants) or
+             neo_regular(cwd, top, regular_phase, work, grants, shared_review)),
+            "Use the assigned AGS checkout, Neo3000 root for regular text jobs, "
+            "or a verified text-only shared review.")
     in_lab = cwd.is_relative_to(lab.LAB_ROOT.resolve())
     env = lab.runtime_environment(scratch)
     if not in_lab:
@@ -374,7 +389,7 @@ def main():
         print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
         return
     jobs, brief = prepare(request, work, scratch)
-    env, contract = environment(scratch, work)
+    env, contract = environment(scratch, work, regular_phase=args.phase)
     preflight(env, work)
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
         futures = [pool.submit(dispatch, env, contract, job, brief, work) for job in jobs]

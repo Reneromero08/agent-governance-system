@@ -39,6 +39,30 @@ class SessionTests(unittest.TestCase):
                         (sid+"1", sid, "assistant", 2, json.dumps(dict(model=model, finish="stop"))))
         return text
 
+    def test_neo_text_only(self):
+        neo = api.ROOT.parent / "Neo3000"
+        cases = Path(api.__file__).parents[1] / "fixtures/neo.json"
+        with patch.object(Path, "is_dir", return_value=True), \
+             patch.object(Path, "is_file", return_value=True), \
+             patch.object(Path, "is_symlink", return_value=False) as link:
+            for phase, work, ok in json.loads(cases.read_text()):
+                self.assertEqual(api.neo_regular(neo, neo, phase, work, (), False), ok)
+            for cwd, top, grants in [(neo/"sub", neo, ()), (neo, api.ROOT, ()),
+                                     (neo, neo, [api.HELP]), (neo.parent, neo.parent, ())]:
+                self.assertFalse(api.neo_regular(cwd, top, "work", True, grants, False))
+            link.return_value = True
+            self.assertFalse(api.neo_regular(neo, neo, "explore", False, (), False))
+
+    def test_regular_explore_receipt_rejects_different_directory(self):
+        for sid in ("one", "two"):
+            self.session(sid, "explore")
+        receipt = dict(mode="explore", goal_sha256=api.text_digest("fix"),
+                       sessions=["one", "two"])
+        self.assertEqual(api.verify_exploration(self.db, receipt), "fix")
+        self.db.execute("UPDATE session_v2 SET directory=? WHERE id=?", ("elsewhere","two"))
+        with self.assertRaisesRegex(ValueError, "Wrong session directory"):
+            api.verify_exploration(self.db, receipt)
+
     def test_directed_fixture(self):
         fixture = Path(api.__file__).parents[1]/"fixtures/square.json"
         request = json.loads(fixture.read_text())["explore"]
@@ -128,6 +152,71 @@ class SessionTests(unittest.TestCase):
             receipt["hashes"]["extra.py"] = "abc"
             with self.assertRaises(ValueError):
                 managed.resume(api, {}, None, KEY)
+
+    def test_shared_review_keeps_chat_out_of_grants_and_test_credit(self):
+        text = self.session("lead")
+        receipt = dict(session="lead", hashes={}, prompt_sha256=api.text_digest(text))
+        def add(seq, body):
+            self.db.execute("INSERT INTO session_message VALUES(?,?,?,?,?)",
+                            (str(seq), "lead", "user", seq, json.dumps(dict(text=body))))
+        fixture = Path(api.__file__).parents[1]/"fixtures/shared.json"
+        for seq, body in enumerate(json.loads(fixture.read_text())["direct"], start=3):
+            add(seq, body)
+        self.db.commit()
+        with patch.object(api, "load_receipt", return_value=receipt), \
+                patch.object(api, "database", return_value=self.db):
+            with self.assertRaisesRegex(ValueError, "shared=true"):
+                managed.resume(api, {}, None, KEY)
+            got = managed.resume(api, {}, None, KEY, shared=True)
+            self.assertEqual((got["manual_messages"], got["hashes"], got["passed"]), (2, {}, False))
+            receipt["hashes"] = {"test.py":"fake"}
+            with self.assertRaisesRegex(ValueError, "edit grants"):
+                managed.resume(api, {}, None, KEY, shared=True)
+            receipt["hashes"] = {}
+            add(5, text.replace("fix", "other"))
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                managed.resume(api, {}, None, KEY, shared=True)
+
+    def test_shared_review_is_explicit_and_denies_authority(self):
+        fixture = Path(api.__file__).parents[1]/"fixtures/shared.json"
+        req = dict(json.loads(fixture.read_text())["review"], receipt=KEY)
+        self.assertTrue(managed.shared_review(req, "managed"))
+        for extra in ({"files":{}}, {"read":[]}, {"commands":[]}, {"shared":"true"}):
+            with self.assertRaises(ValueError):
+                managed.shared_review({**req, **extra}, "managed")
+        with self.assertRaises(ValueError):
+            managed.shared_review(req, "commit")
+        with self.assertRaises(ValueError):
+            managed.shared_review(dict(shared=True), "managed")
+
+    def test_shared_review_uses_latest_managed_turn_and_original_workspace(self):
+        old = self.session("lead")
+        self.db.execute("INSERT INTO session_message VALUES(?,?,?,?,?)",
+                        ("direct", "lead", "user", 3, json.dumps(dict(text="new idea"))))
+        key = "2"*32
+        latest = managed.RULES+"\n\n"+json.dumps(dict(turn=key, goal="fix", shared=True))
+        self.db.execute("INSERT INTO session_message VALUES(?,?,?,?,?)",
+                        ("new", "lead", "user", 4, json.dumps(dict(text=latest))))
+        self.db.commit()
+        old_receipt = dict(session="lead", hashes={}, prompt_sha256=api.text_digest(old))
+        new_receipt = dict(session="lead", shared=True, hashes={}, prompt_sha256=api.text_digest(latest))
+        with patch.object(api, "database", return_value=self.db), \
+                patch.object(api, "load_receipt", side_effect=lambda s,k:
+                             {KEY:old_receipt,key:new_receipt}[k]):
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                managed.resume(api, {}, None, KEY, shared=True)
+            self.assertEqual(managed.resume(api, {}, None, key, shared=True)["manual_messages"],1)
+            self.db.execute("UPDATE session_v2 SET directory='elsewhere'")
+            with self.assertRaisesRegex(ValueError, "Wrong session"):
+                managed.resume(api, {}, None, key, shared=True)
+
+    def test_sibling_directory_cannot_get_grants(self):
+        with patch.object(api.subprocess, "check_output", return_value="/other-project"):
+            for work, rules in ((True, []), (False, [api.HELP])):
+                with self.assertRaisesRegex(ValueError, "assigned AGS"):
+                    api.environment(None, work, rules, shared_review=True)
+            with self.assertRaisesRegex(ValueError, "assigned AGS"):
+                api.environment(None, False)
 
     def test_resume_cli_uses_exact_session_and_returns_only_final_text(self):
         text = self.session("lead")
