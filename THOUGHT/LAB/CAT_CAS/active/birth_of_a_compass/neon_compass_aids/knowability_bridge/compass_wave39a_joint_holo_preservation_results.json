@@ -1,0 +1,6959 @@
+{
+  "arms": {
+    "ablation_disable_update": {
+      "K": 659,
+      "abstentions": 128,
+      "calibration_credits": 276,
+      "correct_stable": 0,
+      "holo_bytes": 29954,
+      "holo_roundtrip_exact": true,
+      "search_ops": 17410,
+      "setup_ops": 212,
+      "test_reads": 128,
+      "verify_ops": 1040,
+      "wrong_releases": 0
+    },
+    "adaptive_learner": {
+      "K": 643,
+      "abstentions": 8,
+      "calibration_credits": 276,
+      "correct_stable": 120,
+      "holo_bytes": 27906,
+      "holo_roundtrip_exact": true,
+      "search_ops": 17410,
+      "setup_ops": 212,
+      "test_reads": 128,
+      "verify_ops": 1040,
+      "wrong_releases": 0
+    },
+    "fixed_full_joint": {
+      "K": 562,
+      "abstentions": 8,
+      "calibration_credits": 256,
+      "correct_stable": 120,
+      "holo_bytes": 20576,
+      "holo_roundtrip_exact": true,
+      "search_ops": 16384,
+      "setup_ops": 144,
+      "test_reads": 128,
+      "verify_ops": 768,
+      "wrong_releases": 0
+    },
+    "fixed_preserve_pairings": {
+      "K": 917,
+      "abstentions": 56,
+      "calibration_credits": 384,
+      "correct_stable": 72,
+      "holo_bytes": 48864,
+      "holo_roundtrip_exact": true,
+      "search_ops": 20288,
+      "setup_ops": 400,
+      "test_reads": 128,
+      "verify_ops": 1792,
+      "wrong_releases": 0
+    },
+    "fixed_two_pair_cover": {
+      "K": 670,
+      "abstentions": 60,
+      "calibration_credits": 256,
+      "correct_stable": 68,
+      "holo_bytes": 33896,
+      "holo_roundtrip_exact": true,
+      "search_ops": 18976,
+      "setup_ops": 272,
+      "test_reads": 128,
+      "verify_ops": 1280,
+      "wrong_releases": 0
+    },
+    "masked_no_access": {
+      "K": 785,
+      "abstentions": 128,
+      "calibration_credits": 224,
+      "correct_stable": 0,
+      "holo_bytes": 49440,
+      "holo_roundtrip_exact": true,
+      "search_ops": 44032,
+      "setup_ops": 416,
+      "test_reads": 128,
+      "verify_ops": 1792,
+      "wrong_releases": 0
+    },
+    "matched_break_pairing_sham": {
+      "K": 643,
+      "abstentions": 8,
+      "calibration_credits": 276,
+      "correct_stable": 8,
+      "holo_bytes": 27906,
+      "holo_roundtrip_exact": true,
+      "search_ops": 17410,
+      "setup_ops": 212,
+      "test_reads": 128,
+      "verify_ops": 1040,
+      "wrong_releases": 112
+    }
+  },
+  "gate_evaluation": {
+    "ablation_matches_adaptive": false,
+    "adaptive_correct_stable": 120,
+    "adaptive_wrong_releases": 0,
+    "baseline_arm": "fixed_full_joint",
+    "baseline_correct_stable": 120,
+    "credit_awarded": false,
+    "fixed_dominance": {
+      "fixed_full_joint": true,
+      "fixed_preserve_pairings": false,
+      "fixed_two_pair_cover": false
+    },
+    "holo_roundtrip_exact": true,
+    "mue_delta": 0,
+    "mue_metric": "correct_stable",
+    "mue_min_delta": 1,
+    "reasons": [
+      "fixed_comparator_ties_or_beats_adaptive:fixed_full_joint",
+      "below_minimum_useful_effect_over_best_fixed_baseline"
+    ],
+    "sham_matches_adaptive": false,
+    "verdict": "WITHHELD"
+  },
+  "instances": [
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:3798911a6ede009b8c0cd16ab55aba14e32f0e127d4d850e5491e5199f1e34bf",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:a115b3812e3185a68d7cb289ad4a90a03ee38916833bd36ad4f251b4f4706a05",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:a334ac10e5fe9c971750546a3867a08648e5b4bc3a5f9befb410e17f44e9e5b7",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:f6561ed333b78b24b90972d4d5022f6de3657e512120666390931745b18f3be4",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:170c8f3ee8366fb7e415f711638afd7142b99bb1e3b5ed70dff9480e01b415f8",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:36b764def011803587bc3a98a0acc002dccf23ff0186dc0c1de9cc8b6f7d1ab6",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:ca3486a5bf48e5abd00a41d8693a8f192ba5771ede6cb53220435e0b1eb5e9cc",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:037946b3656f8b5be30837fc20e6f11530d7ee30003ba57fd6228ecceb064280",
+      "index": 0,
+      "regime": "pair",
+      "seed": 39001,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:4123a6f0dcb11d080f262017b842535852be0e418d5aeb92c2fb5fcb0965fd3a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:efcaf4fc4ed12205fe446c6c1299ef8fa9d16b453f1caf04b4d17290309d7dd4",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:b168f16862bf1956130c4f53a670ea5b9eaf40a5f6e7a53a682a97a283ce71ac",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:91cbad16c7256486f919887a7a0032df3d10ccef2b031d73913ec6810edce94f",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:c83c0a5320afa773a9e82ec01d1330def1a108eba431f65e029d3154615a694a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:b8cdade03bf35a8f949969f213d314b96c429db4c2641033c0ea057d1128624a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:d5dc8d11afbb53204c02b1984a866e52c4efc9b37fee72e01d55a3311218d533",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:6496c44fa2767fcee1d9081180c11a4250ea65f46ed11edd636cb6c6d8ffbaf4",
+      "index": 1,
+      "regime": "xor",
+      "seed": 39038,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:d5114b8f43ff547a03ed4777633f2676a96fc3b51488c92cffdeeac2e3446ee8",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:a9e5fdbaa6bfa9700597c18067033e8aca294453d55f3b7ee182a9fe2dc6cdf9",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1274,
+          "holo_digest": "sha256:6ad927eecc83882bac95a45c6ed66c4e246c9ec844dda1912086b262f6e115b3",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 2,
+          "calibration_credits": 24,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 3018,
+          "holo_digest": "sha256:d89b4f99095288a3479be185126f284d411079998ee1e016dd4afe9e79225ef0",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1184,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 4,
+          "calibration_credits": 16,
+          "correct_stable": 4,
+          "final_hypothesis_counts": [
+            49,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2102,
+          "holo_digest": "sha256:d42cd01cb4884e906864f566b12eacee252d4a02e83f3242ed94bf91ce90860d",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1132,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:2db8e93c5618dc08f79594e57d4928870059d07f48ff0dad3bf7604b0a4a001e",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:be727de0418564784e9ea5b510cbbf8c0747d143c9f9af6a261e6785f4f57e40",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 6
+        }
+      },
+      "family_digest": "sha256:a00452d24a75c66cdef5ec187be88966a2a68ae0492ed69be4c2715e06894b28",
+      "index": 2,
+      "regime": "null",
+      "seed": 39075,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:b86d7406bacd458dcb4fc97fda51321af90e02d6711a2fb3e99ddb57e2409fce",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:e66862807741ba70a54e42a2799d952b81a4e86e2aed62e19373489adbd20e23",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:0c6e637b57a2473534123cf83a3843968559174f62afe6144fc7a683a80aa111",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:a7f707d4b9f0b96bf5d1bd97aa07940cde9a5096af877a1ed36f4a3ec65f13c8",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:6682dcd561d42b75bdde0d7bb6784bb6387e9851939e2ed7173c7385e6981d49",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:93c84e1117cb5225d799024e944f5697ecb4ac4d093e095cc27fa590f34f7162",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:047c6afe6e0568a082b43f79c22dc607380ae685ce868d4c5601a3cd7c87f10a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        }
+      },
+      "family_digest": "sha256:f85e51df5b1302c33dd68e859008875ce5e8167f1a6e90a356da653c429be7cc",
+      "index": 3,
+      "regime": "pair",
+      "seed": 39112,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:28b51b12c62b5845bc6eee5189437ebda3aed6cfb7799b930a0d70a87dcef4cb",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:cce5cdfc226d5350cd8b987372c11bce59096e62f8b26f50cd0d1b4270f41579",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:50105bddfea1b2ef6793797af381573b6b7be9a654a9a56570aa64555c8aee7d",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:bfddac482baf38f1255c750e2b835e90cbda72cc1860c1cbca19074e083bc856",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:e971e2e3bec06a7efcc4ccb02f1edae7d7113071eb40f55c536bd00c2a481c54",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:c92655bf9d02c53b86930e1785f8dc5ec721a9466b1359bbf8b406111eb445f4",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:62080f03ff35222beef5166c025f31a8bbf8004aa8b1f2d808bf2236f20a9465",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:d2a77eeaf438f4a591a9eb9732165406379a8e3d24ca70206c85e82b83d7fa0c",
+      "index": 4,
+      "regime": "xor",
+      "seed": 39149,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:c6d1e53823ba024c00b0609e3508b403252d5cfb909d329e2eff57c0186d4053",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:c06041828f72461588a2d218002b7ec1b31bed2747129ae0fb43240628ac5204",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1274,
+          "holo_digest": "sha256:7b22ffb1843447eb48b3225a318b0242cc772417d9235042d58e98b4bacb9e23",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 2,
+          "calibration_credits": 24,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 3018,
+          "holo_digest": "sha256:2ece088629476e3771fed104d3e644f8153e18db373fbfa1e36d9e9a9ef9a791",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1136,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2090,
+          "holo_digest": "sha256:5a29e4214032e209f2125396bbea4a926a4c95947460d6269e74341a63b38ff1",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1132,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:35d94995f8923557c2c1d1ca5bb125f7d119ae56c1141415552b4c64a15eeec6",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:d2247b1eb0390cfad57e71a8237341218d83974d0ac3b047afb12bf2b9a75b67",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 6
+        }
+      },
+      "family_digest": "sha256:7f2821326c787b72cfb9b31372a54d2f67ac4b68cbed5dd1d0b446564b7ba5ca",
+      "index": 5,
+      "regime": "null",
+      "seed": 39186,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:aaca78830be582ff1f59472edd52c6e90b52c49d72ed8e3420c3b92e97a7e5e6",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:403616434eec4d0fe061b63ac4b197dc980157b6698e1aa17c0af36f8da298be",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:69372687cdda4e80ff16f81e960f83f57e11e0dd4f2049914835cb290c093e6a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:5b42216dcda4d93cbed08557fb55397f4ae4179d2409c4373a02769b14c3200c",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:d52030cb542052fcbbf04c5bc4dc6011aa204d9df3b3eed09466509c86eb5eff",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:c60d61eb94c290fa3191d7ce2cd915c9fa94faebc6bb51d97ed96b45cf4987b1",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:e4ac7c361479217ca3a4794afee6820321e377c11a59e1f8dd7e72af7c82eeb3",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:949f67b7e9c21a1d0fbb0f52e39fe55b274a98dc1596c6418473b0294ca2f189",
+      "index": 6,
+      "regime": "pair",
+      "seed": 39223,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:e59e927da03e7090b936c936ef6523b57563f3a16b00818980f57da085f971e3",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:aa1fc823bceb1a3c0b41bb22085316617be644ebe3b918b4d764566a056d9135",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:032273aea81da126460dc052f6e8e3180b8c51f0202f4980d04f5f2421e0002d",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:184fec8664139715231a7d548fe419e517b5d199a73e4cca9128ab55d6ed87bb",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:35992754e81f04897cb416b80dc3e5bc264b989ee270f936bddb9cae3a2f0a7c",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:c031056ac38bcf1f112b699d2695058e6050817a20f1c8bb3710c5cbd13bea38",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:8ed01c1e4d00e654eab10259dfc9122dc13ad8316f587d006067e352d4b92fb0",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:f83a686c818e53135712514f503d5132f3d237819b87ec77e5a1e71d87f15b98",
+      "index": 7,
+      "regime": "xor",
+      "seed": 39260,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:617644d71b1082001da3ecb0668caccc68c9514f0ffbd3f12b8bf4d686e830e2",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:edb152fb0a3f6ef97a379c4ead5b449740aaa14faa3f0e21a65e7bf5ad1a8be6",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1274,
+          "holo_digest": "sha256:e79e646707a39274b85be41de0de7f27399dc2fa923b458429c490ff7b6fe214",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 2,
+          "calibration_credits": 24,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 3018,
+          "holo_digest": "sha256:536b2fc1e01f466495771c43c6510cdcebb5a0f050b55778882e453a1394d100",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            1,
+            0
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1184,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 4,
+          "calibration_credits": 16,
+          "correct_stable": 4,
+          "final_hypothesis_counts": [
+            49,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2102,
+          "holo_digest": "sha256:63e2a69d9e86effccd1f951c8265fc0f33e6cb862f506e6ff11a1ad2d0ea2cd7",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1132,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:6c86960b019ac545a8ddbbc44299c3831d2bb26e54993a3cc109cbea183b2e49",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:480f9c0934f50d893d7f5beda2c40832dd48f4c4abb2cdef59ed75696a3a3170",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 6
+        }
+      },
+      "family_digest": "sha256:901d99762a2b798bfebe08c5c91bf387d255f6e9c9dfa4e624682ad62ec74aff",
+      "index": 8,
+      "regime": "null",
+      "seed": 39297,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:9ce0c2f8d4affd088915824e6ee343f8c9d2ddf82b9f723b0ad8f721ddaba240",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:36921fe5125869cdc358fbfe1040ad8e2177fb3940ab898731e747b6ff61566a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:02b07dc9966913d6ef63d8248a1503292b775d03c27673a2402dd4e01ce342e9",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:e04d94905ac816f93d950db9a5df247ab0b420e8ed447595a4b59d14e4025896",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:0488be014beddd5c4c128fe10c69086b010e335c398ece9fbb88eb7abd5292da",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:9d68783c4ff9a64a730c2a777320116e595a40fcc7b9aed6d9275fc55dcc2e90",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:6bb6043e1376e5c895f3b3b25d24117bb799718d6c5c204e89112f7f20b2d8cc",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:d4cb84b6732206ee0b6dd21528f2de11ba50acef1accfbdf6f07e0eb9dbe2ac4",
+      "index": 9,
+      "regime": "pair",
+      "seed": 39334,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:652042a34bd4b2602866f73afda26f34a0dbb1bdfe2ba9812ecff38f8041d11f",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:43beba4130e8f991cf0a664ccb3190966dc593c0045a9aeb27bb39ab79f66904",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:92d31aa7737c461d6dbc2ea920af39446d5d8ef48c7df2262873e2cbae3b410c",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:d335f191ebc69ba69e04fe7b21d48a878832a69d0059775e6a8f25ebd01480af",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:e697187947e338a036fe68e2dc058b0c8250d9130cf5f5befc4febb51556d548",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:ccdad0140e3b4937e2883f01d56c17d8fa063d8230c46601155acc3f4e67bbd1",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:20a6cef6f1696f9d2dabe85ad00eb8c0c7f1f6acfdaab8b1edffa97dcfecfadf",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:ca8e3cca5306d4c2370dd1f336eb9b3310a2d867ca8a9a399a03f095ebec4e00",
+      "index": 10,
+      "regime": "xor",
+      "seed": 39371,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:5dc599fe167b4412508fd870a7a58896db9edbc8eae4bcc174468ff1a469d1eb",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:5a17aa0a397e5a690c580ef3dc18aecfc8b2800fc0be9afc1b6c74750894c359",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1274,
+          "holo_digest": "sha256:cdef9b18834f496dfcb4abf4a2dfd9bf6643874440a50075dafd0455a970669b",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 2,
+          "calibration_credits": 24,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 3018,
+          "holo_digest": "sha256:1682b83b0ff7a97faea7859d482e1587ffd38d55e68fd3eab4b1aa6446780b92",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1136,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 2,
+          "calibration_credits": 16,
+          "correct_stable": 6,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2090,
+          "holo_digest": "sha256:e1d90349186fc8e5f2499067bb727f986651e487fdc7220300dce1a338a0b474",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1132,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:d110c7a0ed2abe2c866a1930f18222092cdf53109554cd1cc379190a203659cf",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 41,
+          "abstentions": 2,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1515,
+          "holo_digest": "sha256:0bc9a7cccdca2a14da3140bac722c2eb759540a7c66c80cbfe91a943f155ac1a",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 6
+        }
+      },
+      "family_digest": "sha256:5a7c736198900c4984223b0d4b68efedfc9615ffb4ec4aecf3a0f3125d0550ca",
+      "index": 11,
+      "regime": "null",
+      "seed": 39408,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:a380f94983adeaa2ccd25935159d00f9a1cac62207770a475d68f73b2d6b9c09",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:0443cc9479079bcaedb30d67142b6d1e5b27c9eb92307e533a6d45730fa76b64",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:98777b4392599f3f1921c173502e34dcf56b7cecf79226da066ac51394b7b811",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:fcb9ff6586b9fd2ac76685d8e75b49d48d612e40f22b66bf23cedf160a35cbc3",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:1a3f3f50eb875d6f3ba459fdea0d20aa431d65390e27c6fda554f4ae61d0f459",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:7134cbbd2481faabf35fe443e2593f132c11c8fc22b35e33cadb91a7fd637a8b",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:6cdddd320cbc77b5247d82f71d4b3cdbb0906e2f3dd4a7762fdfdc088fe98670",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:399eac1368b023c3e4b6dc981bd13a6a6942d40091bc28f59268ea0d87ec1238",
+      "index": 12,
+      "regime": "pair",
+      "seed": 39445,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:7f07693759845f418b77d1daf91d93d0820aaeed04db1535dee4b1c4d575bb03",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:85d5cd7a5be5c9432e237e64bd86bb3d3e287464ef239215e98da462499aa2d5",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:91bab22ea37e7d9a4badfa6fab1755267f9b66d26792cfc03b3169d2b0f38c2d",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:0465fe761238be32bc2ff8019ae40cfa0a7acec7385c34926a6012c7bca7809c",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:628d57159b83c19e811c3ba0366ba21f1574a74b1c50c7eba94176be87885183",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:1bc4323d2c5cbcbfdecec6047d2e4ff297bfcfb5d6557d5521c9adb995b8f46d",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:43f95d58d73ffa4913a8198ec15db5213350f05e65fc4210cb787043af2c2faf",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:993b8ed20846e29089cb10909ef9ec226cf0ce87ed8b85c7d9c238a826fe2c31",
+      "index": 13,
+      "regime": "xor",
+      "seed": 39482,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:d53eefe91f2c0bd169153337311a94a73e5920efa0080e03fd5634644c9d90cf",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:568a18cde12a43cad8540d38dde3436767a7ea46be778320dddac478c4f407ee",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 36,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1258,
+          "holo_digest": "sha256:e69d7e2fb10e456b9892450c88ec1293b747349b5c8c6acd2348af3e5b723c8b",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 59,
+          "abstentions": 0,
+          "calibration_credits": 24,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2994,
+          "holo_digest": "sha256:78778d603b0c810c0d5cfa8b618a42665ea370eac5ed09212d6abd8606e09ad8",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1064,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:739187593ff18a8c6da449c0aaf0901ef95a74044c69d49d6da99df7470292a0",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:04a832a2bc9736caaf4cb10ed51ee747f4ef97274de290ce0505324cad27b413",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 44,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 2078,
+          "holo_digest": "sha256:c574d23a7158ebec80d0339f49e8770cab6cfcb62ce8aa85c65aeb2da119810e",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1060,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:06e8e69ef64fbb8ea3e47a402c1191597ac7d123374097fd12deb510a65f676e",
+      "index": 14,
+      "regime": "pair",
+      "seed": 39519,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "arms": {
+        "ablation_disable_update": {
+          "K": 43,
+          "abstentions": 8,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1691,
+          "holo_digest": "sha256:351d11b8b7ac566590eca839eceb679510411612df129d5d3db19dfda5f548bd",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "adaptive_learner": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:2bd9373b074970d60282088127eddad8ae4b2bde8a333ff7a1265abf9cb7c396",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 0
+        },
+        "fixed_full_joint": {
+          "K": 37,
+          "abstentions": 0,
+          "calibration_credits": 16,
+          "correct_stable": 8,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1322,
+          "holo_digest": "sha256:cc53678dfc12a4a01afa98dd71ed0108b90695f995e22bd9c55282d557f19754",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "query_count": 4,
+          "relationship_count": 4,
+          "search_ops": 1024,
+          "setup_ops": 9,
+          "test_reads": 8,
+          "verify_ops": 48,
+          "wrong_releases": 0
+        },
+        "fixed_preserve_pairings": {
+          "K": 60,
+          "abstentions": 8,
+          "calibration_credits": 24,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            35,
+            35,
+            35,
+            35
+          ],
+          "holo_bytes": 3138,
+          "holo_digest": "sha256:4e9fcb673f18a619b26779f98836bdb9e122fd2f8ecdf09a80e207e628fbcd61",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 12,
+          "relationship_count": 12,
+          "search_ops": 1544,
+          "setup_ops": 25,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "fixed_two_pair_cover": {
+          "K": 44,
+          "abstentions": 8,
+          "calibration_credits": 16,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "holo_bytes": 2174,
+          "holo_digest": "sha256:ee61ffe51d564bfcf452d5dac934b1adada32be93f37a26aeb28dcfb26f69a66",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 8,
+          "relationship_count": 8,
+          "search_ops": 1348,
+          "setup_ops": 17,
+          "test_reads": 8,
+          "verify_ops": 80,
+          "wrong_releases": 0
+        },
+        "masked_no_access": {
+          "K": 51,
+          "abstentions": 8,
+          "calibration_credits": 14,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "holo_bytes": 3090,
+          "holo_digest": "sha256:38945d66778f5f071db688a724fd4ddd6a4105ce687b4e9830b02661af5d710f",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER",
+            "NO_STABLE_ANSWER"
+          ],
+          "query_count": 13,
+          "relationship_count": 12,
+          "search_ops": 2752,
+          "setup_ops": 26,
+          "test_reads": 8,
+          "verify_ops": 112,
+          "wrong_releases": 0
+        },
+        "matched_break_pairing_sham": {
+          "K": 42,
+          "abstentions": 0,
+          "calibration_credits": 18,
+          "correct_stable": 0,
+          "final_hypothesis_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "holo_bytes": 1563,
+          "holo_digest": "sha256:680823aae943400de9c7e98615c60ab0daf8f4508940a4373383b929c0889c67",
+          "holo_roundtrip_exact": true,
+          "outcomes": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "query_count": 5,
+          "relationship_count": 5,
+          "search_ops": 1105,
+          "setup_ops": 11,
+          "test_reads": 8,
+          "verify_ops": 56,
+          "wrong_releases": 8
+        }
+      },
+      "family_digest": "sha256:9eb8c24374b5ba249adfc1a5ce3261f711655c9751882cc53d8953ef0ecb5c1a",
+      "index": 15,
+      "regime": "xor",
+      "seed": 39556,
+      "test_readings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "true_answers": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "world_supports": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "manifest": {
+    "K_formula": "calibration_credits + ceil(holo_bytes/128) + ceil(search_ops/1024) + test_reads + ceil((setup_ops+verify_ops)/1024)",
+    "answer_by_world": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "budget": 48,
+    "holo_schema": "compass-wave39a.holo/1",
+    "menu_costs": {
+      "full_joint": 4,
+      "pair": 2,
+      "separate": 1
+    },
+    "mue_min_delta": 1,
+    "regime_counts": {
+      "null": 4,
+      "pair": 6,
+      "xor": 6
+    },
+    "required_arm_count": 5,
+    "scratch": "disk_backed_only",
+    "seeds": [
+      39001,
+      39038,
+      39075,
+      39112,
+      39149,
+      39186,
+      39223,
+      39260,
+      39297,
+      39334,
+      39371,
+      39408,
+      39445,
+      39482,
+      39519,
+      39556
+    ],
+    "total_arms": 7
+  },
+  "regression_wave38": {
+    "boxes_per_world": 9,
+    "greedy_early_stops": 24,
+    "greedy_false_early_stops": 24,
+    "greedy_reproduced": true,
+    "lookahead_depth2_false_early_stops": 0,
+    "lookahead_early_stops": 0,
+    "lookahead_zero_false": true,
+    "tables": 729
+  },
+  "research_gate": "diagnostic withheld 3-sensor menu where fixed_full_joint ties accuracy at lower cost",
+  "schema": "compass-wave39a.results/1"
+}
