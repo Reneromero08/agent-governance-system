@@ -39,6 +39,19 @@ on which moves occur often and how much the conversion costs. A dirty bit
 starts with an unknown value that the computation must restore. Changing
 coordinates gives us no additional initialized storage.
 
+## When a bit is a shadow
+
+A binary readout can be a many-to-one view of a continuous state. Three
+independent circular phases form a three-torus. Threshold each circle
+into two halves and the eight regions have the adjacency graph of a cube.
+The torus is a manifold. The cube is the polytope whose vertices and edges
+describe these labels and single-bit moves. This construction does not
+establish a physical origin for all bits.
+
+Unlike the reversible XOR example, this readout can lose information
+needed to predict the next word. See [Two points, one readout](TORUS_READOUT.md)
+for a test, a control and the exact condition for prediction by bits alone.
+
 ## Three experiments
 
 1. [Geometry Speed](geometry_speed/REPORT.md) compares ways to represent the
