@@ -1,0 +1,82 @@
+{
+  "KBQA-20261215171441": {
+    "original_sha256": "796d91d1abf70aea43a436c62da6f8e77f53e27a33e9636bb99bd40af1e3475a",
+    "original_version": "48c03c32a44d93bc5cb3457626e868ee25944faf69b5f1b474f25f0efe3a4e21",
+    "version": "48c03c32a44d93bc5cb3457626e868ee25944faf69b5f1b474f25f0efe3a4e21",
+    "role": "AGS source link only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v16/occupied_search.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "b3abe779aedf64639c4c965a0cdfcf050b31c433",
+        "sha256": "086ae634b2b0bf63397eb82ff73638bfdfd8318d04d321c64998d19a19e8d9d7"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v16/occupied_search.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "c5c185febefdb66bbec213fdae2de6fe75cac640",
+        "sha256": "ae9045942870ff04920627ee9b6d8821b3c1a95ff223ff29d27779129c8d0b47"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v16/OCCUPIED.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "9f07aa16963da085468c86f6d639e1bc93dd9cb9",
+        "sha256": "22dd06eae8f0f15e16302b9b3fb6a4c710562149786d8dfc38da727e57467068"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v16/README.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "1eacf22778d581df59a00f2e5f1fbf18d3a47b48",
+        "sha256": "98cb399feb84ef31506cbe258f18d22e9038ed617d92a3dd51e56d68b6b5de56"
+      }
+    ]
+  },
+  "KBQA-20261216164047": {
+    "original_sha256": "bd75c9dc9ac5d5a1d849a2a73fbaa7433769a8dfa810b68019b1c1a2b0f6b8ff",
+    "original_version": "0c0211a194631408dc0a0bbb44818e31378eb6c8c3463fadb85d96607866d2c2",
+    "version": "0c0211a194631408dc0a0bbb44818e31378eb6c8c3463fadb85d96607866d2c2",
+    "role": "AGS source link only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/_refactor/handoffs/DEEPSEEK-20261216162304.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "2ba3bd120898aac9d0917f3b804c078ba0be516a",
+        "sha256": "3b2868e776cd26c2379b6a5d0b93ffc70e3fd6c76ca94d2cb67b9e0aa269d508"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/README.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "dfec129671870c737ff107f6d79887686fcf189b",
+        "sha256": "a1d09f42a9e6ef812f03cb9a39214479db4cd56f3d5cd482034ae24b71bc3fdf"
+      }
+    ]
+  },
+  "KBQA-20261216182305": {
+    "original_sha256": "ce1a5cb27a808109660b38d024ec2c3a96e37f7ab61a2d1a6b00bebdbf40a3dc",
+    "original_version": "9d21f3fa8876d6e16c296f68ba5d84b9d0d9346c454b6433ab385d1b81b7514a",
+    "version": "9d21f3fa8876d6e16c296f68ba5d84b9d0d9346c454b6433ab385d1b81b7514a",
+    "role": "AGS source link only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/_refactor/handoffs/DEEPSEEK-20261216173754.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "1e82485f09e16407bf80c6dad1ab8fb3fa11c046",
+        "sha256": "d9dfc6d2edf6ae8fd0f0b684eaca855cc0ccbfc177c6be5cb1e5c72114ec6f5c"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/I6_GLUING_STRIKE.md",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "6eeca0bfddec34cbdef48e2b290a779dd7c1e780",
+        "sha256": "4580b9010e843c2cdcc6867b9ce723a824c44410b042119b8ca004f368ffe3ba"
+      }
+    ]
+  }
+}

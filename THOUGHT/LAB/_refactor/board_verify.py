@@ -76,7 +76,7 @@ def _parse_attachments(raw):
 
 
 PORTABLE = Path("_refactor/board_pins_20261219.tsv")
-REVIEWED = b"b045b231849041db16ae34e64a3a3e0fe1e5a2bff9f95bce277017269e7a8b24"
+REVIEWED = b"d51001da87b71723459be94dea59a71477f38e1f98c05b174369117e7c458b16"
 
 
 def _local_rows():
