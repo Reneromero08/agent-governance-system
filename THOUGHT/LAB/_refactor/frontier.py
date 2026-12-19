@@ -147,7 +147,8 @@ def review_snapshot(posts, links=None, drift=None, staged=False):
                 reasons.add(f"local pin {source}")
             if source not in posts:
                 reasons.add(f"missing {source}")
-            elif posts[source].version != expected:
+            elif posts[source].version != expected and not board.historical_citation(
+                    posts[tag], posts[source], expected, staged=staged):
                 body = posts[source].body
                 if expected in {hashlib.sha256((body + end).encode()).hexdigest() for end in ("\n", "\r\n")}:
                     reasons.add(f"{source} hash includes trailing newline · review and run board.py cite {source}")

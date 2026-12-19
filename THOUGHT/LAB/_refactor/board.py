@@ -460,6 +460,55 @@ def previous(revision):
     return {body for _, _, _, body in posts(old)}
 
 
+# Frozen, reviewed historical citations only. These never grant a current
+# version, reproduction receipt, or permission to follow a new evidence trail.
+CITATIONS = Path(__file__).with_name("reviewed_citations.tsv")
+CITATION_DIGEST = "a4dd79ed66b1ce600a66c1f605849bc6df9e92800e9d47786fb6478dc7b67461"
+
+
+def historical_citation(child, source, pin, *, staged=False):
+    """Check both exact files and reconstruct what this specific author hashed."""
+    if not child or not source or not child.tag or not source.tag:
+        return ""
+    if not IDENTIFIER.fullmatch(child.tag) or not IDENTIFIER.fullmatch(source.tag):
+        return ""
+
+    def read(path):
+        if staged:
+            return subprocess.check_output(
+                ["git", "show", ":./" + path.relative_to(BOARD.parent).as_posix()],
+                cwd=BOARD.parent, stderr=subprocess.DEVNULL)
+        if path.is_symlink() or not path.is_file() or path.parent.is_symlink():
+            raise ValueError("Missing or unsafe citation source")
+        return path.read_bytes()
+
+    try:
+        data = read(CITATIONS)
+        if hashlib.sha256(data).hexdigest() != CITATION_DIGEST:
+            return ""
+        for line in data.decode("ascii").splitlines():
+            left, right, mode, cited, consumer_hash, file_hash = line.split("\t")
+            if (left, right, cited) != (child.tag, source.tag, pin):
+                continue
+            for message, digest in ((child, consumer_hash), (source, file_hash)):
+                raw = read(CARDS / (message.tag + ".md"))
+                if (raw != message.body.encode() + b"\n"
+                        or hashlib.sha256(raw).hexdigest() != digest):
+                    return ""
+            if mode == "file" and pin == file_hash:
+                return "exact file"
+            if mode == "original":
+                original, marker, reason = raw.partition(
+                    "\n\n<!-- Board review · 2026-12-19 -->\nResearch-Gate: diagnostic ".encode())
+                if (marker and reason.strip() and b"\n" not in reason.rstrip(b"\n")
+                        and original.endswith(b"\n")
+                        and hashlib.sha256(original[:-1]).hexdigest() == pin):
+                    return "original before review note"
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return ""
+    return ""
+
+
 @dataclass(frozen=True)
 class Message:
     tag: str | None
@@ -478,7 +527,9 @@ class Message:
         if not match:
             return self.parent
         source = messages.get(match[1])
-        return match[1] if source and source.version == match[2] else ""
+        if source and (source.version == match[2] or historical_citation(self, source, match[2])):
+            return match[1]
+        return ""
 
     @property
     def state(self):

@@ -146,7 +146,12 @@ def connections(posts):
             labels[parent].append("reply" if m.parent else "local reply")
         for source, version in sources.items():
             current = source in posts and posts[source].version == version
-            labels[source].append("pinned" if current else "stale pin")
+            if current:
+                labels[source].append("pinned")
+            elif board.historical_citation(m, posts.get(source), version):
+                labels[source].append("historical pin")
+            else:
+                labels[source].append("stale pin")
         for source in sorted(board.mentions(m) - labels.keys()):
             labels[source].append("mention")
         for source, kinds in labels.items():

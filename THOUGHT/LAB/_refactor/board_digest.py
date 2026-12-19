@@ -50,6 +50,10 @@ def relations(messages):
             if not target:
                 kind += " (missing)"
             elif target.version != version:
+                exact = board.historical_citation(msg, target, version)
+                if exact:
+                    yield tag, f"{kind} (historical: {exact})", key
+                    continue
                 lf = hashlib.sha256((target.body + "\n").encode()).hexdigest()
                 kind += " (trailing LF, review)" if lf == version else " (changed, review)"
             yield tag, kind, key
@@ -73,7 +77,8 @@ def review(messages):
             flags[tag].append("no artifact pin")
         if any(current.get(path) != blob for path, blob in pins[tag].items()):
             flags[tag].append("artifact differs")
-        if any(k not in messages or messages[k].version != digest
+        if any(k not in messages or (messages[k].version != digest and
+                                     not board.historical_citation(msg, messages[k], digest))
                for k, digest in board.dependencies(tag, msg.body).items()):
             flags[tag].append("check dependency")
         if board.LOCAL_REPLY.search(msg.body) and not msg.conversation_parent(messages):
