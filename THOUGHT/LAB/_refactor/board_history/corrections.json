@@ -1,0 +1,339 @@
+{
+  "KBQA-20261215134940": {
+    "original_sha256": "312ceaaaad3f9d14435dbb7b0d1cb721cc6466864a6fbbf71d9fa8b0fb3c0bcf",
+    "original_version": "1a93a2079656c3c67de7d77307e973801d1552c64cec4c839fd793569e5116ea",
+    "version": "1a93a2079656c3c67de7d77307e973801d1552c64cec4c839fd793569e5116ea",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "26e39dc003bda2d55fff0327595e42312bbac2bd"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_wall4_gf2_probsat.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "06b01e43e9a77957671193207f613f7c374b2387"
+      }
+    ]
+  },
+  "KBQA-20261215134941": {
+    "original_sha256": "c21e461679da7c289455428442d80a50548539bcaf5dd0db373b9e90949a160b",
+    "original_version": "063118fb8cb9d9a98a82745c2027ea1651a6c78085588d35dd859f1c7671fb32",
+    "version": "063118fb8cb9d9a98a82745c2027ea1651a6c78085588d35dd859f1c7671fb32",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "26e39dc003bda2d55fff0327595e42312bbac2bd"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/v11_core_registry.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "070afed8bc41b8b03f6f949317daf8ef956e46c0"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/v11_legacy_ops.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "74cab9c4da499b28cdc1b5f0e05d0dec50f7d238"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_catalytic_ir_router.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "68ba3478fa4030ee584fd4c480c365c12aa64051"
+      }
+    ]
+  },
+  "KBQA-20261215134942": {
+    "original_sha256": "77ee89eb923069a5e66542c3fe1bf66858efb877b5c50b1213919a2674b45ecc",
+    "original_version": "7aa998c17ae12524ba57903db19c8906b14fafe1b5ab8354e0a688c53f5f92c8",
+    "version": "7aa998c17ae12524ba57903db19c8906b14fafe1b5ab8354e0a688c53f5f92c8",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "26e39dc003bda2d55fff0327595e42312bbac2bd"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_factored_neural_patch.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "4b11b7ec84e334fb2dd8e8e6242caa8c7e71b89e"
+      }
+    ]
+  },
+  "KBQA-20261215134943": {
+    "original_sha256": "dcd2790eecc2308b8d157a51512b778730946f9897f4063e254606d7fd057cfb",
+    "original_version": "99ae666eeefbe7cb32c1f9bb938a6efa18d605e0545a9f788c1f5730c93d5d0b",
+    "version": "99ae666eeefbe7cb32c1f9bb938a6efa18d605e0545a9f788c1f5730c93d5d0b",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "26e39dc003bda2d55fff0327595e42312bbac2bd"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_flinch_boundary_guard.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "05d77decb30463e54d88f5237bbd831f48f02028"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_frontier_unify.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "1733fbccd5634f01ff49b8ce127c5ae38563d065"
+      }
+    ]
+  },
+  "KBQA-20261215134944": {
+    "original_sha256": "38242ec8727edc123f7c11faa85b1c861e9392afdfa87d1cc7a9fe796d9ef261",
+    "original_version": "62be00a81490c53077c2cf23dc4384e06abc8a73faada0449d4d93d695d1873f",
+    "version": "62be00a81490c53077c2cf23dc4384e06abc8a73faada0449d4d93d695d1873f",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "26e39dc003bda2d55fff0327595e42312bbac2bd"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_topo_goe_sensors.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "0da9afd696b881bdf108ce234eb520cdd1259486"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_frontier_unify.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "1733fbccd5634f01ff49b8ce127c5ae38563d065"
+      }
+    ]
+  },
+  "KBQA-20261215140313": {
+    "original_sha256": "6b5b515bae4c7b0d43e85735cb0829499797bfe568c4a73dbc6767fcf7a19b7f",
+    "original_version": "7c113a84dab0810183d3bc409e042aa77d238ca1b61a0df7ea29050353e22ddd",
+    "version": "7c113a84dab0810183d3bc409e042aa77d238ca1b61a0df7ea29050353e22ddd",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_factored_neural_patch.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "4b11b7ec84e334fb2dd8e8e6242caa8c7e71b89e"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      }
+    ]
+  },
+  "KBQA-20261215140314": {
+    "original_sha256": "e5754b5a797ddfa8699e2ad07a159af82d58918186b9c149297873abe061e7e3",
+    "original_version": "83212fd15a8a1cf8c4bab486152ae275585b6754232336dd004c4f4785607edf",
+    "version": "83212fd15a8a1cf8c4bab486152ae275585b6754232336dd004c4f4785607edf",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/v11_core_registry.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "070afed8bc41b8b03f6f949317daf8ef956e46c0"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/holo_v11_abi.h",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "bb8c1bb3a3e50f25c9657a5d2de11c4c851a8f7d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      }
+    ]
+  },
+  "KBQA-20261215145300": {
+    "original_sha256": "09bfaa873fd490086efd33d1e6edd20320bce803f92d3a9ffdc8d7f64274822d",
+    "original_version": "13f872603ee98c8afa6fd87669a0f5405a06843924669bf7e6252da23408e08c",
+    "version": "13f872603ee98c8afa6fd87669a0f5405a06843924669bf7e6252da23408e08c",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "KBQA-20261215145301": {
+    "original_sha256": "a0d535a94b5e206612b5e8dc46ab2813deb6af950070fbbf0fe9ffbb6dfab237",
+    "original_version": "55790404401cb0b04eeb3b4d7511aca6af19d7dfb58c904c1e5409a67f752b9a",
+    "version": "55790404401cb0b04eeb3b4d7511aca6af19d7dfb58c904c1e5409a67f752b9a"
+  },
+  "KBQA-20261215145302": {
+    "original_sha256": "06baf19540b4e57983c9442d6578661fc93343712311275d8b1e15470cdd6053",
+    "original_version": "4714aa19ae1bbc04460403aead5f227e46d7adc35f39dfb7143e039ab2d7345e",
+    "version": "4714aa19ae1bbc04460403aead5f227e46d7adc35f39dfb7143e039ab2d7345e",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "KBQA-20261215145303": {
+    "original_sha256": "7e90a6a1763119f8d435251af3f90f7acb43f5e87afee7116997a4f8819f97d3",
+    "original_version": "cc5d61ae9a3f4026c6c92a4bbaa895769a1fb6390961e99a800edc4bb16a25b1",
+    "version": "cc5d61ae9a3f4026c6c92a4bbaa895769a1fb6390961e99a800edc4bb16a25b1",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "KBQA-20261215145304": {
+    "original_sha256": "3c0bd8a648d48d146a2e421afc7fdb545e61da68fc1345a48480b2d52fe240d2",
+    "original_version": "9a723c9fef9414fa52e0e63de35314b5259253ba6b9e6bd6dc5fd66ebc9b0dc1",
+    "version": "9a723c9fef9414fa52e0e63de35314b5259253ba6b9e6bd6dc5fd66ebc9b0dc1",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "KBQA-20261215145305": {
+    "original_sha256": "cd2843b3c750c1d955cff7e71c00822c5d782da43619bedc85ad440fbee9ba44",
+    "original_version": "af07ee3f4bfccd93f2a42756b3c69b61f1ebc6a1075dd266ecfb00504bb2dcdd",
+    "version": "af07ee3f4bfccd93f2a42756b3c69b61f1ebc6a1075dd266ecfb00504bb2dcdd",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "KBQA-20261215145306": {
+    "original_sha256": "3b3174c2f683e67a7a0f5dee29a81f2add76d373196eb9221955913f5d5d3241",
+    "original_version": "b53196b5664ab433a41b026cc75e5233d9fb7741a4e30d20c78dc6d4333512a7",
+    "version": "b53196b5664ab433a41b026cc75e5233d9fb7741a4e30d20c78dc6d4333512a7",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/regression.py",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "fc00a2059a577b1163ee79a396b5b636ee573352",
+        "sha256": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  }
+}

@@ -10,8 +10,8 @@ from . import board, board_verify as verify
 class PortablePins(unittest.TestCase):
     def test_reviewed_batch(self):
         rows = verify._portable_rows()
-        self.assertEqual(len(rows), 56)
-        self.assertEqual(sum(map(len, rows.values())), 205)
+        self.assertEqual(len(rows), 62)
+        self.assertEqual(sum(map(len, rows.values())), 217)
         expected = {}
         for pins in rows.values():
             for path, (commit, original, baseline) in pins.items():
