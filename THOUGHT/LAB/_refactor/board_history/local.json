@@ -3,27 +3,35 @@
     "original_sha256": "0c38efa4e45c672f51b38bad54bc84a5af21b85090dff5f305ef475d6a5e76cf",
     "original_version": "3ba617cf98211d8a37d52fdabefffe2c2e1c3fc8cceefc4bf7a4a5a1b599ba7a",
     "version": "3ba617cf98211d8a37d52fdabefffe2c2e1c3fc8cceefc4bf7a4a5a1b599ba7a",
-    "role": "local file digest match",
+    "role": "audit reply",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/REPORT.md",
-        "sha256": "3f2d86df4dd4333aad44dcda3223c4a598b1cb5f7296b208afc5f289b3204808"
+        "sha256": "3f2d86df4dd4333aad44dcda3223c4a598b1cb5f7296b208afc5f289b3204808",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "68e9e79dd1d574066eeec0d04118fdf60f98ef14"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/results.json",
-        "sha256": "4af6eeace98ff7bbf3110a2ac85d779a3b7d3f60ca48eed8e3a8ff63724a3d92"
+        "sha256": "4af6eeace98ff7bbf3110a2ac85d779a3b7d3f60ca48eed8e3a8ff63724a3d92",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "69660bd8b5d9c628db2e10f2c35cd8e52be8975d"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/plane_test.py",
-        "sha256": "8daa320f42d4a66ea388a07d73608e0c5e9a0c2d65e829aa9f90e65d83f4be09"
+        "sha256": "8daa320f42d4a66ea388a07d73608e0c5e9a0c2d65e829aa9f90e65d83f4be09",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "cdd12ce4c38245a198441bf4a947d782df9c74a8"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/PROTOCOL.md",
-        "sha256": "af6085fecbfdc3dcd757010e949803b82d882c018ec50d94cb733a8fa2a25fd2"
+        "sha256": "af6085fecbfdc3dcd757010e949803b82d882c018ec50d94cb733a8fa2a25fd2",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "bd3b25c77c1b93a9adc08e75f3b24262bb162d20"
       }
     ]
   },
@@ -31,17 +39,21 @@
     "original_sha256": "29c8f4ba16813a5268fc1ef235d32b1226ee5477ee204e0658434d22cd01f507",
     "original_version": "140adc4f7006ff55faf28252b9d457468fd67bab32ffeb9a0359c4b9a48dd799",
     "version": "140adc4f7006ff55faf28252b9d457468fd67bab32ffeb9a0359c4b9a48dd799",
-    "role": "local file digest match",
+    "role": "audit reply",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/REPORT.md",
-        "sha256": "3f2d86df4dd4333aad44dcda3223c4a598b1cb5f7296b208afc5f289b3204808"
+        "sha256": "3f2d86df4dd4333aad44dcda3223c4a598b1cb5f7296b208afc5f289b3204808",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "68e9e79dd1d574066eeec0d04118fdf60f98ef14"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/results.json",
-        "sha256": "4af6eeace98ff7bbf3110a2ac85d779a3b7d3f60ca48eed8e3a8ff63724a3d92"
+        "sha256": "4af6eeace98ff7bbf3110a2ac85d779a3b7d3f60ca48eed8e3a8ff63724a3d92",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "69660bd8b5d9c628db2e10f2c35cd8e52be8975d"
       }
     ]
   },
@@ -49,26 +61,30 @@
     "original_sha256": "38b79fd5d4481f80c87d3eefa354c48b7bb16b864e7eeec1489e1968af1cccef",
     "original_version": "5111942741e880423c060f7aae1c8dafa463884503a7d9f859d328e5b5040347",
     "version": "5111942741e880423c060f7aae1c8dafa463884503a7d9f859d328e5b5040347",
-    "role": "local file digest match",
+    "role": "audit reply",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/_refactor/verify_deepseek_planes.py",
-        "sha256": "abd83e6e8ebbf3886f87ac7f7fc5ee2df7f31fa62e974a34fb5e043e14ef082d"
+        "sha256": "abd83e6e8ebbf3886f87ac7f7fc5ee2df7f31fa62e974a34fb5e043e14ef082d",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "df7b1fb3eacaaed3bd859c0cbd59e25fb0aa61c6"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/d4_audit/census.py",
-        "sha256": "e038d8524c6f5ce953b49cb7c550769e85d99d74985b004d8657fe4182a5ba69"
+        "sha256": "e038d8524c6f5ce953b49cb7c550769e85d99d74985b004d8657fe4182a5ba69",
+        "commit": "80f51ffc47d7da7cc4da60a0530de0a34d36f103",
+        "blob": "29969f92a6cdd8b184793b3d5c4b14b38c229169"
       }
     ]
   },
   "KBQA-20261216210048": {
     "original_sha256": "852f900d746baa69f91be34e7690bc525f6cc671a75ba716e8b46b529c5fe310",
     "original_version": "be4c185327a28c36364c995e25eebf8cae31cebf797dc51f50b286e3d2e44e7e",
-    "version": "be4c185327a28c36364c995e25eebf8cae31cebf797dc51f50b286e3d2e44e7e",
+    "version": "69571dc89c07aa567fa449eb413ba493eecef25cdc9b61534d4a6d4cc692fd2b",
     "scope": "historical comparison only",
-    "role": "local file digest match",
+    "role": "archived benchmark",
     "sources": [
       {
         "repo": "AGS",
@@ -78,9 +94,11 @@
         "sha256": "5de98fa6b6ce5f0268f023863775805e645dff4ac9494d301db18b8cda126dfa"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_speed/results.json",
-        "sha256": "df2722100d921d0215fbd9ee9248dfae6e46583ee4c550686433efb145b717c7"
+        "sha256": "df2722100d921d0215fbd9ee9248dfae6e46583ee4c550686433efb145b717c7",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "84a1bd869f4ad368da1ac6b65c7ede1974098702"
       }
     ]
   },
@@ -88,7 +106,7 @@
     "original_sha256": "15b15b377864cb4844e75b3676d21207ba626c0925b4d2860fba3c52e031cfc7",
     "original_version": "87a875b540bbf8b056da7783833a00775d3bcacef22588cbe2c45ec8db49a51c",
     "version": "87a875b540bbf8b056da7783833a00775d3bcacef22588cbe2c45ec8db49a51c",
-    "role": "local file digest match",
+    "role": "archived benchmark",
     "sources": [
       {
         "repo": "AGS",
@@ -98,110 +116,142 @@
         "sha256": "29ddbd5214df6d47baead9afab65237eb48d6e8f55ce9059054df6feda77f3c9"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_sequence/results.json",
-        "sha256": "4767ed989d254e48c5737c0a8e34e27e9241802de80a503b493b4cf7f41cc19d"
+        "sha256": "4767ed989d254e48c5737c0a8e34e27e9241802de80a503b493b4cf7f41cc19d",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "42f715741217223c168b9b1a7f76ae169a497510"
       }
     ]
   },
   "KBQA-20261216214218": {
     "original_sha256": "10166dec2ee9f91ac2d9cf11cf50a8b4b984c7321a5d07e76c2012a7ee4574cc",
     "original_version": "51e222c4ad2a1bc176d8470effc76bd230cd6d70e92ca48035f1031a20b679da",
-    "version": "51e222c4ad2a1bc176d8470effc76bd230cd6d70e92ca48035f1031a20b679da",
+    "version": "b855c5b466d3573ad85e4cbb1684a569d8e28ec7557e8b9f3b444098eb6f9204",
     "scope": "historical comparison only",
-    "role": "local file digest match",
+    "role": "archived benchmark",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_17/REPORT.md",
-        "sha256": "e26ba28d2d41080617a8c468a1e21cdb9af50e13df6d0ccb1fa439b4624b1737"
+        "sha256": "8bb0b1ff755a18fd09dc6c6267481acf24e44e0719b9c43971ba56933a372b5b",
+        "original_sha256": "e26ba28d2d41080617a8c468a1e21cdb9af50e13df6d0ccb1fa439b4624b1737",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "0c845249f0fd52d24e6fa0096d6774d920f43a2c"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_17/results.json",
-        "sha256": "2f6f9f2e26063a4c3124dc387cccea78524ccec5cbdefb614f869d9cb4340b0a"
+        "sha256": "2f6f9f2e26063a4c3124dc387cccea78524ccec5cbdefb614f869d9cb4340b0a",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "b4e5b7b36a463f481e9cb343b920300dbb9348d9"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_17/kernel.c",
-        "sha256": "88adab9b8f1537a1a5e84a5634e98d0648cc46c05eed9f954f9a82041d956c60"
+        "sha256": "88adab9b8f1537a1a5e84a5634e98d0648cc46c05eed9f954f9a82041d956c60",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "af9a5e2a910cf9cb175ed8061d3e0b2bf5adc9db"
       }
     ]
   },
   "KBQA-20261216221041": {
     "original_sha256": "3f5cfcfbfc0adddd856baedf484f1fbebe0fc4f22865fac8f15039c9dcf4d0c0",
     "original_version": "d219bf4cd16a821cc972a2e5b76fa53ecd70b61f946c103ab54f81adb828c3bb",
-    "version": "d219bf4cd16a821cc972a2e5b76fa53ecd70b61f946c103ab54f81adb828c3bb",
+    "version": "ccc91a900561988bdd52b96ffe0947782796b8abd868b747bf647402021edba1",
     "scope": "historical comparison only",
-    "role": "local file digest match",
+    "role": "benchmark thread",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_tree/REPORT.md",
-        "sha256": "90bdb17851041457e49d8f512486b98571c51b1a083ef45906b5cdcabd3ab572"
+        "sha256": "3ff1e59a7f5921e0de4ce800a29f63ec4e10a49bc7017f3921e5eaaf17ce7758",
+        "original_sha256": "90bdb17851041457e49d8f512486b98571c51b1a083ef45906b5cdcabd3ab572",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "63f6f51d6e5cb765562f9727a396d3717e80b4b6"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_tree/tree.c",
-        "sha256": "ba0f2189bf62e37d1d47a9a5a0a7097f486b0fc632613f5b946ce27279078e2d"
+        "sha256": "ba0f2189bf62e37d1d47a9a5a0a7097f486b0fc632613f5b946ce27279078e2d",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "920c40be5594d3c302ec2c2c6a4398944fc84417"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_tree/results.json",
-        "sha256": "aa7d10cc9be50e92805278466545de1da221e66e23131319438f7e1b816740ad"
+        "sha256": "aa7d10cc9be50e92805278466545de1da221e66e23131319438f7e1b816740ad",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "7bd2873e7c40334f345b907d7b2e9457426a6a73"
       }
     ]
   },
   "KBQA-20261216222808": {
     "original_sha256": "4f286aabed0ced684628e6764fbfa0bc8b1570dac7cd2cb68d9daf101b8c2c65",
     "original_version": "4d5bdece296a6bdfc71a10c39ac7abafba38dff0c326e7e81c989418d0fab22d",
-    "version": "4d5bdece296a6bdfc71a10c39ac7abafba38dff0c326e7e81c989418d0fab22d",
+    "version": "4708545e30353fefe5c87cec93b44f3b90e2e18a4ee8871d86b9ccc10cb370fc",
     "scope": "historical comparison only",
-    "role": "local file digest match",
+    "role": "benchmark thread",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_fixed/REPORT.md",
-        "sha256": "35a52c4f2455e59b1515739005f269c855bd2eed3f771c67366dd4cb417416f9"
+        "sha256": "dd25f7b8ee51f8cd69e6112eac0d33302d7621344221942cc0a7169381b6f00d",
+        "original_sha256": "35a52c4f2455e59b1515739005f269c855bd2eed3f771c67366dd4cb417416f9",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "108f7c63dcf9be8b4526f9c5d34b4bc1dfda5da9"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_fixed/degree.h",
-        "sha256": "d8e708576543d2667e6fc1cf629a787c987331f8044c0d46f613b558741c343b"
+        "sha256": "d8e708576543d2667e6fc1cf629a787c987331f8044c0d46f613b558741c343b",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "c931660e114aafb818cb9d4dd928e906be38331d"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_fixed/results.json",
-        "sha256": "4cbf3c525f63e3e3c40957e89c63ea74ed31d7c711e50e4160ad14fbe2714f81"
+        "sha256": "4cbf3c525f63e3e3c40957e89c63ea74ed31d7c711e50e4160ad14fbe2714f81",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "881df40b494460bf5512b87efb94003f588b5187"
       }
     ]
   },
   "KBQA-20261216224628": {
     "original_sha256": "1a47a66f419f2dd7af04476c4b19946513570294e60f7a86c8ef0e1077c8ac70",
     "original_version": "3caa429046905d77ca55a51a8ba9c17d7f19b7dd5eb15e8120cb8ed360c6d262",
-    "version": "3caa429046905d77ca55a51a8ba9c17d7f19b7dd5eb15e8120cb8ed360c6d262",
+    "version": "6e77646ef83b8b60d59aaa74a6aed61e7d643efcc3828ce5eb32a37898d62f9a",
     "scope": "historical comparison only",
-    "role": "local file digest match",
+    "role": "benchmark thread",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/REPORT.md",
-        "sha256": "fdc02a9a4b5e6a5d9ed6f654f440e2c5d7a699eaa7c78756bce5147892202cc3"
+        "sha256": "88eb911e1c14025dd32856d879fd7138b83deda6cf1b5f52d1efbe6271f2d9d0",
+        "original_sha256": "fdc02a9a4b5e6a5d9ed6f654f440e2c5d7a699eaa7c78756bce5147892202cc3",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "58a6ccfba70e3e469df614844f166fcc74af81f3"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/step.h",
-        "sha256": "c7a30de1f3d8efcd2992fc9213a473c98612c8a929b65f7499bc3d86ed20e67f"
+        "sha256": "c7a30de1f3d8efcd2992fc9213a473c98612c8a929b65f7499bc3d86ed20e67f",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "2c3e21debed791d9bb75039869183a6247b91fff"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/results.json",
-        "sha256": "701c8f301c288ed87b743623d0e5d33a6eb425968f04295f4350604bb80c6dc0"
+        "sha256": "701c8f301c288ed87b743623d0e5d33a6eb425968f04295f4350604bb80c6dc0",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "a2eb1d663b41c512459b9aac7989fb013c2bb3b1"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/sweep.c",
-        "sha256": "0d4f05798f9bb2935bfb8e0231f68ee6ebb7921222267df11b785283164978f4"
+        "sha256": "0d4f05798f9bb2935bfb8e0231f68ee6ebb7921222267df11b785283164978f4",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "5183d2b8dea3b70819d07d706046f21ff5e70e8e"
       }
     ]
   },
@@ -209,17 +259,21 @@
     "original_sha256": "edd1319c55d97dd27b79a529b79dc6b622365c8767bd98707639ef81322e75f5",
     "original_version": "8419d4fa9ffddc5eeb648c76c92a5630fa8a7e69028f71e57d26a5ea8e85d8bb",
     "version": "8419d4fa9ffddc5eeb648c76c92a5630fa8a7e69028f71e57d26a5ea8e85d8bb",
-    "role": "local file digest match",
+    "role": "benchmark thread",
     "sources": [
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/root_sensitivity.py",
-        "sha256": "f2727a6c89d0becb032104ea4fb99aaa09dff67651e077712e5e7021bd763092"
+        "sha256": "f2727a6c89d0becb032104ea4fb99aaa09dff67651e077712e5e7021bd763092",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "2957c74b0846536b682cce4eea0aa8ab7a5848bc"
       },
       {
-        "repo": "local",
+        "repo": "AGS",
         "path": "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/held.txt",
-        "sha256": "641cf5f9b940c300d4ef229e504d8b1b9d295220f1f3457629095bc9219df443"
+        "sha256": "641cf5f9b940c300d4ef229e504d8b1b9d295220f1f3457629095bc9219df443",
+        "commit": "0d88da365e24e4867321cf6b8ec65ee469140937",
+        "blob": "ccc57cb9f4fd945511263823524251d934fce72c"
       }
     ]
   }

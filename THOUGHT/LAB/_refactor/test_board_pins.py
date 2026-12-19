@@ -14,8 +14,8 @@ else:
 class PortablePins(unittest.TestCase):
     def test_reviewed_batch(self):
         rows = verify._portable_rows()
-        self.assertEqual(len(rows), 69)
-        self.assertEqual(sum(map(len, rows.values())), 241)
+        self.assertEqual(len(rows), 79)
+        self.assertEqual(sum(map(len, rows.values())), 268)
         expected = {}
         for pins in rows.values():
             for path, (commit, original, baseline) in pins.items():

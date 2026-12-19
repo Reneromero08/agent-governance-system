@@ -150,6 +150,8 @@ def digest(*, include_references=True):
         missing.clear()
         warnings.append("Historical records unavailable. Showing full cards.")
     for tag, (_, record) in history.items():
+        if record.get("sources") and all(src.get("commit") for src in record["sources"]):
+            notes[tag] = record["role"] + " · see RELATIONS for source revisions"
         if record.get("scope"):
             flags[tag].append(record["scope"])
     views, versions, rows = board_digest.views(

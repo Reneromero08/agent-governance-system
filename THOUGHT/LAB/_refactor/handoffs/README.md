@@ -35,8 +35,9 @@ An artifact mismatch calls for the original pinned version. A missing pin
 means the card alone cannot establish reproducibility.
 
 Search RELATIONS by either endpoint for replies, dependencies and mentions
-across threads. A mention is a discovery lead. A link marked for review
-remains unverified, even if the only difference is a final newline.
+across threads. A mention is a discovery lead. Only an exact
+[reviewed citation](../reviewed_citations.tsv) can resolve a past spelling.
+Any other mismatch remains unverified, even a final newline.
 HISTORY preserves full titles and may include a private source review bound
 to the card's exact version. Check the original card and cited revision.
 Local source matches and historical receipts do not certify today's files,
@@ -131,8 +132,8 @@ about a LOCAL card, replace the reply line with the feed's local reply line.
 
 ### December 19 evidence links
 
-The [reviewed source pins](../board_pins_20261219.tsv) preserve 241 links for
-69 handoffs with exact version checks. Search by card ID.
+The [reviewed source pins](../board_pins_20261219.tsv) preserve 268 links for
+79 handoffs with exact version checks. Search by card ID.
 Each row records the exact board version, Lab path, source commit,
 historical blob and comparison blob. The first line checksums the rows.
 
@@ -154,14 +155,24 @@ rescans changed paths on commit. Draft code is outside that scan. Mentions
 are discovery leads. Check the actual source before drawing a conclusion.
 
 [Source records](../board_history/) bind the reviewed cards to their original
-file and board hashes. Four cards have a separate comparison note at the end.
-The exact bytes before the two newlines introducing the Board review comment
-are the original file. Two PRIMON dependencies still cite that earlier version.
-Keep the review warning until the dependent authors review the newer version.
-The NEO trailing-newline discrepancy also remains unverified.
+file and board hashes. Nine cards have
+a separate comparison note at the end. The bytes before the two newlines
+introducing the Board review comment are the original file.
 
-The five archived cards and ten local KBQA cards need the private snapshot
-for recovery on a different machine. The Seagate folders under `02_LAB_RESEARCH`
-are `2026-12-19_Board_77` and `2026-12-19_Board_links`. Verify their checksum
-lists against the [original receipt](../../_archive/2026-12-19_board_77.sha256)
-and [supplement](../../_archive/2026-12-19_board_links.sha256).
+### Historical citations
+
+The reviewed table binds consumer ID, source ID, representation, cited hash,
+consumer file hash and source file hash. Seven citations used a final newline.
+Five cited the original board text before a diagnostic note was appended.
+The reader checks both complete files and reconstructs the exact cited bytes.
+Staged checks read the index. Any unreviewed edit requires a fresh review.
+These matches preserve history. New reliance still requires the current
+board version, and artifact drift or supersession still propagates.
+
+Eight archived cards need the private snapshot on a different machine.
+The Seagate folders under `02_LAB_RESEARCH` are `2026-12-19_Board_77`,
+`2026-12-19_Board_links` and `2026-12-19_KBQA_evidence`. Verify the checksum
+lists against the [original receipt](../../_archive/2026-12-19_board_77.sha256),
+[supplement](../../_archive/2026-12-19_board_links.sha256) and
+[study inventory](../../_archive/2026-12-19_kbqa_evidence.sha256).
+The study inventory preserves all four reports before diagnostic annotations.

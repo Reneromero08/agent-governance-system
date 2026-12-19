@@ -12,11 +12,12 @@ GROUPS = {
     "independent": "KBQA · independent audits in the private archive",
     "audit": "KBQA · Compass controls and DeepSeek replies",
     "corrections": "KBQA · seven audits paired with follow-ups",
-    "local": "KBQA · local evidence, historical comparisons only",
+    "local": "KBQA · audit replies, archived benchmarks and the B5 thread",
     "neo": "NEO · inference leads, fixtures and external records",
     "compass": "Compass and PRIMON · related studies and controls",
 }
-EXCLUDE = ("_refactor/handoffs/", "_refactor/board_history/", "_refactor/board_pins_")
+EXCLUDE = ("_refactor/handoffs/", "_refactor/board_history/", "_refactor/board_pins_",
+           "_refactor/reviewed_citations.tsv")
 MARKER = "\n\n<!-- Board review · 2026-12-19 -->\nResearch-Gate: diagnostic "
 
 
@@ -110,11 +111,28 @@ def append_views(views, messages, rows, records_by_tag, references, missing=None
         if not tags:
             continue
         threads.append(f"\n### {title}\n")
+        grouped = set()
         for tag in tags:
             msg = messages[tag]
             if group == "corrections" and msg.parent in tags:
                 continue
+            if group == "local" and tag in grouped:
+                continue
             line = "- " + rows[tag]
+            if group == "local":
+                root = tag
+                seen = {root}
+                while True:
+                    children = [key for key in tags if key not in seen
+                                and messages[key].conversation_parent(messages) == root]
+                    if len(children) != 1:
+                        break
+                    root = children[0]
+                    seen.add(root)
+                    grouped.add(root)
+                    line += " → " + rows[root].split(" · ", 1)[0]
+                if len(seen) > 1:
+                    line += f" · [Full thread](HISTORY.md#{tag.lower()})"
             if group == "corrections":
                 for child in tags:
                     if messages[child].parent == tag:
@@ -129,5 +147,5 @@ def append_views(views, messages, rows, records_by_tag, references, missing=None
                 links.append(f"- {ref} · original version `{rec['original_version']}` before the "
                              "review note. Review the original before relying on a historical pin.")
             for src in rec.get("sources", []):
-                revision = src.get("commit", "private snapshot")
+                revision = src.get("commit", src.get("sha256", "private snapshot"))
                 links.append(f"- {ref} → {src['repo']} `{src['path']}` at `{revision}`")
