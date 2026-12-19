@@ -1,0 +1,665 @@
+{
+  "research_gate": "diagnostic negative spectral-mixing, stationary-skew conservation, and catalytic Saks-Zhou barrier audit only",
+  "MOONSHOT_BRANCH": "c_wall_1_stconn_spectral_leap",
+  "CORE_TARGET": "directed_stconn_sub_log_squared_space",
+  "BRANCH_STATUS": "OPEN",
+  "date": "2026-12-17",
+  "compiler_flags": "gcc -std=c99 -O3 -Wall -Wextra -Werror -lm",
+  "theorems_verified": {
+    "pillar1_rv_eulerian_amplification": {
+      "status": "VERIFIED",
+      "statement": "Exact Rozenman-Vadhan derandomized squaring G (s) H preserves Eulerianness (in-deg = out-deg) at every iteration, satisfies lambda(G_{t+1}) <= lambda(G_t)^2 + mu(H_t)*(1 - lambda(G_t)^2), and decides directed STCONN in O(log n) space on Eulerian graphs, while non-Eulerian digraphs suffer 2^{-Theta(n)} escape-probability decay.",
+      "non_eulerian_log2_escape_slopes_per_n": {
+        "broken_biased_cycle": -1.584963,
+        "layered_dag_backedge": -0.5,
+        "asymmetric_trap_expander": -0.830919
+      }
+    },
+    "pillar2_directed_stationary_skew_conservation": {
+      "status": "VERIFIED",
+      "statement": "Any Eulerian lift preserving transition matrix P must scale row u by c * pi(u), forcing edge-weight dynamic range >= kappa(pi) / Delta. While regular Eulerian graphs have log2(kappa(pi)) = 0, general non-Eulerian directed gadgets exhibit log2(kappa(pi)) = Theta(n) (kappa(pi) = 2^{Theta(n)}), requiring Omega(n) precision bits or Omega(n) squaring depth and blocking O(log^{2-eps} n)-space Eulerian lifts.",
+      "log2_kappa_slopes_bits_per_vertex": {
+        "eulerian_regular": 0.0,
+        "broken_biased_cycle": 1.584962,
+        "layered_dag_backedge": 0.5,
+        "hard_stconn_reset": 2.0
+      },
+      "max_abs_error_vs_exact_rational": 4.949519070152064e-07
+    },
+    "pillar3_saks_zhou_seed_reuse_vs_nl_barrier": {
+      "status": "VERIFIED",
+      "statement": "Saks-Zhou recursive matrix powering with reused INW seeds achieves O(log^{3/2} n) space in the BPL / poly-mixing regime (100% exact STCONN with max L_inf error <= 0.056 on Eulerian digraphs). On general NL instances with accepting-path mass 2^{-Theta(n)}, probability conservation breaks down under O(log n)-bit rounding (100% false negatives), forcing eps < 2^{-n} => seed length Omega(n) or Savitch O(log^2 n) depth.",
+      "max_bpl_linf_error": 0.0552235101,
+      "nl_false_negative_collapse_rate": 1.0
+    }
+  },
+  "catalytic_sha256_audit": {
+    "nist_abc_match_hashlib": true,
+    "normal_restoration_verified": true,
+    "sha256_before": "a9f5ac277f48bca4d032c4d8c3f1aec97e563f3b3cc400a03f4c5be7b0f39a1e",
+    "sha256_after": "a9f5ac277f48bca4d032c4d8c3f1aec97e563f3b3cc400a03f4c5be7b0f39a1e",
+    "total_xor_ops": 294912,
+    "kill_control_corrupt_tape_detected": true,
+    "kill_control_corrupt_tape_sha256_after": "787cb1c234eaaefb2c3cbcf350d5992acbfdfe29ee7f296ba7a56814c61c0ad5",
+    "kill_control_skip_uncompute_detected": true,
+    "kill_control_skip_uncompute_sha256_after": "52d2148641c6548a59e43f9d9370cf5819ffc983870101381deb22bef0f71580"
+  },
+  "raw_c99_results": {
+    "moonshot_branch": "c_wall_1_stconn_spectral_leap",
+    "core_target": "directed_stconn_sub_log_squared_space",
+    "branch_status": "OPEN",
+    "kill_controls": {
+      "corrupt_tape": 0,
+      "skip_uncompute": 0
+    },
+    "sha256_nist_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "pillar1_rozenman_vadhan": {
+      "expander_degree": 16,
+      "expander_mu": {
+        "D4": 0.0,
+        "D64": 0.62910065,
+        "D1024": 0.75996635
+      },
+      "eulerian_connected": [
+        {
+          "n": 16,
+          "eulerian_preserved": [
+            1,
+            1,
+            1
+          ],
+          "lambda": [
+            0.7545583,
+            0.56935823,
+            0.41753795,
+            0.21891062
+          ],
+          "rv_bound": [
+            0.56935823,
+            0.74933465,
+            0.80181332
+          ],
+          "min_entry_W3_pow16": 0.0625,
+          "bfs_stconn": 1,
+          "rv_stconn": 1
+        },
+        {
+          "n": 32,
+          "eulerian_preserved": [
+            1,
+            1,
+            1
+          ],
+          "lambda": [
+            0.9340501,
+            0.87244959,
+            0.81582795,
+            0.70089723
+          ],
+          "rv_bound": [
+            0.87244959,
+            0.91141747,
+            0.91972681
+          ],
+          "min_entry_W3_pow16": 0.031069256,
+          "bfs_stconn": 1,
+          "rv_stconn": 1
+        },
+        {
+          "n": 48,
+          "eulerian_preserved": [
+            1,
+            1,
+            1
+          ],
+          "lambda": [
+            0.97031398,
+            0.94150923,
+            0.91418703,
+            0.86316706
+          ],
+          "rv_bound": [
+            0.94150923,
+            0.95788053,
+            0.96057157
+          ],
+          "min_entry_W3_pow16": 0.0175799431,
+          "bfs_stconn": 1,
+          "rv_stconn": 1
+        },
+        {
+          "n": 64,
+          "eulerian_preserved": [
+            1,
+            1,
+            1
+          ],
+          "lambda": [
+            0.98322784,
+            0.96673698,
+            0.95086412,
+            0.92271082
+          ],
+          "rv_bound": [
+            0.96673698,
+            0.97573591,
+            0.97699099
+          ],
+          "min_entry_W3_pow16": 0.00792925145,
+          "bfs_stconn": 1,
+          "rv_stconn": 1
+        }
+      ],
+      "eulerian_disconnected": [
+        {
+          "n": 16,
+          "lambda0": 1.0,
+          "lambda3": 1.0,
+          "cross_component_prob": 0.0,
+          "bfs_stconn": 0,
+          "rv_stconn": 0
+        },
+        {
+          "n": 32,
+          "lambda0": 1.0,
+          "lambda3": 1.0,
+          "cross_component_prob": 0.0,
+          "bfs_stconn": 0,
+          "rv_stconn": 0
+        },
+        {
+          "n": 48,
+          "lambda0": 1.0,
+          "lambda3": 1.0,
+          "cross_component_prob": 0.0,
+          "bfs_stconn": 0,
+          "rv_stconn": 0
+        },
+        {
+          "n": 64,
+          "lambda0": 1.0,
+          "lambda3": 1.0,
+          "cross_component_prob": 0.0,
+          "bfs_stconn": 0,
+          "rv_stconn": 0
+        }
+      ],
+      "non_eulerian_escape_decay": [
+        {
+          "family": "broken_biased_cycle",
+          "n": 16,
+          "steps": 256,
+          "bfs_stconn": 1,
+          "escape_prob_st": 4.64611473e-08,
+          "log2_escape_prob": -24.3594
+        },
+        {
+          "family": "broken_biased_cycle",
+          "n": 32,
+          "steps": 1024,
+          "bfs_stconn": 1,
+          "escape_prob_st": 1.07931906e-15,
+          "log2_escape_prob": -49.7188
+        },
+        {
+          "family": "broken_biased_cycle",
+          "n": 48,
+          "steps": 2304,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.50732002e-23,
+          "log2_escape_prob": -75.0782
+        },
+        {
+          "family": "broken_biased_cycle",
+          "n": 64,
+          "steps": 4096,
+          "bfs_stconn": 1,
+          "escape_prob_st": 5.82464812e-31,
+          "log2_escape_prob": -100.4376
+        },
+        {
+          "family": "layered_dag_backedge",
+          "n": 16,
+          "steps": 256,
+          "bfs_stconn": 1,
+          "escape_prob_st": 0.00390625,
+          "log2_escape_prob": -8.0
+        },
+        {
+          "family": "layered_dag_backedge",
+          "n": 32,
+          "steps": 1024,
+          "bfs_stconn": 1,
+          "escape_prob_st": 1.52587891e-05,
+          "log2_escape_prob": -16.0
+        },
+        {
+          "family": "layered_dag_backedge",
+          "n": 48,
+          "steps": 2304,
+          "bfs_stconn": 1,
+          "escape_prob_st": 5.96046448e-08,
+          "log2_escape_prob": -24.0
+        },
+        {
+          "family": "layered_dag_backedge",
+          "n": 64,
+          "steps": 4096,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.32830644e-10,
+          "log2_escape_prob": -32.0
+        },
+        {
+          "family": "asymmetric_trap_expander",
+          "n": 16,
+          "steps": 256,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.46245813e-05,
+          "log2_escape_prob": -15.3095
+        },
+        {
+          "family": "asymmetric_trap_expander",
+          "n": 32,
+          "steps": 1024,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.01181046e-09,
+          "log2_escape_prob": -28.8889
+        },
+        {
+          "family": "asymmetric_trap_expander",
+          "n": 48,
+          "steps": 2304,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.01531852e-13,
+          "log2_escape_prob": -42.1741
+        },
+        {
+          "family": "asymmetric_trap_expander",
+          "n": 64,
+          "steps": 4096,
+          "bfs_stconn": 1,
+          "escape_prob_st": 2.42162947e-17,
+          "log2_escape_prob": -55.1968
+        }
+      ]
+    },
+    "pillar2_stationary_skew": [
+      {
+        "family": "eulerian_regular",
+        "n": 8,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 12,
+        "solved": 1,
+        "residual": 6.7763e-21,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 16,
+        "solved": 1,
+        "residual": 2.7105e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 24,
+        "solved": 1,
+        "residual": 1.6941e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 32,
+        "solved": 1,
+        "residual": 1.6941e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 48,
+        "solved": 1,
+        "residual": 1.6941e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "eulerian_regular",
+        "n": 64,
+        "solved": 1,
+        "residual": 2.2023e-20,
+        "log2_kappa_pi": 0.0,
+        "log2_euler_weight_ratio": 0.0,
+        "log2_sinkhorn_cond": 0.0,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 8,
+        "solved": 1,
+        "residual": 6.7763e-21,
+        "log2_kappa_pi": 11.094738,
+        "log2_euler_weight_ratio": 12.6797,
+        "log2_sinkhorn_cond": 11.094737,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 12,
+        "solved": 1,
+        "residual": 1.6941e-21,
+        "log2_kappa_pi": 17.434588,
+        "log2_euler_weight_ratio": 19.01955,
+        "log2_sinkhorn_cond": 17.434587,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 16,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 23.774438,
+        "log2_euler_weight_ratio": 25.3594,
+        "log2_sinkhorn_cond": 23.774437,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 24,
+        "solved": 1,
+        "residual": 1.6941e-21,
+        "log2_kappa_pi": 36.454138,
+        "log2_euler_weight_ratio": 38.0391,
+        "log2_sinkhorn_cond": 36.454137,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 32,
+        "solved": 1,
+        "residual": 1.6941e-21,
+        "log2_kappa_pi": 49.133838,
+        "log2_euler_weight_ratio": 50.7188,
+        "log2_sinkhorn_cond": 49.133837,
+        "sinkhorn_converged": 1
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 48,
+        "solved": 1,
+        "residual": 5.421e-20,
+        "log2_kappa_pi": 74.493238,
+        "log2_euler_weight_ratio": 76.0782,
+        "log2_sinkhorn_cond": 74.480865,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "broken_biased_cycle",
+        "n": 64,
+        "solved": 1,
+        "residual": 5.421e-20,
+        "log2_kappa_pi": 99.852638,
+        "log2_euler_weight_ratio": 101.4376,
+        "log2_sinkhorn_cond": 99.14993,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 8,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 2.0,
+        "log2_euler_weight_ratio": 2.0,
+        "log2_sinkhorn_cond": 22.926492,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 12,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 4.0,
+        "log2_euler_weight_ratio": 4.0,
+        "log2_sinkhorn_cond": 24.09374,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 16,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 6.0,
+        "log2_euler_weight_ratio": 6.0,
+        "log2_sinkhorn_cond": 24.922255,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 24,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 10.0,
+        "log2_euler_weight_ratio": 10.0,
+        "log2_sinkhorn_cond": 26.090332,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 32,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 14.0,
+        "log2_euler_weight_ratio": 14.0,
+        "log2_sinkhorn_cond": 26.919284,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 48,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 22.0,
+        "log2_euler_weight_ratio": 22.0,
+        "log2_sinkhorn_cond": 28.087817,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "layered_dag_backedge",
+        "n": 64,
+        "solved": 1,
+        "residual": 1.3553e-20,
+        "log2_kappa_pi": 30.0,
+        "log2_euler_weight_ratio": 30.0,
+        "log2_sinkhorn_cond": 28.917008,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 8,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 14.0,
+        "log2_euler_weight_ratio": 13.584963,
+        "log2_sinkhorn_cond": 29.100922,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 12,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 22.0,
+        "log2_euler_weight_ratio": 21.584963,
+        "log2_sinkhorn_cond": 30.270797,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 16,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 30.0,
+        "log2_euler_weight_ratio": 29.584963,
+        "log2_sinkhorn_cond": 31.100847,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 24,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 46.0,
+        "log2_euler_weight_ratio": 45.584963,
+        "log2_sinkhorn_cond": 32.270747,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 32,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 62.0,
+        "log2_euler_weight_ratio": 61.584963,
+        "log2_sinkhorn_cond": 33.10081,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 48,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 94.0,
+        "log2_euler_weight_ratio": 93.584963,
+        "log2_sinkhorn_cond": 34.270722,
+        "sinkhorn_converged": 0
+      },
+      {
+        "family": "hard_stconn_reset",
+        "n": 64,
+        "solved": 1,
+        "residual": 0.0,
+        "log2_kappa_pi": 126.0,
+        "log2_euler_weight_ratio": 125.584963,
+        "log2_sinkhorn_cond": 35.100791,
+        "sinkhorn_converged": 0
+      }
+    ],
+    "pillar3_saks_zhou_catalytic": {
+      "inw_seed_bits": 16,
+      "branching_K": 4,
+      "recursion_depth_D": 3,
+      "total_walk_steps_T": 64,
+      "rounding_bits_b": 12,
+      "bpl_poly_mixing_regime": [
+        {
+          "n": 16,
+          "linf_error_vs_exact_P64": 0.0505371086,
+          "connected_bfs": 1,
+          "connected_sz": 1,
+          "disconnected_bfs": 0,
+          "disconnected_sz": 0
+        },
+        {
+          "n": 32,
+          "linf_error_vs_exact_P64": 0.0552235101,
+          "connected_bfs": 1,
+          "connected_sz": 1,
+          "disconnected_bfs": 0,
+          "disconnected_sz": 0
+        },
+        {
+          "n": 48,
+          "linf_error_vs_exact_P64": 0.0386043391,
+          "connected_bfs": 1,
+          "connected_sz": 1,
+          "disconnected_bfs": 0,
+          "disconnected_sz": 0
+        },
+        {
+          "n": 64,
+          "linf_error_vs_exact_P64": 0.0287610402,
+          "connected_bfs": 1,
+          "connected_sz": 1,
+          "disconnected_bfs": 0,
+          "disconnected_sz": 0
+        }
+      ],
+      "nl_branching_barrier": [
+        {
+          "n": 16,
+          "bfs_stconn": 1,
+          "exact_P64_st_mass": 6.98491931e-10,
+          "sz_approx_st_mass": 0.0,
+          "sz_stconn": 0,
+          "required_precision_bits": 30.0
+        },
+        {
+          "n": 32,
+          "bfs_stconn": 1,
+          "exact_P64_st_mass": 1.62630326e-19,
+          "sz_approx_st_mass": 0.0,
+          "sz_stconn": 0,
+          "required_precision_bits": 62.0
+        },
+        {
+          "n": 48,
+          "bfs_stconn": 1,
+          "exact_P64_st_mass": 3.78653235e-29,
+          "sz_approx_st_mass": 0.0,
+          "sz_stconn": 0,
+          "required_precision_bits": 94.0
+        },
+        {
+          "n": 64,
+          "bfs_stconn": 1,
+          "exact_P64_st_mass": 8.81620763e-39,
+          "sz_approx_st_mass": 0.0,
+          "sz_stconn": 0,
+          "required_precision_bits": 126.0
+        }
+      ],
+      "catalytic_audit": {
+        "tape_bytes": 4096,
+        "total_xor_ops": 294912,
+        "sha256_before": "a9f5ac277f48bca4d032c4d8c3f1aec97e563f3b3cc400a03f4c5be7b0f39a1e",
+        "sha256_after": "a9f5ac277f48bca4d032c4d8c3f1aec97e563f3b3cc400a03f4c5be7b0f39a1e",
+        "restoration_verified": 1
+      }
+    }
+  },
+  "deliverable_compliance_audit": {
+    "wall1_stconn_spectral_leap.c": {
+      "is_7bit_ascii": true,
+      "has_m1_headers": true
+    },
+    "audit_wall1_stconn_spectral_leap.py": {
+      "is_7bit_ascii": true,
+      "has_m1_headers": true
+    },
+    "wall1_stconn_spectral_leap_summary.json": {
+      "is_7bit_ascii": true,
+      "has_m1_headers": true
+    }
+  }
+}

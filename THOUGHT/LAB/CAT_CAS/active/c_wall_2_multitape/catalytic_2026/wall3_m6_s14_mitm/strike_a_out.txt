@@ -1,0 +1,15 @@
+=== Strike A: Exhaustive Z_7(3+3) br3=0 MITM at t=22 (7+7+7+1) ===
+Testing all 12 canonical nontrivial (X,Y) Z_7-action classes...
+[Strike A] (1,0)-(1,0) left-left    | n_orb=37449 (uniq=33533) n_fix= 1 | pairs=562214278 | sets= 8752550670324 | hits=0 | 4.53s
+[Strike A] (1,0)-(3,0) left-left*   | n_orb=37449 (uniq=37306) n_fix= 1 | pairs=695850165 | sets= 8752550670324 | hits=0 | 6.45s
+[Strike A] (1,0)-(1,1) left-same    | n_orb=37449 (uniq=37306) n_fix= 1 | pairs=695850165 | sets= 8752550670324 | hits=0 | 6.32s
+[Strike A] (1,0)-(3,3) left-same*   | n_orb=37449 (uniq=36669) n_fix= 1 | pairs=672289446 | sets= 8752550670324 | hits=0 | 6.02s
+[Strike A] (1,0)-(1,6) left-conj    | n_orb=37448 (uniq=36872) n_fix= 8 | pairs=679753756 | sets=70014796101568 | hits=0 | 8.14s
+[Strike A] (1,0)-(3,4) left-conj*   | n_orb=37448 (uniq=36872) n_fix= 8 | pairs=679753756 | sets=70014796101568 | hits=0 | 8.21s
+[Strike A] (1,1)-(1,1) same-same    | n_orb=37449 (uniq=37306) n_fix= 1 | pairs=695850165 | sets= 8752550670324 | hits=0 | 6.41s
+[Strike A] (1,1)-(3,3) same-same*   | n_orb=37449 (uniq=37306) n_fix= 1 | pairs=695850165 | sets= 8752550670324 | hits=0 | 6.43s
+[Strike A] (1,1)-(1,6) same-conj    | n_orb=37448 (uniq=36872) n_fix= 8 | pairs=679753756 | sets=70014796101568 | hits=0 | 8.22s
+[Strike A] (1,1)-(3,4) same-conj*   | n_orb=37448 (uniq=36872) n_fix= 8 | pairs=679753756 | sets=70014796101568 | hits=0 | 8.17s
+[Strike A] (1,6)-(1,6) conj-conj    | n_orb=37440 (uniq=37312) n_fix=64 | pairs=696074016 | sets=559759462379520 | hits=0 | 15.32s
+[Strike A] (1,6)-(3,4) conj-conj*   | n_orb=37440 (uniq=37312) n_fix=64 | pairs=696074016 | sets=559759462379520 | hits=0 | 15.23s
+=== Strike A Complete: total_hits = 0 ===

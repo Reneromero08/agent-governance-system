@@ -1,0 +1,6 @@
+=== Attack 3: Non-Symmetric m=5, t=12 Exact Incremental-Minor SA / L(D) Search ===
+[Self-Check] S14_HEX 252-minor violations: 0 (expected 0)
+[Regime A: S14-minus-2 (91 subsets)] evals=10831455 min_viol=39/252 exact=0 | 9.11s
+[Regime B: Rank-3-diff L(D) (80 restarts)] evals=12696076 min_viol=43/252 exact=0 | 10.65s
+[Regime C: General Random (80 restarts)] evals=12695574 min_viol=42/252 exact=0 | 10.51s
+=== Attack 3 Complete: total_evals=36223105 global_min_viol=39/252 ===

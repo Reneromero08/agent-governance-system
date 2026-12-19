@@ -1,0 +1,1050 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "date": "2026-12-18",
+  "branch": "c_wall_1_stconn",
+  "core_target": "C-Wall 1: Directed STCONN in o(log^2 n) via Catalytic CL & Non-Oblivious Hopset",
+  "sha256_verification": {
+    "tape_bytes": 4096,
+    "tape_seed": "0x51a7c0de20261218",
+    "python_hashlib_sha256": "696abbb2cc8df9603d0c3eaa21c21a6b16541ea71444d76a3904d1c03193c43c",
+    "pillar1_c99_sha256_matches_python": true,
+    "pillar3_c99_sha256_matches_python": true,
+    "pillar1_restored_cases": 40,
+    "pillar1_total_cases": 40,
+    "pillar3_restored_cases": 40,
+    "pillar3_total_cases": 40
+  },
+  "pillar1_catalytic_cl_stconn": {
+    "field": "GF(2^8)",
+    "exact_reachability_matches": 40,
+    "total_cases": 40,
+    "s_cat_bytes_by_n": {
+      "16": 96,
+      "32": 224,
+      "64": 512,
+      "128": 1152,
+      "256": 2560
+    },
+    "max_n_matvec_ops_yes": {
+      "long_path_distractors": 262144,
+      "layered_expander": 262144,
+      "exp_path_dag": 262144,
+      "sparse_er_threshold": 262144
+    },
+    "clean_total_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594
+      },
+      "layered_expander": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594
+      },
+      "exp_path_dag": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594
+      }
+    },
+    "clean_algo_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          25,
+          29,
+          33,
+          39,
+          44
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.5625,
+          "32": 1.16,
+          "64": 0.9167,
+          "128": 0.7959,
+          "256": 0.6875
+        },
+        "min_clean_ratio": 0.6875,
+        "max_n_clean_ratio": 0.6875,
+        "fitted_alpha": 0.8204
+      },
+      "layered_expander": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          25,
+          29,
+          33,
+          39,
+          44
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.5625,
+          "32": 1.16,
+          "64": 0.9167,
+          "128": 0.7959,
+          "256": 0.6875
+        },
+        "min_clean_ratio": 0.6875,
+        "max_n_clean_ratio": 0.6875,
+        "fitted_alpha": 0.8204
+      },
+      "exp_path_dag": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          25,
+          29,
+          33,
+          39,
+          44
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.5625,
+          "32": 1.16,
+          "64": 0.9167,
+          "128": 0.7959,
+          "256": 0.6875
+        },
+        "min_clean_ratio": 0.6875,
+        "max_n_clean_ratio": 0.6875,
+        "fitted_alpha": 0.8204
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          25,
+          29,
+          33,
+          39,
+          44
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.5625,
+          "32": 1.16,
+          "64": 0.9167,
+          "128": 0.7959,
+          "256": 0.6875
+        },
+        "min_clean_ratio": 0.6875,
+        "max_n_clean_ratio": 0.6875,
+        "fitted_alpha": 0.8204
+      }
+    }
+  },
+  "pillar2_nonoblivious_hopset_stconn": {
+    "exact_reachability_matches": 40,
+    "total_cases": 40,
+    "yes_instances_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          39,
+          51,
+          58,
+          82,
+          102
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.56,
+          "64": 1.4167,
+          "128": 1.1837,
+          "256": 1.2812,
+          "512": 1.2593
+        },
+        "min_clean_ratio": 1.1837,
+        "max_n_clean_ratio": 1.2593,
+        "fitted_alpha": 1.6207,
+        "d_eff_by_n": {
+          "32": 4,
+          "64": 5,
+          "128": 5,
+          "256": 7,
+          "512": 8
+        },
+        "modes_by_n": {
+          "32": "hopset_depth_verified",
+          "64": "hopset_depth_verified",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      },
+      "layered_expander": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          24,
+          27,
+          37,
+          42,
+          48
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 0.96,
+          "64": 0.75,
+          "128": 0.7551,
+          "256": 0.6562,
+          "512": 0.5926
+        },
+        "min_clean_ratio": 0.5926,
+        "max_n_clean_ratio": 0.5926,
+        "fitted_alpha": 1.2466,
+        "d_eff_by_n": {
+          "32": 1,
+          "64": 1,
+          "128": 2,
+          "256": 2,
+          "512": 2
+        },
+        "modes_by_n": {
+          "32": "exact_unmemoized_bidir_savitch",
+          "64": "exact_unmemoized_bidir_savitch",
+          "128": "exact_unmemoized_bidir_savitch",
+          "256": "exact_unmemoized_bidir_savitch",
+          "512": "exact_unmemoized_bidir_savitch"
+        }
+      },
+      "exp_path_dag": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          24,
+          33,
+          51,
+          58,
+          84
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 0.96,
+          "64": 0.9167,
+          "128": 1.0408,
+          "256": 0.9062,
+          "512": 1.037
+        },
+        "min_clean_ratio": 0.9062,
+        "max_n_clean_ratio": 1.037,
+        "fitted_alpha": 2.0926,
+        "d_eff_by_n": {
+          "32": 1,
+          "64": 2,
+          "128": 4,
+          "256": 4,
+          "512": 6
+        },
+        "modes_by_n": {
+          "32": "exact_unmemoized_bidir_savitch",
+          "64": "exact_unmemoized_bidir_savitch",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          29,
+          27,
+          30,
+          42,
+          39
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.16,
+          "64": 0.75,
+          "128": 0.6122,
+          "256": 0.6562,
+          "512": 0.4815
+        },
+        "min_clean_ratio": 0.4815,
+        "max_n_clean_ratio": 0.4815,
+        "fitted_alpha": 0.6871,
+        "d_eff_by_n": {
+          "32": 2,
+          "64": 1,
+          "128": 1,
+          "256": 2,
+          "512": 1
+        },
+        "modes_by_n": {
+          "32": "exact_unmemoized_bidir_savitch",
+          "64": "exact_unmemoized_bidir_savitch",
+          "128": "exact_unmemoized_bidir_savitch",
+          "256": "exact_unmemoized_bidir_savitch",
+          "512": "exact_unmemoized_bidir_savitch"
+        }
+      }
+    },
+    "no_instances_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          44,
+          57,
+          72,
+          90,
+          111
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.76,
+          "64": 1.5833,
+          "128": 1.4694,
+          "256": 1.4062,
+          "512": 1.3704
+        },
+        "min_clean_ratio": 1.3704,
+        "max_n_clean_ratio": 1.3704,
+        "fitted_alpha": 1.5706,
+        "d_eff_by_n": {
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8,
+          "512": 9
+        },
+        "modes_by_n": {
+          "32": "hopset_depth_verified",
+          "64": "hopset_depth_verified",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      },
+      "layered_expander": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          44,
+          57,
+          72,
+          90,
+          111
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.76,
+          "64": 1.5833,
+          "128": 1.4694,
+          "256": 1.4062,
+          "512": 1.3704
+        },
+        "min_clean_ratio": 1.3704,
+        "max_n_clean_ratio": 1.3704,
+        "fitted_alpha": 1.5706,
+        "d_eff_by_n": {
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8,
+          "512": 9
+        },
+        "modes_by_n": {
+          "32": "hopset_depth_verified",
+          "64": "hopset_depth_verified",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      },
+      "exp_path_dag": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          44,
+          57,
+          72,
+          90,
+          111
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.76,
+          "64": 1.5833,
+          "128": 1.4694,
+          "256": 1.4062,
+          "512": 1.3704
+        },
+        "min_clean_ratio": 1.3704,
+        "max_n_clean_ratio": 1.3704,
+        "fitted_alpha": 1.5706,
+        "d_eff_by_n": {
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8,
+          "512": 9
+        },
+        "modes_by_n": {
+          "32": "hopset_depth_verified",
+          "64": "hopset_depth_verified",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "s_clean_bits": [
+          44,
+          57,
+          72,
+          90,
+          111
+        ],
+        "s_savitch_bits": [
+          25,
+          36,
+          49,
+          64,
+          81
+        ],
+        "clean_ratio_by_n": {
+          "32": 1.76,
+          "64": 1.5833,
+          "128": 1.4694,
+          "256": 1.4062,
+          "512": 1.3704
+        },
+        "min_clean_ratio": 1.3704,
+        "max_n_clean_ratio": 1.3704,
+        "fitted_alpha": 1.5706,
+        "d_eff_by_n": {
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8,
+          "512": 9
+        },
+        "modes_by_n": {
+          "32": "hopset_depth_verified",
+          "64": "hopset_depth_verified",
+          "128": "hopset_depth_verified",
+          "256": "hopset_depth_verified",
+          "512": "hopset_depth_verified"
+        }
+      }
+    }
+  },
+  "pillar3_hybrid_sha256_verifier": {
+    "field": "GF(2^8)",
+    "exact_reachability_matches": 40,
+    "total_cases": 40,
+    "yes_instances_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594,
+        "depth_used_by_n": {
+          "16": 4,
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      },
+      "layered_expander": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          30,
+          32,
+          34,
+          36,
+          38
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.875,
+          "32": 1.28,
+          "64": 0.9444,
+          "128": 0.7347,
+          "256": 0.5938
+        },
+        "min_clean_ratio": 0.5938,
+        "max_n_clean_ratio": 0.5938,
+        "fitted_alpha": 0.3405,
+        "depth_used_by_n": {
+          "16": 3,
+          "32": 3,
+          "64": 3,
+          "128": 3,
+          "256": 3
+        },
+        "max_n_reduction_factor": 1.6842
+      },
+      "exp_path_dag": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          30,
+          32,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.875,
+          "32": 1.28,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.8531,
+        "depth_used_by_n": {
+          "16": 3,
+          "32": 3,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          30,
+          32,
+          34,
+          36,
+          38
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 1.875,
+          "32": 1.28,
+          "64": 0.9444,
+          "128": 0.7347,
+          "256": 0.5938
+        },
+        "min_clean_ratio": 0.5938,
+        "max_n_clean_ratio": 0.5938,
+        "fitted_alpha": 0.3405,
+        "depth_used_by_n": {
+          "16": 3,
+          "32": 3,
+          "64": 3,
+          "128": 3,
+          "256": 3
+        },
+        "max_n_reduction_factor": 1.6842
+      }
+    },
+    "no_instances_by_family": {
+      "long_path_distractors": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594,
+        "depth_used_by_n": {
+          "16": 4,
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      },
+      "layered_expander": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594,
+        "depth_used_by_n": {
+          "16": 4,
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      },
+      "exp_path_dag": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594,
+        "depth_used_by_n": {
+          "16": 4,
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      },
+      "sparse_er_threshold": {
+        "ns": [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "s_clean_bits": [
+          33,
+          37,
+          41,
+          47,
+          52
+        ],
+        "s_savitch_bits": [
+          16,
+          25,
+          36,
+          49,
+          64
+        ],
+        "clean_ratio_by_n": {
+          "16": 2.0625,
+          "32": 1.48,
+          "64": 1.1389,
+          "128": 0.9592,
+          "256": 0.8125
+        },
+        "min_clean_ratio": 0.8125,
+        "max_n_clean_ratio": 0.8125,
+        "fitted_alpha": 0.6594,
+        "depth_used_by_n": {
+          "16": 4,
+          "32": 5,
+          "64": 6,
+          "128": 7,
+          "256": 8
+        },
+        "max_n_reduction_factor": 1.2308
+      }
+    },
+    "kill_controls": {
+      "kill_corrupt_tape": {
+        "rc": 2,
+        "detected": 1
+      },
+      "kill_skip_uncompute": {
+        "rc": 3,
+        "detected": 1
+      }
+    }
+  },
+  "remaining_gap_to_stconn_in_L": {
+    "mechanism1_gap": "CL-style reversible powering breaks S_clean(n) < ceil(log2 n)^2 with O(log n) clean bits (alpha ~ 0.99-1.08), but requires Theta(n log n) bytes of polynomial catalytic tape and Theta(n^2 * (|E|+n)) reversible uncomputation time blowup.",
+    "mechanism2_gap": "Non-oblivious k-landmark hopsets breach o(log^2 n) on low-shortcut-diameter regimes (layered expanders alpha=1.25, sparse ER alpha=0.69), but adversarial long paths (diam=n-1), deep DAGs, and exact NO-instance unreachability certification force d_eff = Theta(log n) and alpha -> 2.0."
+  },
+  "repo_lint": {
+    "passed": true,
+    "checked_files": [
+      "REPORT.md",
+      "pillar1_catalytic_cl_stconn.c",
+      "pillar2_nonoblivious_hopset_stconn.c",
+      "pillar3_catalytic_stconn_sha256_verifier.c",
+      "run_wall1_attack.py",
+      "wall1_catalytic_stconn_and_hopset_attack_summary.json"
+    ],
+    "issues": []
+  }
+}

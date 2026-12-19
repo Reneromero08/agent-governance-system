@@ -1,0 +1,5 @@
+=== Strike B1: Exact C99 MITM for Z_7 on br3x2=0 (18-bit F8 subspace, t=14,16,18,20,22) ===
+[Strike B1 18-bit F8] b=6 | n_orb=37440 (uniq= 1024) n_fix=64 | 2-orb exact=0 (h=0) | 3-orb sets= 8746241599680 exact=0 (h=0) | 1.03s
+[Strike B1 18-bit F8] b=1 | n_orb=37449 (uniq=29542) n_fix= 1 | 2-orb exact=0 (h=0) | 3-orb sets= 8752550670324 exact=0 (h=0) | 4.34s
+[Strike B1 18-bit F8] b=0 | n_orb=37449 (uniq=32559) n_fix= 1 | 2-orb exact=0 (h=0) | 3-orb sets= 8752550670324 exact=0 (h=0) | 5.46s
+=== Strike B1 Complete ===

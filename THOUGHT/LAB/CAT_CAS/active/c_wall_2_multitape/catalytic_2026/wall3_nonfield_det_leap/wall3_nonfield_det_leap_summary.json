@@ -1,0 +1,310 @@
+{
+  "research_gate": "diagnostic negative algebraic obstruction, exact-rational Farkas lower-bound, and non-orbit search audit only",
+  "branch": "C-Wall 3 Strike (Non-Field Det Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "pillar_1_multi_order_compound_and_second_moment_lp": {
+    "verdict": "FOUR_NEW_PROVEN_F2_LOWER_BOUNDS_AND_EXACT_ASYMPTOTIC_SATURATION_PROOF",
+    "theorem_1_higher_order_redundancy": {
+      "statement": "For every k in {2, ..., m-1}, the k-th compound-matrix single-term rank-subadditivity inequality sum_{j=1}^k n_{m-j} * C(m-j, k-j) >= C(m, k) (when n_m(B)=1) is strictly implied by the k=1 adjugate inequality n_{m-1} >= m, because m * C(m-1, k-1) = k * C(m, k) > C(m, k). Consequently, the pure 1st-order multi-order compound-matrix LP has the exact same optimum as the 1st-order adjugate LP and saturates at even_ceil(3/c_inf) = 12 as m -> inf.",
+      "c_inf": 0.288788095087,
+      "asymptotic_raw_limit": 10.38823986,
+      "asymptotic_even_ceiling": 12
+    },
+    "theorem_2_exact_pairwise_transition_matrix": {
+      "statement": "Exact closed-form subspace-lattice Mobius inversion for P_{d0,d1}(m, r) = Pr_{X in M_m(F_2)}[nullity(X)=d0, nullity(X+E_r)=d1] verified with max_err = 0.000e+00 against brute-force enumeration for m=1..4 (all r, all d0,d1) and max_err = 1.897e-19 against analytic P_{0,0}(m,1) = p_m*(2^{m-1}-1)/(2^m-1) for m=1..14."
+    },
+    "theorem_3_second_moment_lp_breakthroughs_and_saturation": {
+      "new_proven_lower_bounds": {
+        "m5": {
+          "old_LB": 6,
+          "new_LB": 8,
+          "known_UB": 14,
+          "farkas_yTb": -0.332674999
+        },
+        "m6": {
+          "old_LB": 8,
+          "new_LB": 10,
+          "known_UB": 20,
+          "farkas_yTb": -0.003680159
+        },
+        "m7": {
+          "old_LB": 8,
+          "new_LB": 10,
+          "known_UB": 30,
+          "farkas_yTb": -0.256553545
+        },
+        "m9": {
+          "old_LB": 10,
+          "new_LB": 12,
+          "known_UB": 62,
+          "farkas_yTb": -0.089097038
+        }
+      },
+      "m4_t6_status": "Feasible in both (a,b) and (a,b,c) 2nd-moment LPs (so t*(4; F_2) >= 8 remains open for moment-LP methods; combined LB at m=4 remains 6).",
+      "asymptotic_saturation_proof": "As m -> inf, the 2nd-moment + pairwise-difference-rank LP ALSO saturates at t = 12 (not super-linear or exponential): once m >= 12, n_m(B) = 1 is forbidden, E[n_m] = 12*c_inf = 3.465457 > 3, and on {3,5,...} the minimum second moment 8*E[n_m] - 15 = 12.723657 is strictly below both the independent/full-rank second moment 12*c_inf + 132*c_inf^2 = 14.474068 and the rank-1 maximum 12*c_inf + 66*c_inf = 22.525471. For m >= 12, universal row-killing (m+1 or m+2) overtakes the constant LP ceiling 12."
+    },
+    "m3_simultaneous_C2_C1_audit": {
+      "triples_in_GL3_with_inv_sum_0": 48,
+      "rank_of_sum_X1_X2_X3_distribution": {
+        "r0": 0,
+        "r1": 0,
+        "r2": 0,
+        "r3": 48
+      },
+      "implication": "Every triple (X1,X2,X3) in GL_3(F_2) with X1^-1+X2^-1+X3^-1 = 0 has rank(X1+X2+X3) = 3, forcing n_1(B) >= 3 whenever n_3(B)=3 and n_2(B)=0."
+    },
+    "farkas_dual_certificates": [
+      {
+        "m": 5,
+        "t_ruled_out": 6,
+        "proven_LB": 8,
+        "y": [
+          -1.0,
+          0.950697141,
+          -1.0,
+          1.835735932,
+          -0.067771623,
+          -0.011707448,
+          0.207024469
+        ]
+      },
+      {
+        "m": 6,
+        "t_ruled_out": 8,
+        "proven_LB": 10,
+        "y": [
+          -1.0,
+          0.444444444,
+          0.148148148,
+          -0.644255091,
+          -0.037037037,
+          -0.049382716,
+          0.0
+        ]
+      },
+      {
+        "m": 7,
+        "t_ruled_out": 8,
+        "proven_LB": 10,
+        "y": [
+          -1.0,
+          1.35234474,
+          -1.0,
+          1.948571615,
+          -0.157160963,
+          0.013941698,
+          0.136882129
+        ]
+      },
+      {
+        "m": 9,
+        "t_ruled_out": 10,
+        "proven_LB": 12,
+        "y": [
+          -1.0,
+          1.988505747,
+          -1.0,
+          0.858063547,
+          -0.19047619,
+          -0.064039409,
+          0.108374384
+        ]
+      }
+    ],
+    "lower_bound_table_m1_to_m14": {
+      "m1": {
+        "first_ord_LP": 2,
+        "second_mom_LP": 2,
+        "row_kill": 2,
+        "best_LB": 2,
+        "known_UB": 2
+      },
+      "m2": {
+        "first_ord_LP": 4,
+        "second_mom_LP": 4,
+        "row_kill": 4,
+        "best_LB": 4,
+        "known_UB": 4
+      },
+      "m3": {
+        "first_ord_LP": 6,
+        "second_mom_LP": 6,
+        "row_kill": 4,
+        "best_LB": 6,
+        "known_UB": 6
+      },
+      "m4": {
+        "first_ord_LP": 6,
+        "second_mom_LP": 6,
+        "row_kill": 6,
+        "best_LB": 6,
+        "known_UB": 8
+      },
+      "m5": {
+        "first_ord_LP": 6,
+        "second_mom_LP": 8,
+        "row_kill": 6,
+        "best_LB": 8,
+        "known_UB": 14
+      },
+      "m6": {
+        "first_ord_LP": 8,
+        "second_mom_LP": 10,
+        "row_kill": 8,
+        "best_LB": 10,
+        "known_UB": 20
+      },
+      "m7": {
+        "first_ord_LP": 8,
+        "second_mom_LP": 10,
+        "row_kill": 8,
+        "best_LB": 10,
+        "known_UB": 30
+      },
+      "m8": {
+        "first_ord_LP": 10,
+        "second_mom_LP": 10,
+        "row_kill": 10,
+        "best_LB": 10,
+        "known_UB": 38
+      },
+      "m9": {
+        "first_ord_LP": 10,
+        "second_mom_LP": 12,
+        "row_kill": 10,
+        "best_LB": 12,
+        "known_UB": 62
+      },
+      "m10": {
+        "first_ord_LP": 12,
+        "second_mom_LP": 12,
+        "row_kill": 12,
+        "best_LB": 12,
+        "known_UB": 76
+      },
+      "m11": {
+        "first_ord_LP": 12,
+        "second_mom_LP": 12,
+        "row_kill": 12,
+        "best_LB": 12,
+        "known_UB": 126
+      },
+      "m12": {
+        "first_ord_LP": 12,
+        "second_mom_LP": 12,
+        "row_kill": 14,
+        "best_LB": 14,
+        "known_UB": 146
+      },
+      "m13": {
+        "first_ord_LP": 12,
+        "second_mom_LP": 12,
+        "row_kill": 14,
+        "best_LB": 14,
+        "known_UB": null
+      },
+      "m14": {
+        "first_ord_LP": 12,
+        "second_mom_LP": 12,
+        "row_kill": 16,
+        "best_LB": 16,
+        "known_UB": null
+      }
+    }
+  },
+  "pillar_2a_kronecker_and_d123_obstruction": {
+    "verdict": "UNCONDITIONAL_ALGEBRAIC_OBSTRUCTION_FOR_ALL_PURE_KRONECKER_AND_D123_SUBSETS",
+    "theorem": "Universal Pure-Kronecker & 3-Way Copy-Tensor (D_123) Minor-Sum Obstruction over F_2: For every a, b >= 2, det(A (x) C) = det(A)*det(C) is identically equal mod 2 to an explicit F_2-linear combination of proper b x b minors (size < ab) across all (A, C) in M_a(F_2) x M_b(F_2). Therefore, NO product family {A_i (x) C_j} and NO coupled/D_123 subset {A_k (x) C_k} of ANY size t can satisfy sum_k det(M_k + B) = 1 mod 2.",
+    "exact_minor_identities_verified": {
+      "m4_2x2": "2-minor identity (I={0,3}, J in {{0,3},{1,2}}): 0/256 fails (exhaustive)",
+      "m6_2x3": "6-minor identity (I={0,1,5}, 6 column triples): 0/8192 fails (exhaustive)",
+      "m8_2x4": "6-minor (2,2)-split identity (I={0,1,6,7}, C(4,2)=6 splits): 0/100000 random fails",
+      "m9_3x3": "6-minor S_3-diagonal identity (I={0,4,8}, 6 S_3 perms): 0/262144 fails (exhaustive)"
+    },
+    "exact_linear_feasibility": {
+      "m4_all_226_pure_kronecker": {
+        "rank": "51/70",
+        "exact1_feasible": 0
+      },
+      "m6_all_7666_pure_kronecker": {
+        "rank": "528/924",
+        "exact1_feasible": 0
+      },
+      "m4_all_7576_kronecker_rank_le_2": {
+        "rank": "70/70",
+        "exact1_feasible": 1
+      }
+    },
+    "product_kronecker_cross_term_violations": {
+      "m4_S4xS4_t16": "18/70 violations (all at k=2)",
+      "m6_S4xS6_t24": "106/924 violations (k2=20, k3=42, k4=44)",
+      "m8_S4xS8_t32": "24/784 k=2 violations, 9976/20000 (49.88%) random-B fails",
+      "m9_S6xS6_t36": "1358/7056 k=3 violations, 10002/20000 (50.01%) random-B fails"
+    }
+  },
+  "pillar_2b_nonorbit_exact_search": {
+    "verdict": "NO_NEW_WITNESS_BELOW_S14_OR_S20_FOUND_NEAR_WITNESS_FLOORS_RECORDED",
+    "m5_t12_252_minors": {
+      "rank23_chain": {
+        "best_viol": 51,
+        "evals": 1248000
+      },
+      "projective_dual_code": {
+        "best_viol": 52,
+        "evals": 1248338
+      },
+      "s14_perturbed_drop2": {
+        "best_viol": 50,
+        "evals": 1247794
+      },
+      "s14_cold_all_91_drop2": {
+        "best_viol": 25,
+        "by_k": [
+          0,
+          1,
+          12,
+          11,
+          1,
+          0
+        ],
+        "evals": 1456363
+      }
+    },
+    "m6_t18_924_minors": {
+      "rank23_chain": {
+        "best_viol": 306,
+        "evals": 312055
+      },
+      "projective_dual_code": {
+        "best_viol": 299,
+        "evals": 312082
+      },
+      "s20_perturbed_drop2": {
+        "best_viol": 313,
+        "evals": 311945
+      },
+      "s20_cold_all_190_drop2": {
+        "best_viol": 8,
+        "by_k": [
+          0,
+          1,
+          3,
+          3,
+          1,
+          0,
+          0
+        ],
+        "evals": 1013616,
+        "structural_diagnosis": "Exact 1+3+3+1=8 residual from attempting to compress the S6 block (m=3, t*(3)=6) down to t=4 inside S20."
+      }
+    }
+  },
+  "files": [
+    "pillar1_multi_compound_lp.c",
+    "pillar2a_kronecker_d123_audit.c",
+    "pillar2b_nonorbit_search.c",
+    "verify_wall3_nonfield_det_leap.py",
+    "wall3_nonfield_det_leap_summary.json"
+  ]
+}

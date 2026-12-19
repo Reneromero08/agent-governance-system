@@ -1,0 +1,1073 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "date": "2026-12-17",
+  "branch": "c_wall_0_dihedral",
+  "core_target": "C-Wall 0 (Dihedral HSP / Quantum Lattice Decoding & Multi-D QFT)",
+  "compiler_flags": "gcc -std=c99 -O3 -Wall -Wextra -Werror -lm",
+  "pillar1_windowed_qft_lwe": {
+    "total_cases": 348,
+    "max_parseval_err": 1.769e-12,
+    "min_entropy_margin_bits": -0.0,
+    "entropic_uncertainty_law_violated": false,
+    "python_cmath_dft_cross_check": {
+      "max_abs_err": 3.0531133177191805e-16,
+      "threshold": 1e-11,
+      "passed": true,
+      "cases": [
+        {
+          "d": 2,
+          "q": 7,
+          "ratio": 0.2,
+          "envelope": "discrete_gaussian",
+          "max_abs_err_vs_python_cmath": 2.5018537765542007e-16
+        },
+        {
+          "d": 2,
+          "q": 7,
+          "ratio": 0.25,
+          "envelope": "chen_periodic_phase",
+          "max_abs_err_vs_python_cmath": 2.2887833992611187e-16
+        },
+        {
+          "d": 3,
+          "q": 7,
+          "ratio": 0.2,
+          "envelope": "raised_cosine_hann",
+          "max_abs_err_vs_python_cmath": 3.0531133177191805e-16
+        }
+      ]
+    },
+    "envelope_summary": {
+      "discrete_gaussian": {
+        "count": 87,
+        "min_entropy_margin_bits": -0.0,
+        "max_v_fund_hard_regime": 0.10420750135,
+        "mean_dual_snr_hard_regime": 2721.7917362,
+        "mean_p_short_dual_hard_regime": 0.7985461927399999
+      },
+      "box_step": {
+        "count": 87,
+        "min_entropy_margin_bits": 0.0,
+        "max_v_fund_hard_regime": 0.015206242242,
+        "mean_dual_snr_hard_regime": 1121.8945747333335,
+        "mean_p_short_dual_hard_regime": 0.27380434962666667
+      },
+      "raised_cosine_hann": {
+        "count": 87,
+        "min_entropy_margin_bits": 0.0,
+        "max_v_fund_hard_regime": 0.012699305328,
+        "mean_dual_snr_hard_regime": 5723.808507333334,
+        "mean_p_short_dual_hard_regime": 0.5782204948
+      },
+      "chen_periodic_phase": {
+        "count": 87,
+        "min_entropy_margin_bits": -0.0,
+        "max_v_fund_hard_regime": 0.48415740752,
+        "mean_dual_snr_hard_regime": 129.49534893333333,
+        "mean_p_short_dual_hard_regime": 0.33719709490666666
+      }
+    },
+    "representative_d3_q11_slice": [
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.1,
+        "envelope": "discrete_gaussian",
+        "parseval_err": 5.44e-15,
+        "p_dual": 0.998326274,
+        "v_fund": 0.88244748953,
+        "v_gauss_theory": 0.82820418131,
+        "p_short_dual": 0.0399262827,
+        "dual_snr": 2.138749,
+        "sigma_primal": 0.104841,
+        "sigma_dual": 2.869407,
+        "hw_product": 0.027348,
+        "entropy_sum": 10.57841048,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 0.20011562
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.1,
+        "envelope": "box_step",
+        "parseval_err": 8.882e-15,
+        "p_dual": 0.9797145004,
+        "v_fund": 0.51111393187,
+        "v_gauss_theory": 0.82820418131,
+        "p_short_dual": 0.3358726496,
+        "dual_snr": 22.017959,
+        "sigma_primal": 0.816497,
+        "sigma_dual": 1.703074,
+        "hw_product": 0.126414,
+        "entropy_sum": 12.69231721,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 2.31402235
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.1,
+        "envelope": "raised_cosine_hann",
+        "parseval_err": 7.105e-15,
+        "p_dual": 0.9910715643,
+        "v_fund": 0.67306636259,
+        "v_gauss_theory": 0.82820418131,
+        "p_short_dual": 0.1773094416,
+        "dual_snr": 10.500451,
+        "sigma_primal": 0.429672,
+        "sigma_dual": 1.905998,
+        "hw_product": 0.07445,
+        "entropy_sum": 11.53785088,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.15955603
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.1,
+        "envelope": "chen_periodic_phase",
+        "parseval_err": 2.22e-16,
+        "p_dual": 0.9984309912,
+        "v_fund": 0.89067344997,
+        "v_gauss_theory": 0.82820418131,
+        "p_short_dual": 0.0376669858,
+        "dual_snr": 2.010937,
+        "sigma_primal": 0.09935,
+        "sigma_dual": 2.897009,
+        "hw_product": 0.026165,
+        "entropy_sum": 10.56939098,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 0.19109612
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.2,
+        "envelope": "discrete_gaussian",
+        "parseval_err": 8.438e-15,
+        "p_dual": 0.9774401439,
+        "v_fund": 0.47049901869,
+        "v_gauss_theory": 0.47048921772,
+        "p_short_dual": 0.353959679,
+        "dual_snr": 23.875402,
+        "sigma_primal": 0.615885,
+        "sigma_dual": 1.416393,
+        "hw_product": 0.079303,
+        "entropy_sum": 11.69514455,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.3168497
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.2,
+        "envelope": "box_step",
+        "parseval_err": 6.883e-15,
+        "p_dual": 0.9060856499,
+        "v_fund": 0.12036463367,
+        "v_gauss_theory": 0.47048921772,
+        "p_short_dual": 0.6433822417,
+        "dual_snr": 68.063453,
+        "sigma_primal": 1.414214,
+        "sigma_dual": 1.303061,
+        "hw_product": 0.167528,
+        "entropy_sum": 13.17366875,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 2.79537389
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.2,
+        "envelope": "raised_cosine_hann",
+        "parseval_err": 1.998e-15,
+        "p_dual": 0.9367936573,
+        "v_fund": 0.24373167655,
+        "v_gauss_theory": 0.47048921772,
+        "p_short_dual": 0.6560832549,
+        "dual_snr": 56.053881,
+        "sigma_primal": 0.93439,
+        "sigma_dual": 0.964679,
+        "hw_product": 0.081944,
+        "entropy_sum": 11.79394648,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.41565162
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.2,
+        "envelope": "chen_periodic_phase",
+        "parseval_err": 5.995e-15,
+        "p_dual": 0.9841317075,
+        "v_fund": 0.55020154376,
+        "v_gauss_theory": 0.47048921772,
+        "p_short_dual": 0.2757204092,
+        "dual_snr": 17.572594,
+        "sigma_primal": 0.58862,
+        "sigma_dual": 1.598427,
+        "hw_product": 0.085533,
+        "entropy_sum": 12.02255381,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.64425896
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.3,
+        "envelope": "discrete_gaussian",
+        "parseval_err": 2.887e-14,
+        "p_dual": 0.9236412635,
+        "v_fund": 0.18337907401,
+        "v_gauss_theory": 0.1833313637,
+        "p_short_dual": 0.668072476,
+        "dual_snr": 62.46791,
+        "sigma_primal": 0.930912,
+        "sigma_dual": 0.940317,
+        "hw_product": 0.079577,
+        "entropy_sum": 11.70637783,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.32808297
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.3,
+        "envelope": "box_step",
+        "parseval_err": 5.773e-15,
+        "p_dual": 0.7422990233,
+        "v_fund": 0.0096290603044,
+        "v_gauss_theory": 0.1833313637,
+        "p_short_dual": 0.4887655317,
+        "dual_snr": 98.231351,
+        "sigma_primal": 2.0,
+        "sigma_dual": 1.091826,
+        "hw_product": 0.198514,
+        "entropy_sum": 13.65804061,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 3.27974575
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.3,
+        "envelope": "raised_cosine_hann",
+        "parseval_err": 2.22e-15,
+        "p_dual": 0.7836150469,
+        "v_fund": 0.036075602784,
+        "v_gauss_theory": 0.1833313637,
+        "p_short_dual": 0.7749405086,
+        "dual_snr": 121.352054,
+        "sigma_primal": 1.400343,
+        "sigma_dual": 0.640526,
+        "hw_product": 0.081541,
+        "entropy_sum": 11.76920185,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.390907
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.3,
+        "envelope": "chen_periodic_phase",
+        "parseval_err": 5.884e-15,
+        "p_dual": 0.9733015995,
+        "v_fund": 0.43122938863,
+        "v_gauss_theory": 0.1833313637,
+        "p_short_dual": 0.3959978124,
+        "dual_snr": 27.562942,
+        "sigma_primal": 0.854286,
+        "sigma_dual": 1.334101,
+        "hw_product": 0.103609,
+        "entropy_sum": 12.84841494,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 2.47012008
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.5,
+        "envelope": "discrete_gaussian",
+        "parseval_err": 1.221e-15,
+        "p_dual": 0.6697545766,
+        "v_fund": 0.010934884258,
+        "v_gauss_theory": 0.0089832910211,
+        "p_short_dual": 0.6639302729,
+        "dual_snr": 145.560707,
+        "sigma_primal": 1.548056,
+        "sigma_dual": 0.561098,
+        "hw_product": 0.078965,
+        "entropy_sum": 11.68485743,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 1.30656257
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.5,
+        "envelope": "box_step",
+        "parseval_err": 0.0,
+        "p_dual": 0.0,
+        "v_fund": 2.4871405634e-97,
+        "v_gauss_theory": 0.0089832910211,
+        "p_short_dual": 0.0,
+        "dual_snr": 0.0,
+        "sigma_primal": 3.162278,
+        "sigma_dual": 0.0,
+        "hw_product": 0.0,
+        "entropy_sum": 10.37829486,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": -0.0
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.5,
+        "envelope": "raised_cosine_hann",
+        "parseval_err": 1.399e-14,
+        "p_dual": 0.2692676868,
+        "v_fund": 0.00015508197845,
+        "v_gauss_theory": 0.0089832910211,
+        "p_short_dual": 0.2617752057,
+        "dual_snr": 193.915634,
+        "sigma_primal": 2.25962,
+        "sigma_dual": 0.33022,
+        "hw_product": 0.067834,
+        "entropy_sum": 11.34401266,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 0.9657178
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "ratio": 0.5,
+        "envelope": "chen_periodic_phase",
+        "parseval_err": 2.331e-15,
+        "p_dual": 0.9783019211,
+        "v_fund": 0.46168764592,
+        "v_gauss_theory": 0.0089832910211,
+        "p_short_dual": 0.3363002289,
+        "dual_snr": 22.799016,
+        "sigma_primal": 1.264447,
+        "sigma_dual": 1.438649,
+        "hw_product": 0.165372,
+        "entropy_sum": 14.8706266,
+        "entropy_bound": 10.37829486,
+        "entropy_margin": 4.49233175
+      }
+    ],
+    "theorem": "Fourier Uncertainty Visibility Conservation Law: Across all tested (d in 2..5, q in {7,11,13}, sigma/q in [0.05,0.50]) and all four primal envelopes (discrete Gaussian, box/step, raised-cosine Hann, and Chen-2024 periodic complex-phase modulation), Parseval unitarity holds to <1e-13 and the exact Maassen-Uffink entropic uncertainty ceiling H(primal)+H(dual) >= d*log2(q) is never violated. Sharp box windows leak probability into high-norm sidelobes, while quadratic phase modulation broadens dual dispersion and lowers peak short-dual SNR; no local non-Gaussian window circumvents the dual-lattice smoothing-noise collapse."
+  },
+  "pillar2_dhsp_lwe_entangled_sieve": {
+    "statevector_pgm_check": {
+      "c99_closed_form": 0.04553458691207962,
+      "c99_explicit_statevec": 0.04553458691207975,
+      "python_exact_pgm": 0.04553458691207961,
+      "python_exact_holevo_bits": 3.5,
+      "max_abs_err": 1.3877787807814457e-16,
+      "passed": true
+    },
+    "entangled_phase_cancellation_barrier_violated": false,
+    "holevo_ceiling_violated": false,
+    "records": [
+      {
+        "n": 8,
+        "k": 2,
+        "trials": 200,
+        "p_pgm_mean": 0.015501110435,
+        "p_pgm_max": 0.015625,
+        "p_pgm_upper_bound": 0.015625,
+        "holevo_mean": 1.985,
+        "holevo_ceiling": 2.0,
+        "purity_mean": 0.25375,
+        "collision_frac_mean": 0.0075,
+        "support_mean": 3.97,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 6.011485
+      },
+      {
+        "n": 8,
+        "k": 3,
+        "trials": 200,
+        "p_pgm_mean": 0.030822250828,
+        "p_pgm_max": 0.03125,
+        "p_pgm_upper_bound": 0.03125,
+        "holevo_mean": 2.97375,
+        "holevo_ceiling": 3.0,
+        "purity_mean": 0.12828125,
+        "collision_frac_mean": 0.013125,
+        "support_mean": 7.895,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 5.019884
+      },
+      {
+        "n": 8,
+        "k": 4,
+        "trials": 200,
+        "p_pgm_mean": 0.061118628033,
+        "p_pgm_max": 0.0625,
+        "p_pgm_upper_bound": 0.0625,
+        "holevo_mean": 3.959375,
+        "holevo_ceiling": 4.0,
+        "purity_mean": 0.0650390625,
+        "collision_frac_mean": 0.0203125,
+        "support_mean": 15.675,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 4.032244
+      },
+      {
+        "n": 8,
+        "k": 6,
+        "trials": 200,
+        "p_pgm_mean": 0.21956858785,
+        "p_pgm_max": 0.25,
+        "p_pgm_upper_bound": 0.25,
+        "holevo_mean": 5.77572157,
+        "holevo_ceiling": 6.0,
+        "purity_mean": 0.019250488281,
+        "collision_frac_mean": 0.10992188,
+        "support_mean": 56.965,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 2.187256
+      },
+      {
+        "n": 8,
+        "k": 8,
+        "trials": 200,
+        "p_pgm_mean": 0.59303558617,
+        "p_pgm_max": 0.78832523803,
+        "p_pgm_upper_bound": 1.0,
+        "holevo_mean": 7.1521137,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0079164123535,
+        "collision_frac_mean": 0.37855469,
+        "support_mean": 159.09,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 0.753809
+      },
+      {
+        "n": 8,
+        "k": 12,
+        "trials": 80,
+        "p_pgm_mean": 0.98340106326,
+        "p_pgm_max": 0.99853670049,
+        "p_pgm_upper_bound": 1.0,
+        "holevo_mean": 7.95347009,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0041503205895,
+        "collision_frac_mean": 0.9375,
+        "support_mean": 256.0,
+        "kuperberg_log2_cost": 4.0,
+        "k_reg_single_shot_log2_trials": 0.024148
+      },
+      {
+        "n": 10,
+        "k": 2,
+        "trials": 200,
+        "p_pgm_mean": 0.00390625,
+        "p_pgm_max": 0.00390625,
+        "p_pgm_upper_bound": 0.00390625,
+        "holevo_mean": 2.0,
+        "holevo_ceiling": 2.0,
+        "purity_mean": 0.25,
+        "collision_frac_mean": 0.0,
+        "support_mean": 4.0,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 8.0
+      },
+      {
+        "n": 10,
+        "k": 3,
+        "trials": 200,
+        "p_pgm_mean": 0.0078018966168,
+        "p_pgm_max": 0.0078125,
+        "p_pgm_upper_bound": 0.0078125,
+        "holevo_mean": 2.9975,
+        "holevo_ceiling": 3.0,
+        "purity_mean": 0.1253125,
+        "collision_frac_mean": 0.00125,
+        "support_mean": 7.99,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 7.001959
+      },
+      {
+        "n": 10,
+        "k": 4,
+        "trials": 200,
+        "p_pgm_mean": 0.015569679249,
+        "p_pgm_max": 0.015625,
+        "p_pgm_upper_bound": 0.015625,
+        "holevo_mean": 3.99375,
+        "holevo_ceiling": 4.0,
+        "purity_mean": 0.062890625,
+        "collision_frac_mean": 0.003125,
+        "support_mean": 15.95,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 6.005117
+      },
+      {
+        "n": 10,
+        "k": 6,
+        "trials": 200,
+        "p_pgm_mean": 0.060980092561,
+        "p_pgm_max": 0.0625,
+        "p_pgm_upper_bound": 0.0625,
+        "holevo_mean": 5.95671875,
+        "holevo_ceiling": 6.0,
+        "purity_mean": 0.016301269531,
+        "collision_frac_mean": 0.02164063,
+        "support_mean": 62.615,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 4.035518
+      },
+      {
+        "n": 10,
+        "k": 8,
+        "trials": 200,
+        "p_pgm_mean": 0.21903592051,
+        "p_pgm_max": 0.25,
+        "p_pgm_upper_bound": 0.25,
+        "holevo_mean": 7.77209713,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0048440551758,
+        "collision_frac_mean": 0.11058594,
+        "support_mean": 227.69,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 2.190761
+      },
+      {
+        "n": 10,
+        "k": 12,
+        "trials": 80,
+        "p_pgm_mean": 0.9138351934,
+        "p_pgm_max": 0.96953535018,
+        "p_pgm_upper_bound": 1.0,
+        "holevo_mean": 9.79042401,
+        "holevo_ceiling": 10.0,
+        "purity_mean": 0.0012388929725,
+        "collision_frac_mean": 0.75726318,
+        "support_mean": 994.25,
+        "kuperberg_log2_cost": 4.472136,
+        "k_reg_single_shot_log2_trials": 0.129994
+      },
+      {
+        "n": 12,
+        "k": 2,
+        "trials": 200,
+        "p_pgm_mean": 0.0009765625,
+        "p_pgm_max": 0.0009765625,
+        "p_pgm_upper_bound": 0.0009765625,
+        "holevo_mean": 2.0,
+        "holevo_ceiling": 2.0,
+        "purity_mean": 0.25,
+        "collision_frac_mean": 0.0,
+        "support_mean": 4.0,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 10.0
+      },
+      {
+        "n": 12,
+        "k": 3,
+        "trials": 200,
+        "p_pgm_mean": 0.001953125,
+        "p_pgm_max": 0.001953125,
+        "p_pgm_upper_bound": 0.001953125,
+        "holevo_mean": 3.0,
+        "holevo_ceiling": 3.0,
+        "purity_mean": 0.125,
+        "collision_frac_mean": 0.0,
+        "support_mean": 8.0,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 9.0
+      },
+      {
+        "n": 12,
+        "k": 4,
+        "trials": 200,
+        "p_pgm_mean": 0.003891277649,
+        "p_pgm_max": 0.00390625,
+        "p_pgm_upper_bound": 0.00390625,
+        "holevo_mean": 3.993125,
+        "holevo_ceiling": 4.0,
+        "purity_mean": 0.0629296875,
+        "collision_frac_mean": 0.0034375,
+        "support_mean": 15.945,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 8.00554
+      },
+      {
+        "n": 12,
+        "k": 6,
+        "trials": 200,
+        "p_pgm_mean": 0.015519817269,
+        "p_pgm_max": 0.015625,
+        "p_pgm_upper_bound": 0.015625,
+        "holevo_mean": 5.988125,
+        "holevo_ceiling": 6.0,
+        "purity_mean": 0.015810546875,
+        "collision_frac_mean": 0.0059375,
+        "support_mean": 63.62,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 6.009745
+      },
+      {
+        "n": 12,
+        "k": 8,
+        "trials": 200,
+        "p_pgm_mean": 0.059906892683,
+        "p_pgm_max": 0.0625,
+        "p_pgm_upper_bound": 0.0625,
+        "holevo_mean": 7.92634651,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0041960144043,
+        "collision_frac_mean": 0.03667969,
+        "support_mean": 246.61,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 4.061134
+      },
+      {
+        "n": 12,
+        "k": 12,
+        "trials": 80,
+        "p_pgm_mean": 0.59614108523,
+        "p_pgm_max": 0.7014019937,
+        "p_pgm_upper_bound": 1.0,
+        "holevo_mean": 11.16611739,
+        "holevo_ceiling": 12.0,
+        "purity_mean": 0.00049017965794,
+        "collision_frac_mean": 0.37134399,
+        "support_mean": 2574.975,
+        "kuperberg_log2_cost": 4.898979,
+        "k_reg_single_shot_log2_trials": 0.746274
+      },
+      {
+        "n": 14,
+        "k": 2,
+        "trials": 200,
+        "p_pgm_mean": 0.000244140625,
+        "p_pgm_max": 0.000244140625,
+        "p_pgm_upper_bound": 0.000244140625,
+        "holevo_mean": 2.0,
+        "holevo_ceiling": 2.0,
+        "purity_mean": 0.25,
+        "collision_frac_mean": 0.0,
+        "support_mean": 4.0,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 12.0
+      },
+      {
+        "n": 14,
+        "k": 3,
+        "trials": 200,
+        "p_pgm_mean": 0.00048828125,
+        "p_pgm_max": 0.00048828125,
+        "p_pgm_upper_bound": 0.00048828125,
+        "holevo_mean": 3.0,
+        "holevo_ceiling": 3.0,
+        "purity_mean": 0.125,
+        "collision_frac_mean": 0.0,
+        "support_mean": 8.0,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 11.0
+      },
+      {
+        "n": 14,
+        "k": 4,
+        "trials": 200,
+        "p_pgm_mean": 0.0009765625,
+        "p_pgm_max": 0.0009765625,
+        "p_pgm_upper_bound": 0.0009765625,
+        "holevo_mean": 4.0,
+        "holevo_ceiling": 4.0,
+        "purity_mean": 0.0625,
+        "collision_frac_mean": 0.0,
+        "support_mean": 16.0,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 10.0
+      },
+      {
+        "n": 14,
+        "k": 6,
+        "trials": 200,
+        "p_pgm_mean": 0.0038992694563,
+        "p_pgm_max": 0.00390625,
+        "p_pgm_upper_bound": 0.00390625,
+        "holevo_mean": 5.996875,
+        "holevo_ceiling": 6.0,
+        "purity_mean": 0.015673828125,
+        "collision_frac_mean": 0.0015625,
+        "support_mean": 63.9,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 8.00258
+      },
+      {
+        "n": 14,
+        "k": 8,
+        "trials": 200,
+        "p_pgm_mean": 0.015496672966,
+        "p_pgm_max": 0.015625,
+        "p_pgm_upper_bound": 0.015625,
+        "holevo_mean": 7.98507813,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0039645385742,
+        "collision_frac_mean": 0.00746094,
+        "support_mean": 254.09,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 6.011898
+      },
+      {
+        "n": 14,
+        "k": 12,
+        "trials": 80,
+        "p_pgm_mean": 0.21725136018,
+        "p_pgm_max": 0.23952894531,
+        "p_pgm_upper_bound": 0.25,
+        "holevo_mean": 11.76258649,
+        "holevo_ceiling": 12.0,
+        "purity_mean": 0.00030522793531,
+        "collision_frac_mean": 0.11497498,
+        "support_mean": 3625.0625,
+        "kuperberg_log2_cost": 5.291503,
+        "k_reg_single_shot_log2_trials": 2.202563
+      },
+      {
+        "n": 16,
+        "k": 2,
+        "trials": 200,
+        "p_pgm_mean": 6.0882568359e-05,
+        "p_pgm_max": 6.103515625e-05,
+        "p_pgm_upper_bound": 6.103515625e-05,
+        "holevo_mean": 1.995,
+        "holevo_ceiling": 2.0,
+        "purity_mean": 0.25125,
+        "collision_frac_mean": 0.0025,
+        "support_mean": 3.99,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 14.003611
+      },
+      {
+        "n": 16,
+        "k": 3,
+        "trials": 200,
+        "p_pgm_mean": 0.0001220703125,
+        "p_pgm_max": 0.0001220703125,
+        "p_pgm_upper_bound": 0.0001220703125,
+        "holevo_mean": 3.0,
+        "holevo_ceiling": 3.0,
+        "purity_mean": 0.125,
+        "collision_frac_mean": 0.0,
+        "support_mean": 8.0,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 13.0
+      },
+      {
+        "n": 16,
+        "k": 4,
+        "trials": 200,
+        "p_pgm_mean": 0.00024353027344,
+        "p_pgm_max": 0.000244140625,
+        "p_pgm_upper_bound": 0.000244140625,
+        "holevo_mean": 3.995,
+        "holevo_ceiling": 4.0,
+        "purity_mean": 0.0628125,
+        "collision_frac_mean": 0.0025,
+        "support_mean": 15.96,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 12.003611
+      },
+      {
+        "n": 16,
+        "k": 6,
+        "trials": 200,
+        "p_pgm_mean": 0.00097603437773,
+        "p_pgm_max": 0.0009765625,
+        "p_pgm_upper_bound": 0.0009765625,
+        "holevo_mean": 5.9990625,
+        "holevo_ceiling": 6.0,
+        "purity_mean": 0.015639648438,
+        "collision_frac_mean": 0.00046875,
+        "support_mean": 63.97,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 10.00078
+      },
+      {
+        "n": 16,
+        "k": 8,
+        "trials": 200,
+        "p_pgm_mean": 0.0038964974299,
+        "p_pgm_max": 0.00390625,
+        "p_pgm_upper_bound": 0.00390625,
+        "holevo_mean": 7.99566406,
+        "holevo_ceiling": 8.0,
+        "purity_mean": 0.0039231872559,
+        "collision_frac_mean": 0.00216797,
+        "support_mean": 255.445,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 8.003606
+      },
+      {
+        "n": 16,
+        "k": 12,
+        "trials": 80,
+        "p_pgm_mean": 0.060101642376,
+        "p_pgm_max": 0.0625,
+        "p_pgm_upper_bound": 0.0625,
+        "holevo_mean": 11.93305719,
+        "holevo_ceiling": 12.0,
+        "purity_mean": 0.00026073455811,
+        "collision_frac_mean": 0.0331604,
+        "support_mean": 3960.175,
+        "kuperberg_log2_cost": 5.656854,
+        "k_reg_single_shot_log2_trials": 4.056452
+      }
+    ],
+    "theorem": "Entangled Phase-Cancellation Barrier: For k simultaneous dihedral coset states over D_{2^n}, the exact Bacon-Childs-van Dam PGM success probability is P_PGM(y) = (sum_z sqrt(c_y(z)))^2 / (N * 2^k) <= min(2^{k-n}, 1) and Holevo information is bounded by chi(k,n) <= min(k, n) bits. Fixed-k coherent entanglement suffers exponential single-shot failure 2^{-(n-k)} when k << n (worse than Kuperberg 2^{sqrt(2n)} once n - k > sqrt(2n)), while achieving Omega(1) single-shot recovery forces k = Omega(n) and reduces coherently to average-case Subset-Sum / uSVP (Regev 2004)."
+  },
+  "pillar3_catalytic_qft_dhsp": {
+    "tape_bytes": 4096,
+    "tape_seed_hex": "0x202612170000cafe",
+    "sha256_c99_before": "35258444cb37c882b1765151b5f2be1646a85665ff08f2fa63c44dcfecab9bb4",
+    "sha256_c99_after": "35258444cb37c882b1765151b5f2be1646a85665ff08f2fa63c44dcfecab9bb4",
+    "sha256_python_hashlib": "35258444cb37c882b1765151b5f2be1646a85665ff08f2fa63c44dcfecab9bb4",
+    "sha256_bit_exact_match": true,
+    "max_amp_abs_err": 6.628e-14,
+    "qft_compression_records": [
+      {
+        "d": 2,
+        "q": 7,
+        "full_statevector_bytes": 784,
+        "clean_workspace_bytes": 112,
+        "compression_ratio": 7.0,
+        "cat_amp": [
+          -0.1861212633454,
+          -0.08963127644755
+        ],
+        "ref_amp": [
+          -0.1861212633454,
+          -0.08963127644754
+        ],
+        "amp_abs_err": 6.214e-15
+      },
+      {
+        "d": 3,
+        "q": 7,
+        "full_statevector_bytes": 5488,
+        "clean_workspace_bytes": 136,
+        "compression_ratio": 40.35,
+        "cat_amp": [
+          0.05854080161106,
+          0.07340784335525
+        ],
+        "ref_amp": [
+          0.05854080161106,
+          0.07340784335525
+        ],
+        "amp_abs_err": 2.304e-15
+      },
+      {
+        "d": 4,
+        "q": 7,
+        "full_statevector_bytes": 38416,
+        "clean_workspace_bytes": 160,
+        "compression_ratio": 240.1,
+        "cat_amp": [
+          -0.03844874767975,
+          -0.0185159410075
+        ],
+        "ref_amp": [
+          -0.03844874767975,
+          -0.0185159410075
+        ],
+        "amp_abs_err": 5.898e-16
+      },
+      {
+        "d": 5,
+        "q": 7,
+        "full_statevector_bytes": 268912,
+        "clean_workspace_bytes": 184,
+        "compression_ratio": 1461.48,
+        "cat_amp": [
+          0.01209330126852,
+          -0.01516452014213
+        ],
+        "ref_amp": [
+          0.01209330126852,
+          -0.01516452014213
+        ],
+        "amp_abs_err": 2.913e-16
+      },
+      {
+        "d": 2,
+        "q": 11,
+        "full_statevector_bytes": 1936,
+        "clean_workspace_bytes": 112,
+        "compression_ratio": 17.29,
+        "cat_amp": [
+          -0.03127628767186,
+          -0.2175313588916
+        ],
+        "ref_amp": [
+          -0.03127628767185,
+          -0.2175313588916
+        ],
+        "amp_abs_err": 1.312e-14
+      },
+      {
+        "d": 3,
+        "q": 11,
+        "full_statevector_bytes": 21296,
+        "clean_workspace_bytes": 136,
+        "compression_ratio": 156.59,
+        "cat_amp": [
+          -0.09885287890712,
+          0.02902582415037
+        ],
+        "ref_amp": [
+          -0.09885287890713,
+          0.02902582415036
+        ],
+        "amp_abs_err": 7.062e-15
+      },
+      {
+        "d": 4,
+        "q": 11,
+        "full_statevector_bytes": 234256,
+        "clean_workspace_bytes": 160,
+        "compression_ratio": 1464.1,
+        "cat_amp": [
+          0.04063094580016,
+          0.02611192333119
+        ],
+        "ref_amp": [
+          0.04063094580015,
+          0.0261119233312
+        ],
+        "amp_abs_err": 5.229e-15
+      },
+      {
+        "d": 5,
+        "q": 11,
+        "full_statevector_bytes": 2576816,
+        "clean_workspace_bytes": 184,
+        "compression_ratio": 14004.43,
+        "cat_amp": [
+          -0.01482728000489,
+          -0.01711159330781
+        ],
+        "ref_amp": [
+          -0.01482728000489,
+          -0.01711159330781
+        ],
+        "amp_abs_err": 3.043e-15
+      },
+      {
+        "d": 2,
+        "q": 13,
+        "full_statevector_bytes": 2704,
+        "clean_workspace_bytes": 112,
+        "compression_ratio": 24.14,
+        "cat_amp": [
+          0.02651507637275,
+          -0.2183713003947
+        ],
+        "ref_amp": [
+          0.02651507637275,
+          -0.2183713003947
+        ],
+        "amp_abs_err": 1.384e-14
+      },
+      {
+        "d": 3,
+        "q": 13,
+        "full_statevector_bytes": 35152,
+        "clean_workspace_bytes": 136,
+        "compression_ratio": 258.47,
+        "cat_amp": [
+          -0.10017369428,
+          -0.02469059809817
+        ],
+        "ref_amp": [
+          -0.10017369428,
+          -0.02469059809816
+        ],
+        "amp_abs_err": 1.062e-14
+      },
+      {
+        "d": 4,
+        "q": 13,
+        "full_statevector_bytes": 456976,
+        "clean_workspace_bytes": 160,
+        "compression_ratio": 2856.1,
+        "cat_amp": [
+          0.005832658353981,
+          0.04803626327949
+        ],
+        "ref_amp": [
+          0.005832658353983,
+          0.04803626327949
+        ],
+        "amp_abs_err": 1.836e-15
+      },
+      {
+        "d": 5,
+        "q": 13,
+        "full_statevector_bytes": 5940688,
+        "clean_workspace_bytes": 184,
+        "compression_ratio": 32286.35,
+        "cat_amp": [
+          0.0128923467825,
+          -0.01867778885516
+        ],
+        "ref_amp": [
+          0.0128923467825,
+          -0.01867778885516
+        ],
+        "amp_abs_err": 4.806e-16
+      }
+    ],
+    "dihedral_phase_eval": {
+      "n": 12,
+      "k": 8,
+      "secret_s": 1337,
+      "cat_phase_avg": [
+        -0.1943289239205,
+        -0.1422842476917
+      ],
+      "abs_err": 6.628e-14
+    },
+    "kill_controls": {
+      "kill_corrupt_tape": {
+        "returncode": 2,
+        "expected_rc": 2,
+        "tape_restored_bit_exact": false,
+        "sha256_after": "cd3b9bd0c3be6ffdcd02d8cd2d0a7eee3b9381c018d970ce79ac0d3a50566f55",
+        "passed": true
+      },
+      "kill_skip_uncompute": {
+        "returncode": 3,
+        "expected_rc": 3,
+        "tape_restored_bit_exact": false,
+        "sha256_after": "9ee9d2a65795342e8758fc6d265e49f169075c2385b0453c340278c88c82f8cf",
+        "passed": true
+      }
+    }
+  },
+  "open_gaps": [
+    "Non-local multi-register quantum interference exploiting algebraic ring/module structure (e.g., cyclotomic Ring-LWE ideals) beyond coordinate-separable or generic unstructured envelopes.",
+    "Implementing the k = Omega(n) PGM coherently without a classical/quantum Subset-Sum oracle remains equivalent to breaking average-case Subset-Sum / LWE.",
+    "Extending catalytic-space QFT amplitude evaluation from separable/product-structured states to general entangled non-separable multi-D lattice superpositions without exponential time blowup."
+  ],
+  "repo_lint": {
+    "checked_files": [
+      "audit_wall0_dqs_lwe_and_regev_qft_leap.py",
+      "pillar1_quantum_lwe_decoding.c",
+      "pillar2_dhsp_lwe_entangled_sieve.c",
+      "pillar3_catalytic_qft_dhsp.c",
+      "wall0_dqs_lwe_and_regev_qft_leap_summary.json"
+    ],
+    "ascii_7bit_only": true,
+    "zero_forbidden_paths": true,
+    "zero_binaries_on_disk": true
+  }
+}

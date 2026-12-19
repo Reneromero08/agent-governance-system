@@ -1,0 +1,155 @@
+{
+  "research_gate": "diagnostic pilot only (no promotion authority)",
+  "elapsed_sec": 0.7171,
+  "hpr_baseline_N64": {
+    "h": 11,
+    "cat_bits": 28.4346,
+    "t_calls": 4
+  },
+  "matched_comparison": [
+    {
+      "h": 4,
+      "cat_bits": 10.3399,
+      "HPR_S134": {
+        "N": 14,
+        "h": 4,
+        "cat_bits": 10.3399,
+        "rate_log2N_over_h": 0.9518,
+        "custody_pass": "14/14",
+        "live_decode_pass": "14/14",
+        "neg_ctrl_custody_pass": "14/14",
+        "neg_ctrl_live_failures_caught": 13
+      },
+      "NEW_S1235": {
+        "N": 16,
+        "h": 4,
+        "cat_bits": 10.3399,
+        "rate_log2N_over_h": 1.0,
+        "custody_pass": "16/16",
+        "live_decode_pass": "16/16",
+        "neg_ctrl_custody_pass": "16/16",
+        "neg_ctrl_live_failures_caught": 12
+      }
+    },
+    {
+      "h": 5,
+      "cat_bits": 12.9248,
+      "HPR_S134": {
+        "N": 20,
+        "h": 5,
+        "cat_bits": 12.9248,
+        "rate_log2N_over_h": 0.8644,
+        "custody_pass": "20/20",
+        "live_decode_pass": "20/20",
+        "neg_ctrl_custody_pass": "20/20",
+        "neg_ctrl_live_failures_caught": 19
+      },
+      "NEW_S1235": {
+        "N": 19,
+        "h": 5,
+        "cat_bits": 12.9248,
+        "rate_log2N_over_h": 0.8496,
+        "custody_pass": "19/19",
+        "live_decode_pass": "19/19",
+        "neg_ctrl_custody_pass": "19/19",
+        "neg_ctrl_live_failures_caught": 16
+      }
+    },
+    {
+      "h": 6,
+      "cat_bits": 15.5098,
+      "HPR_S134": {
+        "N": 22,
+        "h": 6,
+        "cat_bits": 15.5098,
+        "rate_log2N_over_h": 0.7432,
+        "custody_pass": "22/22",
+        "live_decode_pass": "22/22",
+        "neg_ctrl_custody_pass": "22/22",
+        "neg_ctrl_live_failures_caught": 21
+      },
+      "NEW_S1235": {
+        "N": 27,
+        "h": 6,
+        "cat_bits": 15.5098,
+        "rate_log2N_over_h": 0.7925,
+        "custody_pass": "27/27",
+        "live_decode_pass": "27/27",
+        "neg_ctrl_custody_pass": "27/27",
+        "neg_ctrl_live_failures_caught": 22
+      }
+    },
+    {
+      "h": 7,
+      "cat_bits": 18.0947,
+      "HPR_S134": {
+        "N": 15,
+        "h": 7,
+        "cat_bits": 18.0947,
+        "rate_log2N_over_h": 0.5581,
+        "custody_pass": "15/15",
+        "live_decode_pass": "15/15",
+        "neg_ctrl_custody_pass": "15/15",
+        "neg_ctrl_live_failures_caught": 12
+      },
+      "NEW_S1235": {
+        "N": 26,
+        "h": 7,
+        "cat_bits": 18.0947,
+        "rate_log2N_over_h": 0.6715,
+        "custody_pass": "26/26",
+        "live_decode_pass": "26/26",
+        "neg_ctrl_custody_pass": "26/26",
+        "neg_ctrl_live_failures_caught": 23
+      }
+    },
+    {
+      "h": 8,
+      "cat_bits": 20.6797,
+      "HPR_S134": {
+        "N": 14,
+        "h": 8,
+        "cat_bits": 20.6797,
+        "rate_log2N_over_h": 0.4759,
+        "custody_pass": "14/14",
+        "live_decode_pass": "14/14",
+        "neg_ctrl_custody_pass": "14/14",
+        "neg_ctrl_live_failures_caught": 12
+      },
+      "NEW_S1235": {
+        "N": 25,
+        "h": 8,
+        "cat_bits": 20.6797,
+        "rate_log2N_over_h": 0.5805,
+        "custody_pass": "25/25",
+        "live_decode_pass": "25/25",
+        "neg_ctrl_custody_pass": "25/25",
+        "neg_ctrl_live_failures_caught": 22
+      }
+    },
+    {
+      "h": 9,
+      "cat_bits": 23.2647,
+      "HPR_S134": {
+        "N": 14,
+        "h": 9,
+        "cat_bits": 23.2647,
+        "rate_log2N_over_h": 0.423,
+        "custody_pass": "14/14",
+        "live_decode_pass": "14/14",
+        "neg_ctrl_custody_pass": "14/14",
+        "neg_ctrl_live_failures_caught": 14
+      },
+      "NEW_S1235": {
+        "N": 22,
+        "h": 9,
+        "cat_bits": 23.2647,
+        "rate_log2N_over_h": 0.4955,
+        "custody_pass": "22/22",
+        "live_decode_pass": "22/22",
+        "neg_ctrl_custody_pass": "22/22",
+        "neg_ctrl_live_failures_caught": 18
+      }
+    }
+  ]
+}

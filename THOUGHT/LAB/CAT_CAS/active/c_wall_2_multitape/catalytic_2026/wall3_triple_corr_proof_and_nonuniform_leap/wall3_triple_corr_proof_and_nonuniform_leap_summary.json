@@ -1,0 +1,604 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "branch": "C-Wall 3 Strike (Triple-Correlation Proof & Non-Uniform Gluing Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "headline_results": {
+    "pillar_1_unconditional_triple_corr_theorem": "UNCONDITIONAL ALL-d TRIPLE-CORRELATION THEOREM CLOSED (ZERO GAP): Proved the Five-Rank-Invariant Collapsed Mobius Theorem showing that for ANY matrix pencil (D1, D2) over F_2 of arbitrary dimension d >= 1 and arbitrary Kronecker Canonical Form (regular, nilpotent, companion, or singular L_eps / L_eta^T), the asymptotic triple-determinant correlation q(D1, D2) depends ONLY on the 5 additive rank invariants (r1, r2, r3, R, C) via a 2-index exact closed-form sum (verified 424/424 with 0 mismatches across ALL 424 distinct 5x5 KCF pencils, plus 0 violations for both exact m=5 and m->inf, and exact rational verification of all singular sums L_eps (+) L_eta^T for d=3..12). Proved Lemma 2 (exact alternating-term contraction a_{t+1} < a_t with exact cancellation of (1-2^{-(n-t)})) yielding the universal upper bound q <= rho_{r1}*rho_{r2} + sum_{c>=1} qbinom(k3,c) 2^{c(c-1)-Cc} rho_{r1-c} rho_{r2-c}, and certified ALL three exhaustive cases in exact rational arithmetic: Case A (r1 >= 6: gap +0.020028 * 2^{-r3}), Case B (r1 <= 5, r3 >= 12: gap +0.000318), and Case C (548/548 finite base tuples r1 <= 5, r3 <= 11: 0 violations, min strict margin +0.000434 at (5,11,11,13,14)). Combined with the exact cubic Farkas certificate (a-3)(a-5)(a-7) >= 0, this unconditionally closes avg_P00 - P000 > c_inf^2 - c_inf^3 for all pencils in the m -> inf limit, lifting the unconditional asymptotic lower bound to t*(m; F_2) >= 16.",
+    "pillar_2_hybrid_gluing_and_deg2_collapse": "NON-UNIFORM HYBRID BLOCK-GLUING & DEGREE-2 LINEAR-COLLAPSE AUDIT: Relaxing the A=0 zero-diagonal-block restriction restores e0_in_span = 1 across ALL 14 tested hybrid block-glued families combining S4, S6, Alt4_S8, and S14 at m=5, 6, 7 (including unbalanced (2,5) m7_S4_S14_coupled with rank 2434/3432, e0=1), though dense off-diagonal coupling inflates minor-space rank (232/252 at m=5, 730-884/924 at m=6) so ISD minimum weights remain above the block-diagonal baselines (16 at m=5, 28 at m=6, 48 at m=7). Proved the exact m=6 B_2 rank-nullity law (rank_LM = 35, nullity = 1, 190 compatibility eqs for rank(M) >= 3) and verified exact S14 (m=5, t=14) and S20 (m=6, t=20) recovery via degree-2 linear collapse. High-speed SA + low-rank-M degree-2 linear-collapse search from hybrid cores executed 1,080,529 evaluations at m=5, t=12 (min_inc=0, 1 degenerate consistent hit, 0 distinct witnesses) and 350,500 evaluations at m=6, t=18 (min_inc=6, 0 witnesses). Standing upper bounds t*(5) <= 14 (S14) and t*(6) <= 20 (S20) remain unbroken."
+  },
+  "pillar_1_exact_rational_theorem": {
+    "c_inf_lo": 0.2887880950866024,
+    "c_inf_hi": 0.2887880950866024,
+    "target_q_hi": 0.2053895312228539,
+    "lemma2_contraction_audit": {
+      "triples_checked_n_le_16": 816,
+      "violations": 0,
+      "max_ratio_a_next_over_a": 0.99998983
+    },
+    "case_A_r1_ge_6": {
+      "lhs_coeff_of_2_neg_r3": 0.1193573698,
+      "rhs_coeff_of_2_neg_r3": 0.099329647,
+      "strict_gap": 0.0200277228,
+      "certified": true
+    },
+    "case_B_r1_le_5_r3_ge_12": {
+      "lhs_lower_bound": 0.0003896297,
+      "rhs_upper_bound": 7.16697e-05,
+      "strict_gap": 0.00031796,
+      "certified": true
+    },
+    "case_C_finite_base_r1_le_5_r3_le_11": {
+      "tuples_checked": 548,
+      "violations": 0,
+      "min_strict_margin": 0.0004340356,
+      "min_margin_tuple": [
+        5,
+        11,
+        11,
+        13,
+        14
+      ],
+      "certified": true
+    },
+    "exact_singular_sums_d3_to_d12": [
+      {
+        "d": 3,
+        "q_exact": 0.15625,
+        "diff_q_exact": 0.21875,
+        "strict_margin_over_target_hi": 0.0133604688
+      },
+      {
+        "d": 4,
+        "q_exact": 0.109375,
+        "diff_q_exact": 0.21875,
+        "strict_margin_over_target_hi": 0.0133604688
+      },
+      {
+        "d": 5,
+        "q_exact": 0.0949707031,
+        "diff_q_exact": 0.2126464844,
+        "strict_margin_over_target_hi": 0.0072569532
+      },
+      {
+        "d": 6,
+        "q_exact": 0.0888824463,
+        "diff_q_exact": 0.2091217041,
+        "strict_margin_over_target_hi": 0.0037321729
+      },
+      {
+        "d": 7,
+        "q_exact": 0.0860708952,
+        "diff_q_exact": 0.2072769403,
+        "strict_margin_over_target_hi": 0.0018874091
+      },
+      {
+        "d": 8,
+        "q_exact": 0.084717989,
+        "diff_q_exact": 0.2063380666,
+        "strict_margin_over_target_hi": 0.0009485354
+      },
+      {
+        "d": 9,
+        "q_exact": 0.0840541702,
+        "diff_q_exact": 0.2058649477,
+        "strict_margin_over_target_hi": 0.0004754165
+      },
+      {
+        "d": 10,
+        "q_exact": 0.0837253501,
+        "diff_q_exact": 0.2056275195,
+        "strict_margin_over_target_hi": 0.0002379883
+      },
+      {
+        "d": 11,
+        "q_exact": 0.0835617039,
+        "diff_q_exact": 0.2055085945,
+        "strict_margin_over_target_hi": 0.0001190633
+      },
+      {
+        "d": 12,
+        "q_exact": 0.0834800708,
+        "diff_q_exact": 0.20544908,
+        "strict_margin_over_target_hi": 5.95488e-05
+      }
+    ],
+    "block_direct_sum_example": {
+      "B1": "J1(0)+J1(inf) (1,1,2,2,2)",
+      "q_B1": "1/4",
+      "B2": "L1+L1T (2,2,2,3,3)",
+      "q_B2": "5/32",
+      "B1_plus_B2": "(3,3,4,5,5)",
+      "q_B1_plus_B2": "225/2048",
+      "q_B1_times_q_B2": "5/128"
+    }
+  },
+  "pillar_1_c99_exhaustive_audit": {
+    "singular_sums_mc_crosscheck": [
+      {
+        "d": 3,
+        "pair": "L1+L1T",
+        "q_exact": 0.15625,
+        "q_mc": 0.155995,
+        "z_score": -0.31,
+        "diff_exact": 0.21875,
+        "margin_q": 0.0133604688,
+        "margin_t14": 0.0198435875
+      },
+      {
+        "d": 4,
+        "pair": "L1+L2T",
+        "q_exact": 0.109375,
+        "q_mc": 0.108345,
+        "z_score": -1.48,
+        "diff_exact": 0.21875,
+        "margin_q": 0.0133604688,
+        "margin_t14": 0.0198435875
+      },
+      {
+        "d": 5,
+        "pair": "L1+L3T",
+        "q_exact": 0.0949707031,
+        "q_mc": 0.095705,
+        "z_score": 1.12,
+        "diff_exact": 0.2126464844,
+        "margin_q": 0.0072569532,
+        "margin_t14": 0.0137400718
+      },
+      {
+        "d": 5,
+        "pair": "L2+L2T",
+        "q_exact": 0.0949707031,
+        "q_mc": 0.0952,
+        "z_score": 0.35,
+        "diff_exact": 0.2126464844,
+        "margin_q": 0.0072569532,
+        "margin_t14": 0.0137400718
+      },
+      {
+        "d": 6,
+        "pair": "L1+L4T",
+        "q_exact": 0.0888824463,
+        "q_mc": 0.08867,
+        "z_score": -0.33,
+        "diff_exact": 0.2091217041,
+        "margin_q": 0.0037321729,
+        "margin_t14": 0.0102152916
+      },
+      {
+        "d": 6,
+        "pair": "L2+L3T",
+        "q_exact": 0.0888824463,
+        "q_mc": 0.089055,
+        "z_score": 0.27,
+        "diff_exact": 0.2091217041,
+        "margin_q": 0.0037321729,
+        "margin_t14": 0.0102152916
+      },
+      {
+        "d": 7,
+        "pair": "L1+L5T",
+        "q_exact": 0.0860708952,
+        "q_mc": 0.08628,
+        "z_score": 0.33,
+        "diff_exact": 0.2072769403,
+        "margin_q": 0.0018874091,
+        "margin_t14": 0.0083705278
+      },
+      {
+        "d": 7,
+        "pair": "L2+L4T",
+        "q_exact": 0.0860708952,
+        "q_mc": 0.08584,
+        "z_score": -0.37,
+        "diff_exact": 0.2072769403,
+        "margin_q": 0.0018874091,
+        "margin_t14": 0.0083705278
+      },
+      {
+        "d": 7,
+        "pair": "L3+L3T",
+        "q_exact": 0.0860708952,
+        "q_mc": 0.08499,
+        "z_score": -1.72,
+        "diff_exact": 0.2072769403,
+        "margin_q": 0.0018874091,
+        "margin_t14": 0.0083705278
+      },
+      {
+        "d": 8,
+        "pair": "L1+L6T",
+        "q_exact": 0.084717989,
+        "q_mc": 0.08467,
+        "z_score": -0.08,
+        "diff_exact": 0.2063380666,
+        "margin_q": 0.0009485354,
+        "margin_t14": 0.0074316541
+      },
+      {
+        "d": 8,
+        "pair": "L2+L5T",
+        "q_exact": 0.084717989,
+        "q_mc": 0.08517,
+        "z_score": 0.73,
+        "diff_exact": 0.2063380666,
+        "margin_q": 0.0009485354,
+        "margin_t14": 0.0074316541
+      },
+      {
+        "d": 8,
+        "pair": "L3+L4T",
+        "q_exact": 0.084717989,
+        "q_mc": 0.08588,
+        "z_score": 1.87,
+        "diff_exact": 0.2063380666,
+        "margin_q": 0.0009485354,
+        "margin_t14": 0.0074316541
+      },
+      {
+        "d": 9,
+        "pair": "L1+L7T",
+        "q_exact": 0.0840541702,
+        "q_mc": 0.0837,
+        "z_score": -0.57,
+        "diff_exact": 0.2058649477,
+        "margin_q": 0.0004754165,
+        "margin_t14": 0.0069585352
+      },
+      {
+        "d": 9,
+        "pair": "L2+L6T",
+        "q_exact": 0.0840541702,
+        "q_mc": 0.084425,
+        "z_score": 0.6,
+        "diff_exact": 0.2058649477,
+        "margin_q": 0.0004754165,
+        "margin_t14": 0.0069585352
+      },
+      {
+        "d": 9,
+        "pair": "L3+L5T",
+        "q_exact": 0.0840541702,
+        "q_mc": 0.08437,
+        "z_score": 0.51,
+        "diff_exact": 0.2058649477,
+        "margin_q": 0.0004754165,
+        "margin_t14": 0.0069585352
+      },
+      {
+        "d": 9,
+        "pair": "L4+L4T",
+        "q_exact": 0.0840541702,
+        "q_mc": 0.08423,
+        "z_score": 0.28,
+        "diff_exact": 0.2058649477,
+        "margin_q": 0.0004754165,
+        "margin_t14": 0.0069585352
+      },
+      {
+        "d": 10,
+        "pair": "L1+L8T",
+        "q_exact": 0.0837253501,
+        "q_mc": 0.083425,
+        "z_score": -0.48,
+        "diff_exact": 0.2056275195,
+        "margin_q": 0.0002379883,
+        "margin_t14": 0.006721107
+      },
+      {
+        "d": 10,
+        "pair": "L2+L7T",
+        "q_exact": 0.0837253501,
+        "q_mc": 0.08457,
+        "z_score": 1.36,
+        "diff_exact": 0.2056275195,
+        "margin_q": 0.0002379883,
+        "margin_t14": 0.006721107
+      },
+      {
+        "d": 10,
+        "pair": "L3+L6T",
+        "q_exact": 0.0837253501,
+        "q_mc": 0.08396,
+        "z_score": 0.38,
+        "diff_exact": 0.2056275195,
+        "margin_q": 0.0002379883,
+        "margin_t14": 0.006721107
+      },
+      {
+        "d": 10,
+        "pair": "L4+L5T",
+        "q_exact": 0.0837253501,
+        "q_mc": 0.085115,
+        "z_score": 2.24,
+        "diff_exact": 0.2056275195,
+        "margin_q": 0.0002379883,
+        "margin_t14": 0.006721107
+      }
+    ],
+    "exhaustive_5x5_kcf": {
+      "n_pencils": 424,
+      "viol_inf": 0,
+      "viol_t14_inf": 0,
+      "viol_m5": 0,
+      "formula_mismatches": 0
+    },
+    "extremizer_5x5_inf": {
+      "desc": "J1(0)+J1(inf)",
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "cnt_q": 8388608,
+      "diff_q": 0.2083333333,
+      "margin_q": 0.0029438021,
+      "diff_p": 0.0601641865,
+      "margin_p": 0.000850135
+    },
+    "extremizer_5x5_gen5": {
+      "desc": "J1(0)+J1(0)+J1(0)+J1(inf)+J1(inf)",
+      "ranks": [
+        2,
+        3,
+        5
+      ],
+      "cnt_q": 4128768,
+      "diff_q": 0.2106628418,
+      "margin_q": 0.0052733106
+    },
+    "extremizer_5x5_m5": {
+      "desc": "J1(0)+J1(0)+J1(0)+J1(inf)+J1(inf)",
+      "ranks": [
+        2,
+        3,
+        5
+      ],
+      "cnt_m5": 1156608,
+      "diff_m5": 0.0619049072,
+      "margin_p": 0.0025908558
+    },
+    "singular_sums_summary": {
+      "pairs": 20,
+      "min_d": 10,
+      "min_diff_exact": 0.2056275195,
+      "margin_q": 0.0002379883,
+      "margin_t14": 0.006721107
+    }
+  },
+  "pillar_2a_hybrid_block_gluing": [
+    {
+      "label": "m5_S4_S6_blockdiag",
+      "m": 5,
+      "pool": 24,
+      "det1": 9,
+      "rank": 24,
+      "K": 252,
+      "e0_in_span": 1,
+      "min_t_isd": 24
+    },
+    {
+      "label": "m5_S4_S6_coupled_nonzeroA",
+      "m": 5,
+      "pool": 424,
+      "det1": 131,
+      "rank": 232,
+      "K": 252,
+      "e0_in_span": 1,
+      "min_t_isd": 102
+    },
+    {
+      "label": "m5_Alt4S8_S2_blockdiag",
+      "m": 5,
+      "pool": 16,
+      "det1": 7,
+      "rank": 16,
+      "K": 252,
+      "e0_in_span": 1,
+      "min_t_isd": 16
+    },
+    {
+      "label": "m5_Alt4S8_S2_border_coupled",
+      "m": 5,
+      "pool": 394,
+      "det1": 169,
+      "rank": 133,
+      "K": 252,
+      "e0_in_span": 1,
+      "min_t_isd": 54
+    },
+    {
+      "label": "m5_nonuniform_S4S6_Alt4S8_S14",
+      "m": 5,
+      "pool": 504,
+      "det1": 188,
+      "rank": 251,
+      "K": 252,
+      "e0_in_span": 1,
+      "min_t_isd": 60
+    },
+    {
+      "label": "m6_S4_Alt4S8_blockdiag",
+      "m": 6,
+      "pool": 32,
+      "det1": 21,
+      "rank": 32,
+      "K": 924,
+      "e0_in_span": 1,
+      "min_t_isd": 32
+    },
+    {
+      "label": "m6_S4_Alt4S8_coupled",
+      "m": 6,
+      "pool": 1232,
+      "det1": 401,
+      "rank": 730,
+      "K": 924,
+      "e0_in_span": 1,
+      "min_t_isd": 354
+    },
+    {
+      "label": "m6_S6_S6_coupled",
+      "m": 6,
+      "pool": 1236,
+      "det1": 370,
+      "rank": 884,
+      "K": 924,
+      "e0_in_span": 1,
+      "min_t_isd": 414
+    },
+    {
+      "label": "m6_S14_S2_blockdiag",
+      "m": 6,
+      "pool": 28,
+      "det1": 7,
+      "rank": 28,
+      "K": 924,
+      "e0_in_span": 1,
+      "min_t_isd": 28
+    },
+    {
+      "label": "m6_S14_S2_border_coupled",
+      "m": 6,
+      "pool": 1201,
+      "det1": 461,
+      "rank": 364,
+      "K": 924,
+      "e0_in_span": 1,
+      "min_t_isd": 170
+    },
+    {
+      "label": "m7_S6_Alt4S8_blockdiag",
+      "m": 7,
+      "pool": 48,
+      "det1": 21,
+      "rank": 48,
+      "K": 3432,
+      "e0_in_span": 1,
+      "min_t_isd": 48
+    },
+    {
+      "label": "m7_S6_Alt4S8_coupled",
+      "m": 7,
+      "pool": 3648,
+      "det1": 1128,
+      "rank": 3135,
+      "K": 3432,
+      "e0_in_span": 1,
+      "min_t_isd": -1
+    },
+    {
+      "label": "m7_S4_S14_blockdiag",
+      "m": 7,
+      "pool": 56,
+      "det1": 21,
+      "rank": 56,
+      "K": 3432,
+      "e0_in_span": 1,
+      "min_t_isd": 56
+    },
+    {
+      "label": "m7_S4_S14_coupled",
+      "m": 7,
+      "pool": 3655,
+      "det1": 1180,
+      "rank": 2434,
+      "K": 3432,
+      "e0_in_span": 1,
+      "min_t_isd": -1
+    }
+  ],
+  "pillar_2b_deg2_collapse_search": {
+    "b2_rank_nullity_m6": [
+      {
+        "rank_M": 0,
+        "rank_LM": 0,
+        "nullity": 36,
+        "compat_eqs": 225
+      },
+      {
+        "rank_M": 1,
+        "rank_LM": 25,
+        "nullity": 11,
+        "compat_eqs": 200
+      },
+      {
+        "rank_M": 2,
+        "rank_LM": 33,
+        "nullity": 3,
+        "compat_eqs": 192
+      },
+      {
+        "rank_M": 3,
+        "rank_LM": 35,
+        "nullity": 1,
+        "compat_eqs": 190
+      },
+      {
+        "rank_M": 4,
+        "rank_LM": 35,
+        "nullity": 1,
+        "compat_eqs": 190
+      },
+      {
+        "rank_M": 5,
+        "rank_LM": 35,
+        "nullity": 1,
+        "compat_eqs": 190
+      },
+      {
+        "rank_M": 6,
+        "rank_LM": 35,
+        "nullity": 1,
+        "compat_eqs": 190
+      }
+    ],
+    "self_test_s14": {
+      "inc": 0,
+      "rk": 24,
+      "nullity": 1,
+      "recovered": 1,
+      "higher_viol": 0,
+      "rand_fail": 0
+    },
+    "m5_t12_deg2_search": {
+      "restarts": 1200,
+      "evals": 1080529,
+      "min_inc": 0,
+      "consistent_hits": 1,
+      "distinct_hits": 0,
+      "det1_hits": 0,
+      "min_higher_viol": 125,
+      "best_v3": 100,
+      "best_v4": 25,
+      "exact_witnesses": 0,
+      "elapsed_s": 2.63
+    },
+    "self_test_s20": {
+      "inc": 0,
+      "rk": 33,
+      "nullity": 3,
+      "recovered": 1,
+      "deg3_viol": 0,
+      "rand_fail": 0
+    },
+    "m6_t18_deg2_search": {
+      "restarts": 500,
+      "evals": 350500,
+      "min_inc": 6,
+      "consistent_hits": 0,
+      "distinct_hits": 0,
+      "det1_hits": 0,
+      "min_deg3_viol": 400,
+      "exact_witnesses": 0,
+      "elapsed_s": 2.53
+    }
+  },
+  "files": [
+    "pillar1_kcf_triple_corr.c",
+    "pillar2a_hybrid_block_gluing.c",
+    "pillar2b_deg2_collapse_search.c",
+    "verify_wall3_triple_corr_proof_and_nonuniform_leap.py",
+    "wall3_triple_corr_proof_and_nonuniform_leap_summary.json"
+  ]
+}

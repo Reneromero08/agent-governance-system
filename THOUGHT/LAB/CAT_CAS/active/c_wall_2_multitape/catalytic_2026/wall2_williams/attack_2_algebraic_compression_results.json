@@ -1,0 +1,316 @@
+{
+  "c_audit": {
+    "bijectivity": {
+      "lr_inv_count": 240,
+      "rl_inv_count": 240
+    },
+    "a5_quotient_check": {
+      "gL0_parity": 0,
+      "gL1_parity": 1,
+      "gR0_parity": 0,
+      "gR1_parity": 1,
+      "nlL_ones_on_A5": 31,
+      "nlL_ones_on_odd": 32,
+      "nlR_ones_on_A5": 32,
+      "nlR_ones_on_odd": 31,
+      "factors_through_A5": false
+    },
+    "vertical_cut_crossing": [
+      {
+        "w": 8,
+        "wL": 4,
+        "nL": 16,
+        "sweeps": [
+          {
+            "s": 1,
+            "distinct": 12,
+            "max_possible": 16,
+            "entropy_bits": 3.4528,
+            "info_cap_bits": 4.0,
+            "efficiency": 0.8632
+          },
+          {
+            "s": 2,
+            "distinct": 12,
+            "max_possible": 16,
+            "entropy_bits": 3.4528,
+            "info_cap_bits": 4.0,
+            "efficiency": 0.8632
+          },
+          {
+            "s": 3,
+            "distinct": 16,
+            "max_possible": 16,
+            "entropy_bits": 4.0,
+            "info_cap_bits": 4.0,
+            "efficiency": 1.0
+          },
+          {
+            "s": 4,
+            "distinct": 16,
+            "max_possible": 16,
+            "entropy_bits": 4.0,
+            "info_cap_bits": 4.0,
+            "efficiency": 1.0
+          }
+        ]
+      },
+      {
+        "w": 10,
+        "wL": 5,
+        "nL": 32,
+        "sweeps": [
+          {
+            "s": 1,
+            "distinct": 20,
+            "max_possible": 32,
+            "entropy_bits": 4.0931,
+            "info_cap_bits": 5.0,
+            "efficiency": 0.8186
+          },
+          {
+            "s": 2,
+            "distinct": 20,
+            "max_possible": 32,
+            "entropy_bits": 4.0931,
+            "info_cap_bits": 5.0,
+            "efficiency": 0.8186
+          },
+          {
+            "s": 3,
+            "distinct": 32,
+            "max_possible": 32,
+            "entropy_bits": 5.0,
+            "info_cap_bits": 5.0,
+            "efficiency": 1.0
+          },
+          {
+            "s": 4,
+            "distinct": 32,
+            "max_possible": 32,
+            "entropy_bits": 5.0,
+            "info_cap_bits": 5.0,
+            "efficiency": 1.0
+          }
+        ]
+      },
+      {
+        "w": 12,
+        "wL": 6,
+        "nL": 64,
+        "sweeps": [
+          {
+            "s": 1,
+            "distinct": 32,
+            "max_possible": 64,
+            "entropy_bits": 4.6735,
+            "info_cap_bits": 6.0,
+            "efficiency": 0.7789
+          },
+          {
+            "s": 2,
+            "distinct": 32,
+            "max_possible": 64,
+            "entropy_bits": 4.6735,
+            "info_cap_bits": 6.0,
+            "efficiency": 0.7789
+          },
+          {
+            "s": 3,
+            "distinct": 63,
+            "max_possible": 64,
+            "entropy_bits": 5.9688,
+            "info_cap_bits": 6.0,
+            "efficiency": 0.9948
+          },
+          {
+            "s": 4,
+            "distinct": 63,
+            "max_possible": 64,
+            "entropy_bits": 5.9688,
+            "info_cap_bits": 6.0,
+            "efficiency": 0.9948
+          }
+        ]
+      },
+      {
+        "w": 14,
+        "wL": 7,
+        "nL": 128,
+        "sweeps": [
+          {
+            "s": 1,
+            "distinct": 48,
+            "max_possible": 128,
+            "entropy_bits": 5.18,
+            "info_cap_bits": 6.9069,
+            "efficiency": 0.75
+          },
+          {
+            "s": 2,
+            "distinct": 48,
+            "max_possible": 128,
+            "entropy_bits": 5.18,
+            "info_cap_bits": 7.0,
+            "efficiency": 0.74
+          },
+          {
+            "s": 3,
+            "distinct": 128,
+            "max_possible": 128,
+            "entropy_bits": 7.0,
+            "info_cap_bits": 7.0,
+            "efficiency": 1.0
+          },
+          {
+            "s": 4,
+            "distinct": 128,
+            "max_possible": 128,
+            "entropy_bits": 7.0,
+            "info_cap_bits": 7.0,
+            "efficiency": 1.0
+          }
+        ]
+      },
+      {
+        "w": 16,
+        "wL": 8,
+        "nL": 256,
+        "sweeps": [
+          {
+            "s": 1,
+            "distinct": 68,
+            "max_possible": 256,
+            "entropy_bits": 5.6097,
+            "info_cap_bits": 6.9069,
+            "efficiency": 0.8122
+          },
+          {
+            "s": 2,
+            "distinct": 68,
+            "max_possible": 256,
+            "entropy_bits": 5.6097,
+            "info_cap_bits": 8.0,
+            "efficiency": 0.7012
+          },
+          {
+            "s": 3,
+            "distinct": 251,
+            "max_possible": 256,
+            "entropy_bits": 7.9609,
+            "info_cap_bits": 8.0,
+            "efficiency": 0.9951
+          },
+          {
+            "s": 4,
+            "distinct": 251,
+            "max_possible": 256,
+            "entropy_bits": 7.9609,
+            "info_cap_bits": 8.0,
+            "efficiency": 0.9951
+          }
+        ]
+      }
+    ],
+    "local_block_transducer": [
+      {
+        "b": 4,
+        "nB": 16,
+        "s1_dist": 12,
+        "s1_ent": 3.4528,
+        "s2_dist": 16,
+        "s2_ent": 4.0,
+        "s3_dist": 16,
+        "s3_ent": 4.0
+      },
+      {
+        "b": 6,
+        "nB": 64,
+        "s1_dist": 32,
+        "s1_ent": 4.6735,
+        "s2_dist": 64,
+        "s2_ent": 6.0,
+        "s3_dist": 64,
+        "s3_ent": 6.0
+      },
+      {
+        "b": 8,
+        "nB": 256,
+        "s1_dist": 68,
+        "s1_ent": 5.6097,
+        "s2_dist": 249,
+        "s2_ent": 7.9453,
+        "s3_dist": 255,
+        "s3_ent": 7.9922
+      },
+      {
+        "b": 10,
+        "nB": 1024,
+        "s1_dist": 106,
+        "s1_ent": 6.2277,
+        "s2_dist": 926,
+        "s2_ent": 9.8005,
+        "s3_dist": 1023,
+        "s3_ent": 9.998
+      },
+      {
+        "b": 12,
+        "nB": 4096,
+        "s1_dist": 119,
+        "s1_ent": 6.5549,
+        "s2_dist": 3142,
+        "s2_ent": 11.4806,
+        "s3_dist": 4081,
+        "s3_ent": 11.9927
+      }
+    ]
+  },
+  "reversible_uncompute": [
+    {
+      "w": 8,
+      "T": 64,
+      "init_sha": "c3ad0575a3e89699",
+      "end_sha": "951f29ed0f25d44e",
+      "restored_sha": "c3ad0575a3e89699",
+      "exact_restore": true,
+      "corrupt_1bit_caught": true
+    },
+    {
+      "w": 16,
+      "T": 256,
+      "init_sha": "14825c818950cbd5",
+      "end_sha": "e91d67722f506604",
+      "restored_sha": "14825c818950cbd5",
+      "exact_restore": true,
+      "corrupt_1bit_caught": true
+    },
+    {
+      "w": 32,
+      "T": 1024,
+      "init_sha": "4a8c718997030c9f",
+      "end_sha": "e28aca0fbc81a37c",
+      "restored_sha": "4a8c718997030c9f",
+      "exact_restore": true,
+      "corrupt_1bit_caught": true
+    },
+    {
+      "w": 64,
+      "T": 4096,
+      "init_sha": "93d41c1b649f346e",
+      "end_sha": "2b806a0da0305420",
+      "restored_sha": "93d41c1b649f346e",
+      "exact_restore": true,
+      "corrupt_1bit_caught": true
+    },
+    {
+      "w": 128,
+      "T": 16384,
+      "init_sha": "61c8d27bf68c5a75",
+      "end_sha": "2a3b594373750604",
+      "restored_sha": "61c8d27bf68c5a75",
+      "exact_restore": true,
+      "corrupt_1bit_caught": true
+    }
+  ],
+  "elapsed_sec": 0.2383
+}

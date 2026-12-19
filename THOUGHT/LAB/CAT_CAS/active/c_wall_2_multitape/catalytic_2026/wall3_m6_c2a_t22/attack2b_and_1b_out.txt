@@ -1,0 +1,5 @@
+=== Attack 2B (Non-F8 Rank-3 Pair-Diff W at t=22) & Attack 1B (Mixed-d at t=22) ===
+[Attack 2B Non-F8 Rk3-Diff t=22] d=0..0 (p=1,q=1) n_w1=3 | C0=(d1:1344/4032, d0:11181/33417) C1=(d1:251328, d0:535104) | sets=5200995981808704 | exact_924=0 (h=45696, min_viol=34) | 28.10s
+[Attack 2B Non-F8 Rk3-Diff t=22] d=1..1 (p=1,q=1) n_w1=3 | C0=(d1:1344/4032, d0:11181/33417) C1=(d1:251328, d0:535104) | sets=5200995981808704 | exact_924=0 (h=45696, min_viol=39) | 26.68s
+[Attack 1B Mixed-d F8 t=22] d=0..1 (p=1,q=1) n_w1=1 | C0=(d1:2688/8064, d0:22362/66834) C1=(d1:167552, d0:356736) | sets=4639193239027200 | exact_924=0 (h=381696, min_viol=34) | 108.42s
+=== Attacks 2B & 1B Complete ===

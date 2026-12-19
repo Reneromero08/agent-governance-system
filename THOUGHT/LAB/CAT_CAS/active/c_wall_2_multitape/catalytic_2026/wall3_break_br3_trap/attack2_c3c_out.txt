@@ -1,0 +1,3 @@
+=== Attack 2: m=6, t=22 Mixed-(p_i, q_i) Border Z_7(3+3_fix) on br2=0 (mode=c3c) ===
+[C3c_F8_mixd] B=(0,2)(0,0)(0,1) n_w1=1 d23=0..1 | A=(1344/4032,11181/33417) B=(88704,435584) C=(120960,403328) | sets=1.029e+16 | hits=32256 exact=0 min_viol=31 | 26.25s
+=== Attack 2 (mode=c3c) Complete ===

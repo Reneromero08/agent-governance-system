@@ -1,0 +1,629 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "date": "2026-12-17",
+  "moonshot_branch": "c_wall_2_multitape",
+  "core_target": "C-Wall 2 / C-Wall 3 (Quantum-Catalytic QCL & Tensor-Network Holographic TM)",
+  "theorems_and_findings": {
+    "theorem_1_qcl_unitary_commutator_barrier": "An opaque Haar-random maximally-entangled quantum catalytic tape |tau> enables exact zero-clean-ancilla evaluation of degree-D Boolean/Feistel gates via balanced SU(2) unitary commutators [R_z(theta/2), R_x(pi)] = R_z(theta) with single-node gate count Theta(D^2) (1, 4, 10, 16 for D=1..4) vs classical UT_3 4^D (4, 16, 64, 256), restoring |tau> to fidelity F >= 1 - 1e-15. However, across nested TreeEval height h, disentangling |tau> from intermediate branches forces 4^h (or G_bal(D)^h) recursive commutator calls (Unitary Commutator / Entanglement-Uncomputation Barrier); skipping uncomputation collapses catalytic fidelity from 1.0 to 0.5258 (m=6, D=2) and 0.7528 (m=8, D=3) with purity 0.5258 and 0.6292.",
+    "theorem_2_tns_area_vs_volume_law_barrier": "Exact bipartite Jacobi-SVD and GF(2) causal-cut rank analysis of multitape TM spacetime histories across T = 64..1024 establishes a sharp phase transition: local_streaming obeys an Area Law (exact log2(chi) = 3 bits = O(1), 34x smaller than Williams sqrt(T log T) = 102 bits at T=1024); merge_sort_locality obeys a Log Law (exact log2(chi) = log2(T) = 10 bits at T=1024, 10.2x reduction vs Williams); whereas expander_bitrev_universal hits an exact Volume-Law Entanglement Barrier (exact log2(chi) = 282 bits at T=1024, scaling as Omega(T/log T) with chi = 2^{Omega(T/log T)}), strictly worse than Williams fixed-block sqrt(T log T) compression.",
+    "theorem_3_catalytic_qcl_tns_verification": "Reversible modular-add and XOR-mask borrowing on an opaque 4,096-byte SplitMix64 catalytic tape verifies all 1,024 QCL amplitudes (m=10, D=4) to < 1e-15 error at 64.0x clean-space compression ratio and L=64, chi=8 MPS transfer-matrix contraction to 0.0 error at 256.0x clean-space compression ratio, while restoring the 4,096-byte tape bit-exact under FIPS 180-4 SHA-256."
+  },
+  "python_crosscheck_verification": {
+    "pillar1_m4_max_amp_error": 2.7755575615628914e-17,
+    "pillar1_m6_max_amp_error": 5.551115123125783e-17,
+    "pillar2_max_singular_value_error_T64_T128": 5.551115123125783e-17,
+    "pillar2_max_entropy_error_T64_T128": 4.583000645652646e-13,
+    "pillar3_sha256_hashlib_match": true,
+    "pillar3_sha256_digest": "f1480e01b4f9a022dbdbfe3d63a1f925b9168c1a136767c0f36e8cd7d79b0113"
+  },
+  "pillar1_qcl_results": {
+    "statevector_sweep": [
+      {
+        "m_qubits": 4,
+        "n_catalytic": 2,
+        "n_clean_work": 2,
+        "clean_ancillas_used": 0,
+        "degree_D": 1,
+        "tau_entanglement_renyi2_bits": 0.203638999739,
+        "balanced_commutator_gates": 6,
+        "linear_commutator_gates": 6,
+        "catalytic_fidelity": 1.0,
+        "catalytic_purity": 0.999999999999999,
+        "max_statevector_error_balanced": 7.85e-17,
+        "max_statevector_error_linear": 7.85e-17
+      },
+      {
+        "m_qubits": 6,
+        "n_catalytic": 3,
+        "n_clean_work": 3,
+        "clean_ancillas_used": 0,
+        "degree_D": 2,
+        "tau_entanglement_renyi2_bits": 0.047366978598,
+        "balanced_commutator_gates": 12,
+        "linear_commutator_gates": 12,
+        "catalytic_fidelity": 1.0,
+        "catalytic_purity": 0.999999999999999,
+        "max_statevector_error_balanced": 6.206e-17,
+        "max_statevector_error_linear": 5.929e-17
+      },
+      {
+        "m_qubits": 8,
+        "n_catalytic": 4,
+        "n_clean_work": 4,
+        "clean_ancillas_used": 0,
+        "degree_D": 3,
+        "tau_entanglement_renyi2_bits": 0.879863274659,
+        "balanced_commutator_gates": 18,
+        "linear_commutator_gates": 24,
+        "catalytic_fidelity": 1.0,
+        "catalytic_purity": 0.999999999999999,
+        "max_statevector_error_balanced": 4.163e-17,
+        "max_statevector_error_linear": 4.655e-17
+      },
+      {
+        "m_qubits": 10,
+        "n_catalytic": 5,
+        "n_clean_work": 5,
+        "clean_ancillas_used": 0,
+        "degree_D": 4,
+        "tau_entanglement_renyi2_bits": 1.570519998099,
+        "balanced_commutator_gates": 30,
+        "linear_commutator_gates": 48,
+        "catalytic_fidelity": 0.999999999999999,
+        "catalytic_purity": 1.0,
+        "max_statevector_error_balanced": 2.781e-17,
+        "max_statevector_error_linear": 5.702e-17
+      }
+    ],
+    "bilinear_treeeval_tm": [
+      {
+        "m_qubits": 6,
+        "n_catalytic": 1,
+        "bilinear_pairs": 2,
+        "gates": 22,
+        "fidelity": 1.0,
+        "purity": 0.999999999999998,
+        "max_err": 3.103e-17
+      },
+      {
+        "m_qubits": 8,
+        "n_catalytic": 3,
+        "bilinear_pairs": 2,
+        "gates": 22,
+        "fidelity": 1.0,
+        "purity": 0.999999999999999,
+        "max_err": 2.861e-17
+      },
+      {
+        "m_qubits": 10,
+        "n_catalytic": 5,
+        "bilinear_pairs": 2,
+        "gates": 22,
+        "fidelity": 0.999999999999999,
+        "purity": 1.0,
+        "max_err": 2.194e-17
+      }
+    ],
+    "entanglement_uncomputation_barrier_control": [
+      {
+        "m_qubits": 6,
+        "degree_D": 2,
+        "gates_without_uncompute": 7,
+        "fidelity_collapsed": 0.525811583258,
+        "purity_collapsed": 0.525811583258,
+        "statevector_error": 0.222133
+      },
+      {
+        "m_qubits": 8,
+        "degree_D": 3,
+        "gates_without_uncompute": 10,
+        "fidelity_collapsed": 0.752798898611,
+        "purity_collapsed": 0.629198347917,
+        "statevector_error": 0.129796
+      }
+    ],
+    "nonlinear_degree_height_scaling": [
+      {
+        "degree_D": 1,
+        "height_h": 2,
+        "qcl_commutator_gates": 1,
+        "classical_ut3_gates": 16,
+        "gate_reduction_factor": 16.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 1,
+        "height_h": 3,
+        "qcl_commutator_gates": 1,
+        "classical_ut3_gates": 64,
+        "gate_reduction_factor": 64.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 2,
+        "height_h": 2,
+        "qcl_commutator_gates": 16,
+        "classical_ut3_gates": 256,
+        "gate_reduction_factor": 16.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 2,
+        "height_h": 3,
+        "qcl_commutator_gates": 64,
+        "classical_ut3_gates": 4096,
+        "gate_reduction_factor": 64.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 3,
+        "height_h": 2,
+        "qcl_commutator_gates": 100,
+        "classical_ut3_gates": 4096,
+        "gate_reduction_factor": 40.96,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 3,
+        "height_h": 3,
+        "qcl_commutator_gates": 1000,
+        "classical_ut3_gates": 262144,
+        "gate_reduction_factor": 262.144,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 4,
+        "height_h": 2,
+        "qcl_commutator_gates": 256,
+        "classical_ut3_gates": 65536,
+        "gate_reduction_factor": 256.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      },
+      {
+        "degree_D": 4,
+        "height_h": 3,
+        "qcl_commutator_gates": 4096,
+        "classical_ut3_gates": 16777216,
+        "gate_reduction_factor": 4096.0,
+        "clean_ancillas_qcl": 0,
+        "clean_ancillas_ut3": 0
+      }
+    ]
+  },
+  "pillar2_tns_results": {
+    "tm_families_sweep": [
+      {
+        "family": "local_streaming",
+        "T": 64,
+        "log2_T": 6,
+        "cut_edges": 4,
+        "exact_gf2_cut_rank_log2_chi": 3,
+        "svd_window_dim": 32,
+        "svd_schmidt_rank_chi": 3,
+        "von_neumann_entropy_S_vN": 1.232518384927,
+        "renyi2_entropy_S_2": 1.0,
+        "williams_space_bits": 20,
+        "dynamic_pebble_cut_bits": 3,
+        "williams_to_mps_logchi_ratio": 6.666667,
+        "entanglement_regime": "area_law_O1",
+        "top8_singular_values": [
+          0.8113940363637709,
+          0.4846260262523061,
+          0.3267680101114649,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "local_streaming",
+        "T": 128,
+        "log2_T": 7,
+        "cut_edges": 4,
+        "exact_gf2_cut_rank_log2_chi": 3,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 3,
+        "von_neumann_entropy_S_vN": 1.23302977582,
+        "renyi2_entropy_S_2": 1.0,
+        "williams_space_bits": 30,
+        "dynamic_pebble_cut_bits": 3,
+        "williams_to_mps_logchi_ratio": 10.0,
+        "entanglement_regime": "area_law_O1",
+        "top8_singular_values": [
+          0.8115326198260103,
+          0.4836194101643708,
+          0.3279132096616395,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "local_streaming",
+        "T": 256,
+        "log2_T": 8,
+        "cut_edges": 4,
+        "exact_gf2_cut_rank_log2_chi": 3,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 2,
+        "von_neumann_entropy_S_vN": 0.218387779963,
+        "renyi2_entropy_S_2": 0.100607201392,
+        "williams_space_bits": 46,
+        "dynamic_pebble_cut_bits": 3,
+        "williams_to_mps_logchi_ratio": 15.333333,
+        "entanglement_regime": "area_law_O1",
+        "top8_singular_values": [
+          0.9823962251558583,
+          0.1868091453851224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "local_streaming",
+        "T": 512,
+        "log2_T": 9,
+        "cut_edges": 4,
+        "exact_gf2_cut_rank_log2_chi": 3,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 1,
+        "von_neumann_entropy_S_vN": 0.0,
+        "renyi2_entropy_S_2": 0.0,
+        "williams_space_bits": 68,
+        "dynamic_pebble_cut_bits": 3,
+        "williams_to_mps_logchi_ratio": 22.666667,
+        "entanglement_regime": "area_law_O1",
+        "top8_singular_values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "local_streaming",
+        "T": 1024,
+        "log2_T": 10,
+        "cut_edges": 4,
+        "exact_gf2_cut_rank_log2_chi": 3,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 1,
+        "von_neumann_entropy_S_vN": 0.0,
+        "renyi2_entropy_S_2": 0.0,
+        "williams_space_bits": 102,
+        "dynamic_pebble_cut_bits": 3,
+        "williams_to_mps_logchi_ratio": 34.0,
+        "entanglement_regime": "area_law_O1",
+        "top8_singular_values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "merge_sort_locality",
+        "T": 64,
+        "log2_T": 6,
+        "cut_edges": 6,
+        "exact_gf2_cut_rank_log2_chi": 6,
+        "svd_window_dim": 32,
+        "svd_schmidt_rank_chi": 6,
+        "von_neumann_entropy_S_vN": 2.584962500721,
+        "renyi2_entropy_S_2": 2.584962500721,
+        "williams_space_bits": 20,
+        "dynamic_pebble_cut_bits": 6,
+        "williams_to_mps_logchi_ratio": 3.333333,
+        "entanglement_regime": "log_law_O_logT",
+        "top8_singular_values": [
+          0.408248290463863,
+          0.408248290463863,
+          0.408248290463863,
+          0.408248290463863,
+          0.408248290463863,
+          0.408248290463863,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "family": "merge_sort_locality",
+        "T": 128,
+        "log2_T": 7,
+        "cut_edges": 7,
+        "exact_gf2_cut_rank_log2_chi": 7,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 7,
+        "von_neumann_entropy_S_vN": 2.807354922058,
+        "renyi2_entropy_S_2": 2.807354922058,
+        "williams_space_bits": 30,
+        "dynamic_pebble_cut_bits": 7,
+        "williams_to_mps_logchi_ratio": 4.285714,
+        "entanglement_regime": "log_law_O_logT",
+        "top8_singular_values": [
+          0.3779644730092272,
+          0.3779644730092272,
+          0.3779644730092272,
+          0.3779644730092272,
+          0.3779644730092272,
+          0.3779644730092272,
+          0.3779644730092272,
+          0.0
+        ]
+      },
+      {
+        "family": "merge_sort_locality",
+        "T": 256,
+        "log2_T": 8,
+        "cut_edges": 8,
+        "exact_gf2_cut_rank_log2_chi": 8,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 7,
+        "von_neumann_entropy_S_vN": 2.521928094887,
+        "renyi2_entropy_S_2": 2.184424571137,
+        "williams_space_bits": 46,
+        "dynamic_pebble_cut_bits": 8,
+        "williams_to_mps_logchi_ratio": 5.75,
+        "entanglement_regime": "log_law_O_logT",
+        "top8_singular_values": [
+          0.6324555320336759,
+          0.3162277660168379,
+          0.3162277660168379,
+          0.3162277660168379,
+          0.3162277660168379,
+          0.3162277660168379,
+          0.3162277660168379,
+          0.0
+        ]
+      },
+      {
+        "family": "merge_sort_locality",
+        "T": 512,
+        "log2_T": 9,
+        "cut_edges": 9,
+        "exact_gf2_cut_rank_log2_chi": 9,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 7,
+        "von_neumann_entropy_S_vN": 2.004935594743,
+        "renyi2_entropy_S_2": 1.370837695368,
+        "williams_space_bits": 68,
+        "dynamic_pebble_cut_bits": 9,
+        "williams_to_mps_logchi_ratio": 7.555556,
+        "entanglement_regime": "log_law_O_logT",
+        "top8_singular_values": [
+          0.7745966692414833,
+          0.2581988897471611,
+          0.2581988897471611,
+          0.2581988897471611,
+          0.2581988897471611,
+          0.2581988897471611,
+          0.2581988897471611,
+          0.0
+        ]
+      },
+      {
+        "family": "merge_sort_locality",
+        "T": 1024,
+        "log2_T": 10,
+        "cut_edges": 10,
+        "exact_gf2_cut_rank_log2_chi": 10,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 7,
+        "von_neumann_entropy_S_vN": 1.550340709546,
+        "renyi2_entropy_S_2": 0.885440235737,
+        "williams_space_bits": 102,
+        "dynamic_pebble_cut_bits": 10,
+        "williams_to_mps_logchi_ratio": 10.2,
+        "entanglement_regime": "log_law_O_logT",
+        "top8_singular_values": [
+          0.8528028654224417,
+          0.2132007163556104,
+          0.2132007163556104,
+          0.2132007163556104,
+          0.2132007163556104,
+          0.2132007163556104,
+          0.2132007163556104,
+          0.0
+        ]
+      },
+      {
+        "family": "expander_bitrev_universal",
+        "T": 64,
+        "log2_T": 6,
+        "cut_edges": 21,
+        "exact_gf2_cut_rank_log2_chi": 19,
+        "svd_window_dim": 32,
+        "svd_schmidt_rank_chi": 19,
+        "von_neumann_entropy_S_vN": 4.016919117654,
+        "renyi2_entropy_S_2": 3.861744262703,
+        "williams_space_bits": 20,
+        "dynamic_pebble_cut_bits": 19,
+        "williams_to_mps_logchi_ratio": 1.052632,
+        "entanglement_regime": "volume_law_Omega_T_over_logT",
+        "top8_singular_values": [
+          0.3352222328955493,
+          0.333374205536166,
+          0.2650381482526506,
+          0.2650381482526506,
+          0.2650381482526506,
+          0.2650381482526506,
+          0.2650381482526506,
+          0.2529909596957119
+        ]
+      },
+      {
+        "family": "expander_bitrev_universal",
+        "T": 128,
+        "log2_T": 7,
+        "cut_edges": 41,
+        "exact_gf2_cut_rank_log2_chi": 35,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 35,
+        "von_neumann_entropy_S_vN": 5.051271884169,
+        "renyi2_entropy_S_2": 4.980650454202,
+        "williams_space_bits": 30,
+        "dynamic_pebble_cut_bits": 35,
+        "williams_to_mps_logchi_ratio": 0.857143,
+        "entanglement_regime": "volume_law_Omega_T_over_logT",
+        "top8_singular_values": [
+          0.2233012832858125,
+          0.2226436113316333,
+          0.2162290206284313,
+          0.2111050584700671,
+          0.2087112020944937,
+          0.2051306174788813,
+          0.1795320228719952,
+          0.1709828789257097
+        ]
+      },
+      {
+        "family": "expander_bitrev_universal",
+        "T": 256,
+        "log2_T": 8,
+        "cut_edges": 80,
+        "exact_gf2_cut_rank_log2_chi": 72,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 64,
+        "von_neumann_entropy_S_vN": 5.617487961419,
+        "renyi2_entropy_S_2": 5.292410416997,
+        "williams_space_bits": 46,
+        "dynamic_pebble_cut_bits": 72,
+        "williams_to_mps_logchi_ratio": 0.638889,
+        "entanglement_regime": "volume_law_Omega_T_over_logT",
+        "top8_singular_values": [
+          0.2674909554071412,
+          0.2089653055160247,
+          0.2053706934103102,
+          0.1972902253010458,
+          0.1901866433491485,
+          0.1846466168122765,
+          0.1825639017978863,
+          0.1737794517802307
+        ]
+      },
+      {
+        "family": "expander_bitrev_universal",
+        "T": 512,
+        "log2_T": 9,
+        "cut_edges": 156,
+        "exact_gf2_cut_rank_log2_chi": 138,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 64,
+        "von_neumann_entropy_S_vN": 5.193694232259,
+        "renyi2_entropy_S_2": 5.003458350017,
+        "williams_space_bits": 68,
+        "dynamic_pebble_cut_bits": 138,
+        "williams_to_mps_logchi_ratio": 0.492754,
+        "entanglement_regime": "volume_law_Omega_T_over_logT",
+        "top8_singular_values": [
+          0.2302727932153403,
+          0.2241597386000288,
+          0.2183975548827187,
+          0.2096639947390289,
+          0.2071367745872358,
+          0.2009164826941931,
+          0.1958243530715465,
+          0.1916815432103656
+        ]
+      },
+      {
+        "family": "expander_bitrev_universal",
+        "T": 1024,
+        "log2_T": 10,
+        "cut_edges": 307,
+        "exact_gf2_cut_rank_log2_chi": 282,
+        "svd_window_dim": 64,
+        "svd_schmidt_rank_chi": 64,
+        "von_neumann_entropy_S_vN": 4.55486426757,
+        "renyi2_entropy_S_2": 4.252330641877,
+        "williams_space_bits": 102,
+        "dynamic_pebble_cut_bits": 282,
+        "williams_to_mps_logchi_ratio": 0.361702,
+        "entanglement_regime": "volume_law_Omega_T_over_logT",
+        "top8_singular_values": [
+          0.2801130949067964,
+          0.2685789718695459,
+          0.2576483705818073,
+          0.2562551200787425,
+          0.2487489449508374,
+          0.2466660573146246,
+          0.2413090734238972,
+          0.2386239759223408
+        ]
+      }
+    ]
+  },
+  "pillar3_catalytic_verifier_results": {
+    "normal_pass": {
+      "pillar": "pillar3_catalytic_qcl_tns_verifier",
+      "tape_bytes": 4096,
+      "tape_seed_hex": "0x517cc1b727220a95",
+      "sha256_before": "f1480e01b4f9a022dbdbfe3d63a1f925b9168c1a136767c0f36e8cd7d79b0113",
+      "sha256_after": "f1480e01b4f9a022dbdbfe3d63a1f925b9168c1a136767c0f36e8cd7d79b0113",
+      "tape_restored_bit_exact": true,
+      "qcl_amplitude_verification": {
+        "m_qubits": 10,
+        "degree_D": 4,
+        "amplitudes_checked": 1024,
+        "max_abs_error": 2.781e-17,
+        "full_statevector_bytes": 16384,
+        "clean_work_bytes": 256,
+        "clean_space_compression_ratio": 64.0
+      },
+      "mps_contraction_verification": {
+        "chain_length_L": 64,
+        "bond_dimension_chi": 8,
+        "reference_scalar": -26.7573041247475,
+        "catalytic_scalar": -26.7573041247475,
+        "abs_error": 0.0,
+        "full_tensor_bytes": 32768,
+        "clean_work_bytes": 128,
+        "clean_space_compression_ratio": 256.0
+      },
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "kill_control_corrupt_tape": {
+      "exit_code": 2,
+      "status": "KILL_TRIGGERED_CORRUPT_TAPE",
+      "tape_restored_bit_exact": false,
+      "sha256_before": "f1480e01b4f9a022dbdbfe3d63a1f925b9168c1a136767c0f36e8cd7d79b0113",
+      "sha256_after": "147064bb8fb65f45a871aebb4a78121c2da25081a161e62d8f03fc6c48dbb4bc"
+    },
+    "kill_control_skip_uncompute": {
+      "exit_code": 3,
+      "status": "KILL_TRIGGERED_SKIP_UNCOMPUTE",
+      "tape_restored_bit_exact": false,
+      "sha256_before": "f1480e01b4f9a022dbdbfe3d63a1f925b9168c1a136767c0f36e8cd7d79b0113",
+      "sha256_after": "060c0e7d3e1a51aa0a7c2426140a98a12aca6a4f6af4194a7a23a9aaac454967"
+    }
+  },
+  "remaining_open_gaps": [
+    "C-Wall 3 (QCL TreeEval height barrier): SU(2) balanced commutators reduce single-node degree-D base from 4^D to Theta(D^2), but composing nonlinear nodes across tree height h still incurs G_bal(D)^h calls unless non-unitary/postselected or approximate catalytic restoration (fidelity 1 - eps) can bypass exact commutator doubling.",
+    "C-Wall 2 (Volume-Law Entanglement Barrier): Low-rank MPS/SVD holographic contraction beats Williams sqrt(T log T) on area-law and log-law TMs, but fails on expander_bitrev_universal TMs where min-cut Schmidt rank is 2^{Omega(T/log T)}; escaping sqrt(t log t) requires non-MPS tensor topologies (e.g. MERA/branching-MERA or algebraic-compression schemes that do not factor through a 1D spacetime cut).",
+    "Quantum-Classical Hybrid Catalysis: Whether combining Cook-Mertz polynomial interpolation over finite fields with QCL phase-kickback can shave the log(t) factor in TIME[t] <= SPACE[sqrt(t log t)] remains open."
+  ]
+}

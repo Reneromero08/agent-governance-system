@@ -1,0 +1,101 @@
+{
+  "research_gate": "diagnostic pilot only (no promotion authority)",
+  "elapsed_sec": 0.0028,
+  "single_group_tests": [
+    {
+      "group": "Q8",
+      "order": 8,
+      "bits_per_reg": 3.0,
+      "t_calls": 4,
+      "exps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fpf_2d_over_F7": true,
+      "annihilated_non_id": 7,
+      "total_non_id": 7,
+      "custody_pass": "32/32",
+      "live_decode_pass": "32/32",
+      "neg_ctrl_custody_pass": "32/32",
+      "neg_ctrl_live_failures_caught": 25,
+      "conjugacy_invariance_obstruction_verified": true
+    },
+    {
+      "group": "SL(2,F3)_full",
+      "order": 24,
+      "bits_per_reg": 4.585,
+      "t_calls": 8,
+      "exps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "coeffs": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "fpf_2d_over_F7": true,
+      "annihilated_non_id": 23,
+      "total_non_id": 23,
+      "custody_pass": "32/32",
+      "live_decode_pass": "32/32",
+      "neg_ctrl_custody_pass": "32/32",
+      "neg_ctrl_live_failures_caught": 32,
+      "conjugacy_invariance_obstruction_verified": true
+    }
+  ],
+  "schur_collapse_checks": [
+    {
+      "group": "Q8",
+      "order": 8,
+      "span_dim_in_Mat2_F7": 4,
+      "irreducible_on_F7": true,
+      "center_order": 2,
+      "commutator_order": 2,
+      "abelianization_order": 4,
+      "schur_collapse_verdict": "COLLAPSES_TO_ABELIAN_PLUS_1_SLOT"
+    },
+    {
+      "group": "SL(2,F3)",
+      "order": 24,
+      "span_dim_in_Mat2_F7": 4,
+      "irreducible_on_F7": true,
+      "center_order": 2,
+      "commutator_order": 8,
+      "abelianization_order": 3,
+      "schur_collapse_verdict": "COLLAPSES_TO_ABELIAN_PLUS_1_SLOT"
+    }
+  ],
+  "comparators_N64": {
+    "cook_mertz_Fq_b3": {
+      "t_calls": 7,
+      "clean_bits_per_level": 3,
+      "cat_bits_node": 9
+    },
+    "hpr_Z6_MV_b3": {
+      "t_calls": 4,
+      "clean_bits_per_level": 2,
+      "cat_bits_node": 28.4346
+    },
+    "nonabelian_G_h_k2_verdict": "KILLED_BY_SCHUR_AND_CONJUGACY_OBSTRUCTION: For any fixed-k irreducible rep rho_a: G^h -> GL(k, F_q), commuting factors force at least h-1 factors into scalar center/abelianization, and conjugacy preserves eigenvalues; cannot beat abelian MV width at fixed k=O(1)."
+  }
+}

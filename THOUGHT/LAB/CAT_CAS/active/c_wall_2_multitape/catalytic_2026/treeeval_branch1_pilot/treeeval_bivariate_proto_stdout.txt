@@ -1,0 +1,58 @@
+=== VERIFIED Z_6 MATCHING-VECTOR DIMENSIONS ===
+  N= 4: h(4) = 2 Z_6 cells (5.17 bits)
+  N= 8: h(8) = 3 Z_6 cells (7.75 bits)
+  N=16: h(16) = 6 Z_6 cells (15.51 bits)
+  N=64: h(64) = 11 Z_6 cells (28.43 bits)
+
+=== UNWRAPPED RECURSIVE CATALYTIC TREEEVAL(H, b) BENCHMARK (H=1..4, b=2,3) ===
+Method                             | H | b | Live |      Custody | RecCalls | CatCells/L | CatBits/L | CleanBits/L
+------------------------------------------------------------------------------------------------------------------
+Cook-Mertz F_p                     | 1 | 2 | PASS |     PASS (2) |       17 |          2 |      6.92 |        2.81
+Monolithic HPR Z_6 (t=4)           | 1 | 2 | PASS |     PASS (1) |        3 |          6 |     15.51 |        4.00
+Naive Product Biv HPR (t=16)       | 1 | 2 | PASS |     PASS (2) |       17 |          4 |     10.34 |       12.42
+Non-Product Biv HPR (t=12)         | 1 | 2 | PASS |     PASS (2) |       13 |          4 |     10.34 |       12.01
+Cook-Mertz F_p                     | 2 | 2 | PASS |    PASS (34) |      273 |          2 |      6.92 |        2.81
+Monolithic HPR Z_6 (t=4)           | 2 | 2 | PASS |     PASS (3) |        7 |          6 |     15.51 |        4.00
+Naive Product Biv HPR (t=16)       | 2 | 2 | PASS |    PASS (34) |      273 |          4 |     10.34 |       12.42
+Non-Product Biv HPR (t=12)         | 2 | 2 | PASS |    PASS (26) |      157 |          4 |     10.34 |       12.01
+Cook-Mertz F_p                     | 3 | 2 | PASS |   PASS (546) |     4369 |          2 |      6.92 |        2.81
+Monolithic HPR Z_6 (t=4)           | 3 | 2 | PASS |     PASS (7) |       15 |          6 |     15.51 |        4.00
+Naive Product Biv HPR (t=16)       | 3 | 2 | PASS |   PASS (546) |     4369 |          4 |     10.34 |       12.42
+Non-Product Biv HPR (t=12)         | 3 | 2 | PASS |   PASS (314) |     1885 |          4 |     10.34 |       12.01
+Cook-Mertz F_p                     | 4 | 2 | PASS |  PASS (8738) |    69905 |          2 |      6.92 |        2.81
+Monolithic HPR Z_6 (t=4)           | 4 | 2 | PASS |    PASS (15) |       31 |          6 |     15.51 |        4.00
+Naive Product Biv HPR (t=16)       | 4 | 2 | PASS |  PASS (8738) |    69905 |          4 |     10.34 |       12.42
+Non-Product Biv HPR (t=12)         | 4 | 2 | PASS |  PASS (3770) |    22621 |          4 |     10.34 |       12.01
+------------------------------------------------------------------------------------------------------------------
+Cook-Mertz F_p                     | 1 | 3 | PASS |     PASS (2) |       33 |          2 |      8.17 |        3.91
+Monolithic HPR Z_6 (t=4)           | 1 | 3 | PASS |     PASS (1) |        3 |         11 |     28.43 |        5.00
+Naive Product Biv HPR (t=16)       | 1 | 3 | PASS |     PASS (2) |       17 |          6 |     15.51 |       15.23
+Non-Product Biv HPR (t=12)         | 1 | 3 | PASS |     PASS (2) |       13 |          6 |     15.51 |       14.81
+Cook-Mertz F_p                     | 2 | 3 | PASS |    PASS (66) |     1057 |          2 |      8.17 |        3.91
+Monolithic HPR Z_6 (t=4)           | 2 | 3 | PASS |     PASS (3) |        7 |         11 |     28.43 |        5.00
+Naive Product Biv HPR (t=16)       | 2 | 3 | PASS |    PASS (34) |      273 |          6 |     15.51 |       15.23
+Non-Product Biv HPR (t=12)         | 2 | 3 | PASS |    PASS (26) |      157 |          6 |     15.51 |       14.81
+Cook-Mertz F_p                     | 3 | 3 | PASS |  PASS (2114) |    33825 |          2 |      8.17 |        3.91
+Monolithic HPR Z_6 (t=4)           | 3 | 3 | PASS |     PASS (7) |       15 |         11 |     28.43 |        5.00
+Naive Product Biv HPR (t=16)       | 3 | 3 | PASS |   PASS (546) |     4369 |          6 |     15.51 |       15.23
+Non-Product Biv HPR (t=12)         | 3 | 3 | PASS |   PASS (314) |     1885 |          6 |     15.51 |       14.81
+Cook-Mertz F_p                     | 4 | 3 | PASS | PASS (67650) |  1082401 |          2 |      8.17 |        3.91
+Monolithic HPR Z_6 (t=4)           | 4 | 3 | PASS |    PASS (15) |       31 |         11 |     28.43 |        5.00
+Naive Product Biv HPR (t=16)       | 4 | 3 | PASS |  PASS (8738) |    69905 |          6 |     15.51 |       15.23
+Non-Product Biv HPR (t=12)         | 4 | 3 | PASS |  PASS (3770) |    22621 |          6 |     15.51 |       14.81
+------------------------------------------------------------------------------------------------------------------
+
+ALL 32 PRIMARY UNWRAPPED BENCHMARKS (H=1..4, b=2,3 x 4 methods): 100% LIVE + 100% CUSTODY PASS!
+
+=== MULTI-TRIAL RANDOMIZED VERIFICATION (20 trees x b=2,3 at H=2,3) ===
+  b=2, H=2: Live 20/20, Custody 20/20 (520 SHA-256 checks)
+  b=2, H=3: Live 20/20, Custody 20/20 (6280 SHA-256 checks)
+  b=3, H=2: Live 20/20, Custody 20/20 (520 SHA-256 checks)
+  b=3, H=3: Live 20/20, Custody 20/20 (6280 SHA-256 checks)
+
+=== NEGATIVE CONTROL 1: WRONG-INVOLUTION (EXPECT CUSTODY=PASS, LIVE=FAIL) ===
+  Non-Product t=12 (b=2, H=2, 20 trials): Custody PASS=20/20, Live FAIL=20/20
+  Non-Product t=12 (b=3, H=2, 20 trials): Custody PASS=20/20, Live FAIL=20/20
+
+=== NEGATIVE CONTROL 2: CORRUPT-UNCOMPUTE (EXPECT CUSTODY=FAIL) ===
+  Non-Product t=12 (b=3, H=2, omitted final restore): Custody=FAIL (caught!)

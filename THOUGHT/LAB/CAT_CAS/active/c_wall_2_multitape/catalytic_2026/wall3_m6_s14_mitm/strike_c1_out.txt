@@ -1,0 +1,5 @@
+=== Strike C1: 100% Exhaustive Z_15(4+2) on br2=0 (all 2^32 matrices, t=16,18,20,22) ===
+[Strike C1 Z_15(4+2) br2=0] b= 0 | orbits=6881280 | det1=2580480 | pass_k5=    0 | pass_all_X=0 | 56.94s
+[Strike C1 Z_15(4+2) br2=0] b= 5 | orbits=2949120 | det1=1105920 | pass_k5=69120 | pass_all_X=0 | 33.12s
+[Strike C1 Z_15(4+2) br2=0] b=10 | orbits=2949120 | det1=1105920 | pass_k5=69120 | pass_all_X=0 | 33.32s
+=== Strike C1 Complete ===

@@ -1,0 +1,7 @@
+=== Independent C99 Verifier for m=6, t=22 Witness S22 ===
+Distinct matrices: 22/22
+All 924 minor equations: 0 violations
+Structured B checks (256): 0 failures
+Random B checks (10000000): 0 failures
+Asymptotic base: 22^(1/6) = 1.67362646 < 8^(1/4) = 1.68179283 (BREAKS BARRIER!)
+Elapsed: 21.30s

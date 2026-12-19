@@ -1,0 +1,14 @@
+=== Strike B2 (24-bit br3x2=0) & Strike C2 (Z7/Z5 on br2=0) ===
+[Strike B2 24-bit W_F8+Y_full] b=6 | n_orb=2396736 | pairs=2872170528480 | exact_924=0 (k5=0, min_viol=-1, h=0) | 23.91s
+[Strike B2 24-bit W_full+Y_F8] b=6 | n_orb=2396736 | pairs=2872170528480 | exact_924=0 (k5=150528, min_viol=45, h=602112) | 68.05s
+[Strike B2 24-bit W_F8+Y_full] b=1 | n_orb=2396745 | pairs=2872192099140 | exact_924=0 (k5=0, min_viol=-1, h=0) | 24.04s
+[Strike B2 24-bit W_full+Y_F8] b=1 | n_orb=2396745 | pairs=2872192099140 | exact_924=0 (k5=0, min_viol=-1, h=0) | 21.06s
+[Strike C2a Z7 br2=0] b=1 (d=0,p=1,q=1) | n_orb=299593 | pairs=44877833028 | exact_924=0 (k5=5376, min_viol=2, h=5326272) | 61.88s
+[Strike C2a Z7 br2=0] b=6 (d=0,p=1,q=1) | n_orb=299592 | pairs=44877533436 | exact_924=0 (k5=0, min_viol=-1, h=0) | 2.96s
+[Strike C2a Z7 br2=0] b=1 (d=1,p=1,q=1) | n_orb=299593 | pairs=44877833028 | exact_924=0 (k5=5376, min_viol=2, h=5326272) | 61.90s
+[Strike C2a Z7 br2=0] b=6 (d=1,p=1,q=1) | n_orb=299592 | pairs=44877533436 | exact_924=0 (k5=0, min_viol=-1, h=0) | 3.02s
+[Strike C2b Z5(4+2) br2=0] b=4 nv= 6 | n_orb= 4144 (uniq= 3593) | 2-orb=0 | 3-orb(t=16,18) sets=   11852051344 hits=0 | 0.10s
+[Strike C2b Z5(4+2) br2=0] b=1 nv= 6 | n_orb= 4147 (uniq= 4028) | 2-orb=0 | 3-orb(t=16,18) sets=   11877816665 hits=0 | 0.13s
+[Strike C2b Z5(4+2) br2=0] b=4 nv=11 | n_orb=46848 (uniq=44329) | 2-orb=0 | 3-orb(t=16,18) sets=17135394340096 hits=0 | 10.11s
+[Strike C2b Z5(4+2) br2=0] b=1 nv=11 | n_orb=46851 (uniq=46399) | 2-orb=0 | 3-orb(t=16,18) sets=17138686513025 hits=0 | 11.65s
+=== Strikes B2 & C2 Complete ===

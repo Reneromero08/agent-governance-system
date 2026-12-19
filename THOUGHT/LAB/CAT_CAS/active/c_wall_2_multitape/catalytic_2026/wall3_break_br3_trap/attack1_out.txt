@@ -1,0 +1,12 @@
+=== Attack 1: m=5, t=12 General 4-Orbit Z_3 Exact C99 Stratified 2+2 MITM ===
+[T22_M2fix_fullUV_fullD] dim=17 d_fix=9 | orbs=43520 (d1:15300, d0:28220) | C(N,4)=1.494e+17 | hits=0 exact=0 min_viol=999 | 1.32s
+[T22_br1_W00full_restFix_fullUV] dim=18 d_fix=8 | orbs=87296 (d1:26496, d0:60800) | C(N,4)=2.420e+18 | hits=0 exact=0 min_viol=999 | 7.10s
+[T22_diagFull_offFix_u0v0_fullD] dim=17 d_fix=9 | orbs=43520 (d1:11268, d0:32252) | C(N,4)=1.494e+17 | hits=0 exact=0 min_viol=999 | 1.31s
+[T22_diagF4_offFix_fullUV_fullD] dim=17 d_fix=5 | orbs=43680 (d1:15357, d0:28323) | C(N,4)=1.517e+17 | hits=0 exact=0 min_viol=999 | 12.12s
+[T11_br2_Wfix_d0_fullPQ] dim=18 d_fix=6 | orbs=87360 (d1:18432, d0:68928) | C(N,4)=2.427e+18 | hits=0 exact=0 min_viol=999 | 49.88s
+[T11_br2_Wfull_fullD5_u01v01] dim=17 d_fix=7 | orbs=43648 (d1:3072, d0:40576) | C(N,4)=1.512e+17 | hits=0 exact=0 min_viol=999 | 1.69s
+[T11_br1_Wfix_fullD8_u01v01] dim=18 d_fix=10 | orbs=87040 (d1:18360, d0:68680) | C(N,4)=2.391e+18 | hits=0 exact=0 min_viol=999 | 4.93s
+[T21_M2fix_cols23_fullR4] dim=17 d_fix=7 | orbs=43648 (d1:7680, d0:35968) | C(N,4)=1.512e+17 | hits=0 exact=0 min_viol=999 | 1.69s
+[T21_br1_M2fix_cols234_r4c23] dim=18 d_fix=6 | orbs=87360 (d1:23040, d0:64320) | C(N,4)=2.427e+18 | hits=0 exact=0 min_viol=999 | 18.91s
+[T20_fullR4_banded66] dim=17 d_fix=5 | orbs=43680 (d1:7680, d0:36000) | C(N,4)=1.517e+17 | hits=0 exact=0 min_viol=999 | 13.53s
+=== Attack 1 Complete ===

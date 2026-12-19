@@ -1,0 +1,248 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "date": "2026-12-18",
+  "branch": "c_wall_0_dihedral",
+  "target": "C-Wall 0 (Linear Trace-Projection & Dual-Submodule Descent on Standard-Modulus q=12289 Ring-LWE)",
+  "parameters": {
+    "q": 12289,
+    "sigma": 3.2,
+    "dimensions": [
+      16,
+      32,
+      64
+    ],
+    "bdgl_baseline_exponent": 0.292
+  },
+  "pillar1_linear_trace_projection": [
+    {
+      "n": 16,
+      "mode": "subfield_exact",
+      "trials": 20,
+      "recovered": 20,
+      "rate": 1.0,
+      "noise_ratio": 1.4054,
+      "rel_norm_blowup": 12.8,
+      "s_odd_norm": 0.0,
+      "cross_rms": 0.0,
+      "snr": 620.9216,
+      "c_trace": 0.146
+    },
+    {
+      "n": 16,
+      "mode": "sparse_odd_w1",
+      "trials": 20,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.3028,
+      "rel_norm_blowup": 12.8,
+      "s_odd_norm": 1.0,
+      "cross_rms": 3473.85,
+      "snr": 1.0507,
+      "c_trace": 0.292
+    },
+    {
+      "n": 16,
+      "mode": "sparse_odd_w4",
+      "trials": 20,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.3677,
+      "rel_norm_blowup": 12.8,
+      "s_odd_norm": 2.0,
+      "cross_rms": 3560.09,
+      "snr": 1.0532,
+      "c_trace": 0.292
+    },
+    {
+      "n": 16,
+      "mode": "general_full_ring",
+      "trials": 20,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.396,
+      "rel_norm_blowup": 12.8,
+      "s_odd_norm": 9.0036,
+      "cross_rms": 3432.44,
+      "snr": 1.0974,
+      "c_trace": 0.292
+    },
+    {
+      "n": 32,
+      "mode": "subfield_exact",
+      "trials": 12,
+      "recovered": 12,
+      "rate": 1.0,
+      "noise_ratio": 1.363,
+      "rel_norm_blowup": 18.1,
+      "s_odd_norm": 0.0,
+      "cross_rms": 0.0,
+      "snr": 647.6559,
+      "c_trace": 0.146
+    },
+    {
+      "n": 32,
+      "mode": "sparse_odd_w1",
+      "trials": 12,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.3295,
+      "rel_norm_blowup": 18.1,
+      "s_odd_norm": 1.0,
+      "cross_rms": 3363.84,
+      "snr": 1.0651,
+      "c_trace": 0.292
+    },
+    {
+      "n": 32,
+      "mode": "sparse_odd_w4",
+      "trials": 12,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.4099,
+      "rel_norm_blowup": 18.1,
+      "s_odd_norm": 2.0,
+      "cross_rms": 3610.56,
+      "snr": 0.9879,
+      "c_trace": 0.292
+    },
+    {
+      "n": 32,
+      "mode": "general_full_ring",
+      "trials": 12,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.4114,
+      "rel_norm_blowup": 18.1,
+      "s_odd_norm": 14.1535,
+      "cross_rms": 3615.02,
+      "snr": 0.9966,
+      "c_trace": 0.292
+    },
+    {
+      "n": 64,
+      "mode": "subfield_exact",
+      "trials": 6,
+      "recovered": 6,
+      "rate": 1.0,
+      "noise_ratio": 1.3985,
+      "rel_norm_blowup": 25.6,
+      "s_odd_norm": 0.0,
+      "cross_rms": 0.0,
+      "snr": 562.8738,
+      "c_trace": 0.146
+    },
+    {
+      "n": 64,
+      "mode": "sparse_odd_w1",
+      "trials": 6,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.3891,
+      "rel_norm_blowup": 25.6,
+      "s_odd_norm": 1.0,
+      "cross_rms": 3704.58,
+      "snr": 0.9624,
+      "c_trace": 0.292
+    },
+    {
+      "n": 64,
+      "mode": "sparse_odd_w4",
+      "trials": 6,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.4636,
+      "rel_norm_blowup": 25.6,
+      "s_odd_norm": 2.0,
+      "cross_rms": 3619.48,
+      "snr": 0.9833,
+      "c_trace": 0.292
+    },
+    {
+      "n": 64,
+      "mode": "general_full_ring",
+      "trials": 6,
+      "recovered": 0,
+      "rate": 0.0,
+      "noise_ratio": 1.4333,
+      "rel_norm_blowup": 25.6,
+      "s_odd_norm": 17.5873,
+      "cross_rms": 3745.75,
+      "snr": 0.9531,
+      "c_trace": 0.292
+    }
+  ],
+  "pillar2_dual_submodule_projection": [
+    {
+      "n": 16,
+      "m": 16,
+      "trials": 15,
+      "exact_ann": 15,
+      "c_norm": 121.43,
+      "gh": 107.3,
+      "rho_gh": 1.1318,
+      "noise_blowup": 173.72,
+      "sigma_ann": 549.55,
+      "rec_rate": 0.0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "trials": 10,
+      "exact_ann": 10,
+      "c_norm": 169.38,
+      "gh": 151.74,
+      "rho_gh": 1.1163,
+      "noise_blowup": 269.44,
+      "sigma_ann": 766.53,
+      "rec_rate": 0.0
+    },
+    {
+      "n": 64,
+      "m": 64,
+      "trials": 4,
+      "exact_ann": 4,
+      "c_norm": 327.72,
+      "gh": 214.59,
+      "rho_gh": 1.5272,
+      "noise_blowup": 582.58,
+      "sigma_ann": 1483.08,
+      "rec_rate": 0.0
+    }
+  ],
+  "pillar3_catalytic_sha256_verifier": {
+    "python_hashlib_sha256": "2a21cb752d5b32287d5f61ad811529f6b62ca54abad3b8035731119eb5fb475b",
+    "c99_sha256_before": "2a21cb752d5b32287d5f61ad811529f6b62ca54abad3b8035731119eb5fb475b",
+    "c99_sha256_after": "2a21cb752d5b32287d5f61ad811529f6b62ca54abad3b8035731119eb5fb475b",
+    "bit_exact_match": true,
+    "normal_rc": 0,
+    "m1_recovered": 1,
+    "m2_annihilated": 1,
+    "m2_c_norm": 134.39,
+    "kill_corrupt_tape_rc": 2,
+    "kill_corrupt_tape_ok": true,
+    "kill_corrupt_tape_restored": 0,
+    "kill_skip_uncompute_rc": 3,
+    "kill_skip_uncompute_ok": true,
+    "kill_skip_uncompute_restored": 0
+  },
+  "wall_crossing_verdict": {
+    "subfield_secrets_broken_at_standard_q": true,
+    "subfield_effective_sieve_exponent": 0.146,
+    "general_full_ring_secrets_broken": false,
+    "general_effective_sieve_exponent": 0.292,
+    "linear_trace_noise_blowup_theory": 1.4142,
+    "remaining_gap": "Linear trace projection eliminates quadratic relative-norm noise blowup (sqrt(2) vs 11.2x-25.5x) and cuts the sieve exponent in half (0.292 -> 0.146) on subfield-restricted secrets at standard q=12289. On general full-ring secrets, the odd cross-term 2*y*a_odd*s_odd floods Tr(b) with uniform mod-q noise, and annihilating a_odd via dual submodule vectors incurs a q^{1/2} norm cost (>= 100x noise blowup), preserving the 0.292 BDGL barrier."
+  },
+  "repo_lint": {
+    "checked_files": [
+      "REPORT.md",
+      "pillar1_linear_trace_ringlwe_descent.c",
+      "pillar2_dual_submodule_projection.c",
+      "pillar3_linear_trace_sha256_verifier.c",
+      "run_wall0_linear_trace_attack.py",
+      "wall0_linear_trace_submodule_descent_attack_summary.json"
+    ],
+    "violations": [],
+    "passed": true
+  }
+}

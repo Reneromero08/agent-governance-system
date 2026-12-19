@@ -1,0 +1,674 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "branch": "C-Wall 3 Strike (Group Algebra F_2[M_m(F_2)] Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "pillar_1_filtration_and_differential_operator_anatomy": {
+    "verdict": "D_S_STAYS_O1_FOR_FULL_WITNESSES_WHILE_FROBENIUS_SCHUR_CORE_GROWS_LINEARLY_M_OVER_2",
+    "key_discovery": "Augmentation-ideal filtration depth d(S) = max{d : u_S in I^d} does NOT grow with m for full witnesses: d(S) = 2 (constant O(1)) for S4 (m=2), S6 (m=3), S8 & Alt4_S8 (m=4), S14 (m=5), S20 (m=6), and S38 (m=8), and d(S) = 3 for S22 (m=6) and S30 (m=7). Consequently, the naive Jennings/Reed-Muller floor |S| >= 2^{d(S)} cannot by itself prove a growing lower bound on t*(m; F_2), because L_S(d) uses low-degree elements of Ann(det_m) cap I^2 (arbitrary non-rook pairs plus matched 2x2 rook pairs) to cancel weight. HOWEVER, the Frobenius-Schur core O_1 U O_2 (size 2*(2^k - 1)) has exact linearly growing filtration depth d(Core_k) = k = m/2 (verified for k=2,3,4: d=2,3,4), explaining from first principles in F_2[M_m(F_2)] why the Frobenius-Schur core hits the |Core_k| >= 2^{m/2} = (sqrt 2)^m Reed-Muller barrier, while adding the recursive tail diag(T_k, I_k) drops the full witness depth back to d(S_{2k}) = 2.",
+    "champions_and_cores": {
+      "S2": {
+        "m": 1,
+        "t": 2,
+        "is_full_witness": true,
+        "filtration_depth_d": 1,
+        "reed_muller_floor_2_pow_d": 2,
+        "d_max": 1,
+        "total_L_S_monomials": 1,
+        "affine_dim": 1,
+        "deg2_total": 0,
+        "deg2_rook": 0,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "1": 1
+        }
+      },
+      "S4": {
+        "m": 2,
+        "t": 4,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 3,
+        "total_L_S_monomials": 4,
+        "affine_dim": 2,
+        "deg2_total": 3,
+        "deg2_rook": 1,
+        "deg2_nonrook": 2,
+        "degree_spectrum": {
+          "2": 3,
+          "3": 1
+        }
+      },
+      "S6": {
+        "m": 3,
+        "t": 6,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 8,
+        "total_L_S_monomials": 174,
+        "affine_dim": 4,
+        "deg2_total": 10,
+        "deg2_rook": 4,
+        "deg2_nonrook": 6,
+        "degree_spectrum": {
+          "2": 10,
+          "3": 29,
+          "4": 50,
+          "5": 49,
+          "6": 27,
+          "7": 8,
+          "8": 1
+        }
+      },
+      "S8": {
+        "m": 4,
+        "t": 8,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 10,
+        "total_L_S_monomials": 1543,
+        "affine_dim": 6,
+        "deg2_total": 47,
+        "deg2_rook": 24,
+        "deg2_nonrook": 23,
+        "degree_spectrum": {
+          "2": 47,
+          "3": 171,
+          "4": 353,
+          "5": 420,
+          "6": 321,
+          "7": 164,
+          "8": 55,
+          "9": 11,
+          "10": 1
+        }
+      },
+      "Alt4_S8": {
+        "m": 4,
+        "t": 8,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 8,
+        "total_L_S_monomials": 729,
+        "affine_dim": 6,
+        "deg2_total": 12,
+        "deg2_rook": 12,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "2": 12,
+          "3": 124,
+          "4": 235,
+          "5": 212,
+          "6": 110,
+          "7": 32,
+          "8": 4
+        }
+      },
+      "S14": {
+        "m": 5,
+        "t": 14,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 16,
+        "total_L_S_monomials": 150512,
+        "affine_dim": 9,
+        "deg2_total": 23,
+        "deg2_rook": 12,
+        "deg2_nonrook": 11,
+        "degree_spectrum": {
+          "2": 23,
+          "3": 507,
+          "4": 2664,
+          "5": 8475,
+          "6": 18093,
+          "7": 27812,
+          "8": 31985,
+          "9": 27991,
+          "10": 18710,
+          "11": 9489,
+          "12": 3586,
+          "13": 976,
+          "14": 180,
+          "15": 20,
+          "16": 1
+        }
+      },
+      "S20": {
+        "m": 6,
+        "t": 20,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 19,
+        "total_L_S_monomials": 1118474,
+        "affine_dim": 11,
+        "deg2_total": 10,
+        "deg2_rook": 4,
+        "deg2_nonrook": 6,
+        "degree_spectrum": {
+          "2": 10,
+          "3": 982,
+          "4": 6887,
+          "5": 25653,
+          "6": 64719,
+          "7": 121554,
+          "8": 177956,
+          "9": 208018,
+          "10": 196481,
+          "11": 150573,
+          "12": 93443,
+          "13": 46607,
+          "14": 18425,
+          "15": 5644,
+          "16": 1292,
+          "17": 208,
+          "18": 21,
+          "19": 1
+        }
+      },
+      "S22": {
+        "m": 6,
+        "t": 22,
+        "is_full_witness": true,
+        "filtration_depth_d": 3,
+        "reed_muller_floor_2_pow_d": 8,
+        "d_max": 20,
+        "total_L_S_monomials": 1903566,
+        "affine_dim": 10,
+        "deg2_total": 0,
+        "deg2_rook": 0,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "3": 1105,
+          "4": 8657,
+          "5": 35714,
+          "6": 94333,
+          "7": 180748,
+          "8": 270258,
+          "9": 327959,
+          "10": 329154,
+          "11": 275114,
+          "12": 191394,
+          "13": 110170,
+          "14": 51897,
+          "15": 19670,
+          "16": 5849,
+          "17": 1313,
+          "18": 209,
+          "19": 21,
+          "20": 1
+        }
+      },
+      "S30": {
+        "m": 7,
+        "t": 30,
+        "is_full_witness": true,
+        "filtration_depth_d": 3,
+        "reed_muller_floor_2_pow_d": 8,
+        "d_max": 29,
+        "total_L_S_monomials": 1854050896,
+        "affine_dim": 14,
+        "deg2_total": 0,
+        "deg2_rook": 0,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "3": 1367,
+          "4": 30974,
+          "5": 259912,
+          "6": 1374208,
+          "7": 5275644,
+          "8": 15733330,
+          "9": 37987108,
+          "10": 76354134,
+          "11": 130263160,
+          "12": 191170782,
+          "13": 243526240,
+          "14": 270816796,
+          "15": 263748184,
+          "16": 225207733,
+          "17": 168500651,
+          "18": 110228567,
+          "19": 62806910,
+          "20": 30996452,
+          "21": 13147946,
+          "22": 4743867,
+          "23": 1435711,
+          "24": 357588,
+          "25": 71358,
+          "26": 10966,
+          "27": 1218,
+          "28": 87,
+          "29": 3
+        }
+      },
+      "S38": {
+        "m": 8,
+        "t": 38,
+        "is_full_witness": true,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 35,
+        "total_L_S_monomials": 59954241592,
+        "affine_dim": 15,
+        "deg2_total": 47,
+        "deg2_rook": 24,
+        "deg2_nonrook": 23,
+        "degree_spectrum": {
+          "2": 47,
+          "3": 359,
+          "4": 42976,
+          "5": 502844,
+          "6": 3317953,
+          "7": 15606392,
+          "8": 57373053,
+          "9": 173053175,
+          "10": 441083136,
+          "11": 968506684,
+          "12": 1856288697,
+          "13": 3134443723,
+          "14": 4693480629,
+          "15": 6261263502,
+          "16": 7465237552,
+          "17": 7971124007,
+          "18": 7630366808,
+          "19": 6549357531,
+          "20": 5037337563,
+          "21": 3466744758,
+          "22": 2129928861,
+          "23": 1164497519,
+          "24": 564160138,
+          "25": 240874168,
+          "26": 90010324,
+          "27": 29179794,
+          "28": 8114376,
+          "29": 1907306,
+          "30": 371566,
+          "31": 58378,
+          "32": 7107,
+          "33": 629,
+          "34": 36,
+          "35": 1
+        }
+      },
+      "Core_k2_O1U2": {
+        "m": 4,
+        "t": 6,
+        "is_full_witness": false,
+        "filtration_depth_d": 2,
+        "reed_muller_floor_2_pow_d": 4,
+        "d_max": 9,
+        "total_L_S_monomials": 832,
+        "affine_dim": 4,
+        "deg2_total": 25,
+        "deg2_rook": 9,
+        "deg2_nonrook": 16,
+        "degree_spectrum": {
+          "2": 25,
+          "3": 108,
+          "4": 208,
+          "5": 234,
+          "6": 165,
+          "7": 72,
+          "8": 18,
+          "9": 2
+        }
+      },
+      "Core_k3_O1U2": {
+        "m": 6,
+        "t": 14,
+        "is_full_witness": false,
+        "filtration_depth_d": 3,
+        "reed_muller_floor_2_pow_d": 8,
+        "d_max": 19,
+        "total_L_S_monomials": 1117186,
+        "affine_dim": 6,
+        "deg2_total": 0,
+        "deg2_rook": 0,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "3": 945,
+          "4": 6766,
+          "5": 25387,
+          "6": 64372,
+          "7": 121268,
+          "8": 177801,
+          "9": 207964,
+          "10": 196470,
+          "11": 150572,
+          "12": 93443,
+          "13": 46607,
+          "14": 18425,
+          "15": 5644,
+          "16": 1292,
+          "17": 208,
+          "18": 21,
+          "19": 1
+        }
+      },
+      "Core_k4_O1U2": {
+        "m": 8,
+        "t": 30,
+        "is_full_witness": false,
+        "filtration_depth_d": 4,
+        "reed_muller_floor_2_pow_d": 16,
+        "d_max": 35,
+        "total_L_S_monomials": 59954217640,
+        "affine_dim": 8,
+        "deg2_total": 0,
+        "deg2_rook": 0,
+        "deg2_nonrook": 0,
+        "degree_spectrum": {
+          "4": 41861,
+          "5": 500104,
+          "6": 3313281,
+          "7": 15600885,
+          "8": 57368387,
+          "9": 173050256,
+          "10": 441081784,
+          "11": 968506230,
+          "12": 1856288592,
+          "13": 3134443708,
+          "14": 4693480628,
+          "15": 6261263502,
+          "16": 7465237552,
+          "17": 7971124007,
+          "18": 7630366808,
+          "19": 6549357531,
+          "20": 5037337563,
+          "21": 3466744758,
+          "22": 2129928861,
+          "23": 1164497519,
+          "24": 564160138,
+          "25": 240874168,
+          "26": 90010324,
+          "27": 29179794,
+          "28": 8114376,
+          "29": 1907306,
+          "30": 371566,
+          "31": 58378,
+          "32": 7107,
+          "33": 629,
+          "34": 36,
+          "35": 1
+        }
+      }
+    }
+  },
+  "pillar_2_annihilator_walsh_gowers_and_lower_bound_audit": {
+    "verdict": "EXACT_RANK_WALSH_AND_RIGIDITY_THEOREMS_PROVEN_BUT_OMEGA_M_CEILING_AND_T4_EQ_8_REMAIN_OPEN",
+    "theorem_1_exact_shift_orbit_rank_and_annihilator_dim": {
+      "statement": "For every m >= 1, the shift-orbit space Span_{F_2}{det_m(A + B) : A in M_m(F_2)} has exact F_2-dimension C(2m, m) = sum_{k=0}^m C(m, k)^2 (spanned by the C(2m, m) linearly independent complementary minors d^M det_m), and the annihilator ideal Ann(det_m) in F_2[M_m(F_2)] has exact F_2-dimension 2^{m^2} - C(2m, m). Verified by direct F_2 Gaussian elimination in C99 for m=1..4 (ranks 2, 6, 20, 70) and Python for m=1..3.",
+      "verified_python_m1_to_m3": {
+        "m1": {
+          "exact_F2_rank": 2,
+          "C_2m_m": 2,
+          "dim_Ann": 0,
+          "ambient": 2
+        },
+        "m2": {
+          "exact_F2_rank": 6,
+          "C_2m_m": 6,
+          "dim_Ann": 10,
+          "ambient": 16
+        },
+        "m3": {
+          "exact_F2_rank": 20,
+          "C_2m_m": 20,
+          "dim_Ann": 492,
+          "ambient": 512
+        }
+      },
+      "verified_c99_m4": {
+        "exact_F2_rank": 70,
+        "C_2m_m": 70,
+        "dim_Ann": 65466,
+        "ambient": 65536
+      }
+    },
+    "theorem_2_exact_walsh_hadamard_spectrum_and_gowers_saturation": {
+      "statement": "For every m >= 1 and every W in M_m(F_2) of rank r in {0..m}, the exact Walsh-Hadamard transform of det_m is WH(det_m)(W) = (-1)^r * 2^{C(m,2)} * prod_{j=1}^{m-r} (2^j - 1). Because f_m = (-1)^{det_m} has Theta(1) DC bias 1 - 2*p_m -> 0.422424 as m -> inf, both ||f_m||_{U^2} (0.500000, 0.367239, 0.387571 for m=2,3,4) and ||f_m||_{U^3} (1.000000, 0.606003, 0.421954 for m=2,3,4) remain bounded away from 0, so pure Walsh-Hadamard / Gowers U^2, U^3 norms saturate at O(1). Separately, the 2-adic Walsh-Hadamard Parity Theorem gives WH(1_S)(W) == |S| (mod 4) for all W (ruling out |S|=2 for m>=2).",
+      "verified_walsh_spectrum": {
+        "m1": {
+          "r0": 1,
+          "r1": -1
+        },
+        "m2": {
+          "r0": 6,
+          "r1": -2,
+          "r2": 2
+        },
+        "m3": {
+          "r0": 168,
+          "r1": -24,
+          "r2": 8,
+          "r3": -8
+        },
+        "m4_formula_match_c99": {
+          "r0": 20160,
+          "r1": -1344,
+          "r2": 192,
+          "r3": -64,
+          "r4": 64
+        }
+      },
+      "exact_gowers_norms_c99": {
+        "m1": {
+          "U2": 1.0,
+          "U3": 1.0,
+          "max_abs_fhat": 1.0
+        },
+        "m2": {
+          "U2": 0.5,
+          "U3": 1.0,
+          "max_abs_fhat": 0.25
+        },
+        "m3": {
+          "U2": 0.367239,
+          "U3": 0.606003,
+          "max_abs_fhat": 0.34375
+        },
+        "m4": {
+          "U2": 0.387571,
+          "U3": 0.421954,
+          "max_abs_fhat": 0.384766
+        }
+      }
+    },
+    "theorem_3_group_algebra_rigidity_t4_and_t6": {
+      "statement": "Since d(S) >= 2 forces sum_{A in S} A = 0, shifting 0 in S forces: (a) every t=4 witness is an affine 2-plane {0, X1, X2, X1+X2}, yielding an instant exhaustive proof of t*(3; F_2) = 6 (0/43435 affine 2-planes hit, min 256/512 B-failures because Delta_{X1}Delta_{X2}det_3 is affine); (b) every t=6 witness at any m >= 2 has aff_dim = 4 and unique rigid form {0, X1, X2, X3, X4, X1+X2+X3+X4}. Probing 98,785 B=0-filtered rigid t=6 tuples at m=4 gave 0 hits (min 32,256/65,536 B-failures), and probing 199,984 affine 3-cubes (t=8, d>=3) at m=4 gave 0 hits (min 32,768/65,536 B-failures). Analytic proof of t*(4; F_2) = 8 and breaking the Omega(m) lower-bound ceiling remain OPEN.",
+      "m2_exhaustive_t2": "0/15 hits => t*(2; F_2) = 4",
+      "m3_exhaustive_t4": "0/43435 affine 2-planes hit (min_B_fails = 256/512) => t*(3; F_2) = 6",
+      "m4_t6_rigid_probe": "0/98785 hits (min_B_fails = 32256/65536)",
+      "m4_t8_3cube_probe": "0/199984 hits (min_B_fails = 32768/65536)"
+    }
+  },
+  "pillar_3_differential_operator_guided_search": {
+    "verdict": "NO_NEW_WITNESS_BELOW_S14_OR_S20_FOUND_ANNIHILATOR_TRAP_DIAGNOSED",
+    "control_verification": "S14 (252 minors + 1,000,000 random B) = PASS; S20 (924 minors + 1,000,000 random B) = PASS",
+    "total_paired_differential_evals": 16939741,
+    "m5_t12_252_minors": {
+      "paired_diff_rand": {
+        "best_viol": 40,
+        "by_k": [
+          0,
+          0,
+          20,
+          15,
+          5,
+          0
+        ],
+        "evals": 2879998,
+        "hits": 0
+      },
+      "low_aff_dim8": {
+        "best_viol": 1,
+        "by_k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "evals": 2752311,
+        "hits": 0,
+        "diagnosis": "Exact weight-12 annihilator trap u_S in Ann(det_5) (sum det_5(A+B) == 0 identically)"
+      },
+      "surgical_compress_S14": {
+        "best_viol": 45,
+        "by_k": [
+          0,
+          0,
+          16,
+          25,
+          3,
+          1
+        ],
+        "evals": 2879999,
+        "hits": 0
+      }
+    },
+    "m5_t10_252_minors": {
+      "paired_diff_rand": {
+        "best_viol": 25,
+        "by_k": [
+          0,
+          0,
+          14,
+          10,
+          0,
+          1
+        ],
+        "evals": 2000000,
+        "hits": 0
+      },
+      "low_aff_dim7": {
+        "best_viol": 1,
+        "by_k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "evals": 1852172,
+        "hits": 0,
+        "diagnosis": "Exact weight-10 annihilator trap u_S in Ann(det_5) (sum det_5(A+B) == 0 identically)"
+      },
+      "surgical_compress_S14": {
+        "best_viol": 43,
+        "by_k": [
+          0,
+          0,
+          14,
+          20,
+          9,
+          0
+        ],
+        "evals": 1999996,
+        "hits": 0
+      }
+    },
+    "m6_t18_924_minors": {
+      "paired_diff_rand": {
+        "best_viol": 293,
+        "by_k": [
+          0,
+          0,
+          65,
+          137,
+          76,
+          15,
+          0
+        ],
+        "evals": 720000,
+        "hits": 0
+      },
+      "low_aff_dim10": {
+        "best_viol": 292,
+        "by_k": [
+          0,
+          0,
+          67,
+          130,
+          78,
+          17,
+          0
+        ],
+        "evals": 708765,
+        "hits": 0
+      },
+      "surgical_compress_S20": {
+        "best_viol": 301,
+        "by_k": [
+          0,
+          0,
+          72,
+          144,
+          73,
+          12,
+          0
+        ],
+        "evals": 720000,
+        "hits": 0
+      }
+    },
+    "m6_t16_924_minors": {
+      "paired_diff_rand": {
+        "best_viol": 305,
+        "by_k": [
+          0,
+          0,
+          82,
+          136,
+          74,
+          12,
+          1
+        ],
+        "evals": 500000,
+        "hits": 0
+      },
+      "low_aff_dim9": {
+        "best_viol": 301,
+        "by_k": [
+          0,
+          0,
+          76,
+          146,
+          67,
+          12,
+          0
+        ],
+        "evals": 486494,
+        "hits": 0
+      },
+      "surgical_compress_S20": {
+        "best_viol": 301,
+        "by_k": [
+          0,
+          0,
+          73,
+          138,
+          80,
+          10,
+          0
+        ],
+        "evals": 500000,
+        "hits": 0
+      }
+    }
+  },
+  "files": [
+    "pillar1_filtration_anatomy.c",
+    "pillar2_annihilator_bounds.c",
+    "pillar3_differential_search.c",
+    "verify_wall3_group_algebra_leap.py",
+    "wall3_group_algebra_leap_summary.json"
+  ]
+}

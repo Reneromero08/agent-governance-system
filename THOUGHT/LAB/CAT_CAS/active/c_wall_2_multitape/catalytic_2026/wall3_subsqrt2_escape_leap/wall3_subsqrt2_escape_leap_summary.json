@@ -1,0 +1,287 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "branch": "C-Wall 3 Strike (Sub-sqrt(2) Escape & Exact t*(4) Breakthrough Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "major_breakthrough": {
+    "exact_t_star_4_F2": 8,
+    "theorem": "EXACT SETTLEMENT: t*(4; F_2) = 8 (100% exhaustive zero-gap proof ruling out t=2, t=4, and t=6 across all 32 GL_4(F_2) conjugacy classes and all 2,097,024 (X2, X3) pairs via exact linearized degree-2 B_2 solver; all 1,068 degree-2-consistent distinct 6-tuples have sum det_4 = 0, so deg4_pass = 0 and witnesses = 0).",
+    "updated_exact_values": {
+      "m1": 2,
+      "m2": 4,
+      "m3": 6,
+      "m4": 8
+    },
+    "updated_open_ranges": {
+      "m5": [
+        8,
+        14
+      ],
+      "m6": [
+        10,
+        20
+      ]
+    }
+  },
+  "pillar_1a_coding_delsarte_and_macwilliams": {
+    "verdict": "EXACT_DUAL_WE_AND_MACWILLIAMS_COMPUTED_FOR_M1_M2_M3_AND_COVERING_RADIUS_BARRIER_PROVED",
+    "exact_dual_weight_enumerators": {
+      "m1": {
+        "N": 2,
+        "K": 2,
+        "d_perp": 1,
+        "d_perp0": 2,
+        "d_perp1": 1,
+        "s_prime": 2,
+        "sym_ok": true
+      },
+      "m2": {
+        "N": 16,
+        "K": 6,
+        "d_perp": 6,
+        "d_perp0": 8,
+        "d_perp1": 6,
+        "s_prime": 4,
+        "sym_ok": true
+      },
+      "m3": {
+        "N": 512,
+        "K": 20,
+        "d_perp": 168,
+        "d_perp0": 192,
+        "d_perp1": 168,
+        "s_prime": 14,
+        "sym_ok": true
+      }
+    },
+    "exact_macwilliams_coset_counts_Bw": {
+      "m1": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1
+      },
+      "m2": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 80,
+        "B5": 0,
+        "B6": 192,
+        "B7": 0,
+        "B8": 480
+      },
+      "m3": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 19267584,
+        "B7": 0,
+        "B8": 199091814400
+      }
+    },
+    "structural_theorems": {
+      "primal_min_distance": "d(C_m) = 4 for all m >= 2 (explicit weight-4 annihilator {0, E_00, E_01, E_00+E_01} in Ann(det_m)).",
+      "dual_min_distance_m1_m2_m3": "d_perp(m) = |GL_m(F_2)| (1, 6, 168) attained uniquely by the 2^{m^2} translates det_m(A + .).",
+      "ax_katz_weight_separation": "For m=1,2,3, V_m^(0) and V_m^(1) have disjoint weights mod 2, 4, 16 respectively; breaks at m >= 4 since v_2(|GL_m|) = C(m,2) > m + 1.",
+      "covering_radius_vs_witness_gap": "Sphere-covering lower bound on covering radius rho(C_m) grows as Omega(4^m / m^{5/2}), already reaching rho(C_6) >= 29 > t*(6; F_2) <= 20. Hence generic covering-radius, Plotkin, Griesmer, and unweighted Delsarte LP bounds on (N, K, d(C_m)=4, d_perp(m)) cannot break the Omega(m) lower-bound ceiling without the exact signed dual spectrum A_perp^(0) - A_perp^(1)."
+    },
+    "coding_bounds_m1_to_m6": {
+      "m1": {
+        "log2_N": 1,
+        "K_codim": 2,
+        "d_Cm": 0,
+        "GL_m_size": 1,
+        "rho_hamming_lb": 2,
+        "proven_lb": 2,
+        "standing_ub": 2
+      },
+      "m2": {
+        "log2_N": 4,
+        "K_codim": 6,
+        "d_Cm": 4,
+        "GL_m_size": 6,
+        "rho_hamming_lb": 2,
+        "proven_lb": 4,
+        "standing_ub": 4
+      },
+      "m3": {
+        "log2_N": 9,
+        "K_codim": 20,
+        "d_Cm": 4,
+        "GL_m_size": 168,
+        "rho_hamming_lb": 3,
+        "proven_lb": 6,
+        "standing_ub": 6
+      },
+      "m4": {
+        "log2_N": 16,
+        "K_codim": 70,
+        "d_Cm": 4,
+        "GL_m_size": 20160,
+        "rho_hamming_lb": 5,
+        "proven_lb": 8,
+        "standing_ub": 8
+      },
+      "m5": {
+        "log2_N": 25,
+        "K_codim": 252,
+        "d_Cm": 4,
+        "GL_m_size": 9999360,
+        "rho_hamming_lb": 12,
+        "proven_lb": 8,
+        "standing_ub": 14
+      },
+      "m6": {
+        "log2_N": 36,
+        "K_codim": 924,
+        "d_Cm": 4,
+        "GL_m_size": 20158709760,
+        "rho_hamming_lb": 29,
+        "proven_lb": 10,
+        "standing_ub": 20
+      }
+    }
+  },
+  "pillar_1b_m4_t6_exhaustive_proof": {
+    "verdict": "PROVEN_EXHAUSTIVELY_T_STAR_4_EQ_8",
+    "m3_positive_control": {
+      "conj_classes": 12,
+      "orbit_sum": 510,
+      "sample_witness_hex": [
+        "0x000",
+        "0x111",
+        "0x001",
+        "0x0aa",
+        "0x0e5",
+        "0x15f"
+      ],
+      "full_512_python_verified": true
+    },
+    "m4_exhaustive_statistics": {
+      "conj_classes": 32,
+      "orbit_sum": 65534,
+      "t4_witnesses": 0,
+      "pairs_checked": 2097024,
+      "deg2_consistent": 870,
+      "deg2_distinct_sols": 1068,
+      "deg4_pass": 0,
+      "t6_witnesses": 0,
+      "max_null_dim": 3
+    },
+    "s8_all_70_minors_verified": true
+  },
+  "pillar_2a_mdl_lowrank_and_asymmetric_schur": {
+    "verdict": "RANK_LE1_MDL_LIFT_OBSTRUCTED_FOR_K_GE_2_AND_NON_DEGENERATE_ASYM_ORBITS_OBSTRUCTED",
+    "mdl_identity_verified_m2_to_m6": true,
+    "span_audits": {
+      "M4_BLOCK_DIAG_SPAN": {
+        "n": 256,
+        "K": 70,
+        "rank": 36,
+        "e0_in_span": 1
+      },
+      "M4_RANK_LE1_SPAN": {
+        "n": 226,
+        "K": 70,
+        "rank": 17,
+        "e0_in_span": 0
+      },
+      "M4_MDL_RANK1_AROUND_DIAG_S4_I2": {
+        "n": 904,
+        "K": 70,
+        "rank": 38,
+        "e0_in_span": 0
+      },
+      "M3_BORDER_RANK1_AROUND_S4": {
+        "n": 64,
+        "K": 20,
+        "rank": 16,
+        "e0_in_span": 1
+      },
+      "ASYM_2_3_M5_ORD3_ORBITS": {
+        "tested": 400,
+        "K": 252,
+        "span_rank": 146,
+        "e0_in_span": 1
+      },
+      "ASYM_2_3_M5_ORD7_ORBITS": {
+        "tested": 400,
+        "K": 252,
+        "span_rank": 126,
+        "e0_in_span": 0
+      },
+      "ASYM_2_4_M6_ORD5_ORBITS": {
+        "tested": 600,
+        "K": 924,
+        "span_rank": 262,
+        "e0_in_span": 0
+      },
+      "MULTIFIELD_2_2_2_M6_ORD3_ORBITS": {
+        "tested": 600,
+        "K": 924,
+        "span_rank": 225,
+        "e0_in_span": 0
+      }
+    },
+    "key_findings": [
+      "Rank-1 border lift k=1 (m=2->3) spans e_0 (rank 16/20, e0_in_span=1), but pure bordered lift requires both alpha=0 and alpha=1 slices to be full (m-1)-witnesses, locking asymptotics to base 2 > sqrt(2).",
+      "All 904 rank-<=1 perturbations around diag(S4, I_2) at m=4 fail to even span e_0 (rank 38/70, e0_in_span=0), proving k>=2 lifts strictly require off-diagonal rank >= 2.",
+      "Non-degenerate asymmetric (2,3) ord-7 orbits at m=5 (rank 126/252), (2,4) ord-5 orbits at m=6 (rank 262/924), and (2,2,2) ord-3 coupled orbits at m=6 (rank 225/924) all have e0_in_span=0.",
+      "Mixed (2,3) ord-3 orbits with zeroed diagonal blocks at m=5 achieve e0_in_span=1 (rank 146/252), showing asymmetric zero-block mixtures can reach e_0 in span (though without yet yielding a t<=12 witness)."
+    ]
+  },
+  "pillar_2b_hard_invariant_search": {
+    "verdict": "ANNIHILATOR_TRAP_ELIMINATED_NO_WITNESS_BELOW_S14_OR_S20_FOUND",
+    "hard_invariant": "sum_{A in S} det_m(A) = 1 enforced on 100% of moves",
+    "controls": {
+      "S6": {
+        "viol": 0
+      },
+      "S14": {
+        "viol": 0
+      },
+      "S20": {
+        "viol": 0
+      }
+    },
+    "search_results": {
+      "m3_t6_random": {
+        "best_viol": 0,
+        "evals": 1730,
+        "hits": 1
+      },
+      "m5_t12_random": {
+        "best_viol": 62,
+        "evals": 59875,
+        "hits": 0
+      },
+      "m5_t12_compress_S14": {
+        "best_viol": 58,
+        "evals": 59461,
+        "hits": 0
+      },
+      "m6_t18_random": {
+        "best_viol": 337,
+        "evals": 13277,
+        "hits": 0
+      },
+      "m6_t18_compress_S20": {
+        "best_viol": 94,
+        "evals": 13343,
+        "hits": 0
+      }
+    }
+  },
+  "files": [
+    "pillar1a_coding_delsarte.c",
+    "pillar1b_m4_t6_exhaustive.c",
+    "pillar2a_mdl_lowrank_audit.c",
+    "pillar2b_hard_invariant_search.c",
+    "verify_wall3_subsqrt2_escape_leap.py",
+    "wall3_subsqrt2_escape_leap_summary.json"
+  ]
+}

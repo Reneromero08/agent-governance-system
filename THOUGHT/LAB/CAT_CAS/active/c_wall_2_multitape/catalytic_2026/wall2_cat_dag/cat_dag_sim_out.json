@@ -1,0 +1,33 @@
+{
+  "exp1_linear_2pass": [
+    {"w": 4, "T": 16, "S_clean_bits": 6, "S_cat_bits": 16, "T_steps": 64, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "c65d6412f02f1156", "neg_ctrl_nonlinear_mismatches_of_20": 5, "neg_ctrl_sha_restored": true},
+    {"w": 6, "T": 36, "S_clean_bits": 8, "S_cat_bits": 36, "T_steps": 144, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "8668116bec7f15bc", "neg_ctrl_nonlinear_mismatches_of_20": 12, "neg_ctrl_sha_restored": true},
+    {"w": 8, "T": 64, "S_clean_bits": 8, "S_cat_bits": 64, "T_steps": 256, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "8cf3e9ef888d889d", "neg_ctrl_nonlinear_mismatches_of_20": 10, "neg_ctrl_sha_restored": true},
+    {"w": 12, "T": 144, "S_clean_bits": 10, "S_cat_bits": 144, "T_steps": 576, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "d16b0d0b1fbb7a7b", "neg_ctrl_nonlinear_mismatches_of_20": 5, "neg_ctrl_sha_restored": true},
+    {"w": 16, "T": 256, "S_clean_bits": 10, "S_cat_bits": 256, "T_steps": 1024, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "9669b66edf6dca00", "neg_ctrl_nonlinear_mismatches_of_20": 6, "neg_ctrl_sha_restored": true},
+    {"w": 32, "T": 1024, "S_clean_bits": 12, "S_cat_bits": 1024, "T_steps": 4096, "oracle_match": true, "sha256_restored": true, "sha256_prefix": "7f8c1183f8f7d7f0", "neg_ctrl_nonlinear_mismatches_of_20": 8, "neg_ctrl_sha_restored": true}
+  ],
+  "exp2_bckls_nonlinear": [
+    {"w": 2, "T": 4, "unbatched_steps": 8, "unbatched_max_depth": 2, "unbatched_S_clean": 8, "unbatched_oracle_match": true, "unbatched_sha_ok": true, "batched_one_way_steps": 12, "batched_max_depth": 3, "batched_S_clean": 12, "batched_oracle_match": true, "batched_sha_ok": true},
+    {"w": 3, "T": 9, "unbatched_steps": 108, "unbatched_max_depth": 5, "unbatched_S_clean": 30, "unbatched_oracle_match": true, "unbatched_sha_ok": true, "batched_one_way_steps": 244, "batched_max_depth": 5, "batched_S_clean": 25, "batched_oracle_match": true, "batched_sha_ok": true},
+    {"w": 4, "T": 16, "unbatched_steps": 1556, "unbatched_max_depth": 7, "unbatched_S_clean": 42, "unbatched_oracle_match": true, "unbatched_sha_ok": true, "batched_one_way_steps": 5108, "batched_max_depth": 7, "batched_S_clean": 35, "batched_oracle_match": true, "batched_sha_ok": true},
+    {"w": 5, "T": 25, "unbatched_steps": 19956, "unbatched_max_depth": 9, "unbatched_S_clean": 72, "unbatched_oracle_match": true, "unbatched_sha_ok": true, "batched_one_way_steps": 69748, "batched_max_depth": 9, "batched_S_clean": 54, "batched_oracle_match": true, "batched_sha_ok": true}
+  ],
+  "exp3_cook_mertz_G4_s2": {"w": 4, "s": 2, "m": 2, "field_q": 17, "max_depth": 3, "ops": 1880, "oracle_match": true, "sha256_restored": true},
+  "exp4_superblock_acyclicity": [
+    {"w": 4, "s_tested": 2, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 2, "pingpong_Pw_all_cyclic": true},
+    {"w": 6, "s_tested": 4, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 4, "pingpong_Pw_all_cyclic": true},
+    {"w": 8, "s_tested": 6, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 6, "pingpong_Pw_all_cyclic": true},
+    {"w": 12, "s_tested": 10, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 10, "pingpong_Pw_all_cyclic": true},
+    {"w": 16, "s_tested": 14, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 14, "pingpong_Pw_all_cyclic": true},
+    {"w": 32, "s_tested": 30, "oriented_Gw_any_cycle": false, "pingpong_Pw_cyclic_count": 30, "pingpong_Pw_all_cyclic": true}
+  ],
+  "exp5_s5_pingpong_crosscheck": [
+    {"w": 4, "T": 16, "q_final": 18, "out_bits": "1010"},
+    {"w": 6, "T": 36, "q_final": 80, "out_bits": "110010"},
+    {"w": 8, "T": 64, "q_final": 64, "out_bits": "01011011"},
+    {"w": 12, "T": 144, "q_final": 6, "out_bits": "000110110101"},
+    {"w": 16, "T": 256, "q_final": 22, "out_bits": "1110000111111010"},
+    {"w": 32, "T": 1024, "q_final": 108, "out_bits": "00101001001110110001111010001001"}
+  ]
+}

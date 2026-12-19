@@ -1,0 +1,457 @@
+{
+  "mv_exact_min_E": [
+    {
+      "p": 3,
+      "degs": [
+        1,
+        1
+      ],
+      "feasible": true,
+      "D": 2,
+      "D_plus_1": 3,
+      "grid_sz": 4,
+      "torus_sz": 4,
+      "min_E": 4,
+      "drop1_all_fail": true
+    },
+    {
+      "p": 3,
+      "degs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "feasible": true,
+      "D": 4,
+      "D_plus_1": 5,
+      "grid_sz": 16,
+      "torus_sz": 16,
+      "min_E": 16,
+      "drop1_all_fail": true
+    },
+    {
+      "p": 5,
+      "degs": [
+        2,
+        2
+      ],
+      "feasible": true,
+      "D": 4,
+      "D_plus_1": 5,
+      "grid_sz": 9,
+      "torus_sz": 16,
+      "min_E": 7
+    },
+    {
+      "p": 5,
+      "degs": [
+        3,
+        3
+      ],
+      "feasible": true,
+      "D": 6,
+      "D_plus_1": 7,
+      "grid_sz": 16,
+      "torus_sz": 16,
+      "min_E": 16,
+      "drop1_all_fail": true
+    },
+    {
+      "p": 7,
+      "degs": [
+        2,
+        2
+      ],
+      "feasible": true,
+      "D": 4,
+      "D_plus_1": 5,
+      "grid_sz": 9,
+      "torus_sz": 36,
+      "min_E": 5
+    }
+  ],
+  "tradeoff_tables": {
+    "d4_m8": {
+      "cm_rows": [
+        {
+          "d": 4,
+          "m": 8,
+          "k": 8,
+          "b": 1,
+          "D": 16,
+          "N": 17,
+          "B_total": 36,
+          "q": 32,
+          "bits_q": 5,
+          "S_data": 120,
+          "S_stack": 28,
+          "S_total": 148
+        },
+        {
+          "d": 4,
+          "m": 8,
+          "k": 4,
+          "b": 2,
+          "D": 24,
+          "N": 25,
+          "B_total": 52,
+          "q": 32,
+          "bits_q": 5,
+          "S_data": 60,
+          "S_stack": 28,
+          "S_total": 88
+        },
+        {
+          "d": 4,
+          "m": 8,
+          "k": 2,
+          "b": 4,
+          "D": 60,
+          "N": 61,
+          "B_total": 124,
+          "q": 64,
+          "bits_q": 6,
+          "S_data": 36,
+          "S_stack": 32,
+          "S_total": 68
+        },
+        {
+          "d": 4,
+          "m": 8,
+          "k": 1,
+          "b": 8,
+          "D": 510,
+          "N": 511,
+          "B_total": 1024,
+          "q": 512,
+          "bits_q": 9,
+          "S_data": 27,
+          "S_stack": 44,
+          "S_total": 71
+        }
+      ],
+      "best_space_k": 2,
+      "best_space_S": 68,
+      "sweep_S": 63,
+      "sweep_B": 118
+    },
+    "d4_m32": {
+      "cm_rows": [
+        {
+          "d": 4,
+          "m": 32,
+          "k": 32,
+          "b": 1,
+          "D": 64,
+          "N": 65,
+          "B_total": 132,
+          "q": 128,
+          "bits_q": 7,
+          "S_data": 672,
+          "S_stack": 36,
+          "S_total": 708
+        },
+        {
+          "d": 4,
+          "m": 32,
+          "k": 16,
+          "b": 2,
+          "D": 96,
+          "N": 97,
+          "B_total": 196,
+          "q": 128,
+          "bits_q": 7,
+          "S_data": 336,
+          "S_stack": 36,
+          "S_total": 372
+        },
+        {
+          "d": 4,
+          "m": 32,
+          "k": 8,
+          "b": 4,
+          "D": 240,
+          "N": 241,
+          "B_total": 484,
+          "q": 256,
+          "bits_q": 8,
+          "S_data": 192,
+          "S_stack": 40,
+          "S_total": 232
+        },
+        {
+          "d": 4,
+          "m": 32,
+          "k": 4,
+          "b": 8,
+          "D": 2040,
+          "N": 2041,
+          "B_total": 4084,
+          "q": 2048,
+          "bits_q": 11,
+          "S_data": 132,
+          "S_stack": 52,
+          "S_total": 184
+        },
+        {
+          "d": 4,
+          "m": 32,
+          "k": 2,
+          "b": 16,
+          "D": 262140,
+          "N": 262141,
+          "B_total": 524284,
+          "q": 262144,
+          "bits_q": 18,
+          "S_data": 108,
+          "S_stack": 80,
+          "S_total": 188
+        },
+        {
+          "d": 4,
+          "m": 32,
+          "k": 1,
+          "b": 32,
+          "D": 8589934590,
+          "N": 8589934591,
+          "B_total": 17179869184,
+          "q": 8589934592,
+          "bits_q": 33,
+          "S_data": 99,
+          "S_stack": 140,
+          "S_total": 239
+        }
+      ],
+      "best_space_k": 4,
+      "best_space_S": 184,
+      "sweep_S": 255,
+      "sweep_B": 502
+    },
+    "d8_m16": {
+      "cm_rows": [
+        {
+          "d": 8,
+          "m": 16,
+          "k": 16,
+          "b": 1,
+          "D": 32,
+          "N": 33,
+          "B_total": 68,
+          "q": 64,
+          "bits_q": 6,
+          "S_data": 288,
+          "S_stack": 64,
+          "S_total": 352
+        },
+        {
+          "d": 8,
+          "m": 16,
+          "k": 8,
+          "b": 2,
+          "D": 48,
+          "N": 49,
+          "B_total": 100,
+          "q": 64,
+          "bits_q": 6,
+          "S_data": 144,
+          "S_stack": 64,
+          "S_total": 208
+        },
+        {
+          "d": 8,
+          "m": 16,
+          "k": 4,
+          "b": 4,
+          "D": 120,
+          "N": 121,
+          "B_total": 244,
+          "q": 128,
+          "bits_q": 7,
+          "S_data": 84,
+          "S_stack": 72,
+          "S_total": 156
+        },
+        {
+          "d": 8,
+          "m": 16,
+          "k": 2,
+          "b": 8,
+          "D": 1020,
+          "N": 1021,
+          "B_total": 2044,
+          "q": 1024,
+          "bits_q": 10,
+          "S_data": 60,
+          "S_stack": 96,
+          "S_total": 156
+        },
+        {
+          "d": 8,
+          "m": 16,
+          "k": 1,
+          "b": 16,
+          "D": 131070,
+          "N": 131071,
+          "B_total": 262144,
+          "q": 131072,
+          "bits_q": 17,
+          "S_data": 51,
+          "S_stack": 152,
+          "S_total": 203
+        }
+      ],
+      "best_space_k": 4,
+      "best_space_S": 156,
+      "sweep_S": 255,
+      "sweep_B": 246
+    },
+    "d8_m32": {
+      "cm_rows": [
+        {
+          "d": 8,
+          "m": 32,
+          "k": 32,
+          "b": 1,
+          "D": 64,
+          "N": 65,
+          "B_total": 132,
+          "q": 128,
+          "bits_q": 7,
+          "S_data": 672,
+          "S_stack": 72,
+          "S_total": 744
+        },
+        {
+          "d": 8,
+          "m": 32,
+          "k": 16,
+          "b": 2,
+          "D": 96,
+          "N": 97,
+          "B_total": 196,
+          "q": 128,
+          "bits_q": 7,
+          "S_data": 336,
+          "S_stack": 72,
+          "S_total": 408
+        },
+        {
+          "d": 8,
+          "m": 32,
+          "k": 8,
+          "b": 4,
+          "D": 240,
+          "N": 241,
+          "B_total": 484,
+          "q": 256,
+          "bits_q": 8,
+          "S_data": 192,
+          "S_stack": 80,
+          "S_total": 272
+        },
+        {
+          "d": 8,
+          "m": 32,
+          "k": 4,
+          "b": 8,
+          "D": 2040,
+          "N": 2041,
+          "B_total": 4084,
+          "q": 2048,
+          "bits_q": 11,
+          "S_data": 132,
+          "S_stack": 104,
+          "S_total": 236
+        },
+        {
+          "d": 8,
+          "m": 32,
+          "k": 2,
+          "b": 16,
+          "D": 262140,
+          "N": 262141,
+          "B_total": 524284,
+          "q": 262144,
+          "bits_q": 18,
+          "S_data": 108,
+          "S_stack": 160,
+          "S_total": 268
+        },
+        {
+          "d": 8,
+          "m": 32,
+          "k": 1,
+          "b": 32,
+          "D": 8589934590,
+          "N": 8589934591,
+          "B_total": 17179869184,
+          "q": 8589934592,
+          "bits_q": 33,
+          "S_data": 99,
+          "S_stack": 280,
+          "S_total": 379
+        }
+      ],
+      "best_space_k": 4,
+      "best_space_S": 236,
+      "sweep_S": 511,
+      "sweep_B": 502
+    }
+  },
+  "python_sha256_checks": [
+    {
+      "d": 2,
+      "m": 2,
+      "p": 7,
+      "N": 5,
+      "calls": 157,
+      "truth": 3,
+      "got": 3,
+      "ans_ok": true,
+      "sha_init": "6c62346df0d2b05123dec084b7239ee645a254ac426f855fb9ea714084ce8123",
+      "sha_fin": "6c62346df0d2b05123dec084b7239ee645a254ac426f855fb9ea714084ce8123",
+      "sha_ok": true
+    },
+    {
+      "d": 3,
+      "m": 2,
+      "p": 7,
+      "N": 5,
+      "calls": 1885,
+      "truth": 0,
+      "got": 0,
+      "ans_ok": true,
+      "sha_init": "635d038f3eaac114b90924d4150241ffac7995e7b8b3115ff8dfdd2de27407eb",
+      "sha_fin": "635d038f3eaac114b90924d4150241ffac7995e7b8b3115ff8dfdd2de27407eb",
+      "sha_ok": true
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "p": 11,
+      "N": 7,
+      "calls": 273,
+      "truth": 1,
+      "got": 1,
+      "ans_ok": true,
+      "sha_init": "0a59b39039846880321cc919191b1cc6b4dae86b8137f654d275d87b8097d807",
+      "sha_fin": "0a59b39039846880321cc919191b1cc6b4dae86b8137f654d275d87b8097d807",
+      "sha_ok": true
+    },
+    {
+      "d": 2,
+      "m": 4,
+      "p": 11,
+      "N": 9,
+      "calls": 421,
+      "truth": 4,
+      "got": 4,
+      "ans_ok": true,
+      "sha_init": "e02502f7cdb2038801ee51310401cd01444471122f89f73a71c58eec1bd0ffcb",
+      "sha_fin": "e02502f7cdb2038801ee51310401cd01444471122f89f73a71c58eec1bd0ffcb",
+      "sha_ok": true
+    }
+  ],
+  "c99_exit_code": 0
+}

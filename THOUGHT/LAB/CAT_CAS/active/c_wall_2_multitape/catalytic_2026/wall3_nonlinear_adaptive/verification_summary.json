@@ -1,0 +1,302 @@
+{
+  "quad_sha256": {
+    "m": 4,
+    "s": 4,
+    "t": 3,
+    "total_inputs_checked": 256,
+    "sha256_init": "91cb9071ef703336dce922970e53788fa6cfd2ab277d142112218aa5054683aa",
+    "sha256_final": "91cb9071ef703336dce922970e53788fa6cfd2ab277d142112218aa5054683aa",
+    "sha256_match": true
+  },
+  "sweep_sha256": [
+    {
+      "m": 2,
+      "s": 1,
+      "t_gates": 4,
+      "total_inputs_checked": 8,
+      "sha256_init": "5b42971585bb06fed7bdf82a54b1cef17f3b1c92a0c80e316cd871969e1f496b",
+      "sha256_final": "5b42971585bb06fed7bdf82a54b1cef17f3b1c92a0c80e316cd871969e1f496b",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "t_gates": 8,
+      "total_inputs_checked": 32,
+      "sha256_init": "19e84544981bd965f2faaf0f6bfad6b32cb2b4670571f8eeda48e37a92680874",
+      "sha256_final": "19e84544981bd965f2faaf0f6bfad6b32cb2b4670571f8eeda48e37a92680874",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    },
+    {
+      "m": 4,
+      "s": 3,
+      "t_gates": 12,
+      "total_inputs_checked": 128,
+      "sha256_init": "11b75606301430ce1060b6d67c8f05f52da5698943f318aa33818e7d0703b3b7",
+      "sha256_final": "11b75606301430ce1060b6d67c8f05f52da5698943f318aa33818e7d0703b3b7",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    },
+    {
+      "m": 5,
+      "s": 4,
+      "t_gates": 16,
+      "total_inputs_checked": 512,
+      "sha256_init": "d07a91437369c3c3d70e298749f09d745830663a600f5942a229b61b57e21693",
+      "sha256_final": "d07a91437369c3c3d70e298749f09d745830663a600f5942a229b61b57e21693",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    },
+    {
+      "m": 6,
+      "s": 5,
+      "t_gates": 20,
+      "total_inputs_checked": 2048,
+      "sha256_init": "ab4362d62bb361a4ffdb6207ea4de0d53f1c7268521f5ac99631c88b6c5dfdaf",
+      "sha256_final": "ab4362d62bb361a4ffdb6207ea4de0d53f1c7268521f5ac99631c88b6c5dfdaf",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    },
+    {
+      "m": 7,
+      "s": 6,
+      "t_gates": 24,
+      "total_inputs_checked": 8192,
+      "sha256_init": "dff492897d0b86a5d298d07c30f97a30c4ed7757117ad6d4e01d37407bc0ce47",
+      "sha256_final": "dff492897d0b86a5d298d07c30f97a30c4ed7757117ad6d4e01d37407bc0ce47",
+      "sha256_match": true,
+      "corrupt_tape_kill": true
+    }
+  ],
+  "bckls_sha256": [
+    {
+      "m": 2,
+      "s": 1,
+      "t_gates": 4,
+      "total_inputs_checked": 8,
+      "sha256_init": "5b42971585bb06fed7bdf82a54b1cef17f3b1c92a0c80e316cd871969e1f496b",
+      "sha256_final": "5b42971585bb06fed7bdf82a54b1cef17f3b1c92a0c80e316cd871969e1f496b",
+      "sha256_match": true
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "t_gates": 14,
+      "total_inputs_checked": 32,
+      "sha256_init": "19e84544981bd965f2faaf0f6bfad6b32cb2b4670571f8eeda48e37a92680874",
+      "sha256_final": "19e84544981bd965f2faaf0f6bfad6b32cb2b4670571f8eeda48e37a92680874",
+      "sha256_match": true
+    },
+    {
+      "m": 4,
+      "s": 3,
+      "t_gates": 20,
+      "total_inputs_checked": 128,
+      "sha256_init": "11b75606301430ce1060b6d67c8f05f52da5698943f318aa33818e7d0703b3b7",
+      "sha256_final": "11b75606301430ce1060b6d67c8f05f52da5698943f318aa33818e7d0703b3b7",
+      "sha256_match": true
+    },
+    {
+      "m": 5,
+      "s": 3,
+      "t_gates": 40,
+      "total_inputs_checked": 256,
+      "sha256_init": "5d69e0e101865cdcd3146c7435c3c37cf0c1f3d6034e72d87939a1b3541c5762",
+      "sha256_final": "5d69e0e101865cdcd3146c7435c3c37cf0c1f3d6034e72d87939a1b3541c5762",
+      "sha256_match": true
+    },
+    {
+      "m": 6,
+      "s": 4,
+      "t_gates": 60,
+      "total_inputs_checked": 1024,
+      "sha256_init": "c0aa2eada02656b9896e7d013a5cb1690ce597a3dfbc35c0ee0ca5dc4cf28d02",
+      "sha256_final": "c0aa2eada02656b9896e7d013a5cb1690ce597a3dfbc35c0ee0ca5dc4cf28d02",
+      "sha256_match": true
+    },
+    {
+      "m": 7,
+      "s": 4,
+      "t_gates": 72,
+      "total_inputs_checked": 2048,
+      "sha256_init": "4094c84db7019fc180a8761d3890d8c6c407dce653787970ba00138b6fd3956a",
+      "sha256_final": "4094c84db7019fc180a8761d3890d8c6c407dce653787970ba00138b6fd3956a",
+      "sha256_match": true
+    },
+    {
+      "m": 8,
+      "s": 5,
+      "t_gates": 84,
+      "total_inputs_checked": 8192,
+      "sha256_init": "39c8db1a3d06aa15b121c0205538e06c44f32681e73b3bd679f63d352c958f5d",
+      "sha256_final": "39c8db1a3d06aa15b121c0205538e06c44f32681e73b3bd679f63d352c958f5d",
+      "sha256_match": true
+    }
+  ],
+  "treeeval_scaling": [
+    {
+      "d": 2,
+      "m": 4,
+      "S_sweep": 15,
+      "B_sweep": 54,
+      "log2_T_sweep": 11.51,
+      "S_bckls": 11,
+      "B_bckls": 96,
+      "log2_T_bckls": 13.17,
+      "S_cook_mertz": 20,
+      "B_cook_mertz": 9,
+      "log2_T_cook_mertz": 6.34
+    },
+    {
+      "d": 2,
+      "m": 8,
+      "S_sweep": 31,
+      "B_sweep": 118,
+      "log2_T_sweep": 13.77,
+      "S_bckls": 15,
+      "B_bckls": 384,
+      "log2_T_bckls": 17.17,
+      "S_cook_mertz": 34,
+      "B_cook_mertz": 17,
+      "log2_T_cook_mertz": 8.17
+    },
+    {
+      "d": 2,
+      "m": 16,
+      "S_sweep": 63,
+      "B_sweep": 246,
+      "log2_T_sweep": 15.89,
+      "S_bckls": 19,
+      "B_bckls": 1536,
+      "log2_T_bckls": 21.17,
+      "S_cook_mertz": 60,
+      "B_cook_mertz": 33,
+      "log2_T_cook_mertz": 10.09
+    },
+    {
+      "d": 2,
+      "m": 32,
+      "S_sweep": 127,
+      "B_sweep": 502,
+      "log2_T_sweep": 17.94,
+      "S_bckls": 23,
+      "B_bckls": 6144,
+      "log2_T_bckls": 25.17,
+      "S_cook_mertz": 110,
+      "B_cook_mertz": 65,
+      "log2_T_cook_mertz": 12.04
+    },
+    {
+      "d": 4,
+      "m": 4,
+      "S_sweep": 31,
+      "B_sweep": 54,
+      "log2_T_sweep": 23.02,
+      "S_bckls": 23,
+      "B_bckls": 96,
+      "log2_T_bckls": 26.34,
+      "S_cook_mertz": 28,
+      "B_cook_mertz": 9,
+      "log2_T_cook_mertz": 12.68
+    },
+    {
+      "d": 4,
+      "m": 8,
+      "S_sweep": 63,
+      "B_sweep": 118,
+      "log2_T_sweep": 27.53,
+      "S_bckls": 31,
+      "B_bckls": 384,
+      "log2_T_bckls": 34.34,
+      "S_cook_mertz": 44,
+      "B_cook_mertz": 17,
+      "log2_T_cook_mertz": 16.35
+    },
+    {
+      "d": 4,
+      "m": 16,
+      "S_sweep": 127,
+      "B_sweep": 246,
+      "log2_T_sweep": 31.77,
+      "S_bckls": 39,
+      "B_bckls": 1536,
+      "log2_T_bckls": 42.34,
+      "S_cook_mertz": 72,
+      "B_cook_mertz": 33,
+      "log2_T_cook_mertz": 20.18
+    },
+    {
+      "d": 4,
+      "m": 32,
+      "S_sweep": 255,
+      "B_sweep": 502,
+      "log2_T_sweep": 35.89,
+      "S_bckls": 47,
+      "B_bckls": 6144,
+      "log2_T_bckls": 50.34,
+      "S_cook_mertz": 124,
+      "B_cook_mertz": 65,
+      "log2_T_cook_mertz": 24.09
+    },
+    {
+      "d": 8,
+      "m": 4,
+      "S_sweep": 63,
+      "B_sweep": 54,
+      "log2_T_sweep": 46.04,
+      "S_bckls": 47,
+      "B_bckls": 96,
+      "log2_T_bckls": 52.68,
+      "S_cook_mertz": 44,
+      "B_cook_mertz": 9,
+      "log2_T_cook_mertz": 25.36
+    },
+    {
+      "d": 8,
+      "m": 8,
+      "S_sweep": 127,
+      "B_sweep": 118,
+      "log2_T_sweep": 55.06,
+      "S_bckls": 63,
+      "B_bckls": 384,
+      "log2_T_bckls": 68.68,
+      "S_cook_mertz": 64,
+      "B_cook_mertz": 17,
+      "log2_T_cook_mertz": 32.7
+    },
+    {
+      "d": 8,
+      "m": 16,
+      "S_sweep": 255,
+      "B_sweep": 246,
+      "log2_T_sweep": 63.54,
+      "S_bckls": 79,
+      "B_bckls": 1536,
+      "log2_T_bckls": 84.68,
+      "S_cook_mertz": 96,
+      "B_cook_mertz": 33,
+      "log2_T_cook_mertz": 40.36
+    },
+    {
+      "d": 8,
+      "m": 32,
+      "S_sweep": 511,
+      "B_sweep": 502,
+      "log2_T_sweep": 71.77,
+      "S_bckls": 95,
+      "B_bckls": 6144,
+      "log2_T_bckls": 100.68,
+      "S_cook_mertz": 152,
+      "B_cook_mertz": 65,
+      "log2_T_cook_mertz": 48.18
+    }
+  ],
+  "c_verifiers_passed": [
+    "verify_quadratic_shifts",
+    "verify_adaptive_circuits",
+    "verify_1midgate_nonlinear",
+    "verify_1midgate_scan"
+  ]
+}

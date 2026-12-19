@@ -1,0 +1,132 @@
+{
+  "research_gate": "diagnostic negative algebraic barrier audit only",
+  "branch": "C-Wall 3 Strike (Break sqrt(2) Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "standing_asymptotic_champion": {
+    "base": 1.41421356,
+    "law": "r=2 Frobenius-Schur: t*(2k) <= 2*(2^k - 1) + t*(k), t*(2k - 1) <= 2*(2^k - 1)",
+    "witnesses": {
+      "S6_m3": 6,
+      "S8_m4": 8,
+      "S14_m5": 14,
+      "S20_m6": 20,
+      "S30_m7": 30,
+      "S38_m8": 38,
+      "S62_m9": 62,
+      "S76_m10": 76,
+      "S126_m11": 126,
+      "S146_m12": 146
+    }
+  },
+  "mechanism_1_norm_torus_and_proper_subgroups": {
+    "verdict": "OBSTRUCTED_FOR_SUB_SQRT2_ASYMPTOTICS",
+    "theorem": "Norm-Torus / Proper-Subgroup Quotient Obstruction",
+    "M2_F2_exhaustive_unsat": {
+      "k4_m8_N5_norm1_torus": "0/346 exponent tuples feasible (rank=16, exact1=0, schur=0)",
+      "k4_m8_N3_index5": "0/43 exponent tuples feasible (rank=16, exact1=0, schur=0)",
+      "k6_m12_N9_N21_N7": "0/18 tested exponent tuples feasible (rank=16, exact1=0, schur=0)",
+      "r3_k4_m12_N5_N3_M3_F2": "0/10 tested exponent tuples feasible (rank=511/512, exact1=0, schur=0)"
+    },
+    "M2_F2k_full_rank_but_quotient_obstructed": {
+      "k4_m8_N5_M2_F16": "346/346 tuples full-rank (rank=260..1296 == surv, exact1=1, schur=1)",
+      "k4_m8_N3_M2_F16": "43/43 tuples full-rank (rank=432..1296 == surv, exact1=1, schur=1)",
+      "k6_m12_N9_N21_N7_M2_F64": "18/18 tuples full-rank (exact1=1, schur=1)",
+      "quotient_obstruction_proof": "On a 1-parameter line B(z) = z * M_0 with weight f != e mod N, each invertible C in C_base produces a single-coset notch 1 + e_{u_C} on the quotient group F_{2^k}* / H of size q = (2^k - 1)/N. Because the number of invertible C in C_base is odd, they cannot pair up and must cover all q cosets, forcing |C_base| >= q and total size |C_base| * N >= q * N = 2^k - 1 = Omega(2^{m/2}), erasing the O(2^{m/4}) subgroup speedup.",
+      "k4_m8_N5_sparse_probe": {
+        "total_H5_orbits_size5": 13104,
+        "invertible_orbits": 12240,
+        "singular_orbits": 864,
+        "exhaustive_C2_t10_t18": "exact1=0, schur=0",
+        "exhaustive_C4_1inv_3sing_t20_t28": "exact1=0, schur=0",
+        "exhaustive_C4_3coset_1sing_t20_t28": "exact1=0, schur=0",
+        "control_3cosets_C6_t38": "matches_schur=1 (reconstructs S38 = 30 + 8)"
+      }
+    }
+  },
+  "mechanism_2_full_M3_F2k_carry_cancellation": {
+    "verdict": "LINEAR_FEASIBILITY_BROKEN_AT_K4_BUT_CUBIC_ROOT_PARITY_OBSTRUCTS_O1_BASE",
+    "linear_feasibility_breakthrough": {
+      "k2_m6_N3_M3_F4": "4/4 tuples 100% full-rank (134..166/134..166), exact1=1, schur=1",
+      "k3_m9_N7_M3_F8_full": "4/4 tuples 100% full-rank (1118..1232/1118..1232), exact1=1, schur=1",
+      "k3_m9_N7_M3_F8_frob_orbits": "2/2 tuples 100% full-rank (392..424), exact1=1, schur=1",
+      "k4_m12_N15_M3_F16_full": "5/5 tuples 100% full-rank (10418..12320/10418..12320), exact1=1, schur=1 (shatters 0/7643 M_3(F_2) k=4 UNSAT)"
+    },
+    "cubic_quartic_root_parity_obstruction": {
+      "r2_quadratic_mechanism": "For r=2, P_{C,B}(y) = a2*y^2 + a1*y + a0 in char 2 has 0 or 2 distinct roots whenever a1 != 0 (odd-root prob O(2^{-k})), so a 2-matrix rank-1 pair C1,C2 satisfies g_{C1}(B)+g_{C2}(B) = 1 + [det(B22)!=0] on 10000/10000 random B across k=2,3,4.",
+      "r3_cubic_quartic_barrier": "For r=3, deg_y P_{C,B}(y) >= 3 has odd root count in F_{2^k}* with constant probability Theta(1): P(odd_roots) = 0.5771 (cubic k=4) and 0.4063 (quartic k=4). Rank-1 perturbation C2 = C1 + E_{00} fails to cancel g_{C1}(B) on 44.5%-48.0% of random B in M_3(F_{2^k}), obstructing O(1)-size base sets C."
+    }
+  },
+  "mechanism_3_pfaffian_and_unbalanced_splits": {
+    "verdict": "NEW_ALT4_S8_WITNESS_AND_ALT_B_COMPRESSION_BUT_NO_SUB_SQRT2_GENERAL_B_LAW",
+    "pfaffian_alternating_B_subproblem": {
+      "t_star_alt_2": 2,
+      "t_star_alt_4_exact": 4,
+      "t_star_alt_6_upper_bound": 6,
+      "note": "Restricted to alternating B (where det(A+B)=Pf(A+B) has degree m/2), t*_alt(6) <= 6 << S20=20."
+    },
+    "general_B_alternating_and_symmetric_feasibility": {
+      "m2": "Alt_2 rank=2/6 exact1=0; Sym_2 rank=5/6 exact1=1",
+      "m4": "Alt_4 rank=28/70 exact1=1; Sym_4 rank=42/70 exact1=1",
+      "m6": "Alt_6 rank=382/924 exact1=1; Sym_6 rank=429/924 exact1=1",
+      "new_witness_Alt4_S8": {
+        "m": 4,
+        "t": 8,
+        "masks": [0, 15, 19, 29, 33, 44, 54, 58],
+        "structure": "{0} U (F_8*-congruence orbit on indices {1,2,3} inside Alt_4(F_2)); generalizes to 2^{m-1} (matching S8 at m=4, 32 > S20 at m=6)",
+        "exact_min_t_in_Alt4": 8,
+        "verified_minors": "0/70 violations",
+        "verified_all_B": "0/65536 failures (exhaustive over entire M_4(F_2))"
+      },
+      "m6_alt6_congruence_pair_14": "88/924 minor violations (modifying S2 alone leaves det([0,I;I,S2])=1 invariant; modifying S1 leaks into w=0^3 minors)"
+    },
+    "unbalanced_block_schur_m6": {
+      "split_4_2_N3_two_sided": "rank=336/924, exact1=1, schur_a=1",
+      "split_4_2_N3_one_sided": "rank=420/924, exact1=1, schur_a=1",
+      "split_3_3_N7_two_sided_control": "rank=132/924, exact1=1, schur_a=1",
+      "split_4_2_joint_diag_H3": "rank=402/924, exact1=1",
+      "obstruction": "For a > b, rank(C_{12}) <= b < a forces rank(C_{11}) >= a - b for det(C)=1, leaking w=0^b minors of B_{11} that require cancelling on the larger block."
+    }
+  },
+  "mechanism_4_sharp_f2_lower_bounds": {
+    "verdict": "NEW_EXACT_ALGEBRAIC_PROOF_OF_F2_VS_EXTENSION_SEPARATION",
+    "new_theorem_adjugate_rank_lp": {
+      "statement": "Because sum_{i=1}^t adj(A_i + B) = 0 mod 2 for all B, whenever n_m(B)=1 the single rank-m adjugate requires n_{m-1}(B) >= m rank-1 adjugates. Averaging over uniform B in M_m(F_2) with exact rank probabilities p_m = prod_{j=1}^m (1 - 2^{-j}) and p_{m-1} = p_m*(2^m-1)/2^{m-1} yields t*(m; F_2) >= 2*ceil(3*m / (2*(2*p_{m-1} + m*p_m))).",
+      "asymptotic_c_inf": 0.288788095087,
+      "asymptotic_raw_limit": "3 / c_inf = 10.388240 (=> L_adj -> 12)",
+      "m3_exact_separation": "raw = 4.219780 > 4 ==> t*(3; F_2) >= 6 (exact!), proving t*(3; F_2) = 6 > 4 = t*(3; F_4) in one algebraic line without search."
+    },
+    "universal_row_killing_and_parity": "c(m) >= m + 1 for all m >= 1 over any field; with even parity, t*(m; F_2) >= 2*ceil((m+1)/2) = m + 1 (odd m), m + 2 (even m).",
+    "exact_covering_numbers": {
+      "c_1": 2,
+      "c_2": 4,
+      "c_3": ">= 5 (c=4 exhaustively ruled out over all C(511,3) triples; 0/200000 random c=5 hits)"
+    },
+    "exact_algebraic_immunity": {
+      "AI_det_1": 1,
+      "AI_det_2": 2,
+      "AI_det_3": 3
+    },
+    "lower_bound_table_m1_to_m8": {
+      "m1": {"combined_LB": 2, "known_UB": 2, "exact": true},
+      "m2": {"combined_LB": 4, "known_UB": 4, "exact": true},
+      "m3": {"combined_LB": 6, "known_UB": 6, "exact": true},
+      "m4": {"combined_LB": 6, "known_UB": 8, "exact": false},
+      "m5": {"combined_LB": 6, "known_UB": 14, "exact": false},
+      "m6": {"combined_LB": 8, "known_UB": 20, "exact": false},
+      "m7": {"combined_LB": 8, "known_UB": 30, "exact": false},
+      "m8": {"combined_LB": 10, "known_UB": 38, "exact": false}
+    }
+  },
+  "files": [
+    "mech1_norm_torus_audit.c",
+    "mech1_k4_n5_sparse_probe.c",
+    "mech2_m3_f2k_carry_audit.c",
+    "mech2_cubic_root_parity_audit.c",
+    "mech3_pfaffian_unbalanced_audit.c",
+    "mech3_alt_and_unbalanced_search.c",
+    "mech4_f2_lower_bound_audit.c",
+    "verify_wall3_break_sqrt2_leap.py",
+    "wall3_break_sqrt2_leap_summary.json"
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "branch": "C-Wall 3 Strike (M5 Breakthrough Leap)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "headline_results": {
+    "pillar_1_mixed_23_obstruction": "100% EXHAUSTIVE ZERO-GAP OBSTRUCTION: Inside the full 16,384-orbit mixed (2,3) order-3 subspace at m=5 (rank 146/252, e0_in_span=1), quotienting by the 100-dim mode-(0,0) tensor space m(B) x m(C) yields a 46-dim quotient with 8,193 unique weight-3 orbit vectors; exhaustive MITM proves k3=1,2,3,4 have 0 solutions (6,289,390 unique half-sums), forcing k3>=5 and hence t>=16 > 14 = |S14|. In the 44-dim A=0 paired Delta(B,C) subspace, exact tensor-product specialization forces k>=11 (t>=44), and Stern/Dumer ISD constructs an explicit verified t=48 (k=12) witness.",
+    "pillar_1_general_ab_scaling": "Mixed (a,b) zero-diagonal-block orbits span e_0 for balanced partitions ((2,3) m=5, (2,4)/(3,3) m=6, (3,4) m=7) and fail to span e_0 for unbalanced (2,5) at m=7 (rank 814/3432, e0=0). For all A=0 lifts, exact specialization X=[[0,X_B,0],[X_C,0,0],[0,0,0]] enforces t >= ord * ceil(t*(a;F_2)/rho_a), blocking sub-S14/S20/O((sqrt 2)^m) escape.",
+    "pillar_2a_m5_t8_obstructions": "Enumerated all 74 GL_5(F_2) conjugacy classes (exact orbit sum = 33,554,432 = 2^25), proved the B_2 rank-nullity collapse (rank(L_M)=24, 76 linear compatibility eqs for rank(M)>=3), proved 100% exhaustively via trilinear T_3(I_5,X_2,X_3)=0 linear collapse that ZERO t=8 3-dim affine-subspace witnesses exist in M_5(F_2) (4,224 deg3-consistent spaces, 0 with sum det_5=1), and proved via t*(4;F_2)=8 & t*(3;F_2)=6 that NO reducible/block-triangular witness at m=5 can have t<=14 (all require t>=16). General non-affine t=8 at m=5 remains OPEN (best proven LB remains t*(5;F_2)>=8, standing UB 14).",
+    "pillar_2b_3rd_moment_ceiling_break": "BREAKTHROUGH ON ASYMPTOTIC MOMENT-LP CEILING: The 3rd-moment / triple-difference-rank Farkas LP breaks the t=12 asymptotic saturation ceiling of the 2nd-moment LP, ruling out BOTH t=12 (margin 0.0741) and t=14 (margin 0.0316) via the explicit exact-rational cubic polynomial certificate (a-3)(a-5)(a-7) >= 0 and lifting the asymptotic LP ceiling from 12 to 16 (under the verified triple-rank separation avg_P00 - P000 >= c_inf^2 - c_inf^3 = 0.059314 > 0.057442, audited exhaustively on all m=3 and m->inf 3x3-block pencils and sampled 4x4-block pencils). At finite m=4,5,6 (t>m), 3rd-moment (a,b) LPs remain feasible because a=1 (with b>=m) is permitted; exact signed dual-code Krawtchouk MacWilliams counts remain exact for m=1..3 (B2=1, B4=80, B6=19,267,584)."
+  },
+  "pillar_1_mixed_23_and_general_ab": {
+    "m5_det1_counts": {
+      "mode00": 0,
+      "mode10": 0,
+      "mode01": 576,
+      "mode11": 2176
+    },
+    "m5_mode_masks": {
+      "0x1": {
+        "rank": 100,
+        "K": 252,
+        "e0_in_span": 0
+      },
+      "0x2": {
+        "rank": 100,
+        "K": 252,
+        "e0_in_span": 0
+      },
+      "0x4": {
+        "rank": 100,
+        "K": 252,
+        "e0_in_span": 0
+      },
+      "0x8": {
+        "rank": 100,
+        "K": 252,
+        "e0_in_span": 0
+      },
+      "0x5": {
+        "rank": 144,
+        "K": 252,
+        "e0_in_span": 1
+      },
+      "0xf": {
+        "rank": 146,
+        "K": 252,
+        "e0_in_span": 1
+      }
+    },
+    "m5_quotient": {
+      "rk00": 100,
+      "rkq": 46,
+      "n_unique_wt3": 8193,
+      "u_mode10": 1,
+      "u_mode01": 4096,
+      "u_mode11": 4096
+    },
+    "m5_exhaustive_k3_le_4_mitm": {
+      "k3_1": 0,
+      "k3_2": 0,
+      "k3_3": 0,
+      "k3_4": 0,
+      "unique_half_sums": 6289390,
+      "min_wt_proven": 16
+    },
+    "m5_delta_isd": {
+      "rank": 44,
+      "best_k": 12,
+      "best_wt": 48,
+      "exact_lb_k": 11,
+      "exact_lb_wt": 44,
+      "verified": 1
+    },
+    "m5_delta_witness_bc": "13:1d,01:04,00:32,17:0c,31:00,3b:21,39:09,10:07,1d:08,0a:03,1e:26,2f:25",
+    "m5_delta_witness_python_1000_probe_verified": true,
+    "generalized_ab_orbits_m5_to_m8": [
+      {
+        "label": "M5_2_3_ord3",
+        "m": 5,
+        "a": 2,
+        "b": 3,
+        "ord": 3,
+        "samples": 600,
+        "K": 252,
+        "rank": 146,
+        "e0_in_span": 1,
+        "a0_k_lb": 11,
+        "a0_t_lb": 34
+      },
+      {
+        "label": "M6_2_4_ord3_nofix",
+        "m": 6,
+        "a": 2,
+        "b": 4,
+        "ord": 3,
+        "samples": 1200,
+        "K": 924,
+        "rank": 322,
+        "e0_in_span": 1,
+        "a0_k_lb": 11,
+        "a0_t_lb": 34
+      },
+      {
+        "label": "M6_2_4_ord3_fixI2",
+        "m": 6,
+        "a": 2,
+        "b": 4,
+        "ord": 3,
+        "samples": 1200,
+        "K": 924,
+        "rank": 394,
+        "e0_in_span": 1,
+        "a0_k_lb": 11,
+        "a0_t_lb": 34
+      },
+      {
+        "label": "M6_2_4_ord5",
+        "m": 6,
+        "a": 2,
+        "b": 4,
+        "ord": 5,
+        "samples": 1200,
+        "K": 924,
+        "rank": 348,
+        "e0_in_span": 1,
+        "a0_k_lb": 11,
+        "a0_t_lb": 56
+      },
+      {
+        "label": "M6_3_3_ord3",
+        "m": 6,
+        "a": 3,
+        "b": 3,
+        "ord": 3,
+        "samples": 1400,
+        "K": 924,
+        "rank": 627,
+        "e0_in_span": 1,
+        "a0_k_lb": 19,
+        "a0_t_lb": 58
+      },
+      {
+        "label": "M6_3_3_ord7",
+        "m": 6,
+        "a": 3,
+        "b": 3,
+        "ord": 7,
+        "samples": 1200,
+        "K": 924,
+        "rank": 423,
+        "e0_in_span": 1,
+        "a0_k_lb": 19,
+        "a0_t_lb": 134
+      },
+      {
+        "label": "M7_2_5_ord3_221",
+        "m": 7,
+        "a": 2,
+        "b": 5,
+        "ord": 3,
+        "samples": 1800,
+        "K": 3432,
+        "rank": 814,
+        "e0_in_span": 0,
+        "a0_k_lb": 11,
+        "a0_t_lb": 34
+      },
+      {
+        "label": "M7_3_4_ord3_fixI2",
+        "m": 7,
+        "a": 3,
+        "b": 4,
+        "ord": 3,
+        "samples": 3600,
+        "K": 3432,
+        "rank": 2107,
+        "e0_in_span": 1,
+        "a0_k_lb": 19,
+        "a0_t_lb": 58
+      },
+      {
+        "label": "M8_3_5_ord3_221",
+        "m": 8,
+        "a": 3,
+        "b": 5,
+        "ord": 3,
+        "samples": 1600,
+        "K": 12870,
+        "rank": 1600,
+        "e0_in_span": 0,
+        "a0_k_lb": 19,
+        "a0_t_lb": 58
+      },
+      {
+        "label": "M8_4_4_ord3_nofix",
+        "m": 8,
+        "a": 4,
+        "b": 4,
+        "ord": 3,
+        "samples": 1600,
+        "K": 12870,
+        "rank": 1600,
+        "e0_in_span": 0,
+        "a0_k_lb": 27,
+        "a0_t_lb": 82
+      }
+    ]
+  },
+  "pillar_2a_m5_t8_collapse": {
+    "gl5_conjugacy_classes": {
+      "count": 74,
+      "orbit_sum": 33554432,
+      "expected": 33554432,
+      "exact_match": 1
+    },
+    "b2_rank_nullity_m5": [
+      {
+        "m": 5,
+        "rank_M": 0,
+        "rank_LM": 0,
+        "nullity": 25,
+        "compat_eqs": 100
+      },
+      {
+        "m": 5,
+        "rank_M": 1,
+        "rank_LM": 16,
+        "nullity": 9,
+        "compat_eqs": 84
+      },
+      {
+        "m": 5,
+        "rank_M": 2,
+        "rank_LM": 22,
+        "nullity": 3,
+        "compat_eqs": 78
+      },
+      {
+        "m": 5,
+        "rank_M": 3,
+        "rank_LM": 24,
+        "nullity": 1,
+        "compat_eqs": 76
+      },
+      {
+        "m": 5,
+        "rank_M": 4,
+        "rank_LM": 24,
+        "nullity": 1,
+        "compat_eqs": 76
+      },
+      {
+        "m": 5,
+        "rank_M": 5,
+        "rank_LM": 24,
+        "nullity": 1,
+        "compat_eqs": 76
+      }
+    ],
+    "m5_t8_affine_subspace_exhaustive": {
+      "classes": 72,
+      "max_nfree": 10,
+      "deg3_sols": 4224,
+      "det5_pass": 0,
+      "witnesses": 0
+    },
+    "reducible_block_triangular_m5_lb": {
+      "type_1_4_or_4_1": 16,
+      "type_2_3_or_3_2": 16
+    },
+    "m5_t8_deg2_collapsed_search": {
+      "evals": 216432,
+      "min_inc": 4,
+      "consistent_hits": 0,
+      "distinct_sols": 0,
+      "det5_pass": 0,
+      "min_deg3_viol": 100,
+      "deg3_pass": 0
+    }
+  },
+  "pillar_2b_3rd_moment_and_krawtchouk": {
+    "triple_3x3_audit": [
+      {
+        "ranks": "(1,1,1)",
+        "m3_cnt": "[24,24]/512",
+        "inf_cnt": "[128,128]/512",
+        "min_diff": 0.072197
+      },
+      {
+        "ranks": "(1,1,2)",
+        "m3_cnt": "[32,32]/512",
+        "inf_cnt": "[128,128]/512",
+        "min_diff": 0.060164
+      },
+      {
+        "ranks": "(1,2,2)",
+        "m3_cnt": "[8,24]/512",
+        "inf_cnt": "[64,96]/512",
+        "min_diff": 0.066181
+      },
+      {
+        "ranks": "(1,2,3)",
+        "m3_cnt": "[24,24]/512",
+        "inf_cnt": "[96,96]/512",
+        "min_diff": 0.061668
+      },
+      {
+        "ranks": "(1,3,3)",
+        "m3_cnt": "[16,16]/512",
+        "inf_cnt": "[72,72]/512",
+        "min_diff": 0.070693
+      },
+      {
+        "ranks": "(2,2,2)",
+        "m3_cnt": "[16,24]/512",
+        "inf_cnt": "[64,80]/512",
+        "min_diff": 0.063172
+      },
+      {
+        "ranks": "(2,2,3)",
+        "m3_cnt": "[16,16]/512",
+        "inf_cnt": "[64,64]/512",
+        "min_diff": 0.067685
+      },
+      {
+        "ranks": "(2,3,3)",
+        "m3_cnt": "[12,16]/512",
+        "inf_cnt": "[56,56]/512",
+        "min_diff": 0.067685
+      },
+      {
+        "ranks": "(3,3,3)",
+        "m3_cnt": "[12,12]/512",
+        "inf_cnt": "[48,48]/512",
+        "min_diff": 0.067685
+      }
+    ],
+    "triple_4x4_inf_audit": {
+      "min_diff14": 0.060164,
+      "thresh14": 0.057442,
+      "min_diff12": 0.809396,
+      "thresh12": 0.700993,
+      "ind_diff14": 0.059314
+    },
+    "inf_3rd_moment_farkas_lp": {
+      "10": {
+        "feas": 0,
+        "min_art": 0.124956,
+        "dual": "(-1.000000,0.542857,-0.114286,0.009524,-0.692663)"
+      },
+      "12": {
+        "feas": 0,
+        "min_art": 0.074102,
+        "dual": "(-1.000000,0.542857,-0.114286,0.009524,-0.955350)"
+      },
+      "14": {
+        "feas": 0,
+        "min_art": 0.031565,
+        "dual": "(-0.810549,0.440012,-0.092634,0.007720,-1.000000)"
+      },
+      "16": {
+        "feas": 1,
+        "min_art": -0.0,
+        "dual": ""
+      }
+    },
+    "exact_rational_cubic_certificate": {
+      "cubic_poly_verified_odd_a_3_to_39": true,
+      "t12_thresh_upper_bound": 0.7009928563592099,
+      "t12_ind_lhs_lower_bound": 0.7599376424526222,
+      "t12_strict_margin": 0.05894478609341227,
+      "t14_thresh_upper_bound": 0.05744180397404686,
+      "t14_ind_lhs_lower_bound": 0.059314051472512515,
+      "t14_strict_margin": 0.0018722474984656612
+    },
+    "finite_m_2nd_vs_3rd_lp": [
+      {
+        "m": 4,
+        "t": 6,
+        "feas2": 1,
+        "feas3": 1,
+        "art3": 0.0
+      },
+      {
+        "m": 5,
+        "t": 8,
+        "feas2": 1,
+        "feas3": 1,
+        "art3": 0.0
+      },
+      {
+        "m": 6,
+        "t": 10,
+        "feas2": 1,
+        "feas3": 1,
+        "art3": 0.0
+      },
+      {
+        "m": 9,
+        "t": 12,
+        "feas2": 1,
+        "feas3": 1,
+        "art3": 0.0
+      },
+      {
+        "m": 12,
+        "t": 12,
+        "feas2": 1,
+        "feas3": 0,
+        "art3": 0.45472
+      },
+      {
+        "m": 14,
+        "t": 12,
+        "feas2": 1,
+        "feas3": 0,
+        "art3": 0.456681
+      },
+      {
+        "m": 14,
+        "t": 14,
+        "feas2": 1,
+        "feas3": 0,
+        "art3": 0.187522
+      },
+      {
+        "m": 14,
+        "t": 16,
+        "feas2": 1,
+        "feas3": 1,
+        "art3": 0.0
+      }
+    ],
+    "exact_signed_dual_macwilliams_m1_to_m3": {
+      "m1": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1
+      },
+      "m2": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 80
+      },
+      "m3": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 19267584
+      }
+    }
+  },
+  "files": [
+    "pillar1_mixed_orbit_decoder.c",
+    "pillar2a_m5_t8_collapse.c",
+    "pillar2b_3rd_moment_farkas_lp.c",
+    "verify_wall3_m5_breakthrough_leap.py",
+    "wall3_m5_breakthrough_leap_summary.json"
+  ]
+}

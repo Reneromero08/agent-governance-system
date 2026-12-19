@@ -1,0 +1,880 @@
+{
+  "single_cell": {
+    "step_lr_image": 240,
+    "step_rl_image": 240,
+    "subgroup_L_size": 120,
+    "subgroup_R_size": 120,
+    "nlL_weight": 63,
+    "nlR_weight": 63
+  },
+  "widths": {
+    "3": {
+      "L_w": {
+        "N": 960,
+        "bijective": true,
+        "num_cycles": 20,
+        "expected_rand_cycles": 7.44,
+        "max_cycle": 304,
+        "max_cycle_frac": 0.316667,
+        "min_cycle": 2,
+        "top_5_cycles": [
+          304,
+          227,
+          78,
+          78,
+          78
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 9.015,
+        "order_digits": 10
+      },
+      "R_w": {
+        "N": 960,
+        "bijective": true,
+        "num_cycles": 46,
+        "expected_rand_cycles": 7.44,
+        "max_cycle": 109,
+        "max_cycle_frac": 0.113542,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          109,
+          109,
+          109,
+          107,
+          59
+        ],
+        "fixed_points": 24,
+        "parity": "even",
+        "log10_order": 12.824,
+        "order_digits": 13
+      },
+      "P_w": {
+        "N": 960,
+        "bijective": true,
+        "num_cycles": 6,
+        "expected_rand_cycles": 7.44,
+        "max_cycle": 876,
+        "max_cycle_frac": 0.9125,
+        "min_cycle": 2,
+        "top_5_cycles": [
+          876,
+          58,
+          20,
+          2,
+          2
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 5.104,
+        "order_digits": 6
+      },
+      "group_action": {
+        "transitive": true,
+        "primitive": true,
+        "nontrivial_quotient": null
+      },
+      "mixing_from_id": [
+        {
+          "sweep_r": 1,
+          "dir": "L->R",
+          "distinct_q": 7,
+          "q_entropy_bits": 2.75,
+          "max_q_entropy": 3,
+          "distinct_tapes": 5,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            1,
+            1,
+            3
+          ],
+          "q_anf_degs": [
+            2,
+            2,
+            0,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "sweep_r": 2,
+          "dir": "R->L",
+          "distinct_q": 8,
+          "q_entropy_bits": 3.0,
+          "max_q_entropy": 3,
+          "distinct_tapes": 7,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            2,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            2,
+            3,
+            3,
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "sweep_r": 3,
+          "dir": "L->R",
+          "distinct_q": 8,
+          "q_entropy_bits": 3.0,
+          "max_q_entropy": 3,
+          "distinct_tapes": 6,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            3,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            2,
+            3,
+            3,
+            2,
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "sweep_r": 4,
+          "dir": "R->L",
+          "distinct_q": 7,
+          "q_entropy_bits": 2.75,
+          "max_q_entropy": 3,
+          "distinct_tapes": 6,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            2,
+            2,
+            2
+          ],
+          "q_anf_degs": [
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "sweep_r": 5,
+          "dir": "L->R",
+          "distinct_q": 8,
+          "q_entropy_bits": 3.0,
+          "max_q_entropy": 3,
+          "distinct_tapes": 6,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            3,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            2,
+            3,
+            3,
+            2,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "sweep_r": 6,
+          "dir": "R->L",
+          "distinct_q": 8,
+          "q_entropy_bits": 3.0,
+          "max_q_entropy": 3,
+          "distinct_tapes": 4,
+          "distinct_pairs": 8,
+          "tape_anf_degs": [
+            3,
+            2,
+            2
+          ],
+          "q_anf_degs": [
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2
+          ]
+        }
+      ],
+      "elapsed_s": 0.402
+    },
+    "4": {
+      "L_w": {
+        "N": 1920,
+        "bijective": true,
+        "num_cycles": 28,
+        "expected_rand_cycles": 8.14,
+        "max_cycle": 667,
+        "max_cycle_frac": 0.347396,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          667,
+          623,
+          343,
+          67,
+          67
+        ],
+        "fixed_points": 18,
+        "parity": "even",
+        "log10_order": 12.352,
+        "order_digits": 13
+      },
+      "R_w": {
+        "N": 1920,
+        "bijective": true,
+        "num_cycles": 22,
+        "expected_rand_cycles": 8.14,
+        "max_cycle": 879,
+        "max_cycle_frac": 0.457813,
+        "min_cycle": 3,
+        "top_5_cycles": [
+          879,
+          445,
+          445,
+          41,
+          23
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 8.567,
+        "order_digits": 9
+      },
+      "P_w": {
+        "N": 1920,
+        "bijective": true,
+        "num_cycles": 12,
+        "expected_rand_cycles": 8.14,
+        "max_cycle": 821,
+        "max_cycle_frac": 0.427604,
+        "min_cycle": 2,
+        "top_5_cycles": [
+          821,
+          565,
+          331,
+          134,
+          35
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 12.866,
+        "order_digits": 13
+      },
+      "group_action": {
+        "transitive": true,
+        "primitive": true,
+        "nontrivial_quotient": null
+      },
+      "mixing_from_id": [
+        {
+          "sweep_r": 1,
+          "dir": "L->R",
+          "distinct_q": 12,
+          "q_entropy_bits": 3.4528,
+          "max_q_entropy": 4,
+          "distinct_tapes": 10,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "sweep_r": 2,
+          "dir": "R->L",
+          "distinct_q": 16,
+          "q_entropy_bits": 4.0,
+          "max_q_entropy": 4,
+          "distinct_tapes": 11,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            4,
+            3,
+            4,
+            3
+          ],
+          "q_anf_degs": [
+            4,
+            3,
+            2,
+            3,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "sweep_r": 3,
+          "dir": "L->R",
+          "distinct_q": 16,
+          "q_entropy_bits": 4.0,
+          "max_q_entropy": 4,
+          "distinct_tapes": 11,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            4,
+            4,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "sweep_r": 4,
+          "dir": "R->L",
+          "distinct_q": 15,
+          "q_entropy_bits": 3.875,
+          "max_q_entropy": 4,
+          "distinct_tapes": 12,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            4,
+            3,
+            3,
+            3
+          ],
+          "q_anf_degs": [
+            4,
+            4,
+            3,
+            4,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "sweep_r": 5,
+          "dir": "L->R",
+          "distinct_q": 14,
+          "q_entropy_bits": 3.7028,
+          "max_q_entropy": 4,
+          "distinct_tapes": 10,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            3,
+            3,
+            4,
+            4
+          ],
+          "q_anf_degs": [
+            4,
+            3,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "sweep_r": 6,
+          "dir": "R->L",
+          "distinct_q": 15,
+          "q_entropy_bits": 3.875,
+          "max_q_entropy": 4,
+          "distinct_tapes": 12,
+          "distinct_pairs": 16,
+          "tape_anf_degs": [
+            3,
+            3,
+            3,
+            4
+          ],
+          "q_anf_degs": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3
+          ]
+        }
+      ],
+      "elapsed_s": 1.692
+    },
+    "5": {
+      "L_w": {
+        "N": 3840,
+        "bijective": true,
+        "num_cycles": 20,
+        "expected_rand_cycles": 8.83,
+        "max_cycle": 1467,
+        "max_cycle_frac": 0.382031,
+        "min_cycle": 2,
+        "top_5_cycles": [
+          1467,
+          1452,
+          721,
+          31,
+          31
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 10.201,
+        "order_digits": 11
+      },
+      "R_w": {
+        "N": 3840,
+        "bijective": true,
+        "num_cycles": 14,
+        "expected_rand_cycles": 8.83,
+        "max_cycle": 991,
+        "max_cycle_frac": 0.258073,
+        "min_cycle": 3,
+        "top_5_cycles": [
+          991,
+          565,
+          565,
+          565,
+          565
+        ],
+        "fixed_points": 0,
+        "parity": "even",
+        "log10_order": 6.225,
+        "order_digits": 7
+      },
+      "P_w": {
+        "N": 3840,
+        "bijective": true,
+        "num_cycles": 10,
+        "expected_rand_cycles": 8.83,
+        "max_cycle": 2543,
+        "max_cycle_frac": 0.66224,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          2543,
+          1123,
+          90,
+          43,
+          28
+        ],
+        "fixed_points": 1,
+        "parity": "even",
+        "log10_order": 11.19,
+        "order_digits": 12
+      },
+      "group_action": {
+        "transitive": true,
+        "primitive": true,
+        "nontrivial_quotient": null
+      },
+      "mixing_from_id": [
+        {
+          "sweep_r": 1,
+          "dir": "L->R",
+          "distinct_q": 20,
+          "q_entropy_bits": 4.0931,
+          "max_q_entropy": 5,
+          "distinct_tapes": 16,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            1,
+            1,
+            3,
+            3,
+            4
+          ],
+          "q_anf_degs": [
+            5,
+            5,
+            4,
+            4,
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "sweep_r": 2,
+          "dir": "R->L",
+          "distinct_q": 29,
+          "q_entropy_bits": 4.8125,
+          "max_q_entropy": 5,
+          "distinct_tapes": 19,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            5,
+            4,
+            5,
+            5,
+            4
+          ],
+          "q_anf_degs": [
+            4,
+            5,
+            5,
+            4,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "sweep_r": 3,
+          "dir": "L->R",
+          "distinct_q": 28,
+          "q_entropy_bits": 4.75,
+          "max_q_entropy": 5,
+          "distinct_tapes": 21,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            5,
+            5,
+            4,
+            5,
+            5
+          ],
+          "q_anf_degs": [
+            5,
+            5,
+            5,
+            4,
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "sweep_r": 4,
+          "dir": "R->L",
+          "distinct_q": 29,
+          "q_entropy_bits": 4.8125,
+          "max_q_entropy": 5,
+          "distinct_tapes": 22,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            5,
+            5,
+            5,
+            5,
+            4
+          ],
+          "q_anf_degs": [
+            4,
+            5,
+            5,
+            5,
+            5,
+            3,
+            5
+          ]
+        },
+        {
+          "sweep_r": 5,
+          "dir": "L->R",
+          "distinct_q": 26,
+          "q_entropy_bits": 4.6014,
+          "max_q_entropy": 5,
+          "distinct_tapes": 16,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            4,
+            4,
+            5,
+            4,
+            5
+          ],
+          "q_anf_degs": [
+            4,
+            4,
+            5,
+            4,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "sweep_r": 6,
+          "dir": "R->L",
+          "distinct_q": 29,
+          "q_entropy_bits": 4.8125,
+          "max_q_entropy": 5,
+          "distinct_tapes": 21,
+          "distinct_pairs": 32,
+          "tape_anf_degs": [
+            4,
+            5,
+            5,
+            5,
+            4
+          ],
+          "q_anf_degs": [
+            4,
+            5,
+            5,
+            5,
+            3,
+            5,
+            4
+          ]
+        }
+      ],
+      "elapsed_s": 6.607
+    },
+    "6": {
+      "L_w": {
+        "N": 7680,
+        "bijective": true,
+        "num_cycles": 50,
+        "expected_rand_cycles": 9.52,
+        "max_cycle": 1811,
+        "max_cycle_frac": 0.235807,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          1811,
+          1811,
+          583,
+          583,
+          583
+        ],
+        "fixed_points": 18,
+        "parity": "even",
+        "log10_order": 13.947,
+        "order_digits": 14
+      },
+      "R_w": {
+        "N": 7680,
+        "bijective": true,
+        "num_cycles": 46,
+        "expected_rand_cycles": 9.52,
+        "max_cycle": 1589,
+        "max_cycle_frac": 0.206901,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          1589,
+          1520,
+          1520,
+          1382,
+          1382
+        ],
+        "fixed_points": 24,
+        "parity": "even",
+        "log10_order": 11.365,
+        "order_digits": 12
+      },
+      "P_w": {
+        "N": 7680,
+        "bijective": true,
+        "num_cycles": 22,
+        "expected_rand_cycles": 9.52,
+        "max_cycle": 6534,
+        "max_cycle_frac": 0.850781,
+        "min_cycle": 1,
+        "top_5_cycles": [
+          6534,
+          651,
+          429,
+          22,
+          14
+        ],
+        "fixed_points": 15,
+        "parity": "even",
+        "log10_order": 7.266,
+        "order_digits": 8
+      },
+      "group_action": {
+        "transitive": true,
+        "primitive": true,
+        "nontrivial_quotient": null
+      },
+      "mixing_from_id": [
+        {
+          "sweep_r": 1,
+          "dir": "L->R",
+          "distinct_q": 32,
+          "q_entropy_bits": 4.6735,
+          "max_q_entropy": 6,
+          "distinct_tapes": 31,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            1,
+            1,
+            3,
+            3,
+            4,
+            6
+          ],
+          "q_anf_degs": [
+            5,
+            5,
+            5,
+            5,
+            6,
+            5,
+            5
+          ]
+        },
+        {
+          "sweep_r": 2,
+          "dir": "R->L",
+          "distinct_q": 50,
+          "q_entropy_bits": 5.5507,
+          "max_q_entropy": 6,
+          "distinct_tapes": 42,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            6,
+            5,
+            5,
+            6,
+            6,
+            6
+          ],
+          "q_anf_degs": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "sweep_r": 3,
+          "dir": "L->R",
+          "distinct_q": 49,
+          "q_entropy_bits": 5.5077,
+          "max_q_entropy": 6,
+          "distinct_tapes": 39,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            6,
+            6,
+            6,
+            6,
+            5,
+            5
+          ],
+          "q_anf_degs": [
+            6,
+            5,
+            6,
+            5,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "sweep_r": 4,
+          "dir": "R->L",
+          "distinct_q": 51,
+          "q_entropy_bits": 5.5702,
+          "max_q_entropy": 6,
+          "distinct_tapes": 40,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            6,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "q_anf_degs": [
+            6,
+            6,
+            6,
+            6,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "sweep_r": 5,
+          "dir": "L->R",
+          "distinct_q": 49,
+          "q_entropy_bits": 5.4841,
+          "max_q_entropy": 6,
+          "distinct_tapes": 40,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            6,
+            5,
+            6,
+            6,
+            5,
+            5
+          ],
+          "q_anf_degs": [
+            6,
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ]
+        },
+        {
+          "sweep_r": 6,
+          "dir": "R->L",
+          "distinct_q": 46,
+          "q_entropy_bits": 5.3591,
+          "max_q_entropy": 6,
+          "distinct_tapes": 40,
+          "distinct_pairs": 64,
+          "tape_anf_degs": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "q_anf_degs": [
+            6,
+            5,
+            6,
+            4,
+            5,
+            6,
+            6
+          ]
+        }
+      ],
+      "elapsed_s": 26.426
+    }
+  }
+}

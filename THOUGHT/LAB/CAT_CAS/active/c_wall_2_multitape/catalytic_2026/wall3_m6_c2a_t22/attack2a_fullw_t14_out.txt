@@ -1,0 +1,10 @@
+=== Attack 2A: C2a Full W in M_3(F_2) at t=14 (7+7) ===
+[Attack 2A Full-W t=14] b=1 (d=0,p=1,q=1) | n_orb=19173961 (d1=5505024, d0=13668937, sig0=4057801) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 32.99s
+[Attack 2A Full-W t=14] b=1 (d=1,p=1,q=1) | n_orb=19173961 (d1=5505024, d0=13668937, sig0=4057801) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 33.62s
+[Attack 2A Full-W t=14] b=6 (d=0,p=1,q=1) | n_orb=19173960 (d1=5505024, d0=13668936, sig0=4057801) | pairs=183820361453820 | exact_924=0 (h=0, min_viol=-1) | 32.97s
+[Attack 2A Full-W t=14] b=6 (d=1,p=1,q=1) | n_orb=19173960 (d1=5505024, d0=13668936, sig0=4057801) | pairs=183820361453820 | exact_924=0 (h=0, min_viol=-1) | 32.93s
+[Attack 2A Full-W t=14] b=1 (d=0,p=1,q=0) | n_orb=19173961 (d1=4128768, d0=15045193, sig0=4122313) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 27.56s
+[Attack 2A Full-W t=14] b=1 (d=1,p=1,q=0) | n_orb=19173961 (d1=4128768, d0=15045193, sig0=4122313) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 27.83s
+[Attack 2A Full-W t=14] b=1 (d=0,p=0,q=0) | n_orb=19173961 (d1=2064384, d0=17109577, sig0=4251337) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 19.90s
+[Attack 2A Full-W t=14] b=1 (d=1,p=0,q=0) | n_orb=19173961 (d1=4128768, d0=15045193, sig0=4122313) | pairs=183820380627780 | exact_924=0 (h=0, min_viol=-1) | 26.19s
+=== Attack 2A Complete ===

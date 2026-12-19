@@ -1,0 +1,63 @@
+{
+  "3": {
+    "N": 960,
+    "jordan_AN_cert": {
+      "source": "L_w",
+      "prime_p": 227,
+      "N": 960,
+      "cert": "L_w^k is a pure 227-cycle"
+    },
+    "oracle_id_in_giant_cycle": "8/8",
+    "oracle_id_min_cycle": 876,
+    "oracle_id_max_cycle": 876,
+    "oracle_id_median_cycle": 876
+  },
+  "4": {
+    "N": 1920,
+    "jordan_AN_cert": {
+      "source": "L_w",
+      "prime_p": 61,
+      "N": 1920,
+      "cert": "L_w^k is a pure 61-cycle"
+    },
+    "oracle_id_in_giant_cycle": "6/16",
+    "oracle_id_min_cycle": 134,
+    "oracle_id_max_cycle": 821,
+    "oracle_id_median_cycle": 565
+  },
+  "5": {
+    "N": 3840,
+    "jordan_AN_cert": {
+      "source": "R_w",
+      "prime_p": 991,
+      "N": 3840,
+      "cert": "R_w^k is a pure 991-cycle"
+    },
+    "oracle_id_in_giant_cycle": "23/32",
+    "oracle_id_min_cycle": 1123,
+    "oracle_id_max_cycle": 2543,
+    "oracle_id_median_cycle": 2543
+  },
+  "6": {
+    "N": 7680,
+    "jordan_AN_cert": {
+      "source": "R_w",
+      "prime_p": 139,
+      "N": 7680,
+      "cert": "R_w^k is a pure 139-cycle"
+    },
+    "oracle_id_in_giant_cycle": "48/64",
+    "oracle_id_min_cycle": 13,
+    "oracle_id_max_cycle": 6534,
+    "oracle_id_median_cycle": 6534
+  },
+  "coupled_2tape_reversibility": {
+    "w": 4,
+    "cell_map_image_out_of_480": 480,
+    "cell_map_bijective": true,
+    "full_step_unique_in": 19911,
+    "full_step_unique_out": 19710,
+    "full_step_collisions": 201,
+    "full_step_bijective": false
+  }
+}

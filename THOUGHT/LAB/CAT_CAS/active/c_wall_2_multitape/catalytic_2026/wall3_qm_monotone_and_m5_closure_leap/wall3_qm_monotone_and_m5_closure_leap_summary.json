@@ -1,0 +1,1041 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "branch": "C-Wall 3 Strike (q_m Monotonicity Counterexample, Finite-m Closure to m>=19, m=5 Bivariate Quadric Barrier & Q5_opt20 Adversarial Audit)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "headline_results": {
+    "pillar_1_monotonicity_and_m19_closure": "DISPROVED global f_{D1,D2}(k) rank-monotonicity and global q_m <= q_inf via exact 2x2 F_4 companion pencil (I_2, C(x^2+x+1)): f(0)=1, f(1)=0, f(2)=1/6 > f(1), and q_2 = 1/6 > 1/8 = q_inf (exact excess +1/24). Across ALL m=3 (42 KCF), m=4 (145 KCF), m=5 (424 KCF), and m=6,7 adversarial MC, C(x^2+x+1) is the unique KCF source of f(k) non-monotonicity and 0 violations of q_m <= q_inf occur for m >= 3. Independently, proved the exact Double-Stratified Dimension-Decoupling Lemma (rho_{s-d}-rho_s <= alpha_s (2^d-1) with rho_s^2 prefactor), unconditionally closing ALL 79,701 tuples across m in [19, 29] in exact Fraction arithmetic and pushing unconditional t*(m; F_2) >= 16 from m >= 30 down to ALL finite m >= 19 (remaining gap reduced 69% to m in [14, 18]).",
+    "pillar_2_m5_quadric_and_bivariate_barrier": "Proved exact Quadric-Covering Theorem b_min(m) = m for all m >= 1 (achieved by e_j e_j^T; any b <= m-1 leaves >= 2^{m-1} points of {v^T u = 1} uncovered via nonzero u0 in cap x_j^perp; verified exhaustively at m=2,3 and algebraically at m=4,5), yielding the sharp constraint (a(X)=1 => b(X)>=5) at m=5. Enumerated all 7 exact symmetrized joint rank-(5,4) moments across all 424 5x5 KCF pencils via a 374-state subspace automaton over all 2^25 matrices. In the exact bivariate (a, b) degree-3 Farkas LP: t=8 is infeasible with margin widened +43.8% by the quadric constraint (27/229376 = 1.1771e-4 -> 1.6925e-4), while t=10 and t=12 remain FEASIBLE even with (a=1 => b>=5) and a+b <= t, establishing a rigorous degree-3 bivariate moment barrier at m=5.",
+    "pillar_3_q5_adversarial_stress_test": "64-way bit-sliced C99 audit across m = 5, 6, 7, 8 covering 10 structured adversarial 5-tuple families (1.024M samples each) plus 8 multi-restart CRN Simulated Annealing adversaries (independently re-evaluated at 2.048M samples each) found 0 violations of asymptotic-calibrated Q5_opt20(a) < 0 at t=20 and 0 violations of Q5_shift(a) < 0 at t=18. Worst-case 5-tuples converge monotonically from below to the independent full-rank ceiling (at m=8: random_full_rank achieves opt20_cal = -59.61 vs indep -36.61, and sh18_cal = -197.70 vs indep -172.54)."
+  },
+  "pillar_1_exact_theorems": {
+    "m2_f4_counterexample": {
+      "pencil": "I_2 vs C(x^2+x+1)",
+      "f0": "1",
+      "f1": "0",
+      "f2": "1/6",
+      "q2_exact": "1/6",
+      "qinf_exact": "1/8",
+      "q2_minus_qinf_exact": "1/24",
+      "q3_embedded_exact": "2/21"
+    },
+    "m0_unconditional_t_ge_16_new": 19,
+    "m0_previous": 30,
+    "remaining_finite_m_gap": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "bound_A_R_le_m_minus_6_margin_at_m19": 0.0025340717,
+    "total_bridge_tuples_closed_m19_to_m29": 79701,
+    "bridge_m19_to_m29_exhaustive": [
+      {
+        "m": 19,
+        "tuples_checked_R_ge_m_minus_5": 3286,
+        "uncovered": 0,
+        "min_strict_margin": 0.0001450729
+      },
+      {
+        "m": 20,
+        "tuples_checked_R_ge_m_minus_5": 3863,
+        "uncovered": 0,
+        "min_strict_margin": 0.0011090371
+      },
+      {
+        "m": 21,
+        "tuples_checked_R_ge_m_minus_5": 4504,
+        "uncovered": 0,
+        "min_strict_margin": 0.0018792205
+      },
+      {
+        "m": 22,
+        "tuples_checked_R_ge_m_minus_5": 5214,
+        "uncovered": 0,
+        "min_strict_margin": 0.0028920865
+      },
+      {
+        "m": 23,
+        "tuples_checked_R_ge_m_minus_5": 5995,
+        "uncovered": 0,
+        "min_strict_margin": 0.0040517474
+      },
+      {
+        "m": 24,
+        "tuples_checked_R_ge_m_minus_5": 6852,
+        "uncovered": 0,
+        "min_strict_margin": 0.0044828007
+      },
+      {
+        "m": 25,
+        "tuples_checked_R_ge_m_minus_5": 7787,
+        "uncovered": 0,
+        "min_strict_margin": 0.0051025168
+      },
+      {
+        "m": 26,
+        "tuples_checked_R_ge_m_minus_5": 8805,
+        "uncovered": 0,
+        "min_strict_margin": 0.0053874827
+      },
+      {
+        "m": 27,
+        "tuples_checked_R_ge_m_minus_5": 9908,
+        "uncovered": 0,
+        "min_strict_margin": 0.0056229128
+      },
+      {
+        "m": 28,
+        "tuples_checked_R_ge_m_minus_5": 11101,
+        "uncovered": 0,
+        "min_strict_margin": 0.0058296581
+      },
+      {
+        "m": 29,
+        "tuples_checked_R_ge_m_minus_5": 12386,
+        "uncovered": 0,
+        "min_strict_margin": 0.0059795001
+      }
+    ],
+    "certified": true
+  },
+  "pillar_1_c99_audit": {
+    "m2_ce": {
+      "raw": "EXACT_M2_CE: desc=C(x2+x+1) f0=1/1 f1=0/9 f2=1/6 q2=0.1666666667 qinf=0.1250000000 diff=+0.0416666667"
+    },
+    "kcf_exact_m2_to_m4": [
+      {
+        "m": 2,
+        "n_pencils": 9,
+        "fk_non_mono": 1,
+        "qm_gt_qinf": 1,
+        "max_qm_minus_qinf": 0.0416666667,
+        "max_qm_desc": "C(x2+x+1)",
+        "max_fk_jump": 0.1666666667,
+        "max_fk_desc": "C(x2+x+1)"
+      },
+      {
+        "m": 3,
+        "n_pencils": 42,
+        "fk_non_mono": 1,
+        "qm_gt_qinf": 0,
+        "max_qm_minus_qinf": -0.0133928571,
+        "max_qm_desc": "L1+L1T",
+        "max_fk_jump": 0.1666666667,
+        "max_fk_desc": "C(x2+x+1)"
+      },
+      {
+        "m": 4,
+        "n_pencils": 145,
+        "fk_non_mono": 1,
+        "qm_gt_qinf": 0,
+        "max_qm_minus_qinf": -0.0071211558,
+        "max_qm_desc": "C(x2+x+1)+C(x2+x+1)",
+        "max_fk_jump": 0.1666666667,
+        "max_fk_desc": "C(x2+x+1)"
+      }
+    ],
+    "exact_5x5_fk": [
+      {
+        "label": "C(x5+x2+1)",
+        "non_mono": 0,
+        "fk": [
+          1.0,
+          0.225806,
+          0.127742,
+          0.09788,
+          0.086022,
+          0.080748
+        ],
+        "q5": 0.08074757,
+        "qinf": 0.08605957,
+        "diff": -0.005312
+      },
+      {
+        "label": "C(x2+x+1)+C(x3+x+1)",
+        "non_mono": 0,
+        "fk": [
+          1.0,
+          0.225806,
+          0.127964,
+          0.097825,
+          0.086045,
+          0.080722
+        ],
+        "q5": 0.08072197,
+        "qinf": 0.08605957,
+        "diff": -0.0053376
+      },
+      {
+        "label": "C(x2+x+1)^2+J1(0)",
+        "non_mono": 0,
+        "fk": [
+          1.0,
+          0.234131,
+          0.133125,
+          0.100937,
+          0.08882,
+          0.083333
+        ],
+        "q5": 0.08333333,
+        "qinf": 0.08883667,
+        "diff": -0.00550334
+      }
+    ],
+    "mc_m6_m7": [
+      {
+        "m": 6,
+        "label": "C(x6+x+1)",
+        "gl_n": 146289,
+        "qm": 0.082337,
+        "se_qm": 0.000719,
+        "qinf": 0.083998,
+        "se_qinf": 0.000392,
+        "diff": -0.001661
+      },
+      {
+        "m": 6,
+        "label": "C(x2+x+1)^3",
+        "gl_n": 146683,
+        "qm": 0.082409,
+        "se_qm": 0.000718,
+        "qinf": 0.085638,
+        "se_qinf": 0.000396,
+        "diff": -0.003229
+      },
+      {
+        "m": 6,
+        "label": "L3+L2T",
+        "gl_n": 146810,
+        "qm": 0.084722,
+        "se_qm": 0.000727,
+        "qinf": 0.08781,
+        "se_qinf": 0.0004,
+        "diff": -0.003088
+      },
+      {
+        "m": 7,
+        "label": "C(x7+x+1)",
+        "gl_n": 145449,
+        "qm": 0.081795,
+        "se_qm": 0.000719,
+        "qinf": 0.084264,
+        "se_qinf": 0.000393,
+        "diff": -0.002469
+      },
+      {
+        "m": 7,
+        "label": "C(x2+x+1)^2+C(x3+x+1)",
+        "gl_n": 145299,
+        "qm": 0.082602,
+        "se_qm": 0.000722,
+        "qinf": 0.08468,
+        "se_qinf": 0.000394,
+        "diff": -0.002078
+      },
+      {
+        "m": 7,
+        "label": "L4+L2T",
+        "gl_n": 145453,
+        "qm": 0.083628,
+        "se_qm": 0.000726,
+        "qinf": 0.08604,
+        "se_qinf": 0.000397,
+        "diff": -0.002412
+      }
+    ]
+  },
+  "pillar_2_exact_facts": {
+    "b_min_theorem": "b_min(m) = m for all m >= 1 (achieved by e_j e_j^T; any b <= m-1 leaves >= 2^{m-1} quadric points uncovered via nonzero u0 in cap x_j^perp)",
+    "quadric_sizes": {
+      "2": 6,
+      "3": 28,
+      "4": 120,
+      "5": 496
+    },
+    "m5_P_rank5_exact": "9765/32768",
+    "m5_P_rank4_exact": "302715/524288",
+    "m5_t8_univariate_margin_exact": "27/229376",
+    "certified": true
+  },
+  "pillar_2_c99_audit": {
+    "quadric_bmin": [
+      {
+        "m": 2,
+        "quad_size": 6,
+        "cov_by_m": 6,
+        "max_cov_by_m_minus_1": 3,
+        "exhaustive": 1,
+        "b_min": 2
+      },
+      {
+        "m": 3,
+        "quad_size": 28,
+        "cov_by_m": 28,
+        "max_cov_by_m_minus_1": 19,
+        "exhaustive": 1,
+        "b_min": 3
+      },
+      {
+        "m": 4,
+        "quad_size": 120,
+        "cov_by_m": 120,
+        "max_cov_by_m_minus_1": 112,
+        "exhaustive": 0,
+        "b_min": 4
+      },
+      {
+        "m": 5,
+        "quad_size": 496,
+        "cov_by_m": 496,
+        "max_cov_by_m_minus_1": 480,
+        "exhaustive": 0,
+        "b_min": 5
+      }
+    ],
+    "enum_424": {
+      "n_subs": 374,
+      "n_pencils": 424
+    },
+    "bivariate_lp": [
+      {
+        "t": 8,
+        "quadric_constraint": 0,
+        "n_lat": 20,
+        "n_pencils": 424,
+        "feasible": 0,
+        "min_art": 0.0001177106584821
+      },
+      {
+        "t": 8,
+        "quadric_constraint": 1,
+        "n_lat": 15,
+        "n_pencils": 424,
+        "feasible": 0,
+        "min_art": 0.0001692457050192
+      },
+      {
+        "t": 10,
+        "quadric_constraint": 0,
+        "n_lat": 30,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": 1.776783955764e-19
+      },
+      {
+        "t": 10,
+        "quadric_constraint": 1,
+        "n_lat": 25,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": 1.960021005057e-19
+      },
+      {
+        "t": 12,
+        "quadric_constraint": 0,
+        "n_lat": 42,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": -2.474130299371e-19
+      },
+      {
+        "t": 12,
+        "quadric_constraint": 1,
+        "n_lat": 37,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": -2.536598979231e-19
+      },
+      {
+        "t": 14,
+        "quadric_constraint": 0,
+        "n_lat": 56,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": 5.647856873614e-19
+      },
+      {
+        "t": 14,
+        "quadric_constraint": 1,
+        "n_lat": 51,
+        "n_pencils": 424,
+        "feasible": 1,
+        "min_art": 6.107239898602e-19
+      }
+    ]
+  },
+  "pillar_3_c99_audit": {
+    "selftest_bitsliced_pass": true,
+    "structured_audits_count": 40,
+    "sa_audits_count": 8,
+    "violations_opt20_cal_t20": 0,
+    "violations_sh18_cal_t18": 0,
+    "per_m_summary": [
+      {
+        "m": 5,
+        "worst_opt20_cal": -1357.97,
+        "worst_opt20_family": "companion_2plane_plus1",
+        "worst_sh18_cal": -624.47,
+        "worst_sh18_family": "companion_field_powers"
+      },
+      {
+        "m": 6,
+        "worst_opt20_cal": -717.16,
+        "worst_opt20_family": "companion_2plane_plus1",
+        "worst_sh18_cal": -406.25,
+        "worst_sh18_family": "SA_OPT20"
+      },
+      {
+        "m": 7,
+        "worst_opt20_cal": -339.35,
+        "worst_opt20_family": "companion_field_powers",
+        "worst_sh18_cal": -271.07,
+        "worst_sh18_family": "companion_field_powers"
+      },
+      {
+        "m": 8,
+        "worst_opt20_cal": -59.61,
+        "worst_opt20_family": "random_full_rank",
+        "worst_sh18_cal": -197.7,
+        "worst_sh18_family": "random_full_rank"
+      }
+    ],
+    "sa_results": [
+      {
+        "tag": "SA_OPT20",
+        "m": 5,
+        "samples": 2048000,
+        "q2": 0.295436,
+        "q3": 0.086553,
+        "q4": 0.025188,
+        "q5": 0.007333,
+        "opt20_fin": 181.71,
+        "opt20_cal": -1583.56,
+        "se": 86.91,
+        "sh18_fin": -78.55,
+        "sh18_cal": -719.82
+      },
+      {
+        "tag": "SA_SH18",
+        "m": 5,
+        "samples": 2048000,
+        "q2": 0.297449,
+        "q3": 0.088233,
+        "q4": 0.026007,
+        "q5": 0.007554,
+        "opt20_fin": 149.52,
+        "opt20_cal": -1603.73,
+        "se": 87.13,
+        "sh18_fin": -91.24,
+        "sh18_cal": -728.11
+      },
+      {
+        "tag": "SA_OPT20",
+        "m": 6,
+        "samples": 2048000,
+        "q2": 0.289788,
+        "q3": 0.083052,
+        "q4": 0.02349,
+        "q5": 0.00648,
+        "opt20_fin": 79.05,
+        "opt20_cal": -761.23,
+        "se": 85.79,
+        "sh18_fin": -100.77,
+        "sh18_cal": -406.25
+      },
+      {
+        "tag": "SA_SH18",
+        "m": 6,
+        "samples": 2048000,
+        "q2": 0.293331,
+        "q3": 0.086157,
+        "q4": 0.025382,
+        "q5": 0.007541,
+        "opt20_fin": 82.62,
+        "opt20_cal": -783.76,
+        "se": 86.22,
+        "sh18_fin": -128.43,
+        "sh18_cal": -442.95
+      },
+      {
+        "tag": "SA_OPT20",
+        "m": 7,
+        "samples": 2048000,
+        "q2": 0.289342,
+        "q3": 0.083194,
+        "q4": 0.023805,
+        "q5": 0.006841,
+        "opt20_fin": 9.89,
+        "opt20_cal": -390.06,
+        "se": 85.52,
+        "sh18_fin": -155.87,
+        "sh18_cal": -301.05
+      },
+      {
+        "tag": "SA_SH18",
+        "m": 7,
+        "samples": 2048000,
+        "q2": 0.291023,
+        "q3": 0.084644,
+        "q4": 0.024608,
+        "q5": 0.007196,
+        "opt20_fin": 23.32,
+        "opt20_cal": -391.98,
+        "se": 85.72,
+        "sh18_fin": -159.53,
+        "sh18_cal": -310.22
+      },
+      {
+        "tag": "SA_OPT20",
+        "m": 8,
+        "samples": 2048000,
+        "q2": 0.297345,
+        "q3": 0.090424,
+        "q4": 0.027934,
+        "q5": 0.008658,
+        "opt20_fin": -138.27,
+        "opt20_cal": -367.06,
+        "se": 86.35,
+        "sh18_fin": -232.63,
+        "sh18_cal": -315.58
+      },
+      {
+        "tag": "SA_SH18",
+        "m": 8,
+        "samples": 2048000,
+        "q2": 0.289856,
+        "q3": 0.0841,
+        "q4": 0.024444,
+        "q5": 0.007172,
+        "opt20_fin": 73.85,
+        "opt20_cal": -127.75,
+        "se": 85.49,
+        "sh18_fin": -144.17,
+        "sh18_cal": -217.31
+      }
+    ],
+    "structured_results": [
+      {
+        "m": 5,
+        "name": "r1_commonU_aff3_2plane",
+        "q2": 0.483759,
+        "q3": 0.225621,
+        "q4": 0.122332,
+        "q5": 0.096536,
+        "opt20_fin": -2541.58,
+        "opt20_cal": -4178.67,
+        "se": 150.19,
+        "sh18_fin": -6748.33,
+        "sh18_cal": -7168.96
+      },
+      {
+        "m": 5,
+        "name": "r1_commonU_aff4",
+        "q2": 0.484104,
+        "q3": 0.226046,
+        "q4": 0.096953,
+        "q5": 0.032429,
+        "opt20_fin": -24844.08,
+        "opt20_cal": -25822.13,
+        "se": 146.09,
+        "sh18_fin": -7872.28,
+        "sh18_cal": -8268.35
+      },
+      {
+        "m": 5,
+        "name": "r1_mixed_uv",
+        "q2": 0.459308,
+        "q3": 0.230433,
+        "q4": 0.118494,
+        "q5": 0.044402,
+        "opt20_fin": -39301.23,
+        "opt20_cal": -39784.77,
+        "se": 141.95,
+        "sh18_fin": -9549.56,
+        "sh18_cal": -9866.58
+      },
+      {
+        "m": 5,
+        "name": "diag_E11_to_E44",
+        "q2": 0.411096,
+        "q3": 0.199029,
+        "q4": 0.103932,
+        "q5": 0.055615,
+        "opt20_fin": -5098.81,
+        "opt20_cal": -6580.54,
+        "se": 142.1,
+        "sh18_fin": -2095.5,
+        "sh18_cal": -2630.89
+      },
+      {
+        "m": 5,
+        "name": "singular_kronecker_L_plus_r1",
+        "q2": 0.329083,
+        "q3": 0.109386,
+        "q4": 0.034474,
+        "q5": 0.00986,
+        "opt20_fin": -1242.73,
+        "opt20_cal": -2971.91,
+        "se": 127.53,
+        "sh18_fin": -875.78,
+        "sh18_cal": -1495.1
+      },
+      {
+        "m": 5,
+        "name": "jordan_plus_r1",
+        "q2": 0.31806,
+        "q3": 0.105949,
+        "q4": 0.035989,
+        "q5": 0.012164,
+        "opt20_fin": -128.02,
+        "opt20_cal": -1855.22,
+        "se": 126.5,
+        "sh18_fin": -286.29,
+        "sh18_cal": -910.78
+      },
+      {
+        "m": 5,
+        "name": "companion_field_powers",
+        "q2": 0.288628,
+        "q3": 0.080689,
+        "q4": 0.021766,
+        "q5": 0.005659,
+        "opt20_fin": 370.29,
+        "opt20_cal": -1375.46,
+        "se": 121.77,
+        "sh18_fin": 10.34,
+        "sh18_cal": -624.47
+      },
+      {
+        "m": 5,
+        "name": "companion_2plane_plus1",
+        "q2": 0.28879,
+        "q3": 0.080791,
+        "q4": 0.021871,
+        "q5": 0.005816,
+        "opt20_fin": 387.94,
+        "opt20_cal": -1357.97,
+        "se": 121.79,
+        "sh18_fin": 2.61,
+        "sh18_cal": -631.82
+      },
+      {
+        "m": 5,
+        "name": "block_f4_mix",
+        "q2": 0.313737,
+        "q3": 0.103018,
+        "q4": 0.034731,
+        "q5": 0.011821,
+        "opt20_fin": 210.67,
+        "opt20_cal": -1492.12,
+        "se": 125.88,
+        "sh18_fin": -153.33,
+        "sh18_cal": -769.32
+      },
+      {
+        "m": 5,
+        "name": "random_full_rank",
+        "q2": 0.293578,
+        "q3": 0.084543,
+        "q4": 0.023871,
+        "q5": 0.006696,
+        "opt20_fin": 157.67,
+        "opt20_cal": -1622.02,
+        "se": 122.57,
+        "sh18_fin": -94.97,
+        "sh18_cal": -741.24
+      },
+      {
+        "m": 6,
+        "name": "r1_commonU_aff3_2plane",
+        "q2": 0.491277,
+        "q3": 0.236957,
+        "q4": 0.135238,
+        "q5": 0.109787,
+        "opt20_fin": -2232.53,
+        "opt20_cal": -2942.74,
+        "se": 150.78,
+        "sh18_fin": -6984.88,
+        "sh18_cal": -7163.19
+      },
+      {
+        "m": 6,
+        "name": "r1_commonU_aff4",
+        "q2": 0.492535,
+        "q3": 0.238784,
+        "q4": 0.111894,
+        "q5": 0.04833,
+        "opt20_fin": -23636.16,
+        "opt20_cal": -24187.55,
+        "se": 147.37,
+        "sh18_fin": -8052.27,
+        "sh18_cal": -8264.15
+      },
+      {
+        "m": 6,
+        "name": "r1_mixed_uv",
+        "q2": 0.467798,
+        "q3": 0.24079,
+        "q4": 0.128456,
+        "q5": 0.053741,
+        "opt20_fin": -38618.68,
+        "opt20_cal": -38880.83,
+        "se": 142.89,
+        "sh18_fin": -9705.5,
+        "sh18_cal": -9868.26
+      },
+      {
+        "m": 6,
+        "name": "diag_E11_to_E44",
+        "q2": 0.418237,
+        "q3": 0.205674,
+        "q4": 0.108751,
+        "q5": 0.058875,
+        "opt20_fin": -6294.0,
+        "opt20_cal": -7056.51,
+        "se": 142.29,
+        "sh18_fin": -2553.19,
+        "sh18_cal": -2828.31
+      },
+      {
+        "m": 6,
+        "name": "singular_kronecker_L_plus_r1",
+        "q2": 0.327744,
+        "q3": 0.109454,
+        "q4": 0.034793,
+        "q5": 0.010061,
+        "opt20_fin": -1366.85,
+        "opt20_cal": -2175.83,
+        "se": 126.57,
+        "sh18_fin": -941.72,
+        "sh18_cal": -1231.15
+      },
+      {
+        "m": 6,
+        "name": "jordan_plus_r1",
+        "q2": 0.314111,
+        "q3": 0.103947,
+        "q4": 0.035399,
+        "q5": 0.011996,
+        "opt20_fin": -489.55,
+        "opt20_cal": -1375.84,
+        "se": 125.26,
+        "sh18_fin": -375.71,
+        "sh18_cal": -696.82
+      },
+      {
+        "m": 6,
+        "name": "companion_field_powers",
+        "q2": 0.288859,
+        "q3": 0.082093,
+        "q4": 0.022981,
+        "q5": 0.00635,
+        "opt20_fin": 46.82,
+        "opt20_cal": -837.51,
+        "se": 121.2,
+        "sh18_fin": -114.57,
+        "sh18_cal": -436.02
+      },
+      {
+        "m": 6,
+        "name": "companion_2plane_plus1",
+        "q2": 0.288789,
+        "q3": 0.082072,
+        "q4": 0.022974,
+        "q5": 0.006401,
+        "opt20_fin": 194.25,
+        "opt20_cal": -717.16,
+        "se": 121.22,
+        "sh18_fin": -78.37,
+        "sh18_cal": -409.39
+      },
+      {
+        "m": 6,
+        "name": "block_f4_mix",
+        "q2": 0.309772,
+        "q3": 0.100754,
+        "q4": 0.033849,
+        "q5": 0.01145,
+        "opt20_fin": -227.28,
+        "opt20_cal": -1052.97,
+        "se": 124.58,
+        "sh18_fin": -275.95,
+        "sh18_cal": -575.17
+      },
+      {
+        "m": 6,
+        "name": "random_full_rank",
+        "q2": 0.290892,
+        "q3": 0.083695,
+        "q4": 0.023739,
+        "q5": 0.006481,
+        "opt20_fin": -124.67,
+        "opt20_cal": -1026.59,
+        "se": 121.52,
+        "sh18_fin": -156.57,
+        "sh18_cal": -484.75
+      },
+      {
+        "m": 7,
+        "name": "r1_commonU_aff3_2plane",
+        "q2": 0.496165,
+        "q3": 0.244163,
+        "q4": 0.143443,
+        "q5": 0.118341,
+        "opt20_fin": -1542.9,
+        "opt20_cal": -2056.14,
+        "se": 151.63,
+        "sh18_fin": -7025.65,
+        "sh18_cal": -7152.49
+      },
+      {
+        "m": 7,
+        "name": "r1_commonU_aff4",
+        "q2": 0.495798,
+        "q3": 0.243942,
+        "q4": 0.118216,
+        "q5": 0.055399,
+        "opt20_fin": -23015.16,
+        "opt20_cal": -23225.71,
+        "se": 147.59,
+        "sh18_fin": -8142.9,
+        "sh18_cal": -8221.7
+      },
+      {
+        "m": 7,
+        "name": "r1_mixed_uv",
+        "q2": 0.471233,
+        "q3": 0.245353,
+        "q4": 0.133084,
+        "q5": 0.058316,
+        "opt20_fin": -38069.36,
+        "opt20_cal": -38196.95,
+        "se": 143.23,
+        "sh18_fin": -9734.24,
+        "sh18_cal": -9810.82
+      },
+      {
+        "m": 7,
+        "name": "diag_E11_to_E44",
+        "q2": 0.422002,
+        "q3": 0.20974,
+        "q4": 0.112024,
+        "q5": 0.061015,
+        "opt20_fin": -7190.3,
+        "opt20_cal": -7549.4,
+        "se": 142.39,
+        "sh18_fin": -2828.87,
+        "sh18_cal": -2958.79
+      },
+      {
+        "m": 7,
+        "name": "singular_kronecker_L_plus_r1",
+        "q2": 0.328224,
+        "q3": 0.110045,
+        "q4": 0.035187,
+        "q5": 0.010189,
+        "opt20_fin": -1735.4,
+        "opt20_cal": -2215.28,
+        "se": 126.35,
+        "sh18_fin": -1056.11,
+        "sh18_cal": -1227.95
+      },
+      {
+        "m": 7,
+        "name": "jordan_plus_r1",
+        "q2": 0.31188,
+        "q3": 0.102711,
+        "q4": 0.034997,
+        "q5": 0.011964,
+        "opt20_fin": -600.32,
+        "opt20_cal": -1050.08,
+        "se": 124.59,
+        "sh18_fin": -413.97,
+        "sh18_cal": -576.93
+      },
+      {
+        "m": 7,
+        "name": "companion_field_powers",
+        "q2": 0.288433,
+        "q3": 0.082488,
+        "q4": 0.023354,
+        "q5": 0.006523,
+        "opt20_fin": 123.05,
+        "opt20_cal": -339.35,
+        "se": 120.85,
+        "sh18_fin": -103.12,
+        "sh18_cal": -271.07
+      },
+      {
+        "m": 7,
+        "name": "companion_2plane_plus1",
+        "q2": 0.288921,
+        "q3": 0.082627,
+        "q4": 0.023379,
+        "q5": 0.006557,
+        "opt20_fin": 20.67,
+        "opt20_cal": -496.13,
+        "se": 120.95,
+        "sh18_fin": -141.65,
+        "sh18_cal": -329.35
+      },
+      {
+        "m": 7,
+        "name": "block_f4_mix",
+        "q2": 0.311052,
+        "q3": 0.102331,
+        "q4": 0.034798,
+        "q5": 0.011796,
+        "opt20_fin": -402.4,
+        "opt20_cal": -824.99,
+        "se": 124.47,
+        "sh18_fin": -340.57,
+        "sh18_cal": -493.7
+      },
+      {
+        "m": 7,
+        "name": "random_full_rank",
+        "q2": 0.290242,
+        "q3": 0.084022,
+        "q4": 0.024196,
+        "q5": 0.00683,
+        "opt20_fin": -44.92,
+        "opt20_cal": -462.07,
+        "se": 121.1,
+        "sh18_fin": -153.92,
+        "sh18_cal": -305.51
+      },
+      {
+        "m": 8,
+        "name": "r1_commonU_aff3_2plane",
+        "q2": 0.497381,
+        "q3": 0.246365,
+        "q4": 0.146058,
+        "q5": 0.120863,
+        "opt20_fin": -1838.95,
+        "opt20_cal": -2004.49,
+        "se": 151.52,
+        "sh18_fin": -7131.69,
+        "sh18_cal": -7172.5
+      },
+      {
+        "m": 8,
+        "name": "r1_commonU_aff4",
+        "q2": 0.497737,
+        "q3": 0.246692,
+        "q4": 0.121239,
+        "q5": 0.05867,
+        "opt20_fin": -22482.75,
+        "opt20_cal": -22604.18,
+        "se": 147.92,
+        "sh18_fin": -8116.23,
+        "sh18_cal": -8161.05
+      },
+      {
+        "m": 8,
+        "name": "r1_mixed_uv",
+        "q2": 0.473303,
+        "q3": 0.247741,
+        "q4": 0.135175,
+        "q5": 0.060069,
+        "opt20_fin": -38019.95,
+        "opt20_cal": -38089.8,
+        "se": 143.4,
+        "sh18_fin": -9777.13,
+        "sh18_cal": -9818.77
+      },
+      {
+        "m": 8,
+        "name": "diag_E11_to_E44",
+        "q2": 0.423763,
+        "q3": 0.21096,
+        "q4": 0.112717,
+        "q5": 0.061479,
+        "opt20_fin": -7434.43,
+        "opt20_cal": -7685.04,
+        "se": 142.46,
+        "sh18_fin": -2939.24,
+        "sh18_cal": -3029.79
+      },
+      {
+        "m": 8,
+        "name": "singular_kronecker_L_plus_r1",
+        "q2": 0.327485,
+        "q3": 0.109519,
+        "q4": 0.034973,
+        "q5": 0.010197,
+        "opt20_fin": -1816.12,
+        "opt20_cal": -2110.59,
+        "se": 126.07,
+        "sh18_fin": -1095.09,
+        "sh18_cal": -1200.48
+      },
+      {
+        "m": 8,
+        "name": "jordan_plus_r1",
+        "q2": 0.311024,
+        "q3": 0.102202,
+        "q4": 0.034774,
+        "q5": 0.012083,
+        "opt20_fin": -322.23,
+        "opt20_cal": -582.81,
+        "se": 124.32,
+        "sh18_fin": -372.26,
+        "sh18_cal": -466.4
+      },
+      {
+        "m": 8,
+        "name": "companion_field_powers",
+        "q2": 0.289121,
+        "q3": 0.083259,
+        "q4": 0.023829,
+        "q5": 0.006762,
+        "opt20_fin": 50.76,
+        "opt20_cal": -211.98,
+        "se": 120.81,
+        "sh18_fin": -140.63,
+        "sh18_cal": -236.01
+      },
+      {
+        "m": 8,
+        "name": "companion_2plane_plus1",
+        "q2": 0.288747,
+        "q3": 0.08295,
+        "q4": 0.02362,
+        "q5": 0.006618,
+        "opt20_fin": 70.16,
+        "opt20_cal": -182.46,
+        "se": 120.74,
+        "sh18_fin": -131.04,
+        "sh18_cal": -222.76
+      },
+      {
+        "m": 8,
+        "name": "block_f4_mix",
+        "q2": 0.310004,
+        "q3": 0.101354,
+        "q4": 0.034393,
+        "q5": 0.011968,
+        "opt20_fin": -395.8,
+        "opt20_cal": -674.86,
+        "se": 124.18,
+        "sh18_fin": -383.18,
+        "sh18_cal": -484.09
+      },
+      {
+        "m": 8,
+        "name": "random_full_rank",
+        "q2": 0.290078,
+        "q3": 0.084326,
+        "q4": 0.024533,
+        "q5": 0.007172,
+        "opt20_fin": 130.46,
+        "opt20_cal": -59.61,
+        "se": 120.93,
+        "sh18_fin": -128.76,
+        "sh18_cal": -197.7
+      }
+    ]
+  }
+}

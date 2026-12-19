@@ -1,0 +1,129 @@
+{
+  "branch": "C-Wall 3 Strike (r-Block Frobenius-Schur Breakthrough)",
+  "date": "2026-12-17",
+  "status": "OPEN",
+  "standing_asymptotic_champion": {
+    "base": 1.41421356,
+    "law": "r=2 Frobenius-Schur: t*(2k) <= 2*(2^k - 1) + t*(k), t*(2k-1) <= 2*(2^k - 1)",
+    "witnesses": {
+      "S20_m6": 20,
+      "S30_m7": 30,
+      "S38_m8": 38,
+      "S62_m9": 62,
+      "S76_m10": 76
+    }
+  },
+  "r3_single_orbit_obstruction": {
+    "theorem": "Single-orbit r>=3 Frobenius-Schur Binary-Carry / Digit-Collision Obstruction",
+    "r2_carry_free_uniqueness": "For w_s in {0,1,2}, sum w_s 2^s == 0 mod (2^k-1) iff w in {0^k, 1^k, 2^k}; w=0 (det C) never couples to w in {1,2} for all k >= 1.",
+    "r3_carry_coupling": "For >=3 nonzero block weights, w=3 = 1+2 carries into bit s+1, producing 3*2^0 + 0*2^1 + sum_{s>=2} 2^s = 2^k - 1 (all k>=3) and alternating 3*2^{2j} + 0*2^{2j+1} = 2^k - 1 (even k>=4), coupling det(C) directly to w=3 minors.",
+    "k2_m6_M3_F2_feasibility": "Feasible (low-rank constraints ~68-83/512), min useful |C| >= 8 (t >= 28 > S20=20).",
+    "k3_m9_M3_F2_feasibility": "126 useful (a0,a1,0;b0,b1,0) hits and 420 all-nonzero exact-1 hits (rank 205-341/512), min effective t >= 322 >> S62=62.",
+    "k4_m12_M3_F2_exhaustive_unsat": {
+      "symmetric_a0a10_b0b10_checked": 3780,
+      "symmetric_feasible": 0,
+      "asymmetric_a0a10_b000_checked": 504,
+      "asymmetric_feasible": 0,
+      "all_nonzero_sample_checked": 3359,
+      "all_nonzero_feasible": 0,
+      "total_checked": 7643,
+      "total_feasible": 0,
+      "conclusion": "NO linear combination C subset M_3(F_2) of ANY size 1 <= |C| <= 512 survives at k=4 (N=15), ruling out uniform all-k single-orbit M_3(F_2) lifting."
+    }
+  },
+  "escape_hatch_audit": {
+    "M3_F4_orbit_search_m6": {
+      "a110_b110_rank": "136/924",
+      "a110_b120_rank": "134/924",
+      "a111_b111_rank": "166/924",
+      "a100_b100_rank": "136/924",
+      "duplicate_free_SA_t16_t18": "No exact t<=18 witness found in M_3(F_4) single-orbit SA (best non-trivial dist >= 8/136; dist=1/136 is trivial zero-vector cancellation)."
+    },
+    "jordan_block_unipotent_U_x_F4": {
+      "group_size": 4,
+      "U_B_U_span_rank": "80/600",
+      "U_B_UT_span_rank": "80/600",
+      "contains_1_or_1_plus_detB33": false
+    },
+    "affine_group_Aff1_F4": {
+      "group_size": 12,
+      "span_rank": "20/600",
+      "contains_1_or_1_plus_detB33": false
+    },
+    "noncommutative_GL2_F2": {
+      "group_size": 6,
+      "span_rank": "78/600",
+      "contains_1_or_1_plus_detB33": false
+    },
+    "tower_field_F4star_x_F4star": {
+      "group_size": 9,
+      "span_rank": "33/600",
+      "contains_1_plus_det_I_plus_B33": true,
+      "exact_all_k_theorem": "t_tower_r(r*k) = 2*2^{(r-2)k}*(2^k - 1) + t*((r-1)k) <= 2*(2^{(r-1)k} - 1) + t*(k), asymptotic base = 2^{(r-1)/r}, uniquely minimized at r=2 (sqrt(2) = 1.41421356)."
+    }
+  },
+  "verified_tower_r3_witnesses": {
+    "Tower3_k2_m6": {
+      "m": 6,
+      "t": 32,
+      "base": 1.78179744,
+      "c99_minors": "0/924",
+      "c99_rand_B": "0/1000000",
+      "python_minors": "0/924",
+      "python_rand_B": "0/5000"
+    },
+    "Tower3_k3_m9": {
+      "m": 9,
+      "t": 132,
+      "base": 1.72035996,
+      "c99_minors": "0/48620",
+      "c99_rand_B": "0/1000000",
+      "python_rand_B": "0/2000"
+    }
+  },
+  "general_r_block_asymptotic_analysis": {
+    "hypothetical_carry_free_single_orbit": {
+      "recurrence": "t*(r*k) <= f(r)*(2^k - 1) + t*((r-1)*k)",
+      "if_f_r_poly": "f(r) = O(r^c) => setting k=1 gives polynomial O(m^{c+1}), or r=sqrt(m) gives 2^{O(sqrt(m))}",
+      "if_f_r_exp": "f(r) = 2^{alpha*r} => optimizing r*(m) = sqrt(m/alpha) gives sub-exponential 2^{2*sqrt(alpha*m)} = 2^{O(sqrt(m))}",
+      "status": "BLOCKED for single-orbit M_r(F_2) by the Binary-Carry / Digit-Collision Obstruction at k >= 4."
+    },
+    "proven_tower_field_carry_free_table": [
+      {
+        "r": 2,
+        "tower_base_exact": "2^(1/2)",
+        "tower_base_float": 1.41421356
+      },
+      {
+        "r": 3,
+        "tower_base_exact": "2^(2/3)",
+        "tower_base_float": 1.58740105
+      },
+      {
+        "r": 4,
+        "tower_base_exact": "2^(3/4)",
+        "tower_base_float": 1.68179283
+      },
+      {
+        "r": 5,
+        "tower_base_exact": "2^(4/5)",
+        "tower_base_float": 1.74110113
+      },
+      {
+        "r": 6,
+        "tower_base_exact": "2^(5/6)",
+        "tower_base_float": 1.78179744
+      },
+      {
+        "r": 7,
+        "tower_base_exact": "2^(6/7)",
+        "tower_base_float": 1.81144733
+      },
+      {
+        "r": 8,
+        "tower_base_exact": "2^(7/8)",
+        "tower_base_float": 1.83400809
+      }
+    ]
+  }
+}

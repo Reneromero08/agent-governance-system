@@ -1,0 +1,220 @@
+{
+  "research_gate": "diagnostic research audit only",
+  "date": "2026-12-18",
+  "branch": "c_wall_0_dihedral",
+  "target": "C-Wall 0 (Cyclotomic Subfield-Norm Descent & Multi-Coset Interference Collimation)",
+  "pillar1_subfield_norm_descent": {
+    "pillar": "pillar1_cyclotomic_subfield_norm_descent",
+    "bdgl_exponent": 0.292,
+    "overstretched_modulus": 167772161,
+    "standard_modulus": 12289,
+    "results": [
+      {
+        "n": 16,
+        "overstretched": {
+          "q": 167772161,
+          "sigma": 1.0,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 7,
+          "recovery_rate": 0.5833,
+          "blowup_d1": 4.1553,
+          "blowup_d2": 45.4229,
+          "rho_gh_d1": 0.001809,
+          "c_full": 0.292,
+          "c_sub": 0.146
+        },
+        "standard": {
+          "q": 12289,
+          "sigma": 3.2,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 3,
+          "recovery_rate": 0.25,
+          "blowup_d1": 11.2324,
+          "blowup_d2": 1462.09,
+          "rho_gh_d1": 1.908681,
+          "c_full": 0.292,
+          "c_sub": 0.292
+        }
+      },
+      {
+        "n": 32,
+        "overstretched": {
+          "q": 167772161,
+          "sigma": 1.0,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 10,
+          "recovery_rate": 0.8333,
+          "blowup_d1": 5.8509,
+          "blowup_d2": 197.4135,
+          "rho_gh_d1": 0.002869,
+          "c_full": 0.292,
+          "c_sub": 0.146
+        },
+        "standard": {
+          "q": 12289,
+          "sigma": 3.2,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 0,
+          "recovery_rate": 0.0,
+          "blowup_d1": 17.3172,
+          "blowup_d2": 3872.8876,
+          "rho_gh_d1": 2.727668,
+          "c_full": 0.292,
+          "c_sub": 0.292
+        }
+      },
+      {
+        "n": 64,
+        "overstretched": {
+          "q": 167772161,
+          "sigma": 1.0,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 2,
+          "recovery_rate": 0.1667,
+          "blowup_d1": 8.0471,
+          "blowup_d2": 487.1761,
+          "rho_gh_d1": 0.003949,
+          "c_full": 0.292,
+          "c_sub": 0.292
+        },
+        "standard": {
+          "q": 12289,
+          "sigma": 3.2,
+          "trials": 12,
+          "exact_norm_checks": 12,
+          "recovered": 0,
+          "recovery_rate": 0.0,
+          "blowup_d1": 25.4778,
+          "blowup_d2": 12326.9871,
+          "rho_gh_d1": 4.519524,
+          "c_full": 0.292,
+          "c_sub": 0.292
+        }
+      }
+    ],
+    "threshold_analysis": {
+      "formula": "q_thresh(n, sigma) = 4 * pi * e * sigma^4 * n",
+      "n64_sigma3p2_q_thresh": 229236.75,
+      "n64_sigma1p0_q_thresh": 2186.17,
+      "n32_sigma3p2_q_thresh": 114618.37,
+      "n16_sigma3p2_q_thresh": 57309.19
+    }
+  },
+  "pillar2_multicoset_collimation": {
+    "pillar": "pillar2_multicoset_interference_collimation",
+    "kuperberg_sqrt2": 1.414214,
+    "previous_gamma_range": [
+      2.3635,
+      2.5132
+    ],
+    "results": [
+      {
+        "m": 10,
+        "instances": 10,
+        "k3": {
+          "exact_recovered": 10,
+          "avg_Q": 178.1,
+          "avg_M_states": 14.7,
+          "gamma_interf": 2.364291
+        },
+        "k4": {
+          "exact_recovered": 10,
+          "avg_Q": 225.3,
+          "avg_M_states": 11.9,
+          "gamma_interf": 2.471542
+        }
+      },
+      {
+        "m": 12,
+        "instances": 10,
+        "k3": {
+          "exact_recovered": 10,
+          "avg_Q": 419.9,
+          "avg_M_states": 20.2,
+          "gamma_interf": 2.515487
+        },
+        "k4": {
+          "exact_recovered": 10,
+          "avg_Q": 469.0,
+          "avg_M_states": 15.4,
+          "gamma_interf": 2.561543
+        }
+      },
+      {
+        "m": 14,
+        "instances": 10,
+        "k3": {
+          "exact_recovered": 10,
+          "avg_Q": 569.8,
+          "avg_M_states": 23.7,
+          "gamma_interf": 2.446593
+        },
+        "k4": {
+          "exact_recovered": 10,
+          "avg_Q": 810.9,
+          "avg_M_states": 17.2,
+          "gamma_interf": 2.582647
+        }
+      },
+      {
+        "m": 16,
+        "instances": 10,
+        "k3": {
+          "exact_recovered": 10,
+          "avg_Q": 736.7,
+          "avg_M_states": 23.4,
+          "gamma_interf": 2.381233
+        },
+        "k4": {
+          "exact_recovered": 10,
+          "avg_Q": 1442.4,
+          "avg_M_states": 18.5,
+          "gamma_interf": 2.623564
+        }
+      }
+    ],
+    "total_instances": 40,
+    "total_exact_k3": 40,
+    "total_exact_k4": 40
+  },
+  "pillar3_catalytic_sha256_verifier": {
+    "python_hashlib_sha256": "5267fa65dc9338ec216844481d841ef4a1e1dbb7589dc5d830e20224bdb0ef7b",
+    "sha256_bit_exact_match": true,
+    "normal_run": {
+      "pillar": "pillar3_cyclotomic_descent_sha256_verifier",
+      "tape_bytes": 4096,
+      "sha256_before": "5267fa65dc9338ec216844481d841ef4a1e1dbb7589dc5d830e20224bdb0ef7b",
+      "sha256_after": "5267fa65dc9338ec216844481d841ef4a1e1dbb7589dc5d830e20224bdb0ef7b",
+      "mech1_exact_ok": true,
+      "mech2_exact_ok": true,
+      "tape_restored": true,
+      "status": "PASS"
+    },
+    "kill_corrupt_tape_rc2": {
+      "pillar": "pillar3_cyclotomic_descent_sha256_verifier",
+      "tape_bytes": 4096,
+      "sha256_before": "5267fa65dc9338ec216844481d841ef4a1e1dbb7589dc5d830e20224bdb0ef7b",
+      "sha256_after": "489db67a4eabfc0e3f65103038d4a351949a0f56b2c506e37f2ca2249f2e1b5b",
+      "mech1_exact_ok": true,
+      "mech2_exact_ok": true,
+      "tape_restored": false,
+      "status": "KILL_CORRUPT_TAPE_DETECTED"
+    },
+    "kill_skip_uncompute_rc3": {
+      "pillar": "pillar3_cyclotomic_descent_sha256_verifier",
+      "tape_bytes": 4096,
+      "sha256_before": "5267fa65dc9338ec216844481d841ef4a1e1dbb7589dc5d830e20224bdb0ef7b",
+      "sha256_after": "caaec968c443c183c880c3444090c0191260a73fb044cc97a4d07334e26c6cb2",
+      "mech1_exact_ok": true,
+      "mech2_exact_ok": true,
+      "tape_restored": false,
+      "status": "KILL_SKIP_UNCOMPUTE_DETECTED"
+    }
+  },
+  "remaining_gap_to_break_c_wall_0": "Subfield-norm descent achieves a genuine exponential-factor reduction (c_sub = 0.146 vs BDGL 0.292) only in the overstretched-modulus regime (q > 4*pi*e*sigma^4*n). At standard cryptographic modulus q = 12289 with sigma = 3.2, relative-norm noise blowup (sigma^2 * n) exceeds the subfield Gaussian heuristic (rho_gh_d1 > 1) and saturates q, forcing fallback to full-dimension BDGL (0.292). Multi-coset k-way collimation achieves 40/40 exact D_{2^m} shift recovery and lowers gamma_interf relative to prior 2.3635..2.5132, but remains subexponential in m rather than polynomial."
+}
