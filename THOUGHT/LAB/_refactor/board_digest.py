@@ -1,5 +1,7 @@
 """Local navigation over the original cards. Never infer closure or change evidence."""
 from collections import Counter, defaultdict
+import hashlib
+import json
 import re
 
 if __package__:
@@ -7,6 +9,54 @@ if __package__:
 else:
     import board
     import board_verify
+
+
+def source_review(messages, path):
+    """Private audit metadata only. Never promote a source match into a replay."""
+    if path.is_symlink() or path.parent.is_symlink():
+        raise ValueError("Unexpected review symlink")
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    records = data["records"]
+    checksum = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
+    if data["version"] != 1 or checksum != data["checksum"]:
+        raise ValueError("Invalid local source review")
+    notes = {}
+    for tag, record in records.items():
+        if tag not in messages:
+            continue
+        if messages[tag].version != record["version"]:
+            notes[tag] = "source review outdated"
+            continue
+        files = record["files"]
+        commits = sorted({x["commit"][:12] for x in files if "commit" in x})
+        notes[tag] = " ".join([record["role"], *commits])
+    return notes
+
+
+def relations(messages):
+    """Index both directions by ID. Historical spelling never grants verification."""
+    for tag, msg in messages.items():
+        if msg.parent:
+            yield tag, "reply", msg.parent
+        pins = board.dependencies(tag, msg.body)
+        local = board.LOCAL_REPLY.search(msg.body)
+        links = [("depends", k, h) for k, h in pins.items()]
+        if local:
+            links.append(("local reply", local[1], local[2]))
+        for kind, key, version in links:
+            target = messages.get(key)
+            if not target:
+                kind += " (missing)"
+            elif target.version != version:
+                lf = hashlib.sha256((target.body + "\n").encode()).hexdigest()
+                kind += " (trailing LF, review)" if lf == version else " (changed, review)"
+            yield tag, kind, key
+        for key in sorted(board.mentions(msg)):
+            yield tag, "mentions", key
+        for key, mode in msg.requires.items():
+            yield tag, "requires " + mode, key
 
 
 def review(messages):
@@ -31,8 +81,9 @@ def review(messages):
     return flags
 
 
-def views(messages, shared, remote, flags, sources):
+def views(messages, shared, remote, flags, sources, notes=None, archived=()):
     """Group by resolved ancestry. Keep forks, decisions and negative results searchable."""
+    notes = notes or {}
     threads = defaultdict(list)
     rows, labels, versions = {}, {}, {}
     decisions, signals = [], []
@@ -43,6 +94,9 @@ def views(messages, shared, remote, flags, sources):
                   "SHARED" if remote is None else
                   "PUBLISHED" if msg.body in remote else "COMMITTED")
         source = f"../handoffs/{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
+        if tag in archived:
+            status = "ARCHIVED"
+            source = f"../.board-archive/{tag}.md"
         caution = ", ".join(flags.get(tag, ()))
         state = " / ".join(filter(None, (msg.state, msg.outcome)))
         labels[tag] = f"[{tag}]({source}) · {status} · {state}"
@@ -50,11 +104,23 @@ def views(messages, shared, remote, flags, sources):
         if caution:
             rows[tag] += f" · {caution}"
         versions[tag] = [msg.version, status, caution]
+        if tag in archived:
+            continue
         if msg.state == "Request" or msg.state in board.DISPOSITIONS:
             decisions.append(tag)
         elif msg.verification == "Contradicted" or re.search(
                 r"\b(correction|corrected|retraction|withdrawn|supersedes)\b", msg.headline, re.I):
             signals.append(tag)
+
+    links = ["# Relations", "Search either ID for incoming and outgoing links. Mentions are leads. "
+             "Review mismatches against the original card before reuse."]
+    def reference(key):
+        if key not in messages:
+            return key + " (unavailable)"
+        return labels[key].split(" · ", 1)[0]
+
+    for source, kind, target in relations(messages):
+        links.append(f"- {reference(source)} → {kind} → {reference(target)}")
 
     history = ["# History", "Source links retain original findings, limits and receipts. "
                "Review flags describe the last refresh. A stated outcome is not independent verification."]
@@ -67,13 +133,16 @@ def views(messages, shared, remote, flags, sources):
             msg = messages[tag]
             parent = msg.conversation_parent(messages)
             link = f" · reply to {parent}" if parent else ""
-            history.append(f"- {rows[tag]} · {msg.author} → {msg.recipient}{link} · "
+            note = f" · {notes[tag]}" if tag in notes else ""
+            flag = ", ".join(flags.get(tag, ()))
+            detail = labels[tag] + " · " + msg.headline + (" · " + flag if flag else "")
+            history.append(f"- {detail} · {msg.author} → {msg.recipient}{link}{note} · "
                            + " ".join(sorted(msg.lanes)) + f" · `{msg.version}`")
 
     counts = Counter(v[1] for v in versions.values())
     now = ["# Lab catch-up", f"{len(messages)} cards · {len(threads)} threads · "
            + " · ".join(f"{n} {key}" for key, n in sorted(counts.items())),
-           "[Threads](THREADS.md) · [History](HISTORY.md) · [Original board](../../HORMIGUA_MESSAGE_BOARD.md)",
+           "[Threads](THREADS.md) · [History](HISTORY.md) · [Relations](RELATIONS.md) · [Original board](../../HORMIGUA_MESSAGE_BOARD.md)",
            "## Requests, decisions and corrections"]
     # Surface requests and blocks with any explicit direct dispositions.
     urgent = [t for t in decisions if messages[t].state in {"Request", "Blocked"}]
@@ -85,10 +154,10 @@ def views(messages, shared, remote, flags, sources):
     authors = set()
     for tags in threads.values():
         tag = tags[0]
-        if messages[tag].author in authors:
+        if tag in archived or messages[tag].author in authors:
             continue
         authors.add(messages[tag].author)
         now.append(f"- {rows[tag]} · [{len(tags)} in thread](HISTORY.md#{board.root_id(messages, tag).lower()})")
         if len(authors) == 6:
             break
-    return {"HISTORY.md": history, "THREADS.md": index, "NOW.md": now}, versions, rows
+    return {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now}, versions, rows

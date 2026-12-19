@@ -57,3 +57,55 @@ class Digest(unittest.TestCase):
         for name in ["", "../FEED", "/path", ".feed-next", "a"*65]:
             with self.assertRaises(argparse.ArgumentTypeError):
                 feed.checkpoint_name(name)
+
+    def test_full_headline_and_cross_thread_relations_survive_compaction(self):
+        from dataclasses import replace
+        long = replace(self.c, title="2026-12-15 | " + self.c.tag + " · " + "x" * 130 + " deep link")
+        msg = note("DEE-20261215121000", "Dee",
+                   f"**Depends on** {self.a.tag}@{self.a.version}\nSee {self.b.tag} for the decision.")
+        cards = {**self.cards, long.tag: long, msg.tag: msg}
+        views, _, _ = digest.views(cards, set(), None, {}, set(cards))
+        self.assertIn("deep link", "\n".join(views["HISTORY.md"]))
+        self.assertNotIn("deep link", "\n".join(views["NOW.md"]))
+        for source, kind, target in digest.relations(cards):
+            self.assertTrue(any(source in row and target in row and kind in row
+                                for row in views["RELATIONS.md"]))
+        self.assertIn((msg.tag, "depends", self.a.tag), list(digest.relations(cards)))
+        self.assertIn((msg.tag, "mentions", self.b.tag), list(digest.relations(cards)))
+
+    def test_trailing_newline_pin_is_findable_but_still_fails_validation(self):
+        import hashlib
+        version = hashlib.sha256((self.a.body + "\n").encode()).hexdigest()
+        reply = note(self.b.tag, "Ben", f"**Local reply to** {self.a.tag}@{version}")
+        cards = {self.a.tag: self.a, reply.tag: reply}
+        self.assertFalse(reply.conversation_parent(cards))
+        self.assertEqual(list(digest.relations(cards)), [
+            (reply.tag, "local reply (trailing LF, review)", self.a.tag)])
+
+    def test_private_notes_require_exact_card_version_and_intact_inventory(self):
+        import hashlib
+        import json
+        from unittest.mock import Mock
+        path = Mock()
+        path.is_symlink.return_value = path.parent.is_symlink.return_value = False
+        records = {self.a.tag: {"version": self.a.version, "role": "source only", "files": []}}
+        data = {"version": 1, "records": records,
+                "checksum": hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()}
+        path.read_text.return_value = json.dumps(data)
+        self.assertEqual(digest.source_review(self.cards, path)[self.a.tag], "source only")
+        changed = {self.a.tag: note(self.a.tag, "Ada", "new")}
+        self.assertIn("outdated", digest.source_review(changed, path)[self.a.tag])
+        data["checksum"] = "bad"
+        path.read_text.return_value = json.dumps(data)
+        with self.assertRaises(ValueError):
+            digest.source_review(self.cards, path)
+
+    def test_archived_source_is_searchable_but_not_current(self):
+        tag = self.c.tag
+        views, versions, rows = digest.views(self.cards, set(), set(), {}, set(self.cards),
+                                              archived={tag})
+        self.assertEqual(versions[tag][1], "ARCHIVED")
+        self.assertIn("../.board-archive/" + tag + ".md", rows[tag])
+        for name in ("HISTORY.md", "RELATIONS.md"):
+            self.assertIn(tag, "\n".join(views[name]))
+        self.assertNotIn(tag, "\n".join(views["NOW.md"]))

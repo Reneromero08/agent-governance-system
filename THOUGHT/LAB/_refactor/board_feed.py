@@ -105,15 +105,38 @@ def reference(name):
     return result.stdout.strip() or None
 
 
+def archived_cards(folder, messages, warnings):
+    """Keep private historical cards searchable without reviving them as active work."""
+    if folder.is_symlink():
+        raise ValueError("Unexpected archive symlink")
+    result = {}
+    for path in sorted(folder.glob("*.md"), reverse=True):
+        try:
+            if path.is_symlink() or not path.is_file() or path.stem in messages:
+                raise ValueError("duplicate or nonregular source")
+            body = board.card(path.name, path.read_text(encoding="utf-8"))
+            result[path.stem] = board.Message(*next(board.posts(body)))
+        except (ValueError, OSError) as exc:
+            warnings.append(f"Review archived card {path.name} ({exc})")
+    return result
+
+
 def digest():
     head, remote = reference("HEAD"), reference("refs/remotes/origin/main")
     warnings = []
     text = board.read(warn=warnings.append)
     shared = board.previous(head)
     messages = {tag: board.Message(tag, *row) for tag, *row in board.posts(text) if tag}
+    archived = archived_cards(TARGET.parent.with_name(".board-archive"), messages, warnings)
+    messages.update(archived)
+    try:
+        notes = board_digest.source_review(messages, TARGET.with_name("source-review.json"))
+    except (KeyError, ValueError, TypeError, AttributeError, OSError):
+        notes = {}
+        warnings.append("Local source review unavailable. Check original evidence.")
     views, versions, rows = board_digest.views(
         messages, shared, board.previous(remote) if remote else None, board_digest.review(messages),
-        {path.stem for path in board.CARDS.glob("*.md")})
+        {path.stem for path in board.CARDS.glob("*.md")}, notes, archived)
     stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
     files = {"FEED.md": render(text, shared, head, warnings)}
     for name, lines in views.items():
@@ -197,6 +220,10 @@ def inputs():
         raw = subprocess.check_output(["git", "rev-parse", "--git-path", name], cwd=LAB, text=True)
         path = (LAB / raw.strip()).resolve()
         dirs.setdefault(path.parent, set()).add(path.name)
+    archive = TARGET.parent.with_name(".board-archive")
+    if archive.is_dir() and not archive.is_symlink():
+        dirs[archive] = None
+    dirs[TARGET.parent] = {"source-review.json", "artifact-attachments.tsv"}
     remote = subprocess.check_output(["git", "rev-parse", "--git-path", "refs/remotes/origin/main"],
                                      cwd=LAB, text=True).strip()
     remote = (LAB / remote).resolve()

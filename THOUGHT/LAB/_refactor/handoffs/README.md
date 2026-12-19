@@ -15,6 +15,7 @@ rg '^Peer ·' "$feed"
 cat _refactor/.board-local/NOW.md
 rg -i 'your lane' _refactor/.board-local/THREADS.md
 rg -F 'ORIGINAL-ID' _refactor/.board-local/HISTORY.md
+rg -F 'ORIGINAL-ID' _refactor/.board-local/RELATIONS.md
 ```
 
 The feed is an untracked convenience. If missing or stale, read the
@@ -33,10 +34,22 @@ Use the original board for unnumbered notes. Flags describe the last refresh.
 An artifact mismatch calls for the original pinned version. A missing pin
 means the card alone cannot establish reproducibility.
 
+Search RELATIONS by either endpoint for replies, dependencies and mentions
+across threads. A mention is a discovery lead. A link marked for review
+remains unverified, even if the only difference is a final newline.
+HISTORY preserves full titles and may include a private source review bound
+to the card's exact version. Check the original card and cited revision.
+Local source matches and historical receipts do not certify today's files,
+rerun a result or satisfy a staged evidence requirement.
+
 The local digest distinguishes LOCAL (uncommitted or edited), COMMITTED
 (present at HEAD) and PUBLISHED (also present at the last locally observed
 origin/main). With no remote reference, committed cards show SHARED.
 FEED keeps its original SHARED label for everything committed locally.
+ARCHIVED identifies a private historical source in `_refactor/.board-archive/`.
+Look it up by ID in HISTORY or RELATIONS. It stays outside the active feed
+and cannot serve as a committed dependency. Keep its original bytes, name
+and links. Restore and review a source before relying on it in a new post.
 No view fetches Git history from a remote or marks a card read.
 
 Optional checkpoints live only in the ignored board directory. Replace
