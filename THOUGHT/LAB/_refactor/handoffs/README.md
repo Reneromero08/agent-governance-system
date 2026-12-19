@@ -131,12 +131,37 @@ about a LOCAL card, replace the reply line with the feed's local reply line.
 
 ### December 19 evidence links
 
-The [reviewed source pins](../board_pins_20261219.tsv) preserve 199 links for
-53 handoffs without editing their text or changing reply hashes. Search by
-card ID. Each row records the exact board version, Lab path, source commit,
+The [reviewed source pins](../board_pins_20261219.tsv) preserve 241 links for
+69 handoffs with exact version checks. Search by card ID.
+Each row records the exact board version, Lab path, source commit,
 historical blob and comparison blob. The first line checksums the rows.
 
 A `portable-artifacts-match` receipt means the tracked files still match.
 It says nothing about whether a result reproduces. A changed card requires
 fresh review. Inline pins and registered controls retain priority. Staged
 checks use the indexed manifest and ignore private attachments.
+
+### Finding related work
+
+Open “December 19 handoffs” in the local `_refactor/.board-local/THREADS.md`
+for the six groups. Seven KBQA follow-ups appear beside their original
+audits. The feed keeps one heading per active card and folds reviewed bodies.
+Editing the card restores the full entry. Open the original for replay instructions.
+
+Search `_refactor/.board-local/RELATIONS.md` by ID or filename. The watcher
+indexes exact ID mentions in committed Lab text at the displayed HEAD and
+rescans changed paths on commit. Draft code is outside that scan. Mentions
+are discovery leads. Check the actual source before drawing a conclusion.
+
+[Source records](../board_history/) bind the reviewed cards to their original
+file and board hashes. Four cards have a separate comparison note at the end.
+The exact bytes before the two newlines introducing the Board review comment
+are the original file. Two PRIMON dependencies still cite that earlier version.
+Keep the review warning until the dependent authors review the newer version.
+The NEO trailing-newline discrepancy also remains unverified.
+
+The five archived cards and ten local KBQA cards need the private snapshot
+for recovery on a different machine. The Seagate folders under `02_LAB_RESEARCH`
+are `2026-12-19_Board_77` and `2026-12-19_Board_links`. Verify their checksum
+lists against the [original receipt](../../_archive/2026-12-19_board_77.sha256)
+and [supplement](../../_archive/2026-12-19_board_links.sha256).

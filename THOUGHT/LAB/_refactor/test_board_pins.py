@@ -4,7 +4,11 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from . import board, board_verify as verify
+if __package__:
+    from . import board, board_verify as verify
+else:
+    import board
+    import board_verify as verify
 
 
 class PortablePins(unittest.TestCase):

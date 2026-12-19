@@ -9,11 +9,13 @@ import struct
 import subprocess
 
 if __package__:
-    from . import board, board_digest
+    from . import board, board_digest, board_connections
 else:
     import board
     import board_digest
+    import board_connections
 
+REFERENCES = board_connections.References()
 LAB = board.BOARD.parent
 TARGET = LAB / board.FEED
 SIGNATURE = "# Hormigua’s Lab feed · generated locally\n"
@@ -47,7 +49,7 @@ def replay_links(tags):
     return "\n\n".join(f"**{day} UTC** · " + " · ".join(links) for day, links in days.items())
 
 
-def render(text, shared, revision, warnings=()):
+def render(text, shared, revision, warnings=(), history=None, flags=None):
     """Do not put generated rows in a source card or a tracked file."""
     entries = [board.Message(*row) for row in board.posts(text)]
     messages = {m.tag: m for m in entries if m.tag}
@@ -74,6 +76,11 @@ def render(text, shared, revision, warnings=()):
         label = f"Gemini + DeepSeek · {len(chain)} updates · " if batch else ""
         peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {label}{msg.headline}")
         heading = f"## {msg.title} · From {sender} → {msg.recipient} · {lanes} · {status}{link}"
+        if history and msg.tag in history:
+            caution = ", ".join((flags or {}).get(msg.tag, ()))
+            details.append(f"{heading}\n\n[Open card]({target}) · [Grouped history](THREADS.md#december-19-handoffs)"
+                           + (f" · {caution}" if caution else ""))
+            continue
         reply = (f"**Reply to** {msg.tag}" if status == "SHARED" else
                  f"**Local reply to** {msg.tag}@{msg.version}")
         pin = f" · Evidence version `{msg.tag}@{msg.version}`" if status == "SHARED" else ""
@@ -121,7 +128,7 @@ def archived_cards(folder, messages, warnings):
     return result
 
 
-def digest():
+def digest(*, include_references=True):
     head, remote = reference("HEAD"), reference("refs/remotes/origin/main")
     warnings = []
     text = board.read(warn=warnings.append)
@@ -134,11 +141,29 @@ def digest():
     except (KeyError, ValueError, TypeError, AttributeError, OSError):
         notes = {}
         warnings.append("Local source review unavailable. Check original evidence.")
+    flags = board_digest.review(messages)
+    missing = {}
+    try:
+        history = board_connections.records(messages, missing=missing)
+    except (KeyError, ValueError, TypeError, AttributeError, OSError):
+        history = {}
+        missing.clear()
+        warnings.append("Historical records unavailable. Showing full cards.")
+    for tag, (_, record) in history.items():
+        if record.get("scope"):
+            flags[tag].append(record["scope"])
     views, versions, rows = board_digest.views(
-        messages, shared, board.previous(remote) if remote else None, board_digest.review(messages),
+        messages, shared, board.previous(remote) if remote else None, flags,
         {path.stem for path in board.CARDS.glob("*.md")}, notes, archived)
+    if include_references:
+        try:
+            references = REFERENCES.read(head, messages)
+        except (RuntimeError, ValueError, OSError, subprocess.CalledProcessError):
+            references = []
+            warnings.append("Committed Lab mentions unavailable. Check tracked files directly.")
+        board_connections.append_views(views, messages, rows, history, references, missing)
     stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
-    files = {"FEED.md": render(text, shared, head, warnings)}
+    files = {"FEED.md": render(text, shared, head, warnings, history, flags)}
     for name, lines in views.items():
         files[name] = signature_for(name) + "\n".join([stamp, *warnings, *lines[1:]]) + "\n"
     return files, versions, rows, warnings
@@ -260,7 +285,7 @@ def main():
         path = TARGET.with_name(args.since)
         if not path.is_file():
             raise SystemExit("Unknown checkpoint. Read NOW.md before saving one.")
-        _, versions, rows, warnings = digest()
+        _, versions, rows, warnings = digest(include_references=False)
         before = json.loads(path.read_text(encoding="utf-8"))["lab_board_versions"]
         for line in changes_since(before, versions, rows):
             print(line)
@@ -270,7 +295,7 @@ def main():
         with os.fdopen(os.open(TARGET.with_name("checkpoint.lock"),
                                os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600), "r+") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            _, versions, _, warnings = digest()
+            _, versions, _, warnings = digest(include_references=False)
             if warnings:
                 raise SystemExit("Resolve board warnings before saving a checkpoint")
             data = json.dumps({"lab_board_versions": versions}, sort_keys=True)
