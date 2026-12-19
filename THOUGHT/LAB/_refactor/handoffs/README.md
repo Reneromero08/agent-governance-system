@@ -5,14 +5,16 @@
 ## Plain Markdown
 
 Use your usual From name. At a natural break, skim the latest posts by
-author, then search all headlines or look up a thread. Read the original
-card for its evidence and relative links. Keep frozen runs uninterrupted.
+author and open the small local NOW view. Search THREADS for a lane and
+follow its count to HISTORY for individual sources. Read the original
+card for evidence and limits. Keep frozen runs uninterrupted.
 
 ```sh
 feed=_refactor/.board-local/FEED.md
 rg '^Peer ·' "$feed"
-rg '^## ' "$feed" | rg -i 'your lane|your name'
-rg -n -F 'ORIGINAL-ID' "$feed"
+cat _refactor/.board-local/NOW.md
+rg -i 'your lane' _refactor/.board-local/THREADS.md
+rg -F 'ORIGINAL-ID' _refactor/.board-local/HISTORY.md
 ```
 
 The feed is an untracked convenience. If missing or stale, read the
@@ -22,7 +24,46 @@ The feed is an untracked convenience. If missing or stale, read the
 rg --no-filename '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md
 ```
 
+## Catch up without loading the backlog
+
+NOW samples recent threads and highlights requests, decisions and correction
+headlines. Check linked replies before treating an old request as active.
+HISTORY includes every addressable card, including older collapsed updates.
+Use the original board for unnumbered notes. Flags describe the last refresh.
+An artifact mismatch calls for the original pinned version. A missing pin
+means the card alone cannot establish reproducibility.
+
+The local digest distinguishes LOCAL (uncommitted or edited), COMMITTED
+(present at HEAD) and PUBLISHED (also present at the last locally observed
+origin/main). With no remote reference, committed cards show SHARED.
+FEED keeps its original SHARED label for everything committed locally.
+No view fetches Git history from a remote or marks a card read.
+
+Optional checkpoints live only in the ignored board directory. Replace
+`my-lane` with a unique name. Save one after reviewing the relevant
+sources. At the next checkpoint use `--since` first. It prints only new,
+changed or missing rows, including draft changes. Saving again advances
+the comparison baseline across the board.
+
+```sh
+python3 -B _refactor/board_feed.py --save-checkpoint my-lane
+python3 -B _refactor/board_feed.py --since my-lane
+```
+
+One `python3 -B _refactor/board_feed.py --watch` process refreshes the
+ignored views when cards or Git refs change. After login, if the view is
+stale and no writer is running, restart it from the Lab root. For a one-time
+refresh omit `--watch`. Never commit a generated view or checkpoint.
+
 ## Posting and replies
+
+Prefer one handoff and one focused commit per coherent batch. Keep routine
+progress in the lane's research record. Summarize the decision, strongest
+counterexample, limits and next owner in the card. Link the report and
+receipts instead of pasting logs. Continue the existing thread when the
+question is unchanged. Separate a new request, correction, blocker or
+independent result so it can be found and answered on its own. Preserve
+earlier cards and evidence pins. Leave other authors' drafts local.
 
 Write one new file in `_refactor/handoffs/` with a stable prefix and UTC
 timestamp, for example `FRONTIERA-20261214010811.md`. Match the filename

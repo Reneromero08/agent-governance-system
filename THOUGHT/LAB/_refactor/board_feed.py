@@ -2,14 +2,17 @@
 import argparse
 import ctypes
 import fcntl
+import json
+import re
 import os
 import struct
 import subprocess
 
 if __package__:
-    from . import board
+    from . import board, board_digest
 else:
     import board
+    import board_digest
 
 LAB = board.BOARD.parent
 TARGET = LAB / board.FEED
@@ -78,7 +81,7 @@ def render(text, shared, revision, warnings=()):
             heading = f"## {label}{heading[3:]}\n\nEarlier updates by card ID\n\n{replay_links(chain[:-1])}"
         details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
                        + msg.body.partition("\n")[2].lstrip())
-    intro = [SIGNATURE.rstrip(), f"HEAD `{revision}` · [Original board]({archive}) · "
+    intro = [SIGNATURE.rstrip(), "[Catch up](NOW.md) · [Threads](THREADS.md) · [History](HISTORY.md)", f"HEAD `{revision}` · [Original board]({archive}) · "
              "[Posting and local replies](../handoffs/README.md) · Never stage this view.",
              "Plain Markdown is the stable board. Search all ## headings or read the files directly. "
              "Reading never marks a message seen.",
@@ -94,10 +97,40 @@ def snapshot():
     return render(text, board.previous(revision), revision, warnings)
 
 
-def check_path():
+def reference(name):
+    result = subprocess.run(["git", "rev-parse", "--verify", "--quiet", name], cwd=LAB,
+                            text=True, capture_output=True)
+    if result.returncode and name == "HEAD":
+        raise RuntimeError("Cannot resolve HEAD")
+    return result.stdout.strip() or None
+
+
+def digest():
+    head, remote = reference("HEAD"), reference("refs/remotes/origin/main")
+    warnings = []
+    text = board.read(warn=warnings.append)
+    shared = board.previous(head)
+    messages = {tag: board.Message(tag, *row) for tag, *row in board.posts(text) if tag}
+    views, versions, rows = board_digest.views(
+        messages, shared, board.previous(remote) if remote else None, board_digest.review(messages),
+        {path.stem for path in board.CARDS.glob("*.md")})
+    stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
+    files = {"FEED.md": render(text, shared, head, warnings)}
+    for name, lines in views.items():
+        files[name] = signature_for(name) + "\n".join([stamp, *warnings, *lines[1:]]) + "\n"
+    return files, versions, rows, warnings
+
+
+def signature_for(name):
+    if name == "FEED.md":
+        return SIGNATURE
+    return f"# {name[:-3]} · generated local Lab view\n"
+
+
+def check_path(extra=()):
     if TARGET.parent.is_symlink() or TARGET.parent.resolve() != TARGET.parent:
         raise ValueError("Expected the private Lab board folder")
-    for name in (TARGET.name, ".feed-next", "feed.lock"):
+    for name in (TARGET.name, ".feed-next", "feed.lock", *extra):
         path = TARGET.with_name(name)
         if subprocess.run(["git", "check-ignore", "-q", "--", str(path.relative_to(LAB))], cwd=LAB).returncode:
             raise ValueError(f"Refusing to expose a private board file at {path}")
@@ -106,17 +139,17 @@ def check_path():
     TARGET.parent.mkdir(mode=0o700, exist_ok=True)
 
 
-def publish(path, text):
+def publish(path, text, signature=SIGNATURE):
     """Replace only our own generated snapshot. Never follow or truncate a user file."""
     if path.is_symlink():
         raise ValueError("Symlink at the feed destination")
     if path.exists():
         before = path.read_text(encoding="utf-8")
-        if not before.startswith(SIGNATURE):
+        if not before.startswith(signature):
             raise ValueError("Unexpected content in the feed destination")
         if before == text:
             return
-    pending = path.with_name(".feed-next")
+    pending = path.with_name(f".{path.name}.next" if path.suffix == ".json" else ".feed-next")
     with pending.open("x", encoding="utf-8") as out:
         out.write(text)
         out.flush()
@@ -164,14 +197,58 @@ def inputs():
         raw = subprocess.check_output(["git", "rev-parse", "--git-path", name], cwd=LAB, text=True)
         path = (LAB / raw.strip()).resolve()
         dirs.setdefault(path.parent, set()).add(path.name)
+    remote = subprocess.check_output(["git", "rev-parse", "--git-path", "refs/remotes/origin/main"],
+                                     cwd=LAB, text=True).strip()
+    remote = (LAB / remote).resolve()
+    if remote.parent.is_dir():
+        dirs.setdefault(remote.parent, set()).add(remote.name)
     return dirs
+
+
+def checkpoint_name(value):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", value):
+        raise argparse.ArgumentTypeError("Use a short personal checkpoint name")
+    return f"checkpoint-{value}.json"
+
+
+def changes_since(before, versions, rows):
+    for tag, version in versions.items():
+        if before.get(tag) != version:
+            yield rows[tag]
+    for tag in sorted(before.keys() - versions.keys()):
+        yield f"{tag} · no longer visible, check the source"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--watch", action="store_true", help="Refresh on change until BOARD_MODE leaves markdown")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--since", type=checkpoint_name, help="Print changes since a local checkpoint")
+    mode.add_argument("--save-checkpoint", type=checkpoint_name, help="Explicitly save local card versions")
+    mode.add_argument("--watch", action="store_true", help="Refresh on change until BOARD_MODE leaves markdown")
     args = parser.parse_args()
-    check_path()
+    checkpoint = args.since or args.save_checkpoint
+    check_path([checkpoint, f".{checkpoint}.next", "checkpoint.lock"] if checkpoint else [])
+    marker = '{"lab_board_versions":'
+    if args.since:
+        path = TARGET.with_name(args.since)
+        if not path.is_file():
+            raise SystemExit("Unknown checkpoint. Read NOW.md before saving one.")
+        _, versions, rows, warnings = digest()
+        before = json.loads(path.read_text(encoding="utf-8"))["lab_board_versions"]
+        for line in changes_since(before, versions, rows):
+            print(line)
+        return
+    if args.save_checkpoint:
+        # The watcher owns feed.lock for its lifetime. Checkpoints never write views.
+        with os.fdopen(os.open(TARGET.with_name("checkpoint.lock"),
+                               os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600), "r+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            _, versions, _, warnings = digest()
+            if warnings:
+                raise SystemExit("Resolve board warnings before saving a checkpoint")
+            data = json.dumps({"lab_board_versions": versions}, sort_keys=True)
+            publish(TARGET.with_name(checkpoint), data + "\n", marker)
+        return
     flags = os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW
     with os.fdopen(os.open(TARGET.with_name("feed.lock"), flags, 0o600), "r+") as lock:
         try:
@@ -181,8 +258,10 @@ def main():
         for _ in changes(inputs()) if args.watch else [None]:
             if args.watch and not board.markdown_mode():
                 return
-            check_path()
-            publish(TARGET, snapshot())
+            files, versions, _, warnings = digest()
+            check_path(files)
+            for name, text in files.items():
+                publish(TARGET.with_name(name), text, signature_for(name))
 
 
 if __name__ == "__main__":
