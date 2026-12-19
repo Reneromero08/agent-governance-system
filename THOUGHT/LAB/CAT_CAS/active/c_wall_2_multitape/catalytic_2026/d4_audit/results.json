@@ -1,0 +1,428 @@
+{
+  "census_sha256": "ae92563a75fb85bd240ad2aed8746f7bc24acb8d207fb8b5fba71b084beccba1",
+  "classification": {
+    "checked_planes": 10620,
+    "classes": 54600,
+    "incidences": [
+      30525,
+      224989800,
+      73609935000,
+      939993514800,
+      59561812800,
+      2116800
+    ],
+    "labeled": 75178348846,
+    "minimal": [
+      [
+        4388,
+        2099
+      ],
+      [
+        4388,
+        2188
+      ],
+      [
+        4388,
+        2189
+      ],
+      [
+        9288,
+        4388
+      ],
+      [
+        9560,
+        4388
+      ],
+      [
+        10257,
+        4388
+      ],
+      [
+        10258,
+        4388
+      ],
+      [
+        10259,
+        4388
+      ],
+      [
+        10327,
+        4388
+      ],
+      [
+        10330,
+        4388
+      ],
+      [
+        10333,
+        4388
+      ],
+      [
+        10373,
+        4388
+      ],
+      [
+        10374,
+        4388
+      ],
+      [
+        10375,
+        4388
+      ],
+      [
+        10376,
+        4388
+      ],
+      [
+        10381,
+        4388
+      ],
+      [
+        10383,
+        4388
+      ],
+      [
+        10405,
+        4388
+      ],
+      [
+        10424,
+        4388
+      ],
+      [
+        10456,
+        4388
+      ],
+      [
+        10461,
+        4388
+      ]
+    ],
+    "sat": 41732,
+    "unsat": 12868,
+    "widths": {
+      "10": {
+        "certificate_sizes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "classes": 1,
+        "grades_sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+        "mass": 33600,
+        "proof_rows": [],
+        "sat": 1,
+        "sat_mass": 33600,
+        "states_checked": 16384,
+        "unsat": 0
+      },
+      "11": {
+        "certificate_sizes_sha256": "ee57f0fc76ee0c8cce4110ccfc7002cf0f5907bf00b5073b334404c10a8c9db1",
+        "classes": 1195,
+        "grades_sha256": "4e79266a667908ad06806a2d025cd73842d247cb7a457e31db7b72c8e5850440",
+        "mass": 1921348800,
+        "proof_rows": [
+          2110,
+          4164
+        ],
+        "sat": 611,
+        "sat_mass": 1084305600,
+        "states_checked": 20021248,
+        "unsat": 584
+      },
+      "12": {
+        "certificate_sizes_sha256": "7123f5c33ba14f119ff26e100617b8039541127a72307918b5563090a576ccbf",
+        "classes": 46190,
+        "grades_sha256": "54a0bc58606948b16e4844b0b1e48466944314bde969a4b4c49d5459891b9974",
+        "mass": 62666234320,
+        "proof_rows": [
+          40,
+          8198
+        ],
+        "sat": 37100,
+        "sat_mass": 43285216720,
+        "states_checked": 2431385600,
+        "unsat": 9090
+      },
+      "13": {
+        "certificate_sizes_sha256": "4e9c37e053918394a1038af5cb3585f1caf8f507e0fc8f99798bb1e24648a79a",
+        "classes": 7052,
+        "grades_sha256": "99b458b44d8629c84f2c0abeffd81f9b6545e2dd5dc4c4d825e63246be62ae97",
+        "mass": 10515705000,
+        "proof_rows": [
+          80,
+          15742
+        ],
+        "sat": 3879,
+        "sat_mass": 3270201000,
+        "states_checked": 508428288,
+        "unsat": 3173
+      },
+      "14": {
+        "certificate_sizes_sha256": "b3ffed637342fdad30dc4037a91eef2f772151e909e7fff0b34d6163e7694c6d",
+        "classes": 157,
+        "grades_sha256": "e0093c35345e8a037ce3d307b2676cc68f6c6b22f172d87b07555fe70cf97544",
+        "mass": 74996600,
+        "proof_rows": [
+          652,
+          15884
+        ],
+        "sat": 136,
+        "sat_mass": 39313400,
+        "states_checked": 35651584,
+        "unsat": 21
+      },
+      "15": {
+        "certificate_sizes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "classes": 4,
+        "grades_sha256": "bb72b4e4eb29dc59328668f32e0511e3ac0e5ce4026b1591965216e49ca1f5d7",
+        "mass": 30525,
+        "proof_rows": [],
+        "sat": 4,
+        "sat_mass": 30525,
+        "states_checked": 2097152,
+        "unsat": 0
+      },
+      "16": {
+        "certificate_sizes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "classes": 1,
+        "grades_sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+        "mass": 1,
+        "proof_rows": [],
+        "sat": 1,
+        "sat_mass": 1,
+        "states_checked": 1048576,
+        "unsat": 0
+      }
+    }
+  },
+  "coordinates": {
+    "by_control_gains": [
+      241,
+      240,
+      224
+    ],
+    "by_control_misses": [
+      [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        11,
+        16,
+        32,
+        34,
+        64,
+        68,
+        96,
+        128,
+        208
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        11,
+        16,
+        32,
+        34,
+        64,
+        68,
+        96,
+        128,
+        208,
+        242
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        11,
+        16,
+        32,
+        34,
+        47,
+        64,
+        68,
+        81,
+        96,
+        127,
+        128,
+        159,
+        174,
+        187,
+        191,
+        208,
+        221,
+        223,
+        239,
+        244,
+        247,
+        249,
+        251,
+        253,
+        254,
+        255
+      ]
+    ],
+    "classes": 1195,
+    "codes_sha256": "b051444516dc94f7dfebf38c0159668140e0b076b9b7f8265589ec6e95ef1cb7",
+    "first_min_weight_mask": 19,
+    "fresh": 1129,
+    "fresh_paired": {
+      "cases": 1129,
+      "paired": {
+        "000": 600,
+        "333": 3,
+        "334": 107,
+        "344": 36,
+        "434": 28,
+        "444": 355
+      },
+      "r3": [
+        146,
+        138,
+        3
+      ],
+      "r4": [
+        529,
+        529,
+        529
+      ],
+      "r4_union": 529,
+      "rejected": 529
+    },
+    "fresh_sat": 600,
+    "labels_sha256": "469d7221ec5646ca0599b67db31c652bbfaad94513c84ca53e02ab5545fb61a6",
+    "misses_after_mask3": [
+      [
+        1,
+        2,
+        8,
+        11
+      ],
+      [
+        1,
+        2,
+        8,
+        11
+      ],
+      [
+        1,
+        2,
+        8,
+        11,
+        244,
+        247,
+        253,
+        254
+      ]
+    ],
+    "original": {
+      "cases": 68,
+      "paired": {
+        "000": 11,
+        "044": 1,
+        "333": 6,
+        "334": 2,
+        "343": 1,
+        "344": 2,
+        "433": 1,
+        "443": 1,
+        "444": 43
+      },
+      "r3": [
+        11,
+        9,
+        9
+      ],
+      "r4": [
+        56,
+        57,
+        57
+      ],
+      "r4_union": 57,
+      "rejected": 57
+    },
+    "paired": {
+      "cases": 1195,
+      "paired": {
+        "000": 611,
+        "333": 6,
+        "334": 117,
+        "344": 39,
+        "434": 31,
+        "444": 391
+      },
+      "r3": [
+        162,
+        154,
+        6
+      ],
+      "r4": [
+        584,
+        584,
+        584
+      ],
+      "r4_union": 584,
+      "rejected": 584
+    },
+    "sat": 611,
+    "sat_mass": 1084305600,
+    "unsat": 584,
+    "unsat_mass": 837043200,
+    "working_second_masks": 87
+  },
+  "exact": {
+    "certificates_sha256": "e5d9ce2196fe054db78b1b8e9975ea7dd89f814201661b67febd6fc3d406a17b",
+    "checked_sat_states": 20021248,
+    "checked_unsat_rows": 2111020,
+    "classes": 1195,
+    "fresh": 1129,
+    "fresh_sat": 600,
+    "labels_sha256": "469d7221ec5646ca0599b67db31c652bbfaad94513c84ca53e02ab5545fb61a6",
+    "sat": 611,
+    "sat_mass": 1084305600,
+    "unsat": 584,
+    "unsat_mass": 837043200
+  },
+  "protocol_sha256": "af6085fecbfdc3dcd757010e949803b82d882c018ec50d94cb733a8fa2a25fd2",
+  "quick": {
+    "corruptions": 42,
+    "planes": 21,
+    "proper_lines": 63,
+    "raw_sha256": "8c6bfd8dbbdc4832a3e870e100bef0451cd1d70418b2d8550d21ebddf61aab28",
+    "raw_sizes": [
+      2280,
+      3874,
+      4634,
+      6620,
+      14972,
+      652,
+      3318,
+      1742,
+      14442,
+      14654,
+      14754,
+      12350,
+      13492,
+      13584,
+      6826,
+      8428,
+      12360,
+      13320,
+      11932,
+      15318,
+      15884
+    ]
+  },
+  "sources": {
+    "i6_exact_solver.c": "401a42ba3f026b3217aea48b0524d1b2e0749b1215cf6037b4b4f7d155f6fc22",
+    "i6_gluing_results.json": "27a080e361d73cebaac1a29433804d4c50e05be1f56a4f0bf660c7ff73adf5ba",
+    "i6_gluing_strike.py": "2278baee24456f49f445d78d8e2073ebdedc2109cae1c4d32ed87ed06c655f37"
+  }
+}
