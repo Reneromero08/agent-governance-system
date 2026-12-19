@@ -1,0 +1,174 @@
+{
+  "NEO-20261215042113": {
+    "original_sha256": "2f0844d7275b3ea3d68e43da573ebe1a6678fa8433ce3f929a005241c6403e48",
+    "original_version": "6bb620cb92a4d4b0aa35c57abd21edb937736b9bd5b2565e163aefe8db473045",
+    "version": "f15983ac62f715c1864d90288888dc2a696686b875084dcc41bd7e12a4646244",
+    "scope": "historical comparison only"
+  },
+  "NEO-20261215062017": {
+    "original_sha256": "bd195c1a55e6733b3a94d19346bce89af27e825f7497a3a223a241dc68fc5f51",
+    "original_version": "35c346f08f6f9b427dd863c227f9ee91a0cb9084add1e6e55b3f2bff781f8a36",
+    "version": "35c346f08f6f9b427dd863c227f9ee91a0cb9084add1e6e55b3f2bff781f8a36",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/qwen35-08b-v10-loan.json",
+        "commit": "93835200df66d422c7792a19c9eb20379f9a3d34",
+        "blob": "4bd7c055a4c549bae3e9cb799a5fac5e72a11722",
+        "sha256": "99a788d1fb6ac2c45090d85c34de9df8ba1380f2af26e7d9d6eb5bc128556952"
+      }
+    ]
+  },
+  "NEO-20261215065842": {
+    "original_sha256": "55bf582bad2be6cbf786e923bf596b6fa2f174bdc372a90d18d3c0e8cea7c83d",
+    "original_version": "48de437e46febf03a7cfd7780147dfa98cf9bd62e236d10a4e7188cfc1c2c13b",
+    "version": "48de437e46febf03a7cfd7780147dfa98cf9bd62e236d10a4e7188cfc1c2c13b",
+    "role": "Neo3000 corroborating record",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/ags-v11-registry.json",
+        "commit": "6256124fa9650ec1d312f6232c0b3b77cf4484a2",
+        "blob": "3273d793a3a09ea66e061f5df6ce28e144431ade",
+        "sha256": "604caf11f90408263ccf0c36d8fc93843b94482e93a3f4af12f17bfcf2239277"
+      }
+    ]
+  },
+  "NEO-20261215070216": {
+    "original_sha256": "c9b0dbf136541bd26e636a3475509bc7a45406fa5d80509de564cbb1f8ad2a50",
+    "original_version": "6869228fa7d31a5e153e2923fbb56ab8c48546be9bd5ab3ba2ad92b5083b60c8",
+    "version": "6869228fa7d31a5e153e2923fbb56ab8c48546be9bd5ab3ba2ad92b5083b60c8",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/qwen35-08b-v11-modules.json",
+        "commit": "7d1217e2344446b0ed9b1b3a3c18d2abceba6022",
+        "blob": "05865164c6a0a087bb9624db59cb2710a4d17491",
+        "sha256": "5082e1054db2ed554dd2676382685404c742de7255b02e3cfad2f2ce734a299a"
+      }
+    ]
+  },
+  "NEO-20261215071047": {
+    "original_sha256": "8c68354f552cf5295e3b406fb0962fd9ab7c64967457cf7914680eace9e4f0a2",
+    "original_version": "b313bdcdec0d5c34368aba4156de6fd7cc0744739aef16f42b937375a821f4ce",
+    "version": "b313bdcdec0d5c34368aba4156de6fd7cc0744739aef16f42b937375a821f4ce",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/ags-v11-registry.json",
+        "commit": "6256124fa9650ec1d312f6232c0b3b77cf4484a2",
+        "blob": "3273d793a3a09ea66e061f5df6ce28e144431ade",
+        "sha256": "604caf11f90408263ccf0c36d8fc93843b94482e93a3f4af12f17bfcf2239277"
+      }
+    ]
+  },
+  "NEO-20261215075651": {
+    "original_sha256": "57b1dd5bdb92cdcd9adb92120c3b237838934e14624b678be623dbc12c5d9de0",
+    "original_version": "bbd1bb8156b600060e6597328c27cd1dc3dc1bc899b173710462f9666c28576b",
+    "version": "bbd1bb8156b600060e6597328c27cd1dc3dc1bc899b173710462f9666c28576b",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/qwen35-08b-v11-greedy32.json",
+        "commit": "a07117e394e8154eed6705815a2e3902341237f8",
+        "blob": "9cca0e3f752d4f30b4d6914e0c0938fb4ab0c13e",
+        "sha256": "5901c8a9f3436ec5719d60c60c8a66be3e2acaf1ba8b28fed982f9bbac221f81"
+      }
+    ]
+  },
+  "NEO-20261215081458": {
+    "original_sha256": "e159aa9861e79f06677159e89ae1f61ea940b2f9fe74db4338bdf5fabe694769",
+    "original_version": "c64b68d6592c3ac49ebea7007a2e1afb10b710b1dc3f46b255d8b5256d83e422",
+    "version": "c64b68d6592c3ac49ebea7007a2e1afb10b710b1dc3f46b255d8b5256d83e422",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/qwen35-08b-v11-lexicon.json",
+        "commit": "75daa79e7894ef2259ab05682ad9d1b98ff80ef2",
+        "blob": "718ed02969da986238af63b7818a84b5379658d6",
+        "sha256": "df3f718fc855692a1e28bfb6dc19513237e402ba82a402bed9dd54bb41375f42"
+      }
+    ]
+  },
+  "NEO-20261215082302": {
+    "original_sha256": "b0bba706829e05c89bae34c3b9464d05e27072e2fe18aabb4dc13fd24d575870",
+    "original_version": "0f0286d8792a35e46713aea084327cd47125daf986028cffe34b1588a9141dba",
+    "version": "0f0286d8792a35e46713aea084327cd47125daf986028cffe34b1588a9141dba",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/qwen35-08b-v11-qkv32.json",
+        "commit": "af34a2279fd75c7b4c4c582730620730c5f9f2c4",
+        "blob": "a36d64ccf1326a3fef79d579a54731c43a847d10",
+        "sha256": "1a1eb6ad0ca5842dc33909070ef4c50dfef52bd8c2f2686c2284229f48f0c5b8"
+      }
+    ]
+  },
+  "NEO-20261215082913": {
+    "original_sha256": "4e301b6c52f5ec8d70f2d9b10b837a1e7c3b1e0e6c1326ac43c3b238d9451642",
+    "original_version": "9d6f2c6a1b576dbd2e293950c4e22807b25e3a3f4dccf01206760ca493e9add9",
+    "version": "9d6f2c6a1b576dbd2e293950c4e22807b25e3a3f4dccf01206760ca493e9add9",
+    "role": "Neo3000 receipt",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/ags-v12-routing.json",
+        "commit": "8b7df3a011057ec2a00ddd3670114b4ee0103569",
+        "blob": "302e8564b0f3e6e5aa96c2b939d6fc5cd4344bc5",
+        "sha256": "b1edb36f612e8d356e89d5bf79d71511592b3a1d8d7d7769cb5b7b36b0eaf61d"
+      }
+    ]
+  },
+  "NEO-20261215145854": {
+    "original_sha256": "9aa227502f3d1b67143964231addd4c041b92f5fe3dd21578308a0a7868ee91a",
+    "original_version": "baf1be511edda06cb1674c1d7a61fcbbd13d46ddcf4893ef1920f118bec6528d",
+    "version": "bdec6b94f99380a017183f37ea1790b1acd4226e560f2df13616eef0bcfd75d8",
+    "scope": "historical comparison only",
+    "role": "AGS digest match",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/audit_v15_1/hardening_receipt.json",
+        "commit": "22df25fa54da7c15ab4e9f9e7d68a15dcf26cb7a",
+        "blob": "65c03b18d886ff8ce086ca9e6daa3a987e5a04a6",
+        "sha256": "76bcb86a5619430535465f79c32deffe962aff52795e6aa1a37fbf80b72c5c84"
+      }
+    ]
+  },
+  "NEO-20261217223000": {
+    "original_sha256": "10f40684b9823e4f9a31f53832b39fb69cdb2759389568ed3a733d379c3d65e3",
+    "original_version": "c46d7b34852184c7c3cd52dd396e299a63bee9c9a3e325b5fbd0a47f42ee2604",
+    "version": "c46d7b34852184c7c3cd52dd396e299a63bee9c9a3e325b5fbd0a47f42ee2604",
+    "role": "proposal only, related protocol",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "tools/qwen35-small-probe/qtape/holo/catinf/PROTOCOL.md",
+        "commit": "505a525475ee45bf4c1381df6c2b08bd8fe923cf",
+        "blob": "96678cf31f6618fc6fadee3de7bfd1fcfb289e3e",
+        "sha256": "039348648b959b93623a463be3ae4bf30a1332857c0c0e199a36eda982330821"
+      }
+    ]
+  },
+  "NEO-20261217223600": {
+    "original_sha256": "94cc452ea3441bb7741ab3efcb80701466efed3154f3a1b98cc7d98d4805c3f7",
+    "original_version": "f2e4d168be78f9c79675624588184aed1b7a2ed8a38927e4db43bbdae6978cff",
+    "version": "f2e4d168be78f9c79675624588184aed1b7a2ed8a38927e4db43bbdae6978cff",
+    "role": "Neo3000 corroborating record",
+    "sources": [
+      {
+        "repo": "Neo3000",
+        "path": "lab/OP195.md",
+        "commit": "6894e33e3b03111e7d661f632c0d2b6e99b4350d",
+        "blob": "dadf62c5e151514b1623f964a6007112b271766d",
+        "sha256": "dabbb8aba137c25171eb0a39230c9a888c7c7eb2f0d590dd7a49c8d19d37462c"
+      }
+    ]
+  }
+}
